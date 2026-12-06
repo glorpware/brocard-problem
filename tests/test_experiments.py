@@ -193,3 +193,22 @@ def test_offset_checker_arithmetic() -> None:
     # 2 is not a square modulo 3, so n! + 2 = x^2 needs n < 3.
     assert check_offsets.blocking_prime(2) == 3
     assert math.isqrt(math.factorial(2) + 2) ** 2 == 4
+
+
+################################################################
+def test_frontier_search_primes_and_witnesses() -> None:
+    """The port's primality and factoring agree with a sieve; witnesses are right."""
+    sys.path.insert(0, str(SCRIPTS / "probability"))
+    try:
+        import frontier_search
+    finally:
+        sys.path.pop(0)
+    primes = set(primes_up_to(5000))
+    assert {n for n in range(5001) if frontier_search.is_prime(n)} == primes
+    for n in range(2, 2000):
+        factors = frontier_search.factorize(n)
+        assert math.prod(p**e for p, e in factors.items()) == n
+        assert set(factors) <= primes
+    for n, (p, residue) in frontier_search.find_witnesses(1000, 20).items():
+        assert residue == (math.factorial(n) + 1) % p
+        assert residue not in {x * x % p for x in range(p)}

@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 101 |
+| formalized | 113 |
 | published | 0 |
 | derived | 0 |
-| computed | 15 |
-| heuristic | 138 |
+| computed | 16 |
+| heuristic | 154 |
 | conjecture | 6 |
 | refuted | 1 |
-| blocked | 10 |
+| blocked | 12 |
 
 ## Tree
 
@@ -230,6 +230,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G9**](branches/G-obstacles.md) Finiteness for each product length (`blocked`)
   - [**G10**](branches/G-obstacles.md) A pseudosquare is not a solution (`blocked`)
   - [**G11**](branches/G-obstacles.md) Relative closeness of divisors (`blocked`)
+  - [**G12**](branches/G-obstacles.md) Extending the split density to a difference of 1 (`blocked`)
+  - [**G13**](branches/G-obstacles.md) Dilating the exact equation (`blocked`)
 - [**H**](branches/H-variants.md) Variants, bounds and simpler equations (`heuristic`)
   - [**H1**](branches/H-variants.md) Squares near n! (`heuristic`)
     - [**H1.1**](branches/H-variants.md) An offset is a square modulo every small prime (`formalized`) — Lean: `Brocard.FactorialWindow.offset_square_mod` (built)
@@ -287,3 +289,32 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**H6**](branches/H-variants.md) Pseudosquares: when a nonsquare passes all tests (`heuristic`)
     - [**H6.1**](branches/H-variants.md) Two-sided bounds for J(n) (`heuristic`)
     - [**H6.2**](branches/H-variants.md) Exact minima for 6 ≤ n ≤ 25 (`computed`)
+- [**I**](branches/I-probability.md) Probability models and sampling (`heuristic`)
+  - [**I1**](branches/I-probability.md) Sampling actual integers (`heuristic`)
+    - [**I1.1**](branches/I-probability.md) Roots and indices correspond (`formalized`) — Lean: `Brocard.Sampling.weight_transport` (built)
+    - [**I1.2**](branches/I-probability.md) One successful root per dyadic bin (`formalized`) — Lean: `Brocard.Sampling.dyadic_root_unique` (built)
+    - [**I1.3**](branches/I-probability.md) The telescoping law (`formalized`) — Lean: `Brocard.Sampling.known_tel_masses` (built)
+    - [**I1.4**](branches/I-probability.md) Uniform sampling gives probability tending to 0 (`heuristic`)
+    - [**I1.5**](branches/I-probability.md) Success probability under the telescoping law (`heuristic`)
+    - [**I1.6**](branches/I-probability.md) Logarithmic sampling (`heuristic`)
+  - [**I2**](branches/I-probability.md) Random-dilation models for the next solution (`heuristic`)
+    - [**I2.1**](branches/I-probability.md) The cell contains only the target (`formalized`) — Lean: `Brocard.Dilation.cell_recovers_hit` (built)
+    - [**I2.2**](branches/I-probability.md) Cell width (`formalized`) — Lean: `Brocard.Dilation.sqrt_cell_width` (built)
+    - [**I2.3**](branches/I-probability.md) Scaled cells separate (`formalized`) — Lean: `Brocard.Dilation.scaled_cell_separation` (built)
+    - [**I2.4**](branches/I-probability.md) Marginal and joint laws (`heuristic`)
+    - [**I2.5**](branches/I-probability.md) Model chance of a later hit seen from n = 7 (`heuristic`)
+    - [**I2.6**](branches/I-probability.md) Model tail beyond 10^15 (`heuristic`)
+  - [**I3**](branches/I-probability.md) Sampling that keeps the small primes (`heuristic`)
+    - [**I3.1**](branches/I-probability.md) Progression experiment (`heuristic`)
+    - [**I3.2**](branches/I-probability.md) Wilson turns an index test into a constant test (`formalized`) — Lean: `Brocard.LocalProbability.wilson_square_iff` (built)
+    - [**I3.3**](branches/I-probability.md) Offsets 2 and 3 give the same test (`formalized`) — Lean: `Brocard.LocalProbability.same_neighbor_sign` (built)
+    - [**I3.4**](branches/I-probability.md) Offsets 4, 6, 8 cannot all be excluded (`formalized`) — Lean: `Brocard.LocalProbability.one_of_three_neighbors` (built)
+    - [**I3.5**](branches/I-probability.md) Survivor law for a random prime (`heuristic`)
+  - [**I4**](branches/I-probability.md) Random coprime splits of n!/4 (`heuristic`)
+    - [**I4.1**](branches/I-probability.md) A plateau: small differences are 1 (`formalized`) — Lean: `Brocard.PrimePartition.rough_plateau` (built)
+    - [**I4.2**](branches/I-probability.md) A split cannot persist (`formalized`) — Lean: `Brocard.PrimePartition.persistent_exclusion` (built)
+    - [**I4.3**](branches/I-probability.md) Moments of a fair signed sum (`formalized`) — Lean: `Brocard.PrimePartition.sign_fourth` (built)
+    - [**I4.4**](branches/I-probability.md) Limit law of the log ratio (`heuristic`)
+    - [**I4.5**](branches/I-probability.md) Exact counts of near-balanced splits (`heuristic`)
+  - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
+    - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`computed`)

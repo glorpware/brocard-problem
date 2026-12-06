@@ -6,6 +6,9 @@ import Brocard
 #print axioms Brocard.Descent.odd_row_mod
 #print axioms Brocard.Descent.root_class_row
 #print axioms Brocard.Descent.trace_odd_power
+#print axioms Brocard.Dilation.cell_recovers_hit
+#print axioms Brocard.Dilation.scaled_cell_separation
+#print axioms Brocard.Dilation.sqrt_cell_width
 #print axioms Brocard.Distribution.exact_valuation_interval
 #print axioms Brocard.Distribution.factorial_digit_bracket
 #print axioms Brocard.Distribution.large_prime_residue
@@ -29,6 +32,9 @@ import Brocard
 #print axioms Brocard.InertKernel.kernel_square_classes
 #print axioms Brocard.KnownBounds.moving_square_error
 #print axioms Brocard.KnownBounds.normalized_prime_support
+#print axioms Brocard.LocalProbability.one_of_three_neighbors
+#print axioms Brocard.LocalProbability.same_neighbor_sign
+#print axioms Brocard.LocalProbability.wilson_square_iff
 #print axioms Brocard.LowerGap.lower_square_linear
 #print axioms Brocard.LowerGap.lower_square_window
 #print axioms Brocard.OddPowers.brown_exclusion
@@ -41,6 +47,9 @@ import Brocard
 #print axioms Brocard.PrimeMatrix.quartic_diagonal
 #print axioms Brocard.PrimeMatrix.subset_rank_bound
 #print axioms Brocard.PrimeMatrix.terminal_exponent
+#print axioms Brocard.PrimePartition.persistent_exclusion
+#print axioms Brocard.PrimePartition.rough_plateau
+#print axioms Brocard.PrimePartition.sign_fourth
 #print axioms Brocard.QuarticDepth.band_mass_lower_bound
 #print axioms Brocard.QuarticDepth.brown_neighbor_valuation
 #print axioms Brocard.QuarticDepth.brown_square_neighbor_iff
@@ -59,6 +68,9 @@ import Brocard
 #print axioms Brocard.RootShift.shift_three_not_sixth
 #print axioms Brocard.RootShift.upper_prime_from_odd_part
 #print axioms Brocard.RootShift.wilson_tail_quotient
+#print axioms Brocard.Sampling.dyadic_root_unique
+#print axioms Brocard.Sampling.known_tel_masses
+#print axioms Brocard.Sampling.weight_transport
 #print axioms Brocard.SharpBoundary.box_contradiction
 #print axioms Brocard.SharpBoundary.coefficient_ceiling
 #print axioms Brocard.SharpBoundary.index_cap

@@ -11,6 +11,8 @@ Kept so that later work does not go round them again.
 | G9 | Finiteness of starts for each product length | Any of those finite sets may contain 1 |
 | G10 | A pseudosquare gives a root modulo n! | It does not fix the multiple of n! |
 | G11 | Divisors of n!/4 that are relatively close | Brocard needs a difference of exactly 1 |
+| G12 | The smooth law of random coprime splits | It is flat for differences up to the next prime (I4.1) |
+| G13 | Randomizing the multiplier in m² − n!·j² = 1 | Pell solutions have density zero |
 
 Also: lattice reduction on the logarithmic sums needs rigorous error bounds, and a binary
 character kernel becomes large as n grows (B5.4), so rank alone cannot finish the job.
@@ -65,3 +67,10 @@ Edition V reports 39 new declarations (198 in all); they are kept here one claim
 Two changes of text, none of statement: `<m` and `≤m` got a space (they parse as one token
 under a full Mathlib import), and `known_seven` became `known_solutions.2.2`. The edition's
 `verify.py` replay was not copied; `scripts/variants/check_offsets.py` replaces it.
+
+## Formalization record, response 6
+
+Edition VI reports 26 new declarations; no statement or proof text was changed. Its
+`discover.py` (SymPy) was replaced by `scripts/probability/frontier_search.py` (standard
+library), which reproduces its certificates exactly; `plot_density.py` (matplotlib, a
+picture only) was not copied.

@@ -19,13 +19,16 @@ translation matches it). Everything else is unverified.
 
 ## State
 
-Converted so far: responses 1–5 of 12.
+Converted so far: responses 1–6 of 12.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
 - **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below
   the root m cannot be closer than n/2 + 1 unless at distance 0 or 1 (A10.16); infinite
   families of nonsolutions (B7.2); lemmas about the factors, the Pell equation and
   character matrices. Some conclusions are conditional on published prime bounds (A8.8).
+- **Probability:** two explicit models give the chance at n of roughly 1/(2√n!) or
+  2^π(n)/√n! (branch I). These are model outputs, not facts about any particular n.
+- **Computed:** no solution for 10¹⁵ < n ≤ 10¹⁵ + 10000 (I5.1).
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or computed (branch H).
 - **Computed (two methods):** no other solution up to n = 100000 (P4); square distances up
