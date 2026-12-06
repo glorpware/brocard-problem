@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 204 |
 | published | 3 |
 | derived | 5 |
-| computed | 52 |
-| heuristic | 264 |
+| computed | 53 |
+| heuristic | 265 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -91,6 +91,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.17**](branches/A-arithmetic.md) Normalized neighbors: exponents divide 12 (`heuristic`)
     - [**A8.18**](branches/A-arithmetic.md) Neighbors near perfect powers up to n = 2^256 (`computed`)
     - [**A8.19**](branches/A-arithmetic.md) The same classification under GRH (`heuristic`)
+    - [**A8.20**](branches/A-arithmetic.md) Cube and forced linear-factor capacities (`heuristic`)
+    - [**A8.21**](branches/A-arithmetic.md) Cubic capacity scan through 10^6 (`computed`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)
