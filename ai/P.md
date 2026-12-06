@@ -1,0 +1,4 @@
+id=P status=conjecture lean=Brocard.Conjecture file=lean/Brocard/Problem/Statement.lean
+stmt: {n | ∃m, n!+1=m^2} = {4,5,7}. IsSolution n m := n!+1=m^2.
+P1 formalized known_solutions. P2 heuristic: Berndt-Galway 1e9, Epstein-Glickman 1e15 (unread, not replicated).
+branch: branches/P-problem.md

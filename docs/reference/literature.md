@@ -1,0 +1,41 @@
+# Literature index
+
+Keys L01–L25 follow the conversation's first edition. **None of these has been read in
+this repository**, so each is an unverified lead and supports no `published` claim.
+Details were copied from the conversation and may contain errors.
+
+| Key | Reference |
+| --- | --- |
+| L01 | H. Brocard (1876), Question 166, Nouv. Corresp. Math. 2, 287; (1885), Question 1532, Nouv. Ann. Math. 4, 391 |
+| L02 | S. Ramanujan (1913), Question 469, J. Indian Math. Soc. |
+| L03 | M. Overholt (1993), The Diophantine equation n! + 1 = m², Bull. London Math. Soc. 25, 104. https://doi.org/10.1112/blms/25.2.104 |
+| L04 | A. Dąbrowski (1996), On the Diophantine equation x! + A = y², Nieuw Arch. Wisk. 14, 321–324 |
+| L05 | B. C. Berndt, W. F. Galway (2000), On the Brocard–Ramanujan Diophantine equation n! + 1 = m², Ramanujan J. 4, 41–42. https://doi.org/10.1023/A:1009873805276 |
+| L06 | C. Helou, L. Haddad (2008), A note on a problem of Brocard–Ramanujan, Ramanujan J. 17, 155–161. https://doi.org/10.1007/s11139-008-9139-8 |
+| L07 | A. Dąbrowski (2012), On the Brocard–Ramanujan problem and generalizations, Colloq. Math. 126, 105–110. https://doi.org/10.4064/cm126-1-7 |
+| L08 | A. M. Naciri (2025), On the Brocard–Ramanujan equation with 7-free integers and prime powers, Integers 25, A71. https://doi.org/10.5281/zenodo.16881781 |
+| L09 | L. V. Peixoto (2026), The Brocard problem: structural invariants, p-adic density, and the generative sieve, preprint. https://arxiv.org/abs/2606.23485 |
+| L10 | D. Berend, C. F. Osgood (1992), On the equation P(x) = n! and a question of Erdős, J. Number Theory 42, 189–193. https://doi.org/10.1016/0022-314X(92)90020-P |
+| L11 | F. Luca (2002), The Diophantine equation P(x) = n! and a result of M. Overholt, Glasnik Mat. 37, 269–273 |
+| L12 | A. Gica, L. Panaitopol (2005), On a problem of Brocard, Bull. London Math. Soc. 37, 502–506. https://doi.org/10.1112/S0024609305004595 |
+| L13 | D. Berend, J. E. Harmse (2006), On polynomial-factorial Diophantine equations, Trans. Amer. Math. Soc. 358, 1741–1779. https://doi.org/10.1090/S0002-9947-05-03780-3 |
+| L14 | A. Dąbrowski, M. Ulas (2013), Variations on the Brocard–Ramanujan equation, J. Number Theory 133, 1168–1185. https://doi.org/10.1016/j.jnt.2012.09.005 |
+| L15 | W. Takeda (2021), On the finiteness of solutions for polynomial-factorial Diophantine equations, Forum Math. 33, 361–374. https://doi.org/10.1515/forum-2020-0138 |
+| L16 | H. M. Bui, K. Pratt, A. Zaharescu (2023), Power savings for counting solutions to polynomial-factorial equations, Adv. Math. 422, 109021. https://doi.org/10.1016/j.aim.2023.109021 (arXiv 2204.08423) |
+| L17 | A. M. Naciri (2024), On the variant Q(n!) = P(x) of the Brocard–Ramanujan Diophantine equation, Ramanujan J. 65, 1791–1798. https://doi.org/10.1007/s11139-024-00960-0 |
+| L18 | S. Novaković (2025), A note on some polynomial-factorial Diophantine equations, Glasnik Mat. 60, 21–38. https://doi.org/10.3336/gm.60.1.02 |
+| L19 | W. Takeda (2026), Brocard–Ramanujan problem for polynomials over finite fields, Finite Fields Appl. 110, 102731. https://doi.org/10.1016/j.ffa.2025.102731 |
+| L20 | K. A. Broughan (2002), Asymptotic order of the square-free part of n!, Integers 2, A10. https://hdl.handle.net/10289/2103 |
+| L21 | D. H. Lehmer (1964), On a problem of Størmer, Illinois J. Math. 8. https://doi.org/10.1215/ijm/1256067456 |
+| L22 | P. Erdős, J. L. Selfridge (1975), The product of consecutive integers is never a power, Illinois J. Math. 19, 292–301 |
+| L23 | P. Stevenhagen (1995), Rédei-matrices and applications, in Number Theory (Paris 1992–1993), 245–260. https://doi.org/10.1017/CBO9780511661990.015 |
+| L24 | F. Luca, F. Najman (2011), On the largest prime factor of x² − 1, Math. Comp. 80, 429–435 (an erratum to the computation is reported) |
+| L25 | M. Bagui (2026), Computational approaches to the Brocard–Ramanujan equation, preprint. https://doi.org/10.5281/zenodo.20777494 |
+
+Other resources named by the conversation: Erdős Problem #398
+(erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and
+Tsoukalas et al. (2026), Advancing mathematics research with AI-driven formal proof
+search, https://arxiv.org/abs/2605.22763.
+
+Read in this repository: the Formal Conjectures statement `Erdos398.erdos_398`
+(commit 7db2ea3b), which claim P copies.
