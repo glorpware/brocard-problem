@@ -1,0 +1,117 @@
+"""Build the Lean project and audit the axioms of every Lean-backed claim."""
+
+# --- Imports --- #
+import re
+import sqlite3
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from brocard_tools.database import ClaimsError, list_claims, set_lean_state
+from brocard_tools.model import STANDARD_AXIOMS
+
+# --- Configuration --- #
+
+# -- Lean output -- #
+# `#print axioms` writes either of these; lake and lean prefix them differently, so the
+# patterns are searched for rather than anchored.
+AXIOMS_LINE = re.compile(r"'(?P<name>[^']+)' depends on axioms: \[(?P<axioms>[^\]]*)\]")
+NO_AXIOMS_LINE = re.compile(r"'(?P<name>[^']+)' does not depend on any axioms")
+SORRY_AXIOM = "sorryAx"
+AUDIT_FILE = "Audit.lean"
+OUTPUT_TAIL_LINES = 40
+
+
+# --- Types --- #
+
+
+################################################################
+@dataclass
+class VerifyReport:
+    """What `claims lean-verify` found."""
+
+    build_ok: bool
+    build_output: str = ""
+    built: list[str] = field(default_factory=list)
+    not_built: dict[str, str] = field(default_factory=dict)
+
+
+# --- Parsing --- #
+
+
+################################################################
+def parse_axiom_report(output: str) -> dict[str, tuple[str, ...]]:
+    """Return the axioms each audited declaration depends on, from Lean's output."""
+    report: dict[str, tuple[str, ...]] = {}
+    for line in output.splitlines():
+        found = AXIOMS_LINE.search(line)
+        if found is not None:
+            axioms = tuple(
+                axiom.strip()
+                for axiom in found.group("axioms").split(",")
+                if axiom.strip()
+            )
+            report[found.group("name")] = axioms
+            continue
+        none_found = NO_AXIOMS_LINE.search(line)
+        if none_found is not None:
+            report[none_found.group("name")] = ()
+    return report
+
+
+################################################################
+def judge_axioms(axioms: tuple[str, ...]) -> str | None:
+    """Return why the axioms are not acceptable, or None when they are standard."""
+    extra = [axiom for axiom in axioms if axiom not in STANDARD_AXIOMS]
+    if not extra:
+        return None
+    if SORRY_AXIOM in extra:
+        return "depends on sorry"
+    return "depends on non-standard axioms: " + ", ".join(extra)
+
+
+# --- Running Lean --- #
+
+
+################################################################
+def _run(command: list[str], lean_dir: Path) -> subprocess.CompletedProcess[str]:
+    """Run a Lake command in the Lean project and capture its output."""
+    return subprocess.run(
+        command, cwd=lean_dir, capture_output=True, text=True, check=False
+    )
+
+
+################################################################
+def verify(
+    connection: sqlite3.Connection, lean_dir: Path, lake: str = "lake"
+) -> VerifyReport:
+    """Build the project, audit axioms, and record each claim's Lean state.
+
+    A claim's declaration counts as built only when the whole project builds and the
+    declaration depends on standard axioms alone. Nothing changes if the build fails.
+    """
+    build = _run([lake, "build"], lean_dir)
+    build_text = build.stdout + build.stderr
+    tail = "\n".join(build_text.splitlines()[-OUTPUT_TAIL_LINES:])
+    if build.returncode != 0:
+        return VerifyReport(build_ok=False, build_output=tail)
+    audit = _run([lake, "env", "lean", AUDIT_FILE], lean_dir)
+    report = parse_axiom_report(audit.stdout + audit.stderr)
+    result = VerifyReport(build_ok=True, build_output=tail)
+    for claim in list_claims(connection):
+        if claim.lean_decl is None:
+            continue
+        axioms = report.get(claim.lean_decl)
+        if axioms is None:
+            result.not_built[claim.claim_id] = "declaration missing from the audit"
+            continue
+        why_not = judge_axioms(axioms)
+        if why_not is not None:
+            result.not_built[claim.claim_id] = why_not
+            continue
+        try:
+            set_lean_state(connection, claim.claim_id, "built")
+            result.built.append(claim.claim_id)
+        except ClaimsError as error:
+            result.not_built[claim.claim_id] = str(error)
+    return result
