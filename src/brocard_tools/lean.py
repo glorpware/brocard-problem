@@ -2,6 +2,7 @@
 
 # --- Imports --- #
 import re
+import shutil
 import sqlite3
 import subprocess
 from dataclasses import dataclass, field
@@ -20,6 +21,10 @@ NO_AXIOMS_LINE = re.compile(r"'(?P<name>[^']+)' does not depend on any axioms")
 SORRY_AXIOM = "sorryAx"
 AUDIT_FILE = "Audit.lean"
 OUTPUT_TAIL_LINES = 40
+
+# -- Lake -- #
+# elan is installed without changing PATH, so look in its own folder too.
+ELAN_LAKE = Path.home() / ".elan" / "bin" / "lake"
 
 
 # --- Types --- #
@@ -71,6 +76,15 @@ def judge_axioms(axioms: tuple[str, ...]) -> str | None:
 
 
 # --- Running Lean --- #
+
+
+################################################################
+def default_lake() -> str:
+    """Return the `lake` on PATH, or elan's own copy when PATH has none."""
+    found = shutil.which("lake")
+    if found is not None:
+        return found
+    return str(ELAN_LAKE) if ELAN_LAKE.exists() else "lake"
 
 
 ################################################################
