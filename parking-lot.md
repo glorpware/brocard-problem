@@ -73,6 +73,12 @@ the conversation's numbering (response 1, section 8).
 | K46 | Are the perfect powers nearest to n! always squares for n ≥ 8? (L120) | edition IX SOURCES, question 7 | A comparison question, open here |
 | K47 | Least prime not splitting completely (L119) | edition IX SOURCES, question 3 | Tests a different condition than factorials force |
 | K48 | Reproduce the million strip, the 10^7 half-factorial list and the 50000 window | this repository, response 9 | Needs compiled code; the owner's approval to add a compiler to the project |
+| K49 | The all-index minimum of D4(n)/n⁴, and a starting index for D4(n) > n⁴/81 | edition X questions 1 | The finite range and the eventual bound do not meet |
+| K50 | Handle two large primes squared in the shift just above (n/3)⁴ | edition X questions 2 | The one-prime Gaussian character argument stops there |
+| K51 | A bracket criterion that keeps integrality and size | edition X questions 4 | The norm field forgets both (G19) |
+| K52 | Control shifts or angles at a microscopic scale, not only typical size | edition X questions 5 | The limit laws cannot see a single shift such as t = 1 |
+| K53 | Bound v_q(n!/q² + 1) for n/3 < q ≤ n/2, or find a reciprocity obstruction | edition X questions 6 | The last case of the even-degree window |
+| K54 | A shared-shift search without the perfect-power-ratio hypothesis | edition X questions 7 | The 137-shift list assumes it |
 
 ## Discarded
 
