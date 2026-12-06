@@ -79,6 +79,10 @@ the conversation's numbering (response 1, section 8).
 | K52 | Control shifts or angles at a microscopic scale, not only typical size | edition X questions 5 | The limit laws cannot see a single shift such as t = 1 |
 | K53 | Bound v_q(n!/q² + 1) for n/3 < q ≤ n/2, or find a reciprocity obstruction | edition X questions 6 | The last case of the even-degree window |
 | K54 | A shared-shift search without the perfect-power-ratio hypothesis | edition X questions 7 | The 137-shift list assumes it |
+| K55 | A lower bound for R*(n) at the exceptional indices | edition XI questions 1 | The counting theorem handles almost all n; the rest is the problem |
+| K56 | A witness prime above n that 4m + 5 is not a square, for a solution m | edition XI questions 2 | No prime up to n can witness it (G20) |
+| K57 | The behaviour of splits between the shrinking-band widths and gap 1, and at the critical constant of R4.4 | edition XI questions 3 | Open on both sides |
+| K58 | Do unsuccessful root paths always die within a few steps of the anchor? | edition XI questions 4 | Seen only up to N = 110 |
 
 ## Discarded
 

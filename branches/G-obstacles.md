@@ -19,6 +19,9 @@ Kept so that later work does not go round them again.
 | G17 | Inert primes for n! = x² − d·t² with d = +1 | 1 is a residue of every prime; this is the class of the original problem (M2.1) |
 | G18 | One-prime character sums for cube gaps above n²/4 | Two large primes fit in the shift and the modulus is composite (M1.10) |
 | G19 | A norm-field obstruction for squares around n! with weights a, b | It sees only the squarefree part of ab; 1:2 has integer brackets and 2:1 has none (N3.3, N3.5) |
+| G20 | Tests at powers of primes up to n, to show a root is not from four consecutive factors | 4m + 5 is automatically a local square there (R1.9) |
+| G21 | Matching every prime exponent of n! | A coprime cofactor above 1 exists at every n ≥ 4 (R2.4) |
+| G22 | Distribution laws for random splits of n!/4 | Their finest width is far above what a gap of 1 needs (R4.3) |
 
 Also: lattice reduction on the logarithmic sums needs rigorous error bounds, and a binary
 character kernel becomes large as n grows (B5.4), so rank alone cannot finish the job.
@@ -107,3 +110,8 @@ from claim J2.2's file.
 
 Edition X reports 17 new theorems; each has its own claim file, with no statement or
 proof text changed (two private lemmas go with N2.9).
+
+## Formalization record, response 11
+
+Edition XI reports 34 new theorems; they are in 27 claim files (helper lemmas go with the
+theorem that uses them), with no statement or proof text changed.

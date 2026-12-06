@@ -457,3 +457,39 @@ def test_even_power_roots_and_divisibility_search() -> None:
         ]
         assert [p for p in even_checks.forward(q) if p[0] < 12_000] == direct
         assert sorted(p for p in even_checks.backward(q) if p[0] < 12_000) == direct
+
+
+################################################################
+def test_least_root_enumeration_matches_brute_force() -> None:
+    """The two-moduli listing finds every square root of 1 modulo n!."""
+    sys.path.insert(0, str(SCRIPTS / "models"))
+    try:
+        import minima_checks
+    finally:
+        sys.path.pop(0)
+    for n in range(4, 9):
+        value = math.factorial(n)
+        limit = value // 3
+        direct = [m for m in range(2, limit + 1) if (m * m - 1) % value == 0]
+        assert minima_checks.roots_up_to(n, limit) == direct, n
+
+
+################################################################
+def test_split_counts_match_brute_force() -> None:
+    """Counting and listing agree with testing every divisor of n!/4."""
+    sys.path.insert(0, str(SCRIPTS / "models"))
+    try:
+        import split_checks
+    finally:
+        sys.path.pop(0)
+    for n, m in ((10, 1), (12, 12), (16, 1)):
+        half_value = math.factorial(n) // 4
+        primes, blocks = split_checks.blocks_of_quarter_factorial(n)
+        direct = sorted(
+            u
+            for u in split_checks.all_products(blocks)
+            if max(u, half_value // u) * m <= min(u, half_value // u) * (m + 1)
+        )
+        assert sorted(split_checks.qualifying(n, m)[1]) == direct, (n, m)
+        same = sum((u % 2 == 0) == (u % 3 == 0) for u in direct)
+        assert split_checks.band_counts(n, m) == (len(primes), len(direct), same)

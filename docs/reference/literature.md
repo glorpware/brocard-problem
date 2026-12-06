@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth, L105–L120 its ninth and L121–L132 its tenth. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth, L105–L120 its ninth, L121–L132 its tenth and L133–L143 its eleventh. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -134,13 +134,24 @@ Details were copied from the conversation and may contain errors.
 | L126 | P. Erdős, S. W. Graham, A. Ivić, C. Pomerance (1996), On the number of divisors of n!. https://dl.icdst.org/pdfs/files/98e16d374e79328ceac72268b7d51b01.pdf |
 | L127 | J. Nagura (1952), On the interval containing at least one prime number. https://doi.org/10.3792/pja/1195570997 |
 | L128 | P. Kurlberg, I. Wigman, On probability measures arising from lattice points on circles. https://arxiv.org/abs/1501.01995 |
-| L129 | MIT 18.782 lecture notes 3, quadratic reciprocity. https://math.mit.edu/classes/18.782/2013fa/LectureNotes3.pdf |
+| L129 | MIT 18.782 lecture notes 3, quadratic reciprocity. https://math.mit.edu/classes/18.782/2013fa/LectureNotes3.pdf (the first link of L74) |
 | L130 | P. Stevenhagen, H. W. Lenstra, Chebotarëv and his density theorem. https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf |
 | L131 | K. S. Kedlaya, notes on error bounds in the prime number theorem. https://kskedlaya.org/ant/chap-errorbounds2.html |
 | L132 | NIST Digital Library of Mathematical Functions, §5.5 and §27.12. https://dlmf.nist.gov/5.5 https://dlmf.nist.gov/27.12 |
+| L133 | L. Habsieger (2019), Explicit bounds for the Diophantine equation A!B! = C!, Fibonacci Quart. 57. https://www.mathstat.dal.ca/FQ/Papers/57-1/habsieger12302018.pdf |
+| L134 | A. A. K. Majumdar (2010), Wandering in the World of Smarandache Numbers, ch. 4. https://fs.unm.edu/Majumdar.pdf |
+| L135 | K. Conrad, Hensel's lemma. https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf |
+| L136 | H. Pasten, J. T.-Y. Wang, on Büchi's problem, introduction. https://www.mat.uc.cl/~hector.pasten/preprints/PWposIMRN.pdf |
+| L137 | E. Kowalski, lecture notes, the smooth explicit formula. https://people.math.ethz.ch/~kowalski/lectures.pdf |
+| L138 | M. J. Mossinghoff, T. S. Trudgian, A. Yang, Explicit zero-free regions for the Riemann zeta-function. https://doi.org/10.1007/s40993-023-00498-y |
+| L139 | F. Saidak, appendix on the zero count. https://home.uncg.edu/~f_saidak/Morfismos2005.pdf |
+| L140 | Y. Bugeaud (2012), Distribution Modulo One and Diophantine Approximation. https://staff.dc.uba.ar/becher/aa/Bugeaud2012.pdf |
+| L141 | M. Waldschmidt, on the abc conjecture. https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PuneIECM2026abc.pdf |
+| L142 | Forum discussion of four consecutive integers and Brocard's problem. https://mathforums.com/t/a-conjecture-connecting-brocards-problem-to-products-of-four-consecutive-integers.373970/ |
+| L143 | A. V. Sutherland, MIT 18.782 lecture 8, Hensel lifting. https://math.mit.edu/classes/18.782/2013fa/LectureNotes8.pdf |
 
 Other resources named by the conversation: Erdős Problem #398
-(erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and
+(erdosproblems.com/398), OEIS A146968, A085692, A002071, A060594 and A082568, Mathlib's documentation, and
 Tsoukalas et al. (2026), Advancing mathematics research with AI-driven formal proof
 search, https://arxiv.org/abs/2605.22763.
 
