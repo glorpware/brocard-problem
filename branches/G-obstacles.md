@@ -15,6 +15,7 @@ Kept so that later work does not go round them again.
 | G13 | Randomizing the multiplier in m² − n!·j² = 1 | Pell solutions have density zero |
 | G14 | Testing k-th powers modulo primes only | 16 passes every prime and fails modulo 32 (J2.4) |
 | G15 | The density of primes 1 mod 4 alone, for fourth powers | The main terms cancel (J5.10) |
+| G16 | Numerical Gamma or logarithm tests of n! + 1 = m² | The needed precision is about 1/n! (K1.2, K2.4) |
 
 Also: lattice reduction on the logarithmic sums needs rigorous error bounds, and a binary
 character kernel becomes large as n grows (B5.4), so rank alone cannot finish the job.
@@ -83,3 +84,12 @@ Edition VII reports 23 new theorems; they are split into 19 claim files with no 
 or proof text changed. Its C++ Wilson scan and its checker that calls the GMP library were
 replaced by `wilson_residues.py`, `check_wilson.py` and `check_prime_atlas.py` in
 `scripts/generalized/`; their tables equal the edition's.
+
+## Formalization record, response 8
+
+Edition VIII reports 15 new theorems; they are in 8 claim files, with no statement or proof
+text changed. Its C++ strip scans and GMP check were replaced by Python programs in
+`scripts/gamma/`. `gamma_study.py`, `half_phase.py` and `recognize.py` need mpmath, which
+is not installed: the integer columns of the half-phase table are reproduced by
+`half_phase_counts.py`; the inverse-index and tail tables are not reproduced.
+`plot_law.py` (a picture) was not copied.

@@ -1,4 +1,4 @@
-# Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. conv resp 7/12. [h]eur claims unverified.
+# Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. conv resp 8/12. [h]eur claims unverified.
 P [conjecture] solutions only n=4,5,7; Lean Brocard.Conjecture (=Erdos398); finiteness open
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] reported none <=1e15 (unread)
@@ -85,3 +85,10 @@ J3 [heuristic] J3.4 2|m^k-n!|>n unproven here
 J4 [heuristic] prime shift n<2p (J4.1 F)
 J5 [heuristic] equal powers, gcd growth
 J6 [heuristic] random shift counts
+G16 [blocked] numeric Gamma/log precision 1/n!
+K [heuristic] Gamma/log; ai/K.md
+K1 [heuristic] log certificates (F)
+K2 [heuristic] inverse factorial
+K3 [heuristic] small/smooth shifts; K3.2 K3.7 computed
+K4 [heuristic] near powers of b
+K5 [heuristic] consecutive n; K5.2 F

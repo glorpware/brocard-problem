@@ -30,6 +30,12 @@ import Brocard
 #print axioms Brocard.FactorialWindow.offset_square_mod
 #print axioms Brocard.FactorialWindow.reduced_box_injective
 #print axioms Brocard.FactorialWindow.six_local_table
+#print axioms Brocard.GammaLog.factorial_power_certificate
+#print axioms Brocard.GammaLog.gamma_cell_existsUnique
+#print axioms Brocard.GammaLog.gamma_inverse_cell_bounds
+#print axioms Brocard.GammaLog.gamma_three_ratios
+#print axioms Brocard.GammaLog.integer_log_isolation
+#print axioms Brocard.GammaLog.residual_bounds
 #print axioms Brocard.GeneralPower.exponent_cover
 #print axioms Brocard.GeneralPower.factorial_ne_power
 #print axioms Brocard.GeneralPower.inverse_power_unit
@@ -46,6 +52,8 @@ import Brocard
 #print axioms Brocard.LocalProbability.one_of_three_neighbors
 #print axioms Brocard.LocalProbability.same_neighbor_sign
 #print axioms Brocard.LocalProbability.wilson_square_iff
+#print axioms Brocard.LogRun.no_three_from_one
+#print axioms Brocard.LogRun.ratio_classification
 #print axioms Brocard.LowerGap.lower_square_linear
 #print axioms Brocard.LowerGap.lower_square_window
 #print axioms Brocard.OddPowers.brown_exclusion

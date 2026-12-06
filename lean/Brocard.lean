@@ -56,6 +56,14 @@ import Brocard.Arithmetic.UpperHalfPrime
 import Brocard.Arithmetic.UpperPrimeFromOddPart
 import Brocard.Arithmetic.WilsonDigits
 import Brocard.Arithmetic.WilsonEdges
+import Brocard.Gamma.GammaCell
+import Brocard.Gamma.GammaInverseBounds
+import Brocard.Gamma.GammaThreeRatios
+import Brocard.Gamma.LogIsolation
+import Brocard.Gamma.LogResidual
+import Brocard.Gamma.NoThreeCommonBase
+import Brocard.Gamma.PowerCertificate
+import Brocard.Gamma.RatioClassification
 import Brocard.Generalized.Barfield
 import Brocard.Generalized.CubicMass
 import Brocard.Generalized.ExponentCover

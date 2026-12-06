@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth and L86–L95 its seventh. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh and L96–L104 its eighth. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -101,6 +101,15 @@ Details were copied from the conversation and may contain errors.
 | L93 | NIST Digital Library of Mathematical Functions, §25.15. https://dlmf.nist.gov/25.15 |
 | L94 | R. Zhang, honors thesis (Grunwald–Wang example). https://www.ihes.fr/~rzhang/files/HonorsThesis.pdf |
 | L95 | Formal Conjectures, Erdős problem 399. https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB399%C2%BB/ |
+| L96 | Feng Qi (2014), Integral representations and complete monotonicity related to the remainder of Burnside's formula. https://arxiv.org/abs/1403.0278 |
+| L97 | P. Diaconis (1977), The distribution of leading digits and uniform distribution mod 1. https://web.williams.edu/Mathematics/sjmiller/public_html/BrownClasses/197/benford/Diaconis_DistrLeadingDigitsAndUnifDistrMod1.pdf |
+| L98 | S. W. Graham, G. Kolesnik, Van der Corput's method of exponential sums (excerpt). https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf |
+| L99 | H. Montgomery, R. Vaughan, Multiplicative number theory II. https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf |
+| L100 | L. Kuipers, H. Niederreiter, Uniform distribution of sequences. https://math.rice.edu/~michael/teaching/426_Spr14/Kuipers_Nied_UD.pdf |
+| L101 | S. Gerhold, F. Hubalek, Ž. Tomovski (2020), Asymptotics of some generalized Mathieu series, Appendix B. https://doi.org/10.7146/math.scand.a-121106 |
+| L102 | NIST Digital Library of Mathematical Functions, chapters 4 and 5. https://dlmf.nist.gov/5 |
+| L103 | C. Xu (2019), The distributional asymptotics mod 1 of logarithms. https://doi.org/10.2478/udt-2019-0007 |
+| L104 | Z. Cai, A. J. Hildebrand, J. Li, A local Benford law for a class of arithmetic sequences. https://arxiv.org/abs/1808.01496 |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and

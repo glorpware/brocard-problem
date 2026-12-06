@@ -63,6 +63,10 @@ the conversation's numbering (response 1, section 8).
 | K36 | Infinitely many primes m^k − n! at fixed n, k | edition VII SOURCES, leads 3 | A Bunyakovsky case; open |
 | K37 | The family n! ± j! = m^k (e.g. 5! + 4! = 12²) | edition VII POWERS §5 | Known finite; completeness of the examples not checked |
 | K38 | The half-index argument for squares at positive square shifts | edition VII SOURCES, leads 2 | Local tests pass identically there |
+| K39 | Settle prime shifts with \|p\| ≤ n at every index | edition VIII SOURCES, leads | Checked only through 100000 |
+| K40 | Lower the 6 in the index bound, or improve the N^(−1/3) rate | edition VIII SOURCES, leads | Neither is claimed sharp |
+| K41 | A third base in the independence law | edition VIII SOURCES, leads | Needs a rational-independence statement about 1/log b |
+| K42 | Reproduce the inverse-Gamma numerical tables | this repository, response 8 | Needs mpmath, which needs the owner's approval to add |
 
 ## Discarded
 
