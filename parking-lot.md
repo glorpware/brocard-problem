@@ -59,6 +59,10 @@ the conversation's numbering (response 1, section 8).
 | K32 | Further linear dependencies between squareclasses of nearby indices | edition VI INDEX §4 | Could improve prime sieves (I3.4) |
 | K33 | A prior on the truth of the conjecture would need stated alternatives and a likelihood | edition VI INDEX §4 | The two models give no Bayes factor |
 | K34 | Extend the certified exclusions further past 10^15 | edition VI FRONTIER | Cheap (seconds per 10,000), but proves nothing beyond the interval |
+| K35 | Best constant c in \|m^k − n!\| > c·n for k ≥ 3; it lies in [1/2, 2/3] if J3.4 holds | edition VII SOURCES, leads 1 | 3! + 2 = 2³ gives the upper end |
+| K36 | Infinitely many primes m^k − n! at fixed n, k | edition VII SOURCES, leads 3 | A Bunyakovsky case; open |
+| K37 | The family n! ± j! = m^k (e.g. 5! + 4! = 12²) | edition VII POWERS §5 | Known finite; completeness of the examples not checked |
+| K38 | The half-index argument for squares at positive square shifts | edition VII SOURCES, leads 2 | Local tests pass identically there |
 
 ## Discarded
 

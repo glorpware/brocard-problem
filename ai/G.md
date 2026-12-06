@@ -3,3 +3,6 @@ G1 blocked by B1.1. G2 random model proves nothing. G3 S grows. G4 finite check.
 G6 blocked: fixed-order sieves (B6.1)
 G7 blocked: shift h+3 (B7.3 F)
 G8 blocked: rank alone (need weighted distance to all-ones)
+G9 per-length bounds | G10 pseudosquare | G11 relative gaps (need difference 1)
+G12 blocked: split density flat below next prime (I4.1) | G13 blocked: dilated Pell, density 0
+G14 blocked: prime moduli miss 16=x^8 | G15 blocked: density 1/2 cancels main term, quartic

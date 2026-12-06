@@ -6,7 +6,7 @@ import math
 import sqlite3
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import pytest
@@ -212,3 +212,60 @@ def test_frontier_search_primes_and_witnesses() -> None:
     for n, (p, residue) in frontier_search.find_witnesses(1000, 20).items():
         assert residue == (math.factorial(n) + 1) % p
         assert residue not in {x * x % p for x in range(p)}
+
+
+################################################################
+def test_wilson_methods_agree_on_a_small_range() -> None:
+    """Both Wilson programs match the definition computed directly."""
+    sys.path.insert(0, str(SCRIPTS / "generalized"))
+    try:
+        import check_wilson
+        import wilson_residues
+    finally:
+        sys.path.pop(0)
+    direct = [
+        (p, w)
+        for p in primes_up_to(600)
+        if (w := (math.factorial(p - 1) + 1) // p % p) in (0, 1)
+    ]
+    assert wilson_residues.special_primes(600) == direct
+    assert check_wilson.special_primes(600, 17) == direct
+
+
+################################################################
+def test_prime_atlas_checker_finds_small_solutions() -> None:
+    """The second search agrees with brute force for shifts up to 30."""
+    sys.path.insert(0, str(SCRIPTS / "generalized"))
+    try:
+        import check_prime_atlas
+    finally:
+        sys.path.pop(0)
+    powers: defaultdict[int, list[tuple[int, int]]] = defaultdict(list)
+    for m in range(2, 224):
+        for k in range(2, 16):
+            powers[m**k].append((m, k))
+    # No solution with p <= 30 has n above 8, where n! + p stays below 50,000.
+    expected = {
+        (n, p, m, k)
+        for n in range(9)
+        for p in primes_up_to(30)
+        if n < 2 * p
+        for m, k in powers.get(math.factorial(n) + p, [])
+    }
+    assert check_prime_atlas.search(30) == expected
+
+
+################################################################
+def test_small_claim_checker() -> None:
+    """The equal-power solver finds Barfield's example and 2! = 1 - (-1)."""
+    sys.path.insert(0, str(SCRIPTS / "generalized"))
+    try:
+        import check_small_claims
+    finally:
+        sys.path.pop(0)
+    hits = check_small_claims.equal_power_hits(10)
+    assert hits == {(2, 3, 1, -1, 1), (10, 4, 48, 36, 12)}
+    assert check_small_claims.mass_exceptions(200) == [1, 2, 5]
+    assert check_small_claims.cube_root(63) == 3
+    assert check_small_claims.cube_root(64) == 4
+    assert check_small_claims.powers_between(-9, 9, 2) == {4, 9, -8, 8}
