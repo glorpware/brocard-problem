@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 140 |
+| formalized | 155 |
 | published | 0 |
 | derived | 0 |
-| computed | 26 |
-| heuristic | 196 |
+| computed | 37 |
+| heuristic | 221 |
 | conjecture | 7 |
 | refuted | 1 |
-| blocked | 15 |
+| blocked | 17 |
 
 ## Tree
 
@@ -235,6 +235,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G14**](branches/G-obstacles.md) Prime moduli alone miss power obstructions (`blocked`)
   - [**G15**](branches/G-obstacles.md) Prime density alone for the quartic case (`blocked`)
   - [**G16**](branches/G-obstacles.md) Numerical Gamma or logarithm attack on the square case (`blocked`)
+  - [**G17**](branches/G-obstacles.md) Inert primes for the class d = +1 (`blocked`)
+  - [**G18**](branches/G-obstacles.md) One-prime character sums past n²/4 (`blocked`)
 - [**H**](branches/H-variants.md) Variants, bounds and simpler equations (`heuristic`)
   - [**H1**](branches/H-variants.md) Squares near n! (`heuristic`)
     - [**H1.1**](branches/H-variants.md) An offset is a square modulo every small prime (`formalized`) — Lean: `Brocard.FactorialWindow.offset_square_mod` (built)
@@ -401,3 +403,54 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**K5.2**](branches/K-gamma.md) No three in a row (`formalized`) — Lean: `Brocard.LogRun.no_three_from_one` (built)
     - [**K5.3**](branches/K-gamma.md) Three Gamma ratios (`formalized`) — Lean: `Brocard.GammaLog.gamma_three_ratios` (built)
     - [**K5.4**](branches/K-gamma.md) All divisibility chains (`heuristic`)
+- [**M**](branches/M-distances.md) Distances from factorials to powers (`heuristic`)
+  - [**M1**](branches/M-distances.md) Distance to the nearest cube (`heuristic`)
+    - [**M1.1**](branches/M-distances.md) Consecutive cubes bound every cube (`formalized`) — Lean: `Brocard.CubeMinimum.bracket_bound` (built)
+    - [**M1.2**](branches/M-distances.md) D(7) is at least 127 (`formalized`) — Lean: `Brocard.CubeMinimum.factorial_seven_bound` (built)
+    - [**M1.3**](branches/M-distances.md) Only m = 17 attains it (`formalized`) — Lean: `Brocard.CubeMinimum.factorial_seven_equality` (built)
+    - [**M1.4**](branches/M-distances.md) No larger linear constant (`formalized`) — Lean: `Brocard.CubeMinimum.strict_linear_slope_lt` (built)
+    - [**M1.5**](branches/M-distances.md) 127n/7 through n = 1237 (`computed`)
+    - [**M1.6**](branches/M-distances.md) Cubes within 100n/49 of n!, small n (`computed`)
+    - [**M1.7**](branches/M-distances.md) Cubic residue screen below 10^8 (`computed`)
+    - [**M1.8**](branches/M-distances.md) Sharp linear minimum (`heuristic`)
+    - [**M1.9**](branches/M-distances.md) Cube gap above 100n/49 (`heuristic`)
+    - [**M1.10**](branches/M-distances.md) Eventual quadratic cube gap (`heuristic`)
+    - [**M1.11**](branches/M-distances.md) No prime passes the screens up to 10^12 (`computed`)
+    - [**M1.12**](branches/M-distances.md) Prime shifts up to a trillion (`heuristic`)
+    - [**M1.13**](branches/M-distances.md) Strip |p| ≤ n through a million (`heuristic`)
+    - [**M1.14**](branches/M-distances.md) Primes near the midpoint (`heuristic`)
+    - [**M1.15**](branches/M-distances.md) Half-factorial primes through 100000 (`computed`)
+    - [**M1.16**](branches/M-distances.md) Negative upper boundary (`heuristic`)
+    - [**M1.17**](branches/M-distances.md) Few shifts work at large indices (`heuristic`)
+  - [**M2**](branches/M-distances.md) Shifts that are d times a square (`heuristic`)
+    - [**M2.1**](branches/M-distances.md) Thirty-one classes end by index 32 (`heuristic`)
+    - [**M2.2**](branches/M-distances.md) Their solutions below index 1000 (`computed`)
+    - [**M2.3**](branches/M-distances.md) Even powers in negative classes (`heuristic`)
+    - [**M2.4**](branches/M-distances.md) Law for a random shift parameter (`heuristic`)
+    - [**M2.5**](branches/M-distances.md) Exact counts of successful t (`computed`)
+  - [**M3**](branches/M-distances.md) Index bounds for a fixed shift (`heuristic`)
+    - [**M3.1**](branches/M-distances.md) One prime's share of n! (`formalized`) — Lean: `Brocard.CommonBase.primary_factor_le_two_pow` (built)
+    - [**M3.2**](branches/M-distances.md) Transfer to every prime-power shift (`formalized`) — Lean: `Brocard.CommonBase.prime_power_witness` (built)
+    - [**M3.3**](branches/M-distances.md) A witness bounds the index (`formalized`) — Lean: `Brocard.CommonBase.index_of_witness` (built)
+    - [**M3.4**](branches/M-distances.md) Binary logarithm index bound (`heuristic`)
+    - [**M3.5**](branches/M-distances.md) Mass comparison through six million (`computed`)
+    - [**M3.6**](branches/M-distances.md) Prime-power shift atlas (`computed`)
+    - [**M3.7**](branches/M-distances.md) The atlas covers every index (`heuristic`)
+    - [**M3.8**](branches/M-distances.md) Locked shifts restrict the exponent (`heuristic`)
+  - [**M4**](branches/M-distances.md) Two factorials, one base (`heuristic`)
+    - [**M4.1**](branches/M-distances.md) Difference identity (`formalized`) — Lean: `Brocard.CommonBase.difference_identity` (built)
+    - [**M4.2**](branches/M-distances.md) Valuation of the difference (`formalized`) — Lean: `Brocard.CommonBase.difference_valuation` (built)
+    - [**M4.3**](branches/M-distances.md) A base prime divides R − 1 (`formalized`) — Lean: `Brocard.CommonBase.prime_in_multiplier` (built)
+    - [**M4.4**](branches/M-distances.md) Index gap below a base prime (`formalized`) — Lean: `Brocard.CommonBase.factorial_pair_span` (built)
+    - [**M4.5**](branches/M-distances.md) Coprime divisors are small (`formalized`) — Lean: `Brocard.CommonBase.coprime_divisor_lt` (built)
+    - [**M4.6**](branches/M-distances.md) Smooth bases: first index below 4Pq (`formalized`) — Lean: `Brocard.CommonBase.smooth_base_pair_cutoff` (built)
+    - [**M4.7**](branches/M-distances.md) Polynomial bound (`formalized`) — Lean: `Brocard.CommonBase.smooth_base_pair_square_cutoff` (built)
+    - [**M4.8**](branches/M-distances.md) Powers of two, complete (`formalized`) — Lean: `Brocard.CommonBase.binary_positive_pairs` (built)
+    - [**M4.9**](branches/M-distances.md) All repeated pairs for 100-smooth bases (`computed`)
+  - [**M5**](branches/M-distances.md) Squares above and beside n! (`heuristic`)
+    - [**M5.1**](branches/M-distances.md) Square window through 5000 (`computed`)
+    - [**M5.2**](branches/M-distances.md) Power-saving counts of near squares (`heuristic`)
+    - [**M5.3**](branches/M-distances.md) abc gives the size of K(n) (`heuristic`)
+  - [**M6**](branches/M-distances.md) Cube-root phase and sampling (`heuristic`)
+    - [**M6.1**](branches/M-distances.md) Phase stays off the integers (`heuristic`)
+    - [**M6.2**](branches/M-distances.md) Three sampling rules for the strip (`heuristic`)

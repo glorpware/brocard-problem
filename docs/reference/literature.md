@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh and L96–L104 its eighth. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth and L105–L120 its ninth. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -110,6 +110,22 @@ Details were copied from the conversation and may contain errors.
 | L102 | NIST Digital Library of Mathematical Functions, chapters 4 and 5. https://dlmf.nist.gov/5 |
 | L103 | C. Xu (2019), The distributional asymptotics mod 1 of logarithms. https://doi.org/10.2478/udt-2019-0007 |
 | L104 | Z. Cai, A. J. Hildebrand, J. Li, A local Benford law for a class of arithmetic sequences. https://arxiv.org/abs/1808.01496 |
+| L105 | P. Berrizbeitia, S. Müller, H. C. Williams, Pseudopowers and primality proving. https://cdm.ucalgary.ca/article/download/61953/46665/176782 |
+| L106 | K. S. Williams (1974), Mertens' theorem for arithmetic progressions, J. Number Theory 6, 353–359. https://people.math.carleton.ca/~williams/papers/pdf/057.pdf |
+| L107 | M.-C. Chang (2009), Burgess inequality in F_p², Geom. Funct. Anal. 19, 1001–1016. https://escholarship.org/content/qt4xv8h0mj/qt4xv8h0mj.pdf |
+| L108 | L. B. Pierce, J. Xu (2020), Burgess bounds for short character sums evaluated at forms, Algebra Number Theory 14. https://msp.org/ant/2020/14-7/ant-v14-n7-p08-s.pdf |
+| L109 | K. Conrad, Gauss and Jacobi sums on finite fields and Z/mZ. https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf |
+| L110 | K. Conrad, Pell's equation II. https://kconrad.math.uconn.edu/blurbs/ugradnumthy/pelleqn2.pdf |
+| L111 | P. X. Gallagher (1971), A larger sieve, Acta Arith. 18, 77–81. https://doi.org/10.4064/aa-18-1-77-81 |
+| L112 | M. Z. Garaev, F. Luca, I. E. Shparlinski, Character sums and congruences with n!. https://arxiv.org/abs/math/0403422 |
+| L113 | L. J. Mordell (1961), The congruence ((p−1)/2)! ≡ ±1 (mod p). https://www.jstor.org/stable/2312481 |
+| L114 | OEIS A277167. https://oeis.org/A277167 |
+| L115 | C. Pomerance, notes on the AKS test (Brun–Titchmarsh inequality, Lemma 11.1). https://math.dartmouth.edu/~carlp/aks102309.pdf |
+| L116 | D. Goldfeld, The abc conjecture. https://www.math.columbia.edu/~goldfeld/ABC-Conjecture |
+| L117 | J. Males, Topics in modular forms (lecture notes). https://www.mi.uni-koeln.de/~jmales/topics-in-modular-forms.pdf |
+| L118 | M. A. Bennett, On some exponential equations of S. S. Pillai, Canad. J. Math. https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/on-some-exponential-equations-of-s-s-pillai/6862D4DFA9282A3EF0BE68C4EFD89A1C |
+| L119 | X. Li, The smallest prime that does not split completely in a number field. https://msp.org/ant/2012/6-6/ant-v6-n6-p01-s.pdf |
+| L120 | Mathematics Stack Exchange 3739723, Perfect powers nearest to factorials. https://math.stackexchange.com/questions/3739723/perfect-powers-nearest-to-factorials |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and

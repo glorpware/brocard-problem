@@ -67,6 +67,12 @@ the conversation's numbering (response 1, section 8).
 | K40 | Lower the 6 in the index bound, or improve the N^(−1/3) rate | edition VIII SOURCES, leads | Neither is claimed sharp |
 | K41 | A third base in the independence law | edition VIII SOURCES, leads | Needs a rational-independence statement about 1/log b |
 | K42 | Reproduce the inverse-Gamma numerical tables | this repository, response 8 | Needs mpmath, which needs the owner's approval to add |
+| K43 | Make the starting index of the n²/4 cube gap effective | edition IX SOURCES, question 1 | The Burgess constants were not extracted |
+| K44 | A fifth-power analogue of the cube gap | edition IX SOURCES, question 3 | The lattice argument needs a plane, as for cube roots of unity |
+| K45 | Repeated powers of a base with primes above 100 (L118) | edition IX SOURCES, question 6 | Only bases up to 100-smooth are classified |
+| K46 | Are the perfect powers nearest to n! always squares for n ≥ 8? (L120) | edition IX SOURCES, question 7 | A comparison question, open here |
+| K47 | Least prime not splitting completely (L119) | edition IX SOURCES, question 3 | Tests a different condition than factorials force |
+| K48 | Reproduce the million strip, the 10^7 half-factorial list and the 50000 window | this repository, response 9 | Needs compiled code; the owner's approval to add a compiler to the project |
 
 ## Discarded
 

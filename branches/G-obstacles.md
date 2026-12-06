@@ -16,6 +16,8 @@ Kept so that later work does not go round them again.
 | G14 | Testing k-th powers modulo primes only | 16 passes every prime and fails modulo 32 (J2.4) |
 | G15 | The density of primes 1 mod 4 alone, for fourth powers | The main terms cancel (J5.10) |
 | G16 | Numerical Gamma or logarithm tests of n! + 1 = m² | The needed precision is about 1/n! (K1.2, K2.4) |
+| G17 | Inert primes for n! = x² − d·t² with d = +1 | 1 is a residue of every prime; this is the class of the original problem (M2.1) |
+| G18 | One-prime character sums for cube gaps above n²/4 | Two large primes fit in the shift and the modulus is composite (M1.10) |
 
 Also: lattice reduction on the logarithmic sums needs rigorous error bounds, and a binary
 character kernel becomes large as n grows (B5.4), so rank alone cannot finish the job.
@@ -93,3 +95,9 @@ text changed. Its C++ strip scans and GMP check were replaced by Python programs
 is not installed: the integer columns of the half-phase table are reproduced by
 `half_phase_counts.py`; the inverse-index and tail tables are not reproduced.
 `plot_law.py` (a picture) was not copied.
+
+## Formalization record, response 9
+
+Edition IX reports 16 new theorems; they are in 15 claim files (one is a helper of
+another), with no statement or proof text changed. The shared factorial lemma is imported
+from claim J2.2's file.
