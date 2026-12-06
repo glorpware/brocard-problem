@@ -43,6 +43,12 @@ the conversation's numbering (response 1, section 8).
 | K16 | Count nontrivial characters left by the class-group test rather than collecting regulators; record the last nonzero kernel and its weight | edition III INDEX | Where B5.11 and B8.7 could break |
 | K17 | Simultaneously enforce the differences 1 and 2 among t − 1, t, t + 1 | edition III quartic/ Q2 | Mass and size data alone cannot go past √n |
 | K18 | Schlage-Puchta studied valuations at two fixed primes as n varies (L51), a different measure from A7 | edition III SOURCES | Possible link |
+| K19 | An effective upper bound for the factorial mass with exponent divisible by 3 would give an effective cubic exclusion (c = 2, q = 3 is blind to the residue test) | edition IV INDEX | First-ranked next question of response 4 |
+| K20 | Fixed tail lengths of the exceptional prime can be classified by factoring k! + 2 or 2·j! ∓ 1 | edition IV INDEX | Sieve for A10.15 |
+| K21 | For index one there is no second cofactor witness; look at mutual quadratic symbols of the factorial's ramified primes | edition IV INDEX | The fundamental case |
+| K22 | A fixed finite menu of offsets x = s − k cannot give norm certificates for all s | edition IV SQUARE-GAPS §2 | Failed variant of A10.4 |
+| K23 | Replacing squares by sixth powers helps only for some shifts (c = 3 works) | edition IV SQUARE-GAPS §4 | Limit of higher-power tests |
+| K24 | The square-root count of cofactor solutions already occurs for artificial integers D·(y·lcm U_j)² | edition IV PACKING §3 | Sharpness model for A9.12 |
 
 ## Discarded
 

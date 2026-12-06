@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition and L26–L45 its second and L46–L51 its third. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition and L26–L45 its second L46–L51 its third and L52–L65 its fourth. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -57,6 +57,20 @@ Details were copied from the conversation and may contain errors.
 | L49 | M. Elia (2013), A note on the sequence ((p−1)/2)! mod p. https://doi.org/10.12988/imf.2013.310193 |
 | L50 | M. A. Bennett, G. Martin, K. O'Bryant, A. Rechnitzer (2018), Explicit bounds for primes in arithmetic progressions, Illinois J. Math. 62, 427–532. Theorem 1.2. https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf |
 | L51 | J.-C. Schlage-Puchta, The exponents in the prime decomposition of factorials |
+| L52 | A. Gérardin (1906), Contribution à l'étude de l'équation 1·2·…·z+1 = y², Nouv. Ann. Math. 6, 222–226. https://www.numdam.org/item/NAM_1906_4_6__222_1/ |
+| L53 | R. M. Pollack, H. N. Shapiro (1973), The next to last case of a factorial diophantine equation, Comm. Pure Appl. Math. 26, 313–325. https://doi.org/10.1002/cpa.3160260303 |
+| L54 | H. L. Montgomery, R. C. Vaughan (1973), The large sieve, Mathematika 20, 119–134. https://doi.org/10.1112/S0025579300004708 |
+| L55 | H. W. Lenstra Jr., C. Pomerance (2011), Primality testing with Gaussian periods, Lemma 10.1. https://math.dartmouth.edu/~carlp/aks0328.pdf |
+| L56 | L. Grenié, G. Molteni (2019), An explicit Chebotarev density theorem under GRH, J. Number Theory 200, 441–485. Corollary 1.2 |
+| L57 | D. R. Heath-Brown (1995), A mean value estimate for real character sums, Acta Arith. 72, 235–275. https://doi.org/10.4064/aa-72-3-235-275 |
+| L58 | T. Xylouris (2011), On the least prime in an arithmetic progression, Acta Arith. 150, 65–91. https://doi.org/10.4064/aa150-1-4 |
+| L59 | T. Xylouris (2018), Linniks Konstante ist kleiner als 5, Chebyshevskii Sbornik 19, 80–94. Theorem 1 |
+| L60 | S. Akiyama, F. Luca (2013), On the least common multiple of Lucas subsequences, Acta Arith. 161. https://doi.org/10.4064/aa161-4-2 |
+| L61 | P. T. Bateman (1972), The distribution of values of the Euler function, Acta Arith. 21, 329–345. https://doi.org/10.4064/aa-21-1-329-345 |
+| L62 | J. W. Sander (1993), Prime power divisors of binomial coefficients: reprise, J. Reine Angew. Math. 437, 217–220 |
+| L63 | R. C. Baker, G. Harman, J. Pintz (2001), The difference between consecutive primes II, Proc. London Math. Soc. 83, 532–562. Theorem 1 |
+| L64 | P. Erdős, R. L. Graham (1976), On products of factorials, Bull. Inst. Math. Acad. Sinica 4 |
+| L65 | D. H. Bailey, J. M. Borwein (2005), Experimental mathematics: examples, methods and implications. https://escholarship.org/uc/item/6b6986dn |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and

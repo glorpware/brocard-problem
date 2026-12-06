@@ -14,3 +14,4 @@ todo: referee A4.2,A5.3,A5.4; read L20, L22, L26
 A5.5 F kernel_square_classes (p||a(a+1): a=cu² => -c □ mod p; a+1=cu² => c □)
 A5.6 h unknown solutions: sf(a)>600, sf(b)=1 or >600 (L50 unread). A5.7 computed inert p in (n/2,n], |d|<=600, 1001..1.6e10
 sub-digests: ai/A6.md A7.md A8.md A9.md
+sub-digests also: A10.md; A11: .1 F dyadic_digit, .2 F all_32_profiles, .3 h weight 2^-s, .4 h gcd(D_n,D_2n), .5 h D_a=D_b iff b=a+1 square

@@ -43,3 +43,15 @@ checked in Lean). Higher powers of that prime can never turn it into a certifica
 Edition III reports 80 audited declarations. Its 47 new ones are kept here, one claim per
 file. Two private or cross-module helpers needed an added import; one helper
 (`midpoint_zero`) was made public so two files can share it. No statement was changed.
+
+### G8 Rank of the second matrix alone (blocked)
+
+A code of dimension one can consist of the zero word and the all-ones word, so a large rank
+does not stop a kernel vector from containing almost every prime. The needed statement is a
+lower bound on the omitted weight (response 4).
+
+## Formalization record, response 4
+
+Edition IV reports 61 new audited declarations (141 in all). They are kept here one claim
+per file. One private helper (`inert_factor_budget`) was made public so two files can share
+it. No statement was changed.

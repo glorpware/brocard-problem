@@ -111,7 +111,7 @@ def run(
                 digest = hashlib.sha256(given.read_bytes()).hexdigest()
                 meta[f"input-sha256:{given.name}"] = digest
             for command in commands:
-                script = scripts / shlex.split(command)[0]
+                script = work / shlex.split(command)[0]
                 digest = hashlib.sha256(script.read_bytes()).hexdigest()
                 meta[f"sha256:{script.name}"] = digest
             connection.executemany("INSERT INTO meta VALUES (?, ?)", meta.items())
