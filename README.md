@@ -57,4 +57,12 @@ uv run ruff format && uv run ruff check && uv run mypy
 ```
 
 Lean 4.24.0 and the matching Mathlib are pinned in `lean/lean-toolchain` and
-`lean/lake-manifest.json`. The build folder is a cache outside the repository.
+`lean/lake-manifest.json`; Lean is installed with elan (in `~/.elan`, not on `PATH`).
+`lean/.lake` is a symbolic link to a build folder in `~/.cache/ws`, never part of the
+repository. To set it up in a fresh checkout:
+
+```sh
+C=~/.cache/ws/brocard-problem-exploration
+mkdir -p $C/lake && ln -s $C/lake lean/.lake
+cd lean && MATHLIB_CACHE_DIR=$C/mathlib-cache ~/.elan/bin/lake exe cache get
+```

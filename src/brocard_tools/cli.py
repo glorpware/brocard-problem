@@ -9,7 +9,7 @@ from pathlib import Path
 from brocard_tools import database
 from brocard_tools.check import run_checks
 from brocard_tools.database import ClaimsError
-from brocard_tools.lean import verify
+from brocard_tools.lean import default_lake, verify
 from brocard_tools.model import (
     DATABASE_NAME,
     DUMP_NAME,
@@ -120,7 +120,7 @@ def build_parser() -> argparse.ArgumentParser:
     verify_command = commands.add_parser(
         "lean-verify", help="build the Lean project, audit axioms, record build state"
     )
-    verify_command.add_argument("--lake", default="lake")
+    verify_command.add_argument("--lake", default=default_lake())
 
     commands.add_parser("check", help="run the project checks")
     return parser
