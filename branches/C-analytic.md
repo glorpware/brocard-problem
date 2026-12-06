@@ -20,3 +20,9 @@ exactly ours.
 n! = x^r(x + 1) has finitely many solutions for each fixed r ≥ 2: the factor x^r needs a
 share r/(r+1) of the factorial's logarithm, while blocks with exponent divisible by r
 carry only about 1/r (A5.3 for general moduli). No effective bound.
+
+### C5.3 The model at the capacity threshold (heuristic)
+
+In n! = C·(x − a)^r·∏(x − b_i) with r(r − 1) further simple factors, the powered factor
+uses exactly the available share 1/r. So every simple factor must have a large part whose
+exponents are not divisible by r (response 3).

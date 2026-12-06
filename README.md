@@ -19,23 +19,25 @@ translation matches it). Everything else is unverified.
 
 ## State
 
-Converted so far: responses 1–2 of 12.
+Converted so far: responses 1–3 of 12.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
 - **Claimed but not verified:** every sufficiently large solution is the first or second
-  solution of its Pell equation (A6.14). It is an informal argument resting on an unread
+  solution of its Pell equation (A6.14), and neither neighbor m − 1, m + 1 of a large
+  solution is a perfect power (A8.10). Both are informal arguments resting on an unread
   published theorem, with no numerical bound.
-- **Checked in Lean:** no other solution up to n = 1000 (P3), and elementary lemmas about
-  the factors and the Pell equation. None of them touches large n.
+- **Checked in Lean:** no other solution up to n = 1000 (P3); elementary lemmas about the
+  factors and the Pell equation; two infinite families of n that are not solutions (B7.2);
+  and "only (4, 5) has a square neighbor" **assuming** two published prime bounds (A8.8).
 - **Computed (two methods):** no other solution up to n = 100000 (P4); far below the
   published searches (P2).
 - **Not verified:** every literature result is a lead whose source has not been read here.
 
 ### Where to look next
 
-The two open Pell cases. For index 1, the projected character matrix (B5.7–B5.9); for
-index 2, the equation n! = 4t²(t² − 1) (A6.9). These are the conversation's judgment, not
-probabilities.
+The doubled case n! = 4t²(t² − 1): bounding the weight of the second matrix's kernel
+support below a quarter would exclude it for large n (B8.5). For index 1, the class-group
+quotient of B5.11. These are the conversation's judgment, not probabilities.
 
 ## How it is organized
 

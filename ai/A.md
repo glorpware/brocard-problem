@@ -11,3 +11,6 @@ A5.3 h: E(n)=prod of even-exponent blocks, log E=(1/2+o(1))log n! (Sander Thm3, 
 A5.4 h: large solutions: sf(a)>n^δ, sf(b)=1 or >n^δ (Thorner-Zaman)
 Pell items: ai/A6.md
 todo: referee A4.2,A5.3,A5.4; read L20, L22, L26
+A5.5 F kernel_square_classes (p||a(a+1): a=cu² => -c □ mod p; a+1=cu² => c □)
+A5.6 h unknown solutions: sf(a)>600, sf(b)=1 or >600 (L50 unread). A5.7 computed inert p in (n/2,n], |d|<=600, 1001..1.6e10
+sub-digests: ai/A6.md A7.md A8.md A9.md

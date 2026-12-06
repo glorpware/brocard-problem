@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition and L26–L45 its second. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition and L26–L45 its second and L46–L51 its third. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -51,6 +51,12 @@ Details were copied from the conversation and may contain errors.
 | L43 | D. Berend, J. E. Harmse (1993), Gaps between consecutive divisors of factorials. https://doi.org/10.5802/aif.1348 |
 | L44 | B. Saffari, R. C. Vaughan (1977), On the fractional parts of x/n and related sequences II. https://doi.org/10.5802/aif.649 |
 | L45 | W. Howe, G. Huffman, J. Kohlmeyer, L. Kruer (2026), Joint distribution of factorial units and valuations in translated intervals, preprint. https://hexagonmath.org/2611.00310v1 |
+| L46 | C. Sanna (2016), The p-adic valuation of Lucas sequences, Fibonacci Quart. 54, 118–124. Theorem 1.5, Corollary 1.7. https://doi.org/10.1080/00150517.2016.12427821 |
+| L47 | O. Ramaré, R. Rumely (1996), Primes in arithmetic progressions, Math. Comp. 65, 397–425. Theorems 1–2. https://ramare-olivier.github.io/Maths/rumely.pdf |
+| L48 | F. Lemmermeyer, Higher descent on Pell conics I, preprint. https://arxiv.org/abs/math/0311309 |
+| L49 | M. Elia (2013), A note on the sequence ((p−1)/2)! mod p. https://doi.org/10.12988/imf.2013.310193 |
+| L50 | M. A. Bennett, G. Martin, K. O'Bryant, A. Rechnitzer (2018), Explicit bounds for primes in arithmetic progressions, Illinois J. Math. 62, 427–532. Theorem 1.2. https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf |
+| L51 | J.-C. Schlage-Puchta, The exponents in the prime decomposition of factorials |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and

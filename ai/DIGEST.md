@@ -1,4 +1,4 @@
-# Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. conv resp 2/12.
+# Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. conv resp 3/12.
 P [conjecture] solutions only n=4,5,7; Lean Brocard.Conjecture (=Erdos398); finiteness open
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] reported none <=1e15 (unread)
@@ -10,6 +10,9 @@ A2 [heuristic] a unitary divisor of N
 A3 [heuristic] split prime-power blocks; A3.1,A3.4 F; A3.3 conj Dabrowski 28
 A4 [heuristic] CRT; A4.1 F: ab|b-a-1 => b=a+1; A4.2 exact 0/1 mixed-modulus
 A5 [heuristic] D_n; logD=n log2+O(sqrt n) (lead); A5.3 even blocks half mass; A5.4 sf(a)>n^d
+A7 [heuristic] exponent mass: A7.5 uniform share (b-a)/h+o(1) (Sander, unread); ai/A7.md
+A8 [heuristic] neighbors: A8.7,A8.8 F (given primes) only (4,5) has square m±1; A8.10 no perfect power; ai/A8.md
+A9 [heuristic] n!=s^2(x^2-1): A9.6 F n=10; A9.8 computed <=35; ai/A9.md
 A6 [heuristic] Pell; A6.14 h: large solutions have index k in {1,2}; k=1 and k=2 open; ai/A6.md
 B [heuristic] modular; ai/B.md
 B1 [heuristic] fixed modulus; B1.1 F: n>=M => n!+1=1 mod M
@@ -17,6 +20,8 @@ B2 [heuristic] moving primes
 B3 [heuristic] q=n+k prime: (k-1)!((k-1)!+(-1)^k) QR or 0; B3.3 computed witness<=n+256, n<=1e5
 B4 [heuristic] reciprocity families (lead)
 B5 [heuristic] F2 char matrix; B5.1 ker=0 => excluded; B5.9 projected ker=0 475..4000
+B7 [heuristic] primes near 2n: B7.2 F infinite nonsolution families; B7.3 F blind test; ai/B7.md
+B8 [heuristic] second matrix (k even): B8.3 F row; B8.5 conj support weight <1/4; ai/B8.md
 B6 [heuristic] higher orders; fixed order fails on positive density
 C [heuristic] analytic
 C1 [heuristic] Stirling
@@ -49,3 +54,4 @@ G3 [blocked] fixed prime support
 G4 [blocked] finite search
 G5 [heuristic] Q01 stronger than needed
 G6 [blocked] fixed-order character sieves
+G7 [blocked] right shift 3 never excludes

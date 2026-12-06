@@ -267,3 +267,260 @@ n!/4 = (cu²)(cu² − 1) for each fixed nonsquare c, by the missing-inert-prime
 From n = 29 to 1000 the fundamental solution exceeds √(n! + 1): two scans with different
 stopping tests agree (`pell_fundamental.py`, `pell_quotient.py`). The second also
 reaches n = 5000 with the same outcome, matching the conversation's C++ output.
+
+## A5, continued (response 3)
+
+### A5.5 Square classes forced by a prime that occurs once
+
+Plain statement: let b = a + 1 and let the prime p divide the product ab exactly once.
+If a = c·u², then −c is a square modulo p. If b = c·u², then c is a square modulo p.
+
+Proof idea: p cannot divide the factor written as c·u², or it would divide it twice.
+So p divides the other factor, which turns b = a + 1 into an equation modulo p.
+
+Lean: `Brocard.InertKernel.kernel_square_classes`.
+
+### A5.7 Inert primes up to 16·10⁹ (computed)
+
+For 1001 ≤ n ≤ 16·10⁹ and every squarefree d other than 0 and 1 with |d| ≤ 600, some
+prime p with n/2 < p ≤ n has Legendre symbol (d/p) = −1. The range is cut into 41
+intervals, each covered by listed primes (407 rows). A generator and an independent
+verifier agree.
+
+### A5.6 Both squarefree parts exceed 600 (heuristic: source not read)
+
+For a solution other than the three known ones, sf(a) > 600, and sf(b) is 1 or exceeds
+600. Up to n = 1000 by P3, up to 16·10⁹ by A5.5 with A5.7, and beyond by the explicit
+estimate of Bennett, Martin, O'Bryant and Rechnitzer for primes in progressions.
+
+## A6, continued
+
+### A6.22 Odd Pell powers share a square class
+
+Plain statement: for solutions u, w of one Pell equation, (x(u) + 1)·(x(u·w²) + 1) is a
+square, and the two x-coordinates have the same parity. Here x(·) is the first
+coordinate.
+
+Proof idea: both facts are polynomial identities that follow from the norm equations of
+u and w. So all odd powers of the fundamental solution have the same squarefree part of
+(x + 1)/2.
+
+Lean: `Brocard.Descent.trace_odd_power` (with `trace_odd_class`, `trace_odd_parity`).
+
+## A7 The prime exponents of n! (response 3)
+
+### A7.1 Legendre's formula with a digit error
+
+Plain statement: if n < p^J then (p − 1)·v ≤ n ≤ (p − 1)·(v + J), where v is the
+exponent of p in n!.
+
+Proof idea: (p − 1)·v equals n minus the sum of the base-p digits of n, and there are at
+most J digits, each at most p − 1.
+
+Lean: `Brocard.Distribution.factorial_digit_bracket`.
+
+### A7.2 One exponent lives in a short interval
+
+Plain statement: if the exponent of p in n! is r, then n < (r + 1)·p and (p − 1)·r ≤ n.
+
+Proof idea: the exponent is at least the number of multiples of p up to n, and Legendre's
+formula bounds it above by n/(p − 1).
+
+Lean: `Brocard.Distribution.exact_valuation_interval`.
+
+### A7.3 Large primes
+
+Plain statement: if n < h·(p − 1) and the exponent of p in n! is r modulo h, then it is
+exactly r.
+
+Proof idea: the exponent is below h, so it equals its own remainder.
+
+Lean: `Brocard.Distribution.large_prime_residue`.
+
+### A7.4 The quantifier step
+
+Plain statement: suppose a property holds for all large n at each fixed modulus h, and
+for all large n simultaneously at every h above some H. Then it holds for all large n
+simultaneously at every h.
+
+Proof idea: only finitely many moduli lie below H, and finitely many "for all large n"
+statements combine.
+
+Lean: `Brocard.Distribution.uniform_from_fixed_and_tail`. The two analytic inputs are
+hypotheses.
+
+### A7.5 Uniform distribution of exponent mass (heuristic: source not read)
+
+Give each prime the weight v_p(n!)·log p. The share of log n! carried by primes in
+(n^a, n^b] with v_p(n!) ≡ r (mod h) is (b − a)/h + o(1), uniformly in a, b, h, r. The
+error is absolute, with no rate. The argument uses Sander's joint distribution theorem;
+for moving h it puts X = n/h and traps the sum of {X/pⁱ} in a shrinking arc.
+
+### A7.6 The three heaviest exponents (heuristic)
+
+Eventually the exponents carrying the most weight are v₂(n!), v₃(n!) and 1, with weights
+about n·log 2, n·(log 3)/2 and n/2. So the error in A7.5 cannot be o(1/log n). The
+ranking holds for 117 ≤ n ≤ 10000 (one method with sampled cross-checks).
+
+## A8 Next to a solution (response 3)
+
+### A8.1 Three successive integers
+
+Plain statement: a prime above 2 divides at most one of r, r + 1, r + 2, and its exponent
+in r·(r + 1)²·(r + 2) is the sum of the three contributions.
+
+Proof idea: two of the numbers differ by 1 or 2.
+
+Lean: `Brocard.QuarticDepth.three_valuations` (with `at_most_one`).
+
+### A8.2 Odd exponents go to an endpoint
+
+Plain statement: let N = r·(r + 1)²·(r + 2). An odd prime with odd exponent in N does not
+divide r + 1; one of r and r + 2 carries its whole power.
+
+Proof idea: the middle factor contributes an even exponent, and by A8.1 only one factor
+contributes.
+
+Lean: `Brocard.QuarticDepth.odd_block_on_neighbor`.
+
+### A8.3 Exponent 2 mod 4 in the middle
+
+Plain statement: in the same product, if an odd prime divides r + 1 and has exponent
+2 mod 4 in N, then its exponent in r + 1 is odd.
+
+Proof idea: the exponent in N is twice the exponent in r + 1.
+
+Lean: `Brocard.QuarticDepth.two_mod_four_middle`.
+
+### A8.4 Near-saturation passes to subfamilies
+
+Plain statement: let C and B be subfamilies of a finite family E with nonnegative
+weights. The weight of B ∩ C is at least the weight of B minus the weight E has outside C.
+
+Proof idea: B splits into the part inside C and a part inside E outside C.
+
+Lean: `Brocard.QuarticDepth.band_mass_lower_bound`.
+
+### A8.5 Neighbor exponents
+
+Plain statement: in N = r·(r + 2), the whole power of an odd prime lies in whichever
+factor the prime divides.
+
+Proof idea: an odd prime cannot divide both.
+
+Lean: `Brocard.QuarticDepth.brown_neighbor_valuation`.
+
+### A8.6 A prime 5 mod 8 forbids square neighbors
+
+Plain statement: if n! = r·(r + 2) and a prime p ≡ 5 (mod 8) satisfies n/2 < p ≤ n, then
+neither r nor r + 2 is a square.
+
+Proof idea: p divides the product once, so it does not divide the square factor. The
+other factor then forces that square to be 2 or −2 modulo p, and both are nonsquares for
+p ≡ 5 (mod 8).
+
+Lean: `Brocard.QuarticDepth.factorial_neighbors_not_squares`.
+
+### A8.7 Square neighbors, given the primes
+
+Plain statement: assume every n > 1000 has a prime p ≡ 5 (mod 8) with n/2 < p ≤ n. Then
+a solution has a square among m − 1 and m + 1 exactly when (n, m) = (4, 5).
+
+Proof idea: use A8.6 above 1000 and the classification P3 below.
+
+Lean: `Brocard.QuarticDepth.brown_square_neighbor_iff`.
+
+### A8.8 Square neighbors, given two prime bounds
+
+Plain statement: let θ(x) be the sum of log p over primes p ≤ x with p ≡ 5 (mod 8).
+Assume Ramaré and Rumely's two bounds for |θ(y) − y/4|. Then the conclusion of A8.7
+holds.
+
+Proof idea: the bounds make θ(n) > θ(n/2) for n > 1200, so a prime lies in between; 613
+covers 1000 < n ≤ 1200.
+
+Lean: `Brocard.ThetaDepth.brown_square_neighbor_of_theta`.
+
+### A8.9–A8.11 Perfect powers (heuristic: sources not read)
+
+- A8.9: with those published bounds, only (4, 5) has a square neighbor.
+- A8.10: for large solutions neither m − 1 nor m + 1 is a perfect power of any exponent,
+  even one varying with n. Exponents dividing a prime's full exponent carry only about
+  1/h of the mass (A7.5). No numerical cutoff for odd h.
+- A8.11: at a large doubled solution n! = 4t²(t² − 1), none of t − 1, t, t + 1 is a
+  perfect power; each of t ± 1 carries a quarter of the mass in odd exponents. A model
+  using only mass and size cannot push the support bound past √n.
+
+### A8.12 Support bounds up to n = 2500 (computed)
+
+For each 4 ≤ n ≤ 2500, the first capacity test and the largest primes forced into the
+endpoints and the middle; 1,066 values pass the capacity test, and only n = 7 solves the
+quartic.
+
+## A9 Square cofactors: n! = s²(x² − 1) (response 3)
+
+A precise generalization: s = 1 is the original equation.
+
+### A9.1 Normalizing a shifted square
+
+Plain statement: a² divides n! when 0 < 2a ≤ n. When a² divides F, F + a² is a square z²
+exactly when z = a·x with F + a² = a²x².
+
+Proof idea: a and 2a are two factors of n!. For the second, a² divides z², so a divides z.
+
+Lean: `Brocard.Stability.normalize_shift` (with `small_shift_square_dvd`).
+
+### A9.2 The tripled Pell point
+
+Plain statement: the cube of a Pell solution has coordinates (4x³ − 3x, y·(4x² − 1)), and
+gcd(A, 4A + 3) = gcd(A, 3).
+
+Proof idea: expand with the norm equation; reduce 4A + 3 modulo A.
+
+Lean: `Brocard.Stability.triple_coordinates` (with `triple_gcd`).
+
+### A9.3 A prime block survives the cofactor
+
+Plain statement: if F = A·(s·u)² and p has the same exponent in u as in k, then the full
+power of p in F divides A·(s·k)².
+
+Proof idea: compare exponents term by term. The equality for u is assumed; for p ≥ 5 it is
+Sanna's theorem on Lucas sequences.
+
+Lean: `Brocard.Stability.block_dvd` (with `valuation_split`).
+
+### A9.4 High index needs a large cofactor
+
+Plain statement: with L = log n!, B = log s and V = log A, if at least L/2 − e is
+bounded by V + 2B and 3V ≤ L − 2B, then B ≥ L/8 − 3e/4.
+
+Proof idea: linear inequalities.
+
+Lean: `Brocard.Stability.triple_cofactor_threshold` (general index: `cofactor_budget`).
+
+### A9.5 Eliminating the cofactor
+
+Plain statement: s²A^k ≤ F, O ≤ A·(s·k)² and D ≤ A give O·D^(k−1) ≤ F·k².
+
+Proof idea: multiply the second bound by A^(k−1) and use the first.
+
+Lean: `Brocard.Stability.eliminate_cofactor`.
+
+### A9.6 All cofactors at n = 10
+
+Plain statement: 10! = s²(x² − 1) with s ≥ 1 and x ≥ 2 holds exactly for
+(s, x) = (15, 127) and (240, 8).
+
+Proof idea: s is at most about 1100; the kernel checks a square-root certificate for
+each s.
+
+Lean: `Brocard.Stability.normalized_ten`.
+
+### A9.7 and A9.8
+
+- A9.7 (heuristic: sources not read): for large n, s ≤ (n!)^(1/8 − η) forces index ≤ 2,
+  and every cofactor solution has index ≤ (1/(2 log 2) + o(1))·log n. Prime 3 must be
+  left out: at t = 4, k = 3 the local formula fails.
+- A9.8 (computed to 35): there are 16 triples with 4 ≤ n ≤ 35, the last
+  (27, 2668723200, 39101); indices above 1 occur only at (7, 1, 71) and (10, 15, 127).
+  One implementation finds none further up to 5000.
