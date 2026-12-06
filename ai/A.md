@@ -6,8 +6,8 @@ A3.3 conj: m^2-1 with prime support exactly first r primes: 28 solutions (L07 un
 A4.1 F full_modulus_exact: ℤ, 1<=a, 2<=b, ab|b-a-1 -> b=a+1
 A4.2 h (R02): discrete logs mod each p^e: linear congruences, y∈{0,1}, y≠0 <=> solution
 A5.1 h: log D_n = n log2 + O(sqrt n) (Broughan L20 unread). A5.2 h: D_n=D_m, m>n => m=n+1 square (Erdos-Selfridge)
-A6.1 F exists_pell_solution: IsSolution n m, n!=D y^2 -> ∃s:Pell.Solution₁ D, s.x=m, s.y=y
-A6.2 h: k < log(2sqrt(n!+1))/log(2sqrt D). A6.3 h: d|k, t=x_{k/d}: n!=(t^2-1)U_{d-1}(t)^2
-A6.4 conj Q01: x1(D_n)>sqrt(n!+1) eventually => finiteness
-A6.5 h: n=4..1000: 977 too large, 6 y1∤Y, 11 no power, 3 sol (k=1,1,2); all n>=29 too large. scripts/arithmetic/pell_fundamental.py
-todo: referee A4.2,A6.2,A6.3; 2nd method for A6.5; read L20, L22
+A3.4 F factorial_valuation_one_upper_half: p prime, n/2<p<=n => v_p(n!)=1
+A5.3 h: E(n)=prod of even-exponent blocks, log E=(1/2+o(1))log n! (Sander Thm3, unread)
+A5.4 h: large solutions: sf(a)>n^δ, sf(b)=1 or >n^δ (Thorner-Zaman)
+Pell items: ai/A6.md
+todo: referee A4.2,A5.3,A5.4; read L20, L22, L26

@@ -29,6 +29,14 @@ the conversation's numbering (response 1, section 8).
 | K02 | For a fixed nonsquare shift A > 0, n! + A = y² has finitely many solutions, by a prime with (A/p) = −1 | edition I INDEX R07 | The shift 1 is special because it is a square |
 | K03 | For norm-one units, class number and regulator relations bound a product, not the regulator from below | edition I INDEX §3 | A warning for H01 |
 | K04 | An independent research log already treats unitary divisors: github.com/wustep/maths (problems/brocard) | edition I INDEX | Do not present A2 as ours |
+| K05 | Compare the parity of the Pell index in Z[√D] and in the full ring of integers; the quotient at 2 can have order three | edition II INDEX | Makes the two index notions detectably different |
+| K06 | Study the signed lower-order error of the even-exponent mass; the leading term sits exactly at the boundary for the quartic | edition II INDEX | The doubled case (A6.14) turns on it |
+| K07 | Measure which ramified and unramified rows eliminate each nontrivial square class | edition II INDEX | Where B5.9 gets its power |
+| K08 | For S-unit generalizations choose exponent profiles with a long run of primes occurring once | edition II INDEX | The A6.13 and A5.4 arguments would carry over |
+| K09 | Sander's result came from carries in base p of binomial coefficients | edition II INDEX | Link between digit distributions and Pell powers |
+| K10 | Wilson-prime condition at the first offset, and the composite-offset obstruction, matter for growing windows | edition II INDEX | B3.2, B3.4 |
+| K11 | Compare log R_n with (1/4)·log n!, keeping the exact 2-adic correction | edition II ANALYTIC A.5 | Next analytic question for the doubled case |
+| K12 | Lucas-sequence and Pell-number variants of the equation are solved (Laishram–Luca–Sias; Taşçı–Sevgi) | edition II ANALYTIC A.5 | Comparison problems with fixed discriminant |
 
 ## Discarded
 

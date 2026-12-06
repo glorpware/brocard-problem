@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition and L26–L45 its second. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -31,6 +31,26 @@ Details were copied from the conversation and may contain errors.
 | L23 | P. Stevenhagen (1995), Rédei-matrices and applications, in Number Theory (Paris 1992–1993), 245–260. https://doi.org/10.1017/CBO9780511661990.015 |
 | L24 | F. Luca, F. Najman (2011), On the largest prime factor of x² − 1, Math. Comp. 80, 429–435 (an erratum to the computation is reported) |
 | L25 | M. Bagui (2026), Computational approaches to the Brocard–Ramanujan equation, preprint. https://doi.org/10.5281/zenodo.20777494 |
+| L26 | J. W. Sander (1992), Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430, 1–20. Theorem 3, p. 14. https://d-nb.info/1211032906/34 |
+| L27 | Ma Yicen (2026), Weighted equidistribution of factorial prime valuations in fixed power bands, preprint. https://arxiv.org/abs/2609.37460 |
+| L28 | R. Breusch (1932), on Bertrand's postulate in residue classes, Math. Z. 34 |
+| L29 | P. Erdős (1935), Über die Primzahlen gewisser arithmetischer Reihen |
+| L30 | P. Erdős, R. Obláth (1937), on factorial Diophantine equations |
+| L31 | J. Thorner, A. Zaman (2019), A unified and improved Chebotarev density theorem, Algebra Number Theory 13, 1039–1068. https://doi.org/10.2140/ant.2019.13.1039 |
+| L32 | B. Sobolewski (2019), On the last nonzero digits of n! in a given base, Acta Arith. 191, 173–189. https://doi.org/10.4064/aa180630-29-1 |
+| L33 | P. Stevenhagen (2022), Rédei reciprocity, governing fields, and negative Pell. https://doi.org/10.1017/S0305004121000335 |
+| L34 | É. Fouvry, F. Jouve (2013), A positive density of fundamental discriminants with large regulator. https://doi.org/10.2140/pjm.2013.262.81 |
+| L35 | K. Liu, J. Wu, Z. Yang, A variant of the prime number theorem. https://arxiv.org/abs/2105.10844 |
+| L36 | S. Laishram, F. Luca, M. Sias (2020), On members of Lucas sequences which are products of factorials. https://doi.org/10.1007/s00605-020-01455-y |
+| L37 | D. Taşçı, E. Sevgi (2017), Pell and Pell–Lucas numbers associated with the Brocard–Ramanujan equation. https://dergipark.org.tr/en/download/article-file/386533 |
+| L38 | A. Alvarado, A. Koutsianas, B. Malmskog, C. Rasmussen, C. Vincent, M. West, A robust implementation for solving the S-unit equation. https://arxiv.org/abs/1903.00977 |
+| L39 | L. Hajdu, Á. Papp (2018), On asymptotic density properties of the sequence of factorials. https://doi.org/10.4064/aa170410-21-8 |
+| L40 | E. Bach, J. Sorenson (1996), Explicit bounds for primes in residue classes. https://doi.org/10.1090/S0025-5718-96-00763-6 |
+| L41 | D. Berend, G. Kolesnik (2007), Regularity of patterns in the factorization of n!. https://doi.org/10.1016/j.jnt.2006.08.010 |
+| L42 | R. Crandall, K. Dilcher, C. Pomerance (1997), A search for Wieferich and Wilson primes. https://doi.org/10.1090/S0025-5718-97-00791-6 |
+| L43 | D. Berend, J. E. Harmse (1993), Gaps between consecutive divisors of factorials. https://doi.org/10.5802/aif.1348 |
+| L44 | B. Saffari, R. C. Vaughan (1977), On the fractional parts of x/n and related sequences II. https://doi.org/10.5802/aif.649 |
+| L45 | W. Howe, G. Huffman, J. Kohlmeyer, L. Kruer (2026), Joint distribution of factorial units and valuations in translated intervals, preprint. https://hexagonmath.org/2611.00310v1 |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and

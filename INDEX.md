@@ -5,20 +5,22 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 8 |
+| formalized | 19 |
 | published | 0 |
 | derived | 0 |
-| computed | 0 |
-| heuristic | 54 |
+| computed | 4 |
+| heuristic | 75 |
 | conjecture | 5 |
-| refuted | 0 |
-| blocked | 4 |
+| refuted | 1 |
+| blocked | 5 |
 
 ## Tree
 
 - [**P**](branches/P-problem.md) The Brocard–Ramanujan conjecture (`conjecture`) — Lean: `Brocard.Conjecture` (built)
   - [**P1**](branches/P-problem.md) The three known solutions (`formalized`) — Lean: `Brocard.known_solutions` (built)
   - [**P2**](branches/P-problem.md) Reported search: no other solution up to n = 10^15 (`heuristic`)
+  - [**P3**](branches/P-problem.md) No other solution up to n = 1000 (Lean) (`formalized`) — Lean: `Brocard.pairs_up_to_1000` (built)
+  - [**P4**](branches/P-problem.md) No other solution up to n = 100000 (`computed`)
 - [**A**](branches/A-arithmetic.md) Arithmetic reformulations (`heuristic`)
   - [**A1**](branches/A-arithmetic.md) Consecutive coprime factors (`heuristic`)
     - [**A1.1**](branches/A-arithmetic.md) Equivalence with two consecutive factors (`formalized`) — Lean: `Brocard.solution_iff_consecutive` (built)
@@ -27,24 +29,46 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A3.1**](branches/A-arithmetic.md) Each prime-power block goes to one side (`formalized`) — Lean: `Brocard.prime_power_partition` (built)
     - [**A3.2**](branches/A-arithmetic.md) Logarithmic partition model (`heuristic`)
     - [**A3.3**](branches/A-arithmetic.md) Dąbrowski's prime-complete support conjecture (`conjecture`)
+    - [**A3.4**](branches/A-arithmetic.md) A prime in the upper half occurs once (`formalized`) — Lean: `Brocard.factorial_valuation_one_upper_half` (built)
   - [**A4**](branches/A-arithmetic.md) Chinese remainder lift (`heuristic`)
     - [**A4.1**](branches/A-arithmetic.md) The full-modulus congruence forces adjacency (`formalized`) — Lean: `Brocard.full_modulus_exact` (built)
     - [**A4.2**](branches/A-arithmetic.md) R02: exact mixed-modulus system with binary unknowns (`heuristic`)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)
+    - [**A5.3**](branches/A-arithmetic.md) Even-exponent blocks carry half the mass (`heuristic`)
+    - [**A5.4**](branches/A-arithmetic.md) Lower bounds for the squarefree parts of the two factors (`heuristic`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
     - [**A6.3**](branches/A-arithmetic.md) R05: nonfundamental solutions give Chebyshev equations (`heuristic`)
     - [**A6.4**](branches/A-arithmetic.md) Q01: the fundamental solution is eventually too large (`conjecture`)
-    - [**A6.5**](branches/A-arithmetic.md) Pell experiment up to n = 1000 (`heuristic`)
+    - [**A6.5**](branches/A-arithmetic.md) Pell experiment up to n = 1000 (`computed`)
+    - [**A6.6**](branches/A-arithmetic.md) A shared prime divides the Pell index (`formalized`) — Lean: `Brocard.shared_divisor_divides_index` (built)
+    - [**A6.7**](branches/A-arithmetic.md) Growth of Pell powers (`formalized`) — Lean: `Brocard.pell_y_growth` (built)
+    - [**A6.8**](branches/A-arithmetic.md) A doubled Pell point has a square upper factor (`formalized`) — Lean: `Brocard.pell_double_upper` (built)
+    - [**A6.9**](branches/A-arithmetic.md) Quartic form of the doubled case (`formalized`) — Lean: `Brocard.quartic_iff` (built)
+    - [**A6.10**](branches/A-arithmetic.md) Last inequality of the index argument (`formalized`) — Lean: `Brocard.index_le_two` (built)
+    - [**A6.11**](branches/A-arithmetic.md) Quotient and remainder test (`formalized`) — Lean: `Brocard.residual_digits` (built)
+    - [**A6.12**](branches/A-arithmetic.md) A negative Pell obstruction (`formalized`) — Lean: `Brocard.negative_pell_of_prime_dvd` (built)
+    - [**A6.13**](branches/A-arithmetic.md) Companion quartic n! = 4t²(t²+1), given a prime theorem (`formalized`) — Lean: `Brocard.factorial_plus_quartic_of_breusch` (built)
+    - [**A6.14**](branches/A-arithmetic.md) Large solutions have Pell index 1 or 2 (`heuristic`)
+    - [**A6.15**](branches/A-arithmetic.md) Negative Pell for factorial kernels (`heuristic`)
+    - [**A6.16**](branches/A-arithmetic.md) Even index means a square upper factor (`heuristic`)
+    - [**A6.17**](branches/A-arithmetic.md) Second route: no large prime in the index (`heuristic`)
+    - [**A6.18**](branches/A-arithmetic.md) The index bound in the maximal order (`heuristic`)
+    - [**A6.19**](branches/A-arithmetic.md) Capacity test for the even index (`heuristic`)
+    - [**A6.20**](branches/A-arithmetic.md) Doubled case up to n = 10000 (`computed`)
+    - [**A6.21**](branches/A-arithmetic.md) Fixed-coefficient neighbor models (`heuristic`)
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
   - [**B2**](branches/B-modular.md) Moving prime moduli (`heuristic`)
   - [**B3**](branches/B-modular.md) Wilson offset test (`heuristic`)
     - [**B3.1**](branches/B-modular.md) Q05: a witness prime within a controlled offset (`conjecture`)
+    - [**B3.2**](branches/B-modular.md) No fixed window of nearby moduli suffices (`heuristic`)
+    - [**B3.3**](branches/B-modular.md) A prime witness within 256 up to n = 100000 (`computed`)
+    - [**B3.4**](branches/B-modular.md) The first offset is a Wilson-prime condition (`heuristic`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
@@ -52,6 +76,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.3**](branches/B-modular.md) Certificate for n = 8 (`formalized`) — Lean: `Brocard.n8_matrix_trivial` (built)
     - [**B5.4**](branches/B-modular.md) Sieve experiment up to n = 500 (`heuristic`)
     - [**B5.5**](branches/B-modular.md) Link with Rédei matrices (`heuristic`)
+    - [**B5.6**](branches/B-modular.md) Character rows from the two local conditions (`formalized`) — Lean: `Brocard.Characters.assignment_row` (built)
+    - [**B5.7**](branches/B-modular.md) Projection onto the upper square class (`heuristic`)
+    - [**B5.8**](branches/B-modular.md) Class-group 4-rank zero forces even index (`heuristic`)
+    - [**B5.9**](branches/B-modular.md) The projected kernel vanishes from 475 to 4000 (`heuristic`)
+    - [**B5.10**](branches/B-modular.md) No universal unramified witness (`heuristic`)
+  - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
+    - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
+    - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
+    - [**B6.3**](branches/B-modular.md) Conditional density-one extension (`heuristic`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
@@ -59,12 +92,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**C4**](branches/C-analytic.md) Prime gaps (`heuristic`)
   - [**C5**](branches/C-analytic.md) Counting solutions (`heuristic`)
     - [**C5.1**](branches/C-analytic.md) Power-saving counting bound (`heuristic`)
+    - [**C5.2**](branches/C-analytic.md) Neighbor equation n! = x^r(x+1) (`heuristic`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)
     - [**D2.1**](branches/D-approximation.md) Identity linking two solutions (`heuristic`)
+    - [**D2.2**](branches/D-approximation.md) Divisibility between two solutions (`heuristic`)
   - [**D3**](branches/D-approximation.md) Padé approximants (`heuristic`)
     - [**D3.1**](branches/D-approximation.md) Q02: a better counting exponent for x² − 1 (`conjecture`)
+    - [**D3.2**](branches/D-approximation.md) A low-order Wronskian is positive (`heuristic`)
+    - [**D3.3**](branches/D-approximation.md) A fixed-sign Wronskian for polynomial coefficients (`refuted`)
   - [**D4**](branches/D-approximation.md) Linear forms in logarithms (`heuristic`)
   - [**D5**](branches/D-approximation.md) Subspace theorem (`heuristic`)
 - [**E**](branches/E-geometry.md) Algebraic and arithmetic geometry (`heuristic`)
@@ -87,3 +124,4 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G3**](branches/G-obstacles.md) Fixed prime support (`blocked`)
   - [**G4**](branches/G-obstacles.md) Finite computation (`blocked`)
   - [**G5**](branches/G-obstacles.md) Q01 may be stronger than needed (`heuristic`)
+  - [**G6**](branches/G-obstacles.md) Fixed-order character sieves (`blocked`)

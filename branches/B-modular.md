@@ -78,3 +78,71 @@ matrix is not a faster search than computing a square root; its interest is stru
 
 M_n resembles the Rédei matrices used for class groups of quadratic fields
 (Stevenhagen 1995, not read here). No equivalence is established.
+
+## B3 Moving primes, continued (response 2)
+
+### B3.2 No fixed window of nearby moduli suffices (heuristic)
+
+For any H take n ≡ 1 modulo lcm(2, …, H+1). Then n + j is composite for 1 ≤ j ≤ H, and
+composite numbers up to 2n divide n!, so each of them sees the square 1.
+
+### B3.3 A prime witness within 256 (computed)
+
+Every n ≤ 100000 except 4, 5, 7 has a prime q with n < q ≤ n + 256 for which n! + 1 is
+not a square modulo q. Found by `moving_primes.py`; every certificate re-checked by
+`verify_witnesses.py`, which computes n! mod q a different way. Windows of 4, 16, 64 and
+128 exclude 14135, 54929, 96856 and 99911 values.
+
+### B3.4 The first offset (heuristic)
+
+If q = n + 1 is prime, n! + 1 ≡ 0 (mod q), so a solution needs q² | n! + 1: q must be a
+Wilson prime for that exact power.
+
+## B5 Character matrices, continued
+
+### B5.6 Character rows from the two local conditions
+
+Plain statement: take any character χ into an abelian group and a split of the other
+blocks. If the local block lies in the lower factor the upper product is 1, and if it
+lies in the upper factor the remaining product is −1. Both cases are one linear equation
+in the choice made at the local block.
+
+Proof idea: apply χ to each product, which turns it into a weighted sum of the values of
+χ on the primes; then check the two cases.
+
+Lean: `Brocard.Characters.assignment_row` (with `weighted_product`). It takes the two
+local product identities as hypotheses; their derivation from b = a + 1 is not here.
+
+### B5.7–B5.10 The upper square class (heuristic)
+
+- B5.7: write b = d·v² with d squarefree. The even-exponent coordinates can be eliminated
+  from the quadratic matrix, so it directly constrains d, and d = 1 exactly when the Pell
+  index is even (A6.16).
+- B5.8: when D ≡ 3 (mod 4) and 4 | n!/4, a nontrivial d gives an element of 4-rank in the
+  class group of Q(√−D) (Stevenhagen's criterion, not read here). So 4-rank zero forces
+  even index.
+- B5.9 (one method): the projected kernel is zero for every 475 ≤ n ≤ 4000. Combined with
+  B5.7 a solution there would have even index. Dimension 1 occurs at 22 smaller n, last
+  at 474.
+- B5.10: rows from primes not dividing 2D can never settle all classes: they leave at
+  least (2 log 2 − 1 + o(1))·π(n) dimensions. A witness search must first use the primes
+  dividing 2D.
+
+## B6 Higher-order characters (response 2)
+
+### B6.1 False survivors on a positive density (heuristic: source not read)
+
+Fix an even H and impose all characters of order dividing H. Using Sobolewski's
+distribution theorem for one prime, explicit wrong splits pass for a set of n of lower
+density at least 1/(2H). All of them have b < a, so adding the size condition b > a
+removes them.
+
+### B6.2 Order dividing 60 (heuristic: one method)
+
+For 4 ≤ n ≤ 350 only the three true solutions pass (orders 2, 6, 12 leave 609071, 301 and
+39 wrong or true splits). At n = 787 the wrong split b = 2^780 passes all of them.
+
+### B6.3 Conditional density one (heuristic)
+
+A November 2026 preprint on several primes at once would make such false survivors occur
+for almost all n. Its authors report no independent referee.

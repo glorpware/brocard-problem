@@ -6,4 +6,7 @@ B5.1 h (R01): y_i=1 iff block i of n!/4 in b; Legendre rows S_i+(T_i+c_i)y_i=0 o
 B5.2 F binary_character_linearization. B5.3 F n8_matrix_trivial (rows assumed)
 B5.4 h: n=4..500 ker={0} iff n∈{8,9,13,27}; enumerated 363 (dim<=12), solutions only 4,5,7; n=500: 95 vars, nullity 17. scripts/modular/character_sieve.py
 B5.5 speculation: Rédei matrices
-todo: referee B3,B5.1; formalize matrix from legendreSym; 2nd method for B5.4
+B3.2 h no fixed offset window; B3.3 computed witness q<=n+256, all n<=1e5 but 4,5,7; B3.4 h q=n+1 Wilson condition
+B5.6 F Characters.assignment_row. B5.7 h projection d=sf(b), d=1<=>even index; B5.8 h 4-rank 0 => even; B5.9 h ker0 for 475..4000 (last exc 474); B5.10 h unramified rows alone leave >=(2log2-1)π(n)
+B6.1 h fixed even H: false splits (b<a) lower density>=1/(2H); B6.2 h order|60 exact to 350, false b=2^780 at 787; B6.3 h conditional density 1 (preprint)
+todo: referee B3,B5.1,B5.7,B6.1; formalize matrix from legendreSym

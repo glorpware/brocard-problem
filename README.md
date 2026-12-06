@@ -19,20 +19,23 @@ translation matches it). Everything else is unverified.
 
 ## State
 
-Converted so far: response 1 of 12.
+Converted so far: responses 1–2 of 12.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
-- **Checked in Lean:** the three known solutions; the rewriting as two consecutive
-  factors (A1.1); a few supporting lemmas (A3.1, A4.1, A6.1, B1.1, B5.2, B5.3). All are
-  elementary.
-- **Observed, one method only:** two experiments (A6.5 up to n = 1000, B5.4 up to n = 500).
+- **Claimed but not verified:** every sufficiently large solution is the first or second
+  solution of its Pell equation (A6.14). It is an informal argument resting on an unread
+  published theorem, with no numerical bound.
+- **Checked in Lean:** no other solution up to n = 1000 (P3), and elementary lemmas about
+  the factors and the Pell equation. None of them touches large n.
+- **Computed (two methods):** no other solution up to n = 100000 (P4); far below the
+  published searches (P2).
 - **Not verified:** every literature result is a lead whose source has not been read here.
 
 ### Where to look next
 
-Response 1's ranking (its author's judgment, not probabilities): the Pell fundamental
-solutions (A6, conjecture A6.4) first; then sharpening the counting bound with Padé
-approximants (D3.1); then the character matrices and their lifting (B5, A4.2).
+The two open Pell cases. For index 1, the projected character matrix (B5.7–B5.9); for
+index 2, the equation n! = 4t²(t² − 1) (A6.9). These are the conversation's judgment, not
+probabilities.
 
 ## How it is organized
 
@@ -46,7 +49,7 @@ The rules are in the workspace's `rules/mathematics.md`. In short:
 | `lean/` | The Lean 4 project. One theorem per file, in a tree that follows the index |
 | `ai/` | Dense digests for AI sessions: `DIGEST.md` for the whole project, `<ID>.md` per claim |
 | `parking-lot.md` | Side findings and dropped ideas |
-| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`) and the scripts that reproduce the computations |
+| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, and the scripts that reproduce the computations; `scripts/<branch>/edNN/` are the conversation's own scripts, unmodified |
 | `src/brocard_tools/` | The `claims` command and the project check |
 | `docs/` | How to work here (`guides/research-prompts.md`) and the literature index (`reference/literature.md`) |
 | `tests/` | Tests of the tooling |

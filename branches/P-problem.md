@@ -30,3 +30,20 @@ Lean: `Brocard.known_solutions`.
 Status: heuristic, because neither source has been read or the search repeated here.
 Berndt and Galway (2000) report no other solution up to n = 10⁹. Epstein and Glickman
 (2020, software at github.com/jhg023/brocard) report the same up to n = 10¹⁵.
+
+### P3 No other solution up to n = 1000
+
+Plain statement: for n ≤ 1000, n! + 1 = m² holds exactly for the pairs (4, 5), (5, 11)
+and (7, 71).
+
+Proof idea: for each n a program proposes r, the integer square root of n! + 1. Lean's
+kernel then checks r² < n! + 1 < (r + 1)² for every n other than 4, 5, 7, which shows
+n! + 1 is not a square. The three solutions give the other direction.
+
+Lean: `Brocard.pairs_up_to_1000`.
+
+### P4 No other solution up to n = 100000 (computed)
+
+For every n ≤ 100000 other than 4, 5, 7 there is a prime q modulo which n! + 1 is not a
+square (B3.3). The certificates were found by one program and re-checked by another that
+computes n! mod q differently. Both shorten the product with Wilson's theorem. This repeats a small part of published searches (P2).
