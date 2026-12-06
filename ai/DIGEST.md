@@ -1,4 +1,4 @@
-# Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. conv resp 4/12.
+# Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. conv resp 5/12.
 P [conjecture] solutions only n=4,5,7; Lean Brocard.Conjecture (=Erdos398); finiteness open
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] reported none <=1e15 (unread)
@@ -58,3 +58,13 @@ G5 [heuristic] Q01 stronger than needed
 G6 [blocked] fixed-order character sieves
 G7 [blocked] right shift 3 never excludes
 G8 [blocked] rank of 2nd matrix alone
+G9 [blocked] per-length finiteness
+G10 [blocked] pseudosquare lacks multiplier
+G11 [blocked] relative divisor gaps
+H [heuristic] variants & bounds; ai/H.md
+H1 [heuristic] x²-n! offsets: .11 gap>=11n²/9, .12 >=5n² (nonsquare)
+H2 [heuristic] n!+t²: factor pairs of n!/4
+H3 [heuristic] P_k(a)+1=y²: k=2,8 none; 4 all; 6 only a=2 (F)
+H4 [heuristic] nearby solutions
+H5 [heuristic] bounds on further solutions
+H6 [heuristic] pseudosquares J(n)

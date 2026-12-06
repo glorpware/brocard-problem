@@ -2,6 +2,7 @@
 
 # --- Imports --- #
 import csv
+import math
 import sqlite3
 import subprocess
 import sys
@@ -177,3 +178,18 @@ def test_terminal_rank_matches_a_direct_rank(tmp_path: Path) -> None:
                     break
                 vector ^= basis[vector.bit_length()]
         assert (columns, count, rank) == (len(cols), len(vectors), len(basis)), n
+
+
+################################################################
+def test_offset_checker_arithmetic() -> None:
+    """The checker's own square root and shift search agree with the library."""
+    sys.path.insert(0, str(SCRIPTS / "variants"))
+    try:
+        import check_offsets
+    finally:
+        sys.path.pop(0)
+    assert all(check_offsets.root(n) == math.isqrt(n) for n in range(5000))
+    assert check_offsets.factorial_exponent(10, 2) == factorial_valuation(10, 2)
+    # 2 is not a square modulo 3, so n! + 2 = x^2 needs n < 3.
+    assert check_offsets.blocking_prime(2) == 3
+    assert math.isqrt(math.factorial(2) + 2) ** 2 == 4

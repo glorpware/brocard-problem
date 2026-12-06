@@ -49,6 +49,11 @@ the conversation's numbering (response 1, section 8).
 | K22 | A fixed finite menu of offsets x = s − k cannot give norm certificates for all s | edition IV SQUARE-GAPS §2 | Failed variant of A10.4 |
 | K23 | Replacing squares by sixth powers helps only for some shifts (c = 3 works) | edition IV SQUARE-GAPS §4 | Limit of higher-power tests |
 | K24 | The square-root count of cofactor solutions already occurs for artificial integers D·(y·lcm U_j)² | edition IV PACKING §3 | Sharpness model for A9.12 |
+| K25 | Prove that the closest coprime factors of n!/4 differ by more than a given number on an explicit subsequence | edition V INDEX §3 | A weaker form of the open case |
+| K26 | Make explicit how small a prime detecting a nonsquare shift can be | edition V INDEX §3 | Would turn H1.18 into usable cutoffs |
+| K27 | Classify all starts for product lengths 5 and 7 | edition V INDEX §3 | Genus at least 2; no method here yet |
+| K28 | How far apart are local and actual square offsets beyond the small extremal cases | edition V INDEX §3 | The sharp constants come only from n = 6 and 10 |
+| K29 | Bui–Pratt–Zaharescu §8 announces an extension to much larger errors | edition V BOUNDS §4 | Unverified |
 
 ## Discarded
 
