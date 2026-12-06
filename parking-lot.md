@@ -1,0 +1,35 @@
+# Parking lot
+
+Side findings and ideas not yet part of a claim. Entries are never deleted. H01–H20 keep
+the conversation's numbering (response 1, section 8).
+
+| ID | Entry | Source | Why it might matter |
+| --- | --- | --- | --- |
+| H01 | Fundamental units of the factorial discriminants D_n are systematically large | response 1 §8 | Would give Q01 (A6.4) |
+| H02 | The continued-fraction period of √D_n may inherit constraints from the exponents in n! | response 1 §8 | Route to lower bounds for x₁ |
+| H03 | Connect the character matrix to Rédei matrices and genus theory | response 1 §8 | Recorded as B5.5 |
+| H04 | Study dimension, weights and support of the binary kernel | response 1 §8 | Structure behind B5.4 |
+| H05 | Solve the lifted system with SAT, SMT or integer programming | response 1 §8 | Exact solver for A4.2 |
+| H06 | Unusually small logarithmic gaps between prime-power partitions | response 1 §8 | Lattice view of A3.2 |
+| H07 | Divisibility and primitive prime divisors of Pell sequences | response 1 §8 | Restricts the index in A6 |
+| H08 | Joint bounds for consecutive smooth integers with prescribed exponents | response 1 §8 | Sharpens C2 |
+| H09 | Attach a Frey curve to a + 1 = b | response 1 §8 | E3 |
+| H10 | Hyperelliptic curves from the Chebyshev-factorial equations | response 1 §8 | A6.3 |
+| H11 | Distribution of factorial residues modulo primes just above n | response 1 §8 | C3 |
+| H12 | Do nearby prime offsets give deterministic obstructions? | response 1 §8 | B3.1 |
+| H13 | Explicit Padé approximants for the quadratic case | response 1 §8 | D3.1 |
+| H14 | Compatible p-adic sign assignments of factorial prime powers | response 1 §8 | Another view of A4.2 |
+| H15 | Compare ordinary, Bhargava and Carlitz factorials | response 1 §8 | F4, F5 |
+| H16 | Uniformity conjectures for polynomial-factorial intersections | response 1 §8 | Would give conditional bounds |
+| H17 | Which exponent profiles allow Catalan-type obstructions? | response 1 §8 | Mihăilescu applies when both factors are perfect powers |
+| H18 | Compare bit complexity of modular witnesses, Pell searches and partition certificates | response 1 §8 | Choosing a search method |
+| H19 | Reusable Mathlib results for highly divisible sequences | response 1 §8 | Formalization |
+| H20 | Probabilistic models that include the correlations between residues | response 1 §8 | Better heuristics than G2 |
+| K01 | Prime support of Y_n lies in p ≤ n/2 | edition I INDEX §3 | Restricts y₁ in A6 |
+| K02 | For a fixed nonsquare shift A > 0, n! + A = y² has finitely many solutions, by a prime with (A/p) = −1 | edition I INDEX R07 | The shift 1 is special because it is a square |
+| K03 | For norm-one units, class number and regulator relations bound a product, not the regulator from below | edition I INDEX §3 | A warning for H01 |
+| K04 | An independent research log already treats unitary divisors: github.com/wustep/maths (problems/brocard) | edition I INDEX | Do not present A2 as ours |
+
+## Discarded
+
+None yet.

@@ -7,13 +7,32 @@ been tried: reformulations, computations, related problems and Lean proofs, each
 a status that says how well it is established.
 
 The first content is a conversion, one response at a time, of a saved ChatGPT research
-conversation. The conversation itself and its attachments are in `../data/chatgpt-share-6b15afc8/`
-(see its README). Nothing from it counts as established until it has been checked here.
+conversation. Nothing from it counts as established until it has been checked here.
+
+## AI disclosure
+
+The mathematics, the text, the code and the Lean proofs here were written by AI models:
+first in the ChatGPT conversation, then converted and reworked by Claude. **No person has
+checked them.** What a machine has checked: claims marked `formalized` build in Lean with
+only the standard axioms (this checks the Lean statement, not that the English
+translation matches it). Everything else is unverified.
 
 ## State
 
-Created 2026-12-06. The tooling is in place; the conversation's 12 responses are being
-converted in order, one commit each. See `INDEX.md` for what has been recorded so far.
+Converted so far: response 1 of 12.
+
+- **Open:** the conjecture itself, and even whether there are finitely many solutions.
+- **Checked in Lean:** the three known solutions; the rewriting as two consecutive
+  factors (A1.1); a few supporting lemmas (A3.1, A4.1, A6.1, B1.1, B5.2, B5.3). All are
+  elementary.
+- **Observed, one method only:** two experiments (A6.5 up to n = 1000, B5.4 up to n = 500).
+- **Not verified:** every literature result is a lead whose source has not been read here.
+
+### Where to look next
+
+Response 1's ranking (its author's judgment, not probabilities): the Pell fundamental
+solutions (A6, conjecture A6.4) first; then sharpening the counting bound with Padé
+approximants (D3.1); then the character matrices and their lifting (B5, A4.2).
 
 ## How it is organized
 
@@ -29,7 +48,7 @@ The rules are in the workspace's `rules/mathematics.md`. In short:
 | `parking-lot.md` | Side findings and dropped ideas |
 | `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`) and the scripts that reproduce the computations |
 | `src/brocard_tools/` | The `claims` command and the project check |
-| `docs/guides/` | How to work here, including reusable research prompts |
+| `docs/` | How to work here (`guides/research-prompts.md`) and the literature index (`reference/literature.md`) |
 | `tests/` | Tests of the tooling |
 
 Large results live outside the repository, in `../results/`: one SQLite database per
