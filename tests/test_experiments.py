@@ -332,3 +332,80 @@ def test_half_phase_counts_match_floating_gamma() -> None:
                 j += 1
             below += y <= math.gamma(j + 1.5)
         assert (below, largest - 1) == (total, admissible)
+
+
+################################################################
+def test_distance_scripts_agree_with_brute_force() -> None:
+    """Cube, square-window and atlas helpers match direct small searches."""
+    sys.path.insert(0, str(SCRIPTS / "distances"))
+    try:
+        import atlas_check
+        import cube_checks
+        import square_windows
+        import strip_checks
+    finally:
+        sys.path.pop(0)
+    assert cube_checks.slope_equalities(60) == [(7, 17)]
+    assert cube_checks.small_solutions(30) == [
+        (3, 2, 2),
+        (4, 3, 3),
+        (5, 5, 5),
+        (6, 9, 9),
+    ]
+    assert cube_checks.table_screen(20_000) == cube_checks.sieve_screen(20_000)
+    sieved = square_windows.scan(30, square_windows.primes_from(31, 8))
+    assert sieved == square_windows.scan(30, [])
+    assert atlas_check.solutions_of(64) == [(4, 3), (2, 6), (-2, 6)]
+    assert atlas_check.solutions_of(-1000) == [(-10, 3)]
+    assert strip_checks.reduced_factorial(8, 5, 125) == (math.factorial(8) // 5 % 125)
+
+
+################################################################
+def test_norm_atlas_matches_brute_force() -> None:
+    """Cornacchia and LMM find exactly the solutions a direct search finds."""
+    sys.path.insert(0, str(SCRIPTS / "distances"))
+    try:
+        import norm_checks
+    finally:
+        sys.path.pop(0)
+    for d in norm_checks.CLASSES:
+        u, v = norm_checks.pell_unit(d) if d > 0 else (0, 0)
+        for n in range(9):
+            value = math.factorial(n)
+            top = math.isqrt(v * v * value) if d > 0 else math.isqrt(value // -d)
+            expected = set()
+            for t in range(top + 1):
+                square = value + d * t * t
+                if square < 0 or math.isqrt(square) ** 2 != square:
+                    continue
+                x = math.isqrt(square)
+                if (d > 0 and u * t < v * x) or (d < 0 and x >= 2 and t > 0):
+                    expected.add((x, t))
+            assert norm_checks.representations(d, n) == expected, (d, n)
+
+
+################################################################
+def test_prime_screen_matches_direct_filtering() -> None:
+    """The wheel finds the same survivors as testing every integer."""
+    sys.path.insert(0, str(SCRIPTS / "distances"))
+    try:
+        import power_screens
+    finally:
+        sys.path.pop(0)
+    limit, degree = 600_000, 5
+    # The replay screen's own conditions, applied to every odd integer in range.
+    moduli = [
+        r
+        for r in range(2 * degree + 1, 4000, 2 * degree)
+        if power_screens.is_prime_trial(r)
+    ][:43]
+    images = [(r, {pow(a, degree, r) for a in range(1, r)}) for r in moduli]
+    survivors = sum(
+        all(x % r in image for r, image in images)
+        for x in range(power_screens.FLOOR + 1, limit + 1, 2)
+    )
+    assert power_screens.replay(degree, limit)[2] == survivors
+    for n in range(2, 3000):
+        assert power_screens.is_prime_miller_rabin(n) == (
+            power_screens.is_prime_trial(n)
+        )
