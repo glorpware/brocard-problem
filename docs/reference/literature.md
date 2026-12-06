@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition and L26–L45 its second L46–L51 its third and L52–L65 its fourth. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth and L66–L78 its fifth. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -71,6 +71,19 @@ Details were copied from the conversation and may contain errors.
 | L63 | R. C. Baker, G. Harman, J. Pintz (2001), The difference between consecutive primes II, Proc. London Math. Soc. 83, 532–562. Theorem 1 |
 | L64 | P. Erdős, R. L. Graham (1976), On products of factorials, Bull. Inst. Math. Acad. Sinica 4 |
 | L65 | D. H. Bailey, J. M. Borwein (2005), Experimental mathematics: examples, methods and implications. https://escholarship.org/uc/item/6b6986dn |
+| L66 | M. Ulas, Some observations on the Diophantine equation y² = x! + A and related results. https://doi.org/10.1017/S0004972712000512 |
+| L67 | P. Pollack, Bounds for the first several prime character nonresidues. https://www.pollack-math.net/hudson.pdf |
+| L68 | E. Bach (1990), Explicit bounds for primality testing and related problems, Math. Comp. 55. https://doi.org/10.1090/S0025-5718-1990-1023756-8 |
+| L69 | C. Pomerance, I. E. Shparlinski, On pseudosquares and pseudopowers, §1.1. https://math.dartmouth.edu/~carlp/PDF/pseudonew2.pdf |
+| L70 | R. F. Lukes, C. D. Patterson, H. C. Williams (1996), Some results on pseudosquares. https://cr.yp.to/bib/1996/lukes.pdf |
+| L71 | J. P. Sorenson, Sieving for pseudosquares and pseudocubes in parallel. https://arxiv.org/abs/1001.3316 |
+| L72 | J. B. Rosser, L. Schoenfeld (1962), Approximate formulas for some functions of prime numbers, (3.5)–(3.6) |
+| L73 | P. Dusart, thesis on estimates for prime-counting functions, Proposition 1.7(v) |
+| L74 | Lecture notes on quadratic reciprocity and characters: https://math.mit.edu/classes/18.782/2013fa/LectureNotes3.pdf and https://math.stanford.edu/~conrad/248APage/handouts/quadchar.pdf |
+| L75 | E. J. Barbeau, Consecutive integer products close to squares (exercises). https://www.math.toronto.edu/barbeau/consecintegers.pdf |
+| L76 | LMFDB, elliptic curve 92.a1. https://www.lmfdb.org/EllipticCurve/Q/92/a/1 |
+| L77 | B. Poonen, p-adic approaches to rational and integral points on curves. https://math.mit.edu/~poonen/papers/p-adic_approach.pdf |
+| L78 | A. Epstein, J. Glickman (2020), report of a search to n = 10^15. https://github.com/jhg023/brocard |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and

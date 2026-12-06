@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 75 |
+| formalized | 101 |
 | published | 0 |
 | derived | 0 |
-| computed | 10 |
-| heuristic | 112 |
+| computed | 15 |
+| heuristic | 138 |
 | conjecture | 6 |
 | refuted | 1 |
-| blocked | 7 |
+| blocked | 10 |
 
 ## Tree
 
@@ -227,3 +227,63 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G6**](branches/G-obstacles.md) Fixed-order character sieves (`blocked`)
   - [**G7**](branches/G-obstacles.md) The right shift by three (`blocked`)
   - [**G8**](branches/G-obstacles.md) Rank of the second matrix alone (`blocked`)
+  - [**G9**](branches/G-obstacles.md) Finiteness for each product length (`blocked`)
+  - [**G10**](branches/G-obstacles.md) A pseudosquare is not a solution (`blocked`)
+  - [**G11**](branches/G-obstacles.md) Relative closeness of divisors (`blocked`)
+- [**H**](branches/H-variants.md) Variants, bounds and simpler equations (`heuristic`)
+  - [**H1**](branches/H-variants.md) Squares near n! (`heuristic`)
+    - [**H1.1**](branches/H-variants.md) An offset is a square modulo every small prime (`formalized`) — Lean: `Brocard.FactorialWindow.offset_square_mod` (built)
+    - [**H1.2**](branches/H-variants.md) Cancelling the square part (`formalized`) — Lean: `Brocard.FactorialWindow.kernel_square_mod_multiple` (built)
+    - [**H1.3**](branches/H-variants.md) Small reduced fractions are distinct mod D (`formalized`) — Lean: `Brocard.FactorialWindow.reduced_box_injective` (built)
+    - [**H1.4**](branches/H-variants.md) A small square offset normalizes (`formalized`) — Lean: `Brocard.FactorialWindow.normalize_quadratic_window` (built)
+    - [**H1.5**](branches/H-variants.md) The window at n = 6 (`formalized`) — Lean: `Brocard.FactorialWindow.six_local_table` (built)
+    - [**H1.6**](branches/H-variants.md) Quadratic window theorem (`heuristic`)
+    - [**H1.7**](branches/H-variants.md) Window certificates up to 2047 (`computed`)
+    - [**H1.8**](branches/H-variants.md) Sharp modular constant 119/100 (`heuristic`)
+    - [**H1.9**](branches/H-variants.md) The extremal point at n = 10 (`formalized`) — Lean: `Brocard.SharpBoundary.ten_actual_bracket` (built)
+    - [**H1.10**](branches/H-variants.md) Sharp window certificates up to 2047 (`computed`)
+    - [**H1.11**](branches/H-variants.md) Sharp distance down to a square (`heuristic`)
+    - [**H1.12**](branches/H-variants.md) Sharp nonsquare distance up (`heuristic`)
+    - [**H1.13**](branches/H-variants.md) Both gap bounds up to 2047 (`computed`)
+    - [**H1.14**](branches/H-variants.md) No better constant than 11/9 (`formalized`) — Lean: `Brocard.SharpBoundary.coefficient_ceiling` (built)
+    - [**H1.15**](branches/H-variants.md) The upper extremal point (`formalized`) — Lean: `Brocard.SharpBoundary.six_upper` (built)
+    - [**H1.16**](branches/H-variants.md) The counting contradiction (`formalized`) — Lean: `Brocard.SharpBoundary.box_contradiction` (built)
+    - [**H1.17**](branches/H-variants.md) A gap bound gives a search limit (`formalized`) — Lean: `Brocard.SharpBoundary.index_cap` (built)
+    - [**H1.18**](branches/H-variants.md) Large-n exponent 4√e (`heuristic`)
+    - [**H1.19**](branches/H-variants.md) All solutions of n! + A = x² for nonsquare |A| ≤ 5000 (`computed`)
+  - [**H2**](branches/H-variants.md) Square offsets and factor pairs of n!/4 (`heuristic`)
+    - [**H2.1**](branches/H-variants.md) Offsets are factor differences (`formalized`) — Lean: `Brocard.DivisorGap.offset_iff_factors` (built)
+    - [**H2.2**](branches/H-variants.md) A balanced offset always exists (`formalized`) — Lean: `Brocard.DivisorGap.explicit_offset_bound` (built)
+    - [**H2.3**](branches/H-variants.md) Lifting an offset by q² (`formalized`) — Lean: `Brocard.DivisorGap.isolated_lift` (built)
+    - [**H2.4**](branches/H-variants.md) One of two adjacent indices has K ≥ q (`heuristic`)
+    - [**H2.5**](branches/H-variants.md) Relative upper bound from divisor gaps (`heuristic`)
+    - [**H2.6**](branches/H-variants.md) Coprime factors can be close (`heuristic`)
+    - [**H2.7**](branches/H-variants.md) Table of K(n) and K*(n) (`heuristic`)
+  - [**H3**](branches/H-variants.md) Consecutive products P_k(a) + 1 = y² (`heuristic`)
+    - [**H3.1**](branches/H-variants.md) Length 2: none (`formalized`) — Lean: `Brocard.Windows.two_bracket` (built)
+    - [**H3.2**](branches/H-variants.md) Length 4: always (`formalized`) — Lean: `Brocard.Windows.four_identity` (built)
+    - [**H3.3**](branches/H-variants.md) Length 6: only a = 2 (`formalized`) — Lean: `Brocard.Windows.six_classification` (built)
+    - [**H3.4**](branches/H-variants.md) Length 8: none (`formalized`) — Lean: `Brocard.Windows.eight_no_solution` (built)
+    - [**H3.5**](branches/H-variants.md) Length 3: a = 2, 4, 55 (`heuristic`)
+    - [**H3.6**](branches/H-variants.md) Finitely many starts for each k ≥ 5 (`heuristic`)
+    - [**H3.7**](branches/H-variants.md) Effective bound for even k ≥ 6 (`heuristic`)
+    - [**H3.8**](branches/H-variants.md) No solutions for k = 10, 12, 14, 16, 20, 24, 28, 32 (`heuristic`)
+  - [**H4**](branches/H-variants.md) Several solutions near each other (`heuristic`)
+    - [**H4.1**](branches/H-variants.md) Identity at lag four (`formalized`) — Lean: `Brocard.Windows.lag_four` (built)
+    - [**H4.2**](branches/H-variants.md) Square multipliers are large (`formalized`) — Lean: `Brocard.Windows.square_multiplier_lower` (built)
+    - [**H4.3**](branches/H-variants.md) No two solutions at q² − 1 and q² (`formalized`) — Lean: `Brocard.Windows.adjacent_square_multiplier` (built)
+    - [**H4.4**](branches/H-variants.md) The pair 7, 14 (`formalized`) — Lean: `Brocard.Windows.seven_fourteen` (built)
+    - [**H4.5**](branches/H-variants.md) Divisibility of a signed combination (`formalized`) — Lean: `Brocard.Windows.linear_block_product` (built)
+    - [**H4.6**](branches/H-variants.md) Indicator of one minus among three signs (`formalized`) — Lean: `Brocard.Windows.triple_slice` (built)
+    - [**H4.7**](branches/H-variants.md) Indicator of two minuses among four signs (`formalized`) — Lean: `Brocard.Windows.four_slice` (built)
+    - [**H4.8**](branches/H-variants.md) Sign patterns of nearby solutions (`heuristic`)
+  - [**H5**](branches/H-variants.md) Bounds on solutions of the original equation (`heuristic`)
+    - [**H5.1**](branches/H-variants.md) Same primes after dividing by 4 (`formalized`) — Lean: `Brocard.KnownBounds.normalized_prime_support` (built)
+    - [**H5.2**](branches/H-variants.md) Two perturbed square roots (`formalized`) — Lean: `Brocard.KnownBounds.moving_square_error` (built)
+    - [**H5.3**](branches/H-variants.md) A further solution has high abc quality (`heuristic`)
+    - [**H5.4**](branches/H-variants.md) Long intervals without solutions (`heuristic`)
+    - [**H5.5**](branches/H-variants.md) Lower square distance exceeds n (`heuristic`)
+    - [**H5.6**](branches/H-variants.md) Near-squares are rare with a moving tolerance (`heuristic`)
+  - [**H6**](branches/H-variants.md) Pseudosquares: when a nonsquare passes all tests (`heuristic`)
+    - [**H6.1**](branches/H-variants.md) Two-sided bounds for J(n) (`heuristic`)
+    - [**H6.2**](branches/H-variants.md) Exact minima for 6 ≤ n ≤ 25 (`computed`)

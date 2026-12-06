@@ -8,6 +8,9 @@ Kept so that later work does not go round them again.
 | G2 | Treating n! + 1 as a random integer | Arithmetic sequences need not behave randomly; it proves nothing |
 | G3 | Finiteness of smooth neighbors for a fixed prime set (Størmer) | The prime set grows with n, and the bounds are not uniform |
 | G4 | Computer search | A finite check cannot prove the statement for all n |
+| G9 | Finiteness of starts for each product length | Any of those finite sets may contain 1 |
+| G10 | A pseudosquare gives a root modulo n! | It does not fix the multiple of n! |
+| G11 | Divisors of n!/4 that are relatively close | Brocard needs a difference of exactly 1 |
 
 Also: lattice reduction on the logarithmic sums needs rigorous error bounds, and a binary
 character kernel becomes large as n grows (B5.4), so rank alone cannot finish the job.
@@ -55,3 +58,10 @@ lower bound on the omitted weight (response 4).
 Edition IV reports 61 new audited declarations (141 in all). They are kept here one claim
 per file. One private helper (`inert_factor_budget`) was made public so two files can share
 it. No statement was changed.
+
+## Formalization record, response 5
+
+Edition V reports 39 new declarations (198 in all); they are kept here one claim per file.
+Two changes of text, none of statement: `<m` and `≤m` got a space (they parse as one token
+under a full Mathlib import), and `known_seven` became `known_solutions.2.2`. The edition's
+`verify.py` replay was not copied; `scripts/variants/check_offsets.py` replaces it.
