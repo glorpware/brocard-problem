@@ -13,6 +13,8 @@ Kept so that later work does not go round them again.
 | G11 | Divisors of n!/4 that are relatively close | Brocard needs a difference of exactly 1 |
 | G12 | The smooth law of random coprime splits | It is flat for differences up to the next prime (I4.1) |
 | G13 | Randomizing the multiplier in m² − n!·j² = 1 | Pell solutions have density zero |
+| G14 | Testing k-th powers modulo primes only | 16 passes every prime and fails modulo 32 (J2.4) |
+| G15 | The density of primes 1 mod 4 alone, for fourth powers | The main terms cancel (J5.10) |
 
 Also: lattice reduction on the logarithmic sums needs rigorous error bounds, and a binary
 character kernel becomes large as n grows (B5.4), so rank alone cannot finish the job.
@@ -74,3 +76,10 @@ Edition VI reports 26 new declarations; no statement or proof text was changed. 
 `discover.py` (SymPy) was replaced by `scripts/probability/frontier_search.py` (standard
 library), which reproduces its certificates exactly; `plot_density.py` (matplotlib, a
 picture only) was not copied.
+
+## Formalization record, response 7
+
+Edition VII reports 23 new theorems; they are split into 19 claim files with no statement
+or proof text changed. Its C++ Wilson scan and its checker that calls the GMP library were
+replaced by `wilson_residues.py`, `check_wilson.py` and `check_prime_atlas.py` in
+`scripts/generalized/`; their tables equal the edition's.

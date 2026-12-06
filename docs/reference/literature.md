@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth and L79–L85 its sixth. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth and L86–L95 its seventh. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -91,6 +91,16 @@ Details were copied from the conversation and may contain errors.
 | L83 | C. Borgs, J. Chayes, S. Mertens, C. Nair, Proof of the local REM conjecture for number partitioning. https://arxiv.org/abs/cond-mat/0501760 |
 | L84 | B. Poonen, M. Stoll, A local-global principle for densities. https://math.mit.edu/~poonen/papers/pennstate.pdf |
 | L85 | C. Pomerance, Very short primality proofs. https://math.dartmouth.edu/~carlp/PDF/paper62.pdf |
+| L86 | Yi Liu (2013), Brocard's problem and variations, thesis, University of Waikato. https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/0f8185a1-1b08-4012-9edb-96f16ac09900/content |
+| L87 | E. Costa, R. Gerbicz, D. Harvey, A search for Wilson primes. https://arxiv.org/abs/1209.3436 |
+| L88 | H. Iwaniec (1978), Almost-primes represented by quadratic polynomials. https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0047/LOG_0016.pdf |
+| L89 | Bunyakovskii conjecture, Encyclopedia of Mathematics. https://encyclopediaofmath.org/wiki/Bunyakovskii_conjecture |
+| L90 | P. T. Bateman, R. A. Horn (1962), A heuristic asymptotic formula concerning the distribution of prime numbers. https://doi.org/10.1090/S0025-5718-1962-0148632-7 |
+| L91 | R. Jakimczuk (2011), On the distribution of perfect powers. https://cs.uwaterloo.ca/journals/JIS/VOL14/Jakimczuk3/jakimczuk21.html |
+| L92 | K. Kedlaya, Notes on analytic number theory, error bounds in the prime number theorem. https://kskedlaya.org/ant/chap-errorbounds2.html |
+| L93 | NIST Digital Library of Mathematical Functions, §25.15. https://dlmf.nist.gov/25.15 |
+| L94 | R. Zhang, honors thesis (Grunwald–Wang example). https://www.ihes.fr/~rzhang/files/HonorsThesis.pdf |
+| L95 | Formal Conjectures, Erdős problem 399. https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB399%C2%BB/ |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and

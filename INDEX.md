@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 113 |
+| formalized | 132 |
 | published | 0 |
 | derived | 0 |
-| computed | 16 |
-| heuristic | 154 |
-| conjecture | 6 |
+| computed | 23 |
+| heuristic | 175 |
+| conjecture | 7 |
 | refuted | 1 |
-| blocked | 12 |
+| blocked | 14 |
 
 ## Tree
 
@@ -232,6 +232,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G11**](branches/G-obstacles.md) Relative closeness of divisors (`blocked`)
   - [**G12**](branches/G-obstacles.md) Extending the split density to a difference of 1 (`blocked`)
   - [**G13**](branches/G-obstacles.md) Dilating the exact equation (`blocked`)
+  - [**G14**](branches/G-obstacles.md) Prime moduli alone miss power obstructions (`blocked`)
+  - [**G15**](branches/G-obstacles.md) Prime density alone for the quartic case (`blocked`)
 - [**H**](branches/H-variants.md) Variants, bounds and simpler equations (`heuristic`)
   - [**H1**](branches/H-variants.md) Squares near n! (`heuristic`)
     - [**H1.1**](branches/H-variants.md) An offset is a square modulo every small prime (`formalized`) — Lean: `Brocard.FactorialWindow.offset_square_mod` (built)
@@ -318,3 +320,51 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I4.5**](branches/I-probability.md) Exact counts of near-balanced splits (`heuristic`)
   - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
     - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`computed`)
+- [**J**](branches/J-generalized.md) The generalized equation n! + A = m^k (`heuristic`)
+  - [**J1**](branches/J-generalized.md) Domain and exceptional values (`heuristic`)
+    - [**J1.1**](branches/J-generalized.md) Negative exponents force a unit base (`formalized`) — Lean: `Brocard.GeneralPower.inverse_power_unit` (built)
+    - [**J1.2**](branches/J-generalized.md) No power at shift zero (`formalized`) — Lean: `Brocard.GeneralPower.factorial_ne_power` (built)
+    - [**J1.3**](branches/J-generalized.md) Classification of negative, zero, unit exponents and bases (`heuristic`)
+  - [**J2**](branches/J-generalized.md) Valuation obstructions (`heuristic`)
+    - [**J2.1**](branches/J-generalized.md) Valuation lock (`formalized`) — Lean: `Brocard.PowerShift.valuation_lock` (built)
+    - [**J2.2**](branches/J-generalized.md) Index cap from a bad valuation (`formalized`) — Lean: `Brocard.PowerShift.factorial_index_cap` (built)
+    - [**J2.3**](branches/J-generalized.md) Perfect-power shifts normalize (`formalized`) — Lean: `Brocard.PowerShift.normalize_perfect_shift` (built)
+    - [**J2.4**](branches/J-generalized.md) Local solvability at every factorial modulus (`heuristic`)
+  - [**J3**](branches/J-generalized.md) Higher powers keep away from factorials (`heuristic`)
+    - [**J3.1**](branches/J-generalized.md) Exponent reduction (`formalized`) — Lean: `Brocard.GeneralPower.exponent_cover` (built)
+    - [**J3.2**](branches/J-generalized.md) Square block (`formalized`) — Lean: `Brocard.GeneralPower.small_square_block` (built)
+    - [**J3.3**](branches/J-generalized.md) Quartic size certificate (`formalized`) — Lean: `Brocard.GeneralPower.quartic_window_certificate` (built)
+    - [**J3.4**](branches/J-generalized.md) Half-index window (`heuristic`)
+    - [**J3.5**](branches/J-generalized.md) Large indices, from published estimates (`heuristic`)
+    - [**J3.6**](branches/J-generalized.md) Finite part of the window (`computed`)
+    - [**J3.7**](branches/J-generalized.md) Below half the index only positive square shifts remain (`heuristic`)
+    - [**J3.8**](branches/J-generalized.md) All higher-power solutions with |A| ≤ 200 (`computed`)
+    - [**J3.9**](branches/J-generalized.md) Quartic mass comparison (`computed`)
+  - [**J4**](branches/J-generalized.md) Prime shifts (`heuristic`)
+    - [**J4.1**](branches/J-generalized.md) Elementary cutoff for prime shifts (`formalized`) — Lean: `Brocard.PrimeShift.index_lt_twice` (built)
+    - [**J4.2**](branches/J-generalized.md) The base is rough (`formalized`) — Lean: `Brocard.PrimeShift.rough_base` (built)
+    - [**J4.3**](branches/J-generalized.md) Middle Wilson condition (`formalized`) — Lean: `Brocard.PrimeShift.middle_wilson` (built)
+    - [**J4.4**](branches/J-generalized.md) Reflected Wilson condition (`formalized`) — Lean: `Brocard.PrimeShift.upper_wilson` (built)
+    - [**J4.5**](branches/J-generalized.md) Prime powers in the exponent (`formalized`) — Lean: `Brocard.PrimeShift.exponent_prime_power` (built)
+    - [**J4.6**](branches/J-generalized.md) Even exponents need large prime shifts (`heuristic`)
+    - [**J4.7**](branches/J-generalized.md) Prime-shift atlas (`computed`)
+    - [**J4.8**](branches/J-generalized.md) Wilson residues 0 and 1 (`computed`)
+    - [**J4.9**](branches/J-generalized.md) Three index lines up to 2·10^13 (`heuristic`)
+    - [**J4.10**](branches/J-generalized.md) Strips of fixed distance (`heuristic`)
+    - [**J4.11**](branches/J-generalized.md) Infinitely many prime shifts at fixed n and k (`conjecture`)
+    - [**J4.12**](branches/J-generalized.md) Almost-prime shifts exist (`heuristic`)
+    - [**J4.13**](branches/J-generalized.md) Bateman–Horn counts match small data (`heuristic`)
+  - [**J5**](branches/J-generalized.md) Shifts that are powers (`heuristic`)
+    - [**J5.1**](branches/J-generalized.md) Primes of the primitive cofactor (`formalized`) — Lean: `Brocard.EqualPowers.homogeneous_order_support` (built)
+    - [**J5.2**](branches/J-generalized.md) The ramified prime appears once (`formalized`) — Lean: `Brocard.EqualPowers.ramified_prime_once` (built)
+    - [**J5.3**](branches/J-generalized.md) Gap between signed cubes (`formalized`) — Lean: `Brocard.EqualPowers.signed_cube_gap` (built)
+    - [**J5.4**](branches/J-generalized.md) Cubic mass bound (`formalized`) — Lean: `Brocard.EqualPowers.cubic_mass_bound` (built)
+    - [**J5.5**](branches/J-generalized.md) Quartic mass bound (`formalized`) — Lean: `Brocard.EqualPowers.quartic_mass_bound` (built)
+    - [**J5.6**](branches/J-generalized.md) Barfield's example (`formalized`) — Lean: `Brocard.EqualPowers.barfield_example` (built)
+    - [**J5.7**](branches/J-generalized.md) Common factors must grow (`heuristic`)
+    - [**J5.8**](branches/J-generalized.md) Small equal-power differences (`computed`)
+    - [**J5.9**](branches/J-generalized.md) n! + 1 is never a higher power (`heuristic`)
+    - [**J5.10**](branches/J-generalized.md) Exponential bias modulo 4 (`heuristic`)
+  - [**J6**](branches/J-generalized.md) Counting when the shift is random (`heuristic`)
+    - [**J6.1**](branches/J-generalized.md) Möbius counting of perfect powers (`heuristic`)
+    - [**J6.2**](branches/J-generalized.md) Counts at n = 10 (`computed`)
