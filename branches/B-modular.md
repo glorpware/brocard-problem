@@ -115,16 +115,16 @@ local product identities as hypotheses; their derivation from b = a + 1 is not h
 
 ### B5.7–B5.10 The upper square class (heuristic)
 
-- B5.7: write b = d·v² with d squarefree. The even-exponent coordinates can be eliminated
+- B5.7 (unreviewed): write b = d·v² with d squarefree. The even-exponent coordinates can be eliminated
   from the quadratic matrix, so it directly constrains d, and d = 1 exactly when the Pell
   index is even (A6.16).
-- B5.8: when D ≡ 3 (mod 4) and 4 | n!/4, a nontrivial d gives an element of 4-rank in the
+- B5.8 (unreviewed): when D ≡ 3 (mod 4) and 4 | n!/4, a nontrivial d gives an element of 4-rank in the
   class group of Q(√−D) (Stevenhagen's criterion, not read here). So 4-rank zero forces
   even index.
 - B5.9 (one method): the projected kernel is zero for every 475 ≤ n ≤ 4000. Combined with
   B5.7 a solution there would have even index. Dimension 1 occurs at 22 smaller n, last
   at 474.
-- B5.10: rows from primes not dividing 2D can never settle all classes: they leave at
+- B5.10 (unreviewed): rows from primes not dividing 2D can never settle all classes: they leave at
   least (2 log 2 − 1 + o(1))·π(n) dimensions. A witness search must first use the primes
   dividing 2D.
 
@@ -166,7 +166,7 @@ Proof idea: in Wilson's theorem pair each j ≤ h with p − j ≡ −j.
 
 Lean: `Brocard.HalfWilson.signed_half_factorial`.
 
-### B7.2 Two infinite families of nonsolutions
+### B7.2 Two families of nonsolutions
 
 Plain statement: n! + 1 is not a square if 2n + 3 is a prime ≡ 7 (mod 12), or if n > 0
 and 2n + 5 is a prime ≡ 5 (mod 12).
@@ -230,8 +230,8 @@ Lean: `Brocard.Descent.root_class_row` (with `square_of_square_one`).
 
 ### B8.2 Exponents of a block of t
 
-Plain statement: for coprime a and t, a prime of t has exponent in a·t² twice its
-exponent in t; and if a + 1 = t², a prime with odd exponent in a·t² gives t² ≡ 1.
+Plain statement: for coprime a and t, a prime of t has exponent in a·t² twice its exponent
+in t; and if a + 1 = t², a prime p with odd exponent in a·t² gives t² ≡ 1 (mod p).
 
 Proof idea: an odd exponent cannot come from t², so the prime divides a.
 
@@ -288,9 +288,11 @@ Lean: `Brocard.PrimeMatrix.terminal_exponent`.
 
 ### B8.11 Rank from a second moment
 
-Plain statement: if every subset of columns with the same quadratic signature produces a large character
-sum and the sums have bounded mean square, then there are many signatures, so the rank
-is large.
+Plain statement: suppose the k-element subsets of Q have at most 2^R signatures, each
+subset x has W(signature of x, x) equal to the binomial coefficient C(P, j), and for each
+signature y the sum of W(y, x)² over all subsets x is at most B. Then C(|Q|, k)·C(P, j)² ≤
+2^R·B. That R is the binary rank of the symbol matrix and that W obeys these bounds are
+assumptions.
 
 Proof idea: count subsets per signature class.
 

@@ -1,8 +1,11 @@
 import Mathlib
 
 /-!
-Claim B8.11: the counting inequality that turns a second-moment bound for quadratic symbols
-into a lower bound for the binary rank.
+Claim B8.11: suppose the k-element subsets of Q have at most 2^R signatures, each subset x
+has W(signature of x, x) equal to the binomial coefficient C(P, j), and for each signature
+y the sum of W(y, x)² over all subsets x is at most B. Then C(|Q|, k)·C(P, j)² ≤ 2^R·B.
+That R is the binary rank of the symbol matrix and that W obeys these bounds are
+assumptions.
 -/
 
 namespace Brocard.PrimeMatrix

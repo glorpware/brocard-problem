@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Claim A8.16: the system of real inequalities behind the prime-mass argument has no solution.
+Claim A8.16: there are no reals with n > 0, α ≥ 0, n(z − 1) ≤ L, αL − 2 ≤ V, V ≤ z + nU, U
+≤ βz + e and n(α + e) + z + 2 < n(α − β)z.
 -/
 
 namespace Brocard.OddPowers

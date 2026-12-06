@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Claim K5.1: n·D·(E−1) = (n+1)²(D−1) has only two natural solutions (D, E).
+Claim K5.1: for naturals n ≥ 2 and D > 1, n·D·(E−1) = (n+1)²(D−1) only for (D, E) = (n+1,
+n+2) or ((n+1)², n+3).
 -/
 
 namespace Brocard.LogRun

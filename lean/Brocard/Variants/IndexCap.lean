@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Claim H1.17: a gap inequality den·n² ≤ num·A valid from n = 6 bounds n by max(5, √(num·A/den)).
+Claim H1.17: for den > 0, a gap inequality den·n² ≤ num·A valid from n = 6 bounds n by
+max(5, √(num·A/den)), with division and root rounded down.
 -/
 
 namespace Brocard.SharpBoundary

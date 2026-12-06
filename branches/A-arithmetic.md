@@ -239,10 +239,10 @@ Berend–Harmse instead.
 
 ### A6.15–A6.18 Related deductions (heuristic)
 
-- A6.15: x² − D_n·y² = −1 is solvable only for n = 2 and 6.
-- A6.16: a solution has even index exactly when b = (m + 1)/2 is a square.
-- A6.17: a second proof, via primes ≡ ±1 (mod ℓ), that no prime ℓ ≥ 5 divides k.
-- A6.18: the index bound also holds in the full ring of integers; if D ≡ 5 (mod 8) and
+- A6.15 (unreviewed): x² − D_n·y² = −1 is solvable only for n = 2 and 6.
+- A6.16 (unreviewed): a solution has even index exactly when b = (m + 1)/2 is a square.
+- A6.17 (unreviewed): a second proof, via primes ≡ ±1 (mod ℓ), that no prime ℓ ≥ 5 divides k.
+- A6.18 (unreviewed): the index bound also holds in the full ring of integers; if D ≡ 5 (mod 8) and
   the unit has half-integer coordinates, no large solution can come from that field.
 
 ### A6.19 Capacity test (heuristic: one method)
@@ -275,8 +275,9 @@ reaches n = 5000 with the same outcome, matching the conversation's C++ output.
 Plain statement: let b = a + 1 and let the prime p divide the product ab exactly once.
 If a = c·u², then −c is a square modulo p. If b = c·u², then c is a square modulo p.
 
-Proof idea: p cannot divide the factor written as c·u², or it would divide it twice.
-So p divides the other factor, which turns b = a + 1 into an equation modulo p.
+Proof idea: if p divides c, then c is 0 modulo p and there is nothing to prove. Otherwise
+p cannot divide c·u², or it would divide u and so divide the product twice. So p divides
+the other factor, which turns b = a + 1 into an equation modulo p.
 
 Lean: `Brocard.InertKernel.kernel_square_classes`.
 
@@ -301,9 +302,9 @@ Plain statement: for solutions u, w of one Pell equation, (x(u) + 1)·(x(u·w²)
 square, and the two x-coordinates have the same parity. Here x(·) is the first
 coordinate.
 
-Proof idea: both facts are polynomial identities that follow from the norm equations of
-u and w. So all odd powers of the fundamental solution have the same squarefree part of
-(x + 1)/2.
+Proof idea: both facts are polynomial identities that follow from the norm equations of u
+and w. So all odd powers of the fundamental solution have x + 1 in the same square class;
+when x₁ is odd, the squarefree parts of (x + 1)/2 agree.
 
 Lean: `Brocard.Descent.trace_odd_power` (with `trace_odd_class`, `trace_odd_parity`).
 
@@ -330,8 +331,8 @@ Lean: `Brocard.Distribution.exact_valuation_interval`.
 
 ### A7.3 Large primes
 
-Plain statement: if n < h·(p − 1) and the exponent of p in n! is r modulo h, then it is
-exactly r.
+Plain statement: if n < h·(p − 1) and the exponent of p in n! leaves remainder r on
+division by h, then it is exactly r.
 
 Proof idea: the exponent is below h, so it equals its own remainder.
 
@@ -366,8 +367,8 @@ ranking holds for 117 ≤ n ≤ 10000 (one method with sampled cross-checks).
 
 ### A8.1 Three successive integers
 
-Plain statement: a prime above 2 divides at most one of r, r + 1, r + 2, and its exponent
-in r·(r + 1)²·(r + 2) is the sum of the three contributions.
+Plain statement: a prime above 2 divides at most one of r, r + 1, r + 2, and for r > 0 its
+exponent in r·(r + 1)²·(r + 2) is the sum of the three contributions.
 
 Proof idea: two of the numbers differ by 1 or 2.
 
@@ -432,9 +433,10 @@ Lean: `Brocard.QuarticDepth.brown_square_neighbor_iff`.
 
 ### A8.8 Square neighbors, given two prime bounds
 
-Plain statement: let θ(x) be the sum of log p over primes p ≤ x with p ≡ 5 (mod 8).
-Assume Ramaré and Rumely's two bounds for |θ(y) − y/4|. Then the conclusion of A8.7
-holds.
+Plain statement: let θ(x) be the sum of log p over primes p ≤ x with p ≡ 5 (mod 8). Assume
+|θ(y) − y/4| ≤ 2.072·√x for 1 ≤ y ≤ x ≤ 10¹⁰, and |θ(y) − y/4| ≤ 0.00456·x/4 for 1 ≤ y ≤ x
+with x ≥ 10¹⁰ (forms derived from Ramaré and Rumely's bounds; the source has not been
+read). Then the conclusion of A8.7 holds.
 
 Proof idea: the bounds make θ(n) > θ(n/2) for n > 1200, so a prime lies in between; 613
 covers 1000 < n ≤ 1200.
@@ -443,11 +445,11 @@ Lean: `Brocard.ThetaDepth.brown_square_neighbor_of_theta`.
 
 ### A8.9–A8.11 Perfect powers (heuristic: sources not read)
 
-- A8.9: with those published bounds, only (4, 5) has a square neighbor.
-- A8.10: for large solutions neither m − 1 nor m + 1 is a perfect power of any exponent,
+- A8.9 (unreviewed): with those published bounds, only (4, 5) has a square neighbor.
+- A8.10 (unreviewed): for large solutions neither m − 1 nor m + 1 is a perfect power of any exponent,
   even one varying with n. Exponents dividing a prime's full exponent carry only about
   1/h of the mass (A7.5). No numerical cutoff for odd h.
-- A8.11: at a large doubled solution n! = 4t²(t² − 1), none of t − 1, t, t + 1 is a
+- A8.11 (unreviewed): at a large doubled solution n! = 4t²(t² − 1), none of t − 1, t, t + 1 is a
   perfect power; each of t ± 1 carries a quarter of the mass in odd exponents. A model
   using only mass and size cannot push the support bound past √n.
 
@@ -484,8 +486,9 @@ Lean: `Brocard.Stability.triple_coordinates` (with `triple_gcd`).
 Plain statement: if F = A·(s·u)² and p has the same exponent in u as in k, then the full
 power of p in F divides A·(s·k)².
 
-Proof idea: compare exponents term by term. The equality for u is assumed; for p ≥ 5 it is
-Sanna's theorem on Lucas sequences.
+Proof idea: compare exponents term by term. The equality for u is assumed; in the Pell
+setting it is expected from Sanna's theorem on Lucas sequences for primes p ≥ 5 that
+divide A (not read here).
 
 Lean: `Brocard.Stability.block_dvd` (with `valuation_split`).
 
@@ -556,8 +559,9 @@ Lean: `Brocard.OddPowers.remaining_exponents`.
 
 ### A8.16 The mass inequality
 
-Plain statement: the real inequalities relating the size of a cyclotomic factor to the prime mass
-available to it cannot all hold when the stated margin is positive.
+Plain statement: there are no reals with n > 0, α ≥ 0, n(z − 1) ≤ L, αL − 2 ≤ V, V ≤ z +
+nU, U ≤ βz + e and n(α + e) + z + 2 < n(α − β)z. The last inequality is the margin; the
+others are the bounds relating a cyclotomic factor to the prime mass available to it.
 
 Proof idea: chain the bounds and compare with the margin.
 
@@ -566,7 +570,8 @@ bounds themselves are hypotheses.
 
 ### A8.17–A8.19
 
-- A8.17 (heuristic: sources not read): for every solution, (m − 1)/2 = u^h forces h = 3,
+- A8.17 (heuristic: sources not read): for every solution and u, h ≥ 2, (m − 1)/2 = u^h forces h = 3,
+ 
   and (m + 1)/2 = u^h forces h to be 2, 3, 4, 6 or 12. A cyclotomic factor of u^h ∓ 1
   needs more prime mass than primes ≡ 1 (mod k) supply; k = 8 is the equal case, settled
   by an explicit constant term. Only exponent 2 occurs in a known solution (36 = 6²).
@@ -590,8 +595,9 @@ Lean: `Brocard.Packing.coordinate_dvd_iff`.
 
 ### A9.10 A second square must be the next one
 
-Plain statement: suppose n! + 1 = m² and m is the first or second Pell solution. If also
-n! = s²(x² − 1) with s ≥ 1 and x ≥ 2, then s = 1 or s·x = m + 1.
+Plain statement: write n! = DY² with D squarefree, and suppose (m, Y) is the first or
+second power of the fundamental solution of x² − Dy² = 1. If also n! = s²(x² − 1) with s ≥
+1 and x ≥ 2, then s = 1 or s·x = m + 1.
 
 Proof idea: s corresponds to a power j of the fundamental solution with j dividing the index.
 
@@ -599,9 +605,9 @@ Lean: `Brocard.Packing.factorial_cofactor_classification`.
 
 ### A9.11 and A9.12 (heuristic)
 
-- A9.11: representations n! = s²(x² − 1) at a Brown index correspond to the divisors of
+- A9.11 (unreviewed): representations n! = s²(x² − 1) at a Brown index correspond to the divisors of
   the Pell index, so by A6.14 there are one or two at large n (7! + 12² = 72²).
-- A9.12: for any n the number of representations is O(√log n), by counting all indices at
+- A9.12 (unreviewed): for any n the number of representations is O(√log n), by counting all indices at
   once with Euler's totient; an integer bound gives at most 5 for n ≤ 5000.
 
 ## A10 Squares near the root m (response 4)
@@ -619,8 +625,8 @@ Lean: `Brocard.RootShift.prime_excludes`.
 
 ### A10.2 Shifts u² ± 1 pass every smooth modulus
 
-Plain statement: for c = u² ± 1 and n ≥ 12u, the congruence (w² − c)² − 1 ≡ n! has a solution modulo
-every power of every prime p ≤ n.
+Plain statement: for an integer u ≥ 1, a shift c = u² ± 1 and n ≥ 12u, the congruence (w²
+− c)² − 1 ≡ n! has a solution modulo every power of every prime p ≤ n.
 
 Proof idea: u is a simple root of the polynomial, and its slope is small enough to divide into n!,
 so the root lifts. Local tests with small primes can never exclude these shifts.
@@ -672,8 +678,8 @@ Lean: `Brocard.RootShift.shift_three_not_sixth`.
 
 ### A10.8 The companion p + 2
 
-Plain statement: let m = w² + p + 1 with p + 2 ≤ n, and q a proper prime divisor of p + 2 modulo which 2
-is not a square. Then q has even exponent in p + 2.
+Plain statement: let n! + 1 = m² and m = w² + p + 1 with p + 2 ≤ n, and q a proper prime
+divisor of p + 2 modulo which 2 is not a square. Then q has even exponent in p + 2.
 
 Proof idea: an odd exponent would exceed the budget of A10.5.
 
@@ -698,8 +704,8 @@ Lean: `Brocard.WilsonEdges.sixteen_mul_dvd`.
 
 ### A10.11 The odd part of s − 1
 
-Plain statement: if a solution has m = w² + s with s ≥ 2 and n! has enough factors of 2, the odd part
-of s − 1 is 5 or 7 modulo 8.
+Plain statement: if n! + 1 = m², m = w² + s with s ≥ 2, and 2^(v₂(s−1)+4) and
+2^(v₂(s+1)+4) both divide n!, then the odd part of s − 1 is 5 or 7 modulo 8.
 
 Proof idea: m is ±1 to high 2-adic precision, so −s ± 1 behaves like a square there.
 
@@ -769,8 +775,8 @@ Lean: `Brocard.LowerGap.lower_square_linear`.
 
 ### A11.1 Parities are binary digits
 
-Plain statement: for a prime p with T < p², the parity of the exponent of p in (T/2^i)! is the i-th
-binary digit of T/p.
+Plain statement: for a prime p with T < p², the parity of the exponent of p in ⌊T/2^i⌋! is
+the i-th binary digit of ⌊T/p⌋.
 
 Proof idea: that exponent is the quotient of T/2^i by p.
 
@@ -787,8 +793,8 @@ Lean: `Brocard.Dyadic.all_32_profiles`.
 
 ### A11.3–A11.5 (heuristic: sources not read)
 
-- A11.3: each of the 2^s parity vectors over n!, (2n)!, … carries a 2^(−s) share of the
+- A11.3 (unreviewed): each of the 2^s parity vectors over n!, (2n)!, … carries a 2^(−s) share of the
   mass of n!.
-- A11.4: the squarefree parts of n! and (2n)! share primes of total logarithm about
+- A11.4 (unreviewed): the squarefree parts of n! and (2n)! share primes of total logarithm about
   (3/2·log 2 − π/4)·n, a different law from A11.3.
-- A11.5: two factorials a! < b! have the same squarefree part only if b = a + 1 is a square.
+- A11.5 (unreviewed): two factorials a! < b! have the same squarefree part only if b = a + 1 is a square.

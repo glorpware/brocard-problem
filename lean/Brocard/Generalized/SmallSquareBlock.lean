@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Claim J3.2: if 2h ≤ n then h² divides n!.
+Claim J3.2: if h > 0 and 2h ≤ n then h² divides n!.
 -/
 
 namespace Brocard.GeneralPower

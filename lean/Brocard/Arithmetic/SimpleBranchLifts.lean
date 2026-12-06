@@ -1,8 +1,8 @@
 import Mathlib
 
 /-!
-Claim A10.2: for a shift c = u² ± 1 and n ≥ 12u, the congruence (w² − c)² − 1 ≡ n! has a
-solution modulo every power of every prime p ≤ n.
+Claim A10.2: for an integer u ≥ 1, a shift c = u² ± 1 and n ≥ 12u, the congruence (w² −
+c)² − 1 ≡ n! has a solution modulo every power of every prime p ≤ n.
 -/
 
 namespace Brocard.RootShift

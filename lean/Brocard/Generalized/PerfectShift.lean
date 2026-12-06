@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Claim J2.3: if A = a^k divides F and m^k = F + A, then a divides m.
+Claim J2.3: if k ≠ 0, A = a^k divides F and m^k = F + A, then a divides m.
 -/
 
 namespace Brocard.PowerShift

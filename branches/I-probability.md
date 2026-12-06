@@ -38,11 +38,11 @@ same file gives the total mass 1 − 1/(K+1) up to K.
 
 ### I1.4–I1.6 (heuristic)
 
-- I1.4: a uniform n up to X is a solution with probability B(X)/X, which tends to 0 by the
+- I1.4 (unreviewed): a uniform n up to X is a solution with probability B(X)/X, which tends to 0 by the
   published counting bound. Through 10 it is 3/10; a uniform root up to 2000 gives 3/2000.
-- I1.5: under the telescoping law the success probability lies in
+- I1.5 (unreviewed): under the telescoping law the success probability lies in
   [17/168, 17/168 + 1/(K+1)] for any complete search to K.
-- I1.6: under logarithmic sampling it decays like a constant over log X.
+- I1.6 (unreviewed): under logarithmic sampling it decays like a constant over log X.
 
 ## I2 Random-dilation models
 
@@ -75,12 +75,12 @@ Lean: `Brocard.Dilation.scaled_cell_separation`.
 
 ### I2.4–I2.6 (heuristic)
 
-- I2.4: the model chance at n is about 1/(2√n!) (square spacing) or 2^π(n)/√n! (also
+- I2.4 (unreviewed): the model chance at n is about 1/(2√n!) (square spacing) or 2^π(n)/√n! (also
   keeping the congruences at primes up to n). Indices behave independently except the
   pairs q² − 1, q², whose factorials differ by a square.
-- I2.5: looking forward from n = 7, the models give any later hit 0.37% or 11.57%. Almost
+- I2.5 (unreviewed): looking forward from n = 7, the models give any later hit 0.37% or 11.57%. Almost
   all of it sits on indices already excluded.
-- I2.6: beyond 10¹⁵ both tails are below 10^(−7.27·10¹⁵). This is the models'
+- I2.6 (unreviewed): beyond 10¹⁵ both tails are below 10^(−7.27·10¹⁵). This is the models'
   extrapolation, not a measure of confidence in the conjecture.
 
 | n | spacing | factorial primes |

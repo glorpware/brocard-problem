@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Claim A7.3: if n < h·(p − 1) then v_p(n!) ≡ r (mod h) forces v_p(n!) = r.
+Claim A7.3: if n < h·(p − 1) and the exponent of p in n! leaves remainder r on division by
+h, then it is exactly r.
 -/
 
 namespace Brocard.Distribution

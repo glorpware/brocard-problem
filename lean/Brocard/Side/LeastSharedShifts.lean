@@ -3,7 +3,9 @@ import Brocard.Side.FactorialPairCutoff
 import Brocard.Side.NoSeventhCubeDifference
 
 /-!
-Claim N2.9: the only shared shifts with |p| ≤ 11664 are −10044 and 11664 at 8!, 9!.
+Claim N2.9: among consecutive factorials (j+1)!, (j+2)! with j ≥ 1, j + 2 = a^k, a ≥ 2 and
+k ≥ 2, the only nonzero p with |p| ≤ 11664 making both shifted values k-th powers are
+−10044 and 11664, at 8! and 9!.
 -/
 
 namespace Brocard.RatioGap

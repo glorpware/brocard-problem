@@ -27,7 +27,7 @@ statuses are in [INDEX.md](../INDEX.md). The pages cited below were fetched and 
 
 ## S3 Factorials modulo a prime
 
-- S3.1: a claimed lower bound p^(8/15) for the number of distinct residues. It starts
+- S3.1 (unreviewed): a claimed lower bound p^(8/15) for the number of distinct residues. It starts
   from (n+2)! = (n+1)! + ((n+1)!)²/n!, which is immediate since (n+1)!²/n! = (n+1)!·(n+1).
 - S3.2 (**analogy** with B and I): in a random model that keeps only "neighbours differ",
   hit counts are Poisson. The same paper states as open (Stauduhar's conjecture) that the
