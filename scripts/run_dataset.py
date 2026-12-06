@@ -72,7 +72,11 @@ def store_table(connection: sqlite3.Connection, name: str, path: Path) -> int:
 
 ################################################################
 def run(
-    scripts: Path, commands: list[str], output: Path, reference: Path | None
+    scripts: Path,
+    commands: list[str],
+    output: Path,
+    reference: Path | None,
+    inputs: list[Path],
 ) -> list[str]:
     """Run the commands and write the database; return report lines."""
     database = output / f"{output.name}.sqlite3"
@@ -83,6 +87,8 @@ def run(
         work = Path(temporary)
         for script in scripts.glob("*.py"):
             shutil.copy(script, work / script.name)
+        for given in inputs:
+            shutil.copy(given, work / given.name)
         for command in commands:
             done = subprocess.run(
                 [sys.executable, *shlex.split(command)],
@@ -101,12 +107,18 @@ def run(
             connection.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
             meta = {"format_version": str(FORMAT_VERSION)}
             meta["commands"] = "\n".join(commands)
+            for given in inputs:
+                digest = hashlib.sha256(given.read_bytes()).hexdigest()
+                meta[f"input-sha256:{given.name}"] = digest
             for command in commands:
                 script = scripts / shlex.split(command)[0]
                 digest = hashlib.sha256(script.read_bytes()).hexdigest()
                 meta[f"sha256:{script.name}"] = digest
             connection.executemany("INSERT INTO meta VALUES (?, ?)", meta.items())
+            given_names = {given.name for given in inputs}
             for produced in sorted(work.glob("*.csv")):
+                if produced.name in given_names:
+                    continue
                 count = store_table(connection, produced.stem, produced)
                 line = f"table {produced.stem}: {count} rows"
                 other = None if reference is None else reference / produced.name
@@ -129,10 +141,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scripts", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--reference", type=Path)
+    parser.add_argument(
+        "--input",
+        type=Path,
+        action="append",
+        default=[],
+        help="a file the commands read; copied next to the scripts",
+    )
     parser.add_argument("commands", nargs="+")
     arguments = parser.parse_args(argv)
     for line in run(
-        arguments.scripts, arguments.commands, arguments.output, arguments.reference
+        arguments.scripts,
+        arguments.commands,
+        arguments.output,
+        arguments.reference,
+        arguments.input,
     ):
         print(line)
     return 0

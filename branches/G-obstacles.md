@@ -32,3 +32,14 @@ not refereed). A sieve has to use size or ordering, or orders that grow with n.
 
 Edition II reports 33 declarations with standard axioms. Its new modules are kept here,
 one theorem per file; all built on the first attempt on the pinned versions.
+
+### G7 The right shift by three (blocked)
+
+For p = 2h + 1 ≡ 1 (mod 4), (h + 3)! + 1 is a square modulo every power of p (B7.3,
+checked in Lean). Higher powers of that prime can never turn it into a certificate.
+
+## Formalization record, response 3
+
+Edition III reports 80 audited declarations. Its 47 new ones are kept here, one claim per
+file. Two private or cross-module helpers needed an added import; one helper
+(`midpoint_zero`) was made public so two files can share it. No statement was changed.

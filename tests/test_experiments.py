@@ -95,3 +95,21 @@ def test_dataset_runner_converts_and_compares(tmp_path: Path) -> None:
     connection = sqlite3.connect(tmp_path / "out" / "out.sqlite3")
     assert connection.execute("SELECT big FROM t").fetchone()[0] == "9" * 30
     connection.close()
+
+
+################################################################
+def test_half_certificate_verifier_rejects_a_wrong_row(tmp_path: Path) -> None:
+    """A true nonresidue certificate passes and a false one fails."""
+    for name, n, expected in (("good", 2, 0), ("bad", 4, 1)):
+        database = tmp_path / f"{name}.sqlite3"
+        connection = sqlite3.connect(database)
+        with connection:
+            connection.execute("CREATE TABLE certificates (n INTEGER, p INTEGER)")
+            connection.execute("INSERT INTO certificates VALUES (?, 7)", (n,))
+        connection.close()
+        done = subprocess.run(
+            [sys.executable, str(SCRIPTS / "modular/verify_half.py"), str(database)],
+            capture_output=True,
+            check=False,
+        )
+        assert done.returncode == expected

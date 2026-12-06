@@ -37,6 +37,12 @@ the conversation's numbering (response 1, section 8).
 | K10 | Wilson-prime condition at the first offset, and the composite-offset obstruction, matter for growing windows | edition II INDEX | B3.2, B3.4 |
 | K11 | Compare log R_n with (1/4)·log n!, keeping the exact 2-adic correction | edition II ANALYTIC A.5 | Next analytic question for the doubled case |
 | K12 | Lucas-sequence and Pell-number variants of the equation are solved (Laishram–Luca–Sias; Taşçı–Sevgi) | edition II ANALYTIC A.5 | Comparison problems with fixed discriminant |
+| K13 | Use class-number information on the actual sign of h! (±1 when p ≡ 3 mod 4) | edition III neighbor/ §5 | Could add exclusion families |
+| K14 | Move the four exceptional square-class identities to n! + A by studying A² + c², a Pythagorean family | edition III neighbor/ §5 | Generalization of B7 |
+| K15 | A rate for the uniform error in A7.5; the lower bound is of order 1/log n | edition III INDEX | Would turn perfect-power exclusions into finite checks |
+| K16 | Count nontrivial characters left by the class-group test rather than collecting regulators; record the last nonzero kernel and its weight | edition III INDEX | Where B5.11 and B8.7 could break |
+| K17 | Simultaneously enforce the differences 1 and 2 among t − 1, t, t + 1 | edition III quartic/ Q2 | Mass and size data alone cannot go past √n |
+| K18 | Schlage-Puchta studied valuations at two fixed primes as n varies (L51), a different measure from A7 | edition III SOURCES | Possible link |
 
 ## Discarded
 

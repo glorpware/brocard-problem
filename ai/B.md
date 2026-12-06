@@ -10,3 +10,5 @@ B3.2 h no fixed offset window; B3.3 computed witness q<=n+256, all n<=1e5 but 4,
 B5.6 F Characters.assignment_row. B5.7 h projection d=sf(b), d=1<=>even index; B5.8 h 4-rank 0 => even; B5.9 h ker0 for 475..4000 (last exc 474); B5.10 h unramified rows alone leave >=(2log2-1)π(n)
 B6.1 h fixed even H: false splits (b<a) lower density>=1/(2H); B6.2 h order|60 exact to 350, false b=2^780 at 787; B6.3 h conditional density 1 (preprint)
 todo: referee B3,B5.1,B5.7,B6.1; formalize matrix from legendreSym
+B5.11 h #classes of sf(b) <= |C/(2C+C[2]+S_n)|; only n=58 survives to 100
+sub-digests: ai/B7.md B8.md

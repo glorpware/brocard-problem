@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 19 |
+| formalized | 47 |
 | published | 0 |
 | derived | 0 |
-| computed | 4 |
-| heuristic | 75 |
-| conjecture | 5 |
+| computed | 8 |
+| heuristic | 94 |
+| conjecture | 6 |
 | refuted | 1 |
-| blocked | 5 |
+| blocked | 6 |
 
 ## Tree
 
@@ -38,6 +38,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)
     - [**A5.3**](branches/A-arithmetic.md) Even-exponent blocks carry half the mass (`heuristic`)
     - [**A5.4**](branches/A-arithmetic.md) Lower bounds for the squarefree parts of the two factors (`heuristic`)
+    - [**A5.5**](branches/A-arithmetic.md) Square classes forced by a prime occurring once (`formalized`) — Lean: `Brocard.InertKernel.kernel_square_classes` (built)
+    - [**A5.7**](branches/A-arithmetic.md) Inert primes for small kernels up to 16·10^9 (`computed`)
+    - [**A5.6**](branches/A-arithmetic.md) Squarefree parts of the factors exceed 600 (`heuristic`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
@@ -60,6 +63,36 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.19**](branches/A-arithmetic.md) Capacity test for the even index (`heuristic`)
     - [**A6.20**](branches/A-arithmetic.md) Doubled case up to n = 10000 (`computed`)
     - [**A6.21**](branches/A-arithmetic.md) Fixed-coefficient neighbor models (`heuristic`)
+    - [**A6.22**](branches/A-arithmetic.md) Odd Pell powers share a square class (`formalized`) — Lean: `Brocard.Descent.trace_odd_power` (built)
+  - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
+    - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
+    - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)
+    - [**A7.3**](branches/A-arithmetic.md) Large primes: a residue is an exact exponent (`formalized`) — Lean: `Brocard.Distribution.large_prime_residue` (built)
+    - [**A7.4**](branches/A-arithmetic.md) Quantifier step of the uniform estimate (`formalized`) — Lean: `Brocard.Distribution.uniform_from_fixed_and_tail` (built)
+    - [**A7.5**](branches/A-arithmetic.md) Uniform distribution of exponent mass (`heuristic`)
+    - [**A7.6**](branches/A-arithmetic.md) The three heaviest exponents (`heuristic`)
+  - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
+    - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
+    - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
+    - [**A8.3**](branches/A-arithmetic.md) Exponent 2 mod 4 in the middle (`formalized`) — Lean: `Brocard.QuarticDepth.two_mod_four_middle` (built)
+    - [**A8.4**](branches/A-arithmetic.md) Near-saturation passes to subfamilies (`formalized`) — Lean: `Brocard.QuarticDepth.band_mass_lower_bound` (built)
+    - [**A8.5**](branches/A-arithmetic.md) Neighbor exponents (`formalized`) — Lean: `Brocard.QuarticDepth.brown_neighbor_valuation` (built)
+    - [**A8.6**](branches/A-arithmetic.md) A prime 5 mod 8 forbids square neighbors (`formalized`) — Lean: `Brocard.QuarticDepth.factorial_neighbors_not_squares` (built)
+    - [**A8.7**](branches/A-arithmetic.md) Square neighbors, given the primes (`formalized`) — Lean: `Brocard.QuarticDepth.brown_square_neighbor_iff` (built)
+    - [**A8.8**](branches/A-arithmetic.md) Square neighbors, given two prime bounds (`formalized`) — Lean: `Brocard.ThetaDepth.brown_square_neighbor_of_theta` (built)
+    - [**A8.9**](branches/A-arithmetic.md) Only (4,5) has a square neighbor (`heuristic`)
+    - [**A8.10**](branches/A-arithmetic.md) No neighbor of a large solution is a perfect power (`heuristic`)
+    - [**A8.11**](branches/A-arithmetic.md) The doubled case: t−1, t, t+1 (`heuristic`)
+    - [**A8.12**](branches/A-arithmetic.md) Support bounds in the doubled case up to n = 2500 (`computed`)
+  - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
+    - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
+    - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)
+    - [**A9.3**](branches/A-arithmetic.md) A prime block survives the cofactor (`formalized`) — Lean: `Brocard.Stability.block_dvd` (built)
+    - [**A9.4**](branches/A-arithmetic.md) High index needs a large cofactor (inequalities) (`formalized`) — Lean: `Brocard.Stability.triple_cofactor_threshold` (built)
+    - [**A9.5**](branches/A-arithmetic.md) Eliminating the cofactor (`formalized`) — Lean: `Brocard.Stability.eliminate_cofactor` (built)
+    - [**A9.6**](branches/A-arithmetic.md) All cofactors at n = 10 (`formalized`) — Lean: `Brocard.Stability.normalized_ten` (built)
+    - [**A9.7**](branches/A-arithmetic.md) Index bounds for any square cofactor (`heuristic`)
+    - [**A9.8**](branches/A-arithmetic.md) All cofactor solutions up to n = 35 (`computed`)
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
@@ -81,10 +114,28 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.8**](branches/B-modular.md) Class-group 4-rank zero forces even index (`heuristic`)
     - [**B5.9**](branches/B-modular.md) The projected kernel vanishes from 475 to 4000 (`heuristic`)
     - [**B5.10**](branches/B-modular.md) No universal unramified witness (`heuristic`)
+    - [**B5.11**](branches/B-modular.md) Which class-group quotient must be generated (`heuristic`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
     - [**B6.3**](branches/B-modular.md) Conditional density-one extension (`heuristic`)
+  - [**B7**](branches/B-modular.md) Primes near 2n (`heuristic`)
+    - [**B7.1**](branches/B-modular.md) Half-factorial identity (`formalized`) — Lean: `Brocard.HalfWilson.signed_half_factorial` (built)
+    - [**B7.2**](branches/B-modular.md) Two infinite exclusion families (`formalized`) — Lean: `Brocard.HalfWilson.shifted_prime_excludes` (built)
+    - [**B7.3**](branches/B-modular.md) A test that never excludes (`formalized`) — Lean: `Brocard.HalfWilson.third_right_all_prime_powers` (built)
+    - [**B7.4**](branches/B-modular.md) Two reflected square classes (`formalized`) — Lean: `Brocard.HalfWilson.reflected_square_classes` (built)
+    - [**B7.5**](branches/B-modular.md) Shifts with a square norm (`formalized`) — Lean: `Brocard.HalfWilson.square_norm_shifts` (built)
+    - [**B7.6**](branches/B-modular.md) Half-factorial certificates up to n = 100000 (`computed`)
+    - [**B7.7**](branches/B-modular.md) Density of the four families (`heuristic`)
+    - [**B7.8**](branches/B-modular.md) Generic shifts and Chebotarev density (`heuristic`)
+  - [**B8**](branches/B-modular.md) Second Legendre matrix (doubled case) (`heuristic`)
+    - [**B8.1**](branches/B-modular.md) Row condition for the square root (`formalized`) — Lean: `Brocard.Descent.root_class_row` (built)
+    - [**B8.2**](branches/B-modular.md) Exponents of a block of t (`formalized`) — Lean: `Brocard.Descent.odd_row_mod` (built)
+    - [**B8.3**](branches/B-modular.md) The matrix row (`formalized`) — Lean: `Brocard.Descent.consecutive_root_character` (built)
+    - [**B8.4**](branches/B-modular.md) Full rank forces a fourth power (`heuristic`)
+    - [**B8.5**](branches/B-modular.md) Kernel support weighs less than a quarter (`conjecture`)
+    - [**B8.6**](branches/B-modular.md) Row and column counts (`heuristic`)
+    - [**B8.7**](branches/B-modular.md) Second matrix up to n = 10000 (`heuristic`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
@@ -93,6 +144,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**C5**](branches/C-analytic.md) Counting solutions (`heuristic`)
     - [**C5.1**](branches/C-analytic.md) Power-saving counting bound (`heuristic`)
     - [**C5.2**](branches/C-analytic.md) Neighbor equation n! = x^r(x+1) (`heuristic`)
+    - [**C5.3**](branches/C-analytic.md) Polynomial-factorial model at the capacity threshold (`heuristic`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)
@@ -125,3 +177,4 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G4**](branches/G-obstacles.md) Finite computation (`blocked`)
   - [**G5**](branches/G-obstacles.md) Q01 may be stronger than needed (`heuristic`)
   - [**G6**](branches/G-obstacles.md) Fixed-order character sieves (`blocked`)
+  - [**G7**](branches/G-obstacles.md) The right shift by three (`blocked`)
