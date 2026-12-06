@@ -10,3 +10,6 @@ G16 blocked: numeric Gamma/log needs precision 1/n!
 G17 blocked: no inert prime for d=+1 (original class)
 G18 blocked: one-prime character sums end at n^2/4
 G19 blocked: norm obstruction sees only sqfree(ab); 1:2 brackets, 2:1 none
+G20 blocked: 4m+5 locally square for all p<=n
+G21 blocked: coprime cofactor>1 at all n>=4
+G22 blocked: split laws far above gap-1 width

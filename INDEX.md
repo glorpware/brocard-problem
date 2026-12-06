@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 172 |
+| formalized | 199 |
 | published | 0 |
 | derived | 0 |
-| computed | 47 |
-| heuristic | 242 |
+| computed | 52 |
+| heuristic | 260 |
 | conjecture | 7 |
 | refuted | 1 |
-| blocked | 18 |
+| blocked | 21 |
 
 ## Tree
 
@@ -238,6 +238,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G17**](branches/G-obstacles.md) Inert primes for the class d = +1 (`blocked`)
   - [**G18**](branches/G-obstacles.md) One-prime character sums past n²/4 (`blocked`)
   - [**G19**](branches/G-obstacles.md) Rational norms cannot see integrality (`blocked`)
+  - [**G20**](branches/G-obstacles.md) Local tests of the four-factor pattern (`blocked`)
+  - [**G21**](branches/G-obstacles.md) Exact internal exponents (`blocked`)
+  - [**G22**](branches/G-obstacles.md) Typical splits and the single gap (`blocked`)
 - [**H**](branches/H-variants.md) Variants, bounds and simpler equations (`heuristic`)
   - [**H1**](branches/H-variants.md) Squares near n! (`heuristic`)
     - [**H1.1**](branches/H-variants.md) An offset is a square modulo every small prime (`formalized`) — Lean: `Brocard.FactorialWindow.offset_square_mod` (built)
@@ -503,3 +506,53 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.5**](branches/N-side-problems.md) Which powers of n! are sums of two positive squares (`heuristic`)
     - [**N4.6**](branches/N-side-problems.md) Primitive hypotenuses through 10! (`computed`)
     - [**N4.7**](branches/N-side-problems.md) Direction and reduction become independent (`heuristic`)
+- [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
+  - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
+    - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)
+    - [**R1.2**](branches/R-unit-shift-models.md) Testing membership (`formalized`) — Lean: `Brocard.Quartet.root_iff_square` (built)
+    - [**R1.3**](branches/R-unit-shift-models.md) Distant signs agree (`formalized`) — Lean: `Brocard.Quartet.distant_signs` (built)
+    - [**R1.4**](branches/R-unit-shift-models.md) A root off the family (`formalized`) — Lean: `Brocard.Quartet.modular_impostor` (built)
+    - [**R1.5**](branches/R-unit-shift-models.md) Difference from a square (`formalized`) — Lean: `Brocard.Quartet.probe_difference` (built)
+    - [**R1.6**](branches/R-unit-shift-models.md) Second difference (`formalized`) — Lean: `Brocard.Quartet.probe_second_difference` (built)
+    - [**R1.7**](branches/R-unit-shift-models.md) Parameter classes through 9! (`computed`)
+    - [**R1.8**](branches/R-unit-shift-models.md) Every admissible class is on the family (`heuristic`)
+    - [**R1.9**](branches/R-unit-shift-models.md) Local tests cannot see the family (`heuristic`)
+    - [**R1.10**](branches/R-unit-shift-models.md) An interval of locally square values (`heuristic`)
+    - [**R1.11**](branches/R-unit-shift-models.md) Only lengths 2 and 4 (`heuristic`)
+    - [**R1.12**](branches/R-unit-shift-models.md) A new member of the family is huge (`heuristic`)
+  - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
+    - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
+    - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)
+    - [**R2.3**](branches/R-unit-shift-models.md) Small cofactor means solution (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_sub` (built)
+    - [**R2.4**](branches/R-unit-shift-models.md) A coprime cofactor always exists (`formalized`) — Lean: `Brocard.ExactMultiplier.factorial_impostor` (built)
+    - [**R2.5**](branches/R-unit-shift-models.md) The gap is attained (`formalized`) — Lean: `Brocard.ExactMultiplier.sharp_at_six` (built)
+    - [**R2.6**](branches/R-unit-shift-models.md) Least roots at 123 indices (`computed`)
+    - [**R2.7**](branches/R-unit-shift-models.md) The conjecture as a gap (`heuristic`)
+    - [**R2.8**](branches/R-unit-shift-models.md) Excess exponents are geometric (`heuristic`)
+    - [**R2.9**](branches/R-unit-shift-models.md) Typical size of the least root (`heuristic`)
+    - [**R2.10**](branches/R-unit-shift-models.md) The least multiplier grows for almost all n (`heuristic`)
+  - [**R3**](branches/R-unit-shift-models.md) Lifting roots from one factorial to the next (`heuristic`)
+    - [**R3.1**](branches/R-unit-shift-models.md) The least root detects a hit (`formalized`) — Lean: `Brocard.RootTransport.hit_iff_height_one` (built)
+    - [**R3.2**](branches/R-unit-shift-models.md) A window (`formalized`) — Lean: `Brocard.RootTransport.hit_iff_first_window` (built)
+    - [**R3.3**](branches/R-unit-shift-models.md) Brown in these terms (`formalized`) — Lean: `Brocard.RootTransport.brown_iff_height_one` (built)
+    - [**R3.4**](branches/R-unit-shift-models.md) One root excludes many targets (`formalized`) — Lean: `Brocard.RootTransport.exclude_multiples` (built)
+    - [**R3.5**](branches/R-unit-shift-models.md) Survival (`formalized`) — Lean: `Brocard.RootTransport.survival_iff` (built)
+    - [**R3.6**](branches/R-unit-shift-models.md) Monotone (`formalized`) — Lean: `Brocard.RootTransport.first_mono` (built)
+    - [**R3.7**](branches/R-unit-shift-models.md) Plateaus (`formalized`) — Lean: `Brocard.RootTransport.plateau_iff` (built)
+    - [**R3.8**](branches/R-unit-shift-models.md) Quotient on a plateau (`formalized`) — Lean: `Brocard.RootTransport.plateau_height` (built)
+    - [**R3.9**](branches/R-unit-shift-models.md) A nonzero digit is large (`formalized`) — Lean: `Brocard.RootTransport.nonzero_lift_delay` (built)
+    - [**R3.10**](branches/R-unit-shift-models.md) The anchor (`formalized`) — Lean: `Brocard.RootTransport.anchor_iff` (built)
+    - [**R3.11**](branches/R-unit-shift-models.md) Digit identity (`formalized`) — Lean: `Brocard.RootTransport.digit_identity` (built)
+    - [**R3.12**](branches/R-unit-shift-models.md) One digit at old primes (`formalized`) — Lean: `Brocard.RootTransport.old_digit` (built)
+    - [**R3.13**](branches/R-unit-shift-models.md) Two digits at a new prime (`formalized`) — Lean: `Brocard.RootTransport.new_prime_digits` (built)
+    - [**R3.14**](branches/R-unit-shift-models.md) The two digits differ (`formalized`) — Lean: `Brocard.RootTransport.distinct_prime_digits` (built)
+    - [**R3.15**](branches/R-unit-shift-models.md) Wilson at the new prime (`formalized`) — Lean: `Brocard.RootTransport.wilson_relation` (built)
+    - [**R3.16**](branches/R-unit-shift-models.md) Composite steps (`formalized`) — Lean: `Brocard.RootTransport.composite_step` (built)
+    - [**R3.17**](branches/R-unit-shift-models.md) All paths die quickly through N = 110 (`computed`)
+    - [**R3.18**](branches/R-unit-shift-models.md) Sizes under abc (`heuristic`)
+  - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
+    - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`computed`)
+    - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`computed`)
+    - [**R4.3**](branches/R-unit-shift-models.md) A local limit at small widths (`heuristic`)
+    - [**R4.4**](branches/R-unit-shift-models.md) The prime-prefix threshold (`heuristic`)
+    - [**R4.5**](branches/R-unit-shift-models.md) Targets hit infinitely often (`heuristic`)
