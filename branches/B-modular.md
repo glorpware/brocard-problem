@@ -258,3 +258,52 @@ Lean: `Brocard.Descent.consecutive_root_character`.
   (π/8 − log 2/4)·π(n) ≈ 0.219·π(n). That says nothing about independence.
 - B8.7 (heuristic: mostly one method): full column rank for 666 ≤ n ≤ 10000; the last
   nonzero kernels are at 664 and 665.
+
+## B8, continued (response 4)
+
+### B8.8 Sign at a prime 3 mod 4
+
+Plain statement: for a prime p ≡ 3 (mod 4), if t = c·r² and t² ≡ 1 (mod p), then t ≡ (c/p).
+
+Proof idea: the Legendre symbol of t is that of c and distinguishes 1 from −1.
+
+Lean: `Brocard.PrimeMatrix.endpoint_sign`.
+
+### B8.9 Fourth-power rows
+
+Plain statement: let p divide t, t = k·c·r² and k²·U = t²(t² − 1) with k ≠ 0. Then −U ≡ c²r⁴ (mod p). If
+also p ≡ 1 (mod 4) and p does not divide r, (−U)^((p−1)/4) is the Legendre symbol (c/p).
+
+Proof idea: cancel the power of p, then apply Euler's criterion.
+
+Lean: `Brocard.PrimeMatrix.quartic_diagonal`.
+
+### B8.10 Terminal primes
+
+Plain statement: a prime with 2p ≤ n < 3p and n < p² has exponent 2 in n!.
+
+Proof idea: Legendre's formula has one term, equal to 2.
+
+Lean: `Brocard.PrimeMatrix.terminal_exponent`.
+
+### B8.11 Rank from a second moment
+
+Plain statement: if every subset of columns with the same quadratic signature produces a large character
+sum and the sums have bounded mean square, then there are many signatures, so the rank
+is large.
+
+Proof idea: count subsets per signature class.
+
+Lean: `Brocard.PrimeMatrix.subset_rank_bound`. The large-sieve
+bound is a hypothesis.
+
+### B8.12–B8.15
+
+- B8.12 (heuristic): rows from primes that may divide t give full column rank at 9,992 of
+  9,997 indices up to 10000; with orientation and size tests only n = 7, t = 6 survives.
+- B8.13 (heuristic: source not read): by Heath-Brown's large sieve the terminal submatrix
+  has rank at least of order n^(1/2 − η)·log n.
+- B8.14 (heuristic: one full implementation here, 334 rows re-checked): the terminal
+  matrix has full column rank for 577 ≤ n ≤ 16000 and at 20000, 50000, 100000, 200000.
+- B8.15 (heuristic): under GRH distinct kernel words are far apart. This says nothing
+  about the distance to the all-ones word, which is what the doubled case needs (G8).

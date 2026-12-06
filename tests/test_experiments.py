@@ -1,9 +1,11 @@
 """Small runs of the experiment scripts, checked against facts known by hand."""
 
 # --- Imports --- #
+import csv
 import sqlite3
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -113,3 +115,65 @@ def test_half_certificate_verifier_rejects_a_wrong_row(tmp_path: Path) -> None:
             check=False,
         )
         assert done.returncode == expected
+
+
+################################################################
+def test_shift_scan_matches_a_direct_search(tmp_path: Path) -> None:
+    """The sieve finds each distance's least obstructing prime."""
+    output = tmp_path / "h.csv"
+    subprocess.run(
+        [sys.executable, str(SCRIPTS / "modular/shift_scan.py"), "--through", "500",
+         "--output", str(output)],
+        check=True,
+        capture_output=True,
+    )  # fmt: skip
+    primes = [p for p in range(3, 1000, 2) if all(p % q for q in range(3, p, 2))]
+
+    def least(c: int) -> int:
+        for p in primes:
+            squares = {j * j % p for j in range(p)}
+            if (c - 1) % p not in squares and (c + 1) % p not in squares:
+                return p
+        return 0
+
+    with output.open(newline="") as handle:
+        table = {
+            (r["signed_direction"], int(r["least_obstructing_prime"])): int(r["count"])
+            for r in csv.DictReader(handle)
+        }
+    expected = Counter(
+        (name, least(sign * c))
+        for name, sign in (("-", -1), ("+", 1))
+        for c in range(2, 501)
+    )
+    assert table == dict(expected)
+
+
+################################################################
+def test_terminal_rank_matches_a_direct_rank(tmp_path: Path) -> None:
+    """The incremental symbol masks give the same ranks as rebuilding each matrix."""
+    output = tmp_path / "r.csv"
+    subprocess.run(
+        [sys.executable, str(SCRIPTS / "modular/terminal_rank.py"), "--through", "200",
+         "--also", "311", "--output", str(output)],
+        check=True,
+        capture_output=True,
+    )  # fmt: skip
+    with output.open(newline="") as handle:
+        rows = [tuple(int(v) for v in r.values()) for r in csv.DictReader(handle)]
+    primes = [p for p in range(2, 312) if all(p % q for q in range(2, p))]
+    for n, columns, count, rank in rows:
+        cols = [q for q in primes if n < 3 * q and 2 * q <= n]
+        vectors = [
+            sum(1 << i for i, q in enumerate(cols) if pow(q, (p - 1) // 2, p) == p - 1)
+            for p in primes
+            if n < 2 * p and p <= n and p % 4 == 1
+        ]
+        basis: dict[int, int] = {}
+        for vector in vectors:
+            while vector:
+                if vector.bit_length() not in basis:
+                    basis[vector.bit_length()] = vector
+                    break
+                vector ^= basis[vector.bit_length()]
+        assert (columns, count, rank) == (len(cols), len(vectors), len(basis)), n

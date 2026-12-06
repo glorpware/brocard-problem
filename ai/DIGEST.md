@@ -1,4 +1,4 @@
-# Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. conv resp 3/12.
+# Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. conv resp 4/12.
 P [conjecture] solutions only n=4,5,7; Lean Brocard.Conjecture (=Erdos398); finiteness open
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] reported none <=1e15 (unread)
@@ -13,6 +13,8 @@ A5 [heuristic] D_n; logD=n log2+O(sqrt n) (lead); A5.3 even blocks half mass; A5
 A7 [heuristic] exponent mass: A7.5 uniform share (b-a)/h+o(1) (Sander, unread); ai/A7.md
 A8 [heuristic] neighbors: A8.7,A8.8 F (given primes) only (4,5) has square m±1; A8.10 no perfect power; ai/A8.md
 A9 [heuristic] n!=s^2(x^2-1): A9.6 F n=10; A9.8 computed <=35; ai/A9.md
+A10 [heuristic] squares near m: A10.16 F lower square distance s>=2 has s>n/2+1 (n>=32); ai/A10.md
+A11 [heuristic] exponents at n,2n,4n,...; A11.2 F
 A6 [heuristic] Pell; A6.14 h: large solutions have index k in {1,2}; k=1 and k=2 open; ai/A6.md
 B [heuristic] modular; ai/B.md
 B1 [heuristic] fixed modulus; B1.1 F: n>=M => n!+1=1 mod M
@@ -55,3 +57,4 @@ G4 [blocked] finite search
 G5 [heuristic] Q01 stronger than needed
 G6 [blocked] fixed-order character sieves
 G7 [blocked] right shift 3 never excludes
+G8 [blocked] rank of 2nd matrix alone

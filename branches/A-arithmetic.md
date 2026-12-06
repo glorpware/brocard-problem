@@ -524,3 +524,271 @@ Lean: `Brocard.Stability.normalized_ten`.
 - A9.8 (computed to 35): there are 16 triples with 4 ≤ n ≤ 35, the last
   (27, 2668723200, 39101); indices above 1 occur only at (7, 1, 71) and (10, 15, 127).
   One implementation finds none further up to 5000.
+
+## A8, continued: perfect powers (response 4)
+
+### A8.13 Power-residue test
+
+Plain statement: let q ≥ 2 be odd, p > 2 a prime with n/2 < p ≤ n, p − 1 = q·d, and p not dividing c. If
+2^d and c^d differ modulo p, then for a solution neither m − 1 nor m + 1 has the form c·u^q.
+
+Proof idea: p occurs once in n!, so it cannot divide a factor containing a q-th power; the other
+factor then forces c·u^q ≡ ±2, which raising to the power d contradicts.
+
+Lean: `Brocard.OddPowers.brown_exclusion`.
+
+### A8.14 Primes of cyclotomic values
+
+Plain statement: if a prime p divides the k-th cyclotomic polynomial at an integer, then p divides k or
+p ≡ 1 (mod k).
+
+Proof idea: otherwise the integer has exact order k modulo p.
+
+Lean: `Brocard.OddPowers.cyclotomic_prime_support`.
+
+### A8.15 Surviving exponents
+
+Plain statement: a nonzero h with no prime factors but 2 and 3, divisible by neither 8 nor 9, divides 12.
+
+Proof idea: its powers of 2 and 3 are at most 4 and 3.
+
+Lean: `Brocard.OddPowers.remaining_exponents`.
+
+### A8.16 The mass inequality
+
+Plain statement: the real inequalities relating the size of a cyclotomic factor to the prime mass
+available to it cannot all hold when the stated margin is positive.
+
+Proof idea: chain the bounds and compare with the margin.
+
+Lean: `Brocard.OddPowers.mass_contradiction`. The analytic
+bounds themselves are hypotheses.
+
+### A8.17–A8.19
+
+- A8.17 (heuristic: sources not read): for every solution, (m − 1)/2 = u^h forces h = 3,
+  and (m + 1)/2 = u^h forces h to be 2, 3, 4, 6 or 12. A cyclotomic factor of u^h ∓ 1
+  needs more prime mass than primes ≡ 1 (mod k) supply; k = 8 is the equal case, settled
+  by an explicit constant term. Only exponent 2 occurs in a known solution (36 = 6²).
+- A8.18 (computed): for n ≤ 2^256 and 141 pairs (q, c), the only case of m ± 1 = c·u^q is
+  71 + 1 = 9·2³. In particular neither neighbor is a cube in that range. A generator and
+  an independent verifier agree.
+- A8.19 (heuristic): under GRH the same holds for every n. The pair c = 2, q = 3 is not
+  covered and stays open.
+
+## A9, continued: other squares at the same n (response 4)
+
+### A9.9 Strong divisibility
+
+Plain statement: for the fundamental Pell solution u, the y-coordinate of u^i divides that of u^j
+exactly when i divides j.
+
+Proof idea: the powers whose y-coordinate is divisible by a given number form a group, so it
+contains the gcd of two indices; y grows strictly.
+
+Lean: `Brocard.Packing.coordinate_dvd_iff`.
+
+### A9.10 A second square must be the next one
+
+Plain statement: suppose n! + 1 = m² and m is the first or second Pell solution. If also
+n! = s²(x² − 1) with s ≥ 1 and x ≥ 2, then s = 1 or s·x = m + 1.
+
+Proof idea: s corresponds to a power j of the fundamental solution with j dividing the index.
+
+Lean: `Brocard.Packing.factorial_cofactor_classification`.
+
+### A9.11 and A9.12 (heuristic)
+
+- A9.11: representations n! = s²(x² − 1) at a Brown index correspond to the divisors of
+  the Pell index, so by A6.14 there are one or two at large n (7! + 12² = 72²).
+- A9.12: for any n the number of representations is O(√log n), by counting all indices at
+  once with Euler's totient; an integer bound gives at most 5 for n ≤ 5000.
+
+## A10 Squares near the root m (response 4)
+
+A lower square distance is s with m = w² + s; an upper one is c with w² = m + c.
+
+### A10.1 Prime test for a shift
+
+Plain statement: if n! + 1 = m², w² = m + c and p ≤ n is prime, then w² ≡ c − 1 or c + 1 (mod p). So if
+neither is a square modulo p, m + c is not a square.
+
+Proof idea: m ≡ ±1 modulo p because p divides n!.
+
+Lean: `Brocard.RootShift.prime_excludes`.
+
+### A10.2 Shifts u² ± 1 pass every smooth modulus
+
+Plain statement: for c = u² ± 1 and n ≥ 12u, the congruence (w² − c)² − 1 ≡ n! has a solution modulo
+every power of every prime p ≤ n.
+
+Proof idea: u is a simple root of the polynomial, and its slope is small enough to divide into n!,
+so the root lifts. Local tests with small primes can never exclude these shifts.
+
+Lean: `Brocard.RootShift.factorial_simple_branch`.
+
+### A10.3 No lower square within 1000
+
+Plain statement: for n ≥ 383 and 2 ≤ s ≤ 1000, a solution m is never w² + s.
+
+Proof idea: for each s a listed modulus up to 383 has no admissible w; the kernel checks the table.
+
+Lean: `Brocard.RootShift.no_small_square_below`.
+
+### A10.4 Norm certificate
+
+Plain statement: if s² − 1 = N + x² with x coprime to N and one of the Jacobi symbols of −s ± 1 at N is
+−1, then a solution with m = w² + s has n < N.
+
+Proof idea: some prime of N has both shifted values nonsquare; by A10.1 it exceeds n.
+
+Lean: `Brocard.RootShift.lower_gap_from_norm`.
+
+### A10.5 Budget at a ramified prime
+
+Plain statement: if p has an odd exponent in u and n! = (w² + u)·t with p not dividing t, then the
+exponent of p in n! is at most its exponent in u.
+
+Proof idea: w² has even exponent, so the sum's exponent cannot pass the odd one.
+
+Lean: `Brocard.RootShift.ramified_valuation_budget`.
+
+### A10.6 Second digit and Wilson quotient
+
+Plain statement: if m = w² + p + 1 with p dividing w, then n! ≡ 2p (mod p²). For a prime p,
+(p + k)!/p ≡ −k! (mod p).
+
+Proof idea: expand m² − 1; apply Wilson's theorem to (p − 1)!.
+
+Lean: `Brocard.RootShift.wilson_tail_quotient`.
+
+### A10.7 m + 3 is no sixth power
+
+Plain statement: for n ≥ 7, m + 3 is not a sixth power.
+
+Proof idea: modulo 7 the two admissible residues are not cubes.
+
+Lean: `Brocard.RootShift.shift_three_not_sixth`.
+
+### A10.8 The companion p + 2
+
+Plain statement: let m = w² + p + 1 with p + 2 ≤ n, and q a proper prime divisor of p + 2 modulo which 2
+is not a square. Then q has even exponent in p + 2.
+
+Proof idea: an odd exponent would exceed the budget of A10.5.
+
+Lean: `Brocard.RootShift.inert_neighbor_parity`.
+
+### A10.9 Wilson bounds from both ends
+
+Plain statement: let n! + 1 = m² and m = w² + p + 1 with p a prime dividing w, and write n = p + k and
+j + k + 1 = p. Then k! ≡ −2 (mod p), p ≤ 2·j! + 1 and p ≤ k! + 2.
+
+Proof idea: reflect Wilson's theorem; p divides a positive number in each case.
+
+Lean: `Brocard.WilsonEdges.brown_edges`.
+
+### A10.10 Spare factors of two
+
+Plain statement: for n ≥ 32 and 0 < a ≤ n, 16·a divides n!.
+
+Proof idea: split into small and large a and use factorial divisibility.
+
+Lean: `Brocard.WilsonEdges.sixteen_mul_dvd`.
+
+### A10.11 The odd part of s − 1
+
+Plain statement: if a solution has m = w² + s with s ≥ 2 and n! has enough factors of 2, the odd part
+of s − 1 is 5 or 7 modulo 8.
+
+Proof idea: m is ±1 to high 2-adic precision, so −s ± 1 behaves like a square there.
+
+Lean: `Brocard.ElementaryGap.brown_lower_oddpart`.
+
+### A10.12 A prime where −2 is not a square
+
+Plain statement: if the odd part of l is 5 or 7 modulo 8, some prime p ≡ 5 or 7 (mod 8) divides l with
+odd exponent.
+
+Proof idea: multiply the Jacobi symbol of −2 over the prime factors.
+
+Lean: `Brocard.RootShift.neg_two_legendre_witness`.
+
+### A10.13 The exceptional prime is s − 1
+
+Plain statement: if m = w² + l + 1 with l ≤ n and the odd part of l is 5 or 7 modulo 8, then l is a
+prime above n/2, 5 or 7 modulo 8, dividing w.
+
+Proof idea: the prime of A10.12 must exhaust its factorial budget (A10.5), forcing exponent 1.
+
+Lean: `Brocard.RootShift.upper_prime_from_odd_part`.
+
+### A10.14 A cubic range
+
+Plain statement: with 64·l ≤ n³ in place of l ≤ n, some prime p ≡ 5 or 7 (mod 8) above n/2 divides l
+exactly once.
+
+Proof idea: exponent 3 or more would make l too large.
+
+Lean: `Brocard.RootShift.large_prime_cubic`.
+
+### A10.15 Shape of a close lower square
+
+Plain statement: let n ≥ 32, n! + 1 = m² and m = w² + s with 2 ≤ s < n. Then s = p + 1 for a prime p
+above n/2, p ≡ 5 or 7 (mod 8), with p | w, (n − p)! ≡ −2 (mod p), the bounds of A10.9,
+and even exponents in p + 2 for primes where 2 is not a square.
+
+Proof idea: combine A10.8–A10.13.
+
+Lean: `Brocard.LowerGap.lower_square_window`.
+
+### A10.16 Lower squares are far
+
+Plain statement: for n ≥ 32, if n! + 1 = m² and m = w² + s with s ≥ 2, then 2s > n + 2.
+
+Proof idea: below n the distance is p + 1 with p > n/2; at n or above the bound is automatic.
+
+Lean: `Brocard.LowerGap.lower_square_linear`.
+
+### A10.17–A10.22
+
+- A10.17 (computed): every lower distance 2 … 10⁸ is excluded by a prime at most 383, and
+  every upper distance other than u² ± 1 by a prime at most 379 (for n beyond those).
+- A10.18 (heuristic): so a solution with n > 1000 has m − ⌊√m⌋² > max(10⁸, n/2 + 1). The
+  distances 0 and 1 use published results (Pollack–Shapiro; Ramaré–Rumely).
+- A10.19 (heuristic): a lower distance below n lies between (n + 3 + J)/2 and n + 1 − K,
+  with J, K growing like log n / log log n.
+- A10.20 (heuristic): for a solution beyond the three known ones none of m + 1 … m + 14 is
+  a square; m + 2 is never one.
+- A10.21 (heuristic): 981 pairs (n, p) with 1000 < n ≤ 20000 pass the Wilson condition and
+  357 also the norm condition. These are candidates of a filter, not solutions.
+- A10.22 (heuristic): for other shifts, |c| + 1 grows at least like n^(1/10) by Linnik's
+  theorem; under the extended Riemann hypothesis log|c| grows like √n.
+
+## A11 Factorials at n, 2n, 4n, … (response 4)
+
+### A11.1 Parities are binary digits
+
+Plain statement: for a prime p with T < p², the parity of the exponent of p in (T/2^i)! is the i-th
+binary digit of T/p.
+
+Proof idea: that exponent is the quotient of T/2^i by p.
+
+Lean: `Brocard.Dyadic.dyadic_digit`.
+
+### A11.2 All 32 patterns
+
+Plain statement: each of the 32 parity patterns of the exponent of p in 10000!, 20000!, …, 160000!
+occurs for some prime p with 2500 < p ≤ 5000.
+
+Proof idea: an explicit prime per pattern, checked with A11.1.
+
+Lean: `Brocard.Dyadic.all_32_profiles`.
+
+### A11.3–A11.5 (heuristic: sources not read)
+
+- A11.3: each of the 2^s parity vectors over n!, (2n)!, … carries a 2^(−s) share of the
+  mass of n!.
+- A11.4: the squarefree parts of n! and (2n)! share primes of total logarithm about
+  (3/2·log 2 − π/4)·n, a different law from A11.3.
+- A11.5: two factorials a! < b! have the same squarefree part only if b = a + 1 is a square.

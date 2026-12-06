@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 47 |
+| formalized | 75 |
 | published | 0 |
 | derived | 0 |
-| computed | 8 |
-| heuristic | 94 |
+| computed | 10 |
+| heuristic | 112 |
 | conjecture | 6 |
 | refuted | 1 |
-| blocked | 6 |
+| blocked | 7 |
 
 ## Tree
 
@@ -84,6 +84,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.10**](branches/A-arithmetic.md) No neighbor of a large solution is a perfect power (`heuristic`)
     - [**A8.11**](branches/A-arithmetic.md) The doubled case: t−1, t, t+1 (`heuristic`)
     - [**A8.12**](branches/A-arithmetic.md) Support bounds in the doubled case up to n = 2500 (`computed`)
+    - [**A8.13**](branches/A-arithmetic.md) Power-residue test for neighbors (`formalized`) — Lean: `Brocard.OddPowers.brown_exclusion` (built)
+    - [**A8.14**](branches/A-arithmetic.md) Primes of cyclotomic values (`formalized`) — Lean: `Brocard.OddPowers.cyclotomic_prime_support` (built)
+    - [**A8.15**](branches/A-arithmetic.md) Exponents that survive (`formalized`) — Lean: `Brocard.OddPowers.remaining_exponents` (built)
+    - [**A8.16**](branches/A-arithmetic.md) The mass inequality (`formalized`) — Lean: `Brocard.OddPowers.mass_contradiction` (built)
+    - [**A8.17**](branches/A-arithmetic.md) Normalized neighbors: exponents divide 12 (`heuristic`)
+    - [**A8.18**](branches/A-arithmetic.md) Neighbors near perfect powers up to n = 2^256 (`computed`)
+    - [**A8.19**](branches/A-arithmetic.md) The same classification under GRH (`heuristic`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)
@@ -93,6 +100,39 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A9.6**](branches/A-arithmetic.md) All cofactors at n = 10 (`formalized`) — Lean: `Brocard.Stability.normalized_ten` (built)
     - [**A9.7**](branches/A-arithmetic.md) Index bounds for any square cofactor (`heuristic`)
     - [**A9.8**](branches/A-arithmetic.md) All cofactor solutions up to n = 35 (`computed`)
+    - [**A9.9**](branches/A-arithmetic.md) Strong divisibility of Pell coordinates (`formalized`) — Lean: `Brocard.Packing.coordinate_dvd_iff` (built)
+    - [**A9.10**](branches/A-arithmetic.md) A second square must be (m+1)² (`formalized`) — Lean: `Brocard.Packing.factorial_cofactor_classification` (built)
+    - [**A9.11**](branches/A-arithmetic.md) At most two cofactor solutions at a large Brown index (`heuristic`)
+    - [**A9.12**](branches/A-arithmetic.md) Number of cofactor solutions for any n (`heuristic`)
+  - [**A10**](branches/A-arithmetic.md) Squares near the root m (`heuristic`)
+    - [**A10.1**](branches/A-arithmetic.md) Prime test for a shift (`formalized`) — Lean: `Brocard.RootShift.prime_excludes` (built)
+    - [**A10.2**](branches/A-arithmetic.md) Shifts u²±1 pass every smooth modulus (`formalized`) — Lean: `Brocard.RootShift.factorial_simple_branch` (built)
+    - [**A10.3**](branches/A-arithmetic.md) No lower square within 1000 (`formalized`) — Lean: `Brocard.RootShift.no_small_square_below` (built)
+    - [**A10.4**](branches/A-arithmetic.md) Norm prime certificate (`formalized`) — Lean: `Brocard.RootShift.lower_gap_from_norm` (built)
+    - [**A10.5**](branches/A-arithmetic.md) Valuation budget at a ramified prime (`formalized`) — Lean: `Brocard.RootShift.ramified_valuation_budget` (built)
+    - [**A10.6**](branches/A-arithmetic.md) Second digit and Wilson quotient (`formalized`) — Lean: `Brocard.RootShift.wilson_tail_quotient` (built)
+    - [**A10.7**](branches/A-arithmetic.md) m+3 is no sixth power (`formalized`) — Lean: `Brocard.RootShift.shift_three_not_sixth` (built)
+    - [**A10.8**](branches/A-arithmetic.md) The companion p+2 has even inert exponents (`formalized`) — Lean: `Brocard.RootShift.inert_neighbor_parity` (built)
+    - [**A10.9**](branches/A-arithmetic.md) Wilson bounds from both ends (`formalized`) — Lean: `Brocard.WilsonEdges.brown_edges` (built)
+    - [**A10.10**](branches/A-arithmetic.md) Four spare factors of two (`formalized`) — Lean: `Brocard.WilsonEdges.sixteen_mul_dvd` (built)
+    - [**A10.11**](branches/A-arithmetic.md) Odd part of s−1 (`formalized`) — Lean: `Brocard.ElementaryGap.brown_lower_oddpart` (built)
+    - [**A10.12**](branches/A-arithmetic.md) A prime where −2 is not a square (`formalized`) — Lean: `Brocard.RootShift.neg_two_legendre_witness` (built)
+    - [**A10.13**](branches/A-arithmetic.md) The exceptional prime is s−1 (`formalized`) — Lean: `Brocard.RootShift.upper_prime_from_odd_part` (built)
+    - [**A10.14**](branches/A-arithmetic.md) Extension to a cubic range (`formalized`) — Lean: `Brocard.RootShift.large_prime_cubic` (built)
+    - [**A10.15**](branches/A-arithmetic.md) Shape of a lower square distance below n (`formalized`) — Lean: `Brocard.LowerGap.lower_square_window` (built)
+    - [**A10.16**](branches/A-arithmetic.md) Lower squares are further than n/2+1 (`formalized`) — Lean: `Brocard.LowerGap.lower_square_linear` (built)
+    - [**A10.17**](branches/A-arithmetic.md) Least obstructing primes for shifts up to 10^8 (`computed`)
+    - [**A10.18**](branches/A-arithmetic.md) Nearest lower square beyond max(10^8, n/2+1) (`heuristic`)
+    - [**A10.19**](branches/A-arithmetic.md) Two forbidden intervals (`heuristic`)
+    - [**A10.20**](branches/A-arithmetic.md) No square among m+1 … m+14 (`heuristic`)
+    - [**A10.21**](branches/A-arithmetic.md) Rarity of the exceptional prime (`heuristic`)
+    - [**A10.22**](branches/A-arithmetic.md) Bounds for general shifts (`heuristic`)
+  - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
+    - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
+    - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)
+    - [**A11.3**](branches/A-arithmetic.md) Each pattern carries weight 2^{-s} (`heuristic`)
+    - [**A11.4**](branches/A-arithmetic.md) Ramified primes shared by D_n and D_2n (`heuristic`)
+    - [**A11.5**](branches/A-arithmetic.md) When two factorials give the same Pell field (`heuristic`)
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
@@ -136,6 +176,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.5**](branches/B-modular.md) Kernel support weighs less than a quarter (`conjecture`)
     - [**B8.6**](branches/B-modular.md) Row and column counts (`heuristic`)
     - [**B8.7**](branches/B-modular.md) Second matrix up to n = 10000 (`heuristic`)
+    - [**B8.8**](branches/B-modular.md) Sign of t at a prime 3 mod 4 (`formalized`) — Lean: `Brocard.PrimeMatrix.endpoint_sign` (built)
+    - [**B8.9**](branches/B-modular.md) Fourth-power rows (`formalized`) — Lean: `Brocard.PrimeMatrix.quartic_diagonal` (built)
+    - [**B8.10**](branches/B-modular.md) Terminal primes have exponent 2 (`formalized`) — Lean: `Brocard.PrimeMatrix.terminal_exponent` (built)
+    - [**B8.11**](branches/B-modular.md) Rank from a second moment (`formalized`) — Lean: `Brocard.PrimeMatrix.subset_rank_bound` (built)
+    - [**B8.12**](branches/B-modular.md) Extra rows and orientation up to n = 10000 (`heuristic`)
+    - [**B8.13**](branches/B-modular.md) The rank grows (`heuristic`)
+    - [**B8.14**](branches/B-modular.md) Terminal matrix data (`heuristic`)
+    - [**B8.15**](branches/B-modular.md) Distance between kernel words under GRH (`heuristic`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
@@ -178,3 +226,4 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G5**](branches/G-obstacles.md) Q01 may be stronger than needed (`heuristic`)
   - [**G6**](branches/G-obstacles.md) Fixed-order character sieves (`blocked`)
   - [**G7**](branches/G-obstacles.md) The right shift by three (`blocked`)
+  - [**G8**](branches/G-obstacles.md) Rank of the second matrix alone (`blocked`)

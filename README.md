@@ -19,25 +19,24 @@ translation matches it). Everything else is unverified.
 
 ## State
 
-Converted so far: responses 1–3 of 12.
+Converted so far: responses 1–4 of 12.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
-- **Claimed but not verified:** every sufficiently large solution is the first or second
-  solution of its Pell equation (A6.14), and neither neighbor m − 1, m + 1 of a large
-  solution is a perfect power (A8.10). Both are informal arguments resting on an unread
-  published theorem, with no numerical bound.
-- **Checked in Lean:** no other solution up to n = 1000 (P3); elementary lemmas about the
-  factors and the Pell equation; two infinite families of n that are not solutions (B7.2);
-  and "only (4, 5) has a square neighbor" **assuming** two published prime bounds (A8.8).
-- **Computed (two methods):** no other solution up to n = 100000 (P4); far below the
-  published searches (P2).
+- **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below
+  the root m cannot be closer than n/2 + 1 unless at distance 0 or 1 (A10.16); infinite
+  families of nonsolutions (B7.2); lemmas about the factors, the Pell equation and
+  character matrices. Some conclusions are conditional on published prime bounds (A8.8).
+- **Computed (two methods):** no other solution up to n = 100000 (P4); square distances up
+  to 10⁸ (A10.17); neighbors near perfect powers up to n = 2^256 (A8.18).
+- **Claimed but not verified:** large solutions have Pell index 1 or 2 (A6.14); perfect-power
+  restrictions on the neighbors (A8.10, A8.17). These rest on unread published theorems.
 - **Not verified:** every literature result is a lead whose source has not been read here.
 
 ### Where to look next
 
-The doubled case n! = 4t²(t² − 1): bounding the weight of the second matrix's kernel
-support below a quarter would exclude it for large n (B8.5). For index 1, the class-group
-quotient of B5.11. These are the conversation's judgment, not probabilities.
+An effective cubic exclusion for the normalized neighbors, and a lower bound on the weight
+that every vector of the doubled case's matrix must omit. These are the conversation's
+judgment, not probabilities.
 
 ## How it is organized
 
