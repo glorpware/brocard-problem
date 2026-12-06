@@ -18,3 +18,23 @@ id_ed25519*
 .#*
 .DS_Store
 Thumbs.db
+
+# Python: .venv is a symlink to the venv in ~/.cache/ws (rules/python.md); no slash, so the
+# symlink itself is ignored.
+__pycache__/
+*.py[cod]
+.venv
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Lean: .lake is a symlink to the build folder in ~/.cache/ws (rules/storage.md)
+/lean/.lake
+
+# Claims working database: rebuilt from claims.sql (rules/app-data.md)
+/claims.sqlite3
