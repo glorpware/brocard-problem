@@ -2,7 +2,8 @@ import Mathlib
 import Brocard.Arithmetic.WilsonEdges
 
 /-!
-Claim I3.2: for j + k + 1 = p, whether k! + 1 is a square mod p depends only on j.
+Claim I3.2: for a prime p = j + k + 1, k! + 1 is a square mod p exactly when j!·(j! −
+(−1)^j) is, an integer whose formula does not involve p.
 -/
 
 namespace Brocard.LocalProbability

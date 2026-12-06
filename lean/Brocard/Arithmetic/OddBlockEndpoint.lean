@@ -2,8 +2,8 @@ import Mathlib
 import Brocard.Arithmetic.ThreeSuccessive
 
 /-!
-Claim A8.2: in N = r(r + 1)²(r + 2), an odd prime with odd exponent in N divides neither
-r + 1, and one of r, r + 2 carries its whole power.
+Claim A8.2: in N = r(r + 1)²(r + 2) with r > 0, an odd prime with odd exponent in N does
+not divide r + 1, and one of r, r + 2 carries its whole power.
 -/
 
 namespace Brocard.QuarticDepth

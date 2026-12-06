@@ -2,7 +2,8 @@ import Mathlib
 import Brocard.Distances.PrimeInMultiplier
 
 /-!
-Claim M4.4: two powers of b at indices n and n+t force a prime of b larger than t.
+Claim M4.4: if p > 0 and n! + p = b^i, (n+t)! + p = b^(i+d), then some prime of b exceeds
+t.
 -/
 
 namespace Brocard.CommonBase

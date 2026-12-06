@@ -16,7 +16,8 @@ theorem valuation_split {F A s u : ℕ} (hA : A ≠ 0) (hs : s ≠ 0) (hu : u �
   omega
 
 /-- Each odd block with the local Lucas valuation supplied divides A*(s*k)^2.
-The local valuation equality at p>=5 is Sanna's Corollary 1.7. -/
+The local valuation equality is assumed; for p>=5 dividing A it is expected
+from Sanna's Corollary 1.7, which has not been read here. -/
 theorem block_dvd {F A s u k p : ℕ} (hA : A ≠ 0) (hs : s ≠ 0)
     (hu : u ≠ 0) (hk : k ≠ 0) (hp : p.Prime) (hF : F = A*(s*u)^2)
     (hlocal : u.factorization p = k.factorization p) :

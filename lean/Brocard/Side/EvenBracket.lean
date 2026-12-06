@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Claim N1.1: no even power is closer to F than the nearer of z^k and (z+1)^k.
+Claim N1.1: for even k and an integer z ≥ 0, no k-th power is closer to F than the nearer
+of z^k and (z+1)^k.
 -/
 
 namespace Brocard.QuarticMinimum

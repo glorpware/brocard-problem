@@ -4,8 +4,9 @@ import Brocard.Arithmetic.PellStrongDivisibility
 import Brocard.Arithmetic.PellDouble
 
 /-!
-Claim A9.10: if a solution has Pell index 1 or 2, any representation n! = s²(x² − 1) has
-s = 1 or s·x = m + 1.
+Claim A9.10: write n! = DY² with D squarefree, and suppose (m, Y) is the first or second
+power of the fundamental solution of x² − Dy² = 1. If also n! = s²(x² − 1) with s ≥ 1 and
+x ≥ 2, then s = 1 or s·x = m + 1.
 -/
 
 namespace Brocard.Packing

@@ -1,8 +1,8 @@
 import Mathlib
 
 /-!
-Claim B8.2: for coprime a, t: a prime of t has exponent twice its exponent in t within at²,
-and when a + 1 = t² a prime with odd exponent in at² gives t² ≡ 1.
+Claim B8.2: for coprime a, t: a prime of t has exponent in at² twice its exponent in t,
+and when a + 1 = t² a prime with odd exponent in at² gives t² ≡ 1 (mod p).
 -/
 
 namespace Brocard.Descent

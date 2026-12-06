@@ -2,7 +2,8 @@ import Mathlib
 import Brocard.Arithmetic.SimpleBranchLifts
 
 /-!
-Claim H1.2: if x² = b·n! + d·t² with 3t ≤ n and p ≤ n prime, then d is a square modulo p.
+Claim H1.2: if x² = b·n! + d·t² with t ≥ 1, 3t ≤ n and p ≤ n prime, then d is a square
+modulo p.
 -/
 
 namespace Brocard.FactorialWindow

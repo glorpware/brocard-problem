@@ -20,7 +20,8 @@ Lean: `Brocard.Quartet.four_consecutive`. With t = 1, 2, 7 it gives 4!, 5! and 7
 
 Plain statement: an integer m ≥ 2 equals t² + 3t + 1 for some t > 0 exactly when 4m + 5 is a square.
 
-Proof idea: 4(t² + 3t + 1) + 5 = (2t + 3)².
+Proof idea: 4(t² + 3t + 1) + 5 = (2t + 3)²; conversely a square root of 4m + 5 is odd, so
+it is 2t + 3.
 
 Lean: `Brocard.Quartet.root_iff_square`.
 
@@ -36,7 +37,8 @@ Lean: `Brocard.Quartet.distant_signs`.
 
 Plain statement: for F ≥ 3 and m = 1 + F²: F divides m² − 1, and 4m + 5 is not a square.
 
-Proof idea: 4F² + 9 lies between (2F)² and the next but one square.
+Proof idea: for F ≥ 3, 4m + 5 = 4F² + 9 lies strictly between the consecutive squares
+(2F)² and (2F+1)².
 
 Lean: `Brocard.Quartet.modular_impostor`.
 
@@ -56,12 +58,13 @@ Proof idea: expand.
 
 Lean: `Brocard.Quartet.probe_second_difference`.
 
-- R1.7 (computed), R1.8: modulo n! every admissible root comes from the family, so the
-  divisibility tests cannot tell members from non-members.
-- R1.9, R1.10: the extra condition (4m + 5 square), and a whole run of related values,
-  hold at every prime up to n.
-- R1.11: only products of 2 or 4 consecutive numbers give such polynomial identities.
-- R1.12: a new solution inside the family would have t above 10^3000 (Habsieger's bound,
+- R1.7 (computed), R1.8 (unreviewed): for n ≥ 4, modulo n! every admissible root comes from
+  the family, so the divisibility tests cannot tell members from non-members.
+- R1.9, R1.10 (unreviewed): the extra condition (4m + 5 square, n ≥ 9), and a whole run of
+  related values (n ≥ 24), hold at every prime up to n.
+- R1.11 (unreviewed): only products of 2 (adding 1/4) or 4 (adding 1) consecutive numbers
+  give such polynomial identities.
+- R1.12 (unreviewed): a new solution inside the family would have t above 10^3000 (Habsieger's bound,
   source not read).
 
 ## R2 The least multiplier and exact exponents
@@ -109,10 +112,10 @@ Proof idea: arithmetic.
 Lean: `Brocard.ExactMultiplier.sharp_at_six`.
 
 - R2.6 (computed): the least roots at 123 indices up to 150.
-- R2.7: the conjecture is the same as saying that the least root with exact exponents is
+- R2.7 (unreviewed): the conjecture is the same as saying that the least root with exact exponents is
   never small from n = 8 on. This restates the problem; it does not bring it closer.
-- R2.8: random admissible roots have independent geometric excess exponents.
-- R2.9, R2.10: the least root is usually much larger than √(n!) (abc; counting theorem).
+- R2.8 (unreviewed): random admissible roots have independent geometric excess exponents.
+- R2.9, R2.10 (unreviewed): the least root is usually much larger than √(n!) (abc; counting theorem).
 
 ## R3 Lifting roots
 
@@ -243,22 +246,23 @@ Lean: `Brocard.RootTransport.wilson_relation`.
 
 Plain statement: a composite N ≥ 9 divides (N−1)!/4.
 
-Proof idea: write N as a product and place both factors inside the factorial.
+Proof idea: show that 4N divides (N−1)! by placing the factors of N, with a spare 4,
+inside the factorial; small cases directly.
 
 Lean: `Brocard.RootTransport.composite_step`.
 
 - R3.17 (computed): for N ≤ 110 every candidate path dies within four steps of the anchor,
   except at the solutions. Nothing says this continues.
-- R3.18: where the anchor lies, and what abc would imply.
+- R3.18 (unreviewed): where the anchor lies, and what abc would imply.
 
 ## R4 Balanced splits
 
 Each prime power of n!/4 goes to u or to v; a solution is a split with |v − u| = 1.
 
 - R4.1, R4.2 (computed): exact counts of nearly balanced splits up to n = 150.
-- R4.3: a local limit law down to widths exp(−(log n)^b), b < 3/2.
-- R4.4: the primes up to about 1.08·√n can be placed freely in a balanced split.
-- R4.5: which log-ratios are hit infinitely often; 0 is the open case.
+- R4.3 (unreviewed): a local limit law down to widths exp(−(log n)^b), b < 3/2.
+- R4.4 (unreviewed): the primes up to about 1.08·√n can be placed freely in a balanced split.
+- R4.5 (unreviewed): which log-ratios are hit infinitely often; 0 is the open case.
 - The limiting share 0.239 of splits with the blocks of 2 and 3 together (given balance)
   is a floating-point estimate (`conditional.py`), not a certified value.
 - G22: all of this stays far above the width that one unit of gap needs.

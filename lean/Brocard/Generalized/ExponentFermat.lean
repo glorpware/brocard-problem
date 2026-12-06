@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Claim J4.5: a prime power in the exponent forces a Fermat congruence on p.
+Claim J4.5: for primes p ≠ e and k > 0, if e^a divides k, e^(a+1) divides n! and n! + p =
+m^k, then p^(e−1) ≡ 1 modulo e^(a+1).
 -/
 
 namespace Brocard.PrimeShift

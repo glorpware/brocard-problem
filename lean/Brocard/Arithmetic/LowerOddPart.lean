@@ -3,8 +3,8 @@ import Brocard.Problem.Statement
 import Brocard.Arithmetic.ConsecutiveFactors
 
 /-!
-Claim A10.11: if m = w² + s with s ≥ 2 and n! has enough factors 2, the odd part of s − 1
-is 5 or 7 mod 8.
+Claim A10.11: if n! + 1 = m², m = w² + s with s ≥ 2, and 2^(v₂(s−1)+4) and 2^(v₂(s+1)+4)
+both divide n!, then the odd part of s − 1 is 5 or 7 modulo 8.
 -/
 
 namespace Brocard.ElementaryGap

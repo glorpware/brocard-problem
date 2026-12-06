@@ -2,7 +2,8 @@ import Mathlib
 import Brocard.Distances.PrimaryPartBound
 
 /-!
-Claim M3.2: a witness prime for shifts q^a ≤ 2^n gives v_q(n!) ≤ a for every a.
+Claim M3.2: let q be prime; if q^a ≤ 2^n implies that some prime r dividing q^a has
+v_r(n!) ≤ v_r(q^a), then v_q(n!) ≤ a.
 -/
 
 namespace Brocard.CommonBase

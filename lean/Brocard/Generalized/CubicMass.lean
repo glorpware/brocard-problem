@@ -2,7 +2,7 @@ import Mathlib
 import Brocard.Generalized.SignedCubeGap
 
 /-!
-Claim J5.4: a forced divisor of m − a bounds the common factor of cubic bases.
+Claim J5.4: if a ≤ m, 0 ≤ M ≤ 3g²(m − a) and F = m³ − a³, then M³ ≤ 108·g⁶·F.
 -/
 
 namespace Brocard.EqualPowers

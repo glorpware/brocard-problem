@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Claim K2.1: each value between n! and (n+1)! is taken by Gamma exactly once on [n+1, n+2].
+Claim K2.1: for n ≥ 1, each value between n! and (n+1)! is taken by Gamma exactly once on
+[n+1, n+2].
 -/
 
 namespace Brocard.GammaLog

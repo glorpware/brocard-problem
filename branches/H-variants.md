@@ -79,8 +79,9 @@ Lean: `Brocard.SharpBoundary.six_upper`.
 
 ### H1.16 The counting step
 
-Plain statement: the inequalities between a box side h ≥ 2048, a modulus D < (h+1)² and a count of
-fractions in a character's kernel cannot all hold.
+Plain statement: no natural numbers h, D and count satisfy h ≥ 2048, 8h² ≤ 15·count +
+285h, 2·count ≤ D and D < (h+1)². That count is a number of fractions in a character's
+kernel, with D its modulus, is not part of the Lean statement.
 
 Proof idea: they force a quadratic in h to be negative.
 
@@ -88,7 +89,8 @@ Lean: `Brocard.SharpBoundary.box_contradiction`.
 
 ### H1.17 Search limit
 
-Plain statement: if den·n² ≤ num·A holds whenever n ≥ 6, then n ≤ max(5, ⌊√(⌊num·A/den⌋)⌋).
+Plain statement: if den > 0 and den·n² ≤ num·A holds whenever n ≥ 6, then n ≤ max(5,
+⌊√(⌊num·A/den⌋)⌋).
 
 Proof idea: take square roots.
 
@@ -189,10 +191,10 @@ Lean: `Brocard.Windows.eight_no_solution`.
 
 ### H3.5–H3.8 (heuristic)
 
-- H3.5: length 3 has exactly a = 2, 4, 55 (55·56·57 + 1 = 419²), from a curve database.
-- H3.6: for each k ≥ 5 there are only finitely many starts (Faltings).
-- H3.7: for even k ≥ 6, a ≤ (64k)^(k+2).
-- H3.8: no solutions for k = 10, 12, 14, 16, 20, 24, 28, 32. The rerun agrees line for
+- H3.5 (unreviewed): length 3 has exactly a = 2, 4, 55 (55·56·57 + 1 = 419²), from a curve database.
+- H3.6 (unreviewed): for each k ≥ 5 there are only finitely many starts (Faltings).
+- H3.7 (unreviewed): for even k ≥ 6, a ≤ (64k)^(k+2).
+- H3.8 (unreviewed): no solutions for k = 10, 12, 14, 16, 20, 24, 28, 32. The rerun agrees line for
   line with the conversation's record, but it is one program.
 
 ## H4 Solutions near each other
@@ -274,8 +276,8 @@ Lean: `Brocard.KnownBounds.normalized_prime_support`.
 
 ### H5.2 Two perturbed roots
 
-Plain statement: if R·G = F, x, y ≥ 0, |x² − F| ≤ H and |y² − G| ≤ H, then
-|√R·y − x|·x ≤ (R+1)·H.
+Plain statement: if R ≥ 0, R·G = F, x, y ≥ 0, |x² − F| ≤ H and |y² − G| ≤ H, then |√R·y −
+x|·x ≤ (R+1)·H.
 
 Proof idea: multiply by the conjugate and use the triangle inequality.
 
@@ -283,10 +285,10 @@ Lean: `Brocard.KnownBounds.moving_square_error`.
 
 ### H5.3–H5.6 (heuristic: sources not read)
 
-- H5.3: a further solution with n > 10⁹ would give an abc triple of quality above 9.86.
-- H5.4: long stretches without solutions follow from the counting bound C5.1.
-- H5.5: n! − ⌊√n!⌋² > n for n ≥ 4, by an elementary proof (weaker than H1.11).
-- H5.6: factorials within a slowly varying distance of a square are rare.
+- H5.3 (unreviewed): a further solution with n > 10⁹ would give an abc triple of quality above 9.86.
+- H5.4 (unreviewed): long stretches without solutions follow from the counting bound C5.1.
+- H5.5 (unreviewed): n! − ⌊√n!⌋² > n for n ≥ 4, by an elementary proof (weaker than H1.11).
+- H5.6 (unreviewed): factorials within a slowly varying distance of a square are rare.
 
 ## H6 Pseudosquares
 

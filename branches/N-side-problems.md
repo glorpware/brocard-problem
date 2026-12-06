@@ -35,18 +35,18 @@ Lean: `Brocard.QuarticMinimum.factorial_seven_equality`.
 These three are about n = 7 only. The bounds for all n are on paper:
 
 - N1.4–N1.8 (computed): the finite ranges the proofs need.
-- N1.9: D4(n) > 11n²/9 for n ≥ 5, so the least D4(n)/n from n = 7 on is 944/7. A small
+- N1.9 (unreviewed): D4(n) > 11n²/9 for n ≥ 5, so the least D4(n)/n from n = 7 on is 944/7. A small
   shift is forced to be q² for one prime q near n/3 to 1.1n; then too many slopes would
   have a square norm modulo q. It uses the square-window bounds H1.11 and H1.12, which
   are unreviewed.
-- N1.10: the same for sixth powers, with cubic reciprocity. Together: for degrees
+- N1.10 (unreviewed): the same for sixth powers, with cubic reciprocity. Together: for degrees
   divisible by 4 or 6 the only powers within n² of n! are 4! − 8 and 6! + 9.
-- N1.11: for every even degree from 4, the distance exceeds n²/9; the window up to n² is
+- N1.11 (unreviewed): for every even degree from 4, the distance exceeds n²/9; the window up to n² is
   settled only through n = 100000.
-- N1.12: D4 and D6 exceed n⁴/81 from an unknown index on (published character-sum bounds).
-- N1.13: a nonsquare shift that makes n! + h a square has a large radical. The case
+- N1.12 (unreviewed): D4 and D6 exceed n⁴/81 from an unknown index on (published character-sum bounds).
+- N1.13 (unreviewed): a nonsquare shift that makes n! + h a square has a large radical. The case
   h = 1 is a square shift, so it says nothing about Brocard's equation.
-- N1.14: assuming GRH, D_k(n) > exp(c·√n) for every fixed k ≥ 3.
+- N1.14 (unreviewed): assuming GRH, D_k(n) > exp(c·√n) for every fixed k ≥ 3.
 
 ## N2 One shift for two factorials
 
@@ -134,12 +134,13 @@ Proof idea: arithmetic.
 Lean: `Brocard.RatioGap.least_witnesses`.
 
 - N2.11 (computed): all 137 shared shifts with |p| ≤ 10^12, by two enumerations.
-- N2.12: for any two factorials whose ratio is a k-th power, the indices are adjacent.
+- N2.12 (unreviewed): for any two factorials whose ratio is a k-th power, the indices are adjacent.
   This is the Erdős–Selfridge theorem, whose source has not been read here.
 
 ## N3 Squares on both sides of n!
 
-A bracket is x² = n! − a·t and y² = n! + b·t with coprime weights a, b and t > 0.
+A bracket is x² = n! − a·t and y² = n! + b·t with coprime weights a, b, t > 0 and x, y > 0 (brackets with x = 0 also exist at
+small n and are not counted).
 
 ### N3.1 A bracket lies on a conic
 
@@ -175,18 +176,19 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
 
 - N3.5 (computed): all brackets with a, b ≤ 12 at the indices below 1000 that pass the
   inert-prime test, by two representation algorithms, plus the covering intervals.
-- N3.6: so that list is complete, given the prime-count bound of Bennett et al. above
+- N3.6 (unreviewed): so that list is complete, given the prime-count bound of Bennett et al. above
   100Q² (not read here). N3.7: only 12² and 36² are equidistant from a factorial.
 - N3.8 (computed): the least imaginary quadratic field in which n! is a norm, n ≤ 100.
-- N3.9, N3.10: its size, unconditionally and under GRH.
-- G19: the field cannot tell weights 1:2 from 2:1, though only one has integer brackets.
+- N3.9, N3.10 (unreviewed): its size, unconditionally and under GRH.
+- G19: the field cannot tell weights 1:2 from 2:1, though only one has integer brackets
+  in the computed range.
 
 ## N4 Statistics of the solutions
 
 - N4.1 (computed), N4.2: how many solutions of m² = n! + t² have gcd(m, t) = g ≤ n.
-- N4.3, N4.4: the chance of a small gcd, and a joint limit law for shift size and gcd.
+- N4.3, N4.4 (unreviewed): the chance of a small gcd, and a joint limit law for shift size and gcd.
   None of these decides whether t = 1 occurs.
-- N4.5: which powers of n! are hypotenuses squared.
+- N4.5 (unreviewed): which powers of n! are hypotenuses squared.
 - N4.6 (computed), N4.7: for a random point on x² + y² = (n!)², the direction and the
   size of the reduced triangle become independent.
 

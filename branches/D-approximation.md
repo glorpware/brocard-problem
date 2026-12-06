@@ -34,6 +34,6 @@ With f_J(z) = ∏_{j≤J}(1 − jz)^(−1/2), the Wronskian of 1, f_A, f_B (A < 
 ### D3.3 The sign does not extend (refuted)
 
 For 1, z, f_3, z·f_3 the Wronskian is 3(f'')² − 2f'f''', which divided by f² equals 12 at
-z = 0 and −157456/27 at z = 1/4 (checked here with exact fractions). A Padé argument
+z = 0 and −157456/27 at z = 1/4 (a short exact calculation, not recorded as a computation). A Padé argument
 with polynomial coefficients cannot use a global fixed sign; nonvanishing near z = 1/n
 is still open.

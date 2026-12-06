@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Claim R1.4: m = 1 + F² has F ∣ m² − 1 but 4m + 5 is not a square.
+Claim R1.4: for F ≥ 3 and m = 1 + F², F divides m² − 1 but 4m + 5 is not a square.
 -/
 
 namespace Brocard.Quartet

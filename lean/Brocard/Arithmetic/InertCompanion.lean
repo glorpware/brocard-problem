@@ -3,8 +3,8 @@ import Brocard.Problem.Statement
 import Brocard.Arithmetic.RamifiedBudget
 
 /-!
-Claim A10.8: if m = w² + p + 1 and a proper divisor q of p + 2 is a prime for which 2 is
-not a square, then q has even exponent in p + 2.
+Claim A10.8: if n! + 1 = m², m = w² + p + 1, p + 2 ≤ n, and q is a proper prime divisor of
+p + 2 modulo which 2 is not a square, then q has even exponent in p + 2.
 -/
 
 namespace Brocard.RootShift

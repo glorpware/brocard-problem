@@ -1,7 +1,7 @@
 # M Distances from factorials to powers
 
 How close can a power be to n!, and which shifts p make n! + p = m^k? Claim statuses are
-in [INDEX.md](../INDEX.md). The original equation (p = 1, k = 2) is not touched by any
+in [INDEX.md](../INDEX.md). The original equation (p = 1, k = 2) is not settled by any
 claim here: cubes are not squares, and the square classes below exclude d = +1.
 
 ## M1 Distance to the nearest cube
@@ -44,33 +44,34 @@ Lean: `Brocard.CubeMinimum.strict_linear_slope_lt`.
 These four say nothing about n > 7. The lower bound for all n is on paper only:
 
 - M1.5–M1.7 (computed): the finite ranges its proof needs.
-- M1.9: D(n) > 100n/49 for all n ≥ 7. A small shift is forced to be a prime q; then q
+- M1.9 (unreviewed): D(n) > 100n/49 for all n ≥ 7. A small shift is forced to be a prime q; then q
   would be a cube modulo so many primes that cubic reciprocity gives more than a third of
   all residues of the Eisenstein integers modulo q trivial cubic character.
-- M1.8: the best constant is 127/7. It also needs Sorenson's pseudocube table to 10^27,
+- M1.8 (unreviewed): the best constant is 127/7. It also needs Sorenson's pseudocube table to 10^27,
   which was neither read nor recomputed here.
-- M1.10: D(n) > n²/4 from some unknown index on (two published character-sum bounds).
+- M1.10 (unreviewed): D(n) > n²/4 from some unknown index on (two published character-sum bounds).
   The obstacle to going further is G18.
 
 ### Prime shifts
 
 - M1.11 (computed): no prime between 10^5 and 10^12 passes the d-th power residue tests
   for any odd prime d ≤ 97.
-- M1.12, M1.13: so a new solution with |p| ≤ min(n, 10^12) needs a large exponent. This
+- M1.12, M1.13 (unreviewed): so a new solution with |p| ≤ min(n, 10^12) needs a large exponent. This
   rests on a scan through n = 10^6 that was reproduced here only through 10^5 (K3.7).
-- M1.14: near the midpoint n = (3q−1)/2 only finitely many primes can occur at each fixed
+- M1.14 (unreviewed): near the midpoint n = (3q−1)/2 only finitely many primes can occur at each fixed
   distance. M1.15 (computed): the half-factorial primes through 100000.
-- M1.16, M1.17: the Wilson-prime boundary line, and a sieve bound on how many shifts work.
+- M1.16, M1.17 (unreviewed): the Wilson-prime boundary line, and a sieve bound on how many shifts work.
 
 ## M2 Shifts d·t²
 
 n! + d·t² = x² asks whether n! is the norm x² − d·t².
 
-- M2.1: for the 31 signed squarefree d dividing 210 (not +1), only indices up to 32 occur,
+- M2.1 (unreviewed): for the 31 signed squarefree d dividing 210 (not +1), only indices up to 32 occur,
   whatever t is. A prime at which d is a non-residue and which divides n! once forbids it.
-- M2.2 (computed): all solutions below index 1000, by two different algorithms.
-- M2.3: the solutions with even exponent when d < 0.
-- M2.4, M2.5: sampling t uniformly gives an exact frequency law; for d = 2 there are 56
+- M2.2 (computed): solutions below index 1000 by two different algorithms; for d < 0 only
+  those with x ≥ 2 (a few with x = 0 or 1 exist and are not listed).
+- M2.3 (unreviewed): the solutions with even exponent when d < 0.
+- M2.4, M2.5 (unreviewed): sampling t uniformly gives an exact frequency law; for d = 2 there are 56
   successful t up to 10^12.
 
 d = +1 is excluded for a reason (G17): it is the class of the original equation.
@@ -103,11 +104,11 @@ Proof idea: n ≥ q(a+1) would put a+1 factors q into n!.
 
 Lean: `Brocard.CommonBase.index_of_witness`.
 
-- M3.4: n < max(log₂|p|, a threshold from the primes of p), for k ≥ 3. It needs published
+- M3.4 (unreviewed): n < max(log₂|p|, a threshold from the primes of p), for k ≥ 3. It needs published
   estimates (not read) and M3.5.
 - M3.5, M3.6 (computed): the finite comparison behind M3.4, and the 19 solutions with
   p = ±q^a (q ≤ 13, a ≤ 256) among indices with v_q(n!) ≤ a. M3.7 extends that to all n.
-- M3.8: when every prime of p occurs less often in p than in n!, the exponent k is
+- M3.8 (unreviewed): when every prime of p occurs less often in p than in n!, the exponent k is
   restricted.
 
 ## M4 Two factorials, one base
@@ -176,7 +177,8 @@ Lean: `Brocard.CommonBase.smooth_base_pair_square_cutoff`.
 Plain statement: if n, t, d ≥ 1, p > 0, n! + p = 2^i and (n+t)! + p = 2^(i+d), then
 (n, t, p, i, d) is (2, 1, 2, 2, 1) or (4, 1, 8, 5, 2).
 
-Proof idea: M4.4 gives t = 1, M4.3 makes n even, M4.5 gives n < 5.
+Proof idea: M4.4 gives t = 1, M4.3 makes n even, M4.5 gives n < 5; M4.2 then fixes i,
+hence p and d.
 
 Lean: `Brocard.CommonBase.binary_positive_pairs`.
 
@@ -187,16 +189,16 @@ M4.9 (computed): every pair for bases with primes up to 100.
 - M5.1 (computed): for 2 ≤ n ≤ 5000, take the first n integers m above √(n!). m² − n! is
   itself a square 33 times, never for n ≥ 19. Hence for 19 ≤ n ≤ 5000 any a with
   n! + a² a square exceeds √(2n√(n!) + n²).
-- M5.2: near squares (within (n!)^(1/5)) are rare, adapting Bui–Pratt–Zaharescu.
-- M5.3: under abc, the least such a has size (n!)^(1/2+o(1)).
+- M5.2 (unreviewed): near squares (within (n!)^(1/5)) are rare, adapting Bui–Pratt–Zaharescu.
+- M5.3 (unreviewed): under abc, the least such a has size (n!)^(1/2+o(1)).
 
 For the shift −2^1000 the conversation notes that no n! − 2^1000 is a square at all: that
 would write n! as a sum of two squares (Erdős–Obláth, not read here).
 
 ## M6 Cube-root phase and sampling
 
-- M6.1: M1.9 keeps (n!)^(1/3) away from integers, but only by about (n!)^(−2/3).
-- M6.2: three ways of drawing a pair (n, p) give three different probabilities.
+- M6.1 (unreviewed): M1.9 keeps (n!)^(1/3) away from integers, but only by about (n!)^(−2/3).
+- M6.2 (unreviewed): three ways of drawing a pair (n, p) give three different probabilities.
 
 ## Reproduction notes
 

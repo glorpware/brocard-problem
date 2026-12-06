@@ -1,7 +1,8 @@
 import Mathlib
 
 /-!
-Claim R1.3: an integer polynomial taking values ±1 at points 3 apart takes equal values.
+Claim R1.3: an integer polynomial taking values ±1 at points at least 3 apart takes equal
+values there.
 -/
 
 namespace Brocard.Quartet

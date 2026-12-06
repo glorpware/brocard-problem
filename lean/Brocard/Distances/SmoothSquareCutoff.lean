@@ -3,7 +3,8 @@ import Brocard.Distances.SmoothBaseCutoff
 import Mathlib.NumberTheory.Bertrand
 
 /-!
-Claim M4.7: if all primes of b are at most P, a repeated pair has first index n < 8·P².
+Claim M4.7: let P ≥ 2, every prime of b at most P, and n, t, p > 0 with n! + p = b^i and
+(n+t)! + p = b^(i+d). Then n < 8·P².
 -/
 
 namespace Brocard.CommonBase

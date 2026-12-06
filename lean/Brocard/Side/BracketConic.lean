@@ -2,7 +2,8 @@ import Mathlib
 import Brocard.Side.WeightedIdentity
 
 /-!
-Claim N3.2: every rational point of that conic is a bracket.
+Claim N3.2: for rationals with a ≠ 0, the points (x, y) on b·x² + a·y² = (a+b)·F are
+exactly those with x² = F − a·t and y² = F + b·t for some rational t, of any sign.
 -/
 
 namespace Brocard.NormRay

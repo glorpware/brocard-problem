@@ -62,7 +62,7 @@ G9 [blocked] per-length
 G10 [blocked] pseudosquare
 G11 [blocked] relative gaps
 H [heuristic] variants; ai/H.md
-H1 [heuristic] x^2-n!: gap>=11n^2/9 h
+H1 [heuristic] n!-x^2>=11n^2/9; nonsq x^2-n!>=5n^2 h
 H2 [heuristic] n!+t^2 factor pairs
 H3 [heuristic] products k=2,6,8 F
 H4 [heuristic] nearby solutions

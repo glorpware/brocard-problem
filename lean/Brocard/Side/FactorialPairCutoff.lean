@@ -2,7 +2,8 @@ import Mathlib
 import Brocard.Side.CommonShiftCutoff
 
 /-!
-Claim N2.7: a shift shared by (j+1)! and (j+2)! forces j! < p².
+Claim N2.7: if j ≥ 1, k ≥ 2, j + 2 = a^k, p ≠ 0 and (j+1)! + p, (j+2)! + p are both k-th
+powers of integers, then j! < p².
 -/
 
 namespace Brocard.RatioGap

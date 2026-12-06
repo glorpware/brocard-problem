@@ -1,8 +1,9 @@
 import Mathlib
 
 /-!
-Claim B8.9: when p divides t, the unit part of −N/p^e is c²r⁴, and for p ≡ 1 (mod 4) its
-(p − 1)/4 power is the Legendre symbol of c.
+Claim B8.9: let p divide t, t = k·c·r² and k²·U = t²(t² − 1) with k ≠ 0. Then −U ≡ c²r⁴
+(mod p); if also p ≡ 1 (mod 4) and p does not divide r, then (−U)^((p−1)/4) is the
+Legendre symbol (c/p).
 -/
 
 namespace Brocard.PrimeMatrix

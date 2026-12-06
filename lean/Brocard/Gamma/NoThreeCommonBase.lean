@@ -2,7 +2,8 @@ import Mathlib
 import Brocard.Gamma.RatioClassification
 
 /-!
-Claim K5.2: no shift makes three consecutive factorials powers of one base.
+Claim K5.2: for n ≥ 1 and b ≥ 2, no integer shift makes three consecutive factorials all
+powers of b.
 -/
 
 namespace Brocard.LogRun

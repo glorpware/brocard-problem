@@ -1,8 +1,8 @@
 import Mathlib
 
 /-!
-Claim A8.1: a prime above 2 divides at most one of r, r + 1, r + 2, and the exponent of a
-prime in r(r + 1)²(r + 2) is the sum of the three contributions.
+Claim A8.1: a prime above 2 divides at most one of r, r + 1, r + 2, and for r > 0 the
+exponent of a prime in r(r + 1)²(r + 2) is the sum of the three contributions.
 -/
 
 namespace Brocard.QuarticDepth

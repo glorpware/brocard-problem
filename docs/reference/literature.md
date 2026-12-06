@@ -1,7 +1,7 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth, L105–L120 its ninth, L121–L132 its tenth, L133–L143 its eleventh and L144–L149 its twelfth. **None of these has been read in
-this repository**, so each is an unverified lead and supports no `published` claim.
+Keys L01–L25 follow the conversation's first edition, L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth, L105–L120 its ninth, L121–L132 its tenth, L133–L143 its eleventh and L144–L149 its twelfth. **Except as listed at the end, none of these has been read in this
+repository**; an unread one is a lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
 | Key | Reference |
@@ -97,7 +97,7 @@ Details were copied from the conversation and may contain errors.
 | L89 | Bunyakovskii conjecture, Encyclopedia of Mathematics. https://encyclopediaofmath.org/wiki/Bunyakovskii_conjecture |
 | L90 | P. T. Bateman, R. A. Horn (1962), A heuristic asymptotic formula concerning the distribution of prime numbers. https://doi.org/10.1090/S0025-5718-1962-0148632-7 |
 | L91 | R. Jakimczuk (2011), On the distribution of perfect powers. https://cs.uwaterloo.ca/journals/JIS/VOL14/Jakimczuk3/jakimczuk21.html |
-| L92 | K. Kedlaya, Notes on analytic number theory, error bounds in the prime number theorem. https://kskedlaya.org/ant/chap-errorbounds2.html |
+| L92 | K. Kedlaya, Notes on analytic number theory, error bounds in the prime number theorem. https://kskedlaya.org/ant/chap-errorbounds2.html (same page as L131) |
 | L93 | NIST Digital Library of Mathematical Functions, §25.15. https://dlmf.nist.gov/25.15 |
 | L94 | R. Zhang, honors thesis (Grunwald–Wang example). https://www.ihes.fr/~rzhang/files/HonorsThesis.pdf |
 | L95 | Formal Conjectures, Erdős problem 399. https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB399%C2%BB/ |
@@ -156,6 +156,9 @@ Details were copied from the conversation and may contain errors.
 | L148 | Google DeepMind, padic-ml, README. https://github.com/google-deepmind/padic-ml |
 | L149 | Tandi, Gonzalez-Hendrix, Brown (2026), a 43-state machine for Brocard's problem, as cited by L145's repository; not read. https://arxiv.org/abs/2605.20215 |
 
+Also named without a full reference: Montgomery and Vaughan, Corollary 11.19 (A6.17); a
+point–line incidence theorem of Stevens and de Zeeuw (S3.1); Faltings' theorem (H3.6).
+
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692, A002071, A060594 and A082568, Mathlib's documentation, and
 Tsoukalas et al. (2026), Advancing mathematics research with AI-driven formal proof
@@ -163,4 +166,5 @@ search, https://arxiv.org/abs/2605.22763.
 
 Read in this repository: the Formal Conjectures statement `Erdos398.erdos_398`
 (commit 7db2ea3b), which claim P copies. For response 12, on 2026-12-06: the READMEs
-L144, L146 and L148, the theorem statements in L145, and the first three pages of L147.
+L144, L146 and L148, the theorem statements in L145 with
+the header of `Cryptids/Brocard27.lean` and `formalization.yaml` from the same repository, and the first three pages of L147.

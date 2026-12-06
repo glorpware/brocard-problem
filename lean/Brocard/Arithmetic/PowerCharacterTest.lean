@@ -5,8 +5,8 @@ import Brocard.Arithmetic.ConsecutiveFactors
 import Brocard.Arithmetic.NeighborsNotSquare
 
 /-!
-Claim A8.13: for odd q ≥ 2 and a prime p in (n/2, n] with q | p − 1, if 2 and c differ after
-raising to (p − 1)/q, neither m − 1 nor m + 1 is c·u^q.
+Claim A8.13: let n! + 1 = m², q ≥ 3 odd, p a prime in (n/2, n] with p − 1 = qd and p not
+dividing c. If 2^d and c^d differ modulo p, neither m − 1 nor m + 1 is c·u^q.
 -/
 
 namespace Brocard.OddPowers

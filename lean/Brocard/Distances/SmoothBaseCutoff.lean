@@ -4,7 +4,8 @@ import Brocard.Distances.CoprimeDivisorBound
 import Brocard.Generalized.FactorialIndexCap
 
 /-!
-Claim M4.6: if all primes of b are at most P < q, a repeated pair has first index n < 4·P·q.
+Claim M4.6: let P ≥ 2, q a prime above P, every prime of b at most P, and n, t, p > 0 with
+n! + p = b^i and (n+t)! + p = b^(i+d). Then n < 4·P·q.
 -/
 
 namespace Brocard.CommonBase

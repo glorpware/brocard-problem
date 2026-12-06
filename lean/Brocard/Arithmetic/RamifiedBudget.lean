@@ -1,8 +1,9 @@
 import Mathlib
 
 /-!
-Claim A10.5: if p has an odd exponent in u and n! = (w² + u)·t with p not dividing t, then
-v_p(n!) ≤ v_p(u); such a budget forces exponent 1 and n < 2p.
+Claim A10.5: if the prime p has an odd exponent in u > 0 and n! = (w² + u)·t with p not
+dividing t, then v_p(n!) ≤ v_p(u). A helper adds: if moreover p ≥ 3, v_p(n!) ≤ e with e >
+0 and p^e ≤ n, then e = 1 and n < 2p.
 -/
 
 namespace Brocard.RootShift
