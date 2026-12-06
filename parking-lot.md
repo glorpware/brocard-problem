@@ -83,6 +83,10 @@ the conversation's numbering (response 1, section 8).
 | K56 | A witness prime above n that 4m + 5 is not a square, for a solution m | edition XI questions 2 | No prime up to n can witness it (G20) |
 | K57 | The behaviour of splits between the shrinking-band widths and gap 1, and at the critical constant of R4.4 | edition XI questions 3 | Open on both sides |
 | K58 | Do unsuccessful root paths always die within a few steps of the anchor? | edition XI questions 4 | Seen only up to N = 110 |
+| K59 | Search PaperLib's files for linear forms in logarithms, Burgess bounds, primes in progressions, Padé and Pell results | response 12 section 3 | Could replace outside inputs; not inspected |
+| K60 | An invariant of the 27-state machine that rules out halting | response 12 section 2.3 | A different shape of the same question |
+| K61 | Study 1!, 2!, 3!, … modulo p as an orbit of fractional linear maps | response 12 FP-S01 | Keeps the dependence that random-square models drop |
+| K62 | p-adic optimization of the local constraints a(a+1) = n!/4 | response 12 FP-S03 | Speculation; no method known |
 
 ## Discarded
 

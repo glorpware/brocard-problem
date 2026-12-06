@@ -6,10 +6,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 199 |
-| published | 0 |
+| published | 3 |
 | derived | 0 |
 | computed | 52 |
-| heuristic | 260 |
+| heuristic | 265 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -556,3 +556,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R4.3**](branches/R-unit-shift-models.md) A local limit at small widths (`heuristic`)
     - [**R4.4**](branches/R-unit-shift-models.md) The prime-prefix threshold (`heuristic`)
     - [**R4.5**](branches/R-unit-shift-models.md) Targets hit infinitely often (`heuristic`)
+- [**S**](branches/S-external.md) Related work in other repositories (`heuristic`)
+  - [**S1**](branches/S-external.md) The problem as a halting question (`heuristic`)
+    - [**S1.1**](branches/S-external.md) A 27-state machine for the conjecture (`published`)
+  - [**S2**](branches/S-external.md) PaperLib (`heuristic`)
+    - [**S2.1**](branches/S-external.md) Megatheorems are axioms (`published`)
+  - [**S3**](branches/S-external.md) Factorials modulo a prime (`heuristic`)
+    - [**S3.1**](branches/S-external.md) Claimed super-square-root count (`heuristic`)
+    - [**S3.2**](branches/S-external.md) Poisson law in a random model (`published`)

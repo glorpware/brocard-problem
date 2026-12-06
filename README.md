@@ -19,7 +19,7 @@ translation matches it). Everything else is unverified.
 
 ## State
 
-Converted so far: responses 1–11 of 12.
+Converted: all 12 responses.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
 - **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below
@@ -46,13 +46,16 @@ Converted so far: responses 1–11 of 12.
   consecutive integers; if every prime exponent of n! is matched exactly, the leftover
   factor is 1 or at least the next prime after n. Local tests at primes up to n cannot
   distinguish the four-factor family (unreviewed).
+- **Elsewhere (branch S):** another repository states in Lean that a 27-state Turing
+  machine halts exactly if there is a further solution (read, not built here).
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or computed (branch H).
 - **Computed (two methods):** no other solution up to n = 100000 (P4); square distances up
   to 10⁸ (A10.17); neighbors near perfect powers up to n = 2^256 (A8.18).
 - **Claimed but not verified:** large solutions have Pell index 1 or 2 (A6.14); perfect-power
   restrictions on the neighbors (A8.10, A8.17). These rest on unread published theorems.
-- **Not verified:** every literature result is a lead whose source has not been read here.
+- **Not verified:** apart from the pages listed as read in `docs/reference/literature.md`,
+  every literature result is a lead whose source has not been read here.
 
 ### Where to look next
 

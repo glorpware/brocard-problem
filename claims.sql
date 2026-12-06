@@ -552,6 +552,14 @@ INSERT INTO "claims" VALUES('R4.5',5,'Targets hit infinitely often','heuristic',
 INSERT INTO "claims" VALUES('G20',20,'Local tests of the four-factor pattern','blocked','No test at powers of primes up to n can show that 4m + 5 is not a square.','G-obstacles.md',NULL,NULL,NULL,'4m + 5 is automatically a local square (R1.9); only a global test separates.',11);
 INSERT INTO "claims" VALUES('G21',21,'Exact internal exponents','blocked','Matching every exponent of n! does not force m² − 1 = n!.','G-obstacles.md',NULL,NULL,NULL,'A coprime cofactor larger than 1 exists at every n ≥ 4.',11);
 INSERT INTO "claims" VALUES('G22',22,'Typical splits and the single gap','blocked','Distribution results for random splits stop far above the width of gap 1.','G-obstacles.md',NULL,NULL,NULL,'The limit law reaches widths exp(−n^θ), θ < 1/2, even under RH; gap 1 needs about 1/√(n!).',11);
+INSERT INTO "claims" VALUES('S',16,'Related work in other repositories','heuristic','What a search around google-deepmind/formal-papers turned up.','S-external.md',NULL,NULL,NULL,NULL,12);
+INSERT INTO "claims" VALUES('S1',1,'The problem as a halting question','heuristic','A small Turing machine that halts exactly if there is a further solution.','S-external.md',NULL,NULL,NULL,NULL,12);
+INSERT INTO "claims" VALUES('S1.1',1,'A 27-state machine for the conjecture','published','The repository google-deepmind/cryptids states in Lean that a 27-state, 2-symbol machine halts iff n! + 1 is a square for some n > 7, and iff its BrocardConjecture is false. Not built or run here.','S-external.md',NULL,NULL,NULL,NULL,12);
+INSERT INTO "claims" VALUES('S2',2,'PaperLib','heuristic','A shared Lean library of formalized papers.','S-external.md',NULL,NULL,NULL,NULL,12);
+INSERT INTO "claims" VALUES('S2.1',1,'Megatheorems are axioms','published','PaperLib has declarations tagged megatheorem that are stated without proof and backed by an axiom, which #print axioms reports for every dependent theorem.','S-external.md',NULL,NULL,NULL,NULL,12);
+INSERT INTO "claims" VALUES('S3',3,'Factorials modulo a prime','heuristic','The residues of 1!, 2!, …, (p−1)! modulo p.','S-external.md',NULL,NULL,NULL,NULL,12);
+INSERT INTO "claims" VALUES('S3.1',1,'Claimed super-square-root count','heuristic','The number of distinct residues k! mod p, 1 ≤ k < p, is at least of order p^(8/15). An unreviewed manuscript; its Lean part assumes an incidence theorem of Stevens and de Zeeuw.','S-external.md',NULL,NULL,NULL,NULL,12);
+INSERT INTO "claims" VALUES('S3.2',2,'Poisson law in a random model','published','For random sequences with no two equal neighbours, drawn from about n/λ values, the share of n marked values hit exactly k times is close to λ^k e^(−λ)/k! for almost all sequences. It is a statement about the model, not about factorials.','S-external.md',NULL,NULL,NULL,NULL,12);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -955,6 +963,7 @@ INSERT INTO "dependencies" VALUES('G20','R1.4');
 INSERT INTO "dependencies" VALUES('G20','R1.9');
 INSERT INTO "dependencies" VALUES('G21','R2.4');
 INSERT INTO "dependencies" VALUES('G22','R4.3');
+INSERT INTO "dependencies" VALUES('S1.1','P');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1757,4 +1766,16 @@ INSERT INTO "sources" VALUES(777,'R4.5','paper','L140 Y. Bugeaud 2012, Hausdorff
 INSERT INTO "sources" VALUES(778,'G20','conversation','response 11','quartet/LOCAL',0);
 INSERT INTO "sources" VALUES(779,'G21','conversation','response 11','inverse/DEPTH',0);
 INSERT INTO "sources" VALUES(780,'G22','conversation','response 11','center/CENTER',0);
+INSERT INTO "sources" VALUES(781,'S','conversation','response 12','section 1',0);
+INSERT INTO "sources" VALUES(782,'S1','conversation','response 12','section 2',0);
+INSERT INTO "sources" VALUES(783,'S1.1','conversation','response 12','section 2.2',0);
+INSERT INTO "sources" VALUES(784,'S1.1','paper','L145 google-deepmind/cryptids','Cryptids/Semantics/Brocard27.lean: halts_brocard27_iff_exists_square, halts_brocard27_iff_not_brocard',1);
+INSERT INTO "sources" VALUES(785,'S2','conversation','response 12','section 1',0);
+INSERT INTO "sources" VALUES(786,'S2.1','conversation','response 12','section 1',0);
+INSERT INTO "sources" VALUES(787,'S2.1','paper','L144 google-deepmind/formal-papers','README',1);
+INSERT INTO "sources" VALUES(788,'S3','conversation','response 12','section 4',0);
+INSERT INTO "sources" VALUES(789,'S3.1','conversation','response 12','section 4, FP-S01',0);
+INSERT INTO "sources" VALUES(790,'S3.1','paper','L146 X. Hu, factorial-residues-mod-prime','README',1);
+INSERT INTO "sources" VALUES(791,'S3.2','conversation','response 12','section 4, FP-S02',0);
+INSERT INTO "sources" VALUES(792,'S3.2','paper','L147 Cobeli–Pitrop–Zaharescu 2024, non-equal neighboring model','Theorem 1',1);
 COMMIT;

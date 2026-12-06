@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth, L105–L120 its ninth, L121–L132 its tenth and L133–L143 its eleventh. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth, L105–L120 its ninth, L121–L132 its tenth, L133–L143 its eleventh and L144–L149 its twelfth. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -149,6 +149,12 @@ Details were copied from the conversation and may contain errors.
 | L141 | M. Waldschmidt, on the abc conjecture. https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PuneIECM2026abc.pdf |
 | L142 | Forum discussion of four consecutive integers and Brocard's problem. https://mathforums.com/t/a-conjecture-connecting-brocards-problem-to-products-of-four-consecutive-integers.373970/ |
 | L143 | A. V. Sutherland, MIT 18.782 lecture 8, Hensel lifting. https://math.mit.edu/classes/18.782/2013fa/LectureNotes8.pdf |
+| L144 | Google DeepMind, formal-papers (PaperLib), README. https://github.com/google-deepmind/formal-papers |
+| L145 | Google DeepMind, cryptids, `Cryptids/Semantics/Brocard27.lean`. https://github.com/google-deepmind/cryptids |
+| L146 | Xiyu Hu, A super-square-root lower bound for factorial residues modulo a prime (manuscript and partial Lean; unreviewed). https://github.com/hxypqr/factorial-residues-mod-prime |
+| L147 | C. Cobeli, A. Pitrop, A. Zaharescu (2024), Non-equal neighboring model for factorials (mod p), Filomat 38:13, 4711–4726. https://doi.org/10.2298/FIL2413711C |
+| L148 | Google DeepMind, padic-ml, README. https://github.com/google-deepmind/padic-ml |
+| L149 | Tandi, Gonzalez-Hendrix, Brown (2026), a 43-state machine for Brocard's problem, as cited by L145's repository; not read. https://arxiv.org/abs/2605.20215 |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692, A002071, A060594 and A082568, Mathlib's documentation, and
@@ -156,4 +162,5 @@ Tsoukalas et al. (2026), Advancing mathematics research with AI-driven formal pr
 search, https://arxiv.org/abs/2605.22763.
 
 Read in this repository: the Formal Conjectures statement `Erdos398.erdos_398`
-(commit 7db2ea3b), which claim P copies.
+(commit 7db2ea3b), which claim P copies. For response 12, on 2026-12-06: the READMEs
+L144, L146 and L148, the theorem statements in L145, and the first three pages of L147.
