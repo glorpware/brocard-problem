@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth and L66–L78 its fifth. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth and L79–L85 its sixth. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -84,6 +84,13 @@ Details were copied from the conversation and may contain errors.
 | L76 | LMFDB, elliptic curve 92.a1. https://www.lmfdb.org/EllipticCurve/Q/92/a/1 |
 | L77 | B. Poonen, p-adic approaches to rational and integral points on curves. https://math.mit.edu/~poonen/papers/p-adic_approach.pdf |
 | L78 | A. Epstein, J. Glickman (2020), report of a search to n = 10^15. https://github.com/jhg023/brocard |
+| L79 | A. S. Besicovitch (1940), On the linear independence of fractional powers of integers. https://doi.org/10.1112/jlms/s1-15.1.3 |
+| L80 | P. Garrett, Fourier series and Weyl equidistribution, Theorem 3.2.1. https://www-users.cse.umn.edu/~garrett/m/mfms/notes_2013-14/04_Fourier-Weyl.pdf |
+| L81 | K. Conrad, Pell's equation I, §3. https://kconrad.math.uconn.edu/math3240s20/handouts/pelleqn1.pdf |
+| L82 | K. Kedlaya, Notes on analytic number theory, primes in arithmetic progressions. https://kskedlaya.org/ant/chap-primes-in-ap.html |
+| L83 | C. Borgs, J. Chayes, S. Mertens, C. Nair, Proof of the local REM conjecture for number partitioning. https://arxiv.org/abs/cond-mat/0501760 |
+| L84 | B. Poonen, M. Stoll, A local-global principle for densities. https://math.mit.edu/~poonen/papers/pennstate.pdf |
+| L85 | C. Pomerance, Very short primality proofs. https://math.dartmouth.edu/~carlp/PDF/paper62.pdf |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and

@@ -54,6 +54,11 @@ the conversation's numbering (response 1, section 8).
 | K27 | Classify all starts for product lengths 5 and 7 | edition V INDEX §3 | Genus at least 2; no method here yet |
 | K28 | How far apart are local and actual square offsets beyond the small extremal cases | edition V INDEX §3 | The sharp constants come only from n = 6 and 10 |
 | K29 | Bui–Pratt–Zaharescu §8 announces an extension to much larger errors | edition V BOUNDS §4 | Unverified |
+| K30 | Calibrate the models against families that keep the forced primes and contain many squares | edition VI INDEX §4 | No theorem moves a sampled weight to the single point n! + 1 |
+| K31 | At which scale does the split density start to describe finite n | edition VI INDEX §4 | It fails below the next prime |
+| K32 | Further linear dependencies between squareclasses of nearby indices | edition VI INDEX §4 | Could improve prime sieves (I3.4) |
+| K33 | A prior on the truth of the conjecture would need stated alternatives and a likelihood | edition VI INDEX §4 | The two models give no Bayes factor |
+| K34 | Extend the certified exclusions further past 10^15 | edition VI FRONTIER | Cheap (seconds per 10,000), but proves nothing beyond the interval |
 
 ## Discarded
 

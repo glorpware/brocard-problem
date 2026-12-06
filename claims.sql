@@ -283,6 +283,37 @@ INSERT INTO "claims" VALUES('H6.2',2,'Exact minima for 6 ≤ n ≤ 25','computed
 INSERT INTO "claims" VALUES('G9',9,'Finiteness for each product length','blocked','It does not say which lengths work from 1.','G-obstacles.md',NULL,NULL,NULL,'each finite set may still contain the start 1',5);
 INSERT INTO "claims" VALUES('G10',10,'A pseudosquare is not a solution','blocked','It fixes a root mod n!, not the multiplier.','G-obstacles.md',NULL,NULL,NULL,'the congruence allows any multiple of n!',5);
 INSERT INTO "claims" VALUES('G11',11,'Relative closeness of divisors','blocked','It does not give a difference of exactly 1.','G-obstacles.md',NULL,NULL,NULL,'the factors have size about √n!/2',5);
+INSERT INTO "claims" VALUES('I',10,'Probability models and sampling','heuristic','What ''the probability that n is a solution'' can mean, with exact laws for each chosen experiment.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I1',1,'Sampling actual integers','heuristic','Draw n or m from a stated law.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I1.1',1,'Roots and indices correspond','formalized','At matched cutoffs, weights transfer.','I-probability.md','Brocard/Probability/RootIndexTransport.lean','Brocard.Sampling.weight_transport','built',NULL,6);
+INSERT INTO "claims" VALUES('I1.2',2,'One successful root per dyadic bin','formalized','Successful roots at least double.','I-probability.md','Brocard/Probability/DyadicRootUnique.lean','Brocard.Sampling.dyadic_root_unique','built',NULL,6);
+INSERT INTO "claims" VALUES('I1.3',3,'The telescoping law','formalized','Mass 1/(n(n+1)); known masses 17/168, 11557/281160.','I-probability.md','Brocard/Probability/TelescopingLaw.lean','Brocard.Sampling.known_tel_masses','built',NULL,6);
+INSERT INTO "claims" VALUES('I1.4',4,'Uniform sampling gives probability tending to 0','heuristic','B(X)/X → 0; for roots 3/Y ≤ P ≪ (log Y/log log Y)^c/Y.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I1.5',5,'Success probability under the telescoping law','heuristic','Given a complete search to K ≥ 7: 17/168 ≤ P ≤ 17/168 + 1/(K+1).','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I1.6',6,'Logarithmic sampling','heuristic','P ~ L/log X with L = Σ 1/n over solutions ≥ 83/140.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I2',2,'Random-dilation models for the next solution','heuristic','Move the square-root phase of n! at random, keeping the cell sizes.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I2.1',1,'The cell contains only the target','formalized','A centered cell recovers m² = F + 1.','I-probability.md','Brocard/Probability/CellRecoversHit.lean','Brocard.Dilation.cell_recovers_hit','built',NULL,6);
+INSERT INTO "claims" VALUES('I2.2',2,'Cell width','formalized','Width in square-root coordinates times sum of ends is Q.','I-probability.md','Brocard/Probability/SqrtCellWidth.lean','Brocard.Dilation.sqrt_cell_width','built',NULL,6);
+INSERT INTO "claims" VALUES('I2.3',3,'Scaled cells separate','formalized','q ≥ 2 pushes displacement beyond 3/2.','I-probability.md','Brocard/Probability/ScaledCells.lean','Brocard.Dilation.scaled_cell_separation','built',NULL,6);
+INSERT INTO "claims" VALUES('I2.4',4,'Marginal and joint laws','heuristic','p_n ~ 1/(2√n!) (spacing) or 2^{π(n)}/√n! (factorial primes); indices are independent except pairs q²−1, q².','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I2.5',5,'Model chance of a later hit seen from n = 7','heuristic','0.3692% (spacing) and 11.57% (factorial primes).','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I2.6',6,'Model tail beyond 10^15','heuristic','Below 10^(−7.27·10^15) in both models.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I3',3,'Sampling that keeps the small primes','heuristic','Experiments conditioned on arithmetic information.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I3.1',1,'Progression experiment','heuristic','Sampling Y ≡ 1 near n!+1 gives P_n = (1 + 1/(8n²) + …)·2^{π(n)}/√n!.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I3.2',2,'Wilson turns an index test into a constant test','formalized','For j+k+1 = p the square test of k!+1 depends only on j.','I-probability.md','Brocard/Probability/WilsonSquareTest.lean','Brocard.LocalProbability.wilson_square_iff','built',NULL,6);
+INSERT INTO "claims" VALUES('I3.3',3,'Offsets 2 and 3 give the same test','formalized','(p−2)!+1 and (p−3)!+1.','I-probability.md','Brocard/Probability/SameNeighborSign.lean','Brocard.LocalProbability.same_neighbor_sign','built',NULL,6);
+INSERT INTO "claims" VALUES('I3.4',4,'Offsets 4, 6, 8 cannot all be excluded','formalized','42·30·35 = 210².','I-probability.md','Brocard/Probability/ThreeNeighbors.lean','Brocard.LocalProbability.one_of_three_neighbors','built',NULL,6);
+INSERT INTO "claims" VALUES('I3.5',5,'Survivor law for a random prime','heuristic','Neighbor tests follow independent fair signs on a basis of squareclasses; offsets 1..8 all survive with density 1/32.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I4',4,'Random coprime splits of n!/4','heuristic','Assign each whole prime power to a side by a fair coin.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I4.1',1,'A plateau: small differences are 1','formalized','Difference ≤ n forces difference 1.','I-probability.md','Brocard/Probability/RoughPlateau.lean','Brocard.PrimePartition.rough_plateau','built',NULL,6);
+INSERT INTO "claims" VALUES('I4.2',2,'A split cannot persist','formalized','Small unequal multipliers break consecutiveness.','I-probability.md','Brocard/Probability/PersistentSplit.lean','Brocard.PrimePartition.persistent_exclusion','built',NULL,6);
+INSERT INTO "claims" VALUES('I4.3',3,'Moments of a fair signed sum','formalized','Second and fourth moments.','I-probability.md','Brocard/Probability/SignMoments.lean','Brocard.PrimePartition.sign_fourth','built',NULL,6);
+INSERT INTO "claims" VALUES('I4.4',4,'Limit law of the log ratio','heuristic','log(v/u)/n converges to Σ ±log p/(p−1), with a positive analytic density that is not Gaussian; f(0) ≈ 0.32086.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I4.5',5,'Exact counts of near-balanced splits','heuristic','Counts for n ≤ 100 and five indices to 150.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I5',5,'Exact exclusions beyond the reported search','heuristic','Witness primes setting actual probabilities to zero.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('I5.1',1,'No solution for 10^15 < n ≤ 10^15 + 10000','computed','Each such n has a prime p > n with n!+1 a nonsquare mod p; 14 primes suffice.','I-probability.md',NULL,NULL,NULL,NULL,6);
+INSERT INTO "claims" VALUES('G12',12,'Extending the split density to a difference of 1','blocked','The smooth law cannot be pushed to the scale of the problem.','G-obstacles.md',NULL,NULL,NULL,'the exact distribution is constant for differences up to the next prime',6);
+INSERT INTO "claims" VALUES('G13',13,'Dilating the exact equation','blocked','Asking m² − n!·j² = 1 for random j has density 0.','G-obstacles.md',NULL,NULL,NULL,'these are Pell solutions, too sparse to calibrate anything, even at n = 7',6);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -307,6 +338,7 @@ INSERT INTO "computations" VALUES(12,'H1.10','6 <= n <= 2047','scripts/variants/
 INSERT INTO "computations" VALUES(13,'H1.13','6 <= n <= 2047','scripts/variants/ed05/actual_boundary.py and upper_boundary.py','scripts/variants/check_offsets.py','results/2026-12-06-factorial-windows','2026-12-06');
 INSERT INTO "computations" VALUES(14,'H1.19','|A| <= 5000, all n','scripts/variants/ed05/atlas.py (cutoffs from H1.11, H1.12)','scripts/variants/check_offsets.py (cutoff from a blocking prime, H1.1)','results/2026-12-06-factorial-windows','2026-12-06');
 INSERT INTO "computations" VALUES(15,'H6.2','6 <= n <= 25','scripts/variants/ed05/pseudosquares.py: valuation and Euler criterion','scripts/variants/ed05/pseudosquares.py: tables of squares of every prime power (same search loop)','results/2026-12-06-factor-gaps','2026-12-06');
+INSERT INTO "computations" VALUES(16,'I5.1','10^15 < n <= 10^15 + 10000','scripts/probability/ed06/verify_frontier.py (Pratt certificates, Euler''s criterion)','scripts/probability/ed06/independent_check.py (segmented sieve, Jacobi symbol)','results/2026-12-06-frontier-exclusions','2026-12-06');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -464,6 +496,24 @@ INSERT INTO "dependencies" VALUES('H5.3','H5.1');
 INSERT INTO "dependencies" VALUES('H5.4','C5.1');
 INSERT INTO "dependencies" VALUES('H5.6','H5.2');
 INSERT INTO "dependencies" VALUES('H6.1','H1.18');
+INSERT INTO "dependencies" VALUES('I1.2','I1.1');
+INSERT INTO "dependencies" VALUES('I1.4','I1.1');
+INSERT INTO "dependencies" VALUES('I1.4','C5.1');
+INSERT INTO "dependencies" VALUES('I1.5','I1.3');
+INSERT INTO "dependencies" VALUES('I1.5','P4');
+INSERT INTO "dependencies" VALUES('I1.6','I1.4');
+INSERT INTO "dependencies" VALUES('I2.4','I2.1');
+INSERT INTO "dependencies" VALUES('I2.4','I2.2');
+INSERT INTO "dependencies" VALUES('I2.4','I2.3');
+INSERT INTO "dependencies" VALUES('I2.5','I2.4');
+INSERT INTO "dependencies" VALUES('I2.6','I2.4');
+INSERT INTO "dependencies" VALUES('I3.2','A10.9');
+INSERT INTO "dependencies" VALUES('I3.3','I3.2');
+INSERT INTO "dependencies" VALUES('I3.4','I3.2');
+INSERT INTO "dependencies" VALUES('I3.5','I3.2');
+INSERT INTO "dependencies" VALUES('I4.1','H5.1');
+INSERT INTO "dependencies" VALUES('I4.4','I4.3');
+INSERT INTO "dependencies" VALUES('I5.1','H1.1');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -840,4 +890,46 @@ INSERT INTO "sources" VALUES(351,'H6.2','conversation','response 5','pseudo/PSEU
 INSERT INTO "sources" VALUES(352,'G9','conversation','response 5','INDEX §3',0);
 INSERT INTO "sources" VALUES(353,'G10','conversation','response 5','INDEX §3',0);
 INSERT INTO "sources" VALUES(354,'G11','conversation','response 5','INDEX §3',0);
+INSERT INTO "sources" VALUES(355,'I','conversation','response 6','INDEX',0);
+INSERT INTO "sources" VALUES(356,'I1','conversation','response 6','sampling/',0);
+INSERT INTO "sources" VALUES(357,'I1.1','conversation','response 6','lean/ProbabilityVI',0);
+INSERT INTO "sources" VALUES(358,'I1.2','conversation','response 6','lean/ProbabilityVI',0);
+INSERT INTO "sources" VALUES(359,'I1.3','conversation','response 6','lean/ProbabilityVI',0);
+INSERT INTO "sources" VALUES(360,'I1.4','conversation','response 6','sampling/SAMPLING §1',0);
+INSERT INTO "sources" VALUES(361,'I1.4','paper','L16 Bui–Pratt–Zaharescu 2023','Theorem 1.1, Remark 1.4',0);
+INSERT INTO "sources" VALUES(362,'I1.5','conversation','response 6','sampling/SAMPLING §2',0);
+INSERT INTO "sources" VALUES(363,'I1.6','conversation','response 6','sampling/SAMPLING §3',0);
+INSERT INTO "sources" VALUES(364,'I2','conversation','response 6','dilation/',0);
+INSERT INTO "sources" VALUES(365,'I2.1','conversation','response 6','lean/DilationVI',0);
+INSERT INTO "sources" VALUES(366,'I2.2','conversation','response 6','lean/DilationVI',0);
+INSERT INTO "sources" VALUES(367,'I2.3','conversation','response 6','lean/DilationVI',0);
+INSERT INTO "sources" VALUES(368,'I2.4','conversation','response 6','dilation/DILATION §1–2',0);
+INSERT INTO "sources" VALUES(369,'I2.4','paper','L79 Besicovitch 1940','',0);
+INSERT INTO "sources" VALUES(370,'I2.4','paper','L22 Erdős–Selfridge 1975','',0);
+INSERT INTO "sources" VALUES(371,'I2.4','paper','L80 Garrett, Weyl equidistribution','Theorem 3.2.1',0);
+INSERT INTO "sources" VALUES(372,'I2.5','conversation','response 6','dilation/DILATION §3',0);
+INSERT INTO "sources" VALUES(373,'I2.5','script','scripts/probability/ed06/dilation.py','results/2026-12-06-probability-models',0);
+INSERT INTO "sources" VALUES(374,'I2.6','conversation','response 6','dilation/DILATION §3',0);
+INSERT INTO "sources" VALUES(375,'I2.6','paper','L72 Rosser–Schoenfeld 1962','(3.5), (3.6)',0);
+INSERT INTO "sources" VALUES(376,'I3','conversation','response 6','local/',0);
+INSERT INTO "sources" VALUES(377,'I3.1','conversation','response 6','local/LOCAL §1',0);
+INSERT INTO "sources" VALUES(378,'I3.1','script','scripts/probability/ed06/local_laws.py','results/2026-12-06-probability-models',0);
+INSERT INTO "sources" VALUES(379,'I3.2','conversation','response 6','lean/LocalProbabilityVI',0);
+INSERT INTO "sources" VALUES(380,'I3.3','conversation','response 6','lean/LocalProbabilityVI',0);
+INSERT INTO "sources" VALUES(381,'I3.4','conversation','response 6','lean/LocalProbabilityVI',0);
+INSERT INTO "sources" VALUES(382,'I3.5','conversation','response 6','local/LOCAL §3',0);
+INSERT INTO "sources" VALUES(383,'I3.5','paper','L82 Kedlaya, primes in arithmetic progressions','',0);
+INSERT INTO "sources" VALUES(384,'I3.5','script','scripts/probability/ed06/local_laws.py','results/2026-12-06-probability-models',0);
+INSERT INTO "sources" VALUES(385,'I4','conversation','response 6','factors/PARTITIONS',0);
+INSERT INTO "sources" VALUES(386,'I4.1','conversation','response 6','lean/PrimePartitionVI',0);
+INSERT INTO "sources" VALUES(387,'I4.2','conversation','response 6','lean/PrimePartitionVI',0);
+INSERT INTO "sources" VALUES(388,'I4.3','conversation','response 6','lean/PrimePartitionVI',0);
+INSERT INTO "sources" VALUES(389,'I4.4','conversation','response 6','factors/PARTITIONS §2',0);
+INSERT INTO "sources" VALUES(390,'I4.4','script','scripts/probability/ed06/density.py','results/2026-12-06-probability-models',0);
+INSERT INTO "sources" VALUES(391,'I4.5','conversation','response 6','factors/PARTITIONS §5',0);
+INSERT INTO "sources" VALUES(392,'I4.5','script','scripts/probability/ed06/partition.py','results/2026-12-06-probability-models',0);
+INSERT INTO "sources" VALUES(393,'I5','conversation','response 6','frontier/',0);
+INSERT INTO "sources" VALUES(394,'I5.1','conversation','response 6','frontier/FRONTIER',0);
+INSERT INTO "sources" VALUES(395,'G12','conversation','response 6','factors/PARTITIONS §3',0);
+INSERT INTO "sources" VALUES(396,'G13','conversation','response 6','dilation/DILATION §4',0);
 COMMIT;
