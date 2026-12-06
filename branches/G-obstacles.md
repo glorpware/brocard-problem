@@ -22,3 +22,13 @@ not evidence against the conjecture.
 The conversation's first Lean file was never compiled by its author. Compiled here on
 Lean 4.24.0 with Mathlib v4.24.0, everything in it builds except the definition
 `pellOfSolution` (two type mismatches), replaced by `Brocard.exists_pell_solution`.
+
+### G6 Fixed-order character sieves (blocked)
+
+Characters of any bounded order leave false survivors on a positive density of n (B6.1,
+not refereed). A sieve has to use size or ordering, or orders that grow with n.
+
+## Formalization record, response 2
+
+Edition II reports 33 declarations with standard axioms. Its new modules are kept here,
+one theorem per file; all built on the first attempt on the pinned versions.

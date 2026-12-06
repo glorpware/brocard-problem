@@ -62,3 +62,36 @@ def test_pell_experiment_small(tmp_path: Path) -> None:
     rows = run_script("arithmetic/pell_fundamental.py", 40, tmp_path / "p.sqlite3")
     found = {r["n"]: r["pell_index"] for r in rows if r["state"] == "solution"}
     assert found == {4: 1, 5: 1, 7: 2}
+
+
+################################################################
+def test_both_pell_scans_agree(tmp_path: Path) -> None:
+    """The two stopping tests find the same fundamental solutions."""
+    direct = run_script("arithmetic/pell_fundamental.py", 60, tmp_path / "a.sqlite3")
+    quotient = run_script("arithmetic/pell_quotient.py", 60, tmp_path / "b.sqlite3")
+    assert [(r["fundamental_x"], r["fundamental_y"]) for r in direct] == [
+        (r["x1_within_bound"], r["y1_within_bound"]) for r in quotient
+    ]
+
+
+################################################################
+def test_dataset_runner_converts_and_compares(tmp_path: Path) -> None:
+    """A script's CSV becomes a table, compared with the reference file."""
+    scripts, reference = tmp_path / "scripts", tmp_path / "reference"
+    scripts.mkdir()
+    reference.mkdir()
+    (scripts / "make.py").write_text(
+        "open('t.csv', 'w').write('n,big\\n1,' + '9' * 30 + '\\n')\n"
+    )
+    (reference / "t.csv").write_text("n,big\n1," + "9" * 30 + "\n")
+    done = subprocess.run(
+        [sys.executable, str(SCRIPTS / "run_dataset.py"), "--scripts", str(scripts),
+         "--output", str(tmp_path / "out"), "--reference", str(reference), "make.py"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )  # fmt: skip
+    assert "equals the reference CSV" in done.stdout
+    connection = sqlite3.connect(tmp_path / "out" / "out.sqlite3")
+    assert connection.execute("SELECT big FROM t").fetchone()[0] == "9" * 30
+    connection.close()

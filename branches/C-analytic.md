@@ -14,3 +14,9 @@ for which n! = P(x) has an integer solution is O(N^(33/34)), with a sharper expo
 12√2 − 16 + ε. For P(x) = x² − 1 this bounds the number of solutions of the problem
 but does not give finiteness. Related problem, **precise**: the case P(x) = x² − 1 is
 exactly ours.
+
+### C5.2 A neighbor equation (heuristic)
+
+n! = x^r(x + 1) has finitely many solutions for each fixed r ≥ 2: the factor x^r needs a
+share r/(r+1) of the factorial's logarithm, while blocks with exponent divisible by r
+carry only about 1/r (A5.3 for general moduli). No effective bound.

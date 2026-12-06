@@ -20,3 +20,20 @@ close to the method of the power-saving bound C5.1.
 Specializing the Padé-approximant argument of C5.1 to x² − 1 should give a better
 exponent than 33/34. Response 1 reports that Section 8 of that paper lists improving the
 exponent as open (not checked here).
+
+### D2.2 Divisibility between two solutions (heuristic)
+
+If u² = n! + 1 and v² = (n+h)! + 1 and B = (n+1)⋯(n+h), then B·u² − v² = B − 1, so
+gcd(u, v)² divides B − 1, and u, v are coprime when h ≤ 2.
+
+### D3.2 A positive Wronskian (heuristic)
+
+With f_J(z) = ∏_{j≤J}(1 − jz)^(−1/2), the Wronskian of 1, f_A, f_B (A < B) is positive on
+0 ≤ z < 1/B, so a constant-coefficient combination has at most two zeros there.
+
+### D3.3 The sign does not extend (refuted)
+
+For 1, z, f_3, z·f_3 the Wronskian is 3(f'')² − 2f'f''', which divided by f² equals 12 at
+z = 0 and −157456/27 at z = 1/4 (checked here with exact fractions). A Padé argument
+with polynomial coefficients cannot use a global fixed sign; nonvanishing near z = 1/n
+is still open.
