@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 132 |
+| formalized | 140 |
 | published | 0 |
 | derived | 0 |
-| computed | 23 |
-| heuristic | 175 |
+| computed | 26 |
+| heuristic | 196 |
 | conjecture | 7 |
 | refuted | 1 |
-| blocked | 14 |
+| blocked | 15 |
 
 ## Tree
 
@@ -234,6 +234,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G13**](branches/G-obstacles.md) Dilating the exact equation (`blocked`)
   - [**G14**](branches/G-obstacles.md) Prime moduli alone miss power obstructions (`blocked`)
   - [**G15**](branches/G-obstacles.md) Prime density alone for the quartic case (`blocked`)
+  - [**G16**](branches/G-obstacles.md) Numerical Gamma or logarithm attack on the square case (`blocked`)
 - [**H**](branches/H-variants.md) Variants, bounds and simpler equations (`heuristic`)
   - [**H1**](branches/H-variants.md) Squares near n! (`heuristic`)
     - [**H1.1**](branches/H-variants.md) An offset is a square modulo every small prime (`formalized`) — Lean: `Brocard.FactorialWindow.offset_square_mod` (built)
@@ -368,3 +369,35 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**J6**](branches/J-generalized.md) Counting when the shift is random (`heuristic`)
     - [**J6.1**](branches/J-generalized.md) Möbius counting of perfect powers (`heuristic`)
     - [**J6.2**](branches/J-generalized.md) Counts at n = 10 (`computed`)
+- [**K**](branches/K-gamma.md) Gamma, exponential and logarithm (`heuristic`)
+  - [**K1**](branches/K-gamma.md) Logarithmic certificates (`heuristic`)
+    - [**K1.1**](branches/K-gamma.md) Size of the log residual (`formalized`) — Lean: `Brocard.GammaLog.residual_bounds` (built)
+    - [**K1.2**](branches/K-gamma.md) Integer logarithm isolation (`formalized`) — Lean: `Brocard.GammaLog.integer_log_isolation` (built)
+    - [**K1.3**](branches/K-gamma.md) A logarithmic certificate (`formalized`) — Lean: `Brocard.GammaLog.factorial_power_certificate` (built)
+  - [**K2**](branches/K-gamma.md) Inverting the factorial (`heuristic`)
+    - [**K2.1**](branches/K-gamma.md) One root per factorial cell (`formalized`) — Lean: `Brocard.GammaLog.gamma_cell_existsUnique` (built)
+    - [**K2.2**](branches/K-gamma.md) Position inside the cell (`formalized`) — Lean: `Brocard.GammaLog.gamma_inverse_cell_bounds` (built)
+    - [**K2.3**](branches/K-gamma.md) Lambert enclosure (`heuristic`)
+    - [**K2.4**](branches/K-gamma.md) A unit shift barely moves the index (`heuristic`)
+    - [**K2.5**](branches/K-gamma.md) Laws for a random base (`heuristic`)
+    - [**K2.6**](branches/K-gamma.md) Uniform and harmonic sampling differ at half phase (`heuristic`)
+  - [**K3**](branches/K-gamma.md) Small and smooth shifts (`heuristic`)
+    - [**K3.1**](branches/K-gamma.md) Logarithmic index bound (`heuristic`)
+    - [**K3.2**](branches/K-gamma.md) No power near 2^1000 through the bound (`computed`)
+    - [**K3.3**](branches/K-gamma.md) The shifts ±2^1000 have no higher-power solution (`heuristic`)
+    - [**K3.4**](branches/K-gamma.md) Shifts up to n² have a large prime (`heuristic`)
+    - [**K3.5**](branches/K-gamma.md) Smooth shifts grow exponentially (`heuristic`)
+    - [**K3.6**](branches/K-gamma.md) The strip |p| ≤ n needs a prime shift (`heuristic`)
+    - [**K3.7**](branches/K-gamma.md) Prime shifts in the strip through 100000 (`computed`)
+    - [**K3.8**](branches/K-gamma.md) All higher powers with |p| ≤ n ≤ 100000 (`heuristic`)
+    - [**K3.9**](branches/K-gamma.md) Powers of a fixed base stay away from n! (`heuristic`)
+  - [**K4**](branches/K-gamma.md) Relative distance to powers of a fixed base (`heuristic`)
+    - [**K4.1**](branches/K-gamma.md) Limit law (`heuristic`)
+    - [**K4.2**](branches/K-gamma.md) Error term and shrinking tolerances (`heuristic`)
+    - [**K4.3**](branches/K-gamma.md) Two independent bases (`heuristic`)
+    - [**K4.4**](branches/K-gamma.md) Counts through one million (`computed`)
+  - [**K5**](branches/K-gamma.md) Consecutive indices (`heuristic`)
+    - [**K5.1**](branches/K-gamma.md) Two ratio pairs (`formalized`) — Lean: `Brocard.LogRun.ratio_classification` (built)
+    - [**K5.2**](branches/K-gamma.md) No three in a row (`formalized`) — Lean: `Brocard.LogRun.no_three_from_one` (built)
+    - [**K5.3**](branches/K-gamma.md) Three Gamma ratios (`formalized`) — Lean: `Brocard.GammaLog.gamma_three_ratios` (built)
+    - [**K5.4**](branches/K-gamma.md) All divisibility chains (`heuristic`)

@@ -19,7 +19,7 @@ translation matches it). Everything else is unverified.
 
 ## State
 
-Converted so far: responses 1–7 of 12.
+Converted so far: responses 1–8 of 12.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
 - **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below
@@ -32,6 +32,8 @@ Converted so far: responses 1–7 of 12.
 - **Generalized, n! + A = m^k (branch J):** a prime shift p forces n < 2p (formalized).
   For k ≥ 3 an argument in the repository gives 2|m^k − n!| > n; it uses published
   estimates that have not been read here, so it is not established.
+- **Gamma and logarithms (branch K):** formalized: no shift makes three consecutive
+  factorials powers of one base, and the exact precision a logarithmic test would need.
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or computed (branch H).
 - **Computed (two methods):** no other solution up to n = 100000 (P4); square distances up

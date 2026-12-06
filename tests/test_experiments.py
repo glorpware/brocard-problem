@@ -269,3 +269,66 @@ def test_small_claim_checker() -> None:
     assert check_small_claims.cube_root(63) == 3
     assert check_small_claims.cube_root(64) == 4
     assert check_small_claims.powers_between(-9, 9, 2) == {4, 9, -8, 8}
+
+
+################################################################
+def test_prime_strip_scans_match_brute_force() -> None:
+    """Both directions find exactly the pairs where q^3 divides n! + shift."""
+    sys.path.insert(0, str(SCRIPTS / "gamma"))
+    try:
+        import band_scan
+        import reverse_scan
+    finally:
+        sys.path.pop(0)
+    expected = {
+        (n, sign * q)
+        for q in primes_up_to(400)
+        for n in range(max(8, q), min(400, 2 * q - 1) + 1)
+        for sign in (-1, 1)
+        if (math.factorial(n) + sign * q) % q**3 == 0
+    }
+    assert expected
+    assert set(band_scan.scan(400)) == expected
+    assert reverse_scan.scan(400) == expected
+
+
+################################################################
+def test_example_and_count_checkers() -> None:
+    """The power search finds 3! + 2 = 8; log phases agree with exact integers."""
+    sys.path.insert(0, str(SCRIPTS / "gamma"))
+    try:
+        import check_counts_decimal
+        import check_example
+    finally:
+        sys.path.pop(0)
+    assert check_example.search(7, 1) == [(3, 1, 3)]
+    expected = [0, 0, 0]
+    for n in range(1, 151):
+        value = math.factorial(n)
+        two = check_counts_decimal.exact_hit(value, 2, 1, 10)
+        three = check_counts_decimal.exact_hit(value, 3, 1, 10)
+        expected = [
+            expected[0] + two,
+            expected[1] + three,
+            expected[2] + (two and three),
+        ]
+    assert check_counts_decimal.count((150,))[150, 1, 10] == expected
+
+
+################################################################
+def test_half_phase_counts_match_floating_gamma() -> None:
+    """At small cutoffs the exact counts agree with floating-point Gamma."""
+    sys.path.insert(0, str(SCRIPTS / "gamma"))
+    try:
+        import half_phase_counts
+    finally:
+        sys.path.pop(0)
+    for _, _, largest, total, admissible in half_phase_counts.counts((4, 5, 7)):
+        below = 0
+        for m in range(2, largest + 1):
+            y = m * m - 1
+            j = 2
+            while math.factorial(j + 1) <= y:
+                j += 1
+            below += y <= math.gamma(j + 1.5)
+        assert (below, largest - 1) == (total, admissible)

@@ -6,3 +6,4 @@ G8 blocked: rank alone (need weighted distance to all-ones)
 G9 per-length bounds | G10 pseudosquare | G11 relative gaps (need difference 1)
 G12 blocked: split density flat below next prime (I4.1) | G13 blocked: dilated Pell, density 0
 G14 blocked: prime moduli miss 16=x^8 | G15 blocked: density 1/2 cancels main term, quartic
+G16 blocked: numeric Gamma/log needs precision 1/n!
