@@ -1,0 +1,20 @@
+# Secrets and local settings (never committed)
+secrets.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Working copies of large assets: cache, rebuilt from assets.json (rules/projects.md)
+/assets/fetched/
+
+# Logs, editor and OS leftovers
+*.log
+*~
+*.swp
+.#*
+.DS_Store
+Thumbs.db
