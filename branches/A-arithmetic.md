@@ -798,3 +798,145 @@ Lean: `Brocard.Dyadic.all_32_profiles`.
 - A11.4 (unreviewed): the squarefree parts of n! and (2n)! share primes of total logarithm about
   (3/2·log 2 − π/4)·n, a different law from A11.3.
 - A11.5 (unreviewed): two factorials a! < b! have the same squarefree part only if b = a + 1 is a square.
+
+
+## A8, continued: normalized cubic neighbors (research iteration 13)
+
+This extension was written and implemented by ChatGPT (GPT-6.2), after the 12 converted
+responses. It addresses A8.17–A8.19 and K19. No novelty or priority claim is made. The
+workspace-level AGENTS.md and mathematics.md are outside this repository and were not
+available. The local project AGENTS.md, README, A7/A8 digests and evidence schema were read.
+
+### A8.20 Cube and forced linear-factor capacities (heuristic; proof not independently reviewed)
+
+Plain statement: let n ≥ 4, N = n!/4, and e_p = v_p(N). Define
+
+- C = product of p^(e_p) over primes p with 3 dividing e_p;
+- D = product of p^(e_p) over primes p ≡ 2 (mod 3) with 3 not dividing e_p.
+
+Empty products are 1, and only primes up to n need be considered. If N = x(x + ε), where
+ε ∈ {−1, +1}, x = u³, and u is a positive integer with x + ε > 0, then
+
+    N ≤ 2 C²,       D⁶ ≤ 128 N.
+
+In particular, these are necessary conditions if either normalized Brown neighbor
+(m−1)/2 or (m+1)/2 is a cube.
+
+Proof idea: Since gcd(x, x + ε) = 1, each entire prime-power block goes to one side.
+The blocks in x have exponent divisible by 3. Thus x divides C. Since x ≥ 1 and
+x + ε ≤ 2x, N ≤ 2x² ≤ 2C².
+
+For p appearing in D, p cannot divide x (its exponent in N is not divisible by 3);
+hence p^e_p divides u³ + ε. Factor
+
+    u³ + ε = (u + ε)(u² − εu + 1).
+
+The map z ↦ z³ on the nonzero residues modulo p is a bijection for p ≡ 2 (mod 3),
+including p = 2, because gcd(3, p−1) = 1. Therefore u ≡ −ε (mod p); the quadratic
+factor is 3 modulo p, nonzero since p ≠ 3. The full block p^e_p divides u + ε.
+Multiplying these coprime blocks gives D | u + ε and D ≤ u + 1 ≤ 2u. Since N ≥ 6
+for n ≥ 4, x = 1 is impossible, so x ≥ 2 and x + ε ≥ x/2. Hence u⁶ = x² ≤ 2N
+and D⁶ ≤ 64u⁶ ≤ 128N, as claimed.
+
+The distinction between e_p = v_p(N) and v_p(n!) is essential at p = 2:
+e_2 = v_2(n!) − 2. A prime with exponent divisible by 3 need not go to the
+cube; a prime with exponent not divisible by 3 must go to the other factor.
+The bound D does not include 3 (the quadratic factor can contain 3).
+These are one-sided necessary conditions, not sufficient conditions for a solution.
+
+Generalization (unreviewed lead): for an odd prime q, use C_q with q | e_p,
+and D_q with q ∤ e_p and gcd(q,p−1)=1 and p ≠ q. The same proof, factoring
+u^q + ε, gives N ≤ 2 C_q² and D_q^(2q) ≤ 2^(2q+1) N. The exclusion of p=q is
+necessary because it can divide both factors. This has not been computed here.
+
+### A8.21 Cubic capacity scan through 10^6 (computed)
+
+Let S = 64. For every prime p, define l_p = bit_length(p^S) − 1 and h_p = l_p + 1.
+Then l_p ≤ S log₂ p < h_p, by exact integer comparisons, including p=2.
+For an index n, put
+
+    L = Σ e_p l_p,          H = Σ e_p h_p,
+    U = Σ_{3|e_p} e_p h_p,  F = Σ_{p≡2 mod 3, 3∤e_p} e_p l_p.
+
+These satisfy L ≤ S log₂ N ≤ H, S log₂ C ≤ U, F ≤ S log₂ D.
+A8.20 implies that a cubic normalized neighbor requires BOTH
+
+    2 U + S ≥ L,           6 F ≤ H + 7 S.
+
+No floating-point logs, tolerances, or probabilistic assumptions enter the scan.
+Strict rejection inequalities preserve equality cases.
+
+**Method A:** scripts/arithmetic/cubic_capacity.py sieves smallest prime factors
+and factors each successive n. It updates the four sums by exact changes in each
+prime's exponent and its membership in C and D. The two powers of 2 are removed
+at n=4. The residual indices are checked with exact isqrt(n!+1).
+
+**Method B:** scripts/arithmetic/cubic_intervals.py uses an independent
+Eratosthenes sieve, Legendre's formula, and bisection of closed intervals [a,b].
+For each prime, its exponent is monotone. An upper bound for the cube contribution
+is the largest multiple of 3 at most e_p(b), if it is at least e_p(a), else zero.
+For D a lower bound is e_p(a) if p≡2 mod 3 and the entire exponent interval
+avoids multiples of 3, else zero. Bounds for N use e_p(a), e_p(b).
+For p>sqrt(b), the exponent equals floor(n/p); group primes into intervals on
+which this quotient is constant and sum prime log weights via prefix sums.
+For the forced contribution it suffices to keep primes for which both endpoint
+quotients equal the same nonmultiple of 3. This is conservative, even when
+multiple intermediate exponents are possible.
+
+Reject a whole interval if either rejection inequality holds using the bounds;
+otherwise bisect. At singleton intervals the bounds agree with the pointwise
+method. For each residual index, independently enumerate all subset products
+of the prime-power blocks with exponent divisible by 3. These are exactly the
+cubic unitary divisors, by unique factorization. Test x(x±1)=N with integer
+multiplication. No residual cubic divisor has an adjacent complement.
+
+Reproduction from the repository root:
+
+    python3 scripts/arithmetic/cubic_capacity.py --limit 1000000
+    python3 scripts/arithmetic/cubic_intervals.py --limit 1000000
+
+Observed outputs (Python 3.13.5, standard library only):
+
+    cube 225
+    linear 17
+    both 9 [15, 26, 40, 41, 160, 282, 283, 346, 347]
+    residual Brown indices []
+    both 9 [15, 26, 40, 41, 160, 282, 283, 346, 347] intervals 8241
+    residual cubic indices []
+
+The scan includes all 999,997 indices from 4 through 1,000,000. Neither test is
+sufficient alone. Independently checked: direct prime-power products for
+4≤n≤500 (497 indices), 200 seeded random short intervals against each of their
+singleton bounds, and agreement of the two scans through 5000.
+The two full runs agree on the joint survivors and both residual searches are
+empty. The summary is small enough to record here; no large dataset was generated.
+
+The computed result is the finite integer check. The mathematical implication
+that there is no normalized cubic neighbor in this range uses A8.20, whose
+proof awaits the required independent review/Lean formalization. No global
+cutoff follows, and this is not an extension of the published unrestricted
+Brown-number search bound. In particular 4, 5 and 7 are not excluded as Brown
+indices; none of their normalized neighbors is a cube.
+
+**Literature/Mathlib leads (not used as evidence):** the existing A7.5 lead,
+Ma Yicen's arXiv:2609.37460 abstract, was located; the paper and its constants
+were not checked. Mathlib's online documentation
+(https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Factorization.html)
+lists Nat.factorization_factorial (Legendre's theorem) and
+Nat.sub_one_mul_factorization_factorial. The existing cyclotomic-support lemma
+A8.14 is another possible formalization input. No external theorem beyond
+elementary arithmetic and Legendre's formula is needed for these finite tests.
+
+**Obstruction and next step:** the combined tests strongly reduce the exceptional
+set numerically but their uniform effectiveness is unknown. To get an all-index
+theorem, find an effective lower bound on D's mass or an effective upper bound on
+C's mass that guarantees a violation of at least one inequality for every n past
+an explicit cutoff. The joint dependence of the valuations is crucial. Proving
+A8.20 in Lean and verifying the interval certificate independently of Python
+would be useful before trying to extend the finite range.
+
+Full checkout failed because this execution environment could not resolve
+github.com. Relevant files were retrieved through the connector. Lean, the
+repository-wide project checks, Ruff and mypy were not run; the pinned Python
+3.14 environment was unavailable. The generated index was reconstructed from
+the SQL rows with a renderer checked byte-for-byte against the baseline index.

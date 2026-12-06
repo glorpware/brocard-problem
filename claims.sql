@@ -569,6 +569,8 @@ INSERT INTO "claims" VALUES('E1.7',7,'Classification of positive even-power sums
 INSERT INTO "claims" VALUES('E1.8',8,'Limits for the quotient by the largest kth-power divisor of a factorial','derived','Fix k≥2 and put C_k=n!/G_k^k, where G_k^k is the largest kth power dividing n!. Then log(C_k)/n→log k and log(rad C_k)/n→Σ_{j≥1, k∤j}1/[j(j+1)]. For k=3,4, eventually (a−2/k)log C_k<log rad(C_k) for every 0<a≤1. The scalar height-radical inequality alone permits this quotient.','E-geometry.md',NULL,NULL,NULL,NULL,15);
 INSERT INTO "claims" VALUES('E1.9',9,'Two bounds on the common divisor in cubic representations','derived','Suppose n!=x³±y³>0 with x,y positive. Let G³ be the largest cube divisor, C=n!/G³, h=G/gcd(x,y), and I(z) the full part of z supported on primes 2 mod 3. Then h/I(h)^3≥I(C)/(dC)^(1/3), with d=4 for sums and 1 for differences. Along representations with n→∞, liminf log(h/I(h)^3)/n≥log(3)/6 unconditionally. Assuming abc, limsup log(h)/n≤1−log(3)/3.','E-geometry.md',NULL,NULL,NULL,NULL,15);
 INSERT INTO "claims" VALUES('E1.10',10,'An explicit unconditional bound on the common divisor in cubic representations','derived','For every n≥7000000, if n!=x³±y³ with x,y positive, then h/I(h)^3>exp(n/10), where G³ is the largest cube divisor of n!, h=G/gcd(x,y), and I(z) retains every prime power dividing z with prime 2 mod 3. In particular gcd(x,y)<G exp(−n/10).','E-geometry.md',NULL,NULL,NULL,NULL,15);
+INSERT INTO "claims" VALUES('A8.20',20,'Cube and forced linear-factor capacities','heuristic','Let n ≥ 4, N=n!/4, e_p=v_p(N), C=∏_{3|e_p}p^e_p and D=∏_{p≡2 (mod 3), 3∤e_p}p^e_p. If N=x(x±1) and x=u³ with u≥1, then N≤2C² and D⁶≤128N. Written elementary proof, not independently refereed.','A-arithmetic.md',NULL,NULL,NULL,NULL,13);
+INSERT INTO "claims" VALUES('A8.21',21,'Cubic capacity scan through 10^6','computed','For every 4≤n≤10^6, exact integer log bounds for A8.20 leave only nine simultaneous survivors (15, 26, 40, 41, 160, 282, 283, 346, 347); none is a Brown index and none has a cubic unitary divisor adjacent to its complement. Two algorithms agree. The finite cubic-neighbor exclusion uses the unreviewed implication A8.20.','A-arithmetic.md',NULL,NULL,NULL,NULL,13);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -639,6 +641,7 @@ INSERT INTO "computations" VALUES(58,'N1.8','the two hits: exactly q^4','scripts
 INSERT INTO "computations" VALUES(59,'A6.5','29 ≤ n ≤ 1000','scripts/arithmetic/pell_fundamental.py','scripts/review/second_checks.py','results/2026-12-07-second-checks','2026-12-07');
 INSERT INTO "computations" VALUES(60,'M1.11','24 degrees: survivor counts','scripts/distances/power_screens.py','scripts/review/second_checks.py','results/2026-12-07-second-checks','2026-12-07');
 INSERT INTO "computations" VALUES(61,'K4.4','n ≤ 10^6, integer intervals','scripts/gamma/ed08/count.py','scripts/review/second_checks.py','results/2026-12-07-second-checks','2026-12-07');
+INSERT INTO "computations" VALUES(62,'A8.21','4 <= n <= 1000000','scripts/arithmetic/cubic_capacity.py (pointwise SPF factorization, exact residual isqrt)','scripts/arithmetic/cubic_intervals.py (Legendre endpoint bounds, prime prefix sums, interval bisection, exact residual unitary divisors)','branches/A-arithmetic.md A8.21 (small transcript; no external dataset)','2026-12-07');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -990,6 +993,10 @@ INSERT INTO "dependencies" VALUES('E1.4','J1.2');
 INSERT INTO "dependencies" VALUES('E1.5','J1.2');
 INSERT INTO "dependencies" VALUES('E1.9','E1.8');
 INSERT INTO "dependencies" VALUES('E1.10','E1.9');
+INSERT INTO "dependencies" VALUES('A8.20','A1.1');
+INSERT INTO "dependencies" VALUES('A8.20','A3.1');
+INSERT INTO "dependencies" VALUES('A8.20','A8.14');
+INSERT INTO "dependencies" VALUES('A8.21','A8.20');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1835,4 +1842,7 @@ INSERT INTO "sources" VALUES(804,'E1.9','paper','L50 Michael A. Bennett, Greg Ma
 INSERT INTO "sources" VALUES(805,'E1.9','paper','L11 Florian Luca (2002), The Diophantine Equation P(x)=n! and a Result of M. Overholt, Glasnik Matematički 37(57), 269–273. https://hrcak.srce.hr/file/7833','Equation (4), p. 270. Constant fixed for each ε before taking the limit over n.',1);
 INSERT INTO "sources" VALUES(806,'E1.10','paper','L50 Michael A. Bennett, Greg Martin, Kevin O’Bryant and Andrew Rechnitzer (2018), Explicit bounds for primes in arithmetic progressions, Illinois J. Math. 62, 427–532. https://arxiv.org/abs/1802.00085','Corollary 1.7, pp. 433–434. The θ error is <0.024 z/log z for z≥10^6.',1);
 INSERT INTO "sources" VALUES(807,'E1.10','script','scripts/geometry/cubic_gcd_bound.py','python3 scripts/geometry/cubic_gcd_bound.py. Two exact checks of the rational coefficient.',1);
+INSERT INTO "sources" VALUES(808,'A8.20','conversation','ChatGPT GPT-6.2 research iteration 13 (after the 12 converted responses)','branches/A-arithmetic.md A8.20',0);
+INSERT INTO "sources" VALUES(809,'A8.21','script','scripts/arithmetic/cubic_capacity.py','pointwise scan and residual square test',0);
+INSERT INTO "sources" VALUES(810,'A8.21','script','scripts/arithmetic/cubic_intervals.py','independent interval verifier and residual enumeration',0);
 COMMIT;

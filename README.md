@@ -23,7 +23,12 @@ passed an independent hostile-referee review.
 
 ## State
 
-Converted: all 12 responses.
+Converted: all 12 responses. Subsequent research iteration 13: A8.20–A8.21.
+
+- **Cubic normalized neighbors (computed filter):** through n = 10^6, two integer-only
+  capacity scans leave the same nine indices, all below 350, and exact residual checks
+  find none. The finite exclusion uses an elementary written proof (A8.20) not yet
+  independently reviewed or Lean-checked; the unrestricted conjecture remains open.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
 - **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below
