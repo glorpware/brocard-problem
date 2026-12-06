@@ -9,3 +9,4 @@ G14 blocked: prime moduli miss 16=x^8 | G15 blocked: density 1/2 cancels main te
 G16 blocked: numeric Gamma/log needs precision 1/n!
 G17 blocked: no inert prime for d=+1 (original class)
 G18 blocked: one-prime character sums end at n^2/4
+G19 blocked: norm obstruction sees only sqfree(ab); 1:2 brackets, 2:1 none

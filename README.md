@@ -19,7 +19,7 @@ translation matches it). Everything else is unverified.
 
 ## State
 
-Converted so far: responses 1–9 of 12.
+Converted so far: responses 1–10 of 12.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
 - **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below
@@ -38,6 +38,10 @@ Converted so far: responses 1–9 of 12.
   base only within explicit index bounds, with the complete list for base 2; and 7! is
   exactly 127 from the nearest cube. A paper argument, not yet reviewed, says no later
   factorial does better per unit of n.
+- **Side problems (branch N):** formalized: |7! − m⁴| ≥ 944; a shift p that makes two
+  neighbouring factorials in a k-th power ratio into k-th powers satisfies (n−1)! < p²,
+  and the smallest such shifts are −10044 and 11664. The bounds for even powers near n!
+  at all n are unreviewed paper proofs.
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or computed (branch H).
 - **Computed (two methods):** no other solution up to n = 100000 (P4); square distances up

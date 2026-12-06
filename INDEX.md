@@ -5,14 +5,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 155 |
+| formalized | 172 |
 | published | 0 |
 | derived | 0 |
-| computed | 37 |
-| heuristic | 221 |
+| computed | 47 |
+| heuristic | 242 |
 | conjecture | 7 |
 | refuted | 1 |
-| blocked | 17 |
+| blocked | 18 |
 
 ## Tree
 
@@ -237,6 +237,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**G16**](branches/G-obstacles.md) Numerical Gamma or logarithm attack on the square case (`blocked`)
   - [**G17**](branches/G-obstacles.md) Inert primes for the class d = +1 (`blocked`)
   - [**G18**](branches/G-obstacles.md) One-prime character sums past n²/4 (`blocked`)
+  - [**G19**](branches/G-obstacles.md) Rational norms cannot see integrality (`blocked`)
 - [**H**](branches/H-variants.md) Variants, bounds and simpler equations (`heuristic`)
   - [**H1**](branches/H-variants.md) Squares near n! (`heuristic`)
     - [**H1.1**](branches/H-variants.md) An offset is a square modulo every small prime (`formalized`) — Lean: `Brocard.FactorialWindow.offset_square_mod` (built)
@@ -454,3 +455,51 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**M6**](branches/M-distances.md) Cube-root phase and sampling (`heuristic`)
     - [**M6.1**](branches/M-distances.md) Phase stays off the integers (`heuristic`)
     - [**M6.2**](branches/M-distances.md) Three sampling rules for the strip (`heuristic`)
+- [**N**](branches/N-side-problems.md) Side problems around factorials (`heuristic`)
+  - [**N1**](branches/N-side-problems.md) Even powers near n! (`heuristic`)
+    - [**N1.1**](branches/N-side-problems.md) Two even powers are enough (`formalized`) — Lean: `Brocard.QuarticMinimum.even_bracket` (built)
+    - [**N1.2**](branches/N-side-problems.md) D4(7) is at least 944 (`formalized`) — Lean: `Brocard.QuarticMinimum.factorial_seven_bound` (built)
+    - [**N1.3**](branches/N-side-problems.md) Only m = ±8 attains it (`formalized`) — Lean: `Brocard.QuarticMinimum.factorial_seven_equality` (built)
+    - [**N1.4**](branches/N-side-problems.md) Gap bounds through n = 400 (`computed`)
+    - [**N1.5**](branches/N-side-problems.md) Quadratic residue screen below 10^6 (`computed`)
+    - [**N1.6**](branches/N-side-problems.md) Gaps on the n⁴ scale through 5000 (`computed`)
+    - [**N1.7**](branches/N-side-problems.md) Every even power in the window for n < 400 (`computed`)
+    - [**N1.8**](branches/N-side-problems.md) Fourth-power divisibility search (`computed`)
+    - [**N1.9**](branches/N-side-problems.md) Fourth-power gap, all n (`heuristic`)
+    - [**N1.10**](branches/N-side-problems.md) Sixth-power gap and degrees divisible by 4 or 6 (`heuristic`)
+    - [**N1.11**](branches/N-side-problems.md) Every even degree from 4 (`heuristic`)
+    - [**N1.12**](branches/N-side-problems.md) Gaps beyond n⁴/81 (`heuristic`)
+    - [**N1.13**](branches/N-side-problems.md) Nonsquare shifts have a large radical (`heuristic`)
+    - [**N1.14**](branches/N-side-problems.md) Conditional gaps for every fixed degree (`heuristic`)
+  - [**N2**](branches/N-side-problems.md) One shift for two factorials (`heuristic`)
+    - [**N2.1**](branches/N-side-problems.md) Gap between powers (`formalized`) — Lean: `Brocard.RatioGap.gap_of_lt` (built)
+    - [**N2.2**](branches/N-side-problems.md) Distinct powers are separated (`formalized`) — Lean: `Brocard.RatioGap.separated_powers` (built)
+    - [**N2.3**](branches/N-side-problems.md) Offsets scale or separate (`formalized`) — Lean: `Brocard.RatioGap.offset_dichotomy` (built)
+    - [**N2.4**](branches/N-side-problems.md) Shared square shift factors (`formalized`) — Lean: `Brocard.RatioGap.square_factorization` (built)
+    - [**N2.5**](branches/N-side-problems.md) Size of a shared square shift (`formalized`) — Lean: `Brocard.RatioGap.square_size` (built)
+    - [**N2.6**](branches/N-side-problems.md) Cutoff for a common shift (`formalized`) — Lean: `Brocard.RatioGap.common_shift_cutoff` (built)
+    - [**N2.7**](branches/N-side-problems.md) Cutoff for two factorials (`formalized`) — Lean: `Brocard.RatioGap.factorial_pair_cutoff` (built)
+    - [**N2.8**](branches/N-side-problems.md) No cubes at 8! − 7! (`formalized`) — Lean: `Brocard.RatioGap.no_seventh_cube_difference` (built)
+    - [**N2.9**](branches/N-side-problems.md) Least shared shifts (`formalized`) — Lean: `Brocard.RatioGap.least_shared_shifts` (built)
+    - [**N2.10**](branches/N-side-problems.md) Both are attained (`formalized`) — Lean: `Brocard.RatioGap.least_witnesses` (built)
+    - [**N2.11**](branches/N-side-problems.md) All shared shifts up to 10^12 (`computed`)
+    - [**N2.12**](branches/N-side-problems.md) Any two factorials with a power ratio (`heuristic`)
+  - [**N3**](branches/N-side-problems.md) Square brackets around n! (`heuristic`)
+    - [**N3.1**](branches/N-side-problems.md) A bracket lies on a conic (`formalized`) — Lean: `Brocard.NormRay.weighted_identity` (built)
+    - [**N3.2**](branches/N-side-problems.md) Conic points are brackets (`formalized`) — Lean: `Brocard.NormRay.bracket_iff_conic` (built)
+    - [**N3.3**](branches/N-side-problems.md) The conic is a norm equation (`formalized`) — Lean: `Brocard.NormRay.conic_iff_quadratic_norm` (built)
+    - [**N3.4**](branches/N-side-problems.md) Symmetric brackets (`formalized`) — Lean: `Brocard.NormRay.rational_midpoint_iff` (built)
+    - [**N3.5**](branches/N-side-problems.md) Brackets with weights up to 12 (`computed`)
+    - [**N3.6**](branches/N-side-problems.md) The bracket list is complete (`heuristic`)
+    - [**N3.7**](branches/N-side-problems.md) Equidistant squares (`heuristic`)
+    - [**N3.8**](branches/N-side-problems.md) Least norm field through n = 100 (`computed`)
+    - [**N3.9**](branches/N-side-problems.md) Size of d(n) (`heuristic`)
+    - [**N3.10**](branches/N-side-problems.md) Size of d(n) under GRH (`heuristic`)
+  - [**N4**](branches/N-side-problems.md) Distribution of the solutions of n! = m² − t² (`heuristic`)
+    - [**N4.1**](branches/N-side-problems.md) Counts by gcd for small n (`computed`)
+    - [**N4.2**](branches/N-side-problems.md) Counts by gcd, all n (`heuristic`)
+    - [**N4.3**](branches/N-side-problems.md) Chance of a small gcd (`heuristic`)
+    - [**N4.4**](branches/N-side-problems.md) Joint limit of shift size and gcd (`heuristic`)
+    - [**N4.5**](branches/N-side-problems.md) Which powers of n! are sums of two positive squares (`heuristic`)
+    - [**N4.6**](branches/N-side-problems.md) Primitive hypotenuses through 10! (`computed`)
+    - [**N4.7**](branches/N-side-problems.md) Direction and reduction become independent (`heuristic`)

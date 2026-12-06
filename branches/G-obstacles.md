@@ -18,6 +18,7 @@ Kept so that later work does not go round them again.
 | G16 | Numerical Gamma or logarithm tests of n! + 1 = m² | The needed precision is about 1/n! (K1.2, K2.4) |
 | G17 | Inert primes for n! = x² − d·t² with d = +1 | 1 is a residue of every prime; this is the class of the original problem (M2.1) |
 | G18 | One-prime character sums for cube gaps above n²/4 | Two large primes fit in the shift and the modulus is composite (M1.10) |
+| G19 | A norm-field obstruction for squares around n! with weights a, b | It sees only the squarefree part of ab; 1:2 has integer brackets and 2:1 has none (N3.3, N3.5) |
 
 Also: lattice reduction on the logarithmic sums needs rigorous error bounds, and a binary
 character kernel becomes large as n grows (B5.4), so rank alone cannot finish the job.
@@ -101,3 +102,8 @@ is not installed: the integer columns of the half-phase table are reproduced by
 Edition IX reports 16 new theorems; they are in 15 claim files (one is a helper of
 another), with no statement or proof text changed. The shared factorial lemma is imported
 from claim J2.2's file.
+
+## Formalization record, response 10
+
+Edition X reports 17 new theorems; each has its own claim file, with no statement or
+proof text changed (two private lemmas go with N2.9).

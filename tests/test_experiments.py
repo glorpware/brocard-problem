@@ -409,3 +409,51 @@ def test_prime_screen_matches_direct_filtering() -> None:
         assert power_screens.is_prime_miller_rabin(n) == (
             power_screens.is_prime_trial(n)
         )
+
+
+################################################################
+def test_norm_field_tests_agree_with_a_witness_search() -> None:
+    """Hilbert symbols and Legendre's criterion match a small search for solutions."""
+    sys.path.insert(0, str(SCRIPTS / "side"))
+    try:
+        import field_checks
+    finally:
+        sys.path.pop(0)
+    squarefree = [
+        v for v in range(1, 31) if all(e == 1 for _, e in field_checks.factorize(v))
+    ]
+    for s in squarefree:
+        support = {p for p, _ in field_checks.factorize(s)}
+        for d in squarefree:
+            solvable = field_checks.is_norm(s, d, support)
+            assert field_checks.passes_legendre(s, d, support) == solvable, (s, d)
+            found = any(
+                (s * z * z - d * y * y) >= 0
+                and math.isqrt(s * z * z - d * y * y) ** 2 == s * z * z - d * y * y
+                for z in range(1, 80)
+                for y in range(math.isqrt(s * z * z // d) + 1)
+            )
+            assert found == solvable, (s, d)
+
+
+################################################################
+def test_even_power_roots_and_divisibility_search() -> None:
+    """Both root routines are floor roots, and both search directions agree."""
+    sys.path.insert(0, str(SCRIPTS / "side"))
+    try:
+        import even_checks
+    finally:
+        sys.path.pop(0)
+    for value in [*range(1, 300), 10**40, 3**100 - 1]:
+        for k in (3, 4, 6):
+            root = even_checks.bit_root(value, k)
+            assert root**k <= value < (root + 1) ** k
+            assert even_checks.newton_root(value, k) == root
+    for q in (149, 211, 4451):
+        direct = [
+            (n, q)
+            for n in range(max(400, 2 * q), min(3 * q, 12_000))
+            if (math.factorial(n) // q**2 + 1) % q**2 == 0
+        ]
+        assert [p for p in even_checks.forward(q) if p[0] < 12_000] == direct
+        assert sorted(p for p in even_checks.backward(q) if p[0] < 12_000) == direct

@@ -1,6 +1,6 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth and L105–L120 its ninth. **None of these has been read in
+Keys L01–L25 follow the conversation's first edition L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth, L105–L120 its ninth and L121–L132 its tenth. **None of these has been read in
 this repository**, so each is an unverified lead and supports no `published` claim.
 Details were copied from the conversation and may contain errors.
 
@@ -126,6 +126,18 @@ Details were copied from the conversation and may contain errors.
 | L118 | M. A. Bennett, On some exponential equations of S. S. Pillai, Canad. J. Math. https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/on-some-exponential-equations-of-s-s-pillai/6862D4DFA9282A3EF0BE68C4EFD89A1C |
 | L119 | X. Li, The smallest prime that does not split completely in a number field. https://msp.org/ant/2012/6-6/ant-v6-n6-p01-s.pdf |
 | L120 | Mathematics Stack Exchange 3739723, Perfect powers nearest to factorials. https://math.stackexchange.com/questions/3739723/perfect-powers-nearest-to-factorials |
+| L121 | P. X. Gallagher (1970), A large sieve density estimate near σ = 1, Invent. Math. 11. https://doi.org/10.1007/BF01403187 |
+| L122 | T. Tao, 254A Notes 7: Linnik's theorem on primes in arithmetic progressions. https://terrytao.wordpress.com/2015/02/22/254a-notes-7-linniks-theorem-on-primes-in-arithmetic-progressions/ |
+| L123 | H. L. Montgomery, R. C. Vaughan, Multiplicative Number Theory I, chapter 13. https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf |
+| L124 | M. Stoll, Introductory Number Theory (lecture notes), §18. https://www.mathe2.uni-bayreuth.de/stoll/lecture-notes/IntroductoryNumberTheory.pdf |
+| L125 | M. D. Vose (1988), The distribution of divisors of N!, Acta Arith. 50, 203–209. https://doi.org/10.4064/aa-50-2-203-209 |
+| L126 | P. Erdős, S. W. Graham, A. Ivić, C. Pomerance (1996), On the number of divisors of n!. https://dl.icdst.org/pdfs/files/98e16d374e79328ceac72268b7d51b01.pdf |
+| L127 | J. Nagura (1952), On the interval containing at least one prime number. https://doi.org/10.3792/pja/1195570997 |
+| L128 | P. Kurlberg, I. Wigman, On probability measures arising from lattice points on circles. https://arxiv.org/abs/1501.01995 |
+| L129 | MIT 18.782 lecture notes 3, quadratic reciprocity. https://math.mit.edu/classes/18.782/2013fa/LectureNotes3.pdf |
+| L130 | P. Stevenhagen, H. W. Lenstra, Chebotarëv and his density theorem. https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf |
+| L131 | K. S. Kedlaya, notes on error bounds in the prime number theorem. https://kskedlaya.org/ant/chap-errorbounds2.html |
+| L132 | NIST Digital Library of Mathematical Functions, §5.5 and §27.12. https://dlmf.nist.gov/5.5 https://dlmf.nist.gov/27.12 |
 
 Other resources named by the conversation: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692 and A002071, Mathlib's documentation, and
