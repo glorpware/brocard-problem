@@ -87,9 +87,11 @@ import Brocard
 #print axioms Brocard.NormRay.weighted_identity
 #print axioms Brocard.OddCapacity.block_capacity_factorization
 #print axioms Brocard.OddCapacity.cubic_band_margin
+#print axioms Brocard.OddCapacity.cubic_unit_cube
 #print axioms Brocard.OddCapacity.cyclotomic_capacity
 #print axioms Brocard.OddCapacity.cyclotomic_log_mass
 #print axioms Brocard.OddCapacity.dyadic_sum_bound
+#print axioms Brocard.OddCapacity.explicit_cubic_mass_margin
 #print axioms Brocard.OddCapacity.explicit_exponent_margin
 #print axioms Brocard.OddCapacity.explicit_odd_prime_bound
 #print axioms Brocard.OddCapacity.factorial_dyadic_lower
