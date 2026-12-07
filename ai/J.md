@@ -6,5 +6,5 @@ F: J5.1 q|r-1; .2 LTE once; .3 cube gap; .4 .5 mass bounds; .6 Barfield
 computed: J3.6 sieve 8..27182; .8 |A|<=200 n<=399; .9 T mass; J4.7 p<=1000 (n<=6); .8 Wilson<=1e6; J5.8 n<=30; J6.2
 h: J3.4 2|m^k-n!|>n (k>=3) needs J3.5 published unread + review; J3.7; J4.9; J4.10; J5.7; J5.10
 conj J4.11 prime values
-todo: read L30 L53 L86 L72, referee J3.4
-Conditional link: E1.6 (heuristic, no independent review) proposes an exponent cap k≤4 at sufficiently large n via abc and residual valuations; see ai/E1.6.md.
+todo: read the J3.4 sources L53 L72 and the relevant parts of L30 L86, referee J3.4
+E1.6 derived: abc excludes k≥5 at large n for both signs. E1.7 settles even-degree sums for k≥4. E1.9–10 constrain g=gcd(x,y) for both cubic signs, including g<G exp(−n/10) for n≥7000000 unconditionally, G³ largest cube divisor. See ai/E.md.

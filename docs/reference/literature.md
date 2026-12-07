@@ -186,3 +186,10 @@ For task 14 (E1.6):
 - L152. Pierre Dusart (2018), *Explicit estimates of some functions over primes*, Ramanujan J. 45, 227–251. Theorem 4.2, p. 237, the row with k=2, η=0.2 and x_k=3594641. [DOI](https://doi.org/10.1007/s11139-016-9839-4) · [Full text](https://piyanit.nl/wp-content/uploads/2020/10/art_10.1007_s11139-016-9839-4.pdf#page=11). Statement read, table checked against the page image.
 - L11, equation (4), read again for the ordinary abc hypothesis; no claim that Luca states E1.6.
 - L95, the statement of Erdős problem 399 and its Barfield counterexample, read for context. L30 remains an unread lead for this task.
+
+### Sources read for task 15
+
+- L30. Paul Erdős and Richard Obláth (1937), *Über diophantische Gleichungen der Form $n!=x^p\pm y^p$ und $n!\pm m!=x^p$*, Acta Sci. Math. (Szeged) 8, 241–255. The introduction, pp. 241–242, excludes positive square sums for $n=3,4,5$ and $n\ge7$. The coprimality assumption for the rest of the paper follows this argument. [Original scan](https://www.renyi.hu/~p_erdos/1937-09.pdf) · [Journal archive](https://acta.bibl.u-szeged.hu/13485/)
+- L86. Yi Liu (2013), *Brocard’s problem and variations*, MSc thesis, University of Waikato. §3.4.4, Theorem 3.12, gives the square-sum classification including zero coordinates. [Full text](https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/0f8185a1-1b08-4012-9edb-96f16ac09900/content#page=39)
+- L50. Michael A. Bennett, Greg Martin, Kevin O’Bryant and Andrew Rechnitzer (2018), *Explicit bounds for primes in arithmetic progressions*, Illinois J. Math. 62, 427–532. Corollary 1.7, pp. 433–434, gives the bound for the sum of log primes in a reduced residue class used in E1.9 and E1.10. [arXiv:1802.00085](https://arxiv.org/abs/1802.00085) · [Journal text](https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=8)
+- L11, equation (4), and L152, Theorem 4.2, were checked again for the E1.6 review. E1.8 uses the asymptotic consequence $\theta(x)/x\to1$ of L152.

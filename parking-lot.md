@@ -88,8 +88,10 @@ the conversation's numbering (response 1, section 8).
 | K61 | Study 1!, 2!, 3!, … modulo p as an orbit of fractional linear maps | response 12 FP-S01 | Keeps the dependence that random-square models drop |
 | K62 | p-adic optimization of the local constraints a(a+1) = n!/4 | response 12 FP-S03 | Speculation; no method known |
 | K63 | Adapt E1.2 to integers all of whose prime exponents are at least k | E1.2 and L151, Theorem 4.1 | Replacing the perfect-power bound by rad(X) ≤ X^(1/k) may give growing exclusion windows for powerful numbers |
-| K64 | Test whether the residual prime mass forced into cyclotomic factors for k=3 and k=4 improves the abc defect estimate | E1.6 proof attempt, task 14 | The bound proposed in E1.6 stops at k=5; the remaining two degrees need different input |
-| K65 | Collect shared Chebyshev endpoints before bounding their errors, or optimize the number of valuation bands | E1.6 proof attempt, task 14 | May sharpen the explicit starting index and coefficient of log K; not yet pursued |
+| K64 | Test whether the residual prime mass forced into cyclotomic factors for k=3 and k=4 improves the abc defect estimate | E1.6, task 14 | E1.8 explains the obstruction at both degrees. E1.9–E1.10 exploit the cubic linear factor. Quartic differences remain open. |
+| K65 | Collect shared Chebyshev endpoints before bounding their errors, or optimize the number of valuation bands | E1.6, task 14 | May sharpen the starting index and coefficient of log K in E1.6. E1.10 applies shared endpoints to the cubic case. |
+| K66 | Determine which divisors of the maximal cube root can satisfy the exact inequality in E1.9 together with the companion quadratic factor equation | E1.9–E1.10, task 15 | The common divisor has explicit bounds, but the existence of a pair of integral bases remains open |
+| K67 | For quartic differences, use the allocation of primes between the three factors of $u^4-v^4$ | E1.7–E1.8 and J5.6, task 15 | Even sums are settled and the scalar abc bound admits the maximal fourth-power divisor at large indices |
 
 ## Discarded
 

@@ -37,11 +37,18 @@ Converted: all 12 responses.
   perfect power on each side of n! is eventually the adjacent square. All five Lean
   declarations passed a targeted build and axiom audit. The proofs give no numerical
   cutoff. [Proofs and verification](branches/E-geometry.md)
-- **Unreviewed abc proof attempt (E1.6):** for positive bases and k ≥ 5,
-  n! = xᵏ ± yᵏ implies n < max(363058741, 125 log K), where K is the abc
-  constant at ε = 1/999. Two exact arithmetic evaluations agree on the margins;
-  the mathematical argument has not yet passed independent review or Lean.
-  [Details](branches/E-geometry.md#e16-conditional-exponent-cap-for-sums-and-differences-of-powers)
+- **Sums and differences of equal powers (E1.6–E1.8).** Assuming abc, every
+  positive-base representation n! = xᵏ ± yᵏ with k ≥ 5 requires
+  n < max(363058741, 125 log K), where K is the abc constant at ε = 1/999.
+  Unconditionally, the only even-power sum with k ≥ 4 is 2! = 1ᵏ + 1ᵏ.
+  At large n the conditional classification therefore leaves cubic sums, cubic
+  differences and quartic differences. [Proofs](branches/E-geometry.md#e16-conditional-exponent-cap-for-sums-and-differences-of-powers)
+- **Common divisor for cubes (E1.9–E1.10).** Let G³ be the largest cube
+  dividing n!. If n ≥ 7,000,000 and n! = x³ ± y³ for positive integers x,y,
+  then gcd(x,y) < G exp(−n/10), unconditionally. The proof uses the primes
+  congruent to 2 modulo 3 that must divide the sum or difference of the
+  reduced bases. E1.6–E1.10 passed independent AI proof review and have no
+  Lean declarations. [Proof and explicit constants](branches/E-geometry.md#e19-the-common-divisor-in-cubic-representations)
 - **Probability:** two explicit models give the chance at n of roughly 1/(2√n!) or
   2^π(n)/√n! (branch I). These are model outputs (the analysis behind them is unreviewed),
   not facts about any particular n.

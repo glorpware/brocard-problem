@@ -235,6 +235,12 @@ Lean: `Brocard.EqualPowers.barfield_example`.
 - J5.10 (unreviewed): a large solution of n! + a⁴ = m⁴ would need a⁴ > 4^n. The rational inequality
   behind it is checked by one program; the limit proof is unreviewed.
 
+For cubic differences, E1.10 bounds the common divisor in the opposite direction.
+If $G^3$ is the largest cube dividing $n!$, every positive-base cubic difference
+with $n\ge7{,}000{,}000$ satisfies $\gcd(m,a)<G\exp(-n/10)$ unconditionally.
+E1.9 also gives a conditional lower bound on the common divisor through its
+upper bound on $G/\gcd(m,a)$. [Cubic bounds](E-geometry.md#e19-the-common-divisor-in-cubic-representations)
+
 ## J6 A random shift
 
 These are exact probabilities over a uniform choice of the shift. They say nothing about
