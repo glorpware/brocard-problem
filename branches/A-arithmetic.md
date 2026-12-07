@@ -2440,3 +2440,410 @@ A8.47 then excludes the cube given F>112 log 2 and its
 capacity inequality.
 
 Lean: `Brocard.OddCapacity.explicit_cubic_mass_margin` (draft).
+
+## A8, continued: third derivatives and a 100-million-index exact scan
+
+Research continuation on research/A8-cubic-factor-capacity (2026-12-08).
+ChatGPT GPT-6.2. No novelty or priority claim. Local parent workspace
+AGENTS.md and rules/mathematics.md, Lean 4.24.0 and pinned Mathlib remain
+unavailable. The Lean file is draft, no full repository build or axiom
+audit was performed. The existing renderer was reproduced and its output
+matched against the parent commit before generating index/import/audit
+files. The new computational programs were actually executed and the
+committed source matches the tested source. Main is not changed.
+
+### A8.54 Third-derivative explicit cubic exclusion cutoff
+
+Plain statement: if n≥2^(2^18), N=n!/4 cannot be u³(u³±1) with
+integer u≥2. The cutoff is still far beyond computational reach.
+This is a written candidate theorem, not independently refereed and
+not Lean-verified. Compared with A8.50, its exponent log₂ of the cutoff
+is smaller by a factor of 4096. The improvement is obtained by reducing
+the derivative order from twelve to three, not by extrapolating the
+finite scans.
+
+**Self-audit of the previous method.** Rechecked the statement of
+Arias de Reyna, arXiv:2407.02094v1, Theorem 11 (15)–(16), and its
+constant bounds in the introduction, and the rendered p.398 of
+Ramaré–Rumely L47, Theorems 1–2. The former inequality applies on real
+subintervals (X,X+Y] with floor(Y)>d; it is a maximum of three terms
+with constants <11. Conjugation handles negative derivatives. In
+A8.50 the Type II coefficient bound, close pairs, endpoint
+intersection, Fourier minorant, and absolute Chebyshev-error
+transfers were reconsidered. No specific invalid inference was
+identified in this self-check. This is not an independent hostile
+referee report and changes no previous evidence status. The
+alternative proof below has different band endpoints and derivative
+bounds, but reuses the fully specified Fourier construction and
+Vaughan decomposition in A8.50.
+
+**1. Narrower bands and phase scales.** Set
+
+    I_2=(n^(41/100),n^(49/100)],
+    I_1=(n^(51/100),n^(96/100)].
+
+The union has width 53/100 in log-n power coordinates. Exactly r
+terms of Legendre's formula are nonzero for p in I_r. Let W be the
+logarithmic mass of the prime blocks p^e in those bands with p≡2
+mod 3 and 3∤e. The bands contain no 2 at the eventual cutoff,
+so e=v_p(n!)=v_p(N). Write F=log N. A8.30 gives 6W≤F+7 log 2
+for a cubic neighbor, as W is the log of a divisor of D_3.
+
+Use the same H=2^24, frequencies max |t_j|≤H, and linear AP twist
+k=0,1,2 as A8.50. For nonzero integer frequency vector let
+j0=min{j:t_j≠0}, T=nP^(−j0), and on J=(P,2P]∩I_r or any
+subinterval put
+
+    f(x)=(n/3)sum_{j=1}^r t_j x^(−j) + kx/3,
+    d=3, D=8, s=1/200, ρ=s/2=1/400.
+
+For dyadic P with J nonempty, n^a/2≤P≤n^b for the corresponding
+band (a,b). For P≥1,
+
+    P^(1/25)≤T≤8P^(29/20).
+
+Indeed 1/(96/100)−1≥1/25, 1/(49/100)−2≥1/25, and
+1/(41/100)−1<29/20, 1/(41/100)<3. Assume P≥128H,
+which will be verified at the cutoff. The Type I variables have
+M=P/a0≥sqrt(P) with a0≤P^(1/2) (use a0 for the outer integer,
+not the band endpoint a). For Type II, on nonempty dyadic product
+blocks (M,2M]×(L,2L], P/4≤ML≤2P, choose M to be the larger scale
+by interchanging the two variables and their coefficients if
+needed. Then M≥sqrt(P)/2, while L≥P^(1/4)/4 for the Vaughan
+cutoffs U=V=floor(P^(1/4)). The key point is that the Cauchy
+variable can be chosen independently in each block. Interchanging
+the roles preserves the product of the sup bounds on the two
+coefficient sequences.
+
+**2. Uniform third derivatives.** In Type I put g(x)=f(a0 x),
+M=P/a0, A=T. In Type II for an ordered pair l1,l2 in (L,2L]
+use g(x)=f(xl1)−f(xl2), Δ=|l1−l2|, and A=TΔ/L. Treat
+Δ≤LP^(−1/50) as close; otherwise, in both types,
+
+    P^(1/50)≤A≤8P^(29/20),    M≥sqrt(P)/2.
+
+On the real subinterval contained in (M,2M], the magnitude of
+g''' lies between
+
+    λ=2^(−8) A M^(−3),  Λ=2^10 H A M^(−3),
+
+with constant sign. Here are bounds including the cancellation
+issue for the two-term phase. The derivative multiplier for j=1
+is 6 and for j=2 is 24. If j0=1 and j=2 occurs, its ratio to the
+leading derivative in Type I is at most 4H/(a0 x)≤4H/P.
+In Type II, the ratio of reciprocal differences is exactly
+(l1^(−2)−l2^(−2))/(l1^(−1)−l2^(−1))=1/l1+1/l2, so the ratio
+of higher to leading derivative is at most 8H/(ML)≤32H/P≤1/4.
+In either case retaining half the leading magnitude gives a
+valid lower bound, and 3/2 times it gives an upper bound.
+
+For Type II use the mean-value bounds
+jΔ/(2L)^(j+1)≤|l1^(−j)−l2^(−j)|≤jΔ/L^(j+1).
+For j0=1 the leading magnitude is at least
+(1/32)(P/(ML)) A M^(−3), and for j0=2 it is at least
+(1/16)(P/(ML))² A M^(−3). Using ML≤2P, either is at least
+A M^(−3)/64; halving suffices for λ above. For the upper bound
+the leading magnitude is at most
+(j0²(j0+1)(j0+2)/3) H (P/(ML))^j0 A M^(−3)
+≤256 H A M^(−3) since ML≥P/4. Multiplying by 3/2 is still
+below Λ. In Type I the lower leading constant is at least 1/8
+(using a0x≤2P and x≤2M); the upper leading constant is at most
+8H (using a0x≥P and x≥M). The same λ,Λ cover this case.
+The AP twist is linear, so its third derivative vanishes.
+
+Apply Theorem 11 to g (or −g if the derivative is negative) on
+a subinterval (X,X+Y] of (M,2M] when floor(Y)>3, and multiply
+the bound by Y. The three terms, using Y≤M and the positive
+powers of Y that remain, are bounded by
+
+    11 (2^18 H)^(1/4) M^(3/4)
+       ≤ 2^10 H M P^(−1/8),
+    11 M (2^28 H² A M^(−3))^(1/6)
+       ≤ 2^10 H M P^(−1/120),
+    11 M (2^8/A)^(1/4)
+       ≤ 44 M P^(−1/200).
+
+The second bound uses A M^(−3)≤64 P^(−1/20), which follows
+from the chosen upper exponent 29/20 and M≥sqrt(P)/2. The
+constant comparisons follow by raising to the fourth and sixth
+powers (H≥1). For floor(Y)≤3 the number of integer summands
+is at most 5, bounded by 10 M P^(−1/2). Thus for every such
+subinterval the integer sum is bounded by
+
+    C0 M P^(−s),    C0=2^10 H.
+
+All intervals can be taken half-open: after imposing J and the
+product inequalities the inner interval is an intersection of
+half-open intervals with (M,2M], so the derivative theorem's
+real-interval hypotheses hold exactly. Empty intervals contribute
+zero.
+
+**3. Explicit prime sum.** Use the exact Vaughan identity from A8.50
+with U=V=floor(P^(1/4)). In Type I, the truncated convolution
+coefficient at a0 is bounded by log(2P) from
+sum_{d|a0}Λ(d)=log a0; the other log weight is removed by
+partial summation. The two Type I contributions together are
+bounded by 6 C0 P (log(2P))² P^(−s) using the harmonic sum
+and the subinterval estimate. The short Λ term vanishes
+because P>V.
+
+For Type II, the two coefficient sup bounds have product
+≤log(2P), irrespective of swapping the variables: the original
+coefficients are μ(m), of modulus ≤1, and
+b_l=sum_{d|l,d>V}Λ(d)≤log l. Cauchy in the chosen longer
+variable costs at most 2M times the square of its coefficient
+sup norm. Expand the square of the shorter-variable sum; the
+product of the remaining two coefficients is bounded by the
+square of their sup norm, so the combined cost is still
+(log(2P))². The m-domain for each pair is a half-open interval.
+
+At most 2L(2LP^(−1/50)+3) pairs are close, including the
+diagonal; use 2M for their inner sums. At most 4L² pairs
+remain; use C0 M P^(−s). This gives for a block S
+
+    |S|² ≤ (ML)² (log(2P))²
+             (16 P^(−1/50)+24/L+8C0 P^(−s))
+          ≤ (112+8C0)(ML)² (log(2P))² P^(−s).
+
+The last step uses L≥P^(1/4)/4, 1/50≥s. Hence
+|S|≤16 C0 ML log(2P) P^(−ρ)≤32 C0 P log(2P) P^(−ρ).
+Summing at most (4 log(2P))² blocks costs at most
+512 C0 P(log(2P))³ P^(−ρ). Removing prime powers costs
+at most 4 P^(1/2)(log(2P))² by counting exponents and
+possible bases. Combining the terms and using log(2P)>1,
+one obtains, for every subinterval J,
+
+    |sum_{p in J} log p e(f(p))|
+       ≤ K P(log(2P))³ P^(−ρ), K=2^16 C0=2^26 H.
+
+Character averaging over k selects p≡2 mod 3; no independence
+assumption about the residue class and phase. Partial summation
+with 1/p costs at most 2/P, and at most 4log(2n) dyadic blocks
+meet a band. As P≥n^(41/100)/2 and (41/100)ρ=41/40000>1/1000,
+
+    |sum_{p in I_r,p≡2 (3)} (log p)/p
+          e((n/3)sum_j t_j/p^j)|
+        ≤ 16K (log(2n))^4 n^(−1/1000).
+
+This is the replacement for the weaker n^(−2^(−20)) bound
+in A8.50. The saving comes from restricting the range of T and
+using the longer variable for cancellation. Applying third
+derivatives to the old, unrestricted Type II scales would
+not give this bound.
+
+**4. Minorant and explicit cutoff.** Retain exactly the Fourier
+minorant of A8.50 Step 3 (ramp width δ=2^(−10), truncation
+H=2^24, subtract 1/256). It applies to both new bands because
+they still have exactly one or two Legendre terms. In dimension
+r the constant coefficient lies between 2/3−1/128 and 1;
+the nonconstant coefficients have modulus ≤6, at most 9H²
+frequencies. At exact grid boundaries the piecewise-linear
+ramp is zero, so the half-open fractional-part condition is
+still bounded below. By Step 3 the total error per band is
+at most
+
+    6·9H²·16K (log(2n))^4 n^(−1/1000)
+       ≤ 2^36 H³ (log(2n))^4 n^(−1/1000).
+
+Set t=log n and t0=2^17. The logarithm of this bound is at most
+
+    108 log 2 + 4 log(t+1) − t/1000.
+
+At t=t0, use log 2<7/10 and log(t0+1)<12 to obtain
+75.6+48−131.072<0. The latter log inequality follows from
+t0+1<t0(1+1/1000) and log(1+x)≤x. The expression decreases
+for t≥t0 because 4/(t+1)<1/1000. The elementary log-2 bounds
+1/2<log 2<7/10 follow e.g. from the exponential series at
+1/2 and 7/10. Thus each band error is <1. Also
+log P≥(41/100)t−log 2>32≥log(128H) for t≥t0,
+verifying the derivative hypothesis.
+
+Ramaré–Rumely Theorems 1 and 2 give the same AP bound as
+A8.50 Step 4, reread on the rendered p.398. In particular for
+1≤Y≤Z,
+
+    sum_{Y<p≤Z,p≡2 (3)} log p/p
+      ≥ (49/100) log(Z/Y)−20.
+
+For completeness the bounds on |θ(x;3,2)−x/2| are
+(3/1000)x+3sqrt(x), since each published regime implies one
+of the terms; the integration with weight 1/x incurs
+the −20 uniform constant. The same θ(n)≤2n at n≥10^10
+uses the k=1 case of Theorem 1. The selected prime sum
+after applying the minorant in each band is therefore
+≥γ t−42 with
+
+    γ=(2/3−1/128)(49/100)(53/100)=657041/3840000.
+
+Indeed both constant coefficients are ≤1, so the two
+endpoint losses are at most 40, plus two oscillatory errors.
+Using e_p≥n/p−1 and θ(n)≤2n, and F≤nt, yields
+
+    W≥n(γ t−44), F≤nt.
+    γ−1/6=17041/3840000>1/256.
+
+At t≥2^17, (γ−1/6)t>45. Therefore W≥F/6+n
+(the scalar statement A8.55). Since n≥2, this gives
+6W≥F+6n>F+7log 2, contradicting A8.30. The assumed
+n≥2^(2^18) ensures t>2^17, n≥10^10, and both bands
+exclude 2. This completes the written argument.
+
+**Scope of verification and limits.** The third_derivative_constants.py
+script was run with exact fractions and integer power comparisons,
+output:
+
+    gamma 657041/3840000 margin 17041/3840000
+    cutoff n >= 2^(2^18); rational margins pass
+
+This checks arithmetic only, not the analytic assembly, the
+referenced paper's proof, or the correspondence of the scalar
+inequalities with the analytic estimates. The derivative bounds
+were explicitly rederived for each orientation of the Type II
+coefficients; an independent reviewer should focus on the
+uniform phase bounds on real intervals, coefficient interchange,
+normalizations and all constants. There is still a vast gap
+between the verified finite range A8.56 and this candidate
+cutoff. In particular neither the cubic classification nor the
+general Brocard conjecture follows. A sharper cutoff needs a
+better way to bridge this gap; merely increasing the exact scan
+by a few powers of ten cannot plausibly reach this analytic bound.
+
+### A8.55 Scalar margin for the third-derivative cubic cutoff
+
+Plain statement: for real n≥0, t≥2^17, F≤nt, and
+W≥n((657041/3840000)t−44), one has F+6n≤6W.
+
+Proof idea: the coefficient exceeds 1/6 by more than 1/256;
+therefore at t≥2^17 its product with t exceeds (1/6)t+45.
+Subtract 44 and multiply by n≥0, using the two mass hypotheses.
+This is the numerical core of A8.54 only.
+
+Lean: `Brocard.OddCapacity.third_derivative_cubic_margin` (draft).
+The proof uses norm_num, linarith and multiplication by a
+nonnegative real, followed by nlinarith. No analytic or
+factorial hypotheses are established by this declaration.
+
+### A8.56 Dual exact cubic capacity exclusion through 100 million
+
+Plain statement: the two conservative integer log conditions of
+A8.21 are jointly checked for every 4≤n≤100,000,000 (99,999,997
+indices) with two independently implemented valuation algorithms.
+They have the same nine joint candidates as A8.21; both exact
+residual checks are empty. In particular, conditional only on
+the previously Lean-checked inequalities A8.29 and A8.30, there
+is no normalized cubic neighbor in this extended range.
+This is a q=3 search, not an all-exponent or an unrestricted
+Brocard search.
+
+**Exact integer margins.** For each prime p let
+w_p=floor(log₂(p^64)), obtained by six exact squarings followed
+by bit position of the leading 1. For e=v_p(n!/4), define
+contributions
+
+    c_p(e)=2 1_{3|e} e(w_p+1)−e w_p,
+    d_p(e)=e(w_p+1)−6 1_{p≡2(3),3∤e} e w_p.
+
+The two conservative margins are c=64+sum c_p(e) and
+d=448+sum d_p(e). They are the conditions of A8.21 since
+w_p≤64 log₂ p<w_p+1. If either is strictly negative the cubic
+neighbor is impossible; equality is retained. The e=0 term
+vanishes; the p=2 exponent is reduced by 2 beginning at n=4.
+
+**Independent methods.** scripts/arithmetic/cubic_plateaus.cpp
+uses two distinct sieves and valuation updates, sharing only the
+exact weight function and the mathematical inequalities.
+
+A. Sieve primes by Eratosthenes. For each p, on the full plateau
+kp≤n<(k+1)p its factorial valuation is k+v_p(k!), by Legendre.
+Compute e directly from the quotient k, including the −2
+adjustment for p=2, and add each signed change in c_p,d_p at
+the beginning of its plateau (clipped to n≥4) into two 64-bit
+difference arrays. Then one prefix sum scan gives every margin.
+This method does not factor each n and does not rely on
+the bisection bounds from A8.21.
+
+B. Separate smallest-prime-factor sieve (16-bit entries store
+only the smallest composite factor ≤10000, zero denotes primes).
+Factor each successive index n and increment each affected raw
+prime exponent, adjusting the two capacity margins by the
+change in the masks. The normalization at n=4 is applied to
+the new 2-adic exponent and to the old exponent only when
+n>4. This is a C++ implementation of the original pointwise
+method, with independent storage and arithmetic updates from A.
+
+The program compares the full three survivor vectors (cube,
+linear and joint), not only the counts. Its 10^8 hard input cap
+keeps ordinary indices and exponents safe in 32-bit integers.
+For this range, w_p<1728, and even the sum of absolute
+weighted terms is bounded by a small constant times
+65 log₂(n!)<65·27·10^8. More explicitly
+sum e_p≤log₂(n!), so
+sum e_p(w_p+1)≤65 log₂(n!), and sum |c_p| and
+sum |d_p| are each ≤7 times this bound. A difference-array
+entry is bounded in absolute value by the sum of these bounds
+at two adjacent indices (or the initial n=4 contribution).
+The pointwise intermediate at n is bounded by the corresponding
+n and n−1 bounds as well. These numbers are below 3·10^12,
+far below 2^63−1. This avoids overflow-based false exclusions.
+Boost.Multiprecision supplies exact arbitrary-size integer
+weights; there are no floating logarithms. A and B allocate
+their large work arrays sequentially, not simultaneously.
+
+Reproduction from the repository root (requires g++, C++17 and
+Boost headers; no compiled binary is committed):
+
+    g++ -std=c++17 -O3 -Wall -Wextra -Wconversion -pedantic \
+        scripts/arithmetic/cubic_plateaus.cpp -o /tmp/cubic_plateaus
+    /tmp/cubic_plateaus 100000000
+    python3 scripts/arithmetic/cubic_plateau_checks.py /tmp/cubic_plateaus
+
+Actual run with g++ Debian 14.2.0-19, Python 3.13.5:
+
+    plateau scan completed
+    pointwise scan agrees
+    range 4 100000000
+    cube 225 max 882902
+    linear 17
+    both 9: 15 26 40 41 160 282 283 346 347
+
+    497 direct cumulative checks passed
+    residual Brown indices []
+    residual cubic indices []
+
+The complete two-method C++ run took 21.80 seconds with peak
+RSS 1,576,320 KiB on this session's container (not a general
+performance guarantee). The 497 regression checks compare both
+scans' cumulative counts and joint lists at every upper endpoint
+from 4 to 500 against direct factorization of the exact integer
+n!/4 via trial division and prime-power stripping, without
+Legendre or either sieve. The exact residual script independently
+tests isqrt(n!+1)²=n!+1 and enumerates all subset products of
+prime-power blocks whose exponents are divisible by 3. Every
+normalized cubic factor is one such unitary divisor; testing
+c(c±1)=n!/4 checks both orientations. No residual candidate
+satisfies either test.
+
+A preliminary local Python SPF pointwise replay at limit 10^7
+also returned the same counts, max, and joint list and no
+Brown residual hits. A Python interval grouping replay at
+that limit hit the tool timeout, so it is not counted as a
+completed independent verification. The dual completed C++
+methods above supply the recorded evidence. The 100-fold
+extension over A8.21 requires no changes to the prior
+mathematical inequalities. The unit test refinement A8.52
+is separate: the 45 exact cube-product survivors there differ
+from the 47 conservative weighted cube survivors here at
+limit 500 because exact products avoid the outward rounding
+of log weights. Both comparisons preserve necessary conditions.
+
+**Next steps:** independent hostile review of A8.54; investigate
+whether more direct weighted prime estimates (e.g. explicit
+exponential sums tailored to reciprocal phases) can make a
+meaningful difference to the gap. If further finite scanning
+is useful, partition the index interval into blocks and store
+only the difference arrays for each block, initializing its
+prime exponents by Legendre at the left endpoint. This removes
+the O(limit) memory bottleneck in the plateau method, though
+a much larger prime sieve and a separately verified algorithm
+would still be required. No claim has been made for that
+unimplemented extension.

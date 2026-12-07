@@ -20,9 +20,9 @@ passed an independent hostile-referee review.
 
 ## State
 
-- **Cubic tail exclusion (written proof, heuristic):** explicit twelfth-derivative,
+- **Cubic tail exclusion (written proof, heuristic):** third-derivative,
   Vaughan, Fourier minorant and Ramaré–Rumely estimates give a candidate numerical
-  cutoff n ≥ 2^(2^30) (A8.50). Rational margins checked; analytic assembly unreviewed,
+  cutoff n ≥ 2^(2^18) (A8.54; improves A8.50). Rational margins checked; analytic assembly unreviewed,
   no Lean verification, and the remaining finite gap is enormous. A7.7 develops
   a uniform moving-modulus tail from Sander’s Theorem 3, giving a separate qualitative
   exclusion of normalized powers k≥3 for all sufficiently large n (A8.49).
@@ -46,10 +46,11 @@ passed an independent hostile-referee review.
   methods agree on 101,335 valuation candidates with q > 2ceil(log₂ n); tests at
   7, 11, 13, 17 leave none. The implication uses A8.24–A8.25, which are checked in Lean.
 
-- **Cubic normalized neighbors (computed filter):** through n = 10^6, two integer-only
-  capacity scans leave the same nine indices, all below 350, and exact residual checks
-  find none. The finite exclusion uses A8.20, the case q = 3 of the Lean-checked A8.29–A8.30
-  (not yet stated as its own Lean corollary); the unrestricted conjecture remains open.
+- **Cubic normalized neighbors (computed filter):** through n = 10^8, two exact
+  C++ valuation scans agree on all three candidate lists, leaving 225 cube-capacity
+  survivors (maximum 882902), 17 linear-capacity survivors, and nine joint indices,
+  all below 350. Both exact residual checks are empty (A8.56). The finite exclusion
+  uses the q = 3 case of Lean-checked A8.29–A8.30; the unrestricted conjecture remains open.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
 - **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below

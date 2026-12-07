@@ -220,3 +220,8 @@ For task 14 (E1.6):
 - L27, Ma Yicen, arXiv:2609.37460: abstract located and read again; the full text was inaccessible during this continuation. Not used in A7.7 or A8.50.
 - Juan Arias de Reyna, arXiv:2407.02094v1, Theorem 11, equations (15)–(16) and the introduction's uniform constant bound <11, read in https://arxiv.org/html/2407.02094v1. A8.50 uses this statement with d=12. Full proof not independently rechecked.
 - L47, Ramaré and Rumely (1996), Theorems 1–2, p.398, rendered page rechecked for k=1 and 3. The paper's finite zero verification is not a hypothesis of full GRH.
+
+### Sources reread for the third-derivative cubic cutoff
+
+- Juan Arias de Reyna, arXiv:2407.02094v1, https://arxiv.org/html/2407.02094v1, Theorem 11 (15)–(16) and the introduction's bound on the constants (<11). The theorem and hypotheses were reread; the third-derivative application and improved explicit constants are the written assembly A8.54, not a quoted result.
+- L47 Ramaré and Rumely (1996), Theorems 1–2, p.398, rendered page reread for k=1 and k=3. Used in A8.54 with the same conservative bound as A8.50.

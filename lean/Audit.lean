@@ -100,6 +100,7 @@ import Brocard
 #print axioms Brocard.OddCapacity.odd_linear_capacity
 #print axioms Brocard.OddCapacity.odd_power_capacity
 #print axioms Brocard.OddCapacity.progression_capacity_upper
+#print axioms Brocard.OddCapacity.third_derivative_cubic_margin
 #print axioms Brocard.OddCapacity.uniform_odd_exponent
 #print axioms Brocard.OddCapacity.weighted_prefix_step
 #print axioms Brocard.OddCapacity.weighted_tail_bound
