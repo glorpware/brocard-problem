@@ -1,12 +1,12 @@
-"""Second implementation of claim K3.2: no n! +- 2^1000 is a higher power, n <= 4158.
+"""Claim K3.2: no n! +- 2^1000 is a higher power, n <= 4158.
 
     python check_example.py
 
-Unlike the edition's example.py it uses no 2-adic valuation to pick exponents: for
-every n and sign it tries every odd prime exponent up to the bit length of the
-target, and exponent 4 for positive targets. An exponent is excluded when the
-residue modulo some prime r = 1 (mod d) is not a d-th power. The witnesses lie above
-the last index, since otherwise n! vanishes modulo r and every larger n survives.
+It uses no 2-adic valuation to pick exponents: for every n and sign it tries every
+odd prime exponent up to the bit length of the target, and exponent 4 for positive
+targets. An exponent is excluded when the residue modulo some prime r = 1 (mod d) is
+not a d-th power. The witnesses lie above the last index, since otherwise n! vanishes
+modulo r and every larger n survives.
 """
 
 # --- Imports --- #

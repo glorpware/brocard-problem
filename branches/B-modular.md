@@ -79,18 +79,19 @@ matrix is not a faster search than computing a square root; its interest is stru
 M_n resembles the Rédei matrices used for class groups of quadratic fields
 (Stevenhagen 1995, not read here). No equivalence is established.
 
-## B3 Moving primes, continued (response 2)
+## B3 Moving primes, continued
 
 ### B3.2 No fixed window of nearby moduli suffices (heuristic)
 
 For any H take n ≡ 1 modulo lcm(2, …, H+1). Then n + j is composite for 1 ≤ j ≤ H, and
 composite numbers up to 2n divide n!, so each of them sees the square 1.
 
-### B3.3 A prime witness within 256 (computed)
+### B3.3 A prime witness within 256 (heuristic, scripts removed 2026-12-07)
 
 Every n ≤ 100000 except 4, 5, 7 has a prime q with n < q ≤ n + 256 for which n! + 1 is
-not a square modulo q. Found by `moving_primes.py`; every certificate re-checked by
-`verify_witnesses.py`, which computes n! mod q a different way. Windows of 4, 16, 64 and
+not a square modulo q. Found by a search for such primes, and every certificate was
+re-checked by computing n! mod q a different way; both scripts were removed, so the claim
+is heuristic until it is computed again. Windows of 4, 16, 64 and
 128 exclude 14135, 54929, 96856 and 99911 values.
 
 ### B3.4 The first offset (heuristic)
@@ -128,7 +129,7 @@ local product identities as hypotheses; their derivation from b = a + 1 is not h
   least (2 log 2 − 1 + o(1))·π(n) dimensions. A witness search must first use the primes
   dividing 2D.
 
-## B6 Higher-order characters (response 2)
+## B6 Higher-order characters
 
 ### B6.1 False survivors on a positive density (heuristic: source not read)
 
@@ -147,7 +148,7 @@ For 4 ≤ n ≤ 350 only the three true solutions pass (orders 2, 6, 12 leave 60
 A November 2026 preprint on several primes at once would make such false survivors occur
 for almost all n. Its authors report no independent referee.
 
-## B5, continued (response 3)
+## B5, continued
 
 ### B5.11 The class-group quotient (heuristic: source not read)
 
@@ -156,7 +157,7 @@ up to n. The possible square classes of b number at most |C/(2C + C[2] + S_n)|. 
 n = 100, among 22 indices meeting the hypotheses only n = 58 keeps a nontrivial class; at
 n = 61 the 4-rank is 2 and the primes 5 and 13 still remove everything.
 
-## B7 Primes near 2n (response 3)
+## B7 Primes near 2n
 
 ### B7.1 Half-factorial identity
 
@@ -207,15 +208,15 @@ Lean: `Brocard.HalfWilson.square_norm_shifts`.
 
 ### B7.6–B7.8
 
-- B7.6 (computed): four reflection rules give 18,033 certificates at 17,488 indices
-  4 ≤ n ≤ 100000, re-checked by computing each n! mod p directly. These indices were
-  already covered by B3.3; the point is the explicit rules.
+- B7.6 (heuristic, scripts removed 2026-12-07): four reflection rules give 18,033
+  certificates at 17,488 indices 4 ≤ n ≤ 100000, re-checked by computing each n! mod p
+  directly. These indices were already covered by B3.3; the point is the explicit rules.
 - B7.7 (heuristic): the four families together have (2 + o(1))·X/log X indices up to X.
 - B7.8 (heuristic): for any other fixed shift, both candidate values are nonsquares for a
   set of primes of density 1/8 (Chebotarev, degree-eight field); growing windows give
   more than any multiple of X/log X certificates. This does not improve counting bounds.
 
-## B8 Second Legendre matrix, for the doubled case (response 3)
+## B8 Second Legendre matrix, for the doubled case
 
 Here a·b = n!/4, b = a + 1, b = t², and c is the squarefree part of t.
 
@@ -251,7 +252,7 @@ Lean: `Brocard.Descent.consecutive_root_character`.
 - B8.4 (heuristic): rows are primes p ≡ 1 (mod 4) with odd exponent, columns primes with
   exponent 2 mod 4. Full column rank makes b a fourth power, which is too small a mass
   for large n; so a large doubled solution needs a nonzero kernel.
-- B8.5 (conjecture, the conversation's target): the blocks in the kernel support weigh
+- B8.5 (conjecture): the blocks in the kernel support weigh
   eventually at most c·log(n!/4) with c < 1/4. This would exclude the doubled case
   beyond some point.
 - B8.6 (heuristic): there are asymptotically more rows, (log 2/2)·π(n), than columns,
@@ -259,7 +260,7 @@ Lean: `Brocard.Descent.consecutive_root_character`.
 - B8.7 (heuristic: mostly one method): full column rank for 666 ≤ n ≤ 10000; the last
   nonzero kernels are at 664 and 665.
 
-## B8, continued (response 4)
+## B8, continued
 
 ### B8.8 Sign at a prime 3 mod 4
 

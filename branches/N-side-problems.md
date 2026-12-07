@@ -34,13 +34,15 @@ Lean: `Brocard.QuarticMinimum.factorial_seven_equality`.
 
 These three are about n = 7 only. The bounds for all n are on paper:
 
-- N1.4–N1.8 (computed): the finite ranges the proofs need.
+- N1.4–N1.6 (heuristic, scripts removed 2026-12-07), N1.7, N1.8 (computed): the finite
+  ranges the proofs need.
 - N1.9 (unreviewed): D4(n) > 11n²/9 for n ≥ 5, so the least D4(n)/n from n = 7 on is 944/7. A small
   shift is forced to be q² for one prime q near n/3 to 1.1n; then too many slopes would
   have a square norm modulo q. It uses the square-window bounds H1.11 and H1.12, which
   are unreviewed.
 - N1.10 (unreviewed): the same for sixth powers, with cubic reciprocity. Together: for degrees
-  divisible by 4 or 6 the only powers within n² of n! are 4! − 8 and 6! + 9.
+  divisible by 4 or 6 the only powers within n² of n! are 4! − 8 and 6! + 9. Its cube
+  sieve below 10^8 is the computation M1.7.
 - N1.11 (unreviewed): for every even degree from 4, the distance exceeds n²/9; the window up to n² is
   settled only through n = 100000.
 - N1.12 (unreviewed): D4 and D6 exceed n⁴/81 from an unknown index on (published character-sum bounds).
@@ -133,7 +135,8 @@ Proof idea: arithmetic.
 
 Lean: `Brocard.RatioGap.least_witnesses`.
 
-- N2.11 (computed): all 137 shared shifts with |p| ≤ 10^12, by two enumerations.
+- N2.11 (heuristic, scripts removed 2026-12-07): all 137 shared shifts with |p| ≤ 10^12,
+  by two enumerations.
 - N2.12 (unreviewed): for any two factorials whose ratio is a k-th power, the indices are adjacent.
   This is the Erdős–Selfridge theorem, whose source has not been read here.
 
@@ -174,29 +177,23 @@ Proof idea: N3.3 with a = b = 1.
 
 Lean: `Brocard.NormRay.rational_midpoint_iff`.
 
-- N3.5 (computed): all brackets with a, b ≤ 12 at the indices below 1000 that pass the
-  inert-prime test, by two representation algorithms, plus the covering intervals.
+- N3.5 (heuristic, scripts removed 2026-12-07): all brackets with a, b ≤ 12 at the indices
+  below 1000 that pass the inert-prime test, by two representation algorithms, plus the
+  covering intervals.
 - N3.6 (unreviewed): so that list is complete, given the prime-count bound of Bennett et al. above
   100Q² (not read here). N3.7: only 12² and 36² are equidistant from a factorial.
-- N3.8 (computed): the least imaginary quadratic field in which n! is a norm, n ≤ 100.
+- N3.8 (heuristic, scripts removed 2026-12-07): the least imaginary quadratic field in
+  which n! is a norm, n ≤ 100.
 - N3.9, N3.10 (unreviewed): its size, unconditionally and under GRH.
 - G19: the field cannot tell weights 1:2 from 2:1, though only one has integer brackets
   in the computed range.
 
 ## N4 Statistics of the solutions
 
-- N4.1 (computed), N4.2: how many solutions of m² = n! + t² have gcd(m, t) = g ≤ n.
+- N4.1 (heuristic, scripts removed 2026-12-07), N4.2: how many solutions of m² = n! + t²
+  have gcd(m, t) = g ≤ n.
 - N4.3, N4.4 (unreviewed): the chance of a small gcd, and a joint limit law for shift size and gcd.
   None of these decides whether t = 1 occurs.
 - N4.5 (unreviewed): which powers of n! are hypotenuses squared.
-- N4.6 (computed), N4.7: for a random point on x² + y² = (n!)², the direction and the
-  size of the reduced triangle become independent.
-
-## Reproduction
-
-`scripts/side/ed10/` holds the edition's scripts that need only the standard library.
-`even_checks.py`, `bracket_checks.py`, `field_checks.py` and `spectrum_check.py` replace
-its SymPy and C++ programs. Its tables of brackets, least fields, shared shifts, gcd counts
-and fourth-power checkpoints are reproduced. The moments table is floating-point display
-data and supports no claim. `plot.py` (a picture) was not copied. Its sixth-degree cube
-sieve below 10^8 is the computation already recorded as M1.7.
+- N4.6 (heuristic, scripts removed 2026-12-07), N4.7: for a random point on x² + y² =
+  (n!)², the direction and the size of the reduced triangle become independent.

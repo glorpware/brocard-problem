@@ -1,6 +1,6 @@
 # S Related work in other repositories
 
-The last response searched around Google DeepMind's formal-papers repository. Claim
+This branch collects related work around Google DeepMind's formal-papers repository. Claim
 statuses are in [INDEX.md](../INDEX.md). The pages cited below were fetched and read on
 2026-12-06 by an AI model; nothing from them was built or run here.
 

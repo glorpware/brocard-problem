@@ -1,12 +1,12 @@
 """Find primes that rule out n! + 1 being a square for n just beyond 10^15.
 
-A standard-library port of the edition's `discover.py`, which used SymPy:
+Standard library only:
 
     python frontier_search.py
 
-It writes frontier.csv (one witness prime per index), primes.json (Pratt certificates
-read by verify_frontier.py) and primes.csv (the same certificates as a table).
-Nothing here is trusted: verify_frontier.py and independent_check.py check the output.
+It writes frontier.csv (one witness prime per index), primes.json (Pratt certificates)
+and primes.csv (the same certificates as a table). No script in the repository checks
+the output now, so claim I5.1 is heuristic.
 """
 
 # --- Imports --- #

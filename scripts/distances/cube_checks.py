@@ -1,4 +1,4 @@
-"""Finite parts of the cube-distance claims, written independently of the edition.
+"""Finite parts of the cube-distance claims.
 
 1. 7 <= n <= 1237: the distance from n! to the nearest cube is at least 127n/7,
    with equality only at n = 7.

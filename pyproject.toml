@@ -27,8 +27,6 @@ module-name = "brocard_tools"
 
 [tool.ruff]
 line-length = 88
-# scripts/<branch>/edNN/ hold the conversation's own experiment scripts, kept unmodified.
-extend-exclude = ["scripts/*/ed*"]
 
 [tool.ruff.lint]
 select = ["F", "E", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "C4", "PT", "D1"]
@@ -36,11 +34,9 @@ select = ["F", "E", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "C4", "PT", "D1"]
 [tool.mypy]
 strict = true
 files = ["src", "tests", "scripts"]
-exclude = ["scripts/[a-z]+/ed[0-9]+/"]
 enable_error_code = ["ignore-without-code"]
 
 [tool.pytest.ini_options]
-# The editions' own test files under scripts/ are run through run_dataset.py.
 testpaths = ["tests"]
 addopts = "--strict-markers -m 'not integration and not network and not gui'"
 markers = [

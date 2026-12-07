@@ -103,16 +103,15 @@ For 8 ≤ n ≤ 27182 a residue sieve leaves nothing (J3.6). Smaller n are check
 The statement stays heuristic until the published inputs are read and the written
 reduction is reviewed. No claim of priority or of optimality is made.
 
-- J3.6 (computed): the sieve, over 1,475,609 triples. It skips A = −s⁴; there n! − s⁴ = m⁴
-  would make n! a sum of two squares, impossible for n ≥ 7 (unreviewed argument).
+- J3.6 (heuristic, scripts removed 2026-12-07): the sieve, over 1,475,609 triples. It
+  skips A = −s⁴; there n! − s⁴ = m⁴ would make n! a sum of two squares, impossible for n ≥
+  7 (unreviewed argument).
 - J3.7 (unreviewed): with k = 2 allowed, 2|A| ≤ n forces k = 2 and A a positive square. The case A = 1
   is the original open problem.
-- J3.8 (computed, n ≤ 399): 119 signed solutions with |A| ≤ 200 and k ≥ 3, on 67 shifts.
-  The only one with n ≥ 7 is 7! − 127 = 17³.
-- J3.9 (computed): 2n·T(n)² ≤ n! for n ≤ 27182 except n = 1, 2, 5.
-
-`scripts/generalized/ed07/solve.py` lists the solutions for a given shift. Its square part
-is only a bounded search when the shift is a positive square, and says so.
+- J3.8 (heuristic, scripts removed 2026-12-07, n ≤ 399): 119 signed solutions with |A| ≤
+  200 and k ≥ 3, on 67 shifts. The only one with n ≥ 7 is 7! − 127 = 17³.
+- J3.9 (heuristic, scripts removed 2026-12-07): 2n·T(n)² ≤ n! for n ≤ 27182 except n = 1,
+  2, 5.
 
 ## J4 Prime shifts
 
@@ -161,7 +160,8 @@ Lean: `Brocard.PrimeShift.exponent_prime_power`.
 
 - J4.6 (unreviewed): for n ≥ 4 an even exponent forces p > n, since p would otherwise have no quadratic
   nonresidue below itself.
-- J4.7 (computed): for p ≤ 1000, over all n and k, 45 representations; all have n ≤ 6.
+- J4.7 (heuristic, scripts removed 2026-12-07): for p ≤ 1000, over all n and k, 45
+  representations; all have n ≤ 6.
 - J4.8 (computed): the Wilson quotient is 0 mod p only at 5, 13, 563 and 1 only at 2, 3,
   11, 107, 4931, for p ≤ 10⁶.
 - J4.9 (unreviewed): on n = p, p+1, 2p−2 there are five solutions for p < 2·10¹³. Above 10⁶ this uses
@@ -228,8 +228,8 @@ Lean: `Brocard.EqualPowers.barfield_example`.
 
 - J5.7 (unreviewed): along solutions the gcd of the bases grows like a power of n!, so a fixed shift
   has finitely many indices over all k ≥ 3 (the quantitative input is analytic).
-- J5.8 (computed): through n = 30 the only cube or fourth-power differences are
-  2! = 1³ − (−1)³ and 10! = 48⁴ − 36⁴.
+- J5.8 (heuristic, scripts removed 2026-12-07): through n = 30 the only cube or
+  fourth-power differences are 2! = 1³ − (−1)³ and 10! = 48⁴ − 36⁴.
 - J5.9 (heuristic: sources not read): the literature is reported to show that n! + 1 = m^k
   has no solution with k ≥ 3.
 - J5.10 (unreviewed): a large solution of n! + a⁴ = m⁴ would need a⁴ > 4^n. The rational inequality
@@ -247,5 +247,5 @@ These are exact probabilities over a uniform choice of the shift. They say nothi
 a prescribed shift such as +1.
 
 - J6.1 (unreviewed): Möbius inversion counts perfect powers in an interval.
-- J6.2 (computed): of the shifts 0 ≤ p < 10!, 831 give a power with k ≥ 2 and 53 with
-  k ≥ 3; no |p| ≤ 100 does.
+- J6.2 (heuristic, scripts removed 2026-12-07): of the shifts 0 ≤ p < 10!, 831 give a
+  power with k ≥ 2 and 53 with k ≥ 3; no |p| ≤ 100 does.

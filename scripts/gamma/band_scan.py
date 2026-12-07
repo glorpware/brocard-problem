@@ -2,8 +2,8 @@
 
     python band_scan.py
 
-Writes prime_band.csv (8 <= n <= 100000). Python port of edition VIII's forward
-C++ scan prime_band.cpp: reduce n!/q modulo q^2 and compare with -1 and +1.
+Writes prime_band.csv (8 <= n <= 100000). A forward scan: reduce n!/q modulo q^2 and
+compare with -1 and +1.
 """
 
 # --- Imports --- #

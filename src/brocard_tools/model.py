@@ -6,7 +6,7 @@ from dataclasses import dataclass
 # --- Configuration --- #
 
 # -- Database -- #
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 # The committed source of truth is the text dump; the SQLite file is a working copy
 # built from it and never committed (rules/app-data.md).
 DUMP_NAME = "claims.sql"
@@ -63,7 +63,6 @@ class Claim:
     lean_decl: str | None
     lean_state: str | None
     reason: str | None
-    response: int
 
     ############################################################
     @property

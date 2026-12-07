@@ -43,7 +43,8 @@ Lean: `Brocard.CubeMinimum.strict_linear_slope_lt`.
 
 These four say nothing about n > 7. The lower bound for all n is on paper only:
 
-- M1.5–M1.7 (computed): the finite ranges its proof needs.
+- M1.5, M1.6 (heuristic, scripts removed 2026-12-07), M1.7 (computed): the finite ranges
+  its proof needs.
 - M1.9 (unreviewed): D(n) > 100n/49 for all n ≥ 7. A small shift is forced to be a prime q; then q
   would be a cube modulo so many primes that cubic reciprocity gives more than a third of
   all residues of the Eisenstein integers modulo q trivial cubic character.
@@ -59,7 +60,8 @@ These four say nothing about n > 7. The lower bound for all n is on paper only:
 - M1.12, M1.13 (unreviewed): so a new solution with |p| ≤ min(n, 10^12) needs a large exponent. This
   rests on a scan through n = 10^6 that was reproduced here only through 10^5 (K3.7).
 - M1.14 (unreviewed): near the midpoint n = (3q−1)/2 only finitely many primes can occur at each fixed
-  distance. M1.15 (computed): the half-factorial primes through 100000.
+distance. M1.15 (heuristic, scripts removed 2026-12-07): the half-factorial primes through
+100000.
 - M1.16, M1.17 (unreviewed): the Wilson-prime boundary line, and a sieve bound on how many shifts work.
 
 ## M2 Shifts d·t²
@@ -68,8 +70,9 @@ n! + d·t² = x² asks whether n! is the norm x² − d·t².
 
 - M2.1 (unreviewed): for the 31 signed squarefree d dividing 210 (not +1), only indices up to 32 occur,
   whatever t is. A prime at which d is a non-residue and which divides n! once forbids it.
-- M2.2 (computed): solutions below index 1000 by two different algorithms; for d < 0 only
-  those with x ≥ 2 (a few with x = 0 or 1 exist and are not listed).
+- M2.2 (heuristic, scripts removed 2026-12-07): solutions below index 1000 by two
+  different algorithms; for d < 0 only those with x ≥ 2 (a few with x = 0 or 1 exist and
+  are not listed).
 - M2.3 (unreviewed): the solutions with even exponent when d < 0.
 - M2.4, M2.5 (unreviewed): sampling t uniformly gives an exact frequency law; for d = 2 there are 56
   successful t up to 10^12.
@@ -106,8 +109,9 @@ Lean: `Brocard.CommonBase.index_of_witness`.
 
 - M3.4 (unreviewed): n < max(log₂|p|, a threshold from the primes of p), for k ≥ 3. It needs published
   estimates (not read) and M3.5.
-- M3.5, M3.6 (computed): the finite comparison behind M3.4, and the 19 solutions with
-  p = ±q^a (q ≤ 13, a ≤ 256) among indices with v_q(n!) ≤ a. M3.7 extends that to all n.
+- M3.5, M3.6 (heuristic, scripts removed 2026-12-07): the finite comparison behind M3.4,
+  and the 19 solutions with p = ±q^a (q ≤ 13, a ≤ 256) among indices with v_q(n!) ≤ a.
+  M3.7 extends that to all n.
 - M3.8 (unreviewed): when every prime of p occurs less often in p than in n!, the exponent k is
   restricted.
 
@@ -182,7 +186,7 @@ hence p and d.
 
 Lean: `Brocard.CommonBase.binary_positive_pairs`.
 
-M4.9 (computed): every pair for bases with primes up to 100.
+M4.9 (heuristic, scripts removed 2026-12-07): every pair for bases with primes up to 100.
 
 ## M5 Squares above and beside n!
 
@@ -192,16 +196,10 @@ M4.9 (computed): every pair for bases with primes up to 100.
 - M5.2 (unreviewed): near squares (within (n!)^(1/5)) are rare, adapting Bui–Pratt–Zaharescu.
 - M5.3 (unreviewed): under abc, the least such a has size (n!)^(1/2+o(1)).
 
-For the shift −2^1000 the conversation notes that no n! − 2^1000 is a square at all: that
-would write n! as a sum of two squares (Erdős–Obláth, not read here).
+For the shift −2^1000, a square n! − 2^1000 = m² would write n! as the sum of two squares
+m² + (2^500)²; results of Erdős–Obláth on such sums (not read here) may rule this out.
 
 ## M6 Cube-root phase and sampling
 
 - M6.1 (unreviewed): M1.9 keeps (n!)^(1/3) away from integers, but only by about (n!)^(−2/3).
 - M6.2 (unreviewed): three ways of drawing a pair (n, p) give three different probabilities.
-
-## Reproduction notes
-
-The edition's C++ programs were ported to Python (`scripts/distances/`). Not reproduced:
-the scan through n = 10^6, half-factorial primes above 10^5, and the square window above
-5000. The edition's `norms/replay.py` needs SymPy; `norm_checks.py` replaces it.

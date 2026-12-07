@@ -5,7 +5,7 @@ Two passes: one strikes candidates with quadratic residues modulo sieve primes b
 the exact square test, the other takes the exact square root of every candidate. Also
 lists the n at which the nearest square is within (n!)^(1/r) for r = 5, 20, 10000.
 
-Writes square_shift_hits.csv and near_square_hits.csv with the edition's columns.
+Writes square_shift_hits.csv and near_square_hits.csv.
 Usage: python square_windows.py [LIMIT]
 """
 

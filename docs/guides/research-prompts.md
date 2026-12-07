@@ -1,8 +1,8 @@
 # Research prompts
 
 Reusable prompts for the four kinds of task in the workspace rule `mathematics.md`.
-They come from the saved ChatGPT conversation (response 1, section 0.2) and are adapted
-to the workspace rules: no novelty claims, scores are judgment, statuses are the rule's.
+They follow the workspace rules: no novelty claims, scores are judgment, statuses are the
+rule's.
 Each task starts from `ai/DIGEST.md` and the claim it works on, and ends by updating that
 claim and its digests.
 

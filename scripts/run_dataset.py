@@ -1,11 +1,11 @@
-"""Run experiment scripts from the conversation and store their CSV output as SQLite.
+"""Run experiment scripts and store their CSV output as SQLite.
 
 The scripts of one folder are copied to a temporary directory and run there with the
 current Python, so nothing is written into the repository. Every CSV they produce
-becomes a table of one database; tables are compared with the conversation's CSV files
-when a reference folder is given.
+becomes a table of one database; tables are compared with earlier CSV files when a
+reference folder is given.
 
-    uv run python scripts/run_dataset.py --scripts scripts/modular/ed02 \
+    uv run python scripts/run_dataset.py --scripts scripts/gamma \
         --output ../results/NAME --reference DIR "script.py ARGS" "other.py ARGS"
 """
 

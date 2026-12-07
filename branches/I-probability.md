@@ -163,7 +163,7 @@ scale v − u = 1 (G12).
 
 ## I5 Exact exclusions
 
-I5.1 (computed): no n with 10¹⁵ < n ≤ 10¹⁵ + 10000 solves the equation. For each, a prime
-p > n has n! + 1 a nonsquare modulo p; 14 primes cover all 10,000. The certificates were
-generated here and checked by two independent programs. Excluding everything up to that
-point also uses the unverified search report to 10¹⁵ (P2).
+I5.1 (heuristic, scripts removed 2026-12-07): no n with 10¹⁵ < n ≤ 10¹⁵ + 10000 solves the
+equation. For each, a prime p > n has n! + 1 a nonsquare modulo p; 14 primes cover all
+10,000. The certificates were generated here and checked by two independent programs.
+Excluding everything up to that point also uses the unverified search report to 10¹⁵ (P2).

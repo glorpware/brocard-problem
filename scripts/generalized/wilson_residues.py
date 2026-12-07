@@ -3,8 +3,7 @@
     python wilson_residues.py
 
 Writes wilson_small.csv. The Wilson quotient is ((p-1)! + 1)/p. A remainder tree
-finds (p-1)! modulo p^2 for every prime at once. This is a standard-library port of
-edition VII's wilson_small.cpp, which needed the GMP library.
+finds (p-1)! modulo p^2 for every prime at once, with the standard library only.
 """
 
 # --- Imports --- #

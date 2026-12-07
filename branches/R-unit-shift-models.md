@@ -58,8 +58,9 @@ Proof idea: expand.
 
 Lean: `Brocard.Quartet.probe_second_difference`.
 
-- R1.7 (computed), R1.8 (unreviewed): for n ≥ 4, modulo n! every admissible root comes from
-  the family, so the divisibility tests cannot tell members from non-members.
+- R1.7 (heuristic, scripts removed 2026-12-07), R1.8 (unreviewed): for n ≥ 4, modulo n!
+  every admissible root comes from the family, so the divisibility tests cannot tell
+  members from non-members.
 - R1.9, R1.10 (unreviewed): the extra condition (4m + 5 square, n ≥ 9), and a whole run of
   related values (n ≥ 24), hold at every prime up to n.
 - R1.11 (unreviewed): only products of 2 (adding 1/4) or 4 (adding 1) consecutive numbers
@@ -111,7 +112,7 @@ Proof idea: arithmetic.
 
 Lean: `Brocard.ExactMultiplier.sharp_at_six`.
 
-- R2.6 (computed): the least roots at 123 indices up to 150.
+- R2.6 (heuristic, scripts removed 2026-12-07): the least roots at 123 indices up to 150.
 - R2.7 (unreviewed): the conjecture is the same as saying that the least root with exact exponents is
   never small from n = 8 on. This restates the problem; it does not bring it closer.
 - R2.8 (unreviewed): random admissible roots have independent geometric excess exponents.
@@ -251,25 +252,19 @@ inside the factorial; small cases directly.
 
 Lean: `Brocard.RootTransport.composite_step`.
 
-- R3.17 (computed): for N ≤ 110 every candidate path dies within four steps of the anchor,
-  except at the solutions. Nothing says this continues.
+- R3.17 (heuristic, scripts removed 2026-12-07): for N ≤ 110 every candidate path dies
+  within four steps of the anchor, except at the solutions. Nothing says this continues.
 - R3.18 (unreviewed): where the anchor lies, and what abc would imply.
 
 ## R4 Balanced splits
 
 Each prime power of n!/4 goes to u or to v; a solution is a split with |v − u| = 1.
 
-- R4.1, R4.2 (computed): exact counts of nearly balanced splits up to n = 150.
+- R4.1, R4.2 (heuristic, scripts removed 2026-12-07): exact counts of nearly balanced
+  splits up to n = 150.
 - R4.3 (unreviewed): a local limit law down to widths exp(−(log n)^b), b < 3/2.
 - R4.4 (unreviewed): the primes up to about 1.08·√n can be placed freely in a balanced split.
 - R4.5 (unreviewed): which log-ratios are hit infinitely often; 0 is the open case.
 - The limiting share 0.239 of splits with the blocks of 2 and 3 together (given balance)
-  is a floating-point estimate (`conditional.py`), not a certified value.
+  is a floating-point estimate, not a certified value.
 - G22: all of this stays far above the width that one unit of gap needs.
-
-## Reproduction
-
-`scripts/models/ed11/` holds the edition's standard-library scripts. `quartet_checks.py`,
-`minima_checks.py` and `split_checks.py` replace its SymPy checks or add a second
-implementation. Its tables are reproduced. `plot_height.py` (a picture) was not copied,
-and its local-square probes through 60! were not rerun.

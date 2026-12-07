@@ -1,9 +1,7 @@
 """Claim A10.17: the least prime ruling out w^2 = m + c, for every |c| up to a bound.
 
-Port of the conversation's C++ scan (edition IV, `shift_scan.cpp`), as a sieve: a
-distance is struck out at the first odd prime p for which neither c - 1 nor c + 1 is a
-square modulo p, found from a table of squares. The conversation's `verify_shifts.py`
-checks the same table with Euler's criterion.
+A sieve: a distance is struck out at the first odd prime p for which neither c - 1 nor
+c + 1 is a square modulo p, found from a table of squares.
 
     python shift_scan.py --through 100000000 --output shift_histogram.csv
 """

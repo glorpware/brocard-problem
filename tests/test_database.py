@@ -71,7 +71,7 @@ def test_connect_checks_the_format_version(repo: Path) -> None:
 ################################################################
 def test_children_keep_their_order(connection: sqlite3.Connection) -> None:
     """Siblings are numbered in the order they were added."""
-    add_claim(connection, "A2", "Second", 1)
+    add_claim(connection, "A2", "Second")
     assert [c.claim_id for c in children_of(connection, "A")] == ["A1", "A2"]
     assert [c.claim_id for c in children_of(connection, None)] == ["A", "B"]
 
@@ -80,16 +80,16 @@ def test_children_keep_their_order(connection: sqlite3.Connection) -> None:
 def test_ids_are_never_reused(connection: sqlite3.Connection) -> None:
     """Adding an existing ID fails, and a missing parent fails."""
     with pytest.raises(ClaimsError, match="never reused"):
-        add_claim(connection, "A1", "Again", 2)
+        add_claim(connection, "A1", "Again")
     with pytest.raises(ClaimsError, match="no claim"):
-        add_claim(connection, "C1", "Orphan", 2)
+        add_claim(connection, "C1", "Orphan")
 
 
 ################################################################
 def test_list_sorts_as_a_tree(connection: sqlite3.Connection) -> None:
     """A10 comes after A9, not after A1."""
     for number in range(2, 11):
-        add_claim(connection, f"A{number}", f"Claim {number}", 1)
+        add_claim(connection, f"A{number}", f"Claim {number}")
     ids = [claim.claim_id for claim in list_claims(connection, branch="A")]
     assert ids[:3] == ["A", "A1", "A2"]
     assert ids[-1] == "A10"
@@ -105,7 +105,7 @@ def test_new_claims_cannot_start_above_heuristic(
     """Without evidence a claim cannot be added as derived, published or computed."""
     for status in ("derived", "published", "computed", "formalized"):
         with pytest.raises(ClaimsError):
-            add_claim(connection, "C", "Claim", 1, status=status)
+            add_claim(connection, "C", "Claim", status=status)
     assert [c.claim_id for c in list_claims(connection, branch="C")] == []
 
 
@@ -148,11 +148,11 @@ def test_published_needs_a_source_that_was_read(connection: sqlite3.Connection) 
 
 
 ################################################################
-def test_published_is_not_supported_by_the_conversation(
+def test_published_is_not_supported_by_a_conversation_source(
     connection: sqlite3.Connection,
 ) -> None:
     """A source of kind `conversation` never counts, even when read."""
-    add_source(connection, "A1", "conversation", "response 1", "Section 3", opened=True)
+    add_source(connection, "A1", "conversation", "AI session", "Section 3", opened=True)
     with pytest.raises(ClaimsError):
         set_status(connection, "A1", "published")
 

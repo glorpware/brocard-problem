@@ -1,6 +1,6 @@
 # C — Analytic number theory
 
-Topics recorded by response 1, with no result of our own yet: Stirling asymptotics (C1);
+Topics with no result of our own yet: Stirling asymptotics (C1);
 smooth consecutive integers (C2: a and a+1 have no prime above n; results for a fixed
 prime set, Størmer and Lehmer, do not carry over to a growing one); distribution of n!
 modulo primes (C3); prime gaps (C4).
@@ -25,4 +25,4 @@ carry only about 1/r (A5.3 for general moduli). No effective bound.
 
 In n! = C·(x − a)^r·∏(x − b_i) with r(r − 1) further simple factors, the powered factor
 uses exactly the available share 1/r. So every simple factor must have a large part whose
-exponents are not divisible by r (response 3).
+exponents are not divisible by r.
