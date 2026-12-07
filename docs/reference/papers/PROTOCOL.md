@@ -13,8 +13,8 @@ It is not a summary: nothing that carries mathematical content may disappear wit
 
 ## Output
 
-One Markdown file, `digest.md`, in a single code block, nothing else. Its first line is the
-progress line:
+One Markdown file, `digest.md`, committed and pushed to the repository (see Delivery below).
+Its first line is the progress line:
 
 ```
 L133 | pp 1-8 of 8 | done
@@ -39,6 +39,24 @@ Then, in this order:
 
 Leave out authors, affiliations, abstract, acknowledgements and the reference list: credit is
 kept in a separate file.
+
+## Delivery
+
+The result must be committed and pushed; a digest that is only in the chat is not delivered.
+
+1. Work on branch `paper-digests` of https://github.com/glorpware/brocard-problem.
+2. Write `docs/reference/papers/<folder>/digest.md`, where `<folder>` is the name `JOB.md` gives
+   (such as `L007-dabrowski-2012`), and `docs/reference/papers/<folder>/credit.toml` from the
+   `credit.toml` attached to the job, with `date` (YYYY-MM-DD), `pages` (the pages covered) and
+   `who` (your model name) filled in, and `status` set to `"draft"` when the digest is `done`
+   (leave `"in progress"` when it is `partial`). Change no other file.
+3. Commit those two files with the message
+   `docs(reference): add the digest of <key>` (or `extend` for a continued `partial` digest),
+   ending with a line `Model: <your model name>`.
+4. Push to `paper-digests`. If the push is rejected because the branch moved, pull with rebase
+   and push again: other papers' folders never conflict with yours.
+5. Reply with the commit id. If you cannot commit or push, say so and give `digest.md` and
+   `credit.toml` in two code blocks instead, so the owner can commit them.
 
 ## Rules
 
@@ -84,6 +102,8 @@ the next bracket or the next symbol (`log 2`, `log(B+1)`). When in doubt, add br
 
 # For agents and the repository (not needed for uploads)
 
+- **Delivery:** agents follow the same Delivery steps as uploads, with the workspace's commit
+  trailers; one commit per paper, touching only that paper's folder.
 - **One folder per paper:** `docs/reference/papers/L<nnn>-<author>-<year>/` with `digest.md` and
   `credit.toml`. An agent, or a ChatGPT result filed by the owner, changes only that folder.
   Claim a paper by committing its folder with `credit.toml` saying `status = "in progress"`; never
