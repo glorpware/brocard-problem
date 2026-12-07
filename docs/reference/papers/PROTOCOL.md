@@ -66,7 +66,7 @@ stacked conditions), inside `$...$`.
 | `log(B+1)/log 2` | `\frac{\log(B+1)}{\log 2}` |
 | `(a+b)/(c+d)`: brackets around any sum in a fraction | `a+b/c+d` |
 | `x^2`, `x^(k+1)`, `a_i`, `a_(i+1)` | `x^{k+1}` (braces are fine too) |
-| `<=`, `>=`, `!=`, `=>`, `<=>`, `->` | `\le`, `\Rightarrow` |
+| `<=`, `>=`, `!=`, `=>`, `<=>`, `->` | `\le`, `\Rightarrow`, and also `≤`, `⇒`, `→` (more tokens) |
 | `sqrt(2)/3`, `n!`, `floor(x)`, `ceil(x)`, `binom(n,k)` | `\sqrt{2}/3`, `\lfloor x\rfloor` |
 | `sum_(k>=0) 1/(z+k)^2`, `prod_(i=1..k) (B+i)` | `\sum_{k=0}^{\infty}` |
 | `int_0^inf f(t) dt` | `\int_0^\infty` |
