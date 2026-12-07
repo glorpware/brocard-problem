@@ -3,7 +3,7 @@ import Mathlib
 /-!
 Claim B8.17: the integer arithmetic behind the weighted omission certificate.
 The bounds on the omitted product and their parity-check proof are not
-formalized by this declaration. Draft: pinned toolchain not available.
+formalized by this declaration.
 -/
 
 namespace Brocard.PrimeMatrix

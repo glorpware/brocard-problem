@@ -20,6 +20,16 @@ passed an independent hostile-referee review.
 
 ## State
 
+- **Doubled case.** Write N=n!/4=AW², with A the product of the full prime-power
+  blocks of odd exponent. A solution N=t²(t²−1) must have z=W/t with
+  W²=Az⁴+z². For all sufficiently large n, the residue of W² modulo an
+  initial product of odd-exponent blocks recovers the only possible z². The
+  largest prime needed is at most n^ε eventually for every fixed ε>0.
+  The analytic argument passed a separate AI review. Two computations and
+  a certificate modulo 457 leave only n=7 through 10,000. Eventual
+  exclusion by this method remains open.
+  [Proof and finite comparison](branches/B-modular.md#b828-recovering-the-omitted-cofactor-from-small-primes-derived)
+
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
   the replayed dual A8.36 scan covers smaller n. Thus only q=3 can remain for normalized

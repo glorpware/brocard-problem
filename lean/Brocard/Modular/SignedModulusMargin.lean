@@ -4,7 +4,7 @@ import Mathlib
 Claim B8.26: a finite log-mass margin implies strict dominance of the
 signed CRT modulus, even after cubing the residual capacity and squaring
 the modulus. The analytic estimates giving the log-mass hypotheses are
-not formalized. Draft; pinned toolchain not available.
+not formalized.
 -/
 
 namespace Brocard.PrimeMatrix
@@ -21,6 +21,7 @@ theorem signed_modulus_margin {N F V : ℝ} (hN : 1 < N)
   · exact (Real.log_lt_log_iff hV hF).mp h1
   · apply (Real.log_lt_log_iff (pow_pos hV 3) (pow_pos hF 2)).mp
     rw [Real.log_pow, Real.log_pow]
-    norm_num <;> linarith
+    norm_num
+    linarith
 
 end Brocard.PrimeMatrix

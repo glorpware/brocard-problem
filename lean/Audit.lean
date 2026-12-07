@@ -110,6 +110,8 @@ import Brocard
 #print axioms Brocard.PowerShift.normalize_perfect_shift
 #print axioms Brocard.PowerShift.valuation_lock
 #print axioms Brocard.PrimeMatrix.endpoint_sign
+#print axioms Brocard.PrimeMatrix.omitted_cofactor_div_mod
+#print axioms Brocard.PrimeMatrix.omitted_cofactor_exceptions
 #print axioms Brocard.PrimeMatrix.quartic_diagonal
 #print axioms Brocard.PrimeMatrix.signed_modulus_margin
 #print axioms Brocard.PrimeMatrix.subset_rank_bound

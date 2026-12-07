@@ -23,7 +23,7 @@ B3 [heuristic] q=n+k test
 B4 [heuristic] reciprocity
 B5 [heuristic] char matrix
 B7 [heuristic] primes ~2n; ai/B7.md
-B8 [heuristic] 2nd matrix; ai/B8.md
+B8 [heuristic] matrix; .28 D cofactor cutoff n^o(1); ai/B8.md
 B6 [heuristic] higher order
 C [heuristic] analytic
 C1 [heuristic] Stirling

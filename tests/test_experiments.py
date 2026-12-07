@@ -318,3 +318,27 @@ def test_even_power_roots_and_divisibility_search() -> None:
         ]
         assert [p for p in even_checks.forward(q) if p[0] < 12_000] == direct
         assert sorted(p for p in even_checks.backward(q) if p[0] < 12_000) == direct
+
+
+################################################################
+def test_omitted_cofactor_two_adic_roots() -> None:
+    """Recover a nontrivial cofactor visible only after folding modulo 16."""
+    sys.path.insert(0, str(SCRIPTS / "modular"))
+    try:
+        import omitted_cofactor
+    finally:
+        sys.path.pop(0)
+    # t=49 gives t^2 - 1 = 2^5 * 3 * 5^2. Thus W=245, A=96, and the omitted z=5.
+    # The two representatives ±W modulo 32 are 21 and 11, both too large.
+    assert omitted_cofactor.unit_roots(245, 32) == {5, 11, 21, 27}
+    assert omitted_cofactor.folded_residue_filter(245, 96, 16) == ("candidate", 5)
+    assert omitted_cofactor.root_class_filter(245, 96, 32, folded=True) == (
+        "candidate",
+        5,
+    )
+    assert omitted_cofactor.prefix_filter(245, 96, [(2, 32), (3, 3)]) == (
+        32,
+        1,
+        2,
+        ("candidate", 5),
+    )

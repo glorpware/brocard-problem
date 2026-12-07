@@ -4,7 +4,7 @@ import Mathlib
 Claim B8.20: the uniqueness part of the residual CRT sieve.
 A residue modulo F has at most one representative in [1,V] when V ≤ F.
 The derivation of the CRT congruence from factorial prime blocks is not
-formalized by this declaration. Draft: pinned toolchain not available.
+formalized by this declaration.
 -/
 
 namespace Brocard.PrimeMatrix
