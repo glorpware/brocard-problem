@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 224 |
+| formalized | 229 |
 | published | 3 |
-| derived | 5 |
-| computed | 13 |
-| heuristic | 321 |
+| derived | 9 |
+| computed | 14 |
+| heuristic | 317 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -119,16 +119,22 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.44**](branches/A-arithmetic.md) Odd exponent 3 given explicit mass upper bounds (`formalized`) — Lean: `Brocard.OddCapacity.explicit_odd_prime_bound` (built)
     - [**A8.45**](branches/A-arithmetic.md) Effective global exclusion of odd prime exponents at least five (`heuristic`)
     - [**A8.46**](branches/A-arithmetic.md) Fixed-exponent finiteness from Sander's distribution theorem (`heuristic`)
-    - [**A8.47**](branches/A-arithmetic.md) Two-band cubic exclusion margin (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_band_margin` (draft)
+    - [**A8.47**](branches/A-arithmetic.md) Two-band cubic exclusion margin (`formalized`) — Lean: `Brocard.OddCapacity.cubic_band_margin` (built)
     - [**A8.48**](branches/A-arithmetic.md) Two-band inert-prime mass and a quantitative target (`heuristic`)
     - [**A8.49**](branches/A-arithmetic.md) Eventual uniform exclusion of normalized powers above squares (`heuristic`)
     - [**A8.50**](branches/A-arithmetic.md) Explicit two-band cubic exclusion cutoff (`heuristic`)
-    - [**A8.51**](branches/A-arithmetic.md) Prime-free unit refinement of the cubic factor capacity (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_unit_cube` (draft)
+    - [**A8.51**](branches/A-arithmetic.md) Prime-free unit refinement of the cubic factor capacity (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_unit_cube` (built)
     - [**A8.52**](branches/A-arithmetic.md) Dual exact cubic-unit capacity diagnostic through 500 (`computed`)
-    - [**A8.53**](branches/A-arithmetic.md) Rational scalar margin for the explicit cubic cutoff (`heuristic`) — Lean: `Brocard.OddCapacity.explicit_cubic_mass_margin` (draft)
-    - [**A8.54**](branches/A-arithmetic.md) Third-derivative explicit cubic exclusion cutoff (`heuristic`)
-    - [**A8.55**](branches/A-arithmetic.md) Scalar margin for the third-derivative cubic cutoff (`heuristic`) — Lean: `Brocard.OddCapacity.third_derivative_cubic_margin` (draft)
+    - [**A8.53**](branches/A-arithmetic.md) Rational scalar margin for the explicit cubic cutoff (`formalized`) — Lean: `Brocard.OddCapacity.explicit_cubic_mass_margin` (built)
+    - [**A8.54**](branches/A-arithmetic.md) Third-derivative explicit cubic exclusion cutoff (`derived`)
+    - [**A8.55**](branches/A-arithmetic.md) Scalar margin for the third-derivative cubic cutoff (`formalized`) — Lean: `Brocard.OddCapacity.third_derivative_cubic_margin` (built)
     - [**A8.56**](branches/A-arithmetic.md) Dual exact cubic capacity exclusion through 100 million (`computed`)
+    - [**A8.57**](branches/A-arithmetic.md) Complete modular test from the forced linear factor (`derived`)
+    - [**A8.58**](branches/A-arithmetic.md) Uniqueness of the signed cubic lift on the forced class (`formalized`) — Lean: `Brocard.OddCapacity.cubic_lift_unique` (built)
+    - [**A8.59**](branches/A-arithmetic.md) Modular certificates for the nine cubic capacity survivors (`computed`)
+    - [**A8.60**](branches/A-arithmetic.md) Joint cubic obstructions at the Wilson offsets two and three (`derived`)
+    - [**A8.61**](branches/A-arithmetic.md) Cubic tail bound by averaging third derivatives over separations (`derived`)
+    - [**A8.62**](branches/A-arithmetic.md) Scalar margin for the averaged third-derivative bound (`formalized`) — Lean: `Brocard.OddCapacity.narrow_band_cubic_margin` (built)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)

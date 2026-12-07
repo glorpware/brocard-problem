@@ -27,7 +27,7 @@ Lean: `Brocard.known_solutions`.
 
 ### P2 Reported computations
 
-Status: heuristic, because neither source has been read or the search repeated here.
+Status: heuristic. The authors’ report of the larger search was consulted on 2026-12-08. The computation has not been independently repeated here.
 Berndt and Galway (2000) report no other solution up to n = 10⁹. Epstein and Glickman
 (2020, software at github.com/jhg023/brocard) report the same up to n = 10¹⁵.
 

@@ -20,13 +20,18 @@ passed an independent hostile-referee review.
 
 ## State
 
-- **Cubic tail exclusion (written proof, heuristic):** third-derivative,
-  Vaughan, Fourier minorant and Ramaré–Rumely estimates give a candidate numerical
-  cutoff n ≥ 2^(2^18) (A8.54; improves A8.50). Rational margins checked; analytic assembly unreviewed,
-  no Lean verification, and the remaining finite gap is enormous. A7.7 develops
-  a uniform moving-modulus tail from Sander’s Theorem 3, giving a separate qualitative
-  exclusion of normalized powers k≥3 for all sufficiently large n (A8.49).
-  A refined prime-free unit filter agrees between two methods on 4≤n≤500 (A8.52).
+- **Normalized cubic tail.** A8.61 gives a reviewed written bound of log n ≥ 13500
+  (in particular, n ≥ 2^20000) for excluding n!/4 = u³(u³±1), u ≥ 2.
+  It averages the third-derivative estimates over all nonzero separations in
+  Vaughan's identity. A8.62 checks its final scalar inequality in Lean. The
+  earlier two-band argument A8.54 has also received independent AI review.
+  A7.7–A8.49 give a separate qualitative result for exponents k≥3.
+
+- **Cubic local obstructions.** Lifting the forced divisor gives a complete
+  test for each individual n≥4. Moduli D² or D³ eliminate the nine A8.56
+  candidates (A8.57–A8.59). At n=p−2 and p−3 the cubic Wilson congruence
+  excludes both indices for a set of primes of density 5/9 (A8.60).
+  The interval between the finite searches and the analytic bound remains open.
 
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;

@@ -4,8 +4,6 @@ import Mathlib
 Claim A8.51: if m divides u³, v=u³±1, and U=w³v, the residue of U
 in ZMod m is a cube. The prime-free factorization bridge is supplied
 by the written proof; this theorem proves only the modular core.
-
-Draft, not built or audited.
 -/
 
 namespace Brocard.OddCapacity

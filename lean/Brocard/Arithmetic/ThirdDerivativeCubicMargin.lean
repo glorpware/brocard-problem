@@ -1,10 +1,12 @@
-import Mathlib
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
 
 /-!
 Claim A8.55: scalar contradiction margin for the third-derivative cubic cutoff.
 Only the rational arithmetic is here, conditional on the mass estimates.
 
-Draft, not built or audited.
+The hypotheses isolate the analytic estimates from the scalar implication.
 -/
 
 namespace Brocard.OddCapacity
