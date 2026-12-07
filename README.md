@@ -133,6 +133,7 @@ The rules are in the workspace's `rules/mathematics.md`. In short:
 | `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, and the scripts that reproduce the computations; `scripts/<branch>/edNN/` are the conversation's own scripts, unmodified (a few call C++ programs that were not copied) |
 | `src/brocard_tools/` | The `claims` command and the project check |
 | `docs/` | How to work here (`guides/research-prompts.md`) and the literature index (`reference/literature.md`) |
+| `docs/fable/` | The dense context pack for paid Fable API sessions: `header.md` by hand, `PACK.md` built from it, the database, the literature index and the parking lot by `scripts/fable/build_pack.py` (`--check` reports a stale pack) |
 | `tests/` | Tests of the tooling |
 
 Large results live outside the repository, in `../results/`: one SQLite database per
