@@ -165,6 +165,7 @@ import Brocard.Modular.ShiftedPrimeObstruction
 import Brocard.Modular.SignatureRank
 import Brocard.Modular.SquareNormShifts
 import Brocard.Modular.TerminalExponent
+import Brocard.Modular.UniquePositiveResidue
 import Brocard.Modular.UpperBlockResidue
 import Brocard.Modular.WeightedBudget
 import Brocard.Probability.CellRecoversHit
