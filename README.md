@@ -128,7 +128,7 @@ The rules are in the workspace's `rules/mathematics.md`. In short:
 | `lean/` | The Lean 4 project. One theorem per file, in a tree that follows the index |
 | `ai/` | Dense digests for AI sessions: `DIGEST.md` for the whole project, `<ID>.md` per claim |
 | `parking-lot.md` | Side findings and dropped ideas |
-| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, `latex_to_md.py` (a paper's LaTeX source to bare-bones Markdown for AI sessions), and the scripts that reproduce the computations |
+| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, `latex_to_md.py` (a paper's LaTeX source to bare-bones Markdown for AI sessions), `digest_progress.py` (progress of the paper digests in `docs/reference/papers/`, made by its `PROTOCOL.md`), and the scripts that reproduce the computations |
 | `src/brocard_tools/` | The `claims` command and the project check |
 | `docs/` | How to work here (`guides/research-prompts.md`) and the literature index (`reference/literature.md`) |
 | `tests/` | Tests of the tooling |

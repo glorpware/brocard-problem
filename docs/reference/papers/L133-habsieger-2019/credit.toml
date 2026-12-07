@@ -1,0 +1,18 @@
+key = "L133"
+status = "draft"  # in progress | draft | checked
+
+[source]
+authors = ["Laurent Habsieger"]
+title = "Explicit bounds for the Diophantine equation A!B! = C!"
+venue = "Fibonacci Quarterly 57 (2019)"
+arxiv = "1903.08370v1"
+url = "https://www.mathstat.dal.ca/FQ/Papers/57-1/habsieger12302018.pdf"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "arXiv PDF, 9 pages"
+
+[[contribution]]
+who = "claude-opus-5-5"
+date = "2026-12-07"
+pages = "1-9"
+from_file = "data/papers/L133-habsieger-2019.md"
+from_sha256 = "b29dbe40b9c2"
