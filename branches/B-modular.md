@@ -310,3 +310,104 @@ bound is a hypothesis.
   matrix has full column rank for 577 ≤ n ≤ 16000 and at 20000, 50000, 100000, 200000.
 - B8.15 (heuristic): under GRH distinct kernel words are far apart. This says nothing
   about the distance to the all-ones word, which is what the doubled case needs (G8).
+
+### B8.16 Weighted omission certificates (heuristic; written proof, no independent review)
+
+Plain statement: put N = n!/4 for n ≥ 4, e_p = v_p(N), Q = {q : e_q ≡ 2 mod 4},
+P = {p : e_p odd, p ≡ 1 mod 4}, D = ∏_{e_p ≡ 0 mod 4} p^{e_p} (over primes dividing N),
+E = D ∏_{q∈Q} w_q, and w_q = q^{e_q}. Let H have entry 1 for (q/p) = −1
+and 0 otherwise, over F₂. For any collection of pairwise disjoint nonempty odd-cardinality
+supports S_i of vectors in the row space of H, let L = ∏_i min_{q∈S_i} w_q
+(empty product 1). If E² ≤ NL², no doubled solution b = t², a = b−1, ab = N exists.
+
+Proof idea: every omitted block reduces the maximum possible value of b; an odd parity
+check requires at least one omission, and disjoint checks let us multiply the minima.
+
+Proof. Suppose b = t² with b−1 coprime to b and (b−1)b = N. Each prime block p^{e_p}
+goes wholly to one factor. Only even e_p can go to b, so b divides E. Write t = c r² with
+c squarefree. For q∈Q, q divides c exactly when its block goes to b; all other primes
+have even exponent in t (or do not divide t). This includes q=2 if eligible: use v₂(N),
+not v₂(n!). For p∈P, B8.3 implies (c/p)=1. Consequently the indicator x of blocks
+of Q in b satisfies Hx=0. Its complement z=1+x over F₂ satisfies Hz=H1.
+
+For every row-space vector h, h·z = h·1. If its support S has odd size, then the
+intersection of S with the omitted coordinates O={q∈Q:z_q=1} has odd size, hence
+is nonempty. For pairwise disjoint S_i, choose one omitted q_i from each S_i;
+these are distinct. Thus R=∏_{q∈O} w_q ≥ L. Since bR divides E, bL ≤ E.
+But N=b²−b < b² for positive b. Therefore NL² < b²L² ≤ E², contradicting
+the hypothesized certificate. All comparisons are of positive integers, so equality
+E²=NL² also excludes. Empty P or Q and empty families require no special convention
+beyond empty products; no claim that rank or nullity alone determines L.
+
+An equivalent exact optimization is to minimize ∏_{q:z_q=1} w_q subject to
+Hz=H1, or to maximize D∏_{q:x_q=1}w_q subject to Hx=0. This is weighted
+syndrome decoding with log w_q as costs; the standard syndrome formulation
+is background, not a theorem about factorials. See
+https://mention-ice.github.io/communication-theory/lecture-2.html
+(Lecture 2, syndrome decoding). The arithmetic reduction above is self-contained.
+Greedy packing of odd rows and odd reduced rows is a certified lower bound, not
+in general the minimum of the syndrome problem. Overlapping supports cannot simply
+be multiplied: one omitted coordinate might hit both. For instance rows supported
+on {1,2,3} and {1,4,5} allow z supported on {1}, regardless of the two minima.
+Even-cardinality rows do not force an omission (e.g. H=[1 1], x=(1,1)).
+This explicitly avoids the obstruction G8. The e_p ≡ 0 mod 4 blocks in D
+must remain available; their omission is not required by H. In particular a
+bound on unweighted distance between kernel words is not a bound on this coset.
+
+Concrete example: n=26 has P={17}, Q={3,5,11,13}, with respective block weights
+59049,15625,121,169. The row support is {3,5,11}; its odd size gives L=121.
+Here floor(E²/N)=3, so even this one check excludes a doubled solution, although
+the kernel has dimension three. n=7, t=6 is not excluded: both eligible blocks
+are selected and their row has even size.
+
+Obstruction and next step. To prove an eventual exclusion it would suffice to find
+disjoint odd row-space supports with 2 log L ≥ 2 log E − log N eventually, or any
+stronger valid weighted syndrome lower bound. No uniform estimate of that strength
+is proved here. Consider row combinations optimized for their smallest block weight,
+or certify the absence of a representation of H1 by columns whose block weights
+fit the remaining budget. Do not infer this from rank or GRH minimum distance.
+No novelty or unrestricted exclusion is claimed.
+
+### B8.17 Integer budget contradiction (heuristic, Lean draft)
+
+Plain statement: for natural numbers N,E,b,L with b,L positive, N+b=b²,
+bL≤E and E²≤NL² are inconsistent.
+
+Proof idea: square bL≤E and use N<b², L²>0; then NL²<b²L²≤E²≤NL².
+
+Lean: `Brocard.PrimeMatrix.weighted_budget_exclusion`, draft in
+`lean/Brocard/Modular/WeightedBudget.lean`. Only the arithmetic conclusion
+is formalized in source; the parity-check and packing hypotheses are not Lean-checked.
+Looked up Nat.mul_lt_mul_of_pos_right, Nat.pow_le_pow_left and Nat.mul_pow in
+https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html
+(current docs, not a pinned build). Neither Lean/Lake nor the parent workspace
+rules are accessible in this session's local environment. The pinned build and
+axiom audit were not run; retain heuristic/draft. No independent review.
+
+### B8.18 Finite weighted-filter comparison (computed)
+
+Range: every integer 4 ≤ n ≤ 2000 inclusive. Command (Python 3.13.5):
+`python scripts/modular/weighted_kernel.py --through 2000`.
+
+Method A: Legendre valuations and trial primes; Jacobi reciprocity; binary row
+elimination; greedy disjoint odd-support packing using original and reduced rows.
+Method B: independently factor each successive integer to accumulate exponents of
+n!, use Euler's criterion, reduce columns while tracking zero relations, and enumerate
+their full span to maximize the product of selected blocks. Both verify the
+factorization of N. The maximum nullity on the capacity-passing indices is 3.
+No floating point or unenumerated kernel was used; the script raises on nullity >20.
+
+Results (local execution 2026-12-07): out of 1997 indices, even-block capacity E²>N
+leaves 849. The capacity-plus-rank-only filter (exclude when rank is full and D²≤N)
+leaves 64. The disjoint-check certificate leaves 41; exact kernel-product maximization
+leaves the identical 41:
+6, 7, 10, 11, 20, 25, 30, 31, 46, 47, 48, 49, 50, 54, 78, 79, 80, 81, 86, 87, 96, 130, 131, 142, 172, 178, 179, 180, 181, 232, 233, 242, 246, 247, 250, 251, 278, 279, 295, 535, 664.
+The 23 additional exclusions versus the rank-only criterion are
+26, 60, 63, 64, 112, 113, 114, 115, 116, 194, 198, 199, 202, 203, 240, 241, 248, 252, 285, 336, 337, 415, 665.
+Both methods are implemented in the same reproducible script but construct
+valuations, symbols and bounds differently. Agreement is only claimed on this
+finite range; this compares necessary filters, not actual solutions. In particular
+the other tests in B8.12 are not being replaced or independently reproduced.
+The output records all differences, so larger ranges need not exhibit equality.
+No external dataset or independent hostile review was available. No Lean build
+or full repository project check was run in the connector-only checkout.

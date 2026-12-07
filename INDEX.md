@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 224 |
 | published | 3 |
 | derived | 5 |
-| computed | 11 |
-| heuristic | 311 |
+| computed | 12 |
+| heuristic | 313 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -210,6 +210,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.13**](branches/B-modular.md) The rank grows (`heuristic`)
     - [**B8.14**](branches/B-modular.md) Terminal matrix data (`heuristic`)
     - [**B8.15**](branches/B-modular.md) Distance between kernel words under GRH (`heuristic`)
+    - [**B8.16**](branches/B-modular.md) Weighted omission certificates (`heuristic`)
+    - [**B8.17**](branches/B-modular.md) Integer budget contradiction (`heuristic`) — Lean: `Brocard.PrimeMatrix.weighted_budget_exclusion` (draft)
+    - [**B8.18**](branches/B-modular.md) Weighted omission filter through n=2000 (`computed`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)

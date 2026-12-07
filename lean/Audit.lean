@@ -113,6 +113,7 @@ import Brocard
 #print axioms Brocard.PrimeMatrix.quartic_diagonal
 #print axioms Brocard.PrimeMatrix.subset_rank_bound
 #print axioms Brocard.PrimeMatrix.terminal_exponent
+#print axioms Brocard.PrimeMatrix.weighted_budget_exclusion
 #print axioms Brocard.PrimePartition.persistent_exclusion
 #print axioms Brocard.PrimePartition.rough_plateau
 #print axioms Brocard.PrimePartition.sign_fourth
