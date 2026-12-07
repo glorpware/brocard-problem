@@ -23,7 +23,13 @@ passed an independent hostile-referee review.
 
 ## State
 
-Converted: all 12 responses. Subsequent research iterations 13–14: A8.20–A8.27.
+Converted: all 12 responses. Subsequent research iterations 13–15: A8.20–A8.36.
+
+- **Uniform odd-exponent bound (written proof, uncompiled Lean drafts):** for a normalized
+  odd-prime-power neighbor and L=ceil(log₂ n)≥4, (q−1)(L−3)≤L(L+1)+2, in particular
+  q≤2L for n>128 (A8.31–A8.35). Elementary cyclotomic and dyadic bounds, no prime-
+  distribution assumption. Dual scans through n=10^6 cover all odd prime q, leaving
+  nine cubic pairs with empty residual checks (A8.36). No unrestricted conclusion.
 
 - **Large odd prime exponents (computed filter):** through n = 10^7, two integer-only
   methods agree on 101,335 valuation candidates with q > 2ceil(log₂ n); tests at

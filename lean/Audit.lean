@@ -85,6 +85,14 @@ import Brocard
 #print axioms Brocard.NormRay.conic_iff_quadratic_norm
 #print axioms Brocard.NormRay.rational_midpoint_iff
 #print axioms Brocard.NormRay.weighted_identity
+#print axioms Brocard.OddCapacity.block_capacity_factorization
+#print axioms Brocard.OddCapacity.cyclotomic_capacity
+#print axioms Brocard.OddCapacity.dyadic_sum_bound
+#print axioms Brocard.OddCapacity.factorial_dyadic_lower
+#print axioms Brocard.OddCapacity.odd_linear_capacity
+#print axioms Brocard.OddCapacity.odd_power_capacity
+#print axioms Brocard.OddCapacity.progression_capacity_upper
+#print axioms Brocard.OddCapacity.uniform_odd_exponent
 #print axioms Brocard.OddPowers.brown_exclusion
 #print axioms Brocard.OddPowers.cyclotomic_prime_support
 #print axioms Brocard.OddPowers.mass_contradiction

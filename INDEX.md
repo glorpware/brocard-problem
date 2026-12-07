@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 204 |
 | published | 3 |
 | derived | 5 |
-| computed | 54 |
-| heuristic | 270 |
+| computed | 55 |
+| heuristic | 278 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -99,6 +99,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.25**](branches/A-arithmetic.md) Large-exponent valuation dichotomy (`heuristic`) — Lean: `Brocard.LargeExponent.large_exponent_dichotomy` (draft)
     - [**A8.26**](branches/A-arithmetic.md) Large-exponent filter through 10^7 (`computed`)
     - [**A8.27**](branches/A-arithmetic.md) Cubic capacity: size inequalities from divisibility (`heuristic`) — Lean: `Brocard.LargeExponent.cubic_capacity_core` (draft)
+    - [**A8.28**](branches/A-arithmetic.md) Masked prime-power block capacity (`heuristic`) — Lean: `Brocard.OddCapacity.block_capacity_factorization` (draft)
+    - [**A8.29**](branches/A-arithmetic.md) General power capacity (`heuristic`) — Lean: `Brocard.OddCapacity.odd_power_capacity` (draft)
+    - [**A8.30**](branches/A-arithmetic.md) General forced linear capacity (`heuristic`) — Lean: `Brocard.OddCapacity.odd_linear_capacity` (draft)
+    - [**A8.31**](branches/A-arithmetic.md) Cyclotomic capacity inequality (`heuristic`) — Lean: `Brocard.OddCapacity.cyclotomic_capacity` (draft)
+    - [**A8.32**](branches/A-arithmetic.md) Dyadic weighted-sum bound (`heuristic`) — Lean: `Brocard.OddCapacity.dyadic_sum_bound` (draft)
+    - [**A8.33**](branches/A-arithmetic.md) Dyadic factorial lower bound (`heuristic`) — Lean: `Brocard.OddCapacity.factorial_dyadic_lower` (draft)
+    - [**A8.34**](branches/A-arithmetic.md) Elementary upper bound for cyclotomic capacity (`heuristic`) — Lean: `Brocard.OddCapacity.progression_capacity_upper` (draft)
+    - [**A8.35**](branches/A-arithmetic.md) Uniform elementary bound on odd exponents (`heuristic`) — Lean: `Brocard.OddCapacity.uniform_odd_exponent` (draft)
+    - [**A8.36**](branches/A-arithmetic.md) All odd-prime exponents screened through 10^6 (`computed`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)

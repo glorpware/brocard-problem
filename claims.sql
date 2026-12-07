@@ -577,6 +577,15 @@ INSERT INTO "claims" VALUES('A8.24',24,'Binary size budget for an odd prime expo
 INSERT INTO "claims" VALUES('A8.25',25,'Large-exponent valuation dichotomy','heuristic','For n≥24, n≤2^L, N=n!/4=u^q*v, u≥2, v>0 consecutive to u^q, q odd prime and q>2L: q divides e2,e3,e5 and e2=2e3=4e5.','A-arithmetic.md','Brocard/Arithmetic/LargeExponentDichotomy.lean','Brocard.LargeExponent.large_exponent_dichotomy','draft',NULL,14);
 INSERT INTO "claims" VALUES('A8.26',26,'Large-exponent filter through 10^7','computed','For 24≤n≤10^7 the two integer enumerations agree on 101335 pairs (n,q) with q prime, q>2 ceil(log2 n), q dividing gcd(e2,e3,e5), e2=2e3=4e5. The A8.24 tests at p=7,11,13,17 leave none. The exclusion of large exponents depends on the unbuilt proofs A8.24–A8.25.','A-arithmetic.md',NULL,NULL,NULL,NULL,14);
 INSERT INTO "claims" VALUES('A8.27',27,'Cubic capacity: size inequalities from divisibility','heuristic','If N=u³v with u≥2, v>0 consecutive to u³, C>0, u³|C and D|u+1 or D|u−1, then N≤2C² and D⁶≤128N. Does not establish the prime-product divisibility bridge in A8.20.','A-arithmetic.md','Brocard/Arithmetic/CubicCapacityCore.lean','Brocard.LargeExponent.cubic_capacity_core','draft',NULL,14);
+INSERT INTO "claims" VALUES('A8.28',28,'Masked prime-power block capacity','heuristic','For any natural N and decidable predicate P, the product over selected prime blocks is nonzero and its factorization is N.factorization filtered by P.','A-arithmetic.md','Brocard/Arithmetic/BlockCapacity.lean','Brocard.OddCapacity.block_capacity_factorization','draft',NULL,15);
+INSERT INTO "claims" VALUES('A8.29',29,'General power capacity','heuristic','For N=u^q*v, u≥2, q>0, v>0 consecutive to u^q, C_q the product of blocks with q|e_p, N≤2C_q².','A-arithmetic.md','Brocard/Arithmetic/OddPowerCapacity.lean','Brocard.OddCapacity.odd_power_capacity','draft',NULL,15);
+INSERT INTO "claims" VALUES('A8.30',30,'General forced linear capacity','heuristic','With q odd prime in the normalized setting, D_q the product of blocks for q∤p, q∤(p−1), q∤e_p, D_q^(2q)≤2^(2q+1)N.','A-arithmetic.md','Brocard/Arithmetic/OddLinearCapacity.lean','Brocard.OddCapacity.odd_linear_capacity','draft',NULL,15);
+INSERT INTO "claims" VALUES('A8.31',31,'Cyclotomic capacity inequality','heuristic','For N=u^q*v with u≥2, v>0 consecutive to u^q, q odd prime, B_q the product over p=q or q|(p−1), N^(q−1)≤2^(3q−1) B_q^(2q).','A-arithmetic.md','Brocard/Arithmetic/CyclotomicCapacity.lean','Brocard.OddCapacity.cyclotomic_capacity','draft',NULL,15);
+INSERT INTO "claims" VALUES('A8.32',32,'Dyadic weighted-sum bound','heuristic','For natural f with (i+1)f(i)≤n for every i, m<2^k implies sum over i<m of f(i)≤nk.','A-arithmetic.md','Brocard/Arithmetic/DyadicSumBound.lean','Brocard.OddCapacity.dyadic_sum_bound','draft',NULL,15);
+INSERT INTO "claims" VALUES('A8.33',33,'Dyadic factorial lower bound','heuristic','If 2^(t+3)≤n, then 2^(n(t+1)+3)≤n!.','A-arithmetic.md','Brocard/Arithmetic/FactorialDyadicLower.lean','Brocard.OddCapacity.factorial_dyadic_lower','draft',NULL,15);
+INSERT INTO "claims" VALUES('A8.34',34,'Elementary upper bound for cyclotomic capacity','heuristic','If n!=4N, q≤n is an odd prime, L≥4 and n≤2^L, then B_q^(2q)≤2^(nL(L+1)).','A-arithmetic.md','Brocard/Arithmetic/ProgressionCapacityUpper.lean','Brocard.OddCapacity.progression_capacity_upper','draft',NULL,15);
+INSERT INTO "claims" VALUES('A8.35',35,'Uniform elementary bound on odd exponents','heuristic','For n!=4N, N=u^q*v with u≥2 and v>0 consecutive to u^q, q odd prime, L≥4, 2^(L−1)≤n≤2^L, (q−1)(L−3)≤L(L+1)+2. Hence q≤L+5+14/(L−3), and q≤2L for L≥8. No prime-distribution hypothesis.','A-arithmetic.md','Brocard/Arithmetic/UniformOddExponent.lean','Brocard.OddCapacity.uniform_odd_exponent','draft',NULL,15);
+INSERT INTO "claims" VALUES('A8.36',36,'All odd-prime exponents screened through 10^6','computed','For 4≤n≤10^6 two exact integer algorithms agree on all power-capacity candidate pairs: 225 with q=3 and two with q=5 (n=35,63); no other odd prime q. General linear and cyclotomic filters leave nine cubic pairs, with empty exact residual square and divisor checks. Finite exclusion relies on unbuilt A8.29–A8.31.','A-arithmetic.md',NULL,NULL,NULL,NULL,15);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -649,6 +658,7 @@ INSERT INTO "computations" VALUES(60,'M1.11','24 degrees: survivor counts','scri
 INSERT INTO "computations" VALUES(61,'K4.4','n ≤ 10^6, integer intervals','scripts/gamma/ed08/count.py','scripts/review/second_checks.py','results/2026-12-07-second-checks','2026-12-07');
 INSERT INTO "computations" VALUES(62,'A8.21','4 <= n <= 1000000','scripts/arithmetic/cubic_capacity.py (pointwise SPF factorization, exact residual isqrt)','scripts/arithmetic/cubic_intervals.py (Legendre endpoint bounds, prime prefix sums, interval bisection, exact residual unitary divisors)','branches/A-arithmetic.md A8.21 (small transcript; no external dataset)','2026-12-07');
 INSERT INTO "computations" VALUES(63,'A8.26','24 <= n <= 10000000','scripts/arithmetic/large_exponents.py direct: Legendre valuations, equality, trial factoring, pointwise filter','scripts/arithmetic/large_exponents.py incremental: per-index factors, gcd, SPF sieve, prime-power interval counts','branches/A-arithmetic.md A8.26: transcript and counts','2026-12-07');
+INSERT INTO "computations" VALUES(64,'A8.36','4 <= n <= 1000000; all odd prime q, no artificial cutoff','scripts/arithmetic/odd_capacity.py pointwise: SPF factorization, active exponent masses, direct Legendre filters, exact residual isqrt','scripts/arithmetic/odd_capacity.py intervals: largest-prime-factor sieve, prime-specific valuation plateau events, grouped Legendre filters, exact residual unitary-power divisors','branches/A-arithmetic.md A8.36: exact transcript','2026-12-07');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1013,6 +1023,24 @@ INSERT INTO "dependencies" VALUES('A8.26','A8.24');
 INSERT INTO "dependencies" VALUES('A8.26','A8.25');
 INSERT INTO "dependencies" VALUES('A8.20','A8.27');
 INSERT INTO "dependencies" VALUES('A8.20','A8.23');
+INSERT INTO "dependencies" VALUES('A8.29','A8.28');
+INSERT INTO "dependencies" VALUES('A8.29','A3.1');
+INSERT INTO "dependencies" VALUES('A8.30','A8.28');
+INSERT INTO "dependencies" VALUES('A8.30','A8.23');
+INSERT INTO "dependencies" VALUES('A8.31','A8.28');
+INSERT INTO "dependencies" VALUES('A8.31','A8.14');
+INSERT INTO "dependencies" VALUES('A8.34','A8.28');
+INSERT INTO "dependencies" VALUES('A8.34','A8.32');
+INSERT INTO "dependencies" VALUES('A8.34','A7.2');
+INSERT INTO "dependencies" VALUES('A8.35','A8.31');
+INSERT INTO "dependencies" VALUES('A8.35','A8.33');
+INSERT INTO "dependencies" VALUES('A8.35','A8.34');
+INSERT INTO "dependencies" VALUES('A8.35','A7.2');
+INSERT INTO "dependencies" VALUES('A8.36','A8.29');
+INSERT INTO "dependencies" VALUES('A8.36','A8.30');
+INSERT INTO "dependencies" VALUES('A8.36','A8.31');
+INSERT INTO "dependencies" VALUES('A8.20','A8.29');
+INSERT INTO "dependencies" VALUES('A8.20','A8.30');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1867,4 +1895,13 @@ INSERT INTO "sources" VALUES(813,'A8.24','conversation','ChatGPT GPT-6.2 researc
 INSERT INTO "sources" VALUES(814,'A8.25','conversation','ChatGPT GPT-6.2 research iteration 14','branches/A-arithmetic.md A8.25',0);
 INSERT INTO "sources" VALUES(815,'A8.26','script','scripts/arithmetic/large_exponents.py','branches/A-arithmetic.md A8.26',0);
 INSERT INTO "sources" VALUES(816,'A8.27','conversation','ChatGPT GPT-6.2 research iteration 14','branches/A-arithmetic.md A8.27',0);
+INSERT INTO "sources" VALUES(817,'A8.28','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.28',0);
+INSERT INTO "sources" VALUES(818,'A8.29','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.29',0);
+INSERT INTO "sources" VALUES(819,'A8.30','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.30',0);
+INSERT INTO "sources" VALUES(820,'A8.31','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.31',0);
+INSERT INTO "sources" VALUES(821,'A8.32','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.32',0);
+INSERT INTO "sources" VALUES(822,'A8.33','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.33',0);
+INSERT INTO "sources" VALUES(823,'A8.34','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.34',0);
+INSERT INTO "sources" VALUES(824,'A8.35','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.35',0);
+INSERT INTO "sources" VALUES(825,'A8.36','script','scripts/arithmetic/odd_capacity.py','branches/A-arithmetic.md A8.36',0);
 COMMIT;
