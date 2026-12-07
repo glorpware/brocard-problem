@@ -206,3 +206,25 @@ For task 14 (E1.6):
   record, and the published text was not checked. Iteration 16 cited it as
   "Theorem 1.1" of an Oxford repository copy, which was not opened here.
   [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)
+
+### Sources read for B8.23–B8.26
+
+- L26, Sander (1992), pp. 8–14: Lemma 7 (Vaughan decomposition), Lemma 8
+  and Theorems 2–3 were inspected on the page images. The theorem statements
+  are not estimates restricted to a fixed prime progression; the additive-twist
+  extension in B8.23 is a new proof attempt in this repository, not a
+  published claim attributed to Sander. [Full text](https://d-nb.info/1211032906/34).
+- D. R. Heath-Brown, *A New k-th Derivative Estimate for Exponential Sums via
+  Vinogradov's Mean Value*, arXiv:1601.04493v3 (2016), equation (1), p. 1,
+  and Theorem 1, p. 3; statements checked against the page images.
+  The latter supplies the derivative estimate for the reciprocal-power phases.
+  [Full text](https://arxiv.org/pdf/1601.04493).
+- K. S. Kedlaya, *Notes on analytic number theory*, §5.4, Theorem 5.10
+  (fixed-modulus prime number theorem in arithmetic progressions);
+  statement inspected, used via partial summation.
+  [Notes](https://kskedlaya.org/ant/chapter-5.html).
+- L27 was found by its abstract, but neither the HTML nor PDF full text could
+  be opened; not used as a proof input. No claim is made that the proof
+  in B8.23 establishes novelty.
+- Mathlib current online docs for Real.log_lt_log_iff and Real.log_pow
+  were inspected for the B8.26 draft; the pinned library build remains unverified.

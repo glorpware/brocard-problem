@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 224 |
 | published | 3 |
 | derived | 5 |
-| computed | 13 |
-| heuristic | 316 |
+| computed | 14 |
+| heuristic | 320 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -217,6 +217,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.20**](branches/B-modular.md) Uniqueness of a positive residue (`heuristic`) — Lean: `Brocard.PrimeMatrix.unique_positive_residue` (draft)
     - [**B8.21**](branches/B-modular.md) Residual CRT sieve through n=4000 (`computed`)
     - [**B8.22**](branches/B-modular.md) Two-adic upper-block check and n=6 (`heuristic`)
+    - [**B8.23**](branches/B-modular.md) Joint fixed-modulus valuation mass (`heuristic`)
+    - [**B8.24**](branches/B-modular.md) Asymptotic signed-modulus dominance (`heuristic`)
+    - [**B8.25**](branches/B-modular.md) Fixed-band near-saturation of kernel support (`heuristic`)
+    - [**B8.26**](branches/B-modular.md) Finite logarithmic modulus margin (`heuristic`) — Lean: `Brocard.PrimeMatrix.signed_modulus_margin` (draft)
+    - [**B8.27**](branches/B-modular.md) Exact signed-modulus comparison through n=10000 (`computed`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
