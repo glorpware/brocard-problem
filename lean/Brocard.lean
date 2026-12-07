@@ -9,6 +9,7 @@ import Brocard.Arithmetic.CofactorElimination
 import Brocard.Arithmetic.CofactorNormalization
 import Brocard.Arithmetic.CofactorTen
 import Brocard.Arithmetic.ConsecutiveFactors
+import Brocard.Arithmetic.CubicBandMargin
 import Brocard.Arithmetic.CubicCapacityCore
 import Brocard.Arithmetic.CubicRangePrime
 import Brocard.Arithmetic.CyclotomicCapacity

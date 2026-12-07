@@ -206,3 +206,9 @@ For task 14 (E1.6):
   record, and the published text was not checked. Iteration 16 cited it as
   "Theorem 1.1" of an Oxford repository copy, which was not opened here.
   [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)
+
+### Sources read for the cubic-capacity branch (A8.46–A8.48)
+
+- L26, p. 2 (definition of Λ), pp. 13–14 (Theorems 2–3, rendered page images inspected). Theorem 3 concerns joint fractional parts over primes, with power savings on fixed interior power bands. Its published proof was not fully rechecked. A8.46 derives the fixed-h mass law; it does not establish uniformity in moving h.
+- L27, arXiv:2609.37460, Theorem 1.1, Theorem 3.1 and §§2–6, read in accessible text. The manuscript is a research draft, requests specialist review, and lacks an explicit numerical onset. A8.48 adapts its phase argument to the residue class 2 mod 3; that extension is not a quoted theorem.
+- Juan Arias de Reyna (2024), Explicit van der Corput's d-th derivative estimate, https://arxiv.org/abs/2407.02094, theorem in abstract (explicit constants bounded by 11). Statement only read, full proof not checked.

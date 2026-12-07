@@ -594,6 +594,9 @@ INSERT INTO "claims" VALUES('A8.42',42,'Discrete weighted tail transfer','formal
 INSERT INTO "claims" VALUES('A8.43',43,'Explicit exponent exclusion margins','formalized','For real q≥5, n≥200, q≤n, ℓ≥13, (q−1)(ℓ−2)≤(3q−1)/n+2qM, and q≤13 or q≥17: contradiction if M≤13ℓ/50+16/25 in the first range and (q−1)M≤2q+41(ℓ−3)/10 in the second.','A-arithmetic.md','Brocard/Arithmetic/ExplicitExponentMargin.lean','Brocard.OddCapacity.explicit_exponent_margin','built',NULL);
 INSERT INTO "claims" VALUES('A8.44',44,'Odd exponent 3 given explicit mass upper bounds','formalized','If n≥10^6, n!=4N, N=u^q v, u≥2, v>0 consecutive to u^q, q odd prime, M=log B_q/n, and the two A8.43 upper bounds hold for the respective exponent ranges, then q=3. Analytic upper bounds are explicit hypotheses.','A-arithmetic.md','Brocard/Arithmetic/ExplicitOddPrimeBound.lean','Brocard.OddCapacity.explicit_odd_prime_bound','built',NULL);
 INSERT INTO "claims" VALUES('A8.45',45,'Effective global exclusion of odd prime exponents at least five','heuristic','For every n≥4, if n!+1=m² and (m−1)/2 or (m+1)/2 is u^q with u≥2 and q an odd prime, then q=3. Written unconditional argument: A8.31 plus explicit Ramaré–Rumely and Brun–Titchmarsh estimates for n≥10^6; dual finite scan A8.36 below cutoff. Independent review pending. A8.44 is formalized, but the analytic mass-bound assembly that supplies its hypotheses is not.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.46',46,'Fixed-exponent finiteness from Sander''s distribution theorem','heuristic','For every fixed integer q≥3, only finitely many n≥4 can satisfy n!/4=u^q v with u≥2 and positive v=u^q±1. The proof uses the fixed-modulus factorial valuation mass asymptotic deduced from Sander (1992), Theorem 3, not moving-modulus uniformity. No explicit cutoff or independent review.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.47',47,'Two-band cubic exclusion margin','heuristic','For real F,W, if F>112 log 2, 6W≤F+7 log 2 and 96W≥17F then contradiction. Applied with F=log(n!/4) and W the forced inert mass in two bands, the mass condition suffices to exclude a cubic neighbor. Lean draft only.','A-arithmetic.md','Brocard/Arithmetic/CubicBandMargin.lean','Brocard.OddCapacity.cubic_band_margin','draft',NULL);
+INSERT INTO "claims" VALUES('A8.48',48,'Two-band inert-prime mass and a quantitative target','heuristic','For the fixed bands (n^(11/32),n^(15/32)] and (n^(17/32),n^(31/32)], the logarithmic mass W of primes p≡2 mod 3 with 3∤v_p(n!) is (3/16+o(1))log(n!/4). Draft proof of restricted prime-phase estimate using Vaughan and derivative order 12; numerical constants and independent review remain missing. Integer pointwise diagnostic is not an interval certificate.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1016,6 +1019,10 @@ INSERT INTO "dependencies" VALUES('A8.45','A8.39');
 INSERT INTO "dependencies" VALUES('A8.45','A8.40');
 INSERT INTO "dependencies" VALUES('A8.45','A8.42');
 INSERT INTO "dependencies" VALUES('A8.45','A8.44');
+INSERT INTO "dependencies" VALUES('A8.46','A8.29');
+INSERT INTO "dependencies" VALUES('A8.47','A8.30');
+INSERT INTO "dependencies" VALUES('A8.48','A8.30');
+INSERT INTO "dependencies" VALUES('A8.48','A8.47');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1285,4 +1292,12 @@ INSERT INTO "sources" VALUES(833,'A8.44','conversation','ChatGPT GPT-6.2 researc
 INSERT INTO "sources" VALUES(834,'A8.45','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.45',0);
 INSERT INTO "sources" VALUES(835,'A8.45','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp. 65, 397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorems 1 and 2, p. 398 (statement and page image read)',1);
 INSERT INTO "sources" VALUES(836,'A8.45','paper','L153 James Maynard (2013), On the Brun–Titchmarsh theorem, Acta Arith. 157(3), 249–296, https://doi.org/10.4064/aa157-3-3; read as arXiv:1201.1777 v2, https://arxiv.org/abs/1201.1777 · Oxford repository copy cited in iteration 16: https://ora.ox.ac.uk/objects/uuid%3Af34a2af4-c36d-4f9b-bad7-016a7a989203/files/m22685a8edf2e5142a452f7a8fd0f6ea3','p. 2, unnumbered Proposition (Brun–Titchmarsh theorem of Montgomery–Vaughan): for positive coprime a, q and x>q, π(x;q,a) ≤ (2/(1−log q/log x))·x/(φ(q) log x), equivalently 2x/(φ(q) log(x/q)). Read in arXiv v2 on 2026-12-07; iteration 16''s locator ''Theorem 1.1'' matches no numbered statement there.',1);
+INSERT INTO "sources" VALUES(837,'A8.46','paper','L26 J. W. Sander (1992), Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430, 1–20. https://d-nb.info/1211032906/34','p. 2 definition Λ(X,Y), Theorem 3 p. 14 (page images inspected); Theorem 2 p. 13. Statement read, not full proof.',1);
+INSERT INTO "sources" VALUES(838,'A8.46','paper','L27 Ma Yicen (2026), Weighted equidistribution of factorial prime valuations in fixed power bands, research draft, https://arxiv.org/abs/2609.37460','Theorem 1.1 and §§2–6 read; draft, no numerical cutoff; not needed for Sander implication.',1);
+INSERT INTO "sources" VALUES(839,'A8.46','conversation','ChatGPT GPT-6.2 research iteration: cubic capacity','branches/A-arithmetic.md A8.46',0);
+INSERT INTO "sources" VALUES(840,'A8.47','conversation','ChatGPT GPT-6.2 research iteration: cubic capacity','branches/A-arithmetic.md A8.47',0);
+INSERT INTO "sources" VALUES(841,'A8.48','paper','L27 Ma Yicen (2026), arXiv:2609.37460','Theorem 3.1 and §§2–5; adapted proof, not a quoted AP theorem.',1);
+INSERT INTO "sources" VALUES(842,'A8.48','paper','Juan Arias de Reyna (2024), Explicit van der Corput''s d-th derivative estimate, arXiv:2407.02094, https://arxiv.org/abs/2407.02094','Theorem stated in abstract, d≥3, constants bounded by 11; full proof not checked.',1);
+INSERT INTO "sources" VALUES(843,'A8.48','script','scripts/arithmetic/cubic_band_certificate.py','Single-method sample diagnostic; exact-product and endpoint regression tests.',0);
+INSERT INTO "sources" VALUES(844,'A8.48','conversation','ChatGPT GPT-6.2 research iteration: cubic capacity','branches/A-arithmetic.md A8.48',0);
 COMMIT;

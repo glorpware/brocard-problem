@@ -1659,3 +1659,263 @@ statements, and focus on the normalized cubic case, where
 the progression-density bound alone no longer contradicts
 the required mass. The small-prime sum method here does
 not resolve the valuation-modulo-3 distribution problem.
+
+## A8, continued: cubic valuation capacity and fixed bands
+
+Research branch: research/A8-cubic-factor-capacity. ChatGPT GPT-6.2, 2026-12-07.
+No priority claim. Scope: normalized neighbors N=n!/4=u^q v, with u≥2 and
+v=u^q±1>0. This does not address arbitrary Brown solutions. All new
+mathematical claims are heuristic under the repository's evidence convention
+until independently refereed or built. The workspace parent AGENTS.md and
+rules/mathematics.md were not available via the repository connector. Local
+Lean 4.24.0/Mathlib build and axiom audit were unavailable; the Lean source
+below is draft. The existing project tooling's rendering algorithm was
+reproduced and checked against the baseline before generating the index/imports.
+
+### A8.46 Fixed-exponent finiteness from Sander's distribution theorem
+
+Plain statement: for any fixed integer q≥3, there are only finitely many
+n≥4 for which N=u^q v with u≥2 and v=u^q±1>0. The conclusion is qualitative;
+no upper bound for the last possible n is extracted. This is a fixed-q
+consequence of the proposed A7.5 mass law, not its stronger uniform-in-modulus
+assertion. The following written derivation uses a published result whose
+statement and notation were inspected, independently of the 2026 preprint.
+
+**Published input:** J. W. Sander, Prime power divisors of binomial coefficients,
+J. Reine Angew. Math. 430 (1992), 1–20, Theorem 3, p. 14, with p. 2 notation
+(https://d-nb.info/1211032906/34). For integer J≥1, real x and
+2≤P≤x^(1/J), the number of primes p≤P with all {x/p^j}<σ_j, j=1,…,J,
+is (product σ_j)π(P) plus an error bounded, for fixed J and ε>0, by
+
+    O((P^(1-c Λ(P,x)) + P^((J+2)/2+ε) x^(-1/2)) (log x)^(4J)),
+    Λ(P,x)=(log P/log x)^2, c>0.
+
+Theorem 2 (p. 13) and the notation page were also inspected. The full
+published proof was not rechecked. Ma Yicen, arXiv:2609.37460, Theorem 1.1
+and §§2–6, separately assert/propose the fixed-modulus weighted result and
+polynomial capacity consequences; the text explicitly asks for specialist
+review and supplies no numerical onset. We do not assume its proof.
+
+**Proof idea:** fix h≥2, residue c0 and a closed power-coordinate band
+1/(J+1)<a<b<1/J. Here v_p(n!)=sum_{j=1}^J floor(n/p^j).
+Apply Sander at x=n/h. For all n^a≤P≤n^b the size hypothesis holds once
+n is large enough, since b<1/J. The first error term divided by P
+has power saving: Λ(P,x)≥a² for large n. For the second, divided by P,
+choose ε>0 with b(J+2ε)<1; then
+P^(J/2+ε)x^(-1/2)≤sqrt(h)n^((b(J+2ε)-1)/2).
+The logarithmic factors are absorbed by decreasing a positive exponent.
+Consequently the discrepancy is O(P^(1-δ)) uniformly over this range for
+some fixed δ>0 depending on h,J,a,b. For a lower endpoint 0 in a box use
+the identically empty counting function; upper endpoint 1 is allowed.
+
+Partition the fractional-part torus into the h^J half-open boxes with
+coordinate intervals [k/h,(k+1)/h). Inclusion-exclusion of Sander's anchored
+boxes counts each exactly, with discrepancy O(P^(1-δ)).
+The identity
+
+    floor(n/p^j) mod h = floor(h {n/(h p^j)})
+
+is exact, including boundary values. Exactly h^(J-1) of the h^J boxes
+have coordinate labels summing to c0 modulo h, so their union has volume
+1/h. The counting function for this union up to P is π(P)/h+O(P^(1-δ));
+below n^a it is merely a box condition, not necessarily a valuation condition.
+Subtracting the endpoint at n^a removes those primes. By partial summation
+with weight log p/p, the discrepancy contributes O(n^(-aδ) log n)
+(up to a constant depending on δ and the fixed band). The main term is
+1/h times the prime Mertens sum, hence ((b-a)/h)log n+O(1).
+
+Legendre's formula yields
+v_p(n!)=n/p+O(1+n/(p(p-1))); over all p≤n the weighted replacement error
+is O(n), using θ(n)=O(n) and convergence of sum log p/(p(p-1)).
+Thus on the fixed band the valuation mass divided by log(n!) tends
+to (b-a)/h. For any η>0, cover all but total width η of [0,1] by finitely
+many such interior bands: first remove (0,ε), then small neighborhoods of
+the finitely many 1/j above ε and the endpoint 1. The omitted valuation
+mass is at most (η+o(1))log(n!), by the same replacement and Mertens estimate.
+Take n→∞ at fixed cover, then η→0. This proves
+
+    sum_{p≤n, v_p(n!)≡c0 (mod h)} v_p(n!) log p
+      = (1/h+o(1))log(n!).
+
+This argument does not give a rate uniform in h or moving endpoints.
+For N=n!/4 only the p=2 valuation changes; its whole contribution is O(n).
+So with h=q and c0=0, C_q from A8.29 satisfies log C_q=(1/q+o(1))log N.
+Since N≤2 C_q², infinitely many solutions with fixed q would require
+1≤2/q in the limit, impossible for q≥3. Equivalently, for cubic q=3,
+log C_3/log N→1/3, below the required 1/2. This proves the claimed
+qualitative finiteness if the written inference from Sander is accepted.
+Together with A8.45 it would imply finitely many normalized odd-prime-power
+neighbors, not finiteness of the original Brocard problem.
+
+**Effective variant:** for q=3, four interior bands with endpoints (in
+units of 1/200) (101,199), (67,99), (51,66), (41,49), respectively J=1,2,3,4,
+have combined width 153/200. Nonzero residues mod 3 therefore carry
+(51/100+o(1))log N on just these bands. A certified error smaller than
+1/200 of log N would leave enough mass outside C_3 to contradict A8.29
+for large n. Sander's constants are not numerical here. This avoids
+the arbitrary-small-prime endpoint argument if a cutoff is sought.
+A8.48 develops an alternative using only J≤2.
+
+### A8.47 Two-band cubic exclusion margin
+
+Plain statement: put F=log N and let W be the log of any positive divisor
+of D_3 (A8.30). If F>112 log 2 and W≥17F/96, a normalized cubic neighbor
+is impossible. More generally the scalar hypotheses F>112 log 2,
+6W≤F+7 log 2 and 17F≤96W are inconsistent.
+
+Proof idea: A8.30 gives D_3^6≤128N and hence 6W≤F+7 log 2. Multiply by
+16, obtaining 96W≤16F+112 log 2; compare with 17F≤96W. This also gives
+a purely integer formulation: if E|D_3 and E^96≥N^17 while N>2^112,
+the same contradiction follows by raising A8.30 to power 16 and
+cancelling N^16. No estimate for W is included in the Lean theorem.
+For n≥64, N>2^112 follows just from the last 32 factors of 64!,
+all >32. The constant 17/96 is strictly between 1/6 and 3/16.
+
+Lean: `Brocard.OddCapacity.cubic_band_margin` (draft, no build/audit).
+
+### A8.48 Two-band inert-prime mass and a quantitative target
+
+Plain statement: let I_2=(n^(11/32),n^(15/32)] and
+I_1=(n^(17/32),n^(31/32)]. For n≥8 neither contains 2. For p in I_r
+let e=floor(n/p)+...+floor(n/p^r)=v_p(N). Define E as the product of p^e
+over both bands with p≡2 (mod 3), e not divisible by 3. Then E|D_3.
+The proposed restricted mass law is
+
+    log E = (3/16+o(1))log N,
+
+so a uniform absolute mass error ≤F/96 gives the A8.47 threshold. The
+band widths sum to 9/16, and (1/2)(2/3)(9/16)=3/16. One needs the
+joint distribution with the prime residue class; multiplying two unrelated
+marginal frequencies would not justify this number.
+
+**Analytic proof attempt with an explicit saving exponent.** Adapt
+Ma Yicen's draft Theorem 3.1 (arXiv:2609.37460, §§2–5) as follows.
+The derivative inequality used is J. Arias de Reyna, arXiv:2407.02094,
+Theorem in abstract: if d≥3, 0<λ≤g^(d)≤Λ on a length Y interval,
+floor(Y)>d, then with K=2^d the normalized exponential sum is bounded by
+
+    11 max((Λ/(λ Y))^(2/K),
+           (Λ²/λ)^(1/(K-2)), (λ Y^d)^(-2/K)).
+
+A negative derivative is handled by conjugation. This statement was read,
+not its proof. We give details of the AP extension, rather than assuming
+that the draft's theorem already covers progressions.
+
+Fix r=1 or 2 and a nonzero fixed integer frequency vector t=(t_1,…,t_r).
+For any interval J in a dyadic block (P,2P] intersected with I_r define
+f(x)=(n/3)sum t_j/x^j. Use additive characters modulo 3 to select
+p≡2: it suffices to bound the prime sums of
+log p times e(f(p)+k p/3), k=0,1,2, where e(z)=exp(2πiz).
+Let j0 be the first nonzero coordinate and T=nP^(-j0). By the fixed
+band endpoints, P^(1/32)≪T≪P² (the constants may depend on the
+frequency). The lower exponent follows from 1/(31/32)-1=1/31
+in I_1 and 1/(15/32)-2=2/15 in I_2; the upper exponent follows
+from 1/(11/32)-1=21/11<2, allowing for dyadic endpoint constants.
+
+Apply Vaughan's identity with U=V=floor(P^(1/4)):
+Λ=Λ_{≤V}+μ_{≤U}*log−μ_{≤U}*1*Λ_{≤V}+μ_{>U}*1*Λ_{>V},
+with convolution and subscripts denoting argument restriction.
+The first term vanishes for sufficiently large P. Type I inner
+variables have scale M≫P^(1/2), coefficient at most log P in the
+third term since sum_{d|a}Λ(d)=log a; the log inner weight of the
+second term is removed by partial summation. Differentiating the
+reciprocal phase after substituting the product of outer and inner
+variables, its derivative of order d=12 has constant sign and
+size comparable to T M^(-12). The linear additive twist disappears
+under differentiation. For the leading j0 term the higher reciprocal
+term, if present, is a relative O_t(P^(-1)) uniformly in the inner
+variable, so this comparison holds beyond a frequency-dependent
+constant.
+
+On any subinterval of length Y≪M with scale A between ≫P^(1/64)
+and ≪P², and derivative magnitude ≍A M^(-12), M≫P^(1/4),
+multiply the derivative inequality by Y. Each term is bounded
+by O(M) times, respectively, M^(-2/4096),
+(A M^(-12))^(1/4094), A^(-2/4096); this uses the positive powers
+of Y after multiplication. They are O(M P^(-1/131072)) since
+M^(-12)≪P^(-3). Short subintervals floor(Y)≤12 have O(1) terms
+and satisfy the same bound after increasing a constant. Thus Type I
+is bounded by P^(1-1/131072) times powers of log P.
+
+For Type II write a_m=μ(m) supported at m>U and
+b_l=sum_{d|l,d>V}Λ(d)≤log l, l>V. In a dyadic block m≈M,l≈L,
+ML≈P and both scales ≫P^(1/4). Use Cauchy–Schwarz in m,
+then expand the square in l. The admissible m for each l-pair form
+an interval (product restrictions intersect two intervals). For
+l_1≠l_2, Δ=|l_1−l_2|, the reciprocal difference phase has derivative
+of order 12 with magnitude ≍(T Δ/L) M^(-12). For r=2 and j0=1
+the higher-term ratio is O_t(P^-1), even for Δ=1, by the mean
+value theorem on l^(-j); for a single term there is no cancellation.
+The additive linear difference k m(l_1−l_2)/3 again has zero
+12th derivative. The diagonal and close pairs Δ≤LP^(-1/64)
+are O(L²P^(-1/64)+L) in number and use the trivial O(M)
+inner bound. Other pairs have A=TΔ/L≫P^(1/64), A≪P² and
+are bounded by the subinterval derivative calculation. The square
+is therefore ≪M²L²(log P)²(P^(-1/64)+L^(-1)+P^(-1/131072)).
+Taking square roots and summing O(log²P) blocks absorbs all
+logarithms with a fixed loss. Removing prime powers costs
+O(P^(1/2)log²P). This proves, subject to independent review,
+for every fixed t≠0 and k, uniformly over J,
+
+    sum_{p in J} log p e(f(p)+k p/3) ≪_t P^(1-2^(-20)).
+
+All constants are still implicit; this is not a numeric cutoff.
+
+For t=0 use the prime number theorem in the fixed AP p≡2 mod 3.
+By the exact fractional-part identity from A8.46, the selected
+nonzero valuation residues are a union of 3-adic grid boxes of total
+volume 2/3 in dimension r. This is a torus grid, not a statement
+about p-adic numbers. Approximate the indicator above and below by
+fixed trigonometric polynomials with integral error ε (continuous
+majorants/minorants across a neighborhood of the box boundaries,
+uniform trigonometric approximation, then shift by the uniform error).
+For any fixed ε the nonconstant terms satisfy the AP prime-phase
+estimate; partial summation with 1/p and summation over dyadic blocks
+gives o(log n), since P≫n^(11/32). The constant terms give (2/3+O(ε))
+times the AP Mertens sum on each band, (b-a)/2 log n+O(1) or o(log n).
+Take n→∞ then ε→0. Replace n/p by e using the O(n) error from
+A8.46 and divide by F=log N. The claimed 3/16 limit follows.
+No prime-index/valuation independence assumption is used.
+
+**Quantitative target and limits.** Fix the Fourier approximation error
+once, for example small enough to spend ≤F/192 of the mass error.
+Bound the finitely many frequency constants, the dyadic and AP Mertens
+errors and the Legendre replacement explicitly, leaving another F/192.
+This would imply A8.47 for all n beyond a computable threshold, but the
+threshold may be extremely large because the phase exponent is tiny.
+One must still bridge from the dual scan A8.36 (through 10^6) to that
+threshold. The proof has not passed independent hostile review; in
+particular, uniformity of the Type II constants and quantitative
+Fourier approximation need checking.
+
+**Integer diagnostic (one method; not a new computed claim).**
+scripts/arithmetic/cubic_band_certificate.py computes band endpoints via
+integer 32nd roots of n^a, uses Eratosthenes and exact valuations, and brackets
+64 log₂ E by L,H with p^64 bit lengths. The upper bound U for
+64 n log₂ n uses n times bit_length(n^64). Since N≤n^n, 6L>U+7·64
+is sufficient for rejection. It is intentionally weaker than using log N.
+Output from the local Python run:
+
+    n          L           H           U           decision
+    100        5398        5415        42600       inconclusive
+    1000       122874      123227      638000      rejects
+    10000      1466384     1469141     8510000     rejects
+    100000     17568726    17594756    106400000   inconclusive
+    1000000    224324505   224606833   1276000000  rejects
+    10000000   2702835487  2705791197  14890000000 rejects
+
+Reproduction: python3 scripts/arithmetic/cubic_band_certificate.py
+100 1000 10000 100000 1000000 10000000 (one command).
+Regression checks locally: exact products using independent trial-division
+primality, exact p^32 comparisons and full Legendre sums on each
+8≤n≤500 (493 indices) enclosed by L,H, and every diagnostic rejection
+checked against E^6>128N. Also 297 root endpoint cases m^32−1,
+m^32,m^32+1 for 1≤m≤99. These tests are not a dual-method exclusion
+scan over a continuous range. The inconclusive n=100000 is a concrete
+warning against extrapolating from samples. No claim has been promoted
+to computed, derived or formalized in this session.
+
+**Next steps:** referee A8.46 (the fixed-h result is independent of
+the Ma preprint), then choose the four-band Sander or two-band AP route
+to explicit constants. The present AP derivative order is selected for
+simplicity, not optimality. Build and audit A8.47 with the pinned toolchain.
