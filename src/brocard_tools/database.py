@@ -53,8 +53,7 @@ CREATE TABLE claims (
     lean_file TEXT,
     lean_decl TEXT,
     lean_state TEXT CHECK (lean_state IN ({_quoted_list(LEAN_STATES)})),
-    reason TEXT,
-    response INTEGER NOT NULL
+    reason TEXT
 );
 
 CREATE TABLE sources (
@@ -227,7 +226,6 @@ def _claim_from_row(row: sqlite3.Row) -> Claim:
         lean_decl=None if row["lean_decl"] is None else str(row["lean_decl"]),
         lean_state=None if row["lean_state"] is None else str(row["lean_state"]),
         reason=None if row["reason"] is None else str(row["reason"]),
-        response=int(row["response"]),
     )
 
 
@@ -336,7 +334,6 @@ def add_claim(
     connection: sqlite3.Connection,
     claim_id: str,
     title: str,
-    response: int,
     status: str = "heuristic",
     statement: str = "",
     branch: str | None = None,
@@ -356,8 +353,8 @@ def add_claim(
         position = len(children_of(connection, parent)) + 1
         connection.execute(
             "INSERT INTO claims (id, position, title, status, statement, branch,"
-            " reason, response) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (claim_id, position, title, status, statement, branch, reason, response),
+            " reason) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (claim_id, position, title, status, statement, branch, reason),
         )
         require_valid(connection, claim_id)
 

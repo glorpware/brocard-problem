@@ -6,7 +6,7 @@ import math
 import sqlite3
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -181,23 +181,8 @@ def test_terminal_rank_matches_a_direct_rank(tmp_path: Path) -> None:
 
 
 ################################################################
-def test_offset_checker_arithmetic() -> None:
-    """The checker's own square root and shift search agree with the library."""
-    sys.path.insert(0, str(SCRIPTS / "variants"))
-    try:
-        import check_offsets
-    finally:
-        sys.path.pop(0)
-    assert all(check_offsets.root(n) == math.isqrt(n) for n in range(5000))
-    assert check_offsets.factorial_exponent(10, 2) == factorial_valuation(10, 2)
-    # 2 is not a square modulo 3, so n! + 2 = x^2 needs n < 3.
-    assert check_offsets.blocking_prime(2) == 3
-    assert math.isqrt(math.factorial(2) + 2) ** 2 == 4
-
-
-################################################################
 def test_frontier_search_primes_and_witnesses() -> None:
-    """The port's primality and factoring agree with a sieve; witnesses are right."""
+    """The search's primality and factoring agree with a sieve; witnesses are right."""
     sys.path.insert(0, str(SCRIPTS / "probability"))
     try:
         import frontier_search
@@ -233,45 +218,6 @@ def test_wilson_methods_agree_on_a_small_range() -> None:
 
 
 ################################################################
-def test_prime_atlas_checker_finds_small_solutions() -> None:
-    """The second search agrees with brute force for shifts up to 30."""
-    sys.path.insert(0, str(SCRIPTS / "generalized"))
-    try:
-        import check_prime_atlas
-    finally:
-        sys.path.pop(0)
-    powers: defaultdict[int, list[tuple[int, int]]] = defaultdict(list)
-    for m in range(2, 224):
-        for k in range(2, 16):
-            powers[m**k].append((m, k))
-    # No solution with p <= 30 has n above 8, where n! + p stays below 50,000.
-    expected = {
-        (n, p, m, k)
-        for n in range(9)
-        for p in primes_up_to(30)
-        if n < 2 * p
-        for m, k in powers.get(math.factorial(n) + p, [])
-    }
-    assert check_prime_atlas.search(30) == expected
-
-
-################################################################
-def test_small_claim_checker() -> None:
-    """The equal-power solver finds Barfield's example and 2! = 1 - (-1)."""
-    sys.path.insert(0, str(SCRIPTS / "generalized"))
-    try:
-        import check_small_claims
-    finally:
-        sys.path.pop(0)
-    hits = check_small_claims.equal_power_hits(10)
-    assert hits == {(2, 3, 1, -1, 1), (10, 4, 48, 36, 12)}
-    assert check_small_claims.mass_exceptions(200) == [1, 2, 5]
-    assert check_small_claims.cube_root(63) == 3
-    assert check_small_claims.cube_root(64) == 4
-    assert check_small_claims.powers_between(-9, 9, 2) == {4, 9, -8, 8}
-
-
-################################################################
 def test_prime_strip_scans_match_brute_force() -> None:
     """Both directions find exactly the pairs where q^3 divides n! + shift."""
     sys.path.insert(0, str(SCRIPTS / "gamma"))
@@ -293,56 +239,23 @@ def test_prime_strip_scans_match_brute_force() -> None:
 
 
 ################################################################
-def test_example_and_count_checkers() -> None:
-    """The power search finds 3! + 2 = 8; log phases agree with exact integers."""
+def test_example_checker() -> None:
+    """The power search finds 3! + 2 = 8."""
     sys.path.insert(0, str(SCRIPTS / "gamma"))
     try:
-        import check_counts_decimal
         import check_example
     finally:
         sys.path.pop(0)
     assert check_example.search(7, 1) == [(3, 1, 3)]
-    expected = [0, 0, 0]
-    for n in range(1, 151):
-        value = math.factorial(n)
-        two = check_counts_decimal.exact_hit(value, 2, 1, 10)
-        three = check_counts_decimal.exact_hit(value, 3, 1, 10)
-        expected = [
-            expected[0] + two,
-            expected[1] + three,
-            expected[2] + (two and three),
-        ]
-    assert check_counts_decimal.count((150,))[150, 1, 10] == expected
-
-
-################################################################
-def test_half_phase_counts_match_floating_gamma() -> None:
-    """At small cutoffs the exact counts agree with floating-point Gamma."""
-    sys.path.insert(0, str(SCRIPTS / "gamma"))
-    try:
-        import half_phase_counts
-    finally:
-        sys.path.pop(0)
-    for _, _, largest, total, admissible in half_phase_counts.counts((4, 5, 7)):
-        below = 0
-        for m in range(2, largest + 1):
-            y = m * m - 1
-            j = 2
-            while math.factorial(j + 1) <= y:
-                j += 1
-            below += y <= math.gamma(j + 1.5)
-        assert (below, largest - 1) == (total, admissible)
 
 
 ################################################################
 def test_distance_scripts_agree_with_brute_force() -> None:
-    """Cube, square-window and atlas helpers match direct small searches."""
+    """Cube and square-window helpers match direct small searches."""
     sys.path.insert(0, str(SCRIPTS / "distances"))
     try:
-        import atlas_check
         import cube_checks
         import square_windows
-        import strip_checks
     finally:
         sys.path.pop(0)
     assert cube_checks.slope_equalities(60) == [(7, 17)]
@@ -355,33 +268,6 @@ def test_distance_scripts_agree_with_brute_force() -> None:
     assert cube_checks.table_screen(20_000) == cube_checks.sieve_screen(20_000)
     sieved = square_windows.scan(30, square_windows.primes_from(31, 8))
     assert sieved == square_windows.scan(30, [])
-    assert atlas_check.solutions_of(64) == [(4, 3), (2, 6), (-2, 6)]
-    assert atlas_check.solutions_of(-1000) == [(-10, 3)]
-    assert strip_checks.reduced_factorial(8, 5, 125) == (math.factorial(8) // 5 % 125)
-
-
-################################################################
-def test_norm_atlas_matches_brute_force() -> None:
-    """Cornacchia and LMM find exactly the solutions a direct search finds."""
-    sys.path.insert(0, str(SCRIPTS / "distances"))
-    try:
-        import norm_checks
-    finally:
-        sys.path.pop(0)
-    for d in norm_checks.CLASSES:
-        u, v = norm_checks.pell_unit(d) if d > 0 else (0, 0)
-        for n in range(9):
-            value = math.factorial(n)
-            top = math.isqrt(v * v * value) if d > 0 else math.isqrt(value // -d)
-            expected = set()
-            for t in range(top + 1):
-                square = value + d * t * t
-                if square < 0 or math.isqrt(square) ** 2 != square:
-                    continue
-                x = math.isqrt(square)
-                if (d > 0 and u * t < v * x) or (d < 0 and x >= 2 and t > 0):
-                    expected.add((x, t))
-            assert norm_checks.representations(d, n) == expected, (d, n)
 
 
 ################################################################
@@ -412,31 +298,6 @@ def test_prime_screen_matches_direct_filtering() -> None:
 
 
 ################################################################
-def test_norm_field_tests_agree_with_a_witness_search() -> None:
-    """Hilbert symbols and Legendre's criterion match a small search for solutions."""
-    sys.path.insert(0, str(SCRIPTS / "side"))
-    try:
-        import field_checks
-    finally:
-        sys.path.pop(0)
-    squarefree = [
-        v for v in range(1, 31) if all(e == 1 for _, e in field_checks.factorize(v))
-    ]
-    for s in squarefree:
-        support = {p for p, _ in field_checks.factorize(s)}
-        for d in squarefree:
-            solvable = field_checks.is_norm(s, d, support)
-            assert field_checks.passes_legendre(s, d, support) == solvable, (s, d)
-            found = any(
-                (s * z * z - d * y * y) >= 0
-                and math.isqrt(s * z * z - d * y * y) ** 2 == s * z * z - d * y * y
-                for z in range(1, 80)
-                for y in range(math.isqrt(s * z * z // d) + 1)
-            )
-            assert found == solvable, (s, d)
-
-
-################################################################
 def test_even_power_roots_and_divisibility_search() -> None:
     """Both root routines are floor roots, and both search directions agree."""
     sys.path.insert(0, str(SCRIPTS / "side"))
@@ -457,39 +318,3 @@ def test_even_power_roots_and_divisibility_search() -> None:
         ]
         assert [p for p in even_checks.forward(q) if p[0] < 12_000] == direct
         assert sorted(p for p in even_checks.backward(q) if p[0] < 12_000) == direct
-
-
-################################################################
-def test_least_root_enumeration_matches_brute_force() -> None:
-    """The two-moduli listing finds every square root of 1 modulo n!."""
-    sys.path.insert(0, str(SCRIPTS / "models"))
-    try:
-        import minima_checks
-    finally:
-        sys.path.pop(0)
-    for n in range(4, 9):
-        value = math.factorial(n)
-        limit = value // 3
-        direct = [m for m in range(2, limit + 1) if (m * m - 1) % value == 0]
-        assert minima_checks.roots_up_to(n, limit) == direct, n
-
-
-################################################################
-def test_split_counts_match_brute_force() -> None:
-    """Counting and listing agree with testing every divisor of n!/4."""
-    sys.path.insert(0, str(SCRIPTS / "models"))
-    try:
-        import split_checks
-    finally:
-        sys.path.pop(0)
-    for n, m in ((10, 1), (12, 12), (16, 1)):
-        half_value = math.factorial(n) // 4
-        primes, blocks = split_checks.blocks_of_quarter_factorial(n)
-        direct = sorted(
-            u
-            for u in split_checks.all_products(blocks)
-            if max(u, half_value // u) * m <= min(u, half_value // u) * (m + 1)
-        )
-        assert sorted(split_checks.qualifying(n, m)[1]) == direct, (n, m)
-        same = sum((u % 2 == 0) == (u % 3 == 0) for u in direct)
-        assert split_checks.band_counts(n, m) == (len(primes), len(direct), same)

@@ -60,9 +60,6 @@ def build_parser() -> argparse.ArgumentParser:
     add = commands.add_parser("add", help="add a claim")
     add.add_argument("claim_id")
     add.add_argument("title")
-    add.add_argument(
-        "--response", type=int, required=True, help="conversation response"
-    )
     add.add_argument("--status", default="heuristic", choices=STATUSES)
     add.add_argument("--statement", default="")
     add.add_argument("--branch", help="branch file name in branches/")
@@ -134,7 +131,7 @@ def _print_claim(connection: sqlite3.Connection, claim_id: str) -> None:
     """Print a claim and everything recorded about it."""
     claim = database.get_claim(connection, claim_id)
     print(f"{claim.claim_id}  {claim.title}")
-    print(f"status: {claim.status}  (introduced by response {claim.response})")
+    print(f"status: {claim.status}")
     if claim.reason:
         print(f"reason: {claim.reason}")
     if claim.statement:
@@ -209,7 +206,6 @@ def dispatch(arguments: argparse.Namespace) -> int:
                 connection,
                 arguments.claim_id,
                 arguments.title,
-                arguments.response,
                 arguments.status,
                 arguments.statement,
                 arguments.branch,

@@ -2,7 +2,7 @@
 
 For 4 <= n <= 25 all divisors u of H = n!/4 are generated from the prime factorization;
 each u < H/u gives m = u + H/u and t = H/u - u. The counts for g <= n are compared with
-edition X's table: B = 2^(pi(n)-1), except 0 for a prime g in (n/2, n] and B/2 for
+the predicted table: B = 2^(pi(n)-1), except 0 for a prime g in (n/2, n] and B/2 for
 g = p or 2p with a prime p in (n/3, n/2].
 
 Writes spectrum_check.csv.

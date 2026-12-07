@@ -1,8 +1,6 @@
 """Claim B8.14: binary rank of the matrix of symbols (q/p) with q in (n/3, n/2].
 
-Rows are the primes p in (n/2, n] with p = 1 mod 4. Port of the conversation's C++
-program (edition IV, `terminal_rank.cpp`); `verify_ranks.py` checks selected rows with
-Euler's criterion and column elimination.
+Rows are the primes p in (n/2, n] with p = 1 mod 4.
 
     python terminal_rank.py --through 16000 --also 20000 50000 --output ranks.csv
 """

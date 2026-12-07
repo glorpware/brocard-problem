@@ -18,8 +18,8 @@ close to the method of the power-saving bound C5.1.
 ### D3.1 Q02 (conjecture)
 
 Specializing the Padé-approximant argument of C5.1 to x² − 1 should give a better
-exponent than 33/34. Response 1 reports that Section 8 of that paper lists improving the
-exponent as open (not checked here).
+exponent than 33/34. Whether Section 8 of that paper lists improving the exponent as open
+was not checked here.
 
 ### D2.2 Divisibility between two solutions (heuristic)
 

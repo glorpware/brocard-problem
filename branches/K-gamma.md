@@ -61,8 +61,7 @@ Lean: `Brocard.GammaLog.gamma_inverse_cell_bounds`.
 - K2.5 (unreviewed): limit laws when the base is random. They depend on the weights chosen.
 - K2.6 (unreviewed): an exactly countable example of that dependence.
 
-The conversation's numerical tables for K2.3–K2.5 need the mpmath library and were not
-reproduced.
+Numerical tables for K2.3–K2.5 would need the mpmath library; none were computed here.
 
 ## K3 Small and smooth shifts
 
@@ -70,12 +69,14 @@ These use the published estimates of J3.5, which were not read.
 
 - K3.1 (unreviewed): for H = |p| ≥ 2, solutions with k ≥ 3 have n below the larger of 6·log H and a
   threshold from the primes of H.
-- K3.2 (computed): no n ≤ 4158 makes n! ± 2^1000 a cube or higher power.
+- K3.2 (heuristic, scripts removed 2026-12-07): no n ≤ 4158 makes n! ± 2^1000 a cube or
+  higher power.
 - K3.3 (unreviewed): with K3.1, no n at all does. This inherits K3.1's status.
 - K3.4 (unreviewed): if 2 ≤ |p| ≤ n², some prime of p exceeds n/3.
 - K3.5 (unreviewed): shifts with only small primes must grow exponentially in n.
 - K3.6 (unreviewed): for n ≥ 8, |p| ≤ n forces |p| to be a prime in (n/2, n].
-- K3.7 (computed): the 16 candidates left by that through n = 100000, none a power.
+- K3.7 (heuristic, scripts removed 2026-12-07): the 16 candidates left by that through n =
+  100000, none a power.
 - K3.8 (unreviewed): so for n ≤ 100000 only 3! + 2 = 2³, 4! + 3 = 3³, 5! + 5 = 5³ (needs K3.6).
 - K3.9 (unreviewed): |b^j − n!| is at least the part of n! on the primes of b, from some index on.
 
@@ -87,7 +88,8 @@ relative size; a fixed shift like +1 corresponds to d = 1/n!, far below its reac
 - K4.1 (unreviewed): the limit is min(1, log((1+d)/(1−d))/log b). For b = 2, d = 0.1: 28.95%.
 - K4.2 (unreviewed): error O(N^(−1/3)).
 - K4.3 (unreviewed): bases 2 and 3 are independent in the limit.
-- K4.4 (computed): 289359 of the first million factorials are within 10% of a power of 2.
+- K4.4 (heuristic, scripts removed 2026-12-07): 289359 of the first million factorials are
+  within 10% of a power of 2.
 
 ## K5 Consecutive indices
 

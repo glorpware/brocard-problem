@@ -2,7 +2,7 @@
 
     python reverse_scan.py
 
-Python port of edition VIII's reverse_band.cpp. For odd q, (2q-1)!/q equals
+For odd q, (2q-1)!/q equals
 ((q-1)!)^2 modulo q^2, which Wilson's theorem turns into -2(q-1)! - 1. Walking n
 downwards, the product of the factors above n is compared with that value, so no
 division is needed. The result must equal prime_band.csv.

@@ -6,24 +6,19 @@ open. The repository collects what is known and what has been tried: reformulati
 computations, related problems and Lean proofs, each claim with a status that says how
 well it is established.
 
-The first content is a conversion, one response at a time, of a saved ChatGPT research
-conversation. Nothing from it counts as established until it has been checked here.
-
 ## AI disclosure
 
-The mathematics, the text, the code and the Lean proofs here were written by AI models:
-first in the ChatGPT conversation, then converted and reworked by Claude. OpenAI ChatGPT
-developed the abc branch (E1) and the odd-exponent results (A8.20–A8.45) and supplied
-AI referee reviews; Claude refereed E1.6–E1.10 again and made the A8 Lean proofs build.
-**No person has checked them.** What a machine has checked: claims marked `formalized` build in Lean with
-only the standard axioms (this checks the Lean statement, not that the English translation
+The mathematics, the text, the code and the Lean proofs here were written by AI models.
+OpenAI ChatGPT generated most of the original mathematics, scripts and Lean proofs,
+including the abc branch (E1) and the odd-exponent results (A8.20–A8.45), and supplied AI
+referee reviews. Anthropic Claude reworked and checked that material, refereed E1.6–E1.10
+again and made the A8 Lean proofs build. **No person has checked them.** What a machine
+has checked: claims marked `formalized` build in Lean with only the standard axioms (this checks the Lean statement, not that the English translation
 matches it). Claims marked `computed` agree between two methods over a stated range, and
 `published` ones cite a source an AI read. Claims marked `derived` have a written proof that
 passed an independent hostile-referee review.
 
 ## State
-
-Converted: all 12 responses. Subsequent research iterations 13–16: A8.20–A8.45.
 
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
@@ -76,7 +71,6 @@ Converted: all 12 responses. Subsequent research iterations 13–16: A8.20–A8.
 - **Probability:** two explicit models give the chance at n of roughly 1/(2√n!) or
   2^π(n)/√n! (branch I). These are model outputs (the analysis behind them is unreviewed),
   not facts about any particular n.
-- **Computed:** no solution for 10¹⁵ < n ≤ 10¹⁵ + 10000 (I5.1).
 - **Generalized, n! + A = m^k (branch J):** a prime shift p forces n < 2p (formalized).
   For k ≥ 3 and |m| ≥ 2 an argument in the repository gives 2|m^k − n!| > n; it uses
   published estimates that have not been read here, so it is not established.
@@ -102,10 +96,14 @@ Converted: all 12 responses. Subsequent research iterations 13–16: A8.20–A8.
   (D3.3), other models (F) and a list of blocked approaches (G). A search up to n = 10¹⁵ is reported
   elsewhere and was not repeated here (P2).
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
-  related equations, several complete answers are proved or computed (branch H).
-- **Computed (two methods):** no other solution up to n = 100000 (P4); for n ≥ 383 no
-  solution has a square w² with m − w² from 2 to 10⁸, or w² − m in that range and not of
-  the form u² ± 1 (A10.17); neighbors near perfect powers up to n = 2^256 (A8.18).
+  related equations, several complete answers are proved or found by computation
+  (branch H).
+- **Earlier computations, now heuristic:** no other solution up to n = 100000 (P4); none
+  for 10¹⁵ < n ≤ 10¹⁵ + 10000 (I5.1); for n ≥ 383 no solution has a square w² with
+  m − w² from 2 to 10⁸, or w² − m in that range and not of the form u² ± 1 (A10.17);
+  neighbors near perfect powers up to n = 2^256 (A8.18). For these and 41 other claims,
+  scripts of the computation were removed on 2026-12-07, so two methods no longer stand in
+  the repository; each becomes `computed` again when two methods reproduce it.
 - **Claimed but not verified:** large solutions have Pell index 1 or 2 (A6.14);
   perfect-power restrictions on the neighbors (A8.10, A8.17). These rest on unread
   published theorems.
@@ -115,8 +113,8 @@ Converted: all 12 responses. Subsequent research iterations 13–16: A8.20–A8.
 ### Where to look next
 
 An effective cubic exclusion for the normalized neighbors, and a lower bound on the weight
-that every vector of the doubled case's matrix must omit. This was the conversation's
-ranking after its fourth response, a judgment rather than a probability.
+that every vector of the doubled case's matrix must omit. This is a judgment, not a
+probability.
 
 ## How it is organized
 
@@ -130,7 +128,7 @@ The rules are in the workspace's `rules/mathematics.md`. In short:
 | `lean/` | The Lean 4 project. One theorem per file, in a tree that follows the index |
 | `ai/` | Dense digests for AI sessions: `DIGEST.md` for the whole project, `<ID>.md` per claim |
 | `parking-lot.md` | Side findings and dropped ideas |
-| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, and the scripts that reproduce the computations; `scripts/<branch>/edNN/` are the conversation's own scripts, unmodified (a few call C++ programs that were not copied) |
+| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, and the scripts that reproduce the computations |
 | `src/brocard_tools/` | The `claims` command and the project check |
 | `docs/` | How to work here (`guides/research-prompts.md`) and the literature index (`reference/literature.md`) |
 | `tests/` | Tests of the tooling |

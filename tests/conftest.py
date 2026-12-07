@@ -23,8 +23,8 @@ def connection(repo: Path) -> Iterator[sqlite3.Connection]:
     """Return a connection to a new database holding a small claim tree."""
     create_database(repo)
     opened = connect(repo)
-    add_claim(opened, "A", "Arithmetic", 1, branch="A-arithmetic.md")
-    add_claim(opened, "A1", "Consecutive factors", 1, branch="A-arithmetic.md")
-    add_claim(opened, "B", "Modular methods", 1)
+    add_claim(opened, "A", "Arithmetic", branch="A-arithmetic.md")
+    add_claim(opened, "A1", "Consecutive factors", branch="A-arithmetic.md")
+    add_claim(opened, "B", "Modular methods")
     yield opened
     opened.close()

@@ -133,7 +133,7 @@ def test_stale_index_is_an_error(
 ) -> None:
     """An INDEX.md that differs from the database is reported."""
     write_consistent_files(repo, connection)
-    add_claim(connection, "B1", "New claim", 2)
+    add_claim(connection, "B1", "New claim")
     code, output = run(repo, capsys, connection)
     assert code == 1
     assert "error generated: INDEX.md: out of date" in output

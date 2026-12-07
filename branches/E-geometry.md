@@ -393,8 +393,6 @@ all five declarations, so the five claims are `formalized`. This checks the Lean
 statements; that each matches its plain statement above was checked by reading, not by
 a machine.
 
-The claims database records this post-conversion task as response 13.
-
 ## What the bounds leave open
 
 Taking $k=2$ and $\eta=1/4$ in E1.3 makes a gap of one impossible for all sufficiently

@@ -1,4 +1,4 @@
-"""Python port of edition IX's two prime screens (power_screen.cpp, replay_screen.cpp).
+"""Two prime screens for prime shifts that make n! +- q a d-th power.
 
 For an odd prime degree d, a prime q > 10^5 can make n! +- q a d-th power with n >= q
 only if q is a d-th power residue modulo many small moduli. Both screens search every
@@ -9,7 +9,7 @@ integer in (10^5, LIMIT] that passes their conditions and test it for primality:
 - replay: 43 primes 1 mod d with the d-th powers listed directly, survivors tested
   by a Miller-Rabin test that is deterministic far beyond LIMIT.
 
-Writes power_screen.csv and replay_screen.csv with the edition's columns.
+Writes power_screen.csv and replay_screen.csv.
 Usage: python power_screens.py [--limit N] [--jobs J]
 """
 

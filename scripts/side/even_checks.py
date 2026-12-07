@@ -1,4 +1,4 @@
-"""Finite parts of edition X's fourth-, sixth- and even-power results.
+"""Finite parts of the fourth-, sixth- and even-power results of branch N.
 
 1. Primes q < 10^6 that are +-1 mod 8 and squares modulo every prime l = 1 mod 4 with
    l < 1300 and 10 l <= 9 q.
@@ -9,7 +9,7 @@
 4. n < 400: every even power of degree >= 4 within 11n^2/9 of n!, listed degree by
    degree and again from the squares in the window.
 5. 400 <= n <= 100000: primes q with 2q <= n < 3q and q^4 | n! + q^2, searched
-   forwards and again backwards from n = 3q-1 (the edition's C++ search, ported).
+   forwards and again backwards from n = 3q-1.
 
 Writes even_checks.csv. Usage: python even_checks.py
 """

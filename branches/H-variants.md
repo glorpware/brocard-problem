@@ -105,13 +105,14 @@ Lean: `Brocard.SharpBoundary.index_cap`.
 - H1.11 (heuristic): n! − ⌊√n!⌋² ≥ 11n²/9, equality at 6! − 26² = 44.
 - H1.12 (heuristic): a nonsquare x² − n! > 0 is at least 5n², equality at 30² − 6! = 180.
   The middle range relies on Sorenson's pseudosquare table, not rerun here.
-- H1.7, H1.10, H1.13 (computed): the three statements above hold for 6 ≤ n ≤ 2047.
+- H1.7, H1.10, H1.13 (heuristic, scripts removed 2026-12-07): the three statements above
+  hold for 6 ≤ n ≤ 2047.
 - H1.18 (heuristic, source not read): for large n a nonsquare offset has size at least
   n^(4√e − δ), about n^6.59.
-- H1.19 (computed): among the 9,930 nonsquare A with |A| ≤ 5000, n! + A = x² has no
-  solution for 9,430, one for 469, two for 29 and three for A = 505 and 2529. The second
-  method needs no unproved bound: an odd prime p with A a nonsquare mod p gives n < p
-  (H1.1), and p ≤ 43 always suffices here.
+- H1.19 (heuristic, scripts removed 2026-12-07): among the 9,930 nonsquare A with |A| ≤
+  5000, n! + A = x² has no solution for 9,430, one for 469, two for 29 and three for A =
+  505 and 2529. The second method needs no unproved bound: an odd prime p with A a
+  nonsquare mod p gives n < p (H1.1), and p ≤ 43 always suffices here.
 
 ## H2 Square offsets and factor pairs
 
@@ -194,8 +195,7 @@ Lean: `Brocard.Windows.eight_no_solution`.
 - H3.5 (unreviewed): length 3 has exactly a = 2, 4, 55 (55·56·57 + 1 = 419²), from a curve database.
 - H3.6 (unreviewed): for each k ≥ 5 there are only finitely many starts (Faltings).
 - H3.7 (unreviewed): for even k ≥ 6, a ≤ (64k)^(k+2).
-- H3.8 (unreviewed): no solutions for k = 10, 12, 14, 16, 20, 24, 28, 32. The rerun agrees line for
-  line with the conversation's record, but it is one program.
+- H3.8 (unreviewed): no solutions for k = 10, 12, 14, 16, 20, 24, 28, 32, from one program.
 
 ## H4 Solutions near each other
 
@@ -295,5 +295,6 @@ Lean: `Brocard.KnownBounds.moving_square_error`.
 J(n) is the least size of a nonsquare integer (either sign) that is a square modulo n!.
 
 - H6.1 (heuristic): J(n) lies between n^(4√e − ε) and 4^((1+o(1))π(n)).
-- H6.2 (computed; both tests run inside one program): J(6) = 44, J(10) = 119,
-  J(25) = 18191. At n = 7, −80 passes every congruence but 7! − 80 is not a square.
+- H6.2 (heuristic, scripts removed 2026-12-07; both tests run inside one program): J(6) =
+  44, J(10) = 119, J(25) = 18191. At n = 7, −80 passes every congruence but 7! − 80 is not
+  a square.

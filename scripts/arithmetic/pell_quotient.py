@@ -1,8 +1,8 @@
 """Claim A6.5: the Pell scan of A6.5 by a second stopping test.
 
-Port of the conversation's C++ scan (edition II, `pell_scan.cpp`). It walks the
-continued fraction of sqrt(D) and reads the norm of each convergent from the next
-complete-quotient denominator, stopping when the convergent denominator exceeds Y.
+It walks the continued fraction of sqrt(D) and reads the norm of each convergent
+from the next complete-quotient denominator, stopping when the convergent
+denominator exceeds Y.
 `pell_fundamental.py` instead computes each norm directly and stops on the numerator.
 
 Run from the repository root:

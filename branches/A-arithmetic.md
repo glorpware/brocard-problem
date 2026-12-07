@@ -113,15 +113,15 @@ general theorems of Berend and Harmse (L13) apply to these polynomials is unchec
 For all sufficiently large n, x₁(D_n) > √(n! + 1). It would imply that there are only
 finitely many solutions. It is stronger than needed and may be false (see G5).
 
-### A6.5 Experiment up to n = 1000 (heuristic: one method)
+### A6.5 Experiment up to n = 1000 (computed)
 
 `scripts/arithmetic/pell_fundamental.py`, results in
 `../results/2026-12-06-pell-fundamental/`. Of the 997 values 4 ≤ n ≤ 1000: 977 have a
 fundamental solution above the bound, 6 have y₁ not dividing Y_n, 11 have no power with
 y = Y_n, and 3 are the known solutions. From n = 29 on, size alone excludes every n.
-This matches the conversation's figures. It is one algorithm, so not yet `computed`.
+A second scan with a different stopping test is under "A6.5, continued" below.
 
-## More factorial facts (response 2)
+## More factorial facts
 
 ### A3.4 A prime in the upper half occurs once
 
@@ -146,7 +146,7 @@ sf(a) > n^δ and sf(b) is 1 or > n^δ for an unspecified δ > 0. Otherwise a qua
 field of small discriminant would have no inert prime in (n/2, n], against the
 effective Chebotarev theorem of Thorner and Zaman (2019).
 
-## The Pell index (response 2)
+## The Pell index
 
 Notation: a solution is the k-th power of the fundamental solution (t, y₁); k is its
 **index**. U_{k−1}(t) is the Chebyshev polynomial with y_k = y₁·U_{k−1}(t).
@@ -229,7 +229,7 @@ Lean: `Brocard.factorial_plus_quartic_of_breusch`.
 
 ### A6.14 Large solutions have index 1 or 2 (heuristic, not refereed)
 
-The main result claimed by response 2. Put A = t² − 1, so n! = A·U². Growth (A6.7) gives
+The main result of this part. Put A = t² − 1, so n! = A·U². Growth (A6.7) gives
 A^k ≤ n!. Every prime with odd exponent in n! divides A, and by A6.6 its whole block
 does unless it divides k. Primes in three ranges of exponents give
 log A ≥ (69/200 + o(1))·log n!, more than one third, so k ≤ 2 (A6.10). It rests on
@@ -251,7 +251,7 @@ If the index is even then t divides a product built from the even-exponent block
 a bound T_n; the equation needs 4T_n²(T_n² − 1) ≥ n!. This fails for 11,715 of the
 19,997 values 4 ≤ n ≤ 20000. It says nothing about the limit.
 
-### A6.20 Doubled case up to n = 10000 (computed)
+### A6.20 Doubled case up to n = 10000 (heuristic, scripts removed 2026-12-07)
 
 n! = 4t²(t² − 1) only at n = 7 (t = 6) for 4 ≤ n ≤ 10000: checked by integer square
 roots and, independently, by the prime witnesses of B3.3. The quotient-remainder test
@@ -266,9 +266,9 @@ n!/4 = (cu²)(cu² − 1) for each fixed nonsquare c, by the missing-inert-prime
 
 From n = 29 to 1000 the fundamental solution exceeds √(n! + 1): two scans with different
 stopping tests agree (`pell_fundamental.py`, `pell_quotient.py`). The second also
-reaches n = 5000 with the same outcome, matching the conversation's C++ output.
+reaches n = 5000 with the same outcome.
 
-## A5, continued (response 3)
+## A5, continued
 
 ### A5.5 Square classes forced by a prime that occurs once
 
@@ -281,7 +281,7 @@ the other factor, which turns b = a + 1 into an equation modulo p.
 
 Lean: `Brocard.InertKernel.kernel_square_classes`.
 
-### A5.7 Inert primes up to 16·10⁹ (computed)
+### A5.7 Inert primes up to 16·10⁹ (heuristic, scripts removed 2026-12-07)
 
 For 1001 ≤ n ≤ 16·10⁹ and every squarefree d other than 0 and 1 with |d| ≤ 600, some
 prime p with n/2 < p ≤ n has Legendre symbol (d/p) = −1. The range is cut into 41
@@ -308,7 +308,7 @@ when x₁ is odd, the squarefree parts of (x + 1)/2 agree.
 
 Lean: `Brocard.Descent.trace_odd_power` (with `trace_odd_class`, `trace_odd_parity`).
 
-## A7 The prime exponents of n! (response 3)
+## A7 The prime exponents of n!
 
 ### A7.1 Legendre's formula with a digit error
 
@@ -363,7 +363,7 @@ Eventually the exponents carrying the most weight are v₂(n!), v₃(n!) and 1, 
 about n·log 2, n·(log 3)/2 and n/2. So the error in A7.5 cannot be o(1/log n). The
 ranking holds for 117 ≤ n ≤ 10000 (one method with sampled cross-checks).
 
-## A8 Next to a solution (response 3)
+## A8 Next to a solution
 
 ### A8.1 Three successive integers
 
@@ -453,13 +453,13 @@ Lean: `Brocard.ThetaDepth.brown_square_neighbor_of_theta`.
   perfect power; each of t ± 1 carries a quarter of the mass in odd exponents. A model
   using only mass and size cannot push the support bound past √n.
 
-### A8.12 Support bounds up to n = 2500 (computed)
+### A8.12 Support bounds up to n = 2500 (heuristic, scripts removed 2026-12-07)
 
 For each 4 ≤ n ≤ 2500, the first capacity test and the largest primes forced into the
 endpoints and the middle; 1,066 values pass the capacity test, and only n = 7 solves the
 quartic.
 
-## A9 Square cofactors: n! = s²(x² − 1) (response 3)
+## A9 Square cofactors: n! = s²(x² − 1)
 
 A precise generalization: s = 1 is the original equation.
 
@@ -524,11 +524,11 @@ Lean: `Brocard.Stability.normalized_ten`.
 - A9.7 (heuristic: sources not read): for large n, s ≤ (n!)^(1/8 − η) forces index ≤ 2,
   and every cofactor solution has index ≤ (1/(2 log 2) + o(1))·log n. Prime 3 must be
   left out: at t = 4, k = 3 the local formula fails.
-- A9.8 (computed to 35): there are 16 triples with 4 ≤ n ≤ 35, the last
-  (27, 2668723200, 39101); indices above 1 occur only at (7, 1, 71) and (10, 15, 127).
-  One implementation finds none further up to 5000.
+- A9.8 (heuristic, scripts removed 2026-12-07, to 35): there are 16 triples with 4 ≤ n ≤
+  35, the last (27, 2668723200, 39101); indices above 1 occur only at (7, 1, 71) and (10,
+  15, 127). One implementation finds none further up to 5000.
 
-## A8, continued: perfect powers (response 4)
+## A8, continued: perfect powers
 
 ### A8.13 Power-residue test
 
@@ -575,13 +575,13 @@ bounds themselves are hypotheses.
   and (m + 1)/2 = u^h forces h to be 2, 3, 4, 6 or 12. A cyclotomic factor of u^h ∓ 1
   needs more prime mass than primes ≡ 1 (mod k) supply; k = 8 is the equal case, settled
   by an explicit constant term. Only exponent 2 occurs in a known solution (36 = 6²).
-- A8.18 (computed): for n ≤ 2^256 and 141 pairs (q, c), the only case of m ± 1 = c·u^q is
-  71 + 1 = 9·2³. In particular neither neighbor is a cube in that range. A generator and
-  an independent verifier agree.
+- A8.18 (heuristic, scripts removed 2026-12-07): for n ≤ 2^256 and 141 pairs (q, c), the
+  only case of m ± 1 = c·u^q is 71 + 1 = 9·2³. In particular neither neighbor is a cube in
+  that range. A generator and an independent verifier agree.
 - A8.19 (heuristic): under GRH the same holds for every n. The pair c = 2, q = 3 is not
   covered and stays open.
 
-## A9, continued: other squares at the same n (response 4)
+## A9, continued: other squares at the same n
 
 ### A9.9 Strong divisibility
 
@@ -610,7 +610,7 @@ Lean: `Brocard.Packing.factorial_cofactor_classification`.
 - A9.12 (unreviewed): for any n the number of representations is O(√log n), by counting all indices at
   once with Euler's totient; an integer bound gives at most 5 for n ≤ 5000.
 
-## A10 Squares near the root m (response 4)
+## A10 Squares near the root m
 
 A lower square distance is s with m = w² + s; an upper one is c with w² = m + c.
 
@@ -758,8 +758,9 @@ Lean: `Brocard.LowerGap.lower_square_linear`.
 
 ### A10.17–A10.22
 
-- A10.17 (computed): every lower distance 2 … 10⁸ is excluded by a prime at most 383, and
-  every upper distance other than u² ± 1 by a prime at most 379 (for n beyond those).
+- A10.17 (heuristic, scripts removed 2026-12-07): every lower distance 2 … 10⁸ is excluded
+  by a prime at most 383, and every upper distance other than u² ± 1 by a prime at most
+  379 (for n beyond those).
 - A10.18 (heuristic): so a solution with n > 1000 has m − ⌊√m⌋² > max(10⁸, n/2 + 1). The
   distances 0 and 1 use published results (Pollack–Shapiro; Ramaré–Rumely).
 - A10.19 (heuristic): a lower distance below n lies between (n + 3 + J)/2 and n + 1 − K,
@@ -771,7 +772,7 @@ Lean: `Brocard.LowerGap.lower_square_linear`.
 - A10.22 (heuristic): for other shifts, |c| + 1 grows at least like n^(1/10) by Linnik's
   theorem; under the extended Riemann hypothesis log|c| grows like √n.
 
-## A11 Factorials at n, 2n, 4n, … (response 4)
+## A11 Factorials at n, 2n, 4n, …
 
 ### A11.1 Parities are binary digits
 
@@ -802,8 +803,8 @@ Lean: `Brocard.Dyadic.all_32_profiles`.
 
 ## A8, continued: normalized cubic neighbors (research iteration 13)
 
-This extension was written and implemented by ChatGPT (GPT-6.2), after the 12 converted
-responses. It addresses A8.17–A8.19 and K19. No novelty or priority claim is made.
+This extension was written and implemented by ChatGPT (GPT-6.2). It addresses A8.17–A8.19
+and K19. No novelty or priority claim is made.
 A8.20 is the case q = 3 of A8.29–A8.30 (iteration 15), which are formalized; it has no
 Lean corollary of its own yet.
 

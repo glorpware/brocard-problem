@@ -1,8 +1,8 @@
 # Literature index
 
-Keys L01–L25 follow the conversation's first edition, L26–L45 its second, L46–L51 its third, L52–L65 its fourth, L66–L78 its fifth, L79–L85 its sixth, L86–L95 its seventh, L96–L104 its eighth, L105–L120 its ninth, L121–L132 its tenth, L133–L143 its eleventh and L144–L149 its twelfth. **Except as listed at the end, none of these has been read in this
+**Except as listed at the end, none of these has been read in this
 repository**; an unread one is a lead and supports no `published` claim.
-Details were copied from the conversation and may contain errors.
+Details of unread entries may contain errors.
 
 | Key | Reference |
 | --- | --- |
@@ -159,13 +159,13 @@ Details were copied from the conversation and may contain errors.
 Also named without a full reference: Montgomery and Vaughan, Corollary 11.19 (A6.17); a
 point–line incidence theorem of Stevens and de Zeeuw (S3.1); Faltings' theorem (H3.6).
 
-Other resources named by the conversation: Erdős Problem #398
+Other resources: Erdős Problem #398
 (erdosproblems.com/398), OEIS A146968, A085692, A002071, A060594 and A082568, Mathlib's documentation, and
 Tsoukalas et al. (2026), Advancing mathematics research with AI-driven formal proof
 search, https://arxiv.org/abs/2605.22763.
 
 Read in this repository: the Formal Conjectures statement `Erdos398.erdos_398`
-(commit 7db2ea3b), which claim P copies. For response 12, on 2026-12-06: the READMEs
+(commit 7db2ea3b), which claim P copies. On 2026-12-06: the READMEs
 L144, L146 and L148, the theorem statements in L145 with
 the header of `Cryptids/Brocard27.lean` and `formalization.yaml` from the same repository, and the first three pages of L147.
 

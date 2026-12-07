@@ -1,7 +1,6 @@
 """Claim B7.6: check every half-factorial certificate by computing n! mod p directly.
 
-Port of the conversation's C++ verifier (edition III, `verify_certificates.cpp`). It
-uses no reflection identity: for each prime it multiplies 1, 2, ..., n modulo p and
+It uses no reflection identity: for each prime it multiplies 1, 2, ..., n modulo p and
 applies Euler's criterion to n! + 1.
 
     uv run python scripts/modular/verify_half.py DATABASE

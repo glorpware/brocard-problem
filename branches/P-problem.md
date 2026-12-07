@@ -42,7 +42,7 @@ n! + 1 is not a square. The three solutions give the other direction.
 
 Lean: `Brocard.pairs_up_to_1000`.
 
-### P4 No other solution up to n = 100000 (computed)
+### P4 No other solution up to n = 100000 (heuristic, scripts removed 2026-12-07)
 
 For every n ≤ 100000 other than 4, 5, 7 there is a prime q modulo which n! + 1 is not a
 square (B3.3). The certificates were found by one program and re-checked by another that
