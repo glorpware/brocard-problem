@@ -123,7 +123,7 @@ threshold under abc. [Original question](https://math.stackexchange.com/q/373972
 
 ### E1.6 Conditional exponent cap for sums and differences of powers
 
-Status: heuristic (proof attempt; independent hostile-referee review not yet available).
+Status: derived under abc. The independent review is recorded below.
 
 Plain statement: Assume abc and let $K\ge1$ be its constant for $\varepsilon=1/999$.
 For positive integers $x,y$ and any $k\ge5$, either equation $n!=x^k+y^k$
@@ -145,7 +145,7 @@ Lean: none yet. The explicit estimate of Dusart is an external theorem, not an a
 conjecture; a future formalization must either establish it or keep it as a clearly
 identified theorem input, not a hidden axiom.
 
-**Detailed proof attempt.** Put $F=n!$, $g=\gcd(x,y)$, $u=x/g$, $v=y/g$,
+**Proof.** Put $F=n!$, $g=\gcd(x,y)$, $u=x/g$, $v=y/g$,
 $T=F/g^k$, and $H=\max(T,u^k,v^k)$. The triple consisting of $T,u^k,v^k$ is
 positive and pairwise coprime; in the difference case the larger power is the sum
 of $T$ and the smaller power. Let $a=999/1000$ and $b_k=a-2/k$. Apply the abc
@@ -162,7 +162,7 @@ $$
 This first inequality also bounds the primitive bases: $H^{b_k}\le K^a\operatorname{rad}(T)$.
 Since $\operatorname{rad}(T)\le\operatorname{rad}(F)\le4^n$, it gives
 $\log(g^k)\ge\log F-(a\log K+n\log4)/(a-2/3)$ uniformly in $k\ge3$.
-This is a candidate refinement of J5.7, not a premise imported from that unreviewed claim.
+This gives a conditional estimate for the common divisor studied in J5.7.
 
 For a prime $p\le n$, set $e=v_p(F)$, $e'=v_p(T)=e-kv_p(g)$, and
 $r=e\bmod k$. Its coefficient in the defect (1) is
@@ -202,7 +202,7 @@ The following lower bounds on $L$ are rational numbers, not floating-point estim
 | all at least 7 | 6 | 131778 |
 
 All exceed 8000, so $D_k(T)>n/125$. Together with (1), this gives
-$n<125a\log K\le125\log K$ whenever $n\ge N_0$, proving the proposed cap.
+$n<125a\log K\le125\log K$ whenever $n\ge N_0$.
 
 **Boundary checks and obstruction.** No coprimality of $x,y$ is assumed, and
 $u=1$ or $v=1$ is permitted. Equal bases in the sum case are covered; equal bases
@@ -218,30 +218,168 @@ displayed number $N_0$ is not an unconditional or numerical cutoff independent o
 **Precise link to Erdős problem 399.** For the two positive-base equations see
 [L95, the Formal Conjectures statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB399%C2%BB/).
 The known counterexample $10!=48^4-36^4$ is consistent with the cap. This
-candidate is about large indices and all degrees, not the classification asked in
-the original problem. The original paper L30 is not claimed to have been read for
-this task.
+bound concerns large factorial indices. E1.7 below uses the square case in the
+original paper L30.
 
-**Verification and status.** OpenAI ChatGPT wrote this proof attempt and ran
-`python3 scripts/geometry/abc_exponent_cap.py`. Two exact arithmetic implementations,
-one using fractions and one using integer common denominators and telescoping endpoint
-coefficients, agreed on all three margins. They check only the finite coefficient
-comparisons, not the analytic proof or abc. The cited statement of Dusart's theorem
-was read and its table checked against the page image. The session has no available
-fresh-context referee or pinned Lean installation; do not promote the status. No
-human review is recorded. Mathlib's current documentation lists `Chebyshev.theta`
-and `Chebyshev.tendsto_theta_div_atTop`, and `Nat.Prime.multiplicity_factorial`
-expresses Legendre's formula. Availability of the former limit theorem at the pinned
-v4.24.0 was not confirmed. Formalization is deferred until the required independent
-review and toolchain are available.
+**Verification.** A fresh-context AI referee checked both signs, zero valuation
+residues, interval endpoints, uniformity in the degree, and the primary-source
+statements. The referee also independently recomputed the three margins. Run
+`python3 scripts/geometry/abc_exponent_cap.py` to reproduce the two exact
+arithmetic evaluations. E1.6 has an informal proof under abc and no Lean declaration.
 
-Task 14 (owner delegated branch selection): rank candidate directions on leverage,
-feasibility, partial-result potential and formalizability, each on a judgment scale
-1–5, not probabilities. Equal-power exponent cap (5,4,5,3) was selected over square
-offset M5.3 (4,5,4,4) and least modular root R2.9 (4,4,4,3), which already have
-related unreviewed statements. Next action: referee E1.6 with special attention to
-the normalization, the endpoint errors and uniformity for all $k\ge7$; then explore
-the remaining cubic and quartic cases without treating this attempt as established.
+### E1.7 Factorials that are sums of two positive even powers
+
+Plain statement: For every even integer $k\ge4$, the only solution of
+$n!=x^k+y^k$ in nonnegative indices $n$ and positive bases $x,y$ is
+$n=2$, $x=y=1$. This holds unconditionally.
+
+Proof idea: Write $k=2m$, so the summands are the squares of $x^m,y^m$.
+Erdős and Obláth excluded positive square sums for $n=3,4,5$ and $n\ge7$,
+before imposing coprimality on their subsequent results. At $n=6$, the sum
+is divisible by 3. Squares modulo 3 are 0 and 1, so both bases are divisible
+by 3, forcing $3^k\mid6!$ although $v_3(6!)=2$. Finally $0!=1!=1$ is too
+small for two positive summands, and $2!=1+1$ forces both bases to be 1.
+[Erdős and Obláth, introduction, pp. 241–242](https://www.renyi.hu/~p_erdos/1937-09.pdf) · [Liu, Theorem 3.12](https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/0f8185a1-1b08-4012-9edb-96f16ac09900/content#page=39)
+
+Lean: no declaration.
+
+### E1.8 The factorial quotient by its largest power divisor
+
+Plain statement: Fix $k\ge2$. Let $G_k$ be the largest integer whose $k$th
+power divides $n!$, and put $C_k=n!/G_k^k$. Then
+$$
+\frac{\log C_k}{n}\longrightarrow\log k,\qquad
+\frac{\log\operatorname{rad}(C_k)}n\longrightarrow
+s_k=\sum_{\substack{j\ge1\\k\nmid j}}\frac1{j(j+1)}.
+$$
+For $k=3,4$ this quotient satisfies the scalar abc bound from E1.6 for every
+sufficiently large $n$, even at the formal endpoint $a=1$.
+
+Proof idea: For a prime $p$, write $v_p$ for its exponent in an integer. Its
+exponent in $C_k$ is $v_p(n!)\bmod k$. Fix $J$ and take $n>(J+1)^2$.
+Primes in $(n/(j+1),n/j]$ then have factorial valuation $j$ for $1\le j\le J$.
+By the prime number theorem their total logarithmic weight divided by $n$ tends
+to $1/[j(j+1)]$. The remaining primes contribute at most
+$(k-1)\theta(n/(J+1))$ to $\log C_k$, and at most $\theta(n/(J+1))$ to
+its log radical. Divide by $n$, take the limit with $J$ fixed, then let $J$
+grow. [Dusart, Theorem 4.2](https://doi.org/10.1007/s11139-016-9839-4)
+
+Lean: no declaration.
+
+To evaluate the first series, let $r_j=j\bmod k$ and $H_m=\sum_{i=1}^m1/i$,
+with $H_0=0$. Since $r_j-r_{j-1}=1-k\mathbf 1_{k\mid j}$, summation by parts gives
+$$
+\sum_{j=1}^M\frac{r_j}{j(j+1)}
+=H_M-H_{\lfloor M/k\rfloor}-\frac{r_M}{M+1}\longrightarrow\log k.
+$$
+For the radical, weights are $\mathbf 1_{k\nmid j}$. Its first $k-1$ terms
+give $s_k\ge1-1/k$. The limiting defect
+$[(1-2/k)\log C_k-\log\operatorname{rad}(C_k)]/n$ is therefore strictly
+negative for $k=3,4$, using $\log3<2$ and $\log2<3/4$. The latter follows
+from $1+3/4+(3/4)^2/2>2$. Reducing $a$ from 1 can only decrease the
+defect $(a-2/k)\log C_k-\log\operatorname{rad}(C_k)$. Consequently this
+admissible quotient satisfies the necessary scalar inequality with $K=1$ for
+all $0<a\le1$ simultaneously once $n$ is large. The existence of such a quotient
+alone gives no bases $x,y$. The quartic difference $10!=48^4-36^4$ gives a
+small example that realizes the quotient, with $G_4=\gcd(48,36)=12$ (J5.6).
+
+### E1.9 The common divisor in cubic representations
+
+Plain statement: Suppose $n!=x^3+y^3$ or $n!=x^3-y^3$ with positive bases.
+Write $G=G_3$, $C=C_3$, $g=\gcd(x,y)$ and $h=G/g$. Along every sequence of
+representations with $n\to\infty$,
+$$
+\liminf\frac{\log h}{n}\ge\frac{\log3}{6}.
+\qquad
+\text{Under abc,}\quad\limsup\frac{\log h}{n}\le1-\frac{\log3}{3}.
+$$
+
+Proof idea: Let $I(z)=\prod_{p\equiv2\bmod3}p^{v_p(z)}$, the part of $z$
+supported on primes congruent to 2 modulo 3. Divide the bases by $g$ to obtain
+coprime $u,v$ and $T=u^3\pm v^3=Ch^3$. All primes of $I(T)$ occur in
+$u\pm v$, whose cube is at most $dT$, with $d=4$ for a sum and $d=1$ for
+a difference. It follows that
+$$
+\frac{h}{I(h)^3}\ \ge\ \frac{I(C)}{(dC)^{1/3}}.
+$$
+The valuation bands in E1.8 carry half their limiting prime mass in the class
+$2\bmod3$, giving $\log I(C)/n\to(\log3)/2$. Taking logs proves the stated
+lower bound, even with $h/I(h)^3$ in place of $h$.
+[Bennett, Martin, O’Bryant and Rechnitzer, Corollary 1.7](https://arxiv.org/abs/1802.00085)
+
+Lean: no declaration.
+
+Indeed $g^3\mid n!$ gives $g\mid G$. For $p\equiv2\bmod3$ dividing $T$,
+both primitive bases are units modulo $p$. Cubing permutes those units because
+$\gcd(3,p-1)=1$, so $u\equiv\mp v\bmod p$. The quadratic factor
+$u^2\mp uv+v^2$ then reduces to $3v^2$, a unit even at $p=2$. Thus $I(T)$
+divides the positive linear factor with full multiplicity. For sums,
+$4T-(u+v)^3=3(u+v)(u-v)^2$. For differences,
+$T-(u-v)^3=3uv(u-v)$. The exact bound follows by substituting
+$I(T)=I(C)I(h)^3$. For example, $5!=2^3\cdot15$ has $G=2$, $I(C)=5$.
+Both possible values $h=1,2$ give $h/I(h)^3\le1$, while $5^3>4\cdot15$.
+Thus both cubic equations fail at $n=5$.
+
+For the conditional upper bound fix $2/3<a=1/(1+\varepsilon)<1$. Apply abc
+to the primitive triple of height $H=\max(T,u^3,v^3)$. Since $uv\le H^{2/3}$
+and every prime dividing $T$ is at most $n$, we have
+$T^{a-2/3}\le H^{a-2/3}\le K_\varepsilon^a\exp(\theta(n))$, where
+$\theta(z)=\sum_{p\le z}\log p$. Use $3\log h=\log T-\log C$ and
+$\theta(n)/n\to1$. The resulting limit superior is at most
+$[1/(a-2/3)-\log3]/3$ for each fixed $a$. Letting $a$ tend to 1 gives
+the stated constant. This order of limits allows $K_\varepsilon$ to depend
+on $\varepsilon$. [Luca, equation (4)](https://hrcak.srce.hr/file/7833)
+
+### E1.10 An explicit upper bound on the common divisor of the two bases
+
+Plain statement: For every $n\ge7{,}000{,}000$, either cubic representation
+in E1.9 requires $g<G\exp(-n/10)$. More precisely,
+$h/I(h)^3>\exp(n/10)$. Both estimates are unconditional.
+
+Proof idea: For $i=1,2$, let $\theta_i(z)$ sum $\log p$ over primes $p\le z$
+with $p\equiv i\bmod3$. For $z\ge10^6$, Corollary 1.7 gives
+$|\theta_i(z)-z/2|<0.024z/\log z<z/500$, since $\log(10^6)>12$.
+Set $B=(2\theta_2-\theta_1)/3$, so $|B(z)-z/6|<z/500$. In
+$D=\log I(C)-(\log C)/3$, primes above $n/7$ have residual weights
+$1,2,0,1,2,0$ across six valuation bands. The smaller primes contribute at
+least $-2(\theta_1(n/7)+\log3)/3$, allowing for the prime 3 explicitly.
+Inserting these bounds into the exact inequality in E1.9 gives the result.
+[Bennett et al., Corollary 1.7, pp. 433–434](https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=8)
+
+Lean: no declaration.
+
+In detail, the six bands contribute $\sum_{d=1}^6 c_d B(n/d)$, with
+$(c_1,\ldots,c_6)=(1,1,-2,1,1,-2)$ and zero coefficient at $n/7$.
+The sums of $c_d/d$ and $|c_d|/d$ are $19/20$ and $59/20$ respectively.
+All endpoints satisfy $n/d\ge10^6$, including the tail endpoint $d=7$.
+Using the weaker sum constant 4 for both signs gives
+$$
+\log\frac h{I(h)^3}
+\ \ge\
+n\left[\frac{19}{120}-\frac{59}{10000}
+-\frac{2}{21}\left(\frac12+\frac1{500}\right)\right]-\frac{\log36}{3}.
+$$
+The coefficient is $21971/210000>1/10+1/250$, and $n/250>2>\log(36)/3$.
+Run `python3 scripts/geometry/cubic_gcd_bound.py` to check the coefficient
+both from the collected weights and by minimizing over the endpoints of the
+six error intervals.
+
+## Review and scope of task 15
+
+The owner selected the abc branch and delegated the next subproblem. Scores
+for leverage, feasibility, partial results and formalization were respectively
+$(5,5,5,3)$ for refereeing E1.6, $(5,4,5,2)$ for the remaining degrees in
+K64, and $(3,4,3,3)$ for sharpening the constants in K65. The task pursued the
+first two. Fresh-context AI referees passed the proofs of E1.6–E1.10. The
+claims database records the scope and findings of each review. No human review
+or Lean verification of these five claims is recorded. In pinned Mathlib,
+`Nat.pow_dvd_iff_dvd_floorRoot` expresses the divisibility property of $G_k$.
+The analytic steps use quantitative prime estimates from the cited papers.
+
+**Precise link to Erdős problem 399.** Under abc, at sufficiently large $n$
+the remaining cases with degree at least three are cubic sums, cubic differences
+and quartic differences. The cubic bounds restrict their possible common
+divisors. Finiteness for these three families remains open here. [Problem 399](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB399%C2%BB/)
 
 ## Verification of E1.1–E1.5
 
