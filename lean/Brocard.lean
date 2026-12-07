@@ -166,6 +166,7 @@ import Brocard.Modular.SignatureRank
 import Brocard.Modular.SquareNormShifts
 import Brocard.Modular.TerminalExponent
 import Brocard.Modular.UpperBlockResidue
+import Brocard.Modular.WeightedBudget
 import Brocard.Probability.CellRecoversHit
 import Brocard.Probability.DyadicRootUnique
 import Brocard.Probability.PersistentSplit
