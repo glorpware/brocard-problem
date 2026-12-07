@@ -3,8 +3,8 @@ import Brocard.Arithmetic.BlockCapacity
 import Brocard.Arithmetic.ExactValuationInterval
 
 /-!
-Claim A8.40: Legendre's valuation bound majorizes log B_q / n by a
-weighted reciprocal-prime sum.
+Claim A8.40: if n>0 and n!=4N, then log B_q(n)/n ≤ sum_{p≤n, p=q or p≡1 mod q} log p/(p−1),
+where the sum is over primes only.
 -/
 
 namespace Brocard.OddCapacity

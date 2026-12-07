@@ -2,8 +2,10 @@ import Mathlib
 import Brocard.Arithmetic.WeightedPrefixStep
 
 /-!
-Claim A8.42: discrete partial summation transfers a prefix bound
-alpha*k + beta*sqrt(k) to a reciprocal-weighted tail bound.
+Claim A8.42: let w(i)≥0, m≥1 and α,β≥0. Write P(j)=sum_{0≤i≤j} w(i), with P(j)≤αj+β√j for
+all j≥m. Then for any integer n≥m,
+
+    sum_{m<i≤n} w(i)/i ≤ α(1+log n−log m)+2β/√m.
 -/
 
 namespace Brocard.OddCapacity

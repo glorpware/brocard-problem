@@ -3,8 +3,7 @@ import Brocard.Arithmetic.BlockCapacity
 import Brocard.Arithmetic.ForcedLinearBlock
 
 /-!
-Claim A8.30: the full product of forced linear blocks divides the linear
-factor, giving the generalized capacity inequality.
+Claim A8.30: for odd prime q in the normalized setting, D_q^(2q)≤2^(2q+1)N.
 -/
 
 namespace Brocard.OddCapacity

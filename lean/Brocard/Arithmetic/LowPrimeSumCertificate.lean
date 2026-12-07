@@ -1,12 +1,13 @@
 import Mathlib
 
 /-!
-Claim A8.38: for q in {5, 7, 11, 13}, the rational sum over primes p ≤ 1024 with p = q or
-p ≡ 1 (mod q) of 7(⌊log₂ p⌋ + 1)/(10(p − 1)) is less than 9/5.
+Claim A8.38: for q in {5,7,11,13}, the exact rational sum over the primes p≤1024 with p=q or
+p≡1 (mod q) of 7(floor(log₂ p)+1)/(10(p−1)) is less than 9/5.
 
 The kernel evaluates the sum (`decide +kernel`, no extra axioms) after two rewrites it can
 compute: `Nat.log 2` becomes a structural halving count, and primality becomes trial
-division by the primes up to 31, a set that contains every prime below 1024.
+division by the primes up to 31, which is exact below 1024 because every composite number
+below 1024 has a prime factor at most 31.
 -/
 
 namespace Brocard.OddCapacity

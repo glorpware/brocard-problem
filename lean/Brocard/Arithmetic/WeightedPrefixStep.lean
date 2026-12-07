@@ -1,8 +1,10 @@
 import Mathlib
 
 /-!
-Claim A8.41: one discrete partial-summation step under a linear plus
-square-root prefix bound.
+Claim A8.41: let r>0, α,β≥0 and P≤αr+β√r. Then
+
+    P/r − P/(r+1) ≤ α(log(r+1)−log r)
+                      + 2β(1/√r−1/√(r+1)).
 -/
 
 namespace Brocard.OddCapacity

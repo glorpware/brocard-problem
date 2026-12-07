@@ -13,8 +13,8 @@ conversation. Nothing from it counts as established until it has been checked he
 
 The mathematics, the text, the code and the Lean proofs here were written by AI models:
 first in the ChatGPT conversation, then converted and reworked by Claude. OpenAI ChatGPT
-developed the abc branch (E1) and supplied AI referee reviews; Claude refereed E1.6–E1.10
-again.
+developed the abc branch (E1) and the odd-exponent results (A8.20–A8.45) and supplied
+AI referee reviews; Claude refereed E1.6–E1.10 again and made the A8 Lean proofs build.
 **No person has checked them.** What a machine has checked: claims marked `formalized` build in Lean with
 only the standard axioms (this checks the Lean statement, not that the English translation
 matches it). Claims marked `computed` agree between two methods over a stated range, and
@@ -29,10 +29,11 @@ Converted: all 12 responses. Subsequent research iterations 13–16: A8.20–A8.
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
   the replayed dual A8.36 scan covers smaller n. Thus only q=3 can remain for normalized
   odd-prime-power neighbors, if the written argument is accepted (A8.37–A8.45).
-  Published theorem statements were inspected; seven Lean drafts include the conditional
-  final contradiction but not the full analytic assembly. No build or audit yet.
+  Published theorem statements were inspected. The conditional final contradiction
+  (A8.44) is checked in Lean; the analytic assembly that supplies its hypotheses is not,
+  and no independent review is recorded.
 
-- **Uniform odd-exponent bound (written proof, uncompiled Lean drafts):** for a normalized
+- **Uniform odd-exponent bound (checked in Lean):** for a normalized
   odd-prime-power neighbor and L=ceil(log₂ n)≥4, (q−1)(L−3)≤L(L+1)+2, in particular
   q≤2L for n>128 (A8.31–A8.35). Elementary cyclotomic and dyadic bounds, no prime-
   distribution assumption. Dual scans through n=10^6 cover all odd prime q, leaving
@@ -40,13 +41,12 @@ Converted: all 12 responses. Subsequent research iterations 13–16: A8.20–A8.
 
 - **Large odd prime exponents (computed filter):** through n = 10^7, two integer-only
   methods agree on 101,335 valuation candidates with q > 2ceil(log₂ n); tests at
-  7, 11, 13, 17 leave none. The implication uses A8.24–A8.25. Five Lean proof drafts
-  were added, but none has been compiled or axiom-audited.
+  7, 11, 13, 17 leave none. The implication uses A8.24–A8.25, which are checked in Lean.
 
 - **Cubic normalized neighbors (computed filter):** through n = 10^6, two integer-only
   capacity scans leave the same nine indices, all below 350, and exact residual checks
-  find none. The finite exclusion uses an elementary written proof (A8.20) not yet
-  independently reviewed or Lean-checked; the unrestricted conjecture remains open.
+  find none. The finite exclusion uses A8.20, the case q = 3 of the Lean-checked A8.29–A8.30
+  (not yet stated as its own Lean corollary); the unrestricted conjecture remains open.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
 - **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below

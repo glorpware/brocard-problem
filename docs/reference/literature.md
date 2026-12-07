@@ -193,3 +193,16 @@ For task 14 (E1.6):
 - L86. Yi Liu (2013), *Brocard’s problem and variations*, MSc thesis, University of Waikato. §3.4.4, Theorem 3.12, gives the square-sum classification including zero coordinates. [Full text](https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/0f8185a1-1b08-4012-9edb-96f16ac09900/content#page=39)
 - L50. Michael A. Bennett, Greg Martin, Kevin O’Bryant and Andrew Rechnitzer (2018), *Explicit bounds for primes in arithmetic progressions*, Illinois J. Math. 62, 427–532. Corollary 1.7, pp. 433–434, gives the bound for the sum of log primes in a reduced residue class used in E1.9 and E1.10. [arXiv:1802.00085](https://arxiv.org/abs/1802.00085) · [Journal text](https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=8)
 - L11, equation (4), and L152, Theorem 4.2, were checked again for the E1.6 review. E1.8 uses the asymptotic consequence $\theta(x)/x\to1$ of L152.
+
+### Sources for the odd-exponent results A8.20–A8.45
+
+- L47, Theorems 1 and 2, p. 398: statements read in research iteration 16 (a ChatGPT
+  session), not read again in the 2026-12-07 merge review.
+- L153. James Maynard (2013), *On the Brun–Titchmarsh theorem*, Acta Arith. 157(3),
+  249–296. Page 2 states the Brun–Titchmarsh theorem of Montgomery and Vaughan as an
+  unnumbered Proposition: for positive coprime integers a, q and x > q,
+  π(x;q,a) ≤ (2/(1 − log q/log x))·x/(φ(q) log x), equivalently 2x/(φ(q) log(x/q)).
+  Read in arXiv v2 on 2026-12-07 (pages 1–3); the journal data come from the Crossref
+  record, and the published text was not checked. Iteration 16 cited it as
+  "Theorem 1.1" of an Oxford repository copy, which was not opened here.
+  [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)

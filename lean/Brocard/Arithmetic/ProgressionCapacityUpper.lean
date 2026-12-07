@@ -4,8 +4,9 @@ import Brocard.Arithmetic.DyadicSumBound
 import Brocard.Arithmetic.ExactValuationInterval
 
 /-!
-Claim A8.34: elementary upper bound on the cyclotomic capacity for q <= n,
-using spacing 2q, Legendre valuations and dyadic sums.
+Claim A8.34: if n!=4N, q≤n is an odd prime, L≥4 and n≤2^L, then
+
+    B_q^(2q) ≤ 2^(n L (L+1)).
 -/
 
 namespace Brocard.OddCapacity

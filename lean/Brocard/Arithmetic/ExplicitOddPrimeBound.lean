@@ -6,10 +6,11 @@ import Brocard.Arithmetic.NormalizedFactorialLog
 import Brocard.Arithmetic.ExplicitExponentMargin
 
 /-!
-Claim A8.44: normalized odd-prime powers have exponent 3, given the
-two explicit analytic mass upper bounds. The upper bounds are hypotheses:
-their assembly from published prime estimates is a written argument in
-A8.45, not yet linked into Lean.
+Claim A8.44: if n≥10^6, n!=4N, N=u^q v, u≥2, v>0 consecutive to u^q, q an odd prime, and the
+two mass upper bounds of A8.43 hold for M=log B_q(n)/n in their respective ranges, then q=3.
+
+The upper bounds are hypotheses: their assembly from published prime estimates is a written
+argument in A8.45, not yet linked into Lean.
 -/
 
 namespace Brocard.OddCapacity

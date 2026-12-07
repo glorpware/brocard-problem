@@ -2,8 +2,7 @@ import Mathlib
 import Brocard.Arithmetic.BlockCapacity
 
 /-!
-Claim A8.29: a consecutive q-th power factor forces the power capacity
-inequality, for any positive exponent q.
+Claim A8.29: if N=u^q*v, u≥2, q>0, v>0 consecutive to u^q, then N≤2C_q².
 -/
 
 namespace Brocard.OddCapacity

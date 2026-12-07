@@ -1,8 +1,9 @@
 import Mathlib
 
 /-!
-Claim A8.28: masking a natural number's factorization and reconstructing its
-product preserves exactly the selected prime exponents.
+Claim A8.28: for any natural N and decidable predicate P, the product of its selected
+prime-power blocks is nonzero and its factorization is exactly the factorization of N
+filtered by P.
 -/
 
 namespace Brocard.OddCapacity

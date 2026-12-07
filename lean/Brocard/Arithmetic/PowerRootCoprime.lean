@@ -1,8 +1,8 @@
 import Mathlib
 
 /-!
-Claim A8.22: exponentiation by an exponent coprime to Euler's totient
-has no nontrivial root of unity in ZMod M.
+Claim A8.22: for positive integers M,q with gcd(q,φ(M))=1, if a in Z/MZ satisfies a^q=1 then
+a=1.
 -/
 
 namespace Brocard.LargeExponent

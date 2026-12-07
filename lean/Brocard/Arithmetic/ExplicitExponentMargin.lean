@@ -1,8 +1,12 @@
 import Mathlib
 
 /-!
-Claim A8.43: the two explicit analytic mass bounds contradict the
-cyclotomic lower bound for all real q >= 5 in the stated two ranges.
+Claim A8.43: let q,n,ℓ,M be real, q≥5, n≥200, q≤n, ℓ≥13, q≤13 or q≥17, and
+
+    (q−1)(ℓ−2) ≤ (3q−1)/n + 2qM.
+
+There is a contradiction if M≤13ℓ/50+16/25 when q≤13, and (q−1)M≤2q+(41/10)(ℓ−3) when q≥17.
+
 The analytic upper bounds are hypotheses.
 -/
 

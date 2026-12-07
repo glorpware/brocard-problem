@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Claim A8.39: if n! = 4N and n >= 2, log N >= n(log n - 2).
+Claim A8.39: for n≥2 with n!=4N, log N≥n(log n−2).
 -/
 
 namespace Brocard.OddCapacity

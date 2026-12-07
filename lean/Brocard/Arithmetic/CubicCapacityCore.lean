@@ -1,9 +1,10 @@
 import Mathlib
 
 /-!
-Claim A8.27: the size inequalities of A8.20 from the cube and linear
-divisibility statements. The prime-product divisibility bridge is
-not included in this theorem.
+Claim A8.27: suppose N=u³v, u≥2, v>0 consecutive to u³, C>0, u³|C and D|u+1 or D|u−1. Then
+N≤2C² and D⁶≤128N.
+
+The prime-product divisibility bridge is not included in this theorem.
 -/
 
 namespace Brocard.LargeExponent
