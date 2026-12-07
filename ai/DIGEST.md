@@ -1,7 +1,7 @@
 # Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. [h]eur claims unverified.
 P [conjecture] solutions only n=4,5,7; Lean Brocard.Conjecture (=Erdos398); finiteness open
 P1 [formalized] (4,5),(5,11),(7,71)
-P2 [heuristic] reported none <=1e15 (unread)
+P2 [heuristic] reported none <=1e15 (report read)
 P3 [formalized] n<=1000 only (4,5),(5,11),(7,71)
 P4 [heuristic] no other n<=1e5 (scripts removed)
 A [heuristic] ai/A.md

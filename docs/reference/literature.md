@@ -225,3 +225,10 @@ For task 14 (E1.6):
 
 - Juan Arias de Reyna, arXiv:2407.02094v1, https://arxiv.org/html/2407.02094v1, Theorem 11 (15)–(16) and the introduction's bound on the constants (<11). The theorem and hypotheses were reread; the third-derivative application and improved explicit constants are the written assembly A8.54, not a quoted result.
 - L47 Ramaré and Rumely (1996), Theorems 1–2, p.398, rendered page reread for k=1 and k=3. Used in A8.54 with the same conservative bound as A8.50.
+
+## Cubic Wilson offsets and the averaged third-derivative bound, 2026-12-08
+
+- J. S. Milne, *Fields and Galois Theory*, v5.10 (2022), Theorem 5.30, pp. 75–76. The Kummer pairing gives the degree of the extension in A8.60. [Author's notes](https://www.jmilne.org/math/CourseNotes/FT.pdf#page=75)
+- A. V. Sutherland, MIT 18.785 (2021), Lecture 28, Chebotarev's theorem and its natural-density form on p. 8. A8.60 applies it to conjugacy-stable subsets of a group of order 36. [Lecture notes](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=8)
+- A8.61 uses Arias de Reyna, Theorem 11 (15)–(16), and Ramaré–Rumely (L47), Theorems 1–2, p. 398. The new summation over separations and the Fourier coefficient bound are derived in A8.61. [Derivative estimate](https://arxiv.org/html/2407.02094v1) · [Prime progression estimates](https://ramare-olivier.github.io/Maths/rumely.pdf#page=2)
+- L78, Epstein–Glickman, authors' findings on their unrestricted search through 10¹⁵, consulted for the scope comparison; computation not reproduced. [Search report](https://github.com/jhg023/brocard#findings)

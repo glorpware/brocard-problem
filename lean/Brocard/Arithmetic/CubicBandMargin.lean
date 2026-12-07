@@ -4,8 +4,6 @@ import Mathlib
 Claim A8.47: scalar contradiction for the cubic forced-factor logarithmic mass.
 The analytic lower bound on the mass and the logarithmic capacity upper bound
 are hypotheses; neither is proved by this theorem.
-
-Draft: the pinned Lean toolchain was unavailable in the research session.
 -/
 
 namespace Brocard.OddCapacity

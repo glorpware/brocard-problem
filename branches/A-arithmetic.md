@@ -1771,7 +1771,7 @@ cancelling N^16. No estimate for W is included in the Lean theorem.
 For n≥64, N>2^112 follows just from the last 32 factors of 64!,
 all >32. The constant 17/96 is strictly between 1/6 and 3/16.
 
-Lean: `Brocard.OddCapacity.cubic_band_margin` (draft, no build/audit).
+Lean: `Brocard.OddCapacity.cubic_band_margin`. The full pinned build and axiom audit were completed during the A8.61 continuation.
 
 ### A8.48 Two-band inert-prime mass and a quantitative target
 
@@ -2363,13 +2363,13 @@ All full blocks that belong to u³ pass the tests, hence u³|C*;
 N≤2u^6≤2(C*)² by adjacency. This is necessary, not sufficient,
 and no assertion of independence of the prime-unit tests is used.
 
-Lean: `Brocard.OddCapacity.cubic_unit_cube` (draft). Its hypotheses
+Lean: `Brocard.OddCapacity.cubic_unit_cube` (modular core built and audited). Its hypotheses
 are the reduced identity U=w³v and m|u³; take m=p³.
 The prime-free factorization bridge is in the written argument, not
 in this Lean statement. Mathlib current documentation
 (Mathlib.Data.Nat.Factorization.Basic) lists the relevant
 Nat.ordProj_mul_ordCompl_eq_self and Nat.ordCompl_mul declarations;
-the pinned Lean build was not available.
+the original session lacked the pinned toolchain. The A8.61 continuation built and audited the declaration.
 
 **Digit recursion:** for an odd prime p take modulus m=p except
 m=9 when p=3. More generally m is a power of p. Define
@@ -2439,7 +2439,7 @@ arithmetic step from all analytic estimates in A8.50.
 A8.47 then excludes the cube given F>112 log 2 and its
 capacity inequality.
 
-Lean: `Brocard.OddCapacity.explicit_cubic_mass_margin` (draft).
+Lean: `Brocard.OddCapacity.explicit_cubic_mass_margin` (built and audited).
 
 ## A8, continued: third derivatives and a 100-million-index exact scan
 
@@ -2456,11 +2456,13 @@ committed source matches the tested source. Main is not changed.
 
 Plain statement: if n≥2^(2^18), N=n!/4 cannot be u³(u³±1) with
 integer u≥2. The cutoff is still far beyond computational reach.
-This is a written candidate theorem, not independently refereed and
-not Lean-verified. Compared with A8.50, its exponent log₂ of the cutoff
+The original written candidate theorem received independent AI review in the
+A8.61 continuation. The analytic argument has no Lean proof. Compared with A8.50, its exponent log₂ of the cutoff
 is smaller by a factor of 4096. The improvement is obtained by reducing
 the derivative order from twelve to three, not by extrapolating the
 finite scans.
+
+Proof idea: the shorter frequency range permits third derivatives. Applying Cauchy in the longer variable gives a power saving after the Type II sum.
 
 **Self-audit of the previous method.** Rechecked the statement of
 Arias de Reyna, arXiv:2407.02094v1, Theorem 11 (15)–(16), and its
@@ -2718,7 +2720,7 @@ therefore at t≥2^17 its product with t exceeds (1/6)t+45.
 Subtract 44 and multiply by n≥0, using the two mass hypotheses.
 This is the numerical core of A8.54 only.
 
-Lean: `Brocard.OddCapacity.third_derivative_cubic_margin` (draft).
+Lean: `Brocard.OddCapacity.third_derivative_cubic_margin`. The pinned build and axiom check are recorded below.
 The proof uses norm_num, linarith and multiplication by a
 nonnegative real, followed by nlinarith. No analytic or
 factorial hypotheses are established by this declaration.
@@ -2847,3 +2849,429 @@ the O(limit) memory bottleneck in the plateau method, though
 a much larger prime sieve and a separately verified algorithm
 would still be required. No claim has been made for that
 unimplemented extension.
+
+## A8 continuation on 2026-12-08
+
+The following results concern the normalized cubic factor of a Brown solution.
+Write N=n!/4 and f(t)=t⁶−t³. Both orientations correspond to f(t)=N
+with a signed integer t of absolute value at least 2.
+
+### A8.57 Complete modular test from the forced linear factor
+
+Plain statement: for an integer N>0, let e_p=v_p(N). Let D be the product of p^e_p
+over primes p≡2 (mod 3) with 3∤e_p. In a normalized cubic solution
+choose t=u for N=u³(u³−1), and t=−u for N=u³(u³+1), where u≥2.
+Write f(T)=T⁶−T³, so f(t)=N. Suppose D>1.
+
+Then t belongs to a unique residue class r_k modulo D^k among classes
+r≡1 (mod D) satisfying f(r)≡N (mod D^k), for every k≥1. In
+particular, with least nonnegative residues,
+
+    r_1=1,
+    r_2=1+D (((N/D)·3⁻¹) mod D),
+    r_(k+1)=r_k+D^k ((((N−f(r_k))/D^k)·3⁻¹) mod D).
+
+Here 3⁻¹ is the inverse of 3 modulo D. If s_k=min(r_k,D^k−r_k),
+a necessary size condition is 7 s_k^6≤8N.
+
+Proof idea: A prime p in D cannot divide t, since then p∤t³−1
+and e_p=3v_p(t). Thus p^e_p divides t³−1. Since 3 is coprime
+to p−1, the only cube root of 1 modulo p is 1, including for p=2.
+It follows that t²+t+1≡3 modulo p, so this quadratic factor is a
+p-unit. Consequently p^e_p divides t−1, and taking the product
+gives D|t−1.
+
+Start with r_1=1. Fix a class r=r_k and put M=D^k. Its lifts
+modulo MD have representatives r+Mj for 0≤j<D. Expanding the
+polynomial gives
+
+    f(r+Mj)≡f(r)+Mj(6r⁵−3r²)≡f(r)+3Mj (mod MD).
+
+The terms of degree at least two in Mj vanish since D|M, and
+r≡1 modulo D. Hence 3j≡(N−f(r))/M modulo D. As (3,D)=1,
+this determines the displayed unique lift. All possible integer
+representatives of r_k have absolute value at least s_k. For
+t≥2 one has N=t⁶(1−1/t³)≥7t⁶/8. For t≤−2 one has N>t⁶.
+Combining these inequalities proves the necessary size test.
+
+**Finite converse.** For any N≥3 with D>1, choose any k with D^k>N.
+Then a signed cubic solution with |t|≥2 exists if and only if
+7s_k⁶≤8N. To prove sufficiency take an integer z congruent to r_k of
+least absolute value s_k. One has 0≤f(z) for every integer z, and
+
+    f(z)≤s_k⁶+s_k³≤8N/7+sqrt(8N/7)≤2N,
+
+since 8N/7≤(6N/7)^2 for N≥2. As f(z)≡N modulo D^k and
+|f(z)−N|≤N<D^k, equality f(z)=N follows. The values at z=0,1,−1
+are 0,0,2, so N≥3 ensures |z|≥2. At smaller depths the one-sided
+rejection remains valid. If D^k>2(8N/7)^(1/6) there is at most one
+possible signed representative in the necessary size interval, which
+can instead be tested directly in f.
+
+**Availability for factorials.** In fact D>1 for every N=n!/4 with n≥4.
+For n≥625 use the all-x bound for θ(x;3,2) derived from Ramaré–Rumely
+in A8.50, Step 4. It yields
+
+    θ(n;3,2)−θ(n/2;3,2)≥(491/2000)n−6 sqrt(n)>0.
+
+Indeed the main-term difference is n/4, the linear errors sum
+to 9n/2000, and the square-root errors total at most 6 sqrt(n).
+The strict inequality follows from sqrt(n)≥25. Thus some p≡2
+(mod 3) lies in (n/2,n], where v_p(N)=1. For 5≤n<625 the
+intervals [p,2p−1] for p in 5,11,17,29,53,101,197,389 cover every
+index except 10. At n=4 the 2-exponent of N is 1, and at n=10
+the 5-exponent is 2. The criterion therefore applies at every
+factorial index n≥4. For n≥22500 the same bound gives log D>n/5
+since sqrt(n)≥150, and therefore D^ceil(5 log n)>n^n>N. This
+bounds the number of lifting steps for a given large n. The integers
+in those steps can be as large as the factorial itself, and the
+argument gives no bound on the indices needing testing.
+
+This is the elementary simple-root lifting argument for the single
+forced class. A8.51 treats the different case of a prime dividing
+the cube base. The estimate here depends on the actual residues of
+N and gives no uniform lower bound on s_k as a function of n. D=1
+provides no residue information. The factorial instance is N=n!/4.
+
+### A8.58 Uniqueness of the signed cubic lift on the forced class
+
+Plain statement: for integers D coprime to 3 and x,y≡1 mod D, f(x)≡f(y) mod Dᵏ if and only if x≡y mod Dᵏ, for every natural k. For integers t=1+Dh and N=f(t), one has
+D³ ∣ 9(t−1)−3N+4N². When 3 is coprime to D>1 this determines t modulo D³
+as 1+(3N−4N²)·9⁻¹. The first-order formula, for N=Dq and D nonzero,
+is D ∣ q−3h. Neither polynomial identity requires primality of D.
+
+Proof idea: factor f(x)−f(y)=(x−y)(x²+xy+y²)(x³+y³−1). The last two factors have product 3 mod D, hence coprime to D and Dᵏ. Cancellation gives the equivalence. For the next two congruences expand f(1+z)=3z+12z²+19z³+15z⁴+6z⁵+z⁶ and substitute z=Dh.
+In 9z−3f(1+z)+4f(1+z)² the coefficients through degree two vanish.
+Division of the first-order expansion by D gives the quotient formula.
+
+Lean: `Brocard.OddCapacity.cubic_lift_unique`, with
+`cubic_quadratic_lift`,
+`cubic_linear_lift_remainder`, `cubic_linear_lift_quotient` and
+`cubic_neighbor_discriminant` in the same module.
+
+### A8.59 Modular certificates for the nine joint A8.56 survivors
+
+The script scripts/arithmetic/cubic_linear_lift.py determines the first
+k≤3 for which 7s_k^6>8N at each of the nine candidates from A8.56.
+It checks every computed root by two procedures. The first constructs
+D by Eratosthenes and Legendre, then uses the displayed recursion with
+base D. The second trial-divides the exact integer N, enumerates every
+base-p digit at each lifting step for each prime p dividing D, tests the
+original polynomial modulo the next prime power and assembles the
+unique roots by the Chinese remainder theorem. The two methods agree
+on D, the complete canonical root and the modulus at each tested depth.
+The size test uses exact integers. Bit lengths below abbreviate only
+the presentation.
+
+    n    first rejecting k   bits(D)   bits(s_k)
+    15          3                  4           8
+    26          2                 16          31
+    40          2                 18          35
+    41          2                 23          42
+    160         2                103         202
+    282         2                295         588
+    283         2                295         589
+    346         2                399         795
+    347         2                407         813
+
+For n=15, D=11. At depth two r_2=100 modulo 121, so s_2=21.
+At depth three r_3=221 modulo 1331, so s_3=221 and
+7·221⁶>8·(15!/4). On the other eight candidates depth two suffices.
+The script also exhaustively enumerates the forced class at all of
+324 small test settings, and checks the signed solution and size
+bound through depth three in 72 negative and 71 positive synthetic
+examples with D>1 and 2≤|t|≤100. For every 3≤N≤5000 with D>1,
+the size criterion at the first k satisfying D^k>N was compared
+against direct enumeration of both signed polynomial values.
+
+Run: python3 scripts/arithmetic/cubic_linear_lift.py. This is an
+alternative certificate for the existing nine candidates, and covers
+no additional index beyond the A8.56 range. No assumptions on the
+distribution of roots across n or p enter this computation.
+
+### A8.60 Joint cubic obstructions at the Wilson offsets two and three
+
+Plain statement: let p>3 be prime. Test the congruence 4t³(t³−1)≡n! (mod p)
+separately at n=p−2 and n=p−3. The following are natural densities
+among rational primes. The counts in the last column use 3<p≤1,000,000.
+
+| Outcome modulo p | Natural density | Prime count |
+| --- | ---: | ---: |
+| Both indices excluded | 5/9 | 43,622 |
+| Only p−2 excluded | 1/18 | 4,326 |
+| Only p−3 excluded | 1/9 | 8,745 |
+| Neither excluded | 5/18 | 21,803 |
+
+At each offset a global normalized cubic neighbor gives a signed integer t
+satisfying the congruence. Thus a failed test rules it out. As in I3.3 the
+ordinary quadratic test has identical outcomes for the two offsets. The
+cubic tests differ on a set of primes of density 1/6. The table counts
+solubility in the residue field. A passing prime supplies no global solution.
+The relevant factorial indices satisfy n≥4; dropping p=5 has no effect on the densities.
+
+Proof idea: put x=t³. Wilson's theorem gives (p−2)!≡1 and (p−3)!≡−1/2.
+The two quadratics in x have discriminants 2 and 1/2 after writing
+(2x−1)²=1+n!. If 2 is a nonsquare, both fail. If 2 is a square and p≡2
+(mod 3), the cube map is bijective, so both pass. These prime sets have
+densities 1/2 and 1/4 by the quadratic and biquadratic splitting laws.
+
+For the remaining primes use K=ℚ(s,ζ₃), s²=2, of degree four. For the
+first offset the two roots in x are a=(1+s)/2 and b=(1−s)/2. For the
+second they are a/s and −b/s. The classes of a,b are independent in
+K×/K×³. Indeed 7 splits completely in K, and at primes over 7 where
+s reduces to 3 and −3, the reductions of (a,b) are respectively
+(2,−1) and (−1,2). Both are units at either prime. If aⁱbʲ were a
+cube in K, its cube root would be a local unit and reduce to a cube.
+As −1 is a cube and 2 is a noncube in 𝔽₇, the first reduction forces
+3|i and the second 3|j.
+
+Set L=K(∛a,∛b). Kummer theory now gives H=Gal(L/K)≅(ℤ/3ℤ)², acting
+independently on the two radicals. Every automorphism of K over ℚ permutes
+a,b, and K contains the cube roots of unity. Hence L/ℚ is Galois of
+degree 36. For an unramified prime splitting in K, identify its two cubic
+characters with exponents i,j modulo 3, using a common ζ₃. The first
+offset passes iff i=0 or j=0. In additive cube classes [ab]=−4[s]=−[s],
+since ab=−s⁻⁴. The character exponents of a/s and −b/s are therefore
+j−i and i−j. The second offset passes iff i=j.
+
+Among the nine elements of H the numbers in the four rows of the table
+are 2,2,4,1. These subsets are stable under conjugation in Gal(L/ℚ):
+the two characters can be interchanged or simultaneously inverted. Each
+subset contributes its size divided by 36, by the natural-density
+Chebotarev theorem. The nonsquare primes add 18/36 to the first row,
+and the split-square primes with bijective cube map add 9/36 to the last.
+Discarding the finitely many ramified primes leaves the densities unchanged.
+The density is relative to primes p, not to all integer factorial indices.
+
+For example, at p=7 the indices 5 and 4 both have n!+1 a square over the integers. The cubic congruence has roots t=3,5,6 modulo 7 for n=5 and none for n=4. At p=79 the opposite outcome occurs: only p−3 passes.
+
+The script scripts/arithmetic/cubic_wilson_pair.py used independent
+factorial residues and enumeration of every t modulo p for all 667 primes
+3<p≤5000. For every one of the 78,496 primes in the table, two further methods agreed
+on both outcomes. The first exponentiates in 𝔽ₚ[s]/(s²−2) and checks the
+equal-character criterion at every completely split base prime. The second
+tests whether gcd(Xᵖ−X, X⁶−X³−c/4) has positive degree, using c=1 or −1/2
+from Wilson's theorem. It performs Euclidean division over 𝔽ₚ. To compute
+the remainder of Xᵖ, reduce powers of Y=X³ using Y²=Y+c/4. The gcd method
+uses neither of the character conditions. For the 667 primes below 5,000,
+direct factorial enumeration agreed with both.
+
+References for the field degree and the natural-density theorem are
+Milne, *Fields and Galois Theory*, v5.10, Theorem 5.30, and Sutherland,
+MIT 18.785 (2021), Lecture 28, pp. 6–8. The independence at 7 and
+the four row counts are derived above.
+
+### A8.61 Cubic tail bound by averaging third derivatives over separations
+
+Plain statement: If log n ≥ 13500, neither N = u³(u³+1) nor
+N = u³(u³−1) is possible for integers u ≥ 2, where N = n!/4.
+In particular n ≥ 2^20000 suffices. All logarithms are natural.
+The full argument is a written derivation reviewed by a separate AI mathematical reviewer. The Lean scalar lemma A8.62 checks the final real inequality.
+
+Proof idea: select primes p ≡ 2 (mod 3) in the disjoint bands
+
+    I₂ = (n^(17/40), n^(12/25)],    I₁ = (n^(1/2), n^(24/25)].
+
+Legendre's formula has exactly two and one nonzero terms,
+respectively. The strict lower endpoint of I₁ excludes p = √n.
+The total logarithmic width is (103/200)t, where t = log n. Let
+W be the sum of v_p(n!) log p over the primes in these bands
+with p ≡ 2 (mod 3) and 3 ∤ v_p(n!). Write F = log N. All
+primes in the bands exceed 2.
+
+**Phase estimates.** Put H = 2^24 and e(z) = exp(2πiz). Fix a
+nonzero integer vector (t₁,…,tᵣ) with |tⱼ| ≤ H in band Iᵣ.
+For a subinterval J of a dyadic block (P,2P] ∩ Iᵣ, set
+
+    f(x) = (n/3) Σⱼ tⱼ x^(−j) + kx/3,    k = 0,1,2.
+
+Put j₀ = min{j : tⱼ ≠ 0} and T = nP^(−j₀). Every nonempty
+block satisfies n^(17/40)/2 ≤ P ≤ n. The upper endpoint in I₁
+gives T ≥ n^(1/25). In I₂, P ≤ n^(12/25) gives the same
+bound even for j₀ = 2. Also P ≥ 128H since (17/40)t − log 2
+exceeds 31 log 2 for t ≥ 13500.
+
+Use the Type I and Type II intervals of A8.54. In Type I,
+M = P/a ≥ √P, g(x) = f(ax) and A = T. In a Type II block,
+choose the longer dyadic scale M. Then P/4 ≤ ML ≤ 2P,
+M ≥ √P/2 and L ≥ P^(1/4)/4. For each ordered pair of distinct
+integers l₁,l₂ in (L,2L], set Δ = |l₁−l₂|, A = TΔ/L
+and g(x) = f(xl₁)−f(xl₂). In both types A ≤ T and therefore
+
+    M ≥ 2^(−3/2) n^(17/80),
+    A M^(−3) ≤ 8 n P^(−5/2) ≤ 2^6 n^(−1/16).
+
+For each nonzero separation, including Δ = 1, the third
+derivative has constant sign and satisfies
+
+    2^(−8) A M^(−3) ≤ |g'''(x)| ≤ 2^10 H A M^(−3).
+
+Here are the constants from A8.54. If j₀ = 1 and j = 2 occurs,
+the derivative term ratio is at most 4H/P in Type I and
+8H/(ML) ≤ 32H/P in Type II. The latter follows by factoring
+l₁^(−2)−l₂^(−2). For the leading term use x ∈ (M,2M] and
+
+    jΔ/(2L)^(j+1) ≤ |l₁^(−j)−l₂^(−j)| ≤ jΔ/L^(j+1).
+
+The Type II lower leading coefficients before cancellation,
+relative to A M^(−3), are at least (P/(ML))/32 for j₀ = 1
+and (P/(ML))²/16 for j₀ = 2. Both are at least 1/64. The
+upper leading coefficient is at most 256H since P/(ML) ≤ 4.
+In Type I the corresponding lower and upper coefficients are
+1/8 and 8H. Retaining half the leading term and allowing
+twice it above proves the stated bounds. The linear twist
+contributes zero to the third derivative.
+
+Let B = 1 in Type I and B = (L/Δ)^(1/4) ≥ 1 in Type II.
+Apply Arias de Reyna's Theorem 11 (15)–(16) to g or −g on
+each real interval (X,X+Y] with floor(Y) > 3. After
+multiplication by Y and division by M, the three terms are
+bounded respectively by
+
+    11 (2^18 H/M)^(1/4),
+    11 (2^34 H²)^(1/6) n^(−1/96),
+    44 n^(−1/100) B.
+
+The powers of Y after multiplication are 3/4, 1 and 1/4, so
+Y ≤ M suffices on all subintervals. The first term uses
+M^(−1/4) ≤ 2^(3/8) n^(−17/320). With H = 2^24, each term
+is at most C₀ n^(−1/100) B, where C₀ = 2^18. For floor(Y)
+≤ 3 there are at most five integer points and 5/M obeys the
+same bound. The block and product restrictions give the
+half-open intervals used in A8.54.
+[Arias de Reyna, Theorem 11](https://arxiv.org/html/2407.02094v1)
+
+**Summing the separations.** Apply Cauchy's inequality to
+the sum over m ∈ (M,2M] and expand in l ∈ (L,2L]. The
+square of the product of coefficient bounds is at most
+(log(2P))² in either orientation, as in A8.54. There are
+at most 2L diagonal pairs, each with inner sum at most 2M
+in modulus. For each l₁ there are at most two choices of
+l₂ at a given positive integer separation h. Therefore
+
+    Σ_{l₁ ≠ l₂} (L/|l₁−l₂|)^(1/4)
+      ≤ 4 L^(5/4) Σ_{1 ≤ h ≤ L} h^(−1/4)
+      ≤ (16/3)L² < 6L².
+
+The sum over h is bounded by integrating x^(−1/4) from zero
+to floor(L). Cauchy's factor 2M then gives the following
+bound on a Type II block S.
+
+    |S|² ≤ (ML log(2P))² (8/L + 12 C₀ n^(−1/100)).
+
+We have 8/L ≤ 32·2^(1/4)n^(−17/160) ≤ 40 n^(−1/100).
+Since sqrt(40+12C₀) < 2^11, each block has modulus at most
+2^12 P log(2P) n^(−1/200). The at most (4 log(2P))² blocks
+contribute at most 2^16 P (log(2P))³ n^(−1/200).
+
+The truncated Vaughan identity and the Type I harmonic sums of
+A8.50 bound both Type I terms together by
+6 C₀ P (log(2P))² n^(−1/100). The short von Mangoldt term is
+empty. Removing higher prime powers costs at most
+4 sqrt(P) (log(2P))² ≤ 8 P (log(2P))³ n^(−1/200), since
+P^(−1/2) ≤ sqrt(2) n^(−17/80). As 2^16+6C₀+8 < 2^21,
+the sum over primes on every subinterval has modulus at most
+
+    K P (log(2P))³ n^(−1/200),     K = 2^21.
+
+Averaging the three linear twists selects p ≡ 2 (mod 3).
+Partial summation against 1/p costs at most 2/P per block.
+At most 4 log(2n) blocks meet a band and log(2P) ≤ log(2n).
+The weighted, residue-restricted phase sum on one band has
+modulus at most 8K (log(2n))^4 n^(−1/200).
+
+**Fourier and progression errors.** Each one-dimensional ramp
+of A8.50 has variation 2. Integration by parts thus bounds its
+nonzero Fourier coefficients by |aₕ| ≤ 1/(π|h|) ≤ 1/|h|.
+Since |a₀| ≤ 1, summing to H gives
+Σ_{|h|≤H}|aₕ| ≤ 3+2 log H < 40. The minorant adds at most
+six products of at most two ramp truncations, then subtracts
+1/256 from the constant term. By the triangle inequality the
+sum of the absolute values of the nonconstant coefficients is
+at most 6·40² < 2^14. The constant coefficient remains between
+2/3−1/128 and 1. The pointwise minorant of A8.50 applies,
+including the vanishing of the ramps at grid boundaries. The
+total oscillatory error in each band has modulus bounded by
+
+    2^38 (log(2n))^4 n^(−1/200) < 1.
+
+Indeed its logarithm is at most 38 log 2 + 4 log(t+1) − t/200.
+At t₀ = 13500, use 13501 < 2^14 and log 2 < 7/10 to bound
+the positive terms by 94(7/10) = 65.8 < 67.5. The expression
+decreases for t ≥ t₀ since 4/(t+1) < 1/200.
+
+Theorems 1–2 of Ramaré and Rumely give
+|θ(x;3,2)−x/2| ≤ (3/1000)x + 3 sqrt(x) for x ≥ 1.
+Partial summation on (Y,Z] as in A8.50 retains the estimate
+
+    Σ_{Y<p≤Z, p≡2 (mod 3)} (log p)/p
+        ≥ (497/1000) log(Z/Y) − 6/1000 − 12/sqrt(Y)
+        ≥ (497/1000) log(Z/Y) − 1
+
+when Y ≥ 256. Both lower band endpoints exceed 256. The same
+paper gives θ(n) ≤ 2n for n ≥ 10^10.
+[Ramaré and Rumely, Theorems 1–2, p. 398](https://ramare-olivier.github.io/Maths/rumely.pdf#page=2)
+
+Adding the constant and nonconstant contributions, the sum of
+(log p)/p over selected primes is at least γ t − 4, with
+
+    γ = (2/3−1/128)(497/1000)(103/200) = 12951323/76800000.
+
+From v_p(n!) ≥ n/p−1 and θ(n) ≤ 2n we get W ≥ n(γ t−6).
+Also F ≤ nt. Since γ−1/6 = 50441/25600000 > 1/1024 and
+t ≥ 13500, it follows that 6W ≥ F+6n. A8.30 would require
+6W ≤ F+7 log 2, contrary to 6n > 7 log 2. Finally, from
+log 2 = 2 ∫₀^(1/3) dx/(1−x²), integration of 1+x² gives
+log 2 > 2/3+2/81 > 27/40. Thus n ≥ 2^20000 suffices.
+
+
+### A8.62 Scalar margin for the averaged third-derivative bound
+
+Plain statement: with γ=12951323/76800000, n≥0, t≥13500,
+F≤nt and W≥n(γt−6), one has F+6n≤6W.
+
+Proof idea: γ−1/6=50441/25600000>1/1024. Hence
+t/6+1≤γt−6. Multiply by n and use the two hypotheses.
+
+Lean: `Brocard.OddCapacity.narrow_band_cubic_margin`.
+The theorem assumes both bounds on F and W. Establishing the
+bounds for factorials requires the analytic argument in A8.61.
+
+**Verification and remaining range.** A separate AI reviewer checked
+A8.54 against the published derivative and prime-progression estimates,
+including the Vaughan coefficients, Fourier minorant, and endpoint bounds.
+Another checked the changed bands, summation over separations, Fourier
+coefficient norm and numerical cutoff in A8.61 against the papers.
+The checks used the published theorems as inputs. Neither analytic argument
+has been formalized. A8.57 and A8.60 also received separate mathematical
+review. The arithmetic programs and the branch test suite were rerun.
+The full repository compiled with Lean 4.24.0 and the pinned dependencies.
+The generated audit covered all 231 registered declarations. Each used only
+the repository's permitted axioms (propext, Classical.choice and Quot.sound),
+or a subset. A8.47, A8.53, A8.55, A8.58 and A8.62 have formalized statements.
+A8.51 has a built modular lemma; its prime-factorization bridge remains
+a written argument. All 67 Python tests passed, and the project checker
+reported zero errors and zero warnings. The parent workspace rule files
+were unavailable in this environment; the repository instructions and
+the evidence rules in its own checking tools were available.
+
+P2 records an external search for the unrestricted equation: Epstein and
+Glickman report testing the first 10¹⁵ indices. A normalized cubic solution
+gives (2t³−1)²=n!+1, and at n=4,5,7 the positive adjacent factors are
+(2,3),(5,6),(35,36), none a cube. Accordingly the external search, if
+accepted, excludes cubic solutions through its reported range. It was
+not rerun here. The two independent in-repository valuation scans in
+A8.56 cover indices through 10⁸. Even accepting the external computation
+and A8.61 leaves the finite range above 10¹⁵ and below exp(13500) open.
+The local density and the individual-index decision test do not cover
+that range uniformly.
+
+The three diagnostics run from the repository root with the standard
+Python library.
+
+    python scripts/arithmetic/cubic_linear_lift.py
+    python scripts/arithmetic/cubic_wilson_pair.py
+    python scripts/arithmetic/averaged_pair_constants.py
+
+To reproduce the Lean checks with the repository's pinned dependencies,
+run `lake build` and `lake env lean Audit.lean` in `lean/`.

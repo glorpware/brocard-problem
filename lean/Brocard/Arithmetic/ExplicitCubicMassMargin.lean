@@ -3,8 +3,6 @@ import Mathlib
 /-!
 Claim A8.53: rational scalar margin for the explicit cubic cutoff.
 The logarithmic mass lower bound is a hypothesis, not a result of Lean.
-
-Draft, not built or audited.
 -/
 
 namespace Brocard.OddCapacity
