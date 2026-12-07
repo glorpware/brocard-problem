@@ -12,11 +12,13 @@ conversation. Nothing from it counts as established until it has been checked he
 ## AI disclosure
 
 The mathematics, the text, the code and the Lean proofs here were written by AI models:
-first in the ChatGPT conversation, then converted and reworked by Claude. **No person has
-checked them.** What a machine has checked: claims marked `formalized` build in Lean with
+first in the ChatGPT conversation, then converted and reworked by Claude. OpenAI ChatGPT
+developed the conditional abc branch and supplied independent AI mathematical review.
+**No person has checked them.** What a machine has checked: claims marked `formalized` build in Lean with
 only the standard axioms (this checks the Lean statement, not that the English translation
 matches it). Claims marked `computed` agree between two methods over a stated range, and
-`published` ones cite a page that an AI read. Everything else is unverified.
+`published` ones cite a source an AI read. Claims marked `derived` have a written proof that
+passed an independent hostile-referee review.
 
 ## State
 
@@ -29,6 +31,12 @@ Converted: all 12 responses.
   Dirichlet's theorem, not part of the Lean statement); lemmas about the factors, the Pell
   equation and character matrices. Some conclusions are conditional on published prime
   bounds (A8.8).
+- **Assuming abc (E1.1–E1.5):** only finitely many indices solve Brocard’s equation.
+  More generally, for each η > 0 and all sufficiently large n, every positive integer m
+  and every k ≥ 2 satisfy |mᵏ − n!| ≥ (n!)^(1 − 1/k − η). Consequently, the closest
+  perfect power on each side of n! is eventually the adjacent square. All five Lean
+  declarations passed a targeted build and axiom audit. The proofs give no numerical
+  cutoff. [Proofs and verification](branches/E-geometry.md)
 - **Probability:** two explicit models give the chance at n of roughly 1/(2√n!) or
   2^π(n)/√n! (branch I). These are model outputs (the analysis behind them is unreviewed),
   not facts about any particular n.
@@ -54,9 +62,8 @@ Converted: all 12 responses.
   local tests at primes up to n cannot distinguish the four-factor family (unreviewed).
 - **Elsewhere (branch S):** another repository states in Lean that a 27-state Turing
   machine halts exactly if there is a further solution (read, not built here).
-- **Branches C–G (not Lean-checked):** a counting bound from the literature (C5.1), a
-  refuted approach (D3.3), that the abc conjecture would imply finiteness (E1.1), other
-  models (F) and a list of blocked approaches (G). A search up to n = 10¹⁵ is reported
+- **Other branches:** a counting bound from the literature (C5.1), a refuted approach
+  (D3.3), other models (F) and a list of blocked approaches (G). A search up to n = 10¹⁵ is reported
   elsewhere and was not repeated here (P2).
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or computed (branch H).

@@ -16,7 +16,7 @@ Details were copied from the conversation and may contain errors.
 | L08 | A. M. Naciri (2025), On the Brocard–Ramanujan equation with 7-free integers and prime powers, Integers 25, A71. https://doi.org/10.5281/zenodo.16881781 |
 | L09 | L. V. Peixoto (2026), The Brocard problem: structural invariants, p-adic density, and the generative sieve, preprint. https://arxiv.org/abs/2606.23485 |
 | L10 | D. Berend, C. F. Osgood (1992), On the equation P(x) = n! and a question of Erdős, J. Number Theory 42, 189–193. https://doi.org/10.1016/0022-314X(92)90020-P |
-| L11 | F. Luca (2002), The Diophantine equation P(x) = n! and a result of M. Overholt, Glasnik Mat. 37, 269–273 |
+| L11 | F. Luca (2002), The Diophantine equation P(x) = n! and a result of M. Overholt, Glasnik Matematički 37(57), 269–273. [Publisher’s full text](https://hrcak.srce.hr/file/7833) |
 | L12 | A. Gica, L. Panaitopol (2005), On a problem of Brocard, Bull. London Math. Soc. 37, 502–506. https://doi.org/10.1112/S0024609305004595 |
 | L13 | D. Berend, J. E. Harmse (2006), On polynomial-factorial Diophantine equations, Trans. Amer. Math. Soc. 358, 1741–1779. https://doi.org/10.1090/S0002-9947-05-03780-3 |
 | L14 | A. Dąbrowski, M. Ulas (2013), Variations on the Brocard–Ramanujan equation, J. Number Theory 133, 1168–1185. https://doi.org/10.1016/j.jnt.2012.09.005 |
@@ -168,3 +168,15 @@ Read in this repository: the Formal Conjectures statement `Erdos398.erdos_398`
 (commit 7db2ea3b), which claim P copies. For response 12, on 2026-12-06: the READMEs
 L144, L146 and L148, the theorem statements in L145 with
 the header of `Cryptids/Brocard27.lean` and `formalization.yaml` from the same repository, and the first three pages of L147.
+
+For the abc branch (2026-12-07), the following sources were read.
+
+- L11, Proposition 1, p. 270 and equations (4), (19)–(21). Setting P(X) = X² − 1 gives E1.1. [Full text](https://hrcak.srce.hr/file/7833)
+- L18, Theorem 1.5, p. 25. Take r = b = A₁ = 1 and f(X) = X² − 1. [DOI](https://doi.org/10.3336/gm.60.1.02) · [Full text](https://hrcak.srce.hr/file/480955)
+- L120, the question dated 30 June 2020. It asks for both adjacent powers at every n ≥ 8. E1.5 treats sufficiently large n under abc. [Question](https://math.stackexchange.com/q/3739723)
+- L150. Jerzy Browkin (2008), *A weak effective abc-conjecture*, Functiones et Approximatio Commentarii Mathematici 39(1), 103–111, §2 and Theorem 6.1. Exact Brocard classification under Browkin’s additional abc(1.8) hypothesis. [DOI](https://doi.org/10.7169/facm/1229696557)
+- L151. David Cushing and J. E. Pascoe (2016), *Powerful numbers and the ABC-conjecture*, arXiv preprint, Theorem 4.1. Fixed-width windows for powerful numbers. [arXiv:1611.01192](https://arxiv.org/abs/1611.01192)
+
+Formal Conjectures supplies the positive-integer, uniform-constant statement in
+`ABC.abc.variants.lt_constant_mul`. E1.1 uses its type as an explicit hypothesis.
+The repository pins Mathlib at v4.24.0. [ABC statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean) · [Pinned primorial bound](https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/NumberTheory/Primorial.lean)

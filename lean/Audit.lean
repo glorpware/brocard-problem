@@ -184,9 +184,13 @@ import Brocard
 #print axioms Brocard.Windows.two_bracket
 #print axioms Brocard.binary_character_linearization
 #print axioms Brocard.eventual_local_square
+#print axioms Brocard.eventually_factorial_power_gap_of_abc
+#print axioms Brocard.eventually_square_bracket_of_abc
 #print axioms Brocard.exists_pell_solution
 #print axioms Brocard.factorial_plus_quartic_of_breusch
+#print axioms Brocard.factorial_power_gap_of_abc
 #print axioms Brocard.factorial_valuation_one_upper_half
+#print axioms Brocard.finite_factorial_add_one_square_of_abc
 #print axioms Brocard.full_modulus_exact
 #print axioms Brocard.index_le_two
 #print axioms Brocard.known_solutions
@@ -200,3 +204,4 @@ import Brocard
 #print axioms Brocard.residual_digits
 #print axioms Brocard.shared_divisor_divides_index
 #print axioms Brocard.solution_iff_consecutive
+#print axioms Brocard.tendsto_log_nearestPowerGap_of_abc

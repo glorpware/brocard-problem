@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Data.Nat.Choose.Factorization
 
 /-!
 Claim A3.4: a prime p with n/2 < p ≤ n divides n! exactly once.

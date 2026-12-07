@@ -65,7 +65,7 @@ INSERT INTO "claims" VALUES('D4',4,'Linear forms in logarithms','heuristic','Blo
 INSERT INTO "claims" VALUES('D5',5,'Subspace theorem','heuristic','Uniformity in the growing prime set is the obstacle.','D-approximation.md',NULL,NULL,NULL,NULL,1);
 INSERT INTO "claims" VALUES('E',6,'Algebraic and arithmetic geometry','heuristic','abc, S-units, curves and norm forms.','E-geometry.md',NULL,NULL,NULL,NULL,1);
 INSERT INTO "claims" VALUES('E1',1,'abc and Szpiro','heuristic','Conditional finiteness from radical bounds.','E-geometry.md',NULL,NULL,NULL,NULL,1);
-INSERT INTO "claims" VALUES('E1.1',1,'abc implies finitely many solutions','heuristic','The abc conjecture implies finitely many solutions: rad(n!/4) is only e^{O(n)} while the factor a+1 is about √(n!).','E-geometry.md',NULL,NULL,NULL,NULL,1);
+INSERT INTO "claims" VALUES('E1.1',1,'abc implies finitely many solutions','published','Assuming the abc conjecture, only finitely many natural numbers n have the property that n! + 1 is a square.','E-geometry.md','Brocard/Geometry/AbcFiniteness.lean','Brocard.finite_factorial_add_one_square_of_abc','draft',NULL,1);
 INSERT INTO "claims" VALUES('E2',2,'S-unit equations','heuristic','Bounds depend on a prime set that grows with n.','E-geometry.md',NULL,NULL,NULL,NULL,1);
 INSERT INTO "claims" VALUES('E3',3,'Frey elliptic curves','heuristic','y² = x(x−a)(x+1) has conductor supported on primes ≤ n.','E-geometry.md',NULL,NULL,NULL,NULL,1);
 INSERT INTO "claims" VALUES('E4',4,'Hyperelliptic curves','heuristic','Chebyshev-factorial equations from higher Pell indices.','E-geometry.md',NULL,NULL,NULL,NULL,1);
@@ -560,6 +560,10 @@ INSERT INTO "claims" VALUES('S2.1',1,'Megatheorems are axioms','published','Pape
 INSERT INTO "claims" VALUES('S3',3,'Factorials modulo a prime','heuristic','The residues of 1!, 2!, …, (p−1)! modulo p.','S-external.md',NULL,NULL,NULL,NULL,12);
 INSERT INTO "claims" VALUES('S3.1',1,'Claimed super-square-root count','heuristic','The number of distinct residues k! mod p, 1 ≤ k < p, is at least of order p^(8/15). An unreviewed manuscript; its Lean part assumes an incidence theorem of Stevens and de Zeeuw.','S-external.md',NULL,NULL,NULL,NULL,12);
 INSERT INTO "claims" VALUES('S3.2',2,'Poisson law in a random model','published','For random sequences with no two equal neighbours, drawn from about n/λ values (0 < λ ≤ 1), the share of n marked values hit exactly k times is close to λ^k e^(−λ)/k! for almost all sequences. It is a statement about the model, not about factorials.','S-external.md',NULL,NULL,NULL,NULL,12);
+INSERT INTO "claims" VALUES('E1.2',2,'Two-sided radical bound for a factorial and a power under abc','derived','Assume abc. For every ε>0 there is K≥1 such that the following holds for all integers n≥0, m≥1, k≥2 with X=m^k distinct from F=n!. Set g=gcd(F,X), H=max(F,X), a=1/(1+ε) and R=rad(F). Then |X−F| ≥ g^(1−a) H^(a−1/k)/(K^a R).','E-geometry.md','Brocard/Geometry/AbcPowerGap.lean','Brocard.factorial_power_gap_of_abc','draft',NULL,13);
+INSERT INTO "claims" VALUES('E1.3',3,'Uniform lower bound for all powers near a factorial under abc','derived','Assume abc. For every real η>0 there is N≥2 such that |m^k−n!| ≥ (n!)^(1−1/k−η) for all n≥N, m≥1 and k≥2.','E-geometry.md','Brocard/Geometry/UniformPowerGap.lean','Brocard.eventually_factorial_power_gap_of_abc','draft',NULL,13);
+INSERT INTO "claims" VALUES('E1.4',4,'Logarithmic distance to the nearest fixed-degree power under abc','derived','For fixed k≥2 let d_k(n) be the minimum of |m^k−n!| over positive integers m. Under abc, log d_k(n)/log(n!) tends to 1−1/k as n tends to infinity.','E-geometry.md','Brocard/Geometry/FixedPowerGap.lean','Brocard.tendsto_log_nearestPowerGap_of_abc','draft',NULL,13);
+INSERT INTO "claims" VALUES('E1.5',5,'The nearest perfect powers on both sides are eventually squares under abc','derived','Assume abc. For all sufficiently large n the nearest positive perfect powers strictly below and above n! are the squares of floor(sqrt(n!)) and ceil(sqrt(n!)), respectively. Neither square has a representation as m^k with k≥3.','E-geometry.md','Brocard/Geometry/NearestPowerSquares.lean','Brocard.eventually_square_bracket_of_abc','draft',NULL,13);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -973,6 +977,12 @@ INSERT INTO "dependencies" VALUES('G20','R1.9');
 INSERT INTO "dependencies" VALUES('G21','R2.4');
 INSERT INTO "dependencies" VALUES('G22','R4.3');
 INSERT INTO "dependencies" VALUES('S1.1','P');
+INSERT INTO "dependencies" VALUES('E1.3','E1.2');
+INSERT INTO "dependencies" VALUES('E1.4','E1.3');
+INSERT INTO "dependencies" VALUES('E1.5','E1.3');
+INSERT INTO "dependencies" VALUES('E1.3','J1.2');
+INSERT INTO "dependencies" VALUES('E1.4','J1.2');
+INSERT INTO "dependencies" VALUES('E1.5','J1.2');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -987,6 +997,12 @@ CREATE TABLE reviews (
     reviewed_on TEXT NOT NULL,
     note TEXT NOT NULL DEFAULT ''
 );
+INSERT INTO "reviews" VALUES(1,'E1.2','hostile-referee','passed','OpenAI ChatGPT, independent fresh-context mathematical referee (2026-12-07)','2026-12-07','The primitive triple and radical estimate work in both orders, including n=1. Cancelling g gives precisely g^(1−a).');
+INSERT INTO "reviews" VALUES(2,'E1.3','hostile-referee','passed','OpenAI ChatGPT, independent fresh-context mathematical referee (2026-12-07)','2026-12-07','Bertrand excludes equality (take p=2 at n=2,3). The primorial loss is absorbed with one N independent of m and k, and a>1/2 permits replacing H by F.');
+INSERT INTO "reviews" VALUES(3,'E1.4','hostile-referee','passed','OpenAI ChatGPT, independent fresh-context mathematical referee (2026-12-07)','2026-12-07','Adjacent powers give d_k ≤ k·2^(k−1)·(n!)^(1−1/k), including floor root 1. For fixed k the logarithmic constant vanishes. E1.3 bounds the liminf for every η.');
+INSERT INTO "reviews" VALUES(4,'E1.5','hostile-referee','passed','OpenAI ChatGPT, independent fresh-context mathematical referee (2026-12-07)','2026-12-07','With η=1/12 all k≥3 give distance ≥F^(7/12)>2√F+1 eventually. Strictness removes ties and higher representations of either bounding square. No cutoff at n=8 follows.');
+INSERT INTO "reviews" VALUES(5,'E1.2','hostile-referee','passed','OpenAI ChatGPT, independent fresh-context mathematical referee (2026-12-07)','2026-12-07','Final endpoint check: n=0 gives F=1 and R=1 (empty product); X≠F forces m≥2. The normalized triple has positive coprime summands.');
+INSERT INTO "reviews" VALUES(6,'E1.4','hostile-referee','passed','OpenAI ChatGPT, independent fresh-context mathematical referee (2026-12-07)','2026-12-07','Final sharper bound: for x=F^(1/k) and r=floor(x)≥1, each of k terms in (x^k−r^k)/(x−r) is ≤x^(k−1) when x>r; 0≤x−r<1 gives d_k≤k F^(1−1/k). Combined with E1.3 this gives the same fixed-k limit.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1787,4 +1803,8 @@ INSERT INTO "sources" VALUES(789,'S3.1','conversation','response 12','section 4,
 INSERT INTO "sources" VALUES(790,'S3.1','paper','L146 X. Hu, factorial-residues-mod-prime','README',1);
 INSERT INTO "sources" VALUES(791,'S3.2','conversation','response 12','section 4, FP-S02',0);
 INSERT INTO "sources" VALUES(792,'S3.2','paper','L147 Cobeli–Pitrop–Zaharescu 2024, non-equal neighboring model','Theorem 1',1);
+INSERT INTO "sources" VALUES(793,'E1.1','paper','L11 Florian Luca (2002), The Diophantine Equation P(x) = n! and a Result of M. Overholt, Glasnik Matematički 37(57), 269–273. https://hrcak.srce.hr/file/7833','Proposition 1, p. 270, with P(X)=X²−1. Equation (4) states abc.',1);
+INSERT INTO "sources" VALUES(794,'E1.1','paper','L18 Saša Novaković (2025), A note on some polynomial-factorial Diophantine equations, Glasnik Matematički 60(80), 21–38. https://doi.org/10.3336/gm.60.1.02','Theorem 1.5, p. 25, with r=b=A₁=1 and f(X)=X²−1.',1);
+INSERT INTO "sources" VALUES(795,'E1.2','paper','L11 Florian Luca (2002), The Diophantine Equation P(x) = n! and a Result of M. Overholt, Glasnik Matematički 37(57), 269–273. https://hrcak.srce.hr/file/7833','Equation (4) for the abc input. Equations (19)–(21) illustrate radical estimates.',1);
+INSERT INTO "sources" VALUES(796,'E1.5','web','L120 Peter (2020), Perfect powers nearest to factorials, Mathematics Stack Exchange. https://math.stackexchange.com/q/3739723','Question of 30 June 2020. Source of the n≥8 question only.',1);
 COMMIT;
