@@ -13,7 +13,8 @@ conversation. Nothing from it counts as established until it has been checked he
 
 The mathematics, the text, the code and the Lean proofs here were written by AI models:
 first in the ChatGPT conversation, then converted and reworked by Claude. OpenAI ChatGPT
-developed the conditional abc branch and supplied independent AI mathematical review.
+developed the abc branch (E1) and supplied AI referee reviews; Claude refereed E1.6–E1.10
+again.
 **No person has checked them.** What a machine has checked: claims marked `formalized` build in Lean with
 only the standard axioms (this checks the Lean statement, not that the English translation
 matches it). Claims marked `computed` agree between two methods over a stated range, and
@@ -34,8 +35,8 @@ Converted: all 12 responses.
 - **Assuming abc (E1.1–E1.5):** only finitely many indices solve Brocard’s equation.
   More generally, for each η > 0 and all sufficiently large n, every positive integer m
   and every k ≥ 2 satisfy |mᵏ − n!| ≥ (n!)^(1 − 1/k − η). Consequently, the closest
-  perfect power on each side of n! is eventually the adjacent square. All five Lean
-  declarations passed a targeted build and axiom audit. The proofs give no numerical
+  perfect power on each side of n! is eventually the adjacent square. All five are
+  checked in Lean, with abc as an explicit hypothesis. The proofs give no numerical
   cutoff. [Proofs and verification](branches/E-geometry.md)
 - **Sums and differences of equal powers (E1.6–E1.8).** Assuming abc, every
   positive-base representation n! = xᵏ ± yᵏ with k ≥ 5 requires
@@ -47,8 +48,8 @@ Converted: all 12 responses.
   dividing n!. If n ≥ 7,000,000 and n! = x³ ± y³ for positive integers x,y,
   then gcd(x,y) < G exp(−n/10), unconditionally. The proof uses the primes
   congruent to 2 modulo 3 that must divide the sum or difference of the
-  reduced bases. E1.6–E1.10 passed independent AI proof review and have no
-  Lean declarations. [Proof and explicit constants](branches/E-geometry.md#e19-the-common-divisor-in-cubic-representations)
+  reduced bases. E1.6–E1.10 passed two independent AI proof reviews (ChatGPT and
+  Claude) and have no Lean declarations. [Proof and explicit constants](branches/E-geometry.md#e19-the-common-divisor-in-cubic-representations)
 - **Probability:** two explicit models give the chance at n of roughly 1/(2√n!) or
   2^π(n)/√n! (branch I). These are model outputs (the analysis behind them is unreviewed),
   not facts about any particular n.

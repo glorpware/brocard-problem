@@ -221,9 +221,9 @@ The known counterexample $10!=48^4-36^4$ is consistent with the cap. This
 bound concerns large factorial indices. E1.7 below uses the square case in the
 original paper L30.
 
-**Verification.** A fresh-context AI referee checked both signs, zero valuation
-residues, interval endpoints, uniformity in the degree, and the primary-source
-statements. The referee also independently recomputed the three margins. Run
+**Verification.** Two fresh-context AI referees (ChatGPT, then Claude) checked both
+signs, zero valuation residues, interval endpoints, uniformity in the degree, and the
+primary-source statements. Both independently recomputed the three margins. Run
 `python3 scripts/geometry/abc_exponent_cap.py` to reproduce the two exact
 arithmetic evaluations. E1.6 has an informal proof under abc and no Lean declaration.
 
@@ -370,9 +370,11 @@ The owner selected the abc branch and delegated the next subproblem. Scores
 for leverage, feasibility, partial results and formalization were respectively
 $(5,5,5,3)$ for refereeing E1.6, $(5,4,5,2)$ for the remaining degrees in
 K64, and $(3,4,3,3)$ for sharpening the constants in K65. The task pursued the
-first two. Fresh-context AI referees passed the proofs of E1.6–E1.10. The
-claims database records the scope and findings of each review. No human review
-or Lean verification of these five claims is recorded. In pinned Mathlib,
+first two. Fresh-context AI referees passed the proofs of E1.6–E1.10: first
+ChatGPT referees, then, on 2026-12-07, independent Claude referees that also
+recomputed the constants and opened the cited theorems. The claims database
+records the scope and findings of each review. No human review or Lean
+verification of these five claims is recorded. In pinned Mathlib,
 `Nat.pow_dvd_iff_dvd_floorRoot` expresses the divisibility property of $G_k$.
 The analytic steps use quantitative prime estimates from the cited papers.
 
@@ -384,17 +386,12 @@ divisors. Finiteness for these three families remains open here. [Problem 399](h
 ## Verification of E1.1–E1.5
 
 OpenAI ChatGPT wrote the research and Lean proofs. A fresh-context AI referee reviewed
-the four gap arguments. No human review is recorded. Each of the five declarations
-compiled with the pinned Lean 4.24.0 and Mathlib, and each axiom audit reported only
-`propext`, `Classical.choice` and `Quot.sound`. The targeted build covers the five
-modules and their two project dependencies. The repository reserves `formalized`
-for a full-project build and audit. With the pinned dependencies available, these
-Lake targets rebuild all five proofs from the repository:
-
-```sh
-cd lean
-lake build Brocard.Geometry.FixedPowerGap Brocard.Geometry.NearestPowerSquares
-```
+the four gap arguments. No human review is recorded. On 2026-12-07 the whole Lean
+project built with the pinned Lean 4.24.0 and Mathlib, and the axiom audit
+(`claims lean-verify`) reported only `propext`, `Classical.choice` and `Quot.sound` for
+all five declarations, so the five claims are `formalized`. This checks the Lean
+statements; that each matches its plain statement above was checked by reading, not by
+a machine.
 
 The claims database records this post-conversion task as response 13.
 

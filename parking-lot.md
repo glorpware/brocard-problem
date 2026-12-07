@@ -92,6 +92,9 @@ the conversation's numbering (response 1, section 8).
 | K65 | Collect shared Chebyshev endpoints before bounding their errors, or optimize the number of valuation bands | E1.6, task 14 | May sharpen the starting index and coefficient of log K in E1.6. E1.10 applies shared endpoints to the cubic case. |
 | K66 | Determine which divisors of the maximal cube root can satisfy the exact inequality in E1.9 together with the companion quadratic factor equation | E1.9–E1.10, task 15 | The common divisor has explicit bounds, but the existence of a pair of integral bases remains open |
 | K67 | For quartic differences, use the allocation of primes between the three factors of $u^4-v^4$ | E1.7–E1.8 and J5.6, task 15 | Even sums are settled and the scalar abc bound admits the maximal fourth-power divisor at large indices |
+| K68 | E1.8 holds at every n ≥ 2 for k = 3, since every exponent of C₃ is at most 2 and so C₃ ≤ rad(C₃)²; for k = 4 at a = 1 it reads ∏_{r_p=3} p < ∏_{r_p=1} p, with no failure for 2 ≤ n ≤ 10⁶ (float sweep; exact to n = 200) | Claude referee of E1.8, 2026-12-07 merge review | An all-n statement would replace "eventually" by an explicit range and could be formalized |
+| K69 | In E1.6, bounding the Chebyshev errors per endpoint θ(n/i) instead of per band raises the certified k = 5 floor from 8833 to 10460 millionths, and k = 5 already works from J = 89 | Claude referee of E1.6, 2026-12-07 merge review | Concrete gain for K65; Dusart's threshold is sharp at N0, so a smaller N0 needs a different prime estimate |
+| K70 | Extend the exhaustive search for n! = x³ ± y³ (x, y ≥ 1): only 2! = 1³ + 1³ occurs for n ≤ 40 (search over divisors x ± y of n!, then the quadratic factor) | Claude referee of E1.9–E1.10, 2026-12-07 merge review | A two-method `computed` claim to a larger n would show how much of E1.9–E1.10 is vacuous; feeds K66 |
 
 ## Discarded
 

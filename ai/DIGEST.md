@@ -38,7 +38,7 @@ D3 [heuristic] Pade; D3.1 conj
 D4 [heuristic] log forms
 D5 [heuristic] subspace
 E [heuristic] geometry
-E1 [heuristic] abc, cubes: .1 P .2–10 D; ai/E.md
+E1 [heuristic] abc: .1–5 F, .6–10 D; ai/E.md
 E2 [heuristic] S-unit
 E3 [heuristic] Frey
 E4 [heuristic] hyperell
