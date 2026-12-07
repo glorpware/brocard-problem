@@ -411,3 +411,132 @@ the other tests in B8.12 are not being replaced or independently reproduced.
 The output records all differences, so larger ranges need not exhibit equality.
 No external dataset or independent hostile review was available. No Lean build
 or full repository project check was run in the connector-only checkout.
+
+### B8.19 Residual cofactor CRT (heuristic; written proof, no independent review)
+
+Plain statement: retain N, e_p, Q, P and H of B8.16. Let D_0 be the primes dividing N
+whose exponent is 0 mod 4 (D_0 is a set, not the block product D of B8.16).
+For each kernel support S ⊆ Q set
+
+- c = ∏_{q∈S} q, U = ∏_{q∈S} q^(e_q/2), V = ∏_{p∈D_0} p^(e_p/2);
+- B(S) = {p : p ≡ 3 mod 4 and (e_p odd or p∈Q outside S)};
+- F = ∏_{p∈B(S)} p^e_p.
+
+Every doubled solution with squarefree part c has t = U k, where k is a
+positive unitary divisor of V, meaning k | V and gcd(k,V/k)=1. Furthermore
+(Uk)^4 > N and k ≡ r mod F, where r is the unique residue 0 ≤ r < F
+specified by k ≡ (c/p) U⁻¹ mod p^e_p for p∈B(S). If F ≥ V there is at most
+one positive candidate k: r if r>0, otherwise F. If that representative exceeds V,
+is not a unitary divisor, or has (Uk)^4≤N, the entire kernel support is impossible.
+
+Proof idea: use the sign at each forced lower-factor prime 3 mod 4, lift to the full
+prime-power block, and remove the already known factor U before combining congruences.
+
+Proof. In a doubled solution b=t², a=b−1, ab=N. Coprimality puts each prime block
+wholly in a or b. If the exponent is odd, it cannot be in b. For q∈Q, the prime
+divides c exactly when its block is in b. This includes q=2 with e_2=v_2(n!)-2.
+The remaining blocks of t come from D_0 and have even exponents in t; consequently
+t=Uk for a unitary divisor k of V, and t has squarefree part c. By B8.3 its
+support S lies in ker H. Every p∈B(S) has its whole block in a=t²−1, so p^e_p
+divides (t−1)(t+1). For odd p, at most one of t−1,t+1 is divisible by p
+(their difference is 2), hence that endpoint is divisible by the entire p^e_p.
+By B8.8, t≡(c/p) mod p. Since p is odd, the two signs are distinct modulo p;
+therefore t≡(c/p) mod p^e_p. Such p does not divide U, c, or V. Invert U and
+apply the Chinese remainder theorem to these pairwise coprime prime powers.
+The modulus F is their product and gcd(F,UV)=1. Finally N=t⁴−t²<t⁴.
+The interval 1≤k≤V has length V−1, so when F≥V it has at most one representative
+of a residue class. The correct representative is positive: for r=0 take F,
+not 0. For an empty B(S), F=1 and r=0; the condition is then vacuous.
+
+If F<V, the exact residual filter need not enumerate all integers congruent to r.
+Split D_0 into two disjoint halves and enumerate products of the half-blocks
+p^(e_p/2), retaining the largest product for every residue modulo F in each
+half. Every such product is coprime to F. For a left residue a, the only compatible
+right residue is r a⁻¹ mod F (for F=1 use the sole residue 0). Since the only
+size constraint is a lower bound k≥floor((N/U⁴)^(1/4))+1, keeping the maximum
+product per residue cannot lose a witness: the two halves can be chosen independently
+and the maximum product for the compatible pair dominates every other product.
+This tests exactly the stated necessary condition, not the equation itself. It is
+meet-in-the-middle with at most O(2^(|D_0|/2)) residue entries (ignoring integer bit
+complexity); finite code caps both enumerations explicitly.
+
+Boundary checks: F=1, V=1, S empty, p=2, omitted even-exponent Q blocks, and equality
+F=V are covered. An initially attempted direct progression enumeration hit its
+cap at n=78 (2,211,036 representatives); the residue-product algorithm avoids that
+problem. In local tests it also agreed with exhaustive subset products on 1,000
+seeded small artificial modular instances, including modulus 1. This was an
+ad hoc check, not a second claimed dataset.
+
+Obstruction/next step: the uniform sufficient condition
+F_0(n)=∏_{p≡3 mod 4, e_p odd} p^e_p ≥ V is independent of the kernel support.
+If one could establish log F_0=(1/4+o(1))log N and log V=(1/8+o(1))log N,
+then uniqueness per support would follow eventually. The first estimate needs
+joint exponent/class distribution; A7.5 alone does not give it. Sander 1992
+(L26), Theorem 3, is a lead for fractional-part distribution over primes;
+the original theorem and its adaptation to a fixed prime progression were not
+verified in this session. Even uniqueness would not prove nonexistence of the
+representative, nor solve B8.5. Prove a suitable joint distribution theorem or
+seek a contradiction for the unique unitary divisor; no asymptotic result is claimed.
+
+### B8.20 Uniqueness of a positive residue (heuristic; Lean draft)
+
+Plain statement: if 0<k,l≤V≤F and k≡l mod F, then k=l.
+
+Proof idea: subtract 1, obtaining two congruent integers in [0,F). Their residues
+are the integers themselves, hence equal.
+
+Lean: `Brocard.PrimeMatrix.unique_positive_residue`, draft in
+`lean/Brocard/Modular/UniquePositiveResidue.lean`. Looked up Nat.ModEq.sub and
+Nat.modEq_and_modEq_iff_modEq_mul in the current Mathlib docs
+(https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html).
+The source only formalizes the uniqueness implication, not B8.19's arithmetic
+construction. Neither the parent workspace rules nor the pinned Lean/Lake
+installation is accessible in the local environment. Build and axiom audit not run;
+keep heuristic/draft. No independent review.
+
+### B8.21 Finite residual CRT comparison (computed)
+
+Range: every integer 4 ≤ n ≤ 4000 inclusive; Python 3.13.5.
+Command: `python scripts/modular/residual_crt.py --through 4000`.
+Method A: sieve and Legendre valuations, Jacobi reciprocity, row kernel enumeration,
+constructive CRT, uniqueness when F≥V, and exact residue-product meet-in-the-middle
+otherwise. Method B: factor successive integers by trial division, Euler criterion,
+column-kernel enumeration, then enumerate all D_0 block assignments and test
+the signed congruences modulo each p^e_p directly. Each method verifies the
+factorization of N. The implementations compare three predicates at every index
+and stop on disagreement or an enumeration cap. No floating point and no exact
+quartic equation or square-root-of-N solution test.
+
+Local runs on 2026-12-07:
+- Through 2000: even capacity 849, exact weighted kernel budget 41, CRT 2.
+  All 41 kernel-budget indices reproduce B8.18's exact list.
+- Through 4000: even capacity 1672 of 3997 indices, exact kernel budget the same
+  41 indices (last 664), CRT survivors exactly 6 and 7. Both methods agree at
+  every index. Across the range 62 kernel words satisfy the budget, of which
+  39 have F≥V (at most one residual cofactor each, not necessarily a witness).
+
+Neither the finite predicate nor its agreement is a claim of a general exclusion.
+B8.12 already reported an orientation filter leaving n=7 using other local tests;
+the new contribution is a reproducible residual CRT predicate, with two methods
+and an explicit uniqueness condition. A full checkout/project check and an
+independent hostile-referee review were not available.
+
+### B8.22 The two-adic upper-block check and n=6 (heuristic)
+
+Plain statement: in a doubled solution with t even, write e=v_2(N).
+Then e=2v_2(t) is even and positive; N/2^e ≡ 2^e−1 mod 8.
+If t is odd, e≥3. Applying the check to the two B8.21 survivors leaves n=7,
+where t=6. This is a finite consequence of the computed filter and the written
+necessary-condition proofs, not a Lean-checked theorem or a new search bound
+for the unrestricted conjecture.
+
+Proof idea: cancel the full 2-power from t², and use that every odd square is
+1 mod 8. For t odd, t²−1 is divisible by 8.
+
+Proof. If t=2^s u with s≥1 and u odd, t²−1 is odd. Hence e=2s and
+N/2^e=u²(2^e u²−1)≡2^e−1 mod 8. If t is odd then t²≡1 mod 8, giving e≥3.
+In particular the required odd unit is 3 mod 8 for e=2, and 7 mod 8 for e≥4.
+At n=6, N=180=2²·3²·5, e=2. Odd t is impossible; even t requires N/4≡3
+mod 8, but 45≡5. At n=7, N=1260=6²(6²−1), so t=6 gives m=71.
+No independent review or Lean build for this deduction. The 2-adic test is
+documented separately; the script stops at the two CRT survivors.

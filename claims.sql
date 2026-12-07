@@ -597,6 +597,10 @@ INSERT INTO "claims" VALUES('A8.45',45,'Effective global exclusion of odd prime 
 INSERT INTO "claims" VALUES('B8.16',16,'Weighted omission certificates','heuristic','For N=n!/4, E the even-exponent block product, and L the product of minimum block weights of pairwise disjoint odd supports in the row space of H, E²≤NL² excludes b=t², b(b−1)=N.','B-modular.md',NULL,NULL,NULL,'Self-contained written proof; no independent hostile-referee review.');
 INSERT INTO "claims" VALUES('B8.17',17,'Integer budget contradiction','heuristic','For N,E,b,L natural, b,L>0, N+b=b², bL≤E, E²≤NL² are inconsistent.','B-modular.md','Brocard/Modular/WeightedBudget.lean','Brocard.PrimeMatrix.weighted_budget_exclusion','draft','Pinned Lean toolchain and axiom audit unavailable; draft only.');
 INSERT INTO "claims" VALUES('B8.18',18,'Weighted omission filter through n=2000','computed','For 4≤n≤2000, even capacity leaves 849 indices, rank-only leaves 64, and both disjoint odd-row packing and exact weighted kernel optimization leave the same 41.','B-modular.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.19',19,'Residual cofactor CRT','heuristic','For a doubled solution and a fixed kernel support S, t=Uk with k a unitary divisor of V. Forced lower primes p≡3 mod 4 determine k modulo F; (Uk)^4>N. If F≥V there is at most one positive cofactor.','B-modular.md',NULL,NULL,NULL,'Written proof, no independent hostile-referee review; asymptotic modulus dominance not established.');
+INSERT INTO "claims" VALUES('B8.20',20,'Uniqueness of a positive residue','heuristic','If 0<k,l≤V≤F and k≡l mod F, then k=l.','B-modular.md','Brocard/Modular/UniquePositiveResidue.lean','Brocard.PrimeMatrix.unique_positive_residue','draft','Pinned Lean toolchain and axiom audit unavailable; draft only.');
+INSERT INTO "claims" VALUES('B8.21',21,'Residual CRT sieve through n=4000','computed','For 4≤n≤4000, even capacity leaves 1672 indices, exact kernel budget leaves 41, and both residual CRT and direct prime-power testing leave only n=6,7. Of 62 budget-viable kernel words, 39 have F≥V.','B-modular.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.22',22,'Two-adic upper-block check and n=6','heuristic','If t is even in N=t²(t²−1), then e=v₂(N) is even and positive, and N/2^e≡2^e−1 mod 8. If t is odd then e≥3. This excludes n=6; of the CRT survivors only n=7 remains.','B-modular.md',NULL,NULL,NULL,'Elementary written argument and finite computation B8.21; not independently reviewed or Lean-checked.');
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -623,6 +627,7 @@ INSERT INTO "computations" VALUES(63,'A8.26','24 <= n <= 10000000','scripts/arit
 INSERT INTO "computations" VALUES(64,'A8.36','4 <= n <= 1000000; all odd prime q, no artificial cutoff','scripts/arithmetic/odd_capacity.py pointwise: SPF factorization, active exponent masses, direct Legendre filters, exact residual isqrt','scripts/arithmetic/odd_capacity.py intervals: largest-prime-factor sieve, prime-specific valuation plateau events, grouped Legendre filters, exact residual unitary-power divisors','branches/A-arithmetic.md A8.36: exact transcript','2026-12-07');
 INSERT INTO "computations" VALUES(65,'A8.37','q in {5,7,11,13}; primes p <= 1024','scripts/arithmetic/explicit_exponents.py: Eratosthenes sieve, rational binary-length upper bound','scripts/arithmetic/explicit_exponents.py: trial-division progression enumeration, 12-term rational logarithm series with geometric tail','branches/A-arithmetic.md A8.37: exact certificate and transcript','2026-12-07');
 INSERT INTO "computations" VALUES(66,'B8.18','4 ≤ n ≤ 2000, inclusive','Legendre valuations, Jacobi reciprocity, row reduction, disjoint odd-check product bound (weighted_kernel.py method_a)','Incremental integer factorization, Euler criterion, column elimination, full kernel-product enumeration (weighted_kernel.py method_b)','Both leave 41 indices: 6, 7, 10, 11, 20, 25, 30, 31, 46, 47, 48, 49, 50, 54, 78, 79, 80, 81, 86, 87, 96, 130, 131, 142, 172, 178, 179, 180, 181, 232, 233, 242, 246, 247, 250, 251, 278, 279, 295, 535, 664; even capacity 849; rank-only 64; maximum enumerated nullity 3.','2026-12-07');
+INSERT INTO "computations" VALUES(67,'B8.21','4 ≤ n ≤ 4000 inclusive (also replayed 4 ≤ n ≤ 2000)','Legendre valuations, Jacobi reciprocity, row-kernel enumeration, constructive CRT with unique cofactor or residue-product meet-in-the-middle','Incremental trial factorization, Euler criterion, column-kernel enumeration, direct full D_0 assignments and signed prime-power congruences','At 4000: 1672 capacity, 41 exact budget, CRT survivors 6 and 7, both methods agree per index. 62 viable words, 39 with F≥V. At 2000: 849 capacity, same 41 and 2.','2026-12-07');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1023,6 +1028,13 @@ INSERT INTO "dependencies" VALUES('A8.45','A8.44');
 INSERT INTO "dependencies" VALUES('B8.16','B8.3');
 INSERT INTO "dependencies" VALUES('B8.16','B8.17');
 INSERT INTO "dependencies" VALUES('B8.18','B8.16');
+INSERT INTO "dependencies" VALUES('B8.19','B8.3');
+INSERT INTO "dependencies" VALUES('B8.19','B8.8');
+INSERT INTO "dependencies" VALUES('B8.19','B8.16');
+INSERT INTO "dependencies" VALUES('B8.19','B8.20');
+INSERT INTO "dependencies" VALUES('B8.21','B8.19');
+INSERT INTO "dependencies" VALUES('B8.21','B8.18');
+INSERT INTO "dependencies" VALUES('B8.22','B8.21');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1293,4 +1305,6 @@ INSERT INTO "sources" VALUES(834,'A8.45','conversation','ChatGPT GPT-6.2 researc
 INSERT INTO "sources" VALUES(835,'A8.45','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp. 65, 397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorems 1 and 2, p. 398 (statement and page image read)',1);
 INSERT INTO "sources" VALUES(836,'A8.45','paper','L153 James Maynard (2013), On the Brun–Titchmarsh theorem, Acta Arith. 157(3), 249–296, https://doi.org/10.4064/aa157-3-3; read as arXiv:1201.1777 v2, https://arxiv.org/abs/1201.1777 · Oxford repository copy cited in iteration 16: https://ora.ox.ac.uk/objects/uuid%3Af34a2af4-c36d-4f9b-bad7-016a7a989203/files/m22685a8edf2e5142a452f7a8fd0f6ea3','p. 2, unnumbered Proposition (Brun–Titchmarsh theorem of Montgomery–Vaughan): for positive coprime a, q and x>q, π(x;q,a) ≤ (2/(1−log q/log x))·x/(φ(q) log x), equivalently 2x/(φ(q) log(x/q)). Read in arXiv v2 on 2026-12-07; iteration 16''s locator ''Theorem 1.1'' matches no numbered statement there.',1);
 INSERT INTO "sources" VALUES(837,'B8.18','script','scripts/modular/weighted_kernel.py','--through 2000',0);
+INSERT INTO "sources" VALUES(838,'B8.21','script','scripts/modular/residual_crt.py','--through 4000',0);
+INSERT INTO "sources" VALUES(839,'B8.20','web','https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html','Nat.ModEq.sub',1);
 COMMIT;

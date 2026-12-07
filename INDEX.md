@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 224 |
 | published | 3 |
 | derived | 5 |
-| computed | 12 |
-| heuristic | 313 |
+| computed | 13 |
+| heuristic | 316 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -213,6 +213,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.16**](branches/B-modular.md) Weighted omission certificates (`heuristic`)
     - [**B8.17**](branches/B-modular.md) Integer budget contradiction (`heuristic`) — Lean: `Brocard.PrimeMatrix.weighted_budget_exclusion` (draft)
     - [**B8.18**](branches/B-modular.md) Weighted omission filter through n=2000 (`computed`)
+    - [**B8.19**](branches/B-modular.md) Residual cofactor CRT (`heuristic`)
+    - [**B8.20**](branches/B-modular.md) Uniqueness of a positive residue (`heuristic`) — Lean: `Brocard.PrimeMatrix.unique_positive_residue` (draft)
+    - [**B8.21**](branches/B-modular.md) Residual CRT sieve through n=4000 (`computed`)
+    - [**B8.22**](branches/B-modular.md) Two-adic upper-block check and n=6 (`heuristic`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
