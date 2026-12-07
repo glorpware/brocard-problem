@@ -164,6 +164,73 @@ def test_restyled_counters_and_starred_environments(tmp_path: Path) -> None:
     assert "**Lemma 1.1**. D." in md
 
 
+MACROS = r"""
+\documentclass{amsart}
+\newtheorem{lemma}{Lemma}[section]
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newkeycommand\funcB[q=d,m=m][1]{B_{\commandkey{q},\commandkey{m}}(#1)}
+\renewcommand{\mod}[1]{{\ifmmode\text{ (mod~$#1$)}\else (mod~$#1$)\fi}}
+\newcommand{\wrap}[1]{\lvert#1}
+\DeclareMathOperator{\F2}{\mathbb{F}_2}
+\newconstantfamily{abcon}{symbol=c}
+\NewDocumentCommand{\odd}{m}{#1}
+\begin{document}
+\section{Start}
+\section{Middle}\label{sec:middle}
+\begin{lemma}\label{lem:a}
+$\abs{x} + \abs*{y} = \funcB{x} + \funcB[q=p]{y}$, $a \equiv b \mod{q}$,
+$\wrap{t}$, $\dim_{\F2} V$, $\Cl[abcon]{one} < \Cr{one}$.
+\end{lemma}
+\begin{enumerate}[label=(\roman*)]
+\item\label{it:first} first
+\item second
+\end{enumerate}
+By Lemma $\ref{lem:a}$, \cref{lem:a}, \cref{sec:middle} and item~\ref{it:first}
+\cite{bs}.
+\begin{tabular}{cc}
+\multicolumn{2}{c}{Wide} \\ \cline{1-2}
+a & b
+\end{tabular}
+\begin{bibdiv}
+\begin{biblist}
+\bib{bs}{article}{
+   author={Boneh, Dan},
+   title={Forms},
+   book={series={Contemp. Math.}, volume={324}},
+   date={2003},
+}
+\end{biblist}
+\end{bibdiv}
+\end{document}
+"""
+
+
+################################################################
+def test_macros_references_lists_tables_and_amsrefs(tmp_path: Path) -> None:
+    """Defects found in review: each of these came out wrong before."""
+    source = tmp_path / "src"
+    source.mkdir()
+    (source / "main.tex").write_text(MACROS, encoding="utf-8")
+    out = tmp_path / "out.md"
+    result = run(source, out, "--authors", "Given Author")
+    assert result.returncode == 0, result.stderr
+    assert "definition not understood: \\NewDocumentCommand \\odd" in result.stderr
+    md = out.read_text(encoding="utf-8")
+    assert md.startswith("Given Author\n\n")
+    assert "**Lemma 2.1**." in md
+    assert "\\lvert x\\rvert + \\left\\lvert y \\right\\rvert" in md
+    assert "B_{d,m}(x) + B_{p,m}(y)" in md
+    assert "a \\equiv b {\\text{ (mod~q)}}" in md
+    assert "\\lvert t" in md
+    assert "\\lvertt" not in md
+    assert "\\dim_{\\operatorname{\\mathbb{F}_2}} V" in md
+    assert "c_{1} < c_{1}" in md
+    assert "(i) first\n(ii) second" in md
+    assert "By Lemma $2.1$, Lemma 2.1, Section 2 and item (i) [1]." in md
+    assert "Wide\na | b" in md
+    assert "[1] Dan Boneh, Forms, Contemp. Math., 324, (2003)." in md
+
+
 ################################################################
 def test_a_folder_without_one_main_file_is_refused(tmp_path: Path) -> None:
     """No \\documentclass file means no output and a clear message."""
