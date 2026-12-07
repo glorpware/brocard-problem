@@ -38,11 +38,13 @@ def pointwise(limit: int) -> list[Pair]:
     if limit < 4:
         return []
     spf = spf_table(limit)
-    weights = {p: (p**SCALE).bit_length() - 1 for p in range(2, limit + 1) if spf[p] == p}
+    weights = {
+        p: (p**SCALE).bit_length() - 1 for p in range(2, limit + 1) if spf[p] == p
+    }
     exps = array("I", [0]) * (limit + 1)
     masses: dict[int, int] = defaultdict(int)
     active: set[int] = set()
-    hits = []
+    hits: list[Pair] = []
     lower = 0
     for n in range(2, limit + 1):
         k = n
@@ -83,7 +85,7 @@ def prime_sieve(limit: int) -> list[int]:
     flag[:2] = b"\x00\x00"
     for p in range(2, isqrt(limit) + 1):
         if flag[p]:
-            flag[p*p::p] = b"\x00" * ((limit-p*p)//p + 1)
+            flag[p * p :: p] = b"\x00" * ((limit - p * p) // p + 1)
     return [p for p in range(2, limit + 1) if flag[p]]
 
 
@@ -110,12 +112,12 @@ def intervals(limit: int) -> list[Pair]:
     events: dict[int, list[tuple[int, int]]] = defaultdict(list)
     for p in primes:
         # Derive exact weights using the binary size of p^S, not floating logs.
-        l = (p**SCALE).bit_length() - 1
-        h = l + 1
+        lw = (p**SCALE).bit_length() - 1
+        h = lw + 1
         power = p
         while power <= limit:
             for n in range(power, limit + 1, power):
-                deltas[n] += l
+                deltas[n] += lw
             power *= p
         for k in range(1, limit // p + 1):
             start = max(4, k * p)
@@ -137,7 +139,7 @@ def intervals(limit: int) -> list[Pair]:
         running += deltas[n]
         if n >= 4:
             lower[n] = running
-    hits = []
+    hits: list[Pair] = []
     for q, changes in events.items():
         changes.sort()
         total = 0
@@ -165,14 +167,14 @@ def direct_filters(hits: list[Pair]) -> tuple[list[Pair], list[Pair]]:
             if p > n:
                 break
             e = factorial_valuation(n, p) - (2 if p == 2 else 0)
-            l = weights[p]
-            h = l + 1
-            lower += e * l
+            lw = weights[p]
+            h = lw + 1
+            lower += e * lw
             upper += e * h
             if p == q or (p - 1) % q == 0:
                 support += e * h
             elif e % q:
-                forced += e * l
+                forced += e * lw
         if 2 * q * forced <= upper + (2 * q + 1) * SCALE:
             linear.append((n, q))
         if 2 * q * (support + SCALE) >= (q - 1) * (lower - SCALE):
@@ -241,7 +243,7 @@ def residuals(hits: list[Pair]) -> tuple[list[int], list[Pair]]:
     power_hits = []
     for n, q in hits:
         f = factorial(n)
-        if isqrt(f + 1)**2 == f + 1:
+        if isqrt(f + 1) ** 2 == f + 1:
             square_hits.append(n)
         blocks = []
         for p in prime_sieve(n):

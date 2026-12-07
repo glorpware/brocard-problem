@@ -30,15 +30,16 @@ class Certificate:
     """Prime-prefix weights for bounds on closed intervals of indices."""
 
     def __init__(self, limit: int) -> None:
+        """Build the prefix sums for all primes up to ``limit``."""
         self.primes = prime_list(limit)
         self.lower = [0]
         self.upper = [0]
         self.forced = [0]
         for p in self.primes:
-            l = (p**SCALE).bit_length() - 1
-            self.lower.append(self.lower[-1] + l)
-            self.upper.append(self.upper[-1] + l + 1)
-            self.forced.append(self.forced[-1] + (l if p % 3 == 2 else 0))
+            lw = (p**SCALE).bit_length() - 1
+            self.lower.append(self.lower[-1] + lw)
+            self.upper.append(self.upper[-1] + lw + 1)
+            self.forced.append(self.forced[-1] + (lw if p % 3 == 2 else 0))
 
     def bounds(self, a: int, b: int) -> tuple[int, int, int, int]:
         """Bound log N below/above, cube mass above and forced mass below."""
@@ -49,15 +50,15 @@ class Certificate:
         for i in range(end):
             p = primes[i]
             x, y = exponent(a, p), exponent(b, p)
-            l = self.lower[i + 1] - self.lower[i]
-            h = l + 1
-            lower += x * l
+            lw = self.lower[i + 1] - self.lower[i]
+            h = lw + 1
+            lower += x * lw
             upper += y * h
             s = y - y % 3
             if s >= x:
                 cube += s * h
             if x % 3 and x + (3 - x % 3) > y and p % 3 == 2:
-                forced += x * l
+                forced += x * lw
         # All larger primes have valuation floor(n/p), including at a.
         for r in range(1, a // (root + 1) + 1):
             i = bisect_right(primes, max(root, a // (r + 1)))

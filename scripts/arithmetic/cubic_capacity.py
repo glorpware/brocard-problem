@@ -40,15 +40,15 @@ def scan(limit: int) -> tuple[list[int], list[int], list[int]]:
                 if n > 4:
                     old -= 2
             delta = new - old
-            l = lo[p]
-            h = l + 1
-            lower += delta * l
+            lw = lo[p]
+            h = lw + 1
+            lower += delta * lw
             upper += delta * h
             cube += (new if new % 3 == 0 else 0) * h
             cube -= (old if old % 3 == 0 else 0) * h
             if p % 3 == 2:
-                forced += (new if new % 3 else 0) * l
-                forced -= (old if old % 3 else 0) * l
+                forced += (new if new % 3 else 0) * lw
+                forced -= (old if old % 3 else 0) * lw
         if n < 4:
             continue
         cpass = 2 * cube + SCALE >= lower

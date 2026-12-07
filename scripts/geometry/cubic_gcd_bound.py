@@ -14,9 +14,7 @@ def minimum_band_sum() -> Fraction:
     values = []
     for shifts in product(errors, repeat=6):
         # B(n/d)/n lies in [(1/6 - 1/500)/d, (1/6 + 1/500)/d].
-        endpoints = [
-            (Fraction(1, 6) + shift) / d for d, shift in enumerate(shifts, 1)
-        ]
+        endpoints = [(Fraction(1, 6) + shift) / d for d, shift in enumerate(shifts, 1)]
         # The sixth band has weight zero, so its lower endpoint drops out.
         endpoints.append(Fraction(0))
         band_masses = [high - low for high, low in pairwise(endpoints)]
@@ -34,8 +32,11 @@ def main() -> None:
     assert minimum_band_sum() == closed_form == Fraction(21971, 210000)
     assert closed_form - Fraction(1, 10) > Fraction(1, 250)
     threshold = 7_000_000
-    assert threshold // 7 == 10**6 and threshold > 7**2
-    assert 3**12 < 10**6 and 36 < 2**6  # e < 3 and e > 2 suffice.
+    assert threshold // 7 == 10**6
+    assert threshold > 7**2
+    # e < 3 and e > 2 suffice.
+    assert 3**12 < 10**6
+    assert 36 < 2**6
     assert Fraction(threshold, 250) > 2
     print(f"E1.10 coefficient {closed_form}")
     print(f"log(h/I(h)^3) > n/10 for n >= {threshold:,}")
