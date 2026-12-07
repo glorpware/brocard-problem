@@ -180,3 +180,9 @@ For the abc branch (2026-12-07), the following sources were read.
 Formal Conjectures supplies the positive-integer, uniform-constant statement in
 `ABC.abc.variants.lt_constant_mul`. E1.1 uses its type as an explicit hypothesis.
 The repository pins Mathlib at v4.24.0. [ABC statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean) · [Pinned primorial bound](https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/NumberTheory/Primorial.lean)
+
+For task 14 (E1.6):
+
+- L152. Pierre Dusart (2018), *Explicit estimates of some functions over primes*, Ramanujan J. 45, 227–251. Theorem 4.2, p. 237, the row with k=2, η=0.2 and x_k=3594641. [DOI](https://doi.org/10.1007/s11139-016-9839-4) · [Full text](https://piyanit.nl/wp-content/uploads/2020/10/art_10.1007_s11139-016-9839-4.pdf#page=11). Statement read, table checked against the page image.
+- L11, equation (4), read again for the ordinary abc hypothesis; no claim that Luca states E1.6.
+- L95, the statement of Erdős problem 399 and its Barfield counterexample, read for context. L30 remains an unread lead for this task.

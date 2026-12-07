@@ -121,7 +121,129 @@ Related problem, **precise**. The question L120 asks for
 both conclusions at every $n\ge8$. E1.5 covers all indices beyond an unspecified
 threshold under abc. [Original question](https://math.stackexchange.com/q/3739723)
 
-## Verification
+### E1.6 Conditional exponent cap for sums and differences of powers
+
+Status: heuristic (proof attempt; independent hostile-referee review not yet available).
+
+Plain statement: Assume abc and let $K\ge1$ be its constant for $\varepsilon=1/999$.
+For positive integers $x,y$ and any $k\ge5$, either equation $n!=x^k+y^k$
+or $n!+y^k=x^k$ implies
+$$n<\max(363058741,\ 125\log K).$$
+Thus the possible higher degrees at sufficiently large factorial indices are restricted to
+3 and 4, with one threshold for all degrees. This does not classify the small cases.
+
+Proof idea: Remove the common $k$th power of the bases before applying abc. Compare
+the resulting factorial quotient's height with its radical. For each prime the exponent
+in that quotient is congruent to its factorial valuation modulo $k$, so removing an
+additional $k$th power cannot improve the necessary radical-to-height inequality beyond
+the least residue. In the prime intervals where the factorial valuation equals $j$, the
+explicit Chebyshev estimate gives lower bounds on the logarithmic mass. Separate degrees
+5, 6, and the entire range $k\ge7$; rational certificates show that the resulting defect is
+greater than $n/125$, contradicting abc when $n$ exceeds the stated bound.
+
+Lean: none yet. The explicit estimate of Dusart is an external theorem, not an additional
+conjecture; a future formalization must either establish it or keep it as a clearly
+identified theorem input, not a hidden axiom.
+
+**Detailed proof attempt.** Put $F=n!$, $g=\gcd(x,y)$, $u=x/g$, $v=y/g$,
+$T=F/g^k$, and $H=\max(T,u^k,v^k)$. The triple consisting of $T,u^k,v^k$ is
+positive and pairwise coprime; in the difference case the larger power is the sum
+of $T$ and the smaller power. Let $a=999/1000$ and $b_k=a-2/k$. Apply the abc
+inequality as stated in Luca, L11, equation (4), to this triple:
+$$
+ H^a \le K^a\operatorname{rad}(T)\operatorname{rad}(u)\operatorname{rad}(v)
+ \le K^a\operatorname{rad}(T)H^{2/k}.
+$$
+For $k\ge3$, $b_k>0$; in particular
+$$
+ D_k(T):=b_k\log T-\log\operatorname{rad}(T)\le a\log K.
+ \tag{1}
+$$
+This first inequality also bounds the primitive bases: $H^{b_k}\le K^a\operatorname{rad}(T)$.
+Since $\operatorname{rad}(T)\le\operatorname{rad}(F)\le4^n$, it gives
+$\log(g^k)\ge\log F-(a\log K+n\log4)/(a-2/3)$ uniformly in $k\ge3$.
+This is a candidate refinement of J5.7, not a premise imported from that unreviewed claim.
+
+For a prime $p\le n$, set $e=v_p(F)$, $e'=v_p(T)=e-kv_p(g)$, and
+$r=e\bmod k$. Its coefficient in the defect (1) is
+$f_b(e')=be'-\mathbf{1}_{e'>0}$, where $b=b_k$. We have $e'=r+hk$ for some
+integer $h\ge0$. If $r>0$, monotonicity on the positive integers gives
+$f_b(e')\ge f_b(r)$; if $r=0$, the same follows from $bk>1$ when $k\ge5$.
+Thus every prime contributes at least $f_b(r)\log p$. The unrestricted tail
+contribution per prime is at least $(b-1)\log p$, including $e'=0$.
+
+For an integer $J\ge1$, when $n>(J+1)^2$ all primes in
+$(n/(j+1),n/j]$, $1\le j\le J$, exceed $\sqrt n$ and have $e=j$ by
+Legendre's formula. Write $\theta(z)=\sum_{p\le z}\log p$. For $k=5,6$ use
+$J=100,6$ respectively, $w_j=b_k(j\bmod k)-\mathbf{1}_{j\bmod k>0}$,
+and $t=b_k-1$. For every $k\ge7$ use $J=6$, $w_j=b_7 j-1$ and $t=-1$:
+here $j<k$, so $e'=e=j$, and $b_k\ge b_7$. In each case
+$$
+ D_k(T)\ \ge\ \sum_{j=1}^J w_j\bigl(\theta(n/j)-\theta(n/(j+1))\bigr)
+             +t\,\theta(n/(J+1)). \tag{2}
+$$
+Dusart (L152, Theorem 4.2, p. 237, row with degree 2 and coefficient 0.2)
+gives $|\theta(z)-z|<0.2z/(\log z)^2$ for $z\ge3594641$.
+For such $z$, $\log z>21\log2>21(56/81)$, whose square exceeds 200.
+Therefore $|\theta(z)-z|<z/1000$. Set $N_0=101\cdot3594641=363058741$.
+For $n\ge N_0$ all endpoints of (2) meet this bound and $n>101^2$.
+Accounting for either sign of each weight in (2), we get $D_k(T)\ge nL$ with
+$$
+ L=\sum_{j=1}^J\frac{w_j}{j(j+1)}+\frac{t}{J+1}
+ -\frac1{1000}\left(\sum_{j=1}^J|w_j|
+       \left(\frac1j+\frac1{j+1}\right)+\frac{|t|}{J+1}\right).
+$$
+The following lower bounds on $L$ are rational numbers, not floating-point estimates.
+
+| Degrees | J | Certified floor of $10^6L$ |
+| --- | ---: | ---: |
+| 5 | 100 | 8833 |
+| 6 | 6 | 81112 |
+| all at least 7 | 6 | 131778 |
+
+All exceed 8000, so $D_k(T)>n/125$. Together with (1), this gives
+$n<125a\log K\le125\log K$ whenever $n\ge N_0$, proving the proposed cap.
+
+**Boundary checks and obstruction.** No coprimality of $x,y$ is assumed, and
+$u=1$ or $v=1$ is permitted. Equal bases in the sum case are covered; equal bases
+in the difference case cannot yield positive $F$. Zero bases are excluded in the
+statement. Integer signs reduce to the two positive-base cases whenever both
+magnitudes are nonzero. The same constant $K$ is chosen before the degree $k$.
+For degree 5, discarding the information from the residual radical and bounding it
+by the full primorial loses the sign of the desired margin; retaining the residual
+valuation is essential to this estimate. The argument does not exclude degrees 3
+and 4 and does not compute the value of the abc constant. In particular the
+displayed number $N_0$ is not an unconditional or numerical cutoff independent of $K$.
+
+**Precise link to Erdős problem 399.** For the two positive-base equations see
+[L95, the Formal Conjectures statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB399%C2%BB/).
+The known counterexample $10!=48^4-36^4$ is consistent with the cap. This
+candidate is about large indices and all degrees, not the classification asked in
+the original problem. The original paper L30 is not claimed to have been read for
+this task.
+
+**Verification and status.** OpenAI ChatGPT wrote this proof attempt and ran
+`python3 scripts/geometry/abc_exponent_cap.py`. Two exact arithmetic implementations,
+one using fractions and one using integer common denominators and telescoping endpoint
+coefficients, agreed on all three margins. They check only the finite coefficient
+comparisons, not the analytic proof or abc. The cited statement of Dusart's theorem
+was read and its table checked against the page image. The session has no available
+fresh-context referee or pinned Lean installation; do not promote the status. No
+human review is recorded. Mathlib's current documentation lists `Chebyshev.theta`
+and `Chebyshev.tendsto_theta_div_atTop`, and `Nat.Prime.multiplicity_factorial`
+expresses Legendre's formula. Availability of the former limit theorem at the pinned
+v4.24.0 was not confirmed. Formalization is deferred until the required independent
+review and toolchain are available.
+
+Task 14 (owner delegated branch selection): rank candidate directions on leverage,
+feasibility, partial-result potential and formalizability, each on a judgment scale
+1–5, not probabilities. Equal-power exponent cap (5,4,5,3) was selected over square
+offset M5.3 (4,5,4,4) and least modular root R2.9 (4,4,4,3), which already have
+related unreviewed statements. Next action: referee E1.6 with special attention to
+the normalization, the endpoint errors and uniformity for all $k\ge7$; then explore
+the remaining cubic and quartic cases without treating this attempt as established.
+
+## Verification of E1.1–E1.5
 
 OpenAI ChatGPT wrote the research and Lean proofs. A fresh-context AI referee reviewed
 the four gap arguments. No human review is recorded. Each of the five declarations

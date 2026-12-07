@@ -37,6 +37,11 @@ Converted: all 12 responses.
   perfect power on each side of n! is eventually the adjacent square. All five Lean
   declarations passed a targeted build and axiom audit. The proofs give no numerical
   cutoff. [Proofs and verification](branches/E-geometry.md)
+- **Unreviewed abc proof attempt (E1.6):** for positive bases and k ≥ 5,
+  n! = xᵏ ± yᵏ implies n < max(363058741, 125 log K), where K is the abc
+  constant at ε = 1/999. Two exact arithmetic evaluations agree on the margins;
+  the mathematical argument has not yet passed independent review or Lean.
+  [Details](branches/E-geometry.md#e16-conditional-exponent-cap-for-sums-and-differences-of-powers)
 - **Probability:** two explicit models give the chance at n of roughly 1/(2√n!) or
   2^π(n)/√n! (branch I). These are model outputs (the analysis behind them is unreviewed),
   not facts about any particular n.
