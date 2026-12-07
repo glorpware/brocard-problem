@@ -1,9 +1,9 @@
 id=E status=heuristic branch=branches/E-geometry.md
-E1.1 published: abc => finitely many Brocard indices (L11 Prop 1, L18 Thm 1.5). Lean: AbcBound is an explicit argument; see ai/E1.1.md.
-E1.2 derived: normalized triple from F=n!, X=m^k, g=gcd(F,X). E1.3 derived: ∀η>0 ∃N ∀n≥N ∀m≥1 ∀k≥2, |X−F|≥F^(1−1/k−η) under abc.
-E1.4 derived from .3: fixed k, log(min gap)/log F → 1−1/k. E1.5 derived from .3: both adjacent squares eventually nearest perfect powers; L120 asks for all n≥8.
+E1.1 formalized: abc => finitely many Brocard indices (also L11 Prop 1, L18 Thm 1.5). Lean: AbcBound is an explicit argument; see ai/E1.1.md.
+E1.2 formalized: normalized triple from F=n!, X=m^k, g=gcd(F,X). E1.3 formalized: ∀η>0 ∃N ∀n≥N ∀m≥1 ∀k≥2, |X−F|≥F^(1−1/k−η) under abc.
+E1.4 formalized from .3: fixed k, log(min gap)/log F → 1−1/k. E1.5 formalized from .3: both adjacent squares eventually nearest perfect powers; L120 asks for all n≥8.
 No numerical N. Each E1.x digest points to the proof and evidence. E3 speculation (Frey curves); E4 see A6.3.
-E1.6 derived: F=x^k±y^k, x,y>0, k≥5 => n<max(363058741,125 log K(1/999)) under abc. Valuation residues + Dusart L152. Independent referee passed.
+E1.6 derived: F=x^k±y^k, x,y>0, k≥5 => n<max(363058741,125 log K(1/999)) under abc. Valuation residues + Dusart L152. Two independent referees (ChatGPT, Claude) passed.
 E1.7 derived: even k≥4, positive sums only 2!=1^k+1^k. L30 introduction; 6! excluded mod 3. Unconditional.
 E1.8 derived: largest kth-power divisor G_k^k, C_k=F/G_k^k. log C_k/n→log k. The E1.6 scalar inequality admits C_k at k=3,4.
 E1.9 derived: cubic ±, g=gcd bases, h=G_3/g. Unconditionally liminf log h/n≥log(3)/6. Under abc limsup≤1−log(3)/3 along solutions n→∞.

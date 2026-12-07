@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 199 |
-| published | 4 |
-| derived | 9 |
+| formalized | 204 |
+| published | 3 |
+| derived | 5 |
 | computed | 52 |
 | heuristic | 264 |
 | conjecture | 7 |
@@ -206,11 +206,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**D5**](branches/D-approximation.md) Subspace theorem (`heuristic`)
 - [**E**](branches/E-geometry.md) Algebraic and arithmetic geometry (`heuristic`)
   - [**E1**](branches/E-geometry.md) abc and Szpiro (`heuristic`)
-    - [**E1.1**](branches/E-geometry.md) abc implies finitely many solutions (`published`) — Lean: `Brocard.finite_factorial_add_one_square_of_abc` (draft)
-    - [**E1.2**](branches/E-geometry.md) Two-sided radical bound for a factorial and a power under abc (`derived`) — Lean: `Brocard.factorial_power_gap_of_abc` (draft)
-    - [**E1.3**](branches/E-geometry.md) Uniform lower bound for all powers near a factorial under abc (`derived`) — Lean: `Brocard.eventually_factorial_power_gap_of_abc` (draft)
-    - [**E1.4**](branches/E-geometry.md) Logarithmic distance to the nearest fixed-degree power under abc (`derived`) — Lean: `Brocard.tendsto_log_nearestPowerGap_of_abc` (draft)
-    - [**E1.5**](branches/E-geometry.md) The nearest perfect powers on both sides are eventually squares under abc (`derived`) — Lean: `Brocard.eventually_square_bracket_of_abc` (draft)
+    - [**E1.1**](branches/E-geometry.md) abc implies finitely many solutions (`formalized`) — Lean: `Brocard.finite_factorial_add_one_square_of_abc` (built)
+    - [**E1.2**](branches/E-geometry.md) Two-sided radical bound for a factorial and a power under abc (`formalized`) — Lean: `Brocard.factorial_power_gap_of_abc` (built)
+    - [**E1.3**](branches/E-geometry.md) Uniform lower bound for all powers near a factorial under abc (`formalized`) — Lean: `Brocard.eventually_factorial_power_gap_of_abc` (built)
+    - [**E1.4**](branches/E-geometry.md) Logarithmic distance to the nearest fixed-degree power under abc (`formalized`) — Lean: `Brocard.tendsto_log_nearestPowerGap_of_abc` (built)
+    - [**E1.5**](branches/E-geometry.md) The nearest perfect powers on both sides are eventually squares under abc (`formalized`) — Lean: `Brocard.eventually_square_bracket_of_abc` (built)
     - [**E1.6**](branches/E-geometry.md) Conditional exponent cap for sums and differences of powers (`derived`)
     - [**E1.7**](branches/E-geometry.md) Classification of positive even-power sums equal to a factorial (`derived`)
     - [**E1.8**](branches/E-geometry.md) Limits for the quotient by the largest kth-power divisor of a factorial (`derived`)
