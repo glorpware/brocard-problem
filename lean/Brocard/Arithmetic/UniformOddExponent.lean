@@ -5,9 +5,14 @@ import Brocard.Arithmetic.FactorialDyadicLower
 import Brocard.Arithmetic.ExactValuationInterval
 
 /-!
-Claim A8.35: a global necessary upper bound on an odd prime exponent.
-For n>8, L=ceil(log2 n), (q-1)(L-3) <= L(L+1)+2.
-In particular q<=2L when L>=8.
+Claim A8.35: let n!=4N=u^q*v*4, u≥2, v>0 consecutive to u^q, q an odd prime, L≥4 and
+2^(L−1)≤n≤2^L. Then
+
+    (q−1)(L−3) ≤ L(L+1)+2,
+    and if L≥8 then q≤2L.
+
+Dividing by L−3 gives q ≤ L+5+14/(L−3); the Lean theorem states only the two displayed
+conclusions.
 -/
 
 namespace Brocard.OddCapacity

@@ -4,9 +4,11 @@ import Brocard.Arithmetic.ExactValuationInterval
 import Brocard.Arithmetic.FactorialDigitBracket
 
 /-!
-Claim A8.25: for n >= 24 and n <= 2^L, a normalized odd-prime-power
-neighbor of exponent q > 2L forces divisibility by q at 2, 3, 5 and
-the valuation ratios 4:2:1.
+Claim A8.25: suppose n≥24, n≤2^L, N=n!/4=u^q*v with u≥2, v>0 consecutive to u^q, q odd prime
+and q>2L. Then
+
+    q | e_2,   q | e_3,   q | e_5,
+    e_2 = 2 e_3 = 4 e_5.
 -/
 
 namespace Brocard.LargeExponent

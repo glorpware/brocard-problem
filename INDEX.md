@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 204 |
+| formalized | 224 |
 | published | 3 |
 | derived | 5 |
 | computed | 56 |
-| heuristic | 286 |
+| heuristic | 266 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -93,29 +93,29 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.19**](branches/A-arithmetic.md) The same classification under GRH (`heuristic`)
     - [**A8.20**](branches/A-arithmetic.md) Cube and forced linear-factor capacities (`heuristic`)
     - [**A8.21**](branches/A-arithmetic.md) Cubic capacity scan through 10^6 (`computed`)
-    - [**A8.22**](branches/A-arithmetic.md) Coprime-exponent roots modulo a composite modulus (`heuristic`) — Lean: `Brocard.LargeExponent.pow_eq_one_of_totient_coprime` (draft)
-    - [**A8.23**](branches/A-arithmetic.md) Forced linear prime-power blocks (`heuristic`) — Lean: `Brocard.LargeExponent.forced_linear_block` (draft)
-    - [**A8.24**](branches/A-arithmetic.md) Binary size budget for an odd prime exponent (`heuristic`) — Lean: `Brocard.LargeExponent.large_exponent_budget` (draft)
-    - [**A8.25**](branches/A-arithmetic.md) Large-exponent valuation dichotomy (`heuristic`) — Lean: `Brocard.LargeExponent.large_exponent_dichotomy` (draft)
+    - [**A8.22**](branches/A-arithmetic.md) Coprime-exponent roots modulo a composite modulus (`formalized`) — Lean: `Brocard.LargeExponent.pow_eq_one_of_totient_coprime` (built)
+    - [**A8.23**](branches/A-arithmetic.md) Forced linear prime-power blocks (`formalized`) — Lean: `Brocard.LargeExponent.forced_linear_block` (built)
+    - [**A8.24**](branches/A-arithmetic.md) Binary size budget for an odd prime exponent (`formalized`) — Lean: `Brocard.LargeExponent.large_exponent_budget` (built)
+    - [**A8.25**](branches/A-arithmetic.md) Large-exponent valuation dichotomy (`formalized`) — Lean: `Brocard.LargeExponent.large_exponent_dichotomy` (built)
     - [**A8.26**](branches/A-arithmetic.md) Large-exponent filter through 10^7 (`computed`)
-    - [**A8.27**](branches/A-arithmetic.md) Cubic capacity: size inequalities from divisibility (`heuristic`) — Lean: `Brocard.LargeExponent.cubic_capacity_core` (draft)
-    - [**A8.28**](branches/A-arithmetic.md) Masked prime-power block capacity (`heuristic`) — Lean: `Brocard.OddCapacity.block_capacity_factorization` (draft)
-    - [**A8.29**](branches/A-arithmetic.md) General power capacity (`heuristic`) — Lean: `Brocard.OddCapacity.odd_power_capacity` (draft)
-    - [**A8.30**](branches/A-arithmetic.md) General forced linear capacity (`heuristic`) — Lean: `Brocard.OddCapacity.odd_linear_capacity` (draft)
-    - [**A8.31**](branches/A-arithmetic.md) Cyclotomic capacity inequality (`heuristic`) — Lean: `Brocard.OddCapacity.cyclotomic_capacity` (draft)
-    - [**A8.32**](branches/A-arithmetic.md) Dyadic weighted-sum bound (`heuristic`) — Lean: `Brocard.OddCapacity.dyadic_sum_bound` (draft)
-    - [**A8.33**](branches/A-arithmetic.md) Dyadic factorial lower bound (`heuristic`) — Lean: `Brocard.OddCapacity.factorial_dyadic_lower` (draft)
-    - [**A8.34**](branches/A-arithmetic.md) Elementary upper bound for cyclotomic capacity (`heuristic`) — Lean: `Brocard.OddCapacity.progression_capacity_upper` (draft)
-    - [**A8.35**](branches/A-arithmetic.md) Uniform elementary bound on odd exponents (`heuristic`) — Lean: `Brocard.OddCapacity.uniform_odd_exponent` (draft)
+    - [**A8.27**](branches/A-arithmetic.md) Cubic capacity: size inequalities from divisibility (`formalized`) — Lean: `Brocard.LargeExponent.cubic_capacity_core` (built)
+    - [**A8.28**](branches/A-arithmetic.md) Masked prime-power block capacity (`formalized`) — Lean: `Brocard.OddCapacity.block_capacity_factorization` (built)
+    - [**A8.29**](branches/A-arithmetic.md) General power capacity (`formalized`) — Lean: `Brocard.OddCapacity.odd_power_capacity` (built)
+    - [**A8.30**](branches/A-arithmetic.md) General forced linear capacity (`formalized`) — Lean: `Brocard.OddCapacity.odd_linear_capacity` (built)
+    - [**A8.31**](branches/A-arithmetic.md) Cyclotomic capacity inequality (`formalized`) — Lean: `Brocard.OddCapacity.cyclotomic_capacity` (built)
+    - [**A8.32**](branches/A-arithmetic.md) Dyadic weighted-sum bound (`formalized`) — Lean: `Brocard.OddCapacity.dyadic_sum_bound` (built)
+    - [**A8.33**](branches/A-arithmetic.md) Dyadic factorial lower bound (`formalized`) — Lean: `Brocard.OddCapacity.factorial_dyadic_lower` (built)
+    - [**A8.34**](branches/A-arithmetic.md) Elementary upper bound for cyclotomic capacity (`formalized`) — Lean: `Brocard.OddCapacity.progression_capacity_upper` (built)
+    - [**A8.35**](branches/A-arithmetic.md) Uniform elementary bound on odd exponents (`formalized`) — Lean: `Brocard.OddCapacity.uniform_odd_exponent` (built)
     - [**A8.36**](branches/A-arithmetic.md) All odd-prime exponents screened through 10^6 (`computed`)
     - [**A8.37**](branches/A-arithmetic.md) Exact small-prime reciprocal sum certificates (`computed`)
-    - [**A8.38**](branches/A-arithmetic.md) Lean rational small-prime certificate (`heuristic`) — Lean: `Brocard.OddCapacity.low_prime_rational_certificate` (draft)
-    - [**A8.39**](branches/A-arithmetic.md) Normalized factorial logarithmic lower bound (`heuristic`) — Lean: `Brocard.OddCapacity.normalized_factorial_log_lower` (draft)
-    - [**A8.40**](branches/A-arithmetic.md) Cyclotomic capacity logarithmic majorant (`heuristic`) — Lean: `Brocard.OddCapacity.cyclotomic_log_mass` (draft)
-    - [**A8.41**](branches/A-arithmetic.md) One weighted prefix step (`heuristic`) — Lean: `Brocard.OddCapacity.weighted_prefix_step` (draft)
-    - [**A8.42**](branches/A-arithmetic.md) Discrete weighted tail transfer (`heuristic`) — Lean: `Brocard.OddCapacity.weighted_tail_bound` (draft)
-    - [**A8.43**](branches/A-arithmetic.md) Explicit exponent exclusion margins (`heuristic`) — Lean: `Brocard.OddCapacity.explicit_exponent_margin` (draft)
-    - [**A8.44**](branches/A-arithmetic.md) Odd exponent 3 given explicit mass upper bounds (`heuristic`) — Lean: `Brocard.OddCapacity.explicit_odd_prime_bound` (draft)
+    - [**A8.38**](branches/A-arithmetic.md) Lean rational small-prime certificate (`formalized`) — Lean: `Brocard.OddCapacity.low_prime_rational_certificate` (built)
+    - [**A8.39**](branches/A-arithmetic.md) Normalized factorial logarithmic lower bound (`formalized`) — Lean: `Brocard.OddCapacity.normalized_factorial_log_lower` (built)
+    - [**A8.40**](branches/A-arithmetic.md) Cyclotomic capacity logarithmic majorant (`formalized`) — Lean: `Brocard.OddCapacity.cyclotomic_log_mass` (built)
+    - [**A8.41**](branches/A-arithmetic.md) One weighted prefix step (`formalized`) — Lean: `Brocard.OddCapacity.weighted_prefix_step` (built)
+    - [**A8.42**](branches/A-arithmetic.md) Discrete weighted tail transfer (`formalized`) — Lean: `Brocard.OddCapacity.weighted_tail_bound` (built)
+    - [**A8.43**](branches/A-arithmetic.md) Explicit exponent exclusion margins (`formalized`) — Lean: `Brocard.OddCapacity.explicit_exponent_margin` (built)
+    - [**A8.44**](branches/A-arithmetic.md) Odd exponent 3 given explicit mass upper bounds (`formalized`) — Lean: `Brocard.OddCapacity.explicit_odd_prime_bound` (built)
     - [**A8.45**](branches/A-arithmetic.md) Effective global exclusion of odd prime exponents at least five (`heuristic`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)

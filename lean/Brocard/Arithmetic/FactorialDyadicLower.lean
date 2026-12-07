@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-Claim A8.33: if n >= 2^(t+3), then n! >= 2^(n(t+1)+3).
+Claim A8.33: if 2^(t+3)≤n, then 2^(n(t+1)+3)≤n!.
 -/
 
 namespace Brocard.OddCapacity

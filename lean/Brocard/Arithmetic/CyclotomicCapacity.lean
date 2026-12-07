@@ -3,8 +3,9 @@ import Brocard.Arithmetic.BlockCapacity
 import Brocard.Arithmetic.CyclotomicSupport
 
 /-!
-Claim A8.31: prime support of a cyclotomic factor gives a capacity
-inequality for normalized odd-prime-power neighbors.
+Claim A8.31: for odd prime q in the normalized setting,
+
+    N^(q−1) ≤ 2^(3q−1) B_q^(2q).
 -/
 
 namespace Brocard.OddCapacity

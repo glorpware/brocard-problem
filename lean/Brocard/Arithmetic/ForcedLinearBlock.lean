@@ -2,9 +2,9 @@ import Mathlib
 import Brocard.Arithmetic.PowerRootCoprime
 
 /-!
-Claim A8.23: for an odd prime exponent q, a prime-power block in the
-non-power neighbor whose exponent is not divisible by q must divide
-the corresponding linear factor when q does not divide p or p-1.
+Claim A8.23: let N=u^q*v with u≥2, v>0 consecutive to u^q and q an odd prime, and let p be
+prime with q∤p and q∤(p−1). If q does not divide e_p=v_p(N), then p^e_p divides u+1 in the
+orientation v=u^q+1 and divides u−1 in the orientation v+1=u^q.
 -/
 
 namespace Brocard.LargeExponent

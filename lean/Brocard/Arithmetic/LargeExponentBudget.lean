@@ -2,8 +2,10 @@ import Mathlib
 import Brocard.Arithmetic.ForcedLinearBlock
 
 /-!
-Claim A8.24: an exact binary-size necessary condition on a prime
-block for a normalized power neighbor.
+Claim A8.24: in the normalized setting, for primes p<q, nonnegative integers b,L with 2^b≤p
+and n≤2^L, either q divides e_p or
+
+    2q b e_p ≤ n L + 2q.
 -/
 
 namespace Brocard.LargeExponent
