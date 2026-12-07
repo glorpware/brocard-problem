@@ -69,6 +69,11 @@ import Brocard
 #print axioms Brocard.InertKernel.kernel_square_classes
 #print axioms Brocard.KnownBounds.moving_square_error
 #print axioms Brocard.KnownBounds.normalized_prime_support
+#print axioms Brocard.LargeExponent.cubic_capacity_core
+#print axioms Brocard.LargeExponent.forced_linear_block
+#print axioms Brocard.LargeExponent.large_exponent_budget
+#print axioms Brocard.LargeExponent.large_exponent_dichotomy
+#print axioms Brocard.LargeExponent.pow_eq_one_of_totient_coprime
 #print axioms Brocard.LocalProbability.one_of_three_neighbors
 #print axioms Brocard.LocalProbability.same_neighbor_sign
 #print axioms Brocard.LocalProbability.wilson_square_iff
