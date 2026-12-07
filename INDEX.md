@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 224 |
+| formalized | 229 |
 | published | 3 |
-| derived | 5 |
-| computed | 14 |
-| heuristic | 320 |
+| derived | 9 |
+| computed | 15 |
+| heuristic | 314 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -211,17 +211,21 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.14**](branches/B-modular.md) Terminal matrix data (`heuristic`)
     - [**B8.15**](branches/B-modular.md) Distance between kernel words under GRH (`heuristic`)
     - [**B8.16**](branches/B-modular.md) Weighted omission certificates (`heuristic`)
-    - [**B8.17**](branches/B-modular.md) Integer budget contradiction (`heuristic`) — Lean: `Brocard.PrimeMatrix.weighted_budget_exclusion` (draft)
+    - [**B8.17**](branches/B-modular.md) Integer budget contradiction (`formalized`) — Lean: `Brocard.PrimeMatrix.weighted_budget_exclusion` (built)
     - [**B8.18**](branches/B-modular.md) Weighted omission filter through n=2000 (`computed`)
     - [**B8.19**](branches/B-modular.md) Residual cofactor CRT (`heuristic`)
-    - [**B8.20**](branches/B-modular.md) Uniqueness of a positive residue (`heuristic`) — Lean: `Brocard.PrimeMatrix.unique_positive_residue` (draft)
+    - [**B8.20**](branches/B-modular.md) Uniqueness of a positive residue (`formalized`) — Lean: `Brocard.PrimeMatrix.unique_positive_residue` (built)
     - [**B8.21**](branches/B-modular.md) Residual CRT sieve through n=4000 (`computed`)
     - [**B8.22**](branches/B-modular.md) Two-adic upper-block check and n=6 (`heuristic`)
-    - [**B8.23**](branches/B-modular.md) Joint fixed-modulus valuation mass (`heuristic`)
-    - [**B8.24**](branches/B-modular.md) Asymptotic signed-modulus dominance (`heuristic`)
-    - [**B8.25**](branches/B-modular.md) Fixed-band near-saturation of kernel support (`heuristic`)
-    - [**B8.26**](branches/B-modular.md) Finite logarithmic modulus margin (`heuristic`) — Lean: `Brocard.PrimeMatrix.signed_modulus_margin` (draft)
+    - [**B8.23**](branches/B-modular.md) Joint fixed-modulus valuation mass (`derived`)
+    - [**B8.24**](branches/B-modular.md) Asymptotic signed-modulus dominance (`derived`)
+    - [**B8.25**](branches/B-modular.md) Fixed-band near-saturation of kernel support (`derived`)
+    - [**B8.26**](branches/B-modular.md) Finite logarithmic modulus margin (`formalized`) — Lean: `Brocard.PrimeMatrix.signed_modulus_margin` (built)
     - [**B8.27**](branches/B-modular.md) Exact signed-modulus comparison through n=10000 (`computed`)
+    - [**B8.28**](branches/B-modular.md) Recovering the omitted cofactor from small primes (`derived`)
+    - [**B8.29**](branches/B-modular.md) Integer quotient and remainder for the omitted cofactor (`formalized`) — Lean: `Brocard.PrimeMatrix.omitted_cofactor_div_mod` (built)
+    - [**B8.30**](branches/B-modular.md) Finite comparison of omitted-cofactor filters (`computed`)
+    - [**B8.31**](branches/B-modular.md) One modulus excludes seven residual indices (`formalized`) — Lean: `Brocard.PrimeMatrix.omitted_cofactor_exceptions` (built)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)

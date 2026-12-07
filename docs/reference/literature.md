@@ -223,8 +223,15 @@ For task 14 (E1.6):
   (fixed-modulus prime number theorem in arithmetic progressions);
   statement inspected, used via partial summation.
   [Notes](https://kskedlaya.org/ant/chapter-5.html).
-- L27 was found by its abstract, but neither the HTML nor PDF full text could
-  be opened; not used as a proof input. No claim is made that the proof
-  in B8.23 establishes novelty.
+- L27, Ma Yicen, v1, pp. 1–7, was read in the follow-up review. Theorem 1.1
+  treats fixed valuation classes and fixed power bands, without a restriction
+  on the prime progression. Theorem 3.1 and §§4–5 provide a second treatment
+  of the prime sum and the discontinuities. On p. 2, in the proof of Lemma 2.1,
+  the first intermediate bound after multiplication by Y should be
+  Y^(1−2/K): in (2.1), Λ/λ is bounded. This gives the stated subsequent
+  bound. The draft requests specialist verification. B8.23 uses its own
+  progression argument and Heath-Brown's derivative theorem.
+  [Ma, full text](https://pdfs.assets.alphaxiv.org/2609.37460v1.pdf) ·
+  [Arias de Reyna, derivative estimate](https://arxiv.org/abs/2407.02094).
 - Mathlib current online docs for Real.log_lt_log_iff and Real.log_pow
-  were inspected for the B8.26 draft; the pinned library build remains unverified.
+  were inspected for B8.26. The follow-up pinned build and axiom audit passed.

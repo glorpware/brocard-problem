@@ -368,21 +368,16 @@ or certify the absence of a representation of H1 by columns whose block weights
 fit the remaining budget. Do not infer this from rank or GRH minimum distance.
 No novelty or unrestricted exclusion is claimed.
 
-### B8.17 Integer budget contradiction (heuristic, Lean draft)
+### B8.17 Integer budget contradiction (formalized)
 
 Plain statement: for natural numbers N,E,b,L with b,L positive, N+b=b²,
 bL≤E and E²≤NL² are inconsistent.
 
 Proof idea: square bL≤E and use N<b², L²>0; then NL²<b²L²≤E²≤NL².
 
-Lean: `Brocard.PrimeMatrix.weighted_budget_exclusion`, draft in
-`lean/Brocard/Modular/WeightedBudget.lean`. Only the arithmetic conclusion
-is formalized in source; the parity-check and packing hypotheses are not Lean-checked.
-Looked up Nat.mul_lt_mul_of_pos_right, Nat.pow_le_pow_left and Nat.mul_pow in
-https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html
-(current docs, not a pinned build). Neither Lean/Lake nor the parent workspace
-rules are accessible in this session's local environment. The pinned build and
-axiom audit were not run; retain heuristic/draft. No independent review.
+Lean: `Brocard.PrimeMatrix.weighted_budget_exclusion` in
+`lean/Brocard/Modular/WeightedBudget.lean`. The Lean statement starts from the size inequalities. The parity checks and their packing are supplied by B8.16.
+The pinned Lean 4.24.0 project compiled; its generated axiom audit reports `propext`, `Quot.sound`.
 
 ### B8.18 Finite weighted-filter comparison (computed)
 
@@ -478,21 +473,16 @@ verified in this session. Even uniqueness would not prove nonexistence of the
 representative, nor solve B8.5. Prove a suitable joint distribution theorem or
 seek a contradiction for the unique unitary divisor; no asymptotic result is claimed.
 
-### B8.20 Uniqueness of a positive residue (heuristic; Lean draft)
+### B8.20 Uniqueness of a positive residue (formalized)
 
 Plain statement: if 0<k,l≤V≤F and k≡l mod F, then k=l.
 
 Proof idea: subtract 1, obtaining two congruent integers in [0,F). Their residues
 are the integers themselves, hence equal.
 
-Lean: `Brocard.PrimeMatrix.unique_positive_residue`, draft in
-`lean/Brocard/Modular/UniquePositiveResidue.lean`. Looked up Nat.ModEq.sub and
-Nat.modEq_and_modEq_iff_modEq_mul in the current Mathlib docs
-(https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html).
-The source only formalizes the uniqueness implication, not B8.19's arithmetic
-construction. Neither the parent workspace rules nor the pinned Lean/Lake
-installation is accessible in the local environment. Build and axiom audit not run;
-keep heuristic/draft. No independent review.
+Lean: `Brocard.PrimeMatrix.unique_positive_residue` in
+`lean/Brocard/Modular/UniquePositiveResidue.lean`. The Lean statement takes the congruence as a hypothesis. B8.19 supplies it from the prime blocks.
+The pinned Lean 4.24.0 project compiled; its generated axiom audit reports `propext`, `Quot.sound`.
 
 ### B8.21 Finite residual CRT comparison (computed)
 
@@ -541,10 +531,10 @@ mod 8, but 45≡5. At n=7, N=1260=6²(6²−1), so t=6 gives m=71.
 No independent review or Lean build for this deduction. The 2-adic test is
 documented separately; the script stops at the two CRT survivors.
 
-### B8.23 Joint fixed-modulus valuation mass (heuristic; analytic proof attempt)
+### B8.23 Joint fixed-modulus valuation mass (derived)
 
 Plain statement: fix positive integers h,d, a residue r mod h, a reduced residue s
-mod d (gcd(s,d)=1), and 0≤a<b≤1. For N=n!/4, e_p=v_p(N), L=log N, the proposed
+mod d (gcd(s,d)=1), and 0≤a<b≤1. For N=n!/4, e_p=v_p(N), L=log N, the
 asymptotic, as n→∞ through all integers, is
 
     Σ_{n^a<p≤n^b, p≡s mod d, e_p≡r mod h} e_p log p
@@ -552,11 +542,10 @@ asymptotic, as n→∞ through all integers, is
 
 Only fixed h,d,a,b are asserted; no uniformity for growing moduli, rates or
 effective cutoff. For d=1 this is the fixed-modulus portion of A7.5. The proof
-below adds the prime residue class. Status heuristic under the repository rules:
-written proof attempt using read analytic inputs, not independently refereed
-or formalized. The statement of L26, Theorem 3, does not directly give this
-joint distribution. L27 (Ma preprint, arXiv:2609.37460) was located but its
-full text was inaccessible, so it is not used as a proof input.
+below adds the prime residue class. A separate AI reviewer passed the fixed-parameter argument on 2026-12-08.
+The analytic argument has no Lean formalization or external specialist review. The statement of L26, Theorem 3, does not directly give this
+joint distribution. Ma’s preprint L27, Theorem 1.1, covers the case d=1. Its full text was
+read during this review. The following proof treats the prime progression directly.
 
 Proof idea: show cancellation of reciprocal-power phases over primes on a fixed
 power band, including a fixed additive linear twist to select a prime progression.
@@ -714,7 +703,7 @@ intervals lie strictly inside single J-bands. Their proved limits
 sum. By the prime number theorem and the same weight replacement,
 the total weight of the removed intervals (even without restricting
 residue classes or valuations), divided by L, has limsup O(ε).
-Let ε→0 *after* taking the limit in n. This establishes the proposed
+Let ε→0 *after* taking the limit in n. This establishes the
 asymptotic for the entire fixed band, including a=0 and b=1.
 No constants from increasingly many bands are asserted to be uniform.
 
@@ -723,10 +712,21 @@ because their derivative amplitude can be too small; the Vaughan
 cutoffs leave both inner scales large; additive twists affect neither
 high derivative; p=2 is discarded only at O(n) mass cost. The proof
 does not apply with a moving progression modulus, a moving band
-shrinking to a point, or growing Fourier dimension. No independent
-hostile review of the analytic assembly has been obtained.
+shrinking to a point, or growing Fourier dimension.
 
-### B8.24 Asymptotic dominance of the signed modulus (heuristic)
+The separate AI review checked the short-interval derivative bound, the truncated
+convolution identity, the near-diagonal pair count, the discontinuity set and the
+order of the two limits. It also checked the progression by a second route.
+Impose ml≡s mod d before Cauchy–Schwarz. Every contributing factor is a unit
+modulo d. In Type I the inner variable lies in one progression. In Type II a
+pair contributes only if l₁≡l₂ mod d, and its inner variable m then lies in one
+progression. On writing m=c+du, the kth derivative gains d^k and the length
+scale becomes M/d. The derivative hypothesis keeps the same form, and
+M/d≫n^(a/4) for large n because M≫n^(a/3) and d is fixed. The near-diagonal
+count can only decrease. The zero frequency still uses the progression PNT.
+No new dependence on a growing modulus follows.
+
+### B8.24 Asymptotic dominance of the signed modulus (derived)
 
 Plain statement: define F0 and V as in B8.19 (all forced lower primes
 3 mod 4 with odd e, and the half-block product for e≡0 mod 4, respectively).
@@ -735,8 +735,7 @@ B8.23 gives
     log F0 = (1/4+o(1)) L,     log V = (1/8+o(1)) L,
     log(F0/V) = (1/8+o(1)) L.
 
-Thus F0>V and even F0²>V³ for all sufficiently large n if the
-analytic proof B8.23 is accepted. Moreover, for any fixed power
+Thus F0>V and even F0²>V³ for all sufficiently large n by B8.23. Moreover, for any fixed power
 band (n^a,n^b] with b−a>1/2, its restricted product of forced
 odd-exponent primes 3 mod 4 alone exceeds V eventually. For example
 the forced primes ≤n^(1/2+η) suffice for any fixed 0<η≤1/2.
@@ -757,9 +756,9 @@ the proof as written. The only possible cofactor must still be a
 unitary divisor and satisfy the other local and size conditions.
 In particular, the CRT signs depend on S, so distinct supports
 cannot be identified merely by the fact that their modulus is
-the same. Status remains heuristic pending review of B8.23.
+the same. A separate AI review checked both exponents and the strict width threshold.
 
-### B8.25 Fixed-band near-saturation of the kernel support (heuristic)
+### B8.25 Fixed-band near-saturation of the kernel support (derived)
 
 Plain statement: along any hypothetical sequence of doubled solutions with
 n→∞, the omitted even-exponent blocks have total logarithmic weight o(L).
@@ -789,9 +788,10 @@ a positive fraction of the terminal primes (n/3,n/2] must be selected:
 the entire terminal band has weight O(n)=o(L), which the deficit
 could absorb. Nor does an arbitrary lower bound on kernel rank imply
 an upper bound on the largest support. B8.5 remains open.
-The argument depends on B8.23 and is not independently reviewed.
+A separate AI review checked the mass deficit and the per-block bound.
+The assertion concerns supports arising from solutions.
 
-### B8.26 Finite logarithmic margin (heuristic; Lean draft)
+### B8.26 Finite logarithmic margin (formalized)
 
 Plain statement: for positive real F,V and N>1, if
 log F ≥ log N/4−log N/64 and log V ≤ log N/8+log N/64,
@@ -801,14 +801,9 @@ Proof idea: log N>0; the stated inequalities give
 log F−log V≥6 log N/64 and 2log F−3log V≥3 log N/64.
 Strict monotonicity of log on positive reals gives both conclusions.
 
-Lean: `Brocard.PrimeMatrix.signed_modulus_margin`, draft in
-`lean/Brocard/Modular/SignedModulusMargin.lean`. Looked up Real.log_pos,
-Real.log_lt_log_iff and Real.log_pow in
-https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Basic.html
-and linarith in the Mathlib tactic docs. Only the finite scalar implication
-is encoded, not B8.23's analytic estimate or its application to prime
-products. No pinned Lean/Lake environment or parent workspace rules
-available here; no build or axiom audit was performed. No independent review.
+Lean: `Brocard.PrimeMatrix.signed_modulus_margin` in
+`lean/Brocard/Modular/SignedModulusMargin.lean`. The Lean statement takes the two log bounds as hypotheses. B8.23 supplies the analytic estimates from which such bounds follow.
+The pinned Lean 4.24.0 project compiled; its generated axiom audit reports `propext`, `Classical.choice`, `Quot.sound`.
 
 ### B8.27 Exact modulus dominance comparison through n=10000 (computed)
 
@@ -835,7 +830,174 @@ a diagnostic for the margin in B8.24/B8.26. This scan does not
 test the quartic equation, establish a new solution bound, or
 independently verify the analytic proof.
 
-Next: find an effective omitted-mass lower bound or an obstruction
-to the uniquely reconstructed unitary divisor. Review B8.23 before
-using it as an established theorem. No novelty or unrestricted
-Brocard conclusion is claimed.
+### B8.28 Recovering the omitted cofactor from small primes (derived)
+
+Plain statement: let N=n!/4 for n≥4. Partition its full prime-power blocks
+by the parity of e_p=v_p(N). Write E=W² for the product of the even-exponent
+blocks and A for the product of the odd-exponent blocks. Thus N=AE and
+gcd(A,W)=1. In a doubled solution N=t²(t²−1), the omitted cofactor z=W/t
+is a positive unitary divisor of W. For any G|A, G≥1, such that
+
+    E < A G² + G,
+
+the least nonnegative residue E mod G equals z². Consequently that residue
+determines the only possible z and t for this index, before choosing any
+kernel support. For every sufficiently large n, the criterion holds with a
+proper divisor G of A formed from primes up to a cutoff y=n^{o(1)}.
+The product G itself can be chosen with log G=o(log N).
+
+Proof idea: each block in t² uses an entire even-exponent block of N.
+The unselected blocks form z². Substitution gives the exact identity
+
+    t² = A z² + 1,             E = A z⁴ + z².
+
+Indeed t² and t²−1 are coprime, so t is a unitary divisor of W, and so is
+z. Dividing AE=t²(t²−1) by t² gives the first identity. Multiplying it by
+z² gives the second. Put r=z². The function x↦A x²+x is strictly increasing
+on the nonnegative integers. Under the displayed cutoff r<G, and reducing
+E=A r²+r modulo G recovers r. In particular, write R=E mod G and let H be the largest nonnegative integer with A H⁴<E.
+A solution requires R to be a positive square z² with z≤H, z|W and
+gcd(z,W/z)=1. If H=0, capacity alone excludes the index. The full equality
+E=A R²+R would decide the original equation; the residue tests below use
+only the stated necessary conditions. Strictness matters in the integer
+reconstruction lemma: at E=A G²+G the putative r=G has residue zero.
+
+For the cutoff, order the primes in A by size. Let G(y) be the product of
+their full blocks for p≤y and take the least integer y≥1 such that
+E<A G(y)²+G(y), whenever it exists. Write L=log N. B8.23 with d=1 and
+h=2 gives log E=(1/2+o(1))L and log A=(1/2+o(1))L. For each fixed
+0<ε≤1 it also gives log G(n^ε)=(ε/2+o(1))L. Thus A G(n^ε)²>E
+eventually, for all n, irrespective of the existence of a solution. The
+least cutoff exists and y≤n^ε eventually for each fixed ε. This proves
+log y/log n→0. If a last prime p was needed, the preceding product G₋
+failed the cutoff, hence G₋≤√(E/A). By Legendre’s formula
+e_p log p≤n log(p)/(p−1)≤n log 2. It follows that
+
+    G(y) ≤ 2^n max(1, √(E/A)),          log G(y) = o(L).
+
+Since log A∼L/2, this is a proper divisor eventually. The threshold may
+depend on ε. No explicit rate, fixed list of primes, or eventual one-block
+criterion follows. The full product E still uses the factorization of N.
+
+**Single prime-power test.** For any full odd-exponent block q=p^e in A
+define m=q for odd p or e≤2, and m=q/2 for p=2, e≥3. Then
+z≡W or −W mod m. Indeed q divides W²−z² by the identity above, and
+p divides neither z nor W. For odd p, only one of W−z,W+z can be
+divisible by p. For p=2 the factors are even and one of them is 2
+modulo 4, so the other is divisible by 2^(e−1) when e≥3. The cases
+e=1,2 follow directly for odd W and z. If H≥1 and m≥2H, the only
+possible z is the smaller of W mod m and (−W) mod m. At m=2H the two
+representatives coincide if they are at the midpoint. Reject a representative
+outside [1,H] or one that fails unitary divisibility. This refinement can
+work even when the single block is too small to recover z² directly.
+
+The factor of two in the modulus is necessary. In the integer example t=49,
+t²−1=2⁵·3·5², so A=96, W=245 and z=5. Modulo 32 the two residues ±245
+are 21 and 11. Folding them modulo 16 recovers 5. This example tests the
+block argument independently of whether N is a factorial divided by four.
+
+At n=11, W=360 and A=77. Taking G=77 gives R=9. The only possible
+z is 3, which fails since gcd(3,120)=3. At n=7 the proper divisor
+G=5 of A=35 gives R=1 and t=6, as required. At n=6, W=6 and A=5,
+the same residue 1 passes even though t=6 gives t²(t²−1)=1260
+whereas N=180. Thus passing the unitary divisor test can leave a false
+candidate. The proof supplies a way to compute a candidate from a proper
+subset of the odd blocks. It gives no eventual rejection and leaves B8.5 open.
+
+### B8.29 Integer quotient and remainder for the omitted cofactor (formalized)
+
+Plain statement: take nonnegative integers E,O,D,b,r with b>0, E=br,
+EO+b=b², D|O and E<OD²+D. Then E=Or²+r, the remainder on dividing E by
+D is r, and the quotient is (O/D)r². In B8.28, b=t², O=A and r=z².
+
+Proof idea: cancel b from b(rO+1)=b². Substitute into E=br and compare
+with OD²+D to get r<D. Euclidean division gives both conclusions.
+
+Lean: `Brocard.PrimeMatrix.omitted_cofactor_div_mod` in
+`lean/Brocard/Modular/OmittedCofactor.lean`. The declaration takes the
+integer factorization as a hypothesis. It compiled with pinned Lean 4.24.0
+and `autoImplicit=false`. Importing the compiled module in a fresh process
+and running `#print axioms` reported only `propext`. The complete pinned project build and generated axiom
+audit also passed. The block factorization
+argument, the prime cutoff and the analytic mass estimates are outside this
+formal statement.
+
+### B8.30 Finite comparison of omitted-cofactor filters (computed)
+
+For every integer 4≤n≤10000, form N=AW². Exactly 4,135 of the 9,997
+indices satisfy W²>A, the necessary capacity test H≥1. The following
+counts all use those same 4,135 indices. An uncovered index passes on
+to further tests; it is neither a rejection nor a reconstructed candidate.
+
+| Modulus choice | Covered | Covered using a proper divisor of A | Rejected among covered | Candidates among covered | Uncovered |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Largest odd-exponent block G, requiring AG²≥E | 2,369 | 2,368 | 2,367 | 2 | 1,766 |
+| Largest effective single modulus m, requiring m≥2H | 3,229 | 3,228 | 3,227 | 2 | 906 |
+| Shortest ascending-prime prefix G with E<AG²+G | 4,129 | 4,125 | 4,127 | 2 | 6 |
+
+For the second row, “proper” refers to the original prime-power block.
+Each row reconstructs z=1 at n=6 and n=7. The prefix leaves six further
+indices uncovered, namely 10, 48, 49, 54, 78 and 79. Of the 4,127
+prefix rejections, 4,126 remainders are nonsquares and one, at n=11, gives
+a square whose root fails unitary divisibility. The largest cutoff prime
+used is 2,939, and the longest qualifying prefix has 227 blocks. These are
+finite observations. At n=18 the single block 125 illustrates the folded
+test: H=11 and the folded residue is 49, outside the allowed range. The
+square-residue test on that block has insufficient modulus.
+
+For comparison with B8.21, stopping at 4,000 gives 1,672 capacity passes.
+The three choices cover 946, 1,297 and 1,666 respectively. The same six
+indices are uncovered by the prefix, and the same two candidates remain.
+
+Reproduce with Python 3.14.6 from the repository root:
+
+    uv run python scripts/modular/omitted_cofactor.py --through 10000 --brute-through 128
+
+One method rebuilds block products by Legendre's formula and tests direct
+remainders. The other factors the successive factorial multipliers by trial
+division, maintains complete prime blocks, and checks the factorization
+against the running factorial. It enumerates the prime-power roots for the
+two single-block filters. For the prefix it determines the cutoff from the
+largest integer u satisfying Au²+u≤E and independently reconstructs the
+residue by the Chinese remainder theorem. Each index has matching
+coverage, rejection or candidate, and matching z when present. Through
+128 all covered and capacity-rejected cases also agree with exhaustive
+unitary-divisor enumeration. The three filters use no kernel enumeration
+and do not test the exact equation.
+
+The remaining obstruction is an estimate on these actual remainders:
+one needs to show that their positive square roots, when present, fail
+unitary divisibility or another necessary condition for all sufficiently
+large n. Equidistribution of valuation mass controls the available modulus
+but gives no such estimate for E mod G.
+
+### B8.31 One modulus excludes the seven remaining nonsolutions (formalized)
+
+Plain statement: for n in {6,10,48,49,54,78,79}, no integer square equals
+n!+1. This resolves the six uncovered indices in B8.30 and its false
+candidate n=6.
+
+Proof idea: reduce modulo the prime 457. The table gives the remainder
+of n!+1. Each remainder raised to the power 228 is 456 modulo 457.
+Euler's criterion therefore excludes a square in every row.
+
+| n | 6 | 10 | 48 | 49 | 54 | 78 | 79 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| (n!+1) mod 457 | 264 | 221 | 250 | 320 | 210 | 132 | 296 |
+
+The table was also checked by enumerating all squared residues modulo
+457 and by rebuilding each n! modulo 457 from the complementary product
+(n+1)⋯456 using Wilson's theorem.
+
+Lean: `Brocard.PrimeMatrix.omitted_cofactor_exceptions` in
+`lean/Brocard/Modular/OmittedCofactorExceptions.lean` concerns exactly
+the seven indices displayed. The pinned project build and audit passed. Its
+reported axioms are `propext`, `Quot.sound`.
+
+**Finite consequence.** If N=t²(t²−1) then n!+1=(2t²−1)². B8.28 and
+the two-method B8.30 scan reduce 4≤n≤10000 to the eight indices
+6, 7, 10, 48, 49, 54, 78, 79. The table excludes seven. At n=7,
+N=1260=6²(6²−1), giving m=71. The finite-range conclusion combines
+the computed scan, the reconstruction proof and the modular check. B8.12
+already reported the same doubled-case survivor using an orientation filter.
+B8.5 and the unrestricted Brocard–Ramanujan conjecture remain open.

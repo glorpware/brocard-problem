@@ -9,11 +9,14 @@ from math import factorial, isqrt, prod
 
 
 def trial_primes(limit: int) -> list[int]:
-    return [p for p in range(2, limit + 1)
-            if all(p % d for d in range(2, isqrt(p) + 1))]
+    """List primes through the inclusive limit using trial division."""
+    return [
+        p for p in range(2, limit + 1) if all(p % d for d in range(2, isqrt(p) + 1))
+    ]
 
 
 def valuation(n: int, p: int) -> int:
+    """Compute the exponent of p in n! by Legendre's formula."""
     e = 0
     while n:
         n //= p
@@ -22,6 +25,7 @@ def valuation(n: int, p: int) -> int:
 
 
 def jacobi(a: int, p: int) -> int:
+    """Evaluate the Jacobi symbol by quadratic reciprocity."""
     a %= p
     sign = 1
     while a:
@@ -36,6 +40,7 @@ def jacobi(a: int, p: int) -> int:
 
 
 def reduce_rows(rows: list[int]) -> list[int]:
+    """Return a reduced basis for the binary row space."""
     pivots: dict[int, int] = {}
     for row in rows:
         while row:
@@ -69,23 +74,21 @@ def packing(rows: list[int], reduced: list[int], weights: list[int]) -> int:
 
 def method_a(n: int, primes: list[int]) -> tuple[bool, bool, bool]:
     """Legendre valuations, Jacobi reciprocity, row reduction, packing."""
-    blocks = [(p, valuation(n, p) - (2 if p == 2 else 0))
-              for p in primes if p <= n]
+    blocks = [(p, valuation(n, p) - (2 if p == 2 else 0)) for p in primes if p <= n]
     N = factorial(n) // 4
-    assert prod(p ** e for p, e in blocks) == N
-    E = prod(p ** e for p, e in blocks if e % 2 == 0)
+    assert prod(p**e for p, e in blocks) == N
+    E = prod(p**e for p, e in blocks if e % 2 == 0)
     if E * E <= N:
         return False, False, False
     P = [p for p, e in blocks if p % 4 == 1 and e % 2 == 1]
-    Q = [(p, p ** e) for p, e in blocks if e % 4 == 2]
-    D = prod(p ** e for p, e in blocks if e % 4 == 0)
+    Q = [(p, p**e) for p, e in blocks if e % 4 == 2]
+    D = prod(p**e for p, e in blocks if e % 4 == 0)
     weights = [w for _, w in Q]
-    rows = [sum(1 << j for j, (q, _) in enumerate(Q) if jacobi(q, p) == -1)
-            for p in P]
+    rows = [sum(1 << j for j, (q, _) in enumerate(Q) if jacobi(q, p) == -1) for p in P]
     reduced = reduce_rows(rows)
     rank_pass = len(reduced) < len(Q) or D * D > N
     bound = packing(rows, reduced, weights)
-    return True, rank_pass, E * E > N * bound * bound
+    return True, rank_pass, N * bound * bound < E * E
 
 
 def increment_counts(n: int, counts: dict[int, int]) -> None:
@@ -121,28 +124,30 @@ def max_product(columns: list[int], weights: list[int]) -> tuple[int, int]:
     words = [0]
     for mask in basis:
         words += [mask ^ x for x in words]
-    maximum = max(prod(w for j, w in enumerate(weights) if (x >> j) & 1)
-                  for x in words)
+    maximum = max(prod(w for j, w in enumerate(weights) if (x >> j) & 1) for x in words)
     return maximum, len(basis)
 
 
 def method_b(counts: dict[int, int], N: int) -> tuple[bool, int]:
     """Incremental factorization, Euler's criterion, column relations, exact maximum."""
     blocks = {p: e - (2 if p == 2 else 0) for p, e in counts.items()}
-    assert prod(p ** e for p, e in blocks.items()) == N
-    D = prod(p ** e for p, e in blocks.items() if e % 4 == 0)
+    assert prod(p**e for p, e in blocks.items()) == N
+    D = prod(p**e for p, e in blocks.items() if e % 4 == 0)
     Q = [p for p, e in blocks.items() if e % 4 == 2]
     weights = [q ** blocks[q] for q in Q]
     if (D * prod(weights)) ** 2 <= N:
         return False, 0
     P = [p for p, e in blocks.items() if p % 4 == 1 and e % 2 == 1]
-    columns = [sum(1 << i for i, p in enumerate(P)
-                   if pow(q, (p - 1) // 2, p) == p - 1) for q in Q]
+    columns = [
+        sum(1 << i for i, p in enumerate(P) if pow(q, (p - 1) // 2, p) == p - 1)
+        for q in Q
+    ]
     maximum, nullity = max_product(columns, weights)
     return (D * maximum) ** 2 > N, nullity
 
 
 def scan(through: int) -> None:
+    """Compare weighted omission certificates with exact kernel enumeration."""
     primes = trial_primes(through)
     counts: dict[int, int] = {}
     f = 1
