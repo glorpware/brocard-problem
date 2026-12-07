@@ -20,7 +20,8 @@ def sieve(limit: int) -> list[int]:
 def trial_primes(limit: int) -> list[int]:
     """Enumerate primes by trial division rather than a sieve."""
     return [
-        p for p in range(2, limit + 1)
+        p
+        for p in range(2, limit + 1)
         if all(p % d != 0 for d in range(2, isqrt(p) + 1))
     ]
 
@@ -58,10 +59,14 @@ def small_prime_sums() -> list[tuple[int, int, Fraction, Fraction]]:
     for q in SMALL_PRIMES:
         selected_a = [p for p in primes_a if p == q or (p - 1) % q == 0]
         # Enumerate the progression itself plus q for the second method.
-        selected_b = sorted({q, *(p for p in range(q + 1, CUTOFF + 1, q) if p in primes_b)})
+        selected_b = sorted(
+            {q, *(p for p in range(q + 1, CUTOFF + 1, q) if p in primes_b)}
+        )
         if selected_a != selected_b:
             raise RuntimeError("progression enumerations disagree")
-        a = sum((Fraction(7 * p.bit_length(), 10 * (p - 1)) for p in selected_a), Fraction())
+        a = sum(
+            (Fraction(7 * p.bit_length(), 10 * (p - 1)) for p in selected_a), Fraction()
+        )
         b = sum((log_bounds(p)[1] / (p - 1) for p in selected_b), Fraction())
         if not (a < Fraction(9, 5) and b < Fraction(9, 5)):
             raise RuntimeError(f"small-prime bound fails at q={q}")
@@ -78,11 +83,15 @@ def margins() -> tuple[Fraction, Fraction]:
         raise RuntimeError("small-prime tail intercept")
     if not Fraction(4 * 17 * 17, 17 * 17 - 1) <= Fraction(41, 10):
         raise RuntimeError("large-prime tail slope")
-    small = Fraction(2, 5) * (13 - 2) - Fraction(1, 100) - (
-        Fraction(13, 50) * 13 + Fraction(16, 25)
+    small = (
+        Fraction(2, 5) * (13 - 2)
+        - Fraction(1, 100)
+        - (Fraction(13, 50) * 13 + Fraction(16, 25))
     )
-    large = Fraction(17 - 2, 2) * (13 - 2) - Fraction(3, 2) - (
-        2 * 17 + Fraction(41, 10) * (13 - 3)
+    large = (
+        Fraction(17 - 2, 2) * (13 - 2)
+        - Fraction(3, 2)
+        - (2 * 17 + Fraction(41, 10) * (13 - 3))
     )
     if not (small > 0 and large > 0):
         raise RuntimeError("nonpositive exclusion margin")
@@ -92,8 +101,10 @@ def margins() -> tuple[Fraction, Fraction]:
     for a in range(20):
         for b in (Fraction(0), Fraction(1, 3), Fraction(1), Fraction(7, 2)):
             q, ell = 17 + a, 13 + b
-            direct = Fraction(q - 2, 2) * (ell - 2) - Fraction(3, 2) - (
-                2 * q + Fraction(41, 10) * (ell - 3)
+            direct = (
+                Fraction(q - 2, 2) * (ell - 2)
+                - Fraction(3, 2)
+                - (2 * q + Fraction(41, 10) * (ell - 3))
             )
             expanded = 6 + Fraction(7, 2) * a + Fraction(17, 5) * b + Fraction(a, 2) * b
             if direct != expanded:
@@ -105,7 +116,9 @@ def check_partial_summation() -> int:
     """Exact direct versus discrete partial summation for finite test weights."""
     checks = 0
     for seed in range(12):
-        weights = [Fraction((i * i + 17 * seed * i + seed) % 31, i + 1) for i in range(41)]
+        weights = [
+            Fraction((i * i + 17 * seed * i + seed) % 31, i + 1) for i in range(41)
+        ]
         theta = []
         total = Fraction()
         for w in weights:
@@ -114,8 +127,10 @@ def check_partial_summation() -> int:
         for m in (1, 2, 7, 13):
             for n in range(m, len(weights)):
                 direct = sum((weights[p] / p for p in range(m + 1, n + 1)), Fraction())
-                indirect = theta[n] / n - theta[m] / m + sum(
-                    (theta[k] / (k * (k + 1)) for k in range(m, n)), Fraction()
+                indirect = (
+                    theta[n] / n
+                    - theta[m] / m
+                    + sum((theta[k] / (k * (k + 1)) for k in range(m, n)), Fraction())
                 )
                 if direct != indirect:
                     raise RuntimeError("discrete partial summation identity")

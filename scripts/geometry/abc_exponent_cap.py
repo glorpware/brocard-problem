@@ -5,6 +5,7 @@ Only the finite coefficient comparisons are checked here, not abc or Dusart's th
 """
 
 from fractions import Fraction
+from itertools import pairwise
 from math import lcm
 
 A = Fraction(999, 1000)
@@ -44,7 +45,7 @@ def integer_margin(k: int, j_max: int) -> tuple[int, int]:
         weights.append(bnum * r - (scale if r else 0))
     tail = bnum - scale if k < 7 else -scale
     coefficients = [weights[0]]
-    coefficients.extend(v - u for u, v in zip(weights[:-1], weights[1:], strict=True))
+    coefficients.extend(v - u for u, v in pairwise(weights))
     coefficients.append(tail - weights[-1])
     # The first method uses separate errors for both endpoints of every band.
     # Its bound is slightly more conservative than using collected coefficients.
@@ -62,7 +63,8 @@ def main() -> None:
     # log 2 > 2*(1/3+1/(3*3**3))=56/81, by the positive atanh series.
     assert (21 * Fraction(56, 81)) ** 2 > 200
     # Dusart Theorem 4.2 (k=2, eta=0.2) then yields |theta(x)-x|<x/1000.
-    assert N0 == 363_058_741 and N0 > (J_MAX + 1) ** 2
+    assert N0 == 363_058_741
+    assert N0 > (J_MAX + 1) ** 2
     for k, j_max in ((5, J_MAX), (6, 6), (7, 6)):
         margin = fractional_margin(k, j_max)
         numerator, denominator = integer_margin(k, j_max)

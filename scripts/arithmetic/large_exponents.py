@@ -60,7 +60,7 @@ def incremental(limit: int) -> tuple[int, list[tuple[int, int]]]:
                     spf[k] = p
     exps = [-2, 0, 0]
     equal = 0
-    candidates = []
+    candidates: list[tuple[int, int]] = []
     for n in range(2, limit + 1):
         for i, p in enumerate((2, 3, 5)):
             k = n
@@ -93,8 +93,10 @@ def filter_direct(candidates: list[tuple[int, int]]) -> list[int]:
         kept = []
         for n, q in candidates:
             e = valuation(n, p)
-            if p < q and e % q and 2 * q * ((p.bit_length() - 1) * e - 1) > (
-                n * (n - 1).bit_length()
+            if (
+                p < q
+                and e % q
+                and 2 * q * ((p.bit_length() - 1) * e - 1) > (n * (n - 1).bit_length())
             ):
                 continue
             kept.append((n, q))
@@ -121,8 +123,10 @@ def filter_incremental(candidates: list[tuple[int, int]]) -> list[int]:
                 e += n // k - last // k
                 k *= p
             last = n
-            if q <= p or e % q == 0 or 2 * q * (b * e - 1) <= (
-                n * (n - 1).bit_length()
+            if (
+                q <= p
+                or e % q == 0
+                or 2 * q * (b * e - 1) <= (n * (n - 1).bit_length())
             ):
                 kept.append((n, q))
         survivors = kept
