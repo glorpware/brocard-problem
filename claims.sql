@@ -601,6 +601,11 @@ INSERT INTO "claims" VALUES('B8.19',19,'Residual cofactor CRT','heuristic','For 
 INSERT INTO "claims" VALUES('B8.20',20,'Uniqueness of a positive residue','heuristic','If 0<k,l≤V≤F and k≡l mod F, then k=l.','B-modular.md','Brocard/Modular/UniquePositiveResidue.lean','Brocard.PrimeMatrix.unique_positive_residue','draft','Pinned Lean toolchain and axiom audit unavailable; draft only.');
 INSERT INTO "claims" VALUES('B8.21',21,'Residual CRT sieve through n=4000','computed','For 4≤n≤4000, even capacity leaves 1672 indices, exact kernel budget leaves 41, and both residual CRT and direct prime-power testing leave only n=6,7. Of 62 budget-viable kernel words, 39 have F≥V.','B-modular.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B8.22',22,'Two-adic upper-block check and n=6','heuristic','If t is even in N=t²(t²−1), then e=v₂(N) is even and positive, and N/2^e≡2^e−1 mod 8. If t is odd then e≥3. This excludes n=6; of the CRT survivors only n=7 remains.','B-modular.md',NULL,NULL,NULL,'Elementary written argument and finite computation B8.21; not independently reviewed or Lean-checked.');
+INSERT INTO "claims" VALUES('B8.23',23,'Joint fixed-modulus valuation mass','heuristic','For fixed h,d,a,b and reduced s mod d, the e_p≡r mod h, p≡s mod d blocks in (n^a,n^b] have mass ((b−a)/(h φ(d))+o(1)) log(n!/4).','B-modular.md',NULL,NULL,NULL,'Analytic proof attempt using read Heath-Brown and Vaughan estimates with additive twists; no independent hostile-referee review.');
+INSERT INTO "claims" VALUES('B8.24',24,'Asymptotic signed-modulus dominance','heuristic','B8.23 implies log F0=(1/4+o(1)) log N and log V=(1/8+o(1)) log N; F0>V eventually, even using forced odd-exponent primes in any fixed power band of width >1/2.','B-modular.md',NULL,NULL,NULL,'Depends on the unreviewed B8.23 analytic argument. No effective cutoff or existence conclusion.');
+INSERT INTO "claims" VALUES('B8.25',25,'Fixed-band near-saturation of kernel support','heuristic','Along hypothetical large doubled solutions, omitted even-block mass is o(log N); the selected Q mass in each fixed band and reduced progression is ((b−a)/(4φ(d))+o(1)) log N. For each ε>0 the support has ≥n^(1−ε) coordinates eventually.','B-modular.md',NULL,NULL,NULL,'Depends on unreviewed B8.23; no bound on arbitrary kernel words.');
+INSERT INTO "claims" VALUES('B8.26',26,'Finite logarithmic modulus margin','heuristic','For N>1 and positive reals F,V, log F≥log N/4−log N/64 and log V≤log N/8+log N/64 imply V<F and V³<F².','B-modular.md','Brocard/Modular/SignedModulusMargin.lean','Brocard.PrimeMatrix.signed_modulus_margin','draft','Pinned Lean toolchain and axiom audit unavailable; draft only.');
+INSERT INTO "claims" VALUES('B8.27',27,'Exact signed-modulus comparison through n=10000','computed','For 4≤n≤10000 the two exact product methods agree: F0<V at 261 indices (last 9817), F0=V only at 6, F0²<V³ at 1651 indices (last 9984).','B-modular.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -628,6 +633,7 @@ INSERT INTO "computations" VALUES(64,'A8.36','4 <= n <= 1000000; all odd prime q
 INSERT INTO "computations" VALUES(65,'A8.37','q in {5,7,11,13}; primes p <= 1024','scripts/arithmetic/explicit_exponents.py: Eratosthenes sieve, rational binary-length upper bound','scripts/arithmetic/explicit_exponents.py: trial-division progression enumeration, 12-term rational logarithm series with geometric tail','branches/A-arithmetic.md A8.37: exact certificate and transcript','2026-12-07');
 INSERT INTO "computations" VALUES(66,'B8.18','4 ≤ n ≤ 2000, inclusive','Legendre valuations, Jacobi reciprocity, row reduction, disjoint odd-check product bound (weighted_kernel.py method_a)','Incremental integer factorization, Euler criterion, column elimination, full kernel-product enumeration (weighted_kernel.py method_b)','Both leave 41 indices: 6, 7, 10, 11, 20, 25, 30, 31, 46, 47, 48, 49, 50, 54, 78, 79, 80, 81, 86, 87, 96, 130, 131, 142, 172, 178, 179, 180, 181, 232, 233, 242, 246, 247, 250, 251, 278, 279, 295, 535, 664; even capacity 849; rank-only 64; maximum enumerated nullity 3.','2026-12-07');
 INSERT INTO "computations" VALUES(67,'B8.21','4 ≤ n ≤ 4000 inclusive (also replayed 4 ≤ n ≤ 2000)','Legendre valuations, Jacobi reciprocity, row-kernel enumeration, constructive CRT with unique cofactor or residue-product meet-in-the-middle','Incremental trial factorization, Euler criterion, column-kernel enumeration, direct full D_0 assignments and signed prime-power congruences','At 4000: 1672 capacity, 41 exact budget, CRT survivors 6 and 7, both methods agree per index. 62 viable words, 39 with F≥V. At 2000: 849 capacity, same 41 and 2.','2026-12-07');
+INSERT INTO "computations" VALUES(68,'B8.27','4 ≤ n ≤ 10000 inclusive','Eratosthenes sieve, independent Legendre valuation products at every n','Incremental trial factorization of n and exact product block replacement from N=6','Exact (F0,V) pairs agree at every index. F0<V: 261, last 9817; equality only 6. F0^2<V^3: 1651, last 9984.','2026-12-08');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1035,6 +1041,14 @@ INSERT INTO "dependencies" VALUES('B8.19','B8.20');
 INSERT INTO "dependencies" VALUES('B8.21','B8.19');
 INSERT INTO "dependencies" VALUES('B8.21','B8.18');
 INSERT INTO "dependencies" VALUES('B8.22','B8.21');
+INSERT INTO "dependencies" VALUES('B8.23','A7.1');
+INSERT INTO "dependencies" VALUES('B8.24','B8.19');
+INSERT INTO "dependencies" VALUES('B8.24','B8.23');
+INSERT INTO "dependencies" VALUES('B8.25','B8.16');
+INSERT INTO "dependencies" VALUES('B8.25','B8.23');
+INSERT INTO "dependencies" VALUES('B8.25','A8.4');
+INSERT INTO "dependencies" VALUES('B8.26','B8.24');
+INSERT INTO "dependencies" VALUES('B8.27','B8.19');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1307,4 +1321,9 @@ INSERT INTO "sources" VALUES(836,'A8.45','paper','L153 James Maynard (2013), On 
 INSERT INTO "sources" VALUES(837,'B8.18','script','scripts/modular/weighted_kernel.py','--through 2000',0);
 INSERT INTO "sources" VALUES(838,'B8.21','script','scripts/modular/residual_crt.py','--through 4000',0);
 INSERT INTO "sources" VALUES(839,'B8.20','web','https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html','Nat.ModEq.sub',1);
+INSERT INTO "sources" VALUES(840,'B8.23','paper','L26: J. W. Sander (1992), Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430, 1–20. https://d-nb.info/1211032906/34','Lemma 7, Lemma 8, Theorems 2–3; pp. 8–14; additive twist not stated',1);
+INSERT INTO "sources" VALUES(841,'B8.23','paper','D. R. Heath-Brown, A New k-th Derivative Estimate for Exponential Sums via Vinogradov’s Mean Value, arXiv:1601.04493v3. https://arxiv.org/pdf/1601.04493','Theorem 1, p. 3; equation (1), p. 1',1);
+INSERT INTO "sources" VALUES(842,'B8.23','web','K. S. Kedlaya, Notes on analytic number theory. https://kskedlaya.org/ant/chapter-5.html','Theorem 5.10, fixed modulus PNT in AP',1);
+INSERT INTO "sources" VALUES(843,'B8.26','web','https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Basic.html','Real.log_lt_log_iff; Real.log_pow',1);
+INSERT INTO "sources" VALUES(844,'B8.27','script','scripts/modular/modulus_dominance.py','--through 10000',0);
 COMMIT;

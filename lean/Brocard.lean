@@ -163,6 +163,7 @@ import Brocard.Modular.RootCharacterRow
 import Brocard.Modular.RootClassRow
 import Brocard.Modular.ShiftedPrimeObstruction
 import Brocard.Modular.SignatureRank
+import Brocard.Modular.SignedModulusMargin
 import Brocard.Modular.SquareNormShifts
 import Brocard.Modular.TerminalExponent
 import Brocard.Modular.UniquePositiveResidue

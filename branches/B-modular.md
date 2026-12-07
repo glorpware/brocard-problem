@@ -540,3 +540,302 @@ At n=6, N=180=2²·3²·5, e=2. Odd t is impossible; even t requires N/4≡3
 mod 8, but 45≡5. At n=7, N=1260=6²(6²−1), so t=6 gives m=71.
 No independent review or Lean build for this deduction. The 2-adic test is
 documented separately; the script stops at the two CRT survivors.
+
+### B8.23 Joint fixed-modulus valuation mass (heuristic; analytic proof attempt)
+
+Plain statement: fix positive integers h,d, a residue r mod h, a reduced residue s
+mod d (gcd(s,d)=1), and 0≤a<b≤1. For N=n!/4, e_p=v_p(N), L=log N, the proposed
+asymptotic, as n→∞ through all integers, is
+
+    Σ_{n^a<p≤n^b, p≡s mod d, e_p≡r mod h} e_p log p
+      = ((b−a)/(h φ(d)) + o(1)) L.
+
+Only fixed h,d,a,b are asserted; no uniformity for growing moduli, rates or
+effective cutoff. For d=1 this is the fixed-modulus portion of A7.5. The proof
+below adds the prime residue class. Status heuristic under the repository rules:
+written proof attempt using read analytic inputs, not independently refereed
+or formalized. The statement of L26, Theorem 3, does not directly give this
+joint distribution. L27 (Ma preprint, arXiv:2609.37460) was located but its
+full text was inaccessible, so it is not used as a proof input.
+
+Proof idea: show cancellation of reciprocal-power phases over primes on a fixed
+power band, including a fixed additive linear twist to select a prime progression.
+Fourier equidistribution of the fractional parts of n/(h p^j) then determines
+the valuation residue. Partial summation converts to logarithmic mass.
+
+**Analytic inputs actually read.** Heath-Brown, *A New k-th Derivative Estimate for
+Exponential Sums via Vinogradov's Mean Value*, arXiv:1601.04493v3, Theorem 1
+(p. 3), and classical comparison (1) (p. 1), https://arxiv.org/pdf/1601.04493.
+Sander L26, pp. 8–14, specifically Lemma 7, Lemma 8 and Theorems 2–3,
+https://d-nb.info/1211032906/34. The proof of the required twisted estimate is
+given below via the Vaughan decomposition, rather than assuming Sander states
+it. Also use the fixed-modulus prime number theorem in arithmetic progressions
+(Kedlaya, *Notes on analytic number theory*, §5.4, Theorem 5.10,
+https://kskedlaya.org/ant/chapter-5.html), and ordinary partial summation,
+Weyl's criterion on a finite-dimensional torus, and Legendre's formula.
+
+**Reduction of weights.** First use v_p(n!) instead of e_p. For every p≤n,
+the difference between v_p(n!) and n/p in absolute value is bounded by
+1+n/(p(p−1)), by the geometric series for the higher powers. Thus the sum over
+all p≤n of the absolute errors weighted by log p is O(n): the prime number
+theorem gives Σ log p=O(n) and Σ_p log p/(p(p−1)) converges. This controls the
+weight replacement on *any* subset. Changing the valuation at p=2 by −2 can
+change its residue class, but its entire weight is O(n), so that does not
+affect the asymptotic. Stirling gives L~n log n.
+
+**A fixed power band away from breakpoints.** First take
+1/(J+1)<a<b<1/J for a fixed integer J≥1. Then
+v_p(n!)=Σ_{i=1}^J floor(n/p^i) throughout the band. Fix an integer vector
+(k_1,...,k_J)≠0 and let j be its first nonzero index. Write e(x)=exp(2π i x)
+and consider the phase
+
+    f(y)=(n/h) Σ_{i=1}^J k_i y^(−i) + θ y,
+
+where θ is a fixed real number (later ℓ/d). We claim uniformly for
+n^a≤X≤Y≤min(2X,n^b),
+
+    Σ_{X<p≤Y} (log p) e(f(p)) = O(X n^(−σ))                 (1)
+
+for some σ>0 depending on the fixed band, h and frequency vector.
+Set T=n/X^j. Since j≤J, T≥n^δ with δ=1−bj>0, and T≤n.
+The linear term is deliberately retained; its derivatives of order at
+least two vanish.
+
+**Derivative corollary.** For a length scale M with n^(a/4)≤M≤C n and
+a subinterval of [M,2M], suppose a real smooth g has
+|g^(k)| comparable to R M^(−k) with fixed comparison constants,
+n^η≪R≪n, where η>0 is fixed. Take a fixed integer k≥3 sufficiently
+large that ka/4>2. Heath-Brown's Theorem 1, applied on the translated
+subinterval (or to −g if the derivative is negative), gives a sum bounded by
+
+    O(M^(1+ε) [(R M^(−k))^(1/(k(k−1)))
+      + M^(−1/(k(k−1))) + R^(−2/(k²(k−1)))]).
+
+Indeed all three expanded terms have nonnegative powers of the interval
+length, so in the estimate the length may be replaced by O(M); the last
+term then simplifies as displayed. Intervals with at most one integer
+are trivial. The derivative sign is constant by the lower bound.
+Each bracketed term has a power saving in n; take the fixed ε>0
+sufficiently small to absorb M^ε. Hence the sum is O(M n^(−σ_1)),
+uniformly also for subintervals, for some σ_1>0. Constants may depend on
+a,η,k and the comparison constants. No use is made of a derivative
+estimate uniform in k growing with n.
+
+**Vaughan decomposition for (1).** We give the truncated identity to avoid
+a boundary assumption on Sander's Lemma 7. Let u=v=floor(X^(1/3)),
+μ_1=μ restricted to integers ≤u, μ_2=μ−μ_1, Λ_1=Λ restricted to
+integers ≤v, Λ_2=Λ−Λ_1. Here * is Dirichlet convolution, 1 the constant
+arithmetic function, and log the arithmetic function log m. From
+Λ=μ*log, log=1*Λ and μ*1=the convolution identity, obtain
+
+    Λ=μ_1*log + Λ_1 − μ_1*1*Λ_1 + μ_2*1*Λ_2.
+
+Sum this identity with weight e(f(m)) on X<m≤Y. Λ_1 contributes zero
+for large X.
+
+- Type I: the first convolution has outer divisor t≤u; the third can
+  be grouped by t≤uv with coefficient of absolute value at most
+  Σ_{d|t}Λ(d)=log t. In either case the inner variable z is in a
+  subinterval of (X/t,2X/t], with M=X/t≥X^(1/3)≥n^(a/4)
+  for large n. For g(z)=f(tz), its k-th derivative is comparable in
+  absolute value to T M^(−k): the first nonzero reciprocal-power term
+  dominates, each later term being smaller by O(X^(−1)) since all
+  frequencies and k are fixed. The twist has no k-th derivative.
+  Use the derivative corollary uniformly on inner subintervals, and
+  partial summation to remove log z in the first convolution. Summing
+  the resulting O((X/t) n^(−σ_1)) bounds with their logarithmic factors
+  gives O(X n^(−σ_2)) after absorbing powers of log n.
+- Type II: write the last convolution as a sum over m>u, l>v,
+  X<ml≤Y with coefficients A_m=Σ_{d|m,d>u}μ(d) and Λ(l).
+  (For m≤u this coefficient is zero.) Divide m into dyadic subintervals
+  at scale M; l is then at scale W=X/M, up to fixed factors. Both scales
+  are at least a constant times X^(1/3), since m>u and l>v, and hence
+  both are ≥n^(a/4) for large n. Cauchy–Schwarz in m separates the
+  factor Σ|A_m|²≪M(log X)^3. For this bound, |A_m|≤τ(m);
+  expanding τ(m)² and counting multiples of lcm(d,e) gives
+  O(M Σ_{d,e≤2M} gcd(d,e)/(de))=O(M(log X)^3), using d=ga,e=gb
+  with g=gcd(d,e) and the harmonic sum bound.
+
+  In the other factor expand the square over l_1,l_2; their common
+  allowed m range is an interval. There are O(W² n^(−δ/2)+W) pairs
+  with |l_1−l_2|<W n^(−δ/2), including the diagonal; bound their
+  m sum by O(M). For the other pairs put
+  g(z)=f(z l_1)−f(z l_2). By the mean value theorem,
+  |l_1^(−i)−l_2^(−i)| is comparable to |l_1−l_2| W^(−i−1),
+  uniformly for each fixed i. The leading nonzero term j therefore
+  dominates its k-th derivative, with size comparable to
+  R M^(−k), R=T |l_1−l_2|/W. Higher terms are smaller by O(X^(−1));
+  the linear twist again disappears after differentiation.
+  We have n^(δ/2)≪R≪n. The derivative corollary supplies an
+  O(M n^(−σ_3)) bound on every such inner interval. Since
+  |Λ(l)|≤log Y, the expanded square is at most
+  O(M W² (log n)² [n^(−δ/2)+W^(−1)+n^(−σ_3)]).
+  Taking the square root with the first Cauchy–Schwarz factor gives
+  O(X n^(−σ_4)) per dyadic interval; absorb their O(log n) number.
+
+These estimates give a power saving for the von Mangoldt sum. Prime
+powers of exponent ≥2 contribute O(sqrt(X)(log X)²), which is absorbable
+since X≥n^a. This proves (1) for the stated fixed band. In particular
+one does not infer a progression restriction merely from an unrestricted
+prime exponential sum; it is the invariance of the higher derivatives
+under the linear twist that supplies it here.
+
+**Joint distribution and weighted summation.** Use the exact finite
+Fourier identity 1_{p≡s mod d}=d⁻¹ Σ_{ℓ=0}^{d−1} e(ℓ(p−s)/d).
+By (1) and partial summation on each dyadic subinterval, the sum of
+(log p)/p times e((n/h)Σ k_i/p^i) on the progression in the band
+is O(n^(−σ) log n) for each fixed nonzero vector (reduce σ if needed).
+The zero frequency sum, divided by log n, tends to (b−a)/φ(d), by
+the fixed-progression prime number theorem and partial summation.
+Hence the finite positive measures on the J-torus assigning mass
+(log p)/(p log n) to the vector ({n/(hp)},...,{n/(hp^J)})
+over primes in that band and progression converge weakly to
+(b−a)/φ(d) times Haar measure: first check trigonometric polynomials
+by the frequency estimates, then continuous functions by uniform
+approximation. Boxes, and finite unions of boxes, follow by continuous
+upper and lower approximations since their boundaries have Haar
+measure zero. This argument requires only fixed frequencies, not
+uniform cancellation over a growing Fourier truncation.
+
+For any real x, floor(x) mod h = floor(h {x/h}). The event that
+Σ_i floor(h y_i)≡r mod h is a union of half-open grid boxes of
+side 1/h; exactly h^(J−1) of the h^J boxes satisfy it. Its Haar
+measure is 1/h, even when some vectors happen to land on grid
+boundaries (the approximations bound their total mass by a quantity
+tending to zero). This proves the claimed weighted limit in the
+fixed band, after multiplication by n log n and the O(n) replacement
+of weights above. The case h=1 is immediate from the zero frequency.
+
+For a general 0≤a<b≤1, remove an initial power interval [0,ε]
+and arbitrarily short neighborhoods of the finitely many breakpoints
+1/j above ε, including 1 if necessary, with total removed power-length
+at most a constant times ε. The remaining finitely many closed power
+intervals lie strictly inside single J-bands. Their proved limits
+sum. By the prime number theorem and the same weight replacement,
+the total weight of the removed intervals (even without restricting
+residue classes or valuations), divided by L, has limsup O(ε).
+Let ε→0 *after* taking the limit in n. This establishes the proposed
+asymptotic for the entire fixed band, including a=0 and b=1.
+No constants from increasingly many bands are asserted to be uniform.
+
+Checks/limitations: the Type II near-diagonal pairs are counted separately
+because their derivative amplitude can be too small; the Vaughan
+cutoffs leave both inner scales large; additive twists affect neither
+high derivative; p=2 is discarded only at O(n) mass cost. The proof
+does not apply with a moving progression modulus, a moving band
+shrinking to a point, or growing Fourier dimension. No independent
+hostile review of the analytic assembly has been obtained.
+
+### B8.24 Asymptotic dominance of the signed modulus (heuristic)
+
+Plain statement: define F0 and V as in B8.19 (all forced lower primes
+3 mod 4 with odd e, and the half-block product for e≡0 mod 4, respectively).
+B8.23 gives
+
+    log F0 = (1/4+o(1)) L,     log V = (1/8+o(1)) L,
+    log(F0/V) = (1/8+o(1)) L.
+
+Thus F0>V and even F0²>V³ for all sufficiently large n if the
+analytic proof B8.23 is accepted. Moreover, for any fixed power
+band (n^a,n^b] with b−a>1/2, its restricted product of forced
+odd-exponent primes 3 mod 4 alone exceeds V eventually. For example
+the forced primes ≤n^(1/2+η) suffice for any fixed 0<η≤1/2.
+This is uniform in the kernel support S, with the same threshold
+for all supports at each n (not uniform in η).
+
+Proof idea: apply the fixed-class mass formula with (h,d)=(2,4),
+r=1,s=3 for F0, and (h,d)=(4,1),r=0 for twice log V. On a
+restricted band the first fraction is (b−a)/4. Subtract the
+limits; strict positivity of the resulting constant gives the
+dominance. B8.19 then reconstructs at most one positive cofactor
+for a fixed support, even with this restricted modulus.
+
+This is a non-effective eventual uniqueness result, not a proof of
+nonexistence, not a bound on the number of kernel supports, and not
+an unconditional resolution of B8.5. No finite cutoff follows from
+the proof as written. The only possible cofactor must still be a
+unitary divisor and satisfy the other local and size conditions.
+In particular, the CRT signs depend on S, so distinct supports
+cannot be identified merely by the fact that their modulus is
+the same. Status remains heuristic pending review of B8.23.
+
+### B8.25 Fixed-band near-saturation of the kernel support (heuristic)
+
+Plain statement: along any hypothetical sequence of doubled solutions with
+n→∞, the omitted even-exponent blocks have total logarithmic weight o(L).
+In every fixed band (n^a,n^b] and fixed reduced progression s mod d, the
+selected Q blocks (e_p≡2 mod 4) carry
+((b−a)/(4 φ(d))+o(1)) L. In particular, for every fixed ε>0,
+every sufficiently large doubled solution needs a kernel support of
+cardinality at least n^(1−ε).
+
+Proof idea: by B8.23 with h=2,d=1, log E=(1/2+o(1))L.
+For a true doubled solution t≥2, log(t²)=L/2+o(1) from
+N=t⁴−t². Coprimality gives t²|E, and the log of E/t² is exactly
+the weight of omitted even blocks. It is o(L), nonnegative.
+All omitted Q blocks in any subfamily contribute at most this
+same deficit (the principle of A8.4). Apply B8.23 with h=4,r=2
+to the chosen band and progression and subtract the omitted mass.
+For 0<ε<1 choose 1−ε<a<b<1. The selected mass in this band
+(d=1) is a positive constant times n log n, whereas one block
+has weight at most n log n/(p−1)≤2 n^(1−a) log n.
+Thus the number of selected primes is ≫n^a≥n^(1−ε) eventually.
+For ε≥1 the result follows from any smaller positive ε.
+
+This rules out kernel supports that omit a positive fraction of
+logarithmic mass, or have cardinality O(n^γ) for fixed γ<1, as
+candidates for sufficiently large solutions. It does NOT prove that
+a positive fraction of the terminal primes (n/3,n/2] must be selected:
+the entire terminal band has weight O(n)=o(L), which the deficit
+could absorb. Nor does an arbitrary lower bound on kernel rank imply
+an upper bound on the largest support. B8.5 remains open.
+The argument depends on B8.23 and is not independently reviewed.
+
+### B8.26 Finite logarithmic margin (heuristic; Lean draft)
+
+Plain statement: for positive real F,V and N>1, if
+log F ≥ log N/4−log N/64 and log V ≤ log N/8+log N/64,
+then V<F and V³<F².
+
+Proof idea: log N>0; the stated inequalities give
+log F−log V≥6 log N/64 and 2log F−3log V≥3 log N/64.
+Strict monotonicity of log on positive reals gives both conclusions.
+
+Lean: `Brocard.PrimeMatrix.signed_modulus_margin`, draft in
+`lean/Brocard/Modular/SignedModulusMargin.lean`. Looked up Real.log_pos,
+Real.log_lt_log_iff and Real.log_pow in
+https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Basic.html
+and linarith in the Mathlib tactic docs. Only the finite scalar implication
+is encoded, not B8.23's analytic estimate or its application to prime
+products. No pinned Lean/Lake environment or parent workspace rules
+available here; no build or axiom audit was performed. No independent review.
+
+### B8.27 Exact modulus dominance comparison through n=10000 (computed)
+
+Range: every integer 4≤n≤10000 inclusive, Python 3.13.5.
+Command: `python scripts/modular/modulus_dominance.py --through 10000`.
+Method A: sieve primes, then independently rebuild F0 and V from
+Legendre valuations at every index. Method B: begin at N=4!/4=6,
+factor each successive integer by trial division and update the
+integer products by dividing out old blocks and multiplying new blocks.
+The two methods agree on the full pair (F0,V), not just the comparison,
+at every index. All comparisons use exact integers, including F0² vs V³.
+
+Executed local result:
+- F0<V at 261 of 9997 indices, last at n=9817.
+- F0=V only at n=6.
+- F0²<V³ at 1651 indices, last at n=9984.
+- The finite tails 9818..10000 and 9985..10000 meet F0≥V and F0²≥V³
+  respectively. These endpoints are not bounds beyond the tested range.
+
+In particular the asymptotic argument is not an excuse to assume
+dominance from a small numerical cutoff: F0<V still occurs near
+the upper end of the scan. The stronger finite comparison is only
+a diagnostic for the margin in B8.24/B8.26. This scan does not
+test the quartic equation, establish a new solution bound, or
+independently verify the analytic proof.
+
+Next: find an effective omitted-mass lower bound or an obstruction
+to the uniquely reconstructed unitary divisor. Review B8.23 before
+using it as an established theorem. No novelty or unrestricted
+Brocard conclusion is claimed.
