@@ -603,6 +603,9 @@ INSERT INTO "claims" VALUES('A8.50',50,'Explicit two-band cubic exclusion cutoff
 INSERT INTO "claims" VALUES('A8.51',51,'Prime-free unit refinement of the cubic factor capacity','heuristic','If p divides u in N=u^3 v with v=u^3±1>0, then the p-free part of N is a cube modulo p^3; in particular the unit is ±1 modulo 9 for p=3 and a cube modulo p for p≡1 mod 3. Mask the eligible blocks using these tests to sharpen A8.29. The Lean draft proves the modular core given the prime-free factorization.','A-arithmetic.md','Brocard/Arithmetic/CubicUnitCube.lean','Brocard.OddCapacity.cubic_unit_cube','draft',NULL);
 INSERT INTO "claims" VALUES('A8.52',52,'Dual exact cubic-unit capacity diagnostic through 500','computed','For all 4<=n<=500, the exact old and refined capacity products and eligible prime lists agree between the digit-recursion and direct factorial-division methods. Original capacity leaves 45 indices; refined capacity leaves [34,40,41,347]. Six of the nine A8.21 joint survivors are rejected by the refined capacity alone.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A8.53',53,'Rational scalar margin for the explicit cubic cutoff','heuristic','For real n>=0, t>=2^29, F<=n*t and W>=n*((37191/204800)*t-44), one has 17F<=96W. This is only the numerical last step of A8.50; Lean source draft.','A-arithmetic.md','Brocard/Arithmetic/ExplicitCubicMassMargin.lean','Brocard.OddCapacity.explicit_cubic_mass_margin','draft',NULL);
+INSERT INTO "claims" VALUES('A8.54',54,'Third-derivative explicit cubic exclusion cutoff','heuristic','For n>=2^(2^18), N=n!/4 cannot be u^3(u^3±1), u>=2. Narrower two bands of total width 53/100 and Cauchy in the longer Type II variable allow derivative order three. Written explicit analytic argument, rational margins checked; independent review and formalization pending. This supersedes the larger candidate cutoff A8.50.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.55',55,'Scalar margin for the third-derivative cubic cutoff','heuristic','For real n>=0, t>=2^17, F<=nt and W>=n((657041/3840000)t-44), F+6n<=6W. Given A8.30 and n>=2 this contradicts the cubic capacity bound. Lean source draft; no analytic estimates in its statement.','A-arithmetic.md','Brocard/Arithmetic/ThirdDerivativeCubicMargin.lean','Brocard.OddCapacity.third_derivative_cubic_margin','draft',NULL);
+INSERT INTO "claims" VALUES('A8.56',56,'Dual exact cubic capacity exclusion through 100 million','computed','On all 4<=n<=100000000, a prime-specific Legendre plateau sweep and an incremental smallest-prime-factor scan agree exactly on all cube, linear and joint survivor lists (integer 64-log2 weights). 225 cube survivors, largest 882902; 17 linear survivors; nine joint survivors [15,26,40,41,160,282,283,346,347]. Both exact residual methods give no hits. 497 small-index direct regression checks agree. The finite mathematical implication uses A8.29 and A8.30.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -629,6 +632,7 @@ INSERT INTO "computations" VALUES(63,'A8.26','24 <= n <= 10000000','scripts/arit
 INSERT INTO "computations" VALUES(64,'A8.36','4 <= n <= 1000000; all odd prime q, no artificial cutoff','scripts/arithmetic/odd_capacity.py pointwise: SPF factorization, active exponent masses, direct Legendre filters, exact residual isqrt','scripts/arithmetic/odd_capacity.py intervals: largest-prime-factor sieve, prime-specific valuation plateau events, grouped Legendre filters, exact residual unitary-power divisors','branches/A-arithmetic.md A8.36: exact transcript','2026-12-07');
 INSERT INTO "computations" VALUES(65,'A8.37','q in {5,7,11,13}; primes p <= 1024','scripts/arithmetic/explicit_exponents.py: Eratosthenes sieve, rational binary-length upper bound','scripts/arithmetic/explicit_exponents.py: trial-division progression enumeration, 12-term rational logarithm series with geometric tail','branches/A-arithmetic.md A8.37: exact certificate and transcript','2026-12-07');
 INSERT INTO "computations" VALUES(66,'A8.52','4 <= n <= 500; all primes p <= n','scripts/arithmetic/cubic_units.py: Eratosthenes, Legendre sums, modular prime-free digit recursion, Fermat cube-power test','scripts/arithmetic/cubic_units.py: trial-division primality, exact factorial prime-power stripping, enumeration of all cube residues','Exact product and prime-list agreement at each index; 45 old and 4 refined survivors [34,40,41,347]. 41 additional rejections. Three local pytest tests pass.','2026-12-07');
+INSERT INTO "computations" VALUES(67,'A8.56','4 <= n <= 100000000; q=3','scripts/arithmetic/cubic_plateaus.cpp: Eratosthenes, Legendre valuations on prime-specific plateaus, signed difference-array sweep','scripts/arithmetic/cubic_plateaus.cpp: independent smallest-factor sieve, factor each index, increment exponents and weighted capacity margins','Exact agreement of all three survivor lists: 225 cube (max 882902), 17 linear, 9 joint; scripts/arithmetic/cubic_plateau_checks.py exact square-root and independent unitary-cube subset enumeration return empty; 497 direct small-index checks.','2026-12-08');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1044,6 +1048,13 @@ INSERT INTO "dependencies" VALUES('A8.50','A8.53');
 INSERT INTO "dependencies" VALUES('A8.51','A8.28');
 INSERT INTO "dependencies" VALUES('A8.51','A8.29');
 INSERT INTO "dependencies" VALUES('A8.52','A8.51');
+INSERT INTO "dependencies" VALUES('A8.54','A8.30');
+INSERT INTO "dependencies" VALUES('A8.54','A8.48');
+INSERT INTO "dependencies" VALUES('A8.54','A8.50');
+INSERT INTO "dependencies" VALUES('A8.54','A8.55');
+INSERT INTO "dependencies" VALUES('A8.56','A8.21');
+INSERT INTO "dependencies" VALUES('A8.56','A8.29');
+INSERT INTO "dependencies" VALUES('A8.56','A8.30');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1334,4 +1345,11 @@ INSERT INTO "sources" VALUES(854,'A8.51','web','Mathlib.Data.Nat.Factorization.B
 INSERT INTO "sources" VALUES(855,'A8.51','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A8.51',0);
 INSERT INTO "sources" VALUES(856,'A8.52','script','scripts/arithmetic/cubic_units.py','Both methods actually executed locally with Python 3.13.5; tests/test_cubic_units.py also run.',0);
 INSERT INTO "sources" VALUES(857,'A8.53','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A8.53',0);
+INSERT INTO "sources" VALUES(858,'A8.54','paper','Juan Arias de Reyna (2024), Explicit van der Corput''s d-th derivative estimate, arXiv:2407.02094v1, https://arxiv.org/html/2407.02094v1','Theorem 11, equations (15)–(16), and constant bound <11 in introduction, reread; d=3 here.',1);
+INSERT INTO "sources" VALUES(859,'A8.54','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp.65,397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorems 1 and 2, p.398, rendered page reread for k=1 and 3.',1);
+INSERT INTO "sources" VALUES(860,'A8.54','script','scripts/arithmetic/third_derivative_constants.py','Exact scalar checks executed; not analytic verification.',0);
+INSERT INTO "sources" VALUES(861,'A8.54','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A8.54',0);
+INSERT INTO "sources" VALUES(862,'A8.55','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A8.55',0);
+INSERT INTO "sources" VALUES(863,'A8.56','script','scripts/arithmetic/cubic_plateaus.cpp','Both methods actually compiled with g++ 14.2.0 and run through 100000000.',0);
+INSERT INTO "sources" VALUES(864,'A8.56','script','scripts/arithmetic/cubic_plateau_checks.py','Python 3.13.5, 497 cumulative direct checks and two exact residual tests, actually run.',0);
 COMMIT;

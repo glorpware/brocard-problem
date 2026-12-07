@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 224 |
 | published | 3 |
 | derived | 5 |
-| computed | 12 |
-| heuristic | 319 |
+| computed | 13 |
+| heuristic | 321 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -126,6 +126,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.51**](branches/A-arithmetic.md) Prime-free unit refinement of the cubic factor capacity (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_unit_cube` (draft)
     - [**A8.52**](branches/A-arithmetic.md) Dual exact cubic-unit capacity diagnostic through 500 (`computed`)
     - [**A8.53**](branches/A-arithmetic.md) Rational scalar margin for the explicit cubic cutoff (`heuristic`) — Lean: `Brocard.OddCapacity.explicit_cubic_mass_margin` (draft)
+    - [**A8.54**](branches/A-arithmetic.md) Third-derivative explicit cubic exclusion cutoff (`heuristic`)
+    - [**A8.55**](branches/A-arithmetic.md) Scalar margin for the third-derivative cubic cutoff (`heuristic`) — Lean: `Brocard.OddCapacity.third_derivative_cubic_margin` (draft)
+    - [**A8.56**](branches/A-arithmetic.md) Dual exact cubic capacity exclusion through 100 million (`computed`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)

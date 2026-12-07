@@ -70,6 +70,7 @@ import Brocard.Arithmetic.SimpleBranchLifts
 import Brocard.Arithmetic.SpareTwoPower
 import Brocard.Arithmetic.SquareNeighborGivenBounds
 import Brocard.Arithmetic.SquareNeighborGivenPrimes
+import Brocard.Arithmetic.ThirdDerivativeCubicMargin
 import Brocard.Arithmetic.ThreeSuccessive
 import Brocard.Arithmetic.UniformOddExponent
 import Brocard.Arithmetic.UniformQuantifierStep
