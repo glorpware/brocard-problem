@@ -98,6 +98,11 @@ import Brocard.Generalized.SignedCubeGap
 import Brocard.Generalized.SmallSquareBlock
 import Brocard.Generalized.UpperWilson
 import Brocard.Generalized.ValuationLock
+import Brocard.Geometry.AbcFiniteness
+import Brocard.Geometry.AbcPowerGap
+import Brocard.Geometry.FixedPowerGap
+import Brocard.Geometry.NearestPowerSquares
+import Brocard.Geometry.UniformPowerGap
 import Brocard.Models.AnchorCriterion
 import Brocard.Models.BrownHeightOne
 import Brocard.Models.CofactorGap

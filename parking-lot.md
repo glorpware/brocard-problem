@@ -87,6 +87,7 @@ the conversation's numbering (response 1, section 8).
 | K60 | An invariant of the 27-state machine that rules out halting | response 12 section 2.3 | A different shape of the same question |
 | K61 | Study 1!, 2!, 3!, … modulo p as an orbit of fractional linear maps | response 12 FP-S01 | Keeps the dependence that random-square models drop |
 | K62 | p-adic optimization of the local constraints a(a+1) = n!/4 | response 12 FP-S03 | Speculation; no method known |
+| K63 | Adapt E1.2 to integers all of whose prime exponents are at least k | E1.2 and L151, Theorem 4.1 | Replacing the perfect-power bound by rad(X) ≤ X^(1/k) may give growing exclusion windows for powerful numbers |
 
 ## Discarded
 
