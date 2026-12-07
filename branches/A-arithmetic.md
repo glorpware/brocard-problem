@@ -1100,3 +1100,245 @@ not just a longer finite scan. First, compile the five new Lean modules
 in the pinned project, repair any elaboration errors, and audit their
 axioms before changing their statuses. No prior formalized claim
 has been demoted or modified.
+
+
+## A8, continued: cyclotomic capacity and a uniform exponent bound (iteration 15)
+
+ChatGPT GPT-6.2 generated the mathematical derivations, programs and Lean drafts.
+No priority or novelty claim is made. Read the branch AGENTS.md, A7/A8 digests,
+existing capacity arguments and pinned Mathlib source. A fresh container check
+confirmed Python 3.13.5, but no lean, lake, elan, ~/workspace or DNS resolution
+of github.com. No repository-wide build, lint, type check or axiom audit was
+possible. The eight new Lean files are therefore uncompiled DRAFTS; they are
+not promoted to formalized. The written proofs await an independent hostile
+referee. This iteration follows the research/Lean-source/commit/push order.
+
+Notation: n≥4, N=n!/4, e_p=v_p(N); N=u^q v with u≥2 and v>0 consecutive to u^q.
+For odd prime q, define
+
+    C_q = product over q | e_p of p^e_p,
+    D_q = product over p ≠ q, q ∤ (p−1), q ∤ e_p of p^e_p,
+    B_q = product over p=q or q | (p−1) of p^e_p.
+
+Products only use positive prime valuations (zero exponents contribute 1).
+Always subtract two from the 2-adic valuation of n!. The three capacities
+are different constraints, not independent random events.
+
+### A8.28 Masked prime-power block capacity
+
+Plain statement: for any natural N and decidable predicate P, the product
+of its selected prime-power blocks is nonzero and its factorization is
+exactly the factorization of N filtered by P.
+
+Proof idea: every member of the filtered support is prime. Mathlib's
+Nat.prod_pow_factorization_eq_self reconstructs that filtered factorization.
+Use Finsupp.filter and the usual positive prime-power products. This gives
+the previously missing prime-product bridge of A8.20 in draft form.
+
+Lean: `Brocard.OddCapacity.block_capacity_factorization` (draft).
+
+### A8.29 General power capacity
+
+Plain statement: if N=u^q*v, u≥2, q>0, v>0 consecutive to u^q, then N≤2C_q².
+
+Proof idea: coprime adjacent factors imply every block in u^q is an entire
+block of N, and its exponent is divisible by q. Thus u^q divides C_q.
+The adjacent factor is at most 2u^q, so N≤2u^(2q)≤2C_q².
+This bound applies even before restricting q to be odd or prime.
+
+Lean: `Brocard.OddCapacity.odd_power_capacity` (draft).
+
+### A8.30 General forced linear capacity
+
+Plain statement: for odd prime q in the normalized setting,
+D_q^(2q)≤2^(2q+1)N.
+
+Proof idea: A8.23 forces each selected block to divide u+1 for v=u^q+1,
+or u−1 for v=u^q−1. By prime-factorization comparison their product
+divides the same linear factor, so D_q≤2u. Since v≥u^q/2,
+u^(2q)≤2N. Combine. This includes the D part of A8.20 at q=3.
+The Lean bridge uses A8.28 and the unbuilt forced-block theorem A8.23.
+
+Lean: `Brocard.OddCapacity.odd_linear_capacity` (draft).
+
+### A8.31 Cyclotomic capacity inequality
+
+Plain statement: for odd prime q in the normalized setting,
+
+    N^(q−1) ≤ 2^(3q−1) B_q^(2q).
+
+Proof idea: put F=(u^q+1)/(u+1)=Φ_q(−u) in the plus orientation,
+or F=(u^q−1)/(u−1)=Φ_q(u) in the minus orientation. These are positive
+integers dividing v. By A8.14, every prime divisor p of F is either q
+or congruent to 1 modulo q. Thus F divides B_q, even if some allowed
+blocks are actually allocated to u^q or the linear factor; using the
+whole capacity is a conservative upper bound.
+
+For the plus orientation, (u+1)F=u^q+1≥u^q and u+1≤2u, so
+u^(q−1)≤2F. In the minus orientation, (u−1)u^(q−1)≤u^q−1 because
+u^(q−1)≥1, so u^(q−1)≤F. In both cases u^(q−1)≤2B_q.
+Also N≤2u^(2q). Raise to q−1 and substitute the former bound.
+The exponent of the constant is (q−1)+2q=3q−1. No p-adic bound at q
+or analytic distribution theorem is needed.
+
+Lean: `Brocard.OddCapacity.cyclotomic_capacity` (draft).
+
+### A8.32 Dyadic weighted-sum bound
+
+Plain statement: for f(i) a nonnegative integer with (i+1)f(i)≤n for all i,
+if m<2^k then sum over 0≤i<m of f(i)≤nk.
+
+Proof idea: for each r=0,...,k−1 group the positive indices j=i+1 in
+[2^r,2^(r+1)−1]. There are at most 2^r terms and f(j−1)≤n/2^r,
+so each shell contributes at most n. The same proof gives
+sum_{j=1}^m 1/j≤k, including m=0. The draft uses induction on k.
+
+Lean: `Brocard.OddCapacity.dyadic_sum_bound` (draft).
+
+### A8.33 Dyadic factorial lower bound
+
+Plain statement: if 2^(t+3)≤n, then 2^(n(t+1)+3)≤n!.
+
+Proof idea: set a=2^(t+3). At a=8, 8!≥2^11. Induct on t:
+(2a)!≥a! a^a, and the proposed powers multiply to
+2^(a(t+1)+3 + a(t+3))=2^((2a)(t+2)+3).
+For n=a+j, n!≥a! a^j≥2^(a(t+1)+3+(t+3)j)≥2^(n(t+1)+3).
+This is a coarse integer bound; it avoids Stirling errors entirely.
+
+Lean: `Brocard.OddCapacity.factorial_dyadic_lower` (draft).
+
+### A8.34 Elementary upper bound for cyclotomic capacity
+
+Plain statement: if n!=4N, q≤n is an odd prime, L≥4 and n≤2^L, then
+
+    B_q^(2q) ≤ 2^(n L (L+1)).
+
+Proof idea: Legendre gives (p−1)e_p≤n. Every prime p≡1 (mod q)
+has p=2qj+1 for a positive integer j: p≠2 (q≥3), so p−1 even
+and its quotient by odd q is even. For all j≥1 put
+f(j−1)=2q e_(2qj+1), defining the valuation at composite indices to
+be zero as in Nat.factorization. Then j f(j−1)≤n (Legendre when
+2qj+1 is prime, trivial otherwise). Only j≤M=floor((n−1)/(2q))
+can contribute. M<2^(L−2) since q≥3 and n≤2^L. A8.32 gives
+sum f≤n(L−2). The possible additional prime q has
+2q e_q≤3n because 2q≤3(q−1). Every prime in the capacity is ≤n≤2^L.
+Raise each prime-power block to 2q, bound its base by 2^L, and
+sum the exponents. The total exponent is at most
+L(3n+n(L−2))=nL(L+1). The bound even overcounts composite candidates,
+which have zero factorization. It is unconditional and does not use
+Brun–Titchmarsh or primes in progressions.
+
+Lean: `Brocard.OddCapacity.progression_capacity_upper` (draft).
+
+### A8.35 Uniform elementary bound on odd exponents
+
+Plain statement: let n!=4N=u^q*v*4, u≥2, v>0 consecutive to u^q,
+q an odd prime, L≥4 and 2^(L−1)≤n≤2^L. Then
+
+    (q−1)(L−3) ≤ L(L+1)+2,
+    q ≤ L+5+14/(L−3),
+    and if L≥8 then q≤2L.
+
+Proof idea: a prime p dividing u exists since u≥2. The block p^q
+divides N and n!, so q≤v_p(n!)≤n/(p−1)≤n. With t=L−4,
+A8.33 yields 2^(n(L−3)+3)≤n!=4N, hence
+2^(n(L−3)+1)≤N. Apply A8.31 and A8.34:
+
+    2^((n(L−3)+1)(q−1)) ≤ N^(q−1)
+       ≤ 2^(3q−1) B_q^(2q)
+       ≤ 2^(3q−1+nL(L+1)).
+
+Comparing exponents and using q≤n gives
+n(q−1)(L−3)≤nL(L+1)+2q≤n(L(L+1)+2).
+Cancel positive n. Divide by positive L−3 and simplify. If L≥8,
+(L−5)(L−3)≥15>14, giving the last conclusion. In particular with
+L=ceil(log₂ n), this is a global necessary bound for every n>8,
+and gives q≤2L for every n>128. It replaces the need for the finite
+large-exponent scan A8.26 over those indices, conditional only on
+the written arithmetic proof, not on prime statistics. For n≤128
+the finite all-exponent scan below suffices. The unrestricted Brown
+problem and the smaller odd exponents remain open beyond the checked
+range. No conclusion is drawn here about pure powers of two.
+
+Lean: `Brocard.OddCapacity.uniform_odd_exponent` (draft).
+The file states the exact integer inequality and its q≤2L corollary.
+
+### A8.36 All odd-prime exponents screened through 10^6 (computed)
+
+Use S=64, l_p=bit_length(p^S)−1 and h_p=l_p+1. As in A8.21, the
+lower and upper log₂ N bounds are L0=Σ e_p l_p and H0=Σ e_p h_p.
+For each odd prime q, use U_q=Σ_{q|e_p} e_p h_p, F_q=Σ over the
+D mask of e_p l_p, and E_q=Σ over the B mask of e_p h_p.
+A8.29–A8.31 imply the three conservative integer tests
+
+    2 U_q + S ≥ L0,
+    2q F_q ≤ H0 + (2q+1) S,
+    2q(E_q+S) ≥ (q−1)(L0−S).
+
+No artificial exponent cutoff is used. If C_q=1 then N≥6 makes
+the first inequality impossible, so only odd prime divisors of
+positive valuations e_p need be considered. Method A factors
+each index with a smallest-prime-factor sieve. When an exponent
+changes it updates exactly the odd prime divisors of its old and
+new values. Only previously active or newly touched q need be
+checked: log lower bound L0 increases and an untouched capacity
+cannot turn from rejected to accepted. Start at n=4 with the exact
+2-adic correction.
+
+Method B independently sieves primes and largest odd prime factors.
+For a fixed p, valuation e_p(n!) equals k+v_p(k!) on each plateau
+kp≤n<(k+1)p. Emit start/end events for all odd prime factors of
+each positive corrected exponent, then sort and sweep events by q.
+Construct L0 independently by counting prime-power multiples and
+prefix sums. Between events the capacity is constant, while L0
+is nondecreasing. Binary search gives all indices satisfying the
+first inequality in the plateau. Both methods agree on the entire
+list of (n,q) pairs, not just totals.
+
+For the remaining pairs, method A recomputes Legendre valuations
+directly and tests D and B. Method B uses independent grouped
+single-quotient intervals for p>sqrt(n) and prime prefix sums,
+with separate residue-class sums. Both lists agree. For joint
+survivors, exact isqrt(n!+1) and independent enumeration of
+all q-th-power unitary divisors produce empty residual lists.
+
+Reproduction from root (standard library only):
+
+    python3 scripts/arithmetic/odd_capacity.py --limit 1000000
+
+Observed output, Python 3.13.5 (full run of both methods, exit 0):
+
+    range 4 1000000
+    power capacity candidates 227 {3: 225, 5: 2}
+    largest candidate index 882902
+    noncubic candidates [(35, 5), (63, 5)]
+    linear survivors 9
+    cyclotomic survivors 225
+    joint survivors 9 [(15, 3), (26, 3), (40, 3), (41, 3), (160, 3), (282, 3), (283, 3), (346, 3), (347, 3)]
+    residual Brown and power hits ([], [])
+
+Elapsed 28.07 s, peak RSS 1,497,752 KB in the execution container.
+The two q=5 survivors fail each of the additional tests separately.
+No q≥7 survives even the power capacity test. The complete result
+is independent of the previous large-exponent dichotomy.
+An additional direct trial-factorization reference for n=4..100
+agreed on all power-capacity pairs. Exact integer checks of
+A8.33/A8.34 (2^(n(L−3)+1)≤N and B_q^(2q)≤2^(nL(L+1))) passed
+for every odd prime q≤n at n=9..300, 10,076 pairs. The finite
+integer computation is recorded as computed; the implication
+that there is no normalized odd-prime-power Brown neighbor in
+the checked range depends on the uncompiled arithmetic proofs.
+
+**Literature search / next steps.** Public search located the abstract
+of Schlage-Puchta, The exponents in the prime decomposition of factorials,
+and Howe et al., Joint distribution of factorial units and valuations
+in translated intervals (2026, AI-assisted preprint). Neither was used
+as mathematical evidence; no result about fixed sets of primes is treated
+as a uniform theorem over growing primes or q. The elementary proof
+above instead uses the pinned Mathlib factorization, cyclotomic support,
+factorial growth and finite-product declarations and has no external
+analytic input. First compile the eight proof drafts and audit axioms,
+fixing any Lean elaboration errors. Then improve the uniform q bound
+using weighted dyadic shells or stronger prime-counting bounds, and
+attack the remaining q≤2L (especially q=3) for all n. The computation
+does not close the gap to an effective global cubic exclusion.
