@@ -11,7 +11,7 @@ A3 [heuristic] A3.1,.4 F blocks
 A4 [heuristic] CRT; A4.1 F
 A5 [heuristic] D_n; ai/A.md
 A7 [heuristic] exponent mass; ai/A7.md
-A8 [heuristic] cube≤1e6; ai/A8.md
+A8 [heuristic] ai/A8.md
 A9 [heuristic] n!=s^2(x^2-1); ai/A9.md
 A10 [heuristic] squares near m; A10.16 F gap>n/2+1; ai/A10.md
 A11 [heuristic] n,2n,4n; A11.2 F

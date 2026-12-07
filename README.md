@@ -23,7 +23,12 @@ passed an independent hostile-referee review.
 
 ## State
 
-Converted: all 12 responses. Subsequent research iteration 13: A8.20–A8.21.
+Converted: all 12 responses. Subsequent research iterations 13–14: A8.20–A8.27.
+
+- **Large odd prime exponents (computed filter):** through n = 10^7, two integer-only
+  methods agree on 101,335 valuation candidates with q > 2ceil(log₂ n); tests at
+  7, 11, 13, 17 leave none. The implication uses A8.24–A8.25. Five Lean proof drafts
+  were added, but none has been compiled or axiom-audited.
 
 - **Cubic normalized neighbors (computed filter):** through n = 10^6, two integer-only
   capacity scans leave the same nine indices, all below 350, and exact residual checks

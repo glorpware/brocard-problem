@@ -8,15 +8,19 @@ import Brocard.Arithmetic.CofactorElimination
 import Brocard.Arithmetic.CofactorNormalization
 import Brocard.Arithmetic.CofactorTen
 import Brocard.Arithmetic.ConsecutiveFactors
+import Brocard.Arithmetic.CubicCapacityCore
 import Brocard.Arithmetic.CubicRangePrime
 import Brocard.Arithmetic.CyclotomicSupport
 import Brocard.Arithmetic.DyadicDigits
 import Brocard.Arithmetic.ExactValuationInterval
 import Brocard.Arithmetic.FactorialDigitBracket
+import Brocard.Arithmetic.ForcedLinearBlock
 import Brocard.Arithmetic.FullModulus
 import Brocard.Arithmetic.IndexInequality
 import Brocard.Arithmetic.InertCompanion
 import Brocard.Arithmetic.KernelSquareClasses
+import Brocard.Arithmetic.LargeExponentBudget
+import Brocard.Arithmetic.LargeExponentDichotomy
 import Brocard.Arithmetic.LargePrimeResidue
 import Brocard.Arithmetic.LowerOddPart
 import Brocard.Arithmetic.LowerSquareLinear
@@ -38,6 +42,7 @@ import Brocard.Arithmetic.PellStrongDivisibility
 import Brocard.Arithmetic.PellTriple
 import Brocard.Arithmetic.PlusQuartic
 import Brocard.Arithmetic.PowerCharacterTest
+import Brocard.Arithmetic.PowerRootCoprime
 import Brocard.Arithmetic.PrimePowerPartition
 import Brocard.Arithmetic.QuarticForm
 import Brocard.Arithmetic.RamifiedBudget
