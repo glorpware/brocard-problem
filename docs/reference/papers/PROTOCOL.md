@@ -1,74 +1,99 @@
-# Protocol for paper digests
+# Paper digest protocol
 
-A digest is a short rewrite of one cited paper, made to save tokens in AI sessions. It keeps
-the paper's mathematics and the chain of reasoning, in fewer words. It is not a summary: an AI
-session should be able to check or reuse an argument from the digest alone, and go to the paper
-only for details the digest marks as omitted.
+Upload this file with one paper (PDF or Markdown) and say: "Write the digest of this paper
+following the protocol", or "Continue the digest from page N" with the unfinished digest attached.
 
-A digest is not the source. `rules/mathematics.md` asks for the statement to be read in the
-source before a claim relies on it. A digest points to that statement (its number and page);
-it does not replace reading it.
+## Goal
 
-## Input and output
+A digest is a short rewrite of one paper that keeps its mathematics and its reasoning in as few
+words as possible. A reader must be able to check or reuse every argument from the digest alone.
+It is not a summary: nothing that carries mathematical content may disappear without a mark.
 
-- Input: the paper's literal Markdown in `data/papers/` (made from the LaTeX source, or from the
-  PDF by the owner), never memory or a summary found elsewhere.
-- Output: `docs/reference/papers/L<nnn>-<first author>-<year>.md`, the same name as the literal file.
-- Length: about a quarter of the literal file's words. A paper that is mostly statements and
-  computations can stay longer; a survey or an introduction-heavy paper should come out shorter.
+## Output
 
-## Layout
+One Markdown file, `digest.md`, in a single code block, nothing else. Its first line is the
+progress line:
 
 ```
-# L133 Habsieger 2019 — Explicit bounds for A!B! = C!
-Source: arXiv:1903.08370v1 (= Fibonacci Quart. 57 (2019)); numbering as in the arXiv version.
-Used by: R1.12.
-Digest: <model id>, <date>, from data/papers/L133-habsieger-2019.md (sha256 first 12 hex).
-
-## Results            the paper's main statements, each with its own number
-## Notation           only symbols used in more than one place
-## Proofs             one section per proof, numbered as in the paper
-## Computations       what was computed, by what method, the range, how long, and the result
-## Open / remarks     the author's own open questions and suggested improvements
-## Cites              only the references the arguments use: [n] author year, what is used
+L133 | pp 1-8 of 8 | done
 ```
+
+the paper's key (given with the upload; write `L???` if none was given), the printed pages covered
+so far and the total, and `done` or `partial`. When a paper is too long for one answer, stop at
+the end of a section, write `partial`, and continue later from the next page: the continuation
+appends to the same file and updates the progress line.
+
+Then, in this order:
+
+```
+# Title
+## Results      every main theorem, exact
+## Notation     symbols used in more than one place
+## Proofs       one block per numbered statement, in the paper's order
+## Computations what was computed, how, range, time, result
+## Remarks      the author's open questions and suggested improvements
+## Cites        only references an argument uses: [n] Author year: what is used
+```
+
+Leave out authors, affiliations, abstract, acknowledgements and the reference list: credit is
+kept in a separate file.
 
 ## Rules
 
-1. **Statements are exact.** Every numbered theorem, lemma, proposition, corollary, definition
-   and conjecture keeps its number, its hypotheses and its conclusion with the same formulas and
-   constants. Wording may shrink; quantifiers, ranges and conditions may not. Unnumbered
-   statements that a proof uses get a label such as `(L2.a)`.
-2. **Numbers stay findable.** Equation numbers are kept as `\tag{n}` wherever the equation is
-   kept, so that "(3)" in the paper and in a claim mean the same thing. An equation that is
-   dropped is not renumbered around.
-3. **Proofs become step chains.** One line per step: the new fact, then `⇐` and its reasons
-   (lemma numbers, equation numbers, "convexity", "Stirling (6)"). Keep every inequality with an
-   explicit constant, every case split and every threshold such as "for B ≥ 35". Algebra that a
-   reader can redo in a minute becomes "⇒" without the intermediate lines.
-4. **Omissions are marked.** Anything left out that carries content is replaced by
-   `[omitted: what, §/p.]`. Motivation, history, the survey of earlier work and restated results
-   go without a mark.
-5. **Nothing is added or fixed silently.** No new mathematics, no corrected constants, no
-   modern notation for the author's. If the source looks wrong or inconsistent, write
-   `[note: ...]` with what was seen, and keep the source's text.
-6. **Notation is the author's.** Same letters and the same function names; a notation table only
-   for symbols used across sections.
-7. **Computations are facts.** Keep the software, precision, range, running time and outcome:
-   they decide whether a computational claim can be relied on.
-8. **References shrink.** Keep only the references that an argument uses, with what it uses
-   from them. Their numbers stay as in the paper.
+1. **Statements are exact.** Every numbered theorem, lemma, proposition, corollary, definition,
+   conjecture and remark keeps its label and number (`Lemma 2.3.`), all hypotheses, every
+   quantifier and range, and every constant digit for digit. Only wording may shrink.
+2. **Numbers stay findable.** A kept equation keeps its number at the start of its line: `(3) ...`.
+   Unnumbered facts a proof refers to get a label like `(2.a)`. Never renumber.
+3. **Proofs are step lists.** One line per step: `- new fact <= reasons`. Reasons are labels
+   (`Lemma 1`, `(7)`) or a few words (`convexity`, `AM-GM`). Keep every explicit inequality,
+   constant, case split and threshold ("for B >= 35"). Skip algebra a reader redoes in a minute.
+4. **Cuts are marked.** Content left out becomes `[omitted: what, p. N]`. Motivation, history,
+   surveys and restated results go without a mark.
+5. **Nothing is added or fixed.** No new mathematics, no corrected constants, no renamed
+   symbols. If the paper looks wrong or inconsistent, keep its text and add `[note: what was seen]`.
+6. **Pages are tracked.** Start each section's first line with the printed page in brackets:
+   `[p. 5]`. This is how progress and citations are checked.
 
-## Checks
+## Notation: plain text, not LaTeX
 
-A digest is done when all of these pass:
+Write formulas as plain text. LaTeX costs many characters for the same content. Use it only
+where plain text would be ambiguous or unreadable (matrices, integrals with long limits,
+stacked conditions), inside `$...$`.
 
-- **Script check** (`scripts/check_digest.py`, to write): every theorem-like number and every
-  `\tag` in the literal file is either in the digest or inside an `[omitted: ...]` mark; every
-  display formula of a numbered statement appears in the digest with the same LaTeX after
-  normalizing spaces; the length is reported.
-- **Independent read**: a second agent that did not write the digest compares it with the
-  literal file and lists changed statements, lost hypotheses, lost cases and anything added.
-  Findings are fixed or written as `[note: ...]`.
-- The header names the model, date and literal file hash, so a digest of an outdated file can
-  be found.
+| Write | Not |
+| --- | --- |
+| `log(B+1)/log 2` | `\frac{\log(B+1)}{\log 2}` |
+| `(a+b)/(c+d)`: brackets around any sum in a fraction | `a+b/c+d` |
+| `x^2`, `x^(k+1)`, `a_i`, `a_(i+1)` | `x^{k+1}` (braces are fine too) |
+| `<=`, `>=`, `!=`, `=>`, `<=>`, `->` | `\le`, `\Rightarrow` |
+| `sqrt(2)/3`, `n!`, `floor(x)`, `ceil(x)`, `binom(n,k)` | `\sqrt{2}/3`, `\lfloor x\rfloor` |
+| `sum_(k>=0) 1/(z+k)^2`, `prod_(i=1..k) (B+i)` | `\sum_{k=0}^{\infty}` |
+| `int_0^inf f(t) dt` | `\int_0^\infty` |
+| `1^3+2^3+...+n^3` | `\sum_{i=1}^n i^3` when the dots are clearer |
+| `a ≡ b (mod p)`, `p | n`, `v_p(n)`, `(a|p)` for Legendre | |
+| Greek as letters: `γ`, `Ψ`, `φ_2`; `inf` for infinity | `\gamma` |
+| `log` is natural; `loglog x` is log(log x) | |
+
+Precedence is the usual one: `^` before `*` and `/`, then `+` and `-`; function names apply to
+the next bracket or the next symbol (`log 2`, `log(B+1)`). When in doubt, add brackets.
+
+---
+
+# For agents and the repository (not needed for uploads)
+
+- **One folder per paper:** `docs/reference/papers/L<nnn>-<author>-<year>/` with `digest.md` and
+  `credit.toml`. An agent, or a ChatGPT result filed by the owner, changes only that folder.
+  Claim a paper by committing its folder with `credit.toml` saying `status = "in progress"`; never
+  edit another paper's folder. No shared file is edited by hand: the overview is computed.
+- **`credit.toml`** holds credit and provenance: the citation (authors, title, venue, year,
+  DOI or arXiv id), the license of the source, the file the digest was made from and its sha256,
+  and one entry per contribution (who: model id or "ChatGPT, uploaded by the owner"; date; pages).
+- **Progress** is the progress line of each `digest.md` (pages done / total); the checks below
+  add the share of numbered statements and equations covered.
+- **Checks** before `status = "checked"`: a script compares the digest with the literal Markdown
+  in `data/papers/` (every theorem and equation number is kept or inside an `[omitted]` mark;
+  statements keep their constants); then an agent that did not write the digest reads both and
+  lists changed statements, lost hypotheses or cases, and additions.
+- A digest does not count as reading the paper (`rules/mathematics.md`): a claim relies on the
+  statement in the source, which the digest's page marks point to.
