@@ -128,7 +128,7 @@ The rules are in the workspace's `rules/mathematics.md`. In short:
 | `lean/` | The Lean 4 project. One theorem per file, in a tree that follows the index |
 | `ai/` | Dense digests for AI sessions: `DIGEST.md` for the whole project, `<ID>.md` per claim |
 | `parking-lot.md` | Side findings and dropped ideas |
-| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, and the scripts that reproduce the computations |
+| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, `latex_to_md.py` (a paper's LaTeX source to bare-bones Markdown for AI sessions), and the scripts that reproduce the computations |
 | `src/brocard_tools/` | The `claims` command and the project check |
 | `docs/` | How to work here (`guides/research-prompts.md`) and the literature index (`reference/literature.md`) |
 | `tests/` | Tests of the tooling |
@@ -153,6 +153,7 @@ uv run claims index                      # regenerate INDEX.md
 uv run claims lean-files                 # regenerate lean/Brocard.lean and lean/Audit.lean
 uv run claims lean-verify                # build the Lean project and audit its axioms
 python3 -I scripts/check.py              # project check (the workspace checker runs it too)
+python3 -I scripts/latex_to_md.py SRC OUT.md --source-label 'Source: arXiv:…'  # paper source to Markdown
 uv run pytest                            # tests of the tooling
 uv run ruff format && uv run ruff check && uv run mypy
 ```
