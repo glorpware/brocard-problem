@@ -20,6 +20,14 @@ passed an independent hostile-referee review.
 
 ## State
 
+- **Cubic tail exclusion (written proof, heuristic):** explicit twelfth-derivative,
+  Vaughan, Fourier minorant and Ramaré–Rumely estimates give a candidate numerical
+  cutoff n ≥ 2^(2^30) (A8.50). Rational margins checked; analytic assembly unreviewed,
+  no Lean verification, and the remaining finite gap is enormous. A7.7 develops
+  a uniform moving-modulus tail from Sander’s Theorem 3, giving a separate qualitative
+  exclusion of normalized powers k≥3 for all sufficiently large n (A8.49).
+  A refined prime-free unit filter agrees between two methods on 4≤n≤500 (A8.52).
+
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
   the replayed dual A8.36 scan covers smaller n. Thus only q=3 can remain for normalized

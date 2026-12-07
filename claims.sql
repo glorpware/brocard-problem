@@ -125,7 +125,7 @@ INSERT INTO "claims" VALUES('A7.1',1,'Legendre''s formula with a digit error','f
 INSERT INTO "claims" VALUES('A7.2',2,'One exponent lives in a short interval','formalized','v_p(n!) = r gives n < (r+1)p and (p−1)r ≤ n.','A-arithmetic.md','Brocard/Arithmetic/ExactValuationInterval.lean','Brocard.Distribution.exact_valuation_interval','built',NULL);
 INSERT INTO "claims" VALUES('A7.3',3,'Large primes: a residue is an exact exponent','formalized','n < h(p−1) and v_p(n!) mod h = r give v_p(n!) = r.','A-arithmetic.md','Brocard/Arithmetic/LargePrimeResidue.lean','Brocard.Distribution.large_prime_residue','built',NULL);
 INSERT INTO "claims" VALUES('A7.4',4,'Quantifier step of the uniform estimate','formalized','Eventually for each modulus and for all large moduli implies eventually for all.','A-arithmetic.md','Brocard/Arithmetic/UniformQuantifierStep.lean','Brocard.Distribution.uniform_from_fixed_and_tail','built',NULL);
-INSERT INTO "claims" VALUES('A7.5',5,'Uniform distribution of exponent mass','heuristic','The share of log n! in v_p ≡ r mod h, n^a < p ≤ n^b, is (b−a)/h + o(1), uniformly.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.5',5,'Uniform distribution of exponent mass','heuristic','The share of log n! in v_p ≡ r mod h, n^a < p ≤ n^b, is (b−a)/h + o(1), uniformly for 0≤a≤b≤1, integer h≥1 and 0≤r<h. A8.46 gives fixed h and A7.7 the uniform tail from Sander Theorem 3; written proof awaits independent review.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A7.6',6,'The three heaviest exponents','heuristic','Eventually the exponents v_2(n!), v_3(n!), 1 carry the most weight; the error in A7.5 is not o(1/log n).','A-arithmetic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A5.5',5,'Square classes forced by a prime occurring once','formalized','p dividing a(a+1) once: a = cu² gives −c square mod p; a+1 = cu² gives c square.','A-arithmetic.md','Brocard/Arithmetic/KernelSquareClasses.lean','Brocard.InertKernel.kernel_square_classes','built',NULL);
 INSERT INTO "claims" VALUES('A5.7',6,'Inert primes for small kernels up to 16·10^9','heuristic','For 1001 ≤ n ≤ 16·10^9 and squarefree d ∉ {0,1}, |d| ≤ 600, some prime p in (n/2, n] has (d/p) = −1.','A-arithmetic.md',NULL,NULL,NULL,'Was computed. Scripts of its computation were removed on 2026-12-07, so two methods no longer stand in the repository; a new two-method computation would make it computed again.');
@@ -597,6 +597,12 @@ INSERT INTO "claims" VALUES('A8.45',45,'Effective global exclusion of odd prime 
 INSERT INTO "claims" VALUES('A8.46',46,'Fixed-exponent finiteness from Sander''s distribution theorem','heuristic','For every fixed integer q≥3, only finitely many n≥4 can satisfy n!/4=u^q v with u≥2 and positive v=u^q±1. The proof uses the fixed-modulus factorial valuation mass asymptotic deduced from Sander (1992), Theorem 3, not moving-modulus uniformity. No explicit cutoff or independent review.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A8.47',47,'Two-band cubic exclusion margin','heuristic','For real F,W, if F>112 log 2, 6W≤F+7 log 2 and 96W≥17F then contradiction. Applied with F=log(n!/4) and W the forced inert mass in two bands, the mass condition suffices to exclude a cubic neighbor. Lean draft only.','A-arithmetic.md','Brocard/Arithmetic/CubicBandMargin.lean','Brocard.OddCapacity.cubic_band_margin','draft',NULL);
 INSERT INTO "claims" VALUES('A8.48',48,'Two-band inert-prime mass and a quantitative target','heuristic','For the fixed bands (n^(11/32),n^(15/32)] and (n^(17/32),n^(31/32)], the logarithmic mass W of primes p≡2 mod 3 with 3∤v_p(n!) is (3/16+o(1))log(n!/4). Draft proof of restricted prime-phase estimate using Vaughan and derivative order 12; numerical constants and independent review remain missing. Integer pointwise diagnostic is not an interval certificate.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.7',7,'Uniform large-modulus valuation tail via a fixed torus grid','heuristic','For every epsilon>0 there exist H,n0 such that for n>=n0, h>=H and 0<=r<h, the share of log(n!) of primes p<=n with v_p(n!) congruent to r mod h is at most epsilon. Proof uses Sander Theorem 3 at X=n/h on fixed interior power bands, a fixed torus grid, and the O(n) mass of any single positive valuation. Together with A8.46 this supplies uniformity in A7.5. Independent review pending.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.49',49,'Eventual uniform exclusion of normalized powers above squares','heuristic','There exists one n0 such that for every n>=n0 and integer k>=3 no N=n!/4=u^k v with u>=2 and positive v=u^k±1 exists. From uniform A7.5 and A8.29; does not depend on A8.45. No numerical n0 for this all-k argument.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.50',50,'Explicit two-band cubic exclusion cutoff','heuristic','For n>=2^(2^30), N=n!/4 cannot be u^3(u^3±1), u>=2. Written argument with explicit Vaughan and twelfth-derivative constants, finite Fourier minorant, and Ramaré–Rumely bounds. Analytic assembly unreviewed and not Lean-checked; enormous remaining finite gap.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.51',51,'Prime-free unit refinement of the cubic factor capacity','heuristic','If p divides u in N=u^3 v with v=u^3±1>0, then the p-free part of N is a cube modulo p^3; in particular the unit is ±1 modulo 9 for p=3 and a cube modulo p for p≡1 mod 3. Mask the eligible blocks using these tests to sharpen A8.29. The Lean draft proves the modular core given the prime-free factorization.','A-arithmetic.md','Brocard/Arithmetic/CubicUnitCube.lean','Brocard.OddCapacity.cubic_unit_cube','draft',NULL);
+INSERT INTO "claims" VALUES('A8.52',52,'Dual exact cubic-unit capacity diagnostic through 500','computed','For all 4<=n<=500, the exact old and refined capacity products and eligible prime lists agree between the digit-recursion and direct factorial-division methods. Original capacity leaves 45 indices; refined capacity leaves [34,40,41,347]. Six of the nine A8.21 joint survivors are rejected by the refined capacity alone.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.53',53,'Rational scalar margin for the explicit cubic cutoff','heuristic','For real n>=0, t>=2^29, F<=n*t and W>=n*((37191/204800)*t-44), one has 17F<=96W. This is only the numerical last step of A8.50; Lean source draft.','A-arithmetic.md','Brocard/Arithmetic/ExplicitCubicMassMargin.lean','Brocard.OddCapacity.explicit_cubic_mass_margin','draft',NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -622,6 +628,7 @@ INSERT INTO "computations" VALUES(62,'A8.21','4 <= n <= 1000000','scripts/arithm
 INSERT INTO "computations" VALUES(63,'A8.26','24 <= n <= 10000000','scripts/arithmetic/large_exponents.py direct: Legendre valuations, equality, trial factoring, pointwise filter','scripts/arithmetic/large_exponents.py incremental: per-index factors, gcd, SPF sieve, prime-power interval counts','branches/A-arithmetic.md A8.26: transcript and counts','2026-12-07');
 INSERT INTO "computations" VALUES(64,'A8.36','4 <= n <= 1000000; all odd prime q, no artificial cutoff','scripts/arithmetic/odd_capacity.py pointwise: SPF factorization, active exponent masses, direct Legendre filters, exact residual isqrt','scripts/arithmetic/odd_capacity.py intervals: largest-prime-factor sieve, prime-specific valuation plateau events, grouped Legendre filters, exact residual unitary-power divisors','branches/A-arithmetic.md A8.36: exact transcript','2026-12-07');
 INSERT INTO "computations" VALUES(65,'A8.37','q in {5,7,11,13}; primes p <= 1024','scripts/arithmetic/explicit_exponents.py: Eratosthenes sieve, rational binary-length upper bound','scripts/arithmetic/explicit_exponents.py: trial-division progression enumeration, 12-term rational logarithm series with geometric tail','branches/A-arithmetic.md A8.37: exact certificate and transcript','2026-12-07');
+INSERT INTO "computations" VALUES(66,'A8.52','4 <= n <= 500; all primes p <= n','scripts/arithmetic/cubic_units.py: Eratosthenes, Legendre sums, modular prime-free digit recursion, Fermat cube-power test','scripts/arithmetic/cubic_units.py: trial-division primality, exact factorial prime-power stripping, enumeration of all cube residues','Exact product and prime-list agreement at each index; 45 old and 4 refined survivors [34,40,41,347]. 41 additional rejections. Three local pytest tests pass.','2026-12-07');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1023,6 +1030,20 @@ INSERT INTO "dependencies" VALUES('A8.46','A8.29');
 INSERT INTO "dependencies" VALUES('A8.47','A8.30');
 INSERT INTO "dependencies" VALUES('A8.48','A8.30');
 INSERT INTO "dependencies" VALUES('A8.48','A8.47');
+INSERT INTO "dependencies" VALUES('A7.7','A7.2');
+INSERT INTO "dependencies" VALUES('A7.7','A7.3');
+INSERT INTO "dependencies" VALUES('A7.7','A8.46');
+INSERT INTO "dependencies" VALUES('A7.5','A7.7');
+INSERT INTO "dependencies" VALUES('A7.5','A8.46');
+INSERT INTO "dependencies" VALUES('A8.49','A7.5');
+INSERT INTO "dependencies" VALUES('A8.49','A8.29');
+INSERT INTO "dependencies" VALUES('A8.50','A8.30');
+INSERT INTO "dependencies" VALUES('A8.50','A8.47');
+INSERT INTO "dependencies" VALUES('A8.50','A8.48');
+INSERT INTO "dependencies" VALUES('A8.50','A8.53');
+INSERT INTO "dependencies" VALUES('A8.51','A8.28');
+INSERT INTO "dependencies" VALUES('A8.51','A8.29');
+INSERT INTO "dependencies" VALUES('A8.52','A8.51');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1089,7 +1110,7 @@ INSERT INTO "sources" VALUES(121,'B3.4','paper','L42 Crandall–Dilcher–Pomera
 INSERT INTO "sources" VALUES(125,'B5.8','paper','L33 Stevenhagen 2022','Theorem 3.1, Lemma 4.2',0);
 INSERT INTO "sources" VALUES(131,'B6.1','paper','L32 Sobolewski 2019, Acta Arith. 191','Proposition 3 (preprint)',0);
 INSERT INTO "sources" VALUES(135,'B6.3','paper','L45 Howe–Huffman–Kohlmeyer–Kruer 2026 preprint','Theorem 1.1',0);
-INSERT INTO "sources" VALUES(147,'A7.5','paper','L26 Sander 1992, J. Reine Angew. Math. 430','Theorem 3, p. 14',0);
+INSERT INTO "sources" VALUES(147,'A7.5','paper','L26 Sander 1992, J. Reine Angew. Math. 430','Theorem 3, p. 14; notation p. 2; rendered pages rechecked in cubic-capacity continuation',1);
 INSERT INTO "sources" VALUES(148,'A7.5','paper','L27 Ma Yicen 2026 preprint (fixed modulus)','abstract',0);
 INSERT INTO "sources" VALUES(154,'A5.6','paper','L50 Bennett–Martin–O''Bryant–Rechnitzer 2018','Theorem 1.2',0);
 INSERT INTO "sources" VALUES(165,'A8.9','paper','L47 Ramaré–Rumely 1996, Math. Comp. 65','Theorems 1 and 2',0);
@@ -1300,4 +1321,17 @@ INSERT INTO "sources" VALUES(841,'A8.48','paper','L27 Ma Yicen (2026), arXiv:260
 INSERT INTO "sources" VALUES(842,'A8.48','paper','Juan Arias de Reyna (2024), Explicit van der Corput''s d-th derivative estimate, arXiv:2407.02094, https://arxiv.org/abs/2407.02094','Theorem stated in abstract, d≥3, constants bounded by 11; full proof not checked.',1);
 INSERT INTO "sources" VALUES(843,'A8.48','script','scripts/arithmetic/cubic_band_certificate.py','Single-method sample diagnostic; exact-product and endpoint regression tests.',0);
 INSERT INTO "sources" VALUES(844,'A8.48','conversation','ChatGPT GPT-6.2 research iteration: cubic capacity','branches/A-arithmetic.md A8.48',0);
+INSERT INTO "sources" VALUES(845,'A7.7','paper','L26 J. W. Sander (1992), Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430, 1–20. https://d-nb.info/1211032906/34','Theorem 3 p.14 and notation p.2, both rendered page images read.',1);
+INSERT INTO "sources" VALUES(846,'A7.7','paper','L13 D. Berend and J. E. Harmse (2006), On polynomial-factorial Diophantine equations, Trans. AMS 358, 1741–1779, https://doi.org/10.1090/S0002-9947-05-03780-3','Definition p.1754, Conjecture 5.1 p.1758 and Theorem 5.4(iii) p.1759; rendered page images read. https://scispace.com/pdf/on-polynomial-factorial-diophantine-equations-3tdp9mkzz2.pdf',1);
+INSERT INTO "sources" VALUES(847,'A7.7','paper','L27 Ma Yicen (2026), Weighted equidistribution of factorial prime valuations in fixed power bands, arXiv:2609.37460','Abstract only in this continuation; not used as a proof input.',1);
+INSERT INTO "sources" VALUES(848,'A7.7','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A7.7',0);
+INSERT INTO "sources" VALUES(849,'A8.49','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A8.49',0);
+INSERT INTO "sources" VALUES(850,'A8.50','paper','Juan Arias de Reyna (2024), Explicit van der Corput''s d-th derivative estimate, arXiv:2407.02094v1, https://arxiv.org/html/2407.02094v1','Theorem 11, equations (15)–(16); introduction states constants <11. Statement and surrounding text read, full proof not rechecked.',1);
+INSERT INTO "sources" VALUES(851,'A8.50','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp.65,397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorems 1 and 2, p.398, rendered page reread (k=1 and k=3).',1);
+INSERT INTO "sources" VALUES(852,'A8.50','script','scripts/arithmetic/explicit_cubic_constants.py','Exact rational scalar arithmetic; not analytic verification.',0);
+INSERT INTO "sources" VALUES(853,'A8.50','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A8.50',0);
+INSERT INTO "sources" VALUES(854,'A8.51','web','Mathlib.Data.Nat.Factorization.Basic, https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html','Nat.ordProj_mul_ordCompl_eq_self, Nat.ordCompl_mul, Nat.factorization_ordCompl; current docs inspected, not pinned build.',1);
+INSERT INTO "sources" VALUES(855,'A8.51','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A8.51',0);
+INSERT INTO "sources" VALUES(856,'A8.52','script','scripts/arithmetic/cubic_units.py','Both methods actually executed locally with Python 3.13.5; tests/test_cubic_units.py also run.',0);
+INSERT INTO "sources" VALUES(857,'A8.53','conversation','ChatGPT GPT-6.2 cubic-capacity continuation','branches/A-arithmetic.md A8.53',0);
 COMMIT;

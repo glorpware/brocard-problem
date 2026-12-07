@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 224 |
 | published | 3 |
 | derived | 5 |
-| computed | 11 |
-| heuristic | 314 |
+| computed | 12 |
+| heuristic | 319 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -71,6 +71,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A7.4**](branches/A-arithmetic.md) Quantifier step of the uniform estimate (`formalized`) — Lean: `Brocard.Distribution.uniform_from_fixed_and_tail` (built)
     - [**A7.5**](branches/A-arithmetic.md) Uniform distribution of exponent mass (`heuristic`)
     - [**A7.6**](branches/A-arithmetic.md) The three heaviest exponents (`heuristic`)
+    - [**A7.7**](branches/A-arithmetic.md) Uniform large-modulus valuation tail via a fixed torus grid (`heuristic`)
   - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
     - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
     - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
@@ -120,6 +121,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.46**](branches/A-arithmetic.md) Fixed-exponent finiteness from Sander's distribution theorem (`heuristic`)
     - [**A8.47**](branches/A-arithmetic.md) Two-band cubic exclusion margin (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_band_margin` (draft)
     - [**A8.48**](branches/A-arithmetic.md) Two-band inert-prime mass and a quantitative target (`heuristic`)
+    - [**A8.49**](branches/A-arithmetic.md) Eventual uniform exclusion of normalized powers above squares (`heuristic`)
+    - [**A8.50**](branches/A-arithmetic.md) Explicit two-band cubic exclusion cutoff (`heuristic`)
+    - [**A8.51**](branches/A-arithmetic.md) Prime-free unit refinement of the cubic factor capacity (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_unit_cube` (draft)
+    - [**A8.52**](branches/A-arithmetic.md) Dual exact cubic-unit capacity diagnostic through 500 (`computed`)
+    - [**A8.53**](branches/A-arithmetic.md) Rational scalar margin for the explicit cubic cutoff (`heuristic`) — Lean: `Brocard.OddCapacity.explicit_cubic_mass_margin` (draft)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)

@@ -212,3 +212,11 @@ For task 14 (E1.6):
 - L26, p. 2 (definition of Λ), pp. 13–14 (Theorems 2–3, rendered page images inspected). Theorem 3 concerns joint fractional parts over primes, with power savings on fixed interior power bands. Its published proof was not fully rechecked. A8.46 derives the fixed-h mass law; it does not establish uniformity in moving h.
 - L27, arXiv:2609.37460, Theorem 1.1, Theorem 3.1 and §§2–6, read in accessible text. The manuscript is a research draft, requests specialist review, and lacks an explicit numerical onset. A8.48 adapts its phase argument to the residue class 2 mod 3; that extension is not a quoted theorem.
 - Juan Arias de Reyna (2024), Explicit van der Corput's d-th derivative estimate, https://arxiv.org/abs/2407.02094, theorem in abstract (explicit constants bounded by 11). Statement only read, full proof not checked.
+
+### Sources rechecked for the cubic-capacity continuation
+
+- L26, Sander (1992), p.2 notation and p.14 Theorem 3: rendered pages rechecked. A7.7 expands the large-modulus tail using this result, not a new theorem attributed to Sander.
+- L13, Berend and Harmse (2006), p.1754 definition of ψ, p.1758 Conjecture 5.1 and p.1759 Theorem 5.4(iii), read on rendered pages of https://scispace.com/pdf/on-polynomial-factorial-diophantine-equations-3tdp9mkzz2.pdf. The fixed-modulus consequence of A8.46 would imply their Conjecture 5.1 as stated; independent review remains necessary.
+- L27, Ma Yicen, arXiv:2609.37460: abstract located and read again; the full text was inaccessible during this continuation. Not used in A7.7 or A8.50.
+- Juan Arias de Reyna, arXiv:2407.02094v1, Theorem 11, equations (15)–(16) and the introduction's uniform constant bound <11, read in https://arxiv.org/html/2407.02094v1. A8.50 uses this statement with d=12. Full proof not independently rechecked.
+- L47, Ramaré and Rumely (1996), Theorems 1–2, p.398, rendered page rechecked for k=1 and 3. The paper's finite zero verification is not a hypothesis of full GRH.
