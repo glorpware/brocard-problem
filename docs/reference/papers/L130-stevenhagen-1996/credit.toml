@@ -1,0 +1,16 @@
+key = "L130"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Stevenhagen, H. W. Lenstra, Chebotarëv and his density theorem. https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf"
+title = "H. W. Lenstra, Chebotarëv and his density theorem"
+url = "https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf"
+license = "terms of the source page (see url)"
+pages = "L130-stevenhagen-1996.pdf, 13 pages"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-13"
+from_file = "L130-stevenhagen-1996.pdf"
+from_sha256 = "fe4a6c40f80d66608de3a1ab244c403f570e1441a18b2caf985c3275d71ece40"
