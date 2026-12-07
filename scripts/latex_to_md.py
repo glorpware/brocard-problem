@@ -7,13 +7,15 @@ the author's macros (expanded where used), layout commands, figures, comments an
 acknowledgements go. Numbers of sections, theorems and equations are reconstructed
 from the source, so they can differ from the published version; check the PDF.
 
-Usage: python3 -I scripts/latex_to_md.py SOURCE_DIR OUTPUT.md [--source TEXT]
+Usage: python3 -I scripts/latex_to_md.py SOURCE_DIR OUTPUT.md
+       [--source-label TEXT] [--title TEXT] [--authors TEXT]
 
 SOURCE_DIR is an unpacked source (such as an arXiv e-print). The main file is the
 .tex file with \\documentclass; \\input and \\include are inlined, and a .bbl file is
 used for the references when the main file names a \\bibliography.
 """
 
+# --- Imports --- #
 import argparse
 import re
 import sys
@@ -21,10 +23,14 @@ import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
+# --- Configuration --- #
+
 # Control characters used as markers inside the converter's output.
 LINE = "\x01"  # a hard line break inside a block (list items, table rows)
 REF_OPEN, REF_CLOSE = "\x02", "\x03"  # \ref{x} placeholder, resolved at the end
 CITE_OPEN, CITE_CLOSE = "\x04", "\x05"  # one citation key, resolved at the end
+TYPED_OPEN = "\x06"  # \cref{x}: the label's kind and number, as "Theorem 1.2"
+CONST_OPEN, CONST_CLOSE = "\x07", "\x08"  # \Cr{x} of the constants package
 
 COMMAND = re.compile(r"\\([A-Za-z@]+)\*?|\\(.)", re.DOTALL)
 DIMENSION = re.compile(
@@ -84,6 +90,11 @@ DROP: dict[str, tuple[int, int]] = {
     "titlerunning": (0, 1),
     "authorrunning": (0, 1),
     "received": (0, 1),
+    "cline": (0, 1),
+    "cmidrule": (1, 1),
+    "nllabel": (0, 1),
+    "color": (1, 1),
+    "pagecolor": (1, 1),
     "MR": (0, 1),
     "BibitemShut": (0, 1),
     "accepted": (0, 1),
@@ -93,6 +104,20 @@ DROP: dict[str, tuple[int, int]] = {
     "contrib": (1, 1),
     "orcid": (0, 1),
 }
+# Symbols that papers declare from their own fonts, by their usual names.
+MATH_SYMBOLS = {"Sha": "Ш", "Be": "Б", "De": "Д"}
+# Commands whose last argument is kept: the arguments skipped before it.
+KEEP_LAST: dict[str, str] = {
+    "multicolumn": "mm",
+    "multirow": "omm",
+    "textcolor": "om",
+    "colorbox": "om",
+    "parbox": "ooom",
+    "raisebox": "moo",
+    "makebox": "oo",
+    "framebox": "oo",
+}
+REF_COMMANDS = {"ref", "eqref", "autoref", "cref", "Cref", "pageref", "nameref"}
 # Commands that take no argument and produce nothing.
 NOTHING = {
     "maketitle",
@@ -178,7 +203,6 @@ NOTHING = {
     "toprule",
     "midrule",
     "bottomrule",
-    "cline",
     "smallbreak",
     "medbreak",
     "bigbreak",
@@ -330,7 +354,7 @@ KNOWN_THEOREMS = {
 PROTECTED = (
     set(DROP)
     | NOTHING
-    | set(SYMBOLS)
+    | {"par", "and", "newline", "cr", "ldots", "dots"}
     | set(SECTIONS)
     | {
         "cite",
@@ -359,6 +383,10 @@ PROTECTED = (
 )
 
 
+# --- Types --- #
+
+
+################################################################
 @dataclass
 class Macro:
     """A user macro: argument count, default of an optional first one, body."""
@@ -366,8 +394,11 @@ class Macro:
     nargs: int
     default: str | None
     body: str
+    keys: dict[str, str] | None = None  # \newkeycommand: key defaults
+    paired: tuple[str, str] | None = None  # \DeclarePairedDelimiter: left, right
 
 
+################################################################
 @dataclass
 class Theorem:
     """A theorem-like environment: its printed name, counter and numbering."""
@@ -376,6 +407,7 @@ class Theorem:
     counter: str | None  # None for an unnumbered (starred) environment
 
 
+################################################################
 @dataclass
 class Definitions:
     """What the preamble and the body define."""
@@ -385,11 +417,15 @@ class Definitions:
     parents: dict[str, str] = field(default_factory=dict)  # counter -> reset by
     environments: set[str] = field(default_factory=set)
     styles: dict[str, str] = field(default_factory=dict)  # counter -> Alph, roman...
+    list_labels: dict[int, str] = field(default_factory=dict)  # depth -> \labelenumi
+    constants: dict[str, str] = field(default_factory=dict)  # family -> symbol
+    unsupported: set[str] = field(default_factory=set)  # definitions not understood
 
 
 # --- Reading LaTeX --- #
 
 
+################################################################
 def skip_spaces(text: str, i: int) -> int:
     """Return the first index at or after i that is not whitespace."""
     while i < len(text) and text[i] in " \t\n":
@@ -397,6 +433,7 @@ def skip_spaces(text: str, i: int) -> int:
     return i
 
 
+################################################################
 def read_group(text: str, i: int) -> tuple[str, int] | None:
     """Read a {...} group starting at i (after spaces); return its content and end."""
     i = skip_spaces(text, i)
@@ -418,6 +455,7 @@ def read_group(text: str, i: int) -> tuple[str, int] | None:
     return text[i + 1 :], len(text)
 
 
+################################################################
 def read_optional(text: str, i: int) -> tuple[str, int] | None:
     """Read a [...] argument starting at i (after spaces); braces may nest inside."""
     j = skip_spaces(text, i)
@@ -439,6 +477,7 @@ def read_optional(text: str, i: int) -> tuple[str, int] | None:
     return None
 
 
+################################################################
 def read_argument(text: str, i: int) -> tuple[str, int]:
     """Read one mandatory argument: a {...} group, a command or one character."""
     group = read_group(text, i)
@@ -453,6 +492,7 @@ def read_argument(text: str, i: int) -> tuple[str, int]:
     return text[i], i + 1
 
 
+################################################################
 def skip_arguments(text: str, i: int, optional: int, mandatory: int) -> int:
     """Skip a command's arguments and return the index after them."""
     for _ in range(optional):
@@ -464,6 +504,7 @@ def skip_arguments(text: str, i: int, optional: int, mandatory: int) -> int:
     return i
 
 
+################################################################
 def strip_comments(text: str) -> str:
     """Remove % comments, keeping escaped \\% signs."""
     out = []
@@ -483,6 +524,7 @@ def strip_comments(text: str) -> str:
     return "\n".join(out).replace("\x00\n", "").replace("\x00", "")
 
 
+################################################################
 def find_environment_end(text: str, start: int, name: str) -> tuple[int, int]:
     """Find the \\end{name} matching an environment whose content starts at start."""
     pattern = re.compile(r"\\(begin|end)\s*\{" + re.escape(name) + r"\}")
@@ -494,6 +536,7 @@ def find_environment_end(text: str, start: int, name: str) -> tuple[int, int]:
     return len(text), len(text)
 
 
+################################################################
 def split_top_level(text: str, separator: str) -> list[str]:
     """Split at separator ("\\\\" or "&") outside braces and nested environments."""
     parts, depth, env_depth, last, i = [], 0, 0, 0, 0
@@ -527,6 +570,7 @@ def split_top_level(text: str, separator: str) -> list[str]:
 # --- Sources, definitions and macros --- #
 
 
+################################################################
 def find_main(source: Path) -> Path:
     """Return the main .tex file: the one with \\documentclass and \\begin{document}."""
     candidates = []
@@ -540,11 +584,13 @@ def find_main(source: Path) -> Path:
     return candidates[0]
 
 
+################################################################
 def inline_inputs(text: str, folder: Path, root: Path, depth: int = 0) -> str:
     """Replace \\input and \\include with the files' contents, staying inside root."""
     if depth > 10:
         return text
 
+    ################################################################
     def replace(match: re.Match[str]) -> str:
         name = match.group(2).strip()
         for candidate in (
@@ -565,6 +611,7 @@ def inline_inputs(text: str, folder: Path, root: Path, depth: int = 0) -> str:
     return pattern.sub(replace, text)
 
 
+################################################################
 def parse_definitions(text: str) -> tuple[str, Definitions]:
     """Collect macro, theorem and environment definitions and remove them from text."""
     defs = Definitions()
@@ -572,7 +619,9 @@ def parse_definitions(text: str) -> tuple[str, Definitions]:
     pattern = re.compile(
         r"\\(newcommand|renewcommand|providecommand|DeclareMathOperator|def|gdef|"
         r"edef|let|newtheorem|newenvironment|renewenvironment|numberwithin|"
-        r"DeclareRobustCommand|newcounter|@addtoreset|counterwithin)\b(\*?)"
+        r"DeclareRobustCommand|newcounter|@addtoreset|counterwithin|newkeycommand|"
+        r"DeclarePairedDelimiter|newconstantfamily|NewDocumentCommand|"
+        r"DeclareDocumentCommand|newcommandx|xdef|DeclareMathSymbol)\b(\*?)"
     )
     for match in pattern.finditer(text):
         if match.start() < i:
@@ -595,6 +644,10 @@ def parse_definitions(text: str) -> tuple[str, Definitions]:
                 if opt is not None:
                     default, j = opt
             body, j = read_argument(text, j)
+            enum_label = re.fullmatch(r"\\label(enum(i{1,3}|iv))", name.strip())
+            if enum_label:
+                depth = {"i": 1, "ii": 2, "iii": 3, "iv": 4}[enum_label.group(2)]
+                defs.list_labels[depth] = body
             if name.strip() == "\\thesection" and "\\Alph" in body:
                 out.append("\\appendix ")  # sections are lettered from here on
             elif name.strip().startswith("\\the"):
@@ -602,6 +655,44 @@ def parse_definitions(text: str) -> tuple[str, Definitions]:
                 if style:
                     defs.styles[name.strip()[4:]] = style.group(1)
             add_macro(defs, name, Macro(nargs, default, body), kind)
+        elif kind == "newkeycommand":
+            name, j = read_argument(text, j)
+            keys: dict[str, str] = {}
+            opt = read_optional(text, j)
+            if opt is not None:
+                keys, j = parse_keys(opt[0]), opt[1]
+            nargs = 0
+            opt = read_optional(text, j)
+            if opt is not None:
+                nargs, j = int(opt[0].strip() or 0), opt[1]
+            body, j = read_argument(text, j)
+            add_macro(defs, name, Macro(nargs, None, body, keys=keys), kind)
+        elif kind == "DeclarePairedDelimiter":
+            name, j = read_argument(text, j)
+            left, j = read_argument(text, j)
+            right, j = read_argument(text, j)
+            macro = Macro(1, None, "", paired=(left.strip(), right.strip()))
+            add_macro(defs, name, macro, kind)
+        elif kind == "newconstantfamily":
+            family, j = read_argument(text, j)
+            options, j = read_argument(text, j)
+            symbol = parse_keys(options).get("symbol", "C")
+            defs.constants[family.strip()] = symbol
+        elif kind in {
+            "NewDocumentCommand",
+            "DeclareDocumentCommand",
+            "newcommandx",
+            "xdef",
+        }:
+            name = read_argument(text, j)[0].strip()
+            defs.unsupported.add(f"\\{kind} {name}")
+            j = match.end()  # the definition stays; its uses are left as they are
+        elif kind == "DeclareMathSymbol":
+            name, j = read_argument(text, j)
+            j = skip_arguments(text, j, 0, 3)
+            bare = name.strip().lstrip("\\")
+            symbol = MATH_SYMBOLS.get(bare, f"\\mathrm{{{bare}}}")
+            add_macro(defs, name, Macro(0, None, symbol), kind)
         elif kind == "DeclareMathOperator":
             name, j = read_argument(text, j)
             body, j = read_argument(text, j)
@@ -671,6 +762,21 @@ def parse_definitions(text: str) -> tuple[str, Definitions]:
     return "".join(out), defs
 
 
+################################################################
+def parse_keys(text: str) -> dict[str, str]:
+    """Parse key=value pairs separated by commas outside braces."""
+    keys = {}
+    for part in split_top_level(text, ","):
+        key, _, value = part.partition("=")
+        value = value.strip()
+        if value.startswith("{") and value.endswith("}"):
+            value = value[1:-1]
+        if key.strip():
+            keys[key.strip()] = value
+    return keys
+
+
+################################################################
 def add_macro(defs: Definitions, name: str, macro: Macro, kind: str) -> None:
     """Record a macro unless it would replace one of the converter's own commands."""
     name = name.strip().lstrip("\\")
@@ -682,11 +788,15 @@ def add_macro(defs: Definitions, name: str, macro: Macro, kind: str) -> None:
     defs.macros[name] = macro
 
 
+################################################################
 def expand_macros(text: str, macros: dict[str, Macro], depth: int = 0) -> str:
     """Expand user macros everywhere, including inside other macros' expansions."""
     if not macros or depth > 20:
         return text
-    word = re.compile(r"\\([A-Za-z@]+)")
+    odd = sorted((n for n in macros if not re.fullmatch(r"[A-Za-z@]+", n)), key=len)
+    word = re.compile(
+        r"\\(" + "".join(re.escape(n) + "|" for n in reversed(odd)) + r"[A-Za-z@]+)"
+    )
     out, i = [], 0
     while True:
         match = word.search(text, i)
@@ -699,6 +809,22 @@ def expand_macros(text: str, macros: dict[str, Macro], depth: int = 0) -> str:
             continue
         out.append(text[i : match.start()])
         j, args = match.end(), []
+        keys = dict(macro.keys) if macro.keys is not None else None
+        starred = False
+        if macro.paired is not None:
+            if text[j : j + 1] == "*":
+                starred, j = True, j + 1
+            elif text[j : j + 1] == "[":  # a size such as [\big]
+                opt = read_optional(text, j)
+                j = opt[1] if opt else j
+        if (
+            keys is not None
+            and text[skip_spaces(text, j) : skip_spaces(text, j) + 1] == "["
+        ):
+            opt = read_optional(text, j)
+            if opt is not None:
+                keys.update(parse_keys(opt[0]))
+                j = opt[1]
         for n in range(macro.nargs):
             if n == 0 and macro.default is not None:
                 opt = read_optional(text, j)
@@ -710,9 +836,14 @@ def expand_macros(text: str, macros: dict[str, Macro], depth: int = 0) -> str:
             else:
                 arg, j = read_argument(text, j)
                 args.append(arg)
-        body = macro.body.replace("##", "\x00")
-        for n, arg in enumerate(args, start=1):
-            body = body.replace(f"#{n}", arg)
+        if macro.paired is not None:
+            left, right = macro.paired
+            body = f"\\left{left} #1 \\right{right}" if starred else f"{left}#1{right}"
+        else:
+            body = macro.body
+        if keys is not None:
+            body = fill_keys(body, keys)
+        body = substitute(body.replace("##", "\x00"), args)
         body = expand_macros(body.replace("\x00", "#"), macros, depth + 1)
         # Keep a following letter from joining a control word at the end of the body.
         if re.search(r"\\[A-Za-z@]+$", body) and j < len(text) and text[j].isalpha():
@@ -723,12 +854,39 @@ def expand_macros(text: str, macros: dict[str, Macro], depth: int = 0) -> str:
     return "".join(out)
 
 
+################################################################
+def fill_keys(body: str, keys: dict[str, str]) -> str:
+    """Put key values in place of \\commandkey{name} in a \\newkeycommand body."""
+    return re.sub(
+        r"\\commandkey\s*\{([^}]*)\}",
+        lambda m: keys.get(m.group(1).strip(), ""),
+        body,
+    )
+
+
+################################################################
+def substitute(body: str, args: list[str]) -> str:
+    """Put arguments in place of #1...#9, keeping control words apart from letters."""
+
+    ################################################################
+    def put(match: re.Match[str]) -> str:
+        word, n = match.group(1) or "", int(match.group(2))
+        arg = args[n - 1] if n <= len(args) else ""
+        if word and arg[:1].isalpha():
+            return f"{word} {arg}"
+        return word + arg
+
+    return re.sub(r"(\\[A-Za-z@]+)?#(\d)", put, body)
+
+
 # --- Conversion --- #
 
 
+################################################################
 class Converter:
     """Walks a document body and writes bare-bones Markdown."""
 
+    ################################################################
     def __init__(self, defs: Definitions) -> None:
         """Start with zeroed counters."""
         self.defs = defs
@@ -741,14 +899,19 @@ class Converter:
         }
         self.parents.update(defs.parents)
         self.labels: dict[str, str] = {}
+        self.label_kinds: dict[str, str] = {}
         self.anchor = ""
+        self.anchor_kind = ""
+        self.constants: dict[str, str] = {}  # \Cl label -> printed constant
         self.appendix = False
         self.bibliography: dict[str, str] = {}
         self.list_depth = 0
+        self.list_templates: dict[int, str] = {}
         self.warnings: list[str] = []
 
     # Counters
 
+    ################################################################
     def step(self, counter: str) -> str:
         """Step a counter, reset the counters numbered within it, return its number."""
         self.counters[counter] = self.counters.get(counter, 0) + 1
@@ -759,6 +922,7 @@ class Converter:
             resets.extend(c for c, parent in self.parents.items() if parent == child)
         return self.number(counter)
 
+    ################################################################
     def number(self, counter: str) -> str:
         """Format a counter with the numbers of the counters it is within."""
         value = self.counters.get(counter, 0)
@@ -775,6 +939,7 @@ class Converter:
 
     # Walking
 
+    ################################################################
     def convert(self, text: str) -> str:
         """Convert text-mode LaTeX."""
         out: list[str] = []
@@ -809,6 +974,7 @@ class Converter:
                 i += 1
         return "".join(out)
 
+    ################################################################
     def dollar_math(self, text: str, i: int, out: list[str]) -> int:
         """Handle $...$ and $$...$$."""
         if text.startswith("$$", i):
@@ -816,13 +982,18 @@ class Converter:
             end = len(text) if end < 0 else end
             out.append(self.display(text[i + 2 : end], ""))
             return end + 2
-        j = i + 1
-        while j < len(text) and text[j] != "$":
-            j += 2 if text[j] == "\\" else 1  # skip escapes such as \$ and \\
+        j, depth = i + 1, 0
+        while j < len(text) and (text[j] != "$" or depth > 0):
+            if text[j] == "\\":
+                j += 2  # skip escapes such as \$ and \\
+                continue
+            depth += {"{": 1, "}": -1}.get(text[j], 0)
+            j += 1
         j = min(j, len(text))
         out.append("$" + self.math(text[i + 1 : j]) + "$")
         return j + 1
 
+    ################################################################
     def command(self, text: str, i: int, out: list[str]) -> int:
         """Handle one command at text[i] and return the index after it."""
         match = COMMAND.match(text, i)
@@ -844,22 +1015,45 @@ class Converter:
             self.appendix = True
             self.counters["section"] = 0
             return j
-        if name == "setcounter":
+        if name in {"setcounter", "addtocounter"}:
             counter, j = read_argument(text, j)
             value, j = read_argument(text, j)
             if value.strip().lstrip("-").isdigit():
-                self.counters[counter.strip()] = int(value)
+                base = (
+                    self.counters.get(counter.strip(), 0)
+                    if name == "addtocounter"
+                    else 0
+                )
+                self.counters[counter.strip()] = base + int(value)
+            return j
+        if name in {"stepcounter", "refstepcounter"}:
+            counter, j = read_argument(text, j)
+            number = self.step(counter.strip())
+            if name == "refstepcounter":
+                self.anchor, self.anchor_kind = number, ""
             return j
         if name == "label":
             key, j = read_argument(text, j)
-            self.labels[key.strip()] = self.anchor
+            self.record_label(key, self.anchor, self.anchor_kind)
             return j
-        if name in {"ref", "eqref", "autoref", "cref", "Cref", "pageref", "nameref"}:
+        if name in REF_COMMANDS:
             key, j = read_argument(text, j)
-            # Only \cref takes a list; other keys may contain commas.
-            keys = key.split(",") if name in {"cref", "Cref"} else [key]
-            refs = ", ".join(REF_OPEN + k.strip() + REF_CLOSE for k in keys)
-            out.append(f"({refs})" if name == "eqref" else refs)
+            out.append(reference(name, key))
+            return j
+        if name == "ifmmode":  # text mode: keep the \else branch
+            then_end = find_else_fi(text, j)
+            else_part = text[then_end[0] : then_end[1]]
+            out.append(self.convert(else_part))
+            return then_end[2]
+        if name in KEEP_LAST:
+            for kind in KEEP_LAST[name]:
+                if kind == "o":
+                    opt = read_optional(text, j)
+                    j = opt[1] if opt else j
+                else:
+                    j = read_argument(text, j)[1]
+            arg, j = read_argument(text, j)
+            out.append(self.convert(arg))
             return j
         if name.startswith("cite") or name in {
             "citep",
@@ -928,6 +1122,7 @@ class Converter:
             return group[1]
         return j
 
+    ################################################################
     def control_symbol(self, text: str, symbol: str, j: int, out: list[str]) -> int:
         """Handle \\X where X is not a letter."""
         if symbol in ACCENTS:
@@ -953,23 +1148,27 @@ class Converter:
             out.append(" ")
         return j
 
+    ################################################################
     def section(
         self, text: str, name: str, starred: bool, j: int, out: list[str]
     ) -> int:
         """Write a heading, numbered unless starred."""
         j = skip_arguments(text, j, 1, 0)
         title, j = read_argument(text, j)
-        heading = " ".join(self.convert(title).split())
         if name in {"paragraph", "subparagraph"}:
+            heading = " ".join(self.convert(title).split())
             out.append(f"\n\n**{heading.rstrip('.')}.** ")
             return j
         level = SECTIONS[name] + 1
         if not starred:
-            self.anchor = self.step(name)
+            self.anchor, self.anchor_kind = self.step(name), "Section"
+        heading = " ".join(self.convert(title).split())
+        if not starred:
             heading = f"{self.anchor} {heading}"
         out.append(f"\n\n{'#' * level} {heading}\n\n")
         return j
 
+    ################################################################
     def cite(self, text: str, j: int, out: list[str]) -> int:
         """Write [key1, key2, note] with keys resolved at the end."""
         notes = []
@@ -987,6 +1186,7 @@ class Converter:
         out.append("[" + ", ".join(parts) + "]")
         return j
 
+    ################################################################
     def item(self, text: str, j: int, out: list[str]) -> int:
         """Start a list item, with its optional label."""
         indent = "  " * max(0, self.list_depth - 1)
@@ -997,11 +1197,55 @@ class Converter:
         key = f"item{self.list_depth}"
         if self.counters.get(key, -1) >= 0:
             self.counters[key] += 1
-            out.append(f"{LINE}{indent}{self.counters[key]}. ")
+            template = self.list_templates.get(
+                self.list_depth
+            ) or self.defs.list_labels.get(self.list_depth)
+            if template:
+                printed = self.list_label(template, self.counters[key])
+                self.anchor, self.anchor_kind = printed, "item"
+            else:
+                printed = f"{self.counters[key]}."
+                self.anchor, self.anchor_kind = str(self.counters[key]), "item"
+            out.append(f"{LINE}{indent}{printed} ")
         else:
             out.append(f"{LINE}{indent}- ")
         return j
 
+    ################################################################
+    def list_label(self, template: str, value: int) -> str:
+        """Print an enumerate label from its template, such as (\\roman*)."""
+
+        def number(match: re.Match[str]) -> str:
+            style = match.group(1)
+            return format_value(value, None if style == "arabic" else style)
+
+        filled = re.sub(
+            r"\\(arabic|alph|Alph|roman|Roman)\s*(?:\*|\{[^}]*\})", number, template
+        )
+        if filled == template:  # enumerate package shorthand, such as (i) or a)
+            short = re.search(r"[1aAiI]", template)
+            if short:
+                style = {
+                    "1": None,
+                    "a": "alph",
+                    "A": "Alph",
+                    "i": "roman",
+                    "I": "Roman",
+                }
+                filled = (
+                    template[: short.start()]
+                    + format_value(value, style[short.group(0)])
+                    + template[short.end() :]
+                )
+        return " ".join(self.convert(filled).split())
+
+    ################################################################
+    def record_label(self, key: str, number: str, kind: str) -> None:
+        """Remember what a label points to."""
+        self.labels[key.strip()] = number
+        self.label_kinds[key.strip()] = kind
+
+    ################################################################
     def environment(self, text: str, j: int, out: list[str]) -> int:
         """Handle \\begin{name} ... \\end{name}."""
         name_arg, j = read_argument(text, j)
@@ -1031,6 +1275,8 @@ class Converter:
             )
         elif base == "thebibliography":
             out.append(self.references(body))
+        elif base == "biblist":
+            out.append(self.amsrefs(body))
         elif base in LIST_ENVS:
             out.append(self.list_environment(base, body))
         elif base in FLOAT_ENVS:
@@ -1052,32 +1298,42 @@ class Converter:
             out.append(self.convert(body[k:]))
         return after
 
+    ################################################################
     def theorem(self, base: str, body: str) -> str:
         """Write **Name N** (note). followed by the content."""
         theorem = self.theorems.get(base) or Theorem(KNOWN_THEOREMS[base], None)
         heading = " ".join(self.convert(theorem.name).split())
-        saved = self.anchor
+        saved = self.anchor, self.anchor_kind
         if theorem.counter is not None:
-            self.anchor = self.step(theorem.counter)
+            self.anchor, self.anchor_kind = self.step(theorem.counter), heading
             heading = f"{heading} {self.anchor}"
         opt = read_optional(body, 0) if body.lstrip().startswith("[") else None
         note = f" ({' '.join(self.convert(opt[0]).split())})" if opt else ""
         content = self.convert(body[opt[1] :] if opt else body).strip()
-        self.anchor = saved
+        self.anchor, self.anchor_kind = saved
         return f"\n\n**{heading}**{note}. {content}\n\n"
 
+    ################################################################
     def list_environment(self, base: str, body: str) -> str:
         """Write a list, one item per line."""
         self.list_depth += 1
         key = f"item{self.list_depth}"
         saved = self.counters.get(key)
         self.counters[key] = 0 if base in {"enumerate", "compactenum"} else -1
+        saved_template = self.list_templates.pop(self.list_depth, None)
         if body.lstrip().startswith("["):  # enumerate's label option
             opt = read_optional(body, 0)
-            body = body[opt[1] :] if opt else body
+            if opt is not None:
+                options = parse_keys(opt[0]) if "=" in opt[0] else {"label": opt[0]}
+                if options.get("label"):
+                    self.list_templates[self.list_depth] = options["label"]
+                body = body[opt[1] :]
         if base == "list":
             body = body[skip_arguments(body, 0, 0, 2) :]
         content = self.convert(body)
+        self.list_templates.pop(self.list_depth, None)
+        if saved_template is not None:
+            self.list_templates[self.list_depth] = saved_template
         self.list_depth -= 1
         if saved is None:
             self.counters.pop(key, None)
@@ -1087,12 +1343,13 @@ class Converter:
             return f"\n\n{content.strip()}\n\n"
         return content
 
+    ################################################################
     def float_environment(self, base: str, body: str) -> str:
         """Keep a float's caption, table rows and algorithm text; drop pictures."""
         kind = next((k for k in ("table", "algorithm") if k in base), "figure")
         number = self.step(kind)
         for key in re.findall(r"\\label\s*\{([^}]*)\}", body):
-            self.labels[key.strip()] = number
+            self.record_label(key, number, kind.capitalize())
         parts = []
         match = re.search(r"\\caption\s*(\[)?", body)
         if match:
@@ -1114,6 +1371,7 @@ class Converter:
         kept = [p for p in parts if p]
         return "\n\n" + "\n\n".join(kept) + "\n\n" if kept else ""
 
+    ################################################################
     def tabular(self, body: str) -> str:
         """Write table rows as cells separated by |."""
         k = skip_arguments(body, 0, 1, 0)
@@ -1130,6 +1388,7 @@ class Converter:
                 rows.append(" | ".join(cells))
         return "\n\n" + LINE.join(rows) + "\n\n"
 
+    ################################################################
     def references(self, body: str) -> str:
         """Write one line per reference and record each key's printed label."""
         body = body[skip_arguments(body, 0, 0, 1) :]
@@ -1146,8 +1405,41 @@ class Converter:
             lines.append(f"[{label}] {entry}")
         return "\n\n## References\n\n" + LINE.join(lines) + "\n\n"
 
+    ################################################################
+    def amsrefs(self, body: str) -> str:
+        """Write one line per amsrefs \\bib entry, numbered in order."""
+        lines = []
+        for n, match in enumerate(re.finditer(r"\\bib\*?\s*\{", body), start=1):
+            key, k = read_argument(body, match.end() - 1)
+            k = read_argument(body, k)[1]  # the entry type
+            fields_text, _ = read_argument(body, k)
+            self.bibliography[key.strip()] = str(n)
+            fields = amsrefs_fields(fields_text)
+            for outer in ("book", "conference"):  # nested: the volume it appeared in
+                for inner_text in fields.pop(outer, []):
+                    inner = amsrefs_fields(inner_text)
+                    fields.setdefault("booktitle", []).extend(inner.get("title", []))
+                    for key in ("series", "volume", "publisher"):
+                        fields.setdefault(key, []).extend(inner.get(key, []))
+            authors = fields.get("author", []) + fields.get("editor", [])
+            names = [" ".join(reversed(a.split(",", 1))).strip() for a in authors]
+            pieces = [
+                ", ".join(names),
+                *fields.get("title", []),
+                *(fields.get("journal") or fields.get("booktitle") or []),
+                *fields.get("series", []),
+                *fields.get("volume", []),
+                *[f"({d})" for d in fields.get("date", [])],
+                *fields.get("pages", []),
+                *fields.get("publisher", []),
+            ]
+            text = ", ".join(" ".join(self.convert(p).split()) for p in pieces if p)
+            lines.append(f"[{n}] {text}.")
+        return "\n\n## References\n\n" + LINE.join(lines) + "\n\n"
+
     # Math
 
+    ################################################################
     def math(self, text: str) -> str:
         """Clean math content: drop labels and spacing commands, keep the rest."""
         text = re.sub(r"\\(nonumber|notag)\b", "", text)
@@ -1155,8 +1447,46 @@ class Converter:
         text = re.sub(r"\\[hv]space\*?\s*\{[^}]*\}", " ", text)
         text = re.sub(r"\\(displaystyle|textstyle|allowbreak|nonumber)\b", "", text)
         text = text.replace("\\ensuremath", "")
+        # \ifmmode: keep the math branch.
+        text = re.sub(r"\\ifmmode(.*?)\\else.*?\\fi", r"\1", text, flags=re.DOTALL)
+        text = re.sub(r"\\mathop\s*\{\s*\\operator@font\s*", r"\\operatorname{", text)
+        text = text.replace("\\operator@font", "")
+        text = re.sub(r"(?<!\\)\$", "", text)  # $...$ nested in \text{} inside math
+        text = re.sub(
+            r"\\(" + "|".join(sorted(REF_COMMANDS)) + r")\s*\{([^}]*)\}",
+            lambda m: reference(m.group(1), m.group(2)),
+            text,
+        )
+        text = re.sub(
+            r"\\(cite[a-z]*)\s*(\[[^\]]*\])?\s*\{([^}]*)\}", self.math_cite, text
+        )
+        text = re.sub(
+            r"\\Cl\s*(?:\[([^\]]*)\])?\s*\{([^}]*)\}", self.new_constant, text
+        )
+        text = re.sub(
+            r"\\Cr\s*\{([^}]*)\}", lambda m: CONST_OPEN + m.group(1) + CONST_CLOSE, text
+        )
         return " ".join(text.split())
 
+    ################################################################
+    def math_cite(self, match: re.Match[str]) -> str:
+        """A citation inside math, as \\text{[key, note]}."""
+        out: list[str] = []
+        self.cite(match.group(0)[len(match.group(1)) + 1 :], 0, out)
+        return "\\text{" + out[0] + "}"
+
+    ################################################################
+    def new_constant(self, match: re.Match[str]) -> str:
+        """\\Cl of the constants package: number a new constant in its family."""
+        family = (match.group(1) or "normal").strip()
+        symbol = self.defs.constants.get(family, "C")
+        value = self.counters.get(f"const:{family}", 0) + 1
+        self.counters[f"const:{family}"] = value
+        printed = f"{symbol}_{{{value}}}"
+        self.constants[match.group(2).strip()] = printed
+        return printed
+
+    ################################################################
     def display(self, body: str, wrapper: str, numbered: bool = False) -> str:
         """Write a display formula; number its lines as LaTeX would."""
         lines = split_top_level(body, "\\\\") if wrapper else [body]
@@ -1172,7 +1502,10 @@ class Converter:
             elif numbered and not skip and (line.strip() or not last):
                 number = self.step("equation")
             for key in labels:
-                self.labels[key.strip()] = number or self.anchor
+                if number is None:
+                    self.record_label(key, self.anchor, self.anchor_kind)
+                else:
+                    self.record_label(key, number, "equation")
             line = re.sub(
                 r"^\s*\[[^\]]*\]", "", line
             )  # spacing after \\\\, as in \\\\[2pt]
@@ -1189,6 +1522,45 @@ class Converter:
         return f"\n\n$${formula}$$\n\n"
 
 
+################################################################
+def amsrefs_fields(text: str) -> dict[str, list[str]]:
+    """Parse an amsrefs field list; a field may repeat, such as author."""
+    fields: dict[str, list[str]] = {}
+    for part in split_top_level(text, ","):
+        name, _, value = part.partition("=")
+        value = value.strip()
+        if value.startswith("{") and value.endswith("}"):
+            value = value[1:-1]
+        if name.strip():
+            fields.setdefault(name.strip(), []).append(value)
+    return fields
+
+
+################################################################
+def reference(name: str, key: str) -> str:
+    """A placeholder for \\ref-like commands, resolved once all labels are known."""
+    # Only \cref takes a list; other keys may contain commas.
+    keys = key.split(",") if name in {"cref", "Cref"} else [key]
+    typed = name in {"cref", "Cref", "autoref"}
+    refs = ", ".join(
+        (TYPED_OPEN if typed else "") + REF_OPEN + k.strip() + REF_CLOSE for k in keys
+    )
+    return f"({refs})" if name == "eqref" else refs
+
+
+################################################################
+def find_else_fi(text: str, j: int) -> tuple[int, int, int]:
+    """For \\ifmmode at j: return the start and end of the \\else branch and the end."""
+    else_match = re.compile(r"\\else\b").search(text, j)
+    fi_match = re.compile(r"\\fi\b").search(text, j)
+    if fi_match is None:
+        return len(text), len(text), len(text)
+    if else_match is None or else_match.start() > fi_match.start():
+        return fi_match.start(), fi_match.start(), fi_match.end()
+    return else_match.end(), fi_match.start(), fi_match.end()
+
+
+################################################################
 def format_value(value: int, style: str | None) -> str:
     """Print a counter value as a number, a letter or a roman numeral."""
     if style in {"Alph", "alph"} and 1 <= value <= 26:
@@ -1219,6 +1591,7 @@ def format_value(value: int, style: str | None) -> str:
     return str(value)
 
 
+################################################################
 def accent(base: str, name: str) -> str:
     """Put an accent on the first letter of base."""
     if not base:
@@ -1228,23 +1601,40 @@ def accent(base: str, name: str) -> str:
     return unicodedata.normalize("NFC", base[0] + ACCENTS[name] + base[1:])
 
 
+################################################################
 def resolve(text: str, converter: Converter) -> str:
     """Replace the \\ref and \\cite placeholders with numbers and labels."""
 
+    ################################################################
     def ref(match: re.Match[str]) -> str:
-        key = match.group(1)
-        if converter.labels.get(key):
-            return converter.labels[key]
-        converter.warnings.append(f"unresolved reference {key}")
-        return "?"
+        typed, key = match.group(1), match.group(2)
+        if not converter.labels.get(key):
+            converter.warnings.append(f"unresolved reference {key}")
+            return "?"
+        number, kind = converter.labels[key], converter.label_kinds.get(key, "")
+        if typed and kind == "equation":
+            return f"({number})"
+        if typed and kind and kind != "item":
+            return f"{kind} {number}"
+        return number
 
+    ################################################################
+    def constant(match: re.Match[str]) -> str:
+        key = match.group(1).strip()
+        if key not in converter.constants:
+            converter.warnings.append(f"unresolved constant {key}")
+        return converter.constants.get(key, "C_{?}")
+
+    ################################################################
     def cite(match: re.Match[str]) -> str:
         return converter.bibliography.get(match.group(1), match.group(1))
 
-    text = re.sub(REF_OPEN + "(.*?)" + REF_CLOSE, ref, text)
+    text = re.sub(f"({TYPED_OPEN})?{REF_OPEN}(.*?){REF_CLOSE}", ref, text)
+    text = re.sub(f"{CONST_OPEN}(.*?){CONST_CLOSE}", constant, text)
     return re.sub(CITE_OPEN + "(.*?)" + CITE_CLOSE, cite, text)
 
 
+################################################################
 def tidy(text: str) -> str:
     """Join lines into paragraphs, drop acknowledgements, squeeze whitespace."""
     blocks = []
@@ -1270,8 +1660,12 @@ def tidy(text: str) -> str:
     return "\n\n".join(blocks) + "\n"
 
 
+################################################################
 def convert_source(
-    source: Path, label: str | None = None, fallback_title: str | None = None
+    source: Path,
+    label: str | None = None,
+    fallback_title: str | None = None,
+    authors_override: str | None = None,
 ) -> tuple[str, list[str]]:
     """Convert the source folder; return the Markdown and any warnings."""
     main = find_main(source)
@@ -1306,7 +1700,7 @@ def convert_source(
             # A block of name, affiliation and address lines: keep the name.
             first = converter.convert(part).split(LINE)[0]
             names.append(" ".join(first.split()).strip(" ,"))
-    authors = ", ".join(n for n in names if n)
+    authors = authors_override or ", ".join(n for n in names if n)
     title = title or (fallback_title or "")
     abstract = ""
     pre_abstract = re.search(r"\\begin\{abstract\}", preamble)
@@ -1316,11 +1710,22 @@ def convert_source(
             f"**Abstract.** {converter.convert(preamble[pre_abstract.end() : end_abs])}"
         )
     content = converter.convert(body)
+    for definition in sorted(defs.unsupported):
+        converter.warnings.append(f"definition not understood: {definition}")
+    leftover = re.findall(
+        r"\\(newkeycommand|newconstantfamily|ifmmode|commandkey)\b", content
+    )
+    for word in sorted(set(leftover)):
+        converter.warnings.append(f"left in the output: \\{word}")
     head = [f"# {title}" if title else "", authors, label or "", abstract]
     markdown = tidy(resolve("\n\n".join(head) + "\n\n" + content, converter))
     return markdown, sorted(set(converter.warnings))
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> int:
     """Run the converter from the command line."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -1336,8 +1741,13 @@ def main() -> int:
     parser.add_argument(
         "--title", help="title to use when the source sets none with \\title"
     )
+    parser.add_argument(
+        "--authors", help="author line to use instead of the one from the source"
+    )
     args = parser.parse_args()
-    markdown, warnings = convert_source(args.source, args.label, args.title)
+    markdown, warnings = convert_source(
+        args.source, args.label, args.title, args.authors
+    )
     args.output.write_text(markdown, encoding="utf-8")
     for warning in warnings:
         print(f"warning: {warning}", file=sys.stderr)
