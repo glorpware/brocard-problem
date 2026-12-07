@@ -4,7 +4,7 @@ import Brocard.Arithmetic.ForcedLinearBlock
 
 /-!
 Claim A8.30: the full product of forced linear blocks divides the linear
-factor, giving the generalized capacity inequality. Draft, not built.
+factor, giving the generalized capacity inequality.
 -/
 
 namespace Brocard.OddCapacity
@@ -20,12 +20,12 @@ theorem odd_linear_capacity {N u v q : ℕ} (hq : q.Prime) (ho : Odd q)
   have hproduct (a : ℕ) (ha : a ≠ 0)
       (hblocks : ∀ p : ℕ, p.Prime → P p → p ^ N.factorization p ∣ a) :
       D ∣ a := by
-    apply (Nat.factorization_prime_le_iff_dvd hd.1 ha).mpr
+    apply (Nat.factorization_prime_le_iff_dvd hd.1 ha).mp
     intro p hp
     by_cases hP : P p
-    · rw [hd.2, Finsupp.filter_apply_pos _ _ hP]
+    · rw [hd.2, Finsupp.filter_apply, if_pos hP]
       exact (hp.pow_dvd_iff_le_factorization ha).mp (hblocks p hp hP)
-    · rw [hd.2, Finsupp.filter_apply_neg _ _ hP]
+    · rw [hd.2, Finsupp.filter_apply, if_neg hP]
       exact Nat.zero_le _
   have hDle : D ≤ 2 * u := by
     rcases hadj with hplus | hminus

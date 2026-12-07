@@ -2,7 +2,6 @@ import Mathlib
 
 /-!
 Claim A8.39: if n! = 4N and n >= 2, log N >= n(log n - 2).
-Draft, not built or audited.
 -/
 
 namespace Brocard.OddCapacity
@@ -23,7 +22,7 @@ theorem normalized_factorial_log_lower {n N : ℕ} (hn : 2 ≤ n)
         have hl := Real.log_le_sub_one_of_pos (div_pos hp hkR)
         rw [Real.log_div hp.ne' hkR.ne'] at hl
         have heq : ((k : ℝ) + 1) / (k : ℝ) - 1 = 1 / (k : ℝ) := by
-          field_simp [hkR.ne'] <;> ring
+          field_simp [hkR.ne']; ring
         rw [heq] at hl
         have hmul := (le_div_iff₀ hkR).mp hl
         have hfac : (k.factorial : ℝ) ≠ 0 := by

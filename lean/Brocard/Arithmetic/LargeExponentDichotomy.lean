@@ -6,7 +6,7 @@ import Brocard.Arithmetic.FactorialDigitBracket
 /-!
 Claim A8.25: for n >= 24 and n <= 2^L, a normalized odd-prime-power
 neighbor of exponent q > 2L forces divisibility by q at 2, 3, 5 and
-the valuation ratios 4:2:1. Draft, not built or axiom-audited.
+the valuation ratios 4:2:1.
 -/
 
 namespace Brocard.LargeExponent

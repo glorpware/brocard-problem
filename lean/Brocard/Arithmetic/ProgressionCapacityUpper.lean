@@ -5,7 +5,7 @@ import Brocard.Arithmetic.ExactValuationInterval
 
 /-!
 Claim A8.34: elementary upper bound on the cyclotomic capacity for q <= n,
-using spacing 2q, Legendre valuations and dyadic sums. Draft, not built.
+using spacing 2q, Legendre valuations and dyadic sums.
 -/
 
 namespace Brocard.OddCapacity
@@ -59,7 +59,7 @@ theorem progression_capacity_upper {N n q L : ℕ} (hF : n.factorial = 4 * N)
       omega
     have hj : 0 < k / 2 := by omega
     have hrepr : r = 2 * q * (k / 2) + 1 := by
-      have hh : r - 1 = q * (2 * (k / 2)) := by rw [← hk2]; exact hk
+      have hh : r - 1 = 2 * q * (k / 2) := by rw [hk, mul_comm 2 q, mul_assoc, ← hk2]
       have := hr.two_le
       omega
     have hjM : k / 2 ≤ M := by
@@ -72,10 +72,10 @@ theorem progression_capacity_upper {N n q L : ℕ} (hF : n.factorial = 4 * N)
     dsimp [p]
     rw [show k / 2 - 1 + 1 = k / 2 by omega, ← hrepr]
   have hBT : B ∣ T := by
-    apply (Nat.factorization_prime_le_iff_dvd hb.1 hT0).mpr
+    apply (Nat.factorization_prime_le_iff_dvd hb.1 hT0).mp
     intro r hr
     by_cases hP : r = q ∨ q ∣ r - 1
-    · rw [hb.2, Finsupp.filter_apply_pos _ _ hP]
+    · rw [hb.2, Finsupp.filter_apply, if_pos hP]
       by_cases he : N.factorization r = 0
       · simp [he]
       have hrn := hr.dvd_factorial.mp (dvd_trans (Nat.dvd_of_factorization_pos he) hdivN)
@@ -88,13 +88,12 @@ theorem progression_capacity_upper {N n q L : ℕ} (hF : n.factorial = 4 * N)
           Finset.dvd_prod_of_mem _ hi
         rw [hpi] at hd
         exact dvd_mul_of_dvd_right hd _
-    · rw [hb.2, Finsupp.filter_apply_neg _ _ hP]
+    · rw [hb.2, Finsupp.filter_apply, if_neg hP]
       exact Nat.zero_le _
   have hf (i : ℕ) : (i + 1) * f i ≤ n := by
     by_cases hp : (p i).Prime
     · have hh := hval (p i) hp
       dsimp [p, f] at hh ⊢
-      rw [Nat.add_sub_cancel] at hh
       calc _ = 2 * q * (i + 1) * N.factorization (2 * q * (i + 1) + 1) := by ring
            _ ≤ n := hh
     · simp [f, Nat.factorization_eq_zero_of_non_prime _ hp]
@@ -105,7 +104,8 @@ theorem progression_capacity_upper {N n q L : ℕ} (hF : n.factorial = 4 * N)
     apply (Nat.div_lt_iff_lt_mul (by omega : 0 < 2 * q)).mpr
     rw [hpow] at hnL
     have hp : 0 < (2 : ℕ) ^ (L - 2) := pow_pos (by decide) _
-    nlinarith
+    have h6 : 4 * 2 ^ (L - 2) < 2 ^ (L - 2) * (2 * q) := by nlinarith
+    omega
   have hsum := dyadic_sum_bound f n (L - 2) M hf hM
   have hqmass : 2 * q * N.factorization q ≤ 3 * n := by
     have hh := hval q hq
@@ -123,12 +123,12 @@ theorem progression_capacity_upper {N n q L : ℕ} (hF : n.factorial = 4 * N)
     _ = q ^ (2 * q * N.factorization q) := by rw [← pow_mul, Nat.mul_comm (N.factorization q)]
     _ ≤ (2 ^ L) ^ (2 * q * N.factorization q) := Nat.pow_le_pow_left (hqn.trans hnL) _
     _ ≤ (2 ^ L) ^ (3 * n) := Nat.pow_le_pow_right (by positivity) hqmass
-    _ = _ := by rw [pow_mul]
+    _ = _ := by rw [← pow_mul]
   have hterm (i : ℕ) (hi : i ∈ Finset.range M) :
       ((p i) ^ N.factorization (p i)) ^ (2 * q) ≤ 2 ^ (L * f i) := calc
     _ = (p i) ^ f i := by dsimp [f]; rw [← pow_mul, Nat.mul_comm (N.factorization (p i))]
     _ ≤ (2 ^ L) ^ f i := Nat.pow_le_pow_left ((hpi i hi).trans hnL) _
-    _ = _ := by rw [pow_mul]
+    _ = _ := by rw [← pow_mul]
   have hprod :
       (∏ i ∈ Finset.range M, (p i) ^ N.factorization (p i)) ^ (2 * q) ≤
         2 ^ (L * (n * (L - 2))) := calc

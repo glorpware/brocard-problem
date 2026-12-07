@@ -9,7 +9,7 @@ import Brocard.Arithmetic.ExplicitExponentMargin
 Claim A8.44: normalized odd-prime powers have exponent 3, given the
 two explicit analytic mass upper bounds. The upper bounds are hypotheses:
 their assembly from published prime estimates is a written argument in
-A8.45, not yet linked into Lean. Draft, not built or audited.
+A8.45, not yet linked into Lean.
 -/
 
 namespace Brocard.OddCapacity
@@ -34,6 +34,7 @@ theorem explicit_odd_prime_bound {n N u v q : ℕ}
     omega
   have hcases : q ≤ 13 ∨ 17 ≤ q := by
     by_contra! h
+    obtain ⟨h1, h2⟩ := h
     interval_cases q <;> norm_num at hq
   have hn0 : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
   have hqn : q ≤ n := by
@@ -85,13 +86,13 @@ theorem explicit_odd_prime_bound {n N u v q : ℕ}
   have hcap : ((q : ℝ) - 1) * (Real.log (n : ℝ) - 2) ≤
       (3 * (q : ℝ) - 1) / (n : ℝ) +
         2 * (q : ℝ) * (Real.log (B : ℝ) / (n : ℝ)) := by
-    apply (mul_le_mul_right₀ hn0).mp
+    apply (mul_le_mul_iff_of_pos_right hn0).mp
     have hleft : ((q : ℝ) - 1) * (Real.log (n : ℝ) - 2) * (n : ℝ) =
         ((q : ℝ) - 1) * ((n : ℝ) * (Real.log (n : ℝ) - 2)) := by ring
     have hright : ((3 * (q : ℝ) - 1) / (n : ℝ) +
         2 * (q : ℝ) * (Real.log (B : ℝ) / (n : ℝ))) * (n : ℝ) =
         (3 * (q : ℝ) - 1) + 2 * (q : ℝ) * Real.log (B : ℝ) := by
-      field_simp [hn0.ne'] <;> ring
+      field_simp [hn0.ne']
     rw [hleft, hright]
     exact hraw
   exact explicit_exponent_margin hqR

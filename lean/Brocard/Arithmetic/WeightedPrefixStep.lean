@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 Claim A8.41: one discrete partial-summation step under a linear plus
-square-root prefix bound. Draft, not built or audited.
+square-root prefix bound.
 -/
 
 namespace Brocard.OddCapacity
@@ -21,7 +21,7 @@ theorem weighted_prefix_step {r P α β : ℝ} (hr : 0 < r)
   have ht2 : t ^ 2 = r + 1 := Real.sq_sqrt hrp.le
   have hst : s ≤ t := Real.sqrt_le_sqrt (by linarith)
   have hfrac : 1 / r - 1 / (r + 1) = 1 / (r * (r + 1)) := by
-    field_simp [hr.ne', hrp.ne'] <;> ring
+    field_simp [hr.ne', hrp.ne']; ring
   have hfrac0 : 0 ≤ 1 / r - 1 / (r + 1) := by
     rw [hfrac]
     positivity
@@ -30,11 +30,11 @@ theorem weighted_prefix_step {r P α β : ℝ} (hr : 0 < r)
     field_simp [hr.ne', hrp.ne']
   have h2 : s * (1 / r - 1 / (r + 1)) = 1 / (s * (r + 1)) := by
     rw [hfrac]
-    field_simp [hr.ne', hrp.ne', hs0.ne'] <;> nlinarith only [hs2]
+    field_simp [hr.ne', hrp.ne', hs0.ne']; nlinarith only [hs2]
   have hlog := Real.log_le_sub_one_of_pos (div_pos hr hrp)
   rw [Real.log_div hr.ne' hrp.ne'] at hlog
   have hrdiv : r / (r + 1) = 1 - 1 / (r + 1) := by
-    field_simp [hrp.ne'] <;> ring
+    field_simp [hrp.ne']; ring
   rw [hrdiv] at hlog
   have hlog' : 1 / (r + 1) ≤ Real.log (r + 1) - Real.log r := by linarith
   have hdiff : (t - s) * (t + s) = 1 := by nlinarith only [hs2, ht2]
@@ -44,13 +44,13 @@ theorem weighted_prefix_step {r P α β : ℝ} (hr : 0 < r)
       mul_le_mul_of_nonneg_left (by linarith) (sub_nonneg.mpr hst)
     _ = _ := by ring
   have hsqrt : 1 / (s * (r + 1)) ≤ 2 * (1 / s - 1 / t) := by
-    apply (mul_le_mul_right₀ (mul_pos hs0 hrp)).mp
+    apply (mul_le_mul_iff_of_pos_right (mul_pos hs0 hrp)).mp
     have hl : 1 / (s * (r + 1)) * (s * (r + 1)) = 1 := by
       field_simp [hs0.ne', hrp.ne']
     have hh : 2 * (1 / s - 1 / t) * (s * (r + 1)) =
         2 * t * (t - s) := by
       rw [← ht2]
-      field_simp [hs0.ne', ht0.ne'] <;> ring
+      field_simp [hs0.ne', ht0.ne']
     rw [hl, hh]
     exact hprod
   calc

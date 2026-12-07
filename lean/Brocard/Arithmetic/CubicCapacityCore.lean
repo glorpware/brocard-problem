@@ -3,7 +3,7 @@ import Mathlib
 /-!
 Claim A8.27: the size inequalities of A8.20 from the cube and linear
 divisibility statements. The prime-product divisibility bridge is
-not included in this theorem. Draft, not built or axiom-audited.
+not included in this theorem.
 -/
 
 namespace Brocard.LargeExponent

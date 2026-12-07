@@ -3,7 +3,7 @@ import Mathlib
 /-!
 Claim A8.43: the two explicit analytic mass bounds contradict the
 cyclotomic lower bound for all real q >= 5 in the stated two ranges.
-Draft, not built or audited. The analytic upper bounds are hypotheses.
+The analytic upper bounds are hypotheses.
 -/
 
 namespace Brocard.OddCapacity
