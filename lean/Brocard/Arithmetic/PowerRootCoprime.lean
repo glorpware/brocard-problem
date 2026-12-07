@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 Claim A8.22: exponentiation by an exponent coprime to Euler's totient
-has no nontrivial root of unity in ZMod M. Draft, not built or axiom-audited.
+has no nontrivial root of unity in ZMod M.
 -/
 
 namespace Brocard.LargeExponent

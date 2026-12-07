@@ -7,7 +7,7 @@ import Brocard.Arithmetic.ExactValuationInterval
 /-!
 Claim A8.35: a global necessary upper bound on an odd prime exponent.
 For n>8, L=ceil(log2 n), (q-1)(L-3) <= L(L+1)+2.
-In particular q<=2L when L>=8. Draft, not built.
+In particular q<=2L when L>=8.
 -/
 
 namespace Brocard.OddCapacity
@@ -55,8 +55,11 @@ theorem uniform_odd_exponent {N n q u v L : ℕ}
   have hexp := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp hpow
   have hq1 : 1 ≤ q := hq.pos
   have hmul : n * ((q - 1) * (L - 3)) ≤ n * (L * (L + 1) + 2) := by
-    have h := hq.two_le
-    nlinarith [show q - 1 + 1 = q by omega]
+    obtain ⟨a, rfl⟩ : ∃ a, q = a + 1 := ⟨q - 1, by omega⟩
+    obtain ⟨b, rfl⟩ : ∃ b, L = b + 3 := ⟨L - 3, by omega⟩
+    rw [show 3 * (a + 1) - 1 = 3 * a + 2 by omega] at hexp
+    simp only [Nat.add_sub_cancel] at hexp ⊢
+    nlinarith
   have hfinal := Nat.le_of_mul_le_mul_left hmul hn
   refine ⟨hfinal, ?_⟩
   intro h8

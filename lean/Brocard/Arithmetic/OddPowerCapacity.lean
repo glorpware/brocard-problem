@@ -3,12 +3,12 @@ import Brocard.Arithmetic.BlockCapacity
 
 /-!
 Claim A8.29: a consecutive q-th power factor forces the power capacity
-inequality, for any positive exponent q. Draft, not built.
+inequality, for any positive exponent q.
 -/
 
 namespace Brocard.OddCapacity
 
-theorem odd_power_capacity {N u v q : ℕ} (hq : 0 < q)
+theorem odd_power_capacity {N u v q : ℕ} (_hq : 0 < q)
     (hu : 2 ≤ u) (hv : 0 < v) (hN : N = u ^ q * v)
     (hadj : v = u ^ q + 1 ∨ v + 1 = u ^ q) :
     N ≤ 2 * (blockCapacity N (fun p => q ∣ N.factorization p)) ^ 2 := by
@@ -21,10 +21,10 @@ theorem odd_power_capacity {N u v q : ℕ} (hq : 0 < q)
     · rw [h]; simp
     · rw [← h, Nat.coprime_comm]; simp
   have hdiv : u ^ q ∣ C := by
-    apply (Nat.factorization_prime_le_iff_dvd huq hc.1).mpr
+    apply (Nat.factorization_prime_le_iff_dvd huq hc.1).mp
     intro p hp
     by_cases hqdiv : q ∣ N.factorization p
-    · rw [hc.2, Finsupp.filter_apply_pos _ _ hqdiv]
+    · rw [hc.2, Finsupp.filter_apply, if_pos hqdiv]
       exact ((Nat.factorization_le_iff_dvd huq hN0).mpr ⟨v, hN⟩) p
     · have hpz : (u ^ q).factorization p = 0 := by
         by_contra hn
@@ -34,8 +34,7 @@ theorem odd_power_capacity {N u v q : ℕ} (hq : 0 < q)
         apply hqdiv
         rw [hN, Nat.factorization_mul_apply_of_coprime hcop,
           Nat.factorization_eq_zero_of_not_dvd hnv, add_zero, Nat.factorization_pow]
-        simpa [Finsupp.smul_apply, nsmul_eq_mul] using
-          (dvd_mul_right q (u.factorization p))
+        simp
       rw [hpz]
       exact Nat.zero_le _
   have hx : u ^ q ≤ C := Nat.le_of_dvd (Nat.pos_of_ne_zero hc.1) hdiv

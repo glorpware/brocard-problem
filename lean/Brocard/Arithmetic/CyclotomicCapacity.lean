@@ -4,7 +4,7 @@ import Brocard.Arithmetic.CyclotomicSupport
 
 /-!
 Claim A8.31: prime support of a cyclotomic factor gives a capacity
-inequality for normalized odd-prime-power neighbors. Draft, not built.
+inequality for normalized odd-prime-power neighbors.
 -/
 
 namespace Brocard.OddCapacity
@@ -29,10 +29,10 @@ theorem cyclotomic_capacity {N u v q : ℕ} (hq : q.Prime) (ho : Odd q)
   have hFdiv (t : ℤ) (d : ℕ) (hd : v = d * F t) : F t ∣ B := by
     have hf0 : F t ≠ 0 := by intro hf; simp [hf] at hd; omega
     have hfN : F t ∣ N := ⟨u ^ q * d, by rw [hN, hd]; ring⟩
-    apply (Nat.factorization_prime_le_iff_dvd hf0 hb.1).mpr
+    apply (Nat.factorization_prime_le_iff_dvd hf0 hb.1).mp
     intro p hp
     by_cases hP : p = q ∨ q ∣ p - 1
-    · rw [hb.2, Finsupp.filter_apply_pos _ _ hP]
+    · rw [hb.2, Finsupp.filter_apply, if_pos hP]
       exact ((Nat.factorization_le_iff_dvd hf0 hN0).mpr hfN) p
     · have hn : ¬p ∣ F t := by
         intro hdvd
@@ -45,12 +45,11 @@ theorem cyclotomic_capacity {N u v q : ℕ} (hq : q.Prime) (ho : Odd q)
       rw [Nat.factorization_eq_zero_of_not_dvd hn]
       exact Nat.zero_le _
   have hpow : u ^ q = u * u ^ (q - 1) := by
-    conv_lhs => rw [show q = 1 + (q - 1) by omega, pow_add, pow_one]
+    rw [← pow_succ', Nat.sub_add_cancel hq.one_le]
   have hroot : u ^ (q - 1) ≤ 2 * B := by
     rcases hadj with hplus | hminus
     · have ht : (-(u : ℤ) - 1).natAbs = u + 1 := by
-        rw [show -(u : ℤ) - 1 = -((u + 1 : ℕ) : ℤ) by push_cast; ring]
-        simp
+        omega
       have hvz : (-(u : ℤ)) ^ q - 1 = -(v : ℤ) := by
         rw [ho.neg_pow, show (v : ℤ) = (u : ℤ) ^ q + 1 by exact_mod_cast hplus]
         ring
@@ -65,8 +64,7 @@ theorem cyclotomic_capacity {N u v q : ℕ} (hq : q.Prime) (ho : Odd q)
         _ = u * (2 * B) := by ring
       exact Nat.le_of_mul_le_mul_left hm (by omega)
     · have ht : ((u : ℤ) - 1).natAbs = u - 1 := by
-        rw [← Nat.cast_sub (by omega : 1 ≤ u)]
-        simp
+        omega
       have hvz : (u : ℤ) ^ q - 1 = (v : ℤ) := by
         have h : (v : ℤ) + 1 = (u : ℤ) ^ q := by exact_mod_cast hminus
         linarith
@@ -78,8 +76,8 @@ theorem cyclotomic_capacity {N u v q : ℕ} (hq : q.Prime) (ho : Odd q)
       have heq : u = (u - 1) + 1 := by omega
       have hm : (u - 1) * u ^ (q - 1) ≤ (u - 1) * B := calc
         _ ≤ v := by
-          have h := hpow
-          conv_rhs at h => rw [heq, add_mul, one_mul]
+          have h2 : (u - 1) * u ^ (q - 1) + u ^ (q - 1) = u * u ^ (q - 1) := by
+            rw [← add_one_mul, Nat.sub_add_cancel (by omega : 1 ≤ u)]
           omega
         _ = (u - 1) * F (u : ℤ) := hd
         _ ≤ (u - 1) * B := Nat.mul_le_mul_left _ hf

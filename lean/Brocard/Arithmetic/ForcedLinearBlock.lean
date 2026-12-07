@@ -5,14 +5,13 @@ import Brocard.Arithmetic.PowerRootCoprime
 Claim A8.23: for an odd prime exponent q, a prime-power block in the
 non-power neighbor whose exponent is not divisible by q must divide
 the corresponding linear factor when q does not divide p or p-1.
-Draft, not built or axiom-audited.
 -/
 
 namespace Brocard.LargeExponent
 
 theorem forced_linear_block {p q N u v : ℕ} (hp : p.Prime) (hq : q.Prime)
     (ho : Odd q) (hqp : ¬ q ∣ p) (hqm : ¬ q ∣ p - 1)
-    (hu : 2 ≤ u) (hv : 0 < v) (hN : N = u ^ q * v)
+    (hu : 2 ≤ u) (_hv : 0 < v) (hN : N = u ^ q * v)
     (hadj : v = u ^ q + 1 ∨ v + 1 = u ^ q)
     (he : ¬ q ∣ N.factorization p) :
     (v = u ^ q + 1 ∧ p ^ N.factorization p ∣ u + 1) ∨
@@ -25,7 +24,7 @@ theorem forced_linear_block {p q N u v : ℕ} (hp : p.Prime) (hq : q.Prime)
       simp
   have hfac : N.factorization p = q * u.factorization p + v.factorization p := by
     rw [hN, Nat.factorization_mul_apply_of_coprime hcop, Nat.factorization_pow]
-    simp [Finsupp.smul_apply, nsmul_eq_mul]
+    simp [Finsupp.smul_apply]
   have hpu : ¬ p ∣ u := by
     intro hd
     have hpow : p ∣ u ^ q := dvd_pow hd hq.ne_zero

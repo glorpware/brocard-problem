@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 Claim A8.32: a dyadic bound for nonnegative integer weights satisfying
-(i+1) f(i) <= n. Draft, not built.
+(i+1) f(i) <= n.
 -/
 
 namespace Brocard.OddCapacity

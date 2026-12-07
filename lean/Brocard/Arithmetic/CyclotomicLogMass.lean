@@ -4,7 +4,7 @@ import Brocard.Arithmetic.ExactValuationInterval
 
 /-!
 Claim A8.40: Legendre's valuation bound majorizes log B_q / n by a
-weighted reciprocal-prime sum. Draft, not built or audited.
+weighted reciprocal-prime sum.
 -/
 
 namespace Brocard.OddCapacity
@@ -59,8 +59,10 @@ theorem cyclotomic_log_mass {n N q : ℕ} (hn : 0 < n)
       (((Nat.factorization_le_iff_dvd hN0 (Nat.factorial_ne_zero _)).mpr hdiv) p)).trans
         (Brocard.Distribution.exact_valuation_interval (n := n) hprime rfl).2
     have hvalR : ((p : ℝ) - 1) * (N.factorization p : ℝ) ≤ (n : ℝ) := by
-      exact_mod_cast hval
-    have he := (le_div_iff₀ hpR).mpr (by simpa [mul_comm] using hvalR)
+      have h := (Nat.cast_le (α := ℝ)).mpr hval
+      rwa [Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ p), Nat.cast_one] at h
+    have he : (N.factorization p : ℝ) ≤ (n : ℝ) / ((p : ℝ) - 1) :=
+      (le_div_iff₀ hpR).mpr (by rw [mul_comm]; exact hvalR)
     calc
       _ ≤ ((n : ℝ) / ((p : ℝ) - 1)) * Real.log (p : ℝ) :=
         mul_le_mul_of_nonneg_right he (Real.log_natCast_nonneg p)

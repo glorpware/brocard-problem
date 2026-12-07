@@ -4,7 +4,6 @@ import Brocard.Arithmetic.WeightedPrefixStep
 /-!
 Claim A8.42: discrete partial summation transfers a prefix bound
 alpha*k + beta*sqrt(k) to a reciprocal-weighted tail bound.
-Draft, not built or audited.
 -/
 
 namespace Brocard.OddCapacity
@@ -60,7 +59,7 @@ theorem weighted_tail_bound (w : ℕ → ℝ) (hw : ∀ i, 0 ≤ w i)
     apply (div_le_iff₀ (hR k)).mpr
     have he : (α + β / Real.sqrt (R k)) * R k =
         α * R k + β * Real.sqrt (R k) := by
-      field_simp [hsr.ne'] <;> nlinarith [Real.sq_sqrt (hR k).le]
+      field_simp [hsr.ne']; nlinarith [Real.sq_sqrt (hR k).le]
     rw [he]
     exact hθ'
   have hβ : 0 ≤ β / Real.sqrt (R k) := div_nonneg hb hsr.le
@@ -68,6 +67,10 @@ theorem weighted_tail_bound (w : ℕ → ℝ) (hw : ∀ i, 0 ≤ w i)
   change T k ≤ _
   change T k ≤ α * (1 + Real.log (R k) - Real.log (m : ℝ)) +
     2 * β / Real.sqrt (m : ℝ)
-  nlinarith only [hh, hpdiv, hβ]
+  have hdiv1 : 2 * β / Real.sqrt (m : ℝ) = 2 * β * (1 / Real.sqrt (m : ℝ)) := by ring
+  have hdiv2 : β / Real.sqrt (R k) = β * (1 / Real.sqrt (R k)) := by ring
+  rw [hdiv1]
+  rw [hdiv2] at hpdiv hβ
+  linarith [hh, hpdiv, hβ]
 
 end Brocard.OddCapacity

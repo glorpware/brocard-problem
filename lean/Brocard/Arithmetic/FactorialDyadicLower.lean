@@ -2,7 +2,6 @@ import Mathlib
 
 /-!
 Claim A8.33: if n >= 2^(t+3), then n! >= 2^(n(t+1)+3).
-Draft, not built.
 -/
 
 namespace Brocard.OddCapacity
@@ -28,7 +27,7 @@ theorem factorial_dyadic_lower (t n : ℕ) (hn : 2 ^ (t + 3) ≤ n) :
         _ = 2 ^ (m * (s + 1) + 3) * m ^ m := by
           dsimp [m]
           rw [← pow_mul, ← pow_add]
-          congr 1 <;> ring
+          congr 1; ring
         _ ≤ m.factorial * m ^ m := Nat.mul_le_mul_right _ ih
         _ ≤ _ := hstep'
   let m : ℕ := 2 ^ (t + 3)

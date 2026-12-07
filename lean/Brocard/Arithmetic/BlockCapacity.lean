@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 Claim A8.28: masking a natural number's factorization and reconstructing its
-product preserves exactly the selected prime exponents. Draft, not built.
+product preserves exactly the selected prime exponents.
 -/
 
 namespace Brocard.OddCapacity

@@ -3,7 +3,7 @@ import Brocard.Arithmetic.ForcedLinearBlock
 
 /-!
 Claim A8.24: an exact binary-size necessary condition on a prime
-block for a normalized power neighbor. Draft, not built or audited.
+block for a normalized power neighbor.
 -/
 
 namespace Brocard.LargeExponent
