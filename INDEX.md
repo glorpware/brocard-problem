@@ -9,7 +9,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | published | 3 |
 | derived | 5 |
 | computed | 11 |
-| heuristic | 311 |
+| heuristic | 314 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -117,6 +117,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.43**](branches/A-arithmetic.md) Explicit exponent exclusion margins (`formalized`) — Lean: `Brocard.OddCapacity.explicit_exponent_margin` (built)
     - [**A8.44**](branches/A-arithmetic.md) Odd exponent 3 given explicit mass upper bounds (`formalized`) — Lean: `Brocard.OddCapacity.explicit_odd_prime_bound` (built)
     - [**A8.45**](branches/A-arithmetic.md) Effective global exclusion of odd prime exponents at least five (`heuristic`)
+    - [**A8.46**](branches/A-arithmetic.md) Fixed-exponent finiteness from Sander's distribution theorem (`heuristic`)
+    - [**A8.47**](branches/A-arithmetic.md) Two-band cubic exclusion margin (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_band_margin` (draft)
+    - [**A8.48**](branches/A-arithmetic.md) Two-band inert-prime mass and a quantitative target (`heuristic`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)
