@@ -12,10 +12,13 @@ import Brocard.Arithmetic.ConsecutiveFactors
 import Brocard.Arithmetic.CubicCapacityCore
 import Brocard.Arithmetic.CubicRangePrime
 import Brocard.Arithmetic.CyclotomicCapacity
+import Brocard.Arithmetic.CyclotomicLogMass
 import Brocard.Arithmetic.CyclotomicSupport
 import Brocard.Arithmetic.DyadicDigits
 import Brocard.Arithmetic.DyadicSumBound
 import Brocard.Arithmetic.ExactValuationInterval
+import Brocard.Arithmetic.ExplicitExponentMargin
+import Brocard.Arithmetic.ExplicitOddPrimeBound
 import Brocard.Arithmetic.FactorialDigitBracket
 import Brocard.Arithmetic.FactorialDyadicLower
 import Brocard.Arithmetic.ForcedLinearBlock
@@ -26,6 +29,7 @@ import Brocard.Arithmetic.KernelSquareClasses
 import Brocard.Arithmetic.LargeExponentBudget
 import Brocard.Arithmetic.LargeExponentDichotomy
 import Brocard.Arithmetic.LargePrimeResidue
+import Brocard.Arithmetic.LowPrimeSumCertificate
 import Brocard.Arithmetic.LowerOddPart
 import Brocard.Arithmetic.LowerSquareLinear
 import Brocard.Arithmetic.LowerSquareWindow
@@ -37,6 +41,7 @@ import Brocard.Arithmetic.NeighborValuation
 import Brocard.Arithmetic.NeighborsNotSquare
 import Brocard.Arithmetic.NoSmallLowerSquare
 import Brocard.Arithmetic.NormPrimeWitness
+import Brocard.Arithmetic.NormalizedFactorialLog
 import Brocard.Arithmetic.OddBlockEndpoint
 import Brocard.Arithmetic.OddLinearCapacity
 import Brocard.Arithmetic.OddPellClass
@@ -67,6 +72,8 @@ import Brocard.Arithmetic.UniformOddExponent
 import Brocard.Arithmetic.UniformQuantifierStep
 import Brocard.Arithmetic.UpperHalfPrime
 import Brocard.Arithmetic.UpperPrimeFromOddPart
+import Brocard.Arithmetic.WeightedPrefixStep
+import Brocard.Arithmetic.WeightedTailBound
 import Brocard.Arithmetic.WilsonDigits
 import Brocard.Arithmetic.WilsonEdges
 import Brocard.Distances.BinaryPairs

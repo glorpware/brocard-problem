@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 204 |
 | published | 3 |
 | derived | 5 |
-| computed | 55 |
-| heuristic | 278 |
+| computed | 56 |
+| heuristic | 286 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -108,6 +108,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.34**](branches/A-arithmetic.md) Elementary upper bound for cyclotomic capacity (`heuristic`) — Lean: `Brocard.OddCapacity.progression_capacity_upper` (draft)
     - [**A8.35**](branches/A-arithmetic.md) Uniform elementary bound on odd exponents (`heuristic`) — Lean: `Brocard.OddCapacity.uniform_odd_exponent` (draft)
     - [**A8.36**](branches/A-arithmetic.md) All odd-prime exponents screened through 10^6 (`computed`)
+    - [**A8.37**](branches/A-arithmetic.md) Exact small-prime reciprocal sum certificates (`computed`)
+    - [**A8.38**](branches/A-arithmetic.md) Lean rational small-prime certificate (`heuristic`) — Lean: `Brocard.OddCapacity.low_prime_rational_certificate` (draft)
+    - [**A8.39**](branches/A-arithmetic.md) Normalized factorial logarithmic lower bound (`heuristic`) — Lean: `Brocard.OddCapacity.normalized_factorial_log_lower` (draft)
+    - [**A8.40**](branches/A-arithmetic.md) Cyclotomic capacity logarithmic majorant (`heuristic`) — Lean: `Brocard.OddCapacity.cyclotomic_log_mass` (draft)
+    - [**A8.41**](branches/A-arithmetic.md) One weighted prefix step (`heuristic`) — Lean: `Brocard.OddCapacity.weighted_prefix_step` (draft)
+    - [**A8.42**](branches/A-arithmetic.md) Discrete weighted tail transfer (`heuristic`) — Lean: `Brocard.OddCapacity.weighted_tail_bound` (draft)
+    - [**A8.43**](branches/A-arithmetic.md) Explicit exponent exclusion margins (`heuristic`) — Lean: `Brocard.OddCapacity.explicit_exponent_margin` (draft)
+    - [**A8.44**](branches/A-arithmetic.md) Odd exponent 3 given explicit mass upper bounds (`heuristic`) — Lean: `Brocard.OddCapacity.explicit_odd_prime_bound` (draft)
+    - [**A8.45**](branches/A-arithmetic.md) Effective global exclusion of odd prime exponents at least five (`heuristic`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)

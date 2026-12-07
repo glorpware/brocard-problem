@@ -23,7 +23,14 @@ passed an independent hostile-referee review.
 
 ## State
 
-Converted: all 12 responses. Subsequent research iterations 13–15: A8.20–A8.36.
+Converted: all 12 responses. Subsequent research iterations 13–16: A8.20–A8.45.
+
+- **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
+  and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
+  the replayed dual A8.36 scan covers smaller n. Thus only q=3 can remain for normalized
+  odd-prime-power neighbors, if the written argument is accepted (A8.37–A8.45).
+  Published theorem statements were inspected; seven Lean drafts include the conditional
+  final contradiction but not the full analytic assembly. No build or audit yet.
 
 - **Uniform odd-exponent bound (written proof, uncompiled Lean drafts):** for a normalized
   odd-prime-power neighbor and L=ceil(log₂ n)≥4, (q−1)(L−3)≤L(L+1)+2, in particular

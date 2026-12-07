@@ -586,6 +586,15 @@ INSERT INTO "claims" VALUES('A8.33',33,'Dyadic factorial lower bound','heuristic
 INSERT INTO "claims" VALUES('A8.34',34,'Elementary upper bound for cyclotomic capacity','heuristic','If n!=4N, q≤n is an odd prime, L≥4 and n≤2^L, then B_q^(2q)≤2^(nL(L+1)).','A-arithmetic.md','Brocard/Arithmetic/ProgressionCapacityUpper.lean','Brocard.OddCapacity.progression_capacity_upper','draft',NULL,15);
 INSERT INTO "claims" VALUES('A8.35',35,'Uniform elementary bound on odd exponents','heuristic','For n!=4N, N=u^q*v with u≥2 and v>0 consecutive to u^q, q odd prime, L≥4, 2^(L−1)≤n≤2^L, (q−1)(L−3)≤L(L+1)+2. Hence q≤L+5+14/(L−3), and q≤2L for L≥8. No prime-distribution hypothesis.','A-arithmetic.md','Brocard/Arithmetic/UniformOddExponent.lean','Brocard.OddCapacity.uniform_odd_exponent','draft',NULL,15);
 INSERT INTO "claims" VALUES('A8.36',36,'All odd-prime exponents screened through 10^6','computed','For 4≤n≤10^6 two exact integer algorithms agree on all power-capacity candidate pairs: 225 with q=3 and two with q=5 (n=35,63); no other odd prime q. General linear and cyclotomic filters leave nine cubic pairs, with empty exact residual square and divisor checks. Finite exclusion relies on unbuilt A8.29–A8.31.','A-arithmetic.md',NULL,NULL,NULL,NULL,15);
+INSERT INTO "claims" VALUES('A8.37',37,'Exact small-prime reciprocal sum certificates','computed','For q=5,7,11,13, sum of log p/(p−1) over primes p≤1024 with p=q or p≡1 mod q is <9/5. Two independently enumerated rational upper bounds pass; the finite margin constants and 1692 partial-summation samples also pass.','A-arithmetic.md',NULL,NULL,NULL,NULL,16);
+INSERT INTO "claims" VALUES('A8.38',38,'Lean rational small-prime certificate','heuristic','For q in {5,7,11,13}, the rational sum over selected primes p≤1024 of 7(floor(log₂ p)+1)/(10(p−1)) is <9/5. Ordinary kernel decision proof draft, not run.','A-arithmetic.md','Brocard/Arithmetic/LowPrimeSumCertificate.lean','Brocard.OddCapacity.low_prime_rational_certificate','draft',NULL,16);
+INSERT INTO "claims" VALUES('A8.39',39,'Normalized factorial logarithmic lower bound','heuristic','If n≥2 and n!=4N, log N≥n(log n−2).','A-arithmetic.md','Brocard/Arithmetic/NormalizedFactorialLog.lean','Brocard.OddCapacity.normalized_factorial_log_lower','draft',NULL,16);
+INSERT INTO "claims" VALUES('A8.40',40,'Cyclotomic capacity logarithmic majorant','heuristic','For n>0 and n!=4N, log B_q(n)/n ≤ sum over primes p≤n with p=q or q|(p−1) of log p/(p−1).','A-arithmetic.md','Brocard/Arithmetic/CyclotomicLogMass.lean','Brocard.OddCapacity.cyclotomic_log_mass','draft',NULL,16);
+INSERT INTO "claims" VALUES('A8.41',41,'One weighted prefix step','heuristic','For r>0, α,β≥0 and P≤αr+β√r, P/r−P/(r+1)≤α(log(r+1)−log r)+2β(1/√r−1/√(r+1)).','A-arithmetic.md','Brocard/Arithmetic/WeightedPrefixStep.lean','Brocard.OddCapacity.weighted_prefix_step','draft',NULL,16);
+INSERT INTO "claims" VALUES('A8.42',42,'Discrete weighted tail transfer','heuristic','For nonnegative w and prefix sums P(j)≤αj+β√j for j≥m>0, α,β≥0, sum of w(i)/i for m<i≤m+k is ≤α(1+log(m+k)−log m)+2β/√m.','A-arithmetic.md','Brocard/Arithmetic/WeightedTailBound.lean','Brocard.OddCapacity.weighted_tail_bound','draft',NULL,16);
+INSERT INTO "claims" VALUES('A8.43',43,'Explicit exponent exclusion margins','heuristic','For real q≥5, n≥200, q≤n, ℓ≥13, (q−1)(ℓ−2)≤(3q−1)/n+2qM, and q≤13 or q≥17: contradiction if M≤13ℓ/50+16/25 in the first range and (q−1)M≤2q+41(ℓ−3)/10 in the second.','A-arithmetic.md','Brocard/Arithmetic/ExplicitExponentMargin.lean','Brocard.OddCapacity.explicit_exponent_margin','draft',NULL,16);
+INSERT INTO "claims" VALUES('A8.44',44,'Odd exponent 3 given explicit mass upper bounds','heuristic','If n≥10^6, n!=4N, N=u^q v, u≥2, v>0 consecutive to u^q, q odd prime, M=log B_q/n, and the two A8.43 upper bounds hold for the respective exponent ranges, then q=3. Analytic upper bounds are explicit hypotheses.','A-arithmetic.md','Brocard/Arithmetic/ExplicitOddPrimeBound.lean','Brocard.OddCapacity.explicit_odd_prime_bound','draft',NULL,16);
+INSERT INTO "claims" VALUES('A8.45',45,'Effective global exclusion of odd prime exponents at least five','heuristic','For every n≥4, if n!+1=m² and (m−1)/2 or (m+1)/2 is u^q with u≥2 and q an odd prime, then q=3. Written unconditional argument: A8.31 plus explicit Ramaré–Rumely and Brun–Titchmarsh estimates for n≥10^6; dual finite scan A8.36 below cutoff. Independent review and compilation pending; the analytic mass-bound assembly is not fully formalized.','A-arithmetic.md',NULL,NULL,NULL,NULL,16);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -659,6 +668,7 @@ INSERT INTO "computations" VALUES(61,'K4.4','n ≤ 10^6, integer intervals','scr
 INSERT INTO "computations" VALUES(62,'A8.21','4 <= n <= 1000000','scripts/arithmetic/cubic_capacity.py (pointwise SPF factorization, exact residual isqrt)','scripts/arithmetic/cubic_intervals.py (Legendre endpoint bounds, prime prefix sums, interval bisection, exact residual unitary divisors)','branches/A-arithmetic.md A8.21 (small transcript; no external dataset)','2026-12-07');
 INSERT INTO "computations" VALUES(63,'A8.26','24 <= n <= 10000000','scripts/arithmetic/large_exponents.py direct: Legendre valuations, equality, trial factoring, pointwise filter','scripts/arithmetic/large_exponents.py incremental: per-index factors, gcd, SPF sieve, prime-power interval counts','branches/A-arithmetic.md A8.26: transcript and counts','2026-12-07');
 INSERT INTO "computations" VALUES(64,'A8.36','4 <= n <= 1000000; all odd prime q, no artificial cutoff','scripts/arithmetic/odd_capacity.py pointwise: SPF factorization, active exponent masses, direct Legendre filters, exact residual isqrt','scripts/arithmetic/odd_capacity.py intervals: largest-prime-factor sieve, prime-specific valuation plateau events, grouped Legendre filters, exact residual unitary-power divisors','branches/A-arithmetic.md A8.36: exact transcript','2026-12-07');
+INSERT INTO "computations" VALUES(65,'A8.37','q in {5,7,11,13}; primes p <= 1024','scripts/arithmetic/explicit_exponents.py: Eratosthenes sieve, rational binary-length upper bound','scripts/arithmetic/explicit_exponents.py: trial-division progression enumeration, 12-term rational logarithm series with geometric tail','branches/A-arithmetic.md A8.37: exact certificate and transcript','2026-12-07');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1041,6 +1051,21 @@ INSERT INTO "dependencies" VALUES('A8.36','A8.30');
 INSERT INTO "dependencies" VALUES('A8.36','A8.31');
 INSERT INTO "dependencies" VALUES('A8.20','A8.29');
 INSERT INTO "dependencies" VALUES('A8.20','A8.30');
+INSERT INTO "dependencies" VALUES('A8.38','A8.37');
+INSERT INTO "dependencies" VALUES('A8.40','A8.28');
+INSERT INTO "dependencies" VALUES('A8.40','A7.2');
+INSERT INTO "dependencies" VALUES('A8.42','A8.41');
+INSERT INTO "dependencies" VALUES('A8.44','A8.31');
+INSERT INTO "dependencies" VALUES('A8.44','A8.39');
+INSERT INTO "dependencies" VALUES('A8.44','A8.43');
+INSERT INTO "dependencies" VALUES('A8.44','A7.2');
+INSERT INTO "dependencies" VALUES('A8.45','A8.31');
+INSERT INTO "dependencies" VALUES('A8.45','A8.36');
+INSERT INTO "dependencies" VALUES('A8.45','A8.37');
+INSERT INTO "dependencies" VALUES('A8.45','A8.39');
+INSERT INTO "dependencies" VALUES('A8.45','A8.40');
+INSERT INTO "dependencies" VALUES('A8.45','A8.42');
+INSERT INTO "dependencies" VALUES('A8.45','A8.44');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1904,4 +1929,15 @@ INSERT INTO "sources" VALUES(822,'A8.33','conversation','ChatGPT GPT-6.2 researc
 INSERT INTO "sources" VALUES(823,'A8.34','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.34',0);
 INSERT INTO "sources" VALUES(824,'A8.35','conversation','ChatGPT GPT-6.2 research iteration 15','branches/A-arithmetic.md A8.35',0);
 INSERT INTO "sources" VALUES(825,'A8.36','script','scripts/arithmetic/odd_capacity.py','branches/A-arithmetic.md A8.36',0);
+INSERT INTO "sources" VALUES(826,'A8.37','script','scripts/arithmetic/explicit_exponents.py','branches/A-arithmetic.md A8.37',0);
+INSERT INTO "sources" VALUES(827,'A8.38','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.38',0);
+INSERT INTO "sources" VALUES(828,'A8.39','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.39',0);
+INSERT INTO "sources" VALUES(829,'A8.40','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.40',0);
+INSERT INTO "sources" VALUES(830,'A8.41','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.41',0);
+INSERT INTO "sources" VALUES(831,'A8.42','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.42',0);
+INSERT INTO "sources" VALUES(832,'A8.43','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.43',0);
+INSERT INTO "sources" VALUES(833,'A8.44','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.44',0);
+INSERT INTO "sources" VALUES(834,'A8.45','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.45',0);
+INSERT INTO "sources" VALUES(835,'A8.45','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp. 65, 397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorems 1 and 2, p. 398 (statement and page image read)',1);
+INSERT INTO "sources" VALUES(836,'A8.45','paper','James Maynard, On the Brun–Titchmarsh theorem. https://ora.ox.ac.uk/objects/uuid%3Af34a2af4-c36d-4f9b-bad7-016a7a989203/files/m22685a8edf2e5142a452f7a8fd0f6ea3','Theorem 1.1, p. 2 (Montgomery–Vaughan form; statement read)',1);
 COMMIT;

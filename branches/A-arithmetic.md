@@ -1342,3 +1342,330 @@ fixing any Lean elaboration errors. Then improve the uniform q bound
 using weighted dyadic shells or stronger prime-counting bounds, and
 attack the remaining q≤2L (especially q=3) for all n. The computation
 does not close the gap to an effective global cubic exclusion.
+
+
+## A8, continued: explicit absolute odd-exponent exclusion (iteration 16)
+
+ChatGPT GPT-6.2 generated the derivations, computations and Lean drafts.
+This strengthens the evidence for the previously heuristic classification
+A8.17; no priority or novelty claim is made. Read local AGENTS.md, A7/A8
+digests, earlier capacity arguments, and relevant pinned Mathlib 4.24.0
+declarations. Workspace-level AGENTS.md and mathematics.md are outside the
+repository and unavailable. Fresh environment check: Python 3.13.5;
+no lean/lake/elan, no GitHub DNS resolution, no Ruff or mypy installation.
+Consequently the seven Lean files below are uncompiled DRAFTS. They
+contain no admitted proof or additional axiom. Neither a full project
+build nor an axiom audit was performed. Written derivations are not
+independently refereed and remain heuristic. The published estimates
+are unconditional (finite zero-verification in the source is not an
+assumption of full GRH).
+
+Notation: n≥4, N=n!/4, N=u^q v where u≥2, v>0 and v=u^q±1,
+q an odd prime; e_p=v_p(N). B=B_q(n) is the A8.31 capacity over
+p=q or p≡1 (mod q). In this section log means natural logarithm.
+Write ℓ=log n and M=log B/n. We prove an explicit cutoff for q≥5
+without using the previous logarithmic exponent bound A8.35.
+
+### A8.37 Exact small-prime reciprocal sum certificates (computed)
+
+Plain statement: for q=5,7,11,13, let A_q be the sum of log p/(p−1)
+over primes p≤1024 satisfying p=q or p≡1 (mod q). Then A_q<9/5.
+
+Method A: enumerate primes by Eratosthenes and bound log p by
+(7/10) bit_length(p), since log 2<7/10 and p<2^bit_length(p).
+Method B: enumerate the progression and primality by trial division;
+for p=2^k r with 1≤r<2, write log p=k log 2+log r.
+For z=(r−1)/(r+1), use
+log((1+z)/(1−z))=2 sum_{j≥0} z^(2j+1)/(2j+1).
+The first 12 terms bound it below; adding
+2 z^25/(25(1−z²)) bounds it above. The same series at z=1/3
+bounds log 2. All computations and decisions use fractions, not
+floating point; displayed decimal values are only summaries.
+Both prime lists and selected sets agree.
+
+    python3 scripts/arithmetic/explicit_exponents.py
+
+Observed output (Python 3.13.5, standard library only):
+
+    q primes binary-upper series-upper (display only)
+    5 42 1.769399997 1.541206096
+    7 30 1.050569670 0.981547897
+    11 19 0.758279675 0.676394983
+    13 14 0.562015352 0.514818900
+    minimum small-q margin 37/100
+    minimum scaled large-q margin 6
+    partial-summation identity checks 1692
+    PASS
+
+The script also certifies 2/3<log 2<7/10 and 19 log 2>13;
+the rational numerical constants in the following estimates;
+and the discrete partial-summation identity by exact comparison
+on 1692 synthetic finite weighted sums. Those samples are tests,
+not a proof of the identity or of an analytic number-theory result.
+
+### A8.38 Lean rational small-prime certificate
+
+Plain statement: for q in {5,7,11,13}, the exact rational sum over
+the selected primes p≤1024 of 7(floor(log₂ p)+1)/(10(p−1)) is <9/5.
+
+Proof idea: finite prime enumeration and exact rational comparison
+(the first method of A8.37). Nat.log 2 p + 1 is the binary length
+of every positive p. The draft uses ordinary kernel decide, not
+native_decide; feasibility of evaluating this exact rational sum
+in the kernel has not yet been checked.
+
+Lean: `Brocard.OddCapacity.low_prime_rational_certificate` (draft).
+
+### A8.39 Normalized factorial logarithmic lower bound
+
+Plain statement: for n≥2 with n!=4N, log N≥n(log n−2).
+
+Proof idea: summing log k over k=1,...,n is at least the integral
+of log t from 1 to n, namely n log n−n+1. Subtract log 4<2
+to get the claimed weaker bound. The Lean draft instead proves
+log(n!)≥n(log n−1) by induction: the increment inequality is
+n log((n+1)/n)≤1, which follows from log x≤x−1 for x>0.
+Then subtract log 4≤2≤n.
+
+Lean: `Brocard.OddCapacity.normalized_factorial_log_lower` (draft).
+
+### A8.40 Cyclotomic capacity logarithmic majorant
+
+Plain statement: if n>0 and n!=4N, then
+log B_q(n)/n ≤ sum_{p≤n, p=q or p≡1 mod q} log p/(p−1),
+where the sum is over primes only.
+
+Proof idea: Legendre gives e_p≤v_p(n!)≤n/(p−1) for each prime
+p; the factorization support of N consists only of primes≤n.
+Expand the logarithm of the selected prime-power product,
+apply the bound termwise, and use nonnegativity to enlarge
+the support to all allowed primes up to n.
+
+Lean: `Brocard.OddCapacity.cyclotomic_log_mass` (draft).
+
+### A8.41 One weighted prefix step
+
+Plain statement: let r>0, α,β≥0 and P≤αr+β√r. Then
+
+    P/r − P/(r+1) ≤ α(log(r+1)−log r)
+                      + 2β(1/√r−1/√(r+1)).
+
+Proof idea: the left side is P/(r(r+1)), at most
+α/(r+1)+β/(√r(r+1)). The logarithm difference is at least
+1/(r+1) by log(r/(r+1))≤r/(r+1)−1.
+For the square-root term, put s=√r and t=√(r+1).
+Then (t−s)(t+s)=1 and 2t≥t+s, so
+1/(s t²)≤2(t−s)/(s t)=2(1/s−1/t).
+Combine with α,β≥0.
+
+Lean: `Brocard.OddCapacity.weighted_prefix_step` (draft).
+
+### A8.42 Discrete weighted tail transfer
+
+Plain statement: let w(i)≥0, m≥1 and α,β≥0.
+Write P(j)=sum_{0≤i≤j} w(i), with P(j)≤αj+β√j for all j≥m.
+Then for any integer n≥m,
+
+    sum_{m<i≤n} w(i)/i ≤ α(1+log n−log m)+2β/√m.
+
+Proof idea: exact partial summation gives
+
+    sum_{m<i≤n} w(i)/i =
+      P(n)/n − P(m)/m + sum_{k=m}^{n−1} P(k)/(k(k+1)).
+
+This identity follows by telescoping or induction. Drop the
+nonpositive term −P(m)/m. Apply A8.41 to each term, telescope,
+and bound P(n)/n≤α+β/√n. The residual square-root term is
+−β/√n≤0. This discrete proof avoids integration of step
+functions. The Lean draft proves the same result with n=m+k
+using induction on k and the potential T(k)−P(m+k)/(m+k).
+
+Consequently, if m>1, replacing 1/i by 1/(i−1) for i>m
+costs at most the factor m/(m−1), since i/(i−1) decreases
+for i>1. This last comparison and the application to concrete
+progression weights are written, not yet wired into the Lean
+main theorem.
+
+Lean: `Brocard.OddCapacity.weighted_tail_bound` (draft).
+
+### A8.43 Explicit exponent exclusion margins
+
+Plain statement: let q,n,ℓ,M be real, q≥5, n≥200, q≤n,
+ℓ≥13, q≤13 or q≥17, and
+
+    (q−1)(ℓ−2) ≤ (3q−1)/n + 2qM.
+
+There is a contradiction if M≤13ℓ/50+16/25 when q≤13,
+and (q−1)M≤2q+(41/10)(ℓ−3) when q≥17.
+
+Proof idea: for the small range, divide the lower inequality
+by 2q. Since (q−1)/(2q)≥2/5 and (3q−1)/(2qn)<3/(2n)≤1/100,
+M≥(2/5)(ℓ−2)−1/100. Subtract the proposed upper bound.
+The positive gap is 37/100+(7/50)(ℓ−13).
+
+For the large range multiply the lower bound by (q−1)/(2q).
+Since (q−1)^2/(2q)≥(q−2)/2 and
+(q−1)(3q−1)/(2qn)≤3/2 (q≤n), we get
+
+    (q−1)M ≥ (q−2)(ℓ−2)/2 − 3/2.
+
+Subtract its upper bound. With a=q−17≥0 and b=ℓ−13≥0
+the gap is exactly 6+7a/2+17b/5+ab/2>0.
+
+Lean: `Brocard.OddCapacity.explicit_exponent_margin` (draft).
+The two mass upper bounds are explicit hypotheses.
+
+### A8.44 Odd exponent 3 given explicit mass upper bounds
+
+Plain statement: if n≥10^6, n!=4N, N=u^q v, u≥2,
+v>0 consecutive to u^q, q an odd prime, and the two
+mass upper bounds of A8.43 hold for M=log B_q(n)/n in their
+respective ranges, then q=3.
+
+Proof idea: a prime p divides u, hence p^q|n!, so q≤n by
+Legendre's bound. Also log n≥19 log 2>13. By A8.31,
+N^(q−1)≤2^(3q−1)B^(2q). Take logarithms, divide by n,
+apply A8.39 and log 2<1 to get the lower inequality in A8.43.
+An odd prime different from 3 is at least 5 and either at
+most 13 or at least 17 (14,15,16 are composite). Apply A8.43.
+
+Lean: `Brocard.OddCapacity.explicit_odd_prime_bound` (draft).
+This theorem is CONDITIONAL on the two analytic mass upper
+bounds, not on GRH. A8.45 below supplies the written assembly
+of those bounds from published results; that assembly and
+the combination with the finite scan are not fully formalized.
+
+### A8.45 Effective global exclusion of odd prime exponents at least five
+
+Plain statement: for every n≥4, if n!+1=m² and either normalized
+neighbor (m−1)/2 or (m+1)/2 is u^q, u≥2 and q an odd prime,
+then q=3. Written proof, with an explicit finite computation;
+not independently refereed or Lean-verified. This is the odd
+prime part of the earlier proposed classification A8.17, not
+a claim of a previously unknown theorem.
+
+Published inputs, statements inspected in this run:
+
+1. Ramaré and Rumely (1996), Primes in arithmetic progressions,
+   Math. Comp. 65, 397–425, Theorems 1 and 2, p. 398 (PDF
+   https://ramare-olivier.github.io/Maths/rumely.pdf).
+   For q≤13, a coprime to q, x≥10^10, Theorem 1 gives
+   |θ(x;q,a)−x/φ(q)|≤0.004560 x/φ(q); for 1≤x≤10^10,
+   Theorem 2 gives |θ(x;q,a)−x/φ(q)|≤2.072√x.
+   The original theorem page and rendered page image were read.
+   We did not independently reproduce the source's calculations.
+2. Montgomery–Vaughan's Brun–Titchmarsh inequality, as stated
+   in J. Maynard, On the Brun–Titchmarsh theorem, Theorem 1.1,
+   p. 2, https://ora.ox.ac.uk/objects/uuid%3Af34a2af4-c36d-4f9b-bad7-016a7a989203/files/m22685a8edf2e5142a452f7a8fd0f6ea3
+   (statement read): for x>q, gcd(a,q)=1,
+   π(x;q,a)≤2x/(φ(q)log(x/q)).
+   This is the classical unconditional bound, not Maynard's
+   asymptotic improvement. L54 is the original Montgomery–
+   Vaughan paper; its full proof was not retrieved in this run.
+
+**Proof, small exponents q=5,7,11,13.** Let n≥10^6,
+ℓ=log n≥13, and M=log B_q/n. Write
+θ(x)=sum_{p≤x, p≡1 mod q} log p. Both RR regimes are dominated
+for every x≥1 by
+
+    θ(x) ≤ α_q x + β √x,
+    α_q = 201/(200(q−1)), β = 259/125.
+
+Here 1.005>1.004560; 259/125=2.072. Take m=1024, so
+√m=32 and log m=10 log 2>20/3>6. The prefix weights for A8.42
+are w(i)=log i on primes i≡1 mod q and zero otherwise
+(including i=0,1). The q term is already in the low sum
+A_q because q≤13<1024. By A8.40, A8.37 and A8.42,
+
+    M ≤ A_q + [1024/1023] [
+             α_q(1+ℓ−log 1024) + 2β/32 ].
+
+All factors are nonnegative for n≥10^6. Use A_q<9/5,
+α_q≤201/800, (1024/1023)(201/800)≤13/50,
+(1024/1023)(2β/32)≤7/50, and
+1+ℓ−log 1024≤ℓ−5. Thus
+
+    M ≤ 9/5 + (13/50)(ℓ−5) + 7/50
+      = 13ℓ/50 + 16/25.
+
+These constants were checked as exact rationals in A8.37.
+The first A8.43 contradiction applies for all n≥10^6,
+not merely for sampled n. No extrapolation of a finite
+prime-distribution computation is used beyond the published
+range; the two RR theorems cover it.
+
+**Proof, large exponents q≥17.** Let h=log q. The possible
+exceptional prime q itself contributes at most h/(q−1) to
+the A8.40 majorant. Every other selected prime is odd and
+congruent to 1 modulo q, hence is 2qj+1 for integer j≥1.
+For those ≤q² (or ≤n if n<q²), log p≤2h and p−1=2qj.
+There are at most the indices j≤floor((q²−1)/(2q))<q.
+Using H_k≤1+log k for k≥1 (empty sum is zero), this part
+contributes at most (h/q)(1+h). Multiply the combined low
+bound by q−1 to get at most h²+2h≤2q. For the last step,
+log y≤y−1 implies log x≤x/2 for x>0 by applying it to x/2
+and using log 2≤1; apply at x=q and x=√q to obtain
+2 log q≤q and log q≤√q.
+
+For n≥q², Brun–Titchmarsh and θ(x)≤π(x;q,1) log x give,
+for every x≥q²,
+
+    θ(x) ≤ 4x/(q−1)
+
+because log(x/q)≥(log x)/2. Apply A8.42 with
+m=q², α=4/(q−1), β=0, then use
+1/(p−1)≤[q²/(q²−1)]/p for p>q². The contribution from
+q²<p≤n, after multiplication by q−1, is at most
+
+    [4q²/(q²−1)](1+ℓ−2h) ≤ (41/10)(ℓ−3),
+
+since q≥17, 4q²/(q²−1)≤41/10, and h≥2 (q>16 and
+log 2>2/3). If n<q² this part is empty, and the same
+nonnegative upper bound is valid because ℓ≥13.
+Hence in all cases
+
+    (q−1)M ≤ 2q + (41/10)(ℓ−3).
+
+This is exactly the second upper hypothesis of A8.43.
+Together with A8.44, both regimes exclude every odd prime
+q≥5 for n≥10^6. Note that neither an asymptotic q bound
+nor an assumed uniform distribution of factorial valuations
+was needed. In particular the proof covers q>√n as well.
+
+**Finite range and conclusion.** Replayed both complete
+A8.36 algorithms through n=10^6 from the local script whose
+Git blob matches the remote version
+288ef367ac175d4fc33e3c94cf2edb8418901272:
+
+    python3 scripts/arithmetic/odd_capacity.py --limit 1000000
+
+The replay returned 227 power candidates (225 cubic and
+two quintic), with only the same nine cubic pairs surviving
+both additional tests. Both exact residual searches were
+empty. Exit 0, elapsed 23.63 s, peak RSS 1499372 KB.
+This covers 4≤n<10^6 (with one index of overlap), so the
+written argument excludes every q≥5 globally. It also
+means that if a normalized neighbor is u^h with h≥2,
+then every prime divisor of h belongs to {2,3}; if h is odd,
+it must be a power of 3. This does not exclude cubes or
+higher powers of 3, and says nothing new about pure powers
+of two. The unrestricted Brown conjecture remains open.
+
+**Review and Lean limitations.** Checked sign and boundary
+cases in both summations: p=q counted once in the low part,
+p=2 cannot be in p≡1 mod odd q, p=q² is not prime,
+n=q² and n<q² have empty tails, n=10^6 is in both ranges,
+and q=14,15,16 need no analytic treatment. The inequalities
+are intentionally loose with positive margins. A8.38–A8.44
+are explicit proof drafts, not built or audited; in particular
+the RR/BT theorems are not in the Lean project, the final
+assembly of the two prime-mass bounds from those inputs
+is not yet wired into Lean, and A8.36 is not a Lean theorem.
+No claim is promoted to formalized or derived, and no
+independent hostile-referee review is asserted. Next compile
+and audit all drafts under the pinned project, formalize the
+analytic transfers conditional on exact external theorem
+statements, and focus on the normalized cubic case, where
+the progression-density bound alone no longer contradicts
+the required mass. The small-prime sum method here does
+not resolve the valuation-modulo-3 distribution problem.
