@@ -2,6 +2,8 @@
 
 Upload this file with one paper (PDF or Markdown) and say: "Write the digest of this paper
 following the protocol", or "Continue the digest from page N" with the unfinished digest attached.
+A `JOB.md` uploaded with the paper gives its key, its files and any paper-specific instructions;
+where it differs from this protocol, the job wins.
 
 ## Goal
 
@@ -18,8 +20,8 @@ progress line:
 L133 | pp 1-8 of 8 | done
 ```
 
-the paper's key (given with the upload; write `L???` if none was given), the printed pages covered
-so far and the total, and `done` or `partial`. When a paper is too long for one answer, stop at
+the paper's key (given with the upload; write `L???` if none was given), the pages covered so far
+and the total, counted in the PDF file (its first page is 1, whatever number is printed on it), and `done` or `partial`. When a paper is too long for one answer, stop at
 the end of a section, write `partial`, and continue later from the next page: the continuation
 appends to the same file and updates the progress line.
 
@@ -52,8 +54,8 @@ kept in a separate file.
    surveys and restated results go without a mark.
 5. **Nothing is added or fixed.** No new mathematics, no corrected constants, no renamed
    symbols. If the paper looks wrong or inconsistent, keep its text and add `[note: what was seen]`.
-6. **Pages are tracked.** Start each section's first line with the printed page in brackets:
-   `[p. 5]`. This is how progress and citations are checked.
+6. **Pages are tracked.** Start each section's first line with its page in the PDF file (first
+   page = 1) in brackets: `[p. 5]`. This is how progress and citations are checked.
 
 ## Notation: plain text, not LaTeX
 
