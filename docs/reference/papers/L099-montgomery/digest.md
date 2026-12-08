@@ -1,4 +1,4 @@
-L099 | pp 1-122 of 494 | partial
+L099 | pp 1-149 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -139,6 +139,41 @@ Lemma 17.4. Let M,N be integers with N>=2. Then for each integer n there exists 
 [p. 106-107] Theorem 17.9. (Mauduit–Rivat 2010) Let s(n) denote sum of binary digits of n. Then
 (17.70) sum_(n<=N)(-1)^s(n) Λ(n)<<N^(1-1/263).
 
+### [p. 123] Chapter 18: Additive Prime Number Theory
+
+[p. 124-125] Theorem 18.1. (Vinogradov 1937) Let S_3(n)=prod_(p|n)(1-1/(p-1)^2) prod_(p not dividing n)(1+1/(p-1)^3), ls_3(n)=sum_(m_1+m_2+m_3=n,m_i>1) prod_(i=1..3)1/log m_i. Then for any fixed positive A, r_3(n)=S_3(n) ls_3(n)+O(n^2(log n)^(-A)), and ls_3(n)=(1/2)n^2(log n)^(-3)(1+O(1/log n)).
+
+[p. 125] Lemma 18.2. Suppose |α-a/q|<=1/q^2, (a,q)=1, and S(α) defined by (18.2). Then S(α)<<(Xq^(-1/2)+X^(4/5)+X^(1/2)q^(1/2))(log X)^(3/2).
+
+Lemma 18.3. Let U(β)=sum_(1<m<=X)e(mβ)/log m. Then U(β)<<Y/log Y, where Y=min(X,||β||^(-1)).
+
+[p. 131-132] Theorem 18.4. Let ψ_2(n)=sum_(m<n)Λ(m)Λ(n-m). Then for any fixed A>0, sum_(n<=X)(ψ_2(n)-S_2(n)n)^2<<X^3(log X)^(-A).
+
+[p. 132] Corollary 18.5. Let E(X) count even natural numbers n<=X not the sum of two primes. Then E(X)<<X/(log X)^A for any fixed A>0.
+
+Lemma 18.6. Let S_2(n,P)=sum_(q<=P)(µ(q)^2/φ(q)^2)c_q(n). Then sum_(n<=X)(S_2(n)-S_2(n,P))^2<<P^(-2)X(log X)^3 for X>=2.
+
+[p. 138] Theorem 18.7. Assume GRH. Then sum_(1<=n<=X)(ψ_2(n)-S_2(n)n)^2<<X^(5/2)(log X)^5.
+
+Corollary 18.8. Assume GRH. Let E(X) count even integers n<=X not the sum of two primes. Then E(X)<<X^(1/2)(log X)^5.
+
+Corollary 18.9. Assume GRH. Let ψ_3(n)=sum_(m_1+m_2+m_3=n)Λ(m_1)Λ(m_2)Λ(m_3). Then ψ_3(n)=(1/2)S_3(n)n^2+O(n^(7/4)(log n)^3), with S_3(n) as in Theorem 18.1.
+
+[p. 140] Lemma 18.10. Assume GRH. Let ψ(X,χ,β)=sum_(n<=X)Λ(n)χ(n)e(nβ), ψ'(X,χ,β)=ψ(X,χ,β)-E_0(χ)V(β), V(β) as in (18.17). Then for |β|<=1, ψ'(X,χ,β)=-sum_(|γ|<=X^2)I(β,γ)+O((log qX)^2), where 1/2+iγ are the nontrivial zeros of L(s,χ), and I(β,γ)=int_2^X e(βx)x^(-1/2+iγ)dx.
+
+[p. 141] Lemma 18.11. For real β,γ let I(β,γ) be as in Lemma 18.10. If |γ|<=1, then I(β,γ)<<X^(1/2). If 1<=|γ|<=10|β|X, then I(β,γ)<<|β|^(-1/2). If |γ|>=1 and |γ|>=10|β|X, then I(β,γ)<<X^(1/2)/|γ|.
+
+[p. 142] Lemma 18.12. Assume GRH, ψ'(X,χ,β) as in Lemma 18.10. Then
+(18.27) ψ'(X,χ,β)<<(X^(1/2)+|β|^(1/2)X)(log qX)^2.
+
+[p. 146] Theorem 18.13. Assume GRH. Let δ>0, χ any character modulo q. Then int_(-δ)^δ |ψ'(X,χ,β)|^2 dβ<<δX(log qX)^4.
+
+Corollary 18.14. Assume GRH. Then sum_(a=1..q,(a,q)=1)int_(-δ)^δ |S(a/q+β)-(µ(q)/φ(q))V(β)|^2 dβ<<δqX(log qX)^4.
+
+[p. 148] Theorem 18.15. Suppose 1/2<r<1, R=1/(1-r). Then sum_(n=1..inf)(ψ_2(n)-S_2(n)n)^2 r^(2n)>>R^2(log R)^2.
+
+Corollary 18.16. As X->inf, sum_(n<=X)(ψ_2(n)-S_2(n)n)^2=Ω(X^2(log X)^2), and ψ_2(n)-S_2(n)n=Ω(n^(1/2)log n).
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -150,6 +185,8 @@ Lemma 17.4. Let M,N be integers with N>=2. Then for each integer n there exists 
 [p. 67] Chapter 17: Λ von Mangoldt function, µ Möbius, P=prod_(p<=sqrt(N)) p; S=sum_(n<=N)f(n)Λ(n); T,U,V positive cutoffs. F,G finite Dirichlet series (17.3); c_i(n), S_i in Vaughan decomposition, a(t),b(m) arithmetic coefficients; Δ(M)=Δ(M,N,f) bilinear norm bound (17.10), Δ'(M)=Δ'(M,N,V,f) restricted to k>V (17.17); Δ distinct from divisor error of Ch.16. [p. 76] b(n),a_k(n),s(n) in Heath-Brown identity; b_m,c_k in Möbius decomposition (17.23),(17.24). [p. 78] S(α) weighted prime exponential sum (17.28). [p. 80] M(x;χ,δ)=sum_(n<=x)χ(n)µ(n)e(nδ); χ_0(d) principal character modulo d, τ(χ) Gauss sum; φ Euler totient. [p. 81] λ(n)=(-1)^Ω(n), Ω(n)=sum_(p^a||n)a; f,g Fourier series (17.35), s(x) sawtooth, E_K truncation error (Lemma D.1), S_D(α) (17.39), M(D)=sum_(d<=D)µ(d). R in Exercise 17.2.1(8) denotes integers supported on primes dividing q; d_α multiplicative with d_α(p^k)=binom(-α,k)(-1)^k. [p. 87] K_r partition of (K,4K], R number of blocks; Δ refined bound (17.41). [p. 88] π_a(x),α=1/a as in Theorem 17.2. g_H trigonometric majorant (Theorem E.6), H Fourier cutoff. [p. 95] Q(x) squarefree count, S(x,y) (17.54), B_1(z)=z-1/2, {z}=z-floor(z); RH Riemann hypothesis, LH Lindelöf hypothesis, τ=|t|+4 as before. [p. 96] T Möbius sum on (N,2N], W positive phase parameter; T_i as in Exercise 17.3.1(4). Notation reused locally in exercises.
 
 [p. 100] §17.4: n=sum_i d_i 2^i, d_i in {0,1}, s(n)=sum_i d_i (digit sum, not the sawtooth of earlier sections); f(n)=(-1)^s(n); w(n), W(α) nonnegative weights and their Fourier sum. [p. 101] P(z) infinite digit-sum generating function, T_J(θ) truncated sum of length 2^J (17.57), α=1-log 3/log 4 (17.58), β as in Lemma 17.7; ||T||_p=(int_0^1|T(θ)|^p dθ)^(1/p), ||T||_inf=max_θ|T(θ)|; g,h in Lemma 17.6. [p. 104] S_J(θ)=sum_(a=1..2^J)|T_J(θ+a/2^J)|. [p. 107] T(θ)=sum_(n<=N)f(n)e(nθ), S_I,S_II two parts of Vaughan S_2, M,K dyadic block endpoints, H differencing length. [p. 109] s_J(n)=s(n mod 2^J), f_J(n)=(-1)^s_J(n), fhat_J(a)=(1/2^J)sum_(n=1..2^J)f_J(n)e(-an/2^J), periodic in a modulo 2^J. [p. 110] a+b=c2^j with c odd; j indexes power of 2, c considered modulo 2^(J-j); [p. 111] w_1,w_2 and W_1,W_2 weights/transforms from Lemma 17.4; g is trigonometric majorant in Theorem E.6 (distinct from Lemma 17.6). [p. 113] B free parameter for count of exceptional a_0, a=a_0+a_1 2^j. [p. 115] f_r(θ)=log|1-re(θ)| in exercises, X_n independent symmetric signs, f_ω random polynomial, u_J fourth moment of T_J. [p. 119] s_q(n) base-q digit sum; π(x;d,a) primes <=x congruent to a mod d.
+
+[p. 123] r_k(n) number of ordered representations (18.1) with primes p_i, r_k(n,X) restricts p_i<=X; S(α) generating function (18.2) for unweighted primes in §18.1, then sum_(n<=X)Λ(n)e(nα) in §§18.2-18.3. S_k(n) singular series (printed fraktur S; distinct from S(α)), ls_k(n) logarithmic convolution (18.14), ls(x)=sum_(1<m<=x)1/log m, ls_k(n,X) restricts each m_i<=X, c_q(n) Ramanujan sum. [p. 125-126] T(u)=sum_(p<=u)(log p)e(pα), U(β) logarithmically weighted sum in Lemma 18.3, P=(log X)^B, Q=X/P, M(q,a) major arc, M union, m minor arcs (sets on T=R/Z), β=α-a/q. [p. 128] I(n) singular integral and J(q) singular-series summand. [p. 131-134] ψ_2(n), ψ_2(n,X) coefficients of weighted S(α)^2, S_2(n,P) truncation, E(X) Goldbach exceptions, E_1(X) dyadic exceptions, V(β) (18.17), w(n,X) coefficients of V^2, T(α) approximate generating function (18.20). f(n) local multiplicative divisor-square function in Lemma 18.6, different f(n) and C in Exercise 18.2.1(5). [p. 138-140] GRH Generalized Riemann Hypothesis, ψ_3(n) weighted ternary sum, Δ(k)=ψ_2(k)-S_2(k)k, ψ(x;d,n) von Mangoldt sum in residue class n mod d, ψ'(X,χ,β) means principal-character main term subtracted, not derivative. E_0(χ) as before, ρ=1/2+iγ nontrivial zeros under GRH; I(β,γ) in Lemma 18.10 (different from I(n)). [p. 142-145] F_Q Farey fractions of order Q, P=Q=floor(sqrt(X)) in §18.3, M(q,a) redefined there by mediants, W(α)=µ(q)V(α-a/q)/φ(q) on M(q,a), M*(q,a) enlarged arc. [p. 148-149] r radial weight in (1/2,1), R=1/(1-r), Q=R^κ with 1/2<κ<1, S(α) radial generating series; T_k moments of difference of generating functions.
 
 ## Proofs
 
@@ -857,6 +894,217 @@ B_1(z)=z-1/2, coincides with sawtooth except at integers. (d) For c>1 explain Σ
 - Mauduit, Montgomery & Rivat (2018): for fixed positive integer k, I_J=int_0^1|T_J(α)|^(2k)dα satisfies linear recurrence of order k; Exercise 17.4.1(5e) special case.
 [p. 119-121] 17.6 References: bibliography excluded per protocol. [p. 122] Blank except running header.
 
+### [p. 123] Introduction: additive representations and the circle method
+(18.1) n=p_1+p_2+...+p_k.
+- r_k(n)=r_k(n,X) if n<=X. sum_n r_k(n,X)e(nα)=(sum_(p<=X)e(pα))^k by expansion.
+(18.2) S(α)=sum_(p<=X)e(pα).
+- int_0^1 e(mα)dα=1 if m=0, 0 otherwise.
+[p. 124]
+(18.3) r_k(n,X)=int_0^1 S(α)^k e(-nα)dα.
+- S(a/q)=sum_(h=1..q)e(ha/q)π(X;q,h)≈(li(X)/φ(q))sum_(h=1..q,(h,q)=1)e(ha/q) for q<=(log X)^A. Theorem 4.1: last sum is c_q(a)=µ(q) if (a,q)=1, so approximation µ(q)li(X)/φ(q). Partial summation gives peaks of width ≍1/X at squarefree q; isolate small q for major-arc contributions.
+
+### [p. 124] 18.1 Sums of three primes
+
+#### [p. 125] Lemma 18.2
+- T(u)=sum_(p<=u)(log p)e(pα). Theorem 17.1 (discard prime-power terms):
+(18.4) T(u)<<(u q^(-1/2)+u^(4/5)+u^(1/2)q^(1/2))(log u)^(5/2).
+- S(α)=int_(2-)^X (log u)^(-1)dT(u)=T(X)/log X+int_2^X T(u)/(u(log u)^2)du. Insert (18.4).
+
+#### [p. 125-126] Lemma 18.3
+- If ||β||<=1/X, |U(β)|<=U(0)<<X/log X. Else Y=||β||^(-1); terms m<=Y trivially <<Y/log Y, remaining terms via (16.4) and partial summation <<Y/log Y.
+
+#### [p. 126] Theorem 18.1
+- P=(log X)^B, Q=X/P, B chosen in terms of A. For q<=P, (a,q)=1, M(q,a)={α:|α-a/q|<=1/Q} on T. Distinct a/q,a'/q' have distance >=1/(qq')>=1/P^2>2/Q for X sufficiently large, so major arcs disjoint. M their union, m=T minus M.
+- (18.3) with k=3: r_3(n,X)=int_m S(α)^3e(-nα)dα+sum_(q<=P)sum_(a=1..q,(a,q)=1)int_(M(q,a)) S(α)^3e(-nα)dα.
+- Dirichlet approximation: for any α,Q>=1 choose (a,q)=1, q<=Q, |α-a/q|<=1/(qQ). On m necessarily P<q<=Q. Lemma 18.2 => S(α)<<X(log X)^(3/2-B/2).
+- Parseval and Chebyshev: int_0^1|S|^2=π(X)<<X/log X; hence int_m |S|^3<=max_m|S| int_0^1|S|^2<<X^2(log X)^(1/2-B/2).
+(18.5) int_m S(α)^3e(-nα)dα<<X^2(log X)^(-A)
+provided
+(18.6) B>=2A+1.
+- [p. 127] S(a/q,x)=sum_(p<=x)e(pa/q)=sum_(h=1..q,(h,q)=1)π(x;q,h)e(ha/q)+O(log q) since <<log q primes divide q. ls(x)=sum_(1<m<=x)(log m)^(-1)=li(x)+O(1). Siegel–Walfisz (Corollary 11.21) gives π(x;q,h)=ls(x)/φ(q)+O(X exp(-c sqrt(log X))) uniformly q<=P,x<=X and reduced h.
+(18.7) S(a/q,x)=(µ(q)/φ(q))ls(x)+O(X exp(-c sqrt(log X))).
+- R(x)=S(a/q,x)-ls(x)µ(q)/φ(q). For α=a/q+β in M(q,a), S(α)=int_1^X e(βx)dS(a/q,x)=(µ(q)/φ(q))U(β)+int_1^X e(βx)dR(x). Partial summation with (18.7) bounds last term by O((1+|β|X)X exp(-c sqrt(log X))).
+- |u^3-v^3|<=3|u-v|max(|u|^2,|v|^2); |β|<=1/Q => S(α)^3=µ(q)U(β)^3/φ(q)^3+O(X^3 exp(-c sqrt(log X))) (µ(q)^3=µ(q)).
+(18.8) int_M S(α)^3 e(-nα)dα=I(n)sum_(q<=P)J(q)+O(|M|X^3 exp(-c sqrt(log X))).
+- [p. 128] I(n)=int_(-1/Q)^(1/Q) U(β)^3e(-nβ)dβ; J(q)=(µ(q)/φ(q)^3)sum_(a=1..q,(a,q)=1)e(-na/q). |M|<=2P^2/Q<<X^(-1)(log X)^(3B).
+- sum_(q>P)J(q)<<sum_(q>P)φ(q)^(-2)<<P^(-1)=(log X)^(-B); sum_(q>=1)J(q)<<1 (bounds also hold with absolute values using |c_q(-n)|<=φ(q)).
+- Lemma 18.3 => int_(1/Q)^(1-1/Q)|U(β)|^3 dβ<<Q^2(log Q)^(-3)<<X^2(log X)^(-2B-3); int_0^1|U|^3<<X^2(log X)^(-3).
+- By (18.6),(18.8), extend singular integral to all T and singular series to all q: int_M S^3e(-nα)=int_0^1 U^3e(-nβ) dβ * sum_(q>=1)J(q)+O(X^2(log X)^(-A)).
+- int_0^1 U^3e(-nβ)dβ=ls_3(n,X)=sum_(m_1+m_2+m_3=n,1<m_i<=X)prod_(i=1..3)(1/log m_i). Theorem 4.1: c_q(-n) multiplicative in q, c_p(-n)=p-1 if p|n and -1 otherwise => sum_(q>=1)J(q)=S_3(n).
+- [p. 129] Take B=2A+4 so (18.6) holds:
+(18.9) int_M S(α)^3e(-nα)dα=S_3(n)ls_3(n,X)+O(X^2(log X)^(-A)).
+- (18.5),(18.9) with X=n => first part.
+- ls_3(n)=sum_(2<=m_1<=n-4)(1/log m_1)sum_(2<=m_2<=n-m_1-2)1/((log m_2)log(n-m_1-m_2)). Replace inner sum by int_2^(n-m_1-2) dx/((log x)log(n-m_1-x))+O(1/log n), then outer sum by integral:
+(18.10) ls_3(n)=int_2^(n-4)int_2^(n-y-2) dx dy/((log x)(log y)log(n-x-y))+O(2n/(log n)^2).
+- For fixed integers j,k and 2<=x<=X/2, (log(X-x))^k=(log X)^k(1+O(1/log X)), then integration by parts:
+(18.11) int_2^(X/2) dx/((log x)^j(log(X-x))^k)=X/(2(log X)^(j+k))+O(X/(log X)^(j+k+1)).
+(18.12) int_2^(X/2) x dx/((log x)^j(log(X-x))^k)=X^2/(8(log X)^(j+k))+O(X^2/(log X)^(j+k+1)).
+- By symmetry and (18.11), int_2^(X-2)dx/((log x)log(X-x))=2int_2^(X/2)dx/((log x)log(X-x))=X/(log X)^2+O(X/(log X)^3).
+- [p. 130] Insert X=n-y into (18.10): ls_3(n)=int_2^(n-4)(n-y)dy/((log y)(log(n-y))^2)+O(n^2/(log n)^4). On 2<=y<=n/2 use (18.11),(18.12) with j=1,k=2. On n/2<=y<=n-4 replace y by n-y, use (18.12) with j=2,k=1; assemble claimed asymptotic.
+- [p. 125] S_3(n)=0 for even n, S_3(n)≍1 for odd n; hence every sufficiently large odd n sum of three primes.
+
+#### [p. 130] 18.1.1 Exercises (statements, proofs not supplied)
+1. (a) Show r_k(n)=sum_(p<n)r_(k-1)(n-p). (b) Define
+(18.13) S_k(n)=prod_(p|n)(1+(-1)^k/(p-1)^(k-1)) prod_(p not dividing n)(1-(-1)^k/(p-1)^k).
+(18.14) ls_k(n)=sum_(m_1+...+m_k=n,m_i>1)prod_(i=1..k)1/log m_i.
+- For each fixed k>=3 and fixed A>0 show r_k(n)=S_k(n)ls_k(n)+O(n^(k-1)(log n)^(-A)), by induction from k=3 without circle method.
+2. Show int_2^(X-2)dx/((log x)log(X-x))=X/(log X)^2+2X/(log X)^3+O(X/(log X)^4).
+3. (a) By (16.4) show sum_(n<=X)c_q(n)<<q log q for q>1. (b) Show sum_(n<=X)S_3(n)=X+O(1).
+4. (Hooley 1998) (a) A fixed positive, x sufficiently large; nonzero integers a_1,a_2,a_3 not all same sign with |a_j|<=(log x)^A. [p. 131] Show count Υ(x;a) of solutions a_1 p_1+a_2 p_2+a_3 p_3=0, p_j<=x, satisfies Υ(x;a)~S(a)Ξ(x;a), where S(a)=sum_(q>=1)sum_(a=1..q,(a,q)=1)c_q(a_1 a)c_q(a_2 a)c_q(a_3 a)/φ(q)^3 and Ξ(x;a)=sum_(m_1,m_2,m_3<=x,a_1 m_1+a_2 m_2+a_2 m_3=0)1/((log m_1)(log m_2)(log m_3)). [note: last coefficient printed a_2 rather than a_3; lower bound m_i>1 not explicit in display.]
+- (b) For T(x) count triples p_1<p_2<p_3<=x primes in arithmetic progression, prove T(x)~Cx^2/(log x)^3, C=prod_(p>2)p(p-2)/(p-1)^2.
+
+### [p. 131] 18.2 Sums of two primes on average
+- Major arc computation suggests r_2(n)~S_2(n)ls_2(n) for even n->inf (unproved). Use von Mangoldt weights for mean-square analogue.
+
+#### [p. 132] Corollary 18.5
+- If n even not sum of two primes, ψ_2(n)<<n^(1/2)log n. Define E_1(X) count even X/2<n<=X with ψ_2(n)<S_2(n)n/2. Uniformly S_2(n)>>1 for even n, so counted n have |ψ_2(n)-S_2(n)n|>>n>>X. Theorem 18.4 => E_1(X)<<X/(log X)^A. Since E(X)<<1+sum_r E_1(X/2^r), conclusion.
+
+#### [p. 132] Lemma 18.6
+- By (18.13), S_2(n)=prod_p(1+c_p(n)/(p-1)^2); c_p(n)=-1 except finitely many p|n, so absolute convergence; expand:
+(18.15) S_2(n)=sum_(q=1..inf)(µ(q)^2/φ(q)^2)c_q(n).
+- By (4.7), S_2(n)-S_2(n,P)=sum_(q>Q)(µ(q)^2/φ(q)^2)c_q(n)<<sum_(q>P)φ(q)^(-2)sum_(d|(q,n))d as printed. [note: equality uses q>Q rather than q>P.]
+- [p. 133] Set q=dr, φ(q)>=φ(d)φ(r); RHS <<sum_(d|n)(d/φ(d)^2)sum_(r>P/d)1/φ(r)^2<<P^(-1)sum_(d|n)d^2/φ(d)^2.
+- f(n)=(sum_(d|n)d^2/φ(d)^2)^2. Thus sum_(n<=X)(S_2(n)-S_2(n,P))^2<<P^(-2)sum_(n<=X)f(n); suffices
+(18.16) sum_(n<=X)f(n)<<X(log X)^3.
+- f nonnegative multiplicative, f(p)=(1+(p/(p-1))^2)^2=4+O(1/p), f(p^k)<<k^2, so sum_(p<=x)f(p)log p<<x, prod_(p<=X)(1+f(p)/p+f(p^2)/p^2+...)<<(log X)^4, sum_(p^k,k>=2)f(p^k)k log p/p^k<inf. Apply Corollary 2.15. Alternative in Exercise 18.2.1(4).
+
+#### [p. 133] Theorem 18.4
+- S(α)=sum_(n<=X)Λ(n)e(nα), S(α)^2=sum_n ψ_2(n,X)e(nα), ψ_2(n,X)=ψ_2(n) for n<=X.
+[p. 134]
+(18.17) V(β)=sum_(0<=n<=X)e(nβ).
+- V(β)^2=sum_n w(n,X)e(nβ), w(n,X)=n+1 for n<=X. P,Q, major/minor arcs as in proof of Theorem 18.1; B may differ.
+- By Lemma 18.6, sum_(n<=X)(n+1)^2(S_2(n)-S_2(n,P))^2<<X^3(log X)^(3-2B), and sum_(n<=X)S_2(n)^2<<X. Thus suffices
+(18.18) sum_(0<=n<=X)(ψ_2(n)-S_2(n,P)(n+1))^2<<X^3(log X)^(-A)
+if
+(18.19) B>=(A+3)/2.
+- Parseval:
+(18.20) sum_(n=0..inf)(ψ_2(n,X)-S_2(n,P)w(n,X))^2=int_0^1 |S(α)^2-T(α)|^2 dα,
+where T(α)=sum_(n=0..inf)S_2(n,P)w(n,X)e(nα)=sum_(q<=P)(µ(q)^2/φ(q)^2)sum_(a=1..q,(a,q)=1)V(α-a/q)^2.
+- Cauchy: |T(α)|^2<<(sum_(q<=P)1/φ(q))(sum_(q<=P)φ(q)^(-2)sum_(a=1..q,(a,q)=1)|V(a/q)|^4)<<(log P)sum_(q<=P)φ(q)^(-2)sum_(a=1..q,(a,q)=1)||α-a/q||^(-4). [note: V(a/q) printed in middle expression instead of V(α-a/q).]
+- [p. 135] For q<=P,(a,q)=1, int_m ||α-a/q||^(-4)dα<<int_(1/Q)^inf β^(-4)dβ<<Q^3. Hence int_m|T|^2<<Q^3(log P)^2<<X^3(log X)^(2-3B).
+- Theorem 17.1 as for 18.1: max_m|S|<<X(log X)^(5/2-B/2). Then int_m|S|^4<=max_m|S|^2 int_0^1|S|^2<<X^3(log X)^(6-B).
+(18.21) int_m |S(α)^2-T(α)|^2 dα<<X^3(log X)^(6-B).
+- For α=a/q+β in M(q,a), T(α)=(µ(q)^2/φ(q)^2)V(β)^2+O(sum_(r<=P)(µ(r)^2/φ(r)^2)sum_(b=1..r,(b,r)=1,b/r!=a/q mod 1)||α-b/r||^(-2)) by (16.4).
+- For such b, ||a/q-b/r||>=1/(qr). Since |β|<=1/Q, sum_(b=1..r,(b,r)=1,b/r!=a/q mod 1)||α-b/r||^(-2)<<(qr)^2+sum_(m=1..r)(r/m)^2<<(qr)^2. Thus T(α)=(µ(q)^2/φ(q)^2)V(q)^2+O((log X)^(3B)) as printed. [note: V(q) inconsistent with previous line V(β).]
+- As in proof of Theorem 18.1, on M(q,a):
+(18.22) S(α)=(µ(q)/φ(q))V(β)+O(X exp(-c sqrt(log X))).
+- S(α)^2=(µ(q)^2/φ(q)^2)V(β)^2+O(X^2 exp(-c sqrt(log X))).
+- [p. 136] int_M |S^2-T|^2<<|M|X^4 exp(-c sqrt(log X))<<X^3(log X)^(-A). Combine (18.21),(18.20) => full sum in (18.20)<<X^3(log X)^(-A) if B>=A+6. Take B=A+6 (A>=0), satisfies (18.19), hence (18.18).
+
+#### [p. 136] 18.2.1 Exercises (statements, proofs not supplied)
+1. (Lavrik 1960) For positive integers k, T(X,k)=sum_(k<n<=X)Λ(n)Λ(n-k). Show sum_(k<=X)(T(X,k)-S_2(k)(X-k))^2<<X^3(log X)^(-A) for any fixed A.
+2. Show infinitely many pairs a,b with a,a+b,a+2b prime: (a) by already proved theorems; (b) circle method asymptotic count of 2p=p_1+p_2.
+3. S(α)=sum_(n<=X)Λ(n)e(nα). (a) Show sum_(a=1..q,(a,q)=1)S(a/q+β)=µ(q)S(β)+O(q(log qX)^2). (b) M(q,a)=[a/q-1/X,a/q+1/X]; show sum_(a=1..q,(a,q)=1)int_(M(q,a))|S(α)|dα>>1 if q squarefree and q<=X/(log X)^3. [p. 137] (c) Show int_0^1|S(α)|dα>>X^(1/2).
+4. f(n) of Lemma 18.6. (a) Explain sum_(n<=X)f(n)<<sum_(c,d<=X)(c^2 d^2/(φ(c)^2φ(d)^2))(X/[c,d]). (b) RHS=X sum_(c,d<=X)(cd/(φ(c)^2φ(d)^2))sum_(r|c,r|d)φ(r)=X sum_(r<=X)φ(r)(sum_(d<=X,r|d)d/φ(d)^2)^2. (c) Write d=rm, φ(d)>=φ(r)φ(m); bound by X sum_(r<=X)(r^2/φ(r)^3)(sum_(m<=X/r)m/φ(m)^2)^2. (d) Deduce (18.16).
+5. f multiplicative with f(2)=0, f(p)=1/(p-2) for p>2, f(p^r)=0 for r>1; C=2prod_(p>2)(1-1/(p-1)^2).
+(18.23) C sum_(d|n)f(d)=2prod_(p|n,p>2)(1+1/(p-1))prod_(p not dividing n,p>2)(1-1/(p-1)^2).
+- Equals S_2(n) if n even. (a) Show sum_(n<=X)S_2(n)=C sum_(m<=X/2)sum_(d|2m)f(d). (b) Deduce sum_(n<=X)S_2(n)=(1/2)CX sum_(d<=X/2)f(d)/d+O(sum_(d<=X/2)f(d)). [p. 138] (c) Show sum_(d>=1)f(d)/d=2/C. (d) Conclude sum_(n<=X)S_2(n)=X+O(log X).
+6. Corollary 3.14: for x>=4, count n<=x with n,n+r prime is <<S_2(r)x/(log x)^2 uniformly for even nonzero integers r. Deduce sum_(n<=x)(sum_(m=n+1..n+h)Λ(n+m))^2<<hx log x+h^2 x.
+
+### [p. 138] 18.3 Conditional estimates
+
+#### [p. 138] Corollary 18.8
+- Repeat derivation of Corollary 18.5 using Theorem 18.7 in place of 18.4.
+
+#### [p. 139] Corollary 18.9
+- Even n trivial, assume odd n. Put Δ(k)=ψ_2(k)-S_2(k)k.
+(18.24) ψ_3(n)=sum_(m<n)Λ(m)S_2(n-m)(n-m)+sum_(m<n)Λ(m)Δ(n-m).
+- Second sum <<(sum_(m<=n)Λ(m)^2)^(1/2)(n^(5/2)(log n)^5)^(1/2)<<n^(7/4)(log n)^3 by Cauchy and Theorem 18.7.
+- C,f from Exercise 18.2.1(5); by (18.23) first sum=C sum_(d<n)f(d)sum_(m<n,d|(n-m))Λ(m)(n-m)+O(n(log n)^2). Error accounts for m powers of 2, for which S_2(n-m)=0 but (18.23)<<log n.
+- If p|n,p|d and d|(n-m), Λ(m)!=0 forces m power of p. Discard these via error term => C sum_(d<n,(d,n)=1)f(d)int_1^n ψ(x;d,n)dx+O(n(log n)^2 sum_(d<n)f(d)).
+- For χ mod q on GRH, int_1^X ψ(x,χ)dx=-(1/(2πi))int_(2-i inf)^(2+i inf)(L'/L)(s,χ)X^(s+1)/(s(s+1))ds=E_0(χ)X^2/2-sum_ρ X^(ρ+1)/(ρ(ρ+1))-(1/(2πi))int_(1/4-i inf)^(1/4+i inf)(L'/L)(s,χ)X^(s+1)/(s(s+1))ds.
+- Sum over ρ <<X^(3/2)log 2q by Theorem 10.17. [p. 140] Integral <<X^(5/4)log 2q by Lemma 11.1 on Re s=1/4 under GRH.
+- If (d,n)=1, int_1^n ψ(x;d,n)dx=n^2/(2φ(d))+O(n^(3/2)log 2d). Hence first sum in (18.24)=(1/2)Cn^2 sum_(d<n,(d,n)=1)f(d)/φ(d)+O(n^(3/2)(log n)sum_(d<n)f(d)).
+- sum_(d<n)f(d)<<log n; sum_(d>n)f(d)/φ(d)<<n^(-1); C sum_(d>=1,(d,n)=1)f(d)/φ(d)=S_3(n). [note: tail bound as printed.] Thus first sum has required main term, error dominated by second sum bound.
+- As in this derivation, a version of Theorem 18.4 with prime weight 1 would give Theorem 18.1; alternatively adapt Theorem 18.1 to prove Corollary 18.9 directly.
+
+#### [p. 141] Lemma 18.10
+- Explicit formula (12.14) with T=X^2: ψ'(X,χ,β)=int_(2-)^X e(βx)dψ'(x,χ)=-sum_(|γ|<=X^2)I(β,γ)+int_(2-)^X e(βx)dE_1(x,χ)+int_(2-)^X e(βx)dE_2(x,X^2,χ).
+- (12.15) => E_1 integral <<(log qX)^2. E_2 integral=[e(βx)E(x,X^2,χ)]_(2-)^X-2πiβ int_2^X e(βx)E_2(x,X^2,χ)dx<<(log qX)^2 by (12.16),(12.17). [note: boundary term printed E not E_2.]
+
+#### [p. 141] Lemma 18.11
+- |γ|<=1: |I(β,γ)|<=int_2^X x^(-1/2)dx<<sqrt(X).
+- If |γ|>=10|β|U, use Theorem 16.1 with r(x)=x^(-1/2), θ(x)=2πβx+γ log x:
+(18.25) int_(U/2)^U e(βx)x^(-1/2+iγ)dx<<U^(1/2)/|γ|.
+- For |γ|>=10|β|X apply with U=X2^(-r) and sum over dyadic blocks to get third estimate.
+- Suppose 1<=|γ|<=10|β|X. Same sign β,γ, assume both positive by conjugation; θ'=2πβ+γ/x>=γ/x, so (18.25) again holds. [note: source leaves details of summing this case unstated.]
+- Opposite signs: x_0=-γ/(2πβ), J_1=[2,X] intersect [2,x_0/2], J_2=[2,X] intersect [x_0/2,2x_0], J_3=[2,X] intersect [2x_0,inf), I=I_1+I_2+I_3 respective integrals.
+- Cut J_1 dyadically, (18.25) gives I_1<<X/|γ| as printed. [note: X rather than X^(1/2); summing (18.25) only up to x_0/2 gives smaller bound needed for stated result.]
+- J_2: Theorem 16.3 with M≍|β|^(1/2)/|γ|^(1/2), µ≍β^2/|γ| (conjugation if needed) => I_2<<|β|^(-1/2).
+- U>=2x_0: Theorem 16.1 => int_U^(2U)e(βx)x^(-1/2+iγ)dx<<U^(-1/2)|β|^(-1). Sum dyadically => I_3<<|β|^(-1/2)|γ|^(-1/2). [p. 142] Text concludes I(β,γ)<<|β|^(-1/2).
+- Theorem 13.7 gives under GRH ψ'(x,χ)<<x^(1/2)(log qx)^2. Partial summation:
+(18.26) ψ'(X,χ,β)<<X^(1/2)(1+|β|X)(log qX)^2.
+
+#### [p. 142] Lemma 18.12
+- When |β|X<=1, (18.26),(18.27) comparable; when |β|X>1, (18.27) smaller by factor (|β|X)^(1/2).
+- Conjecture:
+(18.28) ψ'(X,χ,β)<<X^(1/2+ε)(log q)^2.
+- Assume |β|<=1 (else trivial). By Lemma 18.11, sum_(|γ|<=X^2)I(β,γ)<<sum_(|γ|<=1)X^(1/2)+sum_(1<|γ|<=10|β|X)|β|^(-1/2)+sum_(1<|γ|<=X^2)X^(1/2)|γ|^(-1).
+- Theorem 10.17: # zeros with t<γ<=t+1 <<log qτ. Thus RHS <<(X^(1/2)+|β|^(1/2)X)(log qX)^2; use Lemma 18.10.
+
+#### [p. 142] Theorem 18.7
+- V,w,S_2(n,P),ψ_2(n,X),S(α),T(α) as for Theorem 18.4; now P=Q=floor(X^(1/2)). F_Q={a/q:1<=a<=q,(a,q)=1,q<=Q}. Neighbors a'/q'<a/q<a''/q'' in F_Q, define M(q,a)=[(a+a')/(q+q'),(a+a'')/(q+q'')) on T. Arcs partition T; no minor arcs.
+- [p. 143] By method of Theorem 18.4 (including truncation Lemma 18.6) suffices
+(18.29) int_0^1 |S(α)^2-T(α)|^2 dα<<X^(5/2)(log X)^5.
+- On M(q,a), W(α)=(µ(q)/φ(q))V(α-a/q). T(α)-W(α)^2<<sum_(r<=Q)φ(r)^(-2)sum_(b=1..r,(b,r)=1,b/r!=a/q mod 1)||α-b/r||^(-2).
+- For R/2<r<=R<=Q, α outside M(r,b), so ||α-b/r||>=1/(r(r+r'))>=1/(2rQ)>=1/(2RQ), with relevant neighbor b'/r'. Distinct b_1/r_1,b_2/r_2 spaced >=1/(r_1r_2)>=1/R^2. Hence sum_(R/2<r<=R)sum_(b=1..r,(b,r)=1,b/r!=a/q mod 1)||α-b/r||^(-2)<<R^2 Q^2+sum_(k>=1)(k/R^2)^(-2)<<R^2 Q^2.
+- Weighted by φ(r)^(-2) gives <<Q^2(log log Q)^2 per dyadic block, T(α)-W(α)^2<<X(log X)^2. Thus suffices
+(18.30) int_0^1|S(α)^2-W(α)^2|^2 dα<<X^(5/2)(log X)^5.
+- For α=a/q+β in M(q,a), definition (9.3) Gauss sums and character orthogonality (4.15):
+(18.31) (1/φ(q))sum_(χ mod q)τ(conj χ)χ(b)=e(b/q) if (b,q)=1, 0 otherwise.
+- [p. 144] Set b=an, multiply by Λ(n)e(nβ) and sum n<=X: S(α)=(1/φ(q))sum_χ τ(conj χ)χ(a)ψ(X,χ,β)+O(sum_(n<=X,(n,q)>1)Λ(n)).
+(18.32) S(α)-(µ(q)/φ(q))V(β)=(1/φ(q))sum_χ τ(conj χ)χ(a)ψ'(X,χ,β)+O((log qX)^2).
+- Lemma 18.12 and |τ(χ)|<=sqrt(q) => <<q^(1/2)(X^(1/2)+|β|^(1/2)X)(log X)^2<<(q^(1/2)X^(1/2)+Q^(-1/2)X) as printed, since |β|<=1/(qQ). [note: printed second bound omits logarithm and has unmatched parenthesis.]
+(18.33) S(α)-W(α)<<X^(3/4)(log X)^2 uniformly in α.
+- Parseval: int_0^1|S|^2=sum_(n<=X)Λ(n)^2<<X log X. Also int_0^1|W|^2<<sum_(q<=Q)φ(q)^(-2)sum_(a=1..q,(a,q)=1)int_0^1 min(X^2,||β||^(-2))dβ<<X sum_(q<=Q)φ(q)^(-1)<<X log X.
+- By (18.33), int_0^1|S^2-W^2|^2<<X^(3/2)(log X)^4 int_0^1|S+W|^2<<X^(5/2)(log X)^5 => (18.30).
+
+#### [p. 144-145] Possible improvements to Theorem 18.7
+- Expect cancellation in χ-sum (18.32), and stronger bound than Lemma 18.12. Expected S(α)-W(α)<<X^(1/2+ε) uniformly would imply
+(18.34) sum_(n<=X)(ψ_2(n)-S_2(n)n)^2<<X^(2+ε).
+- Orthogonality in (18.32) yields
+(18.35) sum_(a=1..q,(a,q)=1)|S(a/q+β)-(µ(q)/φ(q))V(β)|^2<<q(log xQ)^4+(1/φ(q))sum_χ|τ(χ)|^2|ψ'(X,χ,β)|^2.
+- Lemma 18.12 bounds this by
+(18.36) <<(qX+q|β|X^2)(log qX)^4.
+- For |β|<=q^(-1)X^(-1/2), q<=X^(1/2), uniformly <<X^(3/2)(log X)^4, rather than X^2(log X)^4 from individual (18.33).
+- For (a,q)=1, a/q+β in M(q,a) iff -1/(q(q+q'))<=β<=1/(q(q+q'')) (source includes right endpoint here). Endpoints depend on a; enlarge to M*(q,a)=(a/q-1/(qQ),a/q+1/(qQ)).
+- Thus int_0^1|W(S-W)|^2<=sum_(q<=Q)φ(q)^(-2)sum_(a=1..q,(a,q)=1)int_(-1/(qQ))^(1/(qQ)) |V(β)|^2|S(a/q+β)-(µ(q)/φ(q))V(β)|^2 dβ.
+- [p. 146] (18.36) => <<sum_(q<=Q)φ(q)^(-2)int_0^1 min(X^2,β^(-2))(qX+qβX^2)(log X)^4 dβ<<X^2(log X)^5 sum_(q<=Q)qφ(q)^(-2).
+(18.37) int_0^1|W(α)(S(α)-W(α))|^2 dα<<X^2(log X)^6.
+- To improve Theorem 18.7 it suffices to improve bound for int_0^1|S(S-W)|^2, or equivalently int_0^1|S-W|^4. These estimates remain to be established.
+
+#### [p. 146] Corollary 18.14
+- Integrate (18.35) and use Theorem 18.13.
+
+#### [p. 146] Theorem 18.13
+- δX<=1: Lemma 18.12 suffices. Assume δX>=1; can assume δ<=1 since int_0^1|ψ'(X,χ,β)|^2dβ<<X log X (Parseval).
+- Lemma 18.10 gives int_(-δ)^δ|ψ'|^2<<int_(-δ)^δ |sum_(|γ|<=X^2) I(β,γ)|^2 dβ+δ(log qX)^4.
+- For |γ|>=10δX, Lemma 18.11 => I(β,γ)<<X^(1/2)/|γ|. [p. 147] Thus int_(-δ)^δ|sum_(10δX<|γ|<=X^2)I(β,γ)|^2 dβ<<δX(log qX)^4 by zero count.
+- For |γ|<=10δX, int_(-δ)^δ|sum I|^2<=int_(-inf)^inf|sum_(|γ|<=10δX)int_2^X e(βx)x^(-1/2+iγ)dx|^2 dβ=int_2^X|sum_(|γ|<=10δX)x^(iγ)|^2 dx/x by Plancherel.
+- x=e^y. For T>=1, int_Y^(Y+1)|sum_(|γ|<=T)exp(iγy)|^2dy<<sum_(|γ|,|γ'|<=T)min(1,1/|γ-γ'|). For given γ, inner sum <<(log qT)^2 by Theorem 10.17; number of γ <<T log qT => <<T(log qT)^3.
+- Take T=10δX, sum over <<log X intervals in y => int_(-δ)^δ |sum_(|γ|<=10δX)I(β,γ)|^2 dβ<<δX(log qX)^4; combine.
+
+#### [p. 147] 18.3.1 Exercises (statements, proofs not supplied)
+1. M(q,a),M*(q,a) as in proof of (18.37). (a) Show if a/q,a'/q' neighbors in F_Q then M*(q,a),M*(q',a') overlap. (b) If neighbors, a/q not in M*(q',a'). (c) Every α in at least one, at most two arcs M*(q,a).
+2. [p. 148] (a) Introduce appropriate weights before expansion/integration to show int_Y^(Y+1)|sum_(|γ|<=T)exp(iγy)|^2dy<<T(log qT)^2, γ imaginary parts of zeros of L(s,χ), χ mod q. (b) In proof of Theorem 18.13, show int_(-δ)^δ|sum_(|γ|<=10δX)I(β,γ)|^2 dβ<<δX(log qX)^3.
+
+### [p. 148] 18.4 A lower bound for the error term
+
+#### [p. 148] Theorem 18.15
+- Lemma 18.6 => sum_(N<n<=2N)(n+1)^2(S_2(n)-S_2(n,Q))^2 r^(2n)<<Q^(-2)r^(2N)N^3(log N)^3. Put N=2^k R, sum over k: sum_(n>=1)(n+1)^2(S_2(n)-S_2(n,Q))^2 r^(2n)<<Q^(-2)R^3(log R)^3.
+- [p. 149] sum_(n>=1)S_2(n)^2 r^(2n)<<R, hence sum_(n>=1)(S_2(n)n-S_2(n,Q)(n+1))^2 r^(2n)<<Q^(-2)R^3(log R)^3.
+- Take Q=R^κ, 1/2<κ<1. Text says suffices to prove sum_(n>=1)(ψ_2(n)-S_2(n,Q)(n+1))^2>>R^2(log R)^2. [note: missing factor r^(2n) in this display; the preceding and theorem's sums are weighted, and following Parseval identity uses radial weights.]
+- By Parseval LHS=T_2, where T_k=int_0^1|S(α)^2-sum_(q<=Q)(µ(q)^2/φ(q)^2)sum_(a=1..q,(a,q)=1)(1-r e(α-a/q))^(-2)|^k dα, S(α)=sum_(n>=1)Λ(n)r^n e(nα).
+- Cauchy T_2>=T_1^2. Triangle inequality as printed: T_1>=int_0^1|sum_(n>=1)Λ(n)r^n e(nα)|dα-sum_(q<=Q)(µ(q)^2/φ(q)^2)sum_(a=1..q,(a,q)=1)int_0^1|1-r e(α-a/q)|^(-2)dα=sum_(n>=1)Λ(n)^2 r^(2n)-sum_(q<=Q)(µ(q)^2/φ(q)^2)(1-r^2)^(-1).
+- [note: first integral printed with modulus to power 1 rather than 2; resulting equality also omits φ(q) from a-sum, so denominator φ(q)^2 conflicts with stated evaluation below.]
+- First sum=(1/2)R log R+O(R); sum over q=(1/2)R log Q+O(R) by Exercise 1.2.1.17. Hence T_1>=(1/2)R log(R/Q)+O(R)>>R log R as stated. Thus T_2>>R^2(log R)^2.
+- [note: Parseval for T_2 includes coefficient at n=0 in approximate series, while theorem sum begins n=1; source does not explicitly discuss its contribution.]
+
+#### [p. 148] Corollary 18.16
+- Stated following Theorem 18.15; proof not separately supplied in source. [note: derivation from weighted to unweighted Ω bound not given separately in source.]
+
+[p. 149] End of §18.4; resume §18.5 on p. 150.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -896,6 +1144,8 @@ B_1(z)=z-1/2, coincides with sawtooth except at integers. (d) For c>1 explain Σ
 [p. 71] Type I sums need UV substantially below N, Type II savings over trivial Δ(M)<<N^(1/2) need only a logarithmic power for o(N); balance parameters. [p. 73] General bilinear norm may overestimate specific coefficients; spectral-radius bound may be far from sharp. Consider splitting S_2 for large t. [p. 75] Exercise 17.1.1(5): lower bound on general Δ(M) prevents a power better than N^(3/4) for unimodular f by this method. [p. 87-88] Refined Type II blocks improve if nondiagonal estimates are large compared with M and get smaller for 0<|j-k|=o(K); diagonal grows with R. [p. 88] Infinitely many primes n^2+1 open; conjectural asymptotic C li(x), (17.42). [p. 89] Range a<12/11 of Piatetski-Shapiro theorem can be relaxed somewhat; extent uncertain in source, and floor(n^2) contains no primes. [p. 96] Aim to improve conditional squarefree error O(x^(1/3+ε)) by nontrivial bound for S(x,y) with y>x^(1/3); Exercise 17.3.1(5k) gives RH-conditional exponent 9/28+ε.
 
 [p. 100] Smoothing estimate Lemma 17.4 optimal in order; Theorem E.5 available for sharp constants. [p. 102-103] (17.63) heuristic typical size of |T_J|, compared to exact second moment (17.64). [p. 115] Improving (17.92) to trivial bound in indicated range cannot improve final estimate because (17.93) smaller than (17.87). [p. 117] Digit-sum signs atypical relative to independent random signs. [p. 119] Notes record Rivat–Wu improvement to 243/205 and general base-q digit-sum theorem of Mauduit–Rivat, as well as linear recurrence of order k for even moments (2018); these are source-era results, not updated claims. Near-diagonal restriction via differencing alternative to partition into K_r.
+
+[p. 125] S_3(n)=0 for even n and ≍1 for odd n, so every sufficiently large odd n is a sum of three primes. [p. 131] Conjecture r_2(n)~S_2(n)ls_2(n) as even n->inf; mean-square estimates established, not pointwise. [p. 142] Conjectural (18.28) improves Lemma 18.12. [p. 144-146] Pointwise cancellation in character sum (18.32) and improved individual estimates would give S-W<<X^(1/2+ε) and (18.34); mean-square cancellation in a and β is available (18.35)-(18.37), Theorem 18.13, but improved fourth moment int_0^1|S-W|^4 remains to be established. Exercise 18.3.1(2) suggests logarithmic improvement using weights. [p. 148] Theorem 18.15 and Corollary 18.16 give a lower bound against proposed upper estimates.
 
 ## Cites
 
@@ -940,3 +1190,13 @@ B_1(z)=z-1/2, coincides with sawtooth except at integers. (d) For c>1 explain Σ
 [p. 115] §5.2: Abel's theorem for Exercise 17.4.1(1). [p. 117] MMR18 Mauduit–Montgomery–Rivat 2018 (exercise heading has 2010): fourth moment recurrence and general recurrence in Notes.
 [p. 118] RCV77a,RCV77b Vaughan 1977a,b: (17.6), Type I/II terminology; RCV75 Vaughan 1975: (17.4); PG68 Gallagher 1968: related identity; DRHB82 Heath-Brown 1982: generalized identity; IMV37b Vinogradov 1937b, IMV54 Vinogradov 1954: earlier exponential sum bounds.
 [p. 119] ASB61 Besicovitch 1961 and BC63 Bateman–Chowla 1963: vanishing rational-point sums; H&L22 Hardy–Littlewood 1922: Conjecture E; P-S53 Piatetski-Shapiro 1953: Theorem 17.2; RW01 Rivat–Wu 2001: improved range; Gel67 Gel'fond 1967/1968: digit-sum question; MauRiv10: general theorem; unpublished exposition of Green: proof of binary special case; DMR20 Drmota–Mauduit–Rivat 2020: further base-digit work.
+
+[p. 124] Theorem 4.1: Ramanujan sums, multiplicativity and prime values; Vinogradov 1937: Theorem 18.1.
+[p. 125-128] Theorem 17.1: minor-arc bound for weighted prime sums (18.4); (16.4): geometric sum bound for Lemma 18.3; Dirichlet rational approximation, Chebyshev estimate and Parseval: (18.5); Corollary 11.21 (Siegel–Walfisz): (18.7); Theorem 4.1: Euler product of singular series.
+[p. 130-131] CH98 Hooley 1998: Exercise 18.1.1(4).
+[p. 132-133] (4.7): divisor expression for Ramanujan sum; Corollary 2.15: mean value of nonnegative multiplicative f in (18.16).
+[p. 134-136] Parseval, (16.4), Theorem 17.1, and major-arc estimate from Theorem 18.1: (18.20)-(18.22); AFL60 Lavrik 1960: Exercise 18.2.1(1).
+[p. 138] Corollary 3.14: upper bound for prime pairs in Exercise 18.2.1(6).
+[p. 139-140] Exercise 18.2.1(5): f,C and (18.23); Theorem 10.17: zero counts; Lemma 11.1: bound on logarithmic derivative on Re s=1/4 under GRH.
+[p. 141] Explicit formula (12.14)-(12.17): Lemma 18.10; Theorems 16.1,16.3: Lemma 18.11. [p. 142] Theorem 13.7: ψ'(x,χ) bound under GRH; Theorem 10.17: zero counts in Lemma 18.12.
+[p. 143-146] (9.3), (4.15): Gauss sums and character orthogonality, (18.31),(18.32),(18.35); Parseval: norms of S,W; (16.4): V bound. [p. 147] Plancherel and Theorem 10.17: Theorem 18.13. [p. 149] Exercise 1.2.1.17: sum over q in lower-bound proof; Lemma 18.6, Parseval and Cauchy: Theorem 18.15.
