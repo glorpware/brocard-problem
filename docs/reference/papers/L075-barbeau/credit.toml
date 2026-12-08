@@ -1,0 +1,16 @@
+key = "L075"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "E. J. Barbeau, Consecutive integer products close to squares (exercises). https://www.math.toronto.edu/barbeau/consecintegers.pdf"
+title = "Consecutive integer products close to squares"
+url = "https://www.math.toronto.edu/barbeau/consecintegers.pdf"
+license = "terms of the source page (see url)"
+pages = "L075-barbeau.pdf, 7 pages"
+sha256 = "827c9c555e8d1f9897f3bebbc26d0b2d37ad35e94faab62cfd7302fdd371ec58"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-7"  # pages covered, e.g. "1-12"
+from_file = "L075-barbeau.pdf"
