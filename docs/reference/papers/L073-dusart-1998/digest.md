@@ -1,4 +1,4 @@
-L073 | pp 1-70 of 173 | partial
+L073 | pp 1-87 of 173 | partial
 
 # Autour de la fonction qui compte le nombre de nombres premiers
 
@@ -175,6 +175,42 @@ holds if 1/109<=l/k<=109 and k,l>=3.
 
 [p. 70] **Proposition 2.4.** In Definition 2.4, it is enough to calculate ρ*(x) for x=p-1 to verify (2.1). For k>=1, trivially p_(k+1)>=p_k+1, then p_(k+2)>=p_k+4, p_(k+3)>=p_k+6, p_(k+4)>=p_k+10, p_(k+5)>=p_k+12, ..., p_(k+31)>=p_k+130. [note: Definition 2.4 is a forward reference, not yet covered; intermediate inequalities are ellipsized in source.]
 
+[p. 73] §2.1.5.
+**Theorem 2.6.** For every x and every y with x<=y<=(7/5)x log x loglog x, π(x+y)<=π(x)+π(y).
+
+[p. 74] **Proposition 2.5.** For almost every pair (x,y), π(x+y)<=π(x)+π(y).
+
+**Definition 2.1.** A k-tuple is a vector (a_1,a_2,...,a_k) of k distinct ordered integers. Its size is k and its length l=a_k-a_1+1.
+
+**Definition 2.2.** A k-tuple is admissible if for every prime there is at least one congruence class containing none of its elements.
+
+[p. 75] **Definition 2.3.** A super-dense admissible k-tuple of length l is admissible, of size k>=2, and denser than the beginning of the sequence of primes: k>π(l).
+
+**Definition 2.4.** ρ*(x)=max_k{k-tuple admissible of length x}, i.e. maximum size of an admissible tuple of length x.
+
+**Lemma 2.1.** If f(t)~t/log t as t->inf, then T=o(t) iff f(T)=o(f(t)).
+
+[p. 76] **Lemma 2.2.** Let t be an integer. Let T be such that removing from [1,t] one congruence class j_i modulo p_i for each p_i<=T finally leaves the empty set. One can choose T=o(t).
+
+[p. 78] **Lemma 2.3.** Define T as in Lemma 2.2. Given an integer a>0, there exists an integer b such that each term of b+a,b+2a,...,b+ta is divisible by a prime p<=T.
+
+**Lemma 2.4.** Let N be a positive integer. There exists x_0=x_0(N) such that for every integer x>=x_0, every real y and every integer a>0, there is an arithmetic progression of common difference a:
+(a) of length t=floor(2N log x);
+(b) whose first term b+a lies in (y,y+x];
+(c) all of whose terms are divisible by primes <=(log x)/N.
+
+[p. 79] **Lemma 2.5.** The residual set is admissible for sufficiently large x.
+
+**Lemma 2.6.** The cardinality of the residual set exceeds π(x) by an asymptotic quantity greater than (log 2-2/N)x/log^2 x.
+
+[p. 80] **Theorem 2.7.** The residual set constructed from an interval of length x is a super-dense admissible k-tuple for sufficiently large x.
+
+**Corollary 2.3.** limsup_(n->inf) (p_(n+1)-p_n)/log p_n=+inf.
+
+[p. 82] **Conjecture 2.2 (k-tuples conjecture).** Every admissible k-tuple is realized infinitely often, with number of occurrences up to x an Ω(x/log^k x).
+
+**Conjecture 2.3.** π(x+y)<=π(x)+π(y) for x,y>=2. (Hardy–Littlewood's second conjecture; incompatible with Conjecture 2.2.)
+
 ## Notation
 
 [p. 8–13] p prime, p_k kth prime (p_1=2), log natural; source ln_2 x denotes loglog x, not log^2 x. θ(x)=sum_(p<=x) log p; ψ(x)=sum_(p,ν:p^ν<=x) log p (ν positive integer); π(x)=sum_(p<=x)1; Li(x)=lim_(ε->0)(int_0^(1-ε)dt/log t+int_(1+ε)^x dt/log t). f~g means lim_(x->inf)f(x)/g(x)=1.
@@ -202,6 +238,12 @@ A: all nontrivial zeros with 0<γ<=A have β=1/2; choose A such that N(A)=F(A). 
 [p. 50–54] S_k=sum_(i=1..k)p_i; [n/2] integer part of n/2. s(k)=(k^2/2)(log k+loglog k-3/2), f(k)=s(k)-k log k in Lemma 1.7.
 
 [p. 59–70] Chapter 2 citation numbers start again at [1]. γ=l/k in Theorem 2.4, and y/x in ray formulation. Throughout §2.1.3 take y<=x by symmetry. p(k,coeff)=k(log k+loglog k-coeff). h_1,h_2 defined in proof of Theorem 2.4. Prime-index expression p_(γk) implicitly requires integral index, as in l=γk in source. ρ*(x) in Proposition 2.4 refers to Definition 2.4 later in chapter.
+
+[p. 70–74] m(x,c),M(x,d): lower and upper bounds on π(x). π(x,c)=(x/log x)(1+1/log x+c/log^2 x). In the second-order argument d=1.8,c=2.51 (note reversal of roles of c,d from first-order argument), y=xg(x), g(x)=O(log x loglog x). Δ first denotes π(x)+π(y)-π(x+y), later π(x,d)+π(y,d)-π(x+y,c), a lower bound. A,B,C auxiliary expressions in proof of Theorem 2.6. A_1,A_2 planar areas in proof of Proposition 2.5.
+
+[p. 74–79] k-tuple K=(a_1,...,a_k), length l=a_k-a_1+1, ρ*(x) as Definition 2.4. T is a prime cutoff for covering [1,t] by one residue class per prime. In Lemma 2.2, M>=3, C_M=prod_(M<p<exp(M))(1-1/p); ψ(x,y)=#{n<=x:P^+(n)<=y} (de Bruijn smooth-number counting function, distinct from Chebyshev ψ), P^+(n) largest prime factor of n, u=log t/log M. Residual set (§2.2.2): integers in (-x/2,x/2), for integers x,N with N>=3, after removing all multiples of primes <x/(N log x). Here N is a fixed parameter, not the cardinality variable N of Lemma 2.2.
+
+[p. 81–84] Integer t realizes K iff all t+a_i are prime. Shift first offset to zero: p=t+a_1 realizes (0,b_2,...,b_k), b_i=a_i-a_1. P_x(K)=number of integers <x realizing K; ~_c denotes conjectural asymptotic equivalence. M in §2.2.4 is the prime cutoff for admissible shifts.
 
 ## Proofs
 
@@ -723,6 +765,147 @@ p_(k+γk-1)-p_k-p_(γk)>=k[log(1+γ-1/k)+log(1+log(1+γ-1/k)/log k)-1.8741 loglo
 - Example p_(k+3)>=p_k+6: use for all x>=2, π(x+6)<=π(x)+π(6); y=6=p_4-1, Proposition 2.2 gives p_k+p_4-1<=p_(k+4-1).
 - Other listed differences follow by this method with corresponding values of y; source gives no detailed computations for other offsets on this page. [note: Definition 2.4 not yet covered.]
 
+[p. 70] §2.1.5, direct π bounds.
+- Set y=γx, Δ=π(x)+π(y)-π(x+y)>=m(x,c)+m(y,c)-M(x+y,d).
+- For m(x,c)=(x/log x)(1+c/log x), M(x,d)=(x/log x)(1+d/log x), or m=x/(log x-c), M=x/(log x-d), lim_(x->inf)[m(x,c)+m(γx,c)-M((1+γ)x,d)]=sign(-(d-c)(1+γ)+(1+γ)log(1+γ)-γ log γ)inf.
+[p. 71]
+- First-order c=1,d=1.1 less effective than preceding results.
+- Second-order π(x,d)<=π(x)<=π(x,c) for sufficiently large x, d=1.8,c=2.51 <= Theorem 1.10 (parts 6–7).
+- Set y=xg(x), g(x)=O(log x loglog x). Δ=π(x,d)+π(xg,d)-π(x+xg,c)
+=x/log x+x/log^2 x+dx/log^3 x+xg/log(xg)+xg/log^2(xg)+dxg/log^3(xg)-[(x+g)/log(x+g)+(x+g)/log^2(x+g)+c(x+g)/log^3(x+g)]. [note: x+g instead of x+xg in final bracket as printed.]
+- 1/(1+u)<=1-u+u^2 gives (x+xg)/log(x+xg)<=x/log x[1-log(1+g)/log x+log^2(1+g)/log^2 x]+xg/log(xg)[1-log(1+1/g)/log(xg)+log^2(1+1/g)/log^2(xg)].
+- 1/(1+u)^2<=1-2u+3u^2 gives (x+xg)/log^2(x+xg)<=x/log^2 x[1-2log(1+g)/log x+3log^2(1+g)/log^2 x]+xg/log^2(xg)[1-2log(1+1/g)/log(xg)+3log^2(1+1/g)/log^2(xg)].
+- Combine:
+Δ>=dx/log^3 x+dxg/log^3(xg)-c(x+xg)/log^3(x+xg)+x log(1+g)/log^2 x-x log^2(1+g)/log^3 x+xg log(1+1/g)/log^2(xg)-xg log^2(1+1/g)/log^3(xg)
+[p. 72]
++2x log(1+g)/log^3 x-3x log^2(1+g)/log^4 x+2xg log(1+1/g)/log^3(xg)-3xg log^2(1+1/g)/log^4(xg).
+- Dominant terms printed as x[dx/log^3(xg)-c(1+g)/log^3(x+xg)+log(1+g)/log^2 x+1/log^2(xg)]. [note: dx in first numerator conflicts with preceding dxg term after dividing by x.]
+- As x->inf, require (d-c)g(x)/log x+log(1+g(x))>=0 for Δ>=0, i.e. choose 1<=g(x)<=log x loglog x/(c-d).
+- For real g∈[109,log x loglog x/(c-d)] put (as printed):
+A=d/log^3(xg)+cg/log^3(x+xg)+log(1+g)/log^2 x,
+B=-c/log^3(x+xg)+g log(1+1/g)/log^2(xg)+d/log^3 x-g log^2(1+1/g)/log^3(xg)+2g log(1+1/g)/log^3(xg)-3g log^2(1+1/g)/log^4(xg),
+C=-log^2(1+g)/log^3 x-3log^2(1+g)/log^4 x+2log(1+g)/log^3 x.
+[note: printed A lacks g in first numerator and has +cg, inconsistent with partition of preceding Δ/x.]
+- d-c<0 => A>=(1/log^2(xg))[(d-c)/log x+log(1+g)] (as printed; missing g relative to next line).
+- F(g)=(d-c)g/log x+log(1+g). F'=0 at g=log x/(c-d)-1; increasing on [109,log x/(c-d)-1], decreasing thereafter. Minimum on specified interval printed as min(log 110+(d-c)/log x, log(loglog x/(c-d)+1/log x)). [note: first endpoint lacks factor 109.]
+[p. 73]
+- 1/g-1/(2g^2)<=log(1+1/g)<=1/g => g log(1+1/g)>=1-1/(2g) and g^2 log(1+1/g)<=1/g (as printed; the latter is not valid for g in this range).
+- B log^3(xg)>=-c+(1-1/(2g))log(xg)-1/g+2(1-1/(2g))-3/(g log(xg)).
+- B log^2(xg)>=1-1/(2g)-c/log x-3/log^2 x.
+- x_0 satisfies 109=(7/5)log x_0 loglog x_0, x_0≈0.4*10^11. For x>=x_0, 2-(3/log x)log(1+g)>0 => C>=-log^2(1+g)/log^3 x.
+- Δ/x>=A+B+C>=[log(loglog x_0/(c-d)+1/log x_0)]/log^2(xg)-log^2(1+g)/log^3 x+(1/log^2(xg))[1-1/(2g)-c/log x-3/log^2 x]>=0 for x>=x_0.
+- Evaluate at g=log x loglog x/(c-d) since final minorant decreasing in g (asserted).
+**Theorem 2.6.**
+- Preceding calculation, 1/(c-d)=1/0.71>7/5, and preceding Theorem 2.5 covers the smaller ratio range. [note: printed theorem gives no explicit x>=3 or x>1 hypothesis. The preceding calculation is restricted to x>=x_0 and g>=109, with x_0 chosen for the stated ratio; for smaller x the author relies on preceding region results. Proof not independently validated.]
+
+[p. 73–74] **Proposition 2.5.**
+- For fixed x_0, compare region above diagonal y>=x, below y<=(7/5)x log x loglog x, within square x,y<=x_0, with upper half of square. Set g(t)=(7/5)t log t loglog t.
+- A_1=int_0^(g^(-1)(x_0))(g(t)-t)dt+int_(g^(-1)(x_0))^x_0(x_0-t)dt ~ x_0^2/2-(x_0^2/2)g^(-1)(x_0)/x_0.
+- A_2=x_0^2/2.
+- Symmetry gives fraction 1-5/(7 log x_0 loglog x_0) of pairs x,y<=x_0 satisfying subadditivity, in the stated asymptotic calculation. Limit as x_0->inf gives almost all pairs. [note: integral from 0 uses loglog t outside its real domain; only large-t asymptotic matters. Source writes ~ for the area estimate and then states the fraction without an error term.]
+
+[p. 74] §2.2.1.
+**Definition 2.1.** k ordered distinct integers; length includes endpoints.
+**Definition 2.2.**
+- (0,2,4) not admissible: modulo 2 residue 1 absent, but all 3 residues present modulo 3.
+- (0,2,6,8,12), length 13, admissible.
+- Check every prime p<=k for a missing residue; p>k automatic by pigeonhole.
+[p. 75]
+**Definition 2.3.** Example (0,2,6,8,12) not super-dense.
+**Definition 2.4.** ρ*(x) computed exactly for x<=146; ρ*(x)<=π(x) there. Seek ρ*(x)>π(x) for sufficiently large x.
+
+**Lemma 2.1.**
+- For every 0<A<1<B, exists M such that t>M => A t/log t<f(t)<B t/log t.
+- If T=o(t), for any ε>0 choose t_0 such that T<=εt for t>t_0. ε'=εB/A. Source asserts f increasing for t>exp(1); f(T)<=f(εt)<=B εt/log(εt)<=B εt/log t<=(εB/A)A t/log t<=ε'f(t). [note: f(t)~t/log t does not imply monotonicity, and the inequality replacing log(εt) by log t is reversed for ε<1.]
+[p. 76]
+- Converse: choose ε'=εB/A<1. f(T)<=εf(t) eventually => A T/log T<f(T)<=f(t)<εB t/log t (middle factor ε missing as printed).
+(2.10) T/log T<=εB t/(A log t)<=(εB/A)t/log(t εB/A).
+- g(x)=x/log x strictly increasing for x>=exp(1), so g(T)<=g(ε't) => T<=ε't. Thus for every 0<ε'<=1, exists t_1 such that t>=t_1 => T<=ε't, i.e. T=o(t).
+
+**Lemma 2.2.**
+- M>=3 fixed, C_M=prod_(M<p<exp(M))(1-1/p).
+- Let t_0 smallest t such that all t>=t_0 satisfy π(t/M)>=ψ(t,exp(M))-ψ(t,M).
+- u=log t/log M, t=M^u. PNT: π(t/M)=π(M^(u-1))~M^(u-1)/((u-1)log M)~M^(u-1)/log t.
+- Author identifies difference ψ(t,exp(M))-ψ(t,M) with count of integers <=t all of whose prime factors are in (M,exp(M)). Each exponent α satisfies M^α<=t => 0<=α<=u; thus difference <<(u+1)^(π(exp(M))-π(M)). [note: smooth-number difference actually counts integers with largest prime factor between the bounds, not necessarily every factor in that interval; equality and exponent estimate as printed.]
+[p. 77]
+- Fixed M, t->inf: (u+1)^(π(exp(M))-π(M))<<M^(u-1)/log t, hence desired t_0 (for the estimate just used).
+- Step 1: remove residue 0 for primes 1<=p<=M and exp(M)<=p<=t/M. Source identifies remainder as (a) primes >t/M and (b) integers all prime factors in (M,exp(M)); N=card(a)+card(b); card(b)=#{n<=t:n=prod_(M<p_i<exp(M))p_i^α_i}=ψ(t,exp(M))-ψ(t,M). For t>=t_0, N=π(t)-π(t/M)+card(b)<=π(t). [note: same smooth-number identification as above; inclusion of n=1 also not explicit in difference.]
+- Step 2: for each M<p<exp(M), choose most populated residue class among remaining elements. At least N/p removed at first step; at most N(1-1/p) remain. Repeat with current remaining size => at most NC_M remain.
+- Step 3: remove remaining NC_M points individually, assigning one fresh prime p_i>t/M and class j_i≡n (mod p_i) to each point.
+- Number of primes used <=π(t/M)+C_Mπ(t)~(1/M+C_M)π(t). Mertens: C_M~log M/M as M->inf. Choose M arbitrarily large, then t sufficiently large => π(T)=o(π(t)) by taking successive fresh primes.
+[p. 78]
+- Lemma 2.1 for π => T=o(t).
+
+**Lemma 2.3.**
+- Classes j_i mod p_i cover [1,t] by Lemma 2.2.
+- CRT solves c≡-j_i (mod p_i), i=1..π(T).
+- For each n∈[1,t], some n≡j_i mod p_i => n+c divisible by p_i<=T; therefore a(n+c) divisible by same p_i. Set b=ca.
+
+**Lemma 2.4.**
+- Lemma 2.2: T=o(t) => for c=1/(2N^2), exists A>0 such that t>=A => T<=ct.
+- x>=exp(A/(2N))=x_0(N), t=floor(2N log x), Lemma 2.3 gives progression b+a,...,b+ta with prime divisors <=T<=t/(2N^2)=floor(2N log x)/(2N^2)<=(log x)/N. (a),(c).
+[p. 79]
+- Translate by any multiple of prod_(p<=log x/N)p; preserves (a),(c). Product=exp(sum_(p<=log x/N)log p)=exp(θ(log x/N))=exp((log x/N)(1+o(1)))=x^((1+o(1))/N) by PNT. Thus first term can be translated into any interval of length x, giving (b). [note: N=1 is included in statement, but displayed asymptotic alone does not ensure product<=x in that case; application uses N>=3.]
+
+**Lemma 2.5.**
+- Residual set from (-x/2,x/2) after removing multiples of primes <x/(N log x), N>=3. For such primes residue 0 absent.
+- For q>x/(N log x), take a=q,t=floor(2N log x) in Lemma 2.4. Source chooses b+q∈(-3x/2,-x/2) by taking y=-x. [note: Lemma 2.4(b) with y=-x gives (-x,0], not stated interval.]
+- b+tq>-3x/2+floor(2N log x)x/(N log x)>x/2 (as printed; strict bound with floor needs care).
+- All terms divisible by p<=(log x)/N, already removed (for x sufficiently large). Thus residue b mod q absent from residual set, proving admissibility. [note: p at the threshold x/(N log x) not explicitly handled by source; displayed proof has floor and endpoint issues.]
+
+**Lemma 2.6.**
+- Cardinality given as 2π(x/2)-2π(x/(N log x))+2 (only primes and ±1 remain for large x, since cutoff eventually >sqrt(x/2)).
+- Set Δ=2π(x/2)-2π(x/(N log x))-π(x).
+- PNT with second-order expansion π(x)=x/log x+x/log^2 x+o(x/log^2 x) gives
+Δ=2(x/2)/log(x/2)+2(x/2)/log^2(x/2)-2[(x/(N log x))/log(x/(N log x))+(x/(N log x))/log^2(x/(N log x))]-(x/log x+x/log^2 x)+o(x/log^2 x)
+=(log 2-2/N)x/log^2 x+o(x/log^2 x).
+- N>=3 gives positive coefficient. [note: statement says asymptotic quantity greater than leading term; equality up to little-o does not by itself give eventual strict lower bound by leading term; enough for super-density.]
+
+[p. 80] **Theorem 2.7.**
+- Admissibility <= Lemma 2.5; super-density <= Lemma 2.6.
+
+**Corollary 2.3.**
+- For arbitrary C, take N=3C. By Lemma 2.4, for m>=m_0, x=p_m,y=x,a=1, construct progression of length t=floor(N log p_m), difference 1, first term B∈(p_m,2p_m], every term composite since divisible by prime <=log p_m/N. [note: lemma gives length floor(2N log p_m); shortening allowed, but N required integer.]
+- Let p_n be prime before B.
+(2.11) p_(n+1)-p_n>=t=floor(N log p_m).
+- p_m<=p_n<=2p_m => log p_m>=(1-log 2/log p_n)log p_n; for n>=2 (m>=2 suffices), log p_m>=log p_n/3.
+- (2.11) => p_(n+1)-p_n>=(N/3)log p_n=C log p_n as printed. [note: floor dropped in last inequality; proof's intended arbitrarily large gaps unaffected by a bounded error.]
+- Repeat with m greater than preceding n to obtain infinitely many n for each C.
+
+[p. 80–81] §2.2.3. Explicit super-dense tuples.
+- Selfridge: super-dense admissible tuple length >500. Stenberg: example length <20000 ([7]).
+- First trial, greedy sequence: integers 0..n, for each p<=k remove last residue class to become occupied when scanning surviving elements in order until all classes occupied; first k remaining elements admissible (assuming enough survivors).
+- Example n=14,k=5: mod 2 remove 1 -> {0,2,4,6,8,10,12,14}; mod 3 remove 1 -> {0,2,6,8,12,14}; mod 5 remove 4 -> {0,2,6,8,12}. No super-dense tuple found by this method: length 11763, size 1364, π(11763)=1409.
+- Second trial: Vehka [17] obtained length 11763,size 1412. Take x=11764,N=3, I=(-5882,5882]. Remove multiples of p<=(x/2)/(N log(x/2))≈225. Survivors primes in (225,5882] and their negatives plus ±1, since sqrt(5882)≈76.7<=225. Count 2(π(5882)-π(225))+2=1456.
+- For each prime 225<p<=1456, choose least populated residue class in current survivors (last if tied), remove all elements in it. Result: admissible tuple length l=11763,size k=1415>π(11763)=1409, improving Vehka.
+- [omitted: individual surviving offsets not listed in source, p.81.]
+
+[p. 81–82] §2.2.4.
+**Conjecture 2.2.** Statement above, unproved. Shift t to p=t+a_1 for tuple starting at 0.
+**Conjecture 2.3.** Any realization of a super-dense admissible tuple contradicts this conjecture (cf. [6]); Theorem 2.7 gives existence of such tuples, so Conjecture 2.2 implies failure of Conjecture 2.3.
+- For K admissible, P_x(K) conjectural Hardy–Littlewood formula examples:
+(2.12.a) P_x(0,2) ~_c 2 prod_(p>=3) p(p-2)/(p-1)^2 * int_2^x dt/log^2 t =1.320323632 int_2^x dt/log^2 t.
+(2.12.b) P_x(0,2,6) ~_c P_x(0,4,6) ~_c (9/2)prod_(p>=5) p^2(p-3)/(p-1)^3 * int_2^x dt/log^3 t =2.858248596 int_2^x dt/log^3 t.
+(2.12) P_x(0,2,6,8) ~_c (27/2)prod_(p>=5) p^3(p-4)/(p-1)^4 * int_2^x dt/log^4 t =4.151180864 int_2^x dt/log^4 t.
+- Heuristic for (2.12): t≡1 (mod 2), t≡2 (mod 3); cannot choose 0 mod 3 (t=3 not valid) or 1 mod 3 (t+2 divisible by 3). One class mod 6, conditional gain ((2/1)*(3/2))^4=81 vs independent choice of four integers; multiply by 1/6 =>27/2.
+[p. 83]
+- For p>=5, p-4 choices avoiding divisibility vs p-1 choices per independent integer; gain (1-4/p)(1-1/p)^(-4)=p^3(p-4)/(p-1)^4.
+- At x=10^8: (0,2) counted 440312, calculated 440368; (0,2,6,8) counted 4768, calculated 4734.
+- Search for t: fix M. For every p_i<=M avoid -t≡a_v (mod p_i), v=1..k (check separately t=p_i-a_1 as source notes); admissibility guarantees absent classes j_i. Solve t≡-j_i mod p_i for each i by CRT, all choices of missing classes, yielding t≡c_1,c_2,...,c_n (mod prod_(p<=M)p). Test t in these classes for primality of all offsets.
+- Example K=(0,4,6,10,12,16): residues mod 2 (0,0,0,0,0,0), absent j_1=1 -> t≡-1 mod 2; mod 3 (0,1,0,1,0,1), absent j_2=2 -> t≡-2 mod 3.
+[p. 84]
+- Mod 5 (0,4,1,0,2,1), absent j_3=3 -> t≡-3 mod 5. CRT t≡7 mod 30.
+- t=7 valid (7,11,13,17,19,23); t=37 fails (37+12=49); t=67 fails (67+10=77); t=97 valid (97,101,103,107,109,113).
+- Mod 7 unique class t≡6 mod 7 avoids all divisible terms; CRT t≡97 mod 210 (the earlier t=7 exception is a prime itself). Mod 11 choose t≡-2,-3,-7,-8,-9.
+- Applied CRT search to size-1415 tuple with M=380. Remove offsets at which t+a_i not prime: even 1410 surviving primes suffice for super-density (π(11763)=1409). No successful realization reported.
+
+[p. 84–85] §2.2.5. Dense prime clusters ([7]).
+- Seek repetition of 15 primes in [11,67] (admissible tuple). Riesel 1969–70 found 429983158710+{11,13,17,19,23,37,41,43,47,53,59}, all prime; missing offsets 29,31,61,67.
+- Sten Säfholm and Demetre Betsis 1982 found 21817283854511250+{11,13,17,19,23,29,31,37,41,43,47,53,59,61}, all prime. Density approximately one prime per 38 integers in that vicinity, but 14 primes per 51 integers in cluster.
+- Conjecture predicts count of full 15-prime repetitions below x approximately 187823.7 x/log^15 x; equals 1 near x=3.3*10^19, estimate of first repetition; exceeds reach of 1970 search.
+
+[p. 86–87] Chapter 2 bibliography; references used in argument listed under Cites.
+
 ## Computations
 
 [p. 13,20,23–26] [5] verifies the first 1500000001 zeros (p.13 says 1500000000) are on the critical line; improvement over 3502500 zeros used in [14]. Maple program using Proposition 1.6 and verified A, run with Médicis group machines, reproduces old bounds and computes new ones; Pari checks b=50 row. Direct sum of reciprocal zero moduli at D=158.84998 in [14]. Table 1.2 derived from Brent's Li-π extrema through 10^11 via (1.25); computer extends Theorem 1.3 to 10544111. Direct computer check through 1.04*10^7 for Theorem 1.4. No runtime reported on these pages.
@@ -796,6 +979,17 @@ p_(k+γk-1)-p_k-p_(γk)>=k[log(1+γ-1/k)+log(1+log(1+γ-1/k)/log k)-1.8741 loglo
 
 [p. 62–70] Chapter 2: direct check 2p_k<=p_(2k-1) for k=3..20. For Theorem 2.4, small-index range 2<=l<=39017,l<=k<=109l can be checked with primes through 8*10^7; source instead uses Maple endpoint checks h_1(39017,l),h_1(109l,l),h_2(415,l),h_2(39017,l)>0 for l=415..39017 and direct checks in remaining ranges. Small-value verification for Theorem 2.5. Maple graph of g(exp(3.1/log(1+γ))) for γ∈(0,1] supports Proposition 2.3. Proposition 2.4 lists selected prime-gap inequalities using previously verified (2.1) for special offsets. No measured runtimes or full input/output files reported.
 
+[p. 73–74] In Theorem 2.6 x_0≈0.4*10^11 solves 109=(7/5)log x_0 loglog x_0. Numerical lower-bound check uses g=log x loglog x/(c-d); source does not supply code or detailed verification. Definition 2.4: ρ*(x) exactly calculated for x<=146, never >π(x) in that range.
+
+[p. 80–81] Greedy residue elimination gave size 1364 at length 11763, not super-dense (π=1409). Improved symmetric interval sieve x=11764,N=3, cutoff ≈225, 1456 initial survivors; remove least populated class per prime 225<p<=1456 (last if tied) => 1415 offsets, length 11763. Vehka earlier 1412 at same length. No runtimes or full tuples supplied.
+
+[p. 83–85] Hardy–Littlewood count comparison at x=10^8:
+| K | counted | calculated |
+|---|---:|---:|
+| (0,2) | 440312 | 440368 |
+| (0,2,6,8) | 4768 | 4734 |
+CRT shift search for size-1415 tuple used all primes up to M=380; target at least 1410 survivors. No positive result, search range or runtime reported. Dense prime cluster search by Riesel (1969–70) and Säfholm–Betsis (1982) gives exact offsets in proof section. Conjectural count 187823.7 x/log^15 x, reaches 1 near 3.3*10^19.
+
 ## Remarks
 
 [p. 10,13,20,23–26] Better verified zero height leads to substantial gains for medium x up to exp(4000); the old bound in Proposition 1.7(vi) is almost optimal by the calculations. The author identifies direct θ computation up to 10^11 as an alternative to bounding from the Li-π extrema. Hardy–Littlewood conjecture remains open in the introduction, subject to discussion in Chapter 2.
@@ -807,7 +1001,10 @@ p_(k+γk-1)-p_k-p_(γk)>=k[log(1+γ-1/k)+log(1+log(1+γ-1/k)/log k)-1.8741 loglo
 [p. 50–54] Mandl's conjecture proved as Theorem 1.14; Robin's proposed lower bound for mean is Proposition 1.14.
 [p. 59–70] Chapter 2 treats Hardy–Littlewood subadditivity as conjectural globally despite finite checks and ray/region theorems; prime k-tuples conjecture is incompatible with it (cited [2,6]). A stronger almost-all-pairs result deferred to Theorem 2.6. Proposition 2.4 reduces checks to one less than prime indices and yields selected lower bounds on prime gaps.
 
-[note: continuation covers the remaining part of PDF p.44, §§1.8–1.9, Tables 1.1–1.2 and Chapter 1 bibliography, Chapter 2 §§2.1.1–2.1.4 through Proposition 2.4 on PDF p.70 (printed p.69). Resume at §2.1.5 on that same PDF page, beginning with direct use of π(x) bounds. Only pp.1–69 fully covered, plus first part of p.70. Chapter 2 bibliography pp.86–87 consulted for citations. Source inconsistencies retained and annotated; no independent mathematical proof validation or automated comparison against literal Markdown has been performed.]
+[p. 70–74] First-order π bounds do not improve earlier subadditivity result; second-order bounds extend allowed ratio to (7/5)log x loglog x and motivate almost-all-pairs result. Theorem 2.6 and Proposition 2.5 do not settle the global conjecture.
+[p. 75–85] ρ*(x)>π(x) eventually (Theorem 2.7) and explicit size-1415 tuple of length 11763. Admissibility is not actual realization; finding a shift with >=1410 primes for this tuple would refute Hardy–Littlewood subadditivity. Both conjectures cannot be true together; no counterexample obtained in this thesis section. Riesel full 15-prime repetition not found in cited searches.
+
+[note: continuation covers the remaining part of PDF p.70, §2.1.5, all §§2.2.1–2.2.5 and Chapter 2 bibliography through PDF p.87 (printed p.86). Chapters 1 and 2 covered. Resume at Chapter 3, PDF p.88. Source inconsistencies retained and annotated; no independent mathematical proof validation or automated comparison against literal Markdown has been performed.]
 
 ## Cites
 
@@ -856,3 +1053,8 @@ p_(k+γk-1)-p_k-p_(γk)>=k[log(1+γ-1/k)+log(1+log(1+γ-1/k)/log k)-1.8741 loglo
 [14] Schinzel 1961: extends range to 146.
 [15] Segal 1962: x+y<=101081 and equivalence in Theorem 2.3.
 [16] Udrescu 1975: ε-exactness and Theorem 2.1.
+
+[p. 86–87] Further Chapter 2 uses, §§2.1.5–2.2.5.
+[6] Richards 1974: incompatibility of the two Hardy–Littlewood conjectures (Conjectures 2.2–2.3).
+[7] Riesel 1985: Selfridge and Stenberg length bounds, conjectural prime-tuple counts and dense prime cluster searches.
+[17] Vehka & Richards 1979: explicit super-dense admissible set, length 11763 and size 1412 as reported by Dusart.
