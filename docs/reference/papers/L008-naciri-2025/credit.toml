@@ -1,0 +1,17 @@
+key = "L008"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. M. Naciri (2025), On the Brocard–Ramanujan equation with 7-free integers and prime powers, Integers 25, A71. https://doi.org/10.5281/zenodo.16881781"
+title = "On the Brocard-Ramanujan Equation with 7-Free Integers and Prime Powers"
+doi = "10.5281/zenodo.16881781"
+url = "https://zenodo.org/records/16881781/files/z71.pdf"
+license = "terms of the source page (see url)"
+pages = "L008-naciri-2025.pdf, 8 pages"
+sha256 = "5140d5f9df63b52e9555098fe5216fc230730efe932f9f8912ea45f7fe51fa31"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-8"
+from_file = "L008-naciri-2025.pdf"
