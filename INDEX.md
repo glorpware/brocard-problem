@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 224 |
-| published | 3 |
-| derived | 5 |
+| formalized | 227 |
+| published | 5 |
+| derived | 7 |
 | computed | 11 |
-| heuristic | 311 |
+| heuristic | 310 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -19,6 +19,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 - [**P**](branches/P-problem.md) The Brocard–Ramanujan conjecture (`conjecture`) — Lean: `Brocard.Conjecture` (built)
   - [**P1**](branches/P-problem.md) The three known solutions (`formalized`) — Lean: `Brocard.known_solutions` (built)
   - [**P2**](branches/P-problem.md) Reported search: no other solution up to n = 10^15 (`heuristic`)
+    - [**P2.1**](branches/P-problem.md) Published search through one billion (`published`)
   - [**P3**](branches/P-problem.md) No other solution up to n = 1000 (Lean) (`formalized`) — Lean: `Brocard.pairs_up_to_1000` (built)
   - [**P4**](branches/P-problem.md) No other solution up to n = 100000 (`heuristic`)
 - [**A**](branches/A-arithmetic.md) Arithmetic reformulations (`heuristic`)
@@ -216,9 +217,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**C3**](branches/C-analytic.md) Distribution of factorial residues (`heuristic`)
   - [**C4**](branches/C-analytic.md) Prime gaps (`heuristic`)
   - [**C5**](branches/C-analytic.md) Counting solutions (`heuristic`)
-    - [**C5.1**](branches/C-analytic.md) Power-saving counting bound (`heuristic`)
+    - [**C5.1**](branches/C-analytic.md) Power-saving counting bound (`published`)
     - [**C5.2**](branches/C-analytic.md) Neighbor equation n! = x^r(x+1) (`heuristic`)
     - [**C5.3**](branches/C-analytic.md) Polynomial-factorial model at the capacity threshold (`heuristic`)
+    - [**C5.4**](branches/C-analytic.md) Uniform counts of square factorial successors in short intervals (`derived`)
+    - [**C5.5**](branches/C-analytic.md) Packing indices with two even backward offsets (`formalized`) — Lean: `Brocard.Analytic.short_interval_packing` (built)
+    - [**C5.6**](branches/C-analytic.md) Classification of solution pairs at index gaps two and four (`derived`)
+    - [**C5.7**](branches/C-analytic.md) Dyadic signs of two factorial-square roots (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_dyadic_signs` (built)
+    - [**C5.8**](branches/C-analytic.md) Uniform real logarithmic inequality from one billion (`formalized`) — Lean: `Brocard.Analytic.fixed_gap_log_margin` (built)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)
