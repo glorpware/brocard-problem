@@ -1,9 +1,9 @@
 # Brocard digest (AI; dense). eq: n!+1=m^2. a=(m-1)/2, N=n!/4=a(a+1). n!=D Y^2, D sqfree. [h]eur claims unverified.
 P [conjecture] solutions only n=4,5,7; Lean Brocard.Conjecture (=Erdos398); finiteness open
 P1 [formalized] (4,5),(5,11),(7,71)
-P2 [heuristic] reported none <=1e15 (unread)
+P2 [heuristic] 1e15 reported
 P3 [formalized] n<=1000 only (4,5),(5,11),(7,71)
-P4 [heuristic] no other n<=1e5 (scripts removed)
+P4 [formalized] exact pairs n<=100000
 A [heuristic] ai/A.md
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic] unitary divisor
@@ -19,7 +19,7 @@ A6 [heuristic] Pell; A6.14 index 1|2; ai/A6.md
 B [heuristic] ai/B.md
 B1 [heuristic] B1.1 F fixed mod
 B2 [heuristic] moving primes
-B3 [heuristic] q=n+k test
+B3 [formalized] width 215 to 1e5; first miss at width 256: 462915
 B4 [heuristic] reciprocity
 B5 [heuristic] char matrix
 B7 [heuristic] primes ~2n; ai/B7.md

@@ -27,9 +27,13 @@ Lean: `Brocard.known_solutions`.
 
 ### P2 Reported computations
 
-Status: heuristic, because neither source has been read or the search repeated here.
-Berndt and Galway (2000) report no other solution up to n = 10⁹. Epstein and Glickman
-(2020, software at github.com/jhg023/brocard) report the same up to n = 10¹⁵.
+Berndt and Galway (2000, p. 41) report that only 4, 5 and 7 passed their square
+tests through n = 10⁹. They tested n! + 1 modulo the first forty primes greater
+than 10⁹. [Published search (L05)](https://doi.org/10.1023/A:1009873805276)
+
+Epstein and Glickman report that they tested the first 10¹⁵ inputs in 2020 and
+found no further solutions. P2 retains heuristic status for that larger range.
+The two full searches have not been rerun here. [Software report (L78)](https://github.com/jhg023/brocard#findings)
 
 ### P3 No other solution up to n = 1000
 
@@ -42,8 +46,43 @@ n! + 1 is not a square. The three solutions give the other direction.
 
 Lean: `Brocard.pairs_up_to_1000`.
 
-### P4 No other solution up to n = 100000 (heuristic, scripts removed 2026-12-07)
+<a id="p4-proof"></a>
 
-For every n ≤ 100000 other than 4, 5, 7 there is a prime q modulo which n! + 1 is not a
-square (B3.3). The certificates were found by one program and re-checked by another that
-computes n! mod q differently. Both shorten the product with Wilson's theorem. This repeats a small part of published searches (P2).
+### P4 Exact solution pairs through n = 100000
+
+Plain statement: For natural numbers $n\le100000$ and $m$, the equation $n!+1=m^2$ holds
+exactly at $(4,5)$, $(5,11)$ and $(7,71)$.
+
+Proof idea: Use 17 fixed primes above 100000, each congruent to 3 modulo 4.
+Let $M$ be their product. Starting from $1!=1$, the checker maintains
+$f=n!\bmod M$ by multiplying by $n+1$ and reducing modulo $M$ at each step.
+For every index in $1,\ldots,100000$ other than 4, 5 and 7, a certificate
+specifies one of the primes $p$ and an integer $w$. The checker verifies
+$w\not\equiv0\pmod p$ and $f+1+w^2\equiv0\pmod p$. P4.1 then excludes
+every possible natural square root at that index.
+
+The certificate generator packs the prime choice and witness for 100 consecutive
+indices into each block. The kernel checks all 1000 blocks in groups of ten
+and verifies the factorial residue at each block boundary. P3 covers $n=0$
+and supplies the exact square roots at 4, 5 and 7. The upper endpoint 100000
+is included.
+
+Lean: `Brocard.pairs_up_to_100000`. [Proof source](../lean/Brocard/Problem/CertifiedSieve.lean)
+
+A single-threaded compile of this module with Lean 4.24.0 and cached dependencies
+took 92.5 seconds and used 5.44 GiB of peak resident memory.
+
+B3.3 records how far above each excluded index a witnessing prime can first occur.
+[Moving-prime computations](B-modular.md)
+
+### P4.1 A negative-square certificate
+
+Plain statement: Let $p$ be a prime congruent to 3 modulo 4, let $p\mid M$, and suppose
+$n!\bmod M=f$. If $p\nmid w$ and $f+1+w^2\equiv0\pmod p$, then
+$n!+1$ has no natural square root.
+
+Proof idea: Any putative root $m$ would
+satisfy $m^2\equiv-w^2\pmod p$. Dividing by the nonzero square $w^2$
+would make $-1$ a square modulo $p$, which is impossible for these primes.
+
+Lean: `Brocard.modular_negative_square_excludes`. [Proof source](../lean/Brocard/Problem/ModularInterval.lean)

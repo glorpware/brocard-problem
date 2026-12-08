@@ -318,3 +318,31 @@ def test_even_power_roots_and_divisibility_search() -> None:
         ]
         assert [p for p in even_checks.forward(q) if p[0] < 12_000] == direct
         assert sorted(p for p in even_checks.backward(q) if p[0] < 12_000) == direct
+
+
+################################################################
+@pytest.mark.parametrize(("through", "window"), [(3, 1), (275, 16)])
+def test_first_witness_by_enumerating_squares(through: int, window: int) -> None:
+    """Both searches find the first witness, including across a product block."""
+    sys.path.insert(0, str(SCRIPTS / "modular"))
+    try:
+        import bounded_witnesses
+    finally:
+        sys.path.pop(0)
+    primes = primes_up_to(through + window)
+    squares = {p: {m * m % p for m in range(p)} for p in primes}
+    expected = []
+    for n in range(through + 1):
+        value = math.factorial(n) + 1
+        expected.append(
+            next(
+                (
+                    p
+                    for p in primes
+                    if n < p <= n + window and value % p not in squares[p]
+                ),
+                0,
+            )
+        )
+    assert bounded_witnesses.wilson_witnesses(through, window) == expected
+    assert bounded_witnesses.direct_witnesses(through, window) == expected

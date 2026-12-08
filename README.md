@@ -20,6 +20,21 @@ passed an independent hostile-referee review.
 
 ## State
 
+- **Exact solution pairs through 100,000 (P4, checked in Lean).** For every
+  natural $n\le100000$, the only pairs satisfying $n!+1=m^2$ are $(4,5)$,
+  $(5,11)$ and $(7,71)$. Lean verifies modular certificates for this bounded
+  classification. [Proof and certificate design](branches/P-problem.md#p4-proof)
+
+- **How far a modular search must look (B3).** Through $n=100000$, the
+  least uniform width that finds a prime witness for every nonsolution is
+  **215**, attained only at $n=99888$. The first nonsolution missed by width
+  256 is **462915**. Its first witness is the prime **463181**, at offset 266.
+  Two independent computations agree on the first witness at every index in
+  the stated ranges. For growing $X$, a proportion tending to one of all
+  indices $n$ in $[X,2X)$ are nonsolutions whose factorial plus one is
+  congruent to 1 modulo every positive modulus through $n+H$, whenever
+  $H=o(\log X)$. [Finite witnesses](branches/B-modular.md#b33) · [Density bound](branches/B-modular.md#b36) · [First width-256 failure](branches/B-modular.md#b37)
+
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
   the replayed dual A8.36 scan covers smaller n. Thus only q=3 can remain for normalized
@@ -44,7 +59,7 @@ passed an independent hostile-referee review.
   (not yet stated as its own Lean corollary); the unrestricted conjecture remains open.
 
 - **Open:** the conjecture itself, and even whether there are finitely many solutions.
-- **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below
+- **Other Lean results:** for n ≥ 32 a square below
   the root m cannot be closer than n/2 + 1 unless at distance 0 or 1 (A10.16); two
   exclusion criteria from primes near 2n (B7.2; that each applies infinitely often is
   Dirichlet's theorem, not part of the Lean statement); lemmas about the factors, the Pell
@@ -98,10 +113,10 @@ passed an independent hostile-referee review.
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or found by computation
   (branch H).
-- **Earlier computations, now heuristic:** no other solution up to n = 100000 (P4); none
+- **Earlier computations, now heuristic:** no further solution
   for 10¹⁵ < n ≤ 10¹⁵ + 10000 (I5.1); for n ≥ 383 no solution has a square w² with
   m − w² from 2 to 10⁸, or w² − m in that range and not of the form u² ± 1 (A10.17);
-  neighbors near perfect powers up to n = 2^256 (A8.18). For these and 41 other claims,
+  neighbors near perfect powers up to n = 2^256 (A8.18). For these and other claims,
   scripts of the computation were removed on 2026-12-07, so two methods no longer stand in
   the repository; each becomes `computed` again when two methods reproduce it.
 - **Claimed but not verified:** large solutions have Pell index 1 or 2 (A6.14);

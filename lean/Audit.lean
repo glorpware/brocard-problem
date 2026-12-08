@@ -203,6 +203,8 @@ import Brocard
 #print axioms Brocard.Windows.triple_slice
 #print axioms Brocard.Windows.two_bracket
 #print axioms Brocard.binary_character_linearization
+#print axioms Brocard.composite_dvd_factorial
+#print axioms Brocard.composite_offset_window
 #print axioms Brocard.eventual_local_square
 #print axioms Brocard.eventually_factorial_power_gap_of_abc
 #print axioms Brocard.eventually_square_bracket_of_abc
@@ -214,9 +216,11 @@ import Brocard
 #print axioms Brocard.full_modulus_exact
 #print axioms Brocard.index_le_two
 #print axioms Brocard.known_solutions
+#print axioms Brocard.modular_negative_square_excludes
 #print axioms Brocard.n8_matrix_trivial
 #print axioms Brocard.negative_pell_of_prime_dvd
 #print axioms Brocard.pairs_up_to_1000
+#print axioms Brocard.pairs_up_to_100000
 #print axioms Brocard.pell_double_upper
 #print axioms Brocard.pell_y_growth
 #print axioms Brocard.prime_power_partition
@@ -225,3 +229,5 @@ import Brocard
 #print axioms Brocard.shared_divisor_divides_index
 #print axioms Brocard.solution_iff_consecutive
 #print axioms Brocard.tendsto_log_nearestPowerGap_of_abc
+#print axioms Brocard.wilson_offset_square_iff
+#print axioms Brocard.window_counterexample_462915
