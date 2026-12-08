@@ -555,3 +555,5 @@ S-unit equations (E2: bounds depend on a prime set that grows with n); Frey curv
 y² = x(x − a)(x + 1), whose conductor involves only primes up to n (E3, **speculation**);
 Chebyshev-factorial equations as hyperelliptic curves (E4, see A6.3); norm forms (E5,
 Takeda 2021).
+
+[Unit-generated factorial orders and class numbers](E-factorial-orders.md)

@@ -2,6 +2,8 @@
 
 **Research review, 8 December 2026.** The exact classification still turns on an interval between a finite search and a height bound. The most promising way I found to reduce that interval is to study consecutive smooth neighbours carrying the factorial powers of **2 and 3**. Ordinary abc already excludes this broader family eventually. It does so without knowing the height of either neighbour. The explicit rational abc statement bounds every solution index, and the geometry identifies the smallest possible conductor of an elliptic curve attached to *any* factorial. These three conclusions use different amounts of the input.
 
+The [proof dependency tree](brocard-proof-tree.md) develops the least-root, local Pell-unit, class-number and modular-witness routes with new interval certificates.
+
 ## What happens to a factorial at distance one from a square?
 
 Put $F=n!$ and $P_n=\prod_{p\le n}p$. The same putative solution has three exact descriptions. Each isolates a different missing step.

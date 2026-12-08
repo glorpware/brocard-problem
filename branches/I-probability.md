@@ -168,3 +168,5 @@ The original generator and an independent Jacobi/trial-division verifier agree o
 An exhaustive subset check finds a cover of twelve among the fourteen supplied primes.
 The earlier interval ending at $10^{15}$ has the separate P2 evidence status.
 [Certificate, second method and reproduction](B-witness-scales.md#finite-checks)
+
+[Independent Wilson character patterns](I-wilson-blocks.md)
