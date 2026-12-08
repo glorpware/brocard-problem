@@ -1,0 +1,17 @@
+key = "L049"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M. Elia (2013), A note on the sequence ((p−1)/2)! mod p. https://doi.org/10.12988/imf.2013.310193"
+title = "A note on the sequence (\\frac{p-1}{2})! mod p"
+doi = "10.12988/imf.2013.310193"
+url = "https://www.m-hikari.com/imf/imf-2013/37-40-2013/eliaIMF37-40-2013.pdf"
+license = "terms of the source page (see url)"
+pages = "L049-elia-2013.pdf, 13 pages"
+sha256 = "b31a0d7c6171da244904d2795f1af18cbee5787ba5b9ab9d513f7f8531ee7a23"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-13"
+from_file = "L049-elia-2013.pdf"
