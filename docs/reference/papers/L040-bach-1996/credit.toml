@@ -1,0 +1,17 @@
+key = "L040"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "E. Bach, J. Sorenson (1996), Explicit bounds for primes in residue classes. https://doi.org/10.1090/S0025-5718-96-00763-6"
+title = "Explicit bounds for primes in residue classes"
+doi = "10.1090/S0025-5718-96-00763-6"
+url = "owner's download, 2026-12-08 (bach1996.pdf)"
+license = "terms of the source page (see url)"
+pages = "L040-bach-1996.pdf, 19 pages"
+sha256 = "5ce09bf8392b1759cbfc68e2dedff121c6f273f154797ee4e297c9011739a1d1"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-19"  # pages covered, e.g. "1-12"
+from_file = "L040-bach-1996.pdf"
