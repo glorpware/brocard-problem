@@ -1,4 +1,4 @@
-L086 | pp 1-93 of 110 | partial
+L086 | pp 1-110 of 110 | done
 
 # Brocard's problem and variations
 
@@ -110,6 +110,13 @@ Theorem 4.5 [27]. ABC implies the Catalan equation has only finitely many soluti
 [p. 90] Theorem 6.2 [2]. Let Q∈Z[x] be any factor of P, S(Q)={p:Q(x)≡0 (mod p) has a solution} ⊆ P (set of primes). If d(S(Q))<deg Q/deg P, then P(x)=n! has only finitely many solutions.
 [p. 93] §6.3.2 (unnumbered result). If P is divisible by Φ_m and deg P<φ(m)^2, P(x)=n! has finitely many solutions. For P=x^m-1 this gives finiteness if m<φ(m)^2; only m=1,2,4,6 fail that inequality, and m=6 follows by a different factor.
 
+[p. 93–95] Example 6.3. n!=x(x+3) has no positive integer solutions for n<10^6 (Mathematica factorization check); conjecture: no solutions. Separate argument for n=19.
+[p. 95–96] Example 6.4. Numerical exploration suggests n!=x(x+1)(x+2) has only the pairs (n,x)=(3,1),(4,2),(5,4),(6,8); not a general theorem.
+[p. 96] Definition (digit sum). For integer n>=0, write n=sum_(k>=0)c_k p^k, 0<=c_k<p; δ_p(n)=sum_(k>=0)c_k.
+[p. 99] Theorem 6.3. For any integer x>0 and each odd prime p, ν_p(x(x+1)(x+2))=c, c>0, iff at least one of (6.4.20), (6.4.21), (6.4.22) holds, with 0<=q<=p-2:
+x≡p^c-2+p^c q (mod p^(c+1)), or x≡p^c-1+p^c q (mod p^(c+1)), or x≡p^c+p^c q (mod p^(c+1)).
+[p. 100–105] §6.4.2. CRT-based method excludes solutions of (6.4.11) for n=10 and n=15 using the least positive x satisfying the selected valuation constraints. Author conjectures the same method suffices for every n>=7, but does not prove that assertion (acknowledged on p. 106).
+
 ## Notation
 
 [p. 11] §1.3. N positive integers; Z[X] integer-coefficient polynomials; (a_1,...,a_n) gcd; (a|n) Jacobi symbol; binom(a,b) binomial coefficient; O,o big/little O; B Mertens constant; □ arbitrary square; f(x) ≪ g(x) asymptotic upper bound; floor(x), {x}, ceil(x) integer part, fractional part, ceiling; sf(A) square-free part of A.
@@ -135,6 +142,8 @@ T(n,a,b)=prod_(q≡b mod a) q^α_q(n). [note: the accompanying description says 
 (6.3.1) d(A)=lim_(x->inf) π(x,A)/π(x) when limit exists.
 ψ_1(N,M)=prod_(p∈M∩P) p^ν_p(N).
 [p. 93] Φ_m is the mth cyclotomic polynomial, irreducible over Q with integer coefficients, divides x^m-1 but no x^k-1 for positive k<m; for prime m, Φ_m=1+x+x^2+...+x^(m-1)=sum_(i=0..m-1)x^i.
+
+[p. 96–103] δ_p(n) digit sum to base p (Definition, p. 96); α_p(n)=ν_p(n!)=(n-δ_p(n))/(p-1), p^α_p(n) exact prime power dividing n!. In the second matrix of §6.4.2, P=x(x+1)(x+2), α_p(P)=ν_p(P).
 
 ## Proofs
 
@@ -636,7 +645,107 @@ Lemma 5.10.
 - m=1: x-1=n! always soluble; m=2,4: equations m^2-1=n!, m^4-1=n! as printed (variable should be x) discussed earlier.
 - Page ends at opening of §6.4.1, Example 6.3:
 (6.4.1) n!=x(x+3).
-Continuation of this example is on p. 94.
+Continuation of this example is on p. 94 (below).
+
+[p. 94] §6.4.1. Example 6.3 (continued from (6.4.1), p. 93).
+- n<10^6: attempt to factor x^2+3x-n! in Mathematica; all irreducible as reported (see Computations). Conjecture no solutions for any positive n.
+(6.4.2) 19!=2^16*3^8*5^3*7^2*11*13*17*19.
+- Case 1: x positive even. x=2^16 y, y positive odd <= x+3 odd and (6.4.2).
+(6.4.3) 19!=2^16 y(2^16 y+3).
+(6.4.4) 3^8*5^3*7^2*11*13*17*19=y(2^16 y+3) <= divide (6.4.3) by 2^16.
+- 3|x, so y=3^7 z, z positive odd (as asserted).
+(6.4.5) 5^3*7^2*11*13*17*19=z(2^16*3^6 z+1) <= substitute y and divide by 3^8.
+(6.4.6) 44,028,905≡z (mod 2^16*3^6) <= (6.4.5) modulo 2^16*3^6.
+- 2^16*3^6 z^2<5^3*7^2*11*13*17*19 <= (6.4.5).
+(6.4.7) z<sqrt((5^3*7^2*11*13*17*19)/(2^16*3^6))<=2.43343.
+[p. 95]
+(6.4.8) 0<z=2^16*3^6 q+44,028,905<=2.43343 <= (6.4.6),(6.4.7).
+- No integer q when z=1 or 2, contradiction.
+- Case 2: x positive even; consider
+(6.4.9) 19!=x(x-3).
+- Set x=2^16 y,y=3^7 z, y,z positive odd, 3 does not divide z; divide as in case 1 by 2^16*3^8.
+(6.4.10) 5^3*7^2*11*13*17*19=(2^16*3^6 z-1)z.
+- (5^3*7^2*11*13*17*19)/(2^16*3^6)<z^2<(5^3*7^2*11*13*17*19)/(2^15*3^6) => 2.43343<z<3.44139 as printed.
+- Only candidate z=3, but smallest prime factor of z must be >=5 <= (6.4.2), y=3^7 z, z odd. Contradiction.
+- For (6.4.1), negative even x reduces to case 2; negative odd x to case 1, as stated. Author concludes all cases at n=19. [note: positive odd x is not explicitly treated in the text, but the paired factors differ by 3, so the positive-even case for x(x-3) addresses the other parity when the larger factor is even.]
+
+[p. 95–96] §6.4.2. Example 6.4.
+(6.4.11) n!=x(x+1)(x+2).
+- Conjecture from numerical exploration: only (n,x)=(3,1),(4,2),(5,4),(6,8).
+- Case 1: x=2^α, α any integer.
+(6.4.12) n!=2^α(2^α+1)(2^α+2)=2^(α+1)(2^α+1)(2^(α-1)+1).
+- Factorial Divisible by Prime Power Theorem: p^α_p(n)|n!, p^(α_p(n)+1) does not divide n!; α_p(n)=(n-δ_p(n))/(p-1)<=n-1 for any prime p.
+- Definition: n>=0 integer, n=sum_(k>=0)c_k p^k, 0<=c_k<p => δ_p(n)=sum_(k>=0)c_k.
+- 2^(α+1)=2^α_2(n)<=2^(n-1)<2^n; 2^α+1<2^(α+1)<2^n; 2^(α-1)+1<2^n.
+- n!<2^(3n) <= (6.4.12). Stirling => (n/e)^n<2^(3n).
+- [p. 97] n log n-n<3n log 2 => n<22.
+- Source reports no such solution for 4<=n<=21, checked by hand. [note: contradicts the displayed solutions (4,2),(5,4),(6,8); also 2^(α+1)=2^α_2(n) needs care for α=1, when 2^(α-1)+1=2.]
+- Case 2: x=p_1 p_2...p_l square-free. n!=p_1...p_l(p_1...p_l+1)(p_1...p_l+2).
+- p_l<=n as assumed in ordering of primes.
+(6.4.13) x=p_1...p_l<=n^l<=n^(2n/log n).
+(6.4.14) x=n^((n/3)(1+o(1))).
+- n^(n(1+o(1)))~n!=(x+1)(x+2)(x+3)~x^3 for sufficiently large x, as printed. [note: consecutive factors are shifted by 1 from (6.4.11).]
+- For sufficiently large n, n^((n/3)(1/2))<=n^((n/3)(1+o(1)))<=n^(2n/log n) <= (6.4.13),(6.4.14).
+- n/6<=2n/log n => n<=162755. Author proposes numerical search to this upper bound, believes the unspecified asymptotic thresholds can be made explicit so that this covers all possibilities. [note: no explicit thresholds or full search supplied; the bound is only derived in the sufficiently-large-n regime.]
+- Case 3: x=p^α, p odd prime, α any integer.
+(6.4.15) n!=p^α(p^α+1)(p^α+2).
+[p. 98]
+(6.4.16) n!=2^β_1 p_2^β_2...p_i^β_i...p_l^1...p_m^1.
+- p^α and p^α+2 odd, p^α+1 even; β_1=α_2(n).
+(6.4.17) 2^β_1 | p^α+1.
+- 2^β_1>p_i^β_i=p^α, as β_i<β_1 for some i, using the prime-power decomposition property cited in [12].
+(6.4.18) 2^β_1>=p_i^β_i+1=p^α+1.
+- 2^β_1=p^α+1 <= (6.4.17),(6.4.18).
+(6.4.19) n!=p^α(p^α+1)(p^α+2)<=2^β_1*2^β_1*(2*2^β_1)=2^(3β_1+1).
+- β_1=α_2(n)=(n-δ_2(n))/(2-1)<=n-1; Stirling gives (n/e)^n<2^(3(n-1)+1) => n<=20.
+- Only four pairs of solutions when n<=20, as reported above.
+
+[p. 99] Theorem 6.3.
+(6.4.20) x≡p^c-2+p^c q (mod p^(c+1)), 0<=q<=p-2.
+(6.4.21) x≡p^c-1+p^c q (mod p^(c+1)), 0<=q<=p-2.
+(6.4.22) x≡p^c+p^c q (mod p^(c+1)), 0<=q<=p-2.
+- Odd prime p can divide at most one of x,x+1,x+2. If ν_p(x(x+1)(x+2))=c>0 and p|x, then p^c||x, so x=p^c r, p does not divide r. Write r=αp+β, 0<=α,1<=β<p.
+- x=p^c r=p^c(αp+β)≡p^c β (mod p^(c+1)). Set β=1+q => (6.4.22), 0<=q<=p-2.
+- If p^c|x+1, same argument shifted by 1 gives (6.4.21); if p^c|x+2, gives (6.4.20).
+- [p. 100] Conversely, (6.4.22) => x=p^(c+1)γ+p^c+p^c q=p^c(pγ+1+q). Since 0<=q<=p-2, source writes 1<=q+1<p-1. Thus p does not divide pγ+1+q and the exact power is c. [note: upper inequality should permit equality q+1=p-1. The source gives the reverse direction explicitly only for (6.4.22); other two congruences use the same shift.]
+
+[p. 100] §6.4.2. Application of Theorem 6.3, method illustrated for (6.4.11) when n>=7.
+- Suppose a solution exists; source writes α_p(n)=ν_p(x(x+1)(x+2))=ν_p((x+3)!)-ν_p(x!).
+(6.4.23) (n-δ_p(n))/(p-1)=sum_(j>=1)(floor((x+3)/p^j)-floor(x/p^j)).
+- [note: (6.4.23) as printed uses (x+1)(x+2)(x+3), not x(x+1)(x+2). The later Mathematica matrix uses m+1 as x, so its exponents do correspond to x(x+1)(x+2).]
+- Compute valuation tables of each side in Mathematica 8.0 (see Computations).
+[p. 101] Example n=10. α_3(10)=4,α_5(10)=2,α_7(10)=1. Necessary:
+(6.4.24) ν_3(x(x+1)(x+2))=4.
+(6.4.25) ν_5(x(x+1)(x+2))=2.
+(6.4.26) ν_7(x(x+1)(x+2))=1.
+[p. 102] By Theorem 6.3:
+(6.4.27) x≡79,80,81,160,161,162 (mod 3^5=243).
+(6.4.28) x≡23,24,25,48,49,50,73,74,75,98,99,100 (mod 5^3=125).
+(6.4.29) x≡5,6,7,12,13,14,19,20,21,26,27,28,33,34,35,40,41,42 (mod 7^2=49).
+- CRT gives 6*12*18 possibilities for x (residue classes); Mathematica finds smallest positive x=2023. Source misreferences (6.3.27)–(6.3.29).
+- [p. 103] 10!<2023*2024*2025, so no solution for n=10. Source adds that 2023 divisible by 11 and 13 from the matrix and neither prime divides 10!. [note: the x=2023 row instead has α_11(P)=1,α_13(P)=0,α_17(P)=2; the assertion concerning x and 13 is inconsistent with the displayed matrix.]
+- For n>10, at least four prime factors of n! considered, more congruences and possibilities for x; conjectural inference that n!<x(x+1)(x+2) will always hold for smallest feasible positive x. Author illustrates with n=15.
+[p. 104] From first matrix:
+(6.4.30) α_3(15)=6.
+(6.4.31) α_5(15)=3.
+(6.4.32) α_7(15)=2.
+(6.4.33) α_11(15)=1.
+(6.4.34) α_13(15)=1.
+- Necessary for a solution:
+(6.4.35) ν_3(x(x+1)(x+2))=6.
+(6.4.36) ν_5(x(x+1)(x+2))=3.
+(6.4.37) ν_7(x(x+1)(x+2))=2.
+(6.4.38) ν_11(x(x+1)(x+2))=1.
+(6.4.39) ν_13(x(x+1)(x+2))=1.
+- (6.4.20)–(6.4.22) give the following joint congruences (each line an alternative residue set):
+(6.4.a) x≡727,728,729,1456,1457,1458 (mod 3^7=2187).
+(6.4.b) x≡123,124,125,248,249,250,373,374,375,498,499,500 (mod 5^4=625).
+(6.4.c) x≡47,48,49,96,97,98,145,146,147,194,195,196,243,244,245,292,293,294 (mod 7^3=343).
+(6.4.d) x≡9,10,11,20,21,22,31,32,33,42,43,44,53,54,55,64,65,66,75,76,77,86,87,88,97,98,99,108,109,110 (mod 11^2=121).
+(6.4.e) x≡11,12,13,24,25,26,37,38,39,50,51,52,63,64,65,76,77,78,89,90,91,102,103,104,115,116,117,128,129,130,141,142,143,154,155,156 (mod 13^2=169).
+- [p. 105] Numerically, smallest positive x=1184623. 15!<1184623*1184624*1184625, excluding n=15. Author says this supports the conjecture, not a proof for all n.
+
+[p. 105–107] §6.5. Conclusion. No additional numbered statements or proofs. The author explicitly acknowledges no complete proof of (6.4.11) for n>6; no solution of original Brocard problem. See Remarks and Computations.
 
 ## Computations
 
@@ -688,6 +797,57 @@ External data, not a computation by the author; no method/timing supplied.
 [note: even and composite moduli in the table are congruence obstructions, not ordinary Legendre/Jacobi nonresidue symbols; A not always square-free.] No code/timing supplied.
 [p. 87] (x^2-5)(x^2-6)(x^2-30) has no roots mod 8 (explicit numerical calculation, details not displayed).
 
+[p. 94] Mathematica factorization of x^2+3x-n! for n<10^6: all irreducible, no positive integer solutions of (6.4.1) reported. No code/timing supplied.
+[p. 96–98] Four pairs (3,1),(4,2),(5,4),(6,8) reported for (6.4.11) when n<=20. Case 1 hand check for 4<=n<=21 claimed to find no solution, inconsistent with listed pairs; square-free bound 162755 proposed for later computation, not an actual exhaustive search reported here.
+[p. 100–101] Mathematica 8.0 valuation matrix of n! for n=1..20, p∈{3,5,7,11,13,17,19}. Code uses MatrixForm[Table[{n,(n-Total[IntegerDigits[n,3]])/2,...,(n-Total[IntegerDigits[n,19]])/18},{n,1,20}],TableHeadings->...]; same formula (n-Total[IntegerDigits[n,p]])/(p-1) for each column. Rows in order n=1..20, columns α_3,α_5,α_7,α_11,α_13,α_17,α_19; each seven-digit string denotes seven consecutive integer entries:
+```
+0000000
+0000000
+1000000
+1000000
+1100000
+2100000
+2110000
+2110000
+4110000
+4210000
+4211000
+5211000
+5211100
+5221100
+6321100
+6321100
+6321110
+8321110
+8321111
+8421111
+```
+[p. 102–103] Mathematica matrix of α_p(P), P=x(x+1)(x+2). Code constructs MatrixForm[Table[{m+1,Sum[IntegerPart[(m+3)/3^j]-IntegerPart[m/3^j],{j,1,Log[m+3.]/Log[3.]}],...},{m,2016,2060}],TableHeadings->...]; same sum for p=5,7,11,13,17,19. Actual displayed matrix has x=2017..2034, columns α_3,α_5,α_7,α_11,α_13,α_17,α_19. Rows in order:
+```
+1000000
+1100000
+1100000
+1100000
+1010020
+1011020
+4211020
+4201000
+4200000
+1000200
+1000200
+1110200
+1110000
+1110000
+1000001
+2000001
+2101001
+2101000
+```
+The code's m range extends to 2060 (x=2061) but those extra rows are not printed.
+[p. 102–103] Mathematica CRT search for n=10 using (6.4.27)–(6.4.29), 6*12*18 combinations; least positive x=2023. Result rules out n=10 by comparison with 10!.
+[p. 104–105] CRT search for n=15 with the five moduli and residues displayed in (6.4.a)–(6.4.e): least positive x=1184623 reported; rules out n=15 by comparison with 15!. Neither CRT search gives detailed implementation or runtime.
+[p. 107] Author checked n!+1 for 8<=n<=130,000: found no perfect square, indeed no powerful value, as reported; method/code/runtime for that claim not provided. Other references may have searched further (author's qualification).
+
 ## Remarks
 
 [p. 10] Author regards Proposition 2.1's smaller sufficient bound and the explicit bound in Lemma 2.3 as improvements.
@@ -710,7 +870,14 @@ External data, not a computation by the author; no method/timing supplied.
 [p. 83–84] Author compares excluding m>=3 in n!+1=x^m to Fermat–Wiles–Taylor theorem: x^m+y^m!=z^m for positive integers and m>=3; exponent 2 admits infinitely many primitive Fermat triples. [note: this is analogy, not a proof of the factorial statement.]
 [p. 86–89] Local solubility for every prime power is necessary, not sufficient, for infinitely many solutions; the author proposes further checking that all divisors of the polynomial value divide n!.
 [p. 90–92] Prime-density method depends on finding a sufficiently high-degree factor whose possible prime divisors have small enough density. A product of factors can pass the criterion even when each individually fails.
-[p. 93] End of §6.3.2, with opening equation of §6.4.1 recorded. Resume from PDF p. 94; the last installment covers the two examples and conclusion.
+[p. 93] End of §6.3.2, with opening equation of §6.4.1 recorded. PDF p. 94 continues the two examples and conclusion (below).
+
+[p. 94–105] Example 6.3 conjecture that x(x+3)=n! has no positive integer solutions; Example 6.4 conjecture that x(x+1)(x+2)=n! has exactly the four positive pairs stated. The author proposes deriving explicit ranges for the square-free case and extending the CRT least-solution comparisons beyond n=10 and 15.
+[p. 105] §6.5. Author identifies the new or elaborated results: Chapter 2 bounds improving [8]; Lemmas 3.3–3.4 fill unstated steps in [19]; §3.4 three-square factorial obstruction, no characterization of all n and in particular of subsequence 60,120,240,480,...; Lemma 3.14 on prime exponents of R(a,m) versus m!, clarifies [13]; explicit no-solution examples for n!=x^p-y^p and a different proof for p=3,y=1.
+[p. 106] Chapter 5 expands the proof steps of [30]. Chapter 6 develops [2]: alternative local obstructions for n!=x^2-A with A square-free, proof of Theorem 6.2 (not supplied in the original article according to author). Conclusion mentions n!=x(x+2) [note: §6.4.1 studied x(x+3)] and n!=x(x+1)(x+2). The latter's valuation pattern is established in Theorem 6.3; its proposed use to exclude all n>6 is not strong enough for a complete proof. Mathematica matrices used for Lemma 3.8 and Theorem 6.3.
+[p. 106–107] Original conjecture remains unresolved: only known positive pairs in n!+1=x^2 are 4!+1=5^2,5!+1=11^2,7!+1=71^2. The author's computations reach 130,000 (see Computations). Other methods solve related problems only; ABC-based proof implies finite but unknown number of solutions (possibly large).
+[p. 107] Author considers the sieve idea of §3.4.3 and CRT idea of §6.4 most promising; no further development in the thesis. Related problem n!=x(x+1)(x+2) has form a!b!=c!, compared with original Brocard problem a!b!=4c!, as printed.
+[p. 108–110] References only, no further mathematical exposition; full bibliography excluded by protocol. All PDF pages covered.
 
 ## Cites
 
@@ -752,3 +919,6 @@ External data, not a computation by the author; no method/timing supplied.
 - [30] Pollack and Shapiro 1973: proof excluding fourth powers, analytic estimates and numerical estimate M.
 - [36] Whittaker and Watson 1944: Stirling bound (5.4.10).
 - [39] Wikipedia, Cyclotomic polynomial (no year given): definition and properties of cyclotomic polynomials.
+
+[p. 98] - [12] Erdős 1946, solution by Harrington 1948: prime-power decomposition property for n! used in (6.4.18).
+[p. 105–107] The conclusion refers back to [2], [8], [13], [19], [30] as recorded above; no additional argument sources.
