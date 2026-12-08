@@ -1,0 +1,17 @@
+key = "L060"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "S. Akiyama, F. Luca (2013), On the least common multiple of Lucas subsequences, Acta Arith. 161. https://doi.org/10.4064/aa161-4-2"
+title = "On the least common multiple of Lucas subsequences"
+doi = "10.4064/aa161-4-2"
+url = "https://www.impan.pl/shop/publication/transaction/download/product/83813?download.pdf"
+license = "terms of the source page (see url)"
+pages = "L060-akiyama-2013.pdf, 24 pages"
+sha256 = "c355d032fe542199bd355576639c55a8f7191aa8fc2bc7105a3ca26838f1ef76"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-24"
+from_file = "L060-akiyama-2013.pdf"
