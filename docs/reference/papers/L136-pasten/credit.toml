@@ -1,0 +1,16 @@
+key = "L136"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "H. Pasten, J. T.-Y. Wang, on Büchi's problem, introduction. https://www.mat.uc.cl/~hector.pasten/preprints/PWposIMRN.pdf"
+title = "J. T.-Y. Wang, on Büchi's problem, introduction"
+url = "owner's download, 2026-12-08 (PWposIMRN.pdf)"
+license = "terms of the source page (see url)"
+pages = "L136-pasten.pdf, 24 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-24"
+from_file = "L136-pasten.pdf"
+sha256 = "341f0677ce8d43013f01afbc0d57094fd19c46bbc50a9bf1f0d4908c5592bcc1"
