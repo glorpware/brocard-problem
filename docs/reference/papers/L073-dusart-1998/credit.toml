@@ -35,3 +35,10 @@ date = "2026-12-08"
 pages = "70-87"
 from_file = "L073-dusart-1998.pdf"
 sha256 = "fb780e05f58f623ce433559a6f47094a407c3397c902063d9876c22ecdef7e2d"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "88-102"
+from_file = "L073-dusart-1998.pdf"
+sha256 = "fb780e05f58f623ce433559a6f47094a407c3397c902063d9876c22ecdef7e2d"
