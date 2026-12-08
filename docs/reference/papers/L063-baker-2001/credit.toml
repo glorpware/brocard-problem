@@ -1,0 +1,17 @@
+key = "L063"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "R. C. Baker, G. Harman, J. Pintz (2001), The difference between consecutive primes II, Proc. London Math. Soc. 83, 532–562. Theorem 1"
+title = "The difference between consecutive primes II, Proc"
+doi = "10.1112/plms/83.3.532"
+url = "owner's download, 2026-12-08 (baker2001.pdf)"
+license = "terms of the source page (see url)"
+pages = "L063-baker-2001.pdf, 31 pages"
+sha256 = "d3b6011255c49e52b002e08faebb7d252ca1027e545b72fa097176e6285443a2"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-31"
+from_file = "L063-baker-2001.pdf"
