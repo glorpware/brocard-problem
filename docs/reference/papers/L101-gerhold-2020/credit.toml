@@ -1,0 +1,18 @@
+key = "L101"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "S. Gerhold, F. Hubalek, Ž. Tomovski (2020), Asymptotics of some generalized Mathieu series, Appendix B. https://doi.org/10.7146/math.scand.a-121106"
+title = "Asymptotics of some generalized Mathieu series"
+doi = "10.7146/math.scand.a-121106"
+arxiv = "1901.04705v1"
+url = "https://arxiv.org/pdf/1901.04705"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L101-gerhold-2020.pdf, 21 pages"
+sha256 = "a3c395f4bd937e9a739bf10f726cdd9642b10c8ec723703be343732bcd6430d9"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-21"
+from_file = "L101-gerhold-2020.pdf"
