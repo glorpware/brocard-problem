@@ -206,3 +206,9 @@ For task 14 (E1.6):
   record, and the published text was not checked. Iteration 16 cited it as
   "Theorem 1.1" of an Oxford repository copy, which was not opened here.
   [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)
+
+### Sources read for the Pell-index branch A6.23–A6.29 (2026-12-08)
+
+- L46. Carlo Sanna (2016), *The p-adic valuation of Lucas sequences*, Fibonacci Quarterly 54, 118–124, Corollary 1.7, p. 119. Statement and rendered page inspected; used for the exact valuation loss, excluding p = 2, 3.
+- L26. J. W. Sander (1992), *Prime power divisors of binomial coefficients*, J. Reine Angew. Math. 430, 1–20, Theorem 3, p. 14 and definition of Λ on p. 2. [Scan](https://d-nb.info/1211032906/34). Statements checked against page images; used for the parity mass in A6.28.
+- L47 Theorems 1–2, L50 Corollary 1.7 and L153 p. 2 (unnumbered Proposition): statements and relevant page images rechecked for A6.24. The cited theorems are published inputs, not claims of this repository.

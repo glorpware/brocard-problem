@@ -15,7 +15,7 @@ A8 [heuristic] ai/A8.md
 A9 [heuristic] n!=s^2(x^2-1); ai/A9.md
 A10 [heuristic] squares near m; A10.16 F gap>n/2+1; ai/A10.md
 A11 [heuristic] n,2n,4n; A11.2 F
-A6 [heuristic] Pell; A6.14 index 1|2; ai/A6.md
+A6 [heuristic] Pell; k|6 h; ai/A6.md
 B [heuristic] ai/B.md
 B1 [heuristic] B1.1 F fixed mod
 B2 [heuristic] moving primes
