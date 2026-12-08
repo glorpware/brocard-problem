@@ -368,6 +368,13 @@ Run `python3 scripts/geometry/cubic_gcd_bound.py` to check the coefficient
 both from the collected weights and by minimizing over the endpoints of the
 six error intervals.
 
+## Coupled systems with factorial divisibility
+
+The four forms $U,V,U-6V,U+6V$ give finite families with a cube and infinite families
+with four squares. Ordinary abc yields uniform finiteness across all higher exponents
+and a height bound at the four-square boundary. Elliptic duplication supplies primitive
+points with any prescribed factorial in the denominator. [E1.18–E1.21, hypotheses and proofs](E-factorial-binary-forms.md)
+
 ## Explicit constants after the verified search
 
 Let $P(n)=\prod_{p\le n}p$ denote the primorial. The project assumes ordinary
