@@ -1,0 +1,17 @@
+key = "L042"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "R. Crandall, K. Dilcher, C. Pomerance (1997), A search for Wieferich and Wilson primes. https://doi.org/10.1090/S0025-5718-97-00791-6"
+title = "A search for Wieferich and Wilson primes"
+doi = "10.1090/S0025-5718-97-00791-6"
+url = "owner's download, 2026-12-08 (crandall1997.pdf)"
+license = "terms of the source page (see url)"
+pages = "L042-crandall-1997.pdf, 17 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-17"
+from_file = "L042-crandall-1997.pdf"
+sha256 = "18e3416116e8e491c72ffc4c0aff84878d527840f058f17e2388797ef88960b2"
