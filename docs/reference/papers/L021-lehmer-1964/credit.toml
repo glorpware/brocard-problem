@@ -1,0 +1,17 @@
+key = "L021"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "D. H. Lehmer (1964), On a problem of Størmer, Illinois J. Math. 8. https://doi.org/10.1215/ijm/1256067456"
+title = "On a problem of Størmer"
+doi = "10.1215/ijm/1256067456"
+url = "owner's download, 2026-12-08 (1256067456.pdf)"
+license = "terms of the source page (see url)"
+pages = "L021-lehmer-1964.pdf, 23 pages"
+sha256 = "3dfcdc6f4e5656a72b6e7360cbe7e8807a1b9fde209affd79ea3cb8b19a296d1"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-23"
+from_file = "L021-lehmer-1964.pdf"
