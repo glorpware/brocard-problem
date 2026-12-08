@@ -5,6 +5,8 @@ are the only positive integer pairs $(n,m)$ satisfying $n!+1=m^2$. This reposito
 records reformulations, computations, related problems and Lean proofs. Each claim
 has an evidence status.
 
+[Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md)
+
 ## Working hypothesis
 
 Research in this repository assumes the ordinary integer abc conjecture. For every
@@ -53,7 +55,9 @@ proofs and checked the registry and generated-file consistency; it did not
 repeat the full Lean build or Python tests. See the [merge review](docs/research-merge-2026-12-08.md)
 for verification scope and reproduction commands.
 
-The conditional synthesis repeated the full pinned build, axiom audit and Python suite.
+The proof-tree expansion adds two independent verifiers for a 10,000-index lattice certificate, three checked auxiliary Lean implications, and 18 registered claims. [Evidence and reproduction](docs/brocard-proof-tree.md#evidence-and-reproduction)
+
+The preceding conditional synthesis repeated the full pinned build, axiom audit and Python suite.
 [Verification scope and results](docs/conditional-synthesis.md#verification)
 
 ## State

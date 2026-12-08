@@ -4595,3 +4595,5 @@ Python library.
 
 To reproduce the Lean checks with the repository's pinned dependencies,
 run `lake build` and `lake env lean Audit.lean` in `lean/`.
+
+[Local orders of Pell units and class-number towers](A-pell-order-witnesses.md)

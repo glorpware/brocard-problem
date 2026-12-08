@@ -268,3 +268,5 @@ Each prime power of n!/4 goes to u or to v; a solution is a split with |v − u|
 - The limiting share 0.239 of splits with the blocks of 2 and 3 together (given balance)
   is a floating-point estimate, not a certified value.
 - G22: all of this stays far above the width that one unit of gap needs.
+
+[Least roots of factorial prime-power prefixes](R-prime-prefix-roots.md)
