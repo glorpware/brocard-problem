@@ -1,0 +1,16 @@
+key = "L088"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "H. Iwaniec (1978), Almost-primes represented by quadratic polynomials. https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0047/LOG_0016.pdf"
+title = "Almost-primes represented by quadratic polynomials"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0047/LOG_0016.pdf"
+license = "terms of the source page (see url)"
+pages = "L088-iwaniec-1978.pdf, 19 pages"
+sha256 = "c14e729570b51884fde1d3f243a87a64a551bd653bda2d66cde3f6d62dec8a74"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-19"
+from_file = "L088-iwaniec-1978.pdf"
