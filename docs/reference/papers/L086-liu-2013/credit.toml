@@ -1,5 +1,5 @@
 key = "L086"
-status = "in progress"  # in progress | draft | checked
+status = "draft"  # in progress | draft | checked
 
 [source]
 citation = "Yi Liu (2013), Brocard's problem and variations, thesis, University of Waikato. https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/0f8185a1-1b08-4012-9edb-96f16ac09900/content"
@@ -25,4 +25,10 @@ from_file = "L086-liu-2013.pdf"
 who = "ChatGPT GPT-6.2"
 date = "2026-12-08"
 pages = "62-93"
+from_file = "L086-liu-2013.pdf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "94-110"
 from_file = "L086-liu-2013.pdf"
