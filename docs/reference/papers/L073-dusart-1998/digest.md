@@ -1,4 +1,4 @@
-L073 | pp 1-87 of 173 | partial
+L073 | pp 1-102 of 173 | partial
 
 # Autour de la fonction qui compte le nombre de nombres premiers
 
@@ -211,6 +211,72 @@ holds if 1/109<=l/k<=109 and k,l>=3.
 
 **Conjecture 2.3.** π(x+y)<=π(x)+π(y) for x,y>=2. (Hardy–Littlewood's second conjecture; incompatible with Conjecture 2.2.)
 
+[p. 89] Chapter 3: Estimation of ψ(x;k,l).
+**Definition 3.1.** (a,b) is gcd(a,b). Euler's function φ(k)=sum_(1<=n<=k,(n,k)=1)1.
+- Aim: for x>=x_0, |θ(x;k,l)-x/φ(k)|<xε(x), where ε(x)=o(1/log^a x) for every a>0. Announced for x>1,l=1,2: |θ(x;3,l)-x/2|<0.262x/log x. Under GRH(k,inf), announced for k<=432,x>=224: |ψ(x;k,l)-x/φ(k)|<=(11/(32π))sqrt(x)log^2 x (later proofs).
+
+[p. 90] **Theorem 3.1 (Ramaré & Rumely [3]).** Let χ be a character of conductor k, H>=1000, and ρ=β+iγ a zero of L(s,χ) with |γ|>=H. There exists a computable constant C_1(χ,H) such that 1-β>=1/(R log(k|γ|/C_1(χ,H))), R=9.645908801.
+
+**Lemma 3.1 (McCurley [1]).** C_2=0.9185,C_3=5.512; F(y,χ)=(y/π)log(ky/(2πe)), R(y,χ)=C_2 log(ky)+C_3. For χ a Dirichlet character of conductor k, real T>=1, N(T,χ) the number of zeros β+iγ of L(s,χ) in 0<β<1, |γ|<=T, |N(T,χ)-F(T,χ)|<=R(T,χ).
+
+**Lemma 3.2 (from Rumely [3]).**
+- GRH(k,10000) holds for k<=13.
+- GRH(k,2500) holds for E_1={k<=72}, E_2={k<=112,k composite}, E_3={116,117,120,121,124,125,128,132,140,143,144,156,163,169,180,216,243,256,360,420,432}.
+
+[p. 91] **Theorem 3.2 (McCurley [1]).** Let x>=1 real, m,k integers >1, 0<δ<(x-2)/(mx) real, T>0 real.
+(3.1) A(m,δ)=δ^(-m)sum_(j=0..m)binom(m,j)(1+jδ)^(m+1).
+Assume GRH(k,1). Then
+(φ(k)/x)max_(1<=y<=x)|ψ(y;k,l)-y/φ(k)|<A(m,δ)sum_χ sum_(ρ∈℘(χ),|γ|>T)x^(β-1)/|ρ(ρ+1)...(ρ+m)|+(1+mδ/2)sum_χ sum_(ρ∈℘(χ),|γ|<=T)x^(β-1)/|ρ|+mδ/2+R̃/x,
+where sum_χ is over all characters mod k, R̃=φ(k)[(f(k)+0.5)log x+4log k+13.4], f(k)=sum_(p|k)1/(p-1).
+
+**Lemma 3.3.** Let χ be a character mod k and assume GRH(k,1). For T>=1,
+sum_(ρ∈℘(χ),|γ|<=T)1/|ρ|<=Ẽ(T),
+where Ẽ(T)=log^2 T/(2π)+(log(k/(2π))/π)log T+C_2+2[(1/π)log(k/(2πe))+C_2 log k+C_3].
+
+[p. 93] **Lemma 3.4.** Let
+(3.2) φ_m(t)=|t|^(-m-1)exp(-log x/(R log(k|t|/C_1(k)))),
+R=9.645908801. Then
+sum_(ρ∈℘(χ),|γ|>=T)x^β/|γ|^(m+1)+sum_(ρ∈℘(χ̄),|γ|>=T)x^β/|γ|^(m+1)<=x sum_(ρ∈℘(χ),|γ|>=T)φ_m(γ)+sqrt(x)sum_(ρ∈℘(χ),|γ|>=T)1/|γ|^(m+1).
+[note: statement does not explicitly repeat the zero-free-region threshold T>=H.]
+
+**Lemma 3.5.** N(y)=N(y,χ), F(y)=F(y,χ), R(y)=R(y,χ). Let 1<U<=V, φ positive and differentiable on U<y<V. Let W satisfy (W-y)φ'(y)>=0 there (W need not be in [U,V]). Let Y be the median of U,V,W. Choose j=0 or 1 such that (-1)^j(V-W)>=0. Then
+sum_(U<|γ|<=V)φ(γ)<=(1/π)int_U^V φ(y)log(ky/(2π))dy+(-1)^j C_2 int_U^V φ(y)/y dy+B_j(Y,U,V),
+where B_j(Y,U,V)=[1+(-1)^j]R(Y)φ(Y)+[N(V)-F(V)-(-1)^j R(V)]φ(V)-[N(U)-F(U)+R(U)]φ(U).
+
+[p. 94] **Theorem 3.3.** Integer k>=1, real H>=1000, assume GRH(k,H). Let x_0 be real, integer m>=1, real 0<δ<(x_0-2)/(mx_0), Y as in Lemma 3.5. Put
+(3.3) Ã=(1/π)int_H^inf φ_m(y)log(ky/(2π))dy+C_2 int_H^inf φ_m(y)/y dy.
+(3.4) B̃_H=B_0(Y,H,inf).
+(3.5) C̃_H=(log(kH/(2π))+1/m)/(mπH^m).
+(3.6) D̃_H=(2C_2 log(kH)+2C_3+C_2/(m+1))/H^(m+1).
+Then for all x>=x_0,
+(φ(k)/x)max_(1<=y<=x)|ψ(x;k,l)-y/φ(k)|<=A(m,δ)(φ(k)/2)[Ã+B̃_H+(C̃_H+D̃_H)/sqrt(x)]+(1+mδ/2)φ(k)Ẽ(H)/sqrt(x)+mδ/2+R̃/x.
+[note: printed ψ(x;k,l) inside maximum, not ψ(y;k,l) as in Theorem 3.2 and the proof. Theorem 3.2 was stated for m,k>1; here m,k>=1.]
+
+[p. 95] **Lemma 3.6 (functions related to Bessel functions).** K_ν(z,u)=(1/2)int_u^inf t^(ν-1)H^z(t)dt, z>0,u>=0, H^z(t)={H(t)}^z=exp(-z(t+1/t)/2). K_ν(z,0)=K_ν(z), standard Bessel-function notation. Recall
+(3.8) K_1(z)<=sqrt(π/(2z))exp(-z)(1+3/(8z)).
+(3.9) K_2(z)<=sqrt(π/(2z))exp(-z)(1+15/(8z)+105/(128z^2)).
+
+[p. 96] **Lemma 3.7.** K_ν(z,x)+K_(-ν)(z,x)=K_ν(z); thus K_ν(z,x)<=K_ν(z) for ν>=0.
+[note: both terms have x as lower limit in the printed identity, which is not the complementary-limits identity obtained by t->1/t.]
+
+**Lemma 3.8 (Rosser & Schoenfeld, 1975).** Q_ν(z,x)=x^(ν+1)exp(-z(t+1/t)/2). If z>0 and x>1, then K_1(z,x)<Q_1(z,x) and K_2(z,x)<(x+2/z)Q_1(z,x). [note: t in Q_ν is free as printed.]
+
+**Lemma 3.9.** With X=sqrt(log x/R), z_m=2X sqrt(m)=2sqrt(m log x/R), U_m=(2m/z_m)log(kH/C_1(k))=sqrt(Rm/log x)log(kH/C_1(k)),
+Ã=(2 log x/(πRm))(k/C_1(k))^m K_2(z_m,U_m)+(2/π)log(C_1(k)/(2π))sqrt(log x/(Rm))(k/C_1(k))^m K_1(z_m,U_m)+2C_2 sqrt(log x/(R(m+1)))(k/C_1(k))^(m+1)K_1(z_(m+1),U_(m+1)).
+
+[p. 97] **Proposition 3.1.** For integer k>=1:
+1. f(k)<=log k/log 2.
+2. Let N_i=prod_(n<=i)p_n. If k<N_(i+1), then f(k)<=f(N_i)<=(sum_(n=1..i)log p_n)/log 2.
+3. Let ω(n)=sum_(p|n)1. Then f(k)<=f(N_(ω(k))).
+
+[p. 99] **Theorem 3.4.** Let X=sqrt(log x/R), H>=1000, k integer <=H, and
+ε=2sqrt(kφ(k)/(C_1(k)sqrt(π)))(1+(15/16+log(C_1(k)/(2π)))/(2X))X^(3/4)exp(-X).
+Assume GRH(k,H). If ε<=0.588 and X>=sqrt(2)log(kH/C_1(k)), then |ψ(x;k,l)-x/φ(k)|<=εx/φ(k).
+
+[p. 100] **Lemma 3.10.**
+Ã+B̃_H+(C̃_H+D̃_H+3Ẽ(H))/sqrt(x)+2R̃/(xφ(k))<F_1,
+where F_1 is defined in the preceding proof (p.99).
+
 ## Notation
 
 [p. 8–13] p prime, p_k kth prime (p_1=2), log natural; source ln_2 x denotes loglog x, not log^2 x. θ(x)=sum_(p<=x) log p; ψ(x)=sum_(p,ν:p^ν<=x) log p (ν positive integer); π(x)=sum_(p<=x)1; Li(x)=lim_(ε->0)(int_0^(1-ε)dt/log t+int_(1+ε)^x dt/log t). f~g means lim_(x->inf)f(x)/g(x)=1.
@@ -244,6 +310,10 @@ A: all nontrivial zeros with 0<γ<=A have β=1/2; choose A such that N(A)=F(A). 
 [p. 74–79] k-tuple K=(a_1,...,a_k), length l=a_k-a_1+1, ρ*(x) as Definition 2.4. T is a prime cutoff for covering [1,t] by one residue class per prime. In Lemma 2.2, M>=3, C_M=prod_(M<p<exp(M))(1-1/p); ψ(x,y)=#{n<=x:P^+(n)<=y} (de Bruijn smooth-number counting function, distinct from Chebyshev ψ), P^+(n) largest prime factor of n, u=log t/log M. Residual set (§2.2.2): integers in (-x/2,x/2), for integers x,N with N>=3, after removing all multiples of primes <x/(N log x). Here N is a fixed parameter, not the cardinality variable N of Lemma 2.2.
 
 [p. 81–84] Integer t realizes K iff all t+a_i are prime. Shift first offset to zero: p=t+a_1 realizes (0,b_2,...,b_k), b_i=a_i-a_1. P_x(K)=number of integers <x realizing K; ~_c denotes conjectural asymptotic equivalence. M in §2.2.4 is the prime cutoff for admissible shifts.
+
+[p. 89–102] Chapter 3 notation (citation numbering restarts).
+- ρ=β+iγ a nontrivial zero of Dirichlet L(s,χ), 0<β<1; ℘(χ) multiset of such zeros. GRH(k,H): for every χ mod k all these zeros with |γ|<=H have β=1/2. φ(k) Euler's totient; R=9.645908801, distinct from R(y,χ) in Lemma 3.1. H_χ is the verified height for χ; C_1(k)=min_(χ mod k)C_1(χ,H_χ).
+- N(T,χ),F(y,χ),R(y,χ),C_2,C_3: Lemma 3.1. A(m,δ),R̃,f(k): Theorem 3.2. Ẽ(T): Lemma 3.3; φ_m(t): (3.2), distinct from φ(k); B_j: Lemma 3.5. Ã,B̃_H,C̃_H,D̃_H: (3.3)–(3.6). X=sqrt(log x/R), W_m: (3.7) below; K_ν,H^z,Q_ν,z_m,U_m: Lemmas 3.6–3.9. N_i is a primorial in Proposition 3.1, distinct from zero count N(T,χ); ω(k) counts distinct prime factors. F_1 and f=φ(k)F_1 in §3.2 are local, distinct from zero-count approximation F and arithmetic function f(k).
 
 ## Proofs
 
@@ -906,6 +976,111 @@ C=-log^2(1+g)/log^3 x-3log^2(1+g)/log^4 x+2log(1+g)/log^3 x.
 
 [p. 86–87] Chapter 2 bibliography; references used in argument listed under Cites.
 
+[p. 89] **Definition 3.1.** Totient as stated; (a,b)=gcd(a,b). Under GRH(k,inf) the announced 11/(32π) bound is treated later in §3.5. Aim is to replace the constant ε of [3] by a decaying function, extending Chapter 1 to progressions.
+
+[p. 90] §3.1.1, **Theorem 3.1.** <= [3], definition and (3.6.6). Examples (k,H_k,C_1(χ,H_k)): (1,545000000,38.31), (3,10000,20.92), (420,2500,56.59).
+- Remark: k>=1,H_k>=1000 imply C_1(χ,H_k)>=C_1(χ_0,1000)>=9.14.
+- Choose C_1(k)=min_(χ mod k)C_1(χ,H_χ).
+
+§3.1.2, **Lemma 3.1.** <= McCurley [1]; no proof here.
+
+**Lemma 3.2.** <= [3], numerical verification; no derivation here.
+
+[p. 91] §3.1.3, **Theorem 3.2.** <= McCurley [1]; no proof here.
+
+§3.1.4, **Lemma 3.3.**
+- For |γ|<=1, GRH(k,1) => sum 1/|ρ|<=sum 1/|1/2+iγ|<=2N(1,χ).
+[p. 92]
+- sum_(1<|γ|<=T)1/|ρ|<=int_1^T dN(t,χ)/t=int_1^T N(t,χ)/t^2 dt+N(T,χ)/T-N(1,χ).
+- Add: sum_(|γ|<=T)1/|ρ|<=int_1^T N(t,χ)/t^2 dt+N(T,χ)/T+N(1,χ).
+- By Lemma 3.1, integral <=int_1^T(F(t,χ)+R(t,χ))/t^2 dt=(1/π)int_1^T log(kt/(2πe))/t dt+C_2 int_1^T log(kt)/t^2 dt+C_3 int_1^T dt/t^2.
+- Integration by parts => log^2 T/(2π)+(log(k/(2πe))/π)log T+C_2[-log(kT)/T+log k-1/T+1]+C_3(1-1/T).
+- Bound N(T,χ)/T<=(F(T,χ)+R(T,χ))/T, N(1,χ)<=F(1,χ)+R(1,χ).
+- Final bound printed: sum_(|γ|<=T)1/|ρ|<=log^2 T/(2π)+(log(k/(2πe))/π)log T+C_2+2[(1/π)log(k/(2π))+C_2 log k+C_3]-C_2/T.
+[note: log(k/(2πe)) coefficient and log(k/(2π)) constant in final display differ from lemma statement, which uses log(k/(2π)) coefficient and log(k/(2πe)) constant.]
+
+[p. 92–93] **Lemma 3.4.** <= symmetry of Dirichlet L-function zeros about Re(s)=1/2 (between χ and χ̄), cited [3]; the source has no further proof here.
+
+[p. 93–94] **Lemma 3.5.** Adapt Lemma 7 of [5].
+- Stieltjes integration by parts:
+sum_(U<|γ|<=V)φ(γ)=-int_U^V N(y)φ'(y)dy+N(V)φ(V)-N(U)φ(U).
+- j=1, W>V => Y=V, φ'>=0; N>=F-R by Lemma 3.1. Then sum <=[(N-F+R)φ]_U^V+(1/π)int_U^V log(ky/(2π))φ(y)dy-int_U^V R'(y)φ(y)dy. Last integral with minus sign =-C_2 int_U^V φ(y)/y dy. [note: source writes F'(y)=log(ky/(2πe))+1=log(ky/(2π)), omitting factor 1/π from derivative, but includes 1/π in displayed integral.]
+- j=0, V>W, Y=max(U,W): -φ'<=0 on [U,Y], >=0 on [Y,V]. Use N>=F-R on first part, N<=F+R on second part.
+- sum <=(1/π)int_U^V log(ky/(2π))φ(y)dy+int_Y^V R'(y)φ(y)dy-int_U^Y R'(y)φ(y)dy+B_0(Y,U,V).
+- int_Y^V R'(y)φ(y)dy<=(-1)^j C_2 int_U^V φ(y)/y dy (j=0); -int_U^Y R'(y)φ(y)dy<=0. Thus lemma.
+
+[p. 94–95] **Theorem 3.3.**
+- Use Theorem 3.2 with T=H. Source writes by Lemma 3.4:
+sum_(ρ∈℘(χ),|γ|>H)x^(β-1)/|ρ(ρ+1)...(ρ+m)|<=(x/2)sum_(ρ∈℘(χ),|γ|>=H)φ_m(γ)+(sqrt(x)/2)sum_(ρ∈℘(χ),|γ|>=H)1/|γ|^(m+1).
+[note: left has x^(β-1), but right has x and sqrt(x), and is written for one χ instead of paired characters. These factors differ from the normalized factors used in Theorem 3.3.]
+- For m>=0 put
+(3.7) W_m=(C_1(k)/k)exp(X/sqrt(m+1)).
+- Lemma 3.5 with U=H,V=inf,W=W_m => sum_(ρ∈℘(χ),|γ|>=H)φ_m(γ)<=Ã+B̃_H. [note: Lemma 3.5 has strict U<|γ|; boundary >=H as printed.]
+- Integration by parts => sum_(ρ∈℘(χ),|γ|>=H)1/|γ|^(m+1)<=C̃_H+D̃_H.
+- By Lemma 3.2, sum_(ρ∈℘(χ),|γ|<=H)x^(β-1)/|ρ|<Ẽ(H)/sqrt(x) (uses GRH(k,H) and Lemma 3.3).
+- Insert bounds into Theorem 3.2 (the resulting statement is recorded under Results).
+
+[p. 95–96] §3.1.5, **Lemma 3.6.** Definitions and bounds (3.8),(3.9) <= [5]; no proof here.
+
+**Lemma 3.7.** Identity and consequence cited from [5]; no proof here.
+
+**Lemma 3.8.** Tail bounds cited from [5]; no proof here.
+
+[p. 96–97] **Lemma 3.9.**
+- Example of substitution in (3.3): I=int_H^inf C_2 y^(-m-1)exp(-log x/(R log(ky/C_1(k))))dy/y.
+- Put t=sqrt(R(m+1)/log x)log(ky/C_1(k)); dt=sqrt(R(m+1)/log x)dy/y. At y=H, t=U_(m+1).
+- exp(-log x/(R log(ky/C_1(k))))=exp(-sqrt((m+1)log x/R)/t)=exp(-z_(m+1)/(2t)).
+- y^(-m-1)=(k/C_1(k))^(m+1)exp(-(m+1)t/sqrt(R(m+1)/log x))=(k/C_1(k))^(m+1)exp(-t z_(m+1)/2).
+- Hence I=int_(U_(m+1))^inf C_2 sqrt(log x/(R(m+1)))(k/C_1(k))^(m+1)exp(-z_(m+1)(t+1/t)/2)dt, equals last term of Lemma 3.9 by definition of K_1. Other terms obtained by same substitution with m instead of m+1.
+
+[p. 97–98] §3.1.6, **Proposition 3.1.**
+- (1) Induction, k=1,2 obvious; assume for k<=n. If n+1 prime, f(n+1)=1/n<=log n/log 2. Otherwise choose p^α||(n+1).
+- p=2: f(n+1)=f((n+1)/2^α)+f(2)=1+f((n+1)/2^α)<=log(n+1)/log 2+1-log 2/log 2=log(n+1)/log 2.
+- p>2: f(n+1)=f((n+1)/p^α)+f(p)=1/(p-1)+f((n+1)/p^α)<=log(n+1)+1/(p-1)-log p<=log(n+1)/log 2 since 1/(p-1)-log p<0. [note: intermediate bound in source lacks division by log 2, despite induction hypothesis.]
+- (2) k=q_1^α_1 ... q_r^α_r, q_i increasing primes, α_i>0. If k<=N_(i+1)-1 and r>i, then k>=q_1...q_r>=2*3*...*p_i*p_(i+1)*...*p_r>=N_(i+1), contradiction. Therefore r<=i.
+- p_j<=q_j => 1/(p_j-1)>=1/(q_j-1), sum => f(N_i)>=f(k). Upper bound f(N_i)<=log N_i/log 2 by (1).
+- (3) Same comparison with r=i=ω(k). Alternative method: f(mn)=f(m)+f(n) if (m,n)=1.
+
+[p. 99] §3.2, **Theorem 3.4.** Choose m=1.
+- If W_1<=H, Y=H and B̃_H=(F(H)+R(H)-N(H))φ_1(H). If W_1>H, Y=W_1. R(y)/log y decreasing for y>exp(e), so B̃_H<2R(Y)φ_1(Y)<2(R(H)/log H)φ_1(W_1)log W_1=2(R(H)/log H)(X/sqrt(2)+log(C_1(k)/k))(k/C_1(k))^2 exp(-2sqrt(2)X).
+- Retain second case by assumption X>=sqrt(2)log(kH/C_1(k)). [note: equality is boundary W_1=H.]
+- Lemma 3.9 with (3.8),(3.9) gives
+Ã<2(k/C_1(k))[sqrt(π/(4X))exp(-2X)(1+15/(16X)+105/(512X^2))X^2/π+(1/π)log(C_1(k)/(2π))X sqrt(π/(4X))exp(-2X)(1+3/(16X))+C_2(kX/(C_1(k)sqrt(2)))sqrt(π/(4sqrt(2)X))exp(-2sqrt(2)X)(1+3/(16sqrt(2)X))]
+< F_1=(k/(C_1(k)sqrt(π)))X^(3/2)exp(-2X)[1+(15/16+log(C_1(k)/(2π)))/(2X)]^2.
+- More precisely Ã+B̃_H+(C̃_H+D̃_H+3Ẽ(H))/sqrt(x)+2R̃/(xφ(k))<F_1 <= Lemma 3.10.
+- Choose δ to optimize A(1,δ)φ(k)F_1/2+δ/2.
+[p. 100]
+- f=φ(k)F_1; source solves a quadratic and chooses positive root δ=(f+sqrt(2f))/(1-f), giving ε(x)<δ. For 0<=f<0.588, source claims (f+sqrt(2f))/(1-f)<2sqrt(f). Also claims 0<δ<0.54<x/(x-2). [note: the displayed inequality fails for some f in stated range; Theorem 3.4 assumes ε<=0.588, not f<=0.588, and admissibility in Theorem 3.2 requires δ<(x-2)/x when m=1. The source's reciprocal bound and optimization are not silently repaired.]
+
+[p. 100–102] **Lemma 3.10.**
+- Let L=log(C_1(k)/(2π)), P=k X^(3/2)e^(-2X)/(C_1(k)sqrt(π)). (L,P abbreviate repeated expressions only.) F_1=P[1+(15/16+L)/X+(225/1024+(15/32)L+L^2/4)/X^2].
+- Ã<P[1+15/(16X)+105/(512X^2)+L(1/X+3/(16X^2))+(C_2 kπ/(C_1(k)sqrt(2sqrt(2))))exp(-2(sqrt(2)-1)X)(1/X+3/(16sqrt(2)X^2))].
+- B̃_H<P exp(-2(sqrt(2)+1)X)[(2k sqrt(π)/(C_1(k)log H))(C_2 log(kH)+C_3)(1/sqrt(2X)+log(C_1(k)/k)/(X sqrt(X)))] as printed. [note: exponential factor in this display differs from factoring the preceding B̃_H bound on p.99 by P.]
+- Sufficient for F_1-Ã-B̃_H>0:
+(15/1024+(9/32)L+L^2/4)/X^2
+[p. 101]
+> (C_2 sqrt(π)k/C_1(k))exp(-2(sqrt(2)-1)X)/sqrt(2X)
+*[sqrt(π/(2sqrt(2)))(sqrt(2/X)+3/(16X^(3/2)))+2(1+(log k+C_2/C_3)/log H)(1+(sqrt(2)/X)log(C_1(k)/k))]
+> (C_2 k sqrt(π)/C_1(k))exp(-2(sqrt(2)-1)X)*18.2/sqrt(2X),
+for C_1(k)<=32π,X>=sqrt(2)log(1000/(32π)),k<=H. [note: the intermediate comparison is printed with > in this direction; to majorize the bracket by 18.2 would need the opposite comparison.]
+- Thus compare C_1(k)(15/1024+...)/(k C_2 sqrt(π)*18.2) with X^(3/2)exp(-2(sqrt(2)-1)X).
+- For X>=sqrt(2)log(kH/C_1(k)), source prints
+X^(3/2)exp(-2(sqrt(2)-1)X)<X^(3/2)(kH/C_1(k))^(-3/2)
+=(1/k)(1/sqrt(k))(sqrt(2)C_1(k)log(kH/C_1(k))/H)^(3/2).
+[note: first step uses exponent -3/2 and equality uses lower bound on X, rather than X itself; these comparisons are as printed.]
+- (1/sqrt(k))(sqrt(2)C_1(k)log(kH/C_1(k))/H)^(3/2) maximal at k=e^3 C_1(k)/H (treating C_1(k) as fixed in the calculation).
+- Hence X^(3/2)exp(-2(sqrt(2)-1)X)<C_1(k)(3sqrt(2))^(3/2)/(kH e^(3/2)).
+- Compare (15/1024+...)/(C_2 sqrt(π)*18.2) and (3sqrt(2))^(3/2)/(H e^(3/2)). C_1(k)>=9.14,C_2=0.9185 => 0.1843>(3sqrt(2))^(3/2)/(H e^(3/2))≈0.002 since H>=1000 (as printed).
+- Source says remainder negligible; next bounds terms for m=1.
+[p. 102]
+- X>=sqrt(2)log(kH/C_1(k)), C_1(k)<=32π => X>=sqrt(2)log(1000/(32π))≈3.24885.
+- Reste=C̃_H+D̃_H+3Ẽ(H)+R̃/sqrt(x)<=(log H log k)^2 for k!=1, <=(log H)^2 for k=1.
+- Treat k!=1. exp(X/sqrt(2))>=kH/C_1(k) =>
+Reste<=(log H log k)^2<=((log H log k)^2/(kH/C_1(k))^2)exp(Xsqrt(2))<=C_1^2(χ)e^(-2)(log(1000)/1000)^2 exp(Xsqrt(2))<=0.0653 exp(Xsqrt(2)).
+- K=0.0653; compare φ(k)K exp(Xsqrt(2)-RX^2/2) to sqrt(kφ(k)/(C_1(k)sqrt(π))) X^(3/4)exp(-X); k/(φ(k)C_1(k)sqrt(π))>=1/(32πsqrt(π)).
+- 0.0653 exp(Xsqrt(2)-RX^2/2)<=c sqrt(1/(32πsqrt(π)))X^(3/4)exp(-X) iff c>=K sqrt(32πsqrt(π))exp(Xsqrt(2)-RX^2/2+X)X^(-3/4); source concludes c>=7.1521*10^(-20).
+- Remainder claimed negligible, absorbed in rounding. [note: source does not separately treat k=1 after giving its remainder bound; nor give a proof that rounding absorbs this term into the strict inequality in the lemma. The lemma uses C_1(k)<=32π in its proof but this bound is not an explicit hypothesis of Theorem 3.4.]
+
 ## Computations
 
 [p. 13,20,23–26] [5] verifies the first 1500000001 zeros (p.13 says 1500000000) are on the critical line; improvement over 3502500 zeros used in [14]. Maple program using Proposition 1.6 and verified A, run with Médicis group machines, reproduces old bounds and computes new ones; Pari checks b=50 row. Direct sum of reciprocal zero moduli at D=158.84998 in [14]. Table 1.2 derived from Brent's Li-π extrema through 10^11 via (1.25); computer extends Theorem 1.3 to 10544111. Direct computer check through 1.04*10^7 for Theorem 1.4. No runtime reported on these pages.
@@ -990,6 +1165,9 @@ C=-log^2(1+g)/log^3 x-3log^2(1+g)/log^4 x+2log(1+g)/log^3 x.
 | (0,2,6,8) | 4768 | 4734 |
 CRT shift search for size-1415 tuple used all primes up to M=380; target at least 1410 survivors. No positive result, search range or runtime reported. Dense prime cluster search by Riesel (1969–70) and Säfholm–Betsis (1982) gives exact offsets in proof section. Conjectural count 187823.7 x/log^15 x, reaches 1 near 3.3*10^19.
 
+[p. 90] Ramaré–Rumely [3] zero-free-region examples: k=1,H=545000000,C_1=38.31; k=3,H=10000,C_1=20.92; k=420,H=2500,C_1=56.59. Verified GRH heights H=10000 for k<=13; H=2500 for the three sets in Lemma 3.2. These are cited computations, not a new verification in this thesis section.
+[p. 99–102] §3.2 bounds constants analytically and gives numerical comparisons 18.2, 0.1843, approx. 0.002, 3.24885, 0.0653, 7.1521*10^(-20); no new zero enumeration, runtime, or computational code supplied here.
+
 ## Remarks
 
 [p. 10,13,20,23–26] Better verified zero height leads to substantial gains for medium x up to exp(4000); the old bound in Proposition 1.7(vi) is almost optimal by the calculations. The author identifies direct θ computation up to 10^11 as an alternative to bounding from the Li-π extrema. Hardy–Littlewood conjecture remains open in the introduction, subject to discussion in Chapter 2.
@@ -1004,7 +1182,9 @@ CRT shift search for size-1415 tuple used all primes up to M=380; target at leas
 [p. 70–74] First-order π bounds do not improve earlier subadditivity result; second-order bounds extend allowed ratio to (7/5)log x loglog x and motivate almost-all-pairs result. Theorem 2.6 and Proposition 2.5 do not settle the global conjecture.
 [p. 75–85] ρ*(x)>π(x) eventually (Theorem 2.7) and explicit size-1415 tuple of length 11763. Admissibility is not actual realization; finding a shift with >=1410 primes for this tuple would refute Hardy–Littlewood subadditivity. Both conjectures cannot be true together; no counterexample obtained in this thesis section. Riesel full 15-prime repetition not found in cited searches.
 
-[note: continuation covers the remaining part of PDF p.70, §2.1.5, all §§2.2.1–2.2.5 and Chapter 2 bibliography through PDF p.87 (printed p.86). Chapters 1 and 2 covered. Resume at Chapter 3, PDF p.88. Source inconsistencies retained and annotated; no independent mathematical proof validation or automated comparison against literal Markdown has been performed.]
+[p. 89–102] Aim is an explicit rapidly decreasing relative error ε(x) for arithmetic progressions, rather than a fixed constant; truncated GRH and a zero-free region suffice for the proposed method. Lemma 3.3 weakens the truncated GRH hypothesis used by [3] to GRH(k,1), to permit T>H. Theorem 3.4 treats m=1; §3.3 will use m=2, with applications to k=3 and full GRH in §§3.4–3.5.
+
+[note: continuation covers Chapter 3 introduction and §§3.1–3.2, PDF pp.88–102 (printed pp.87–101), through the end of Lemma 3.10. Resume at §3.3 on PDF p.102, beginning Corollary 3.1 (whose statement continues onto p.103). Only pp.1–101 are fully covered, plus the first part of p.102. Chapter 3 bibliography p.119 consulted for citations. Source inconsistencies retained and annotated; no independent mathematical proof validation or automated comparison against literal Markdown has been performed.]
 
 ## Cites
 
@@ -1058,3 +1238,9 @@ CRT shift search for size-1415 tuple used all primes up to M=380; target at leas
 [6] Richards 1974: incompatibility of the two Hardy–Littlewood conjectures (Conjectures 2.2–2.3).
 [7] Riesel 1985: Selfridge and Stenberg length bounds, conjectural prime-tuple counts and dense prime cluster searches.
 [17] Vehka & Richards 1979: explicit super-dense admissible set, length 11763 and size 1412 as reported by Dusart.
+
+[p. 119] Chapter 3 bibliography (numbers local to chapter; uses through §3.2).
+[1] McCurley 1984: zero-count estimate (Lemma 3.1), explicit ψ bound from Dirichlet L-function zeros (Theorem 3.2).
+[3] Ramaré & Rumely 1996: verified GRH heights, zero-free region (Theorem 3.1), sum of reciprocal zero moduli and symmetry estimate (Lemmas 3.3–3.4).
+[5] Rosser & Schoenfeld 1975: weighted zero-sum inequality adapted in Lemma 3.5, Bessel-function estimates in Lemmas 3.6–3.8.
+[6] Schoenfeld 1976: prior Chebyshev function error bounds, model for extension to arithmetic progressions.
