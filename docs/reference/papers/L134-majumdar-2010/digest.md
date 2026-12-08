@@ -1,4 +1,4 @@
-L134 | pp 90-111 of 80 | partial
+L134 | pp 90-138 of 80 | partial
 
 # The Pseudo Smarandache Function
 
@@ -8,11 +8,19 @@ L134 | pp 90-111 of 80 | partial
 
 [p. 91] Z(n)=1 iff n=1; Z(n)=2 iff n=3. For n>=4, 3<=Z(n)<=2n-1 and Z(n)>=(sqrt(1+8n)-1)/2>sqrt(n). For odd n>=3, Z(n)<=n-1. For composite n>=4, Z(n)>=max{Z(d): d | n} (Lemmas 4.2–4.6).
 
-[p. 92] §4.1 supplies elementary divisibility lemmas for the explicit expressions in §4.2. No numbered main theorem occurs in the covered pages; the exact numbered definitions and lemmas follow.
+[p. 92] §4.1 supplies elementary divisibility lemmas for the explicit expressions in §4.2. The exact numbered definitions and lemmas follow.
 
 [p. 94] Lemmas 4.2.1–4.2.5 and Corollaries 4.2.1–4.2.2 give triangular-number, prime-power, and selected products with primes and prime squares. Lemmas 4.2.6–4.2.13 give residue-class formulas for Z(p*2^k), p=3,5,7,11,13,17,19,31 and k>=1; Lemmas 4.2.14–4.2.15 treat Z(2p^k), Z(3p^k). Remark 4.2.1 states that Z is neither multiplicative nor additive.
 
 [p. 105] Lemmas 4.2.16–4.2.25 give residue-class formulas for Z(np) with n=4,5,...,13 under the stated prime conditions. Exact statements, including source discrepancies, are in Proofs.
+
+[p. 112] Lemmas 4.2.26–4.2.30 give the complete printed residue cases for Z(16p), Z(32p), Z(24p), Z(48p), Z(96p), respectively (prime bounds and source discrepancies in Proofs).
+
+[p. 124] **Theorem 4.2.1.** Let p,q be primes with q>p; let g=q-p. Then Z(pq)=min{p(qk+1)/g, q(pk-1)/g}, where both pk+1 and pk-1 are divisible by g. [note: retained as printed; see Proofs for inconsistencies.]
+
+[p. 124] **Theorem 4.2.2.** Let p,q be primes with q>p>=5. Then Z(pq)=min{qy_0-1, px_0-1}, where y_0=min{y: x,y in Z^+, qy-px=1}, x_0=min{x: x,y in Z^+, px-qy=1}.
+
+[p. 126] Corollaries 4.2.3–4.2.18 evaluate Z(pq) when q=kp+ℓ or q=(k+1)p-ℓ for ℓ=1,...,8, with the respective prime and integer bounds. Exact formulas (including the inconsistencies in the source) are in Proofs.
 
 ## Notation
 
@@ -22,6 +30,9 @@ L134 | pp 90-111 of 80 | partial
 - Z(n): pseudo Smarandache function; m_0=Z(n), T(m_0)=kn with k in Z^+.
 - S(n): Smarandache function (the chapter contrasts it with Z(n)).
 - p: prime where specified; k: integer with the range in each statement.
+- [p. 115] d(n): divisor function; φ(n): Euler's phi function.
+- [p. 124] p,q: distinct primes in theorems for Z(pq); g=q-p; x,y: positive integers in qy-px=1 or px-qy=1; x_0,y_0: least values as defined in Theorem 4.2.2.
+- [p. 125] q=kp+ℓ, integer k>=1, 1<=ℓ<=p-1 (Remark 4.2.2).
 
 ## Proofs
 
@@ -513,22 +524,518 @@ Z(p*2^k), fixed prime p>=3, depends on the form of k. Lemmas 4.2.6–4.2.7 are d
 - Case (12): p=13a+7, integer a>=0 => Z(13p)=2p-1 (no displayed divisibility calculation).
 - [note: p=13 is allowed by the statement, but none of the conditions covers it; the proof assumes the two prime factors are distinct.]
 
+[p. 112] Expressions for Z(16p) and Z(32p).
+
+**Lemma 4.2.26.** For any prime p>=3, Z(16p) has the following values. Each pair (r,z) denotes z if 32 | (p-r), except r=31 is printed as 32 | (p+1). Pairs in statement order:
+(1,p-1), (31,p), (3,11p-1), (29,11p), (5,13p-1), (27,13p), (7,9p), (25,9p-1), (9,7p), (23,7p-1), (11,3p-1), (21,3p), (13,5p-1), (19,5p), (15,15p-1), (17,15p).
+
+- Z(16p)=min{m: 16p | m(m+1)/2}=min{m: 32p | m(m+1)}; p divides exactly one of m,m+1.
+- The 16 cases below use p=32a+r with integer a>=A (r,A given); each gives the corresponding value in the statement. Where no divisibility argument is written the result is asserted directly.
+- Case (1): r=1,A=1; 32 | (p-1) <= Lemma 4.2.4.
+- Case (2): r=31,A=0; 32 | (p+1) <= Lemma 4.2.4.
+- Case (3): r=3,A=0; 32 | (11p-1)=32(11a+1).
+- Case (4): r=29,A=0; Z(16p)=11p.
+- Case (5): r=5,A=0; 32 | (13p-1)=32(13a+2).
+- Case (6): r=27,A=1; Z(16p)=13p.
+- Case (7): r=7,A=0; 32 | (9p+1)=32(9a+2).
+- Case (8): r=25,A=1; Z(16p)=9p-1.
+- Case (9): r=9,A=1; 32 | (7p+1)=32(7a+2).
+- Case (10): r=23,A=0; Z(16p)=7p-1.
+[p. 113]
+- Case (11): r=11,A=0; 32 | (3p-1)=32(3a+1).
+- Case (12): r=21,A=1; Z(16p)=3p.
+- Case (13): r=13,A=0; 32 | (5p-1)=32(5a+2).
+- Case (14): r=19,A=0; Z(16p)=5p.
+- Case (15): r=15,A=1; 32 | (15p-1)=32(15a+7).
+- Case (16): r=17,A=0; Z(16p)=15p.
+
+**Lemma 4.2.27.** For any prime p>=3, Z(32p) has the following values. Each pair (r,z) denotes z if 64 | (p-r), except r=63 is printed as 64 | (p+1). Pairs in statement order:
+(1,p-1), (63,p), (3,21p), (61,21p-1), (5,13p-1), (59,13p), (7,9p), (57,9p-1), (9,7p), (55,7p-1), (11,29p), (53,29p-1), (13,5p-1), (51,5p), (15,17p), (49,17p-1), (17,15p), (47,15p-1), (19,27p-1), (45,27p), (21,3p), (43,3p-1), (23,25p), (41,25p-1), (25,23p), (39,23p-1), (27,19p-1), (37,19p), (29,11p), (35,11p-1), (31,31p-1), (33,31p).
+
+[p. 114]
+- Z(32p)=min{m: 32p | m(m+1)/2}=min{m: 64p | m(m+1)}; p divides exactly one of m,m+1.
+- The 32 cases use p=64a+r with integer a>=A; each concludes the corresponding value in the statement.
+- Case (1): r=1,A=1; 64 | (p-1) <= Lemma 4.2.4.
+- Case (2): r=63,A=1; 64 | (p+1) <= Lemma 4.2.4.
+- Case (3): r=3,A=0; 64 | (21p+1)=64(21a+1).
+- Case (4): r=61,A=0; 21p-1=64(21a+20); printed inference 32 | (11p+1) => Z(32p)=21p-1. [note: the displayed divisibility uses 32 and 11p+1, unlike the preceding equality.]
+- Case (5): r=5,A=0; 64 | (13p-1)=64(13a+1).
+- Case (6): r=59,A=0; 64 | (13p+1)=64(13a+12).
+- Case (7): r=7,A=0; 64 | (9p+1)=64(9a+1).
+- Case (8): r=57,A=1; 64 | (9p-1)=64(9a+8).
+- Case (9): r=9,A=1; 64 | (7p+1)=64(7a+1).
+- Case (10): r=55,A=1; 64 | (7p-1)=64(7a+6).
+- Case (11): r=11,A=0; 64 | (29p+1)=64(29a+5).
+- Case (12): r=53,A=0; 64 | (29p-1)=64(29a+24).
+- Case (13): r=13,A=0; 64 | (5p-1)=64(5a+1).
+- Case (14): r=51,A=1; 64 | (5p+1)=64(5a+4).
+- Case (15): r=15,A=1; 64 | (17p+1)=64(17a+4).
+- Case (16): r=49,A=1; 64 | (17p-1)=64(17a+13).
+- Case (17): r=17,A=0; 64 | (15p+1)=64(15a+4).
+[p. 115]
+- Case (18): r=47,A=0; 64 | (15p-1)=64(15a+11).
+- Case (19): r=19,A=0; 64 | (27p-1)=64(27a+8).
+- Case (20): r=45,A=1; 64 | (27p+1)=64(27a+19).
+- Case (21): r=21,A=1; 3p+1=64(a+1) (printed) => 64p | 3p(3p+1). [note: coefficient of a in the printed equality is inconsistent with p=64a+21.]
+- Case (22): r=43,A=0; 3p-1=64(3a+2) => 64p | 3p(3p-1).
+- Case (23): r=23,A=0; 64 | (25p+1)=64(25a+9).
+- Case (24): r=41,A=0; 64 | (25p-1)=64(25a+16).
+- Case (25): r=25,A=1; 64 | (23p+1)=64(23a+9).
+- Case (26): r=39,A=1; 64 | (23p-1)=64(23a+14).
+- Case (27): r=27,A=1; 64 | (19p-1)=64(19a+8).
+- Case (28): r=37,A=0; 64 | (19p+1)=64(19a+11).
+- Case (29): r=29,A=0; 11p+1=64(11a+5) => 64p | 11p(11p+1).
+- Case (30): r=35,A=1; 64 | (11p-1)=64(11a+6) => 64p | 11p(11p-1).
+- Case (31): r=31,A=0; 64 | (31p-1)=64(31a+15).
+- Case (32): r=33,A=1; 64 | (31p+1)=64(31a+16).
+
+Next formulas Z(24p), Z(48p), Z(96p) will be used in Lemmas 4.4.18 and 4.4.21 in §4.4, for equations involving Z(n), d(n) (divisor function) and φ(n) (Euler's phi function).
+
+[p. 116]
+
+**Lemma 4.2.28.** For any prime p>=5, Z(24p) has the following values (z,d,e means z if d | e), in printed order:
+(p-1,48,p-1); (p,48,p+1); (3p,16,3p+1); (3p-1,16,3p-1); (7p-1,48,7p-1); (7p,48,7p+1); (11p,48,11p+1); (11p-1,48,11p-1); (15p,48,15p+1); (15p-1,48,15p-1); (5p,8,5p+1); (5p-1,8,5p-1); (9p,16,9p+1); (9p-1,16,9p-1).
+
+- Z(24p)=min{m: 24p | m(m+1)/2}=min{m: 48p | m(m+1)}; p divides exactly one of m,m+1.
+- 16 cases p=48a+r, a integer >=A:
+- Case (1): r=1,A=1; 48 | (p-1) => p-1 <= Lemma 4.2.4.
+- Case (2): r=47,A=0; 48 | (p+1) => p <= Lemma 4.2.4.
+- Case (3): r=5,A=0; 3p+1=16(9a+1) => 48p | 3p(3p+1) => 3p.
+- Case (4): r=43,A=0; 3p-1=16(9a+8) => 48p | 3p(3p-1) => 3p-1.
+- Case (5): r=7,A=0; 48 | (7p-1)=48(7a+1) => 7p-1.
+- Case (6): r=41,A=0; 48 | (7p+1)=48(7a+6) => 7p.
+- Case (7): r=11,A=0; 3p-1=16(9a+2) => 48p | 3p(3p-1) => 3p-1.
+- Case (8): r=37,A=0; 16 | (3p+1)=16(9a+7) => 48p | 3p(3p+1) => 3p.
+- Case (9): r=13,A=0; 48 | (11p+1)=48(11a+3) => 11p.
+- Case (10): r=35,A=1;
+[p. 117]
+  48 | (11p-1)=48(11a+8) => 11p-1.
+- Case (11): r=17,A=0; 15p+1=16(45a+16) => 48p | 15p(15p+1) => 15p.
+- Case (12): r=31,A=0; 15p-1=16(45a+25) => 48p | 15p(15p-1) => 15p-1.
+- Case (13): r=19,A=0; 48 | (5p+1)=48(5a+2) => 5p.
+- Case (14): r=29,A=0; 48 | (5p-1)=48(5a+3) => 5p-1.
+- Case (15): r=23,A=0; 9p+1=16(27a+13) => 48p | 9p(9p+1) => 9p.
+- Case (16): r=25,A=1; 9p-1=16(27a+14) => 48p | 9p(9p-1) => 9p-1.
+- [note: the statement's modulus 48 in the 15p rows differs from the modulus 16 in their proof; 8 in the 5p rows differs from 48 in their proof. Conditions can overlap.]
+
+**Lemma 4.2.29.** For any prime p>=5, Z(48p) has the following values (z,d,e means z if d | e), in printed order:
+(p-1,96,p-1); (p,96,p+1); (19p,96,19p+1); (19p-1,96,19p-1); (9p,32,9p+1); (9p-1,32,9p-1); (3p-1,32,3p+1); (3p,32,3p-1); (27p,32,27p+1); (27p-1,32,27p-1); (15p,32,15p+1); (15p-1,32,15p-1); (5p-1,96,5p+1); (5p,96,5p-1); (25p,96,25p+1); (25p-1,96,25p-1); (21p-1,32,21p-1); (21p,32,21p+1); (31p-1,96,31p-1); (31p,96,31p+1); (11p-1,96,11p-1); (11p,96,11p+1); (13p-1,96,13p-1); (13p,96,13p+1); (7p,32,7p+1); (7p-1,32,7p-1).
+
+[p. 118]
+- Z(48p)=min{m: 96p | m(m+1)}; p divides exactly one of m,m+1.
+- 32 cases p=96a+r, a integer >=A; arrows give printed values of Z(48p).
+- Case (1): r=1,A=1 => p-1.
+- Case (2): r=95,A=1 => p.
+- Case (3): r=5,A=0; 19p+1=96(19a+1); printed 96p | (19p+1) => 19p. [note: extra factor p in divisibility.]
+- Case (4): r=91,A=1 => 19p-1.
+- Case (5): r=7,A=0; 9p+1=32(27a+2) => 96p | 9p(9p+1) => 9p.
+- Case (6): r=89,A=0 => 9p-1.
+- Case (7): r=11,A=0; 32 | (3p-1)=32(9a+1) => 96p | 3p(3p-1) => 3p-1.
+- Case (8): r=85,A=1 => 3p.
+- Case (9): r=13,A=0; 32 | (27p+1)=32(81a+11) => 27p.
+- Case (10): r=83,A=0 => 27p-1.
+- Case (11): r=17,A=0; 32 | (15p+1)=32(45a+8) => 96p | 15p(15p+1) => 15p.
+- Case (12): r=79,A=0 => 15p-1.
+- Case (13): r=19,A=0; 96 | (5p+1)=96(5a+1) => 5p.
+- Case (14): r=77,A=1 => 5p-1.
+- Case (15): r=23,A=0; 25p+1=96(25a+6) => 96 | (25p+1) => 25p.
+- Case (16): r=73,A=0; 25p-1=96(25a+19) => 96 | (25p-1) => 25p-1.
+- Case (17): r=25,A=1 => 9p-1.
+- Case (18): r=71,A=0 => 9p.
+- Case (19): r=29,A=0; 32 | (21p-1)=32(63a+19) => 96p | 21p(21p-1) => 21p-1.
+- Case (20): r=67,A=0 => 21p.
+- Case (21): r=31,A=0; 96 | (31p-1)=96(31a+10) => 31p-1.
+- Case (22): r=65,A=1 => 31p.
+- Case (23): r=35,A=1; 96 | (11p-1)=96(11a+4) => 11p-1.
+[p. 119]
+- Case (24): r=61,A=0 => 11p.
+- Case (25): r=37,A=0; 96 | (13p-1)=96(13a+5) => 13p-1.
+- Case (26): r=59,A=0 => 13p.
+- Case (27): r=41,A=0; 96 | (7p+1)=96(7a+3) => 7p.
+- Case (28): r=55,A=1 => 7p-1.
+- Case (29): r=43,A=0; 32 | (3p-1)=32(9a+4) => 96p | 3p(3p-1) => 3p-1.
+- Case (30): r=53,A=0 => 3p.
+- Case (31): r=47,A=0; 32 | (15p-1)=32(45a+22) => 96p | 15p(15p-1) => 15p-1.
+- Case (32): r=49,A=0 => 15p.
+- [note: the printed statement reverses the signs in the divisibility conditions of the 3p and 5p rows relative to the proof; for 7p it uses 32 instead of the proof's 96. Overlap of conditions is not addressed.]
+
+**Lemma 4.2.30.** For any prime p>=5, the values of Z(96p) are as follows. Table entries (r,z) mean form of p=192a+r, Z(96p)=z; original column order:
+(1,p-1), (191,p), (5,51p), (187,51p-1), (7,9p), (185,9p-1), (11,35p-1), (181,35p), (13,59p), (179,59p-1), (17,15p), (175,15p-1), (19,27p-1), (173,27p), (23,25p), (169,25p-1), (25,23p), (167,23p-1), (29,53p-1), (163,53p), (31,31p-1), (161,31p);
+(35,11p-1), (157,11p), (37,45p-1), (155,45p), (41,39p), (151,39p-1), (43,3p-1), (149,3p), (47,15p-1), (145,15p), (49,47p), (143,47p-1), (53,29p-1), (139,29p), (55,7p-1), (137,7p), (59,13p), (133,13p-1), (61,21p-1), (131,21p), (65,63p), (127,63p-1);
+(67,21p), (125,21p-1), (71,9p), (121,9p-1), (73,57p-1), (119,57p), (77,5p-1), (115,5p), (79,17p), (113,17p-1), (83,27p-1), (109,27p), (85,3p), (107,3p-1), (89,41p-1), (103,41p), (91,19p-1), (101,19p), (95,33p), (97,33p-1).
+
+[p. 120]
+- Z(96p)=min{m: 192p | m(m+1)}; p divides exactly one of m,m+1.
+- 64 cases p=192a+r, integer a>=A; each yields its statement-table value unless indicated. The source asserts minimality from the indicated divisibility, or simply states the value.
+- Case (1): r=1,A=1 => p-1.
+- Case (2): r=191,A=0 => p.
+- Case (3): r=5,A=0; 51p+1=64(153a+4) => 192p | 51p(51p+1).
+- Case (4): r=187,A=1; 192p | 51p(51p-1)=192(17p)(153a+149).
+- Case (5): r=7,A=0; 9p+1=64(27a+1) => 192p | 9p(9p+1).
+- Case (6): r=185,A=1; 192p | 9p(9p-1)=192(3p)(27a+26).
+- Case (7): r=11,A=0; 192 | (35p-1)=192(35a+2).
+- Case (8): r=181,A=0; 192 | (35p+1)=192(35a+33).
+- Case (9): r=13,A=0; 192 | (59p+1)=192(59a+4).
+- Case (10): r=179,A=0; 192 | (59p-1)=192(59a+55).
+- Case (11): r=17,A=0; 64 | (15p+1)=64(45a+4) => 192p | 15p(15p+1).
+- Case (12): r=175,A=1; 192p | 15p(15p-1)=192(5p)(45a+41).
+- Case (13): r=19,A=0; 64 | (27p-1)=64(81a+8), 3p | 27p.
+- Case (14): r=173,A=0; 64 | (27p+1)=64(81a+73).
+- Case (15): r=23,A=0; 25p+1=192(25a+3) => 192 | (25p+1).
+- Case (16): r=169,A=1; 25p-1=192(25a+22) => 192 | (25p-1).
+- Case (17): r=25,A=1; 23p+1=192(23a+3) => 192 | (23p+1).
+- Case (18): r=167,A=0; 23p-1=192(23a+20) => 192 | (23p-1).
+[p. 121]
+- Case (19): r=29,A=0; 192 | (53p-1)=192(53a+8).
+- Case (20): r=163,A=0; 192 | (53p+1)=192(53a+45).
+- Case (21): r=31,A=0; 192 | (31p-1)=192(31a+5).
+- Case (22): r=161,A=1; 192 | (31p+1)=192(31a+26).
+- Case (23): r=35,A=1; 192 | (11p-1)=192(11a+2).
+- Case (24): r=157,A=0; 192 | (11p+1)=192(11a+9).
+- Case (25): r=37,A=0; 64 | (45p-1)=64(135a+26).
+- Case (26): r=155,A=1; 64 | (45p+1)=64(13a+109) (printed). [note: coefficient 13 is inconsistent with p=192a+155.]
+- Case (27): r=41,A=0; 64 | (39p+1)=64(117a+25).
+- Case (28): r=151,A=1; 64 | (39p-1)=64(117a+92).
+- Case (29): r=43,A=0; 64 | (3p-1)=64(9a+2) => 192p | 3p(3p-1).
+- Case (30): r=149,A=0 => 3p.
+- Case (31): r=47,A=0; 64 | (15p-1)=64(45a+11) => 192p | 15p(15p-1).
+- Case (32): r=145,A=1; 64 | (15p+1)=64(45a+34).
+- Case (33): r=49,A=1; 192 | (47p+1)=192(47a+12).
+- Case (34): r=143,A=1 => 47p-1.
+- Case (35): r=53,A=0; 192 | (29p-1)=192(29a+8).
+- Case (36): r=139,A=0 => 29p.
+- Case (37): r=55,A=1; 192 | (7p-1)=192(7a+2).
+- Case (38): r=137,A=0; 192 | (7p+1)=192(7a+5).
+[p. 122]
+- Case (39): r=59,A=0; 192 | (13p+1)=192(13a+4).
+- Case (40): r=133,A=1; 192 | (13p-1)=192(13a+9).
+- Case (41): r=61,A=0; 64 | (21p-1)=64(63a+20).
+- Case (42): r=131,A=0; 64 | (21p+1)=64(63a+43).
+- Case (43): r=65,A=1; 64 | (63p+1)=64(189a+64) => 192p | 63p(63p+1).
+- Case (44): r=127,A=0; 192p | 63p(63p-1) => Z(63p)=63p-1 (printed). [note: Z(63p) rather than Z(96p).]
+- Case (45): r=67,A=0; 64 | (21p+1)=64(63a+22).
+- Case (46): r=125,A=1; 64 | (21p-1)=64(63a+41).
+- Case (47): r=71,A=0; 9p+1=64(27a+10) => 192p | 9p(9p+1).
+- Case (48): r=121,A=1; 9p-1=64(27a+17) => 192p | 9p(9p-1).
+- Case (49): r=73,A=0; 57p-1=64(171a+65), 3p | 57p.
+- Case (50): r=119,A=1; 57p+1=64(171a+106).
+- Case (51): r=77,A=1; 192 | (5p-1)=192(5a+2).
+- Case (52): r=115,A=1 => 5p.
+- Case (53): r=79,A=0; 192 | (17p+1)=192(17a+7).
+- Case (54): r=113,A=0; 192 | (17p-1)=192(17a+10).
+- Case (55): r=83,A=0; 64 | (27p-1)=64(81a+35) => 192p | 27p(27p-1).
+- Case (56): r=109,A=0 => 27p.
+- Case (57): r=85,A=1; 64 | (3p+1)=64(9a+4) => 192p | 3p(3p+1).
+- Case (58): r=107,A=0 => 3p-1.
+[p. 123]
+- Case (59): r=89,A=0; 192 | (41p-1)=192(41a+19).
+- Case (60): r=103,A=0 => 41p.
+- Case (61): r=91,A=1; 192 | (19p-1)=192(19a+9).
+- Case (62): r=101,A=0 => 19p.
+- Case (63): r=95,A=1; 64 | (33p+1)=64(99a+49) => 192p | 33p(33p+1).
+- Case (64): r=97,A=0 => 33p-1.
+
+Unnumbered observation for composite n: let Z(n)=m_0, integer m_0>=1, so n | m_0(m_0+1)/2.
+- Case 1: m_0 even (m_0+1 odd); n | m_0/2 => n | m_0(m_0-1)/2 => Z(n)<=m_0-1, impossible. Hence n does not divide m_0/2.
+- Case 2: m_0 odd (m_0+1 even); if n even, n does not divide m_0; if n odd, n | m_0 => n | m_0(m_0-1)/2 => Z(n)<=m_0-1, impossible.
+- The source concludes n does not divide m_0 for composite n. [note: Case 1 excluded divisibility of m_0/2, not m_0; the stated inference is not established by Case 1.]
+- Write n=2^α p_1^α_1 p_2^α_2 ... p_i^α_i p_(i+1)^α_(i+1) ... p_s^α_s (distinct prime factors 2,p_1,...,p_s not necessarily ordered; α>=0, α_i>=0 for all 1<=i<=s).
+- Then one of m_0,m_0+1 is divisible by 2^(α+1) p_1^α_1 ... p_i^α_i for some 1<=i<s, and the other by p_j^α_j p_(j+1)^α_(j+1) ... p_s^α_s for i+1<=j<=s (as printed). [note: source ranges exclude empty prime blocks and do not require j=i+1.]
+- Next result for Z(pq), p,q distinct primes, is due to Ibstedt [2].
+
+[p. 124]
+
+**Theorem 4.2.1.** Let p,q be primes with q>p; let g=q-p. Then Z(pq)=min{p(qk+1)/g, q(pk-1)/g}, where both pk+1 and pk-1 are divisible by g.
+- Z(pq)=min{m: pq | m(m+1)/2}.
+- Case (1), p | m and q | (m+1): m=px, m+1=qy, integers x>=1,y>=1 => p(x-y)=gy-1 => p | (gy-1).
+- gy-1=pk => y=(pk+1)/g, x=(qk+1)/g, m=p(qk+1)/g.
+- Case (2), p | (m+1) and q | m: m+1=px, m=qy, integers x>=1,y>=1 => p(x-y)=gy+1 => p | (gy+1).
+- gy+1=pk => y=(pk-1)/g, m=p(qk+1)/g (printed).
+- Case (3), pq | (m+1): cannot occur at the minimum <= Case 3 of Theorem 4.2.2.
+- [note: statement requires both pk+1 and pk-1 divisible by g, which need not be possible for the same k (g>2); no separate k or minimization over k is specified. Case (2) prints p(qk+1)/g for m, inconsistent with m=qy and the second term of the stated minimum. The proof does not explicitly discuss p=2.]
+
+**Lemma 4.2.31.** Let p,q be distinct primes. The Diophantine equation qy-px=1 has infinitely many solutions. Moreover if (x_0,y_0) is a solution, then any solution is of the form x=x_0+qt, y=y_0+pt, where t>=0 is an integer.
+- Cited as Theorem 2.12.2 of Gioia [5], no proof.
+- [note: t>=0 as printed for any particular solution, without requiring the starting solution to be minimal.]
+
+**Theorem 4.2.2.** Let p,q be primes with q>p>=5. Then Z(pq)=min{qy_0-1, px_0-1}, where
+y_0=min{y: x,y in Z^+, qy-px=1},
+x_0=min{x: x,y in Z^+, px-qy=1}.
+
+(A) Z(pq)=min{m: pq | m(m+1)/2}.
+
+- Case 1: p | m, q | (m+1).
+[p. 125]
+- m=px, m+1=qy (integers x>=1,y>=1) => qy-px=1; infinitely many solutions <= Lemma 4.2.31.
+- y_0=min{y: x,y in Z^+, qy-px=1}; for this y_0 the corresponding x_0 is given by the printed equation q_0 y-p_0 x=1. [note: q_0 and p_0 are not defined; preceding equation is qy-px=1.]
+- y_0,x_0 cannot both be odd or both even. Minimum in (A) in this case: m+1=qy_0 => m=qy_0-1.
+- Case 2: p | (m+1), q | m: m+1=px, m=qy (integers x>=1,y>=1) => px-qy=1.
+- x_0=min{x: x,y in Z^+, px-qy=1}; corresponding y_0=(px_0-1)/q; x_0,y_0 cannot both be odd or both even.
+- Minimum in (A) in this case: m+1=px_0 => m=px_0-1.
+- Case 3: pq | (m+1) => m=pq-1, which does not minimize m <= Cases 1 and 2 (as asserted).
+- Taking minimum of Cases 1,2 proves statement.
+
+**Remark 4.2.2.** Let p,q be primes with q>p>=5. Let q=kp+ℓ, integers k>=1, 1<=ℓ<=p-1. Two cases of Theorem 4.2.2:
+- Case 1: p | m, q | (m+1); m=px, m+1=qy=(kp+ℓ)y, integers x>=1,y>=1 =>
+(4.2.1) ℓy-(x-ky)p=1.
+- Case 2: p | (m+1), q | m; m+1=px, m=(kp+ℓ)y, integers x>=1,y>=1 =>
+(4.2.2) (x-ky)p-ℓy=1.
+
+[p. 126] Particular cases of Remark 4.2.2 follow (Corollaries 4.2.3–4.2.18). Each equation (i), (ii), etc., belongs to its own corollary; repeated labels retained.
+
+**Corollary 4.2.3.** Let p,q be primes with q>p>=5, q=kp+1 for integer k>=2. Then Z(pq)=q-1.
+- ℓ=1 in (4.2.1): y-(x-ky)p=1 => minimum y=1, x=ky=k => m+1=qy=q => m=q-1 in (A).
+- ℓ=1 in (4.2.2): (x-ky)p-y=1 => least possible y=p-1, x-ky=1.
+
+**Corollary 4.2.4.** Let p,q be primes with q>p>=5, q=(k+1)p-1 for integer k>=1. Then Z(pq)=q.
+- ℓ=p-1 in (4.2.2): y-[(k+1)y-x]p=1 => minimum y=1, x=(k+1)y=k+1 => m=qy=q in (A).
+- ℓ=p-1 in (4.2.1): [(k+1)y-x]p-y=1 => least possible y=p-1, (k+1)y-x=1.
+
+**Corollary 4.2.5.** Let p,q be primes with q>p>=5, q=kp+2 for integer k>=1. Then Z(pq)=q(p-1)/2.
+- ℓ=2 in (4.2.2): (x-ky)p-2y=1 => minimum y=(p-1)/2, x-ky=1 => m=qy=q(p-1)/2 in (A).
+- ℓ=2 in (4.2.1): 2y-(x-ky)p=1 =>
+[p. 127]
+  minimum y=(p+1)/2, x=ky+1 => m=qy-1=q(p+1)/2-1 in (A).
+- q(p+1)/2-1>q(p-1)/2 => statement.
+
+**Corollary 4.2.6.** Let p,q be primes with q>p>=5, q=(k+1)p-2 for integer k>=1. Then Z(pq)=q(p-1)/2-1.
+- ℓ=p-2 in (4.2.1): [(k+1)y-x]p-2y=1 => minimum y=(p-1)/2, x=(k+1)y-1 => m=qy-1=q(p-1)/2-1 in (A).
+- ℓ=p-2 in (4.2.2): 2y-[(k+1)y-x]p=1 => minimum y=(p+1)/2, x=(k+1)y-1 => m=qy=q(p+1)/2.
+- q(p+1)/2>q(p-1)/2-1 => statement.
+
+[p. 128]
+
+**Corollary 4.2.7.** Let p,q be primes with q>p>=7, q=kp+3 for integer k>=1. Then Z(pq)=q(p-1)/3 if 3 | (p-1), q(p+1)/3-1 if 3 | (p+1).
+- (4.2.1), (4.2.2) with ℓ=3 give respectively:
+(i) 3y-(x-ky)p=1.
+(ii) (x-ky)p-3y=1.
+- Case 1, 3 | (p-1): minimum from (ii), y=(p-1)/3, x-ky=1; 2 | (p-1) as well => minimum in (A) m=qy=q(p-1)/3.
+- Case 2, 3 | (p+1): minimum from (i), y=(p+1)/3, x-ky=1; 2 | (p+1) => minimum m=qy-1=q(p+1)/3-1.
+
+**Corollary 4.2.8.** Let p,q be primes with q>p>=7, q=(k+1)p-3 for integer k>=1. Then Z(pq)=q(p+1)/3 if 3 | (p+1), q(p-1)/3-1 if 3 | (p-1).
+- (4.2.1), (4.2.2) with ℓ=p-3 give respectively:
+(i) [(k+1)y-x]p-3y=1.
+(ii) 3y-[(k+1)y-x]p=1.
+- Case 1, 3 | (p+1): minimum from (ii) =>
+[p. 129]
+  y=(p+1)/3, x=(k+1)y-1; 2 | (p+1) => minimum in (A) m=qy=q(p+1)/3.
+- Case 2, 3 | (p-1): minimum from (i), y=(p-1)/3, x=(k+1)y-1; 2 | (p-1) => printed m=qy=q(p-1)/3-1. [note: the equality m=qy omits -1; statement retains it.]
+
+**Corollary 4.2.9.** Let p,q be primes with q>p>=7, q=kp+4 for integer k>=1. Then Z(pq)=q(p-1)/4 if 4 | (p-1), q(p+1)/4-1 if 4 | (p+1).
+- (4.2.1), (4.2.2) with ℓ=4 give respectively:
+(i) 4y-(x-ky)p=1.
+(ii) (x-ky)p-4y=1.
+- For p>=7 prime exactly one of 4 | (p-1), 4 | (p+1).
+- Case 1, 4 | (p-1): minimum from (ii), y=(p-1)/4, x=ky+1 => minimum in (A) m=qy=q(p-1)/4.
+- Case 2, 4 | (p+1): minimum from (i), y=(p+1)/4, x=ky+1 => m=qy-1=q(p+1)/4-1.
+
+[p. 130]
+
+**Corollary 4.2.10.** Let p,q be primes with q>p>=7, q=(k+1)p-4 for integer k>=1. Then Z(pq)=q(p+1)/4 if 4 | (p+1), q(p-1)/4-1 if 4 | (p+1) (both conditions as printed).
+- (4.2.1), (4.2.2) with ℓ=p-4 give respectively:
+(i) [(k+1)y-x]p-4y=1.
+(ii) 4y-[(k+1)y-x]p=1.
+- Exactly two possible cases <= Corollary 4.2.9.
+- Case 1, 4 | (p+1): minimum from (ii), y=(p+1)/4, x=(k+1)y-1 => minimum in (A) m=qy=q(p+1)/4.
+- Case 2, 4 | (p-1): minimum from (i), y=(p-1)/4, x=(k+1)y-1 => printed m=qy=q(p-1)/4-1.
+- [note: statement repeats 4 | (p+1) rather than the Case 2 condition 4 | (p-1); Case 2 also prints m=qy without -1.]
+
+**Corollary 4.2.11.** Let p,q be primes with q>p>=11, q=kp+5 for integer k>=1. Then Z(pq) has two equivalent expressions as printed:
+- q(p-1)/5 if 5 | (p-1);
+- q(2a+1)-1 if p=5a+2, equivalently q(2p+1)/5-1 if 5 | (p-2);
+- q(2a+1) if p=5a+3, equivalently q(2p-1)/5 if 5 | (p-3);
+- q(p+1)/5-1 if 5 | (p+1).
+
+- (4.2.1), (4.2.2) with ℓ=5 give respectively:
+(i) 5y-(x-ky)p=1.
+(ii) (x-ky)p-5y=1.
+- For p>=7 prime exactly one of four cases (as stated in proof).
+[p. 131]
+- Case 1, p=5a+1, integer a>=2: 5 | (p-1); minimum from (ii), y=(p-1)/5, x-ky=1 => m=qy=q(p-1)/5.
+- Case 2, p=5a+2, integer a>=2: (i),(ii) give respectively:
+(iii) 1=5y-(x-ky)(5a+2)=5[y-(x-ky)a]-2(x-ky).
+(iv) 1=(x-ky)(5a+2)-5y=2(x-ky)-5[y-(x-ky)a].
+- Minimum from (iii): y-(x-ky)a=1, x-ky=2 => y=2a+1, x=k(2a+1)+2 => m=qy-1=q(2a+1)-1.
+- Case 3, p=5a+3, integer a>=2: (i),(ii) give respectively:
+(v) 1=5y-(x-ky)(5a+3)=5[y-(x-ky)a]-3(x-ky).
+(vi) 1=(x-ky)(5a+3)-5y=3(x-ky)-5[y-(x-ky)a].
+- Minimum from (vi): y-(x-ky)a=1, x-ky=2 => y=2a+1, x=k(2a+1)+2 => m=qy=q(2a+1).
+- Case 4, p=5a+4, integer a>=2: 5 | (p+1); minimum from (i), y=(p+1)/5, x-ky=1 => m=qy-1=q(p+1)/5-1.
+
+**Corollary 4.2.12.** Let p,q be primes with q>p>=11, q=(k+1)p-5 for integer k>=1. Then Z(pq) has two equivalent expressions as printed:
+- q(p-1)/5-1 if 5 | (p-1);
+- q(2a+1) if p=5a+2, equivalently q(2p+1)/5 if 5 | (p-2);
+- q(2a+1)-1 if p=5a+3, equivalently q(2p-1)/5-1 if 5 | (p-3);
+- q(p+1)/5 if 5 | (p+1).
+
+- (4.2.1), (4.2.2) with ℓ=p-5 give respectively:
+(i) [(k+1)y-x]p-5y=1.
+(ii) 5y-[(k+1)y-x]p=1.
+[p. 132]
+- Four cases as in Corollary 4.2.11.
+- Case 1, p=5a+1, integer a>=2: 5 | (p-1); minimum from (i), y=(p-1)/5, x=(k+1)y-1 => m=qy-1=q(p-1)/5-1.
+- Case 2, p=5a+2, integer a>=2: (i),(ii) give respectively:
+(iii) 1=[(k+1)y-x](5a+2)-5y=2[(k+1)y-x]-5[y-a{(k+1)y-x}].
+(iv) 1=5y-[(k+1)y-x](5a+2)=5[y-a{(k+1)y-x}]-2[(k+1)y-x].
+- Minimum from (iv): y-a{(k+1)y-x}=1, (k+1)y-x=2 => y=2a+1, x=(k+1)(2a+1)-2 => m=qy=q(2a+1).
+- Case 3, p=5a+3, integer a>=2: (i),(ii) give respectively:
+(v) 1=[(k+1)y-x](5a+3)-5y=3[(k+1)y-x]-5[y-a{(k+1)y-x}].
+(vi) 1=5y-[(k+1)y-x](5a+3)=5[y-a{(k+1)y-x}]-3[(k+1)y-x].
+- Minimum from (v): y-a{(k+1)y-x}=1, (k+1)y-x=2 => y=2a+1, x=(k+1)(2a+1)-2 => m=qy-1=q(2a+1)-1.
+- Case 4, p=5a+4, integer a>=2: 5 | (p+1); minimum from (ii), y=(p+1)/5, x=(k+1)y-1 => m=qy=q(p+1)/5.
+
+**Corollary 4.2.13.** Let p,q be primes with q>p>=13, q=kp+6 for integer k>=1. Then Z(pq)=q(p-1)/6 if 6 | (p-1), q(p+1)/6-1 if 6 | (p+1).
+- (4.2.1), (4.2.2) with ℓ=6 give respectively:
+(i) 6y-(x-ky)p=1.
+(ii) (x-ky)p-6y=1.
+- For p>=13 prime exactly one of 6 | (p-1), 6 | (p+1).
+[p. 133]
+- Case 1, 6 | (p-1): minimum from (ii), y=(p-1)/6, x=ky+1 => minimum in (A) m=qy=q(p-1)/6.
+- Case 2, 6 | (p+1): minimum from (i), y=(p+1)/6, x=ky+1 => m=qy-1=q(p+1)/6-1.
+
+**Corollary 4.2.14.** Let p,q be primes with q>p>=13, q=(k+1)p-6 for integer k>=1. Then Z(pq)=q(p+1)/6 if 6 | (p+1), q(p-1)/6-1 if 6 | (p-1).
+- (4.2.1), (4.2.2) with ℓ=p-6 give respectively:
+(i) [(k+1)y-x]p-6y=1.
+(ii) 6y-[(k+1)y-x]p=1.
+- Exactly two cases <= Corollary 4.2.13.
+- Case 1, 6 | (p+1): minimum from (ii), y=(p+1)/6, x=(k+1)y-1 => m=qy=q(p+1)/6.
+- Case 2, 6 | (p-1): minimum from (i), y=(p-1)/6, x=(k+1)y-1 => printed m=qy=q(p-1)/6-1. [note: m=qy lacks -1 in this equality.]
+
+[p. 134]
+
+**Corollary 4.2.15.** Let p,q be primes with q>p>=13, q=kp+7 for integer k>=1. Then Z(pq) has two expressions as printed:
+- q(p-1)/7 if 7 | (p-1);
+- q(3a+1)-1 if p=7a+2, equivalently q(3p+1)/7-1 if 7 | (p-2);
+- q(2a+1)-1 if p=7a+3, equivalently q(2p+1)/7-1 if 7 | (p-3);
+- q(2a+1) if p=7a+4, equivalently q(2p-1)/7 if 7 | (p-4);
+- q(3a+1) if p=7a+5, equivalently q(3p-1)/7 if 7 | (p-5);
+- q(p+1)/7-1 if 7 | (p+1).
+[note: for p=7a+5 the first printed expression q(3a+1) differs from its alleged equivalent q(3p-1)/7 and the proof's q(3a+2).]
+
+- (4.2.1), (4.2.2) with ℓ=7 give respectively:
+(i) 7y-(x-ky)p=1.
+(ii) (x-ky)p-7y=1.
+- For any prime p>=11 exactly one of six cases (as stated in proof).
+- Case 1, p=7a+1, integer a>=2: 7 | (p-1); minimum from (ii), y=(p-1)/7, x-ky=1 => m=qy=q(p-1)/7.
+- Case 2, p=7a+2, integer a>=2: (i),(ii) give:
+(iii) 1=7y-(x-ky)(7a+2)=7[y-(x-ky)a]-2(x-ky).
+(iv) 1=(x-ky)(7a+2)-7y=2(x-ky)-7[y-(x-ky)a].
+- Minimum from (iii): y-(x-ky)a=1, x-ky=3 => y=3a+1, x=k(3a+1)+3 => m=qy-1=q(3a+1)-1.
+- Case 3, p=7a+3, integer a>=2: (i),(ii) give:
+(v) 1=7y-(x-ky)(7a+3)=7[y-(x-ky)a]-3(x-ky).
+(vi) 1=(x-ky)(7a+3)-7y=3(x-ky)-7[y-(x-ky)a].
+- Minimum from (v): y-(x-ky)a=1, x-ky=2 => y=2a+1, x=k(2a+1)+2 => m=qy-1=q(2a+1)-1.
+- Case 4, p=7a+4, integer a>=2: (i),(ii) give:
+(vii) 1=7y-(x-ky)(7a+4)=7[y-(x-ky)a]-4(x-ky).
+(viii) 1=(x-ky)(7a+4)-7y=4(x-ky)-7[y-(x-ky)a].
+[p. 135]
+- Minimum from (viii): y-(x-ky)a=1, x-ky=2 => y=2a+1, x=k(2a+1)+2 => m=qy=q(2a+1).
+- Case 5, p=7a+5, integer a>=2: (i),(ii) give:
+(ix) 1=7y-(x-ky)(7a+5)=7[y-(x-ky)a]-5(x-ky).
+(x) 1=(x-ky)(7a+3)-7y=5(x-ky)-7[y-(x-ky)a].
+- Minimum from (x): y-(x-ky)a=2, x-ky=3 => y=3a+2, x=k(3a+2)+3 => m=qy=q(3a+2).
+- Case 6, p=7a+6, integer a>=2: 7 | (p+1); minimum from (i), y=(p+1)/7, x-ky=1 => printed m=qy=q(p+1)/7-1.
+- [note: (x) prints 7a+3 rather than 7a+5; Case 6 prints m=qy instead of qy-1; a>=2 in Case 6 excludes p=13, allowed by the statement.]
+
+**Corollary 4.2.16.** Let p,q be primes with q>p>=13, q=(k+1)p-7 for integer k>=1. Then Z(pq) has two expressions as printed:
+- q(p-1)/7-1 if 7 | (p-1);
+- q(3a+1) if p=7a+2, equivalently q(3p+1)/7 if 7 | (p-2);
+- q(2a+1) if p=7a+3, equivalently q(2p+1)/7 if 7 | (p-3);
+- q(2a+1)-1 if p=7a+4, equivalently q(2p-1)/7-1 if 7 | (p-4);
+- q(3a+2)-1 if p=7a+5, equivalently q(3p-1)/7-1 if 7 | (p-5);
+- q(p+1)/7 if 7 | (p+1).
+
+- (4.2.1), (4.2.2) with ℓ=p-7 give respectively:
+(i) [(k+1)y-x]p-7y=1.
+(ii) 7y-[(k+1)y-x]p=1.
+- Case 1, p=7a+1, integer a>=2: 7 | (p-1); minimum from (i), y=(p-1)/7, x=(k+1)y-1 =>
+[p. 136]
+  m=qy-1=q(p-1)/7-1.
+- Case 2, p=7a+2, integer a>=2: (i),(ii) give:
+(iii) 1=[(k+1)y-x](7a+2)-7y=2[(k+1)y-x]-7[y-a{(k+1)y-x}].
+(iv) 1=7y-[(k+1)y-x](7a+2)=7[y-a{(k+1)y-x}]-2[(k+1)y-x].
+- Minimum from (iv): y-a{(k+1)y-x}=1, (k+1)y-x=3 => y=3a+1, x=(k+1)(3a+1)-3 => m=qy=q(3a+1).
+- Case 3, p=7a+3, integer a>=2: (i),(ii) give:
+(v) 1=[(k+1)y-x](7a+3)-7y=3[(k+1)y-x]-7[y-a{(k+1)y-x}].
+(vi) 1=7y-[(k+1)y-x](7a+3)=7[y-a{(k+1)y-x}]-3[(k+1)y-x].
+- Minimum from (vi): y-a{(k+1)y-x}=1, (k+1)y-x=2 => y=2a+1, x=(k+1)(2a+1)-2 => m=qy=q(2a+1).
+- Case 4, p=7a+4, integer a>=2: (i),(ii) give:
+(vii) 1=[(k+1)y-x](7a+4)-7y=4[(k+1)y-x]-7[y-a{(k+1)y-x}].
+(viii) 1=7y-[(k+1)y-x](7a+4)=7[y-a{(k+1)y-x}]-4[(k+1)y-x].
+- Minimum from (vii): y-a{(k+1)y-x}=1, (k+1)y-x=2 => y=2a+1, x=(k+1)(2a+1)-2 => m=qy-1=q(2a+1)-1.
+- Case 5, p=7a+5, integer a>=2: (i),(ii) give:
+(ix) 1=[(k+1)y-x](7a+5)-7y=5[(k+1)y-x]-7[y-a{(k+1)y-x}].
+(x) 1=7y-[(k+1)y-x](7a+5)=7[y-a{(k+1)y-x}]-5[(k+1)y-x].
+- Minimum from (ix): y-a{(k+1)y-x}=2, (k+1)y-x=3 => y=3a+2, x=(k+1)(3a+2)-3 => m=qy-1=q(3a+2)-1.
+- Case 6, p=7a+6, integer a>=2: 7 | (p+1); minimum from (ii), y=(p+1)/7, x=(k+1)y-1 => m=qy=q(p+1)/7.
+- [note: Case 6's a>=2 excludes p=13.]
+
+[p. 137]
+
+**Corollary 4.2.17.** Let p,q be primes with q>p>=13, q=kp+8 for integer k>=1. Then Z(pq) has two equivalent expressions as printed:
+- q(p-1)/8 if 8 | (p-1);
+- q(3a+1) if p=8a+3, equivalently q(3p-1)/8 if 8 | (p-3);
+- q(3a+2)-1 if p=8a+5, equivalently q(3p+1)/8-1 if 8 | (p-5);
+- q(p+1)/8-1 if 8 | (p+1).
+
+- (4.2.1), (4.2.2) with ℓ=8 give:
+(i) 8y-(x-ky)p=1.
+(ii) (x-ky)p-8y=1.
+- For prime p>=13 exactly one of four cases.
+- Case 1, p=8a+1, integer a>=2: 8 | (p-1); minimum from (ii), y=(p-1)/8, x-ky=1 => m=qy=q(p-1)/8.
+- Case 2, p=8a+3, integer a>=2: (i),(ii) give:
+(iii) 1=8y-(x-ky)(8a+3)=8[y-(x-ky)a]-3(x-ky).
+(iv) 1=(x-ky)(8a+3)-8y=3(x-ky)-8[y-(x-ky)a].
+- Minimum from (iv): y-(x-ky)a=1, x-ky=3 => y=3a+1, x=k(3a+1)+3 => m=qy=q(3a+1).
+- Case 3, p=8a+5, integer a>=1: (i),(ii) give:
+(iv) 1=8y-(x-ky)(8a+5)=8[y-(x-ky)a]-5(x-ky).
+(v) 1=(x-ky)(8a+5)-8y=5(x-ky)-8[y-(x-ky)a].
+- Minimum from (iv): y-(x-ky)a=2, x-ky=3 => y=3a+2, x=k(3a+2)+3 => m=qy-1=q(3a+2)-1.
+- Case 4, p=8a+7, integer a>=1: 8 | (p+1); minimum from (i), y=(p+1)/8, x-ky=1 => m=qy-1=q(p+1)/8-1.
+- [note: equation label (iv) occurs twice in the source; retained.]
+
+[p. 138]
+
+**Corollary 4.2.18.** Let p,q be primes with q>p>=13, q=(k+1)p-8 for integer k>=1. Then Z(pq) has two equivalent expressions as printed:
+- q(p-1)/8-1 if 8 | (p-1);
+- q(3a+1)-1 if p=8a+3, equivalently q(3p-1)/8-1 if 8 | (p-3);
+- q(3a+2) if p=8a+5, equivalently q(3p+1)/8 if 8 | (p-5);
+- q(p+1)/8 if 8 | (p+1).
+
+- (4.2.1), (4.2.2) with ℓ=p-8 give:
+(i) [(k+1)y-x]p-8y=1.
+(ii) 8y-[(k+1)y-x]p=1.
+- Case 1, p=8a+1, integer a>=2: 8 | (p-1); minimum from (i), y=(p-1)/8, x=(k+1)y-1 => m=qy-1=q(p-1)/8-1.
+- Case 2, p=8a+3, integer a>=2: (i),(ii) give:
+(iii) 1=[(k+1)y-x](8a+3)-8y=3[(k+1)y-x]-8[y-a{(k+1)y-x}].
+(iv) 1=8y-[(k+1)y-x](8a+3)=8[y-a{(k+1)y-x}]-3[(k+1)y-x].
+- Minimum from (iii): y-a{(k+1)y-x}=1, (k+1)y-x=3 => y=3a+1, x=(k+1)(3a+1)-3 => m=qy-1=q(3a+1)-1.
+- Case 3, p=8a+5, integer a>=1: (i),(ii) give:
+(v) 1=[(k+1)y-x](8a+5)-8y=5[(k+1)y-x]-8[y-a{(k+1)y-x}].
+(vi) 1=8y-[(k+1)y-x](8a+5)=8[y-a{(k+1)y-x}]-5[(k+1)y-x].
+- Minimum from (vi): y-a{(k+1)y-x}=2, (k+1)y-x=3 => y=3a+2, x=(k+1)(3a+2)-3 => m=qy=q(3a+2).
+- Case 4, p=8a+7, integer a>=2: 8 | (p+1); minimum from (ii), y=(p+1)/8, x=(k+1)y-1 => m=qy=q(p+1)/8.
+
+End of §4.2.
+
 ## Computations
 
-[p. 90] No reported numerical computation or search in pp. 90–111; elementary base cases and divisibility calculations are included in Proofs.
+[p. 90] No reported computer computation or search in pp. 90–138; elementary base cases and divisibility calculations are included in Proofs. [p. 119] The table of 64 values by residue for Z(96p) is reproduced in Lemma 4.2.30; the derivation is the 64-case calculation in its proof.
 
 ## Remarks
 
 [p. 95] Remark 4.2.1 (nonmultiplicativity and nonadditivity) is preserved in Proofs. No open questions are stated in the covered portion. [p. 102] The author observes that the number of cases required for Z(p*2^k) can become large (18 for p=19). Source discrepancies and proof gaps are marked inline.
 
-[p. 111] Coverage stops at the end of Lemma 4.2.25, the end of the author's announced group of formulas for Z(4p) through Z(13p). Continue with Lemma 4.2.26, PDF p. 112, within §4.2.
+[p. 125] Remark 4.2.2 gives the two Diophantine equations for q=kp+ℓ (preserved in Proofs). [p. 138] Coverage stops at the end of §4.2; continue with §4.3 Some Generalizations, PDF p. 139, beginning with §4.3.1 and Definition 4.3.1.1.
 
 ## Cites
 
 [p. 90]
 - [1] Kashihara 1996: introduction of the pseudo Smarandache function, Definition 4.1; elementary properties summarized in Lemmas 4.2–4.6; explicit expressions in Lemmas 4.2.1–4.2.3.
-- [2] Ibstedt 1997: equivalent Definition 4.2; elementary properties summarized in Lemmas 4.2–4.6.
+- [2] Ibstedt 1997: equivalent Definition 4.2; elementary properties summarized in Lemmas 4.2–4.6; expression for Z(pq), Theorem 4.2.1 (p. 123–124).
 - [3] Ashbacher 1998: elementary properties summarized in Lemmas 4.2–4.6; explicit expressions in Lemmas 4.2.1–4.2.3 and 4.2.6–4.2.7.
 - [4] Ibstedt 2001: expression for Z(7*2^k) in Lemma 4.2.8; proof here differs from Ibstedt's.
+
+- [5] Gioia 2001: Theorem 2.12.2, linear Diophantine equation qy-px=1, cited for Lemma 4.2.31 (p. 124).
 
 Bibliographic years taken from the chapter references (PDF p. 169).
