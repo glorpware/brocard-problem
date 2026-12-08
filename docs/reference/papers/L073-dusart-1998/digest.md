@@ -1,4 +1,4 @@
-L073 | pp 1-125 of 173 | partial
+L073 | pp 1-173 of 173 | done
 
 # Autour de la fonction qui compte le nombre de nombres premiers
 
@@ -325,6 +325,18 @@ For x>=10^10 and k=3 or 4, |θ(x;k,l)-x/φ(k)|<=0.002238x/φ(k).
 
 [p. 123] **Lemma 4.2 (McCurley [5]).** For x>=91807 and d=0.49585, θ(x;3,l)>=dx.
 
+[p. 128–129] **Definition 4.2.** φ(x,a)=#{n<=x : p|n => p>p_a}; equivalently
+φ(x,a)=floor(x)-sum_(1<=i<=a)floor(x/p_i)+sum_(1<=i<j<=a)floor(x/(p_i p_j))-sum_(1<=i<j<k<=a)floor(x/(p_i p_j p_k))+... .
+It counts integers <=x not divisible by p_1,...,p_a.
+
+[p. 129] **Theorem 4.3.** With the preceding notation, for a>=1 and x>=p_a,
+π(x;k,l)=π(p_a;k,l)+φ(x,a;k,l)-δ(l)-P_2(x,a;k,l)-P_3(x,a;k,l)-...,
+where δ(l)=1 if l=1 and 0 otherwise.
+
+[p. 148] Unnumbered open question: with p(n;k,l) the nth prime congruent to l mod k, is
+p(n;k,l)>=nφ(k)(log n+loglog n-1+log φ(k))?
+(No quantifier range beyond the definition is provided.)
+
 ## Notation
 
 [p. 8–13] p prime, p_k kth prime (p_1=2), log natural; source ln_2 x denotes loglog x, not log^2 x. θ(x)=sum_(p<=x) log p; ψ(x)=sum_(p,ν:p^ν<=x) log p (ν positive integer); π(x)=sum_(p<=x)1; Li(x)=lim_(ε->0)(int_0^(1-ε)dt/log t+int_(1+ε)^x dt/log t). f~g means lim_(x->inf)f(x)/g(x)=1.
@@ -368,6 +380,10 @@ A: all nontrivial zeros with 0<γ<=A have β=1/2; choose A such that N(A)=F(A). 
 [p. 116–117] §3.5: x_0=10^10, δ=log x/(πsqrt(x)), T=2R_1(δ)/(δ(2+δ)); δ_1=log x_0/(πsqrt(x_0)), d_1=1+δ_1(1+δ_1)/(2+δ_1); A=C_2 log((2kπsqrt(x)/log x)R_1(δ)/(2+δ))+C_3+C_2/4 (local A, not A(m,δ)); ε' the majorant of ε sqrt(x)/φ(k) in Theorem 3.7.
 
 [p. 121–125] Chapter 4 reference numbers are local. I_n=int_a^x dt/log^n t. K=max_(l=1,2)(π(10^5;3,l)-θ(10^5;3,l)/log(10^5)), KK corresponding minimum. c_0=1.002238/2, c=0.498881, d=0.49585. J(x,α) lower majorant defined in proof of Theorem 4.1(i).
+
+[p. 126–139] [x]=floor(x). P_m(x,a;k,l)=number of positive integers <=x congruent to l mod k that are products of m primes >p_a, allowing repetitions. P_m(x,a)=P_m(x,a;1,1). φ(x,a) (two-argument sieve count) as Definition 4.2; φ(x,a;k,l) restricts that count to residue l mod k. These are distinct from Euler's totient φ(k). δ(l) as Theorem 4.3. m_k=prod_(i=1..k)p_i, m_a=lcm(k,prod_(p<=p_a)p) in residue-class period formula; c_0,c_i,c_ij,... are negative representatives of CRT solutions in (4.7), unrelated to c_0 above. π_(k,l)(x)=π(x;k,l), φ_(k,l)(x,a)=φ(x,a;k,l).
+
+[p. 142–148] N(R)=number of irreducibles of Z[i] in closed disk D(0,R); Δ(x)=π(x;4,3)-π(x;4,1). p(n;k,l) in Conclusion is nth prime in progression l mod k.
 
 ## Proofs
 
@@ -1299,9 +1315,9 @@ R_1(δ)/(2δ)(C̃_T+D̃_T)=(2+δ)/(4π)[log(kR_1(δ)/(πδ(2+δ)))+1+πδ(2+δ)/
 - Choose x_0=10^5. θ(10^5;3,1)=49753.417198..., π(10^5;3,1)=4784; θ(10^5;3,2)=49930.873458..., π(10^5;3,2)=4807. K≈470 attained for l=2.
 - x>=10^20: split integral at 10^10 and sqrt(x).
 - int_(10^5)^(10^10) θ(t;k,l)/(t log^2 t)dt < (1/φ(k))int_(10^5)^(10^10)dt/log^2 t+2.072 int_(10^5)^(10^10)dt/(sqrt(t)log^2 t)=10381055.54...=M (k=3).
-- int_(10^10)^sqrt(x) θ(t;3,l)/(t log^2 t)dt<c_0(sqrt(x)-10^10)/log^2(10^10); int_sqrt(x)^x θ(t;3,l)/(t log^2 t)dt<c_0*2(x-sqrt(x))/log x as printed. [note: latter denominator is log x, not log^2 sqrt(x); subsequent numerical conclusion is retained.]
-- Source concludes π(x;3,l)<c_0 x/log x+K+M+c[(sqrt(x)-10^10)/log^2(10^10)+2(x-sqrt(x))/log x] < (x/log x)[c_0+(K+M+c(10^20-10^10)/log^2(10^10))log(10^20)/10^20]<0.545x/log x. [note: c replaces c_0 and the displayed bounds do not directly establish the claimed coefficient.]
-- 10^10<=x<=10^20: 10^5<=sqrt(x)<=10^10. Split at 10^10, bound π(x;3,l)<(x/log x)[c_0+(log x/x)(K+M-10^10(c_0/log^2(10^10)+c_0/log(10^10))+2c_0/log x)]<0.5468x/log x. [note: extracted layout of intermediate expression is ambiguous; coefficient and range retained.]
+- int_(10^10)^sqrt(x) θ(t;3,l)/(t log^2 t)dt<c_0(sqrt(x)-10^10)/log^2(10^10); int_sqrt(x)^x θ(t;3,l)/(t log^2 t)dt<c_0(x-sqrt(x))/log^2(sqrt(x)). [note: visually rechecked on p.122; denominator is log^2 sqrt(x).]
+- Source concludes π(x;3,l)<c_0 x/log x+K+M+c[(sqrt(x)-10^10)/log^2(10^10)+(x-sqrt(x))/log^2(sqrt(x))] < (x/log x)[c_0+(K+M+c(10^20-10^10)/log^2(10^10))log(10^20)/10^20]<0.545x/log x. [note: c replaces c_0 as printed; monotonicity needed for comparison with endpoint not supplied.]
+- 10^10<=x<=10^20: 10^5<=sqrt(x)<=10^10. Source prints π(x;3,l)<K+int_(10^5)^(10^10) θ(t;3,l)/(t log^2 t)dt+int_(10^10)^x θ(t;3,l)/(t log^2 t)dt <(x/log x)[c_0+(log x/x)(K+M-10^10 c_0/log^2(10^10))+(c_0/log^2(10^10))log x]<0.5468x/log x. [note: rechecked visually on p.122; first displayed inequality omits θ(x;3,l)/log x, restored in next display.]
 - 10^5<=x<=10^10: int_(10^5)^x θ(t;k,l)/(t log^2 t)dt <(1/2)int_(10^5)^x dt/log^2 t+2.072 int_(10^5)^x dt/(sqrt(t)log^2 t).
 - int_a^b dt/(sqrt(t)log^2 t)=[2sqrt(t)/log^2 t]_a^b+4int_a^b dt/(sqrt(t)log^3 t).
 - Hence π(x;3,l)< x/(2 log x)+2.072sqrt(x)/log x+K+(1/2)[x/log^2 x-10^5/log^2(10^5)+2int_(10^5)^x dt/log^3 t]+2.072[2sqrt(x)/log^2 x-2sqrt(10^5)/log^2(10^5)+4int_(10^5)^x dt/(sqrt(t)log^3 t)]<0.55x/log x for x>=6*10^5.
@@ -1326,6 +1342,139 @@ R_1(δ)/(2δ)(C̃_T+D̃_T)=(2+δ)/(4π)[log(kR_1(δ)/(πδ(2+δ)))+1+πδ(2+δ)/
 - J'(x,α)=(1/φ(k))[(1-α/log x)/log x+α/log^3 x]; derivative of x/(φ(k)log x)=(1/φ(k))(1/log x-1/log^2 x).
 - First exceeds second iff α-1<α/log x, true for x>1.
 - J(10^5,0.524)≈4607.75>10^5/(2 log(10^5))≈4342.94; computer checks x<=10^5 for l=1,2. Thus x/(2 log x)<π(x;3,l) for x>=151.
+
+[p. 126–127] §4.2.1 Legendre's sieve and progression mod 4.
+- Sieve [1,x] by primes p<=sqrt(x), removing primes p themselves. For p=2, remove floor(x/2); for p=3, new removals floor(x/3)-floor(x/6); for p=5, new removals floor(x/5)-floor(x/10)-floor(x/15)+floor(x/30).
+- Surviving integers are 1 and primes in (sqrt(x),x]. Inclusion-exclusion:
+π(x)-π(sqrt(x))+1=x-sum_(p_i<=sqrt(x))floor(x/p_i)+sum_(p_i<p_j<=sqrt(x))floor(x/(p_i p_j))-... (x integer).
+- Products of distinct primes count intersections of divisibility classes; every composite <=x has a prime factor <=sqrt(x). Add back π(sqrt(x)) when recovering π(x) because sieve removed those primes.
+- Second sieve removes survivors n≡3 mod 4. Intersection with 2|n empty; intersection with 3|n is n≡3 mod 12, size floor((x+9)/12).
+- New removals floor((x+1)/4)-sum_(2<p_i<=sqrt(x))floor((x+c_i)/(4p_i))+sum_(2<p_i<p_j<=sqrt(x))floor((x+c_ij)/(4p_i p_j))-..., where c_i (resp. c_ij) is negative CRT solution of n≡3 mod 4 and n≡0 mod p_i (resp. p_i p_j), modulo 4p_i (resp. 4p_i p_j).
+- Source specifies nonnegative representative a mod b in [0,b], using a mod b if a>=0 and b-(a mod b) if a<0. [note: endpoint convention as printed; representative normally belongs to [0,b).]
+- Remove 1, restore primes <=sqrt(x) congruent 1 mod 4:
+π(x;4,1)=π(x)-π(sqrt(x))+1+π(sqrt(x);4,1)-1
+-[floor((x+1)/4)-sum floor((x+c_i)/(4p_i))+sum floor((x+c_ij)/(4p_i p_j))-...].
+[note: final displayed formula in source writes p_i<=sqrt(x) without the exclusion of p_i=2 in these sums; preceding CRT construction excludes 2.]
+- For 49=7^2<=x<=11^2-1=120, bracket is floor((x+1)/4)-floor((x+9)/12)-floor((x+5)/20)+floor((x+45)/60)-floor((x+21)/28)+floor((x+21)/84)+floor((x+105)/140)-floor((x+105)/420).
+[p. 128]
+- x=100: π(100;4,1)=25-4+1+1-1-(25-9-5+2-4+1+1+0)=11. Difference π(x;4,3)-π(x;4,1) removes need to calculate π(x)-π(sqrt(x)).
+
+[p. 128–129] §4.2.2 General Meissel–Lehmer formula.
+**Definition 4.2.**
+- Sieve only by p_1,...,p_a, not necessarily through sqrt(x). Removed count sum_(1<=i<=a)floor(x/p_i)-sum_(1<=i<j<=a)floor(x/(p_i p_j))+... .
+- Survivors count 1+P_1(x,a)+P_2(x,a)+... . P_1(x,a)=π(x)-π(p_a)=π(x)-a (x>=p_a).
+- Subtract removed count from floor(x) to obtain the inclusion-exclusion definition of φ(x,a).
+(4.1) φ(x,a)=1+π(x)-π(p_a)+P_2(x,a)+P_3(x,a)+... .
+- Restrict to residue classes. For a>=1 all survivors odd, so φ(x,a)=φ(x,a;4,1)+φ(x,a;4,3). Split (4.1), identifying residue of each factorization:
+(4.2) π(x;4,1)=φ(x,a;4,1)+π(p_a;4,1)-1-P_2(x,a;4,1)-... .
+(4.3) π(x;4,3)=φ(x,a;4,3)+π(p_a;4,3)-P_2(x,a;4,3)-... .
+
+**Theorem 4.3.**
+- Partition φ(x,a;k,l) by number of prime factors with multiplicity: unit, prime >p_a, products of >=2 primes >p_a.
+- Unit contributes δ(l), primes contribute π(x;k,l)-π(p_a;k,l), others sum of P_m for m>=2; rearrange.
+[note: δ(l) uses literal l=1 rather than congruence l≡1 mod k, so a representative of l is implicitly intended; for k=1 the convention is l=1.]
+
+[p. 130] §4.2.3 Meissel's formula.
+- If p_a<=sqrt(x)<p_(a+1), then P_2=P_3=...=0 and (4.1) reduces to Legendre. If x^(1/3)<p_(a+1)<=sqrt(x), P_3=P_4=...=0. Generally x^(1/r)<p_(a+1)<=x^(1/(r-1)) implies P_r=0, P_(r-1)!=0. Choose a=π(x^(1/r)); Meissel uses a=π(x^(1/3)).
+- To count P_2(x,a), use smaller factor p_i>p_a and larger factor p_j>=p_i with p_i p_j<=x. Source's opening line writes i<j, but following sums include equality.
+- P_2(x,a)=sum_(p_a<p_i<=sqrt(x))(π(x/p_i)-(i-1)).
+- With b=π(sqrt(x)), c=π(x^(1/3)), P_2(x,c)=sum_(i=c+1..b)π(x/p_i)-(b-c)(b+c-1)/2.
+- By (4.1),
+π(x)=φ(x,c)+(b+c-2)(b-c+1)/2-sum_(i=c+1..b)π(x/p_i).
+
+[p. 131–132] Semiprime counts mod 4.
+- Product of two odd primes is 1 mod 4 iff both factors same class. Order p'<=p. For fixed smaller p' in class 1, number of p in same class is π(x/p';4,1)-π(p'-1;4,1).
+(4.4) P_2(x,a;4,1)=sum_(p_a<p<=sqrt(x),p≡1 mod 4)[π(x/p;4,1)-π(p-1;4,1)]+sum_(p_a<p<=sqrt(x),p≡3 mod 4)[π(x/p;4,3)-π(p-1;4,3)].
+- For either residue r=1,3 separately, b_r=π(sqrt(x);4,r), a_r=π(p_a;4,r) (abbreviations): sum_(p_a<p<=sqrt(x),p≡r mod 4)π(p-1;4,r)=sum_(i=1..b_r-a_r)(i-1)+a_r(b_r-a_r). Reason: order the primes in that class past p_a; each successive prime contributes one more.
+- Product is 3 mod 4 iff opposite classes:
+(4.5) P_2(x,a;4,3)=sum_(p_a<p<=sqrt(x),p≡1 mod 4)[π(x/p;4,3)-π(p-1;4,3)]+sum_(p_a<p<=sqrt(x),p≡3 mod 4)[π(x/p;4,1)-π(p-1;4,1)].
+- These recover [2].
+- General k: enumerate ordered residue pairs (r,s)∈[0,k)^2 with rs≡l mod k. Count p_a<p<=sqrt(x), p≡r mod k and p<=q<=x/p, q≡s mod k:
+P_2(x,a;k,l)=sum_(r,s:rs≡l mod k)sum_(p_a<p<=sqrt(x),p≡r mod k)[π(x/p;k,s)-π(p-1;k,s)].
+
+[p. 132–133] §4.2.4 Lehmer's formula.
+- Choose a=π(x^(1/4)); P_m=0 for m>=4. Count P_3 by fixing smallest prime p_i, i>a; remaining ordered prime pair counted by P_2(x/p_i,i-1). Thus
+P_3(x,a)=sum_(i>a)P_2(x/p_i,i-1)=sum_(i=a+1..π(x^(1/3)))sum_(j=i..π(sqrt(x/p_i)))[π(x/(p_i p_j))-(j-1)].
+- Let a=π(x^(1/4)), b=π(sqrt(x)), c=π(x^(1/3)).
+(4.6) π(x)=floor(x)-sum_(i=1..a)floor(x/p_i)+sum_(1<=i<j<=a)floor(x/(p_i p_j))-...+(b+a-2)(b-a+1)/2-sum_(a<i<=b)π(x/p_i)-sum_(i=a+1..c)sum_(j=i..π(sqrt(x/p_i)))[π(x/(p_i p_j))-(j-1)].
+- P_3(x,a;4,1): p_a<p<=p'<=q, pp'q<=x, residue triples (1,1,1),(1,3,3),(3,1,3),(3,3,1).
+[p. 134]
+- General k, fix first residue r and product residue s of remaining pair:
+P_3(x,a;k,l)=sum_(r,s∈[0,k),rs≡l mod k)sum_(p_i>p_a,p_i≡r mod k)P_2(x/p_i,i-1;k,s).
+
+[p. 134–135] §4.2.5 Sieve count φ.
+- Most expensive part of prime count; recurrence φ(x,a)=φ(x,a-1)-φ(x/p_a,a-1). Subtract integers divisible by p_a but by none of p_1,...,p_(a-1); bijection n=p_a m. Also follows term by term from Definition 4.2.
+- m_k=p_1...p_k. φ(m_k,k)=m_k-sum m_k/p_i+sum m_k/(p_i p_j)-...=m_k prod_(i=1..k)(1-1/p_i)=prod_(i=1..k)(p_i-1)=φ(m_k).
+- Periodicity: φ(s m_k+t,k)=sφ(m_k)+φ(t,k), s integer, 0<=t<=m_k. For t>m_k/2, reflection gives φ(t,k)=φ(m_k)-φ(m_k-t-1,k).
+- Inverse formula for a positive integer and p_a<=x<p_(a+1)^4: φ(x,a)=1+π(x)-a+P_2(x,a)+P_3(x,a) <= (4.1), P_m=0 for m>=4.
+- For class 1 mod 4:
+φ(x,a;4,1)=floor((x+3)/k)-sum_(2<p_i<=p_a)floor((x+c_i)/(4p_i))+sum_(2<p_i<p_j<=p_a)floor((x+c_ij)/(4p_i p_j))-...,
+where c_i,c_ij are negative CRT solutions of n≡1 mod 4,n≡0 mod p_i or p_i p_j. [note: k in first denominator printed; here k=4.]
+- Example φ(30,2;4,1)=#{1,5,13,17,25,29}=6; φ(x,2;4,1)=floor((x+3)/4)-floor((x+3)/12), x=30 gives 8-2=6.
+- Alternatively subtract φ(x,a;4,3) from ordinary φ(x,a) for a>=1, by odd survivors:
+φ(x,a;4,1)=[floor(x)-sum floor(x/p_i)+...]-[floor((x+1)/4)-floor((x+c_i)/(4p_i))+...]=floor((x+3)/4)-floor((x+c_i)/(4p_i))+... (schematic sums as printed).
+
+[p. 136] General formula for φ.
+- a=0: floor(x)=floor(x/4)+floor((x+3)/4)+floor((x+2)/4)+floor((x+1)/4)=sum_(l=0..3)φ(x,0;4,l).
+- φ(x,a)=φ(x,a;1,1)=sum_(l=0..k-1)φ(x,a;k,l).
+- For gcd(k,l)=1:
+(4.7) φ(x,a;k,l)=floor((x+c_0)/k)-sum_(p_i<=p_a,gcd(p_i,k)=1)floor((x+c_i)/(kp_i))+sum_(p_i<p_j<=p_a,gcd(p_i p_j,k)=1)floor((x+c_ij)/(kp_i p_j))-...,
+c_0=(-l mod k)=0 if l=0, k-l otherwise; c_i=-solution of n≡l mod k,n≡0 mod p_i (mod kp_i); c_ij analogous with p_i p_j. Unique solutions by CRT.
+- Proof: base residue count floor((x+c_0)/k); each intersection with divisibility condition n≡0 mod p is one residue n≡c' mod kp, count floor((x+c)/kp) for c=-c' mod kp; inclusion-exclusion.
+- Source states if gcd(k,l)!=1 then φ(x,a)=0 whenever some i<=a has p_i|l; otherwise (4.7) still valid; example φ(x,1;3,6)=floor((x+3)/6). [note: printed φ(x,a) lacks k,l; vanishing requires a shared divisor of k and l among sieving primes, not just p_i|l. Example uses noncanonical l=6 and is retained as printed.]
+- Solve CRT: u p_i+v k=1, multiply by l => d=u l p_i mod kp_i solves n≡l mod k,n≡0 mod p_i.
+[p. 137]
+- Hence c_i=-d=-l p_i(p_i^(-1) mod k) mod kp_i; c_ij=-l p_i p_j((p_i p_j)^(-1) mod k) mod kp_i p_j.
+- φ(x,a;k,l)=φ(floor(x),a;k,l); generally φ(x-x/p,a;k,l)!=φ(floor(x)-floor(x/p),a;k,l).
+- Example φ(x,4;10,3)=floor((x+7)/10)-floor((x+c_2)/30)-floor((x+c_4)/70)+floor((x+c_24)/210), c_2≡-3=27,c_4≡-63=7,c_24≡-63=147. For x=100, 10-4-1+1=6. Candidates in progression {3,13,23,33,43,53,63,73,83,93,103,113,123,133,143,153,163,173,183,193,203,213,...}; sieve out multiples of 3 or 7.
+- Source prints φ(100,1;10,9)=#{9,19,...}=floor((x+1)/10) and φ(x,3;0,6)=#{6,12,18,24,30,...}=floor(x/6)-floor(x/30). [note: x free in first formula despite x=100; second has modulus 0 and conflicts with defined φ, retained as printed.]
+
+[p. 137–139] Properties of residue-class sieve.
+- [2]: φ(4 p_2...p_a q+r,a;4,l)=qφ(p_2...p_a)+φ(r,a;4,l); φ(6 p_3...p_a q+r,a;6,l)=qφ(p_3...p_a)+φ(r,a;6,l).
+- In general floor(x)=lcm(k,prod_(p<=p_a)p)q+r => φ(x,a;k,l)=qφ(lcm(k,prod_(p<=p_a)p)/k)+φ(r,a;k,l) (Euler totient on right).
+[p. 138]
+- Write m_a=lcm(k,prod_(p<=p_a)p), z=m_a/k. Euler product φ(z)=z prod_(p_i|z)(1-1/p_i)=z prod_(p_i<=p_a,gcd(p_i,k)=1)(1-1/p_i). Use (4.7) at q m_a+r; each floor gains integral qz/d for squarefree product d of primes <=p_a coprime to k. Sum gains qz-sum qz/p_i+sum qz/(p_i p_j)-...=qφ(z).
+[note: periodic formula proved using (4.7) under gcd(k,l)=1, though source does not repeat this condition in statement.]
+- If p_a∤k: φ(x,a;k,l)=φ(x,a-1;k,l)-φ(x/p_a,a-1;k,l p_a^(-1)).
+- If p_a|k and p_a|l: source prints φ(x,a;k,l)=φ(x,a-1;k,l)-φ(x/p_a,a-1;k/p_a,l p_a^(-1)).
+- If p_a|k and p_a∤l: φ(x,a;k,l)=φ(x,a-1;k,l).
+[p. 139]
+- Proof: difference of consecutive sieve counts counts n=p_a m<=x with m having no factor p_i, i<a, and p_a m≡l mod k. When gcd(p_a,k)=1, invert p_a. When p_a|k, no solutions if p_a∤l; otherwise m≡l/p_a mod k/p_a. [note: this quotient agrees with intended second case but not notation l p_a^(-1) in printed formula.]
+
+[p. 139–146] §4.2.6 Applications, numerical examples.
+- Meissel cutoff for all x=2000 examples: a=c=π(2000^(1/3))=5, b=π(sqrt(2000))=14, p_a=11. Use Theorem 4.3 with P_m=0 for m>=3.
+- Mod 3, l=1,2: π(x;3,l)=π(p_a;3,l)+φ(x,a;3,l)-δ(l)-P_2(x,a;3,l).
+- φ(2000,5;3,1)=φ(2000,4;3,1)-φ(2000/11,5;3,2)
+=9φ(210/3)+φ(110,4;3,1)-φ(181,4;3,2)
+=216+φ_(3,1)(110,3)-φ_(3,1)(110/7,3)-(φ_(3,2)(181,3)-φ_(3,2)(181/7,3))
+=216+16-3-(24-3)=208.
+[note: first subtraction prints a=5 instead of 4, subsequent line uses 4.]
+- φ(2000,5;3,2)=208; π(11;3,1)=1, π(11;3,2)=3.
+[p. 140–141]
+- Product residue 1: pairs (1,1),(2,2). Smaller prime p≡1 gives S_1=16-1+12-2+7-3+6-4+6-5=32 for p=13,19,31,37,43; p≡2 gives S_2=16-3+12-4+10-5+8-6=28 for p=17,23,29,41. P_2=60 => π(2000;3,1)=1+208-1-60=148.
+- Product residue 2: pairs (1,2),(2,1); nine pairs of counts are in Computations. Source reports sums 93 and 39 but P_2=57; π(2000;3,2)=3+208-0-57=154. [note: first column's individual entries sum to 96, not printed 93; 96-39=57.] π(2000)=π(2000;3,1)+π(2000;3,2)+#{3}.
+- Mod 4: π(11;4,1)=1,π(11;4,3)=3; φ(2000,5;4,1)=φ(2000,4;4,1)-φ(2000/11,5;4,3) (11^(-1)≡3 mod 4)
+=4φ(210)+φ(320,4;3,1)-φ(181,4;4,3)
+=192+φ_(4,1)(320,3)-φ_(4,3)(320/7,3)-(φ_(4,3)(181,3)-φ_(4,1)(181/7,3))=208.
+[note: source prints a=5 in first subtraction, k=3 in φ(320,4;3,1), and labels final result φ(2000,5;3,1); other lines give modulus 4.]
+- φ(2000,5;4,3)=208. Product residues 1 and 3 use (4.4),(4.5). Nine pairs each in Computations. P_2(2000,5;4,1)=94-33=61; P_2(2000,5;4,3)=95-39=56. Thus π(2000;4,1)=1+208-1-61=147 and π(2000;4,3)=3+208-0-56=155.
+[p. 142]
+- Gaussian primes in disk: classes associates of 1+i; associates ±p,±ip for p≡3 mod 4; ±a±ib and swapped coordinates for a^2+b^2=p≡1 mod 4. For R>=sqrt(2), N(R)=4+4π(R;4,3)+8π(R^2;4,1).
+- Example N(sqrt(2000))=4+4*7+8*147=1208.
+[p. 143]
+- Primary irreducibles in Z[i] congruent 1 mod (2+2i)^3 as printed, i.e. 1 or 3+2i mod 4; equivalently r+is primary iff s even and r+s≡1 mod 4. Exactly one of four associates in second/third classes primary. Count [8π(R^2;4,1)+4π(R;4,3)]/4, gives 301 for R=sqrt(2000).
+[note: modulus (2+2i)^3 is printed, whereas equivalence to two residues mod 4 is consistent with (1+i)^3; source not repaired.]
+- Δ(x)=π(x;4,3)-π(x;4,1), x=26861: π(sqrt(x))=38, π(x^(1/3))=10. φ(x,10;4,1)=2131,φ(x,10;4,3)=2119, P_2(x,10;4,1)=661,P_2(x,10;4,3)=652. π(29;4,1)=4,π(29;4,3)=5. Hence π(x;4,1)=4+2131-1-661=1473,π(x;4,3)=5+2119-0-652=1472; Δ(26861)=-1. Source states first x with Δ(x)<0.
+- Mod 6, l=1,5: same Theorem 4.3 formula with P_2 only. π(11;6,1)=1,π(11;6,5)=2; by (4.7) φ(2000,5;6,1)=φ(2000,5;6,5)=208.
+[p. 144]
+- For product residue 1, pairs (1,1),(5,5) give P_2=89-29=60; for residue 5, pairs (1,5),(5,1) give P_2=91-34=57 (individual counts below). π(2000;6,1)=1+208-1-60=148,π(2000;6,5)=2+208-0-57=153. Ordinary count adds #{2,3}.
+[p. 145–146]
+- Mod 10, l=1,9: π(11;10,1)=1,π(11;10,9)=0, φ(2000,5;10,1)=φ(2000,5;10,9)=104 by (4.7).
+- Product residue 1: pairs (1,1),(3,7),(7,3),(9,9), P_2=46-15=31. Product residue 9: pairs (1,9),(3,3),(7,7),(9,1), P_2=46-15=31. Thus π(2000;10,1)=π(2000;10,9)=73.
+
+[p. 146] §4.2.7 Complexity of prime counting. The source's time/storage table is retained in Computations. Latest actual calculations cited [1] use Meissel–Lehmer; last Lagarias–Odlyzko method described as theoretical, not implemented at thesis date.
+[p. 147] Chapter 4 bibliography; used references in Cites.
+[p. 148] Conclusion, unnumbered question on p(n;k,l) retained in Results. No proof proposed there.
 
 ## Computations
 
@@ -1428,6 +1577,101 @@ Earlier [3] values 0.001310,0.001813,0.001951,0.002238 used in intervals as in p
 
 [p. 122–125] Numerical initial values θ and π at 10^5, M≈10381055.54, K≈470, KK≈462; five Maple interval checks for preliminary lower bound, finite prime-endpoint tests for upper and lower bounds below 6*10^5, final check through 10^5 for improved lower bound. Exact reported cutoffs and values retained in proof; no runtime or program supplied.
 
+[p. 127–128,135–137] Legendre example x=100 gives π(100;4,1)=11; sieve count examples with x=30,a=2,k=4,l=1 (6), and x=100,a=4,k=10,l=3 (6); computations preserved in proof.
+
+[p. 140–146] Semiprime count tables for x=2000, a=5. Each column gives (π(2000/p;k,s),π(p-1;k,s)) with s determined by product residue l. For mod 3,l=1 the entries are split by class in source; they are interleaved by p here, with identical values. All entries as printed.
+
+| p | k=3,l=1 | k=3,l=2 | k=4,l=1 | k=4,l=3 | k=6,l=1 | k=6,l=5 | k=10,l=1 | k=10,l=9 |
+|---:|---|---|---|---|---|---|---|---|
+|13|(16,1)|(19,3)|(16,1)|(19,3)|(16,1)|(18,2)|(9,1)|(9,1)|
+|17|(16,3)|(13,2)|(14,2)|(15,3)|(15,2)|(13,2)|(9,2)|(7,1)|
+|19|(12,2)|(14,4)|(14,3)|(12,3)|(12,2)|(13,3)|(5,0)|(6,1)|
+|23|(12,4)|(10,3)|(13,4)|(9,3)|(11,3)|(10,3)|(5,2)|(7,2)|
+|29|(10,5)|(8,3)|(8,3)|(10,5)|(9,4)|(8,3)|(3,1)|(4,1)|
+|31|(7,3)|(10,6)|(9,5)|(8,4)|(7,3)|(9,5)|(4,1)|(3,2)|
+|37|(6,4)|(9,6)|(7,4)|(8,6)|(6,4)|(8,5)|(5,3)|(4,2)|
+|41|(8,6)|(6,5)|(6,5)|(8,6)|(7,5)|(6,5)|(3,2)|(2,2)|
+|43|(6,5)|(7,7)|(7,6)|(6,6)|(6,5)|(6,6)|(3,3)|(4,3)|
+|printed totals| S_1=32,S_2=28|(93,39)|(94,33)|(95,39)|(89,29)|(91,34)|(46,15)|(46,15)|
+|P_2|60|57|61|56|60|57|31|31|
+|π(2000;k,l)|148|154|147|155|148|153|73|73|
+
+[note: mod 3,l=2 printed first total 93 is inconsistent with individual entries and P_2=57; entries sum to 96. Table not recomputed to replace the printed total.]
+
+[p. 142–143] Gaussian prime count N(sqrt(2000))=1208; primary count=301. At x=26861, first negative Δ reported: counts 1473 in class 1 and 1472 in class 3, see proof for sieve and P_2 counts.
+
+[p. 146] Theoretical complexities as printed, ε positive in asymptotic notation:
+| Method | Time | Storage |
+|---|---|---|
+| Legendre | O(x) | O(sqrt(x)) |
+| Meissel | O(x/log^3 x) | O(x^(1/2)/log x) |
+| Lehmer | O(x/log^4 x) | O(x^(1/3)/log x) |
+| Mapes | O(x^0.7) | O(x^(1-ε)) |
+| Lagarias–Miller–Odlyzko | O(x^(2/3+ε)) | O(x^(1/3+ε)) |
+| Lagarias–Odlyzko | O(x^(3/5+ε)) | O(x^ε) |
+
+[p. 149–152] Appendix A — calculation of ε in Table 1.1. Maple V.2, Rosser2.map, v1.0, 06/09/1996. Algorithm digest; program not executed here.
+- zeroDiff(dW1,δ): set precision=10^(-1), F1(δ)=dW1. Starting k=1, increment k while F1(10^(-k))>0. Bracket m1=10^(-k),M1=10^(-k+1), requiring F1(m1)<=0<F1(M1). Bisection s=(m1+M1)/2 until |F1(s)|<=precision; if F1(s)>=0 set M1=s, else m1=s. Report function-type error if initial sign test fails.
+- mini_m(eps,dWr,b1,δ): initialize min1=10,δ1=1,min_m=0; for m=2..20 solve derivative dWr(b1,m,δ)=0 by zeroDiff, evaluate eps(b1,m,s), keep best [b1,m,s,eps]. Source comment asks why not m=0 and 1.
+- Digits=40, C1=38.31, R=9.645908801. F(T)=(T/(2π))log(T/(2π))-T/(2π)+7/8; Rt(T)=0.137log T+0.443loglog T+1.588. K(n,z,x)=(1/2)int_x^inf t^(n-1)exp(-z(t+1/t)/2)dt.
+- Rm(m,δ)=((1+δ)^(m+1)+1)^m; T1=(1/δ)(2Rm/(2+mδ))^(1/m); x=exp(b), X=sqrt(log x/R), z=2X sqrt(m); phi(m,y)=y^(-m-1)exp(-X^2/log(y/C1)).
+- A=545439823.215; alternate commented A=1894438.51224. Ap=(2m/z)log(A/C1), Y=max(A,C1 exp(sqrt(b/((m+1)R)))).
+- Omega2=0.159155 Rm z/(2m^2 C1^m)[z K(2,z,Ap)+2m log(C1/(2π)) K(1,z,Ap)]+Rm[2Rt(Y)phi(m,Y)-Rt(A)phi(m,A)].
+- Omega1=(2+mδ)/(4π)[(log(T1/(2π))+1/m)^2+0.038207+1/m^2-2.82m/((m+1)T1)].
+- eps=Omega1 exp(-b/2)+Omega2 δ^(-m)+mδ/2+exp(-b)log(2π); dWr=∂eps/∂δ; for b in B=[50] (commented alternative [23,50,100,1000]), output minimizing row.
+- Example for A=545439823.215: b=18.42,m=2,δ=0.0002406250000,eps=0.001186413731.
+[note: program uses C1=38.31 rather than 17 in Chapter 1 Proposition 1.6; this is a source difference, not normalized.]
+[omitted: verbatim Maple listing, local declarations, display/quiet and exit commands, pp.150–152; algorithm, formulas, precision, bounds and example retained.]
+
+[p. 153–154] Appendix B — super-dense admissible tuple. Maple V.2, v1.0, 07/02/1995, title rho(11763)>=1415.
+- Initialize set L={±p: prime 225<p<=5882}∪{-1,1}, via nextprime(225). cherche_classe_min(L,p): histogram Classes[0..p-1] initially zero; increment for each L[i] mod p. Scan 0..p-1, use <= to replace current minimum (initial p-1), giving last minimizing class c and its count.
+- eliminer(L,j,p): remove every element ≡j mod p. Start p=nextprime(225); while p<=|L|, find minimum class, remove it if nonempty, advance to next prime. Stop when p>|L|, sort remaining offsets, print size and max-min+1. Chapter 2 result 1415,11763; no runtime in appendix.
+[omitted: verbatim Maple listing, pp.153–154; all substantive loops, tie rule, initial set and stopping criterion retained.]
+
+[p. 155–158] Appendix C — find a shift realizing an admissible tuple. Maple V.2, k_uple3.map, v1.0, 31/05/1995.
+- test_p(K,p): success iff isprime(p+K[i]) for all i; short circuit at failure.
+- appartient(elem,ens,p): success iff some ens[i]+elem≡0 mod p. verifier(z,K,B1,B2): starting p=nextprime(B1), continue while p<=B2, previous tests succeed and z<p; test not appartient(z,K,p). [note: condition z<p is as printed; not used in trouve_p below.]
+- congruences_mod_p(K,p): list c=0..p-1 for which not appartient(c,K,p).
+- trouve_p(K,Borne,nbre_essais): p=2, produit=2, Z=congruences_mod_p(K,2). While p<=Borne, advance to nextprime(p); check test_p(K,p-K[1]) (return shift immediately if true); form C=congruences_mod_p(K,p); new list R=CRT(C[j],Z[i];p,produit) for all i,j; produit*=p; Z=R. [note: loop tests old p before advancing, so incorporates one prime beyond Borne.]
+- Sort Z. For essai=0..nbre_essais, test n=Z[i]+essai*produit for i=1..|Z| until test_p succeeds. Return n or “Premier non trouve”.
+- Examples: test_p([0,2,12,14,20],17)=true. trouve_p([0,4,6,10,12,16],3,1)=7; ([0,2,12,14,20],3,1)=17; ([0,2,6,8],3,1)=5; ([0,2,6,8],2,1)=5.
+- ([0,2,12,14,20,24,30,32,38],10,1000)=130619.
+- ([0,2,12,14,20,24,30,32,38,42],20,10000)=3511374299; bytes used=877459204, alloc=7011068,time=1898.42.
+- ([0,2,12,14,20,24,30,32,38,42,54],20,10000)=400622731109; bytes used=61731105076, alloc=5438492,time=179229.86. (Time and alloc units not specified in listing.)
+- cherche_k_uple_max(L,p): retain offsets i with isprime(p+i); sort; return [size,last-first+1] or [0,0]. test_k_uple_super_dense(K,p): size>=2 and ithprime(size)>length.
+- Recherche_k_uple_super_dense(K,liste_entiers,modulo,Nbre_essais): for essai=0..Nbre_essais and every residue in list, n=residue+essai*modulo; print n iff test_k_uple_super_dense succeeds.
+- Recherche_n_fois_k_uple(K,liste_entiers,modulo,Nbre_fois): start essai=fois=0; while fois<Nbre_fois, test every residue at this block, print each success, increment fois; increment essai. [note: may print more than requested if final block contains additional successes.]
+[omitted: verbatim Maple listing, pp.155–158; substantive functions, search bounds, conditions, reported resource use and examples retained.]
+
+[p. 159–164] Appendix D — calculation of C1(χ) and error estimates. Maple V.2, RAMARE.MAP (01/08/1996), v1.0 (07/01/1997). R=9.645908801,C2=0.9185,C3=5.512.
+- De(k,σ) computes a prime-factor sum. Dp(p,σ): a0=11.1859355312082048, χ(σ)=(1+(4/5)sqrt(σ-1))/sqrt(5); c(p,σ,σ1)=1/(p^σ-1)-χ(σ)/(p^σ1-1).
+- σ1 found by fsolve(sqrt(x(x-1))+sqrt(σ(σ-1))=1) for x in [(1+sqrt(2))/2,(1+sqrt(5))/2]. Dp=5.99c for p=2,5.467c for p=3,a0c otherwise. If k prime, De=Dp(k,σ)log k; else loop over primes p<=sqrt(k) dividing k and sum Dp(p,σ)log p. [note: composite k may have prime factors >sqrt(k), omitted by this loop as printed.]
+- C1(k,H): C=4.171838431,α=0.647213592,w=1.705118356,x=sqrt(w)-1,Δ=1/(x R log(kH/C)),Db=De(k,1+Δ),
+E=1.08699+1.40018sqrt(Δ)+1.86576Δ+2.32244Δ^(3/2),
+S=-1/(1+Δ)+(1+(4/5)sqrt(Δ))*sqrt(1-(8/5)sqrt(Δ^2+Δ)+(4/5)(Δ^2+Δ))/(1-sqrt(Δ^2+Δ))^2,
+Gb=E-wS+Db/a0.
+- Return C exp((1/R)(α/(x sqrt(Δ))+Gb/x^2)/(1+(α/sqrt(w))sqrt(Δ)+Δ Gb/(x sqrt(w)))).
+- K(n,z,x) as Appendix A. At(k,m,H,x0,CK): Zm=2sqrt(m log(x0)/R), Zm1=2sqrt((m+1)log(x0)/R), Um=sqrt(Rm/log(x0))log(kH/CK), Um1=sqrt(R(m+1)/log(x0))log(kH/CK); evaluate formula of Lemma 3.9 with C_1(k)=CK (Rm here means R*m, not R_m(δ)).
+- Bt(k,m,H,x0,CK)=2H^(-m-1) exp(-log(x0)/(R log(kH/CK)))(C2 log(kH)+C3).
+- Ct(k,m,H)=(log(kH/(2π))+1/m)/(πmH^m); Dt(k,m,H)=(2C2 log(kH)+2C3+C2/(m+1))/H^(m+1); Et(k,H)=log^2 H/(2π)+(log(k/(2π))/π)log H+C2+2[log(k/(2πe))/π+C2 log k+C3].
+- Rt(k,x)=φ(k)/x*((f(k)+0.5)log x+4log k+13.4); code f(k) loops primes p<=sqrt(k) dividing k, adding 1/(p-1). [note: differs from f(k) over all prime divisors in Theorem 3.2, also fails for prime k.]
+- A(m,δ)=δ^(-m)sum_(j=0..m)binom(m,j)(1+jδ)^(m+1); nb_div(n)=tau(n).
+- eps(x0,k,m,δ,H): CK=C1(k,H); return (1/2)[1+(1+δ)^(m+1)]^m δ^(-m) [At+Bt+(Ct+Dt)/sqrt(x0)]φ(k)+(1+mδ/2)Et φ(k)/sqrt(x0)+mδ/2+Rt(k,x0).
+- fct(k,m,x0,δ): H=545439823.215 for k=1; 10000 for k<=13 otherwise; 2500 for k<=72, or composite k<=112, or k in {116,117,120,121,124,125,128,132,140,143,144,156,163,169,180,216,243,256,360,420,432}; otherwise print H not found. CK=C1(k,H); return (1/2)A(m,δ)[At+Bt+(Ct+Dt)/sqrt(x0)]+(1+mδ/2)Et/sqrt(x0).
+- zeroDiffV: bracket δ by consecutive powers 10^(-k) as Appendix A, bisection precision 10^(-2) on absolute derivative value.
+- eps3(k,x0): initialize minimum=1,m1=0,δ1=0. For m=2..20 set V=mδ/2+Rt(k,x0)+fct(1,m,x0,δ)+fct(3,m,x0,δ); derivative dV; δ2=zeroDiffV(dV,δ); evaluate mini=V(δ2); keep best [mini,m,δ2], reset symbolic δ each iteration.
+- Examples: C1(1,545000000)=38.32392130; C1(420,2500)=56.60860707; eps(10^10,16,6,0.003)=0.01291514142 (printed four-argument example omits H required by definition). eps3(3,10^100)=[0.001322532012,5,7/16000].
+[omitted: verbatim Maple listing, pp.159–164; formulas, constants, procedure logic, search sets and examples retained.]
+
+[p. 165–167] Appendix E — calculation of φ(x,a;k,l). Maple V.2, file PHI, v1.2 (07/03/1997).
+- chinois(u1,m1,u2,m2): c=chrem([u1,u2],[m1,m2]), prod=m1*m2; return prod-c if c>0 else (-c) mod prod.
+- PHI14(x,a): enumerate integer bitmasks 0..2^(a-1)-1 for subsets β of prime indices 2..a. Decode by successive mod 2 and integer quotient by 2, starting counter at 2. prod=prod_(i∈β)p_i, ck=chinois(1,4,0,prod) if prod!=1 else 3. Sum (-1)^|β| trunc((x+ck)/(4prod)), return T. Example PHI14(30,2)=6.
+- PHI34(x,a): same subset loop and product, ck=chinois(3,4,0,prod) or 1 for empty subset.
+- PHI(x,a): bitmask 0..2^a-1, counter starts 1; product of p_i over subset; sum (-1)^|β| trunc(x/prod).
+- PHIK(x,a,k,l): list P of p_n for n=1..a with gcd(k,p_n)=1; enumerate masks n=0..2^|P|-1, start sign=1,prod=1,counter=1; for each set bit reverse sign and multiply corresponding P[counter], advance by integer quotient. ck=chinois(l,k,0,prod) if prod!=1 else (-l) mod k; sum sign*trunc((x+ck)/(kprod)), return T.
+[note: as in (4.7), PHIK omits all primes dividing k; for noncoprime k,l a separate vanishing test is needed but not in printed program.]
+[omitted: verbatim Maple listing, pp.165–167; inclusion-exclusion enumeration, signs, CRT method, empty cases and example retained. No measured time or storage reported.]
+
 ## Remarks
 
 [p. 10,13,20,23–26] Better verified zero height leads to substantial gains for medium x up to exp(4000); the old bound in Proposition 1.7(vi) is almost optimal by the calculations. The author identifies direct θ computation up to 10^11 as an alternative to bounding from the Li-π extrema. Hardy–Littlewood conjecture remains open in the introduction, subject to discussion in Chapter 2.
@@ -1450,7 +1694,11 @@ Earlier [3] values 0.001310,0.001813,0.001951,0.002238 used in intervals as in p
 
 [p. 121–125] Summing the two lower bounds in Theorem 4.1 recovers x/log x<π(x) for x>=151. The author notes that a constant relative θ bound does not suffice for the sharper lower π bound, motivating use of Theorem 3.6.
 
-[note: continuation covers Chapter 4 introduction and §§4.1.1–4.1.4, PDF pp.120–125 (printed pp.119–124). Resume at §4.2, PDF p.126. The intermediate bounds on p.122 have ambiguous extracted layout and require visual rechecking; no independent proof validation or automated comparison against literal Markdown has been performed.]
+[p. 134–146] φ is the expensive part of the combinatorial count. Recursion, periodicity and reflection permit smaller arguments; generalized residue-class method uses inclusion-exclusion and CRT. Last listed theoretical prime-counting method had not been implemented as of thesis. Author anticipates joint article with M. Deléglise.
+[p. 148] Conclusion: explicit nth-prime and prime-count estimates extend more terms of asymptotic expansions via improved computation, building on Rosser–Schoenfeld; no counterexample found to Hardy–Littlewood subadditivity despite proposed super-dense tuple (estimated first occurrence near limits of contemporary machine representation). Closed-form ε for progressions avoids numerical evaluation of complicated integrals for large x. Open question on p(n;k,l) in Results.
+[p. 149–167] Appendix programs A–E digested under Computations, preserving mathematical algorithms and reported outputs, with verbatim listings explicitly omitted. Appendix index p.149 introduces the five programs. [p. 168–172] Global bibliography excluded as required by protocol; argument-specific references retained under Cites. [p. 173] French/English abstracts restate chapter results, excluded per protocol.
+
+[note: continuation covers PDF pp.126–173: Chapter 4 §4.2, conclusion, all five computational appendices and final bibliography/abstract. The concurrent contribution covering pp.120–125 is retained; three intermediate displays on p.122 have been re-transcribed from the rendered page, retaining the printed c/c_0 mismatch and missing term. The whole paper has now been covered at digest level, with explicit omission marks for verbatim code and the previously recorded omissions. Apparent source inconsistencies retained and annotated. Coverage is complete, not independent mathematical validation: no automated comparison against literal Markdown, independent proof audit, or execution of the original Maple listings has been performed; status is draft, not checked.]
 
 ## Cites
 
@@ -1519,4 +1767,9 @@ Earlier [3] values 0.001310,0.001813,0.001951,0.002238 used in intervals as in p
 [6] Schoenfeld 1976: comparison with RH bound at k=1.
 [7] Tenenbaum 1990, Introduction à la théorie analytique et probabiliste des nombres, p.294: full-GRH asymptotic in Proposition 3.2.
 
-[p. 121–125] Chapter 4 references used so far: [5] McCurley, modulus-3 lower θ estimate (Lemma 4.2); [6] Ramaré & Rumely, Theorem 2 (Theorem 4.2). Full chapter bibliography to be consulted in continuation.
+[p. 147] Chapter 4 bibliography (numbers local to chapter; references used in arguments).
+[1] Deléglise & Rivat 1996: practical computation of π(x) based on Meissel–Lehmer, cited in complexity discussion.
+[2] Hudson & Brauer 1977: exact counts in progressions 4n±1 and 6n±1; semiprime decomposition and sieve periodicity.
+[5] McCurley 1984: θ(x;3,l)>=0.49585x for x>=91807 in Lemma 4.2.
+[6] Ramaré & Rumely 1996: Theorem 4.2, uniform finite-range estimates and large-x relative error.
+[p. 150–164] Appendix A implements Rosser–Schoenfeld estimates from Chapter 1; Appendix D implements the Ramaré–Rumely zero-free region and Chapter 3 bounds (see those chapters' cites).
