@@ -1,0 +1,18 @@
+key = "L024"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "F. Luca, F. Najman (2011), On the largest prime factor of x² − 1, Math. Comp. 80, 429–435 (an erratum to the computation is reported)"
+title = "On the largest prime factor of $x^2-1$"
+doi = "10.1090/S0025-5718-2010-02381-6"
+arxiv = "1005.1533v1"
+url = "https://arxiv.org/pdf/1005.1533"
+license = "CC BY 3.0"
+pages = "L024-luca-2011.pdf, 10 pages"
+sha256 = "d91edc2ebc3df9eaa3e8cededf13da43f14e9a0e28a0e2b8047270b10a3f2f7e"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-10"
+from_file = "L024-luca-2011.pdf"
