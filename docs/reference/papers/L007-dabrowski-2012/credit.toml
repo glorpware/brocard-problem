@@ -1,0 +1,17 @@
+key = "L007"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. Dąbrowski (2012), On the Brocard–Ramanujan problem and generalizations, Colloq. Math. 126, 105–110. https://doi.org/10.4064/cm126-1-7"
+title = "On the Brocard–Ramanujan problem and generalizations"
+doi = "10.4064/cm126-1-7"
+url = "https://www.impan.pl/shop/publication/transaction/download/product/87889?download.pdf"
+license = "terms of the source page (see url)"
+pages = "L007-dabrowski-2012.pdf, 6 pages"
+sha256 = "d4087d64b78d50d000d82729d64f42b56ad569114790677ba30c3cc614abbf56"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-6"
+from_file = "L007-dabrowski-2012.pdf"
