@@ -1,0 +1,17 @@
+key = "L050"
+status = "in progress"  # in progress | draft | checked
+
+[source]
+citation = "M. A. Bennett, G. Martin, K. O'Bryant, A. Rechnitzer (2018), Explicit bounds for primes in arithmetic progressions, Illinois J. Math. 62, 427–532. Theorem 1.2. https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf"
+title = "Explicit bounds for primes in arithmetic progressions"
+arxiv = "1802.00085v3"
+url = "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L050-bennett-2018.pdf, 103 pages"
+sha256 = "e51f8b8f63486c2259efe076d367504f08dda0fe9e99dc35bf36de544ffc0601"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-31"
+from_file = "L050-bennett-2018.pdf"
