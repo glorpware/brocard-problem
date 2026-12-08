@@ -1,4 +1,4 @@
-L099 | pp 1-34 of 494 | partial
+L099 | pp 1-66 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -54,11 +54,71 @@ In particular if σ>0, s!=1 and τ<=x<=Cτ,
 [p. 30] Theorem 16.17. Let χ be a Dirichlet character mod q. Then
 (16.29) sum_(n<=x) χ(n)n^(-it)=E_0(χ)(φ(q)/q)x^(1-it)/(1-it)+O((qτ)^(1/2) log(qτ)).
 
+### [p. 35] 16.3 van der Corput's method
+
+Theorem 16.18. Let f real valued, f' continuous and increasing on [a,b], α=f'(a), β=f'(b).
+(16.32) sum_(a<=n<=b)e(f(n))=sum_(α-1<=ν<=β+1) int_a^b e(f(x)-νx)dx+O(log(2+β-α)).
+
+[p. 37] Theorem 16.19. Let g real valued and thrice continuously differentiable on [a,b], with x_0 in [a,b] such that g'(x_0)=0, and
+(16.34) 0<M_2<=g''(x) (x in [a,b]).
+If |g'''(x)|<=M_3 for x in [a,b], then
+(16.37) int_a^b e(g(x))dx=e(g(x_0)+1/8)g''(x_0)^(-1/2)+O(R_1)+O(R_2),
+where
+(16.36) R_1=min(M_2^(-1)(x_0-a)^(-1),M_2^(-1/2))+min(M_2^(-1)(b-x_0)^(-1),M_2^(-1/2)),
+[p. 38]
+(16.38) R_2=M_2^(-1)M_3^(1/3).
+If additionally g^(4)(x) exists, is continuous and |g^(4)(x)|<=M_4 for x in [a,b], may take
+(16.39) R_2=(b-a)M_2^(-2)M_4+(b-a)M_2^(-3)M_3^2.
+If instead of (16.34)
+(16.40) g''(x)<=-M_2<0,
+apply theorem to -g and conjugate (16.37), replacing main term by
+(16.41) e(g(x_0)-1/8)|g''(x_0)|^(-1/2).
+
+[p. 41] Theorem 16.20. N positive integer, a<=b<=a+N; f thrice continuously differentiable on [a,b], 0<M_2<=f''(x)<=AM_2, |f'''(x)|<=M_3. Let α=f'(a), β=f'(b), x_ν defined by f'(x_ν)=ν for every integer ν in [α,β]. Then
+(16.48) sum_(a<=n<=b)e(f(n))=sum_(α<=ν<=β)e(f(x_ν)-νx_ν+1/8)/sqrt(f''(x_ν))+O_A(E_1+E_2),
+E_1=log(2+M_2 N)+M_2^(-1/2),
+(16.49) E_2=M_3^(1/3)N.
+If moreover f^(4) exists, continuous and |f^(4)(x)|<=M_4 on [a,b], (16.49) may be replaced by
+(16.50) E_2=(M_4/M_2)N^2+(M_3^2/M_2^2)N^2.
+If instead 0<M_2<=-f''(x)<=AM_2, use α=f'(b), β=f'(a), replace 1/8 by -1/8 and f''(x_ν) by -f''(x_ν) in the RHS sum.
+
+[p. 43] Corollary 16.21. I subinterval of [N,2N], f has four continuous derivatives on I, and positive reals A,λ,θ satisfy 0<λN^(-θ-1)<=f^(2)(x)<=AλN^(-θ-1), |f^(3)(x)|<=AλN^(-θ-2), |f^(4)(x)|<=AλN^(-θ-3) for x in I. Then error in (16.48) <<_A log(2+λN^(-θ))+λ^(-1/2)N^((θ+1)/2).
+
+Definition 16.1. N,λ,θ,ε positive real, r positive integer, I subinterval of [N,2N]. Let
+(16.55) φ(x)=λx^(1-θ)/(1-θ) when θ!=1, λ log x otherwise.
+F(N,I,λ,θ,r,ε) is the class of f r-times continuously differentiable on I with, for 1<=s<=r and x in I,
+(16.56) |f^(s)(x)-φ^(s)(x)|<ε|φ^(s)(x)|.
+
+[p. 44] Definition 16.2. An exponent pair is a pair (k,l) of reals with
+(16.57) 0<=k<=1/2<=l<=1
+such that for every θ>0 there exist integer r=r(k,l,θ)>=2 and ε=ε(k,l,θ), 0<ε<1/2, for which for every N>0, λ>0, I subset [N,2N] and f in F(N,I,λ,θ,r,ε),
+(16.58) sum_(n in I)e(f(n))<<(λN^(-θ))^k N^l+λ^(-1)N^θ.
+
+[p. 47] Lemma 16.22. Suppose f in F(N,[a,b],λ,θ,r,ε), and 1<=h<=min(b-a,2εN/(r+θ)). Let J=[a,b-h], f_1(x)=f(x;h)=f(x)-f(x+h). Then f_1 in F(N,J,λθh,θ+1,r-1,3ε).
+
+[p. 48] Theorem 16.23. (Process A) If (k,l) exponent pair, so is (k',l')=A(k,l)=(k/(2k+2),(k+l+1)/(2k+2)).
+
+[p. 51] Lemma 16.24. Suppose f in F(N,[a,b],λ,θ,r,ε); α=f'(b), β=f'(a), g and ψ defined by (16.70), (16.71), (16.74). There is positive C=C(θ,r) such that |g^(s)(y)-ψ^(s)(y)|<Cε|ψ^(s)(y)| whenever 1<=s<=r and y in [α,β].
+
+[p. 52] Theorem 16.25. (Process B) If (k,l) exponent pair, so is (k',l')=B(k,l)=(l-1/2,k+1/2).
+
+[p. 54] Theorem 16.26. Let τ=|t|+4 and (k,l) exponent pair. Then for any real t, ζ(1/2+it)<<τ^((k+l)/2-1/4)log τ.
+
+[p. 55] Corollary 16.27. Let τ=|t|+4. For any real t, ζ(1/2+it)<<τ^(27/164)log τ.
+
+[p. 56] Theorem 16.28. Suppose (k,l) exponent pair, θ>0. Let r=r(k,l,θ), ε=ε(k,l,θ), N>0, λ>0, I subset [N,2N], f in F(N,I,λ,θ,r,ε). Then sum_(n in I)s(f(n))<<(λN^(-θ))^(k/(k+1))N^((k+l)/(k+1))+λ^(-1)N^θ.
+
+[p. 57] Theorem 16.29. Let Δ(x)=sum_(n<=x)d(n)-x log x-(2C_0-1)x, (k,l) exponent pair. If (k,l)!=(1/2,1/2), then Δ(x)<<x^((k+l)/(2k+2)).
+
+[p. 58] Corollary 16.30. With Δ(x) as in Theorem 16.29, Δ(x)<<x^(27/82).
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
 
 [p. 11] Var_[a,b] denotes total variation; ρ=r/θ' in 16.1 proof; M_j is derivative lower bound, A bounds upper/lower ratio; <<_A allows a constant depending on A. Sums over intervals run over integers; dyadic blocks have a<=b<=2a. In §16.2 s=σ+it, τ=|t|+4; τ(χ)=sum_(a=1..q) χ(a)e(a/q) (Gauss sum, distinct from τ); φ is totient, µ Möbius, d(q) divisor count, χ_0 principal character, conj complex conjugate; {x} fractional part, T=R/Z. R=2^r in the r-th derivative estimate.
+
+[p. 35] §16.3: Fhat(k)=int_R F(x)e(-kx)dx; x_0 stationary point of g, q quadratic Taylor polynomial of g at x_0, r(x) remainder (distinct from derivative order r); R_1 endpoint and R_2 Taylor error, E_1,E_2 transformed-sum errors. x_ν solves f'(x_ν)=ν. [p. 43] F also class in Definition 16.1; φ reference function (16.55), k,l exponent pair, A,B operations Theorems 16.23,16.25 (A also derivative ratio bound), λN^(-θ) derivative scale. [p. 50] x(y) inverse of f', g Legendre transform (16.71), ψ reference function (16.74). [p. 57] C_0 Euler's constant, Δ(x) divisor-problem error; [p. 59] R(x) lattice-point error, r(n)=4 sum_(d|n)χ(d).
 
 ## Proofs
 
@@ -250,16 +310,214 @@ In particular if σ>0, s!=1 and τ<=x<=Cτ,
 10. f real with k+1 continuous derivatives, P(x)=sum_(r=0..k)f^(r)(0)x^r/r!. For k>=1 show sum_(n=1..N)e(f(n))<<S*(1+MN^(k+1)), with M=max_(0<=x<=N)|f^(k+1)(x)|/(k+1)!, S*=max_(X<=N)|sum_(n<=X)e(P(n))|.
 11. z_1,...,z_N arbitrary complex, integer 1<=H<=N, S(α)=sum_(n=1..N)z_n e(αn), T(α)=sum_(m=1..N+H)e(αm), K(α)=sum_(h=1..H)e(αh). (a) H sum_(n=1..N)z_n=int_0^1 S(α)K(α)T(-α)dα. (b) int_0^1|S(α)|^2|K(α)|^2dα=H sum_n |z_n|^2+2 Re sum_(h=1..H)(H-h)sum_n z_(n+h)conj(z_n). (c) Derive Lemma 16.8.
 
+### [p. 35] 16.3 van der Corput's method
+
+#### [p. 35] Theorem 16.18
+- Choose integer N with |N-(α+β)/2|<=1/2; replace f(x) by f(x)-Nx. Both sums unchanged (ν translated); new α'=α-N, β'=β-N, |α'+β'|<=1. Thus assume |α+β|<=1.
+- F(x)=e(f(x)) for a<=x<=b, 0 otherwise; F in L^1(R), bounded variation. Poisson (Theorem D.3): sum_n (F(n+)+F(n-))/2=lim_(K->inf)sum_(k=-K..K)Fhat(k). LHS differs from (16.32) LHS by O(1); desired integrals are Fhat(ν). Suffices for all sufficiently large K:
+(16.33) sum_(|k|<=K, k not in [α-1,β+1])Fhat(k)<<log(2+β-α).
+- Integration by parts: Fhat(k)=e(f(a)-ka)/(2πik)-e(f(b)-kb)/(2πik)+(1/k)int_a^b f'(x)e(f(x)-kx)dx.
+- If k>β, f'/(f'-k) monotonic, integral <<β/(k-β) by Theorem 16.1; [p. 36] sum_(k>β+1)β/(k(k-β))≍log(2+β). [note: bound written with β rather than max(|α|,|β|); equivalence not uniform for β near zero.] Likewise k<α.
+- Tail=e(f(a))/(2πi) sum_(0<|k|<=K,k not in [α-1,β+1])e(-ka)/k-e(f(b))/(2πi)sum_(0<|k|<=K,k not in [α-1,β+1])e(-kb)/k+O(log(2+β-α)).
+- Pair k,-k except at most one (bounded contribution), since |α+β|<=1. Tail=e(f(b))sum_(β+1<k<=K)sin(2πkb)/(πk)-e(f(a))sum_(β+1<k<=K)sin(2πka)/(πk)+O(log(2+β-α)).
+- Sine sums bounded by Theorem D.1, or directly: odd, period 1 in b, reduce to 0<b<=1/2. For k<=1/b, sin u<=u gives summand <=2b (bound in modulus); <<1/b terms => O(1). For u<=k<=v, sum sin(2πkb)<<1/b by (16.4). Partial summation gives sum_(u<=k<=v)sin(2πkb)/(πk)<<1/(ub) if u>0; u>=1/b in application. Hence (16.33).
+- If f''>=M_2>0 then each integral in (16.32)<<M_2^(-1/2) by Theorem 16.3; number f'(b)-f'(a)+O(1). With f''<=AM_2, count <<_A(b-a)M_2+1; RHS <<_A(b-a)M_2^(1/2)+M_2^(-1/2), second proof of Theorem 16.7.
+
+#### [p. 37] Theorem 16.19
+- g'(x_0)=0 and (16.34); q(x)=g(x_0)+g''(x_0)(x-x_0)^2/2. For g=q, (16.3) gives int_(-inf)^inf e(q(x))dx=e(g(x_0)+1/8)g''(x_0)^(-1/2).
+- q' increasing, q'(x)>=M_2(b-x_0) for x>=b => int_b^inf e(q)dx<<M_2^(-1)(b-x_0)^(-1) (Theorem 16.1), also <<M_2^(-1/2) (Theorem 16.3); analogous left tail.
+(16.35) int_a^b e(q(x))dx=e(g(x_0)+1/8)g''(x_0)^(-1/2)+O(R_1).
+- [p. 38] By Theorem 16.3 integral in (16.37)<<M_2^(-1/2); done if a<=x_0<a+M_2^(-1/2) or b-M_2^(-1/2)<x_0<=b, since R_1 suffices. Assume
+(16.42) a+M_2^(-1/2)<=x_0<=b-M_2^(-1/2).
+- Normalize g(x_0)=0, x_0=0 by translation and constant phase. g=q+r, Taylor remainders:
+(16.43) r(x)=(x^3/2)int_0^1(1-u)^2 g^(3)(xu)du.
+(16.44) r'(x)=x^2 int_0^1(1-u)g^(3)(xu)du.
+- Suffices by (16.35) (text refers to (16.34)) to show
+(16.45) int_a^b e(q(x))(e(r(x))-1)dx<<R_1+R_2.
+- I=[c,d]=[a,b] intersect [-δ,δ], δ free; J=[a,b] minus I (0,1 or 2 intervals). [p. 39] |g'|>=δM_2 on J by (16.34); int_J e(g)dx<<δ^(-1)M_2^(-1) by Theorem 16.1. Same for q, since q''=g''(0)>=M_2.
+(16.46) int_J e(q(x))(e(r(x))-1)dx<<δ^(-1)M_2^(-1).
+- e(q(x))/(2πig''(0)) antiderivative of x e(q(x)); integrate by parts on I:
+(16.47) int_I e(q(x))(e(r(x))-1)dx=[e(q(x))(e(r(x))-1)/(2πig''(0)x)]_c^d-(1/g''(0))int_I e(q(x))(e(r(x))r'(x)/x-(e(r(x))-1)/(2πix^2))dx.
+- d=min(b,δ), 1/d<=1/b+1/δ. Upper endpoint <<b^(-1)M_2^(-1)+δ^(-1)M_2^(-1)<<R_1+δ^(-1)M_2^(-1) by (16.42); similarly lower.
+- r<<|x|^3 M_3, r'<<x^2 M_3 by (16.43),(16.44). |e(u)-1|<=2π|u| => integrand <<|x|M_3; integral term <<δ^2 M_2^(-1)M_3. Balance with (16.46) by δ=M_3^(-1/3) => (16.38).
+- Refined R_2: take I=[a,b] in (16.47), boundary <<R_1 (d=b; lower similarly). Split integral in (16.47) into T_1,T_2 from first and second terms in brackets. h(x)=r'(x)x^(-2), j(x)=g'(x)x^(-1).
+- T_1=int_a^b(h/j)e(g)g'dx=[he(g)/(2πij)]_a^b-int_a^b(d/dx)(h/j)e(g)/(2πi)dx.
+- [p. 40] h<<M_3, h'<<M_4 by (16.44); j=int_0^1 g''(xu)du>=M_2, j'=int_0^1 u g'''(xu)du<<M_3. (d/dx)(h/j)=h'/j-hj'/j^2<<M_4/M_2+M_3^2/M_2^2. Hence T_1<<M_2^(-1)M_3+M_2^(-1)M_4(b-a)+M_2^(-2)M_3^2(b-a).
+- For T_2 split into I,J as before. k(x)=r(x)x^(-3)<<M_3, k'<<M_4 by (16.43); m(x)=(e(x)-1)/x<<1, m'<<1.
+- I contribution as written: int_c^d e(q(x))x m(r(x))k(x)dx=[e(q(x))m(r(x))k(x)/(2πig''(0))]_c^d-int_c^d(e(q(x))/(2πig''(0)))(m'(r(x))r'(x)k(x)+m(r(x))k'(x))dx<<M_2^(-1)M_3+M_2^(-1)M_3^2(d-c)^3+M_2^(-1)M_4(d-c).
+- Use d-c<=δ in second factor as printed, d-c<=b-a in third. [note: I length can be 2δ; implied constant unaffected. I-contribution display drops factor 1/(2πi) of T_2.] Thus int_I e(q(x))(e(r(x))-1)/(2πix^2)dx<<M_2^(-1)M_3+M_2^(-1)M_3^2δ^3+M_2^(-1)M_4(b-a).
+- On J bound int_J e(g(x))x^(-2)dx and int_J e(q(x))x^(-2)dx separately. |g'(x)x^2|>=M_2δ^3; derivative g''(x)x^2+2g'(x)x>0, so first <<M_2^(-1)δ^(-3) by Theorem 16.1. q'(x)x^2=g''(0)x^3 monotonic, second <<M_2 δ^(-3) as printed. [note: second bound has M_2 rather than inverse, while next display uses M_2^(-1).]
+- T_2<<M_2^(-1)M_3+M_2^(-1)M_3^2δ^3+M_2^(-1)M_4(b-a)+M_2^(-1)δ^(-3); choose δ=M_3^(-1/3).
+- [p. 41] (16.47)<<R_1+M_2^(-1)(T_1+T_2)<<R_1+M_2^(-2)M_3+M_2^(-2)M_4(b-a)+M_2^(-3)M_3^2(b-a). Put U=M_2^(-1)/(b-a); second term geometric mean of U and fourth; U<<R_1 by (16.42). Absorb second into first and fourth, giving (16.39).
+- For (16.40) apply to -g and conjugate.
+
+#### [p. 41] Theorem 16.20
+- Assume M_2>=N^(-2); else trivial as <=N+1 terms on left and E_1>>M_2^(-1/2). Apply Theorem 16.18.
+- [p. 42] Theorem 16.3 uniformly in ν:
+(16.51) int_a^b e(f(x)-νx)dx<<M_2^(-1/2).
+(16.52) β-α=(b-a)f''(ξ)<<_A M_2 N.
+- Hence sum_(a<=n<=b)e(f(n))=sum_(α<=ν<=β)int_a^b e(f(x)-νx)dx+O_A(E_1). If β-α<=1 done by (16.51). Otherwise β-α>1 and
+(16.53) sum_(α<=ν<=β)1≍_A M_2 N.
+[note: printed ≍_A requires b-a comparable to N; only upper bound used subsequently.]
+- Apply Theorem 16.19 to g(x)=f(x)-νx, x_0=x_ν, replacing each integral by e(f(x_ν)-νx_ν+1/8)/sqrt(f''(x_ν)) with error
+(16.54) <<M_2^(-1)M_3^(1/3)+min(M_2^(-1)(x_ν-a)^(-1),M_2^(-1/2))+min(M_2^(-1)(b-x_ν)^(-1),M_2^(-1/2)).
+- First term total <<M_3^(1/3)N=E_2 by (16.53). ν-α=f'(x_ν)-f'(a)=(x_ν-a)f''(ξ)<=AM_2(x_ν-a); second term <=min(A/(ν-α),M_2^(-1/2)). Total <<_A M_2^(-1/2)+sum_(α+1<=ν<=β)1/(ν-α)<<E_1; third likewise.
+- For fourth derivative case replace first term by (b-a)M_2^(-2)M_4+(b-a)M_2^(-3)M_3^2 (Theorem 16.19); [p. 43] total <<(M_4/M_2)N^2+(M_3^2/M_2^2)N^2 by (16.53). Negative f'' case by conjugation.
+
+#### [p. 43] Corollary 16.21
+- Substitute M_2=λN^(-θ-1), M_3=AλN^(-θ-2), M_4=AλN^(-θ-3) in (16.50), E_2<<1 absorbed in log term.
+
+#### [p. 43] Definition 16.1
+- (16.55),(16.56) specify derivatives close to those of φ. A-process uses Lemma 16.8; B-process Theorem 16.20/Corollary 16.21.
+
+#### [p. 44] Definition 16.2 and seven observations
+1. May assume
+(16.59) λN^(-θ)>=1.
+- For λN^(-θ)<1/2, Corollary 16.6: sum_(n in I)e(f(n))<<N^θ/λ<<1 as printed. [note: last inequality contradicts this range; first is enough for (16.58).] For 1/2<=λN^(-θ)<1, Theorem 16.7: sum<<N^(1/2)<<(λN^(-θ))^k N^l as l>=1/2.
+2. M=floor N, λ=lcm(1,2,...,2M), f(x)=-λ/x=φ(x) with θ=2. f(n) integer for 1<=n<=2N as printed; sum_(M+1<=n<=2M)e(f(n))=M>>N. λ=exp(ψ(2M))=exp((2+o(1))N) (PNT). [note: integer claim up to 2N may include 2M+1; displayed sum unaffected.]
+- [p. 45] N<<(λN^(-2))^k N^l forces k>=0 and if k=0, l>=1. Text says only exponent pair of form (k,1) is (0,1). [note: printed conclusion reverses coordinates of preceding implication; later text includes (1/2,1) in exponent pairs.]
+3. If l>1, estimate worse than (k,1), itself worse than (0,1) by (16.59); hence impose l<=1.
+4. For M=floor N, 1/n (M+1<=n<=2M) spaced at least δ=1/(2M(2M+1)). Selberg S_-(x) (Theorem E.3) for [Λ,2Λ], δ as above.
+- int_Λ^(2Λ)|sum_(n=M+1..2M)e(-λ/n)|^2 dλ>=int_R S_-(λ)|sum e(-λ/n)|^2 dλ=sum_(m,n=M+1..2M)Shat_-(1/m-1/n)=Shat_-(0)M=(Λ-2M(2M+1))M.
+- Λ=4M(2M+1) => exists λ in [Λ,2Λ] with sum_(n=M+1..2M)e(f(n))>>N^(1/2), f=-λ/x, f'=λ/x^2. Exponent pair gives N^(1/2)<<(λN^(-2))^k N^l+N^2/λ<<N^l, so l>=1/2.
+5. Theorem 16.7 => (1/2,1/2) exponent pair. Since l>=1/2 and (16.59), any k>1/2 inferior. [p. 46] Thus restrict k<=1/2.
+6. If (k,1/2) exponent pair, must k=1/2. H arbitrary positive integer, λ>0 with λ^2=lcm(1,...,H); ν|λ^2 for positive ν<=H. N=λ^2 H^(-2), f(x)=2λx^(1/2). Definitions 16.1,16.2: sum_(N<n<=2N)e(f(n))<<(λN^(-1/2))^k N^(1/2)+λ^(-1)N^(1/2). Since λN^(-1/2)=H, bound <<H^k N^(1/2)+H^(-1)<<H^k N^(1/2).
+- Corollary 16.21:
+(16.60) sum_(a<=n<=b)e(f(n))=sum_(α<=ν<=β)e(f(x_ν)-νx_ν-1/8)/sqrt(-f''(x_ν))
+(16.61) +O_A(log(2+H)+N^(1/2)H^(-1/2)),
+where α=H/sqrt(2), β=H, x_ν=λ^2ν^(-2).
+(16.62) -f''(x_ν)=ν^3 λ^(-2)/2>>H/N.
+(16.63) f(x_ν)-νx_ν=λ^2/ν in Z.
+- RHS main sum >>H(N/H)^(1/2)=H^(1/2)N^(1/2); same bound for sum_(N<n<=2N)e(f(n)). Thus
+(16.64) l=1/2 => k=1/2.
+7. Convexity: for exponent pairs (k',l'),(k'',l''), (16.59) gives sum_(n in I)e(f(n))<<min((λN^(-θ))^k' N^l',(λN^(-θ))^k'' N^l''). [p. 47] For 0<=η<=1 replace min by (λN^(-θ))^k N^l with k=ηk'+(1-η)k'', l=ηl'+(1-η)l''. In particular (1/2,1/2),(0,1), η=2k yield (k,1-k), 0<=k<=1/2; any pair above line inferior to one on it.
+
+#### [p. 47] Lemma 16.22
+- Let φ_1(x)=φ(x;h)=φ(x)-φ(x+h), ψ(x)=-λθh x^(-θ) (printed). For 1<=s<=r-1,
+f_1^(s)(x)-φ_1^(s)(x)=-int_x^(x+h)(f^(s+1)(y)-φ^(s+1)(y))dy, modulus <=ε int_x^(x+h)|φ^(s+1)(y)|dy=ε|φ_1^(s)(x)|.
+- [p. 48] Text uses hφ'(x)=-ψ(x), hence φ_1^(s)(x)-ψ^(s)(x)=-int_x^(x+h)(φ^(s+1)(y)-φ^(s+1)(x))dy=-int_x^(x+h)int_x^y φ^(s+2)(z)dz dy. [note: (16.55) gives φ'=λx^(-θ); reference function of stated target class is -λh x^(-θ), inconsistent with printed ψ.]
+- Modulus <=(h^2/2)|φ^(s+2)(x)|=(h/2)|ψ^(s+1)(x)|<=ε|ψ^(s)(x)| by h bound. Thus |φ_1^(s)|<(1+ε)|ψ^(s)|, |f_1^(s)-ψ^(s)|<ε(|φ_1^(s)|+|ψ^(s)|)<(2ε+ε^2)|ψ^(s)|. [note: concluding 3ε needs ε<=1; not stated in lemma.]
+
+#### [p. 48] Theorem 16.23
+- 0<=k/(2k+2)<(k+1)/(2k+2)=1/2; 1/2<=l'=1/2+l/(2k+2)<=1/2+1/(2k+2)<=1. Need r'>=2, 0<ε'<1/2 so (16.58) with new exponents. Since l'>=1/2+(1/2)/(2*(1/2)+2)=2/3 and (16.59), assume
+(16.65) |I|>N^(2/3)
+else trivial. [p. 49] For 1<=λN^(-θ)<=N^(1/6), Theorem 16.7 gives sum<<(λN^(-θ-1))^(1/2)N+(λ^(-1)N^(θ+1))^(1/2)<<N^(2/3); assume
+(16.66) λN^(-θ)>=N^(1/6).
+- Take r>=1+r(k,l) and 0<ε<=(1/3)ε(k,l) as printed; f in F(N,[a,b],λ,θ,r,ε), S=sum_(n in I)e(f(n)).
+- Lemma 16.8: |S|^2<<N^2/H+(N/H)sum_(1<=h<=H)|S_1(h)|, S_1(h)=sum_(a<n<=b-h)e(f_1(n;h)), with
+(16.67) 1<=H<=min(b-a,2εN/(r+θ)).
+- Lemma 16.22: f_1 in F(N,[a,b-h],λθh,θ+1,r-1,3ε); exponent pair (k,l) applies.
+- |S|^2<<N^2/H+(N/H)sum_(1<=h<=H)((hλN^(-θ-1))^k N^l+h^(-1)λ^(-1)N^(θ+1)).
+(16.68) |S|^2<<N^2/H+N^(l+1-k(θ+1))λ^k H^k+N^(θ+2)λ^(-1)H^(-1)log N.
+- Last term bounded by first by (16.66). Balance first two:
+(16.69) H^(k+1)=N^(-l+1+k(θ+1))λ^(-k).
+- [p. 50] If permissible by (16.67), S<<(λN^(-θ))^(k/(2k+2)) N^((k+l+1)/(2k+2)). Otherwise take H=min(b-a,2εN/(r+θ)); text says first term dominates second, so S<<NH^(-1/2)<<N^(2/3) by (16.65). [note: lower-bound failure H<1 not explicitly treated.]
+
+#### [p. 50] Preparation for Process B and Lemma 16.24
+(16.70) f'(x(y))=y.
+(16.71) g(y)=yx(y)-f(x(y)).
+(16.72) x'(y)=1/f''(x(y)).
+(16.73) g'(y)=x(y)+yx'(y)-f'(x(y))x'(y)=x(y).
+- For f=φ, f'=λx^(-θ), x(y)=λ^(1/θ)y^(-1/θ). Put
+(16.74) ψ(y)=λ^(1/θ)y^(1-1/θ)/(1-1/θ) when θ!=1, λ log y otherwise.
+[p. 51]
+(16.75) g''(y)=1/f''(x(y)).
+(16.76) g^(s)(y)=(1/f''(g'(y))^(2s-3)) sum_(2<=t_1,...,t_(s-2)<=s, t_1+...+t_(s-2)=3s-6)c_s(t) prod_(j=1..s-2) f^(t_j)(g'(y)),
+for 3<=s<=r (also s=2 with empty-product convention), by induction; c_s(t) depend only on s,t.
+- α>=(1-ε)λ(2N)^(-θ), β<=(1+ε)λN^(-θ). φ'(x)<=λN^(-θ) for x in [N,2N]; ψ'(y)<=λ^(1/θ)α^(-1/θ)<=(1-ε)^(-1/θ)2N, ψ'(y)>=λ^(1/θ)β^(-1/θ)>=(1+ε)^(-1/θ)N.
+- By (16.73), inverse properties: φ'(g'(y))-f'(g'(y))=φ'(g'(y))-y=φ'(g'(y))-φ'(ψ'(y))=(g'(y)-ψ'(y))φ''(ξ) for intermediate ξ.
+- |φ''(ξ)|>=θλ(1-ε)^(1+1/θ)(2N)^(-θ-1). Thus |φ'(x(y))-f'(x(y))|>=|g'(y)-ψ'(y)|θλ(1-ε)^(1+1/θ)(2N)^(-θ-1).
+- [p. 52] |g'-ψ'|<=θ^(-1)λ^(-1)(1-ε)^(-1-1/θ)(2N)^(θ+1)εφ'(x(y))<=θ^(-1)(1-ε)^(-1-1/θ)2^(θ+1)εN<=θ^(-1)(1-ε)^(-1-1/θ)2^(θ+1)(1+ε)^(1/θ)εψ'(y).
+- Higher derivatives: use (16.76) for f,g and φ,ψ. Each monomial F(z_1,...,z_k)=c z_1^(-m) z_2...z_k. Difference F(z)-F(w)=sum_(j=1..k)(F(z_1,...,z_j,w_(j+1),...,w_k)-F(z_1,...,z_(j-1),w_j,...,w_k)). If z_1,w_1 same sign, j-th term=(z_j-w_j)F_j(z_1,...,z_(j-1),ξ_j,w_(j+1),...,w_k), intermediate ξ_j.
+- Here difference z_j-w_j=f^(t)(g'(y))-φ^(t)(ψ'(y))=[f^(t)(g')-φ^(t)(g')]+[φ^(t)(g')-φ^(t)(ψ')]; first <=ε|φ^(t)(g')| in modulus, second =(g'-ψ')φ^(t+1)(ξ) by MVT. Thus |f^(t)(g')-φ^(t)(ψ')|<=ε|φ^(t)(g')|+C'ε|ψ'||φ^(t+1)(ξ)|. Straightforward calculation completes as in text. [note: uniformity in ε of C for arbitrary positive ε not explicit; Definition 16.2 restricts ε<1/2.]
+
+#### [p. 52] Theorem 16.25
+- 0<=l-1/2<=1/2<=k+1/2<=1. B interchanges (0,1),(1/2,1/2); no other pair with l=1/2 by (16.64); assume l>1/2.
+- [p. 53] Choose r>=max(3,r(k,l,1/θ)) (printed missing closing parenthesis), C=C(θ,r) from Lemma 16.24, then ε' with 0<ε'<=min(1,C^(-1))ε(k,l,1/θ). f in F(N,I,λ,θ,r,ε), I=[a,b], α=f'(b), β=f'(a). For J=[M,M'] subset [α,β], M'<=2M, Lemma 16.24 gives g in F(M,J,λ^(1/θ),1/θ,r,ε') as printed. [note: choice of ε vs ε' not explicit.]
+- Sum_(n in J)e(-g(n))<<(λ^(1/θ)M^(-1/θ))^k M^l+λ^(-1/θ)M^(1/θ).
+- λN^(-θ)<<α<=β<<λN^(-θ), assume (16.59); dyadic M=α,2α,... gives for K=[α,γ], α<=γ<=β, sum_(n in K)e(-g(n))<<N^k(λN^(-θ))^l+N^(-1).
+- -f''(x(n))≍λN^(-1-θ), x(y) from (16.70) (text cites (16.57)); r>=3 implies f'' monotonic. Partial summation:
+sum_(n in [α,β])e(-g(n))/sqrt(-f''(x(n)))<<N^k(λN^(-θ))^l λ^(-1/2)N^((1+θ)/2)+N^(-1)λ^(-1/2)N^((1+θ)/2)<<(λN^(-θ))^(l-1/2)N^(k+1/2)+λ^(-1/2)N^((1+θ)/2).
+- Corollary 16.21: sum_(n in I)e(f(n))<<(λN^(-θ))^(l-1/2)N^(k+1/2)+log(1+λN^(-θ))+λ^(-1/2)N^((1+θ)/2). Since l>1/2,k>=0 and (16.59), log dominated by first; third <=N^(1/2), also dominated by first.
+
+#### [p. 54] Theorem 16.26
+- Follow Theorem 16.16 (it corresponds to (1/6,2/3)). Suffices for a<=b<=2a, a<=τ^2 to show sum_(a<=n<=b)n^(it)<<a^(1/2)τ^η.
+- [p. 55] η=k/2+l/2-1/4; immediate when τ<a<=τ^2 by Corollary 16.6. For remaining range use (k,l) and B(k,l)=(l-1/2,k+1/2) to get sum<<min((τ/a)^k a^l,(τ/a)^(l-1/2)a^(k+1/2))+τ^(-1)a<<a^(1/2)(min(a^(l-k-1/2)τ^k,a^(k-l+1/2)τ^(l-1/2))+1).
+- Replace minimum by geometric mean =τ^(k/2+l/2-1/4); deduce bound as in Theorem 16.16.
+
+#### [p. 55] Corollary 16.27
+- Apply Theorem 16.26 with (11/82,57/82).
+
+#### [p. 56] Theorem 16.28
+- Exercise E.2.4: for any positive integer J, period-1 trigonometric polynomials T_±(x)=sum_(j=-J..J)That_±(j)e(jx) of degree <=J, T_-<=s<=T_+, That_±(0)=±1/(2J+2), That_±(j)<<1/|j| for j!=0.
+- sum_(n in I)s(f(n))<=N/(2J+2)+sum_(0<|j|<=J)That_+(j)sum_(n in I)e(jf(n))<=N/(2J+2)+C sum_(j=1..J)(1/j)|sum_(n in I)e(jf(n))|.
+- Similarly sum_(n in I)s(f(n))>=-N/(2J+2)-C sum_(j=1..J)(1/j)|sum_(n in I)e(jf(n))|.
+- |j|f in F(N,I,|j|λ,θ,r,ε); exponent pair applies by conjugation to both signs. Then sum s(f(n))<<N/(J+1)+sum_(j=1..J)(1/j)((jλN^(-θ))^k N^l+j^(-1)λ^(-1)N^θ)<<N/(J+1)+(JλN^(-θ))^k N^l+λ^(-1)N^θ.
+- [p. 57] Take J=floor(λ^(-k/(k+1))N^((1+kθ-l)(k+1))) as printed. [note: product exponent (1+kθ-l)(k+1) instead of quotient in balancing; J=0 case not discussed.] Gives conclusion for k!=0 as claimed; for k=0, l=1, trivial.
+
+#### [p. 57] Theorem 16.29
+- Initial steps Theorem 2.3:
+(16.77) sum_(n<=x)d(n)=2 sum_(n<=sqrt(x))x/n-2 sum_(n<=sqrt(x))s(x/n)-floor(sqrt(x))^2-floor(sqrt(x)).
+- Initial steps (1.26): sum_(n<=y)1/n=log y+C_0-s(y)/y-int_y^inf s(u)/u^2 du. Since int_y^u s(v)dv<<1, integration by parts gives last term <<y^(-2); hence sum_(n<=y)1/n=log y+C_0-s(y)/y+O(1/y^2).
+- Text uses x-floor(sqrt(x))^2-floor(sqrt(x))=2sqrt(x)s(sqrt(x))+O(1). Substitution in (16.77) gives Δ(x)=-2 sum_(n sqrt(x))s(x/n)+O(1) (subscript printed without relation; following dyadic partition uses n<=sqrt(x)).
+- Partition [1,sqrt(x)] into [N,N'] with N'<=2N, N<=sqrt(x). Theorem 16.28 with θ=2 bounds each by (xN^(-2))^(k/(k+1)) N^((k+l)(k+1))+x^(-1)N^2<<x^(k(k+1))N^((l-k)(k+1))+x^(-1)N^2 as printed. [note: three exponents written as products with (k+1), not quotients; phase x/n also has opposite sign to φ with θ=2.]
+- [p. 58] Since (k,l)!=(1/2,1/2), l>k; sum over dyadic subintervals yields x^((k+l)(2k+2))+1<<x^((k+l)(2k+2)) as printed. [note: printed product instead of quotient disagrees with theorem.] If (1/2,1/2), proof gives extra log x.
+- A(k,l)=(k',l') => desired exponent k'+l'-1/2. B reflects across l=k+1/2; minimize k'+l' as for zeta estimate (text cites Theorem 20). (11/30,8/15) maps to (11/82,57/82).
+
+#### [p. 58] Corollary 16.30
+- Apply Theorem 16.29 with (11/30,8/15).
+
+#### [p. 58] 16.3.1 Exercises (statements, proofs not supplied)
+1. I(α)=int_0^1 e(αx+log log(e/x))dx. Show I(α)=(e(α)-e(log log α))/(2πiα)+o(1/α) as α->inf; explain why larger than f''(x_0)^(-1/2).
+2. I(α)=int_0^1 e(αx+log log(1/(x(1-x))))dx; show |I(α)|≍1/(sqrt(α)log α) as α->+inf.
+3. For positive integer N, show sum_(n=1..N)e((n/3)^(3/2))=2^(1/4)3^(-3/2)N^(3/4)+O(N^(1/4)).
+[p. 59]
+4. E(n) number of length-n words in A,B ending B, without consecutive B's; A(n),B(n) count those beginning A,B respectively, E=A+B. A(1)=0,B(1)=1,A(2)=1,B(2)=0. Fibonacci F_0=0,F_1=1,F_(n+1)=F_n+F_(n-1). (a) If A(n)=F_(n-1), B(n)=F_(n-2) show A(n+1)=F_n,B(n+1)=F_(n-1). (b) Deduce E(n)=F_n for positive n. (c) Starting from (0,1), using words of length 1 through n generates F_(n+2) pairs in total (ignoring duplicates; AB and BAB coincide in Table 16.1).
+5. (a) χ(d)=(-4|d) nonprincipal mod 4, S(y)=sum_(n<=y)χ(n). Show S(y)=1/2-s((y-1)/4)+s((y-3)/4), and sum_(n<=y)χ(n)/n=π/4+(S(y)-1/2)/y+O(1).
+- (b) r(n)=4 sum_(d|n)χ(d), R(x)=sum_(n<=x)r(n)-πx, T(y;a,b)=sum_(n<=y)s((x-a)/(4n+b)). Show R(x)/4=T(sqrt(x);0,1)-T(sqrt(x);0,3)+T(sqrt(x);3,0)-T(sqrt(x);1,0)+O(1).
+- [p. 60] (c) For exponent pair (k,l)!=(1/2,1/2), show R(x)<<x^((k+l)/(2k+2)); in particular R(x)<<x^(27/82).
+6. (a) Q(x,h) counts squarefree q with x-h<q<=x. Suppose 1<=h<=x/2, sqrt(h)<=z<=sqrt(x). Show Q(x,h)=6h/π^2+O((R+S)log x+sqrt(h)), R=sup_(a<=z) sup_(b<=2a) sup_(x-h<=y<=x)|sum_(a<=n<=b)s(y/n^2)|, S=sup_(a<=xz^(-2)) S(a), S(a)=sup_(b<=2a) sup_(x-h<=y<=x)|sum_(a<=n<=b)s(y^(1/2)/n^(1/2))|.
+- (b) Show R<<x^(1/3)z^(-1/3)+xz^(-3), and if (k,l) exponent pair then S<<x^(k/(k+1))a^((l-2k)/(k+1))+x^(-1)z^3. [note: S is a supremum over a, but RHS retains a.]
+- (c) Show exists positive C such that whenever Cx^(2/9)log x<=h<=x, a squarefree q satisfies x-h<q<=x.
+
+### [p. 60] 16.4 Notes
+- [p. 61] Fresnel integrals S(t)=int_0^t sin(πu^2/2)du, C(t)=int_0^t cos(πu^2/2)du; text says C+iS=z(t) of Fig.16.1. [note: scale differs from z(t)=int_0^t exp(iu^2)du.] erf z=(2/sqrt(π))int_0^z exp(-u^2)du. Text gives z(t)=(sqrt(π)/2)(1/sqrt(2)+i/sqrt(2))erf((1/sqrt(2)-i/sqrt(2))t).
+- z'(t)=exp(it^2) => |z'|=1, arc length for 0<=t<=T equals T; z''(t)=2it exp(it^2), modulus 2t for t>0. Scaled spiral used to connect straight track and circular arc with continuous acceleration (also highways and roller coasters).
+- Exercises 16.1.1(2),(3) applied to Hardy-Littlewood method: Hua (1965) Lemma 10.1, Vaughan (1997) Theorem 7.3, Talmage (2022) Theorem 3.1.
+- [p. 62-63] Exponent Pair Conjecture and subsequent bounds recorded in Remarks; remainder historical.
+[p. 63-65] 16.5 References: bibliography excluded per protocol. [p. 66] Blank except running header.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
 [p. 18] Figure 16.2(a): partial sums of sum_(n=1..800)e(n^2/1600). f'(0)=0, f'(800)=1, f' increasing; ||f'(x)||>=1/50 for 16<=x<=784, hence |sum_(n=16..784)e(n^2/1600)|<=100/π<31.831 (Corollary 16.6). Add trivial bounds 15+16 for endpoints: full modulus <62.831. Exact sum=20+20i (Corollary 9.16). Figure 16.2(b): sum_(n=1..300)e((n/3)^(3/2))=25.56+25.81i. [omitted: graphical rendering of partial sums, p. 18.] No runtime or computation algorithm reported for the figures.
+
+[p. 54] Table 16.1: exponent pairs from (0,1), operation words applied right-to-left. Left/right columns as printed:
+| Pair | Operation | Pair | Operation |
+|---|---|---|---|
+| (0,1) | — | (1/2,1/2) | B |
+| (1/6,2/3) | AB | (1/6,2/3) | BAB |
+| (1/14,11/14) | A^2B | (2/7,4/7) | BA^2B |
+| (1/9,13/18) | ABA^2B | (2/9,11/18) | BABA^2B |
+| (1/20,33/40) | A^2BA^2B | (13/40,11/20) | BA^2BA^2B |
+| (1/30,13/15) | A^3B | (11/30,8/15) | BA^3B |
+| (11/82,57/82) | ABA^3B | (8/41,26/41) | BABA^3B |
+| (11/186,25/31) | A^2BA^3B | (19/62,52/93) | BA^2BA^3B |
+| (4/49,75/98) | ABABA^3B | (13/49,57/98) | BABABA^3B |
+| (1/62,57/62) | A^4B | (13/31,16/31) | BA^4B |
+
+- Convex hull of listed pairs plus (1/2,1) consists of exponent pairs. Rows 2,3 interior; ABA^4B, BABA^4B also interior. Best listed for minimum k+l: (11/82,57/82) and (8/41,26/41).
+- [p. 55] Figure 16.3: polygonal path determined by 386 exponent pairs. [omitted: plotted polygonal path, p. 55.] No runtime reported.
 
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
 [p. 21] Cauchy and triangle inequality in Lemma 16.8 may discard cancellation. [p. 24] Authors suggest estimating two-dimensional sums sum_(h,n)e(f(h,n)) directly in (16.10) to avoid the final triangle-inequality loss.
 [p. 28] In partial summation it is simpler to subtract the main term before integration. No separate open conjecture in these sections.
+
+[p. 54] Longer operation words do not necessarily enlarge convex polygon of exponent pairs; in practice minimize k+l for zeta/divisor estimates; many listed pairs expected to become interior.
+[p. 62] Exponent Pair Conjecture: (k,1/2+k) is an exponent pair for every k with 0<k<=1/2.
+[p. 63] More recent reductions beyond these methods and their two-dimensional variants use Bombieri–Iwaniec (1986a,b), refined by Iwaniec–Mozzochi (1988), Huxley–Watt (1988), culminating in Huxley (2000,2003): ζ(1/2+it)<<τ^(ϕ+ε), R(x)<<x^(θ+ε), Δ(x)<<x^(θ+ε), with ϕ=32/205=0.1560975609..., θ=131/416=0.3149038461.... Exponent Pair Conjecture implies ϕ=0, θ=1/4, essentially best possible. Lower bound limitations for divisor and Gauss lattice-point problems: Hardy (1916), Soundararajan (2003). These are bounds stated in the source, not a survey of later improvements.
 
 ## Cites
 
@@ -276,3 +534,11 @@ In particular if σ>0, s!=1 and τ<=x<=Cτ,
 - Corollary 9.8, Theorem 9.7: primitive-character Fourier expansion and Gauss sum modulus.
 - Exercise 16.3.3 (later section): sharpness of (16.6); Exercise F.1.4: example in Exercise 16.2.1(2).
 - Talmage (2022): attributed exercise 16.1.1(3); Fejér: attributed exercise 16.2.1(2c). No separate external argument used in the covered proofs.
+
+[p. 35] Theorem D.3: Poisson summation; [p. 36] Theorem D.1 and (16.4): uniform sine sum bound.
+[p. 44-45] PNT: lcm growth; Theorem E.3: Selberg minorant with Fourier support and integral, for lower bound on l.
+[p. 56] Exercise E.2.4: trigonometric majorants/minorants of sawtooth and coefficient bounds.
+[p. 57] Theorem 2.3: divisor sum identity; (1.26): harmonic sum identity.
+[p. 61] LH65 Hua 1965 Lemma 10.1; RV97 Vaughan 1997 Theorem 7.3; AT22 Talmage 2022 Theorem 3.1: applications of exercises 16.1.1(2),(3).
+[p. 62] HL16a Hardy–Littlewood 1916a: (16.7),(16.8); JC31 van der Corput 1931: fundamental inequality Lemma 16.8, Satz 1 implies Theorem 16.9; FGM76 Fujii–Gallagher–Montgomery 1976: Theorem 16.17.
+[p. 62-63] BI86a, BI86b Bombieri–Iwaniec 1986a,b: method beyond A/B estimates; IM88 Iwaniec–Mozzochi 1988, HW88 Huxley–Watt 1988: refinements; MH00, MH03 Huxley 2000,2003: stated numerical exponents. GH16 Hardy 1916, KS03 Soundararajan 2003: lower-bound limitations.
