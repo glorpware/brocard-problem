@@ -1,0 +1,17 @@
+key = "L090"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. T. Bateman, R. A. Horn (1962), A heuristic asymptotic formula concerning the distribution of prime numbers. https://doi.org/10.1090/S0025-5718-1962-0148632-7"
+title = "A Heuristic Asymptotic Formula Concerning the Distribution of Prime Numbers"
+doi = "10.1090/S0025-5718-1962-0148632-7"
+url = "owner's download, 2026-12-08 (bateman1962.pdf)"
+license = "terms of the source page (see url)"
+pages = "L090-bateman-1962.pdf, 5 pages"
+sha256 = "b3a32afb50a8410f3f6073335d20d39c73162e9674e78a24b742bce6a24fb0ac"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-5"  # pages covered, e.g. "1-12"
+from_file = "L090-bateman-1962.pdf"
