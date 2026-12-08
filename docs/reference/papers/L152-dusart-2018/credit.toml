@@ -1,0 +1,17 @@
+key = "L152"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "Pierre Dusart (2018), *Explicit estimates of some functions over primes*, Ramanujan J. 45, 227–251. Theorem 4.2, p. 237, the row with k=2, η=0.2 and x_k=3594641. [DOI](https://doi.org/10.1007/s11139-016-9839-4) · [Full text](https://piyanit.nl/wp-content/uploads/2020/10/art_10.1007_s11139-016-9839-4.pdf#page=11). Statement read, table checked against the page image."
+title = "Explicit estimates of some functions over primes"
+doi = "10.1007/s11139-016-9839-4"
+url = "owner's download, 2026-12-08 (dusart2016.pdf)"
+license = "terms of the source page (see url)"
+pages = "L152-dusart-2018.pdf, 25 pages"
+sha256 = "3a3825e0069fcee5824024feeb3f55fda8c69a33975915e530a634bbdfa959ea"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-25"
+from_file = "L152-dusart-2018.pdf"
