@@ -15,16 +15,27 @@ Lean: `Brocard.eventual_local_square`.
 
 ## B2–B4 Moving primes
 
-Primes just above n can still exclude n (Berndt–Galway 2000; Helou–Haddad 2008 use
-quadratic reciprocity for infinite families). Neither source has been read here.
+Berndt and Galway (2000, p. 41) used primes above their entire search range
+to exclude indices. Helou–Haddad (2008) is a lead on quadratic reciprocity for
+infinite families. [Berndt–Galway](https://doi.org/10.1023/A:1009873805276)
 
-### B3 Wilson offset test (heuristic, not refereed)
+### B3 Wilson reduction at a prime above the index
 
-For a prime q = n + k with k ≥ 1, Wilson's theorem gives n! ≡ (−1)^k/(k−1)! (mod q). So a
-solution needs (k−1)!·((k−1)! + (−1)^k) to be a square or 0 modulo q. For k = 2 and 3
-this is the condition "2 is a square mod q"; for k = 4, 5, 6 it involves 42, 138 and 30
-(except q = 11 at k = 6). Example: if n + 2 is a prime ≡ 3 or 5 (mod 8), n! + 1 is not a
-square.
+Plain statement: For $p=n+k$ prime and $k\ge1$, put $t=(k-1)!$. The residue
+$n!+1$ is a square modulo $p$ exactly when $t(t+(-1)^k)$ is a square modulo
+$p$. Both tests accept the residue zero.
+
+Proof idea: The last $k-1$ factors of $(p-1)!$ are congruent to
+$-1,-2,\ldots,-(k-1)$ in reverse order. Wilson's theorem gives
+$n!t\equiv(-1)^k\pmod p$. Since $p\nmid t$, multiplying by $t^2$
+preserves and reflects being a square, and $t^2(n!+1)\equiv t(t+(-1)^k)$.
+For $k=2,3$ the reduced residue is 2. For $k=4,5,6$ the square classes
+are represented by 42, 138 and 30, respectively, with $p=11$ exceptional
+at $k=6$ because the removed square factor is divisible by 11.
+
+Lean: `Brocard.wilson_offset_square_iff` proves the equivalence for every prime
+$p=n+j+1$ with $j=k-1$. The same file proves the signed product identity
+`Brocard.wilson_tail_mul`. [Lean proof](../lean/Brocard/Modular/WilsonOffset.lean)
 
 ### B3.1 Q05 (conjecture)
 
@@ -81,23 +92,168 @@ M_n resembles the Rédei matrices used for class groups of quadratic fields
 
 ## B3 Moving primes, continued
 
-### B3.2 No fixed window of nearby moduli suffices (heuristic)
+### B3.2 Arbitrarily long windows in which every modulus sees the square one
 
-For any H take n ≡ 1 modulo lcm(2, …, H+1). Then n + j is composite for 1 ≤ j ≤ H, and
-composite numbers up to 2n divide n!, so each of them sees the square 1.
+Plain statement: For any width $H$ and lower bound $T$, there exists $n\ge T$ such that
+every modulus $n+j$, $1\le j\le H$, is composite and divides $n!$. The same integer
+$1$ is a square root of $n!+1$ modulo every one of these moduli.
 
-### B3.3 A prime witness within 256 (heuristic, scripts removed 2026-12-07)
+Proof idea: Put $W=(H+1)!$, $t=T+H+8$ and $n=tW+1$. For each $j$, write
+$W=(j+1)b$. Then $n+j=(j+1)(tb+1)$ has two factors greater than one.
+We have $n\ge8$ and $j\le n$, so B3.5 gives $n+j\mid n!$. Taking the remainder
+of $n!+1$ gives the remainder of $1$. B3.6 counts how often this happens at
+indices that are genuine nonsolutions.
 
-Every n ≤ 100000 except 4, 5, 7 has a prime q with n < q ≤ n + 256 for which n! + 1 is
-not a square modulo q. Found by a search for such primes, and every certificate was
-re-checked by computing n! mod q a different way; both scripts were removed, so the claim
-is heuristic until it is computed again. Windows of 4, 16, 64 and
-128 exclude 14135, 54929, 96856 and 99911 values.
+Lean: `Brocard.composite_offset_window`.
+[Lean proof](../lean/Brocard/Modular/CompositeOffsetWindow.lean)
+
+<a id="b33"></a>
+
+### B3.3 The least sufficient prime window through 100000 (computed)
+
+For every natural $0\le n\le100000$ except $4,5,7$, some prime $q$ with
+$n<q\le n+215$ makes $n!+1$ a quadratic nonresidue. The width 215 is necessary.
+At $n=99888$ the first such prime is $100103$, where the residue is 5713.
+All earlier candidate primes give squares. This is the unique maximum of $q-n$
+in the range.
+
+| Maximum permitted $q-n$ | Indices excluded among $4\le n\le100000$ |
+| ---: | ---: |
+| 4 | 14,135 |
+| 16 | 54,929 |
+| 64 | 96,856 |
+| 128 | 99,911 |
+| 215 | 99,994 |
+| 256 | 99,994 |
+
+The two searches compare the **first** witness for each index, including zero
+as the marker for an empty window. The first search lists primes by the sieve
+of Eratosthenes. For $k=q-n$, Wilson's theorem gives
+$n!(k-1)!\equiv(-1)^k\pmod q$. Multiplication by the nonzero square
+$((k-1)!)^2$ converts $n!+1$ into $t(t+(-1)^k)$ modulo $q$, where $t=(k-1)!$.
+Euler's criterion tests this residue. The second search tests primality by trial
+division, computes the factorial forward from integer block products, and uses
+quadratic reciprocity to compute the Jacobi symbol. For prime moduli it equals
+the Legendre symbol. Zero residues count as squares. Both methods give 99,998
+witnesses on $0\le n\le100000$. Direct evaluation gives $2,2,3,7$ for
+$n!+1$ at $n=0,1,2,3$.
+
+Run `python scripts/modular/bounded_witnesses.py --through 100000 --window 256`.
+The SHA-256 of the ASCII data rows is
+`c004674d925ea2b9d7b9894ff1a5e6bee8179264b7305e9a149bf0e74fa9f072`.
+P4 has a separate kernel proof of the resulting solution classification.
+[Reproduction script](../scripts/modular/bounded_witnesses.py)
 
 ### B3.4 The first offset (heuristic)
 
 If q = n + 1 is prime, n! + 1 ≡ 0 (mod q), so a solution needs q² | n! + 1: q must be a
 Wilson prime for that exact power.
+
+### B3.5 Composite moduli below twice the factorial index
+
+Plain statement: If $n\ge8$ and $m$ is a composite integer with $2\le m\le2n$,
+then $m\mid n!$.
+
+Proof idea: Write $m=ab$ with $2\le a\le b$. Both factors are at most $n$.
+If $a<b$, the factors occur at separate places in $n!$. If $a=b$, then
+$2a\le2\sqrt{2n}\le n$ for $n\ge8$. The two separate factors $a$ and $2a$
+supply $a^2$. In either case $n!+1$ has the same residue as $1$ modulo $m$.
+
+Lean: `Brocard.composite_dvd_factorial`.
+[Lean proof](../lean/Brocard/Modular/CompositeDividesFactorial.lean)
+
+<a id="b36"></a>
+
+### B3.6 Most nonsolutions pass every modular test of sublogarithmic width (derived)
+
+Plain statement: Take integers $X\ge8$, $1\le H\le X$. Let $A(X,H)$ count
+the integers $X\le n<2X$ for which $n!+1$ is a nonsquare and yet
+$n!+1\equiv1\pmod m$ for **every** positive $m\le n+H$. With $\pi(x)$ the
+number of primes at most $x$,
+
+$$
+A(X,H)\ \ge\ X-H\bigl(\pi(2X+H)-\pi(X)\bigr)-C X^{33/34},
+$$
+
+where $C$ is independent of $X,H$. Consequently $A(X,H)/X\to1$ whenever
+$H=o(\log X)$. If $H=\lfloor c\log X\rfloor$ for a fixed $0<c<1$, then
+$\liminf_{X\to\infty} A(X,H)/X\ge1-c$.
+
+Proof idea: Every positive $m\le n$ divides $n!$. If $(n,n+H]$ contains no
+prime, every integer in it is composite and at most $2n$. By B3.5, these
+integers also divide $n!$. Thus the integer 1 works as a square root
+simultaneously for every modulus through $n+H$. Conversely, a prime $q$
+in that interval does not divide $n!$, so the residue of $n!+1$ differs
+from 1 modulo $q$. It can still be a square with a different root.
+
+Each prime $X<q\le2X+H$ occurs in the window of at most $H$ starts, since
+$q-H\le n<q$. Subtracting this upper bound leaves at least
+$X-H(\pi(2X+H)-\pi(X))$ starts for which every residue is 1 modulo the
+respective modulus. Bui, Pratt and Zaharescu bound the number of actual
+solutions in $[X,2X)$ by $C X^{33/34}$ (Theorem 1.1, $P(x)=x^2-1$, $s=1$).
+Removing them proves the inequality. For $H=o(X)$ the prime number theorem
+gives $\pi(2X+H)-\pi(X)\sim X/\log X$, yielding both density statements.
+They concern exclusion by modular square tests. The counting argument passed
+independent AI review. [Bui–Pratt–Zaharescu, Theorem 1.1](https://doi.org/10.1016/j.aim.2023.109021) · [NIST DLMF, Eq. 27.2.3](https://dlmf.nist.gov/27.2.E3)
+
+<a id="b37"></a>
+
+### B3.7 First nonsolution missed by prime offsets through 256 (computed)
+
+Every $0\le n\le462914$ outside $\{4,5,7\}$ has a prime quadratic-nonresidue
+witness in $(n,n+256]$. At **462915** the first prime witness is $463181$,
+an offset of **266**. Thus this is the first nonsolution missed by width 256.
+Its factorial plus one is a nonsquare because
+$462915!+1\equiv17390\pmod{463181}$ is a quadratic nonresidue.
+
+The two methods of B3.3 independently computed the first prime witness in a
+width-320 window for each of the 462,916 indices $0$ through $462915$.
+Their full tables agree. Only $4,5,7$ have no witness. Exactly 462,912 indices
+have a witness within 256, and 462,913 within 320. The later witness proves
+the exceptional index is a nonsolution. B3.8 gives its individual certificate.
+
+Run `python scripts/modular/bounded_witnesses.py --through 462915 --window 320`.
+The SHA-256 of the ASCII data rows is
+`5985c32ba2b61b952f897da27851c4fb6205568039c7bfd4a50f2764103d5531`.
+[Reproduction script](../scripts/modular/bounded_witnesses.py)
+
+### B3.8 Every modulus through offset 265 accepts the nonsolution at 462915
+
+Plain statement: For $n=462915$, $n!+1$ is a nonsquare in the integers.
+For every positive modulus $m\le n+265$ there exists a square congruent to
+$n!+1$ modulo $m$. At $m=n+266=463181$ the residue is 17390, a quadratic
+nonresidue. This identifies the least obstructing modulus for this index.
+
+Proof idea: All $m\le n$ divide $n!$, and B3.5 handles the composite $m$
+between $n$ and $n+265$. The remaining ten primes have the following square
+roots. The kernel checks that every other modulus in the window either has
+a proper divisor or passes its square certificate.
+
+| Prime $p$ | $p-n$ | $(n!+1)\bmod p$ | A square root modulo $p$ |
+| ---: | ---: | ---: | ---: |
+| 462937 | 22 | 438286 | 112007 |
+| 462947 | 32 | 75359 | 214208 |
+| 462953 | 38 | 200708 | 96302 |
+| 462983 | 68 | 331058 | 95072 |
+| 463003 | 88 | 434332 | 3398 |
+| 463031 | 116 | 316705 | 198142 |
+| 463033 | 118 | 461560 | 151293 |
+| 463093 | 178 | 347611 | 75244 |
+| 463103 | 188 | 356812 | 161791 |
+| 463157 | 242 | 111251 | 96354 |
+
+B3 reduces each modular factorial to a complementary product of at most 265
+factors. At the prime $463181$, the residue $17390$ is nonzero and fails Euler's
+criterion. Each modular witness in the table can be checked without forming
+$462915!$.
+
+Lean: `Brocard.window_counterexample_462915` proves nonsquareness over the
+naturals and supplies a square for every positive modulus through $463180$.
+The companion declaration `Brocard.first_outside_window_462915` proves
+primality of 463181, the residue 17390, and its nonsquareness in the residue
+field. The claim that this is the first index missed by width 256 uses the
+two-method scan in B3.7. [Lean proof](../lean/Brocard/Modular/WindowCounterexample.lean)
+
 
 ## B5 Character matrices, continued
 

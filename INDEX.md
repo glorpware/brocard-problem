@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 224 |
+| formalized | 230 |
 | published | 3 |
-| derived | 5 |
-| computed | 11 |
-| heuristic | 311 |
+| derived | 6 |
+| computed | 13 |
+| heuristic | 307 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -20,7 +20,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**P1**](branches/P-problem.md) The three known solutions (`formalized`) — Lean: `Brocard.known_solutions` (built)
   - [**P2**](branches/P-problem.md) Reported search: no other solution up to n = 10^15 (`heuristic`)
   - [**P3**](branches/P-problem.md) No other solution up to n = 1000 (Lean) (`formalized`) — Lean: `Brocard.pairs_up_to_1000` (built)
-  - [**P4**](branches/P-problem.md) No other solution up to n = 100000 (`heuristic`)
+  - [**P4**](branches/P-problem.md) No other solution up to n = 100000 (`formalized`) — Lean: `Brocard.pairs_up_to_100000` (built)
+    - [**P4.1**](branches/P-problem.md) A negative-square certificate modulo a prime (`formalized`) — Lean: `Brocard.modular_negative_square_excludes` (built)
 - [**A**](branches/A-arithmetic.md) Arithmetic reformulations (`heuristic`)
   - [**A1**](branches/A-arithmetic.md) Consecutive coprime factors (`heuristic`)
     - [**A1.1**](branches/A-arithmetic.md) Equivalence with two consecutive factors (`formalized`) — Lean: `Brocard.solution_iff_consecutive` (built)
@@ -163,11 +164,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
   - [**B2**](branches/B-modular.md) Moving prime moduli (`heuristic`)
-  - [**B3**](branches/B-modular.md) Wilson offset test (`heuristic`)
+  - [**B3**](branches/B-modular.md) Wilson reduction for a prime above the index (`formalized`) — Lean: `Brocard.wilson_offset_square_iff` (built)
     - [**B3.1**](branches/B-modular.md) Q05: a witness prime within a controlled offset (`conjecture`)
-    - [**B3.2**](branches/B-modular.md) No fixed window of nearby moduli suffices (`heuristic`)
-    - [**B3.3**](branches/B-modular.md) A prime witness within 256 up to n = 100000 (`heuristic`)
+    - [**B3.2**](branches/B-modular.md) No fixed window of nearby moduli suffices (`formalized`) — Lean: `Brocard.composite_offset_window` (built)
+    - [**B3.3**](branches/B-modular.md) Least sufficient prime window through 100000 (`computed`)
     - [**B3.4**](branches/B-modular.md) The first offset is a Wilson-prime condition (`heuristic`)
+    - [**B3.5**](branches/B-modular.md) Composite moduli up to twice the index divide its factorial (`formalized`) — Lean: `Brocard.composite_dvd_factorial` (built)
+    - [**B3.6**](branches/B-modular.md) Density of nonsolutions passing short windows of modular tests (`derived`)
+    - [**B3.7**](branches/B-modular.md) First nonsolution missed by a prime window of width 256 (`computed`)
+    - [**B3.8**](branches/B-modular.md) A nonsolution passing every modulus up to offset 265 (`formalized`) — Lean: `Brocard.window_counterexample_462915` (built)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)

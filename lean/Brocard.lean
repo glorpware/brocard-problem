@@ -152,6 +152,8 @@ import Brocard.Models.SurvivalRule
 import Brocard.Models.WilsonRelation
 import Brocard.Modular.CharacterLinearization
 import Brocard.Modular.CharacterRows
+import Brocard.Modular.CompositeDividesFactorial
+import Brocard.Modular.CompositeOffsetWindow
 import Brocard.Modular.EightCertificate
 import Brocard.Modular.EndpointSign
 import Brocard.Modular.FixedModulus
@@ -166,6 +168,8 @@ import Brocard.Modular.SignatureRank
 import Brocard.Modular.SquareNormShifts
 import Brocard.Modular.TerminalExponent
 import Brocard.Modular.UpperBlockResidue
+import Brocard.Modular.WilsonOffset
+import Brocard.Modular.WindowCounterexample
 import Brocard.Probability.CellRecoversHit
 import Brocard.Probability.DyadicRootUnique
 import Brocard.Probability.PersistentSplit
@@ -179,7 +183,9 @@ import Brocard.Probability.TelescopingLaw
 import Brocard.Probability.ThreeNeighbors
 import Brocard.Probability.WilsonSquareTest
 import Brocard.Problem.BoundedClassification
+import Brocard.Problem.CertifiedSieve
 import Brocard.Problem.KnownSolutions
+import Brocard.Problem.ModularInterval
 import Brocard.Problem.Statement
 import Brocard.Side.BracketConic
 import Brocard.Side.CommonShiftCutoff

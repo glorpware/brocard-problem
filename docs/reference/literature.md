@@ -137,7 +137,7 @@ Details of unread entries may contain errors.
 | L129 | MIT 18.782 lecture notes 3, quadratic reciprocity. https://math.mit.edu/classes/18.782/2013fa/LectureNotes3.pdf (the first link of L74) |
 | L130 | P. Stevenhagen, H. W. Lenstra, Chebotarëv and his density theorem. https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf |
 | L131 | K. S. Kedlaya, notes on error bounds in the prime number theorem. https://kskedlaya.org/ant/chap-errorbounds2.html |
-| L132 | NIST Digital Library of Mathematical Functions, §5.5 and §27.12. https://dlmf.nist.gov/5.5 https://dlmf.nist.gov/27.12 |
+| L132 | NIST Digital Library of Mathematical Functions, §5.5, §27.2(i) and §27.12. https://dlmf.nist.gov/5.5 https://dlmf.nist.gov/27.2.E3 https://dlmf.nist.gov/27.12 |
 | L133 | L. Habsieger (2019), Explicit bounds for the Diophantine equation A!B! = C!, Fibonacci Quart. 57. https://www.mathstat.dal.ca/FQ/Papers/57-1/habsieger12302018.pdf |
 | L134 | A. A. K. Majumdar (2010), Wandering in the World of Smarandache Numbers, ch. 4. https://fs.unm.edu/Majumdar.pdf |
 | L135 | K. Conrad, Hensel's lemma. https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf |
@@ -206,3 +206,10 @@ For task 14 (E1.6):
   record, and the published text was not checked. Iteration 16 cited it as
   "Theorem 1.1" of an Oxford repository copy, which was not opened here.
   [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)
+
+### Sources read for the modular witness search (2026-12-08)
+
+- L05. Berndt and Galway, p. 41, equation (2) and the following paragraph. Their quadratic-residue tests at the first forty primes above 10⁹ left precisely 4, 5 and 7 through that bound. P2 records the published search. [DOI](https://doi.org/10.1023/A:1009873805276)
+- L78. Epstein and Glickman, README, “Findings.” The authors report no additional solutions among the first 10¹⁵ inputs. P2 retains heuristic status for this range. [Software report](https://github.com/jhg023/brocard#findings)
+- L16. Bui, Pratt and Zaharescu, Theorem 1.1, §1, pp. 2–3. For a fixed integer polynomial $P$ of degree at least two and a fixed nonzero integer $s$, the number of $n$ in $[N,2N)$ with $s\,n!=P(x)$ for some integer $x$ is $O_{P,s}(N^{33/34})$. The authors give the corresponding bound up to $N$ for the Brocard equation. B3.6 uses it with $P(x)=x^2-1$ and $s=1$. [Published text](https://ora.ox.ac.uk/objects/uuid%3A0df29972-974c-4109-914e-5955d4399e68/files/r9c67wn78x#page=2) · [DOI](https://doi.org/10.1016/j.aim.2023.109021)
+- L132. NIST DLMF, §27.2(i), equations (27.2.2)–(27.2.3). With $\pi(x)$ counting primes at most $x$, the prime number theorem gives $\pi(x)\sim x/\log x$. B3.6 applies this to $\pi(2X+H)-\pi(X)$ for $H=o(X)$. [Equation (27.2.3)](https://dlmf.nist.gov/27.2.E3)

@@ -38,7 +38,7 @@ INSERT INTO "claims" VALUES('B',3,'Modular methods','heuristic','Exclude n by sh
 INSERT INTO "claims" VALUES('B1',1,'Fixed moduli','heuristic','What a fixed modulus can and cannot exclude.','B-modular.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B1.1',1,'A fixed modulus stops excluding','formalized','For n ≥ M > 0, n! + 1 ≡ 1 (mod M).','B-modular.md','Brocard/Modular/FixedModulus.lean','Brocard.eventual_local_square','built',NULL);
 INSERT INTO "claims" VALUES('B2',2,'Moving prime moduli','heuristic','Use primes just above n as moduli (quadratic-residue sieve).','B-modular.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('B3',3,'Wilson offset test','heuristic','For q = n+k prime, (k−1)!((k−1)!+(−1)^k) must be a square or 0 mod q.','B-modular.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B3',3,'Wilson reduction for a prime above the index','formalized','For p=n+k prime and k≥1, n!+1 is square modulo p exactly when (k−1)!((k−1)!+(−1)^k) is square modulo p, including zero residues.','B-modular.md','Brocard/Modular/WilsonOffset.lean','Brocard.wilson_offset_square_iff','built',NULL);
 INSERT INTO "claims" VALUES('B3.1',1,'Q05: a witness prime within a controlled offset','conjecture','Every large non-solution has a nearby prime q showing n!+1 is not a square.','B-modular.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B4',4,'Quadratic reciprocity exclusions','heuristic','Infinite families of n excluded by reciprocity.','B-modular.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5',5,'Character matrices','heuristic','Quadratic characters give linear conditions on the split.','B-modular.md',NULL,NULL,NULL,NULL);
@@ -83,7 +83,7 @@ INSERT INTO "claims" VALUES('G3',3,'Fixed prime support','blocked','Størmer-typ
 INSERT INTO "claims" VALUES('G4',4,'Finite computation','blocked','No search can prove there is no further solution.','G-obstacles.md',NULL,NULL,NULL,'the claim is universal');
 INSERT INTO "claims" VALUES('G5',5,'Q01 may be stronger than needed','heuristic','Q01 can fail while the conjecture holds.','G-obstacles.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('P3',3,'No other solution up to n = 1000 (Lean)','formalized','For n ≤ 1000 the solutions are exactly (4,5), (5,11), (7,71).','P-problem.md','Brocard/Problem/BoundedClassification.lean','Brocard.pairs_up_to_1000','built',NULL);
-INSERT INTO "claims" VALUES('P4',4,'No other solution up to n = 100000','heuristic','4, 5, 7 are the only n ≤ 100000 with n!+1 a square.','P-problem.md',NULL,NULL,NULL,'Was computed. Scripts of its computation were removed on 2026-12-07, so two methods no longer stand in the repository; a new two-method computation would make it computed again.');
+INSERT INTO "claims" VALUES('P4',4,'No other solution up to n = 100000','formalized','For all natural n,m with n≤100000, n!+1=m² holds exactly for (4,5), (5,11) and (7,71).','P-problem.md','Brocard/Problem/CertifiedSieve.lean','Brocard.pairs_up_to_100000','built',NULL);
 INSERT INTO "claims" VALUES('A3.4',4,'A prime in the upper half occurs once','formalized','A prime p with n/2 < p ≤ n divides n! exactly once.','A-arithmetic.md','Brocard/Arithmetic/UpperHalfPrime.lean','Brocard.factorial_valuation_one_upper_half','built',NULL);
 INSERT INTO "claims" VALUES('A5.3',3,'Even-exponent blocks carry half the mass','heuristic','The complete prime-power blocks of even exponent in n! have log-size (1/2+o(1)) log n!.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A5.4',4,'Lower bounds for the squarefree parts of the two factors','heuristic','For large solutions sf(a) > n^δ, and sf(b) is 1 or > n^δ, for some δ > 0.','A-arithmetic.md',NULL,NULL,NULL,NULL);
@@ -103,8 +103,8 @@ INSERT INTO "claims" VALUES('A6.18',18,'The index bound in the maximal order','h
 INSERT INTO "claims" VALUES('A6.19',19,'Capacity test for the even index','heuristic','Even index forces t ≤ T_n; this excludes the even index for 11,715 of the n in 4..20000.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A6.20',20,'Doubled case up to n = 10000','heuristic','n! = 4t²(t²−1) only at n = 7 for 4 ≤ n ≤ 10000.','A-arithmetic.md',NULL,NULL,NULL,'Was computed. Scripts of its computation were removed on 2026-12-07, so two methods no longer stand in the repository; a new two-method computation would make it computed again.');
 INSERT INTO "claims" VALUES('A6.21',21,'Fixed-coefficient neighbor models','heuristic','n!/4 = cu²(cu²±1) has finitely many solutions for fixed c (c nonsquare for −).','A-arithmetic.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('B3.2',2,'No fixed window of nearby moduli suffices','heuristic','For any H there are large n whose offsets 1..H composite moduli all see a square.','B-modular.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('B3.3',3,'A prime witness within 256 up to n = 100000','heuristic','Every n with 4 ≤ n ≤ 100000 except 4, 5, 7 has a prime q ≤ n+256 with n!+1 a nonresidue.','B-modular.md',NULL,NULL,NULL,'Was computed. Scripts of its computation were removed on 2026-12-07, so two methods no longer stand in the repository; a new two-method computation would make it computed again.');
+INSERT INTO "claims" VALUES('B3.2',2,'No fixed window of nearby moduli suffices','formalized','For every H,T there exists n≥T such that for all 1≤j≤H, n+j is composite, n+j divides n!, and n!+1≡1 modulo n+j.','B-modular.md','Brocard/Modular/CompositeOffsetWindow.lean','Brocard.composite_offset_window','built',NULL);
+INSERT INTO "claims" VALUES('B3.3',3,'Least sufficient prime window through 100000','computed','For 0≤n≤100000 outside {4,5,7}, a prime q in (n,n+215] witnesses that n!+1 is nonsquare modulo q. The width 215 is necessary at n=99888, whose first witness is q=100103.','B-modular.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B3.4',4,'The first offset is a Wilson-prime condition','heuristic','If q = n+1 is prime, a solution needs (q−1)! + 1 ≡ 0 mod q².','B-modular.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.6',6,'Character rows from the two local conditions','formalized','For any character, both cases of a block combine into one linear row.','B-modular.md','Brocard/Modular/CharacterRows.lean','Brocard.Characters.assignment_row','built',NULL);
 INSERT INTO "claims" VALUES('B5.7',7,'Projection onto the upper square class','heuristic','Even-exponent blocks can be eliminated; d = squarefree part of b, d = 1 iff even index.','B-modular.md',NULL,NULL,NULL,NULL);
@@ -594,6 +594,11 @@ INSERT INTO "claims" VALUES('A8.42',42,'Discrete weighted tail transfer','formal
 INSERT INTO "claims" VALUES('A8.43',43,'Explicit exponent exclusion margins','formalized','For real q≥5, n≥200, q≤n, ℓ≥13, (q−1)(ℓ−2)≤(3q−1)/n+2qM, and q≤13 or q≥17: contradiction if M≤13ℓ/50+16/25 in the first range and (q−1)M≤2q+41(ℓ−3)/10 in the second.','A-arithmetic.md','Brocard/Arithmetic/ExplicitExponentMargin.lean','Brocard.OddCapacity.explicit_exponent_margin','built',NULL);
 INSERT INTO "claims" VALUES('A8.44',44,'Odd exponent 3 given explicit mass upper bounds','formalized','If n≥10^6, n!=4N, N=u^q v, u≥2, v>0 consecutive to u^q, q odd prime, M=log B_q/n, and the two A8.43 upper bounds hold for the respective exponent ranges, then q=3. Analytic upper bounds are explicit hypotheses.','A-arithmetic.md','Brocard/Arithmetic/ExplicitOddPrimeBound.lean','Brocard.OddCapacity.explicit_odd_prime_bound','built',NULL);
 INSERT INTO "claims" VALUES('A8.45',45,'Effective global exclusion of odd prime exponents at least five','heuristic','For every n≥4, if n!+1=m² and (m−1)/2 or (m+1)/2 is u^q with u≥2 and q an odd prime, then q=3. Written unconditional argument: A8.31 plus explicit Ramaré–Rumely and Brun–Titchmarsh estimates for n≥10^6; dual finite scan A8.36 below cutoff. Independent review pending. A8.44 is formalized, but the analytic mass-bound assembly that supplies its hypotheses is not.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('P4.1',1,'A negative-square certificate modulo a prime','formalized','If f=n! mod M, p divides M, p is prime and 3 mod 4, and w is nonzero mod p with f+1+w²=0 mod p, then n!+1 cannot be a square.','P-problem.md','Brocard/Problem/ModularInterval.lean','Brocard.modular_negative_square_excludes','built',NULL);
+INSERT INTO "claims" VALUES('B3.5',5,'Composite moduli up to twice the index divide its factorial','formalized','If n≥8 and m is composite with 2≤m≤2n, then m divides n!.','B-modular.md','Brocard/Modular/CompositeDividesFactorial.lean','Brocard.composite_dvd_factorial','built',NULL);
+INSERT INTO "claims" VALUES('B3.6',6,'Density of nonsolutions passing short windows of modular tests','derived','For integer X≥8 and 1≤H≤X, at least X−H(π(2X+H)−π(X))−O(X^(33/34)) nonsolutions n in [X,2X) have n!+1≡1 mod m for every positive m≤n+H. Their proportion tends to one for H=o(log X), with liminf≥1−c when H=floor(c log X), 0<c<1.','B-modular.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B3.7',7,'First nonsolution missed by a prime window of width 256','computed','The first n outside {4,5,7} with no prime nonresidue witness in (n,n+256] is 462915. Its first prime witness is 463181, at offset 266. The dual scan covers every n from 0 to 462915.','B-modular.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B3.8',8,'A nonsolution passing every modulus up to offset 265','formalized','For n=462915, n!+1 is nonsquare and for every positive m≤n+265 its residue is a square modulo m. The companion declaration gives residue 17390, a nonsquare at the prime 463181 of offset 266.','B-modular.md','Brocard/Modular/WindowCounterexample.lean','Brocard.window_counterexample_462915','built',NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -619,6 +624,8 @@ INSERT INTO "computations" VALUES(62,'A8.21','4 <= n <= 1000000','scripts/arithm
 INSERT INTO "computations" VALUES(63,'A8.26','24 <= n <= 10000000','scripts/arithmetic/large_exponents.py direct: Legendre valuations, equality, trial factoring, pointwise filter','scripts/arithmetic/large_exponents.py incremental: per-index factors, gcd, SPF sieve, prime-power interval counts','branches/A-arithmetic.md A8.26: transcript and counts','2026-12-07');
 INSERT INTO "computations" VALUES(64,'A8.36','4 <= n <= 1000000; all odd prime q, no artificial cutoff','scripts/arithmetic/odd_capacity.py pointwise: SPF factorization, active exponent masses, direct Legendre filters, exact residual isqrt','scripts/arithmetic/odd_capacity.py intervals: largest-prime-factor sieve, prime-specific valuation plateau events, grouped Legendre filters, exact residual unitary-power divisors','branches/A-arithmetic.md A8.36: exact transcript','2026-12-07');
 INSERT INTO "computations" VALUES(65,'A8.37','q in {5,7,11,13}; primes p <= 1024','scripts/arithmetic/explicit_exponents.py: Eratosthenes sieve, rational binary-length upper bound','scripts/arithmetic/explicit_exponents.py: trial-division progression enumeration, 12-term rational logarithm series with geometric tail','branches/A-arithmetic.md A8.37: exact certificate and transcript','2026-12-07');
+INSERT INTO "computations" VALUES(66,'B3.3','0..100000 inclusive, all primes n<q≤n+256','Eratosthenes primes scanned by index; Wilson complement, Euler criterion after multiplying by a nonzero square','Trial division primes scanned by modulus; direct ascending factorial block products and binary Jacobi reciprocity','Complete first-witness tables agree; only 4,5,7 lack a witness. Unique maximum distance 215 at n=99888, q=100103. SHA-256 of canonical ASCII data rows c004674d925ea2b9d7b9894ff1a5e6bee8179264b7305e9a149bf0e74fa9f072.','2026-12-08');
+INSERT INTO "computations" VALUES(67,'B3.7','0..462915 inclusive, all primes n<q≤n+320','Eratosthenes primes scanned by index; Wilson complement, Euler criterion after multiplying by a nonzero square','Trial division primes scanned by modulus; direct ascending factorial block products and binary Jacobi reciprocity','Complete first-witness tables agree; only 4,5,7 lack a witness. Up to n=462914 all remaining first witnesses have distance ≤256. At 462915, first prime 463181, distance 266. SHA-256 of canonical ASCII data rows 5985c32ba2b61b952f897da27851c4fb6205568039c7bfd4a50f2764103d5531.','2026-12-08');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1016,6 +1023,12 @@ INSERT INTO "dependencies" VALUES('A8.45','A8.39');
 INSERT INTO "dependencies" VALUES('A8.45','A8.40');
 INSERT INTO "dependencies" VALUES('A8.45','A8.42');
 INSERT INTO "dependencies" VALUES('A8.45','A8.44');
+INSERT INTO "dependencies" VALUES('P4','P3');
+INSERT INTO "dependencies" VALUES('P4','P4.1');
+INSERT INTO "dependencies" VALUES('B3.2','B3.5');
+INSERT INTO "dependencies" VALUES('B3.6','B3.5');
+INSERT INTO "dependencies" VALUES('B3.8','B3.5');
+INSERT INTO "dependencies" VALUES('B3.8','B3');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1046,6 +1059,7 @@ INSERT INTO "reviews" VALUES(13,'E1.7','hostile-referee','passed','Claude claude
 INSERT INTO "reviews" VALUES(14,'E1.8','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Checked v_p(C_k)=v_p(n!) mod k, band valuations, the limit interchange by squeeze, summation by parts (exact, k=2..7) and one threshold for all a. Limit defects: k=3 in [-0.4855,-0.4852], k=4 in [-0.2195,-0.2192]; k=5 is positive, so the restriction is needed.');
 INSERT INTO "reviews" VALUES(15,'E1.9','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Checked g|G, that primes 2 mod 3 divide only the linear factor (cubing is bijective mod p), both identities giving (u+-v)^3<=dT, the inequality direction, the liminf log(3)/6 and the abc limsup with K fixed before n grows. Exact check on all x,y<=350.');
 INSERT INTO "reviews" VALUES(16,'E1.10','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Read BMOR Cor 1.7 (p. 434): |theta(x;q,a)-x/phi(q)|<0.024x/log x for x>=10^6, q<=10^5. Re-derived c_d and the coefficient 21971/210000 exactly, endpoints >=10^6 for n>=7*10^6, tail weights. Search finds no n!=x^3+-y^3 for 3<=n<=40, so the claim may be vacuous.');
+INSERT INTO "reviews" VALUES(17,'B3.6','hostile-referee','passed','OpenAI ChatGPT, independent mathematical referee (AI)','2026-12-08','Checked the composite-square case via 2a≤n for n≥8, inclusive upper endpoints, the H-starts-per-prime bound, subtraction of genuine Brocard solutions, the common root 1 for all moduli, and the PNT asymptotics for both logarithmic regimes.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1067,8 +1081,8 @@ INSERT INTO "sources" VALUES(64,'E1.1','paper','L03 Overholt 1993','',0);
 INSERT INTO "sources" VALUES(69,'E5','paper','L15 Takeda 2021','',0);
 INSERT INTO "sources" VALUES(76,'F4.1','paper','L19 Takeda 2026','',0);
 INSERT INTO "sources" VALUES(84,'P','web','google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/398.lean','Erdos398.erdos_398 at 7db2ea3b',1);
-INSERT INTO "sources" VALUES(85,'P2','web','github.com/jhg023/brocard (Epstein–Glickman 2020)','README',0);
-INSERT INTO "sources" VALUES(86,'P2','paper','L05 Berndt–Galway 2000','',0);
+INSERT INTO "sources" VALUES(85,'P2','web','github.com/jhg023/brocard (Epstein–Glickman 2020)','README, Findings',1);
+INSERT INTO "sources" VALUES(86,'P2','paper','Berndt and Galway, Ramanujan J. 4 (2000), 41–42. DOI 10.1023/A:1009873805276','p. 41, paragraph 2, congruence (2) and the reported exhaustive search',1);
 INSERT INTO "sources" VALUES(87,'A6.5','script','scripts/arithmetic/pell_fundamental.py','results/2026-12-06-pell-fundamental',0);
 INSERT INTO "sources" VALUES(88,'B5.4','script','scripts/modular/character_sieve.py','results/2026-12-06-character-sieve',0);
 INSERT INTO "sources" VALUES(93,'A5.3','paper','L26 Sander 1992, J. Reine Angew. Math. 430','Theorem 3, p. 14',0);
@@ -1285,4 +1299,10 @@ INSERT INTO "sources" VALUES(833,'A8.44','conversation','ChatGPT GPT-6.2 researc
 INSERT INTO "sources" VALUES(834,'A8.45','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.45',0);
 INSERT INTO "sources" VALUES(835,'A8.45','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp. 65, 397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorems 1 and 2, p. 398 (statement and page image read)',1);
 INSERT INTO "sources" VALUES(836,'A8.45','paper','L153 James Maynard (2013), On the Brun–Titchmarsh theorem, Acta Arith. 157(3), 249–296, https://doi.org/10.4064/aa157-3-3; read as arXiv:1201.1777 v2, https://arxiv.org/abs/1201.1777 · Oxford repository copy cited in iteration 16: https://ora.ox.ac.uk/objects/uuid%3Af34a2af4-c36d-4f9b-bad7-016a7a989203/files/m22685a8edf2e5142a452f7a8fd0f6ea3','p. 2, unnumbered Proposition (Brun–Titchmarsh theorem of Montgomery–Vaughan): for positive coprime a, q and x>q, π(x;q,a) ≤ (2/(1−log q/log x))·x/(φ(q) log x), equivalently 2x/(φ(q) log(x/q)). Read in arXiv v2 on 2026-12-07; iteration 16''s locator ''Theorem 1.1'' matches no numbered statement there.',1);
+INSERT INTO "sources" VALUES(837,'B3.3','script','scripts/modular/bounded_witnesses.py','--through 100000 --window 256',1);
+INSERT INTO "sources" VALUES(838,'B3.7','script','scripts/modular/bounded_witnesses.py','--through 462915 --window 320',1);
+INSERT INTO "sources" VALUES(839,'B3.6','paper','Bui, Pratt and Zaharescu, Adv. Math. 422 (2023), 109021. DOI 10.1016/j.aim.2023.109021','§1, Theorem 1.1, pp. 2–3, P=x²−1 and s=1',1);
+INSERT INTO "sources" VALUES(840,'B3.6','web','NIST Digital Library of Mathematical Functions, https://dlmf.nist.gov/27.2.E3','§27.2(i), Eq. (27.2.3), prime number theorem',1);
+INSERT INTO "sources" VALUES(841,'B3.3','dataset','../results/2026-12-08-brocard-witness-windows/2026-12-08-brocard-witness-windows.sqlite3','through_100000(n,q), q=0 for no witness; regenerated, ordered rows hashed and SQLite integrity checked',1);
+INSERT INTO "sources" VALUES(842,'B3.7','dataset','../results/2026-12-08-brocard-witness-windows/2026-12-08-brocard-witness-windows.sqlite3','through_462915(n,q), q=0 for no witness; regenerated, ordered rows hashed and SQLite integrity checked',1);
 COMMIT;
