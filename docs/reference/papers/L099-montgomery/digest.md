@@ -1,4 +1,4 @@
-L099 | pp 1-320 of 494 | partial
+L099 | pp 1-351 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -388,6 +388,46 @@ where for z in Z minus {0},
 (ii) Suppose 1/2<=β<1,n>=exp(e). Then sum_(n^(1/2)(log n)^(-B-2)<m<=n^(1/2)(log n)^B,Ω(m)<=β loglog n)1/m<<(log n)^(γ(β)-1)loglog n.
 (iii) Suppose 1<β<=3/2,n>=exp(e). Then sum_(m<=n,Ω(m)>=β loglog n-1)1/m<<(log n)^γ(β).
 
+### [p. 321] 21.6 Almost primes in polynomial sequnces [heading as printed]
+
+Theorem 21.19. Suppose d in N, d>=2, and g in Z[x] irreducible over Q with positive leading coefficient. Let N_g(X)={m<=X: Ω(g(m))<=d+1 and (g(m),P(x^(1/4)))=1}. If for every prime p there exist integers m such that (g(m),p)=1, then N_g(X)>>_g X/log X.
+[note: N_g(X) defined as a set but compared to a number; d not explicitly identified as deg g in statement, although used as degree in proof; lowercase x in P(x^(1/4)) as printed.]
+
+[p. 322] Theorem 21.20. Suppose g in Z[x] irreducible over Q and r(m) as defined above (number of solutions of g(x)≡0 mod m).
+(i) There is a positive constant c_g such that whenever Y>=2,
+(21.111) sum_(p<=Y)r(p)=li(Y)+O_g(Y exp(-c_g sqrt(log Y))).
+(ii) Suppose p does not divide discriminant D_g of g. Then for every k,
+(21.112) r(p^k)<=d.
+(iii) Suppose m squarefree. Then
+(21.113) r(m)<=d^ω(m).
+[note: d denotes degree in proof. Irreducibility over Q alone does not prohibit a fixed prime divisor; proof invokes absence of one, as hypothesized in Theorem 21.19.]
+
+Lemma 21.21. (Dedekind–Kummer) Let K be a number field of the form K=Q(θ), θ in O_K, and suppose f is minimal polynomial of θ over Z[x]. For any prime p not dividing [O_K:Z[θ]], consider factorization in F_p[x] h(x)=h_1(x)^d_1 ... h_k(x)^d_k, where h_j(x) monic irreducible polynomials and each d_j in N. Then ideal (p) factors into prime ideals p_j as (p)=p_1^d_1 ... p_k^d_k and N(p_j)=p^deg h_j, where N is norm of K.
+[note: polynomial denoted f in hypothesis and h in factorization, as printed.]
+
+### [p. 333] Chapter 22: Bounded Gaps Between Primes
+
+[p. 337-338] Theorem 22.1. (Maynard) Let k>=2. Suppose primes have level of distribution θ, 0<θ<=1, δ a sufficiently small positive number, N a large positive integer. Put R=N^(θ/2-δ), define Q,q as in (22.2), f,Rcal as in (22.5), assume f in F. Let h be an admissible set and choose a mod q so that (a+h_j,q)=1 for each j. Let I_j=int_[0,1]^(k-1) (int_0^1 f(t)dt_j)^2 dt_1...dt_(j-1)dt_(j+1)...dt_k, J=int_[0,1]^k f(t)^2 dt, and S(f),T(f) as in (22.6),(22.7). Then as N->inf,
+S(f)=((1+o(1))φ(q)^k N(log R)^(k+1)/(q^(k+1) log N))sum_(j=1..k)I_j,
+T(f)=((1+o(1))φ(q)^k N(log R)^k/q^(k+1))J.
+In particular S(f)/T(f)=(1+o(1))(θ/2-δ)(sum_j I_j/J).
+
+### [p. 340] 22.2 The Proof of Maynard's Theorem
+
+[p. 341] Lemma 22.2. For j=1,...,k, let κ_j(r)=µ(r)φ_2(r)sum_d^j_(r|d)λ(d)/φ(d), where sum^j denotes tuple summation with d_j=1; let κ(r)=µ(r)φ(r)sum_(d,r|d)λ(d)/d. Then
+(22.9) λ(d)=µ(d)φ(d)sum_r^j_(d|r)κ_j(r)/φ_2(r),
+(22.10) λ(d)=µ(d)d sum_(r,d|r)κ(r)/φ(r).
+[note: first inversion concerns d_j=1, as proof indicates; printed displayed formula does not state restriction separately.]
+
+[p. 342] Lemma 22.3. Let K_j=max_r |κ_j(r)|, K=max_r |κ(r)|. Then for any fixed A>0,
+S_j=N/(φ(q)log N) sum_r^j κ_j(r)^2/φ_2(r)+O(K_j^2 φ(q)^(k-2) N(log R)^(k-2)/(q^(k-1)Q)),
+T=(N/q)sum_r κ(r)^2/φ(r)+O(K^2 N(log R)^k/(qQ)).
+
+[p. 348-349] Lemma 22.4. Suppose η:N->R multiplicative, supported on squarefree numbers, 0<=η(p)<=2, and there is a constant C such that whenever p>C, |η(p)-1/p|<=C/p^2. Suppose also g in G(l,G), m in N. Then
+sum_(n<=x,(n,m)=1)η(n)g(log n/log x)=S(m)log x int_0^1 g(v)dv+O(lG(1+sum_(p|m)(log p)/p)prod_(p|m)(1+1/p)),
+where S(m)=(φ(m)/m)prod_(p not dividing m)(1+η(p))(1-1/p).
+Also S(m)<<φ(m)/m.
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -416,6 +456,11 @@ where for z in Z minus {0},
 
 [p. 294-297] P_k almost prime, at most k prime factors (counting multiplicity). N_k(x) count of p<=x with p-2 a P_k; in (21.80) N_4(x) restricted to factors >=z. N_4*(x) count of those with four factors. a(n),A(m),ρ(m),R(m),V(z),S(A,P,z),f_± as Ch.21; B={b(n)} auxiliary sieve sequence for four factors; c twin-prime constant (21.79), distinct from error constants. [p. 298-304] z,w cutoffs in Chen proof, M_0 square-divisibility count, N*(x) weighted count, M_1,M_2,M_3 contributions (21.81); a(u),b(v) auxiliary Type II coefficients; R*(m) primitive nonprincipal character contribution, E(m) discarded coprimality contribution (not earlier R* remainder sum), X triple count (21.86).
 [p. 304-307] R(n) representation count p+x^2+y^2=n (not sieve remainder); S(z) its singular series (21.91); S(q,a) quadratic Gauss sum; r(n) two-square representation count (21.92), χ mod 4 (21.93); M,N middle divisor cutoffs (21.95); X(U,V) weighted divisor sum (21.97), X(N,n,±1) counts with complementary divisor and mod 4 sign. [p. 308-312] Δ(k),Ξ(k) unweighted and χ-weighted divisor counts on (M,N]; Y(M,N),Z(M,N) Cauchy factors (21.99); Y_1,...,Y_5 auxiliary counts; α cutoff for Ω, γ(θ) as Lemma 21.18, ϖ moment parameter; N(n;r) number of prime pairs p+rp'=n. [p. 312-319] z=exp(log n/(loglog n)^2), P={p<z}, Ncal rough integers r<n; n_1=prod_(p|n,p<z)p, d gcd of m_1,m_2, k_j=m_j/d, D=n^(1/8), Z_i pieces; l,m,u,v,h,j,r,w local divisor variables, q progressions modulus, X,Y endpoints on p. 317 (different from X(U,V),Y(M,N)). λ=3/2-e log 2/4 final exponent, distinct from Liouville function. [p. 319-321] S(X),S_j(X) counts n<=X with n^2+1 prime or P_j, S singular product in Exercise 3, W(A,P,z,w) weighted sieve in Exercise 4; N(x)=sum_(0<p+a<=x)r(p+a) in Exercise 5.
+
+[p. 321-328] §21.6: c(n) increasing polynomial-size integer sequence, d its degree scale; g polynomial, D_g discriminant, N_g(X) set/count in Theorem 21.19, Ω with multiplicity; a(n)=#m<=X with g(m)=n, r(m)=#roots of g mod m, ρ(m)=r(m)/m, R(m)=A(m)-Xρ(m); O_K ring of integers, bold p prime ideal, N(p) norm; z,w,v,λ Richert parameters (21.114), W(X;g) weighted sum (21.115), b(n) its inner weight; η determined by y=X/(log X)^(d+3)=X^(1/(1+η)), Ξ coefficient of XV(z). [p. 329] Hooley Δ(n) (21.121), distinct from Δ in previous proof.
+[p. 333-339] §22.1: P prime set, 1_P prime indicator; h admissible k-tuple of fixed distinct offsets; bold d,e,r etc. k-tuples, unbold d=prod_i d_i etc.; d|r componentwise, [d,e] componentwise lcm, Z(n;h)=prod_j(n+h_j); R sieve cutoff, q small-prime product,Q cutoff as (22.2), n≡a mod q with all (a+h_j,q)=1. ϱ target number of primes, λ Selberg/GPY weights (not Liouville), λ(d) multidimensional weights (22.4). Rcal simplex (22.5), R_j its projection, F function class, F(f) norm (22.8); S_j,S,T weighted sums, I_j,J continuous integrals; θ level of distribution, δ margin. [p. 339-340] φ_2(n)=sum_(m|n)µ(m)φ(n/m) (same on odd squarefree n as Ch.20).
+[p. 341-347] sum^j restricted tuple sum with jth coordinate 1, sum^* and sum^dagger extra coprimality restrictions defined locally; κ_j,κ diagonal transforms, K_j,K their suprema; X=int_(N+h_j)^(2N+h_j)dt/log t, H=max h_j, E weighted progression error; m CRT modulus (22.12); s_uv cross-divisors, a,b auxiliary tuples with common scalar product ns; r' replaces r_j=1 by t_j.
+[p. 348-352] G(l,G) class of l-piecewise absolutely continuous real functions with sup norm plus integral of absolute derivative <=G; a_j breakpoints, one-sided values g_±; η squarefree-supported multiplicative function in Lemma 22.4 (different from Richert η), ρ convolution factor in its proof, S(m) local product, E(x) arithmetic error (different from preceding E); f_j(r) marginal integral of f, F=F(f).
 
 ## Proofs
 
@@ -2487,6 +2532,184 @@ Z_2=sum_((k_1,k_2)=1,(dk_1k_2,n_1)=1,M<dk_j<=N,d>D)χ(d^2k_1k_2)sum_(r in Ncal,d
 
 [p. 321] Section boundary: Exercise 21.5.1(5) above completes §21.5; resume at §21.6 on this PDF page. Progress line counts fully covered pages.
 
+### [p. 321] 21.6 Almost primes in polynomial sequnces
+
+- For c(n) of size n^d with d>1, seek a cutoff w=X^θ with
+(21.110) d/(d+1)<θ<1.
+- Then c(n) has at most d factors >=w. Exercise 21.5.1(4) with θ=7/10 and weights bounds smaller factors for n^2+1; higher degrees require Richert weights.
+- In Theorem 21.19 put a(n)=#m<=X with g(m)=n, r(m)=#roots mod m, ρ(m)=r(m)/m. Then (21.3) with |R(m)|<=r(m).
+
+#### [p. 322] Theorem 21.20
+- r multiplicative by CRT. Text claims irreducibility implies no fixed prime divisor; with that assumption r(p)<=d by Lagrange, hence (21.113). [note: see hypothesis issue in Results.]
+- p not dividing D_g: every root mod p simple, since g'(x) not ≡0 mod p. Hensel lifts uniquely to every p^k => (21.112).
+- For (21.111) use Lemma 21.21 and prime ideal theorem (Theorem 8.9), as follows.
+
+#### [p. 322] Lemma 21.21
+- Invoked without proof. References: Neukirch (1999), Ch.1 Prop.8.3; Lang (1970), Ch.1 Prop.25. [p. 323] d_1 deg h_1+...+d_k deg h_k=d, so k<=d.
+
+#### [p. 323] Theorem 21.20 (continued)
+- Let a_k leading coefficient of g, h(x)=a_k^(k-1)g(x/a_k), monic irreducible; for p not dividing a_k, r(p;g)=r(p;h). Let θ root, K=Q(θ), θ in O_K (text says f monic).
+- Lemma 21.21: r(p;h)=#linear factors h_j over F_p=sum_(bold p|(p),N(bold p)=p)1. Choose Y_0 so p>Y_0 implies p not dividing a_k[O_K:Z[θ]].
+- sum_(Y_0<p<=Y)r(p;g)=sum_(Y_0<N(bold p)<=Y)1-sum_(bold p|(p),Y_0<N(bold p)=p^r<=Y,2<=r<=d)1. [note: finite exceptional rational primes with higher ideal norm may require adjustment, immaterial to asymptotic.]
+- Second sum <=sum_(p^r<=Y,r>=2)d<<Y^(1/2). Prime ideal theorem gives (21.111).
+
+#### [p. 323] Theorem 21.19
+- X large; set
+(21.114) z=X^(1/4), w=X^(1/v), v in (1,4), λ in (1/2,log 3/log 4).
+- [p. 324] Ultimately v close to 1, λ close to 1/2 for maximizing lower bound. Define
+(21.115) W(X;g)=sum_(n,(n,P(z))=1)^* a(n)(1-sum_(z<=p<w,p|n)λ log(w/p)/log w).
+- Star excludes n divisible by p^2 for z<=p<w; no n counted has more than 4d prime factors as stated. Dropping star gives error <<sum_n sum_(z<=p<w,p^2|n)a(n)d=sum_(z<=p<w)sum_(m<=X,g(m)≡0 mod p^2)d<<sum_(z<=p<=sqrt(X))Xr(p^2)d/p^2+sum_(sqrt(X)<p<w)r(p^2)d<<d^2 Xz^(-1)+d^2 w since z>D_g and (21.112).
+(21.116) W(X;g)=S(A,P,z)-sum_(z<=p<w)(λ log(w/p)/log w) S(A^p,P,z)+O(X(log X)^(-2)).
+- P all primes, A(m)=Xρ(m)+R(m), ρ(m)=r(m)/m, |R(m)|<=r(m).
+- [p. 325] y=X/(log X)^(d+3)=X^(1/(1+η)), so
+(21.117) 0<η<<loglog X/log X;
+assume v>1+η so w<y.
+- Theorem 21.20(iii): sum_(m<=y)µ(m)^2|R(m)|<<y prod_(p<=y)(1+r(p)/p)<<y(log y)^d; parts (ii),(iii): sum_(z<=p<w)sum_(pm<=y)µ(m)^2|R(pm)|<<y(log y)^(d+1).
+- Theorem 21.9:
+(21.118) S(A,P,z)>=XV(z)f_-(log y/log z)+O(X(log X)^(-1-δ)).
+(21.119) V(z)=prod_(p<z)(1-ρ(p)).
+(21.120) V(z)>>1/log X
+by (21.111) and partial summation. No fixed prime divisor implies r(p)<p.
+- Similarly sum_(z<=p<w)(λ log(w/p)/log w)S(A^p,P,z)<=XV(z)sum_(z<=p<w)(ρ(p)λ log(w/p)/log w)f_+(log(y/p)/log z)+O(X(log X)^(-1-δ)).
+- [p. 326] (21.111), §21.3, partial summation: prime sum=int_z^w λ log(w/t)/(t(log t)log w) f_+(log(y/t)/log z)dt+O((log X)^(-2)).
+- t=X^(1/α): integral=int_v^4 λ(α-v)/α^2 f_+(4/(1+η)-4/α)dα. For α in [v,4], 0<4/(1+η)-4/α<=4/(1+η)-1<3.
+- By (21.64) equals (2exp(C_0)λ/4)int_v^4 (α-v)(1+η)/(α(α-1-η))dα. Text identifies integrand as v/α-(v-1-η)/(α-1-η). [note: factor 1+η missing from partial fraction expression; latter decomposes (α-v)/(α(α-1-η)).]
+- Integral as written v log(4/v)-(v-1-η)log((3-η)/(v-1-η)). For lower bound (21.118), log y/log z=4/(1+η), so (21.66) yields f_-(log y/log z)=2exp(C_0)(1+η)log((3-η)/(1+η))/4.
+- By (21.116),(21.118),(21.117), W(X;g)>=(exp(C_0)/2)XV(z)Ξ+O(X(log X)^(-1-δ)).
+- [p. 327] Ξ=log 3-λ(v log(4/v)-(v-1-η)log((3-η)/(v-1-η))). Choose v-1-η small and v close to 1, so Ξ close to log 3-λ log 4>0 when λ<log 3/log 4=0.7924... .
+- For n in (21.115) with b(n)=1-sum_(z<=p<w,p|n)λ log(w/p)/log w>=0, let p_1,...,p_j those distinct small factors and k number of factors >=w (with multiplicity). Then b(n)=1-λj+λ log(p_1...p_j)/log w>=0, p_1...p_j<=nw^(-k)<=CX^d w^(-k), C>=2.
+- Thus Ω(n)=j+k<=1/λ+vd+v log C/log X. (21.114): log 4/log 3<1/λ<2.
+- [p. 328] X large and v arbitrarily close to 1 => for any ε>0, Ω(n)<1/λ+d+ε<d+2, hence <=d+1.
+- b(n)<=1; sum_(n,(n,P(z))=1,Ω(n)<=d+1)^* a(n)>=sum_(n,(n,P(z))=1,b(n)>=0)^* a(n)b(n)=W(X;g)>>XV(z)>>X/log X as printed. [note: equality to W when restricted to nonnegative b terms should be inequality >=; conclusion uses that inequality.]
+
+### [p. 328] 21.7 Notes
+- §21.2 convergence extends all κ with additional technical complications, sometimes contour representations of φ_±. Friedlander–Iwaniec (2010); authors question whether κ>1 applications better served by other methods. Shoup (1992) for primitive root bound. Selberg convolutions may be extremal for integer dimensions, but not necessarily among non-product sieves.
+- §21.5 Chen proof based on Ross (1974), weights essentially Kuhn (1941,1954). Hooley (1957) under GRH; Linnik (1963) removes GRH by dispersion, Elliott–Halberstam (1966) simplify with B–V.
+- [p. 329] Hooley's combinatorial asymptotic sieve has not been superseded in this argument. Modern Hooley delta function:
+(21.121) Δ(n)=max_u card{m|n:u<m<=eu}.
+- §21.6 details linking prime ideal theorem to (21.111), cf. Erdős (1952). Weights: Ankeny–Onishi (1964), Richert (1969), Buchstab (1967), Halberstam–Richert (1974), Greaves (2001). Iwaniec (1978a) proves infinitely many n with n^2+1 a P_2, via finer bilinear treatment of (21.15).
+- [p. 330] Almost-prime short intervals: source prints Wu (2010) y_2(x)=101/232. [note: printed constant without x dependence; text describes interval (x-y_2(x),x].] Matomäki (2022): exists c>0, x>=2, 2<=h<=X^(1/100), sum_(x-h log x<n<=x,(n,P(X^(1/8)))=1,Ω(n)<=2)1>=ch for all x in (X/2,X] except set of measure <<X/h. In AP (l,k)=1, seek P_r≡l mod k,P_r<=k^e_r; Cai–Li–Zhang (2023) e_2=1.8345 improves Iwaniec (1982) e_2=1.845. These are source-era reports.
+[p. 330-332] 21.8 References: bibliography excluded per protocol.
+
+### [p. 333] Chapter 22: Bounded Gaps Between Primes; 22.1 The GPY sieve
+
+- Selberg quadratic sum sum_(a in A)(sum_(q<=R,q|a)λ(q))^2 with λ(1)=1, A(d)=sum_(a in A,d|a)1≈Xρ(d). Theorem 21.1 optimal λ(q)=µ(q)(S(R,q)/S(R,1))prod_(p|q)(1-ρ(p))^(-1), where
+- [p. 334] S(R,q)=sum_(r<=R/q,(r,q)=1)µ(q)^2 prod_(p|q)ρ(p)/(1-ρ(p)) as printed. [note: factors indexed by q instead of r; compare proof of Theorem 21.1.] Dimension k condition printed sum_(p<=y)ρ(p)(log p)/p=k log y+O(1). [note: extra 1/p compared with §21.1.]
+- Expect S(R,q)~C(log(R/q))^k prod_(p|q)(1-ρ(p)); hence simpler λ(q)=µ(q)(log(R/q)/log R)^k=µ(q)(1-log q/log R)^k.
+(22.1) sum_(N<=n<=2N)(sum_(j=1..k)1_P(n+h_j)-ϱ)(sum_(q<=R,q|Z(n;h))λ(q))^2,
+Z(n;h)=prod_(j=1..k)(n+h_j), h admissible. GPY (2006): λ(q)=µ(q)f(log q/log R), f freely chosen. Positivity of (22.1) implies at least floor(ϱ)+1 primes in some n+h.
+- Maynard (2015): multidimensional weights. [p. 335] Define tuple operations as in Notation. Initially sieve small primes:
+(22.2) q=prod_(p<=Q)p, Q=logloglog N.
+- By admissibility choose a mod q with (a+h_j,q)=1 for all j. For n≡a mod q and N large, remaining local product printed S(h)=prod_(p>Q)(1-k/p)(1-1/p)^k~1. [note: exponent +k as printed, whereas (18.41) uses -k; product with +k not convergent to 1.]
+(22.3) sum_(N<n<=2N,n≡a mod q)(sum_(j=1..k)1_P(n+h_j)-ϱ)(sum_(d<=R,d|n+h,(d,q)=1)λ(d))^2.
+(22.4) λ(d)=µ(d)d sum_(r,d|r,(r,q)=1)(µ(r)^2/φ(r)) f(log r_1/log R,...,log r_k/log R),
+for squarefree d coprime q.
+(22.5) supp f=Rcal={x in [0,1]^k:x_1+...+x_k<=1}.
+- [p. 336] S(f)=sum_(j=1..k)S_j(f).
+(22.6) S_j(f)=S_j=sum_(N<n<=2N,n≡a mod q)1_P(n+h_j)(sum_(d<=R,d|n+h,(d,q)=1)λ(d))^2.
+(22.7) T(f)=T=sum_(N<=n<=2N,n≡a mod q)(sum_(d<=R,d|n+h,(d,q)=1)λ(d))^2.
+[note: lower endpoint N<=n in (22.7), N<n in (22.3),(22.6); asymptotic unaffected.]
+- Need asymptotics S*,T* then maximize S*/T* over f. Sieve dimension k for T, k-1 for S_j; initial q removes small factors so normalization close, e.g. prod_(p|d)(p^k-kp^(k-1))/(p-1)^k close to 1 on average.
+- [p. 337] Level of distribution θ means for every sufficiently small δ>0 and every A>0:
+sum_(r<=x^(θ-δ))max_(a,r)=1 sup_(y<=x)|π(y;r,a)-li(y)/φ(r)|<<_(δ,A)x(log x)^(-A).
+B–V gives θ=1/2; Elliott–Halberstam θ=1.
+- F functions f not identically 0 on Rcal with each coordinate slice f_j^*(t_j)=f(t) absolutely continuous on [0,1-sum_(i!=j)t_i] for fixed other coords with nonnegative sum <=1; extend f=0 outside Rcal in [0,1]^k. R_j projection omitting j.
+(22.8) F(f)=sup_(t in Rcal)|f(t)|+sum_(j=1..k)sup_(t* in R_j)int_0^1 |∂f(t)/∂t_j|dt_j
+assumed bounded.
+- Theorem 22.1 stated here; proof in §22.2. Its asymptotic ratio and positivity of (22.3) reduce prime-gap problem to finding f with large sum I_j/J.
+
+#### [p. 338] 22.1.1 Exercises (statements, proofs not supplied)
+1. (Graham 1978; Barban–Vehov 1968, Motohashi 1974) P all primes, X>=2, A={n:Y<n<=Y+X}, z>=2, P(z)=prod_(p<=z,p in P)p, λ(k)=µ(k)log(z/k)/log z for k<=z, 0 otherwise.
+- (a) |λ(k)|<=1 all k>=1, sum_(k<=z)|λ(k)|<<z/log z.
+- (b) S(A,P,z)<=X sum_(k,l)λ(k)λ(l)/[k,l]+O(z^2/(log z)^2).
+- (c) Q>=1,A>0: sum_(n<=Q,(n,r)=1)(µ(n)/n)log(Q/n)=r/φ(r)+O(σ_(-1/2)(r)(log 2Q)^(-A)).
+- (d) (log z)^2 sum_(k,l)λ(k)λ(l)/[k,l]=sum_(r<=z)µ(r)^2/φ(r)+O(1).
+- (e) S(A,P,x)<=X/log z+O((X+z^2)/(log z)^2) as printed. [note: x in LHS, z in preceding definition.]
+- [p. 339] (f) Conclude in §3.1 notation S(X,Y,P(z))<=(2X/log X)(1+O(1/log X)), π(X+Y)-π(Y)<=2X/log X+O(X/(log X)^2); compare Theorem 3.3 and Corollary 3.4.
+2. P odd primes, x>=2, A={p-2:p<=x}, X=li(x), 3<=z<=x^(1/4)(log x)^(-B), suitable B>0; λ,P(z) as Exercise 1 (exclude 2).
+- (a) S(A,P,z)<=X sum_(k,l)λ(k)λ(l)/φ([k,l])+O(X(log X)^(-2)).
+- (b) Q>=1,r|P(z),A>0: sum_(n<=Q,(n,2r)=1)(µ(n)/φ(n))log(Q/n)=c prod_(p|r,p>2)(p-1)/(p-2)+O(σ_(-1/2)(r)(log 2Q)^(-A)), c=2prod_(p>2)p(p-2)/(p-1)^2.
+- (c) (log z)^2 sum_(k,l)λ(k)λ(l)/φ([k,l])=c^2 sum_(r<=z,2 not dividing r)µ(r)^2/φ_2(r)+O(1), φ_2(n)=sum_(m|n)µ(m)φ(n/m).
+- [p. 340] Hence for squarefree r, φ_2(r)=r prod_(p|r)(1-2/p).
+- (d) sum_(r<=z,2 not dividing r)µ(r)^2/φ_2(r)=(log z)/c+O(1).
+- (e) S(A,P,x)<=4cx/(log x)^2+O(x loglog x/(log x)^2) as printed.
+- (f) Deduce number N_2(x) of primes p<=x with p-2 prime satisfies N_2(x)<=4cx/(log x)^2+O(x loglog x/(log x)^3); compare Exercise 21.1.1(2). These simpler λ attain similar estimates in dimension 1.
+
+### [p. 340] 22.2 The Proof of Maynard's Theorem
+- Initially λ(d) general real weights, supported on d=prod_i d_i<=R, squarefree, (d,q)=1. Then (d_i,d_j)=1 for distinct i,j. Define φ_2(n)=sum_(m|n)µ(m)φ(n/m), φ(n)=sum_(m|n)φ_2(m), φ_2(p)=p-2, φ_2(p^t)=(p-1)^2 p^(t-2) for t>=2; only odd squarefree arguments below.
+
+#### [p. 341] Lemma 22.2
+- Substitute κ_j in sum_r^j_(d|r)κ_j(r)/φ_2(r) = sum_s^j_(d|s)(λ(s)/φ(s))sum_(d|r|s)^j µ(r).
+- For coordinate i!=j, sum_(d_i|r_i|s_i)µ(r_i)=µ(d_i)sum_(t_i|s_i/d_i)µ(t_i) vanishes unless s_i=d_i (squarefree). Thus only s=d, d_j=1, giving µ(d)λ(d)/φ(d) and (22.9).
+- (22.10) same inversion with κ and all k coordinates. [p. 342] If (22.4) holds, then
+(22.11) κ(r)=f(log r_1/log R,...,log r_k/log R)
+on squarefree admissible r; zero otherwise. Hence bounds for f apply to κ.
+
+#### [p. 342] Lemma 22.3
+- Expand S_j=sum_(d,e,d_j=e_j=1)λ(d)λ(e)sum_(N<n<=2N,[d,e]|n+h,n≡a mod q)1_P(n+h_j); d_j=e_j=1 since n+h_j prime >R.
+- If p divides n+h_u,n+h_v for u!=v, p|h_v-h_u, impossible for p>Q=logloglog N>max|h_v-h_u|, since (de,q)=1. Thus ([d_u,e_u],[d_v,e_v])=1 and (d_u,e_v)=1 when u!=v. Remaining congruences n≡-h_i mod [d_i,e_i], i!=j, and n≡a mod q.
+- Inner sum equals sum_(N+h_j<p<=2N+h_j,p≡h_j-h_i mod [d_i,e_i] all i!=j,p≡a+h_j mod q)1. All classes reduced by admissibility and p>Q. [p. 343]
+(22.12) m=q prod_(i=1..k)[d_i,e_i].
+- X=int_(N+h_j)^(2N+h_j)dt/log t. Put E=sum_(d,e)^* |λ(d)λ(e)| max_(b,m)=1 sup_(x<=2N+H)|π(x;m,b)-li(x)/φ(m)|, H=max_j h_j, star d_j=e_j=1 and (d_u,e_v)=1 (u!=v). CRT => S_j=X sum_(d,e)^* λ(d)λ(e)/φ(m)+O(E).
+- (22.9) => max_(d,d_j=1)|λ(d)|<=max_d φ(d)sum_(r,d|r,(d,q)=1)^* K_j µ(r)^2/φ_2(r)=K_j max_d (φ(d)/φ_2(d))sum_(s,(s,dq)=1)^* µ(s)^2/φ_2(s)
+<=K_j max_d (φ(d)/φ_2(d)) prod_(Q<p<=R,p not dividing d)(1+1/(p-2))^(k-1)<<K_j(log R)^(k-1).
+(22.13) max_d |λ(d)|<<K(log R)^k
+by analogous argument.
+- m/q squarefree, each p|m/q assigned one coordinate i!=j, with 3 possibilities (divides both d_i,e_i; only d_i; only e_i). [note: source prints p not dividing e_i in last possibility as well, inconsistent with p|e_i.] At most (3(k-1))^ω(m/q)<=(3k)^ω(m) pairs. Hence E<<K_j^2(log R)^(2k) sum_(m<=qR^2)µ(m)^2(3k)^ω(m) max_(b,m)=1 sup_(x<=2N)|π(x;m,b)-li(x)/φ(m)|.
+- [p. 344] Crude weighted sum with (3k)^(2ω(m)) instead <<sum_(m<=qR^2)µ(m)^2(3k)^(2ω(m)) N/m<<N(log N)^((3k)^2) as printed. Cauchy and distribution hypothesis (B–V if θ=1/2) since qR^2<=N^(θ-δ) for large N give E<<K_j^2 N(log N)^(-A) for arbitrary fixed A.
+- Main term: 1/φ([d_i,e_i])=φ((d_i,e_i))/(φ(d_i)φ(e_i)), φ((d_i,e_i))=sum_(n_i|d_i,n_i|e_i)φ_2(n_i). Thus 1/φ(m)=1/(φ(q)φ(d)φ(e))*sum_(n|d,n|e)φ_2(n).
+- Main term =X/φ(q) sum_n^j φ_2(n)sum_(d,e,n|d,n|e)^* λ(d)λ(e)/(φ(d)φ(e)).
+- Remove (d_u,e_v)=1 by sum_(s_uv|d_u,s_uv|e_v)µ(s_uv) for all u!=v. Squarefree d,e and n_i|d_i,e_i imply
+(22.14) (s_uv,n_u)=(s_uv,n_v)=(s_uv,s_uw)=(s_uv,s_wv)=1
+for w!=v in third, w!=u in fourth.
+- [p. 345] Main term inner double sum after interchange =sum_n^j φ_2(n)sum_(s_uv)^dagger (prod_(u!=v)µ(s_uv)) (sum_d^j_(n|d,s_uv|d_u all u!=v)λ(d)/φ(d))(sum_e^j_(n|e,s_uv|e_v all u!=v)λ(e)/φ(e)), dagger (22.14).
+- Set a_u=n_u prod_(v!=u)s_uv, b_v=n_v prod_(u!=v)s_uv, s=prod_(u!=v)s_uv, then scalar a=b=ns. Substitute κ_j: main term X/φ(q) sum_n^j (1/φ_2(n))sum_(s_uv)^dagger (µ(s)/φ_2(s)^2) κ_j(a)κ_j(b). [note: terms with a or b outside squarefree support vanish; signed product equals µ(s) on contributing squarefree s.]
+- Terms s>1 <<(K_j^2 N/(φ(q)log N))sum_(n<=R,(n,q)=1)d_(k-1)(n)µ(n)^2/φ_2(n) * sum_(s>1,(s,q)=1)d_(k(k-1))(s)µ(s)^2/φ_2(s)^2.
+- Second sum <<-1+prod_(p>Q)(1+k(k-1)/(p-2)^2)<<1/(Q log Q). First <<prod_(Q<p<=R)(1+(k-1)/(p-2))<<(φ(q)log R/q)^(k-1). Hence error <<K_j^2 φ(q)^(k-2)N(log R)^(k-2)/(q^(k-1)Q).
+- [p. 346] s=1 => a=b=n; main term X/φ(q) sum_n^j κ_j(n)^2/φ_2(n). X=N/log N+O(N/(log N)^2). (1/φ(q))sum_n^j κ_j(n)^2/φ_2(n)<< (K_j^2/φ(q))prod_(Q<p<=R)(1+1/(p-2))^(k-1)<<K_j^2 φ(q)^(k-2)(log R)^(k-1)/q^(k-1). Thus approximation for S_j.
+- T similar: no d_j=1 restriction, CRT count N/m+O(1). By (22.13), total O(1)-error <<K^2 R^2(log R)^(4k-2), acceptable. φ replaces φ_2, κ replaces κ_j; elimination of cross-gcd conditions identical. [note: source states analogous steps rather than displaying them separately.]
+
+#### [p. 346-347] Relating κ_j and κ
+- For r_j=1, insert (22.10) into κ_j (text refers to (22.9)): κ_j(r)=µ(r)φ_2(r)sum_(s,r|s)κ(s)/φ(s) sum_d^j_(r|d|s)µ(d)d/φ(d).
+- Put e_i=d_i/r_i,t_i=s_i/r_i. Inner sum =µ(r)r/φ(r) sum_(e|t,e_j=1)µ(e)e/φ(e)=µ(r)rµ(t/t_j)/(φ(r)φ(t/t_j))=rµ(s/s_j)/φ(s/s_j).
+- rt componentwise product:
+κ_j(r)=(rφ_2(r)/φ(r)^2)sum_t κ(rt)µ(t)φ(t_j)µ(t_j)/φ(t)^2.
+- Terms with t>t_j contribute <<K sum_(t_j<=R,(t_j,q)=1)µ(t_j)^2/φ(t_j) * sum_(n>1,(n,q)=1)(k-1)^ω(n)µ(n)^2/φ(n)^2. First <<prod_(Q<p<=R)p/(p-1)<<φ(q)log R/q. Second <<-1+prod_(Q>p)(1+(k-1)/(p-1)^2)<<Q^(-1) as printed. [note: product range Q>p conflicts with n coprime q and claimed O(1/Q); should concern p>Q, not corrected.]
+- rφ_2(r)/φ(r)^2=1+O(1/Q). Thus
+(22.15) κ_j(r)=sum_(t_j)κ(r')/φ(t_j)+O(Kφ(q)log R/(qQ)),
+r'=(r_1,...,r_(j-1),t_j,r_(j+1),...,r_k), when r_j=1.
+- Aim maximize (sum_j sum_r^j κ_j(r)^2/φ_2(r))/(sum_r κ(r)^2/φ(r)). Assume (22.11) for f in F, equivalent to (22.4) by (22.10).
+
+#### [p. 348] Lemma 22.4
+- Define l-piecewise absolutely continuous g:[0,1]->R by partition 0=a_0<a_1<...<a_l=1 with g_+(a_(j-1))=lim_(x->a_(j-1)+)g(x),g_-(a_j)=lim_(x->a_j-)g(x) exist; replacing endpoint values by these limits yields absolutely continuous function on each closed interval. G(l,G) those satisfying sup_(v in [0,1])|g(v)|+int_0^1|g'(v)|dv<=G. In practice g' continuous except for at most one jump of g and g'.
+- [p. 349] S(m)<<φ(m)/m from Euler factors. Source says main term has size ≍(φ(m)/m)log x int_0^1 g(v)dv and error <<_G (φ(m)/m)(loglog 3m)^3. [note: l omitted from latter implied constant; l fixed in application.]
+- Start g=1; absorb restriction by setting η(p)=0 for p|m. Define multiplicative ρ(p)=η(p)-1/p, ρ(p^2)=-η(p)/p, ρ(p^t)=0 for t>=3. Then η(n)=sum_(u|n)ρ(n/u)/u.
+- For ν=0 or 1, sum_(l<=y)(log 2l)^ν|ρ(l)|<<sum_(rst^2<=y,r|m,(st,m)=1)µ(rst)^2 (log 2rst)^ν C^ω(s)/(rs^2t^2) sum_(u|t)C^ω(u)/u <<(1+sum_(p|m)(log p)/p)prod_(p|m)(1+1/p). [note: printed sum bound as stated; detailed Euler factors are implicit.] Tail sum_(x<l<=y)|ρ(l)|<<(log x)^(-1)sum_l(log l)|ρ(l)|.
+- Therefore sum_(n<=x)η(n)=sum_(uv<=x)ρ(v)/u=sum_(v<=x)ρ(v)(log(x/v)+O(1))=S(m)log x+O((1+sum_(p|m)(log p)/p)prod_(p|m)(1+1/p)).
+- Define E(x)=sum_(n<=x)η(n)-S(m)log x. [p. 350] On x^(a_(j-1))<n<=x^a_j, g(log n/log x)=g_-(a_j)-int_(log n/log x)^a_j g'(v)dv except possible endpoint n=x^a_j with O(G) discrepancy.
+- Multiply η(n), sum n in interval, interchange sums/integral: (S(m)(log x)(a_j-a_(j-1))+E(x^a_j)-E(x^a_(j-1)))g_-(a_j)-int_(a_(j-1))^a_j (S(m)(log x)(v-a_(j-1))+E(x^v)-E(x^a_(j-1)))g'(v)dv+O(G).
+- Integrate main term by parts -> S(m)(log x)int_(a_(j-1))^a_j g(v)dv. Bound errors using E and G, sum l intervals. Conclusion.
+
+#### [p. 350] Theorem 22.1 (completion)
+- Choose (22.11), f in F, extend zero outside Rcal. κ_j=0 unless r_j=1,(r,q)=1,r squarefree. From (22.15),(22.11),
+κ_j(r)=sum_(t_j)(µ(t_j)^2/φ(t_j)) f(log r_1/log R,...,log r_(j-1)/log R,log t_j/log R,log r_(j+1)/log R,...,log r_k/log R)+O(Fφ(q)log R/(qQ)).
+- K_j<<F(φ(q)/q)log R. Source applies Lemma 22.4 with η(p)=1/p and m=qr to get κ_j(r)=(log R)(φ(qr)/(qr))f_j(r)+O(Fφ(q)log R/(qQ)). [note: summand is µ^2/φ, whose local η(p)=1/(p-1); η(p)=1/p in printed application. These are close after excluding small primes.]
+- [p. 351] f_j(r)=int_0^1 f(log r_1/log R,...,log r_(j-1)/log R,u_j,log r_(j+1)/log R,...,log r_k/log R)du_j.
+- Lemma 22.3: S_j=(φ(q)N(log R)^2/(q^2 log N))sum_r^j_(r,q)=1 µ(r)^2φ(r)^2/(φ_2(r)r^2) f_j(r)^2+O(F^2 φ(q)^k N(log R)^k/(q^(k+1)Q)).
+- For pairwise coprime r_i, arithmetic factor splits prod_(i=1..k)µ(r_i)^2φ(r_i)^2/(φ_2(r_i)r_i^2). Removing restriction costs contribution with a common p>Q dividing r_u,r_v:
+<<(F^2φ(q)N(log R)^2/(q^2 log N))sum_(p>Q)φ(p)^4/(φ_2(p)^2p^4)*(sum_(n<R,(n,q)=1)µ(n)^2φ(n)^2/(φ_2(n)n^2))^(k-1)<<F^2 φ(q)^k N(log R)^k/(q^(k+1)Q) as printed. [note: exponent k-1 in intermediate expression, whereas two coordinates fixed by p leave k-3 free ones in j-restricted sum; claimed bound as stated.]
+- Thus replace arithmetic factor by product over coordinates, unrestricted mutual gcd, still (r,q)=1 and r_j=1.
+- Apply Lemma 22.4 successively k-1 times with η(p)=(p-1)^2/((p-2)p^2)=1/p+1/(p^2(p-2)), m=q. Text says S(q)=1+O(1/Q). [note: by Lemma 22.4 definition includes prefactor φ(q)/q; printed normalization omits it.] Concludes
+S_j=(φ(q)^k N(log R)^(k+1)/(q^(k+1)log N))I_j+O(F^2φ(q)^k N(log R)^k/(q^(k+1)Q)).
+- [p. 352] Sum j, gives first assertion of Theorem 22.1. Second follows same way (source does not give separate calculations).
+
+#### [p. 352] 22.2.1 Exercises (statements, proofs not supplied)
+1. Prove (22.10).
+2. Prove (22.13).
+3. Prove last part of Lemma 22.3.
+
+[p. 352] Section boundary: these three exercises complete §22.2; resume at §22.3 on this PDF page. Progress line counts fully covered pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -2540,6 +2763,8 @@ Z_2=sum_((k_1,k_2)=1,(dk_1k_2,n_1)=1,M<dk_j<=N,d>D)χ(d^2k_1k_2)sum_(r in Ncal,d
 [p. 300] Chen proof: double integral in M_1-M_2 reduces to int_0^1 (log(1+t)/(2+t))log((2-t)(t+3)/4)dt<=0.029772694. Source's numerical lower coefficient in (21.83) is 1.3267489. [p. 304] Triple-product integral 2 int_(1/10)^(1/3) log(2-3w)/(w(1-w))dw<=0.98199041. Combined coefficients give the stated 1/3 lower bound. No numerical quadrature method, precision certificate, or runtime reported.
 [p. 312,319] Analytical optimization α=e/2, 2-e log 2/2=1.057915..., final exponent λ=3/2-e log 2/4=1.028957.... No computational experiment reported.
 
+[p. 327] log 3/log 4=0.7924... in selection of Richert weights; analytic inequality, no numerical search reported. [p. 330] Source reports Wu's printed 101/232 and least almost-prime exponents 1.8345, 1.845; no implementation, range or runtime supplied. [p. 333-352] No computations reported for GPY/Maynard proof; optimization over functions remains open in §22.1.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -2571,6 +2796,11 @@ Z_2=sum_((k_1,k_2)=1,(dk_1k_2,n_1)=1,M<dk_j<=N,d>D)χ(d^2k_1k_2)sum_(r in Ncal,d
 [p. 266-267] Rosser–Iwaniec method adaptable to all κ, optimal for κ=1/2 and 1 as stated; for κ>1 authors know no interesting applications where other methods do not work more effectively. Choice of β optimizes lower bound range; y controls R*. [p. 272-273] General convergence approximation (21.38), proved in detail only for κ=1. [p. 276,281] Sieving limit defined by (21.56); optimal β=2 in dimension 1. [p. 283-284] Exercise extends to dimension 1/2 with β=1. [p. 285] For large s get asymptotic from (21.69), for small s sharp upper/lower bounds instead. [p. 287-288] Selberg examples demonstrate parity obstruction and sharpness: f_- cannot be increased, f_+ cannot decreased. [p. 294] Convolutions show limits of bounds in higher integer dimension as well.
 
 [p. 294-295] Lower-bound sieves alone do not generally prove primality; almost-prime bounds for twin-prime and Goldbach problems, with four reduced to three by a Selberg upper bound and to two by Chen's switching. [p. 301-303] Triple-prime distribution already Type II, unlike prime-sum decomposition needed in Bombieri–Vinogradov. [p. 304-305] Major arcs suggest Hardy–Littlewood Conjecture J; Hooley–Linnik proves asymptotic using cancellation of χ near middle divisors and replacing primes by a sifted superset. [p. 308] Heuristic: typical divisor count (log n)^log 2; probability of a divisor in (M,N] roughly (log n)^(log 2-1)loglog n, suggesting Y scale n(log n)^(log 2-2)loglog n. [p. 319-321] Exercises give Goldbach P_2 analogue, dichotomy for 3p+2 and equal divisor counts, and almost-prime bounds for n^2+1; §21.6 develops polynomial sequences.
+
+[p. 321] To get at most d factors >=w in degree-d sequences requires θ>d/(d+1); elementary weights suffice for quadratic case, Richert weights for general d. [p. 323-327] Flexible v,λ; v close to 1, λ close to 1/2 maximizes the lower bound as discussed.
+[p. 328-330] Convergence of linear sieve extends to all κ, more complicated; extremality of Selberg products possible but not established for all sieves; Hooley delta function continues to be studied. Bilinear improvement gives n^2+1 a P_2; source-era short-interval and AP almost-prime bounds as in Notes.
+[p. 333-337] GPY positivity turns sieve weights into prime-count lower bounds, Maynard's multidimensional weights make asymptotic integrals available; optimal f maximizing ratio not known. Level θ may exceed 1/2 under stronger distribution conjectures.
+[p. 342-352] Initial small-prime sieve is crucial to eliminating cross-coordinate coprimality restrictions; proof of T and some details of final product approximation left analogous in source.
 
 ## Cites
 
@@ -2679,3 +2909,12 @@ Z_2=sum_((k_1,k_2)=1,(dk_1k_2,n_1)=1,M<dk_j<=N,d>D)χ(d^2k_1k_2)sum_(r in Ncal,d
 [p. 306-310] Corollary 20.3: initial divisor ranges; alternating series and Euler products: Lemma 21.17; Theorem 3.9 Brun–Titchmarsh: first Cauchy factor; Theorem 7.17: moment estimate Lemma 21.18(i).
 [p. 311-319] §3.4, Theorem 19.13 and Corollary 21.10: N(n;r) upper bound; Corollary 21.10: rough-number asymptotics in Z_2 and Z_3; (21.98),(21.103),(21.108),(21.109): final exponent.
 [p. 319-321] RV73a Vaughan 1973: Exercise 2; HR74 Halberstam & Richert 1974 §9.5: weighted sieve Exercise 4.
+
+[p. 321] HR69 Richert 1969: polynomial weights (21.115); Exercise 21.5.1(4): quadratic special case.
+[p. 322-323] Lagrange root bound, Hensel lifting, CRT: (21.112),(21.113); JN99 Neukirch 1999 Ch.1 Prop.8.3, SL70 Lang 1970 Ch.1 Prop.25: Lemma 21.21; Theorem 8.9: prime ideal theorem in (21.111).
+[p. 324-328] Theorem 21.20: repeated factors and remainder bounds; Theorem 21.9, (21.64),(21.66): weighted linear sieve; (21.111): density and partial summation.
+[p. 328-330] FI10 Friedlander–Iwaniec 2010: higher-dimensional convergence; VS92 Shoup 1992: primitive roots; PR74 Ross 1974, PK41,PK54 Kuhn 1941,1954: Chen's proof; CH57s Hooley 1957, YL63 Linnik 1963, EH66x Elliott–Halberstam 1966, CH76a Hooley 1976 Thm.5: Conjecture J; PE74 Erdős 1974, CH79 Hooley 1979, RV86a,b Vaughan 1986, HT08 Hall–Tenenbaum 2008: delta function; PE52 Erdős 1952: prime ideal argument; AO64 Ankeny–Onishi 1964, AB67 Buchstab 1967, HR69 Richert 1969, HR74 Halberstam–Richert 1974, GG01 Greaves 2001: weights; HI78a Iwaniec 1978a: n^2+1=P_2; JW10 Wu 2010, KM22 Matomäki 2022: short intervals; CLZ23 Cai–Li–Zhang 2023, HI82 Iwaniec 1982: AP exponents.
+[p. 333-337] §3.2, Theorem 21.1: Selberg starting weights; §18.5: admissible tuples; GPY06 Goldston–Pintz–Yıldırım 2006: generalized weights; JM15 Maynard 2015: multidimensional sieve and Theorem 22.1; Corollary 20.3: B–V level.
+[p. 338-340] SG78 Graham 1978, BV68 Barban–Vehov 1968, YM74 Motohashi 1974: Exercise 22.1.1(1); Theorem 3.3, Corollary 3.4: upper bound comparison; Exercise 21.1.1(2): twin-prime sieve.
+[p. 341-347] Möbius inversion: Lemma 22.2; CRT, Cauchy, Corollary 20.3/distribution hypothesis, Euler product estimates: Lemma 22.3; (22.9),(22.10): transforms yielding (22.15).
+[p. 348-352] Elementary multiplicative convolution, partial summation: Lemma 22.4; Lemmas 22.2–22.4, (22.11),(22.15): asymptotic evaluation of S,T and Theorem 22.1.
