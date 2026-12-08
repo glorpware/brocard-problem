@@ -1,4 +1,4 @@
-L099 | pp 1-265 of 494 | partial
+L099 | pp 1-293 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -322,6 +322,46 @@ Theorem 20.12. Let A be fixed. If x/(log x)^A<=Q<=x, then
 [p. 262] Theorem 21.4. Suppose for every prime p in P with p<z, 0<=ρ(p)<p, and for every m|P(z) (21.12) holds. Then XS^-+r^-<=S(A,P,z)<=XS^++r^+, where S^±=V(z)-sum_(m|P(z))µ(m)τ^±(m)ρ(m)V(l(m)), R^±=sum_(m|P(z))µ(m)σ^±(m)R(m), σ^±(m)=0 or 1, σ^±(1)=1, ∓µ(m)(σ^±(m/l(m))-σ^±(m))>=0, and (21.3) holds.
 [note: printed hypothesis is ρ(p)<p whereas proof requires ρ(p)<1; statement prints R^± in its definition and r^± in bound, and uses signed R(m) terms rather than the absolute values needed to bound errors. Preserve (21.15) separately.]
 
+### [p. 266] 21.2 The Rosser–Iwaniec sieve
+
+[p. 267-268] Theorem 21.5. Let S_k(y,z) be as in (21.18). Then XS^-(y,z)+R^-<=S(A,P,z)<=XS^+(y,z)+R^+, where S^+(y,z)=V(z)+sum_(r=1..inf)S_(2r-1)(y,z), S^-(y,z)=V(z)-sum_(r=1..inf)S_(2r)(y,z), and R^± satisfies (21.15), so
+(21.19) |R^±|<=R*=sum_(m<y,m|P(z))|R(m)|.
+
+[p. 270] Lemma 21.6. Suppose 0<=ρ(p)<1 and (21.26) holds.
+(a) If 2<=w<z, then
+(21.29) sum_(w<=p<z)ρ(p)<κ log(log z/log w)+C/log w.
+(b) Suppose s<u, 2<=y^(1/u)<y^(1/s), η nonnegative, continuous and decreasing on [s,u], differentiable on (s,u) with continuous uniformly bounded derivative. Then
+(21.30) sum_(y^(1/u)<=p<y^(1/s))ρ(p)(V(p)/V(y^(1/s)))η(log y/log p)<=s^(-κ) int_s^u κt^(κ-1)η(t)dt+C u^(κ+1)s^(-κ)η(s)/log y.
+
+[p. 273] Lemma 21.7. (In §21.2.1, κ=1, 1.75<=β<=3.) When s>=β let ϖ(s,β)=exp(s)s^(-1)int_s^inf (t-1)^(-1)exp(-max(β,t-2))dt, Υ(β)=sup_(s>=β)ϖ(s,β). Then 0<Υ(β)<1.
+
+[p. 276] Lemma 21.8. There is a positive constant δ such that if 7/4<=β<=3 and s=(log y)/log z, then XV(z)(f_-(s)+O(exp(-s)(log y)^(-δ)))-R*<=S(A,P,z)<=XV(z)(f_+(s)+O(exp(-s)(log y)^(-δ)))+R*, where f_± satisfy (21.39),(21.40), R* satisfies (21.19). Moreover f_+ differentiable for s>0,s!=β+1 and continuous at β+1; f_- differentiable for s>β and continuous from right at β, and
+(21.51) f_+(s)=(β+1)f_+(β+1)s^(-1) (0<s<=β+1),
+(21.52) f_-(s)=0 (0<s<β),
+(21.53) (sf_+(s))'=f_-(s-1) (s>β+1),
+(21.54) (sf_-(s))'=f_+(s-1) (s>β).
+(21.55) f_±(s)=1+O(exp(-s)) as s->inf.
+
+### [p. 284] 21.3 The linear sieve
+
+Theorem 21.9. Suppose (21.3),(21.26) hold with κ=1. There is a positive constant δ such that when s=(log y)/log z, XV(z)(f_-(s)+O(exp(-s)(log y)^(-δ)))-R*<=S(A,P,z)<=XV(z)(f_+(s)+O(exp(-s)(log y)^(-δ)))+R*, with R* as (21.19).
+[p. 285] Moreover f_+ differentiable for s>0, f_- differentiable for s>0,s!=2, and
+(21.64) f_+(s)=2 exp(C_0)s^(-1) (0<s<=3),
+(21.65) f_-(s)=0 (0<s<=2),
+(21.66) f_-(s)=2 exp(C_0)s^(-1)log(s-1) (2<=s<=4),
+(21.67) (sf_+(s))'=f_-(s-1) (s>2),
+(21.68) (sf_-(s))'=f_+(s-1) (s>1).
+(21.69) f_±(s)=1+O(exp(-s)) as s->inf.
+[note: printed s>1 in (21.68) is inconsistent with (21.65) on 1<s<2; preserved.]
+
+[p. 285] Corollary 21.10. Suppose (21.3),(21.26) hold with κ=1 and sum_(m<=y)|R(m)|<<XV(z)exp(-s). Let s=log y/log z and suppose for some positive δ that s>=2+δ. Then S(A,P,z)=XV(z)(1+O(exp(-s))).
+
+### [p. 286] 21.4 The Selberg examples
+
+Theorem 21.11. Let X>=2, a_±(n)=1 ∓ λ(n) for n<=X, 0 otherwise, P the set of all primes, T_±(X,z)=S(A^±,P,z), λ the Liouville function of §1.3. Suppose exp((log X)^(2/3))<=z<=X/log X. Then T_±(X,z)=XV(z)f_±(log X/log z)+O(X(log z)^(-4/3)), where [p. 287] V(z)=prod_(p<z)(1-1/p), f_± as in Theorem 21.9. [note: positivity of n implicit in definition of λ(n); stated condition n<=X retained.]
+
+[p. 290] Lemma 21.12. Suppose 2<=z<=w<=X^(1/2), V(u)=prod_(p<u)(1-1/p). Then V(w)f_±(log X/log w)+sum_(z<=p<w)V(p)p^(-1)f_∓(log X/log p-1)=V(z)f_±(log X/log z)(1+O(1/log z)).
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -344,6 +384,9 @@ Theorem 20.12. Let A be fixed. If x/(log x)^A<=Q<=x, then
 
 [p. 238] §20.4: ψ'(x,χ)=ψ(x,χ)-E_0(χ)x as previously; A fixed exponent, Q_1 auxiliary modulus cutoff (different choices in proof of Theorems 20.12 and 20.14), a,b constants of weighted reciprocal-totient sum (20.40); F(s) Euler product in Lemma 20.13 (later denoted G in source). [p. 244] N(α,T) counts ζ zeros with α<=σ<=1, 0<t<=T; N(α,T;χ) counts L(s,χ) zeros with α<=σ<=1, |t|<=T. [p. 245] Level of distribution α in (20.45). [p. 246] A(Q,R) set of R-factorable q<=Q, C(q) solutions of special polynomial congruence, π(x,k) counts primes p<=x with p+k prime (distinct from progression count π(x;q,a)).
 [p. 251-252] Ch.21: A={a_n}, nonnegative real weights; a(n)=a_n; scalar A=sum_n a(n), A^m={a_m(n):n in Z} with a_m(n)=a(mn), A(m)=sum_n a_m(n); P set of sifting primes, P(z) product (21.2), z sifting level; S(A,P,z) sifted weight. X approximates A, ρ nonnegative multiplicative density in (21.3), r(m) remainder and R(m)>=|r(m)|. [p. 253-257] λ^± one-sided divisor-sum approximations to µ; D^± Brun supports, D divisor closed, λ Selberg real weights supported in D; [d,e]=lcm(d,e); F quadratic form, ν(n) transformed weights, g(n) (21.7), θ=(sum_(n in D)g(n))^(-1). [p. 257-259] V(z)=prod_(p<z,p in P)(1-ρ(p)); κ sieve dimension, C_0 Euler constant, S (singular product without arguments) as defined on p. 258; y distribution level, s=log y/log z, f_±(s) sieve functions, β threshold. [p. 260-262] l(m) least prime factor (21.11); σ(m) binary support indicator, τ(m)=σ(m/l(m))-σ(m); S^± main terms, r^± signed remainders (21.14),(21.15); σ^±,τ^± choices for upper/lower bounds. [p. 262-266] R(x;h) unweighted prime-pair count (distinct from weighted R(N;h) in Ch.20); g(n) local function of Exercise 1 (not (21.7)), D positive cutoff, f(q) counts squarefree l,m<=D with lcm q, L=sum g(n) under stated restrictions; S(h)=c(h) singular series; R(n) counts odd-prime Goldbach representations weighted by log p_1 in Exercise 4; f_n(q),L(n),φ_1(q) as there; N(x) count even representable numbers (or N(Y) tuple count in Exercise 5); E(k) Brun approximation error in Exercise 6.
+
+[p. 266-270] β>=1 sieve parameter, y>=2 support level, κ dimension; υ^±(m),σ^±(m),τ^±(m) support indicators, D_k(y,z) stopped products in descending prime order, S_k(y,z) (21.18), g_k(y,s) (21.20) (distinct from multiplicative g in (21.7)); s=log y/log z; G_k(s) continuous approximants (21.28),(21.32),(21.33), h_q,H_q partial odd/even sums (21.34)-(21.37) (q here an index, not modulus). S^±(y,z) total main terms, R^± remainders and R* (21.19); V(z),ρ(p),l(m),P(z) as §21.1; C density constant; η test function and T(t) cumulative prime weights in Lemma 21.6.
+[p. 273-279] ϖ(s,β),Υ(β) as Lemma 21.7; I(β)=int_0^inf exp(-u)/(β+1+u)du; θ=Υ^(1/3), δ positive with (7/3)^δ=Υ^(-1/6), E_±,E_k majorants (21.45),(21.48); C_1 induction constant, C_2 bounded-y constant, θ_0 stronger induction contraction; w=(loglog y)^3 here an auxiliary s cutoff (not prime cutoff). [p. 279-283] S_+(s)=f_+(s)+f_-(s)-2, S_-(s)=f_+(s)-f_-(s) (different from S^± above); φ_± conjugate solutions (21.62), I_± associated integrals, ν(s) normalization; C_0 Euler constant. [p. 286] T(h,n),S(h,X) coprime counts in linear-sieve exercise, g(n) Jacobsthal function there; G(p) least positive primitive root. [p. 286-294] a_±(n)=1∓λ(n) on positive n<=X, λ Liouville; T_± Selberg sifted examples, Φ,Ξ counts and Liouville-weighted sum (p. 287); R(m)=sum_(m|n,n<=X)a_±(n)-Xρ(m), ρ(m)=1/m; k induction index; a_±^(κ) κ-fold convolution, X_κ=X^κ, ρ_κ modified multiplicative density, V_κ(z),R_κ(m) in exercise, f_±^(κ) dimension-κ sieve functions.
 
 ## Proofs
 
@@ -2032,6 +2075,231 @@ when Q<=x^(1/2+δ) for some small δ>0, with conditions including 0<|a_1|<=x^(1+
 
 [p. 266] Section boundary: Exercise 21.1.1(6d) above completes §21.1; resume at §21.2 on this page. Progress line counts fully covered pages.
 
+### [p. 266] 21.2 The Rosser–Iwaniec sieve
+- Initially κ fixed; convergence proved here for κ=1, method adaptable to all κ, best known for 0<κ<=1 and optimal for κ=1/2 and 1. Introduce y>=2 and
+(21.16) β>=1.
+- [p. 267] υ^±(m)=0 when µ(m)=∓1 and l(m)>=(y/m)^(1/β), 1 otherwise. σ^±(1)=1, σ^±(m)=prod_(u=1..k)υ^±(p_1...p_u) for m=p_1...p_k, p_1>...>p_k. τ^±(m)=σ^±(m/l(m))-σ^±(m)=σ^±(m/l(m))(1-υ^±(m)).
+- σ^±,τ^± in {0,1}; σ^±(m)=0 for m>y; τ^±=1 => υ^±=0 => µ(m)=∓1, hence source prints
+(21.17) ±µ(m)τ^±(m)>=0 for all m|P(z).
+[note: printed ± disagrees with µ(m)=∓1 and (21.12), whose sign is ∓.]
+- D_k(y,z)={m=p_1...p_k|P(z):p_1>...>p_k, p_1...p_(k-1)p_k^(β+1)>=y and p_1...p_(k-2j-1)p_(k-2j)^(β+1)<y for 1<=j<k/2}. When k>=3 odd text says j=1 interpreted as p_1^(β+1)<y. [note: index j=1 refers to last preceding test, which reaches p_1 only for k=3; text preserved.]
+(21.18) S_k(y,z)=sum_(m in D_k(y,z))ρ(m)V(l(m)).
+- S_k=0 if k>=3 and 2^(β+k-2)>=y, so sums finite.
+
+#### [p. 267-268] Theorem 21.5
+- The main terms follow by identifying τ^±=1 with stopped products D_k of odd/even lengths, respectively, and Theorem 21.4.
+- For m=p_1...p_k with σ^±(m)!=0, text says υ^±(q)=1 for q|m; for u=k or k-1 have p_u^(β+1)p_(u-1)...p_1<y. Since β>=1, m<y. Thus (21.19).
+- [note: σ as defined ensures υ=1 for prefix products, not all divisors q|m; the prefix condition suffices for displayed bound.]
+
+#### [p. 268] Recursions and continuous approximants
+(21.20) g_k(y,s)=V(y^(1/s))^(-1)S_k(y,y^(1/s)) (s>0,k>=1).
+- For k>=2, m in D_k iff m=pm' with m' in D_(k-1)(y/p,p), p<z and, if k odd>=3, p<y^(1/(β+1)). Indeed divide each stop and prior-prefix inequality by p_1; odd k has additional initial condition.
+- [p. 269] S_(2r+1)(y,z)=sum_(p<min(y^(1/(β+1)),z))ρ(p)S_(2r)(y/p,p); S_(2r)(y,z)=sum_(p<z)ρ(p)S_(2r-1)(y/p,p).
+(21.21) g_(2r+1)(y,s)=sum_(max(β+1,s)<log y/log p)ρ(p)(V(p)/V(y^(1/s)))g_(2r)(y/p,log y/log p-1).
+(21.22) g_(2r)(y,s)=sum_(s<log y/log p)ρ(p)(V(p)/V(y^(1/s)))g_(2r-1)(y/p,log y/log p-1).
+- When s<=β+1, g_(2r+1)(y,s)V(y^(1/s)) independent of s, so
+(21.23) g_(2r+1)(y,s)=V(y^(1/(β+1)))/V(y^(1/s))*g_(2r+1)(y,β+1).
+- S_1=sum_(y^(1/(β+1))<=p<z)ρ(p)V(p), zero for z<=y^(1/(β+1)). If z>y^(1/(β+1)), use
+(21.24) sum_(m=1..n)x_m prod_(l=1..m-1)(1-x_l)=1-prod_(l=1..n)(1-x_l)
+(induction) to obtain S_1=V(y^(1/(β+1)))-V(z).
+(21.25) g_1(y,s)=V(y^(1/(β+1)))/V(y^(1/s))-1 (0<s<=β+1); 0 (s>β+1).
+- [p. 270] Assume for positive C
+(21.26) V(w)/V(z)<(log z/log w)^κ(1+C/log w) (2<=w<z).
+- Thus
+(21.27) g_1(y,s)<G_1(s)+C(β+1)^(κ+1)/(s^κ log y),
+where
+(21.28) G_1(s)=(β+1)^κ s^(-κ)-1 (0<=s<β+1); 0 (s>=β+1).
+[note: s=0 included in printed branch, formula singular there for κ>0.]
+
+#### [p. 270] Lemma 21.6
+- sum_(w<=p<z)ρ(p)<=log(V(w)/V(z)); (21.26), log(1+t)<=t give (21.29).
+- T(t)=sum_(y^(1/t)<=p<y^(1/s))ρ(p)V(p)/V(y^(1/s)).
+[p. 271]
+(21.31) weighted sum in (21.30)=T(u)η(u)-int_s^u T(t)η'(t)dt.
+- By (21.24),(21.26), T(t)=V(y^(1/t))/V(y^(1/s))-1<(t/s)^κ-1+Ct^(κ+1)/(s^κ log y).
+- Since η'<=0, substitute upper bound in both terms (21.31): <=((u/s)^κ(1+Cu/log y)-1)η(u)-int_s^u((t/s)^κ(1+Ct/log y)-1)η'(t)dt.
+- Integrate by parts: <=Csη(s)/log y+int_s^u(κt^(κ-1)/s^κ+C(κ+1)t^κ/(s^κ log y))η(t)dt.
+- In second term involving C use η(t)<=η(s), integrate to get (21.30).
+
+#### [p. 271] Defining G_k and f_±
+- (21.21),(21.22) suggest g_(k+1)(y,s) approximately sum_(s<log y/log p)ρ(p)(log y/(s log p))^κ G_k(log y/log p-1), approximated by s^(-κ)int_s^inf κt^(κ-1)G_k(t-1)dt.
+(21.32) G_(2r)(s)=s^(-κ)int_s^inf κt^(κ-1)G_(2r-1)(t-1)dt (s>=β).
+(21.33) G_(2r+1)(s)=s^(-κ)int_(max(β+1,s))^inf κt^(κ-1)G_(2r)(t-1)dt (s>0).
+- [p. 272] G_1(t-1)≍(t-1)^(-κ) near 1, require β>=1 for κ<1, β>1 for κ>=1. Induction G_k(s)=0 for s>=β+k.
+(21.34) h_(2q-1)(y,s)=sum_(r=1..q)g_(2r-1)(y,s).
+(21.35) h_(2q)(y,s)=sum_(r=1..q)g_(2r)(y,s).
+(21.36) H_(2q-1)(s)=sum_(r=1..q)G_(2r-1)(s).
+(21.37) H_(2q)(s)=sum_(r=1..q)G_(2r)(s).
+- Target approximation, for some δ>0:
+(21.38) XV(z)(f_-(s)+O(s^(1-κ)exp(-s)/(log y)^δ))-R*<=S(A,P,z)<=XV(z)(f_+(s)+O(s^(-κ)exp(-s)/(log y)^δ))+R*,
+where
+(21.39) f_+(s)=1+sum_(r=1..inf)G_(2r-1)(s) (s>0),
+(21.40) f_-(s)=1-sum_(r=1..inf)G_(2r)(s) (s>=β).
+- If convergence justified, (21.28),(21.32),(21.33) give f_+ differentiable except at β+1 and continuous there, f_- differentiable for s>β and right continuous at β.
+[p. 273]
+(21.41) f_+(s)=(β+1)^κ f_+(β+1)s^(-κ) (0<s<β+1).
+(21.42) (s^κ f_+(s))'=κs^(κ-1)f_-(s-1) (s>β+1).
+(21.43) (s^κ f_-(s))'=κs^(κ-1)f_+(s-1) (s>β).
+- Matches heuristic (21.9),(21.10).
+
+### [p. 273] 21.2.1 Convergence
+- Henceforth κ=1, 1.75<=β<=3.
+
+#### [p. 273] Lemma 21.7
+- Write ϖ(s)=ϖ(s,β). If s>β+2 then ϖ(s)=exp(s)s^(-1)int_s^inf (t-1)^(-1)exp(2-t)dt.
+- ϖ'(s)=exp(s)(s-1)s^(-2)int_s^inf (t-1)^(-1)exp(2-t)dt-exp(2)s^(-1)(s-1)^(-1)<exp(2)(1/s^2-1/(s(s-1)))<0.
+- Hence ϖ(s)<=ϖ(β+2)<exp(2)/((β+2)(β+1))<=16 exp(2)/165<1.
+- [p. 274] For β<=s<=β+2, ϖ(s)=exp(s-β)s^(-1)(log((β+1)/(s-1))+I(β)), I(β)=int_0^inf exp(-u)/(β+1+u)du.
+- Endpoint β: ϖ(β)=β^(-1)log(1+2/(β-1))+I(β)/β, decreasing in β, <=(4/7)(log(11/3)+I(7/4))<(4/7)(log(11/3)+4/11)<1. Other endpoint bounded above.
+- Interior maximum s_0: ϖ'(s)=exp(s-β)(s-1)s^(-2)(log((β+1)/(s-1))+I(β))-exp(s-β)/(s(s-1)), derivative zero gives
+(21.44) log((β+1)/(s_0-1))+I(β)=s_0/(s_0-1)^2.
+- ϖ''(s)=exp(s-β)(1/s-2/s^2+2/s^3)(log((β+1)/(s-1))+I(β))+exp(s-β)((2s-1)/(s^2(s-1)^2)-1/s^2-1/(s(s-1))).
+- [p. 275] By (21.44), ϖ''(s_0)=exp(s_0-β)(s_0^2+1-(s_0-1)^2-s_0(s_0-1))/(s_0^2(s_0-1)^2)=exp(s_0-β)s_0(3-s_0)/(s_0(s_0-1)^2) as printed. [note: second denominator lacks one s_0 relative to first expression; sign conclusion unaffected.]
+- At maximum ϖ''<=0, so s_0>=3. Again (21.44): ϖ(s_0)=exp(s_0-β)/(s_0-1)^2. exp(y)/(y-1)^2 increasing for y>=3, s_0<=β+2, hence <=exp(2)/(β+1)^2<=16 exp(2)/121<1. Positivity immediate.
+
+#### [p. 275] Convergence majorants
+- Choose δ>0 by (7/3)^δ=Υ^(-1/6).
+(21.45) E_+(s)=s^(-1)exp(-max(s-1,β)), E_-(s)=Υ^(1/2)exp(-s) (s>0).
+- With θ=Υ^(1/3), 0<θ<1, Lemma 21.7 gives
+(21.46) s^(-1)int_s^inf (t/(t-1))^δ E_+(t-1)dt<=θ E_-(s) (s>=β).
+(21.47) s^(-1)int_(max(s,β+1))^inf (t/(t-1))^δ E_-(t-1)dt<=θ E_+(s) (s>0).
+(21.48) E_(2r)(s)=E_-(s), E_(2r-1)(s)=E_+(s).
+- Induction in (21.32),(21.33), starting (21.28), yields
+(21.49) G_k(s)<<θ^k E_k(s)
+for odd k,s>0 and even k,s>=β.
+- [p. 276] Thus H_(2q-1),H_(2q) converge locally uniformly on s>0,s>=β, respectively. It suffices to show some C_1>0 with
+(21.50) h_q(y,s)<H_q(s)+C_1 E_q(s)(log y)^(-δ)
+for odd q,s>0 and even q,s>=β.
+
+#### [p. 276] Lemma 21.8
+- (21.50), Theorem 21.5, (21.39),(21.40) give sieve inequalities as stated; (21.51),(21.53),(21.54) from (21.41)-(21.43); (21.55) from (21.39),(21.40),(21.49),(21.45). Extend f_-=0 to 0<s<β since bound trivial there.
+- (21.55), continuity => f_±(s)>0 for s>s_0 some s_0>=β. If f_-(β)>=0, induction from (21.51),(21.53),(21.54) shows sf_±(s) strictly increasing on [β+k-1,β+k] and positive for s>β.
+(21.56) choose β minimizing inf{t>=0:f_-(s)>0 for all s>t} (sieving limit).
+- [p. 277] Prove (21.50) by induction on q. q=1 from (21.27),(21.34),(21.36). Suppose q>=2 and result for q-1.
+- (21.21),(21.22), induction: g_k(y,s)=0 for s>=β+k; g_k(y,s)<=V(y^(1/s))^(-1)sum_(p_k<...<p_1<y^(1/s))g(p_1...p_k) with g of (21.7).
+(21.57) g_k(y,s)=0 for s>=min(β+k,log y/log 2).
+(21.58) g_k(y,s)<=V(y^(1/s))^(-1)(1/k!)(sum_(p<y^(1/s))g(p))^k.
+- Restrict s<log y/log 2. For bounded y>=2,s>=1, (21.58) gives g_k<<C_2^k/k!, hence h_q<<sum_(k>s-β)C_2^k/k!<=C_1 E_q(s)(log y)^(-δ) if 2<=y<=y_0 with C_1=C_1(y_0), by (21.45),(21.48). May assume
+(21.59) y>y_0, s<log y/log 2.
+- For now assume
+(21.60) s>=β when q odd, s>=β+1 when q even.
+[note: opposite parity thresholds to those used in ensuing recursion on p. 278; retained.]
+- By (21.34),(21.35),(21.57),(21.58), h_(2r-1)+h_(2r)<=V(y^(1/s))^(-1)sum_(s-β<k<=2r)(sum_(p<y^(1/s))g(p))^k/k!.
+- [p. 278] For Y>=1, (21.26), Lemma 21.6 give h_q<=V(y^(1/s))^(-1)sum_(s-β<k<=2r)(Y sum_(p<y^(1/s))g(p))^k Y^(-k)/k! <<s^(-1)(log y)Y^(β-s) exp(Y(loglog y-log s+C)).
+- Y=s^(1/2), (21.59): h_q<E_q(s)(log y)^(-1) if s>=(loglog y)^3, hence (21.50). Remains s<w=(loglog y)^3. Prove stronger, some 0<θ_0<1:
+(21.61) h_q(y,s)<H_q(s)+θ_0 C_1 E_q(s)(log y)^(-δ).
+- Now suppose s>=β for even q, s>=β+1 for odd q. (21.21),(21.22),(21.34),(21.35): h_q(y,s)=V(y^(1/w))/V(y^(1/s))*h_q(y,w)+sum_(y^(1/w)<=p<y^(1/s)) g(p)V(p)/V(y^(1/s))*h_(q-1)(y/p,log y/log p-1) as printed. [note: recursion uses g(p), not ρ(p) of (21.21),(21.22); applying Lemma 21.6 subsequently requires ρ(p).]
+- By induction and high-s estimate <=(1+Cw/log y)w E_q(w)/(s log y)+sum_(y^(1/w)<=p<y^(1/s))g(p)V(p)/V(y^(1/s))*[H_(q-1)(log y/log p-1)+C_1 E_(q-1)(log y/log p-1)/(log(y/p))^δ].
+- H_(q-1),E_(q-1),s E_q(s) decreasing for s>=β. Lemma 21.6 as invoked gives <=s^(-1)int_s^w [H_(q-1)(t-1)+C_1 E_(q-1)(t-1)/((1-1/t)^δ(log y)^δ)]dt+(Cw^2/(s log y))[H_(q-1)(s-1)+C_1 E_(q-1)(s-1)/((1-1/s)^δ(log y)^δ)]+O(E_q(s)(log y)^(-1)).
+- By (21.32),(21.33),(21.36),(21.37) first integral without E term <=H_q(s).
+- [p. 279] (21.46)-(21.48): s^(-1)int_s^w C_1 E_(q-1)(t-1)(1-1/t)^(-δ)dt<=C_1 θ E_q(s); remaining boundary error <<E_q(s)(log y)^(-1/2) by (21.45),(21.48),(21.49). Thus (21.61) when (21.60) holds as asserted. [note: display omits (log y)^(-δ) from this integral because factored out above; parity condition noted at (21.60).]
+- For odd q=2k-1,0<s<=β+1, use (21.61) at β+1. (21.23),(21.25),(21.34): h_(2k-1)(y,s)=V(y^(1/(β+1)))/V(y^(1/s))*(1+h_(2k-1)(y,β+1))-1.
+- By (21.26),(21.61) <=-1+((β+1)/s)(1+C(β+1)/log y)(1+H_(2k-1)(β+1)+θ_0 C_1 E_(2k-1)(β+1)/(log y)^δ)<(β+1)/s+((β+1)/s)H_(2k-1)(β+1)-1+C_1 E_+(s)/(log y)^δ.
+- By (21.28),(21.32),(21.33),(21.36), first three terms equal H_(2k-1)(s). Thus (21.50).
+
+### [p. 279] 21.2.2 The differential delay equations
+- κ=1, f_± satisfy (21.51),(21.53)-(21.55). S_+(s)=f_+(s)+f_-(s)-2, S_-(s)=f_+(s)-f_-(s) => (s S_±(s))'=±S_±(s-1).
+- [p. 280] Differentiable for s>β,s!=β+1, continuous at β+1 and from right at β. Compare Buchstab w (7.38) and Dickman (7.4).
+(21.62) s φ'_±(s)=∓φ_±(s+1).
+- Associated I_±(s)=s S_±(s)φ_±(s)±int_(s-1)^s S_±(t)φ_±(t+1)dt.
+- φ_-(s)=s-1 solves minus case; define φ_+(s)=int_0^inf exp(-(sx+int_0^x (exp(-y)-1)/y dy))dx as printed. [note: inner exp(-y)-1 with outer minus gives opposite sign to formula on p. 282 involving 1-exp(-y); claimed bounds below fit latter.]
+- Text says φ_+ differentiable for s>0 and solves (21.62), 1/(s+1)<φ_+(s)<1/s. S_±(s)<<exp(-s) by (21.55). I'_±(s)=0 for s>β+1, I_±(s)->0 as s->inf.
+(21.63) s S_±(s)φ_±(s)∓int_(s-1)^s S_±(t)φ_±(t+1)dt=I_±(s)=0 (s>=β+1).
+[note: sign ∓ in printed (21.63) is opposite to ± in definition of I_±; following calculations use original definition.]
+- Hence (β+1)S_-(β+1)β=int_β^(β+1)t S_-(t)dt=[t S_-(t)φ_-(t)]_β^(β+1)-int_β^(β+1)(t S_-(t))'φ_-(t)dt.
+- [p. 281] β<t<β+1: (t S_-(t))'=-f_+(t-1)=-(β+1)f_+(β+1)/(t-1). Thus β S_-(β)(β-1)=int_β^(β+1)(β+1)f_+(β+1)dt=(β+1)f_+(β+1).
+- β S_-(β)=β(f_+(β)-f_-(β))=(β+1)f_+(β+1)-β f_-(β). Hence β f_-(β)=(β-2)(β+1)f_+(β+1) as printed. [note: elimination of displayed identities produces an extra β-1 factor multiplying β f_-(β); zero/sign threshold unchanged.]
+- (21.51),(21.53),(21.54) => f_-(s)>f_-(β) for s>β as asserted; (21.56) gives optimal β=2, assumed thereafter.
+- Evaluate 3 f_+(3). ν(s)=sφ_+(s)+int_s^(s+1)φ_+(t)dt, ν'(s)=0, limit at inf=1, so 2φ_+(2)+int_2^3 φ(t)dt=1 (φ written without +).
+- (21.63) as used: 3 S_+(3)φ_+(3)=-int_2^3 S_+(t)φ_+(t+1)dt=int_2^3 t S_+(t)φ'_+(t)dt=[t S_+(t)φ_+(t)]_2^3-int_2^3(t S_+(t))'φ_+(t)dt.
+- [p. 282] Since (tf_+(t))'=0 for t<3, 2 S_+(2)φ_+(2)=-int_2^3(tf_+(t)+tf_-(t))'φ_+(t)dt+2int_2^3φ_+(t)dt=-int_2^3 f_+(t-1)φ_+(t)dt+2(1-2φ_+(2)).
+- Thus (2f_+(2)-4)φ_+(2)=-int_2^3 (3f_+(3)/(t-1))φ_+(t)dt+2-4φ_+(2)=3f_+(3)int_2^3 φ'_+(t-1)dt+2-4φ_+(2). Therefore 3f_+(3)φ_+(2)=3f_+(3)(φ_+(2)-φ_+(1))+2 => 3f_+(3)φ_+(1)=2.
+- For s>0, (sφ_+(s))'=φ_+(s)-φ_+(s+1), hence φ_+(1)=lim_(s->0+)(φ_+(s)-(sφ_+(s))')=lim_(s->0+)int_0^inf s exp(log x-sx-int_0^x (1-exp(-y))/y dy)dx.
+- By (C.11), C_0=-Γ'(1)=-int_0^inf log(y)exp(-y)dy. Split at x, integrate -int_0^x log(y)d(1-exp(-y))+int_x^inf log(y)d(exp(-y)) by parts: C_0=-log x+int_0^x (1-exp(-y))/y dy-int_x^inf exp(-y)/y dy.
+- [p. 283] Substitute: φ_+(1)=lim_(s->0+)int_0^inf s exp(-sx-C_0-int_x^inf exp(-y)/y dy)dx=lim_(s->0+)int_0^inf exp(-t-C_0-int_(t/s)^inf exp(-y)/y dy)dt=exp(-C_0). Thus 3f_+(3)=2exp(C_0).
+
+#### [p. 283] 21.2.1 Exercises (number as printed; statements, proofs not supplied)
+1. 0<κ<=1, 1<=β<=1+κ for 0<κ<=1/2 and 1+(2κ-1)^2<=β<=1+κ for 1/2<=κ<=1. Let ρ(s)=κ exp(s)s^(-κ)(s+1)^(κ-1)int_s^inf κt^(κ-1)(t-1)^(-κ)exp(-max(β,t-2))dt. Prove sup_(s>=β)ρ(s)<1.
+2. κ=1/2, (21.41)-(21.43), f_±(s)=1+O(exp(-s)) as s->inf, f_-(s)=0 for s<β. Let S_+(s)=f_+(s)+f_-(s)-2, S_+(s)=f_+(s)-f_-(s) as printed [note: second S_+ should correspond to S_-].
+- (a) For s>β prove (s^(1/2)S_±(s))'=±(1/2)s^(-1/2)S_±(s-1), s S'_±(s)=-(1/2)S_±(s)±(1/2)S_±(s-1). [note: as in κ=1 case, plus equation generally needs s>β+1.]
+- (b) For s>0 prove (sφ_±(s))'=(1/2)φ_±(s)∓(1/2)φ_±(s+1) satisfied by [p. 284] φ_+(s)=int_0^inf exp(-sx-(1/2)int_0^x (1-exp(-u))/u du)dx, φ_-(s)=1 respectively, φ_+(s)~1/s as s->inf.
+- (c) For s>=β, I_±(s)=s S_±(s)φ_±(s)±(1/2)int_(s-1)^s S_±(t)φ_±(t+1)dt, prove I_±(s)=0.
+- (d) Prove βf_-(β)=(β+1)^(1/2)f_+(β+1)(β-1)^(1/2), optimal β=1.
+- (e) β=1, ν(s)=sφ_+(s)+(1/2)int_s^(s+1)φ_+(t)dt. Show ν(s)=1 and s(f_+(s)+f_-(s))φ_+(s)+int_(s-1)^s (1/2)(f_+(t)+f_-(t))φ_+(t+1)dt=2, f_+(1)=2/φ_+(1).
+- (f) Prove φ_+(1)=exp(-C_0/2)Γ(1/2), f_+(s)=s^(-1/2)(2exp(C_0)/π)^(1/2) (s<=2).
+
+### [p. 284] 21.3 The linear sieve
+
+#### [p. 284-285] Theorem 21.9
+- Lemma 21.8 and §21.2.2 with optimal β=2, normalization 3 f_+(3)=2exp(C_0) give (21.64),(21.65),(21.67)-(21.69) as stated. Integrate delay equations to obtain (21.66); f_+ then differentiable also at 3.
+- Further explicit formulas:
+(21.70) f_+(s)=2exp(C_0)s^(-1)(1+int_3^s log(u-2)/(u-1) du) (3<=s<=5).
+(21.71) f_-(s)=(2exp(C_0)/s)(log(s-1)+int_4^s (log(u-3)/(u-2))log((s-1)/(u-1))du) (4<=s<=6).
+[note: proof of (21.71) not separately supplied; printed integrand/limits retained.]
+- Asymptotic formula when s large follows from (21.69); for small s next section shows best possible.
+
+#### [p. 285] Corollary 21.10
+- (21.19), hypothesis bound R*, (21.69), and Theorem 21.9.
+
+#### [p. 286] 21.3.1 Exercises (statements, proofs not supplied)
+1. (Vaughan 1976; Iwaniec 1978b) a in Z,n in N,n>1,X>=2,P=prod_(p<X)p, T(h,n)=sum_(m=a+1..a+h,(m,n)=1)1, S(h,X)=sum_(m=a+1..a+h,(m,P)=1)1.
+- (a) Prove S(h,X)<=T(h,n)+ω(n)(h/X+1).
+- (b) As §7.3 let g(n) least length such that any g(n) consecutive integers contain at least one coprime to n. Prove g(n)<<ω(n)^2(log(2ω(n)))^4.
+2. Odd prime p, G(p) least positive primitive root mod p. Prove GRH implies G(p)<<(log p)^(6+ε).
+
+### [p. 286] 21.4 The Selberg examples
+
+#### [p. 287] Optimality of the sieve
+- T_-(X,z)+T_+(X,z)=2Φ(X,z), T_-(X,z)-T_+(X,z)=2Ξ(X,z), Ξ(X,z)=sum_(n<=X,(n,P(z))=1)λ(n). Φ counts integers composed of primes >=z, asymptotics by Buchstab w(log X/log z); Ξ also satisfies Buchstab-type recurrence, related to Dickman ρ. Theorem 7.11 suffices for Φ when log X/log z<<1.
+- (21.55) f_±(log X/log z)=1+O(exp(-log X/log z)); upper/lower bounds asymptotic when z<=exp((log X)^(2/3)). For s>=2+δ, f_-(s)≍1; for s>=1, f_+(s)≍1. Parity problem: sieve unable in general to distinguish odd/even total number of prime factors.
+- Put y=X exp(-(loglog X)^3), R(m)=sum_(n<=X,m|n)a_±(n)-Xρ(m), [p. 288] ρ(m)=1/m. sum_(m<=y)|R(m)|<=y+sum_(m<=y)sum_(l<=X/m)λ(l) as printed. [note: absolute value of inner Liouville sum missing in display; subsequent estimate used in modulus.]
+- Exercise 6.2.11: sum_(l<=X/m)λ(l)<<Xm^(-1)exp(-c(log(X/m))^(1/2))<<Xm^(-1)exp(-c(loglog X)^(3/2)).
+(21.72) sum_(m<=y)|R(m)|<<X(log X)^(-3).
+- f_±(s)=f_±(log X/log z)+O((log X)^(-1/2)). Theorem 21.9 would give XV(z)f_-(log X/log z)(1+O((log X)^(-δ)))+O(X(log X)^(-3/2))<=T_±(X,z)<=XV(z)f_+(log X/log z)(1+O((log X)^(-δ)))+O(X(log X)^(-3/2)) as printed. Theorem 21.11 shows f_- cannot increase, f_+ cannot decrease.
+
+#### [p. 288] Theorem 21.11
+- Start range
+(21.73) X^(1/2)<z<=X/log X.
+(21.74) T_±(X,z)=1∓λ(1)+sum_(z<p<=X)(1∓λ(p)).
+- Hence T_±=(1±1)X/log X+O(X/(log X)^2)=(1±1)XV(z)exp(C_0)log z/log X+O(X/(log X)^2) by PNT, Mertens.
+[p. 289]
+(21.75) T_±(X,z)=XV(z)f_±(log X/log z)+O(X/(log X)^2).
+- Adapt Lemma 21.2, λ(p)=-1: if 2<=z<=w,
+(21.76) T_±(X,z)=T_±(X,w)+sum_(z<=p<w)T_∓(X/p,p).
+- Aim for all X>X_0, integers 3<=k<=(log X)^(1/3)+1, X^(1/k)<z<=X^(1/(k-1)):
+(21.77) T_±(X,z)-XV(z)f_±(log X/log z) Big)<=CXk^3 loglog X/(log X)^2.
+[note: printed unmatched "Big)" and no absolute value on LHS; intended error bound used below.]
+- If X^(1/(k+1))<z<=p<X^(1/k), then (X/p)^(1/k)<=p<(X/p)^(1/(k-1)). For k=2, gap where (X/p)/log(X/p)<p<=X/p, because (21.73) excludes it.
+- Treat (X/log X)^(1/2)<=z<=X^(1/2) separately: difference from (21.74) comprises additional pairs z<=p_1<=p_2<=X/p_1, contribution sum_(p_1,p_2)(1∓1)<<sum_(z<p<=X^(1/2)) X/(p log X)<<X loglog X/(log X)^2. Thus analogous base estimate.
+- [p. 290] Remains X^(1/3)<=z<w=(X/log X)^(1/2). For z<=p<=w, X^(1/3)<=p<(X/log(X/p))^(1/2), so (X/p)^(1/2)<=p<(X/p)/log(X/p); apply (21.75) with X/p,p and above base estimate at w.
+(21.78) T_±(X,z)=XV(w)f_±(log X/log w)+sum_(z<=p<w)Xp^(-1)V(p)f_∓(log X/log p-1)+O(X loglog X/(log X)^2).
+
+#### [p. 290] Lemma 21.12
+- Partial summation: prime sum in lemma =sum_(z<=p<w)V(p)p^(-1)[f_∓(log X/log w-1)+int_p^w f'_∓(log X/log u-1)log X/(u(log u)^2)du].
+- Swap sum,integral and (21.24): =(V(z)-V(w))f_∓(log X/log w-1)+int_z^w (V(z)-V(u))f'_∓(log X/log u-1)log X/(u(log u)^2)du.
+- Mertens Theorem 2.7(e): V(w)=V(z)(log z/log w)(1+O(1/log z)).
+- [p. 291] Thus source writes above as V(z)(1+O(1/log z))*[(1-log w/log z)f_∓(log X/log w-1)+int_z^w (1-log z/log u)f'_∓(log X/log u-1)log X/(u(log u)^2)du]. [note: first log ratio inverted relative to preceding Mertens formula.]
+- t=log X/log u changes integral to int_(log X/log w)^(log X/log z)(1-t log z/log X)f'_∓(t-1)dt. Integrate by parts, (21.67),(21.68), yielding prime sum V(z)(1+O(1/log z))*(log z/log X)int_(log X/log w)^(log X/log z) f_∓(t-1)dt=V(z)(1+O(1/log z))*(f_±(log X/log z)-(log z/log w)f_±(log X/log w)).
+- Hence add V(w)f_±(log X/log w): result V(z)f_±(log X/log z)(1+O(1/log z))+O((V(z)/log w)f_±(log X/log w)). Use monotonicity of sf_±(s) to absorb last error, concludes lemma.
+
+#### [p. 291] Theorem 21.11 (continued)
+- Lemma 21.12 on (21.78) proves (21.77) for k=3. Assume (21.77) for some 3<=k<=(log X)^(1/3); X^(1/(k+1))<z<=X^(1/k); w=X^(1/k). For z<=p<w, (X/p)^(1/k)<=p<(X/p)^(1/(k-1)).
+- Apply inductive (21.77) to X,w and X/p,p in (21.76). Then T_±(X,z)-XV(w)f_±(log X/log w)-sum_(z<=p<w)(X/p)V(p)f_∓(log X/log p-1)<=CXk^3 loglog X/(log X)^2+sum_(z<=p<w)CXk^3 loglog X/(p(log(X/p))^2) as printed.
+- [p. 292] Lemma 21.12: T_±(X,z)-XV(z)f_±(log X/log z)<=CXk^3 loglog X/(log X)^2+C_1 X(k+1)^2/(log X)^2+(C_1 k^5 loglog X/((k-1)^2(log X)^2))(1/k+k/log X). [note: last displayed summand in source lacks factor X; bounds written one-sided as at (21.77).] For k<=(log X)^(1/3), suitable C yields (21.77) for k+1.
+- For exp((log X)^(2/3))<=z<=X/log X, (log z)^(5/3)>=(log X)^(10/9). Choose k with k-1<log X/log z<=k, then k<(log X)^(1/3)+1. (21.77) gives error <<X(log X)loglog X/(log z)^3<<X/(log z)^(4/3), proving theorem as stated.
+
+#### [p. 292] 21.4.1 Exercises (statements, proofs not supplied)
+1. Let a_±,S(A^±,P,z),T_±(X,z),V(z) as Theorem 21.11, κ in N. Define a_±^(κ)(n)=sum_(n_1...n_κ=n)prod_(i=1..κ)a_±(n_i), A_±^(κ)=sum_(n in Z)a_±^(κ)(n), X_κ=X^κ, T_±^(κ)(X_κ,z)=S(A_±^(κ),P,z).
+- (a) Multiplicative ρ_κ(p^r)=1-(1-1/p)^κ for r=1, 0 for r>1. Prove sum_(p<=z)ρ_κ(p)log p=κ log z+O(1). [p. 293] Some C_κ>0, 2<=w<z => prod_(w<=p<z)(1-ρ_κ(p))^(-1)<(log z/log w)^κ(1+C_κ/log w), i.e. (21.26).
+- (b) Prove T_±^(κ)(X_κ,z)=S(A^±,P,z)^κ=T_±(Z,z)^κ as printed. [note: Z not defined here, X used in theorem.]
+- (c) exp((log X)^(2/3))<=z<=X/log X, f_±^(1)(s) functions satisfying (21.64)-(21.68). Prove T_±^(κ)(X_κ,z)=X_κ V_κ(z)[f_±^(1)(log X_κ/(κ log z))]^κ+O(X_κ(log z)^(-κ-1/3)), V_κ(z)=prod_(p<z)(1-ρ_κ(p)).
+- (d) A_±^(κ)(m)=sum_(n,m|n)a_±^(κ)(n). κ>1,m squarefree: prove A_±^(κ)(m)=sum_(u|m)sum_(v|m/u)µ(v)A_±^(1)(uv)A_±^(κ-1)(m/u), ρ_κ(m)=sum_(u|m)sum_(v|m/u)µ(v)ρ_1(uv)ρ_(κ-1)(m/u).
+- (e) R_κ(m)=sum_(n<=X,m|n)a_±^(κ)(n)-X_κρ_κ(m) as printed. [note: convolution support extends to X_κ; n<=X printed here and in following correspondence.] [p. 294] If κ>1,m squarefree prove |R_κ(m)|<=sum_(uv|m)(|R_1(uv)||R_(κ-1)(m/u)|+|R_1(uv)|X_(κ-1)ρ_(κ-1)(m/u)+X_1ρ_1(uv)|R_(κ-1)(m/u)|).
+- (f) y=X exp(-(loglog X)^3). Prove some c_κ>0 gives sum_(m<=y)µ(m)^2|R_κ(m)|<<_κ X_κ exp(-c_κ(loglog X)^(3/2)), so X_κρ_κ(m) corresponds to sum_(n<=X,m|n)a_±^(κ)(n) as printed. Hint (21.72).
+- (g) Deduce f_±=f_±^(κ) satisfying inequalities (21.8) in dimension κ in N necessarily f_-^(κ)(s)<=f_-^(1)(s/κ)^κ, f_+^(1)(s/κ)^κ<=f_+^(κ)(s) for s>κ. In particular f_-^(κ)(s)=0 (s<=2κ), s^κ f_+^(κ)(s)>=2^κ exp(C_0 κ)κ^κ (κ<s<=3κ), using monotonicity S(A_-^(κ),P,w)<=S(A_-^(κ),P,z) for w>=z. Thus general upper bound from Selberg/Thm 19.12 (Exercise 19.2.8 as cited) and nontrivial range of lower bound cannot be much improved even in large dimension.
+
+[p. 294] Section boundary: Exercise 21.4.1(1g) above and its comment complete §21.4; resume at §21.5 on this PDF page. Progress line counts fully covered pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -2080,6 +2348,8 @@ when Q<=x^(1/2+δ) for some small δ>0, with conditions including 0<|a_1|<=x^(1+
 
 [p. 246] Numerical prime-gap bounds recorded in Notes: Rankin (1950) 0.5860...; Bombieri–Davenport (1966) (2+sqrt(3))/8=0.466506...; Pil'tai (1972) 0.4571...; Huxley (1973,1977) 0.4463...,0.4425...; Maier (1988) 0.2484.... Source describes analytic methods, not numerical experiments. [p. 264] Exercise 21.1.1(3) uses explicit J,H giving 0.466506.... No computational algorithm, range or runtime reported in §§20.4–21.1.
 
+[p. 273-275] Explicit inequalities for Υ(β)<1 for 7/4<=β<=3, including 16exp(2)/165 and 16exp(2)/121; these are analytic estimates, not numerical experiments. [p. 281-285] Optimal β=2 and normalization 3f_+(3)=2exp(C_0), analytic explicit formulas (21.64)-(21.71); no computational algorithm, runtime, or search range reported in §§21.2–21.4.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -2107,6 +2377,8 @@ when Q<=x^(1/2+δ) for some small δ>0, with conditions including 0<|a_1|<=x^(1+
 
 [p. 239] Seek asymptotic rather than upper bound for mean-square progression error. [p. 245-246] Distribution beyond level 1/2 when max or absolute values relaxed; Elliott–Halberstam level 1. Incomplete Kloosterman sums and Zhang's special moduli yield extensions under restrictions, as stated in source. [p. 246] Unconditional prime-gap bound improves earlier GRH arguments by dropping nonnegative term; Ch.22 supersedes historical bounds.
 [p. 247] Hooley variance conjecture, Fiorilli's proposed range, Fiorilli–Martin obstruction near loglog x; conditional results and generalizations as in Notes. [p. 253] LP duality pairs best sieve bounds with extremal sequences; only a few optimal pairs known (§21.4). [p. 257-259] Sieve dimension κ, weaker density assumption, heuristic differential-delay equations (21.9),(21.10) and asymptotic f_±~1 motivate Rosser–Iwaniec. [p. 261] ρ(p)=1 means almost no elements survive; main-term model uses ρ(p)<1. [p. 265-266] Exercise 6 constructs a small-level Brun approximation with error O((log z)^(-10)) plus power error.
+
+[p. 266-267] Rosser–Iwaniec method adaptable to all κ, optimal for κ=1/2 and 1 as stated; for κ>1 authors know no interesting applications where other methods do not work more effectively. Choice of β optimizes lower bound range; y controls R*. [p. 272-273] General convergence approximation (21.38), proved in detail only for κ=1. [p. 276,281] Sieving limit defined by (21.56); optimal β=2 in dimension 1. [p. 283-284] Exercise extends to dimension 1/2 with β=1. [p. 285] For large s get asymptotic from (21.69), for small s sharp upper/lower bounds instead. [p. 287-288] Selberg examples demonstrate parity obstruction and sharpness: f_- cannot be increased, f_+ cannot decreased. [p. 294] Convolutions show limits of bounds in higher integer dimension as well.
 
 ## Cites
 
@@ -2201,3 +2473,10 @@ when Q<=x^(1/2+δ) for some small δ>0, with conditions including 0<|a_1|<=x^(1+
 [p. 246-247] MBB63a Barban 1963, DH66 Davenport–Halberstam 1966, PXG67a Gallagher 1967, HLM70,HLM71a Montgomery 1970,1971, CH74,CH75 Hooley 1974,1975: variance bounds and inversion; H&S17 Harper–Soundararajan 2017, B&F23 Bretèche–Fiorilli 2023: lower bounds. CH74,CH02 Hooley 1974,2002: conjecture; DF15 Fiorilli 2015: range conjecture; F&M23 Fiorilli–Martin 2023: larger variance; GV96 Goldston–Vaughan 1996: GRH results.
 [p. 251-257] FI10 Friedlander–Iwaniec 2010: sieve reference; §3.1 Brun, §3.2 Selberg: weights; §H.2 LP duality; Selberg 1947: Theorem 21.1; Theorem 19.13: comparison with large sieve. [p. 258] Theorem 2.7(e) Mertens: V(z); Buchstab 1938 and Theorem 7.11: Lemma 21.2.
 [p. 263-266] (3.18): coprime reciprocal totient lower bound; Corollary 3.14, Theorem 3.10, (20.28): twin-prime constant; (20.35): Exercise 21.1.1(3); (21.6): Brun indicators in Exercise 6.
+
+[p. 266-268] Theorems 21.3,21.4, (21.11)-(21.15): stopped products and one-sided sieve; [p. 269-273] (21.24),(21.26), Lemma 21.6: recursive discrete weights and continuous integrals; (21.9),(21.10): heuristic delay equations.
+[p. 273-279] Lemma 21.7: contraction; (21.21)-(21.28),(21.32)-(21.37),(21.45)-(21.49): proof of (21.50); Lemma 21.6: prime-sum estimate.
+[p. 280-283] (7.38): Buchstab differential-delay equation; (7.4): Dickman comparison; (C.11): Euler constant/gamma integral for normalization.
+[p. 284-285] Lemma 21.8 and §21.2.2: linear sieve; [p. 286] RV76 Vaughan 1976, HI78b Iwaniec 1978b: Exercise 21.3.1(1), Jacobsthal function (§7.3).
+[p. 286-288] Selberg: extremal examples, parity problem; §1.3: Liouville function; §7.2, Theorem 7.11: Buchstab asymptotic; Lemma 21.2: recursion; Exercise 6.2.11: Liouville sum for (21.72); Theorem 21.9: sharpness comparison.
+[p. 288-292] PNT and Mertens (Theorem 2.7(e)): base case and Lemma 21.12; (21.24),(21.67),(21.68): integration and prime summation; Lemma 21.2: (21.76). [p. 292-294] (21.72): convolution remainder bound; (21.8),(21.26),(21.64)-(21.68): higher-dimensional extremal examples; Theorem 19.12 and Exercise 19.2.8 as cited: upper-sieve comparison.
