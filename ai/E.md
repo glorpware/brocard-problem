@@ -12,3 +12,4 @@ E1.11–13: squared unit-triple abc bound yields n!<4K²P(n)³≤4K²64ⁿ. Boun
 E1.18–21 derived: binary forms with factorial divisibility. Positive defect gives uniform finiteness under abc; at zero defect height exceeds every fixed power of n!. The four-square boundary occurs unconditionally on y²=x³−36x. See branches/E-factorial-binary-forms.md.
 E1.22–28: announced cutoff; slope-two criterion; log mass at simple primes; two factorial valuations force a prime > (1.24245−o(1))n. See docs/conditional-synthesis.md.
 E3.4–6: factorial orders, narrow class numbers and GRH mean. See E-factorial-orders.md.
+E1.29–42: sharp explicit cutoff and constants at 110000 and 10^9; quadratic-lift classification; optional numerical abc comparisons; upper-bound transfer to partial factorial valuations. See docs/reducing-the-upper-bound.md.

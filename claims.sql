@@ -712,6 +712,20 @@ INSERT INTO "claims" VALUES('I3.8',8,'Five hundred consecutive independent Wilso
 INSERT INTO "claims" VALUES('B3.12',12,'Polynomial Jacobi probes specialize at minus one','derived','The Jacobi probe from P(n,n!) equals the one from P(n,−1), using positive odd parts. A positive quadratic modulus below (n+1)² isolates at most one prime >n.','B-quadratic-probes.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B3.13',13,'Simultaneous failures of Wilson and quadratic probes','derived','A fixed Wilson window and finitely many n²+a⁴ probes admit infinitely many common residue-one indices. For n²+1 and width o(log X), a positive dyadic proportion of nonsolutions pass all probes unconditionally.','B-quadratic-probes.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B3.14',14,'A finite comparison of moving quadratic and Wilson probes','computed','For 41≤n≤2000 six quadratic moduli give negative symbols at 1855 indices; combined with the width-eight Wilson window they cover 1901 of 1960.','B-quadratic-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.29',29,'Two-sided resolution of the announced adjacent-triple cutoff','derived','At T=2^90 and M=2^T, every solution under the stated rational abc satisfies n<2M/(T−96.213475204445). The necessary height test passes below U− and fails above U+, with relative separation <20001/T³.','E-abc-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.30',30,'Sufficient abc constants at two verified frontiers','derived','The sharp decimal exponent for sqrt(n!)/(2P_n²) on n>110000 is 158162 and on n>10^9 is 3414290746. For slopes 1 to 2 the latter minimum changes from index 10^9+1 to 10^9+9 at one explicit crossing.','E-abc-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.31',31,'A closed-form index bound from a proposed constant and slope','derived','For b≤CP_n^s, H=2log C+log4−1 and c=1.00000075, every solution satisfies n<H/W₀(H exp(−1−2sc)).','E-abc-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.32',32,'Radical cost of fixed polynomial substitutions','derived','An ABC polynomial lift of degree d retaining only the radical of X(X+1) introduces at least d−1 uncontrolled radical degrees. At slope two all nonlinear lifts have nonpositive surviving height coefficient in the degree-only comparison.','E-abc-polynomial-lifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.33',33,'Smaller cutoff for a root with small radical','derived','If rad(m)^3≤m, announced exponent-two abc gives n<3M/(2(T−98)). Above that endpoint a root has a prime q>n of multiplicity one or two.','E-abc-polynomial-lifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.34',34,'Three forced outside primes from the borderline quadratic lifts','derived','Beyond (3M+6)/(2(T−98)), each of m−3,m,m+3 must have its own outside prime of multiplicity one or two. The three factors exhaust the quadratic substitutions with one uncontrolled degree.','E-abc-polynomial-lifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.35',35,'Baker’s additional explicit conjecture implies the exact classification','derived','Assuming Baker’s explicit abc conjecture, the power comparison leaves 35 candidate n≥4, all ≤47, and only 4,5,7 solve the equation.','E-abc-numerical-hypotheses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.36',36,'Index limit from the 2022 numerical Szpiro product inequality','derived','Conditional on the separate 2022 IUT-dependent product inequality at epsilon one, n≤26380143507842888441252793716.','E-abc-numerical-hypotheses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.37',37,'The plane-curve Mordell bound on rescaled factorial twists','derived','For all q≥5 and rational diagonal rescalings, the MordellPlaneCurves bound on y²=d x^q+1 cannot exclude an index in the still open range below 2^(2^90).','E-abc-numerical-hypotheses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.38',38,'Product-error cutoffs on factorial triples','derived','Assuming Zhou’s additional coefficient-eight product inequality the last comparison survivor is 2721. Coefficients 55 beyond 110000 or 5023 beyond 10^9 suffice on the restricted family.','E-abc-numerical-hypotheses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.39',39,'Effective cutoff from a moving prefix of factorial valuations','derived','For n-smooth neighbours carrying at least the factorial valuations at p≤sqrt(n), announced abc forces n<4M/(T−108). For the prefix through n/log₂n the bound is n<2M/(T−185).','E-abc-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.40',40,'Explicit cutoffs from two, ten or eleven factorial prime powers','derived','For n-smooth neighbours with the prescribed depths, the primes 2,3 give n<70log₂K₈, primes through 29 give n<54M, and primes through 31 give n<10M.','E-abc-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.41',41,'The upper half of the primes can be discarded at zero cost','derived','Factorial lower valuations through n/2 in n-smooth neighbours suffice to transfer exactly the comparison (1+sqrt(1+n!))/2≤CP_n^s from b≤C rad(ab)^s for C,s≥1.','E-abc-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.42',42,'Height obstructions for the direct subspace and quadratic Pell encodings','derived','The rank-two subspace estimate reaches its approximation exponent at (a,b), but no remaining index can meet the archive height threshold. In the Pell-unit encoding all odd-prime radical savings return in the normalized discriminant.','E-abc-numerical-hypotheses.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -761,6 +775,8 @@ INSERT INTO "computations" VALUES(86,'A6.38','149 norm-one units, 0≤u,v≤4','
 INSERT INTO "computations" VALUES(87,'A6.39','11 squarefree D, p=2,3, levels 1 through 4','count proper form classes via even continued-fraction steps','least-unit local rank and conductor formula','66 adjacent class-number ratios agree.','2026-12-08');
 INSERT INTO "computations" VALUES(88,'I3.8','8≤j≤507 (plus two control intervals)','elimination over F₂ of unramified prime-character columns','strip common prime factors by gcd and test residual products with integer square roots','Both prove rank 500. 499 private rows; 500 pivots by prime 5501.','2026-12-08');
 INSERT INTO "computations" VALUES(89,'B3.14','41≤n≤2000, six shifts, 11760 comparisons','Jacobi evaluation of two polynomial representatives','factor the quadratic modulus then use direct factorials and Euler criteria','1855 versus 896 indices; 1901 in union, 59 missed.','2026-12-08');
+INSERT INTO "computations" VALUES(90,'E1.30','Two prefix endpoints, 210 candidate indices per endpoint, slopes 1, 3/2 and 2','weighted floor-quotient sieve with integer interval logarithms; exact running prime-step ratios','exact GMP primorial and directed MPFR logs; independent products in the window','All six exponents and individual minimizers agree; unique slope-two minimum beyond 10^9 at 1000000009.','2026-12-08');
+INSERT INTO "computations" VALUES(91,'E1.38','4≤n<3000 and three analytic endpoints','direct exact products and Decimal logs','atanh interval log sums and trial division','Same decisions at all 2996 indices. Last survivor 2721.','2026-12-08');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1298,6 +1314,29 @@ INSERT INTO "dependencies" VALUES('I3.8','I3.2');
 INSERT INTO "dependencies" VALUES('B3.13','B3.5');
 INSERT INTO "dependencies" VALUES('B3.13','B3.6');
 INSERT INTO "dependencies" VALUES('B3.14','B3.12');
+INSERT INTO "dependencies" VALUES('E1.29','E1.22');
+INSERT INTO "dependencies" VALUES('E1.30','E1.23');
+INSERT INTO "dependencies" VALUES('E1.30','P2.1');
+INSERT INTO "dependencies" VALUES('E1.30','P4');
+INSERT INTO "dependencies" VALUES('E1.30','R3.23');
+INSERT INTO "dependencies" VALUES('E1.31','E1.23');
+INSERT INTO "dependencies" VALUES('E1.32','E1.22');
+INSERT INTO "dependencies" VALUES('E1.33','E1.22');
+INSERT INTO "dependencies" VALUES('E1.34','E1.32');
+INSERT INTO "dependencies" VALUES('E1.34','E1.33');
+INSERT INTO "dependencies" VALUES('E1.35','P1');
+INSERT INTO "dependencies" VALUES('E1.36','E1.22');
+INSERT INTO "dependencies" VALUES('E1.37','E1.22');
+INSERT INTO "dependencies" VALUES('E1.38','P2.1');
+INSERT INTO "dependencies" VALUES('E1.38','P4');
+INSERT INTO "dependencies" VALUES('E1.38','R3.23');
+INSERT INTO "dependencies" VALUES('E1.39','E1.22');
+INSERT INTO "dependencies" VALUES('E1.39','E1.26');
+INSERT INTO "dependencies" VALUES('E1.40','E1.28');
+INSERT INTO "dependencies" VALUES('E1.41','E1.26');
+INSERT INTO "dependencies" VALUES('E1.41','E1.29');
+INSERT INTO "dependencies" VALUES('E1.42','E1.22');
+INSERT INTO "dependencies" VALUES('E1.42','A6.1');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1378,6 +1417,20 @@ INSERT INTO "reviews" VALUES(63,'I3.7','hostile-referee','passed','ChatGPT, inde
 INSERT INTO "reviews" VALUES(64,'I3.8','hostile-referee','passed','ChatGPT, independent squareclass and character review','2026-12-08','Verified the translation to n=p−1−j, both rank certificates and the prime density conclusion.');
 INSERT INTO "reviews" VALUES(65,'B3.12','hostile-referee','passed','ChatGPT, independent synthesis review','2026-12-08','Verified reciprocity, unit supplements, zero-symbol cases and uniqueness of an outside prime with multiplicity.');
 INSERT INTO "reviews" VALUES(66,'B3.13','hostile-referee','passed','ChatGPT, independent synthesis review','2026-12-08','Verified the two quadratic factorizations, CRT construction, common prime powers, zero-density exceptions and Harman’s dyadic estimate.');
+INSERT INTO "reviews" VALUES(67,'E1.29','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Re-derived the residual g(U), both error signs, the decimal rounding and irrelevance of the larger archive parameters.');
+INSERT INTO "reviews" VALUES(68,'E1.30','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked the stride inequality and all earlier and later competitors at slope two. An independent segmented sieve reproduced the six floors and two-index crossing.');
+INSERT INTO "reviews" VALUES(69,'E1.31','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked positivity, the inverse branch, the monotonicity domain and strict inequality.');
+INSERT INTO "reviews" VALUES(70,'E1.32','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked characteristic-zero Wronskian, normalization at integer arguments, constants from coprimality and the Pell support count.');
+INSERT INTO "reviews" VALUES(71,'E1.33','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked the direct abc triple, power inequality, prime locations and dyadic comparison.');
+INSERT INTO "reviews" VALUES(72,'E1.34','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked all degree patterns, the arithmetic-progression classification, pairwise gcds and both shifted radical inequalities.');
+INSERT INTO "reviews" VALUES(73,'E1.35','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked transference from Baker, cited conditional power bound, tail, integer candidates and finite square tests.');
+INSERT INTO "reviews" VALUES(74,'E1.36','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked factor 64, exclusion of the radical arm, outward factorial enclosures and the signs at adjacent integers.');
+INSERT INTO "reviews" VALUES(75,'E1.37','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked genus, leading coefficient valuation at each top-band prime, and the coordinate-to-coefficient height ratio.');
+INSERT INTO "reviews" VALUES(76,'E1.38','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked log L outside the square root against the source, monotonicity and an independent 70-digit evaluation of the full finite window.');
+INSERT INTO "reviews" VALUES(77,'E1.39','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Independent reviews checked the multinomial transfer, both integer cutoffs, the prime-count interpretation and the nonfactorial example.');
+INSERT INTO "reviews" VALUES(78,'E1.40','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked the uniform Legendre error, slopes and margins giving factors 69.7442, 53.9462 and 9.9236 or less.');
+INSERT INTO "reviews" VALUES(79,'E1.41','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Verified the upper-band squarefree contribution vanishes in the excess, the monotone product and the quadratic root; checked an explicit nonfactorial example.');
+INSERT INTO "reviews" VALUES(80,'E1.42','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked the finite and infinite normalized products, field and parameter constants, projective hyperplane height, quadratic discriminants and the contribution above 2.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1748,4 +1801,21 @@ INSERT INTO "sources" VALUES(965,'E3.4','paper','Kopp and Lagarias, Unit-generat
 INSERT INTO "sources" VALUES(966,'E3.5','paper','Granville and Soundararajan, The distribution of values of L(1,χ_d), arXiv:math/0206031','Lemma 2.1 and the GRH specialization',1);
 INSERT INTO "sources" VALUES(967,'E3.6','paper','Garaev, Luca and Shparlinski, Character sums and congruences with n!, arXiv:math/0403422','Theorem 1',1);
 INSERT INTO "sources" VALUES(968,'B3.13','paper','Harman, On values of n²+1 free of large prime factors, doi:10.1007/s00013-007-2404-z','Theorem 1.1 and §2',1);
+INSERT INTO "sources" VALUES(969,'E1.29','paper','Alpöge and anonymous colleague, statements_only.tar.gz, SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796','AbcInequalityRationals.lean',1);
+INSERT INTO "sources" VALUES(970,'E1.29','paper','Dusart, doi:10.1007/s11139-016-9839-4','Theorem 4.2',1);
+INSERT INTO "sources" VALUES(971,'E1.30','paper','Berndt and Galway, doi:10.1023/A:1009873805276','published prefix to 10^9',1);
+INSERT INTO "sources" VALUES(972,'E1.30','paper','Robbins, A Remark on Stirling’s Formula (1955)','inequalities (1)–(2)',1);
+INSERT INTO "sources" VALUES(973,'E1.31','paper','Platt and Trudgian, On the first sign change of θ(x)−x, Corollary 2','global upper estimate',1);
+INSERT INTO "sources" VALUES(974,'E1.32','paper','Mason–Stothers polynomial abc theorem','Wronskian derivation in branch',1);
+INSERT INTO "sources" VALUES(975,'E1.33','paper','Alpöge and anonymous colleague, statements_only.tar.gz, SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796','AbcInequalityRationals.lean',1);
+INSERT INTO "sources" VALUES(976,'E1.35','paper','Chim, Nair and Shorey, Hardy–Ramanujan Journal 41 (2018), doi:10.46298/hrj.2019.5117','(1.2) and Theorem 4.1',1);
+INSERT INTO "sources" VALUES(977,'E1.36','paper','Mochizuki, Fesenko, Hoshi, Minamide and Porowski, Explicit estimates in IUT theory (2022)','Theorem B; treated as an additional hypothesis',1);
+INSERT INTO "sources" VALUES(978,'E1.37','paper','Alpöge and anonymous colleague, statements_only.tar.gz, SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796','MordellPlaneCurves.lean',1);
+INSERT INTO "sources" VALUES(979,'E1.37','paper','Rosser and Schoenfeld (1962), doi:10.1215/ijm/1255631807','(3.16), (3.32)',1);
+INSERT INTO "sources" VALUES(980,'E1.38','paper','Zhong-Peng Zhou, arXiv:2503.14510','Theorem 3.2(i); treated as an additional hypothesis',1);
+INSERT INTO "sources" VALUES(981,'E1.38','paper','Platt and Trudgian, On the first sign change of θ(x)−x, Corollary 2','global upper estimate',1);
+INSERT INTO "sources" VALUES(982,'E1.39','paper','Platt and Trudgian, On the first sign change of θ(x)−x, Corollary 2','global upper estimate',1);
+INSERT INTO "sources" VALUES(983,'E1.39','paper','Alpöge and anonymous colleague, statements_only.tar.gz, SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796','AbcInequalityRationals.lean',1);
+INSERT INTO "sources" VALUES(984,'E1.40','paper','Platt and Trudgian, On the first sign change of θ(x)−x, Corollary 2','global upper estimate',1);
+INSERT INTO "sources" VALUES(985,'E1.42','paper','Alpöge and anonymous colleague, statements_only.tar.gz, SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796','EffectiveSubspace.lean and AbcInequalityRelative.lean',1);
 COMMIT;

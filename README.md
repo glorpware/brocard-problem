@@ -5,7 +5,7 @@ are the only positive integer pairs $(n,m)$ satisfying $n!+1=m^2$. This reposito
 records reformulations, computations, related problems and Lean proofs. Each claim
 has an evidence status.
 
-[Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md)
+[Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md)
 
 ## Working hypothesis
 

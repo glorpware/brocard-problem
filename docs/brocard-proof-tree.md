@@ -27,11 +27,13 @@ Reading down asks what would discharge an obligation. Reading up gives implicati
 | Parent obligation | Logical relation | Children and present evidence |
 |---|---|---|
 | Exact classification | Equivalent to both children | P4 settles $n\le100000$. R3.23 covers 100001–110000 independently. The next locally uncovered index is 110001. The separate published search reaches $10^9$. |
-| Tail, using the announced rational inequality | Sufficient conjunction | Set $B=2^{2^{90}-88}$. E1.22 excludes $n\ge B$ under that specific inequality. The remaining obligation with just these local certificates is $110001\le n<B$. Accepting the published search instead raises its lower end to $10^9+1$. Ordinary abc alone gives finiteness with no usable endpoint. |
+| Tail, using the announced rational inequality | Sufficient conjunction | Set $T=2^{90}$ and $B=2^{T+1}/(T-96.213475204445)$. E1.29 excludes $n\ge B$ under that specific inequality. The remaining obligation with just these local certificates is $110001\le n<B$. Accepting the published search instead raises its lower end to $10^9+1$. Ordinary abc alone gives finiteness with no usable endpoint. |
 | Exclude one $n$ | Equivalent descriptions | (A) some prime-power prefix has least positive root above $H$. (B) no positive norm-one integer-coordinate unit of $\mathbb Z[\sqrt D]$ has coefficient $s$ when $F=Ds^2$, $D$ squarefree. (C) some prime occurs to odd order in $L$, equivalently some odd prime has $(L/p)=-1$. (D) every rational elliptic curve at the prescribed factorial $j$ has a bad prime above $n$. |
 | Cover an interval by several methods | Sufficient conjunction | Partition it or use overlapping sets with proved union equal to the interval. For each set supply a pointwise certificate or a theorem covering the whole set. Counts of certificates do not establish the union. |
 
 In (C), a nonsquare odd $L\equiv1\bmod 8$ has a nonprincipal quadratic character: the Chinese remainder theorem supplies a nonresidue class coprime to $L$, and Dirichlet's theorem supplies a prime in it. Reciprocity gives $(L/p)=-1$. Every prime $p\le n$ has residue $L\equiv1\bmod p$. This proves the unrestricted equivalence unconditionally. GRH bounds the least witness *once nonsquareness is known*; it does not supply that premise.
+
+The [upper-bound analysis](reducing-the-upper-bound.md) gives the two-sided limit of the single abc comparison, the same cutoff with every factorial prime above $n/2$ discarded, and the precise constants that would close each verified prefix.
 
 ## A. Retain the height and discard most factorial primes
 

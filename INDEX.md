@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 259 |
 | published | 6 |
-| derived | 54 |
+| derived | 68 |
 | computed | 29 |
 | heuristic | 324 |
 | conjecture | 7 |
@@ -328,6 +328,20 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E1.25**](branches/E-two-prime-obstruction.md) Two factorial valuations force primes above the index (`derived`)
     - [**E1.27**](branches/E-conditional-abc.md) A large prime occurring once in a factorial plus one (`derived`)
     - [**E1.28**](branches/E-two-prime-obstruction.md) Explicit cutoffs from two or ten factorial valuations (`derived`)
+    - [**E1.29**](branches/E-abc-cutoffs.md) Two-sided resolution of the announced adjacent-triple cutoff (`derived`)
+    - [**E1.30**](branches/E-abc-cutoffs.md) Sufficient abc constants at two verified frontiers (`derived`)
+    - [**E1.31**](branches/E-abc-cutoffs.md) A closed-form index bound from a proposed constant and slope (`derived`)
+    - [**E1.32**](branches/E-abc-polynomial-lifts.md) Radical cost of fixed polynomial substitutions (`derived`)
+    - [**E1.33**](branches/E-abc-polynomial-lifts.md) Smaller cutoff for a root with small radical (`derived`)
+    - [**E1.34**](branches/E-abc-polynomial-lifts.md) Three forced outside primes from the borderline quadratic lifts (`derived`)
+    - [**E1.35**](branches/E-abc-numerical-hypotheses.md) Baker’s additional explicit conjecture implies the exact classification (`derived`)
+    - [**E1.36**](branches/E-abc-numerical-hypotheses.md) Index limit from the 2022 numerical Szpiro product inequality (`derived`)
+    - [**E1.37**](branches/E-abc-numerical-hypotheses.md) The plane-curve Mordell bound on rescaled factorial twists (`derived`)
+    - [**E1.38**](branches/E-abc-numerical-hypotheses.md) Product-error cutoffs on factorial triples (`derived`)
+    - [**E1.39**](branches/E-abc-cutoffs.md) Effective cutoff from a moving prefix of factorial valuations (`derived`)
+    - [**E1.40**](branches/E-abc-cutoffs.md) Explicit cutoffs from two, ten or eleven factorial prime powers (`derived`)
+    - [**E1.41**](branches/E-abc-cutoffs.md) The upper half of the primes can be discarded at zero cost (`derived`)
+    - [**E1.42**](branches/E-abc-numerical-hypotheses.md) Height obstructions for the direct subspace and quadratic Pell encodings (`derived`)
   - [**E2**](branches/E-geometry.md) S-unit equations (`heuristic`)
   - [**E3**](branches/E-geometry.md) Frey elliptic curves (`heuristic`)
     - [**E3.1**](branches/E-factorial-conductors.md) Minimum conductor at the factorial j-invariant (`derived`)
