@@ -1,0 +1,18 @@
+key = "L031"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "J. Thorner, A. Zaman (2019), A unified and improved Chebotarev density theorem, Algebra Number Theory 13, 1039–1068. https://doi.org/10.2140/ant.2019.13.1039"
+title = "A unified and improved Chebotarev density theorem"
+doi = "10.2140/ant.2019.13.1039"
+arxiv = "1803.02823v3"
+url = "https://arxiv.org/pdf/1803.02823"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L031-thorner-2019.pdf, 26 pages"
+sha256 = "3c019952ee21660631da1b51811c1fbc034e613f8415b84ddc360557bd5a7695"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-26"
+from_file = "L031-thorner-2019.pdf"
