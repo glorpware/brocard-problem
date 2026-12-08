@@ -1,4 +1,4 @@
-L073 | pp 1-102 of 173 | partial
+L073 | pp 1-119 of 173 | partial
 
 # Autour de la fonction qui compte le nombre de nombres premiers
 
@@ -277,6 +277,39 @@ Assume GRH(k,H). If ε<=0.588 and X>=sqrt(2)log(kH/C_1(k)), then |ψ(x;k,l)-x/φ
 Ã+B̃_H+(C̃_H+D̃_H+3Ẽ(H))/sqrt(x)+2R̃/(xφ(k))<F_1,
 where F_1 is defined in the preceding proof (p.99).
 
+[p. 102–103] §3.3: method with m=2.
+**Corollary 3.1 (of Lemma 3.5).** Under the additional hypothesis 2π/k<U,
+sum_(U<|γ|<=V)φ(γ)<=[1/π+(-1)^j q(Y)]int_U^V φ(y)log(y/(2π))dy+B_j(Y,U,V),
+where q(y)=(-1)^j C_2/[y log(ky/(2π))].
+[note: printed integral has log(y/(2π)), unlike log(ky/(2π)) in Lemma 3.5 and in the subsequent applications; q includes (-1)^j in its definition as well as in the coefficient.]
+
+**Lemma 3.11.** For A(m,δ) defined by (3.1), put R_m(δ)=[1+(1+δ)^(m+1)]^m. Then A(m,δ)<=R_m(δ)/δ^m.
+
+**Theorem 3.5.** Let k be an integer >1, R=9.645908801, H>=1000, and assume GRH(k,H). Let C_1(k) be as defined in Theorem 3.1. Choose X_0,X_1,X_2,X_3 satisfying
+exp(X_0)/sqrt(X_0)=H sqrt(kφ(k)/(2πC_1(k))),
+exp(X_1)/X_1=10φ(k),
+X_2=kC_1(k)/(2πφ(k)),
+X_3=2kπe/(C_1(k)φ(k)).
+Let C=min(C_1(k),32π), X_4=max(10,X_0,X_1,X_2,X_3), ε(X)=3 sqrt(k/(φ(k)C)) X^(1/2)exp(-X). For all x with X=sqrt(log x/R)>=X_4,
+|ψ(x;k,l)-x/φ(k)|, |θ(x;k,l)-x/φ(k)| < ε(sqrt(log x/R))x.
+
+**Corollary 3.2.** Same notation as Theorem 3.5. Let X_5>=X_4 and c=ε(X_5). For x>=exp(RX_5^2),
+|ψ(x;k,l)-x/φ(k)|, |θ(x;k,l)-x/φ(k)|<cx.
+
+[p. 115] §3.4: application to k=3.
+**Theorem 3.6.** For x>1, |θ(x;3,l)-x/2|<0.262x/log x.
+
+§3.5: full GRH.
+**Proposition 3.2 ([7], p.294).** Under GRH(k,inf), ψ(x;k,l)=x/φ(k)+O(sqrt(x)log^2 x).
+
+[p. 115–116] **Theorem 3.7.** Let x>=10^10, k integer, assume GRH(k,inf).
+1. If k<=45 log x, |ψ(x;k,l)-x/φ(k)|<=(1/(4π))sqrt(x)log^2 x.
+2. If k<=432, |ψ(x;k,l)-x/φ(k)|<=(11/(32π))sqrt(x)log^2 x.
+
+[p. 118] **Corollary 3.3.** For all k cited in Lemma 3.2 and x>=224,
+|ψ(x;k,l)-x/φ(k)|<=(11/(32π))sqrt(x)log^2 x.
+[note: full GRH(k,inf) is the context and is needed for x>=10^10 by Theorem 3.7; not restated explicitly in this corollary.]
+
 ## Notation
 
 [p. 8–13] p prime, p_k kth prime (p_1=2), log natural; source ln_2 x denotes loglog x, not log^2 x. θ(x)=sum_(p<=x) log p; ψ(x)=sum_(p,ν:p^ν<=x) log p (ν positive integer); π(x)=sum_(p<=x)1; Li(x)=lim_(ε->0)(int_0^(1-ε)dt/log t+int_(1+ε)^x dt/log t). f~g means lim_(x->inf)f(x)/g(x)=1.
@@ -314,6 +347,10 @@ A: all nontrivial zeros with 0<γ<=A have β=1/2; choose A such that N(A)=F(A). 
 [p. 89–102] Chapter 3 notation (citation numbering restarts).
 - ρ=β+iγ a nontrivial zero of Dirichlet L(s,χ), 0<β<1; ℘(χ) multiset of such zeros. GRH(k,H): for every χ mod k all these zeros with |γ|<=H have β=1/2. φ(k) Euler's totient; R=9.645908801, distinct from R(y,χ) in Lemma 3.1. H_χ is the verified height for χ; C_1(k)=min_(χ mod k)C_1(χ,H_χ).
 - N(T,χ),F(y,χ),R(y,χ),C_2,C_3: Lemma 3.1. A(m,δ),R̃,f(k): Theorem 3.2. Ẽ(T): Lemma 3.3; φ_m(t): (3.2), distinct from φ(k); B_j: Lemma 3.5. Ã,B̃_H,C̃_H,D̃_H: (3.3)–(3.6). X=sqrt(log x/R), W_m: (3.7) below; K_ν,H^z,Q_ν,z_m,U_m: Lemmas 3.6–3.9. N_i is a primorial in Proposition 3.1, distinct from zero count N(T,χ); ω(k) counts distinct prime factors. F_1 and f=φ(k)F_1 in §3.2 are local, distinct from zero-count approximation F and arithmetic function f(k).
+
+[p. 102–113] §3.3 notation: R_m(δ) as Lemma 3.11; T=(C_1(k)/k)exp(νX); 1/sqrt(m+1)<=ν<=1; d=log(C_1(k)/(2π)); Y=X(1-ν)^2/ν (different from median Y in Lemma 3.5); U''=X^2/log(kH/C_1(k)), V''=X^2/log(kT/C_1(k))=X/ν. Γ(ν,x)=int_x^inf e^(-u)u^(ν-1)du. G_0=ν^2(ν+d/X), G_1=(m-1)ν^2/(mν^2-1)*(ν+(1+dm)/(mX)), G_2=R_m(δ)(1+πq(T))/2^m; r remainder, ε_1 principal bound plus remainder, K as (3.11). Ã_1,Ã_2 are respectively sums over |γ|<=T and |γ|>T in the proof of Theorem 3.5. C̃_T,D̃_T defined as (3.5),(3.6) with H replaced by T. f(ν),H(ν) local functions in the T-compatibility argument, not f(k) or verified height H.
+
+[p. 116–117] §3.5: x_0=10^10, δ=log x/(πsqrt(x)), T=2R_1(δ)/(δ(2+δ)); δ_1=log x_0/(πsqrt(x_0)), d_1=1+δ_1(1+δ_1)/(2+δ_1); A=C_2 log((2kπsqrt(x)/log x)R_1(δ)/(2+δ))+C_3+C_2/4 (local A, not A(m,δ)); ε' the majorant of ε sqrt(x)/φ(k) in Theorem 3.7.
 
 ## Proofs
 
@@ -1081,6 +1118,161 @@ Reste<=(log H log k)^2<=((log H log k)^2/(kH/C_1(k))^2)exp(Xsqrt(2))<=C_1^2(χ)e
 - 0.0653 exp(Xsqrt(2)-RX^2/2)<=c sqrt(1/(32πsqrt(π)))X^(3/4)exp(-X) iff c>=K sqrt(32πsqrt(π))exp(Xsqrt(2)-RX^2/2+X)X^(-3/4); source concludes c>=7.1521*10^(-20).
 - Remainder claimed negligible, absorbed in rounding. [note: source does not separately treat k=1 after giving its remainder bound; nor give a proof that rounding absorbs this term into the strict inequality in the lemma. The lemma uses C_1(k)<=32π in its proof but this bound is not an explicit hypothesis of Theorem 3.4.]
 
+[p. 102–103] §3.3.
+**Corollary 3.1.**
+- For ky/(2π)>1, (-1)^j R'(y)/log(ky/(2π))<=(-1)^j C_2/[y log(ky/(2π))].
+- Apply Lemma 3.5; statement recorded above with its printed logarithm and signs. [note: comparison using q(Y) in place of variable q(y) is not explained by this one-line proof.]
+
+**Lemma 3.11.** <= Rosser [4], p.222; no proof reproduced.
+
+[p. 104] **Theorem 3.5.** Proof also follows Corollary 3.2 in source.
+- Choose T=(C_1(k)/k)exp(νX)>=H, 1/sqrt(m+1)<=ν<=1 => W_m<=T<=W_0 by (3.7).
+- Split Theorem 3.2 zero sums at T, then at H: bound their contribution by φ(k)[(1+mδ/2)Ã_1+A(m,δ)Ã_2], where Ã_1=sum_(ρ∈℘(χ),|γ|<=T)x^(β-1)/|ρ|, Ã_2=sum_(ρ∈℘(χ),|γ|>T)x^(β-1)/|ρ(ρ+1)...(ρ+m)|.
+- First part: by GRH(k,H), Lemmas 3.3–3.4,
+Ã_1<=sum_(|γ|<=H)1/(sqrt(x)|ρ|)+(1/(2x))[x sum_(H<=|γ|<=T)φ_0(γ)+sqrt(x)sum_(H<=|γ|<=T)1/|γ|]
+<=Ẽ(H)/sqrt(x)+(1/(2sqrt(x)))sum_(H<=|γ|<=T)1/|γ|+(1/2)sum_(H<=|γ|<=T)φ_0(γ)
+<=Ẽ(T)/sqrt(x)+(1/2)sum_(H<=|γ|<=T)φ_0(γ).
+- Corollary 3.1, j=1,m=0: sum_(H<=|γ|<=T)φ_0(γ)={1/π-q(Y)}int_H^T φ_0(y)log(y/(2π))dy+B_1(T,H,T) as printed; B_1(T,H,T)<2R(T)φ_0(T). [note: equality rather than <= and lower endpoint inclusive as printed.]
+
+[p. 105]
+- Bound I_1=(1/π-q(Y))int_H^T φ_0(y)log(ky/(2π))dy. Source writes V''=X/ν=Y-2X-νX for Y=X(1-ν)^2/ν. [note: identity would use +2X, as in p.106; retain printed sign.]
+- Substitution y=(C_1(k)/k)exp(X^2/y) (source reuses y):
+int_U^V log(ky/(2π))φ_0(y)dy=X^4[Γ(-2,V'')-Γ(-2,U'')]+X^2 log(C_1(k)/(2π))[Γ(-1,V'')-Γ(-1,U'')].
+- For ν<=1 and x>0, Γ(ν,x)<=x^(ν-1)int_x^inf e^(-t)dt=x^(ν-1)e^(-x). Thus integral <=X^4 V''^(-3)e^(-V'')+X^2 d V''^(-2)e^(-V'').
+- I_1<=(1/π+q(Y))X^2(X^2 V''^(-3)+dV''^(-2))e^(-V'')
+<=(1/π-q(T))e^(-Y-2X)(kT/C_1(k))[X^4/(X/ν)^3+dX^2/(X/ν)^2]
+<=(1/π+q(T))e^(-Y-2X)(kT/C_1(k))XG_0, G_0=ν^2(ν+d/X).
+- Ã_1<=Ẽ(T)/sqrt(x)+(1/2)[(1/π+q(T))e^(-Y-2X)(kT/C_1(k))XG_0+2R(T)φ_0(T)].
+
+[p. 106]
+- Second part: Lemma 3.4 gives Ã_2<=(x/2)sum_(|γ|>T)φ_m(γ)+(sqrt(x)/2)sum_(|γ|>T)1/|γ|^(m+1) as printed. [note: factors x and sqrt(x) inconsistent with x^(β-1) in definition, as in proof of Theorem 3.3.]
+- Corollary 3.1 (j=0): sum_(|γ|>T)φ_m(γ)<=(1/π+q(Y))int_T^inf φ_m(y)log(ky/(2π))dy+B_0(Y,T,inf). For m=2, B_0(T,T,inf)<2R(T)φ_2(T); sum_(|γ|>T)1/|γ|^(m+1)<=C̃_T+D̃_T.
+- By Lemma 3.9 substitution:
+int_T^inf φ_m(y)log(ky/(2π))dy=(z_m^2/(2m^2))(k/C_1(k))^m[K_2(z_m,U_m)+(2md/z_m)K_1(z_m,U_m)], U_m=νsqrt(m)=U', z=z_m.
+- Lemma 3.8: K_2(z,U')+(2dm/z)K_1(z,U')<(U'+2/z+2dm/z)Q_1(z,U')<=sqrt(m)(ν+(1+dm)/(mX))U'^2/[z(U'^2-1)] exp(-z(U'+1/U')/2).
+- Source writes -z(U'+1/U')/2=Xsqrt(m)(νsqrt(m)+1/(νsqrt(m)))=mνX+X/ν=mνX+(Y+2X-νX). [note: leading minus sign makes equality inconsistent.]
+- Define G_1=(m-1)ν^2/(mν^2-1)*(ν+(1+dm)/(mX)); exp(νX(m-1))=(kT/C_1(k))^(m-1), sqrt(m)/z=1/(2X).
+- K_2+(2dm/z)K_1<G_1 e^(-Y)m/[2(m-1)] X^(-1)e^(-2X)(kT/C_1(k))^(-(m-1)).
+- Hence int_T^inf φ_m(y)log(ky/(2π))dy<[G_1 e^(-Y)/(m-1)](k/C_1(k))X e^(-2X)T^(-(m-1)).
+
+[p. 107]
+- G_2=R_m(δ)(1+πq(T))/2^m. Lemma 3.11 =>
+A(m,δ)φ(k)/2*(1/π+q(T))int_T^inf φ_m(y)log(ky/(2π))dy<(2/δ)^m φ(k)/2 *G_2 kG_1 e^(-Y)/[π(m-1)C_1(k)] X e^(-2X)T^(-(m-1)).
+- Combine the two parts:
+φ(k)[(2+mδ)Ã_1/2+A(m,δ)Ã_2]<[XG_2 e^(-2X-Y)φ(k)/(2π)](k/C_1(k))[G_1/(m-1) T^(-(m-1))(2/δ)^m+G_0 T]+r,
+since 1+mδ/2<R_m(δ)/2^m<G_2/π as printed. [note: last comparison does not follow from definition of G_2.]
+- r=φ(k)(1+mδ/2)R(T)φ_0(T)+A(m,δ)φ(k)R(T)φ_2(T)+(φ(k)/sqrt(x))[(1+mδ/2)Ẽ(T)+A(m,δ)(C̃_T+D̃_T)/2].
+- Assuming G_0/G_1 independent of ν for minimization, choose T=(G_1/G_0)^(1/m)2/δ. Bracket then =m/(m-1) G_1^(1/m)G_0^(1-1/m)2/δ.
+- ε_1=φ(k)[(2+mδ)Ã_1/2+A(m,δ)Ã_2]+mδ/2 < (1/2)[mG_2 X e^(-2X-Y)2kφ(k)G_1^(1/m)G_0^(1-1/m)/(δ(m-1)πC_1(k))+δ]+r (as printed).
+- Source chooses δ=[G_0^(1-1/m)G_1^(1/m)e^(-Y)2kφ(k)/((m-1)πC_1(k))]^(1/2)X^(1/2)e^(-X).
+- Then T=(G_1/G_0)^(1/(2m))[2C_1(k)(m-1)πe^Y/(kφ(k)G_0)]^(1/2)X^(-1/2)e^X.
+[note: source's bracket for ε_1 has δ rather than mδ, and the chosen δ does not contain G_2, despite the displayed expression; the following choice of m and T is retained.]
+
+[p. 108]
+(3.10) ε_1<G_2[G_0^(1-1/m)G_1^(1/m)e^(-Y)2kφ(k)/(πC_1(k))]^(1/2) m/sqrt(m-1) X^(1/2)e^(-X)+r.
+- Choose m=2 minimizing m/sqrt(m-1). Need T=(G_1/G_0^3)^(1/4)e^(Y/2)sqrt(2πC_1(k)/(kφ(k)))X^(-1/2)e^X=(C_1(k)/k)e^(νX).
+- Compatibility iff f(ν)=1, where f(ν)=(C_1(k)φ(k)/(2πk))(G_0^3/G_1)^(1/2) X exp(-X(1-ν)^2/ν-2X(1-ν)).
+- On 1/sqrt(2)<ν<=1, G_1 decreasing (asserted), f strictly increasing, lim_(ν->1/sqrt(2)+)f(ν)=0 and f(1)>1 for X>=1 (asserted). Unique root.
+- H(ν)=G_0^3/G_1=[ν^2(ν+d/X)]^3/{ν^2/(2ν^2-1)*(ν+(1+2d)/(2X))}<(ν+d/X)^2.
+- ν_0=1-log(C_1(k)φ(k)X/(2kπ))/(2X). H(ν_0)<1 if ν_0+d/X<1, i.e. X>kC_1(k)/(2πφ(k))=X_2 (source prints incomplete condition “ν+d/X” before the expanded inequality).
+[p. 109]
+- f(ν_0)=(G_0^3/G_1)^(1/2) exp(-log^2(C_1(k)φ(k)X/(2kπ))/(4ν_0 X)). Therefore f(ν_0)<1=f(ν) when X>X_2 => ν>ν_0, T>(C_1(k)/k)exp(ν_0 X)=sqrt(2πC_1(k)/(kφ(k)))exp(X-(log X)/2).
+- Choose X_0 by exp(X_0-(log X_0)/2)=H_k sqrt(kφ(k)/(2πC_1(k))). Then X>=max(X_0,10) ensures T>H_k (source's H_k is the relevant verified height).
+- Assume X>=X_3=2kπe/(C_1(k)φ(k)) to make ν_0 increasing in X, C_1(k)<=32π => ν_0>0.746 and ν_0<ν<1.
+(3.11) K=G_2(sqrt(G_0G_1)e^(-Y))^(1/2).
+- G_0G_1<(1+d/X)ν_0/(2ν_0^2-1)*(ν_0+(1+2d)/(2X))<8.995.
+- Four bounds:
+  1. sqrt(kφ(k)/(2πC_1(k))) X^(1/2)e^(-X)<=1/H by choice of X_0.
+  2. δ=2(G_0G_1)^(1/4)e^(-Y/2)sqrt(kφ(k)/(2πC_1(k))) X^(1/2)e^(-X)<=2sqrt(3)/H.
+  3. G_2=R_2(δ)(1+πq(T))/2^2 <(1+3.006δ/2)^2(1+πq(T)).
+[p. 110]
+- R_2(δ)/2^2=[((1+δ)^3+1)/2]^2=[1+δ(3+3δ+δ^2)/2]^2<(1+3.006δ/2)^2 since 1+δ+δ^2/2<1.002 (as printed). [note: for δ close to 2sqrt(3)/1000 the latter comparison is not ensured.]
+  4. |q(T)|<=|q((C_1(k)/k)e^(ν_0 X))|=C_2/[((C_1(k)/k)e^(ν_0 X)) log((C_1(k)/(2π))e^(ν_0 X))]
+<C_2/[T log(kH/(2π))]=C_2(G_0^3/G_1)^(1/4)e^(-Y/2)sqrt(kφ(k)/(2πC_1(k)))X^(1/2)e^(-X)/log(H/(2π)) (as printed).
+[note: comparison from q at smaller T to q at larger T is reversed for its decreasing absolute value, and equality replaces kH by H in the logarithm.]
+- G_0^3/G_1<(ν+d/X)^2<=(1+log(16)/10)^2, e^(-Y/2)<=1, H>=1000.
+- 1+πq(T)<1+[πC_2 sqrt(1+log(16)/10)/log(1000/(2π))]sqrt(kφ(k)/(2πC_1(k)))X^(1/2)e^(-X)<1+πC_2 sqrt(1+log(16)/10)/log(1000/(2π)).
+- K<sqrt(3)G_2<sqrt(3)[1+πC_2 sqrt(1+log(16)/10)/log(1000/(2π))](1+(3.006/2)*2sqrt(3)/1000)^2<1.75126. [note: printed last numerical comparison does not hold as displayed; a factor 1/H from bound 1 is absent in the bracket.]
+- Substitute into (3.10): ε_1<2sqrt(2/π)K sqrt(kφ(k)/C_1(k))X^(1/2)e^(-X)+r<2.79461 sqrt(kφ(k)/C_1(k))X^(1/2)e^(-X)+r.
+
+[p. 111–112] Remainder terms involving R(T).
+- R(T)=C_2 log(kT)+C_3, φ_0(T)=exp(-X/ν)/T<=e^(-X)/T, φ_m(T)=φ_0(T)T^(-m).
+- 1/T=X^(1/2)e^(-X)sqrt(kφ(k)/C_1(k)) sqrt(G_0/(2πe^Y))(G_0/G_1)^(1/4).
+- R(T)φ_0(T)<=X^(1/2)e^(-X)sqrt(kφ(k)/C_1(k))*[(C_2 log(kT)+C_3)sqrt(G_0/(2πe^Y))(G_0/G_1)^(1/4)e^(-X)].
+- G_0<=1+d/X, G_0/G_1<=2ν^2-1<1 (m=2), e^Y>1, log(kT)=νX+log C_1(k)<=X+log(32π).
+- For X>=10,C_1(k)<=32π, bracket multiplied by (1+δ)φ(k) is <=φ(k)(1+2sqrt(3)/1000)[C_2(X+log(32π))+C_3]sqrt((1+log(16)/10)/(2π))e^(-X)<=0.933φ(k)Xe^(-X)<=0.0933 if X>=X_1.
+- Thus (1+δ)φ(k)R(T)φ_0(T)<=0.0933 sqrt(kφ(k)/C_1(k))X^(1/2)e^(-X).
+- Source writes A(2,δ)/T^2=2sqrt(G_1/G_0)<2. [note: inconsistent with the T–δ relation and G_0/G_1<1 above.]
+- A(2,δ)R(T)φ_2(T)<R_2(δ)R(T)φ_0(T)/2^2, so contribution multiplied by φ(k)<=0.0943 sqrt(kφ(k)/C_1(k))X^(1/2)e^(-X).
+- Both terms together <=0.2 sqrt(kφ(k)/C_1(k))X^(1/2)e^(-X).
+
+[p. 112–113] Remaining C̃_T,D̃_T,Ẽ(T),R̃/x.
+- f(k)<=log k/log 2 by Proposition 3.1. For m=2,H>=1000,C_1(k)<=32π:
+3Ẽ(T)=3[log^2 T/(2π)+log(k/(2π))log T/π+C_2+2(log(k/(2πe))/π+C_2 log k+C_3)];
+C̃_T=[log(kT/(2π))+1/2]/(2πT^2);
+D̃_T=[2C_2 log(kT)+2C_3+C_2/3]/T^3.
+- R̃/sqrt(x)<=φ(k)[(f(k)+0.5)log x/x+4log k/x+13.4]/sqrt(x) as printed. Sum of these quantities <=(log T log k)^2 for k!=1, <=log^2 T for k=1. [note: R̃ estimate does not agree with its definition in Theorem 3.2.]
+- Seek c with A(2,δ)φ(k)(log T log k)^2/sqrt(x)<=c sqrt(kφ(k)/C_1(k))X^(1/2)e^(-X).
+- A(2,δ)<=R_2(δ)/δ^2, T=sqrt(G_1/G_0)2/δ => A(2,δ)<=R_2(δ)T^2 G_0/(4G_1).
+- Since 1/sqrt(x)=exp(-RX^2/2), sufficient
+c>=R_2(δ)G_0/(4G_1) T^2 φ(k)(log T log k)^2 sqrt(C_1(k)/(kφ(k)))X^(-1/2)exp(X-RX^2/2).
+- G_0/G_1<1, T^2=(C_1(k)/k)^2 exp(2νX)<=(C_1(k)/k)^2 exp(2X) => sufficient
+c>=R_2(δ)C_1(k)^2/4*(log^2 k/k^2)*(log(C_1(k)/k)+X)^2 sqrt(C_1(k)φ(k)/k)X^(-1/2)exp(3X-RX^2/2).
+- φ(k)/k<=1, log^2 k/k^2<=1, R_2(δ)<=(1+3.006δ/2)^2 as printed (cf. earlier bound on R_2/4), δ<=2sqrt(3)/H<=2sqrt(3)/1000.
+- Source concludes sufficient
+c>=(1/4)(1+(3.006/2)*2sqrt(3)/1000)^2 C_1(k)^2(log C_1(k)+X)^2 sqrt(C_1(k)) X^(-1/2) exp(3X-RX^2/2).
+- C_1(k)<=32π,X>=10 => c>=0.64286*10^(-190) suffices. For k=1 replace log^2 k/k^2 bound by 1, same calculation.
+- Combining bounds gives coefficient below 3 in normalized ψ estimate. [note: theorem uses C=min(C_1(k),32π), while proof imposes C_1(k)<=32π. Source does not explicitly explain substitution of C for C_1(k) when C_1(k)>32π, nor separately derive the θ estimate or account for ψ-θ in this proof. The printed remainder estimates and rounding are not independently validated.]
+
+**Corollary 3.2.**
+- Use Theorem 3.5 with X>=X_5>=X_4 and ε decreasing for X>=10 (from its expression). The source presents the proof of Theorem 3.5 after the corollary, without a separate proof block.
+
+[p. 113–115] §3.4, **Theorem 3.6.**
+- k=3,l=1,2. Want |θ(x;3,l)-x/2|<cx/log x. Theorem 3.5: ε(X)=(3/2)sqrt(6/20.92) X^(1/2)e^(-X).
+- H_3=10000: exp(X_0-log X_0/2)>=10000 sqrt(6/(2π*20.92))≈2136.51; X_0≈8.76. exp(X_1-log X_1)>=20, X_1≈4.5; X_2≈4.99,X_3≈1.22. Thus X>=10 suffices.
+- ε(X)log x=RX^2ε(X). For X>=10 the source prints c<=R*10^2 exp(10)<=0.12. [note: displayed expression cannot be <=0.12; it omits prefactors and has a positive exponential.]
+- Ramaré's additional numerical bounds |θ(x;3,l)-x/2|<c x/2:
+  log x>=400: c=0.0008464421,m=3,δ=0.00042325;
+  log x>=500: c=0.0006048271,m=3,δ=0.00030250;
+  log x>=600: c=0.0004190635,m=2,δ=0.00027950.
+- For exp(600)<=x<=exp(964.59...), c<=0.0004190635*964.6/φ(3)<=0.203 in the x/log x bound.
+- exp(400)<=x<=exp(600): c<=0.0008464421*600/φ(3)<=0.254.
+- Using [3], 10^100<=x<=exp(400): c<=0.001310*400/φ(3)<=0.262.
+- 10^30<=x<=10^100: c<=0.001813*100log(10)/φ(3)<=0.42/2<=0.21.
+- 10^13<=x<=10^30: c<=0.001951*30log(10)/φ(3)<=0.14/2<=0.07.
+- 10^10<=x<=10^13: c<=0.002238*13log(10)/φ(3)<=0.067/2<=0.00335 as printed. [note: 0.067/2=0.0335, not 0.00335; unaltered in digest.]
+- 0<=x<=10^10: |θ(x;3,l)-x/2|<2.072sqrt(x) <= Theorem 5.2.1 of [3].
+- Source concludes Theorem 3.6 for x>1. [note: final small-x check or conversion of the square-root bound to 0.262x/log x for the full small range is not supplied in source.]
+
+[p. 115] §3.5, **Proposition 3.2.** <= [7], p.294 (cited asymptotic).
+
+[p. 116–117] **Theorem 3.7.**
+- Set x_0=10^10; T>=1. Full GRH => x^(β-1)=x^(-1/2) for every nontrivial zero. Theorem 3.2 gives normalized error <ε, where
+ε=A(m,δ)sum_χ sum_(|γ|>T)x^(-1/2)/|ρ(ρ+1)...(ρ+m)|+(1+mδ/2)sum_χ sum_(|γ|<T)x^(-1/2)/|ρ|+mδ/2+R̃/x.
+- Bound by A(m,δ)φ(k)/sqrt(x) sum_(|γ|>T)1/|γ|^(m+1)+(1+mδ/2)φ(k)/sqrt(x) sum_(|γ|<T)1/|ρ|+mδ/2+R̃/x.
+- Source then writes ε<A(m,δ)φ(k)/(2sqrt(x))(C̃_T+D̃_T)+(1+mδ/2)φ(k)/sqrt(x) Ẽ(T)+mδ/2+R̃/x. [note: factor 1/2 in tail term is not explained by preceding full-GRH bound; <T vs <=T retained.]
+- m=1: C̃_T=[log(kT/(2π))+1]/(πT); D̃_T=[2C_2 log(kT)+2C_3+C_2/2]/T^2; Ẽ(T)=log^2 T/(2π)+log(k/(2π))log T/π+C_2+2[log(k/(2πe))/π+C_2 log k+C_3].
+- Choose T=2R_1(δ)/(δ(2+δ)), δ=log x/(πsqrt(x)). With Lemma 3.11,
+R_1(δ)/(2δ)(C̃_T+D̃_T)=(2+δ)/(4π)[log(kR_1(δ)/(πδ(2+δ)))+1+πδ(2+δ)/(2R_1(δ))*(2C_2 log(2kR_1(δ)/(δ(2+δ)))+2C_3+C_2/2)],
+(1+δ/2)Ẽ(T)=(2+δ)/(4π)[log^2(2R_1(δ)/(δ(2+δ)))+2log(k/(2π))log(2R_1(δ)/(δ(2+δ)))+2πC_2+4π(log(k/(2πe))/π+C_2 log k+C_3)].
+- Put A=C_2 log((2kπsqrt(x)/log x) R_1(δ)/(2+δ))+C_3+C_2/4. Source expands:
+ε sqrt(x)/φ(k)=(2+δ)/(4π)[log^2((2πsqrt(x)/log x)R_1(δ)/(2+δ))+2log(k/(2π))log((2πsqrt(x)/log x)R_1(δ)/(2+δ))+log((k sqrt(x)/log x)R_1(δ)/(2+δ))+(log x/sqrt(x))(2+δ)A/R_1(δ)]
++(2+δ)/(4π)[1+2πC_2+4π(log(k/(2πe))/π+C_2 log k+C_3)]+log x/(2πφ(k))+R̃/(φ(k)sqrt(x)).
+- For x>=x_0, δ_1=log x_0/(πsqrt(x_0)), R_1(δ)/(2+δ)=(2+2δ+δ^2)/(2+δ)=1+δ(1+δ)/(2+δ)<=d_1=1+δ_1(1+δ_1)/(2+δ_1), and (2+δ)/R_1(δ)<=1. For 3<=k<=45log x, φ(k)>=2 in term log x/(2πφ(k)).
+- Let ε' denote resulting upper bound. Source gives bracket expansion for this range:
+[...]=(1/4)log^2 x+log x[log(2πd_1/log x)+1/2+log(4log x/(10π))]
++log^2(2πd_1/log x)+2log(4log x/(10π))log(2πd_1/log x)+log(4d_1/5)+(log x/sqrt(x))A.
+[note: factors 4/5 here do not correspond to substitution k=45log x stated in text; retain expansion without correction.]
+- lim_(x->inf)ε'/log^2 x=1/(8π). Expression ε'/log^2 x increasing in k (source first writes ε' log^2 x), choose k=45log x; then decreasing in x and <=0.0777763 for x>=x_0. Thus part 1 with 1/(4π).
+- Direct calculation of max ε sqrt(x)/(φ(k)log^2 x) over 1<=k<=432 using exact φ(k) yields <=0.1094. Thus part 2 with 11/(32π).
+
+[p. 117–118] Remark: at k=1 bound is twice as weak as Rosser–Schoenfeld's |ψ(x)-x|<=(1/(8π))sqrt(x)log^2 x for x>73.2 under RH. Difference attributed to exact contribution of low zeros with γ<=D≈158 to sum 1/|ρ|, and better R(T) for fixed k=1.
+
+[p. 118] **Corollary 3.3.**
+- [3], Theorem 5.2.1: for every k from Lemma 3.2 and 224<=x<=10^10, |ψ(x;k,l)-x/φ(k)|<=sqrt(x).
+- sqrt(x)<(11/(32π))sqrt(x)log^2 x for x>=21.
+- Combine with Theorem 3.7(2) for x>=10^10 (under full GRH).
+
 ## Computations
 
 [p. 13,20,23–26] [5] verifies the first 1500000001 zeros (p.13 says 1500000000) are on the critical line; improvement over 3502500 zeros used in [14]. Maple program using Proposition 1.6 and verified A, run with Médicis group machines, reproduces old bounds and computes new ones; Pari checks b=50 row. Direct sum of reciprocal zero moduli at D=158.84998 in [14]. Table 1.2 derived from Brent's Li-π extrema through 10^11 via (1.25); computer extends Theorem 1.3 to 10544111. Direct computer check through 1.04*10^7 for Theorem 1.4. No runtime reported on these pages.
@@ -1168,6 +1360,18 @@ CRT shift search for size-1415 tuple used all primes up to M=380; target at leas
 [p. 90] Ramaré–Rumely [3] zero-free-region examples: k=1,H=545000000,C_1=38.31; k=3,H=10000,C_1=20.92; k=420,H=2500,C_1=56.59. Verified GRH heights H=10000 for k<=13; H=2500 for the three sets in Lemma 3.2. These are cited computations, not a new verification in this thesis section.
 [p. 99–102] §3.2 bounds constants analytically and gives numerical comparisons 18.2, 0.1843, approx. 0.002, 3.24885, 0.0653, 7.1521*10^(-20); no new zero enumeration, runtime, or computational code supplied here.
 
+[p. 109–113] The m=2 method uses explicit constants ν_0>0.746, G_0G_1<8.995, δ<=2sqrt(3)/H, G_2 bound with 3.006, K<1.75126, coefficient 2.79461, two boundary contributions 0.0933 and 0.0943 (sum bounded by 0.2), remaining coefficient 0.64286*10^(-190). Numerical inequalities transcribed and apparent problems noted in proof; no code or runtime reported.
+
+[p. 114–115] k=3: H=10000, C_1(3)=20.92, X_0≈8.76,X_1≈4.5,X_2≈4.99,X_3≈1.22. Additional numerical calculations credited to Ramaré:
+| log x lower limit | c for relative θ error | m | δ |
+|---:|---:|---:|---:|
+|400|0.0008464421|3|0.00042325|
+|500|0.0006048271|3|0.00030250|
+|600|0.0004190635|2|0.00027950|
+Earlier [3] values 0.001310,0.001813,0.001951,0.002238 used in intervals as in proof; 2.072sqrt(x) bound to 10^10. No runtime reported.
+
+[p. 117] For full-GRH estimate, source reports upper constant 0.0777763 at k=45log x for x>=10^10 and maximum 0.1094 for 1<=k<=432 using exact φ(k). Method: evaluate the explicit majorant in proof. Detailed computation files and runtimes not supplied.
+
 ## Remarks
 
 [p. 10,13,20,23–26] Better verified zero height leads to substantial gains for medium x up to exp(4000); the old bound in Proposition 1.7(vi) is almost optimal by the calculations. The author identifies direct θ computation up to 10^11 as an alternative to bounding from the Li-π extrema. Hardy–Littlewood conjecture remains open in the introduction, subject to discussion in Chapter 2.
@@ -1184,7 +1388,11 @@ CRT shift search for size-1415 tuple used all primes up to M=380; target at leas
 
 [p. 89–102] Aim is an explicit rapidly decreasing relative error ε(x) for arithmetic progressions, rather than a fixed constant; truncated GRH and a zero-free region suffice for the proposed method. Lemma 3.3 weakens the truncated GRH hypothesis used by [3] to GRH(k,1), to permit T>H. Theorem 3.4 treats m=1; §3.3 will use m=2, with applications to k=3 and full GRH in §§3.4–3.5.
 
-[note: continuation covers Chapter 3 introduction and §§3.1–3.2, PDF pp.88–102 (printed pp.87–101), through the end of Lemma 3.10. Resume at §3.3 on PDF p.102, beginning Corollary 3.1 (whose statement continues onto p.103). Only pp.1–101 are fully covered, plus the first part of p.102. Chapter 3 bibliography p.119 consulted for citations. Source inconsistencies retained and annotated; no independent mathematical proof validation or automated comparison against literal Markdown has been performed.]
+[p. 103–113] Theorem 3.5 supplies an error decaying faster than every power of 1/log x, with m=2 chosen to minimize m/sqrt(m-1). Truncated GRH is a hypothesis; use only for verified k,H or explicitly condition on GRH(k,H).
+[p. 115] Using only prior results [2,3], author reports |θ(x;3,l)-x/2|<0.393x/log x for x>=1 (as printed; expression singular at x=1), compared with 0.262 in Theorem 3.6.
+[p. 117–118] Under full GRH the k=1 estimate is twice as weak as the cited RH estimate; low zero contributions and stronger k=1 zero counting identified as opportunities for improvement.
+
+[note: continuation covers the remaining part of PDF p.102, §§3.3–3.5 and Chapter 3 bibliography through PDF p.119 (printed p.118). Chapters 1–3 covered. Resume at Chapter 4, PDF p.120. Source inconsistencies retained and annotated; no independent mathematical proof validation or automated comparison against literal Markdown has been performed.]
 
 ## Cites
 
@@ -1244,3 +1452,11 @@ CRT shift search for size-1415 tuple used all primes up to M=380; target at leas
 [3] Ramaré & Rumely 1996: verified GRH heights, zero-free region (Theorem 3.1), sum of reciprocal zero moduli and symmetry estimate (Lemmas 3.3–3.4).
 [5] Rosser & Schoenfeld 1975: weighted zero-sum inequality adapted in Lemma 3.5, Bessel-function estimates in Lemmas 3.6–3.8.
 [6] Schoenfeld 1976: prior Chebyshev function error bounds, model for extension to arithmetic progressions.
+
+[p. 119] Further Chapter 3 uses, §§3.3–3.5.
+[2] McCurley 1984, Explicit Estimates for θ(x;3,l) and ψ(x;3,l): prior modulus-3 error bound.
+[3] Ramaré & Rumely 1996: verified heights, numerical modulus-3 estimates, Theorem 5.2.1 for finite ranges.
+[4] Rosser 1941, Explicit Bounds for some functions of prime numbers, p.222: Lemma 3.11.
+[5] Rosser & Schoenfeld 1975: tail estimates invoked through Lemma 3.8.
+[6] Schoenfeld 1976: comparison with RH bound at k=1.
+[7] Tenenbaum 1990, Introduction à la théorie analytique et probabiliste des nombres, p.294: full-GRH asymptotic in Proposition 3.2.
