@@ -1,0 +1,17 @@
+key = "L083"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "C. Borgs, J. Chayes, S. Mertens, C. Nair, Proof of the local REM conjecture for number partitioning. https://arxiv.org/abs/cond-mat/0501760"
+title = "Proof of the local REM conjecture for number partitioning I: Constant energy scales"
+arxiv = "cond-mat/0501760v2"
+url = "https://arxiv.org/pdf/cond-mat/0501760"
+license = "arXiv (no license recorded)"
+pages = "L083-borgs-2005.pdf, 26 pages"
+sha256 = "02abc58e5d4be1fe5ca788a4b30bcc39fe64b59d6ee04ab23970a9a246f79b44"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-26"
+from_file = "L083-borgs-2005.pdf"
