@@ -74,7 +74,7 @@ INSERT INTO "claims" VALUES('F1',1,'Subset sum and number partition','heuristic'
 INSERT INTO "claims" VALUES('F2',2,'Lattice reduction and constraint solving','heuristic','Attack the lifted system with lattices or SAT/ILP.','F-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('F3',3,'Binary linear codes','heuristic','Study dimension and weights of the kernel of M_n.','F-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('F4',4,'Carlitz factorials','heuristic','The analogue over polynomials on finite fields.','F-models.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('F4.1',1,'Takeda''s polynomial analogue','heuristic','The Carlitz-factorial analogue is reported completely solved.','F-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('F4.1',1,'Takeda''s polynomial analogue','published','For X²−1=Π_C(qk) over F_q[T], in odd characteristic k=0 and X²=2; in characteristic two a solution exists exactly when all base-q digits of k are even.','F-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('F5',5,'Bhargava factorials','heuristic','Generalized factorials attached to sets of integers.','F-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('G',8,'Obstacles and negative results','heuristic','Why several natural approaches stop.','G-obstacles.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('G1',1,'Fixed congruences cannot settle it','blocked','Any finite list of moduli fails for large n.','G-obstacles.md',NULL,NULL,NULL,'B1.1: for n ≥ M every modulus M sees the square 1');
@@ -594,6 +594,15 @@ INSERT INTO "claims" VALUES('A8.42',42,'Discrete weighted tail transfer','formal
 INSERT INTO "claims" VALUES('A8.43',43,'Explicit exponent exclusion margins','formalized','For real q≥5, n≥200, q≤n, ℓ≥13, (q−1)(ℓ−2)≤(3q−1)/n+2qM, and q≤13 or q≥17: contradiction if M≤13ℓ/50+16/25 in the first range and (q−1)M≤2q+41(ℓ−3)/10 in the second.','A-arithmetic.md','Brocard/Arithmetic/ExplicitExponentMargin.lean','Brocard.OddCapacity.explicit_exponent_margin','built',NULL);
 INSERT INTO "claims" VALUES('A8.44',44,'Odd exponent 3 given explicit mass upper bounds','formalized','If n≥10^6, n!=4N, N=u^q v, u≥2, v>0 consecutive to u^q, q odd prime, M=log B_q/n, and the two A8.43 upper bounds hold for the respective exponent ranges, then q=3. Analytic upper bounds are explicit hypotheses.','A-arithmetic.md','Brocard/Arithmetic/ExplicitOddPrimeBound.lean','Brocard.OddCapacity.explicit_odd_prime_bound','built',NULL);
 INSERT INTO "claims" VALUES('A8.45',45,'Effective global exclusion of odd prime exponents at least five','heuristic','For every n≥4, if n!+1=m² and (m−1)/2 or (m+1)/2 is u^q with u≥2 and q an odd prime, then q=3. Written unconditional argument: A8.31 plus explicit Ramaré–Rumely and Brun–Titchmarsh estimates for n≥10^6; dual finite scan A8.36 below cutoff. Independent review pending. A8.44 is formalized, but the analytic mass-bound assembly that supplies its hypotheses is not.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T',17,'Connections to smooth numbers, elliptic curves and generalized factorials','heuristic','Research map connecting the integer problem to uniform height estimates, arithmetic geometry and solved comparison families.','T-cross-field-connections.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1',1,'Extremal heights of smooth neighbours','heuristic','Compare the height of the two consecutive factors with the largest pair supported on primes at most B.','T-cross-field-connections.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.1',1,'A smooth-neighbour height bound sufficient for finiteness','derived','If limsup log H(B)/(B log B) < 1/2, then only finitely many factorials are one below a square. Lehmer’s table also excludes 23 ≤ n ≤ 42 directly.','T-cross-field-connections.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T2',2,'Mordell curves and rational sums of cubes','heuristic','Write n! = d u³ with d cube-free and use the prescribed first coordinate on Y² = X³ + d².','T-cross-field-connections.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T2.1',1,'An integral Mordell point at the prescribed first coordinate','formalized','For integers d ≠ 0 and u, d u³ + 1 is a square iff there is an integral point on Y² = X³ + d² with X = d u.','T-cross-field-connections.md','Brocard/T/MordellCoordinate.lean','Brocard.mordell_prescribed_coordinate','built',NULL);
+INSERT INTO "claims" VALUES('T2.2',2,'A Brocard solution forces positive rational rank','derived','For n ≥ 3 a solution yields a non-torsion point on the Mordell curve for the cube-free part of n!. Positive rank alone does not determine an index.','T-cross-field-connections.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T2.3',3,'A Brocard solution gives a rational sum of two cubes','formalized','For rational m,d,u with u ≠ 0 and m² − 1 = d u³, there are rational a,b with a³+b³ = 2d.','T-cross-field-connections.md','Brocard/T/RationalCubeSum.lean','Brocard.double_coefficient_cube_sum','built',NULL);
+INSERT INTO "claims" VALUES('T3',3,'Generalized factorials and orders of finite linear groups','heuristic','Bhargava’s factorial of a geometric progression agrees with the general linear group order at prime powers. Normalizing gives a polynomial specializing to the ordinary factorial at 1.','T-cross-field-connections.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T3.1',1,'The rank-two order polynomial plus one is a square exactly at three','formalized','For all integers q ≥ 2, (q²−1)(q²−q)+1 is an integer square exactly when q=3.','T-cross-field-connections.md','Brocard/T/GeneralLinearTwo.lean','Brocard.generalLinearTwo_square_iff','built',NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1016,6 +1025,12 @@ INSERT INTO "dependencies" VALUES('A8.45','A8.39');
 INSERT INTO "dependencies" VALUES('A8.45','A8.40');
 INSERT INTO "dependencies" VALUES('A8.45','A8.42');
 INSERT INTO "dependencies" VALUES('A8.45','A8.44');
+INSERT INTO "dependencies" VALUES('T1','C2');
+INSERT INTO "dependencies" VALUES('T1','E2');
+INSERT INTO "dependencies" VALUES('T1.1','A1.1');
+INSERT INTO "dependencies" VALUES('T2.2','T2.1');
+INSERT INTO "dependencies" VALUES('T3','F5');
+INSERT INTO "dependencies" VALUES('T3.1','T3');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1046,6 +1061,8 @@ INSERT INTO "reviews" VALUES(13,'E1.7','hostile-referee','passed','Claude claude
 INSERT INTO "reviews" VALUES(14,'E1.8','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Checked v_p(C_k)=v_p(n!) mod k, band valuations, the limit interchange by squeeze, summation by parts (exact, k=2..7) and one threshold for all a. Limit defects: k=3 in [-0.4855,-0.4852], k=4 in [-0.2195,-0.2192]; k=5 is positive, so the restriction is needed.');
 INSERT INTO "reviews" VALUES(15,'E1.9','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Checked g|G, that primes 2 mod 3 divide only the linear factor (cubing is bijective mod p), both identities giving (u+-v)^3<=dT, the inequality direction, the liminf log(3)/6 and the abc limsup with K fixed before n grows. Exact check on all x,y<=350.');
 INSERT INTO "reviews" VALUES(16,'E1.10','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Read BMOR Cor 1.7 (p. 434): |theta(x;q,a)-x/phi(q)|<0.024x/log x for x>=10^6, q<=10^5. Re-derived c_d and the coefficient 21971/210000 exactly, endpoints >=10^6 for n>=7*10^6, tail weights. Search finds no n!=x^3+-y^3 for 3<=n<=40, so the claim may be vacuous.');
+INSERT INTO "reviews" VALUES(17,'T1.1','hostile-referee','passed','Independent ChatGPT proof review','2026-12-08','Checked the lower-neighbour convention, strict limsup, factorial asymptotic, numerical comparison, interval endpoints and iterated-log substitution in Pasten.');
+INSERT INTO "reviews" VALUES(18,'T2.2','hostile-referee','passed','Independent ChatGPT proof review','2026-12-08','Checked nonsingularity, substitution, torsion divisibility, coprimality at n=3 and above, and the 7!/8! counterexample to the converse for a given index.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1065,7 +1082,6 @@ INSERT INTO "sources" VALUES(47,'C2','paper','L21 Lehmer 1964','',0);
 INSERT INTO "sources" VALUES(52,'C5.1','paper','L16 Bui–Pratt–Zaharescu 2023','Theorem 1.1',0);
 INSERT INTO "sources" VALUES(64,'E1.1','paper','L03 Overholt 1993','',0);
 INSERT INTO "sources" VALUES(69,'E5','paper','L15 Takeda 2021','',0);
-INSERT INTO "sources" VALUES(76,'F4.1','paper','L19 Takeda 2026','',0);
 INSERT INTO "sources" VALUES(84,'P','web','google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/398.lean','Erdos398.erdos_398 at 7db2ea3b',1);
 INSERT INTO "sources" VALUES(85,'P2','web','github.com/jhg023/brocard (Epstein–Glickman 2020)','README',0);
 INSERT INTO "sources" VALUES(86,'P2','paper','L05 Berndt–Galway 2000','',0);
@@ -1285,4 +1301,13 @@ INSERT INTO "sources" VALUES(833,'A8.44','conversation','ChatGPT GPT-6.2 researc
 INSERT INTO "sources" VALUES(834,'A8.45','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.45',0);
 INSERT INTO "sources" VALUES(835,'A8.45','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp. 65, 397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorems 1 and 2, p. 398 (statement and page image read)',1);
 INSERT INTO "sources" VALUES(836,'A8.45','paper','L153 James Maynard (2013), On the Brun–Titchmarsh theorem, Acta Arith. 157(3), 249–296, https://doi.org/10.4064/aa157-3-3; read as arXiv:1201.1777 v2, https://arxiv.org/abs/1201.1777 · Oxford repository copy cited in iteration 16: https://ora.ox.ac.uk/objects/uuid%3Af34a2af4-c36d-4f9b-bad7-016a7a989203/files/m22685a8edf2e5142a452f7a8fd0f6ea3','p. 2, unnumbered Proposition (Brun–Titchmarsh theorem of Montgomery–Vaughan): for positive coprime a, q and x>q, π(x;q,a) ≤ (2/(1−log q/log x))·x/(φ(q) log x), equivalently 2x/(φ(q) log(x/q)). Read in arXiv v2 on 2026-12-07; iteration 16''s locator ''Theorem 1.1'' matches no numbered statement there.',1);
+INSERT INTO "sources" VALUES(837,'T1.1','paper','L21 Lehmer (1964)','Theorem 7 and Table A, pp. 65–66',1);
+INSERT INTO "sources" VALUES(838,'T1.1','paper','L154 Pasten (2024)','Corollary 1.5, arXiv p. 3',1);
+INSERT INTO "sources" VALUES(839,'T1.1','paper','L155 Mulder, Sterner and van Woerden (2026)','Theorem 1.1 conditional on Heuristic 3.1',1);
+INSERT INTO "sources" VALUES(840,'T2.2','paper','L156 Nekovář, Elliptic Curves','Theorem (3.2.6) (Lutz, Nagell), p. 51',1);
+INSERT INTO "sources" VALUES(841,'T2','paper','L157 Bennett and Ghadermarzi (2015)','Introduction, equation (1.1), and section 2',1);
+INSERT INTO "sources" VALUES(842,'T2.3','paper','L158 Jha, Majumdar and Sury (2025)','Lemma 1.14, first implication, p. 4664',1);
+INSERT INTO "sources" VALUES(843,'T3','paper','L159 Bhargava (2000)','Example 18, p. 792, and section 10',1);
+INSERT INTO "sources" VALUES(844,'F4.1','paper','L19 Takeda (2026)','Propositions 2.2–2.3, Corollary 3.8 and Theorem 3.9 (normalized index)',1);
+INSERT INTO "sources" VALUES(845,'T2.3','web','Rational points on x³+y³=h for h≤10000, https://www.kaynet.or.jp/~kay/misc/nna10000.html','External table, row h=5775 (worked application)',1);
 COMMIT;
