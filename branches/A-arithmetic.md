@@ -2074,3 +2074,441 @@ or their transfer to Pell units.
 Lean: Brocard.PellIndex.large_prime_capacity_margin.
 Draft only: no Lean build or axiom audit was possible in this session;
 the claim is heuristic until verified.
+
+
+## A6, continued — an explicit high-index tail and 100-million-index scan
+
+Research continuation on research/A6-pell-index-restriction (2026-12-08).
+No novelty claim. The other research branches, including A8 and B8,
+are not merged. The self-check of A6.24 revisited its finite-field order
+argument, the size of the degree-9 factor, the q bound and the
+odd-valuation subtraction for the degree-4 case. Ramaré–Rumely p.398
+and Bennett–Martin–O'Bryant–Rechnitzer p.434 were rechecked on rendered
+pages. No specific invalid inference was identified, but this was not
+an independent hostile-referee review, and A6.24 remains heuristic.
+The parent workspace instructions and pinned Lean toolchain remain
+unavailable in this environment. No full repository build, axiom audit,
+independent review, or complete project checker is claimed.
+
+The new analytic argument adapts the method of A8.50, A8.54 and A8.61
+from the separate cubic-factor-capacity branch, using three bands and
+different derivative orders. It does not import any unmerged theorem
+from that branch: the complete estimates needed here are written out.
+In this section use F=log(n!), t=log n; earlier A6 sections use F=n!.
+All logarithms except explicit log₂ are natural.
+
+### A6.30 Explicit lower bound for odd factorial valuation mass
+
+Plain statement: for integer n with log n≥95000, let W be the sum
+of e_p log p over the primes in the following three bands whose
+factorial valuations e_p=v_p(n!) are odd. Then
+
+    W ≥ n(γ log n−8),  γ=854393751/2560000000 > 1/3.
+
+In particular the sum over all primes p≥5 of odd factorial valuation
+has the same lower bound. This is a written derivation from explicit
+prime and derivative estimates, not independently refereed and not
+Lean-formalized.
+
+Proof idea: a Fourier minorant of the odd-sum condition on the
+fractional parts of n/(2p^j) is applied in three interior valuation
+bands. The Vaughan decomposition uses the longer variable for
+Cauchy–Schwarz in each Type II block. Averaging the derivative
+bound over every nonzero separation avoids an extra close-pair loss.
+
+**1. Band parameters.** Put s=1/625, ρ=s/2=1/1250, H=2^26.
+For r=1,2,3 define I_r=(n^a,n^b], where the row specifies
+(a,b), the derivative order d, and integers h,c for later constants:
+
+    r   d      a          b          h  c
+    1   3      1/2        621/625    4  6
+    2   4      213/625    617/1250  12  7
+    3   5      262/875    203/625   19  9
+
+All intervals are disjoint, and 1/(r+1)≤a<b<1/r. The strict lower
+endpoint when a=1/2 excludes p=√n, so e_p=Σ_{j=1}^r floor(n/p^j)
+holds exactly in I_r. The total width is 2939/4375. With D=2^d,
+each row satisfies
+
+    1−rb ≥ (D/2)s,  a(1+d/2)−1 ≥ (D−2)s,
+    a/D ≥ s,       a/4 ≥ s,      d+1+d/2 ≤ c.
+
+The inequalities were checked by exact fractions in the accompanying
+script. A uniform choice d=5 with a different choice of three bands gave
+a weaker preliminary estimate; the varying orders are used here
+instead. The parameters are conservative, not optimized.
+
+**2. Derivative estimates.** Write e(x)=exp(2πix). Fix a nonzero
+integer vector (u_1,...,u_r), |u_j|≤H, and let j0 be its first
+nonzero coordinate. On a subinterval J of (P,2P]∩I_r, for
+dyadic P, use
+
+    f(x)=(n/2)Σ_j u_j x^(−j),
+    T=n |u_j0| P^(−j0).
+
+Including the leading frequency in T keeps the derivative ratio
+independent of H. Nonempty blocks satisfy n^a/2≤P≤n^b, hence
+T≥n^(1−rb) and T≤H n/P for P≥1.
+Assume P≥4096 H, as verified below at the final threshold.
+
+In a Type I sum put M=P/a0, where a0 is the positive integer
+outer factor ≤√P, and g(x)=f(a0 x). Set R=T. In Type II use
+dyadic scales M,L with P/4≤ML≤2P, choosing M to be the longer
+scale (interchange the coefficients as needed). Then M≥√P/2,
+L≥P^(1/4)/4 for U=V=floor(P^(1/4)). For a pair of distinct
+integers l1,l2∈(L,2L], put Δ=|l1−l2|, R=TΔ/L, and
+g(x)=f(x l1)−f(x l2). In either case M≥√P/2 and R≤Hn/P.
+
+Use j0 in the leading term of the d-th derivative. The multiplier
+v_j=j(j+1)...(j+d−1) is positive. For j>j0 in Type II,
+
+    |l1^(−j)−l2^(−j)| / |l1^(−j0)−l2^(−j0)|
+       ≤ (j/j0) L^(−(j−j0)).
+
+This follows by comparing the positive integrands j x^(−j−1)
+and j0 x^(−j0−1) on the interval between l1 and l2. For Type I
+the analogous ratio of reciprocal powers is at most P^(−(j−j0)).
+For the three rows, v_j/v_j0≤21 and j/j0≤3. Thus the sum of
+higher derivative terms relative to the leading term is at most
+42H/P in Type I and 126H/(ML)≤504H/P in Type II, since ML≥1.
+Both bounds are <1/2. In row 1 there are no higher terms.
+
+The leading derivative magnitude, divided by R M^(−d), lies
+between v_j0/2^(j0+d+1) and v_j0/2 in Type I. In Type II use
+
+    j0 Δ/(2L)^(j0+1) ≤ |l1^(−j0)−l2^(−j0)| ≤ j0 Δ/L^(j0+1)
+
+and M<x≤2M. The leading bounds are
+v_j0 j0 / 2^(3j0+d+2) and v_j0 j0 4^j0/2:
+the extra factors use 1/2≤P/(ML)≤4. Retain half the leading
+magnitude and allow a factor 3/2 above it if r≥2. In row 1
+the factors are both 1, since there is just one term. The exact
+coefficients checked in the script give, on the whole real
+subinterval with the indicated product restrictions,
+
+    λ=R M^(−d)/64 ≤ |g^(d)(x)| ≤ Λ=2^h R M^(−d).
+
+They also give a constant sign. No cancellation at a pair with
+Δ=1 is assumed away.
+
+Use Juan Arias de Reyna (2024), *Explicit van der Corput's d-th
+derivative estimate*, arXiv:2407.02094v1, Theorem 11,
+equations (15)–(16), https://arxiv.org/html/2407.02094v1.
+The theorem states the maximum of three terms, all coefficients
+<11 by the introduction, for a real interval (X,X+Y] with
+floor(Y)>d. For negative derivatives use the conjugate phase.
+Multiplying by Y and dividing by M, and using Y≤M
+(the remaining powers of Y are nonnegative, including
+1−2d/D>0), the three bounds become
+
+    11 (2^(h+6)/M)^(2/D),
+    11 (2^(2h+6) R M^(−d))^(1/(D−2)),
+    11 (64/R)^(2/D).
+
+Since M≥2^(−3/2)n^(a/2), the first is at most a constant
+times n^(−a/D). Also
+
+    R M^(−d) ≤ 2^d H n P^(−1−d/2)
+               ≤ 2^c H n^(1−a(1+d/2)).
+
+For Type I the third is bounded by a constant times n^(−s).
+For Type II it is bounded by the same constant times
+n^(−s)(L/Δ)^(2/D). The rational coefficient checks compare
+the respective coefficients with C0=2^12 by raising to
+D/2, D−2 and D/2. The exact exponents are those of Step 1.
+For floor(Y)≤d there are at most 7 integer points; then
+7/M≤28 n^(−a/2) suffices. Thus every inner unweighted sum
+over every subinterval has modulus at most
+
+    C0 M n^(−s) B,
+    B=1 (Type I), B=(L/Δ)^(2/D) (Type II).
+
+The product constraints with J yield intersections of half-open
+real intervals. The theorem applies on exactly those nonempty
+intervals; no endpoints outside the product range are needed.
+
+**3. Prime sum by Vaughan's identity.** The following finite
+convolution identity holds for U,V≥1:
+
+    Λ_vM = (Λ_vM)_{≤V} + μ_{≤U} * log
+           − μ_{≤U} * 1 * (Λ_vM)_{≤V}
+           + μ_{>U} * 1 * (Λ_vM)_{>V}.
+
+Here Λ_vM denotes the von Mangoldt function (not the derivative
+upper bound), μ Möbius, log the arithmetic function log j,
+1 the constant function, and subscripts truncate the argument.
+It follows from Λ_vM=μ*log and log=1*Λ_vM.
+Take U=V=floor(P^(1/4)), sum over J, and note the first term
+vanishes because P>V. In the next two terms combine short
+outer factors into a0≤UV≤√P. The first log weight costs
+at most 2log(2P) by partial summation; the coefficient
+of a0 in the threefold convolution is at most
+Σ_{b|a0}Λ_vM(b)=log a0. The outer harmonic sum is at most
+2log(2P). With the Type I inner bound this costs
+at most 6 C0 P(log(2P))² n^(−s) in total.
+
+For Type II write the variables m>U, l>V, with coefficients
+μ(m) and b_l=Σ_{b|l,b>V}Λ_vM(b)≤log l. Divide each variable
+into dyadic intervals (M,2M], (L,2L]. In each block use
+Cauchy–Schwarz in the longer variable M, interchanging
+the roles and their coefficients if necessary. The product
+of their sup norms remains at most log(2P).
+There are at most 2M choices of the longer variable and
+2L diagonal pairs of the shorter variable, each inner
+sum bounded by 2M. For nonzero separations, 2/D≤1/4
+and B≤(L/Δ)^(1/4); since there are at most two choices
+of l2 at each Δ for each l1,
+
+    Σ_{l1≠l2} B ≤ 4 L^(5/4) Σ_{1≤j≤L} j^(−1/4)
+                 ≤ (16/3)L² < 6L².
+
+Using the inner sum bound on each intersection of the two
+product intervals, Cauchy's inequality gives for block sum S_b
+
+    |S_b|² ≤ (ML log(2P))² (8/L + 12 C0 n^(−s)).
+
+We have 8/L≤32·2^(1/4)n^(−a/4)≤40 n^(−s).
+The square root of 40+12 C0 is <2^8. Since ML≤2P,
+|S_b|≤2^9 P log(2P)n^(−ρ). There are at most
+(4log(2P))² blocks, costing 2^13 P(log(2P))³ n^(−ρ).
+To remove proper prime powers, count exponents j≥2 up to
+log₂(2P) and integer bases up to sqrt(2P), each with
+weight ≤log(2P). Their total weight is at most
+4 sqrt(P)(log(2P))² ≤ 8P(log(2P))³ n^(−ρ).
+The total of the constants 2^13+6C0+8 is <2^16.
+Thus with K=2^16,
+
+    |Σ_{p∈J} log p e(f(p))| ≤ K P(log(2P))³ n^(−ρ).
+
+This holds for every subinterval J. Abel summation with 1/p
+costs at most 2/P, and at most 4log(2n) dyadic blocks meet
+one band. The final reciprocal-prime weighted phase bound is
+
+    |Σ_{p∈I_r} (log p)/p e((n/2)Σ_j u_j p^(−j))|
+      ≤ 8K (log(2n))^4 n^(−ρ).
+
+**4. Minorant for parity.** Put δ=2^(−12).
+For b=0,1 define a continuous periodic function g_b,
+supported on the b-th half-circle [b/2,(b+1)/2].
+It rises linearly from 0 to 1 over the first δ, is
+1 in the middle, and descends to 0 over the last δ.
+Its mean is 1/2−δ. Its variation is 2, and the total
+variation of its piecewise-constant derivative is 4/δ.
+Integration by parts gives for its Fourier coefficients
+|a_m|≤1/|m| and |a_m|≤1/(δ m²) for m≠0, and |a_0|≤1.
+The Fourier series converges absolutely and to g_b.
+Truncation at |m|≤H costs at most
+
+    ε=2/(δH)=1/8192
+
+in uniform norm. The sum of coefficient moduli of each
+truncation is ≤3+2log H<40 (log 2<7/10).
+
+Sum the products of the g_{b_j} over all 2^(r−1) tuples
+with odd sum of labels. The supports have disjoint interiors
+and the functions vanish at boundaries, so this is a
+minorant of the odd-parity indicator on the half-open
+grid. Replace each factor by its Fourier truncation.
+For r≤3 the product error is ≤3ε+3ε²+ε³≤4ε, so for
+at most four products the total error is ≤16ε=1/512.
+Subtract 1/512 from the real truncated polynomial to
+get a pointwise minorant with constant coefficient c_r,
+satisfying
+
+    1/2 ≥ c_r = 2^(r−1)(1/2−δ)^r−1/512
+               ≥ 1/2−3δ−1/512 =2037/4096.
+
+The lower bound uses (1−2δ)^r≥1−2rδ.
+The sum of moduli of its nonconstant coefficients is
+≤4·40³<2^18. At the fractional parts {n/(2p^j)}
+the b_j labels are precisely floor(n/p^j) mod 2:
+floor(2{x}) is the remainder of floor(2x) modulo 2.
+Consequently the minorant bounds the indicator that
+e_p is odd in I_r, including exact fractional boundaries.
+
+Using Step 3, the absolute oscillatory error per band
+is bounded by
+
+    2^37 (log(2n))^4 n^(−1/1250) < 1
+
+for t=log n≥95000. To check the inequality, its log
+is at most 37log2+4log(t+1)−t/1250. At t0=95000,
+t0+1<2^17 and log2<7/10, so this is less than
+(37+4·17)(7/10)−76=−2.5. The derivative
+4/(t+1)−1/1250 is negative thereafter. Also
+log P≥(262/875)t−log2>38≥log(4096H), so the
+phase hypothesis of Step 2 holds on every block.
+
+**5. Main term and factorial mass.** Use Ramaré–Rumely
+(1996), Theorem 1, p.398, k=1, x0=10^10, ε=.000213
+(the statement and page image reread in this session).
+For x≥10^10 it gives |θ(x)−x|≤x/1000, and θ(x)≤2x.
+Every band endpoint is greater than 10^10 at the
+chosen cutoff. By integration by parts on (Y,Z],
+retaining the main-term endpoint cancellation,
+
+    Σ_{Y<p≤Z} log p/p
+      ≥ (999/1000) log(Z/Y)−2/1000
+      ≥ (999/1000) log(Z/Y)−1.
+
+Combine the positive c_r bounds and the oscillatory error
+<1 in each of the three bands. Each c_r≤1, so at most
+two units of error per band suffice. The resulting sum
+of log p/p over odd-valuation primes in the bands is
+at least γ t−6 with
+
+    γ=(2037/4096)(999/1000)(2939/4375)
+      =854393751/2560000000.
+
+Now Legendre gives e_p≥n/p−1. Subtract at most θ(n)≤2n
+to replace n/p by e_p across the disjoint bands. This
+proves W≥n(γt−8). All selected primes exceed 3.
+
+**Evidence and scope.** The exact scalar checks in
+scripts/arithmetic/pell_tail_checks.py pass with
+
+    gamma 854393751/2560000000 margin 3181253/7680000000
+    rational checks passed for log n >= 95000; n >= 2^140000 suffices
+
+They check the displayed coefficients, power inequalities, Fourier
+truncation, and final scalar margin, not the analytic assembly or the
+published results themselves. The derivative theorem statement and
+its constant bounds were read, not independently reproved. A fresh
+hostile review of the derivative ratios, the Vaughan coefficients,
+the pair summation and the Fourier minorant is still required.
+
+### A6.31 Effective restriction to Pell indices 1 and 2
+
+Plain statement: for integer n with log n≥95000, every positive
+integer-coordinate Pell index k of a Brocard solution is at most 2.
+In particular n≥2^140000 suffices. This is the effective version of
+A6.28 as a written unconditional proof, conditional on correctness
+of the analytic assembly A6.30. It does not require A6.24.
+
+Proof idea: combine the odd-block divisibility formula with the
+explicit odd-valuation mass, using a uniform bound on the possible
+loss at primes dividing k.
+
+In the notation of A6.23 take A=t_1²−1≥3, where t_1 is the
+first coordinate of the fundamental positive integer Pell solution,
+and let F=log(n!). We have A^k≤n!, and
+O_5(n)|Ak² by A6.23 (Sanna Corollary 1.7, p.119, statement reread
+in the author-uploaded full text). In particular
+log A≥log O_5−2log k≥W−2log k. Since log3>1,
+k≤F/log3≤nt, so log k≤log n+log(log n)≤2log n≤n
+at these n. The scalar identities
+
+    γ−1/3 =3181253/7680000000,
+    (γ−1/3)·95000 >11
+
+imply W≥n(t/3+3). Hence W−2log k≥F/3+n>F/3.
+If k≥3, k log A≤F gives log A≤F/3, a contradiction.
+For n≥2^140000, log n≥140000 log2>140000·69/100>95000:
+the positive atanh series gives log2>2/3+2/81=56/81>69/100.
+No upper bound on k beyond k≤F/log3 and no fixed-k
+asymptotic have been used. This rules out the cubic Pell
+factorization as a special case, but is not an all-n
+classification. A6.24 plus A6.32 would leave only indices
+1 and 2 through 10^8, with the implication depending on
+the unreviewed written claims. The gap between the finite
+and analytic intervals remains. No unrestricted Brocard
+result or maximal-order statement follows.
+
+### A6.32 Dual exact cubic Pell-index scan through 100 million
+
+Plain statement: the necessary conditions e3≥3 and
+16M(n)^3<n! of A6.26 have no surviving index in
+4≤n≤100,000,000. Computed by two independent exact methods.
+This extends A6.27 by a factor of ten. It does not scan
+unrestricted Brown numbers or the normalized cubic-neighbor
+equation of A8.
+
+Use scripts/arithmetic/pell_cubic_scan.cpp. Both algorithms
+evaluate the sufficient integer rejection margin
+
+    256+3 Σ_p r_p w_p−Σ_p e_p(w_p+1),
+
+where w_p=floor(log₂(p^64)), e_p=v_p(n!), and
+r_p=v_p(M(n)) in A6.26. Set r_3=0 for e3<3 and reject
+that case separately. With w_p≤64log₂ p<w_p+1,
+a nonnegative margin gives 16M(n)^3≥n!, contradicting
+A6.26; strict negative margins are retained as candidates.
+No floating logarithms are used.
+
+Method A sieves by Eratosthenes and uses the identity
+e_p(n!)=j+v_p(j!) throughout jp≤n<(j+1)p, accumulating
+the signed changes into one 64-bit difference array.
+Its weights are determined by the leading bit of the
+exact integer p^64.
+
+Method B uses a separate 16-bit smallest-prime-factor sieve,
+factors each n and updates the raw valuations and margin
+incrementally. It derives the weights from a table:
+cut[w] is the least integer p with p^64≥2^w, found
+by bisection; upper_bound on this sorted table gives
+the correct leading-bit weight including repeated thresholds.
+The top weight is determined from the leading bit of
+limit^64; powers are exact arbitrary-precision integers.
+It implements the three r_p cases separately from A.
+The two complete survivor vectors are compared, not just
+their counts. Both methods have a hard cap 10^8.
+Here e_p≤10^8, 3e_p≤3·10^8<2^31, the smallest composite
+factor is ≤10000, w_p<1728, and
+Σ_p e_p(w_p+1)≤65log₂(n!)<65·27·10^8.
+As r_p≤e_p, the absolute sum of margin contributions
+is bounded by four times this value. A difference entry
+is bounded by twice that total (two consecutive indices).
+All signed accumulated margins and difference entries
+fit easily in 64 bits. The two large arrays are used
+sequentially. Boost headers supply multiprecision arithmetic;
+no third-party Python dependency was added.
+
+Reproduction from the repository root:
+
+    g++ -O3 -std=c++17 -Wall -Wextra -Wconversion -pedantic \
+        scripts/arithmetic/pell_cubic_scan.cpp -o /tmp/pell_cubic_scan
+    /tmp/pell_cubic_scan 100000000
+    python3 scripts/arithmetic/pell_tail_checks.py --binary /tmp/pell_cubic_scan
+
+Actual runs with g++ 14.2.0 and Python 3.13.5:
+
+    plateau scan completed: 0 survivors
+    pointwise scan agrees
+    range 4 100000000
+    survivors 0:
+    497 direct exact-factorial cumulative checks passed
+
+The first full run completed in 27.60 s, peak 794880 KiB,
+exit 0; a GCC warning came from Boost's generic left shift
+in the threshold generation. To avoid it the final source
+generates 2^w by repeated multiplication by 2, not shifts.
+The warning-free revised run printed the same complete
+result and elapsed=29.58 s, maxRSS=795008 KiB; the outer
+execution wrapper timed out after this output. The 497
+small-range regressions were run successfully using this
+final binary. In the third method, Python strips the exact
+integer n! by trial division, compares cumulative candidate
+lists for both C++ algorithms at every 4≤n≤500, and verifies
+each nonnegative weighted margin against 16M^3≥n! exactly.
+These small tests do not replace the two complete large scans.
+There were no residual candidates requiring square-root or
+trace tests. The numerical result depends on the necessary
+condition of A6.26 for its mathematical interpretation.
+No new independent proof review of A6.26 was performed.
+
+### A6.33 Scalar inequality for the effective Pell-index tail
+
+Plain statement: for real n>0, t≥95000, F≤nt,
+W≥n((854393751/2560000000)t−8), and L≤n, one has
+F/3 < W−2L.
+
+Proof idea: since (γ−1/3)t≥11, multiply
+t/3+3≤γt−8 by n>0 and use the two mass bounds.
+Then W−2L≥F/3+n>F/3. Here L stands for log k in
+A6.31; the bound on it and the prime mass estimates
+are hypotheses, not established by this declaration.
+
+Lean: Brocard.PellIndex.effective_odd_mass_margin (draft).
+The proof uses rational linear arithmetic followed by multiplication
+by a nonnegative real. Neither the file nor the pinned project
+was built or audited in this session.

@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 224 |
 | published | 3 |
 | derived | 5 |
-| computed | 13 |
-| heuristic | 316 |
+| computed | 14 |
+| heuristic | 319 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -71,6 +71,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.27**](branches/A-arithmetic.md) Cubic Pell-index exclusion through ten million (`computed`)
     - [**A6.28**](branches/A-arithmetic.md) Uniform eventual restriction to Pell indices 1 and 2 (`heuristic`)
     - [**A6.29**](branches/A-arithmetic.md) Scalar large-prime Pell capacity margin (`heuristic`) — Lean: `Brocard.PellIndex.large_prime_capacity_margin` (draft)
+    - [**A6.30**](branches/A-arithmetic.md) Explicit odd-valuation mass via three bands (`heuristic`)
+    - [**A6.31**](branches/A-arithmetic.md) Effective uniform Pell-index restriction k ≤ 2 (`heuristic`)
+    - [**A6.32**](branches/A-arithmetic.md) Dual exact cubic Pell-index scan through 100 million (`computed`)
+    - [**A6.33**](branches/A-arithmetic.md) Scalar margin for effective Pell-index restriction (`heuristic`) — Lean: `Brocard.PellIndex.effective_odd_mass_margin` (draft)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)
