@@ -106,6 +106,7 @@ import Brocard
 #print axioms Brocard.OddPowers.remaining_exponents
 #print axioms Brocard.Packing.coordinate_dvd_iff
 #print axioms Brocard.Packing.factorial_cofactor_classification
+#print axioms Brocard.PellIndex.adaptive_pell_index_margin
 #print axioms Brocard.PellIndex.effective_odd_mass_margin
 #print axioms Brocard.PellIndex.large_prime_capacity_margin
 #print axioms Brocard.PowerShift.factorial_index_cap
