@@ -1,0 +1,17 @@
+key = "L051"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "J.-C. Schlage-Puchta, The exponents in the prime decomposition of factorials"
+title = "The exponents in the prime decomposition of factorials"
+doi = "10.1007/s00013-016-0963-6"
+url = "owner's download, 2026-12-08 (schlage-puchta2016.pdf)"
+license = "terms of the source page (see url)"
+pages = "L051-schlage-puchta-2016.pdf, 6 pages"
+sha256 = "916529a5b1582a23401576ec79d949fc1a69a442c9436be7ec5b214a8cda41cb"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-6"  # pages covered, e.g. "1-12"
+from_file = "L051-schlage-puchta-2016.pdf"
