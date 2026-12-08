@@ -1,4 +1,4 @@
-L099 | pp 1-351 of 494 | partial
+L099 | pp 1-381 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -428,6 +428,53 @@ sum_(n<=x,(n,m)=1)η(n)g(log n/log x)=S(m)log x int_0^1 g(v)dv+O(lG(1+sum_(p|m)(
 where S(m)=(φ(m)/m)prod_(p not dividing m)(1+η(p))(1-1/p).
 Also S(m)<<φ(m)/m.
 
+### [p. 352] 22.3 Consequences of Maynard's Theorem
+
+Theorem 22.5. (Maynard) Suppose when k>=2 we take f in F and I_j(f),J(f) as in Theorem 22.1. Let ς=sup_(f in F)(sum_(j=1..k)I_j(f))/J(f). Then for k sufficiently large, ς>log k-loglog k-1.
+
+Corollary 22.6. (Zhang) There are bounded gaps in the sequence of primes.
+
+Corollary 22.7. (Maynard, Tao) For each m in N, liminf_(n->inf)(p_(n+m)-p_n)<<m^2 exp(4m).
+
+Corollary 22.8. (Maynard) Let m in N, G={g_1,...,g_l} a set of l distinct nonnegative integers. Let M(m,l,G) count admissible m-tuples in G and N(m,l,G) count those admissible m-tuples h in G for which infinitely many n have every member of n+h prime. Then for l>l_0(m), l^m>=M(m,l,G)>>_m l^m and N(m,l,G)/M(m,l,G)>>_m 1.
+
+[p. 353] Corollary 22.9. There is an infinite subset D of N with positive lower asymptotic density such that for each d in D there are infinitely many prime pairs p_1,p_2 with p_2-p_1=d.
+
+### [p. 365] Appendix E: Topics In Harmonic Analysis II
+
+[p. 366] Theorem E.1. If f continuous of period 1 and σ_N(f,x) as (E.1), then σ_N(f,x)->f(x) uniformly in x as N->inf.
+
+[p. 368] Theorem E.2. B(z) as (E.5) is entire and:
+(a) B(n)=1 for every integer n>=0, B(n)=-1 for every integer n<0;
+(b) B'(n)=0 for all integers n!=0, B'(0)=2;
+(c) B(x)>=sgn(x) for all real x;
+(d) B(x)-sgn(x)<<min(1,x^(-2)) for all real x;
+(e) B'(x)<<min(1,x^(-2)) for all real x;
+(f) B(z)-sgn(x)<<|z|^(-2)exp(2π|y|), z=x+iy;
+(g) int_(-inf)^inf (B(x)-sgn(x))dx=1.
+
+[p. 371] Theorem E.3. Let I=[α,β] be a finite interval, δ>0. There exist entire functions S_+(z),S_-(z) such that:
+(a) S_±(x)<<_(α,β,δ)min(1,x^(-2)) for real x;
+(b) S_-(x)<=χ_I(x)<=S_+(x) for real x;
+(c) int_(-inf)^inf S_±(x)dx=β-α±1/δ;
+(d) Shat_±(t)=0 when |t|>=δ;
+(e) S_±(x) of bounded variation on R;
+(f) |Shat_±(t)|<=β-α+1/δ for all real t.
+
+[p. 373] Theorem E.4. For any arc I=[α,β] in T of length β-α<1 and any positive integer N there exist trigonometric polynomials
+(E.11) T_±(x)=sum_(k=-N..N)That_±(k)e(kx)
+of degree at most N such that:
+(a) T_-(x)<=χ_I(x)<=T_+(x) for all real x;
+(b) int_0^1 T_±(x)dx=β-α±1/(N+1);
+(c) |That_±(k)|<=β-α+1/(N+1) for all integers k.
+
+[p. 374] Theorem E.5. Let M,N integers, N>=1, 0<δ<=1/2. There exist period-1 functions W_±(x) with absolutely convergent Fourier expansions W_±(x)=sum_n w_±(n)e(nx), such that:
+(a) w_-(n)<=χ_[M+1,M+N](n)<=w_+(n) for all integers n;
+(b) W_±(x)=0 if ||x||>=δ;
+(c) sum_n w_±(n)=W_±(0)=N-1±1/δ.
+
+[p. 380] Theorem E.6. Let integer K>=2, f_K as (E.16), g_K(x)=sum_(k=-K..K)fhat_K(k)(1-|k|/K)e(kx). Then fhat_K(k)<<(1/K)log(3K/(|k|+1)) uniformly for |k|<=K and f_K(x)<<g_K(x) uniformly in x,K.
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -461,6 +508,9 @@ Also S(m)<<φ(m)/m.
 [p. 333-339] §22.1: P prime set, 1_P prime indicator; h admissible k-tuple of fixed distinct offsets; bold d,e,r etc. k-tuples, unbold d=prod_i d_i etc.; d|r componentwise, [d,e] componentwise lcm, Z(n;h)=prod_j(n+h_j); R sieve cutoff, q small-prime product,Q cutoff as (22.2), n≡a mod q with all (a+h_j,q)=1. ϱ target number of primes, λ Selberg/GPY weights (not Liouville), λ(d) multidimensional weights (22.4). Rcal simplex (22.5), R_j its projection, F function class, F(f) norm (22.8); S_j,S,T weighted sums, I_j,J continuous integrals; θ level of distribution, δ margin. [p. 339-340] φ_2(n)=sum_(m|n)µ(m)φ(n/m) (same on odd squarefree n as Ch.20).
 [p. 341-347] sum^j restricted tuple sum with jth coordinate 1, sum^* and sum^dagger extra coprimality restrictions defined locally; κ_j,κ diagonal transforms, K_j,K their suprema; X=int_(N+h_j)^(2N+h_j)dt/log t, H=max h_j, E weighted progression error; m CRT modulus (22.12); s_uv cross-divisors, a,b auxiliary tuples with common scalar product ns; r' replaces r_j=1 by t_j.
 [p. 348-352] G(l,G) class of l-piecewise absolutely continuous real functions with sup norm plus integral of absolute derivative <=G; a_j breakpoints, one-sided values g_±; η squarefree-supported multiplicative function in Lemma 22.4 (different from Richert η), ρ convolution factor in its proof, S(m) local product, E(x) arithmetic error (different from preceding E); f_j(r) marginal integral of f, F=F(f).
+
+[p. 352-358] §22.3: ς extremal ratio sup_f sum_j I_j(f)/J(f); F,I_j,J,Rcal as §22.1. ν(α)=α/log α, x in (22.16) (not prime-count cutoff), ξ positive root (22.17), g one-variable factor; α,β,γ,τ its moments (22.18)-(22.21); S region sum y_i<=k-x, S* complement in [0,inf)^(k-1), E tail integral, σ=γ/β, ζ in (22.26) (not Riemann zeta), ϱ prime-count threshold (22.28). G,G' finite integer sets, M(m,l,G),N(m,l,G) counts in Corollary 22.8. [p. 358-361] R_k simplex, A_j slice interval, α_k(t)=sum_j t_j, β_k(t)=sum_j t_j^2; M,N matrices in numerical variational calculation, not cutoffs.
+[p. 365-367] Appendix E: T=R/Z, C(T) continuous period-1 functions, e(x)=exp(2πix), fhat(n)=int_0^1 f(x)e(-nx)dx on T; on R, fhat(t)=int_R f(x)e(-tx)dx for real t; σ_N Cesàro partial sum, Δ_N Fejér kernel, ||x|| distance to nearest integer. [p. 368-374] B Beurling function (E.5), V Vaaler function (E.10), sgn sign with sgn(0)=0; E^σ entire functions of exponential type σ (for every ε>0, |f(z)|<exp((σ+ε)|z|) for sufficiently large |z|); χ_I interval/arc indicator, S_± Selberg entire majorant/minorant of χ_I, T_± periodization, W_± Fourier transforms periodized and w_± integer coefficients. [p. 375-379] V_N truncated Vaaler function, φ(t) (E.12) (not totient), P,Q,R trigonometric approximation functions in Exercise 4 (distinct from sieve symbols); Var_T(f) total variation on T, |df| variation measure. [p. 379-382] s(x) sawtooth (E.13), f_K(x) (E.16), g_K its Cesàro sum in Theorem E.6, T_1,T_2 Fourier coefficient integrals in exercise; * convolution on T.
 
 ## Proofs
 
@@ -2710,6 +2760,212 @@ S_j=(φ(q)^k N(log R)^(k+1)/(q^(k+1)log N))I_j+O(F^2φ(q)^k N(log R)^k/(q^(k+1)Q
 
 [p. 352] Section boundary: these three exercises complete §22.2; resume at §22.3 on this PDF page. Progress line counts fully covered pages.
 
+### [p. 352] 22.3 Consequences of Maynard's Theorem
+
+#### [p. 353] Theorem 22.5
+- ν(α)=α/log α on (1,inf) minimized at e and increasing for α>e. For k>=2, k/log k>=e. Set
+(22.16) x=(k/log k)/log(k/log k).
+- x>=e>1; define ξ>0 by
+(22.17) 1+ξx=exp(ξ).
+- ν(exp ξ)>x=ν(k/log k) => log k-loglog k<ξ. Also ξ=log ξ+log x+log(1+1/(xξ))~log ξ+log k-2loglog k, so ξ<log k for large k.
+- [p. 354] Let g(y)=1/(1+ξy) for 0<=y<=x, 0 for x<y.
+(22.18) α=int_0^inf g(y)dy=1.
+(22.19) β=int_0^inf g(y)^2dy=1/ξ-1/(ξ exp ξ).
+(22.20) γ=int_0^inf yg(y)^2dy=1/ξ-1/ξ^2+1/(ξ^2 exp ξ).
+(22.21) τ=int_0^inf y^2 g(y)^2dy=x/ξ^2-2/ξ^2+1/ξ^3-1/(ξ^3 exp ξ).
+- Define f(t)=prod_(i=1..k)g(kt_i) on Rcal, 0 otherwise. Symmetric => I_j=I_k,
+(22.22) ς>=kI_k(f)/J(f).
+(22.23) J(f)<=int_[0,inf)^k prod_(i=1..k)g(kt_i)^2dt=k^(-k)β^k.
+- S={(y_1,...,y_(k-1)): y_i>=0, sum_i y_i<=k-x}. Then kI_k=k int_(R_(k-1)) prod_(i=1..k-1)g(kt_i)^2 (int_0^(1-t_1-...-t_(k-1))g(kt_k)dt_k)^2dt_1...dt_(k-1)>=k^(-k)α^2 int_S prod_i g(y_i)^2dy.
+(22.24) kI_k(f)>=k^(-k)α^2 β^(k-1)-E,
+where [p. 355] E=k^(-k)α^2 int_(S*)prod_i g(y_i)^2dy, S*=[0,inf)^(k-1) minus S.
+(22.25) σ=γ/β=(1-ξ^(-1)+ξ^(-1)exp(-ξ))/(1-exp(-ξ))=1-1/ξ+1/(exp ξ-1).
+- y in S* iff sum y_i>k-x iff (sum y_i)/(k-1)-σ>((1-σ)(k-1)-x+1)/(k-1).
+- For k sufficiently large, (1-σ)(k-1)-x+1>0, 1-σ-(x-1)/(k-1)=ξ^(-1)+O(ξ^(-2)).
+(22.26) ζ=(1-σ-(x-1)/(k-1))^(-1)=ξ+O(1).
+- For y in S*, ζ^2((sum y_i)/(k-1)-σ)^2>=1. Therefore E<=k^(-k)α^2 ζ^2 int_[0,inf)^(k-1) ((sum y_i)/(k-1)-σ)^2 prod_i g(y_i)^2dy.
+- Expand square=(1/(k-1)^2)sum_i y_i^2+(2/(k-1)^2)sum_(i<j)y_i y_j-(2σ/(k-1))sum_i y_i+σ^2.
+- [p. 356] Insert (22.18)-(22.21): E<=k^(-k)α^2 ζ^2(τ β^(k-2)/(k-1)+(k-2)γ^2 β^(k-3)/(k-1)-2σγβ^(k-2)+σ^2 β^(k-1)).
+- By (22.25), E<=k^(-k)α^2 ζ^2 β^(k-3)(τβ-γ^2)/(k-1)<k^(-k)α^2 ζ^2 β^(k-2)τ/(k-1).
+- Hence (22.22)-(22.24) => ς>β^(-1)(1-ζ^2 τ/(β(k-1))).
+- (22.16),(22.17): log k-loglog k<ξ=log k-loglog k+O(1); (22.19): β^(-1)=ξ+O(ξ k^(-1)log k); (22.26): ζ^2=ξ^2+O(ξ); (22.21): τ=xξ^(-2)+O(ξ^(-2)); 1/(k-1)=1/k+O(k^(-2)).
+- Thus ζ^2 τ/(β(k-1))=(ξ+O(1))x/k=(ξ+O(1))/((log k)log(k/log k))=1/log k+O((log k)^(-2)).
+(22.27) ς>ξ(1+O((log k)/k))(g1-1/log k+O((log k)^(-2)))>log k-loglog k-1 for k sufficiently large.
+[note: printed "g1" in last factor, a stray g; preceding calculation has 1. Retained.]
+
+#### [p. 357] Corollary 22.6
+- Admissible k-tuples exist for every large k by Theorem 18.17. By (22.6),(22.7), Theorems 22.1,22.5, sum_(N<=n<=2N)(sum_(j=1..k)1_P(n+h_j)-ϱ)(sum_(q<=R,q|Z(n;h))λ(q))^2>0 (display as printed).
+(22.28) ϱ=(θ/2-δ)ς,
+with δ arbitrarily small, θ level of distribution. [note: scalar λ(q) in printed positivity sum is the GPY notation, whereas (22.6),(22.7) use tuple weights. Also, ς is a supremum; no attainment or slack in (22.28) established by text.]
+- θ>=1/2; ς large for large k => choose admissible h and arbitrarily large N such that some n in [N,2N] has >=2 primes in n+h. Their difference bounded by diameter h.
+
+#### [p. 357] Corollary 22.7
+- Choose C so for every m in N, C m exp(4m)/(4m+log m+log C)>exp(2+4m).
+- For k>=max(3,Cm exp(4m)), k/log k>=exp(2+4m), hence log k-loglog k-1>4m+1. If k large, (1/4-1/k)(log k-loglog k-1)>m.
+- θ=1/2, δ=1/k in (22.27),(22.28) gives ϱ>m. Thus each admissible k-tuple has infinitely many translates containing at least m primes, as stated. [note: positivity with ϱ>m in fact requires at least m+1, the number needed for p_(n+m)-p_n bound; text says m.]
+- Theorem 18.17 yields admissible k-tuple diameter <<k log k<<m^2 exp(4m).
+
+#### [p. 358] Corollary 22.8
+- k=ceil(max(3,Cm exp(4m))) with suitable C from previous proof. For each admissible k-tuple h, finitely many m-subsets; some h' has infinitely many translates consisting entirely of primes by Corollary 22.7 argument.
+- For finite set L and prime p put L(p;h)={n in L:n≡h mod p}; select residue with minimal count, remove it. Remaining cardinality >=(1-1/p)card L. Successively do so for p<=k starting G, obtaining G' with card G'>=card G prod_(p<=k)(1-1/p)>>_m l.
+- s=card G'>k for l sufficiently large. Each k-subset of G' admissible (omits class at each p<=k, larger p automatic). There are binom(s,k) such subsets; each contains at least one successful h' of size m; each h' contained in exactly binom(s-m,k-m) k-subsets.
+- Hence #successful m-subsets >=binom(s,k)/binom(s-m,k-m)=((s-m+1)...s)/((k-m+1)...k)>>_m s^m>>_m l^m. Total m-subsets <=binom(l,m)<=l^m; yields both estimates.
+
+#### [p. 352-353] Corollary 22.9
+- de Polignac conjecture (1849): every even integer difference of infinitely many prime pairs. Take m=2 and g_j=2j-2 (j=1,...,l) in Corollary 22.8. For each 2d, <=l pairs solve g_(j2)-g_(j1)=2d.
+- Thus from N(2,l,G)>>l^2 there are >>l^2/l=1 different differences as printed. [note: last expression printed "=1"; preceding quotient equals l, giving positive lower density in [1,2l].] Defines infinite D of such differences, as asserted.
+
+#### [p. 358-360] 22.3.1 Exercises (statements, proofs not supplied)
+1. k>=2, R_k={t in [0,1]^k:t_i>=0,sum t_i<=1}, m in N, f(t)=(1-sum_i t_i)^m. For fixed coordinates other than j let A_j=[0,1-sum_(i!=j)t_i] if sum<=1, empty otherwise. I_j(f)=int_[0,1]^(k-1)(int_(A_j) f(t)dt_j)^2 prod_(i!=j)dt_i, J(f)=int_(R_k) f^2 dt.
+- [p. 359] (a) Show sum_(j=1..k)I_j(f)=k(2m+2)!/((2m+1+k)!(m+1)^2).
+- (b) J(f)=(2m)!/(2m+k)!.
+- (c) Show (sum_j I_j(f))/J(f)=4(1-1/(2m+2))(1-(2m+1)/(2m+1+k)).
+- (d) (Goldston, Pintz, Yıldırım) If level θ>1/2 show infinitely many bounded prime gaps.
+2. On R_k, α_k(t)=sum_i t_i, β_k(t)=sum_i t_i^2.
+- (a) For nonnegative integers a,a_j, show int_(R_k)(1-α_k(t))^a prod_(j=1..k)t_j^a_j dt=a! prod_j a_j!/(k+a+sum_j a_j)!.
+- (b) For nonnegative integers a,b, show int_(R_k)(1-α_k(t))^a β_k(t)^b dt=(a!b!/(k+a+2b)!)sum_(b_1+...+b_k=b) prod_(j=1..k)(2b_j)!/b_j!. Hint: multinomial theorem.
+3. (Maynard) (a) k=5, for t in R_5 let f(t)=(1-α_5(t))β_5(t)+(7/10)(1-α_5(t))^2+(1/14)β_5(t)^2-(3/14)(1-α_5(t)).
+- [p. 360] Show (sum_(j=1..5)I_j(f))/J(f)=1417255/708216.
+- (b) If level θ=1 show liminf_(n->inf)(p_(n+1)-p_n)<=12.
+
+### [p. 360] 22.4 Notes
+- GPY (2009) liminf_(n->inf)(p_(n+1)-p_n)/log p_n=0. GPY (2010):
+(22.29) p_(n+)-p_n<<(log p_n)^(1/2)(loglog p_n)^2 for infinitely many n.
+[note: p_(n+) missing index increment in printed equation.]
+- GPY: θ>1/2 implies infinitely many bounded gaps; θ=1 implies infinitely often p_(n+1)-p_n<=16. Zhang (2014) level slightly above 1/2 for smooth moduli sufficient for GPY:
+(22.30) liminf_(n->inf)(p_(n+1)-p_n)<=70,000,000.
+- [p. 361] Maynard (2015) method works for any positive θ; B–V gives
+(22.31) liminf_(n->inf)(p_(n+1)-p_n)<=600.
+- Numerical optimization: f(t)=sum_(i=1..d)a_i (1-α_k(t))^b_i β_k(t)^c_i, ratio (sum_j I_j)/J=(a^T M a)/(a^T N a) with d*d positive-definite matrices M,N depending on b_i,c_i. Text says maximized for a eigenvector of M N^(-1) for largest eigenvalue. [note: quotient's generalized eigenproblem normally M a=λ N a, equivalent to N^(-1)M a=λa; printed product order retained.] k=105, all choices b_i+2c_i<=11, d=42; largest eigenvalue 4.0020697.... Theorem 22.1 => all admissible 105-tuples have infinitely many translates with >=2 primes. Known Engelsma 105-tuple diameter 600. θ=1 gives
+(22.32) liminf_(n->inf)(p_(n+1)-p_n)<=12
+(Exercise 22.3.1(3)).
+- Polymath (2014), combining Maynard and Zhang:
+(22.33) liminf_(n->inf)(p_(n+1)-p_n)<=246.
+- Dickson conjecture (1904): integer g_i,h_i with prod_i(g_i n+h_i) no fixed prime divisor implies infinitely many n for which all g_i n+h_i prime, as stated. [note: source does not explicitly require positive leading coefficients.] Applications to consecutive primes in AP (Pintz 2016), simultaneous d(n)=d(n+1), ω(n)=ω(n+1), Ω(n)=Ω(n+1) (GGPY 2011), number fields.
+- [p. 362] Large gaps: Rankin (Theorem 7.15) limsup_(n->inf) (p_(n+1)-p_n)/((log p_n)(loglog p_n)(loglogloglog p_n)/(logloglog p_n)^2)>=c for some c>0. Maynard (2016) and independently Ford, Green, Konyagin, Tao (2016) make c arbitrarily large. Ford, Green, Konyagin, Maynard, Tao (2018) improve denominator to (log p_n)(loglog p_n)(loglogloglog p_n)/(logloglog p_n), limsup>=c for some c>0. Whether arbitrary c here is open as reported in source.
+[p. 362-363] 22.5 References: bibliography excluded per protocol. [p. 364] Blank except running header.
+
+### [p. 365] Appendix E: Topics In Harmonic Analysis II; E.1 Uniform approximation of continuous functions
+(E.1) σ_N(x)=σ_N(f,x)=sum_(n=-N..N)(1-|n|/N) fhat(n)e(nx).
+- fhat(n)=int_0^1 f(x)e(-nx)dx; e(nx) orthonormal in L^2(T).
+- sum_(n=0..N-1)e(nx)=(1-e(Nx))/(1-e(x))=e((N-1)x/2)sin(πNx)/sin(πx); squared modulus=(sin(πNx)/sin(πx))^2.
+- [p. 366] Also squared modulus=sum_(m,n=0..N-1)e((m-n)x)=sum_(n=-N..N)(N-|n|)e(nx). Divide by N:
+(E.2) Δ_N(x)=sum_(n=-N..N)(1-|n|/N)e(nx)=(1/N)(sin(πNx)/sin(πx))^2.
+- For f in L^1(T), int_0^1 f(u)Δ_N(x-u)du=sum_(n=-N..N)(1-|n|/N)int_0^1 f(u)e(n(x-u))du=σ_N(x).
+- int_0^1 Δ_N dx=1, Δ_N>=0, max Δ_N=Δ_N(0)=N. |sin πx|>=2||x|| implies
+(E.3) 0<=Δ_N(x)<=min(N,1/(4N||x||^2)).
+- For 0<δ<=1/2:
+(E.4) int_δ^(1-δ) Δ_N(u)du=2int_δ^(1/2)Δ_N(u)du<(1/(2N))int_δ^(1/2)du/u^2<(1/(2N))int_δ^inf du/u^2=1/(2Nδ).
+
+#### [p. 367] Theorem E.1
+- f(x)-σ_N(x)=int_0^1 Δ_N(x-u)(f(x)-f(u))du=int_0^1 Δ_N(u)(f(x)-f(x-u))du.
+- Split integral into [-δ,δ] and [δ,1-δ]: I_1+I_2. Uniform continuity by compactness => for ε>0 choose δ>0 with |f(x)-f(y)|<ε whenever ||x-y||<δ; hence |I_1|<=int_(-δ)^δ Δ_N(u)|f(x)-f(x-u)|du<ε int_(-δ)^δ Δ_N(u)du<ε.
+- Boundedness |f|<=M => |I_2|<=2M int_δ^(1-δ) Δ_N(u)du<M/(Nδ) by (E.4). N>M/(δε) gives |f-σ_N|<2ε uniformly.
+
+### [p. 367] E.2 Quantitative Trigonometric Approximation
+- fhat(t)=int_R f(x)e(-tx)dx for f in L^1(R). Seek entire S_± for I=[α,β], δ>0 with Fourier support in (-δ,δ), S_-<=χ_I<=S_+, small integrals int_R(S_+-χ_I),int_R(χ_I-S_-). Periodize via Poisson for arcs of T.
+
+#### [p. 368] Theorem E.2
+(E.5) B(z)=(sin(πz)/π)^2(2/z+sum_(n=0..inf)1/(z-n)^2-sum_(n=1..inf)1/(z+n)^2).
+- Exponential-type class E^σ as in Notation. (f) implies B in E^(2π). Fourier transform of f in L^1([-c,c]) defines entire function in E^(2πc). B not in L^1(R) nor transform of L^1(R) (B does not tend to 0 at infinity), but (f) suggests supp Bhat subset [-1,1].
+- Partial fraction (π/sin πz)^2=sum_(n=-inf..inf)1/(z-n)^2. [p. 369] Difference bounded entire, ->0 as z->i inf; hence zero. Combine (E.5):
+(E.6) B(z)=1+2(sin(πz)/π)^2(1/z-sum_(n=1..inf)1/(z+n)^2).
+- For z outside (-inf,0], int_0^inf (u+z)^(-2)du=1/z. Integration by parts for f with continuous first derivative: int_α^β f(u)du=f(β)(β-α)-int_α^β f'(u)(u-α)du.
+- α=n-1,β=n,f(u)=(u+z)^(-2) gives int_(n-1)^n(u+z)^(-2)du=(z+n)^(-2)+2int_(n-1)^n(z+u)^(-3){u}du if z outside [-n,-n+1]. Sum n>=1, combine (E.6):
+(E.7) B(z)=1+4(sin(πz)/π)^2 int_0^inf {u}/(u+z)^3 du for z outside (-inf,0].
+- [p. 370] Similarly
+(E.8) B(z)=-1+2(sin(πz)/π)^2(1/z+sum_(n=0..inf)1/(z-n)^2).
+(E.9) B(z)=-1+4(sin(πz)/π)^2 int_0^inf (1-{u})/(u-z)^3 du for z outside [0,inf).
+- (a),(b) immediate from (E.5), removable poles; (c),(d) for x>0 by (E.7), integral in [0,(1/2)x^(-2)], x<0 by (E.9), extend to x=0 by continuity and B(0)=1.
+- Differentiate (E.7),(E.9), estimate terms for (e). For z=x+iy, (sin πz)^2<<exp(2π|y|). Re z>=0 implies |u+z|>=max(u,|z|)>=(u+|z|)/2, so int_0^inf {u}/(u+z)^3du<<int_0^inf du/(u+|z|)^3<<|z|^(-2); analogous Re z<0, (E.9). This proves (f).
+(E.10) V(z)=(sin(πz)/π)^2(2/z+sum_(n=-inf..inf)sgn(n)/(z-n)^2).
+- B(z)=V(z)+(sin πz)^2/(πz)^2. V(x),sgn(x) odd => int_(-X)^X(V(x)-sgn(x))dx=0.
+- int_R (B-sgn)dx=lim_(X->inf)int_(-X)^X(V-sgn+(sin(πx)/(πx))^2)dx=int_R(sin(πx)/(πx))^2dx=1 (residues), giving (g).
+- [p. 371] Alternative (c) from (E.6),(E.8) integral test, e.g. x>0: sum_(n>=1)1/(x+n)^2<int_0^inf du/(x+u)^2=1/x.
+
+#### [p. 371] Theorem E.3
+- Set S_+(z)=(1/2)B(δ(z-α))+(1/2)B(δ(β-z)), S_-(z)=-(1/2)B(δ(α-z))-(1/2)B(δ(z-β)).
+- [p. 372] Theorem E.2(d) gives (a). E.2(c) gives S_+(x)>=(1/2)sgn(δ(x-α))+(1/2)sgn(δ(β-x))=χ_I(x) except endpoints. α<β: continuity extends inequalities to endpoints. α=β: S_+(α)=B(0)=1. Similarly S_-<=χ_I.
+- int_R S_+ dx=β-α+(1/2)int_R(B(δ(x-α))-sgn(δ(x-α)))dx+(1/2)int_R(B(δ(β-x))-sgn(δ(β-x)))dx=β-α+1/δ by Theorem E.2(d),(g); similarly S_-.
+- S_± in L^1(R); Shat_±(t)=int_R S_±(x)e(-tx)dx. Entire integrand S_±(z)exp(-2πitz) <<_(α,β,δ)|z|^(-2) in lower half-plane for t>=δ by E.2(f) (sign terms cancel outside bounded interval). Replace real contour with lower semicircle => Shat_±(t)=0. Upper semicircle for t<=-δ => same.
+- E.2(e) => B of bounded variation on R, hence S_± too. |Shat_±(t)|<=|χhat_I(t)|+|Shat_±(t)-χhat_I(t)|<=||χ_I||_1+||S_±-χ_I||_1=β-α+δ^(-1).
+
+#### [p. 373] Theorem E.4
+- δ=N+1, S_± from E.3; put T_±(x)=sum_(n in Z)S_±(x+n). E.3(a) => locally uniform convergence, continuity; E.3(b) => majorant/minorant on T.
+- Theorem D.3 (Poisson) applies by E.3(a),(e): T_±(x)=lim_(K->inf)sum_(k=-K..K)Shat_±(k)e(kx). By E.3(d), Shat_±(k)=0 for |k|>=N+1, hence (E.11), That_±(k)=Shat_±(k).
+- int_0^1 T_±=That_±(0)=Shat_±(0)=int_R S_±, equals β-α±1/(N+1) by E.3(c); coefficient bound by E.3(f).
+- Optimal iff (K+1)|I| integer (K is degree as used in later exercises). Text says estimates in (a) optimal while those in (b) not. [note: (a),(b) here are inequality and integral of the same polynomials, not the two examples in Figure E.3; compare Exercise 6.]
+
+#### [p. 374] Theorem E.5
+- S_± as E.3 for I=[M+1,M+N], put w_±(u)=S_±(u), giving (a). Apply Poisson D.3 to S_±(u)e(ux):
+W_±(x)=sum_(n=-inf..inf)w_±(n)e(nx)=sum_(k=-inf..inf)Shat_±(k-x).
+- δ<=1/2 and E.3(d) imply W_±(x)=0 if ||x||>=δ. At x=0 only k=0 contributes, so W_±(0)=Shat_±(0)=N-1±1/δ by E.3(c). Absolute convergence by E.3(a).
+
+#### [p. 374-379] E.1.1 Exercises (number as printed; belongs to E.2; statements, proofs not supplied)
+1. I=[α,β] in R, K=(β-α)δ positive integer. f in L^1(R), continuous, bounded variation, f>=χ_I everywhere, fhat(t)=0 for |t|>=δ.
+- [p. 375] (a) Show sum_(n=-inf..inf) f(n/δ+x)=δ fhat(0) for all x. (b) Choose x with n/δ+x in I for K+1 n. (c) Deduce int_R f>=β-α+1/δ; S_+ of E.3 optimal for integer (β-α)δ.
+2. Prove identities:
+- (a) (sin(πx)/(πx))^2=int_(-1)^1(1-|t|)e(tx)dt.
+- (b) (sin πx)^2/x=π int_0^1 sin(2πtx)dt.
+- (c) sum_(n=-N..N)sgn(n)e(-nt)=-i cot πt+i cos(π(2N+1)t)/sin πt.
+- (d) sgn(x)=(2/π)int_0^inf sin(2πtx)dt/t.
+3. V as (E.10), V_N(z)=(sin(πz)/π)^2(2/z+sum_(n=-N..N)sgn(n)/(z-n)^2).
+- (a) Use Exercise 2 or otherwise to show V_N(x)=2int_0^1((1-t)cot πt+1/π)sin(2πtx)dt-2int_0^1(cos(π(2N+1)t)/sin πt)(1-t)sin(2πtx)dt.
+- (b) Riemann–Lebesgue lemma gives V(x)=2int_0^1((1-t)cot πt+1/π)sin(2πtx)dt.
+- [p. 376] (c) Let
+(E.12) φ(t)=1 if t=0; π(1-|t|)t cot πt+|t| if 0<|t|<=1; 0 if |t|>1.
+- Show V'(x)=2int_(-1)^1 φ(t)e(xt)dt.
+- (d) φ nonnegative, continuously differentiable on R, strictly decreasing on [0,1].
+- (e) V odd entire, V(z)=1-6(sin(πz)/π)^2 int_0^inf {u}(1-{u})/(z+u)^4 du for z outside (-inf,0].
+- (f) V(n)=sgn(n) for all integer n, V'(n)=0 for n!=0, V'(0)=2, 0<=V(x)<=1 for x>0.
+- (g) x>0 => V(x)-1<<min(1,x^(-3)), V'(x)<<min(1,x^(-3)).
+- (h) Show all zeros of V'(z) lie on real axis.
+- (i) V(x)-sgn(x)=int_(-inf)^inf ((φ(t)-1)/(πit))e(tx)dt.
+4. [p. 377] Let P(x)=((K+1)/2)sum_(n=-inf..inf)V'((K+1)(n+x)), Q(x)=(1/2)sum_(n=-inf..inf)(V((K+1)(n+x))-sgn(n+x)), R(x)=Q(x)-{x}+1/2.
+- (a) P trigonometric polynomial of degree K, Phat(k)=φ(k/(K+1)) with φ from (E.12).
+- (b) Qhat(k)=(φ(k/(K+1))-1)/(2πik) for k!=0, Qhat(0)=0.
+- (c) R trigonometric polynomial of degree K with Rhat(k)=φ(k/(K+1))/(2πik) for k!=0, Rhat(0)=0, R'(x)=P(x)-1. [note: using ordinary {x}, R at integers differs from continuous representative by 1/2; printed definition retained.]
+- (d) For all x, R(x)-Δ_(K+1)(x)/(2(K+1))<=1/2-{x}<=R(x)+Δ_(K+1)(x)/(2(K+1)).
+5. P,Q as above, f of bounded variation on T.
+- [p. 378] (a) If f continuous at x, show f(x)=int_0^1 f(x+u)P(u)du+int_0^1 Q(u)df(x+u).
+- (b) f real-valued of bounded variation: for all x, -int_0^1 Δ_(K+1)(x-u)/(2(K+1)) |df(u)|<=f(x)-int_0^1 f(x+u)P(u)du<=int_0^1 Δ_(K+1)(x-u)/(2(K+1)) |df(u)|.
+- (c) int_0^1 f(x+u)P(u)du polynomial of degree <=K with coefficients φ(k/(K+1))fhat(k).
+- (d) int_0^1 Δ_(K+1)(x-u)|df(u)| polynomial degree <=K with coefficients ((1-|k|/(K+1))/(2(K+1)))int_0^1 e(-ku)|df(u)| as printed. [note: factor 1/(2(K+1)) on coefficients but not on integral in (d).]
+- (e) T_±(x)=int_0^1 f(x+u)P(u)du±int_0^1 Δ_(K+1)(x-u)/(2(K+1)) |df(u)|. Show polynomial degree <=K, T_-<=f<=T_+ everywhere, int_0^1 T_±(u)du=int_0^1 f(u)du±Var_T(f)/(2(K+1)).
+- (f) For f=χ_[α,β], show these T_± equal those of E.4; hence That_±(k)=(φ(k/(K+1))sin(πk(β-α))/(πk)±((1-|k|/(K+1))/(K+1))cos(πk(β-α)))e(-k(β+α)/2) for 0<|k|<=K, That_±(0)=β-α±1/(K+1).
+6. (a) T polynomial degree <=K, N>K: any real α, (1/N)sum_(n=1..N)T(α+n/N)=int_0^1 T(x)dx.
+- [p. 379] (b) I=[α,β] arc of T, (β-α)N integer <N, T in L^1(T), T>=χ_I everywhere. Show sum_(n=1..N)T(α+n/N)>=(β-α)N+1.
+- (c) T polynomial degree <=K, (β-α)(K+1) integer <K+1 and T>=χ_[α,β]: int_0^1 T>=β-α+1/(K+1).
+- (d) Same assumptions but T<=χ_[α,β]: int_0^1 T<=β-α-1/(K+1).
+7. (Barton et al. 2000) B as (E.5); positive integer M=β-α, α,β real. Show B(x-α)+B(β-x)>=0 all real x.
+
+### [p. 379] E.3 An additional trigonometric majorant
+(E.13) s(x)={x}-1/2 if x not in Z; 0 if x in Z.
+- Lemma D.1:
+(E.14) s(x)=-sum_(0<|k|<=K)e(kx)/(2πik)+O(min(1,1/(K||x||))).
+- Exercise E.2.1.4 sharp majorants/minorants; applies to s(x),{x}-1/2,-{-x}+1/2 since only integer values differ, approximants continuous. For sums sum_k a_k s(x_k) with complex or mixed signs, use error estimates instead.
+- [p. 380] Lemma 16.4:
+(E.15) sum_(k=1..K)e(kx)<<min(K,1/||x||).
+(E.16) f_K(x)=min(1,1/(K||x||)).
+
+#### [p. 380] Theorem E.6
+- fhat_K(0)≍(log K)/K. f_K real and even => fhat_K(-k)=fhat_K(k); suffice k>0. For 0<k<=K, fhat_K(k)<<(1/K)(1+int_(1/K)^(1/k)dx/x+int_(1/k)^(1/2)e(kx)dx/x).
+- [p. 381] Integrate last integral by parts: [e(kx)/(2πikx)]_(1/k)^(1/2)+(1/(2πik))int_(1/k)^(1/2)e(kx)dx/x^2<<1+(1/k)int_(1/k)^(1/2)dx/x^2<<1. Thus stated Fourier bound. [note: splitting at 1/k requires k>=2 for subintervals ordered; k=1 bounded by fhat_K(0).]
+- f_K,g_K even periodic; reduce 0<=x<=1/2. Δ_K Fejér kernel (E.2).
+(E.17) g_K(x)=(f*Δ_K)(x)=int_0^1 Δ_K(u)f_K(x-u)du.
+- Δ_K decreasing on [0,1/K]. int_0^(1/(2K))Δ_K(u)du>=Δ_K(1/(2K))/(2K)=1/(2K^2 sin^2(π/(2K)))>=2/π^2 by sin δ<=δ.
+- f_K,Δ_K nonnegative, f_K weakly decreasing on [-1/K,1/2]. Then g_K>=int_0^(1/(2K))Δ_K(u)f_K(x-u)du>=f_K(x)int_0^(1/(2K))Δ_K(u)du>>f_K(x).
+- Consequently can replace error in (E.14) with O(g_K(x)) and RHS of (E.15) by Kg_K(x); avoids Fourier coefficients of index >K.
+
+#### [p. 382] E.2.1 Exercise (number as printed; belongs to E.3; statements, proofs not supplied)
+1. K>=2, f_K as (E.16).
+- (a) Show fhat_K(0)=(2/K)(1+log(K/2)). Write fhat_K(k)=2int_0^(1/K)cos(2πkx)dx+(2/K)int_(1/K)^(1/2)cos(2πkx)dx/x=T_1+T_2.
+- (b) For k!=0 show T_1=sin(2πk/K)/(πk), T_2=-sin(2πk/K)/(πk)+(1/(πkK))int_(1/K)^(1/2)sin(2πkx)dx/x^2.
+- (c) Deduce fhat_K(k)=(1/(πkK))int_(1/K)^(1/2)sin(2πkx)dx/x^2 for k!=0.
+- (d) Deduce fhat_K(k)<<K/k^2 for k>=K.
+- (e) If (β-α)δ not integer, show S_+(x)>χ_I(x), hence S_+ not optimal because some c<1 has c S_+(x)>=χ_I(x) for all x.
+[p. 382] Section boundary: Exercise E.2.1(1e) above completes E.3; resume at E.4 on this PDF page. Progress line counts fully covered pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -2765,6 +3021,9 @@ S_j=(φ(q)^k N(log R)^(k+1)/(q^(k+1)log N))I_j+O(F^2φ(q)^k N(log R)^k/(q^(k+1)Q
 
 [p. 327] log 3/log 4=0.7924... in selection of Richert weights; analytic inequality, no numerical search reported. [p. 330] Source reports Wu's printed 101/232 and least almost-prime exponents 1.8345, 1.845; no implementation, range or runtime supplied. [p. 333-352] No computations reported for GPY/Maynard proof; optimization over functions remains open in §22.1.
 
+[p. 359-360] Explicit polynomial test in Exercise 22.3.1(3): k=5, rational ratio 1417255/708216; θ=1 implies gap<=12. [p. 361] Maynard numerical variational computation: symmetric basis (1-α_k)^b_i β_k^c_i with all nonnegative exponent choices b_i+2c_i<=11, k=105,d=42. Compute generalized eigenvalue of positive definite matrices M,N for quotient a^T M a/(a^T N a); source identifies M N^(-1) largest eigenvalue 4.0020697.... Combined with known admissible 105-tuple diameter 600 (T. Engelsma) and Theorem 22.1, gives (22.31). No algorithm details for assembling matrices, precision guarantee, or runtime reported beyond Exercise 22.3.1(2) integral formula and eigenvalue value. Polymath combination gives gap bound 246 (22.33); further computations not detailed in source.
+[p. 369] Figure E.1: B(x), -3<=x<=3. [p. 371] Figure E.2: S_± and χ_I, I=[-1,1], δ=5. [p. 374] Figure E.3(a): χ_I and T_± for I=[1/3,2/3], K=11; (b) I=[3/8,5/8], K=5. [p. 376] Figure E.4: V(x), -2<=x<=2. [p. 377] Figure E.5: φ(t), -1<=t<=1. [p. 381] Figure E.6: f_10,g_10, -1/2<=x<=1/2. No plotting algorithm, resolution or runtime reported. [omitted: graphical renderings of Figures E.1–E.6, pp. 369,371,374,376,377,381.]
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -2801,6 +3060,9 @@ S_j=(φ(q)^k N(log R)^(k+1)/(q^(k+1)log N))I_j+O(F^2φ(q)^k N(log R)^k/(q^(k+1)Q
 [p. 328-330] Convergence of linear sieve extends to all κ, more complicated; extremality of Selberg products possible but not established for all sieves; Hooley delta function continues to be studied. Bilinear improvement gives n^2+1 a P_2; source-era short-interval and AP almost-prime bounds as in Notes.
 [p. 333-337] GPY positivity turns sieve weights into prime-count lower bounds, Maynard's multidimensional weights make asymptotic integrals available; optimal f maximizing ratio not known. Level θ may exceed 1/2 under stronger distribution conjectures.
 [p. 342-352] Initial small-prime sieve is crucial to eliminating cross-coordinate coprimality restrictions; proof of T and some details of final product approximation left analogous in source.
+
+[p. 352-353] Corollary 22.8 implies positive lower density of de Polignac numbers; full conjecture remains unproved as stated. Product construction in Theorem 22.5 concentrates mass near axes, making simplex boundary less important; symmetry natural for extremizer.
+[p. 360-362] Source-era bounds: GPY, Zhang, Maynard, Polymath; Dickson conjecture and related extensions; arbitrary c in Ford–Green–Konyagin–Maynard–Tao large-gap normalization remains open in source, with Tao prize $10,000. [p. 368] Beurling function's exponential type and nonintegrability; Fourier-support heuristic. [p. 373-379,382] Optimality of majorants/minorants when scaled interval length integer, nonoptimal S_+ otherwise; exercises establish these results. [p. 380] Majorant g_K simplifies estimates for complex or mixed-sign coefficients by finite Fourier truncation, not necessarily improving magnitude.
 
 ## Cites
 
@@ -2918,3 +3180,11 @@ S_j=(φ(q)^k N(log R)^(k+1)/(q^(k+1)log N))I_j+O(F^2φ(q)^k N(log R)^k/(q^(k+1)Q
 [p. 338-340] SG78 Graham 1978, BV68 Barban–Vehov 1968, YM74 Motohashi 1974: Exercise 22.1.1(1); Theorem 3.3, Corollary 3.4: upper bound comparison; Exercise 21.1.1(2): twin-prime sieve.
 [p. 341-347] Möbius inversion: Lemma 22.2; CRT, Cauchy, Corollary 20.3/distribution hypothesis, Euler product estimates: Lemma 22.3; (22.9),(22.10): transforms yielding (22.15).
 [p. 348-352] Elementary multiplicative convolution, partial summation: Lemma 22.4; Lemmas 22.2–22.4, (22.11),(22.15): asymptotic evaluation of S,T and Theorem 22.1.
+
+[p. 353-357] JM15 Maynard 2015: Theorem 22.5 and product construction; Theorem 18.17: existence and diameter of admissible tuples; Theorem 22.1, (22.6),(22.7): positivity in Corollaries 22.6,22.7.
+[p. 358-360] Corollary 22.7: counting argument Corollary 22.8; de Polignac 1849: conjecture; Goldston–Pintz–Yıldırım: Exercise 22.3.1(1d); JM15 Maynard 2015: Exercise 3.
+[p. 360-362] GPY09a,GPY10a Goldston–Pintz–Yıldırım 2009,2010: normalized gaps, (22.29), conditional gaps; YZ14a Zhang 2014: smooth-modulus distribution and (22.30); JM15 Maynard 2015: (22.31),(22.32), eigenvalue computation; Engelsma: admissible 105-tuple diameter 600; Po14 Polymath 2014: (22.33); LED04 Dickson 1904: linear forms conjecture; JP16 Pintz 2016 (reference entry prints 2116): AP application; GGPY11 Goldston–Graham–Pintz–Yıldırım 2011: almost primes and consecutive integers; Theorem 7.15 Rankin: gap lower bound; JM16 Maynard 2016 and FT16 Ford–Green–Konyagin–Tao 2016: arbitrary c; FT18 Ford–Green–Konyagin–Maynard–Tao 2018: improved normalization.
+[p. 365-367] Geometric progression and Fejér kernel, compactness: Theorem E.1.
+[p. 368-372] Partial fraction for cosecant squared, integration by parts and residues: Beurling function; Theorem E.2: Selberg functions and Fourier support by contour shift. [p. 373-374] Theorem D.3 Poisson summation: periodization and sampled Fourier weights in Theorems E.4,E.5.
+[p. 375-379] Poisson and Riemann–Lebesgue lemma: Exercises 1,3; Theorem E.4 and Vaaler function (E.10),(E.12): Exercise 4,5; Barton et al. 2000: Exercise 7.
+[p. 379-382] Lemma D.1: sawtooth approximation (E.14); Lemma 16.4: geometric sum (E.15); Exercise E.2.1.4 as cited (printed E.1.1.4): sharp trigonometric majorants/minorants; Fejér kernel (E.2): Theorem E.6.
