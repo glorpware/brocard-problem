@@ -1,5 +1,5 @@
 key = "L137"
-status = "in progress"  # in progress | draft | checked
+status = "draft"  # in progress | draft | checked
 
 [source]
 citation = "E. Kowalski, lecture notes, the smooth explicit formula. https://people.math.ethz.ch/~kowalski/lectures.pdf"
@@ -13,4 +13,10 @@ sha256 = "75c77bab7f2d7c3a178022a27f5bf1238f11f594ecd2123f7b040ea05e93e718"
 who = "ChatGPT GPT-6.2"
 date = "2026-12-08"
 pages = "1-34"
+from_file = "L137-kowalski.pdf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "35-62"
 from_file = "L137-kowalski.pdf"
