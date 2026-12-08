@@ -1,0 +1,16 @@
+key = "L141"
+status = "in progress"  # in progress | draft | checked
+
+[source]
+citation = "M. Waldschmidt, on the abc conjecture. https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PuneIECM2026abc.pdf"
+title = "on the abc conjecture"
+url = "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PuneIECM2026abc.pdf"
+license = "terms of the source page (see url)"
+pages = "L141-waldschmidt.pdf, 121 pages"
+sha256 = "2dac051626a870bda7334c1db307c25f7bc1bd4faed47660a2e343356603f138"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-30"
+from_file = "L141-waldschmidt.pdf"
