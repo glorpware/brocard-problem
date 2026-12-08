@@ -1,0 +1,17 @@
+key = "L041"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "D. Berend, G. Kolesnik (2007), Regularity of patterns in the factorization of n!. https://doi.org/10.1016/j.jnt.2006.08.010"
+title = "Regularity of patterns in the factorization of n!"
+doi = "10.1016/j.jnt.2006.08.010"
+url = "owner's download, 2026-12-08 (berend2007.pdf)"
+license = "terms of the source page (see url)"
+pages = "L041-berend-2006.pdf, 12 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-12"
+from_file = "L041-berend-2006.pdf"
+from_sha256 = "c2b0b39f82879f639ece2409c4601e92b36e5019486a3b96dab55eb1f4a14228"
