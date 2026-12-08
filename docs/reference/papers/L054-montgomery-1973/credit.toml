@@ -1,0 +1,17 @@
+key = "L054"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "H. L. Montgomery, R. C. Vaughan (1973), The large sieve, Mathematika 20, 119–134. https://doi.org/10.1112/S0025579300004708"
+title = "The large sieve"
+doi = "10.1112/S0025579300004708"
+url = "owner's download, 2026-12-08 (montgomery1973.pdf)"
+license = "terms of the source page (see url)"
+pages = "L054-montgomery-1973.pdf, 16 pages"
+sha256 = "f21e7033ef5b2ecfbbb057b11ddf524692864248cae6ab4763fab378cac99865"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-16"  # pages covered, e.g. "1-12"
+from_file = "L054-montgomery-1973.pdf"
