@@ -1,4 +1,4 @@
-L099 | pp 1-66 of 494 | partial
+L099 | pp 1-99 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -112,6 +112,17 @@ such that for every θ>0 there exist integer r=r(k,l,θ)>=2 and ε=ε(k,l,θ), 0
 
 [p. 58] Corollary 16.30. With Δ(x) as in Theorem 16.29, Δ(x)<<x^(27/82).
 
+### [p. 67] Chapter 17: Estimates for sums over primes
+
+[p. 68] Vaughan's identity (17.5) and decomposition (17.6), Type I estimates (17.8),(17.9), Type II estimates (17.11),(17.15) in Proofs.
+
+[p. 79] Theorem 17.1. Let S(α)=sum_(n=1..N) Λ(n)e(nα). If (a,q)=1 and |α-a/q|<=1/q^2, then
+(17.29) S(α)<<(N q^(-1/2)+N^(4/5)+N^(1/2)q^(1/2))(log N)^(5/2).
+
+[p. 88] Theorem 17.2 (Piatetski-Shapiro 1953). For a real a>1 let π_a(x) count integers n<=x such that floor(n^a) is prime and put α=1/a. If 1<a<12/11, then π_a(x)=α sum_(p<=x^a) p^(α-1)+O(x^((11a+14)/26) log x). In particular π_a(x)~x/(a log x) as x->inf for 1<a<12/11.
+
+[p. 89] Lemma 17.3. Fix α with 0<α<1, suppose 1<=M<=M'<=2M. Then sum_(M<m<=M') e(cm^α)<<|c|^(1/2)M^(α/2)+|c|^(-1/2)M^(1-α/2) uniformly for nonzero real c.
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -119,6 +130,8 @@ such that for every θ>0 there exist integer r=r(k,l,θ)>=2 and ε=ε(k,l,θ), 0
 [p. 11] Var_[a,b] denotes total variation; ρ=r/θ' in 16.1 proof; M_j is derivative lower bound, A bounds upper/lower ratio; <<_A allows a constant depending on A. Sums over intervals run over integers; dyadic blocks have a<=b<=2a. In §16.2 s=σ+it, τ=|t|+4; τ(χ)=sum_(a=1..q) χ(a)e(a/q) (Gauss sum, distinct from τ); φ is totient, µ Möbius, d(q) divisor count, χ_0 principal character, conj complex conjugate; {x} fractional part, T=R/Z. R=2^r in the r-th derivative estimate.
 
 [p. 35] §16.3: Fhat(k)=int_R F(x)e(-kx)dx; x_0 stationary point of g, q quadratic Taylor polynomial of g at x_0, r(x) remainder (distinct from derivative order r); R_1 endpoint and R_2 Taylor error, E_1,E_2 transformed-sum errors. x_ν solves f'(x_ν)=ν. [p. 43] F also class in Definition 16.1; φ reference function (16.55), k,l exponent pair, A,B operations Theorems 16.23,16.25 (A also derivative ratio bound), λN^(-θ) derivative scale. [p. 50] x(y) inverse of f', g Legendre transform (16.71), ψ reference function (16.74). [p. 57] C_0 Euler's constant, Δ(x) divisor-problem error; [p. 59] R(x) lattice-point error, r(n)=4 sum_(d|n)χ(d).
+
+[p. 67] Chapter 17: Λ von Mangoldt function, µ Möbius, P=prod_(p<=sqrt(N)) p; S=sum_(n<=N)f(n)Λ(n); T,U,V positive cutoffs. F,G finite Dirichlet series (17.3); c_i(n), S_i in Vaughan decomposition, a(t),b(m) arithmetic coefficients; Δ(M)=Δ(M,N,f) bilinear norm bound (17.10), Δ'(M)=Δ'(M,N,V,f) restricted to k>V (17.17); Δ distinct from divisor error of Ch.16. [p. 76] b(n),a_k(n),s(n) in Heath-Brown identity; b_m,c_k in Möbius decomposition (17.23),(17.24). [p. 78] S(α) weighted prime exponential sum (17.28). [p. 80] M(x;χ,δ)=sum_(n<=x)χ(n)µ(n)e(nδ); χ_0(d) principal character modulo d, τ(χ) Gauss sum; φ Euler totient. [p. 81] λ(n)=(-1)^Ω(n), Ω(n)=sum_(p^a||n)a; f,g Fourier series (17.35), s(x) sawtooth, E_K truncation error (Lemma D.1), S_D(α) (17.39), M(D)=sum_(d<=D)µ(d). R in Exercise 17.2.1(8) denotes integers supported on primes dividing q; d_α multiplicative with d_α(p^k)=binom(-α,k)(-1)^k. [p. 87] K_r partition of (K,4K], R number of blocks; Δ refined bound (17.41). [p. 88] π_a(x),α=1/a as in Theorem 17.2. g_H trigonometric majorant (Theorem E.6), H Fourier cutoff. [p. 95] Q(x) squarefree count, S(x,y) (17.54), B_1(z)=z-1/2, {z}=z-floor(z); RH Riemann hypothesis, LH Lindelöf hypothesis, τ=|t|+4 as before. [p. 96] T Möbius sum on (N,2N], W positive phase parameter; T_i as in Exercise 17.3.1(4). Notation reused locally in exercises.
 
 ## Proofs
 
@@ -487,6 +500,200 @@ sum_(n in [α,β])e(-g(n))/sqrt(-f''(x(n)))<<N^k(λN^(-θ))^l λ^(-1/2)N^((1+θ)
 - [p. 62-63] Exponent Pair Conjecture and subsequent bounds recorded in Remarks; remainder historical.
 [p. 63-65] 16.5 References: bibliography excluded per protocol. [p. 66] Blank except running header.
 
+### [p. 67] 17.1 Principles of the method
+
+- Let S=sum_(n<=N) f(n)Λ(n). Vinogradov's original decomposition f(1)+sum_(sqrt(N)<p<=N)f(p)=sum_(n<=N,(n,P)=1)f(n)=sum_(t|P,t<=N)µ(t)sum_(r<=N/t)f(rt). For N/2<t<=N inner sum has one term, so rearrange into two types.
+(17.1) Type I: sum_(t<=T)a(t)sum_(r<=N/t)f(tr).
+[p. 68]
+(17.2) Type II: sum_(mk<=N,m>U,k>V)b(m)c(k)f(mk).
+- Coefficients fixed independent of f; T small compared with N for Type I, both m,k bounded away from small values for Type II.
+(17.3) F(s)=sum_(d<=U)Λ(d)d^(-s), G(s)=sum_(k<=V)µ(k)k^(-s).
+(17.4) -ζ'/ζ(s)=F(s)-ζ(s)F(s)G(s)-ζ'(s)G(s)+(-ζ'(s)-F(s)ζ(s))(1/ζ(s)-G(s)), σ>1.
+- Expand ζ(s)=sum_(r>=1)r^(-s), -ζ'(s)=sum_(m>=1)(log m)m^(-s), compare coefficients:
+(17.5) Λ(n)=c_1(n)+c_2(n)+c_3(n)+c_4(n).
+- c_1(n)=Λ(n) if n<=U, 0 otherwise; c_2(n)=-sum_(rdk=n,d<=U,k<=V)Λ(d)µ(k); [p. 69] c_3(n)=sum_(mk=n,k<=V)µ(k)log m. Coefficient of m^(-s) in first factor of last product of (17.4) is log m-sum_(d|m,d<=U)Λ(d)=sum_(d|m,d>U)Λ(d). Thus c_4(n)=sum_(mk=n,m>U,k>V)(sum_(d|m,d>U)Λ(d))µ(k).
+(17.6) S=S_1+S_2+S_3+S_4, S_i=sum_(n<=N)f(n)c_i(n).
+- S_1=sum_(n<=U)f(n)Λ(n), usually trivial. Let a(t)=-sum_(dk=t,d<=U,k<=V)Λ(d)µ(k), c_2(n)=sum_(t|n)a(t).
+(17.7) S_2=sum_(t<=UV)a(t)sum_(r<=N/t)f(tr).
+- |a(t)|<=sum_(d|t)Λ(d)=log t<=log UV.
+(17.8) S_2<<(log UV)sum_(t<=UV)|sum_(r<=N/t)f(rt)|.
+- [p. 70] S_3=sum_(k<=V)µ(k)sum_(m<=N/k)f(km)log m=int_1^N sum_(k<=V)µ(k)sum_(w<=m<=N/k)f(km) dw/w.
+(17.9) S_3<<(log N)sum_(k<=V)max_(w>=1)|sum_(w<=m<=N/k)f(km)|.
+- b(m)=sum_(d|m,d>U)Λ(d); c_4(n)=sum_(mk=n,m>U,k>V)b(m)µ(k). Hence S_4=sum_(U<m<=N/V)b(m)sum_(V<k<=N/m)µ(k)f(mk).
+(17.10) |sum_(M<m<=2M)b_m sum_(k<=N/m)c_k f(mk)|<=Δ(M)(sum_(M<m<=2M)|b_m|^2)^(1/2)(sum_(k<=N/M)|c_k|^2)^(1/2), arbitrary complex b_m,c_k.
+- Cut U<=m<=N/V into <<log N dyadic blocks, setting unused coefficients zero. S_4<<(log N)max_(U<=M<=N/V) Δ(M)(sum_(M<m<=2M)b(m)^2)^(1/2)(sum_(k<=N/M)|µ(k)|^2)^(1/2). Since |b(m)|<=log m, first sum <<M(log 2M)^2, second <<N/M.
+[p. 71]
+(17.11) S_4<<N^(1/2)(log N)^2 max_(U<=M<=N/V)Δ(M).
+- In discussion assume |f(n)|<=1: S<<N trivially, seek o(N); S_1<<U, require U=o(N). S_2<<(log UV)sum_(t<=UV)N/t<<N(log UV)^2 trivially; modest average cancellation enough, need UV considerably smaller than N. S_3 similar, shorter outer range. By two Cauchy applications LHS (17.10)<=sum_(M<m<=2M)|b_m|sum_(k<=N/M)|c_k|<<(M*N/M)^(1/2)||b||_2||c||_2. Thus Δ(M)<<N^(1/2), S_4<<N(log N)^2 trivially; logarithmic power saving enough. If f unimodular totally multiplicative, no nontrivial Δ bound (text chooses b_m=f(m), c_k=f(k); note: conjugates needed for cancellation of f(mk)). Averaging over multiplicative f_i works in Ch.20.
+- [p. 72] Cauchy: LHS (17.10)<=(sum_m |b_m|^2)^(1/2)(sum_(M<m<=2M)|sum_(k<=N/m)c_k f(mk)|^2)^(1/2). Second sum equals
+(17.12) sum_(j<=N/M)sum_(k<=N/M)c_j conj(c_k)sum_(M<m<=2M,m<=N/j,m<=N/k)f(mj)conj(f(mk)).
+- |c_j c_k|<=(|c_j|^2+|c_k|^2)/2, symmetry =>
+(17.13) (17.12)<=sum_(k<=N/M)|c_k|^2 sum_(j<=N/M)|sum_(M<m<=2M,m<=N/j,m<=N/k) f(mj)conj(f(mk))|.
+- Bound by (sum_k|c_k|^2) times maximum row sum:
+(17.14) Δ(M)<=(max_(k<=N/M)sum_(j<=N/M)|sum_(M<m<=2M,m<=N/j,m<=N/k) f(mj)conj(f(mk))|)^(1/2).
+(17.15) S_4<<N^(1/2)(log N)^2 max_(U<=M<=N/V)max_(k<=N/M)(sum_(j<=N/M)|sum_(M<m<=2M,m<=N/j,m<=N/k) f(mj)conj(f(mk))|)^(1/2).
+- (17.8) improves when UV smaller; (17.15) improves when U,V larger; balance. [p. 73] Only b_m=b(m), c_k=µ(k) required, so general bilinear bound may be inferior. Corollary G.4 gives (17.14) directly. By Theorem G.1 no loss in (17.10)->(17.12) for arbitrary coefficients; matrix in (17.12) Hermitian, normal, norm spectral radius by Corollary G.11. Row-sum bound (17.13) can overestimate it.
+(17.16) S_2=sum_(t<=U)+sum_(U<t<=UV)=S_2^(1)+S_2^(2).
+- Treat first as Type I, second as Type II when long t causes short inner interval.
+
+#### [p. 73] 17.1.1 Exercises (statements, proofs not supplied)
+1. (Linnik 1961) (a) Show |ζ(s)-1|<1 for σ>=2. (b) Show for σ>=2 log ζ(s)=sum_(k=2..inf)((-1)^(k-1)/k)(ζ(s)-1)^k as printed. [note: k starts at 2 rather than 1, inconsistent with (d).] (c) For positive integer k, d'_k(n)=card{(n_1,...,n_k): n_1...n_k=n,n_i>1}; show (ζ(s)-1)^k=sum_(n>=2)d'_k(n)n^(-s) for σ>1.
+[p. 74] (d) Deduce log ζ(s)=sum_(n>=2)(sum_(k>=1)((-1)^(k-1)/k)d'_k(n))n^(-s) for σ>2. (e) Λ(n)/log n=sum_(k>=1)((-1)^(k-1)/k)d'_k(n) for n>1. (f) d'_k(n)=0 if n<2^k. (g) If K>=log n/log 2 then Λ(n)/log n=sum_(k=1..K)((-1)^(k-1)/k)d'_k(n).
+2. (a) Show Λ(n)=sum_(d,k,dk|n)Λ(d)µ(k). (b) Split into sum_(dk|n,d<=U)+sum_(dk|n,k<=V)-sum_(dk|n,d<=U,k<=V)+sum_(dk|n,d>U,k>V), each summand Λ(d)µ(k), called C_1+C_2+C_3+C_4. (c) Show C_i=c_i of (17.5), i=1,2,3,4. [note: printed ordering of C_2,C_3 reversed relative to c_2,c_3.]
+3. Suppose Δ'(M)=Δ'(M,N,V,f) defined for arbitrary complex coefficients by
+(17.17) |sum_(M<m<=2M)b_m sum_(V<k<=N/m)c_k f(mk)|<=Δ'(M)(sum_(M<m<=2M)|b_m|^2)^(1/2)(sum_(V<k<=N/M)|c_k|^2)^(1/2).
+[p. 75] (a) Show
+(17.18) S_4<<N^(1/2)(log N)^2 max_(U<=M<=N/V)Δ'(M).
+(b) Deduce
+(17.19) Δ'(M)<<(max_(V<k<=N/M)sum_(V<j<=N/M)|sum_(M<m<=2M,m<=N/j,m<=N/k) f(mj)conj(f(mk))|)^(1/2).
+(c) Conclude
+(17.20) S_4<<N^(1/2)(log N)^2 max_(U<=M<=N/V)max_(V<k<=N/M)(sum_(V<j<=N/M)|sum_(M<=m<=2M,m<=N/j,m<=N/k) f(mj)conj(f(mk))|)^(1/2).
+4. With S_2=(17.7), split as (17.16); show
+(17.21) S_2^(2)<<N^(1/2)(log N)^2 max_(V<=M<=UV)Δ(M).
+5. If Δ(M) best constant in (17.10) and |f(n)|>=1 for all n, show Δ(M)>>max(M^(1/2),(N/M)^(1/2)) by Appendix G or otherwise. Thus method as constituted cannot bound unimodular sums better than N^(3/4); (17.11) trivial when M as small as (log N)^4 or as large as N/(log N)^4; U,V must be moderately large.
+6. (Heath-Brown 1982) (a) For s!=1, ζ(s)!=0 show -ζ'/ζ(s)=sum_(k=1..K)(-1)^k binom(K,k)ζ(s)^(k-1)ζ'(s)M^k-(ζ'/ζ)(s)(1-ζ(s)M)^K. [p. 76] Holds for any complex M, take M(s)=sum_(n<=Y)µ(n)n^(-s), b(n)=sum_(d|n,d<=Y)µ(d) for n>Y, 0 for n<=Y. Then sum_(n>=1)b(n)n^(-s)=ζ(s)M(s)-1, σ>1. Show Λ(n)=sum_(k=1..K)(-1)^(k-1)binom(K,k)a_k(n)+s(n) for all n, a_k(n)=sum_(r_1...r_(2k)=n, i>k => r_i<=Y)µ(r_(k+1))...µ(r_(2k))log r_1, s(n)=(-1)^K sum_(d_0...d_K=n)Λ(d_0)b(d_1)...b(d_K). Note s(n)=0 if n<=Y^K; only Type I sums in this range.
+7. (Montgomery & Vaughan 1981) With G=(17.3), from
+(17.22) 1/ζ(s)=2G(s)-G(s)^2 ζ(s)+(1/ζ(s)-G(s))(1-ζ(s)G(s))
+or otherwise show µ(n)=a_0(n)+a_1(n)+a_2(n). [p. 77] a_0(n)=2µ(n) for n<=V, 0 otherwise; a_1(n)=-sum_(dem=n,d<=V,e<=V)µ(d)µ(e); a_2(n)=-sum_(dk=n,d>V,k>V)µ(d)sum_(e|k,e<=V)µ(e).
+8. For 1<=V<=N show sum_(n=1..N)µ(n)f(n)=T_0+T_1+T_2, T_0=2sum_(n<=V)µ(n)f(n), T_1=-sum_(m<=V^2)b_m sum_(n<=N/m)f(mn),
+(17.23) b_m=sum_(de=m,d,e<=V)µ(d)µ(e),
+T_2=-sum_(V<m<=N/V)sum_(V<k<=N/m)µ(m)c_k f(mk),
+(17.24) c_k=sum_(d|k,d<=V)µ(d).
+9. Show
+(17.25) T_0<<sum_(n<=V)|f(n)|,
+(17.26) T_1<<sum_(m<=V^2)d(m)|sum_(k<=N/m)f(mk)|,
+[p. 78]
+(17.27) T_2<<N^(1/2)(log N)^(5/2)max_(V<=M<=N/V)max_(j<=N/M)(sum_(k<=N/M)|sum_(M<m<=2M,m<=N/k,m<=N/j)f(mj)conj(f(mk))|)^(1/2).
+10. Λ_2(n)=Λ(n)log n+sum_(bc=n)Λ(b)Λ(c) (Theorem 8.3). (a) Show ζ''/ζ(s)=(ζ'/ζ)'(s)+(ζ'/ζ(s))^2. (b) ζ''/ζ(s)=sum_(n>=1)Λ_2(n)n^(-s) for σ>1. (c) With G=(17.3), put H(s)=sum_(n<=U)Λ_2(n) as printed. Observe ζ''/ζ(s)=H(s)-ζ(s)G(s)H(s)+ζ''(s)G(s)+(ζ''/ζ(s)-H(s))(1-ζ(s)G(s)). [note: H(s) lacks n^(-s) in printed definition.] (d) Define a_i(n) so Λ_2(n)=a_1(n)+a_2(n)+a_3(n)+a_4(n).
+
+### [p. 78] 17.2 An exponential sum formed with primes
+
+(17.28) S(α)=sum_(n=1..N)Λ(n)e(nα).
+
+#### [p. 79] Theorem 17.1
+- (16.4) implies
+(17.30) sum_(0<t<=T)max_(w>=1)|sum_(w<=r<=N/t)e(rtα)|<<sum_(0<t<=T)min(N/t,1/||tα||).
+- Write t=hq+r, 0<=h<=T/q, 1<=r<=q, δ=α-a/q. For h=0, 1<=r<=q/2, |δ|<=1/q^2 gives | ||rα||-||ra/q|| |<=1/(2q); ||ra/q||>=1/q. Thus ||rα||≍||ra/q||; sum_(1<=r<=q/2)1/||rα||<<sum_(1<=r<=q/2)1/||ra/q||<<sum_(1<=r<=q/2)q/r<<q log 2q.
+- Other terms hq+r>>(h+1)q, so estimate
+(17.31) sum_(0<=h<=T/q)sum_(r=1..q)min(N/((h+1)q),1/||hqα+ra/q+rδ||).
+- For fixed h, q points within 1/q of equally spaced hqα+ra/q; if ||hqα+ra/q+rδ||<1/q then ||hqα+ra/q||<2/q, at most 4 r. Other norms comparable (after rearrangement) to ||r/q||, 0<r<q. Thus (17.31)<<sum_(0<=h<=T/q)(N/((h+1)q)+q log 2q)<<(N/q)log(2T/q)+T log 2q+q log 2q.
+(17.32) sum_(0<t<=T)min(N/t,1/||tα||)<<(N/q+T+q)log 2Tq.
+- S_2<<(N/q+UV+q)(log 2qUV)^2 by (17.8); S_3<<(N/q+V+q)(log 2qVN)^2 by (17.9).
+- [p. 80] (17.15),(16.4) give S_4<<N^(1/2)(log N)^2 max_(U<=M<=N/V)max_(k<=N/M)(sum_(j<=N/M)min(M,1/||(j-k)α||))^(1/2). Sum over j<<M+sum_(0<j<=N/M)min(M,1/||jα||)<=M+sum_(0<j<=N/M)min(N/j,1/||jα||).
+- (17.32) => S_4<<(N q^(-1/2)+N U^(-1/2)+N V^(-1/2)+N^(1/2)q^(1/2))(log 2qN)^(5/2).
+- U=V=N^(2/5), combine S_i, S_1<<U, so S(α)<<(Nq^(-1/2)+N^(4/5)+N^(1/2)q^(1/2))(log 2qN)^(5/2). Assume q<=N else weaker than trivial S(α)<<N, giving (17.29).
+
+#### [p. 80] 17.2.1 Exercises (statements, proofs not supplied)
+1. If |α-a/q|<=1/q^2, (a,q)=1, show
+(17.33) sum_(n<=N)µ(n)e(nα)<<(N q^(-1/2)+N^(4/5+ε)+N^(1/2)q^(1/2))(log N)^3.
+2. q positive integer, c any integer; show e(c/q)=sum_(d|q,d|c)(1/φ(q/d))sum_(χ mod q/d)τ(conj χ)χ(c/d).
+3. M(x;χ,δ)=sum_(n<=x)χ(n)µ(n)e(nδ), χ Dirichlet character, x real, δ in T, A,B positive real. If α=a/q+δ, (a,q)=1, show sum_(n<=x)µ(n)e(nα)=sum_(d|q)(µ(d)/φ(q/d))sum_(χ mod q/d)τ(conj χ)χ(a)M(x/d;χχ_0(d),δ). [note: printed last argument δ, not dδ.] χ_0(d) principal mod d.
+[p. 81] 4. If χ mod q, q<=(log x)^A, show M(x;χ,δ)<<(1+x||δ||)x(log x)^(-B).
+5. (Davenport 1937a,b) If |α-a/q|<=1/q^2, (a,q)=1, q<=(log x)^A, show
+(17.34) sum_(n<=x)µ(n)e(nα)<<x(log x)^(-B).
+Combine Exercise 1 to obtain uniformity in α.
+6. (Bateman & Chowla 1963) (a) λ(n)=(-1)^Ω(n), Ω(n)=sum_(p^a||n)a. Show sum_(d^2|n)µ(n/d^2)=λ(n) for positive n. (b) For all x>=1, α real, deduce sum_(n<=x)λ(n)e(nα)=sum_(d<=sqrt(x))sum_(m<=x/d^2)µ(m)e(d^2mα). (c) Conclude sum_(n<=x)λ(n)e(nα)<<x(log x)^(-B) uniformly in α.
+(d) Let
+(17.35) f(α)=sum_(n>=1)(µ(n)/n)e(nα), g(α)=sum_(n>=1)λ(n)e(nα).
+Show uniform convergence and continuous functions on T. [note: g printed without denominator n, incompatible with convergence and (f),(i).]
+(e) For all positive integers q show
+(17.36) sum_(a=1..q)f(a/q)=0, sum_(a=1..q)g(a/q)=0.
+[p. 82] (f) Exercise 9.2.1.1(a) or otherwise: if (a,q)= [note: RHS of condition missing in source], show sum_(n>=1,(n,q)=1)(λ(n)/n)e(an/q)=(1/φ(q))sum_(χ!=χ_0)conj(χ(a))τ(χ)L(2,(conj χ)^2)/L(1,conj χ).
+(g) For even primitive χ mod q, q>1, show L(2,χ)=(-π^2/(q^2 τ(conj χ)))sum_(a=1..q-1)conj(χ(a))a(q-a).
+(h) Re g(1/5)=π^2/(10 log((1+sqrt(5))/2))=2.05098958....
+(i) For distinct primes p_1,p_2, (a,p_1p_2)=1, show g(a/(p_1p_2))=-g(a/p_2)/p_1-g(a/p_1)/p_2+sum_(n>=1,(n,p_1p_2)=1)(λ(n)/n)e(an/(p_1p_2)).
+(j) Show Re g(1/10)=0.
+- If F(n)=sum_(d|n)f(d) for all n, sawtooth s defined by (E.13) and Lemma D.1 formally give
+(17.37) sum_(d>=1)(f(d)/d)s(dα)=-sum_(d>=1)(f(d)/d)sum_(m>=1)sin(2πmdα)/(πm)
+(17.38) =-sum_(n>=1)(F(n)/(πn))sin(2πnα).
+- Rearrangement by md=n not justified; exercises treat f(d)=µ(d).
+[p. 83] 7. Let
+(17.39) S_D(α)=sum_(d<=D)(µ(d)/d)s(dα).
+(a) N>D, E_K as in Lemma D.1. Show S_D(α)=-(1/π)sin 2πα+T_1(α)+T_2(α), T_1=(1/π)sum_(D<d<=N)(µ(d)/d)sum_(n<=N/d)sin(2πndα)/(πn), T_2=sum_(d<=D)(µ(d)/d)E_(N/d)(α). (b) Show T_1=sum_(n<=N/D)(1/n)sum_(D<d<=N/n)(µ(d)/d)sin 2πndα. [note: π factors in (a),(b) disagree; E_(N/d) argument printed α rather than dα.]
+[p. 84] (c) Use (17.34) to show T_1<<(log D)^(-B)(log(N/D))^2. (d) Explain E_K(0)=0. (e) If (a,q)=1, q<=D, show T_2(a/q)<<DN^(-1)log 2q. (f) Take N=D(log D)^A, deduce for α=a/q, (a,q)=1,q<=D,
+(17.40) S_D(α)=-(1/π)sin 2πα+O((log D)^(-B)).
+8. (a) Show S_D piecewise linear of slope M(D)=sum_(d<=D)µ(d) and jumps at Farey fractions of order D. (b) Write x sum_(n<=x,(n,q)=1)µ(n)/n=sum_(n<=x,(n,q)=1)µ(n)floor(x/n)+sum_(n<=x,(n,q)=1)µ(n){x/n}=Σ_1+Σ_2. Show Σ_1 counts integers <=x composed entirely of primes dividing q, so |Σ_1|<=x. (c) Explain |Σ_2|<=x. (d) Deduce |sum_(n<=x,(n,q)=1)µ(n)/n|<=2 uniformly in x,q. (e) Jump at Farey fraction a/q is -sum_(d<=D,q|d)µ(d)/d. (f) Modulus <=2/q.
+[p. 85] (g) Let R be integers composed entirely of primes dividing q. Show sum_(d|n,d in R)µ(n/d)=µ(n) if (n,q)=1, 0 otherwise. (h) Deduce sum_(n<=x,(n,q)=1)µ(n)/n=sum_(d<=x,d in R)(1/d)sum_(m<=x/d)µ(m)/m. (i) Adapt §7.1: if q<=x^2, number of members of R <=x is <<x^ε. (j) Deduce for q<=x, sum_(n<=x,(n,q)=1)µ(n)/n<<exp(-c sqrt(log x)). (k) (Davenport 1937a,b) Conclude (17.40) uniformly in α.
+9. d_α multiplicative, d_α(p^k)=binom(-α,k)(-1)^k, f:N->C with sum_n|f(n)|<inf. (a) Prove 0<=d_(1/2)(n)<=1 and 0<=|d_(-1/2)(n)|<=1. (b) Prove sum_(m|n)d_(1/2)(m)d_(-1/2)(n/m)=1 for n=1, 0 for n>1. (c) u,v real >=1, w=min(u,v); formal identity ζ^(1/2)=F-(1/2)F^2G+(1/2)Gζ-(ζ^(1/2)-F)((1/2)ζ^(1/2)G+(1/2)FG-1). Prove sum_n d_(1/2)(n)f(n)=S_1-(1/2)S_2+(1/2)S_3-S_4, S_1=sum_(n<=u)d_(1/2)(n)f(n);
+[p. 86] S_2=sum_(l<=u,m<=u,n<=v)d_(1/2)(l)d_(1/2)(m)d_(-1/2)(n)f(lmn), S_3=sum_(m<=v)sum_n d_(-1/2)(m)f(mn), S_4=sum_(m>u,n>w)d_(1/2)(m)b(n)f(mn); b(1)=1 and for n>1, b(n)=sum_(m|n,m<=v)(1/2)d_(-1/2)(m)d_(1/2)(n/m)+sum_(m|n,m<=v,n/m<=u)(1/2)d_(-1/2)(m)d_(1/2)(n/m).
+(d) For α real, a in Z,q in N,(a,q)=1, |α-a/q|<=q^(-2), prove sum_(n<=x)d_(1/2)(n)e(αn)<<(xq^(-1/2)+x^(6/7)+x^(1/2)q^(1/2))(log x)^3.
+
+### [p. 86] 17.3 Further applications
+
+- Work on N<n<=2N before summing dyadic estimates: parameters may not suit small n (e.g. Exercise 3). For Type II S=sum_(M<m<=4M,K<k<=4K,N<mk<=2N)b_m c_k f(mk), correlation over m may be smaller when 0<|j-k|=o(K). Partition (K,4K] into R equal subintervals K_r.
+- [p. 87] |S|^2<=R sum_(r=1..R)|S_r|^2 (Cauchy), S_r=sum_(M<m<=4M,k in K_r,N<mk<=2N)b_m c_k f(mk).
+- |S_r|^2<=(sum_(M<m<=4M)|b_m|^2)(sum_(M<m<=4M)|sum_(k in K_r,N<mk<=2N)c_k f(mk)|^2). Expand second =sum_(j,k in K_r)c_j conj(c_k)sum_(M<m<=4M,N<mj<=2N,N<mk<=2N)f(mj)conj(f(mk)).
+- AM-GM |c_j c_k|<=(|c_j|^2+|c_k|^2)/2 gives <=sum_(k in K_r)|c_k|^2 sum_(j in K_r)|sum_(M<m<=4M,N<mj<=2N,N<=mk<=2N)f(mj)conj(f(mk))| (lower bound N<=mk printed here).
+- Hence |S|^2<=Δ^2(sum_(M<m<=4M)|b_m|^2)(sum_(K<k<=4K)|c_k|^2) for arbitrary coefficients, where
+(17.41) Δ^2=R max_(1<=r<=R)max_(k in K_r)sum_(j in K_r)|sum_(M<m<=4M,N<mj<=2N,N<=mk<=2N)f(mj)conj(f(mk))|.
+- For R=1 old treatment. If usual correlation order X for j,k independently in (K,4K], K/R possible j gives order KX after factor R. Better if same K_r reduces correlation. [p. 88] Diagonal j=k contributes ≍RM if |f|≍1, so R>1 worse if diagonal already dominates. Improvement if sum_(j!=k)|sum_m ...| large compared with M, and inner bound better for 0<|j-k|=o(K).
+
+#### [p. 88] Unnumbered conjecture
+- Count of n<=x with n^2+1 prime conjectured ~C li(x), x->inf, where
+(17.42) C=(1/2)prod_(p>2)(1-((-1|p)/(p-1))).
+
+#### [p. 89] Lemma 17.3
+- Assume c<0 by conjugation; f(x)=cx^α, f''(x)=cα(α-1)x^(α-2)≍-cM^(α-2) on [M,M']; apply Theorem 16.7.
+
+#### [p. 88] Theorem 17.2
+- Quantitative PNT and partial summation: α sum_(p<=x^a)p^(α-1)=α int_2^(x^a) u^(α-1)/log u du+O(x exp(-c sqrt(log x))). v=u^α gives text's claim main term =α li(x)+O(1). [note: O(1) from change of variable for integral only; PNT error remains for prime sum.] Hence π_a(x)~x/(a log x). Cramér model predicts sum_(1<n<=x)1/log floor(n^a)=sum_(1<n<=x)1/(a log n)+O(sum_(1<n<=x)1/(n^a(log n)^2))=α li(x)+O(1).
+- [p. 89] If n<=x and floor(n^a)=p then p<=n^a<=x^a. Conversely p<=x^a and floor(n^a)=p => n^a<p+1<=x^a+1<x^a+x^(a-1)=x^a(1+1/x)<x^a(1+1/x)^a=(x+1)^a; n<x+1. Counting p<=x^a thus overcounts by at most 1.
+- floor(n^a)=p iff p^α<=n<(p+1)^α iff floor(-p^α)-floor(-(p+1)^α)=1 (else 0). Thus π_a(x)=sum_(p<=x^a)(floor(-p^α)-floor(-(p+1)^α))+O(1).
+- Without floors, sum_(p<=x^a)((p+1)^α-p^α)=sum_(p<=x^a)αp^(α-1)+O(sum_(p<=x^a)p^(α-2)); error O(log log x) uniformly in a since α<1.
+- [p. 90] Suffices for 1<a<12/11:
+(17.43) sum_(p<=x^a)({-p^α}-{-(p+1)^α})<<x^((11a+14)/26)log x.
+- Text says s(x)={x} if x noninteger, 0 otherwise, and Lemma D.1 yields s(x)=-sum_(h=1..H)sin(2πhx)/(πk)+O(min(1,1/(H||x||))) (printed denominator πk). Claims same formula for {x} since differ only at integers. [note: sawtooth off integers is {x}-1/2, not {x}; constant cancels in difference in (17.44).]
+- Theorem E.6: g_H(x)=sum_(h=-H..H) ghat_H(h)e(hx), min(1,1/(H||x||))<<g_H(x), ghat_H(h)<<(1/H)log(3H/(|h|+1)).
+- N<N'<=2N:
+(17.44) sum_(N<n<=N')Λ(n)({-(n+1)^α}-{-n^α})=sum_(N<n<=N')Λ(n)sum_(0<|h|<=H)(e(-h(n+1)^α)-e(-hn^α))/(2πih)+O(sum_(N<n<=N')Λ(n)(min(1,1/(H||(n+1)^α||))+min(1,1/(H||n^α||)))).
+- Error <<(log N)sum_(N<n<=N'+1)g_H(n^α)
+(17.45) =(log N)sum_(h=-H..H)ghat_H(h)sum_(N<n<=N'+1)e(hn^α).
+- h!=0: sum_(N<n<=N')e(hn^α)<<N^(α/2)|h|^(1/2)+N^(1-α/2)|h|^(-1/2) (Lemma 17.3).
+- [p. 91] h=0 no cancellation. (17.45)<<N(log N)log(3H)/H+((log N)/H)sum_(h=1..H)(N^(α/2)h^(1/2)+N^(1-α/2)h^(-1/2))log(3H/h).
+(17.46) <<(log N)(N H^(-1)log 3H+N^(α/2)H^(1/2)+N^(1-α/2)H^(-1/2)).
+- For N near x^a need H somewhat larger than x^(a-1). Main term: text gives (e(-h(n+1)^α)-e(n^α))/(2πih)=-e(-hn^α)int_0^((n+1)^α-n^α)e(-hβ)dβ. [note: e(n^α) printed instead of e(-hn^α) in numerator.] Thus (17.44) main term=-sum_(0<|h|<=H)sum_(N<n<=N')Λ(n)e(-hn^α)int_0^((n+1)^α-n^α)e(-hβ)dβ.
+- δ(ν)=(ν+1)^α-ν^α called increasing; text equates β<=δ(n) with n>δ^(-1)(β). [note: δ decreasing for α<1, direction and integration upper bound in next display inconsistent.] Interchange to obtain -sum_(0<|h|<=H)int_0^((2N+1)^α-(2N)^α)e(-hβ)sum_(N<n<=N',n>δ^(-1)(β))Λ(n)e(-hn^α)dβ as printed. Triangle inequality, length <<N^(α-1), h,-h same contribution:
+(17.47) <<N^(α-1)sum_(0<|h|<=H)max_(N<=N_1<=N_2<=2N)|sum_(N_1<n<=N_2)Λ(n)e(-hn^α)|.
+- [p. 92] Vaughan decomposition with U=V=floor(N^(1/3)); S_1=0.
+(17.48) S_2=sum_(t<=U^2)a(t)sum_(N/t<r<=N'/t)e(h(rt)^α)=S_2^(1)+S_2^(2) (split t<=U and U<t<=U^2; source uses << at intermediate split).
+- Lemma 17.3 => S_2^(1)<<sum_(t<=U)(log 2t)((ht^α)^(1/2)(N/t)^(α/2)+(ht^α)^(-1/2)(N/t)^(1-α/2))=sum_(t<=U)(h^(1/2)N^(α/2)+h^(-1/2)N^(1-α/2)t^(-1))log 2t<<h^(1/2)N^(α/2)U log N+h^(-1/2)N^(1-α/2)(log N)^2.
+- Sum over h with N^(α-1) gives <<(H^(3/2)N^(3α/2-2/3)+H^(1/2)N^(α/2))(log N)^2. If α>=2/3 second <= first:
+(17.49) N^(α-1)sum_(0<h<=H)|S_2^(1)(h)|<<H^(3/2)N^(3α/2-2/3)(log N)^2.
+- S_3=sum_(k<=U)µ(k)sum_(N/k<m<=N'/k)e(h(km)^α)log m. By (17.9) <<(log N)sum_(k<=U)max_(w>=1)|sum_(N/k<m<=N'/k,m>w)e(h(km)^α)|. By Lemma 17.3 <<(log N)sum_(k<=U)(h^(1/2)N^(α/2)+h^(-1/2)N^(1-α/2)k^(-1))<<(h^(1/2)N^(α/2+1/3)+h^(-1/2)N^(1-α/2))(log N)^2.
+[p. 93]
+(17.50) N^(α-1)sum_(0<h<=H)|S_3(h)|<<(H^(3/2)N^(3α/2-2/3)+H^(1/2)N^(α/2))(log N)^2.
+- For α>=2/3 the second is majorized by first; source writes
+(17.51) <<H^(3/2)N^(3α/2)(log N)^2.
+[note: drops -2/3 in exponent, looser than (17.50).]
+- Type II: (17.41) gives
+(17.52) |sum_(M<m<=4M,K<k<=4K,N_1<mk<=N_2)b_m c_k e(h(mk)^α)|^2<=Δ^2(sum_(M<m<=4M)|b_m|^2)(sum_(K<k<=4K)|c_k|^2),
+(17.53) Δ^2=R max_(1<=r<=R)max_(k in K_r)sum_(j in K_r)|sum_(M<m<=4M,N_1<mj<=N_2,N_1<mk<=N_2)e(h(j^α-k^α)m^α)|.
+- Empty if MK>2N or 16MK<N, so assume MK≍N. Diagonal j=k correlation <<M. Otherwise Lemma 17.3: <<h^(1/2)|j^α-k^α|^(1/2)M^(α/2)+h^(-1/2)|j^α-k^α|^(-1/2)M^(1-α/2). Since |j^α-k^α|≍K^(α-1)|j-k|, bound <<h^(1/2)K^((α-1)/2)|j-k|^(1/2)M^(α/2)+h^(-1/2)K^((1-α)/2)|j-k|^(-1/2)M^(1-α/2).
+- Sum over j in K_r <<M+h^(1/2)K^((α-1)/2)(K/R)^(3/2)M^(α/2)+K^((1-α)/2)(K/(hR))^(1/2)M^(1-α/2)<<M+h^(1/2)N^(α/2)KR^(-3/2)+h^(-1/2)N R^(-1/2) as printed.
+- [p. 94] Text then uses Δ^2<<RM+h^(1/2)N^(α/2)KR^(-1/2)+h^(-1/2)N^(1-α/2)R^(1/2). [note: last exponent of N differs from preceding line; latter displayed bound has correct scale from uncombined factors.]
+- Choose R=floor(h^(1/3)N^(α/3)M^(-2/3)K^(2/3)) to balance RM and second term. Δ<<h^(1/6)N^((1+α)/6)K^(1/6)+h^(-1/6)N^(1/2-α/4)h^(1/12)N^(α/12)M^(-1/6)K^(1/6) as printed. [note: printed h exponents in second term inconsistent with substituting R or following simplification.] Since M^(-1/6)≍K^(1/6)N^(-1/6), text simplifies to <<h^(1/6)N^((1+α)/6)K^(1/6)+h^(-1/6)N^(1/3-α/6)K^(1/3).
+- If α>=3/4, K<<N^(1/2), second dominated by first; if K>N^(1/2), interchange M,K as MK≍N. For N^(1/3)<<K<<N^(1/2), Δ<<h^(1/6)N^(1/4+α/6).
+- (17.11) => S_4(h)<<H^(1/6)N^(3/4+α/6)(log N)^2. Thus N^(α-1)sum_(0<h<=H)|S_4(h)|<<H^(7/6)N^(7α/6-1/4)(log N)^2. Same for S_2^(2) since |a(t)|<=log t in (17.48).
+- Combine (17.49),(17.50): (17.47)<<(H^(7/6)N^(7α/6-1/4)+H^(3/2)N^(3α/2-2/3))(log N)^2.
+- Balance first with N/H by H=floor(N^(15/26-7α/13)); N/H~N^(11/26+7α/13). Other terms smaller for 11/12<α<1. Hence sum_(N<n<=N')Λ(n)({-(n+1)^α}-{-n^α})<<N^((11+14α)/26)(log N)^2. Partial summation yields (17.43), completing proof.
+
+#### [p. 95] 17.3.1 Exercises (statements, proofs not supplied)
+1. (a) §13.2: RH implies M(x)<<_ε x^(1/2+ε); use those methods to show under RH sum_(n<=x)µ(n)n^(-it)<<_ε x^(1/2+ε)τ^ε. (b) Integration by parts: if RH and σ>1/2, ε>0 fixed, sum_(d>y)µ(d)/y^s<<y^(1/2-σ+ε)τ^ε. [note: printed denominator y^s instead of d^s.]
+2. (a) Show sum_(d^2|n)µ(d)=1 for positive squarefree n, 0 otherwise. (b) Q(x) squarefree count <=x; Q(x)=sum_(d,m,d^2m<=x)µ(d). Choose 1<y<sqrt(x), split d<=y and y<d into Σ_1+Σ_2. (c) Show Σ_1=x sum_(d<=y)µ(d)/d^2-(1/2)M(y)-S(x,y), where
+(17.54) S(x,y)=sum_(d<=y)µ(d)B_1({x/d^2}).
+B_1(z)=z-1/2, coincides with sawtooth except at integers. (d) For c>1 explain Σ_2=(1/(2πi))int_(c-i inf)^(c+i inf) ζ(s)(sum_(d>y)µ(d)/d^(2s)) x^s/s ds.
+[p. 96] (e) C rectilinear contour vertices 1+1/log x-i inf, 1+1/log x-ix, 1/2+ε-ix, 1/2+ε+ix, 1+1/log x+ix, 1+1/log x+i inf. Explain Σ_2=x sum_(d>y)µ(d)/d^2+(1/(2πi))int_C ζ(s)(sum_(d>y)µ(d)/d^(2s))x^s/s ds, both formulas unconditional. (f) Under RH, Exercise 1(b), RH=>LH: contour term <<_ε x^(1/2+ε)y^(-1/2). (g) Under RH Q(x)=6x/π^2+O(y^(1/2+ε))+O(x^(1/2+ε)y^(-1/2))+O(S(x,y)); y^(1/2+ε)<=x^(1/4+ε)<=x^(1/2+ε)y^(-1/2), so first error dominated. Trivial S(x,y)<<y; y=x^(1/3) gives error <<x^(1/3+ε) (already Exercise 13.3.1.16). Seek nontrivial bound for y slightly larger via Exercises 17.1.1(7),(8), (17.41) and van der Corput.
+3. For M<=M_1<M_2<=4M show via §16.2 sum_(M_1<m<=M_2)e(V/m^2)<<V^(1/2)M+V^(-1/2)M^2. [note: printed first term has M rather than M^(-1) as used in Exercise 4(c).]
+4. (a) By Exercise 17.1.1(8), N,V positive, N>V^2, show T=sum_(N<n<=2N)µ(n)e(W/n^2)=T_1+T_2, T_1=-sum_(m<=V^2)b_m sum_(N/m<k<=2N/m)e(Wm^(-2)k^(-2)), T_2=-sum_(m>V,k>V,N<mk<=2N)µ(m)c_k e(Wm^(-2)k^(-2)), b_m,c_k from (17.23),(17.24).
+[p. 97] (b) For K<j<k<=4K show W(1/j^2-1/k^2)≍W|j-k|/K^3. (c) For M<M_1<M_2<=4M deduce sum_(M_1<m<=M_2)e(W(1/(jm)^2-1/(km)^2))<<W^(1/2)K^(-3/2)M^(-1)|j-k|^(1/2)+W^(-1/2)K^(3/2)M^2|j-k|^(-1/2). (d) For k in K_r deduce sum_(j in K_r)|sum_(M_1<m<=M_2)e(W(1/(jm)^2-1/(km)^2))|<<M+W^(1/2)R^(-3/2)M^(-1)+W^(-1/2)K^2 M^2 R^(-1/2).
+(e) Δ from (17.41); W>=M^4. Take R=floor(W^(1/3)/M^(4/3)), show for Δ=Δ(W,M,K)=W^(1/6)M^(-1/6)+W^(-1/6)M^(2/3)K, |sum_(M<m<=4M,K<k<=4K,N<mk<=2N)b_m c_k e(W/(mk)^2)|<<Δ(sum_(M<m<=4M)|b_m|^2)^(1/2)(sum_(K<k<=4K)|c_k|^2) (displayed exponent M^(2/3) retained). (f) If K>M, show Δ(W,M,K)>Δ(W,K,M); then reverse M,K in application. (g) By setting variables zero, W>=M^4, M<M'<=4M, K<K'<=4K, show same bound with blocks (M,M'],(K,K'] and coefficient sums restricted to them. (h) m<=2N/V in T_2; M from N^(1/2) to N/V gives blocks (M,4M] covering N^(1/2)<=m<=2N/V. If V>=N/W^(1/4), then W>=M^4 for these M.
+[p. 98] (i) Dyadic blocks: if V>=NW^(-1/4), show |sum_(m>V,k>V,N<mk<=2N)b_m c_k e(Wm^(-2)k^(-2))|<<(N^(-1/12)W^(1/6)+N^(5/6)W^(-1/6))(sum_(m,k,N/2<mk<=4N)|b_m c_k|^2). [note: final sum printed without square root.] (j) Take V=NW^(-1/4); T_2<<(W^(1/6)N^(5/12)+W^(-1/6)N^(4/3))(log 2N)^2. (k) Split T_1=sum_(m<=V)+sum_(V<m<=V^2)=T_1^(1)+T_1^(2). If N<=W^(3/8), V^2<=N/V; Type II gives T_1^(2)<<(W^(1/6)N^(5/12)+W^(-1/6)N^(4/3))(log 2N)^2. (l) Use Exercise 3: T_1^(1)<<sum_(m<=V)d(m)(W^(1/2)N^(-1)+N^2W^(-1/2)M^(-1)) (capital M printed); show <<W^(1/2)N^(-1)V log 2V+N^2W^(-1/2)(log 2V)^2; for W^(1/5)<=N<=W^(3/8), <<N^(5/12)W^(1/6)log 2N. (m) Conclude for W^(1/5)<=N<=W^(3/8), T<<(N^(5/12)W^(1/6)+N^(4/3)W^(-1/6))(log 2N)^2.
+5. (a) Lemma D.1 or otherwise: B_1({α})=-sum_(0<|h|<=H)e(hα)/(2πih)+O(min(1,1/(H||α||))).
+[p. 99] (b) Deduce S=sum_(N<n<=2N)µ(n)B_1({Xn^(-2)})=M+O(R), M=-sum_(0<|h|<=H)(1/(2πih))sum_(N<n<=2N)µ(n)e(hXn^(-2)), R=sum_(N<n<=2N)min(1,1/(H||Xn^(-2)||)). (c) With g_H of Theorem E.6 explain R<<(N/H)log 2H+(1/H)sum_(h=1..H)log(3H/h)|sum_(N<n<=2N)e(hX/n^2)|. (d) Deduce R<<N H^(-1)log 2H+H^(1/2)X^(1/2)N^(-1)+H^(-1/2)X^(-1/2)N^2; M<<sum_(h=1..H)(1/h)|sum_(N<n<=2N)µ(n)e(hXn^(-2))|. (e) Assume (hX)^(1/5)<=N<=(hX)^(3/8) for 1<=h<=H; deduce M<<(N^(1/5)X^(1/6)H^(1/6)+N^(4/3)X^(-1/6))(log 2N)^2. [note: first power of N printed 1/5, unlike 5/12 in Exercise 4(m).] (f) Inescapable terms N^(1/5)X^(1/6)H^(1/6)(log 2N)^2 and N H^(-1)log 2H; text says apart from logarithms minimized by H=floor(N^(1/2)X^(-1/7)), possible bound S<<N^(1/2)X^(1/7)(log N)^2 and nothing better. [note: H balances with N^(5/12), not printed N^(1/5).] (g) Trivial S<<N; useful only N>=X^(2/7). (h) Y^(1/2)X^(1/7)>X^(1/2)Y^(-1/2) for Y>X^(5/14). (i) Show (hX)^(1/5)<=N<=(hX)^(3/8) for 1<=h<=N^(1/2)X^(-1/7), X^(2/7)<=N<=X^(5/14). (j) Show other term of M and other two terms of R smaller than N^(1/7)X^(1/7)(log N)^2 for X^(2/7)<=N<=X^(5/14). [note: printed N^(1/7) rather than N^(1/2) in (f).]
+[p. 100] (k) Conclude RH => Q(x)=6x/π^2+O(x^(9/28+ε)).
+
+[p. 100] Section boundary: Exercise 17.3.1(5k) above completes §17.3. Resume at §17.4 on the same PDF page; progress line counts only fully digested pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -509,6 +716,8 @@ sum_(n in [α,β])e(-g(n))/sqrt(-f''(x(n)))<<N^k(λN^(-θ))^l λ^(-1/2)N^((1+θ)
 - Convex hull of listed pairs plus (1/2,1) consists of exponent pairs. Rows 2,3 interior; ABA^4B, BABA^4B also interior. Best listed for minimum k+l: (11/82,57/82) and (8/41,26/41).
 - [p. 55] Figure 16.3: polygonal path determined by 386 exponent pairs. [omitted: plotted polygonal path, p. 55.] No runtime reported.
 
+[p. 82] Exercise 17.2.1(6h): Re g(1/5)=π^2/(10 log((1+sqrt(5))/2))=2.05098958.... (6j): Re g(1/10)=0. [p. 83] Figure 17.1 graph of Re g(x) from (17.35) for 0<=x<=1; no truncation order, numerical algorithm or runtime reported. [omitted: plotted graph, p. 83.] [note: g's printed series lacks 1/n, see Exercise 17.2.1(6d).]
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -518,6 +727,8 @@ sum_(n in [α,β])e(-g(n))/sqrt(-f''(x(n)))<<N^k(λN^(-θ))^l λ^(-1/2)N^((1+θ)
 [p. 54] Longer operation words do not necessarily enlarge convex polygon of exponent pairs; in practice minimize k+l for zeta/divisor estimates; many listed pairs expected to become interior.
 [p. 62] Exponent Pair Conjecture: (k,1/2+k) is an exponent pair for every k with 0<k<=1/2.
 [p. 63] More recent reductions beyond these methods and their two-dimensional variants use Bombieri–Iwaniec (1986a,b), refined by Iwaniec–Mozzochi (1988), Huxley–Watt (1988), culminating in Huxley (2000,2003): ζ(1/2+it)<<τ^(ϕ+ε), R(x)<<x^(θ+ε), Δ(x)<<x^(θ+ε), with ϕ=32/205=0.1560975609..., θ=131/416=0.3149038461.... Exponent Pair Conjecture implies ϕ=0, θ=1/4, essentially best possible. Lower bound limitations for divisor and Gauss lattice-point problems: Hardy (1916), Soundararajan (2003). These are bounds stated in the source, not a survey of later improvements.
+
+[p. 71] Type I sums need UV substantially below N, Type II savings over trivial Δ(M)<<N^(1/2) need only a logarithmic power for o(N); balance parameters. [p. 73] General bilinear norm may overestimate specific coefficients; spectral-radius bound may be far from sharp. Consider splitting S_2 for large t. [p. 75] Exercise 17.1.1(5): lower bound on general Δ(M) prevents a power better than N^(3/4) for unimodular f by this method. [p. 87-88] Refined Type II blocks improve if nondiagonal estimates are large compared with M and get smaller for 0<|j-k|=o(K); diagonal grows with R. [p. 88] Infinitely many primes n^2+1 open; conjectural asymptotic C li(x), (17.42). [p. 89] Range a<12/11 of Piatetski-Shapiro theorem can be relaxed somewhat; extent uncertain in source, and floor(n^2) contains no primes. [p. 96] Aim to improve conditional squarefree error O(x^(1/3+ε)) by nontrivial bound for S(x,y) with y>x^(1/3); Exercise 17.3.1(5k) gives RH-conditional exponent 9/28+ε.
 
 ## Cites
 
@@ -542,3 +753,15 @@ sum_(n in [α,β])e(-g(n))/sqrt(-f''(x(n)))<<N^k(λN^(-θ))^l λ^(-1/2)N^((1+θ)
 [p. 61] LH65 Hua 1965 Lemma 10.1; RV97 Vaughan 1997 Theorem 7.3; AT22 Talmage 2022 Theorem 3.1: applications of exercises 16.1.1(2),(3).
 [p. 62] HL16a Hardy–Littlewood 1916a: (16.7),(16.8); JC31 van der Corput 1931: fundamental inequality Lemma 16.8, Satz 1 implies Theorem 16.9; FGM76 Fujii–Gallagher–Montgomery 1976: Theorem 16.17.
 [p. 62-63] BI86a, BI86b Bombieri–Iwaniec 1986a,b: method beyond A/B estimates; IM88 Iwaniec–Mozzochi 1988, HW88 Huxley–Watt 1988: refinements; MH00, MH03 Huxley 2000,2003: stated numerical exponents. GH16 Hardy 1916, KS03 Soundararajan 2003: lower-bound limitations.
+
+[p. 67-68] Vinogradov 1937a,b: initial prime-sum decomposition and method; Vaughan 1977: V3M identity (17.5).
+[p. 73] Appendix G, Theorem G.1, Corollaries G.4,G.11: bilinear duality, norm and spectral radius; Linnik 1961: Exercise 17.1.1(1).
+[p. 75] Heath-Brown 1982: identity in Exercise 17.1.1(6).
+[p. 76] Montgomery & Vaughan 1981: Möbius decomposition (17.22).
+[p. 78] Theorem 8.3: Λ_2; Theorem 18.1 (later chapter): application of minor-arc bound to ternary Goldbach.
+[p. 79-80] (16.4): geometric sum bound.
+[p. 81] Davenport 1937a,b: uniform Möbius exponential-sum estimate (17.34) and sawtooth estimate (17.40); Bateman & Chowla 1963: Exercise 17.2.1(6).
+[p. 82] Exercise 9.2.1.1(a): character expansion; Lemma D.1, §E.3, (E.13): Fourier sawtooth expansion; [p. 85] §7.1: smooth-number technique for Exercise 17.2.1(8i).
+[p. 88-89] Piatetski-Shapiro 1953: Theorem 17.2; quantitative PNT and partial summation: main term; Cramér model: heuristic prediction. Theorem 16.7: Lemma 17.3.
+[p. 90] Lemma D.1 and Theorem E.6: sawtooth truncation and trigonometric majorant.
+[p. 95-96] §13.2: RH-conditional M(x); Exercise 13.3.1.16: RH-conditional squarefree error O(x^(1/3+ε)); §16.2: derivative bound in Exercise 17.3.1(3); Lemma D.1 and Theorem E.6 in Exercise 17.3.1(5).
