@@ -1,0 +1,18 @@
+key = "L016"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "H. M. Bui, K. Pratt, A. Zaharescu (2023), Power savings for counting solutions to polynomial-factorial equations, Adv. Math. 422, 109021. https://doi.org/10.1016/j.aim.2023.109021 (arXiv 2204.08423)"
+title = "Power savings for counting solutions to polynomial-factorial equations"
+doi = "10.1016/j.aim.2023.109021"
+arxiv = "2204.08423v1"
+url = "https://arxiv.org/pdf/2204.08423"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L016-bui-2023.pdf, 26 pages"
+sha256 = "1035636207cde7c85bfac1723a8776a24ec234a37ac16d8028eff9791e4788b8"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-26"
+from_file = "L016-bui-2023.pdf"
