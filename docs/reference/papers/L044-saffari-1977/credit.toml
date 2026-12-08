@@ -1,0 +1,17 @@
+key = "L044"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "B. Saffari, R. C. Vaughan (1977), On the fractional parts of x/n and related sequences II. https://doi.org/10.5802/aif.649"
+title = "On the fractional parts of x / n and related sequences. II"
+doi = "10.5802/aif.649"
+url = "https://aif.centre-mersenne.org/article/AIF_1977__27_2_1_0.pdf"
+license = "terms of the source page (see url)"
+pages = "L044-saffari-1977.pdf, 31 pages"
+sha256 = "26ea860646aea8e0007bed07cc074dcf2abb3f646d173688f3939dbf32439bde"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-31"
+from_file = "L044-saffari-1977.pdf"
