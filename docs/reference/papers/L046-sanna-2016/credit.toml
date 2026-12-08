@@ -1,0 +1,17 @@
+key = "L046"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "C. Sanna (2016), The p-adic valuation of Lucas sequences, Fibonacci Quart. 54, 118–124. Theorem 1.5, Corollary 1.7. https://doi.org/10.1080/00150517.2016.12427821"
+title = "The p -Adic Valuation of Lucas Sequences"
+doi = "10.1080/00150517.2016.12427821"
+url = "owner's download, 2026-12-08 (The-i-p-i-Adic-Valuation-of-Lucas-Sequences.pdf)"
+license = "terms of the source page (see url)"
+pages = "L046-sanna-2016.pdf, 8 pages"
+sha256 = "b7b4f7ab27fbe3c9f3277e84b7216514ae9b0d38e49f6db04ce193db04687ac5"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-8"
+from_file = "L046-sanna-2016.pdf"
