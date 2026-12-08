@@ -14,3 +14,9 @@ who = "ChatGPT GPT-6.2"
 date = "2026-12-08"
 pages = "1-34"
 from_file = "L099-montgomery.pdf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "35-66"
+from_file = "L099-montgomery.pdf"
