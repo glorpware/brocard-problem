@@ -7,8 +7,10 @@ consequences are available in subsequent arguments, with each theorem’s other 
 retained. For example, E1.1 gives finiteness of the Brocard indices, and E1.3 gives a
 single eventual power-gap bound for every degree. E1.6 and the upper-limit part of E1.9
 are reviewed written consequences. The lower-limit part of E1.9 and the explicit estimate
-in E1.10 are unconditional. The assumption supplies no numerical cutoff for a last Brocard
+in E1.10 are unconditional. Ordinary abc supplies no numerical cutoff for a last Brocard
 solution. In particular, Browkin’s stronger quality bound in Theorem 6.1 is a separate input.
+
+The stronger standing hypothesis has a [numerical cutoff](E-conditional-abc.md). See also the [two-prime reduction](E-two-prime-obstruction.md) and [exact conductor at the factorial $j$-invariant](E-factorial-conductors.md).
 
 Write $F=n!$. For a positive integer $u$, let $\operatorname{rad}(u)$ be the product of
 its distinct prime factors, with $\operatorname{rad}(1)=1$. The branch assumes the

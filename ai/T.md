@@ -3,3 +3,4 @@ T1.1 derived (reviewed implication): limsup log H(B)/(B log B)<1/2 suffices for 
 T2 set n!=d u³, d cube-free. E_d: Y²=X³+d². T2.1 formalized: prescribed X=d u detects integer square. T2.2 derived: Nagell–Lutz yields positive rank for n≥3; 7 and 8 share d=630. T2.3 formalized: 2d is a rational cube sum, explicit witnesses. No uniform rank or cube-sum result.
 T3 Bhargava geometric-progression factorial = GL order for prime powers. T3.1 formalized: (q²−1)(q²−q)+1 square iff q=3 over integer q≥2. Group interpretation is by counting independent columns.
 F4.1 published: Carlitz comparison; see ai/F.md.
+T1.2: corrected 100-smooth catalogue, two factorial valuations allow only 4…8; support+band+height+exact v₂ only 4,5,7.

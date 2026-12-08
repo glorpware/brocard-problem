@@ -2,7 +2,7 @@ id=E status=heuristic branch=branches/E-geometry.md
 E1.1 formalized: abc => finitely many Brocard indices (also L11 Prop 1, L18 Thm 1.5). Lean: AbcBound is an explicit argument; see ai/E1.1.md.
 E1.2 formalized: normalized triple from F=n!, X=m^k, g=gcd(F,X). E1.3 formalized: ∀η>0 ∃N ∀n≥N ∀m≥1 ∀k≥2, |X−F|≥F^(1−1/k−η) under abc.
 E1.4 formalized from .3: fixed k, log(min gap)/log F → 1−1/k. E1.5 formalized from .3: both adjacent squares eventually nearest perfect powers; L120 asks for all n≥8.
-No numerical N. Each E1.x digest points to the proof and evidence. E3 speculation (Frey curves); E4 see A6.3.
+Ordinary abc gives no numerical N. Each E1.x digest points to the proof and evidence. E3.1–3: exact conductor and checked identities. E4 see A6.3.
 E1.6 derived: F=x^k±y^k, x,y>0, k≥5 => n<max(363058741,125 log K(1/999)) under abc. Valuation residues + Dusart L152. Two independent referees (ChatGPT, Claude) passed.
 E1.7 derived: even k≥4, positive sums only 2!=1^k+1^k. L30 introduction; 6! excluded mod 3. Unconditional.
 E1.8 derived: largest kth-power divisor G_k^k, C_k=F/G_k^k. log C_k/n→log k. The E1.6 scalar inequality admits C_k at k=3,4.
@@ -10,3 +10,4 @@ E1.9 derived: cubic ±, g=gcd bases, h=G_3/g. Unconditionally liminf log h/n≥l
 E1.10 derived: for n≥7000000 every cubic representation has g<G_3 exp(−n/10) unconditionally. Six valuation bands, L50 Cor 1.7. Each claim has a digest. No Lean declarations for .6–10.
 E1.11–13: squared unit-triple abc bound yields n!<4K²P(n)³≤4K²64ⁿ. Bound C≤10^137979·39^s excludes n≥100001+s. E1.14: Q=n!/(4P(n)³) increases every 30 indices for n≥30. E1.15: Lean lower window certificate. E1.16: C≤10^163347 plus P4 implies Conjecture. Ordinary abc does not supply that value. E1.17 computed: unique minimum on 100001..100030 at 100003; 10^326694<Q<10^326696. See branches/E-geometry.md.
 E1.18–21 derived: binary forms with factorial divisibility. Positive defect gives uniform finiteness under abc; at zero defect height exceeds every fixed power of n!. The four-square boundary occurs unconditionally on y²=x³−36x. See branches/E-factorial-binary-forms.md.
+E1.22–28: announced cutoff; slope-two criterion; log mass at simple primes; two factorial valuations force a prime > (1.24245−o(1))n. See docs/conditional-synthesis.md.

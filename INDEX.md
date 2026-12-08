@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 255 |
+| formalized | 259 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 39 |
+| computed | 26 |
+| heuristic | 324 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -206,6 +206,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.6**](branches/B-modular.md) Density of nonsolutions passing short windows of modular tests (`derived`)
     - [**B3.7**](branches/B-modular.md) First nonsolution missed by a prime window of width 256 (`computed`)
     - [**B3.8**](branches/B-modular.md) A nonsolution passing every modulus up to offset 265 (`formalized`) — Lean: `Brocard.window_counterexample_462915` (built)
+    - [**B3.9**](branches/B-witness-scales.md) Fixed Wilson windows count distinct witnesses to first order (`derived`)
+    - [**B3.10**](branches/B-witness-scales.md) Mean Wilson witness count at logarithmic width (`derived`)
+    - [**B3.11**](branches/B-witness-scales.md) GRH witness bound for every individual nonsolution (`derived`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
@@ -312,8 +315,18 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E1.19**](branches/E-factorial-binary-forms.md) Finiteness and boundary heights for factorial divisibility (`derived`)
     - [**E1.20**](branches/E-factorial-binary-forms.md) Uniform finiteness for a coupled square and higher power (`derived`)
     - [**E1.21**](branches/E-factorial-binary-forms.md) Four square values with arbitrary factorial divisibility (`derived`)
+    - [**E1.22**](branches/E-conditional-abc.md) Explicit last-index bound from announced rational abc (`formalized`) — Lean: `Brocard.solution_mul_lt_of_announced_rational_abc` (built)
+    - [**E1.23**](branches/E-conditional-abc.md) Sufficient constant at exponent two after P4 (`derived`)
+    - [**E1.24**](branches/E-conditional-abc.md) Simple prime factors carry the log height of n!+1 (`formalized`) — Lean: `Brocard.tendsto_log_simplePrimeProduct_factorial_add_one_of_abc` (built)
+    - [**E1.26**](branches/E-two-prime-obstruction.md) Excess after one copy of each prime (`formalized`) — Lean: `Brocard.adjacent_radical_excess` (built)
+    - [**E1.25**](branches/E-two-prime-obstruction.md) Two factorial valuations force primes above the index (`derived`)
+    - [**E1.27**](branches/E-conditional-abc.md) A large prime occurring once in a factorial plus one (`derived`)
+    - [**E1.28**](branches/E-two-prime-obstruction.md) Explicit cutoffs from two or ten factorial valuations (`derived`)
   - [**E2**](branches/E-geometry.md) S-unit equations (`heuristic`)
   - [**E3**](branches/E-geometry.md) Frey elliptic curves (`heuristic`)
+    - [**E3.1**](branches/E-factorial-conductors.md) Minimum conductor at the factorial j-invariant (`derived`)
+    - [**E3.2**](branches/E-factorial-conductors.md) Isogenous discriminants at a factorial solution (`derived`)
+    - [**E3.3**](branches/E-factorial-conductors.md) Polynomial invariants of the squarefree twist (`formalized`) — Lean: `Brocard.FactorialFrey.squarefree_twist_invariants` (built)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
   - [**E5**](branches/E-geometry.md) Norm forms (`heuristic`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
@@ -396,7 +409,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**H5**](branches/H-variants.md) Bounds on solutions of the original equation (`heuristic`)
     - [**H5.1**](branches/H-variants.md) Same primes after dividing by 4 (`formalized`) — Lean: `Brocard.KnownBounds.normalized_prime_support` (built)
     - [**H5.2**](branches/H-variants.md) Two perturbed square roots (`formalized`) — Lean: `Brocard.KnownBounds.moving_square_error` (built)
-    - [**H5.3**](branches/H-variants.md) A further solution has high abc quality (`heuristic`)
+    - [**H5.3**](branches/H-variants.md) A further solution has high abc quality (`derived`)
     - [**H5.4**](branches/H-variants.md) Long intervals without solutions (`heuristic`)
     - [**H5.5**](branches/H-variants.md) Lower square distance exceeds n (`heuristic`)
     - [**H5.6**](branches/H-variants.md) Near-squares are rare with a moving tolerance (`heuristic`)
@@ -431,7 +444,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I4.4**](branches/I-probability.md) Limit law of the log ratio (`heuristic`)
     - [**I4.5**](branches/I-probability.md) Exact counts of near-balanced splits (`heuristic`)
   - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
-    - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`heuristic`)
+    - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`computed`)
 - [**J**](branches/J-generalized.md) The generalized equation n! + A = m^k (`heuristic`)
   - [**J1**](branches/J-generalized.md) Domain and exceptional values (`heuristic`)
     - [**J1.1**](branches/J-generalized.md) Negative exponents force a unit base (`formalized`) — Lean: `Brocard.GeneralPower.inverse_power_unit` (built)
@@ -679,6 +692,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 - [**T**](branches/T-cross-field-connections.md) Connections to smooth numbers, elliptic curves and generalized factorials (`heuristic`)
   - [**T1**](branches/T-cross-field-connections.md) Extremal heights of smooth neighbours (`heuristic`)
     - [**T1.1**](branches/T-cross-field-connections.md) A smooth-neighbour height bound sufficient for finiteness (`derived`)
+    - [**T1.2**](branches/T-smooth-profiles.md) Factorial valuation filters in complete smooth-neighbour catalogues (`computed`)
   - [**T2**](branches/T-cross-field-connections.md) Mordell curves and rational sums of cubes (`heuristic`)
     - [**T2.1**](branches/T-cross-field-connections.md) An integral Mordell point at the prescribed first coordinate (`formalized`) — Lean: `Brocard.mordell_prescribed_coordinate` (built)
     - [**T2.2**](branches/T-cross-field-connections.md) A Brocard solution forces positive rational rank (`derived`)
