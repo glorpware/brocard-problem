@@ -1,0 +1,17 @@
+key = "L013"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "D. Berend, J. E. Harmse (2006), On polynomial-factorial Diophantine equations, Trans. Amer. Math. Soc. 358, 1741–1779. https://doi.org/10.1090/S0002-9947-05-03780-3"
+title = "On polynomial-factorial diophantine equations"
+doi = "10.1090/S0002-9947-05-03780-3"
+url = "owner's download, 2026-12-08 (S0002-9947-05-03780-3.pdf)"
+license = "terms of the source page (see url)"
+pages = "L013-berend-2005.pdf, 39 pages"
+sha256 = "0b51e7cffd5dd33e6a8cc2f07bd4ba9227630dfe6330cb82b5fac9a9ae82a824"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-39"
+from_file = "L013-berend-2005.pdf"
