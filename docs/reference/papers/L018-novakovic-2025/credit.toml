@@ -1,0 +1,18 @@
+key = "L018"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "S. Novaković (2025), A note on some polynomial-factorial Diophantine equations, Glasnik Mat. 60, 21–38. https://doi.org/10.3336/gm.60.1.02"
+title = "A note on some polynomial-factorial Diophantine equations"
+doi = "10.3336/gm.60.1.02"
+arxiv = "2308.11002v3"
+url = "https://arxiv.org/pdf/2308.11002"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L018-novakovic-2025.pdf, 15 pages"
+sha256 = "5a909eec4c938ac00cf6f8d4b8af7aec8fbdd88ab011ca4900ea0ebdf71bb580"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-15"
+from_file = "L018-novakovic-2025.pdf"
