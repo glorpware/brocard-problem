@@ -1,0 +1,16 @@
+key = "L030"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Erdős, R. Obláth (1937), on factorial Diophantine equations"
+title = "on factorial Diophantine equations"
+url = "https://www.renyi.hu/~p_erdos/1937-09.pdf"
+license = "terms of the source page (see url)"
+pages = "L030-erdos-1937.pdf, 15 pages"
+sha256 = "1509ee6e4efb4b3c341b83f8805cf083d6194081bf15eeb8752b54ba2a173b93"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-15"
+from_file = "L030-erdos-1937.pdf"
