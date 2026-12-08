@@ -1,0 +1,17 @@
+key = "L048"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "F. Lemmermeyer, Higher descent on Pell conics I, preprint. https://arxiv.org/abs/math/0311309"
+title = "Higher Descent on Pell Conics I. From Legendre to Selmer"
+arxiv = "math/0311309v1"
+url = "https://arxiv.org/pdf/math/0311309"
+license = "arXiv (no license recorded)"
+pages = "L048-lemmermeyer-2003.pdf, 18 pages"
+sha256 = "bd74d2f7b5b6dfba49b02028778d173e250d404e26ec4bd50e49c084836b1e1a"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-18"  # pages covered, e.g. "1-12"
+from_file = "L048-lemmermeyer-2003.pdf"
