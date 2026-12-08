@@ -1,0 +1,17 @@
+key = "L025"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M. Bagui (2026), Computational approaches to the Brocard–Ramanujan equation, preprint. https://doi.org/10.5281/zenodo.20777494"
+title = "Computational Approaches to the Brocard-Ramanujan Equation n!+1=m^2: Algorithms, Complexity, and Experimental Evidence"
+doi = "10.5281/zenodo.20777494"
+url = "https://zenodo.org/records/20777494/files/Brocard-Ramanujan_Computational_Methods.pdf"
+license = "terms of the source page (see url)"
+pages = "L025-bagui-2026.pdf, 12 pages"
+sha256 = "acf036714d9995122cfceedf84a541b90ca7bad688d88cd15b8a2db75f719d4f"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-12"
+from_file = "L025-bagui-2026.pdf"
