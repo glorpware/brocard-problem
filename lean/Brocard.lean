@@ -49,6 +49,7 @@ import Brocard.Arithmetic.OddPowerCapacity
 import Brocard.Arithmetic.PellDouble
 import Brocard.Arithmetic.PellForm
 import Brocard.Arithmetic.PellGrowth
+import Brocard.Arithmetic.PellIndexMassMargin
 import Brocard.Arithmetic.PellStrongDivisibility
 import Brocard.Arithmetic.PellTriple
 import Brocard.Arithmetic.PlusQuartic

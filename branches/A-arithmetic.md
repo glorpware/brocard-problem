@@ -1659,3 +1659,418 @@ statements, and focus on the normalized cubic case, where
 the progression-density bound alone no longer contradicts
 the required mass. The small-prime sum method here does
 not resolve the valuation-modulo-3 distribution problem.
+
+## A6, continued — Pell index restriction (2026-12-08)
+
+This research branch starts from main (3ec8d33), independently of the A8 cubic
+neighbor and B8 weighted-kernel branches. These are different equations: a
+Pell triple has $n!=(t^2-1)(4t^2-1)^2$, not $n!/4=u^3(u^3\pm1)$.
+Scores (mathematical leverage, feasibility, partial result, formalization;
+judgment on a 1–5 scale, not probabilities): A6.14/A6.17 (5,5,5,3);
+E1.9/E1.10 (3,4,4,3); A5.4 (4,3,4,2). A6 was chosen because it connects
+the fundamental and doubled cases while avoiding duplication of the two
+existing research branches.
+
+The written arguments below have been checked by the author against their
+inputs and boundary cases, but have not received a fresh-context independent
+hostile-referee review. Keep them heuristic in the claim database until that
+review. The finite computations are reproducible and use two methods. No
+priority claim is made. The parent workspace rule files and pinned Lean
+toolchain were unavailable in this session.
+
+Write $F=n!$, $e_p=v_p(F)$, and for an integer $t\ge2$ write $A=t^2-1$,
+$\alpha=t+\sqrt A$, $T_d=(\alpha^d+\alpha^{-d})/2$ and
+$V_d=(\alpha^d-\alpha^{-d})/(\alpha-\alpha^{-1})$. Thus $V_d=U_{d-1}(t)$
+in the notation of A6.3, and $V_0=0,V_1=1,V_{j+2}=2tV_{j+1}-V_j$.
+The integer-coordinate norm-one Pell group is the one in A6, not the
+maximal-order unit group. For every divisor $d$ of a solution's index $k$,
+take $t$ to be the positive trace coordinate at index $k/d$. Then
+
+$$F=T_d^2-1=A V_d^2=\frac{(\alpha^d-\alpha^{-d})^2}{4}\ge A^d.$$
+
+The inequality follows from $V_d=\sum_{j=0}^{d-1}\alpha^{d-1-2j}
+\ge \alpha^{d-1}$ and $\alpha>\sqrt A$. The reduction is also an immediate
+consequence of the multiplication law and Mathlib's
+Pell.IsFundamental.eq_pow_of_nonneg (documentation inspected, not built
+here).
+
+### A6.23 Exact odd-block loss for a Pell power
+
+Plain statement: if $F=A V_k^2$ and $t\ge2$, then
+$$O_5(n):=\prod_{\substack{p\ge5\\ e_p\ {\rm odd}}}p^{e_p}\mid A k^2.$$
+In particular $O_5(n)^k\le k^{2k}F$.
+
+Proof idea: for an odd factorial valuation the prime divides $A$. The
+Lucas valuation at such a prime is exactly the valuation of the index,
+except at the deliberately omitted primes 2 and 3.
+
+Proof: the Lucas sequence $V_j$ has parameters $a=2t,b=-1$ in Sanna's
+convention and discriminant $4A$. It is nondegenerate: its positive real
+roots are $\alpha,\alpha^{-1}$ and their ratio is greater than 1.
+For $p\ge5$ of odd valuation in $F=A V_k^2$, $p\mid A$, so Corollary 1.7
+of Carlo Sanna, *The p-adic valuation of Lucas sequences*, Fibonacci
+Quarterly 54 (2016), 118–124 (L46; statement read, including the rendered
+second page), gives $v_p(V_k)=v_p(k)$. Hence $e_p=v_p(A)+2v_p(k)$.
+The distinct prime-power blocks multiply to a divisor of $Ak^2$.
+Use $A^k\le F$ for the inequality. The exclusion of 3 matters:
+$t=4,k=3$ gives $A=15,V_3=63$, so $v_3(V_3)=2\ne v_3(3)$.
+No independent review or Lean declaration.
+
+### A6.24 Global restriction: the index divides six
+
+Plain statement: if $n\ge4$ and $n!+1=m^2$, then its positive
+integer-coordinate Pell index is one of $1,2,3,6$.
+This is a written unconditional argument with a finite computed part
+(A6.25); not independently reviewed or fully formalized. It strengthens
+the large-index-only restriction in A6.17.
+
+Proof idea: exclude a prime divisor $q\ge5$, a divisor 9, and a divisor 4
+of the Pell index. For these three cases a large Lucas or trace factor
+must be supported on two specified residue classes. In the case 4 its
+prime exponents must also be even. Explicit prime estimates give the
+contradiction for $n\ge1024$; the exact finite checks below cover smaller
+$n$. None of these exclusions assumes abc or GRH.
+
+**Algebraic support.** For $d=q$ an odd prime, $V_q$ is odd, by the
+recurrence modulo 2. If an odd prime $p\mid V_q$ divides $A$, the
+binomial expansion of $(t+\sqrt A)^q$ shows
+$V_q\equiv qt^{q-1}\pmod p$, and $t^2\equiv1$, so $p=q$.
+Otherwise take a root $z$ of $X^2-2tX+1$ in $\mathbb F_{p^2}$; the roots
+are distinct and are $z,z^{-1}$. The formula for $V_q$ gives
+$z^{2q}=1$, while $z^2\ne1$, hence $z^2$ has order $q$.
+Frobenius permutes the two roots, so $z^p=z$ or $z^{-1}$. Consequently
+$q\mid p-1$ or $q\mid p+1$. Thus if $q\ge5$, only $p=q$ or
+$p\equiv\pm1\pmod q$ can divide $V_q$.
+
+For $d=9$, let $Q=V_3(T_3)=4T_3^2-1=\alpha^6+1+\alpha^{-6}$.
+Then $V_9=V_3 Q$ by the formulas above. The factor $Q$ is odd.
+If $p\mid Q$ and $p\ne3$, first $p\nmid A$: otherwise $T_3\equiv\pm1$
+and $Q\equiv3$. In the same finite field as above,
+$Q=z^6+1+z^{-6}$. Multiplying by $z^6$ gives
+$(z^6)^2+z^6+1=0$. Since $p\ne3$, $z^6\ne1$ and has order 3.
+It follows that $z^2$ has order 9: $(z^2)^9=1$ but
+$(z^2)^3\ne1$. Frobenius implies $p\equiv\pm1\pmod9$.
+The exceptional prime 3 is included without claiming that it always
+divides $Q$. Also $Q^2>\alpha^{12}>F^{2/3}$ when $d=9$.
+
+For $d=4$, $V_4=4t(2t^2-1)$. Put $Q=T_2=2t^2-1$.
+It is odd and coprime to both $t$ and $A$ (since $Q=2A+1$).
+If $p\mid Q$, then $p$ is odd and $p\nmid A$. The finite-field
+formula $2Q=z^2+z^{-2}$ gives $z^4=-1$ and order 8.
+Thus $p\equiv\pm1\pmod8$, and $e_p=2v_p(Q)$ is even.
+Since $Q>(\alpha^2)/2$, $Q^2>\alpha^4/4>\sqrt F/2$.
+
+For a positive integer modulus $r$ and an exceptional prime $s$ (or
+$s=0$ to include none), let $B_{r,s}(n)$ be the product of the full
+factorial prime blocks $p^{e_p}$ for $p=s$ or $p\equiv\pm1\bmod r$.
+For the quartic case let $B_8^{\rm even}$ include only even exponents in
+the two residue classes. The necessary inequalities from the preceding
+paragraphs are
+$$
+B_{q,q}^q\ge F^{q-1},\qquad B_{9,3}^3>F^2,\qquad
+4(B_8^{\rm even})^2>F. \tag{1}
+$$
+In the odd-prime case, use $V_q^2\mid B_{q,q}$ and $F=AV_q^2\ge A^q$.
+In particular $q\le n$: $V_q>1$ and each allowed prime is at least $q$
+(the possible number $q-1$ is even and greater than 2).
+Also 2 and 3 are excluded from $V_q$ for $q\ge5$, so their entire
+blocks divide $A$. For $n\ge36$,
+$$
+e_2+e_3\ge \lfloor n/2\rfloor+\lfloor n/4\rfloor+\lfloor n/3\rfloor
+\ge 13n/12-3\ge n .
+$$
+Thus $A\ge2^n$, and $A^q\le F\le n^n$ gives $q\le\log_2 n$.
+
+**Published inputs.** Ramaré–Rumely, *Primes in arithmetic progressions*,
+Math. Comp. 65 (1996), Theorems 1 and 2, p. 398 (L47),
+https://ramare-olivier.github.io/Maths/rumely.pdf: for $r\le13$ and
+reduced classes, for $x\ge10^{10}$ the absolute error of $\theta(x;r,a)$
+from $x/\varphi(r)$ is at most $.004560\,x/\varphi(r)$; for
+$1\le x\le10^{10}$ it is at most $2.072\sqrt x$.
+Bennett–Martin–O'Bryant–Rechnitzer, *Explicit bounds for primes in
+arithmetic progressions*, Illinois J. Math. 62 (2018), Cor. 1.7
+(L50, pp. 433–434), https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf:
+the error is less than $.024 x/\log x$ for $x\ge10^6$ and reduced
+classes with modulus at most $10^5$.
+Montgomery–Vaughan's Brun–Titchmarsh bound as stated in Maynard,
+*On the Brun–Titchmarsh theorem*, arXiv:1201.1777v2, p. 2, unnumbered
+Proposition (L153), https://arxiv.org/pdf/1201.1777:
+$\pi(x;r,a)\le2x/(\varphi(r)\log(x/r))$ for $x>r$, with coprime
+$a,r$. All these statements were opened and their relevant page
+images inspected in this run, not proved here.
+
+Put $\ell=\log n$, $M_{r,s}=\log B_{r,s}/n$. Legendre's formula gives
+$e_p\le n/(p-1)$; hence $M_{r,s}\le\sum_{\rm allowed,\ p\le n}\log p/(p-1)$.
+Also $\log F\ge n(\ell-1)$ by integrating $\log x$ from 1 to $n$.
+For a prime subset with $\theta(x)\le ax+b\sqrt x$, partial summation,
+dropping $-\theta(m)/m\le0$, gives
+$$
+\sum_{m<p\le n}\frac{\log p}{p}
+\le a(1+\ell-\log m)+2b/\sqrt m. \tag{2}
+$$
+All logarithms in the analytic arguments are natural.
+
+**Odd primes $5\le q\le13$ and divisor 9.** Take $m=1024$ and use the
+two RR bounds to get $\theta_{\pm}(x)\le 2(201/200)x/\varphi(r)
++(518/125)\sqrt x$ for all $x\ge1$ ($r=q$ or 9), summing the two
+reduced classes. The exceptional primes are below $m$ and counted
+only in the finite prefix. The exact prefix sums
+$S_{r,s}=\sum_{\rm allowed,\ p\le1024}\log p/(p-1)$ are bounded by
+3 for $r=q=5,7,11,13$, and by $7/3$ for $(r,s)=(9,3)$ (A6.25).
+For $p>m$, $1/(p-1)\le(1024/1023)/p$.
+Using (2), $\log m>6$, and the rational inequalities of A6.25 gives
+$$
+M_{q,q}<.51\ell+.72,\qquad
+M_{9,3}<7/3+.34(\ell-5)+.27 .
+$$
+For $\ell\ge6$ these are strictly less than $.8(\ell-1)$ and
+$(2/3)(\ell-1)$ respectively: check at 6 and compare the slopes.
+This contradicts (1). In particular $n\ge1024$ suffices.
+
+**Odd primes $q\ge17$.** Set $h=\log q$. At a possible solution with
+$n\ge1024$, the elementary bound above gives $\ell\ge q\log2>11$.
+The low portion $p\le q^2$ (or $p\le n$ if $n<q^2$), other than $q$,
+has $p=2qj\pm1$ with $1\le j\le q$. Since $\log p\le2h$ and
+$p-1\ge2(q-1)j$, its scaled contribution after multiplication by
+$q-1$ is at most $2h(1+h)$ by the harmonic sum bound; the exceptional
+prime adds at most $h$. The total is $\le2h^2+3h\le4q$,
+using $\log q\le\sqrt q$, $2\log q\le q$ (from $\log x\le x-1$).
+For $x\ge q^2$, BT implies
+$\theta_{\pm}(x)\le8x/(q-1)$. Use (2) with $m=q^2,b=0$,
+multiply by $q^2/(q^2-1)$, and use $h>2$. The scaled tail is at most
+$(41/5)(\ell-3)$, also if $n<q^2$ when the tail is empty.
+Consequently
+$$
+(q-2)(\ell-1)
+<\frac{(q-1)^2}{q}(\ell-1)
+\le (q-1)M_{q,q}
+\le 4q+(41/5)(\ell-3).
+$$
+The first and last expressions are in the opposite order for
+$q\ge17,\ell\ge11$: subtract the last from the first to obtain
+$82/5+6(q-17)+(34/5)(\ell-11)+(q-17)(\ell-11)>0$.
+A6.29 is a draft Lean proof of this scalar implication only.
+
+**Divisor 4: keep the even-valuation information.** For
+$\theta(x)=\theta(x;8,1)+\theta(x;8,7)$ set $E(x)=\theta(x)-x/2$.
+Let $m=1024$, $X=10^6$, $\beta=518/125$ and $c=48/1000$.
+The published inputs give $|E(x)|\le\beta\sqrt x$ for $m\le x\le X$
+and $|E(x)|\le cx/\log x$ for $x\ge X$.
+The exact prefix bound $S_{8,0}<23/10<\frac12\log m-11/10$
+is checked in A6.25 using $\log2>.69$.
+Unlike (2), here keep the main-term endpoint cancellation:
+$$
+\sum_{m<p\le n,\ p\equiv\pm1(8)}\frac{\log p}{p}
+=\frac12(\ell-\log m)+\frac{E(n)}n-\frac{E(m)}m
++\int_m^n E(x)\frac{dx}{x^2}.
+$$
+Replacing $1/p$ by $1/(p-1)$ costs at most
+$2\sum_{j>m}\log j/j^2\le2(\log m+1)/m<1/50$, by monotonicity of
+$\log x/x^2$ there. For $m\le n\le X$ the endpoint and integral error
+is at most $3\beta/\sqrt m$ (the term $-\beta/\sqrt n$ may be dropped).
+Thus $M_{8,0}<\ell/2-.69$. For $n\ge X$ the endpoint and integral
+error is at most $3\beta/\sqrt m+c/\ell+c\log(\ell/\log X)$.
+Since $\log X>13$, the resulting bound is
+$$
+M_{8,0}<\ell/2-.68+c\log(\ell/13). \tag{3}
+$$
+For $\ell\le20$ this is less than $\ell/2-.63$.
+
+For $\ell\ge20$ choose $h=\lfloor\ell/4\rfloor$ (a new integer
+parameter, not the $\log q$ above). Since $2h\le\ell/2$,
+$\ell-\log(2h)\ge 3\ell/4\ge15>\log X$: use
+$\log(\ell/2)\le\ell/4$ at and beyond $\ell=20$.
+Also $n>(2h)^2$. Hence all endpoints of the first $2h-1$ valuation
+bands are above $X$ and their primes above $\sqrt n$.
+The odd bands $j=1,3,\dots,2h-1$ have exact valuation $j$.
+Their contribution divided by $n$ to the log of the full split block
+product is at least
+$$
+\frac12\sum_{j=1,3,\dots,2h-1}\frac1{j+1}
+-\frac{2ch}{\ell-\log(2h)}
+\ge \frac14 H_h-c\ge\frac14\log(\ell/4)-c .
+$$
+Here $H_h\ge\log(h+1)$ and $h+1>\ell/4$; for the error use the
+weaker denominator $\ell/2$. This lower bound is greater than
+$c\log(\ell/13)$, since $\ell/4>\ell/13>1$ and
+$(1/4-c)\log(\ell/4)>c$ for $\ell\ge20$.
+These blocks cannot occur in $B_8^{\rm even}$, so subtract them
+from the actual full factorial block mass bounded in (3).
+It follows for every $n\ge1024$ that
+$$
+\log B_8^{\rm even}<n(\ell/2-.63).
+$$
+But (1) requires $\log B_8^{\rm even}>\tfrac12\log F-\log2
+\ge n(\ell/2-.5)-\log2$, a contradiction since $.13n>\log2$.
+This argument avoids assuming any uniform equidistribution of
+factorial valuations: the growing number of short, exact odd bands
+offsets the integrated Chebyshev error.
+
+**Finite coverage and scope.** A6.25 verifies that all necessary
+conditions (1) fail for $4\le n\le1023$, for the relevant prime
+degrees and $d=4,9$. No gap in the index ranges remains for these
+divisors. Every integer not dividing 6 has a divisor 4, 9 or a prime
+at least 5, so the global restriction follows by the divisor reduction.
+This does not settle indices 3 and 6. The proof uses published inputs
+as theorems, not as GRH assumptions. It does not assert a global
+classification of maximal-order units; half-integer coordinates are
+not covered. It also does not strengthen the published unrestricted
+finite search for Brown numbers.
+
+### A6.25 Rational prefix and finite degree certificates
+
+Plain statement: the prefix estimates in A6.24 hold, and no
+$(n,d)$ with $4\le n\le1023$, $d=4,9$ or prime $d\ge5$ within
+the bounds of A6.24, passes (1).
+
+Computed by two methods in scripts/arithmetic/pell_index_checks.py:
+Eratosthenes and exact binary logarithm brackets vs trial primality
+and rational log series for the prime-prefix sums; exact integer
+prime-block capacities and direct factorial square roots followed
+by monotone Chebyshev trace searches for the degree exclusions.
+The binary method uses $\lfloor64\log_2 p\rfloor$ exactly as the
+bit length of $p^{64}$ minus one. The second method uses the first
+12 terms of $2\operatorname{atanh}(z)$ with a positive geometric
+tail after range reduction to $[1,2)$. No floating-point number
+decides a comparison. The scalar constants are also checked by
+rational arithmetic. There are 4093 index-degree pairs; zero
+capacity survivors and zero direct hits (the direct method checks
+the square first and then the trace of each square hit).
+Both methods were executed through the stated range.
+At $n<36$ use $q\le n$; otherwise $q\le\lfloor\log_2 n\rfloor$.
+The finite claim is computed, not a Lean theorem.
+
+### A6.26 A stronger pointwise cubic obstruction
+
+Plain statement: a solution with index divisible by 3 requires
+$e_3\ge3$ and
+$$16M(n)^3<F,\qquad
+M(n)=2^{e_2}3^{r_3}\prod_{\substack{p\ge5\\e_p\ {\rm odd}}}p^{e_p},$$
+where $r_3=1$ for odd $e_3\ge3$ and $r_3=e_3-2$ for even
+$e_3\ge4$.
+
+Proof idea: at $d=3$, $F=A(4A+3)^2$; the gcd of the two factors
+before squaring divides 3. Treat the primes 2 and 3 exactly.
+
+The polynomial $V_3=4A+3$ is odd, so $2^{e_2}\mid A$.
+If $3\mid F$, then $t\not\equiv0\bmod3$, since otherwise both
+$t^2-1$ and $4t^2-1$ are nonzero modulo 3. Thus $3\mid A,V_3$,
+so $e_3\ge3$. When $e_3$ is even, $v_3(A)$ is positive and even,
+hence at least 2; then $v_3(4A+3)=1$ and $v_3(A)=e_3-2$.
+When $e_3$ is odd, $v_3(A)\ge1$ suffices. For $p\ge5$ with
+odd $e_p$, $p\mid A$ and $p\nmid4A+3$, giving the full block.
+Hence $M(n)\mid A$, and $F=A(4A+3)^2>16A^3\ge16M(n)^3$.
+
+This criterion uses only integer valuations and inequalities.
+It is distinct from the normalized cubic-neighbor capacity (A8.20).
+No independent review or Lean declaration.
+
+### A6.27 Cubic index exclusion through ten million
+
+Plain statement: for $4\le n\le10^7$ the necessary condition of
+A6.26 fails, so (given that lemma) no integer-coordinate Pell
+index divisible by 3 occurs.
+
+Computed with the standalone script above. One implementation
+updates $e_p$ by factoring each successive index using smallest
+prime factors. The other sieves primes and uses the independent
+identity $e_p(n!)=j+v_p(j!)$ on each plateau $jp\le n<(j+1)p$,
+accumulating the changes into an integer difference array.
+For $w_p=\lfloor64\log_2p\rfloor$, both compute the conservative
+lower margin
+$$256+3\sum_p v_p(M)w_p-\sum_p e_p(w_p+1).$$
+If the margin is nonnegative, $16M^3\ge F$, since the exact
+upper log bound on $F$ uses $w_p+1$. If $e_3<3$, reject separately.
+Both complete runs at 10,000,000 returned zero survivors, so
+residual checks were empty. The pointwise and plateau commands
+were executed separately on Python 3.13.5, with elapsed times
+18.46 s and 23.92 s, peak RSS 238684 and 210804 KiB respectively.
+The combined script was also run successfully at 1,000,000, where
+the two survivor lists agreed and both were empty. Reproduce:
+    
+    python3 scripts/arithmetic/pell_index_checks.py --limit 10000000
+
+This is a finite computed exclusion conditional on the written
+mathematical implication, not a global proof or a Lean certificate.
+
+### A6.28 Uniform asymptotic index bound using the exact loss
+
+Plain statement: for all sufficiently large $n$, any Brown
+solution has integer-coordinate Pell index at most 2.
+This rederives A6.14 using the exact odd-block loss A6.23,
+rather than discarding every prime dividing the index.
+No numerical cutoff, no independent review or Lean declaration.
+
+Proof idea: Sander's theorem gives the asymptotic half-mass of
+odd valuations, and the loss $k^2$ is negligible uniformly in
+the index.
+
+Use J. W. Sander, *Prime power divisors of binomial coefficients*,
+J. Reine Angew. Math. 430 (1992), 1–20, Theorem 3, p. 14 (L26,
+https://d-nb.info/1211032906/34; theorem and definition of
+$\Lambda$ on p. 2 read against page images).
+For fixed $J$ and a closed power band
+$1/(J+1)<a<b<1/J$, set $x=n/2$.
+For $n^a\le P\le n^b$ the theorem applies for all large $n$,
+since $P\le x^{1/J}$. Its error divided by $\pi(P)$ tends
+uniformly to zero: the exponent saving
+$\Lambda(P,x)=(\log P/\log x)^2$ is bounded below by a
+positive constant, while the other term relative to $P$
+is $P^{J/2+\epsilon}x^{-1/2}$ times a fixed power of
+$\log x$; choose $\epsilon>0$ with $b(J/2+\epsilon)<1/2$.
+The implied constants may depend on the fixed $J,\epsilon$.
+Partition the torus into its $2^J$ half-boxes, using
+inclusion-exclusion of the anchored boxes in Theorem 3.
+The parity of $\lfloor n/p^j\rfloor$ equals the indicator of
+$\{x/p^j\}\ge1/2$. The sum of those indicators is odd
+on exactly half the boxes. For primes inside the chosen
+band Legendre's formula has exactly $J$ terms, so the
+counting function for the odd sum differs from
+$\pi(P)/2$ by $o(P/\log P)$, uniformly on the band.
+Outside the band the predicate here is the $J$-term sum,
+not the full factorial valuation; taking differences
+at the endpoints restricts to the band. Partial summation
+with weight $\log p/p$ and the prime number theorem give
+\[
+\sum_{n^a<p\le n^b,\ e_p\ {\rm odd}}\frac{\log p}{p}
+=\tfrac12(b-a)\log n+o(\log n).
+\]
+Replacing $e_p$ by $n/p$ costs at most
+$O(n\sum_{p>n^a}\log p/p^2+\theta(n^b))=o(n\log n)$.
+Hence the logarithmic factorial mass on this band is
+$(\frac12(b-a)+o(1))\log F$. The even class has the
+same limit. Take finitely many disjoint bands with
+total length arbitrarily close to one (truncate the
+bands $1/(J+1)<a<b<1/J$, trim endpoints). Their masses
+give lower limits at least $1/2$ for each parity,
+and the two total masses sum to $\log F$. Thus the
+odd mass divided by $\log F$ tends to $1/2$; omitting
+2 and 3 costs only $O(n)$ by Legendre's formula.
+
+By A6.23, $\log A\ge\log O_5-2\log k$ and $A^k\le F$.
+Since $A\ge3$, $k\le\log F/\log3$, so $\log k=o(\log F)$
+uniformly. Therefore along any sequence of solutions
+with $n\to\infty$,
+$$\log A/\log F\ge 1/2-o(1).$$
+In particular it exceeds $1/3$ eventually, contradicting
+$k\ge3$. This proves the claimed eventual restriction
+as a written argument and leaves a finite but ineffective
+gap between A6.27 and the asymptotic theorem. The
+original Brocard conjecture and the index 1 and 2 cases
+remain open. The modern Ma preprint on weighted
+equidistribution (arXiv:2609.37460, abstract inspected
+but full text unavailable) was not used.
+
+### A6.29 Scalar large-prime Pell capacity margin (draft Lean)
+
+Plain statement: if $q\ge17$, $\ell\ge11$ and a real $M$ satisfies
+$(q-2)(\ell-1)\le(q-1)M\le4q+(41/5)(\ell-3)$, then False.
+
+Proof idea: the lower expression minus the upper one is
+$82/5+6(q-17)+(34/5)(\ell-11)+(q-17)(\ell-11)>0$.
+This only formalizes a scalar step of A6.24, not the prime estimates
+or their transfer to Pell units.
+
+Lean: Brocard.PellIndex.large_prime_capacity_margin.
+Draft only: no Lean build or axiom audit was possible in this session;
+the claim is heuristic until verified.
