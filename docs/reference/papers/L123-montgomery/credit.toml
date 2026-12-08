@@ -1,0 +1,16 @@
+key = "L123"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "H. L. Montgomery, R. C. Vaughan, Multiplicative Number Theory I, chapter 13. https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf"
+title = "R. C. Vaughan, Multiplicative Number Theory I, chapter 13"
+url = "https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf"
+license = "terms of the source page (see url)"
+pages = "L123-montgomery.pdf, 33 pages"
+sha256 = "8b1f8c653ef3dbb4cb195000e9887bcbb06b2961c48b394b655470b2cac898e9"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-33"
+from_file = "L123-montgomery.pdf"
