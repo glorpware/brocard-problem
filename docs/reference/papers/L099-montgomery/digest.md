@@ -1,4 +1,4 @@
-L099 | pp 1-99 of 494 | partial
+L099 | pp 1-122 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -123,6 +123,22 @@ such that for every θ>0 there exist integer r=r(k,l,θ)>=2 and ε=ε(k,l,θ), 0
 
 [p. 89] Lemma 17.3. Fix α with 0<α<1, suppose 1<=M<=M'<=2M. Then sum_(M<m<=M') e(cm^α)<<|c|^(1/2)M^(α/2)+|c|^(-1/2)M^(1-α/2) uniformly for nonzero real c.
 
+### [p. 100] 17.4 Digit sums of primes
+
+Lemma 17.4. Let M,N be integers with N>=2. Then for each integer n there exists a weight w(n) with w(n)>=1 for M+1<=n<=M+N, w(n)>=0 otherwise, such that W(α)=sum_(n=-inf..inf)w(n)e(nα) satisfies max_α|W(α)|=W(0)<<N and W(α)=0 if ||α||>=1/N.
+
+[p. 101] Lemma 17.5. Let T_J(θ)=sum_(0<=n<2^J)(-1)^s(n)e(nθ), s(n) sum of binary digits of n. Then max_θ|T_J(θ)|≍(sqrt(3))^J.
+
+[p. 103] Lemma 17.6. Let g(θ)=sin(πθ)sin(2πθ), h(θ)=|g(θ)|+|g(θ+1/4)|+|g(θ+1/2)|+|g(θ+3/4)|. Then max_θ h(θ)=h(1/8)=sqrt(2+sqrt(2)).
+
+[p. 104] Lemma 17.7. Let β=0.057111674... be determined by 4^β=2/sqrt(2+sqrt(2)). Then sum_(a=1..2^J)|T_J(θ+a/2^J)|<<2^((3/2-β)J) uniformly in θ.
+
+[p. 105] Lemma 17.8. Let θ be real. Suppose δ_1<=δ_2/12, N>=3/δ_2, and nθ in I=[ϕ-δ_1,ϕ+δ_1] (mod 1) for at least δ_2 N integers n in [1,N]. Then there exists integer q with 1<=q<=9/δ_2 such that
+(17.69) ||qθ||<=3δ_1/(δ_2 N).
+
+[p. 106-107] Theorem 17.9. (Mauduit–Rivat 2010) Let s(n) denote sum of binary digits of n. Then
+(17.70) sum_(n<=N)(-1)^s(n) Λ(n)<<N^(1-1/263).
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -132,6 +148,8 @@ such that for every θ>0 there exist integer r=r(k,l,θ)>=2 and ε=ε(k,l,θ), 0
 [p. 35] §16.3: Fhat(k)=int_R F(x)e(-kx)dx; x_0 stationary point of g, q quadratic Taylor polynomial of g at x_0, r(x) remainder (distinct from derivative order r); R_1 endpoint and R_2 Taylor error, E_1,E_2 transformed-sum errors. x_ν solves f'(x_ν)=ν. [p. 43] F also class in Definition 16.1; φ reference function (16.55), k,l exponent pair, A,B operations Theorems 16.23,16.25 (A also derivative ratio bound), λN^(-θ) derivative scale. [p. 50] x(y) inverse of f', g Legendre transform (16.71), ψ reference function (16.74). [p. 57] C_0 Euler's constant, Δ(x) divisor-problem error; [p. 59] R(x) lattice-point error, r(n)=4 sum_(d|n)χ(d).
 
 [p. 67] Chapter 17: Λ von Mangoldt function, µ Möbius, P=prod_(p<=sqrt(N)) p; S=sum_(n<=N)f(n)Λ(n); T,U,V positive cutoffs. F,G finite Dirichlet series (17.3); c_i(n), S_i in Vaughan decomposition, a(t),b(m) arithmetic coefficients; Δ(M)=Δ(M,N,f) bilinear norm bound (17.10), Δ'(M)=Δ'(M,N,V,f) restricted to k>V (17.17); Δ distinct from divisor error of Ch.16. [p. 76] b(n),a_k(n),s(n) in Heath-Brown identity; b_m,c_k in Möbius decomposition (17.23),(17.24). [p. 78] S(α) weighted prime exponential sum (17.28). [p. 80] M(x;χ,δ)=sum_(n<=x)χ(n)µ(n)e(nδ); χ_0(d) principal character modulo d, τ(χ) Gauss sum; φ Euler totient. [p. 81] λ(n)=(-1)^Ω(n), Ω(n)=sum_(p^a||n)a; f,g Fourier series (17.35), s(x) sawtooth, E_K truncation error (Lemma D.1), S_D(α) (17.39), M(D)=sum_(d<=D)µ(d). R in Exercise 17.2.1(8) denotes integers supported on primes dividing q; d_α multiplicative with d_α(p^k)=binom(-α,k)(-1)^k. [p. 87] K_r partition of (K,4K], R number of blocks; Δ refined bound (17.41). [p. 88] π_a(x),α=1/a as in Theorem 17.2. g_H trigonometric majorant (Theorem E.6), H Fourier cutoff. [p. 95] Q(x) squarefree count, S(x,y) (17.54), B_1(z)=z-1/2, {z}=z-floor(z); RH Riemann hypothesis, LH Lindelöf hypothesis, τ=|t|+4 as before. [p. 96] T Möbius sum on (N,2N], W positive phase parameter; T_i as in Exercise 17.3.1(4). Notation reused locally in exercises.
+
+[p. 100] §17.4: n=sum_i d_i 2^i, d_i in {0,1}, s(n)=sum_i d_i (digit sum, not the sawtooth of earlier sections); f(n)=(-1)^s(n); w(n), W(α) nonnegative weights and their Fourier sum. [p. 101] P(z) infinite digit-sum generating function, T_J(θ) truncated sum of length 2^J (17.57), α=1-log 3/log 4 (17.58), β as in Lemma 17.7; ||T||_p=(int_0^1|T(θ)|^p dθ)^(1/p), ||T||_inf=max_θ|T(θ)|; g,h in Lemma 17.6. [p. 104] S_J(θ)=sum_(a=1..2^J)|T_J(θ+a/2^J)|. [p. 107] T(θ)=sum_(n<=N)f(n)e(nθ), S_I,S_II two parts of Vaughan S_2, M,K dyadic block endpoints, H differencing length. [p. 109] s_J(n)=s(n mod 2^J), f_J(n)=(-1)^s_J(n), fhat_J(a)=(1/2^J)sum_(n=1..2^J)f_J(n)e(-an/2^J), periodic in a modulo 2^J. [p. 110] a+b=c2^j with c odd; j indexes power of 2, c considered modulo 2^(J-j); [p. 111] w_1,w_2 and W_1,W_2 weights/transforms from Lemma 17.4; g is trigonometric majorant in Theorem E.6 (distinct from Lemma 17.6). [p. 113] B free parameter for count of exceptional a_0, a=a_0+a_1 2^j. [p. 115] f_r(θ)=log|1-re(θ)| in exercises, X_n independent symmetric signs, f_ω random polynomial, u_J fourth moment of T_J. [p. 119] s_q(n) base-q digit sum; π(x;d,a) primes <=x congruent to a mod d.
 
 ## Proofs
 
@@ -694,6 +712,151 @@ B_1(z)=z-1/2, coincides with sawtooth except at integers. (d) For c>1 explain Σ
 
 [p. 100] Section boundary: Exercise 17.3.1(5k) above completes §17.3. Resume at §17.4 on the same PDF page; progress line counts only fully digested pages.
 
+### [p. 100] 17.4 Digit sums of primes
+
+- Binary expansion n=sum_i d_i2^i, d_i=0 or 1. s(n)=sum_i d_i. Since s(2n+1)=s(2n)+1, text states sum_(0<=n<=N)(-1)^s(n)<=1 for all N. Goal:
+(17.55) sum_(p<=x)(-1)^s(p)=o(π(x)) as x->inf.
+
+#### [p. 100] Lemma 17.4
+- If M+1<=n<=M+N, 1<=w(n)=int_0^1 W(α)e(-nα)dα=int_(-1/N)^(1/N)W(α)e(-nα)dα<= (2/N)max_α|W(α)| as printed (bound in modulus); max bound optimal in order, sharper constants via Theorem E.5.
+- f(x)=max(0,1-|x|), fhat(t)=(sin(πt)/(πt))^2. Choose integer K=M+N/2 if N even, K=M+(N+1)/2 if N odd. For g(x)=N max(0,1-N|x+α|)e(K(x+α)), ghat(t)=(sin(π(t-K)/N)/(π(t-K)/N))^2 e(tα).
+- [p. 101] Poisson (Theorem D.3): sum_n g(n)=sum_k ghat(k), hence W(α)=(π^2/4)sum_(n=-inf..inf)(sin(π(n-K)/N)/(π(n-K)/N))^2 e(nα)=(π^2/4)N max(0,1-N||α||)e(Kα). These coefficients are the required weights.
+
+#### [p. 101] Lemma 17.5
+(17.56) P(z)=sum_(n=0..inf)(-1)^s(n)z^n=prod_(j=0..inf)(1-z^(2^j)) for |z|<1.
+(17.57) T_J(θ)=sum_(0<=n<2^J)(-1)^s(n)e(nθ)=prod_(j=0..J-1)(1-e(2^j θ)).
+- Trivial |T_J(θ)|<=2^J; put
+(17.58) α=1-log 3/log 4=0.20752.
+(17.59) max_θ|T_J(θ)|≍2^((1-α)J).
+- 1-e(β)=-e(β/2)(e(β/2)-e(-β/2)) => |T_J(θ)|=prod_(j=0..J-1)|2 sin(π2^j θ)|. At θ=1/3 all factors sqrt(3), giving lower bound.
+- [p. 102] Let f(θ)=sin^2(πθ)sin^3(2πθ)sin(4πθ). Show
+(17.60) |f(θ)|<=27/64.
+- Double angles give f(θ)=32 sin^6(πθ)(1-sin^2(πθ))(1-2sin^2(πθ)) as printed. Put p(u)=32u^3(1-u)^2(1-2u), p>=0 for 0<=u<=1/2, <=0 for 1/2<=u<=1. [note: f formula in text has one factor (1-u), whereas p has (1-u)^2.]
+- p'(u)=-32u^2(u-1)(3u-1)(4u-3) as printed. p increasing on [0,1/3], decreasing on [1/3,3/4], increasing on [3/4,1]; max p(1/3)=128/729=0.1756, min p(3/4)=-27/64=-0.4219. Thus (17.60).
+- Choose 2K=J-1 or J-2. |T_J(θ)|^3=prod_(j=0..J-1)|2sin(2^j πθ)|^3<<|2sin(πθ)|^2(prod_(k=1..2K-1)|2sin(2^k πθ)|^3)|2sin(2^(2K)πθ)|=prod_(k=0..K-1)|64f(4^k θ)|<=27^K<<3^(3J/2). Upper bound follows.
+- Heuristic distribution of log|T_J|: factors with different periods expected nearly independent. Mean and second moment (Exercise 17.4.1(1)):
+(17.61) int_0^1 log|1-e(θ)|dθ=0.
+(17.62) int_0^1 (log|1-e(θ)|)^2 dθ=π^2/12.
+(17.63) exp(-C sqrt(J))<=|T_J(θ)|<=exp(C sqrt(J)) expected for most θ if C large positive (heuristic, not asserted theorem).
+[p. 103]
+(17.64) int_0^1 |T_J(θ)|^2 dθ=2^J (Parseval).
+- Thus ||T_J||_2=2^(J/2), larger than heuristic typical magnitude; expect ||T_J||_1 smaller than ||T_J||_2.
+
+#### [p. 103] Lemma 17.6
+- h has period 1/4 and is even by evenness of g; restrict to 0<=θ<=1/8. Signs of g at θ, θ+1/4, θ+1/2, θ+3/4 are >=0,>=0,<=0,<=0. Text gives
+(17.65) h(θ)=(1/2)(2-sqrt(2))sin^2(πθ)cos(πθ)+(1/2)sin(πθ)cos^2(πθ)-(sqrt(2)/4)cos^3(πθ)=(1/2)(1+sqrt(2))cos(πθ)+(1/2)sin(πθ)+(1/2)(sqrt(2)-1)cos(3πθ)+(1/2)sin(3πθ).
+[note: first expression evaluates negatively at θ=0, inconsistent with h>=0 and second expression.]
+- h'(θ)=-(π/2)(1+sqrt(2))sin(πθ)+(π/2)cos(πθ)-(3π/2)(sqrt(2)-1)sin(3πθ)+(3π/2)cos(3πθ).
+- h''(θ)=-(π^2/2)(1+sqrt(2))cos(πθ)-(π^2/2)sin(πθ)-(9π^2/2)(sqrt(2)-1)cos(3πθ)-(9π^2/2)sin(3πθ)<=0 on [0,1/8] (each term <=0).
+- [p. 104] Substitution using half-angle values gives h'(1/8)=(π/4)(2-sqrt(2))sqrt(2-sqrt(2))+(π/4)(4-3sqrt(2))sqrt(2+sqrt(2))=0, since sqrt(2-sqrt(2))=(sqrt(2)-1)sqrt(2+sqrt(2)) and 4-3sqrt(2)=(1-sqrt(2))(2-sqrt(2)). Thus maximum at 1/8.
+- By (17.65), h(1/8)=((3-sqrt(2))/2)sqrt((1+1/sqrt(2))/2)+(sqrt(2)/2)sqrt((1-1/sqrt(2))/2)=sqrt(2+sqrt(2)) as printed. [note: coefficients in displayed evaluation do not give asserted value; second expression in (17.65) gives the maximum.]
+
+#### [p. 104] Lemma 17.7
+(17.66) T_J(θ)=T_(J-j)(θ)T_j(2^(J-j)θ).
+- Integrating statement over 0<=θ<=1/2^J gives
+(17.67) int_0^1 |T_J(θ)|dθ<<2^((1/2-β)J).
+- Put S_J(θ)=sum_(a=1..2^J)|T_J(θ+a/2^J)|. Take j=J-2 in (17.66): S_J=sum_(a=1..2^J)|T_2(θ+a/2^J)||T_(J-2)(4θ+a/2^(J-2))|.
+- [p. 105] Second factor periodic in a with period 2^(J-2); sum over a modulo 2^(J-2) gives S_J=4sum_(a=1..2^(J-2))|T_(J-2)(4θ+a/2^(J-2))|h(θ+a/2^J) <=4sqrt(2+sqrt(2)) S_(J-2)(4θ) by Lemma 17.6.
+- Iterate K=floor(J/2) times: S_J<=(4sqrt(2+sqrt(2)))^K S_(J-2K)(2^(2K)θ); S_0,S_1<<1 and 2(2+sqrt(2))^(1/4)=2^(3/2-β).
+- From (17.66), Lemma 17.7 with J-j in place of J:
+(17.68) sum_(c=1..2^(J-j))|T_J(θ+c/2^(J-j))|<<|T_j(2^(J-j)θ)|2^((3/2-β)(J-j)).
+
+#### [p. 105] Lemma 17.8
+- [p. 106] Choose q among integers 1<=q<=N minimizing ||qθ||. For 0<=n<=N order {nθ}; every consecutive gap >=||qθ||. At least δ_2 N points in I => (δ_2 N-1)||qθ||<=2δ_1, implying (17.69) since δ_2 N>=3.
+- Split [1,N] into <=N/q+1 intervals of length <=q; θ=a/q+δ, |δ|<=3δ_1/(δ_2 qN). For n_0<=n<n_0+q, nθ=n_0θ+(n-n_0)a/q+(n-n_0)δ, |(n-n_0)δ|<=3δ_1/(δ_2 N)<=1/(4N) since δ_1<=δ_2/12.
+- nθ in I implies (n-n_0)a/q in J=[ϕ-n_0θ-δ_1-1/(4N),ϕ-n_0θ+δ+1/(4N)] as printed. [note: δ instead of δ_1 in upper endpoint.] Points spaced 1/q, so count <=1+q(2δ_1+1/(2N))<=2δ_1 q+3/2 since q<=N. [note: spacing claim assumes reduced a/q; choose least minimizing q in case of ties, not specified by text.]
+- Total <=(N/q+1)(2δ_1 q+3/2)=2δ_1 N+3N/(2q)+2δ_1 q+3/2. First and third sum <=4δ_1 N<=δ_2 N/3; last <=δ_2 N/2. Hence δ_2 N<=5δ_2 N/6+3N/(2q), yielding q<=9/δ_2.
+
+#### [p. 107] Theorem 17.9
+- N>=2, T(θ)=sum_(n<=N)f(n)e(nθ), f(n)=(-1)^s(n). Choose J with 2^(J-1)<N<=2^J. T truncates T_J; maximal partial sum inequalities (E.21),(E.23) give
+(17.71) ||T||_inf<<N^(1-α)log N,
+(17.72) ||T||_1<<N^(1/2-β)log N.
+- Take f in Vaughan identity (17.6). Type I: sum_(n<=N,t|n)f(n)=(1/t)sum_(a=1..t)T(a/t).
+(17.73) sum_(t<=U)sum_(r<=N/t)f(rt)<<U N^(1-α)log N by (17.71).
+- Differencing (17.71) for N and w gives max_w |sum_(w<=n<=N)f(n)e(nθ)|<<N^(1-α)log N uniformly θ; hence sum_(d<=V)max_(w>=1)|sum_(w<=h<=N/d)f(dh)|<<V N^(1-α)log N.
+(17.74) S_3<<V N^(1-α)(log N)^2 by (17.9).
+- Split S_2=sum_(t<=U)+sum_(U<t<=UV)=S_I+S_II.
+(17.75) S_I<<U N^(1-α)(log NUV)^2 by (17.73).
+- [p. 108] For Type II, prove for all |b_m|<=1, |c_k|<=1, M<=K:
+(17.76) sum_(M<m<=2M,K<k<=2K,mk<=N)b_m c_k f(mk)<<K^(1+ε)M^(1-β/(3-4β)+ε)+K^(1-1/(10-8β)+ε)M^(1+(1-2β)/(10-8β)+ε).
+- In blocks with K≍N/M, second term largest at M≍K≍sqrt(N), of order N^(1-β/(10-8β)), β/(10-8β)=0.00598...>1/200. First largest for M small. U=V=N^(α(3-4β)/(3-3β)) gives NU^(-β/(3-4β))=UN^(1-α)=N^(1-αβ/(3-3β)); αβ/(3-3β)=0.0038104>1/263. Reverse m,k when M>K. For S_4, b_m=µ(m), c_k=(1/log N)sum_(d|k,d>V)Λ(d), or vice versa; set b_m=0 for m<=U, c_k=0 for k<=V. For S_II, b_m=b(m)/log N if m>=U, else 0; c_k=1 if k<=UV, else 0 (or reverse). [note: text uses b(m) for S_II although (17.7) uses a(t); range of a(t) relevant to long variable.] Absorb dyadic block count, logs and ε in saving margin.
+- By Cauchy, LHS (17.76) <=M^(1/2)(sum_(M<m<=2M)|sum_(K<k<=2K,mk<=N)c_k f(mk)|^2)^(1/2). Suffices to show
+(17.77) sum_(M<m<=2M)|sum_(K<k<=2K,mk<=N)c_k f(mk)|^2<<K^(2+ε)M^(1-2β/(3-4β)+ε)+K^(2-1/(5-4β)+ε)M^(1+(1-2β)/(5-4β)+ε).
+- [p. 109] Lemma 16.8 (1<=H<=K): |sum_(K<k<=2K,mk<=N)c_k f(mk)|^2 <=((K+H-1)/H)sum_(K<k<=2K,mk<=N)|c_k f(mk)|^2+2 Re ((K+H-1)/H)sum_(h=1..H)(1-h/H)sum_(K<k<=2K-h,m(k+h)<=N)c_(k+h)conj(c_k)f(m(k+h))f(mk). First term <<K^2/H. Sum over m, exchange sums, triangle inequality:
+(17.78) LHS (17.77)<<K^2 M/H+(K/H)sum_(h=1..H)sum_(K<k<=2K)|sum_(M<m<=2M,m(k+h)<=N)f(m(k+h))f(mk)|.
+- Divide n=q2^J+r, 0<=r<2^J. s(n)=s(q)+s(r), s_J(n)=sum_(j<J)d_j=s(r)=s(n)-s(q). If q2^J<=m,n<(q+1)2^J then s(m)-s_J(m)=s(n)-s_J(n). Thus with f_J(n)=(-1)^s_J(n), products f(m(k+h))f(mk)=f_J(m(k+h))f_J(mk) unless multiple q2^J lies between mk and m(k+h). Choose 2^J large compared to MH, small compared to MK. If mk<q2^J<=m(k+h), then {mk/2^J}>=1-mh/2^J>=1-2MH/2^J. Hence
+(17.79) sum_(M<m<=2M,m(k+h)<=N) f(mk)f(m(k+h))=sum_(M<m<=2M,m(k+h)<=N)f_J(mk)f_J(m(k+h))+O(sum_(M<m<=2M,{mk/2^J}>=1-2MH/2^J)1).
+- Group pairs (m,k) by n=mk, d(n)<<(MK)^ε: (K/H)sum_(h=1..H)sum_(K<k<=2K)sum_(M<m<=2M,{mk/2^J}>=1-2MH/2^J)1<<K^(1+ε)M^ε sum_(n<=4MK,{n/2^J}>=1-2MH/2^J)1.
+- [p. 110] Divide (0,4MK] into <<MK/2^J intervals of length 2^J; condition {n/2^J}>=1-4MH/2^J holds for <<MH integers in each (source uses 4 here rather than 2). Thus total
+(17.80) <<(KM)^(2+ε)H/2^J.
+- f_J periodic of period 2^J; fhat_J(a)=2^(-J)sum_(n=1..2^J)f_J(n)e(-an/2^J)=2^(-J)T_J(-a/2^J), f_J(n)=sum_(a=1..2^J)fhat_J(a)e(an/2^J).
+- First term RHS (17.79)=sum_(a,b=1..2^J)fhat_J(a)fhat_J(b)sum_(M<m<=2M,m(k+h)<=N)e((am(k+h)+bmk)/2^J) <<sum_(a,b=1..2^J)|fhat_J(a)fhat_J(b)|min(M,1/||(a(k+h)+bk)/2^J||) by (16.4). Contribution to (17.78) <<(K/H)sum_h sum_k sum_(a,b=1..2^J)|fhat_J(a)fhat_J(b)|min(M,1/||(a(k+h)+bk)/2^J||).
+- Write a+b=c2^j, c odd. Assume a,b odd since fhat_J(a)=0 for even a; 1<=j<=J (using residue class of a+b). Thus contribution
+(17.81) <<(K/H)sum_(a=1..2^J)sum_(j=1..J)sum_(c=1..2^(J-j),2 not dividing c)|fhat_J(a)fhat_J(c2^j-a)| sum_(h=1..H)sum_(K<k<=2K)min(M,1/||ck/2^(J-j)+ah/2^J||).
+- [p. 111] Choose w_1,w_2 via Lemma 17.4 on [1,H], [K,2K] respectively as stated (upper interval used in sum is K<k<=2K). Inner h,k sum <=sum_(h,k in Z) w_1(h)w_2(k)min(M,1/||ck/2^(J-j)+ah/2^J||)<<sum_(h,k in Z)w_1(h)w_2(k)g(ck/2^(J-j)+ah/2^J), g of Theorem E.6.
+- Expand g: equals sum_(m=-M..M)ghat(m)W_1(ma/2^J)W_2(mc/2^(J-j)). Lemma 17.4 and Theorem E.6 bound this by
+(17.82) <<HK(log M)(1+sum_(m=1..M,||ma/2^J||<1/H,||mc/2^(J-j)||<1/K)1).
+- (17.68) gives
+(17.83) sum_(c=1..2^(J-j))|fhat_J(c2^j-a)|<<|fhat_j(a)|2^((1/2-β)(J-j)).
+(17.84) sum_(a=1..2^J)|fhat_J(a)|sum_(c=1..2^(J-j))|fhat_J(c2^j-a)|<<2^((1/2-β)(J-j))sum_(a=1..2^J)|fhat_J(a)fhat_j(a)|.
+- (17.66) gives
+(17.85) fhat_J(a)=2^(-J)T_J(a/2^J)=2^(-J)T_(J-j)(a/2^J)T_j(a/2^j)=2^(-(J-j))T_(J-j)(a/2^J)fhat_j(a).
+[note: signs in T arguments disagree with earlier negative Fourier convention; magnitude bounds unaffected.]
+- [p. 112] Write a=a_0+a_1 2^j. RHS (17.84) equals 2^((-1/2-β)(J-j))sum_(a_0=1..2^j)|fhat_j(a_0)|^2 sum_(a_1=1..2^(J-j))|T_(J-j)(a_0+a_1/2^(J-j))| as printed. [note: first argument term a_0 lacks /2^J; p. 113 uses a_0/2^J.] By Lemma 17.7 <<2^((1-2β)(J-j))sum_(a_0=1..j)|fhat_j(a_0)|^2; text says last sum =1 by Parseval. [note: upper limit j instead of 2^j here and J instead of 2^J in (17.86).]
+(17.86) sum_(a=1..J)|fhat_J(a)|sum_(c=1..2^(J-j))|fhat_J(c2^j-a)|<<2^((1-2β)(J-j)).
+- HK log M term of (17.82) (mean-value contribution) gives in (17.81)
+(17.87) <<K^2 2^((1-2β)J) log M.
+- Remaining quantity:
+(17.88) K^2(log M)sum_(a=1..2^J)sum_(j=1..J)sum_(c=1..2^(J-j),2 not dividing c)|fhat_J(a)fhat_J(c2^j-a)|sum_(m=1..M,||ma/2^J||<1/H,||mc/2^(J-j)||<1/K)1.
+- If 2^(J-j)>=K>=M, m=1,...,M at most complete residue system mod 2^(J-j); c odd => <<2^(J-j)/K satisfy ||mc/2^(J-j)||<=1/K. Thus (17.86) gives contribution for this j <<K2^((2-2β)(J-j))log M, total
+(17.89) <<K2^((2-2β)J)log M.
+- If M<2^(J-j)<K, for 1<=m<=M, m not ≡0 mod 2^(J-j) so ||mc/2^(J-j)||>=1/2^(J-j)>1/K; no contribution.
+- [p. 113] If 2^(J-j)<=M<=K, ||mc/2^(J-j)||<1/K forces m multiple of 2^(J-j). Write m=r2^(J-j); remaining estimate:
+(17.90) K^2(log M)sum_(a=1..2^J)sum_(j,1<=2^(J-j)<=M)sum_(c=1..2^(J-j))|fhat_J(a)fhat_J(c2^j-a)|sum_(r=1..M/2^(J-j),||ra/2^j||<1/H)1.
+- (17.83) bounds this by K^2(log M)sum_(a=1..2^J)sum_(j,1<=2^(J-j)<=M)2^((1/2-β)(J-j))|fhat_J(a)fhat_j(a)|sum_(r=1..M/2^(J-j),||ra/2^j||<1/H)1.
+- (17.85), a=a_0+a_1 2^j: expression equals K^2(log M)sum_(j,1<=2^(J-j)<=M)2^((-1/2-β)(J-j))sum_(a_0=1..2^j)|fhat_j(a_0)|^2 sum_(r=1..M/2^(J-j),||ra/2^j||<1/H) sum_(a_1=1..2^(J-j))|T_(J-j)(a_0/2^J+a_1/2^(J-j))|. By Lemma 17.7 on a_1 sum:
+(17.91) <<K^2(log M)sum_(j,1<=2^(J-j)<=M)2^((1-2β)(J-j))sum_(a_0=1..2^j)|fhat_j(a_0)|^2 sum_(r=1..M/2^(J-j),||ra_0/2^j||<1/H)1.
+- Expected r-count about M/(H2^(J-j)). Choose B<=H. Those a_0 with r-count <=M/(B2^(J-j)) contribute <=M/(B2^(J-j)) by Parseval. For counts between 2^i M/(B2^(J-j)) and 2^(i+1) M/(B2^(J-j)), Lemma 17.8 gives q<<B/2^i with ||qa_0/2^j||<<B2^(J-j)/(2^i HM). Let h integer nearest qa_0/2^j; 1<=h<=q as printed, |a_0-2^j h/q|<<B2^J/(2^i HMq). For each h, <<B2^J/(2^i HMq) choices a_0 (text: length >>1 so no need +1). [note: Lemma 17.8 needs δ_1<=δ_2/12 and N>=3/δ_2; text uses B<=H without tracking factor 12 or low counts. h can in principle be 0; length assertion not justified here.]
+- [p. 114] Sum h and q<<B/2^i gives <<B^2 2^J/(2^(2i)HM) choices. fhat_j(a_0)<<2^(-αj) by (17.58),(17.59), contribution <<B2^((1-2α)j)/(2^i H). Sum i and include low-count case => sum_(a_0=1..2^j)|fhat_j(a_0)|^2 sum_(r=1..M/2^(J-j),||ra_0/2^j||<1/H)1<<M/(B2^(J-j))+B2^((1-2α)j)/H.
+- Optimize B=M^(1/2)H^(1/2)2^(-J/2+αj), obtain
+(17.92) sum_(a_0=1..2^j)|fhat_j(a)|^2 sum_(r=1..M/2^(J-j),||ra_0/2^j||<1/H)1<<M^(1/2)H^(-1/2)2^(-J/2+(1-α)j).
+[note: fhat_j(a) instead of a_0 printed. Text does not separately justify B<=H for optimum.]
+- (17.91)<<K^2 M^(1/2) H^(-1/2)2^((1/2-α)J)(log M)sum_(j,1<=2^(J-j)<=M)2^((α-2β)(J-j)). Since α-2β>0, largest at 2^(J-j)≍M and geometric sum gives
+(17.93) <<K^2 M^(1/2+α-2β) H^(-1/2)2^((1/2-α)J)log M.
+- Combine (17.78),(17.80),(17.87),(17.89),(17.93): LHS (17.77)<<K^2 M H^(-1)+(KM)^(2+ε)H2^(-J)+K^2 2^((1-2β)J)log M+K2^((2-2β)J)log M+K^2 M^(1/2+α-2β) H^(-1/2)2^((1/2-α)J)log M.
+- Suppose 2^J≍MHA. Apart from ε first two terms <<K^2 M(1/H+1/A); holding AH fixed fixes third and fourth, first two minimized by A=H. Choose 2^J≍MH^2. Bound now <<K^(2+ε)M^(1+ε)H^(-1)+K^2 M^(1-2β) H^(2-4β)log M+KM^(2-2β)H^(4-4β)log M+K^2 H^(1/2-2α)M^(1-2β)log M; last term smaller than second.
+- If K^(1-4β/3)<=M<=K take H=K^(1/(5-4β))/M^((1-2β)/(5-4β)); first and third comparable, second smaller.
+- [p. 115] All terms <<K^(1-1/(5-4β)+ε)M^(1+(1-2β)/(5-4β)+ε) as printed. [note: exponent of K here is 1-1/(5-4β), inconsistent with first term K^(2+ε)M^(1+ε)/H and with (17.77), which has 2-1/(5-4β).]
+- If 2<=M<=K^(1-4β/3), H=M^(2β/(3-4β)), first and second comparable, third smaller; all <<K^(2+ε)M^(1-2β/(3-4β)+ε). Thus (17.77), completing proof as stated.
+- (17.92) worse than trivial sum_(a_0=1..2^j)|fhat_j(a)|^2 sum_(r=1..M/2^(J-j),||ra_0/2^j||<1/H)1<<M2^(-(J-j))sum_(a_0=1..2^j)|fhat_j(a)|^2<<M2^(-(J-j)) if 2^(α(J-j))>M^α H^(-1/2+2α). Could improve (17.93), but it contributes less than (17.87), so final bound unchanged.
+
+#### [p. 115] 17.4.1 Exercises (statements, proofs not supplied)
+1. For 0<=r<=1, f_r(θ)=log|1-re(θ)|. (a) For 0<=r<1 show f_r(θ)=-sum_(n=1..inf)(r^n/n)cos(2πnθ). (b) If θ not in Z, sum_(n=1..inf)cos(2πnθ)/n converges. (c) By Abel (§5.2) f_1(θ)=-sum_(n=1..inf)cos(2πnθ)/n for θ not in Z. (d) f_1(θ)-f_r(θ)<<min((1-r)/||θ||,log((1-r)/||θ||)) as printed. [note: second logarithm may be negative; bound needs care in this range.] (e) ||f_1-f_r||_1<<(1-r)log(2/(1-r)).
+[p. 116] (f) For 0<=r<1 show fhat_r(n)=-r^|n|/(2|n|) for n!=0, 0 for n=0. (g) By |fhat_r(n)-fhat_1(n)|<=||f_r-f_1||_1, deduce fhat_1(n)=-1/(2n) for n!=0, 0 for n=0 as printed. [note: n rather than |n| in (g).] (h) Deduce (17.61). (i) Deduce (17.62).
+2. (a) |1-e(θ)|+|1+e(θ)|<=2sqrt(2) for all θ. (b) For S_J as in Lemma 17.7, show S_J(θ)<=2sqrt(2)S_(J-1)(2θ).
+3. X_n (1<=n<=N) independent random variables with P(X_n=±1)=1/2; f_ω(θ)=sum_(n=1..N)X_n e(nθ).
+- (a) int_0^1|f_ω(θ)|^2 dθ=N for all ω.
+- (b) int_0^1|f_ω(θ)|^4 dθ=sum_(n=2..2N)(sum_(1<=m,k<=N,m+k=n)X_m X_k)^2.
+- (c) Number of pairs 1<=m,k<=N with m+k=n is max(0,N-|N+1-n|).
+- (d) If n odd, 2<=n<=2N, E[sum_(1<=m_1,k_1,m_2,k_2<=N,m_1+k_1=m_2+k_2=n)X_(m_1)X_(k_1)X_(m_2)X_(k_2)]=2(N-|N+1-n|).
+- (e) If n even, 2<=n<=2N, same expectation =2(N-|N+1-n|)-1.
+[p. 117] (f) E[int_0^1|f_ω(θ)|^4 dθ]=2N^2-N. (g) P(int_0^1|f_ω(θ)|^4 dθ>4N^2)<=1/2. (h) For all f, int_0^1|f|^2<=(int_0^1|f|)^(2/3)(int_0^1|f|^4)^(1/3). (i) P(int_0^1|f_ω(θ)|dθ>=sqrt(N)/2)>=1/2.
+- With further work fourth moment usually near expectation, so probability in (i) tends rapidly to 1 with N; ||f_ω||_inf unlikely much larger than sqrt(N log N). Coefficients (-1)^s(n) yield atypical random-polynomial behavior in (17.59) and Lemma 17.7.
+4. Suppose 0<δ_1<=δ_2/2, N>=1/δ_2, 1<=q<=1/(2δ_2); choose a with (a,q)=1, θ=a/q+δ_1/(δ_2 qN), I=[0,2δ_1]. (a) Show ||qθ||=δ_1/(δ_2 N). (b) nθ in I (mod 1) for at least δ_2 N integers 1<=n<=N.
+5. (Mauduit, Montgomery & Rivat 2010 as printed; Notes cite 2018.) (a) Explain |T_J(θ)|^4=|T_(J-2)(θ)|^4 |T_2(2^(J-2)θ)|^4. (b) Explain |T_(J-1)(θ)|^4=|T_(J-2)(θ)|^4 |T_1(2^(J-2)θ)|^4. (c) Write |T_2(α)|^4-2|T_1(α)|^4-16=sum_(n=0..6)c_n cos(2πnα); show c_0=c_1=0. (d) Explain int_0^1|T_(J-2)(θ)|^4 e(kθ)dθ=0 if |k|>=2^(J-1)-1. (e) Let u_J=int_0^1|T_J(θ)|^4 dθ. Show u_0=1,u_1=6,u_J=2u_(J-1)+16u_(J-2) for J>=2.
+[p. 118] (f) Show u_J=((17+5sqrt(17))/34)(1+sqrt(17))^J+((17-5sqrt(17))/34)(1-sqrt(17))^J.
+
+### [p. 118] 17.5 Notes
+- Gallagher identity with G=(17.3): -ζ'/ζ=-2ζ'G+ζ'ζG^2-ζ'ζ(1/ζ-G)^2, special case of Heath-Brown identity (Exercise 17.1.1(6)). (17.4),(17.6) equivalent manifestations.
+- On hypotheses of Theorem 17.1, Vinogradov (1937b) obtained S(α)<<(Nq^(-1/2)+N exp(-(1/12)sqrt(log N))+N^(1/2)q^(1/2))(log N)^(9/2) via sieve of Eratosthenes; also Vinogradov (1954) Ch.9 Thm.1, improvements up to Ch.9 Thm.3.
+- [p. 119] Besicovitch (1961): nonconstant continuous 1-periodic real-valued even f with sum_(a=1..q)f(a/q)=0 for every positive integer q. Bateman–Chowla (1963) construction in Exercise 17.2.1(6).
+- Hardy–Littlewood (1922), Conjecture E in §5.42: asymptotic with (17.42) for n^2+1 primes.
+- Instead of (17.41) partition, restrict near-diagonal terms by van der Corput differencing (Lemma 16.8) as in Theorem 17.9.
+- Theorem 17.2 range 12/11 improved to 243/205 (Rivat & Wu 2001), described as best result in source.
+- For q>1 integer, n positive integer, s_q(n) base-q digit sum, distribution of s_q(p) mod m for arbitrary q,m greater than 2 posed by Gel'fond (1967/1968). Mauduit & Rivat (2010): exists θ_(q,m)<1 such that for every integer a, card{p<=x:s_q(p)≡a (mod m)}=(d/m)π(x;d,a)+O(x^θ_(q,m)), d=(m,q-1). Special case q=m=2 follows Green's unpublished exposition; see also Drmota, Mauduit, Rivat (2020).
+- Mauduit, Montgomery & Rivat (2018): for fixed positive integer k, I_J=int_0^1|T_J(α)|^(2k)dα satisfies linear recurrence of order k; Exercise 17.4.1(5e) special case.
+[p. 119-121] 17.6 References: bibliography excluded per protocol. [p. 122] Blank except running header.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -718,6 +881,8 @@ B_1(z)=z-1/2, coincides with sawtooth except at integers. (d) For c>1 explain Σ
 
 [p. 82] Exercise 17.2.1(6h): Re g(1/5)=π^2/(10 log((1+sqrt(5))/2))=2.05098958.... (6j): Re g(1/10)=0. [p. 83] Figure 17.1 graph of Re g(x) from (17.35) for 0<=x<=1; no truncation order, numerical algorithm or runtime reported. [omitted: plotted graph, p. 83.] [note: g's printed series lacks 1/n, see Exercise 17.2.1(6d).]
 
+[p. 101-102] Lemma 17.5: α=1-log 3/log 4=0.20752; exact extrema of polynomial p(u), p(1/3)=128/729=0.1756 and p(3/4)=-27/64=-0.4219 (see proof). [p. 104] Lemma 17.7: β=0.057111674.... [p. 108] Numerical exponent savings β/(10-8β)=0.00598...>1/200, αβ/(3-3β)=0.0038104>1/263. [p. 119] Figure 17.1 (p. 83): rigorous computation of Re g(x) at 10,023 points followed by linear interpolation. Source gives no runtime or further algorithmic detail.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -729,6 +894,8 @@ B_1(z)=z-1/2, coincides with sawtooth except at integers. (d) For c>1 explain Σ
 [p. 63] More recent reductions beyond these methods and their two-dimensional variants use Bombieri–Iwaniec (1986a,b), refined by Iwaniec–Mozzochi (1988), Huxley–Watt (1988), culminating in Huxley (2000,2003): ζ(1/2+it)<<τ^(ϕ+ε), R(x)<<x^(θ+ε), Δ(x)<<x^(θ+ε), with ϕ=32/205=0.1560975609..., θ=131/416=0.3149038461.... Exponent Pair Conjecture implies ϕ=0, θ=1/4, essentially best possible. Lower bound limitations for divisor and Gauss lattice-point problems: Hardy (1916), Soundararajan (2003). These are bounds stated in the source, not a survey of later improvements.
 
 [p. 71] Type I sums need UV substantially below N, Type II savings over trivial Δ(M)<<N^(1/2) need only a logarithmic power for o(N); balance parameters. [p. 73] General bilinear norm may overestimate specific coefficients; spectral-radius bound may be far from sharp. Consider splitting S_2 for large t. [p. 75] Exercise 17.1.1(5): lower bound on general Δ(M) prevents a power better than N^(3/4) for unimodular f by this method. [p. 87-88] Refined Type II blocks improve if nondiagonal estimates are large compared with M and get smaller for 0<|j-k|=o(K); diagonal grows with R. [p. 88] Infinitely many primes n^2+1 open; conjectural asymptotic C li(x), (17.42). [p. 89] Range a<12/11 of Piatetski-Shapiro theorem can be relaxed somewhat; extent uncertain in source, and floor(n^2) contains no primes. [p. 96] Aim to improve conditional squarefree error O(x^(1/3+ε)) by nontrivial bound for S(x,y) with y>x^(1/3); Exercise 17.3.1(5k) gives RH-conditional exponent 9/28+ε.
+
+[p. 100] Smoothing estimate Lemma 17.4 optimal in order; Theorem E.5 available for sharp constants. [p. 102-103] (17.63) heuristic typical size of |T_J|, compared to exact second moment (17.64). [p. 115] Improving (17.92) to trivial bound in indicated range cannot improve final estimate because (17.93) smaller than (17.87). [p. 117] Digit-sum signs atypical relative to independent random signs. [p. 119] Notes record Rivat–Wu improvement to 243/205 and general base-q digit-sum theorem of Mauduit–Rivat, as well as linear recurrence of order k for even moments (2018); these are source-era results, not updated claims. Near-diagonal restriction via differencing alternative to partition into K_r.
 
 ## Cites
 
@@ -765,3 +932,11 @@ B_1(z)=z-1/2, coincides with sawtooth except at integers. (d) For c>1 explain Σ
 [p. 88-89] Piatetski-Shapiro 1953: Theorem 17.2; quantitative PNT and partial summation: main term; Cramér model: heuristic prediction. Theorem 16.7: Lemma 17.3.
 [p. 90] Lemma D.1 and Theorem E.6: sawtooth truncation and trigonometric majorant.
 [p. 95-96] §13.2: RH-conditional M(x); Exercise 13.3.1.16: RH-conditional squarefree error O(x^(1/3+ε)); §16.2: derivative bound in Exercise 17.3.1(3); Lemma D.1 and Theorem E.6 in Exercise 17.3.1(5).
+
+[p. 100-101] Theorem E.5: sharp smoothing constants; Theorem D.3: Poisson summation in Lemma 17.4.
+[p. 102-103] Exercise 17.4.1(1): logarithmic mean and second moment; Parseval: (17.64).
+[p. 105] Theorem F.2: uniform distribution of irrational rotation, via Lemma 16.4 and Weyl criterion; Dirichlet: rational approximation baseline in Lemma 17.8.
+[p. 106-115] MauRiv10 Mauduit–Rivat 2010: Theorem 17.9 and general distribution in Notes. (E.21),(E.23): partial sum norm bounds (17.71),(17.72); Vaughan identity (17.6),(17.9); Lemma 16.8: (17.78); Lemma 16.4: geometric sums after Fourier expansion; Theorem E.6: trigonometric majorant (17.82); Parseval: Fourier weights squared sum.
+[p. 115] §5.2: Abel's theorem for Exercise 17.4.1(1). [p. 117] MMR18 Mauduit–Montgomery–Rivat 2018 (exercise heading has 2010): fourth moment recurrence and general recurrence in Notes.
+[p. 118] RCV77a,RCV77b Vaughan 1977a,b: (17.6), Type I/II terminology; RCV75 Vaughan 1975: (17.4); PG68 Gallagher 1968: related identity; DRHB82 Heath-Brown 1982: generalized identity; IMV37b Vinogradov 1937b, IMV54 Vinogradov 1954: earlier exponential sum bounds.
+[p. 119] ASB61 Besicovitch 1961 and BC63 Bateman–Chowla 1963: vanishing rational-point sums; H&L22 Hardy–Littlewood 1922: Conjecture E; P-S53 Piatetski-Shapiro 1953: Theorem 17.2; RW01 Rivat–Wu 2001: improved range; Gel67 Gel'fond 1967/1968: digit-sum question; MauRiv10: general theorem; unpublished exposition of Green: proof of binary special case; DMR20 Drmota–Mauduit–Rivat 2020: further base-digit work.
