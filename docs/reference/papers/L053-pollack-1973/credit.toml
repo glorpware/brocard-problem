@@ -1,0 +1,17 @@
+key = "L053"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "R. M. Pollack, H. N. Shapiro (1973), The next to last case of a factorial diophantine equation, Comm. Pure Appl. Math. 26, 313–325. https://doi.org/10.1002/cpa.3160260303"
+title = "The next to last case of a factorial diophantine equation"
+doi = "10.1002/cpa.3160260303"
+url = "owner's download, 2026-12-08 (pollack1973.pdf)"
+license = "terms of the source page (see url)"
+pages = "L053-pollack-1973.pdf, 13 pages"
+sha256 = "ae9324e10619fe8e8f3dc9e02d2658c71e76c62d0c83026962e9ccdf8a65505c"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-13"
+from_file = "L053-pollack-1973.pdf"
