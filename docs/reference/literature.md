@@ -206,3 +206,15 @@ For task 14 (E1.6):
   record, and the published text was not checked. Iteration 16 cited it as
   "Theorem 1.1" of an Oxford repository copy, which was not opened here.
   [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)
+
+### Sources read for cross-field connections (T and F4.1)
+
+- L19. Wataru Takeda (2026), *Brocard–Ramanujan problem for polynomials over finite fields*. Propositions 2.2–2.3, Corollary 3.8 and Theorem 3.9 classify the normalized Carlitz equation by characteristic. The numbered results and the explicit example over $\mathbb F_8$ give the field condition in F4.1. [Journal article](https://doi.org/10.1016/j.ffa.2025.102731)
+- L21. D. H. Lehmer (1964), *On a problem of Størmer*. Theorem 7 and Table A, pp. 65–66, give the extremal lower neighbour used in T1.1. [Article](https://doi.org/10.1215/ijm/1256067456)
+- L154. Héctor Pasten (2024), *The largest prime factor of $n^2+1$ and improvements on subexponential ABC*. Corollary 1.5 bounds the largest prime divisor of $xy(x+y)$ for coprime positive $x<y$. [Corollary, arXiv p. 3](https://arxiv.org/pdf/2312.03566#page=3)
+- L155. Erik Mulder, Bruno Sterner and Wessel van Woerden (2026), *Large smooth twins from short lattice vectors*. Theorem 1.1 gives its asymptotic under Heuristic 3.1. [Journal article](https://doi.org/10.1007/s40993-026-00821-3)
+- L156. Jan Nekovář, *Elliptic Curves*, algebraic theory. The Lutz–Nagell theorem, (3.2.6), p. 51, supplies the torsion divisibility in T2.2. [Lecture notes](https://webusers.imj-prg.fr/~jan.nekovar/co/ln/el/el2.pdf#page=51)
+- L157. Michael A. Bennett and Amir Ghadermarzi (2015), *Mordell’s equation: a classical approach*. Introduction and §2 on the equation $Y^2=X^3+k$ and the solved coefficient range. [Author PDF](https://personal.math.ubc.ca/~bennett/BeGh-LMSJCM-2015.pdf)
+- L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
+- L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
+- The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)

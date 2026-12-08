@@ -20,6 +20,13 @@ passed an independent hostile-referee review.
 
 ## State
 
+- **Connections to other fields (T).** The largest pair of consecutive smooth integers
+  gives a precise bound that would imply finiteness, and Lehmer’s table recovers
+  the exclusion for $23\le n\le42$. Writing $n!=du^3$ gives a prescribed point on
+  a Mordell curve and a rational cube-sum condition. The group-order analogue
+  $|\mathrm{GL}_2(\mathbb F_q)|+1$ is square exactly at $q=3$.
+  [Proofs, worked examples and open questions](branches/T-cross-field-connections.md)
+  · [Takeda’s classification for polynomial factorials](branches/F-models.md#f41-takedas-polynomial-analogue)
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
   the replayed dual A8.36 scan covers smaller n. Thus only q=3 can remain for normalized

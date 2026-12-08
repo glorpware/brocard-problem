@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 224 |
-| published | 3 |
-| derived | 5 |
+| formalized | 227 |
+| published | 4 |
+| derived | 7 |
 | computed | 11 |
-| heuristic | 311 |
+| heuristic | 314 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -251,7 +251,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)
   - [**F3**](branches/F-models.md) Binary linear codes (`heuristic`)
   - [**F4**](branches/F-models.md) Carlitz factorials (`heuristic`)
-    - [**F4.1**](branches/F-models.md) Takeda's polynomial analogue (`heuristic`)
+    - [**F4.1**](branches/F-models.md) Takeda's polynomial analogue (`published`)
   - [**F5**](branches/F-models.md) Bhargava factorials (`heuristic`)
 - [**G**](branches/G-obstacles.md) Obstacles and negative results (`heuristic`)
   - [**G1**](branches/G-obstacles.md) Fixed congruences cannot settle it (`blocked`)
@@ -599,3 +599,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**S3**](branches/S-external.md) Factorials modulo a prime (`heuristic`)
     - [**S3.1**](branches/S-external.md) Claimed super-square-root count (`heuristic`)
     - [**S3.2**](branches/S-external.md) Poisson law in a random model (`published`)
+- [**T**](branches/T-cross-field-connections.md) Connections to smooth numbers, elliptic curves and generalized factorials (`heuristic`)
+  - [**T1**](branches/T-cross-field-connections.md) Extremal heights of smooth neighbours (`heuristic`)
+    - [**T1.1**](branches/T-cross-field-connections.md) A smooth-neighbour height bound sufficient for finiteness (`derived`)
+  - [**T2**](branches/T-cross-field-connections.md) Mordell curves and rational sums of cubes (`heuristic`)
+    - [**T2.1**](branches/T-cross-field-connections.md) An integral Mordell point at the prescribed first coordinate (`formalized`) — Lean: `Brocard.mordell_prescribed_coordinate` (built)
+    - [**T2.2**](branches/T-cross-field-connections.md) A Brocard solution forces positive rational rank (`derived`)
+    - [**T2.3**](branches/T-cross-field-connections.md) A Brocard solution gives a rational sum of two cubes (`formalized`) — Lean: `Brocard.double_coefficient_cube_sum` (built)
+  - [**T3**](branches/T-cross-field-connections.md) Generalized factorials and orders of finite linear groups (`heuristic`)
+    - [**T3.1**](branches/T-cross-field-connections.md) The rank-two order polynomial plus one is a square exactly at three (`formalized`) — Lean: `Brocard.generalLinearTwo_square_iff` (built)
