@@ -1,0 +1,17 @@
+key = "L071"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "J. P. Sorenson, Sieving for pseudosquares and pseudocubes in parallel. https://arxiv.org/abs/1001.3316"
+title = "Sieving for pseudosquares and pseudocubes in parallel using doubly-focused enumeration and wheel datastructures"
+arxiv = "1001.3316v2"
+url = "https://arxiv.org/pdf/1001.3316"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L071-sorenson-2010.pdf, 9 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-9"
+from_file = "L071-sorenson-2010.pdf"
+from_sha256 = "58959c861df5582634a11fe1197023da5ad1014eb6c245617ab57f20f5099798"
