@@ -33,13 +33,20 @@ matches it). Claims marked `computed` agree between two methods over a stated ra
 `published` ones cite a source an AI read. Claims marked `derived` have a written proof that
 passed an independent hostile-referee review.
 
-The December 8, 2026 integration build used Lean 4.24.0 and the pinned Mathlib
-revision. A separate audit covered all 1,457 theorem declarations in the compiled
+The December 8, 2026 research build used Lean 4.24.0 and the pinned Mathlib
+revision. A separate audit covered all 1,536 theorem declarations in the compiled
 project, including private helpers. Their dependencies were confined to
 `propext`, `Classical.choice` and `Quot.sound`. All 71 Python tests passed.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
 ## State
+
+- **Explicit abc criterion for the three Brown pairs.** A valid abc constant
+  at exponent $3/2$ of at most $10^{163347}$ suffices for the exact classification.
+  The proof combines the finite search through $100000$ with a bound on the product of
+  primes up to $n$. A comparison over 30 consecutive indices controls the whole tail.
+  Ordinary abc supplies a constant whose numerical size is unknown.
+  [Argument, hypotheses and certificates](branches/E-geometry.md#explicit-constants-after-the-verified-search)
 
 - **Exact solution pairs through 100,000 (P4, checked in Lean).** For every
   natural $n\le100000$, the only pairs satisfying $n!+1=m^2$ are $(4,5)$,

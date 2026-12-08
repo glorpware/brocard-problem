@@ -662,6 +662,13 @@ INSERT INTO "claims" VALUES('T2.2',2,'A Brocard solution forces positive rationa
 INSERT INTO "claims" VALUES('T2.3',3,'A Brocard solution gives a rational sum of two cubes','formalized','For rational m,d,u with u ≠ 0 and m² − 1 = d u³, there are rational a,b with a³+b³ = 2d.','T-cross-field-connections.md','Brocard/T/RationalCubeSum.lean','Brocard.double_coefficient_cube_sum','built',NULL);
 INSERT INTO "claims" VALUES('T3',3,'Generalized factorials and orders of finite linear groups','heuristic','Bhargava’s factorial of a geometric progression agrees with the general linear group order at prime powers. Normalizing gives a polynomial specializing to the ordinary factorial at 1.','T-cross-field-connections.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('T3.1',1,'The rank-two order polynomial plus one is a square exactly at three','formalized','For all integers q ≥ 2, (q²−1)(q²−q)+1 is an integer square exactly when q=3.','T-cross-field-connections.md','Brocard/T/GeneralLinearTwo.lean','Brocard.generalLinearTwo_square_iff','built',NULL);
+INSERT INTO "claims" VALUES('E1.11',11,'A consecutive-triple abc constant bounds every factorial solution','formalized','For K a natural number satisfying AbcUnitBound and n≥2, any solution satisfies n! < 4K²P(n)³ ≤ 4K²64ⁿ, where P is the primorial.','E-geometry.md','Brocard/Geometry/ExplicitAbcBound.lean','Brocard.factorial_lt_of_abc_unit_primorial','built',NULL);
+INSERT INTO "claims" VALUES('E1.12',12,'A factorial tail bound with an adjustable constant','formalized','For natural s and n≥100001+s, 4(10^137979·39^s)²64ⁿ < n!.','E-geometry.md','Brocard/Geometry/FactorialAbcThreshold.lean','Brocard.explicit_factorial_abc_threshold_shift','built',NULL);
+INSERT INTO "claims" VALUES('E1.13',13,'An explicit Brocard classification and search bound','formalized','If a valid real abc constant at ε=1/2 is at most 10^137979, the Brocard conjecture holds. At most 10^137979·39^s suffices to exclude n≥100001+s.','E-geometry.md','Brocard/Geometry/ExplicitAbcClassification.lean','Brocard.conjecture_of_abc_half_137979','built',NULL);
+INSERT INTO "claims" VALUES('E1.14',14,'Thirty-index growth of the factorial divided by the cubed primorial','formalized','For n≥30, n! P(n+30)³ < (n+30)! P(n)³. A strict lower bound on n!/P(n)³ propagates from any full window of 30 indices starting at B≥30.','E-geometry.md','Brocard/Geometry/PrimorialBlock.lean','Brocard.factorial_primorial_block_growth','built',NULL);
+INSERT INTO "claims" VALUES('E1.15',15,'A kernel certificate for the initial primorial window','formalized','For 100001≤n≤100030, 4(10^163347)²P(n)³ < n!.','E-geometry.md','Brocard/Geometry/SharpPrimorialWindow.lean','Brocard.sharp_primorial_window','built',NULL);
+INSERT INTO "claims" VALUES('E1.16',16,'The Brocard classification from an abc constant at most 10^163347','formalized','If some real C satisfies AbcHalfBound C and C≤10^163347, the only indices are 4, 5 and 7. The consecutive-triple bound with integer K=10^163347 also suffices.','E-geometry.md','Brocard/Geometry/PrimorialAbcClassification.lean','Brocard.conjecture_of_abc_half_163347','built',NULL);
+INSERT INTO "claims" VALUES('E1.17',17,'The minimum primorial ratio on the first thirty unclassified indices','computed','On 100001≤n≤100030, Q(n)=n!/(4P(n)³) has its unique minimum at n=100003, with 10^326694 < Q(100003) < 10^326696.','E-geometry.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -701,6 +708,7 @@ INSERT INTO "computations" VALUES(76,'B8.30','4≤n≤4000 inclusive; exhaustive
 INSERT INTO "computations" VALUES(77,'B8.30','4≤n≤10000 inclusive; exhaustive unitary-divisor cross-check on covered/capacity cases through 128','Rebuild prime powers with a sieve and Legendre valuations, grow the prefix and take W² mod G directly; fold single-block residues','Incrementally factor each new multiplier by trial division, form separate prime-power congruences and combine by CRT; enumerate individual block roots','4135 capacity passes; 2369/3229/4129 covered; prefix 4125 proper moduli, 4126 nonsquare remainders and 1 nonunitary root. Covered candidates n=6,7 with z=1. Uncovered 10,48,49,54,78,79. Longest prefix 227, maximum prime 2939.','2026-12-08');
 INSERT INTO "computations" VALUES(78,'B3.3','0..100000 inclusive, all primes n<q≤n+256','Eratosthenes primes scanned by index; Wilson complement, Euler criterion after multiplying by a nonzero square','Trial division primes scanned by modulus; direct ascending factorial block products and binary Jacobi reciprocity','Complete first-witness tables agree; only 4,5,7 lack a witness. Unique maximum distance 215 at n=99888, q=100103. SHA-256 of canonical ASCII data rows c004674d925ea2b9d7b9894ff1a5e6bee8179264b7305e9a149bf0e74fa9f072.','2026-12-08');
 INSERT INTO "computations" VALUES(79,'B3.7','0..462915 inclusive, all primes n<q≤n+320','Eratosthenes primes scanned by index; Wilson complement, Euler criterion after multiplying by a nonzero square','Trial division primes scanned by modulus; direct ascending factorial block products and binary Jacobi reciprocity','Complete first-witness tables agree; only 4,5,7 lack a witness. Up to n=462914 all remaining first witnesses have distance ≤256. At 462915, first prime 463181, distance 266. SHA-256 of canonical ASCII data rows 5985c32ba2b61b952f897da27851c4fb6205568039c7bfd4a50f2764103d5531.','2026-12-08');
+INSERT INTO "computations" VALUES(80,'E1.17','100001 ≤ n ≤ 100030 inclusive','Eratosthenes sieve, successive exact ratios, direct factorial at the minimum','Trial division, independent finite products at each offset, Legendre valuations at the minimum','All thirty relative ratios agree; unique minimizer 100003; 10^326694 < Q < 10^326696.','2026-12-08');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1184,6 +1192,14 @@ INSERT INTO "dependencies" VALUES('T1.1','A1.1');
 INSERT INTO "dependencies" VALUES('T2.2','T2.1');
 INSERT INTO "dependencies" VALUES('T3','F5');
 INSERT INTO "dependencies" VALUES('T3.1','T3');
+INSERT INTO "dependencies" VALUES('E1.11','A1.1');
+INSERT INTO "dependencies" VALUES('E1.13','P4');
+INSERT INTO "dependencies" VALUES('E1.13','E1.11');
+INSERT INTO "dependencies" VALUES('E1.13','E1.12');
+INSERT INTO "dependencies" VALUES('E1.16','P4');
+INSERT INTO "dependencies" VALUES('E1.16','E1.11');
+INSERT INTO "dependencies" VALUES('E1.16','E1.14');
+INSERT INTO "dependencies" VALUES('E1.16','E1.15');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1558,4 +1574,7 @@ INSERT INTO "sources" VALUES(926,'T2.3','paper','L158 Jha, Majumdar and Sury (20
 INSERT INTO "sources" VALUES(927,'T3','paper','L159 Bhargava (2000)','Example 18, p. 792, and section 10',1);
 INSERT INTO "sources" VALUES(928,'F4.1','paper','L19 Takeda (2026)','Propositions 2.2–2.3, Corollary 3.8 and Theorem 3.9 (normalized index)',1);
 INSERT INTO "sources" VALUES(929,'T2.3','web','Rational points on x³+y³=h for h≤10000, https://www.kaynet.or.jp/~kay/misc/nna10000.html','External table, row h=5775 (worked application)',1);
+INSERT INTO "sources" VALUES(930,'E1.11','paper','L11 Luca (2002)','Eq. (4), ordinary abc normalization; Proposition 1 for comparison',1);
+INSERT INTO "sources" VALUES(931,'E1.16','paper','L150 Browkin (2008)','§2 and Theorem 6.1, different conditional classification',1);
+INSERT INTO "sources" VALUES(932,'E1.17','script','scripts/geometry/abc_primorial_threshold.py','main(), exact integer and rational comparisons',1);
 COMMIT;
