@@ -4,7 +4,7 @@ L073 | pp 1-173 of 173 | done
 
 ## Results
 
-[p. 13–15] Chapter 1, §§1.1–1.3: estimates of ψ, θ, π, p_k. The introductory list includes the following numbered bounds (proofs for p_k and θ(p_k) are in later sections, not yet covered):
+[p. 13–15] Chapter 1, §§1.1–1.3: estimates of ψ, θ, π, p_k. The introductory list includes the following numbered bounds (proofs for p_k and θ(p_k) are in later sections of Chapter 1):
 
 (1.1) θ(p_k) >= k(log k+loglog k-1+(loglog k-2.0553)/log k), k >= exp(22).
 (1.2) θ(p_k) <= k(log k+loglog k-1+(loglog k-2)/log k), k >= 198.
@@ -173,7 +173,7 @@ holds if 1/109<=l/k<=109 and k,l>=3.
 
 [p. 69] **Proposition 2.3.** For every γ∈(0,1/109) and k>=exp(3.1/log(1+γ)), p_(k+γk-1)>=p_k+p_(γk).
 
-[p. 70] **Proposition 2.4.** In Definition 2.4, it is enough to calculate ρ*(x) for x=p-1 to verify (2.1). For k>=1, trivially p_(k+1)>=p_k+1, then p_(k+2)>=p_k+4, p_(k+3)>=p_k+6, p_(k+4)>=p_k+10, p_(k+5)>=p_k+12, ..., p_(k+31)>=p_k+130. [note: Definition 2.4 is a forward reference, not yet covered; intermediate inequalities are ellipsized in source.]
+[p. 70] **Proposition 2.4.** In Definition 2.4, it is enough to calculate ρ*(x) for x=p-1 to verify (2.1). For k>=1, trivially p_(k+1)>=p_k+1, then p_(k+2)>=p_k+4, p_(k+3)>=p_k+6, p_(k+4)>=p_k+10, p_(k+5)>=p_k+12, ..., p_(k+31)>=p_k+130. [note: Definition 2.4 is a forward reference to PDF p.75; intermediate inequalities are ellipsized in source.]
 
 [p. 73] §2.1.5.
 **Theorem 2.6.** For every x and every y with x<=y<=(7/5)x log x loglog x, π(x+y)<=π(x)+π(y).
@@ -903,7 +903,7 @@ p_(k+γk-1)-p_k-p_(γk)>=k[log(1+γ-1/k)+log(1+log(1+γ-1/k)/log k)-1.8741 loglo
 - Suppose (2.1) holds for y=p_l-1 and all x, hence for x=p_k-1.
 - Same argument as Proposition 2.2, varying k => (2.1) for y∈[p_(l-1),p_l-1] and all x (integer context).
 - Example p_(k+3)>=p_k+6: use for all x>=2, π(x+6)<=π(x)+π(6); y=6=p_4-1, Proposition 2.2 gives p_k+p_4-1<=p_(k+4-1).
-- Other listed differences follow by this method with corresponding values of y; source gives no detailed computations for other offsets on this page. [note: Definition 2.4 not yet covered.]
+- Other listed differences follow by this method with corresponding values of y; source gives no detailed computations for other offsets on this page. [note: Definition 2.4 appears on PDF p.75.]
 
 [p. 70] §2.1.5, direct π bounds.
 - Set y=γx, Δ=π(x)+π(y)-π(x+y)>=m(x,c)+m(y,c)-M(x+y,d).
@@ -1480,7 +1480,7 @@ c_0=(-l mod k)=0 if l=0, k-l otherwise; c_i=-solution of n≡l mod k,n≡0 mod p
 
 [p. 13,20,23–26] [5] verifies the first 1500000001 zeros (p.13 says 1500000000) are on the critical line; improvement over 3502500 zeros used in [14]. Maple program using Proposition 1.6 and verified A, run with Médicis group machines, reproduces old bounds and computes new ones; Pari checks b=50 row. Direct sum of reciprocal zero moduli at D=158.84998 in [14]. Table 1.2 derived from Brent's Li-π extrema through 10^11 via (1.25); computer extends Theorem 1.3 to 10544111. Direct computer check through 1.04*10^7 for Theorem 1.4. No runtime reported on these pages.
 
-[p. 54] Table 1.1, supporting data for Theorem 1.2 (transcribed ahead of contiguous coverage; Appendix A and the surrounding sections are not yet digested). Each row gives b,m,δ,ε for |ψ(x)-x|<=εx when x>=exp(b).
+[p. 54] Table 1.1, supporting data for Theorem 1.2 (computational method in Appendix A, PDF pp.150–152). Each row gives b,m,δ,ε for |ψ(x)-x|<=εx when x>=exp(b).
 
 | b | m | δ | ε |
 |---:|---:|---:|---:|
@@ -1610,7 +1610,7 @@ Earlier [3] values 0.001310,0.001813,0.001951,0.002238 used in intervals as in p
 | Lagarias–Miller–Odlyzko | O(x^(2/3+ε)) | O(x^(1/3+ε)) |
 | Lagarias–Odlyzko | O(x^(3/5+ε)) | O(x^ε) |
 
-[p. 149–152] Appendix A — calculation of ε in Table 1.1. Maple V.2, Rosser2.map, v1.0, 06/09/1996. Algorithm digest; program not executed here.
+[p. 150–152] Appendix A — calculation of ε in Table 1.1. Maple V.2, Rosser2.map, v1.0, 06/09/1996. Algorithm digest; program not executed here.
 - zeroDiff(dW1,δ): set precision=10^(-1), F1(δ)=dW1. Starting k=1, increment k while F1(10^(-k))>0. Bracket m1=10^(-k),M1=10^(-k+1), requiring F1(m1)<=0<F1(M1). Bisection s=(m1+M1)/2 until |F1(s)|<=precision; if F1(s)>=0 set M1=s, else m1=s. Report function-type error if initial sign test fails.
 - mini_m(eps,dWr,b1,δ): initialize min1=10,δ1=1,min_m=0; for m=2..20 solve derivative dWr(b1,m,δ)=0 by zeroDiff, evaluate eps(b1,m,s), keep best [b1,m,s,eps]. Source comment asks why not m=0 and 1.
 - Digits=40, C1=38.31, R=9.645908801. F(T)=(T/(2π))log(T/(2π))-T/(2π)+7/8; Rt(T)=0.137log T+0.443loglog T+1.588. K(n,z,x)=(1/2)int_x^inf t^(n-1)exp(-z(t+1/t)/2)dt.
