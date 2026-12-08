@@ -1,0 +1,16 @@
+key = "L110"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "K. Conrad, Pell's equation II. https://kconrad.math.uconn.edu/blurbs/ugradnumthy/pelleqn2.pdf"
+title = "Pell's equation II"
+url = "https://kconrad.math.uconn.edu/blurbs/ugradnumthy/pelleqn2.pdf"
+license = "terms of the source page (see url)"
+pages = "L110-conrad.pdf, 14 pages"
+sha256 = "9b434917be414d647f537428721118ee783602e216aa93daec36713365b539e6"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-14"
+from_file = "L110-conrad.pdf"
