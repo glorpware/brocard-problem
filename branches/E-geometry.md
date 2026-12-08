@@ -368,6 +368,141 @@ Run `python3 scripts/geometry/cubic_gcd_bound.py` to check the coefficient
 both from the collected weights and by minimizing over the endpoints of the
 six error intervals.
 
+## Coupled systems with factorial divisibility
+
+The four forms $U,V,U-6V,U+6V$ give finite families with a cube and infinite families
+with four squares. Ordinary abc yields uniform finiteness across all higher exponents
+and a height bound at the four-square boundary. Elliptic duplication supplies primitive
+points with any prescribed factorial in the denominator. [E1.18–E1.21, hypotheses and proofs](E-factorial-binary-forms.md)
+
+## Explicit constants after the verified search
+
+Let $P(n)=\prod_{p\le n}p$ denote the primorial. The project assumes ordinary
+integer abc, which supplies a constant at exponent $3/2$. Here we ask **how
+large that constant may be** while still proving that the three known pairs
+are all the solutions. The sufficient bound below is $10^{163347}$.
+Its numerical hypothesis is additional to ordinary abc.
+
+### E1.11 A bound on consecutive triples
+
+**Plain statement:** For a natural number $K$, suppose every integer $a\ge1$ satisfies
+
+$$
+(a+1)^2\le K^2\operatorname{rad}(a(a+1))^3.
+$$
+
+Every Brocard solution of index $n\ge2$ then satisfies
+$n!<4K^2P(n)^3\le4K^2 64^n$.
+
+**Proof idea:** By A1.1, $n!=4a(a+1)$ with $a>0$. Every prime of $a(a+1)$
+divides $n!$, and $a(a+1)<(a+1)^2$. For the last bound use $P(n)\le4^n$.
+If $C$ is an admissible real abc constant at $\varepsilon=1/2$, applying
+abc to $(a,1,a+1)$ and squaring proves the displayed hypothesis for any
+integer $K\ge C$. Ordinary abc therefore supplies *some* such $K$.
+
+**Lean:** `Brocard.factorial_lt_of_abc_unit_primorial`. The same file defines
+`AbcHalfBound C` for the full real inequality and `AbcUnitBound K` for its
+squared restriction to consecutive triples. [Proof and definitions](../lean/Brocard/Geometry/ExplicitAbcBound.lean)
+
+### E1.12 A factorial tail with an adjustable constant
+
+**Plain statement:** For natural numbers $s$ and $n\ge100001+s$,
+$4(10^{137979}\cdot39^s)^2\,64^n<n!$.
+
+**Proof idea:** At $s=0$ and $n=100001$, Lean compares two integers exactly,
+evaluating the factorial as a balanced product. At each subsequent index, the
+new factorial factor exceeds $64\cdot39^2=97344$. This pays for both the
+factor $64$ and a factor $39$ in the unsquared constant. Additional steps
+with the constant held fixed preserve the inequality.
+
+**Lean:** `Brocard.explicit_factorial_abc_threshold_shift`. [Proof](../lean/Brocard/Geometry/FactorialAbcThreshold.lean)
+
+### E1.13 Classification or a residual search interval
+
+**Plain statement:** If an admissible $C$ at $\varepsilon=1/2$ satisfies
+$C\le10^{137979}$, the only indices are $4,5,7$. More generally, given
+$C\le10^{137979}\cdot39^s$, any additional index must lie in
+$100001\le n<100001+s$.
+
+**Proof idea:** Above the stated threshold E1.11 and E1.12 give opposite strict
+inequalities. P4 classifies all pairs through $100000$. For example, a constant
+at most $39\cdot10^{137979}$ leaves just $n=100001$ beyond that search.
+
+**Lean:** `Brocard.conjecture_of_abc_half_137979` and
+`Brocard.solution_index_lt_of_abc_half`. [Classification](../lean/Brocard/Geometry/ExplicitAbcClassification.lean) · [P4](P-problem.md#p4-proof)
+
+### E1.14 Thirty indices suffice to control the exact primorial tail
+
+**Plain statement:** Put $Q(n)=n!/(4P(n)^3)$. For every $n\ge30$,
+$Q(n+30)>Q(n)$. Hence a lower bound valid on $B,\ldots,B+29$ holds for
+every $n\ge B$ whenever $B\ge30$.
+
+**Proof idea:** At a new prime $p$, $Q(p)=Q(p-1)/p^2$, so a one-index
+monotonicity argument fails. Over thirty successive integers larger than
+30, at most eight can be prime: reduction modulo 30 is injective on the
+block, and only eight residue classes are coprime to 30. Thus the cubed
+primorial grows by at most $(n+30)^{24}$. The factorial grows by at least
+$(n+1)^{30}$, and
+$(n+30)^{24}\le2^{24}(n+1)^{24}<(n+1)^{30}$ since $n+1>16$.
+Induction in steps of 30 covers every residue class.
+
+**Lean:** `Brocard.factorial_primorial_block_growth` and
+`Brocard.primorial_tail_of_window`. [Proof](../lean/Brocard/Geometry/PrimorialBlock.lean)
+
+### E1.15 An exact lower bound throughout the initial window
+
+**Plain statement:** For $100001\le n\le100030$ one has $Q(n)>10^{326694}$.
+
+**Proof idea:** A product upper bound for the primorial keeps the small primes
+through 316, then keeps each succeeding integer coprime to a fixed divisor
+of $316!$. Every prime larger than 316 is retained. Lean checks a base
+inequality at $100000$ with a factor of two to spare. Over the next $i\le30$
+integers it verifies that the cube of the retained product is at most twice
+the factorial growth. Multiplication cancels this safety factor and
+establishes the strict inequality throughout the window.
+
+**Lean:** `Brocard.sharp_primorial_window`. [Kernel certificate](../lean/Brocard/Geometry/SharpPrimorialWindow.lean)
+
+### E1.16 The explicit primorial criterion
+
+**Plain statement:** If a real abc constant $C\le10^{163347}$ is valid at
+$\varepsilon=1/2$, then $n!+1=m^2$ has exactly the three known positive
+solutions. The restricted inequality in E1.11 with $K=10^{163347}$ also
+suffices on its own.
+
+**Proof idea:** E1.14 propagates E1.15 to every $n\ge100001$. This gives
+$n!>4K^2P(n)^3$, contradicting the necessary bound in E1.11. P4 closes the
+finite range. Independently of abc, a fourth solution would give the specific
+integer $a=(m-1)/2$ with
+$(a+1)/\operatorname{rad}(a(a+1))^{3/2}>10^{163347}$.
+Browkin's Theorem 6.1 obtains the same classification from his $abc(1.8)$
+hypothesis using the triple $(1,n!,m^2)$. The argument here keeps a free
+constant on $(a,1,a+1)$. [Browkin, §2 and Theorem 6.1](https://doi.org/10.7169/facm/1229696557)
+
+**Lean:** `Brocard.conjecture_of_abc_half_163347` proves the conditional
+classification. `Brocard.exceptional_unit_triple_of_solution` proves the
+inequality for the pair supplied by any further solution. [Proofs](../lean/Brocard/Geometry/PrimorialAbcClassification.lean)
+
+### E1.17 Where this particular comparison stops
+
+Two integer computations locate the unique minimum of $Q$ on the initial
+window at $n=100003$. One uses a prime sieve and a factorial recurrence.
+The other uses trial division, independent interval products and Legendre's
+valuation formula. They agree on all 30 relative ratios and give
+
+$$
+10^{326694}<Q(100003)<10^{326696}.
+$$
+
+Together with E1.14 this is the unique minimum on the entire tail.
+Thus $10^{163347}$ is the largest **whole power of ten** certified by
+the comparison $Q(n)>K^2$ starting at $100001$. The next power fails that
+comparison already at $100003$. A better inequality or a longer verified
+search could permit a larger constant. The proof of E1.16 uses the separate
+Lean certificate E1.15. The minimum's location and upper bracket are recorded
+as a finite computation. Reproduce it with
+`python3 -I scripts/geometry/abc_primorial_threshold.py`. [Exact calculation](../scripts/geometry/abc_primorial_threshold.py)
+
 ## Review and scope of task 15
 
 The owner selected the abc branch and delegated the next subproblem. Scores
