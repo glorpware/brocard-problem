@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 22 |
+| derived | 29 |
 | computed | 24 |
 | heuristic | 326 |
 | conjecture | 7 |
@@ -441,7 +441,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**J2.1**](branches/J-generalized.md) Valuation lock (`formalized`) — Lean: `Brocard.PowerShift.valuation_lock` (built)
     - [**J2.2**](branches/J-generalized.md) Index cap from a bad valuation (`formalized`) — Lean: `Brocard.PowerShift.factorial_index_cap` (built)
     - [**J2.3**](branches/J-generalized.md) Perfect-power shifts normalize (`formalized`) — Lean: `Brocard.PowerShift.normalize_perfect_shift` (built)
-    - [**J2.4**](branches/J-generalized.md) Local solvability at every factorial modulus (`heuristic`)
+    - [**J2.4**](branches/J-generalized.md) Local solvability at every factorial modulus (`derived`)
   - [**J3**](branches/J-generalized.md) Higher powers keep away from factorials (`heuristic`)
     - [**J3.1**](branches/J-generalized.md) Exponent reduction (`formalized`) — Lean: `Brocard.GeneralPower.exponent_cover` (built)
     - [**J3.2**](branches/J-generalized.md) Square block (`formalized`) — Lean: `Brocard.GeneralPower.small_square_block` (built)
@@ -480,6 +480,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**J6**](branches/J-generalized.md) Counting when the shift is random (`heuristic`)
     - [**J6.1**](branches/J-generalized.md) Möbius counting of perfect powers (`heuristic`)
     - [**J6.2**](branches/J-generalized.md) Counts at n = 10 (`heuristic`)
+  - [**J7**](branches/J-integer-shifts.md) Arbitrary integer shifts under abc (`heuristic`)
+    - [**J7.1**](branches/J-integer-shifts.md) Prime support of an arbitrary signed shift (`derived`)
+    - [**J7.2**](branches/J-integer-shifts.md) Least composite, powerful and square shifts (`derived`)
+    - [**J7.3**](branches/J-integer-shifts.md) Finiteness for fixed shifts and sharp bounds for varying shifts (`derived`)
+    - [**J7.4**](branches/J-integer-shifts.md) Prime factors occurring once in adjacent power gaps (`derived`)
+    - [**J7.5**](branches/J-integer-shifts.md) Large exponents force a prime above the factorial index (`derived`)
+    - [**J7.6**](branches/J-integer-shifts.md) Sharp growth in the prime support as the exponent increases (`derived`)
 - [**K**](branches/K-gamma.md) Gamma, exponential and logarithm (`heuristic`)
   - [**K1**](branches/K-gamma.md) Logarithmic certificates (`heuristic`)
     - [**K1.1**](branches/K-gamma.md) Size of the log residual (`formalized`) — Lean: `Brocard.GammaLog.residual_bounds` (built)

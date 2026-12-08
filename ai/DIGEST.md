@@ -80,11 +80,12 @@ G14 [blocked] prime moduli only
 G15 [blocked] quartic density
 J [heuristic] n!+A=m^k; ai/J.md
 J1 [heuristic] domain
-J2 [heuristic] valuation locks F
+J2 [heuristic] valuation locks
 J3 [heuristic] J3.4 2|m^k-n!|>n unproven here
 J4 [heuristic] prime shift n<2p (J4.1 F)
 J5 [heuristic] equal powers, gcd growth
-J6 [heuristic] random shift counts
+J6 [heuristic] shift counts
+J7 [heuristic] ai/J7.md
 G16 [blocked] log precision 1/n!
 K [heuristic] Gamma/log; ai/K.md
 K1 [heuristic] log certificates (F)
