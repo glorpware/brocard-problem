@@ -27,9 +27,21 @@ Lean: `Brocard.known_solutions`.
 
 ### P2 Reported computations
 
-Status: heuristic, because neither source has been read or the search repeated here.
-Berndt and Galway (2000) report no other solution up to n = 10⁹. Epstein and Glickman
-(2020, software at github.com/jhg023/brocard) report the same up to n = 10¹⁵.
+The published search through n = 10⁹ is recorded in P2.1. In 2020, Epstein and
+Glickman reported finding no further solutions among the first 10¹⁵ inputs. Their
+larger range retains heuristic status here. The full searches have not been rerun
+in this repository. [Epstein–Glickman, Findings](https://github.com/jhg023/brocard#findings)
+
+### P2.1 Published search through n = 10⁹
+
+Berndt and Galway (2000, p. 41) report that the only positive integers n ≤ 10⁹
+for which n! + 1 is a square are 4, 5 and 7. Status: published.
+
+They tested n! + 1 modulo the first forty primes greater than 10⁹. A square must
+have Legendre symbol 0 or 1 at every one of those primes. Only 4, 5 and 7 passed
+all forty tests, and P1 supplies their square roots. C5.6 uses this finite range
+after excluding larger starting indices for gaps two and four.
+[Berndt–Galway (L05)](https://doi.org/10.1023/A:1009873805276)
 
 ### P3 No other solution up to n = 1000
 

@@ -53,7 +53,7 @@ INSERT INTO "claims" VALUES('C2',2,'Smooth consecutive integers','heuristic','a 
 INSERT INTO "claims" VALUES('C3',3,'Distribution of factorial residues','heuristic','How n! mod q behaves for primes q near n.','C-analytic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C4',4,'Prime gaps','heuristic','Whether nearby primes give deterministic obstructions.','C-analytic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C5',5,'Counting solutions','heuristic','Upper bounds on how many n ≤ N can solve.','C-analytic.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('C5.1',1,'Power-saving counting bound','heuristic','#{n ≤ N : n! = P(x) solvable} ≪ N^(33/34) (Bui–Pratt–Zaharescu Thm 1.1).','C-analytic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C5.1',1,'Power-saving counting bound','published','For fixed nonzero integer s and integer polynomial P of degree at least two, the number of n≤N with s n!=P(x) for an integer x is O_{P,s}(N^(33/34)), or O_{P,s,ε}(N^(12√2−16+ε)) for fixed ε>0.','C-analytic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('D',5,'Diophantine approximation','heuristic','Solutions give very good rational approximations.','D-approximation.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('D1',1,'Continued fractions','heuristic','The fundamental Pell solution is a convergent of √D_n.','D-approximation.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('D2',2,'Simultaneous approximation','heuristic','Several solutions approximate several square roots at once.','D-approximation.md',NULL,NULL,NULL,NULL);
@@ -594,6 +594,12 @@ INSERT INTO "claims" VALUES('A8.42',42,'Discrete weighted tail transfer','formal
 INSERT INTO "claims" VALUES('A8.43',43,'Explicit exponent exclusion margins','formalized','For real q≥5, n≥200, q≤n, ℓ≥13, (q−1)(ℓ−2)≤(3q−1)/n+2qM, and q≤13 or q≥17: contradiction if M≤13ℓ/50+16/25 in the first range and (q−1)M≤2q+41(ℓ−3)/10 in the second.','A-arithmetic.md','Brocard/Arithmetic/ExplicitExponentMargin.lean','Brocard.OddCapacity.explicit_exponent_margin','built',NULL);
 INSERT INTO "claims" VALUES('A8.44',44,'Odd exponent 3 given explicit mass upper bounds','formalized','If n≥10^6, n!=4N, N=u^q v, u≥2, v>0 consecutive to u^q, q odd prime, M=log B_q/n, and the two A8.43 upper bounds hold for the respective exponent ranges, then q=3. Analytic upper bounds are explicit hypotheses.','A-arithmetic.md','Brocard/Arithmetic/ExplicitOddPrimeBound.lean','Brocard.OddCapacity.explicit_odd_prime_bound','built',NULL);
 INSERT INTO "claims" VALUES('A8.45',45,'Effective global exclusion of odd prime exponents at least five','heuristic','For every n≥4, if n!+1=m² and (m−1)/2 or (m+1)/2 is u^q with u≥2 and q an odd prime, then q=3. Written unconditional argument: A8.31 plus explicit Ramaré–Rumely and Brun–Titchmarsh estimates for n≥10^6; dual finite scan A8.36 below cutoff. Independent review pending. A8.44 is formalized, but the analytic mass-bound assembly that supplies its hypotheses is not.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C5.4',4,'Uniform counts of square factorial successors in short intervals','derived','For I=[u,u+H) inside [N,2N), K=N/log N, M=floor(N^θ), 1/1000≤θ<17−12√2, the solution count is Oθ(min(H,1+H^(2/3)K^(1/3)/M)) for H≤floor(K) and Oθ(H/M) otherwise. The density is O((log N)^(−1/3)) uniformly for H≥N^(31/34).','C-analytic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C5.5',5,'Packing indices with two even backward offsets','formalized','For finite S in [u,u+H), if each pair of even offsets 0<a<b<h occurs together at at most T endpoints of S, then |S|≤4 ceil(H/h)+h²T for h≥1.','C-analytic.md','Brocard/Analytic/ShortIntervalPacking.lean','Brocard.Analytic.short_interval_packing','built',NULL);
+INSERT INTO "claims" VALUES('C5.6',6,'Classification of solution pairs at index gaps two and four','derived','If n!+1 and (n+d)!+1 are squares with positive n and d in {2,4}, then (n,d)=(5,2). The roots at indices 5 and 7 are 11 and 71.','C-analytic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C5.7',7,'Dyadic signs of two factorial-square roots','formalized','For any Brocard solutions at indices n and n+d, if 2^(k+1) divides n! then each root independently is congruent to +1 or −1 modulo 2^k.','C-analytic.md','Brocard/Analytic/FactorialPairDyadicSigns.lean','Brocard.Analytic.factorial_pair_dyadic_signs','built',NULL);
+INSERT INTO "claims" VALUES('C5.8',8,'Uniform real logarithmic inequality from one billion','formalized','For real n≥10^9 and ℓ=log(n+4), 10000 ℓ(ℓ+0.35)(ℓ−5.7)² < 0.99 n.','C-analytic.md','Brocard/Analytic/FixedGapLogMargin.lean','Brocard.Analytic.fixed_gap_log_margin','built',NULL);
+INSERT INTO "claims" VALUES('P2.1',1,'Published search through one billion','published','Berndt and Galway found exactly the indices 4, 5 and 7 for n!+1=m² through n=10^9 by testing square residues modulo forty primes above the search range.','P-problem.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1016,6 +1022,10 @@ INSERT INTO "dependencies" VALUES('A8.45','A8.39');
 INSERT INTO "dependencies" VALUES('A8.45','A8.40');
 INSERT INTO "dependencies" VALUES('A8.45','A8.42');
 INSERT INTO "dependencies" VALUES('A8.45','A8.44');
+INSERT INTO "dependencies" VALUES('C5.4','C5.5');
+INSERT INTO "dependencies" VALUES('C5.6','P2.1');
+INSERT INTO "dependencies" VALUES('C5.6','C5.7');
+INSERT INTO "dependencies" VALUES('C5.6','C5.8');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1046,6 +1056,8 @@ INSERT INTO "reviews" VALUES(13,'E1.7','hostile-referee','passed','Claude claude
 INSERT INTO "reviews" VALUES(14,'E1.8','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Checked v_p(C_k)=v_p(n!) mod k, band valuations, the limit interchange by squeeze, summation by parts (exact, k=2..7) and one threshold for all a. Limit defects: k=3 in [-0.4855,-0.4852], k=4 in [-0.2195,-0.2192]; k=5 is positive, so the restriction is needed.');
 INSERT INTO "reviews" VALUES(15,'E1.9','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Checked g|G, that primes 2 mod 3 divide only the linear factor (cubing is bijective mod p), both identities giving (u+-v)^3<=dT, the inequality direction, the liminf log(3)/6 and the abc limsup with K fixed before n grows. Exact check on all x,y<=350.');
 INSERT INTO "reviews" VALUES(16,'E1.10','hostile-referee','passed','Claude claude-opus-5-5, fresh-context hostile referee (2026-12-07 merge review)','2026-12-07','Read BMOR Cor 1.7 (p. 434): |theta(x;q,a)-x/phi(q)|<0.024x/log x for x>=10^6, q<=10^5. Re-derived c_d and the coefficient 21971/210000 exactly, endpoints >=10^6 for n>=7*10^6, tail weights. Search finds no n!=x^3+-y^3 for 3<=n<=40, so the claim may be vacuous.');
+INSERT INTO "reviews" VALUES(17,'C5.4','hostile-referee','passed','OpenAI ChatGPT, separate mathematical referee (AI)','2026-12-08','Independently checked BPZ Proposition 3.2, its uniformity over starts and even offsets, the single common counting window, the integer cutoff and block-width optimization, subdivision, and the exponent 31/34 including its logarithmic saving. Final proof reviewed 2026-12-08.');
+INSERT INTO "reviews" VALUES(18,'C5.6','hostile-referee','passed','OpenAI ChatGPT, separate mathematical referee (AI)','2026-12-08','Independently checked normalized valuations, principal units, crossed height denominators, the c(15,10)=18 coefficient in Bugeaud–Laurent Théorème 4, the uniform log bound, and the separate dependent-unit argument including torsion. Checked the published finite range and the endpoints for all surviving starts. Final proof reviewed 2026-12-08; no human referee or local billion-index rerun.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1062,13 +1074,13 @@ INSERT INTO "sources" VALUES(32,'B2','paper','L05 Berndt–Galway 2000','',0);
 INSERT INTO "sources" VALUES(36,'B4','paper','L06 Helou–Haddad 2008','',0);
 INSERT INTO "sources" VALUES(43,'B5.5','paper','L23 Stevenhagen 1995','',0);
 INSERT INTO "sources" VALUES(47,'C2','paper','L21 Lehmer 1964','',0);
-INSERT INTO "sources" VALUES(52,'C5.1','paper','L16 Bui–Pratt–Zaharescu 2023','Theorem 1.1',0);
+INSERT INTO "sources" VALUES(52,'C5.1','paper','Bui, Pratt and Zaharescu, Adv. Math. 422 (2023), 109021. DOI 10.1016/j.aim.2023.109021','§1, Theorem 1.1 and Remark 1.4',1);
 INSERT INTO "sources" VALUES(64,'E1.1','paper','L03 Overholt 1993','',0);
 INSERT INTO "sources" VALUES(69,'E5','paper','L15 Takeda 2021','',0);
 INSERT INTO "sources" VALUES(76,'F4.1','paper','L19 Takeda 2026','',0);
 INSERT INTO "sources" VALUES(84,'P','web','google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/398.lean','Erdos398.erdos_398 at 7db2ea3b',1);
-INSERT INTO "sources" VALUES(85,'P2','web','github.com/jhg023/brocard (Epstein–Glickman 2020)','README',0);
-INSERT INTO "sources" VALUES(86,'P2','paper','L05 Berndt–Galway 2000','',0);
+INSERT INTO "sources" VALUES(85,'P2','web','github.com/jhg023/brocard (Epstein–Glickman 2020)','README, Findings',1);
+INSERT INTO "sources" VALUES(86,'P2','paper','Berndt and Galway, Ramanujan J. 4 (2000), 41–42. DOI 10.1023/A:1009873805276','p. 41, paragraph 2, congruence (2) and the reported exhaustive search',1);
 INSERT INTO "sources" VALUES(87,'A6.5','script','scripts/arithmetic/pell_fundamental.py','results/2026-12-06-pell-fundamental',0);
 INSERT INTO "sources" VALUES(88,'B5.4','script','scripts/modular/character_sieve.py','results/2026-12-06-character-sieve',0);
 INSERT INTO "sources" VALUES(93,'A5.3','paper','L26 Sander 1992, J. Reine Angew. Math. 430','Theorem 3, p. 14',0);
@@ -1285,4 +1297,8 @@ INSERT INTO "sources" VALUES(833,'A8.44','conversation','ChatGPT GPT-6.2 researc
 INSERT INTO "sources" VALUES(834,'A8.45','conversation','ChatGPT GPT-6.2 research iteration 16','branches/A-arithmetic.md A8.45',0);
 INSERT INTO "sources" VALUES(835,'A8.45','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp. 65, 397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorems 1 and 2, p. 398 (statement and page image read)',1);
 INSERT INTO "sources" VALUES(836,'A8.45','paper','L153 James Maynard (2013), On the Brun–Titchmarsh theorem, Acta Arith. 157(3), 249–296, https://doi.org/10.4064/aa157-3-3; read as arXiv:1201.1777 v2, https://arxiv.org/abs/1201.1777 · Oxford repository copy cited in iteration 16: https://ora.ox.ac.uk/objects/uuid%3Af34a2af4-c36d-4f9b-bad7-016a7a989203/files/m22685a8edf2e5142a452f7a8fd0f6ea3','p. 2, unnumbered Proposition (Brun–Titchmarsh theorem of Montgomery–Vaughan): for positive coprime a, q and x>q, π(x;q,a) ≤ (2/(1−log q/log x))·x/(φ(q) log x), equivalently 2x/(φ(q) log(x/q)). Read in arXiv v2 on 2026-12-07; iteration 16''s locator ''Theorem 1.1'' matches no numbered statement there.',1);
+INSERT INTO "sources" VALUES(837,'P2.1','paper','Berndt and Galway, Ramanujan J. 4 (2000), 41–42. DOI 10.1023/A:1009873805276','p. 41, paragraph 2, congruence (2) and the reported exhaustive search',1);
+INSERT INTO "sources" VALUES(838,'C5.4','paper','Bui, Pratt and Zaharescu, Adv. Math. 422 (2023), 109021. DOI 10.1016/j.aim.2023.109021','§3, (4) and Proposition 3.2; P=x²−1, s=1, r=2',1);
+INSERT INTO "sources" VALUES(839,'C5.6','paper','Bugeaud and Laurent, J. Number Theory 61 (1996), 311–342. https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf','§2, Théorème 4, journal p. 316, and definitions of D, g, log A_i and b′; author PDF pp. 2–5, c(15,10)=18',1);
+INSERT INTO "sources" VALUES(840,'C5.6','paper','Berndt and Galway, Ramanujan J. 4 (2000), 41–42. DOI 10.1023/A:1009873805276','p. 41, paragraph 2, congruence (2) and the reported exhaustive search',1);
 COMMIT;

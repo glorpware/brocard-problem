@@ -11,7 +11,9 @@ the same obstacle: the number of primes involved grows with n.
 If n and n + h are both solutions, and P_h(n) = (n+1)(n+2)⋯(n+h), then
 m_{n+h}² − P_h(n)·m_n² = 1 − P_h(n). So m_{n+h}/m_n is a very good rational approximation
 to √P_h(n). With three or more solutions, simultaneous approximation applies. This is
-close to the method of the power-saving bound C5.1.
+close to the method of the power-saving bound C5.1. For $h=2$ and $h=4$,
+the norm identity also gives a 2-adic proof classifying all such pairs.
+[Proof of C5.6](C-analytic.md#c56)
 
 ## D3 Padé approximants
 

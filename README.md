@@ -20,6 +20,21 @@ passed an independent hostile-referee review.
 
 ## State
 
+- **Solution pairs at gaps two and four (C5.6, derived).** The only two indices
+  at distance two for which both factorials plus one are squares are **5 and 7**.
+  No two solution indices differ by four. For a starting index at least one billion,
+  a 2-adic estimate gives a contradiction. Berndt and Galway’s published search
+  covers the smaller indices (P2.1). Independent AI review covered both parts of
+  the argument. Lean checks the congruences of the two roots and the numerical
+  inequality used at the cutoff. [Classification and proof](branches/C-analytic.md#c56)
+
+- **Counts in short intervals (C5.4, derived).** For any interval of length
+  $H\ge N^{31/34}$ inside $[N,2N)$, the proportion of indices where $n!+1$
+  is a square is $O((\log N)^{-1/3})$, uniformly in the interval. The proof
+  uses Bui, Pratt and Zaharescu’s bound for three solutions at prescribed
+  offsets and a finite counting lemma checked in Lean (C5.5).
+  [Estimate and proof](branches/C-analytic.md#c54)
+
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
   the replayed dual A8.36 scan covers smaller n. Thus only q=3 can remain for normalized
@@ -92,8 +107,8 @@ passed an independent hostile-referee review.
   local tests at primes up to n cannot distinguish the four-factor family (unreviewed).
 - **Elsewhere (branch S):** another repository states in Lean that a 27-state Turing
   machine halts exactly if there is a further solution (read, not built here).
-- **Other branches:** a counting bound from the literature (C5.1), a refuted approach
-  (D3.3), other models (F) and a list of blocked approaches (G). A search up to n = 10¹⁵ is reported
+- **Other branches:** a refuted approach (D3.3), other models (F) and a list of
+  blocked approaches (G). A search up to n = 10¹⁵ is reported
   elsewhere and was not repeated here (P2).
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or found by computation
