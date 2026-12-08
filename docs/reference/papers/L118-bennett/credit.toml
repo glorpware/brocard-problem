@@ -1,0 +1,17 @@
+key = "L118"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M. A. Bennett, On some exponential equations of S. S. Pillai, Canad. J. Math. https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/on-some-exponential-equations-of-s-s-pillai/6862D4DFA9282A3EF0BE68C4EFD89A1C"
+title = "On some exponential equations of S. S. Pillai, Canad"
+doi = "10.4153/CJM-2001-036-6"
+url = "owner's download, 2026-12-08 (bennett2001.pdf)"
+license = "terms of the source page (see url)"
+pages = "L118-bennett.pdf, 26 pages"
+sha256 = "e4f14653bbde660ae524ceec09cd9dfe18928f67ed6e48ccaef223078feefe41"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-26"
+from_file = "L118-bennett.pdf"
