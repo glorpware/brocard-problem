@@ -1,0 +1,17 @@
+key = "L010"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "D. Berend, C. F. Osgood (1992), On the equation P(x) = n! and a question of Erdős, J. Number Theory 42, 189–193. https://doi.org/10.1016/0022-314X(92)90020-P"
+title = "On the equation P(x) = n! and a question of Erdős"
+doi = "10.1016/0022-314X(92)90020-P"
+url = "owner's download, 2026-12-08 (berend1992.pdf)"
+license = "terms of the source page (see url)"
+pages = "L010-berend-1992.pdf, 5 pages"
+sha256 = "ca480c6b184abbbae9a8c5ff65ab5e0ee97ec76e82a6397d537b61f1175babff"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-5"
+from_file = "L010-berend-1992.pdf"
