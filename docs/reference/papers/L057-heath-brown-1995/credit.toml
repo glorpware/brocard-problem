@@ -1,0 +1,17 @@
+key = "L057"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "D. R. Heath-Brown (1995), A mean value estimate for real character sums, Acta Arith. 72, 235–275. https://doi.org/10.4064/aa-72-3-235-275"
+title = "A mean value estimate for real character sums"
+doi = "10.4064/aa-72-3-235-275"
+url = "owner's download, 2026-12-08 (aa7234.pdf)"
+license = "terms of the source page (see url)"
+pages = "L057-heath-brown-1995.pdf, 41 pages"
+sha256 = "50e42d8ec3a7a57f60e6d2d68f4a9af2e4576d25a4bf22bab281f9ca88d2e590"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-41"
+from_file = "L057-heath-brown-1995.pdf"
