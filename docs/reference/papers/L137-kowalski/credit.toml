@@ -1,0 +1,16 @@
+key = "L137"
+status = "in progress"  # in progress | draft | checked
+
+[source]
+citation = "E. Kowalski, lecture notes, the smooth explicit formula. https://people.math.ethz.ch/~kowalski/lectures.pdf"
+title = "lecture notes, the smooth explicit formula"
+url = "https://people.math.ethz.ch/~kowalski/lectures.pdf"
+license = "terms of the source page (see url)"
+pages = "L137-kowalski.pdf, 62 pages"
+sha256 = "75c77bab7f2d7c3a178022a27f5bf1238f11f594ecd2123f7b040ea05e93e718"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-34"
+from_file = "L137-kowalski.pdf"
