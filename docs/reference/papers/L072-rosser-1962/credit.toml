@@ -1,0 +1,17 @@
+key = "L072"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "J. B. Rosser, L. Schoenfeld (1962), Approximate formulas for some functions of prime numbers, (3.5)–(3.6)"
+title = "Approximate formulas for some functions of prime numbers"
+doi = "10.1215/ijm/1255631807"
+url = "owner's download, 2026-12-08 (rosser1962.pdf)"
+license = "terms of the source page (see url)"
+pages = "L072-rosser-1962.pdf, 31 pages"
+sha256 = "8e37b06f82e09421bceb2502578c47b61469141f0287e6acedb70e01765ab556"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-31"  # pages covered, e.g. "1-12"
+from_file = "L072-rosser-1962.pdf"

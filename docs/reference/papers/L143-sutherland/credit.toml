@@ -1,0 +1,16 @@
+key = "L143"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. V. Sutherland, MIT 18.782 lecture 8, Hensel lifting. https://math.mit.edu/classes/18.782/2013fa/LectureNotes8.pdf"
+title = "MIT 18.782 lecture 8, Hensel lifting"
+url = "https://math.mit.edu/classes/18.782/2013fa/LectureNotes8.pdf"
+license = "terms of the source page (see url)"
+pages = "L143-sutherland.pdf, 4 pages"
+sha256 = "bdc7eaec39317e63dabacaa68703a5dcfb8ee3489d6cd10862f690908eb4dcfc"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-4"
+from_file = "L143-sutherland.pdf"

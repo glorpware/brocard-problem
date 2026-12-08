@@ -1,10 +1,25 @@
 # Brocard problem exploration
 
-Research on the Brocard–Ramanujan conjecture: the equation n! + 1 = m² has no solutions in
-positive integers other than (n, m) = (4, 5), (5, 11) and (7, 71). Whether it does is
-open. The repository collects what is known and what has been tried: reformulations,
-computations, related problems and Lean proofs, each claim with a status that says how
-well it is established.
+The Brocard–Ramanujan conjecture asks whether $(4,5)$, $(5,11)$ and $(7,71)$
+are the only positive integer pairs $(n,m)$ satisfying $n!+1=m^2$. This repository
+records reformulations, computations, related problems and Lean proofs. Each claim
+has an evidence status.
+
+## Working hypothesis
+
+Research in this repository assumes the ordinary integer abc conjecture. For every
+$\varepsilon>0$ it supplies a constant $K_\varepsilon>0$ such that for positive
+integers $a,b,c$ with $a+b=c$ and $\gcd(a,b)=1$, one has $c<K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$,
+where the radical is the product of the distinct prime divisors. Results proved
+from this hypothesis may be used directly within that scope, with their other
+hypotheses and recorded verification status. The Lean proofs take
+`Brocard.AbcBound` as an explicit argument.
+
+Under this assumption there are finitely many Brocard indices (E1.1), and the
+nearest perfect powers on either side of a sufficiently large factorial are
+squares (E1.5). The exact list of indices remains open. The ordinary conjecture
+specifies no numerical value for $K_\varepsilon$.
+[Definition, deductions and evidence](branches/E-geometry.md)
 
 ## AI disclosure
 
@@ -18,7 +33,82 @@ matches it). Claims marked `computed` agree between two methods over a stated ra
 `published` ones cite a source an AI read. Claims marked `derived` have a written proof that
 passed an independent hostile-referee review.
 
+The December 8, 2026 integration build used Lean 4.24.0 and the pinned Mathlib
+revision. A separate audit covered all 1,457 theorem declarations in the compiled
+project, including private helpers. Their dependencies were confined to
+`propext`, `Classical.choice` and `Quot.sound`. All 71 Python tests passed.
+[Reproduce the full axiom audit](lean/AuditAll.lean)
+
 ## State
+
+- **Exact solution pairs through 100,000 (P4, checked in Lean).** For every
+  natural $n\le100000$, the only pairs satisfying $n!+1=m^2$ are $(4,5)$,
+  $(5,11)$ and $(7,71)$. Lean verifies modular certificates for this bounded
+  classification. [Proof and certificate design](branches/P-problem.md#p4-proof)
+
+- **How far a modular search must look (B3).** Through $n=100000$, the
+  least uniform width that finds a prime witness for every nonsolution is
+  **215**, attained only at $n=99888$. The first nonsolution missed by width
+  256 is **462915**. Its first witness is the prime **463181**, at offset 266.
+  Two independent computations agree on the first witness at every index in
+  the stated ranges. For growing $X$, a proportion tending to one of all
+  indices $n$ in $[X,2X)$ are nonsolutions whose factorial plus one is
+  congruent to 1 modulo every positive modulus through $n+H$, whenever
+  $H=o(\log X)$. [Finite witnesses](branches/B-modular.md#b33) · [Density bound](branches/B-modular.md#b36) · [First width-256 failure](branches/B-modular.md#b37)
+
+- **Solution pairs at gaps two and four (C5.6, derived).** The only two indices
+  at distance two for which both factorials plus one are squares are **5 and 7**.
+  No two solution indices differ by four. For a starting index at least one billion,
+  a 2-adic estimate gives a contradiction. Berndt and Galway’s published search
+  covers the smaller indices (P2.1). Independent AI review covered both parts of
+  the argument. Lean checks the congruences of the two roots and the numerical
+  inequality used at the cutoff. [Classification and proof](branches/C-analytic.md#c56)
+
+- **Counts in short intervals (C5.4, derived).** For any interval of length
+  $H\ge N^{31/34}$ inside $[N,2N)$, the proportion of indices where $n!+1$
+  is a square is $O((\log N)^{-1/3})$, uniformly in the interval. The proof
+  uses Bui, Pratt and Zaharescu’s bound for three solutions at prescribed
+  offsets and a finite counting lemma checked in Lean (C5.5).
+  [Estimate and proof](branches/C-analytic.md#c54)
+
+- **Pell indices (A6.23–A6.36).** An unreviewed argument would restrict
+  integer-coordinate Pell indices to divisors of six. Two valuation scans exclude
+  indices divisible by three for $n\le10^8$ under the A6.26 criterion. A second
+  written argument gives $k\le2$ for $\log n\ge7440$. The gap between the finite
+  search and the large-index bound remains unresolved. The analytic arguments
+  await independent proof review.
+  Lean verifies the scalar inequalities A6.29, A6.33 and A6.36.
+
+- **Normalized cubic tail.** A8.61 gives a reviewed written bound of log n ≥ 13500
+  (in particular, n ≥ 2^20000) for excluding n!/4 = u³(u³±1), u ≥ 2.
+  It averages the third-derivative estimates over all nonzero separations in
+  Vaughan's identity. A8.62 checks its final scalar inequality in Lean. The
+  earlier two-band argument A8.54 has also received independent AI review.
+  A7.7–A8.49 give a separate qualitative result for exponents k≥3.
+
+- **Cubic local obstructions.** Lifting the forced divisor gives a complete
+  test for each individual n≥4. Moduli D² or D³ eliminate the nine A8.56
+  candidates (A8.57–A8.59). At n=p−2 and p−3 the cubic Wilson congruence
+  excludes both indices for a set of primes of density 5/9 (A8.60).
+  The interval between the finite searches and the analytic bound remains open.
+
+- **Doubled case.** Write N=n!/4=AW², with A the product of the full prime-power
+  blocks of odd exponent. A solution N=t²(t²−1) must have z=W/t with
+  W²=Az⁴+z². For all sufficiently large n, the residue of W² modulo an
+  initial product of odd-exponent blocks recovers the only possible z². The
+  largest prime needed is at most n^ε eventually for every fixed ε>0.
+  The analytic argument passed a separate AI review. Two computations and
+  a certificate modulo 457 leave only n=7 through 10,000. Eventual
+  exclusion by this method remains open.
+  [Proof and finite comparison](branches/B-modular.md#b828-recovering-the-omitted-cofactor-from-small-primes-derived)
+
+- **Connections to other fields (T).** The largest pair of consecutive smooth integers
+  gives a precise bound that would imply finiteness, and Lehmer’s table recovers
+  the exclusion for $23\le n\le42$. Writing $n!=du^3$ gives a prescribed point on
+  a Mordell curve and a rational cube-sum condition. The group-order analogue
+  $|\mathrm{GL}_2(\mathbb F_q)|+1$ is square exactly at $q=3$.
+  [Proofs, worked examples and open questions](branches/T-cross-field-connections.md)
+  · [Takeda’s classification for polynomial factorials](branches/F-models.md#f41-takedas-polynomial-analogue)
 
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;
@@ -38,13 +128,14 @@ passed an independent hostile-referee review.
   methods agree on 101,335 valuation candidates with q > 2ceil(log₂ n); tests at
   7, 11, 13, 17 leave none. The implication uses A8.24–A8.25, which are checked in Lean.
 
-- **Cubic normalized neighbors (computed filter):** through n = 10^6, two integer-only
-  capacity scans leave the same nine indices, all below 350, and exact residual checks
-  find none. The finite exclusion uses A8.20, the case q = 3 of the Lean-checked A8.29–A8.30
-  (not yet stated as its own Lean corollary); the unrestricted conjecture remains open.
+- **Cubic normalized neighbors (computed filter):** through n = 10^8, two exact
+  C++ valuation scans agree on all three candidate lists, leaving 225 cube-capacity
+  survivors (maximum 882902), 17 linear-capacity survivors, and nine joint indices,
+  all below 350. Both exact residual checks are empty (A8.56). The finite exclusion
+  uses the q = 3 case of Lean-checked A8.29–A8.30; the unrestricted conjecture remains open.
 
-- **Open:** the conjecture itself, and even whether there are finitely many solutions.
-- **Checked in Lean:** no other solution up to n = 1000 (P3); for n ≥ 32 a square below
+- **Open:** the exact classification under the working hypothesis, and unconditional finiteness.
+- **Other Lean results:** for n ≥ 32 a square below
   the root m cannot be closer than n/2 + 1 unless at distance 0 or 1 (A10.16); two
   exclusion criteria from primes near 2n (B7.2; that each applies infinitely often is
   Dirichlet's theorem, not part of the Lean statement); lemmas about the factors, the Pell
@@ -66,7 +157,9 @@ passed an independent hostile-referee review.
   dividing n!. If n ≥ 7,000,000 and n! = x³ ± y³ for positive integers x,y,
   then gcd(x,y) < G exp(−n/10), unconditionally. The proof uses the primes
   congruent to 2 modulo 3 that must divide the sum or difference of the
-  reduced bases. E1.6–E1.10 passed two independent AI proof reviews (ChatGPT and
+  reduced bases. Under abc, E1.9 also bounds the upper limit of
+  $\log(G/\gcd(x,y))/n$ by $1-(\log 3)/3$ along any unbounded sequence of
+  such representations. E1.6–E1.10 passed two independent AI proof reviews (ChatGPT and
   Claude) and have no Lean declarations. [Proof and explicit constants](branches/E-geometry.md#e19-the-common-divisor-in-cubic-representations)
 - **Probability:** two explicit models give the chance at n of roughly 1/(2√n!) or
   2^π(n)/√n! (branch I). These are model outputs (the analysis behind them is unreviewed),
@@ -92,16 +185,16 @@ passed an independent hostile-referee review.
   local tests at primes up to n cannot distinguish the four-factor family (unreviewed).
 - **Elsewhere (branch S):** another repository states in Lean that a 27-state Turing
   machine halts exactly if there is a further solution (read, not built here).
-- **Other branches:** a counting bound from the literature (C5.1), a refuted approach
-  (D3.3), other models (F) and a list of blocked approaches (G). A search up to n = 10¹⁵ is reported
+- **Other branches:** a refuted approach (D3.3), other models (F) and a list of
+  blocked approaches (G). A search up to n = 10¹⁵ is reported
   elsewhere and was not repeated here (P2).
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or found by computation
   (branch H).
-- **Earlier computations, now heuristic:** no other solution up to n = 100000 (P4); none
+- **Earlier computations, now heuristic:** no further solution
   for 10¹⁵ < n ≤ 10¹⁵ + 10000 (I5.1); for n ≥ 383 no solution has a square w² with
   m − w² from 2 to 10⁸, or w² − m in that range and not of the form u² ± 1 (A10.17);
-  neighbors near perfect powers up to n = 2^256 (A8.18). For these and 41 other claims,
+  neighbors near perfect powers up to n = 2^256 (A8.18). For these and other claims,
   scripts of the computation were removed on 2026-12-07, so two methods no longer stand in
   the repository; each becomes `computed` again when two methods reproduce it.
 - **Claimed but not verified:** large solutions have Pell index 1 or 2 (A6.14);
@@ -112,9 +205,9 @@ passed an independent hostile-referee review.
 
 ### Where to look next
 
-An effective cubic exclusion for the normalized neighbors, and a lower bound on the weight
-that every vector of the doubled case's matrix must omit. This is a judgment, not a
-probability.
+Can the finite cubic exclusions through $10^8$ be connected to the explicit tail
+in A8.61? In the doubled Pell case, can the lower bounds on the blocks omitted by
+a matrix vector exclude the remaining indices? [Cubic bounds](branches/A-arithmetic.md) · [Doubled case](branches/B-modular.md)
 
 ## How it is organized
 
@@ -128,7 +221,7 @@ The rules are in the workspace's `rules/mathematics.md`. In short:
 | `lean/` | The Lean 4 project. One theorem per file, in a tree that follows the index |
 | `ai/` | Dense digests for AI sessions: `DIGEST.md` for the whole project, `<ID>.md` per claim |
 | `parking-lot.md` | Side findings and dropped ideas |
-| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, `latex_to_md.py` (a paper's LaTeX source to bare-bones Markdown for AI sessions), and the scripts that reproduce the computations |
+| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, `latex_to_md.py` (a paper's LaTeX source to bare-bones Markdown for AI sessions), `digest_progress.py` (progress of the paper digests in `docs/reference/papers/`, made by its `PROTOCOL.md`), and the scripts that reproduce the computations |
 | `src/brocard_tools/` | The `claims` command and the project check |
 | `docs/` | How to work here (`guides/research-prompts.md`) and the literature index (`reference/literature.md`) |
 | `tests/` | Tests of the tooling |

@@ -1,0 +1,17 @@
+key = "L043"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "D. Berend, J. E. Harmse (1993), Gaps between consecutive divisors of factorials. https://doi.org/10.5802/aif.1348"
+title = "Gaps between consecutive divisors of factorials"
+doi = "10.5802/aif.1348"
+url = "https://aif.centre-mersenne.org/item/10.5802/aif.1348.pdf"
+license = "terms of the source page (see url)"
+pages = "L043-berend-1993.pdf, 16 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-16"
+from_file = "L043-berend-1993.pdf"
+sha256 = "e0f8297aba965f42151c8b9aa34b66b6f166211c3a66e777d845ed7a67fc1661"

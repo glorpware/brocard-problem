@@ -1,0 +1,17 @@
+key = "L023"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Stevenhagen (1995), Rédei-matrices and applications, in Number Theory (Paris 1992–1993), 245–260. https://doi.org/10.1017/CBO9780511661990.015"
+title = "Rédei-matrices and applications"
+doi = "10.1017/CBO9780511661990.015"
+url = "owner's download, 2026-12-08 (stevenhagen1995.pdf)"
+license = "terms of the source page (see url)"
+pages = "L023-stevenhagen-1995.pdf, 16 pages"
+sha256 = "65e4683eec7ae182d19884495176781c7be1ee490b338c8090309f59bc9025a4"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-16"
+from_file = "L023-stevenhagen-1995.pdf"

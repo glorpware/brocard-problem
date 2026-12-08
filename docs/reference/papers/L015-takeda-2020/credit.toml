@@ -1,0 +1,18 @@
+key = "L015"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "W. Takeda (2021), On the finiteness of solutions for polynomial-factorial Diophantine equations, Forum Math. 33, 361–374. https://doi.org/10.1515/forum-2020-0138"
+title = "On the finiteness of solutions for polynomial-factorial Diophantine equations"
+doi = "10.1515/forum-2020-0138"
+arxiv = "1903.01076v3"
+url = "https://arxiv.org/pdf/1903.01076"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L015-takeda-2020.pdf, 21 pages"
+sha256 = "78ce8e7c028bf74c790a3069f5eafd37d02b6191d1f797447e8254e6d8cc9eab"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-21"
+from_file = "L015-takeda-2020.pdf"

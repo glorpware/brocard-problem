@@ -1,0 +1,16 @@
+key = "L070"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "R. F. Lukes, C. D. Patterson, H. C. Williams (1996), Some results on pseudosquares. https://cr.yp.to/bib/1996/lukes.pdf"
+title = "Some results on pseudosquares"
+url = "https://cr.yp.to/bib/1996/lukes.pdf"
+license = "terms of the source page (see url)"
+pages = "L070-lukes-1996.pdf, 12 pages"
+sha256 = "61383d62eb464a9510ac517f75a7f2e8dc5201d64bbc7fcc3981beb359071b5c"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-12"  # pages covered, e.g. "1-12"
+from_file = "L070-lukes-1996.pdf"

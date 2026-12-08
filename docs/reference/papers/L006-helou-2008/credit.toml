@@ -1,0 +1,17 @@
+key = "L006"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "C. Helou, L. Haddad (2008), A note on a problem of Brocard–Ramanujan, Ramanujan J. 17, 155–161. https://doi.org/10.1007/s11139-008-9139-8"
+title = "A note on a problem of Brocard-Ramanujan"
+doi = "10.1007/s11139-008-9139-8"
+url = "owner's download, 2026-12-08 (helou2008.pdf)"
+license = "terms of the source page (see url)"
+pages = "L006-helou-2008.pdf, 7 pages"
+sha256 = "93858dd6345cd9d37a1c6c678126de9cbe4f6561ad7498ce37d6586513bf1ec8"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-7"
+from_file = "L006-helou-2008.pdf"

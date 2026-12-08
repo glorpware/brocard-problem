@@ -1,0 +1,17 @@
+key = "L096"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "Feng Qi (2014), Integral representations and complete monotonicity related to the remainder of Burnside's formula. https://arxiv.org/abs/1403.0278"
+title = "Integral representations and complete monotonicity related to the remainder of Burnside's formula for the gamma function"
+arxiv = "1403.0278v1"
+url = "https://arxiv.org/pdf/1403.0278"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L096-qi-2014.pdf, 15 pages"
+sha256 = "7fd188d19d641ef331e3f447214030d84155ed246ececa44d9280e3a9d35c6d9"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-15"  # pages covered, e.g. "1-12"
+from_file = "L096-qi-2014.pdf"

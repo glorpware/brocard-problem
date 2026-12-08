@@ -1,0 +1,17 @@
+key = "L026"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "J. W. Sander (1992), Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430, 1–20. Theorem 3, p. 14. https://d-nb.info/1211032906/34"
+title = "Prime power divisors of binomial coefficients, J. Reine Angew"
+doi = "10.1515/crll.1992.430.1"
+url = "https://d-nb.info/1211032906/34"
+license = "terms of the source page (see url)"
+pages = "L026-sander-1992.pdf, 20 pages"
+sha256 = "d50c8b7111b31fd064931e2dc9db1f15b3686fd2395a1e8259a1d86c4fe079e6"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-20"
+from_file = "L026-sander-1992.pdf"

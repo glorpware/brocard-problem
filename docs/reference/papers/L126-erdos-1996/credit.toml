@@ -1,0 +1,17 @@
+key = "L126"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Erdős, S. W. Graham, A. Ivić, C. Pomerance (1996), On the number of divisors of n!. https://dl.icdst.org/pdfs/files/98e16d374e79328ceac72268b7d51b01.pdf"
+title = "On the number of divisors of n!"
+doi = "10.1007/978-1-4612-4086-0_19"
+url = "owner's download, 2026-12-08 (10.1007@978-1-4612-4086-019.pdf)"
+license = "terms of the source page (see url)"
+pages = "L126-erdos-1996.pdf, 19 pages"
+sha256 = "694f6b224d2c617f65d01abf45da817e78307b11767dd23705f15e63e2c176f6"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-19"
+from_file = "L126-erdos-1996.pdf"

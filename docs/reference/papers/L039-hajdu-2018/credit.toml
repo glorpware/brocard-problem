@@ -1,0 +1,17 @@
+key = "L039"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "L. Hajdu, Á. Papp (2018), On asymptotic density properties of the sequence of factorials. https://doi.org/10.4064/aa170410-21-8"
+title = "On asymptotic density properties of the sequence $(n!)_{n=0}^\\infty $"
+doi = "10.4064/aa170410-21-8"
+url = "https://math.unideb.hu/sites/default/files/inline-files/factsqp_revised.pdf (authors' department; revised manuscript, not the typeset journal version)"
+license = "terms of the source page (see url)"
+pages = "L039-hajdu-2018.pdf, 25 pages"
+sha256 = "60cac2759469784782b4f848bb8d7157c3fa82ffa72c2d20d1b281e882f1aa05"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-25"  # pages covered, e.g. "1-12"
+from_file = "L039-hajdu-2018.pdf"

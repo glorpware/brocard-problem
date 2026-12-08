@@ -1,0 +1,17 @@
+key = "L022"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Erdős, J. L. Selfridge (1975), The product of consecutive integers is never a power, Illinois J. Math. 19, 292–301"
+title = "The product of consecutive integers is never a power, Illinois J. Math"
+doi = "10.1215/ijm/1256050816"
+url = "owner's download, 2026-12-08 (1256050816.pdf)"
+license = "terms of the source page (see url)"
+pages = "L022-erdos-1975.pdf, 10 pages"
+sha256 = "3ec3f1ed19f68e173a8ad384ca1e781a8b51be3c32498e124b5690e2773b9219"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-10"
+from_file = "L022-erdos-1975.pdf"

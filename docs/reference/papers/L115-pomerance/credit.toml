@@ -1,0 +1,16 @@
+key = "L115"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "C. Pomerance, notes on the AKS test (Brun–Titchmarsh inequality, Lemma 11.1). https://math.dartmouth.edu/~carlp/aks102309.pdf"
+title = "notes on the AKS test"
+url = "https://math.dartmouth.edu/~carlp/aks102309.pdf"
+license = "terms of the source page (see url)"
+pages = "L115-pomerance.pdf, 47 pages"
+sha256 = "9cabf9eb463f6bc577db5aaa9b9f8c1ac87192ca9b684e91f11200b197fa5c5e"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-47"
+from_file = "L115-pomerance.pdf"
