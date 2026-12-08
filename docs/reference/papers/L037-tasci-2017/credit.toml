@@ -1,0 +1,16 @@
+key = "L037"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "D. Taşçı, E. Sevgi (2017), Pell and Pell–Lucas numbers associated with the Brocard–Ramanujan equation. https://dergipark.org.tr/en/download/article-file/386533"
+title = "Pell and Pell–Lucas numbers associated with the Brocard–Ramanujan equation"
+url = "https://dergipark.org.tr/en/download/article-file/386533"
+license = "terms of the source page (see url)"
+pages = "L037-tasci-2017.pdf, 4 pages"
+sha256 = "2884096fbc9b6b63394785c83399fb30f3476c4ab77e4367426ac51194689bc8"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-4"
+from_file = "L037-tasci-2017.pdf"
