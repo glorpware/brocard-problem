@@ -1,0 +1,17 @@
+key = "L069"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "C. Pomerance, I. E. Shparlinski, On pseudosquares and pseudopowers, §1.1. https://math.dartmouth.edu/~carlp/PDF/pseudonew2.pdf"
+title = "On Pseudosquares and Pseudopowers"
+arxiv = "0712.1081v2"
+url = "https://math.dartmouth.edu/~carlp/PDF/pseudonew2.pdf"
+license = "arXiv (no license recorded)"
+pages = "L069-pomerance-2007.pdf, 16 pages"
+sha256 = "25ddfbeeee2134c77a5b09c619fc815897cfe219492bd336eba135a94bdd67e7"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-16"  # pages covered, e.g. "1-12"
+from_file = "L069-pomerance-2007.pdf"
