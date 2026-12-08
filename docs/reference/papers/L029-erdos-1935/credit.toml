@@ -1,0 +1,17 @@
+key = "L029"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Erdős (1935), Über die Primzahlen gewisser arithmetischer Reihen"
+title = "Über die Primzahlen gewisser arithmetischer Reihen"
+doi = "10.1007/BF01201368"
+url = "https://users.renyi.hu/~p_erdos/1935-10.pdf"
+license = "terms of the source page (see url)"
+pages = "L029-erdos-1935.pdf, 19 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-19"
+from_file = "L029-erdos-1935.pdf"
+sha256 = "cf99799e70979b2fb8bb5dd99be93715edf1a9ecf0c5d116849bbb409c6cd2c2"
