@@ -1,4 +1,4 @@
-L086 | pp 1-61 of 110 | partial
+L086 | pp 1-93 of 110 | partial
 
 # Brocard's problem and variations
 
@@ -89,6 +89,27 @@ Theorem 4.5 [27]. ABC implies the Catalan equation has only finitely many soluti
 
 [p. 56] Proposition 4.7 [21]. For P(X)∈Z[X] of degree d>=2, assuming ABC, P(x)=n! has only finitely many solutions (x,n) (integer x,n, n>0 as stated immediately before the proposition).
 
+[p. 62–63] §5.1. Erdős–Obláth [13] exclude n!=x^4-y^4 for sufficiently large n by a prime-distribution argument; Pollack–Shapiro [30] exclude every positive-integer solution of n!=x^4-1 (proved in §5.4).
+[p. 65] Lemma 5.1. Define Q(x) by (5.3.2). For all x>=10^4, Q(x)/x<=4/π^2+0.0075=β.
+[p. 67] Lemma 5.2. For any real x>=1, |sum_(n<=x) χ(n)/n-L1|<1/x.
+[p. 68] Lemma 5.3. For all x>=10^4, L1 sum_(n<=x) χ(n)μ(n)/n>=1-β, β from (5.3.3).
+[p. 70] Lemma 5.4. For all integers x>=10^4, (1/x)sum_(n<=x,(n,2)=1)|μ(n)|log(x/n)<=β+0.0075.
+[p. 71] Lemma 5.5. M=sum_(n=1..inf) χ(n)log n/n converges and |M-sum_(n<=x) χ(n)log n/n|<log x/x for all real x>=e.
+[p. 71] Lemma 5.6. For all integers x>=e*10^4, sum_(n<=x) Λ(n)χ(n)/n<=0.277.
+[p. 73] Lemma 5.7. For all integers x>=e*10^4, 2 sum_(n<=x,n≡1 mod 4) Λ(n)/n<=sum_(n<=x) Λ(n)/n-0.41609.
+[p. 74] Lemma 5.8. For all integers x>=e*10^4, 2 sum_(n<=x,n≡1 mod 4) Λ(n)/n<=(1/x)sum_(n<=x){x/n}Λ(n)+log(x!)/x-0.41609.
+[p. 75] Lemma 5.9. If n!+1=x^4 and n>=e*10^4, (1/n)sum_(m<=n){n/m}Λ(m)>=0.854.
+[p. 77–81] §5.4. n!=x^4-1 has no solutions in positive integers, by excluding n>=27182.8 analytically and n<=27182 computationally and by hand.
+[p. 82] Lemma 5.10. If odd prime p divides x^4+1, p≡1 (mod 8).
+[p. 82] Theorem 5.11. n!=x^8-1 has no solutions in positive integers (n,x).
+[p. 83–84] Author concludes from the literature reviewed that n!+1=x^m has no solutions for m>=3, leaving m=2, with at least three solutions.
+
+[p. 86] Example 6.1. P(x)=x^2-3: P(x)=n! has finitely many solutions, only (3,3) in the indicated positive-integer range.
+[p. 87] Theorem 6.1 [2]. If P∈Z[X] irreducible over Q and deg P>=2, P(x)=n! has only finitely many solutions.
+[p. 89] Example 6.2. n!=x(x^2+1) has finitely many solutions.
+[p. 90] Theorem 6.2 [2]. Let Q∈Z[x] be any factor of P, S(Q)={p:Q(x)≡0 (mod p) has a solution} ⊆ P (set of primes). If d(S(Q))<deg Q/deg P, then P(x)=n! has only finitely many solutions.
+[p. 93] §6.3.2 (unnumbered result). If P is divisible by Φ_m and deg P<φ(m)^2, P(x)=n! has finitely many solutions. For P=x^m-1 this gives finiteness if m<φ(m)^2; only m=1,2,4,6 fail that inequality, and m=6 follows by a different factor.
+
 ## Notation
 
 [p. 11] §1.3. N positive integers; Z[X] integer-coefficient polynomials; (a_1,...,a_n) gcd; (a|n) Jacobi symbol; binom(a,b) binomial coefficient; O,o big/little O; B Mertens constant; □ arbitrary square; f(x) ≪ g(x) asymptotic upper bound; floor(x), {x}, ceil(x) integer part, fractional part, ceiling; sf(A) square-free part of A.
@@ -103,6 +124,17 @@ T(n,a,b)=prod_(q≡b mod a) q^α_q(n). [note: the accompanying description says 
 [p. 52] R(n), q(a,b,c), rad(f) as previously defined; q is quality, not a prime in the abc discussion.
 
 [p. 56–61] P(X)=a_0 X^d+a_1 X^(d-1)+...+a_d; c=d^d a_0^(d-1); y=a_0 dx; b_i=d^i a_0^(i-1)a_i; z=y+a_1; Q(X)=X^d+c_2 X^(d-2)+...+c_d. C_i (i=1,2,...) positive constants depending directly or indirectly only on coefficients a_i. Q_1=Q-X^d, j largest i with c_i!=0, Q_2=Q_1/X^(d-j), D=gcd(z^j,Q_2(z)).
+
+[p. 63–64] §5.2. Dirichlet character χ:Z->C is completely multiplicative of fixed modulus k>1, χ(n)=0 when (n,k)!=1, |χ(n)|=1 otherwise, and χ(n+k)=χ(n). Dirichlet L(s,χ)=sum_(n>=1) χ(n)/n^s for Re(s)>1. In Chapter 5 use k=4 and real χ, with χ(n)=0 for even n, 1 for n≡1 mod 4, -1 for n≡3 mod 4.
+(5.2.1) L1=sum_n χ(n)/n=π/4.
+[p. 65] Q(x)=sum_(n<=x,(n,2)=1)|μ(n)|; β=4/π^2+0.0075; {z}=z-floor(z).
+[p. 71] M=sum_(n>=1)χ(n)log n/n.
+[p. 75] α_p=ν_p(n!); Λ(m) von Mangoldt function as above.
+[p. 78] ψ(x)=sum_(p^α<=x)log p=sum_(m<=x)Λ(m).
+[p. 90–91] P denotes either polynomial or set of primes in source notation; S(Q)={p:Q(x)≡0 (mod p) soluble}, π(x,A)=#primes<=x in A.
+(6.3.1) d(A)=lim_(x->inf) π(x,A)/π(x) when limit exists.
+ψ_1(N,M)=prod_(p∈M∩P) p^ν_p(N).
+[p. 93] Φ_m is the mth cyclotomic polynomial, irreducible over Q with integer coefficients, divides x^m-1 but no x^k-1 for positive k<m; for prime m, Φ_m=1+x+x^2+...+x^(m-1)=sum_(i=0..m-1)x^i.
 
 ## Proofs
 
@@ -397,6 +429,215 @@ T(n,a,b)=prod_(q≡b mod a) q^α_q(n). [note: the accompanying description says 
 - log(n!)<C_1+d log|z|<C_9 n+C_11, C_11=C_1+C_10 <= (4.4.9),(4.4.24).
 - Stirling n log n-n<log(n!) gives n log n-n<C_9 n+C_11 => n<C_12, |z|<C_13. Hence n,z bounded, only finitely many integer (x,n) solving (4.4.1).
 
+[p. 62] §5.1. Fourth-power difference argument (outline of [13]).
+(5.1.1) n!=x^4-y^4.
+- n!=(x^2+y^2)(x^2-y^2); B_2=x^2+y^2<=2T(n,4,1), B_1=x^2-y^2>=2^(α_2(n)-1)T(n,4,3), as stated.
+- B_1<B_2 => 2^α_2(n) T(n,4,3)<4T(n,4,1).
+[p. 63]
+(5.1.2) n log 2-log(8n)<n sum_(q^r<=n)χ(q^r)log q/q^r + sum_(q≡3 mod 4,q^r<=n)log q.
+- [omitted: intermediate derivation of (5.1.2), p. 63; source itself says "after some more work" without supplying it.]
+- First sum negative for sufficiently large n as asserted, second sum approximately n/2 => contradiction for large n, since log 2>1/2.
+(5.1.3) n!=x^4-1.
+- Special case of (5.1.1); finiteness but no explicit bound from [13], so use [30].
+(5.1.4) sum_(q^r<=n) χ(q^r)log q/q^r=-(log 3/3-log 5/5)-(log 7/7-log 9/9)-...<0, illustration in source. [note: log 9 should correspond to log 3 in prime-power weight; the grouping and strict negativity for arbitrary n are not established by this display. Later (5.3.18) proves a positive upper bound, not negativity.]
+
+[p. 64] §5.2. Evaluation of L1, (5.2.1).
+- π/4=arctan(1)=int_0^1 dx/(1+x^2)=int_0^1 (sum_(k=0..n)(-1)^k x^(2k)+(-1)^(n+1)x^(2n+2)/(1+x^2)) dx.
+- =sum_(k=0..n)(-1)^k/(2k+1)+(-1)^(n+1)int_0^1 x^(2n+2)/(1+x^2) dx.
+- 0<int_0^1 x^(2n+2)/(1+x^2) dx<int_0^1 x^(2n+2) dx=1/(2n+3)->0, n->inf. Hence sum_(k>=0)(-1)^k/(2k+1)=π/4.
+
+[p. 65] §5.3.1. Goal:
+(5.3.1) L1 sum_(n<=x) χ(n)μ(n)/n>=C for sufficiently large x.
+
+Lemma 5.1.
+(5.3.2) Q(x):=sum_(n<=x,(n,2)=1)|μ(n)|.
+(5.3.3) Q(x)/x<=4/π^2+0.0075=β, x>=10^4.
+- |μ(n)|=sum_(d^2|n)μ(d); sum over odd n gives Q(x)=sum_(d<=sqrt(x),(d,2)=1) μ(d)(floor(x/d^2)-floor(x/(2d^2))).
+- |{z}-{z/2}|<=1/2.
+- [p. 66] Q(x)=(x/2)sum_(d<=sqrt(x),d odd) μ(d)/d^2 - sum_(d<=sqrt(x),d odd) μ(d)({x/d^2}-{x/(2d^2)}).
+(5.3.4) Q(x)<=(x/2)sum_(d<=sqrt(x),d odd) μ(d)/d^2+Q(sqrt(x))/2. [note: intermediate line uses sum μ(d) rather than sum |μ(d)| in bounding the error; final Q(sqrt(x)) is the intended bound.]
+- Let S=sum_(d>=1,d odd) μ(d)/d^2. Subtract even terms from sum_(d>=1) μ(d)/d^2=1/ζ(2)=6/π^2; μ(2d)=-μ(d) for odd d, μ(2d)=0 for even d. Thus S=6/π^2+S/4=8/π^2.
+(5.3.5) sum_(d<=sqrt(x),d odd) μ(d)/d^2=8/π^2-sum_(d>sqrt(x),d odd) μ(d)/d^2.
+[p. 67]
+(5.3.6) |sum_(d>sqrt(x),d odd) μ(d)/d^2|<=2 int_(sqrt(x))^inf Q(u)/u^3 du <= Theorem 1.5 (Abel identity), as stated.
+(5.3.7) Q(x)/x<=4/π^2+int_(sqrt(x))^inf Q(u)/u^3 du+Q(sqrt(x))/(2x) <= (5.3.4)–(5.3.6).
+- Use Q(u)<=u/2 for u>=4, as stated.
+(5.3.8) Q(x)/x<=4/π^2+3/(4sqrt(x)).
+- For x>=10^4, 3/(4sqrt(x))<=0.0075 => (5.3.3). [note: Q(u)<=u/2 for all real u>=4 is not true, e.g. u=7; the source does not prove this estimate. Lemma 5.4 also invokes (5.3.8) for small d.]
+
+[p. 67–68] Lemma 5.2.
+(5.3.9) |sum_(n<=x)χ(n)/n-L1|<1/x, x>=1.
+- Tail equals |π/4-sum_(n<=floor(x))χ(n)/n|=|π/4-1+1/3-...±χ(floor(x))/floor(x)|<=1/(floor(x)+1)<1/x <= alternating series test.
+- Therefore (5.3.9).
+
+[p. 68] Lemma 5.3.
+(5.3.10) L1 sum_(n<=x)χ(n)μ(n)/n>=1-β, x>=10^4.
+- Define α(n)=χ(n)/n (completely multiplicative), G(x)=sum_(n<=x)χ(n)/n, F(x)=1 (source calls it identity function).
+(5.3.11) F(x)=sum_(n<=x)μ(n)α(n)G(x/n)=sum_(n<=x)(χ(n)μ(n)/n)sum_(m<=x/n)χ(m)/m=1 <= Theorem 1.8.
+- [p. 69] (5.3.9) bounds G(x/n)-L1 in absolute value by n/x, giving sum_(n<=x)(χ(n)μ(n)/n)G(x/n)<=L1 sum_(n<=x)χ(n)μ(n)/n+(1/x)sum_(n<=x,(n,2)=1)|μ(n)|=L1 sum_(n<=x)χ(n)μ(n)/n+Q(x)/x<=L1 sum_(n<=x)χ(n)μ(n)/n+β <= (5.3.3). [note: the source's intermediate signed-error terms omit absolute values.]
+(5.3.12) 1-β<=L1 sum_(n<=x)χ(n)μ(n)/n <= (5.3.11).
+
+[p. 70] §5.3.2. Lemma 5.4.
+(5.3.13) (1/x)sum_(n<=x,n odd)|μ(n)|log(x/n)<=β+0.0075, integer x>=10^4.
+- f(n)=|μ(n)| for odd n, sum_(n<=x,n odd) f(n)=Q(x); g(n)=log n.
+(5.3.14) Q(x)log(1+1/x)+sum_(n<=x,n odd)|μ(n)|log(x/n)=sum_(d=1..x)Q(d)log(1+1/d) <= Theorem 1.9 for positive integer x (equality).
+- log(1+t)<=t for 0<t<=1 => sum_(d=1..x) Q(d)log(1+1/d)<=sum_(d=1..x)Q(d)/d.
+(5.3.15) sum_(n<=x,n odd)|μ(n)|log(x/n)=sum_(d=1..x-1)Q(d)log(1+1/d)<sum_(d=1..x)Q(d)log(1+1/d)<=sum_(d=1..x)Q(d)/d.
+- [p. 71] For x>=10^4, sum_(d=1..x)Q(d)/d<=sum_(d=1..x)(4/π^2+3/(4sqrt(d)))<=4x/π^2+(3/2)sqrt(x)<=x(β+0.0075) <= (5.3.8), sum_(d<=x)d^(-1/2)<=2sqrt(x). Hence (5.3.13); source refers to (5.2.11).
+
+[p. 71] Lemma 5.5.
+(5.3.16) M=sum_(n=1..inf)χ(n)log n/n.
+(5.3.17) |M-sum_(n<=x)χ(n)log n/n|<log x/x, real x>=e.
+- log n/n>=0, ->0 and decreasing for n>=e. Nonzero χ-terms alternate. By Leibniz test, remainder <log(floor(x)+1)/(floor(x)+1)<log x/x. Hence convergence and (5.3.17).
+
+[p. 71] Lemma 5.6.
+(5.3.18) sum_(n<=x)Λ(n)χ(n)/n<=0.277, integer x>=e*10^4.
+- Λ(n)=sum_(d|n)μ(d)log(n/d).
+[p. 72]
+(5.3.19) sum_(n<=x)Λ(n)χ(n)/n=sum_(d<=x)(μ(d)χ(d)/d)sum_(m<=x/d)χ(m)log m/m.
+- For z<=e, sum_(m<=z)χ(m)log m/m=0, so only d<=x/e contribute. (5.3.17) gives inner sum <M+log(x/d)/(x/d).
+(5.3.20) sum_(n<=x)Λ(n)χ(n)/n<M sum_(d<=x/e) μ(d)χ(d)/d+(1/x)sum_(d<=x/e,(d,2)=1)|μ(d)|log(x/d). [note: use absolute-value error from (5.3.17) to justify sign-changing coefficients; source intermediate line only uses upper bound.]
+- Apply (5.3.10) at x/e>=10^4 to first sum with M<0, and (5.3.13) at x to bound nonnegative second sum.
+(5.3.21) sum_(n<=x)Λ(n)χ(n)/n<=(M/L1)(1-β)+β+0.0075.
+- Source says M<0 follows from (5.1.4); independent numerical estimate below is for M itself.
+- 3.1415924<=π<=3.1415928.
+(5.3.22) 0.7853981<=L1<=0.7853982.
+(5.3.23) M<-0.192 (conservative including rounding errors, [30]).
+- [p. 73] 0.40528470<=4/π^2<=0.40528476 => 0.41278470<=β<=0.41278476, 1-β>=0.58721524.
+(5.3.24) sum_(n<=x)Λ(n)χ(n)/n<=(M/L1)(1-β)+β+0.0075<=0.277.
+
+[p. 73] Lemma 5.7.
+(5.3.25) 2 sum_(n<=x,n≡1 mod 4)Λ(n)/n<=sum_(n<=x)Λ(n)/n-0.41609, integer x>=e*10^4.
+- 2 sum_(n<=x,n≡1 mod 4)Λ(n)/n=sum_(n<=x,(n,2)=1)Λ(n)/n+sum_(n<=x)χ(n)Λ(n)/n.
+- First term=sum_(n<=x)Λ(n)/n-(1/2+1/2^2+...+1/2^α)log 2=sum_(n<=x)Λ(n)/n-log 2+log 2/2^α, where 2^α<=x (α largest such exponent implicit).
+- [p. 74] For x>=e*10^4, log 2/2^α<=0.000052. Apply (5.3.18): 2 sum_(n<=x,n≡1 mod 4)Λ(n)/n<=sum_(n<=x)Λ(n)/n-log 2+0.000052+0.277<=sum_(n<=x)Λ(n)/n-0.41609.
+
+[p. 74] Lemma 5.8.
+(5.3.26) 2 sum_(n<=x,n≡1 mod 4)Λ(n)/n<=(1/x)sum_(n<=x){x/n}Λ(n)+log(x!)/x-0.41609, integer x>=e*10^4.
+(5.3.27) log(x!)=sum_(n<=x)Λ(n)floor(x/n), positive integer x.
+- Replace floor(x/n)=x/n-{x/n}: log(x!)=x sum_(n<=x)Λ(n)/n-sum_(n<=x){x/n}Λ(n).
+(5.3.28) sum_(n<=x)Λ(n)/n=log(x!)/x+(1/x)sum_(n<=x){x/n}Λ(n).
+- Substitute in (5.3.25) => (5.3.26) (source misreferences (5.2.25), (5.2.24)).
+
+[p. 75] §5.3.3. Lemma 5.9.
+(5.3.29) (1/n)sum_(m<=n){n/m}Λ(m)>=0.854 if n!+1=x^4, n>=e*10^4.
+(5.3.30) n!=prod_(p<=n)p^α_p=(x^2-1)(x^2+1).
+(5.3.31) x^2-1>=2^(α_2-1)prod_(p<=n,p≡-1 mod 4)p^α_p.
+(5.3.32) x^2+1<=2 prod_(p<=n,p≡1 mod 4)p^α_p.
+- x odd for n>1, 2||x^2+1; odd prime factors of x^2+1 are 1 mod 4. Since x^2-1<=x^2+1, 2^(α_2-1)prod_(p<=n,p≡-1 mod 4)p^α_p<=2 prod_(p<=n,p≡1 mod 4)p^α_p.
+(5.3.33) (α_2-1)log 2+sum_(p<=n,p≡-1 mod 4)α_p log p<=log 2+sum_(p<=n,p≡1 mod 4)α_p log p.
+- Add sum_(p<=n,p≡1 mod 4)α_p log p and log 2; use (5.3.30).
+[p. 76]
+(5.3.34) log n!<=log 4+2 sum_(p<=n,p≡1 mod 4)α_p log p.
+- α_p=sum_(p^ν<=n)floor(n/p^ν)<=n sum_(p^ν<=n)1/p^ν => log n!<=log 4+2n sum_(p<=n,p≡1 mod 4)sum_(p^ν<=n)log p/p^ν.
+(5.3.35) log(n!)/n<=log 4/n+2(sum_(m<=n,m≡1 mod 4)Λ(m)/m-sum_(p≡-1 mod 4,p^(2ν)<=n)log p/p^(2ν)), since m≡1 mod 4 includes even powers of primes ≡-1 mod 4.
+- For n>=e*10^4, 2 sum_(p≡-1 mod 4,p^(2ν)<=n) log p/p^(2ν)>=2 sum_(p<=59,p≡-1 mod 4)log p/(p^2-1)-2 sum_(p<=59,p≡-1 mod 4,p^(2ν)>n)log p/p^(2ν).
+- [p. 77] Tail sum <= sum_(p<=59,p≡-1 mod 4,p^(2ν)>e*10^4)log p/p^(2ν); source writes <= sum_(p<=59,p≡-1 mod 4,p^(2ν)>e*10^4)log p/(e*10^4), then <sum_(p<=59,p≡-1 mod 4)log p/(e*10^4)<e^(-1)10^(-4)sum_(p<=59,p≡-1 mod 4)(1+1/(p^2-1))log p=e^(-1)10^(-4)sum_(p<=59,p≡-1 mod 4)(p^2/(p^2-1))log p<=0.00107. [note: intermediate tail estimates as printed omit the geometric-series justification; final expression includes the geometric factor.]
+- 2 sum_(p<=59,p≡-1 mod 4)log p/(p^2-1)>=0.44088.
+(5.3.36) 2 sum_(p≡-1 mod 4,p^(2ν)<=n)log p/p^(2ν)>=2 sum_(p<=59,p≡-1 mod 4)log p/(p^2-1)-sum_(p<=59,p≡-1 mod 4,p^(2ν)>n)log p/p^(2ν)>=0.438. [note: second sum in this display loses factor 2 present on p. 76; the numerical bound 0.438 is weaker than 0.44088-2*0.00107.]
+- (5.3.35),(5.3.36),(5.3.26) yield log(n!)/n<=log 4/n+(1/n)sum_(m<=n){n/m}Λ(m)+log(n!)/n-0.41609-0.438 <= (1/n)sum_(m<=n){n/m}Λ(m)+log(n!)/n-0.41609-0.438+0.00006.
+- Thus (1/n)sum_(m<=n){n/m}Λ(m)>=0.854.
+
+[p. 77–78] §5.4.1. No solutions of (5.1.3) for n>=27182.8. Derive contradiction to Lemma 5.9.
+- Fix r>=1 and n∈N.
+(5.4.1) n/(1+1/r)<m<n/(1+1/(r+1)).
+- Then 1+1/(r+1)<n/m<1+1/r.
+(5.4.2) {n/m}<=1/r.
+- Apply Chebyshev function ψ(x)=sum_(p^α<=x)log p=sum_(m<=x)Λ(m).
+(5.4.3) sum_(m<=n){n/m}Λ(m)<=sum_(r>=1)(1/r)(ψ(((r+1)/(r+2))*n)-ψ((r/(r+1))*n))+ψ(n/2).
+- RHS=1*(ψ(2n/3)-ψ(n/2))+(1/2)*(ψ(3n/4)-ψ(2n/3))+(1/3)*(ψ(4n/5)-ψ(3n/4))+...+ψ(n/2)=sum_(r>=1)ψ(((r+1)/(r+2))*n)/(r(r+1)).
+(5.4.4) sum_(m<=n){n/m}Λ(m)<=sum_(r>=1)ψ(((r+1)/(r+2))*n)/(r(r+1)).
+(5.4.5) ψ(x)<=Ax for all x>=x_0, assumed.
+- [p. 79] (r+1)/(r+2)>=2/3, hence for 2n/3>=x_0, sum_(r>=1)ψ(((r+1)/(r+2))*n)/(r(r+1))<=An sum_(r>=1)1/(r(r+2))=(An/2)sum_(r>=1)(1/r-1/(r+2))=(An/2)(1+1/2).
+(5.4.6) sum_(m<=n){n/m}Λ(m)<=3An/4.
+- Lemma 5.9: 0.854n<=sum_(m<=n){n/m}Λ(m)<=3An/4, n>=max{e*10^4,3x_0/2}.
+(5.4.7) 1.1386<=A.
+- Prime number theorem implies some x_0 with A<1.1386. Explicit estimate [20], x>=1:
+(5.4.8) ψ(x)<=(6/5)ax+(3 log x+5)(log x+1), a<=0.9213.
+- ψ(x)<=1.1056x+(3 log x+5)(log x+1)=[1.1056+(3 log x+5)(log x+1)/x]x.
+- [p. 80] For x>= (2/3)e*10^4, bracket <1.1386. Set x_0=(2/3)e*10^4. Then for n>=e*10^4=27182.8 (rounded), A<1.1386 contradicts (5.4.7). No solution in range.
+
+[p. 80] §5.4.2. No solutions of (5.1.3) for n<27182.8.
+(5.4.9) log(n!)/(2n)<=log 2/n+sum_(p<=n,p≡1 mod 4)(α_p/n)log p<=log 2/n+sum_(p<=n,p≡1 mod 4)log p/(p-1) <= (5.3.34), α_p/n<=(1/p+1/p^2+...)=1/(p-1).
+[p. 81] Stirling [36]:
+(5.4.10) log(n!)/n>(1+1/(2n))log(n+1)-1+((1/2)log(2π)-1)/n.
+(5.4.11) (1/2)(1+1/(2n))log(n+1)-0.5-0.734/n<log(n!)/(2n)<=sum_(p<=n,p≡1 mod 4)log p/(p-1).
+- Source writes (((1/2)log(2π)-1)/(2n))-log 2/n=-0.734/n (rounded). [note: (5.4.11) has subtracted log 2/n from lower bound but omits it from middle term; intended middle term is log(n!)/(2n)-log 2/n.]
+- For n>=18, (1/4)log(n+1)>=0.734.
+(5.4.12) (1/2)log(n+1)-0.5<sum_(p<=n,p≡1 mod 4)log p/(p-1), n>=18, necessary for solution as stated.
+- Mathematica verifies left > right for 18<=n<=27182; n<=17 checked by hand. No positive solutions for any n.
+
+[p. 82] §5.5. n!=x^8-1 covers n!=x^(2^m)-1 for m>=3 since x^(2^m)-1=(x^(2^(m-3)))^8-1.
+
+Lemma 5.10.
+(5.5.1) x^4≡-1 (mod p) if odd p|x^4+1.
+- (x^2)^2≡-1 (mod p) => (-1|p)=1 => p≡1 mod 4. Thus p≡1 or 5 mod 8.
+- Suppose p≡5 mod 8, p=5+8q. p does not divide x => x^(p-1)=x^(4+8q)≡1 mod p => (x^4)^(1+2y)≡1 mod p (source switches q to y).
+- By (5.5.1), -1=(-1)^(1+2y)≡1 mod p => p|2, p=2, contradiction. Hence p≡1 mod 8.
+
+[p. 82–83] Theorem 5.11.
+- Assume n>1 => x odd; x^8-1=(x^2-1)(x^2+1)(x^4+1). For odd p|x^2+1 or x^4+1, (-1|p)=(-1)^((p-1)/2)=1, iff p≡1 mod 4. Thus more than x^6 worth of prime powers belong to primes ≡1 mod 4 (heuristic motivating argument).
+- n!=x^8-1=(x^4-1)(x^4+1)=:B_1 B_2<B_2^2.
+- Odd p|B_2 => p≡1 mod 8; x odd => 2|x^4+1.
+- Source invokes Lemma 3.15 in form T(n,a)=prod_(s<=n/q_0) Ψ(n/s,a)<=A^((n/(a-1))sum_(s<=n/q_0)1/s)<=A^((n/(a-1))log(n/q_0)). [note: A=A_a, and final harmonic bound is missing +1 relative to (3.5.8).]
+- B_2<=2T(n,8). Stirling gives 2(n/e)^n<n! for n>=1.
+- a=8, q_0=17: 2n^n e^(-n)<n!<B_2^2<4T(n,8)^2<=4*16^((2n/7)(log n-log 17)).
+- Thus n log n-n<=log 2+n(log n-log 17) as written. Hence n<2. [note: replacing (2/7)log 16 by 1 in the log inequality needs the sign of log n-log 17 and a justified bound; the earlier §3.6 uses a different, +1-inclusive estimate. The present proof does not explicitly check n=1.]
+- Author claims no positive-integer solutions for all m>=3 in n!+1=x^m (restated from literature); m=2 remains.
+
+[p. 85] §6.1.
+(6.1.1) P(x)=n!.
+- Chapter 4 ABC-conditional result covers integer polynomial P of degree>=2; Chapter 6 gives unconditional finiteness for specific classes using [2].
+
+[p. 86] §6.2. Congruence obstruction.
+(6.2.1) P(x)≡0 (mod m).
+- Infinitely many solutions of P(x)=n! imply unbounded n (for nonconstant P) => (6.2.1) soluble for every positive m, equivalently every prime power m=p^k by CRT. If some m has no root, then no solutions for n>=m; finitely many solutions.
+- Example 6.1: x^2-3=n!; n>=5 => 5|n!, but x^2≡3 mod 5 impossible. For n<5 only (3,3) as stated.
+- For positive square-free A and odd prime p, (A|p)=(p|A) if A≡1 mod 4. [p. 87] (A|p)=(p|A) if A≡3 mod 4,p≡1 mod 4; (A|p)=-(p|A) if A≡3 mod 4,p≡3 mod 4.
+- Example A=13: (13|p)=(p|13), =1 for p≡1,3,4,9,10,12 mod 13; (13|5)=-1. No solution for n>=5, check n<5 gives none. See Table 6.1.
+
+[p. 87] Theorem 6.1. Quoted from [2], no general proof supplied in thesis. [omitted: full proof of Theorem 6.1, p. 87; not present in the source.]
+- Method also applies to some reducible P. (x^2-5)(x^2-6)(x^2-30)=n! finitely many solutions since no root mod 8=2^3, although soluble mod 2 (numerical check).
+- [p. 88] General P=(x^2-r)(x^2-s)(x^2-rs), each factor irreducible. For any prime p at least one of r,s,rs quadratic residue (source wording; if p divides one, zero is a root).
+(6.2.2) (x^2-r)(x^2-s)(x^2-rs)≡0 (mod p) soluble for every prime p.
+- Need check prime powers; linear factors from reducible quadratics excluded because they always give a root as stated.
+- [p. 89] r=2,s=7: (x^2-2)(x^2-7)(x^2-14)≡0 mod m soluble for prime powers except some powers of 2; hence finite factorial solutions. Source loosely says "any integer ... only except for p=2".
+- r=13,s=17: (x^2-13)(x^2-17)(x^2-221)≡0 mod m soluble for every positive integer m as asserted. This alone does not imply infinitely many factorial solutions: need check divisors of polynomial value also divide n! for candidates x satisfying all congruences m<=n.
+
+[p. 89–90] §6.3.1. Example 6.2: n!=x(x^2+1).
+- For large n, x approximately (n!)^(1/3), x^2+1 approximately (n!)^(2/3). x^2+1≡0 mod p soluble iff p≡1 mod 4 or p=2, by quadratic reciprocity.
+- Thus x^2+1 draws from roughly half the primes, but has size ~(n!)^(2/3); contradiction for sufficiently large n, heuristic explained rigorously by Theorem 6.2.
+
+[p. 90] Theorem 6.2 (Berend–Harmse [2]).
+- Q any factor of P, S(Q)={p:Q(x)≡0 mod p soluble}. Assume d(S(Q))<deg Q/deg P; d defined at (6.3.1).
+- If Q=P: d(S(P))<1 => some prime p has no root of P mod p. If p<n, P(x)=n! impossible, hence n<=p; finitely many solutions.
+- [p. 91] Otherwise take Q!=P, |x|->inf.
+(6.3.2) |Q(x)|~|P(x)|^(deg Q/deg P).
+(6.3.3) |Q(x)|-|P(x)|^(deg Q/deg P)=o(|P(x)|^(deg Q/deg P)).
+[note: for arbitrary nonmonic P,Q, (6.3.2) requires a leading-coefficient factor in general; source writes equivalence with constant 1.]
+(6.3.4) ψ_1(N,M):=prod_(p∈M∩P)p^ν_p(N), N∈N, M set of natural numbers.
+- For N=n!, M=S(Q), ψ_1(n!,S(Q))=prod_(p∈S(Q))p^ν_p(n!).
+(6.3.5) Q(x)|ψ_1(n!,S(Q)) when P(x)=n!.
+(6.3.6) ψ_1(n!,S(Q))=(n!)^(d(S(Q))+o(1)) <= Proposition 4.1 [2] (cited, proof not supplied).
+(6.3.7) Q(x)<=(n!)^(d(S(Q))+o(1)) <= (6.3.5),(6.3.6).
+- Substitute (6.3.2): (1+o(1))|P(x)|^(deg Q/deg P)<=(n!)^(d(S(Q))+o(1)).
+- [p. 92] Assuming a solution P(x)=n!, (1/2)(n!)^(deg Q/deg P)<=(1+o(1))(n!)^(deg Q/deg P)<=(n!)^(d(S(Q))+o(1)) for sufficiently large n.
+- Let α=deg Q/deg P, d(S(Q))+o(1)<β<α. For n>=some n_0, (1/2)(n!)^α<=(n!)^β => (n!)^(α-β)<=2 => n!<=2^(1/(α-β))=C. Thus n<=C_1, finite solutions.
+- Example:
+(6.3.8) x(x^2+1)(x^2+2)=n!.
+- Factors containing x give S(Q)=P; choose Q=x^2+1: S={2}∪{p≡1 mod 4}; Q=x^2+2: S={2}∪{p≡1,3 mod 8}. Each d=1/2>2/5=deg Q/deg P, theorem does not apply.
+- Q=(x^2+1)(x^2+2) => S(Q)={2}∪{p≡1,3,5 mod 8}, d=3/4<4/5=deg Q/deg P. Hence finite solutions to (6.3.8).
+
+[p. 93] §6.3.2. Cyclotomic factor.
+- Φ_m irreducible divisor of x^m-1, not divisor of x^k-1 for positive k<m, deg Φ_m=φ(m); prime m gives sum_(i=0..m-1)x^i [39].
+- Source asserts prime divisors of Φ_m are p≡1 mod m [note: primes dividing m can be exceptions, without changing density]. d(S(Φ_m))=1/φ(m). Thus 1/φ(m)<φ(m)/deg P iff deg P<φ(m)^2 => finitely many solutions of (6.1.1) <= Theorem 6.2.
+- P=x^m-1 gives m<φ(m)^2, failing only m=1,2,4,6 as asserted (proof of this classification not supplied).
+- m=6: Φ_6=x^2-x+1, d(S(Φ_6))=1/φ(6)=1/2, degree test with Φ_6 fails. Choose factor x^4+x^2+1, d(S)=1/2<4/6, giving finite solutions of x^6-1=n!.
+- m=1: x-1=n! always soluble; m=2,4: equations m^2-1=n!, m^4-1=n! as printed (variable should be x) discussed earlier.
+- Page ends at opening of §6.4.1, Example 6.3:
+(6.4.1) n!=x(x+3).
+Continuation of this example is on p. 94.
+
 ## Computations
 
 [p. 18] Table 2.1: odd primes p<=100, n(p) and p^(1/(2 sqrt(e)))(log p)^2, computed values as printed. Rows are (p,n(p),bound); no method, code or timings supplied.
@@ -438,6 +679,15 @@ R(5,40)=2^39*3^19*7^7*11^5*13^3*17^2*19^2*23^2*29*31^2*37*41*43*47*53*61*71*73*8
 10. (3^18*23*2269,17^3*29*31^8,2^10*5^2*7^15,1.52216)
 External data, not a computation by the author; no method/timing supplied.
 
+[p. 72–73] [30] supplies conservative numerical estimate M<-0.192 allowing for rounding error, used with 3.1415924<=π<=3.1415928, 0.7853981<=L1<=0.7853982, 0.40528470<=4/π^2<=0.40528476, 0.41278470<=β<=0.41278476. No evaluation method, number of terms or runtime given here.
+[p. 77] Numerical prime sums for p<=59,p≡-1 mod 4: e^(-1)10^(-4)sum p^2 log p/(p^2-1)<=0.00107; 2 sum log p/(p^2-1)>=0.44088. No code/timings supplied.
+[p. 80–81] (5.4.12) tested in Mathematica for all integers 18<=n<=27182; left-hand side > right-hand side throughout, excluding solutions; n<=17 checked by hand, same result. No code, explicit list or runtime supplied.
+[p. 86–87] A=3 and 13, n<5 checked directly; sole positive solution for A=3 reported (3,3), none for A=13.
+[p. 88] Table 6.1: A<=50 selected for which x^2-A=n! has no solutions; pairs (A,m) with m the least integer such that x^2-A≡0 mod m has no solution, column labeled min{m:(A|m)=-1} as printed:
+(5,3),(6,4),(11,3),(13,5),(17,3),(18,4),(20,3),(21,8),(22,4),(26,3),(27,4),(28,5),(29,3),(31,4),(32,3),(33,5),(37,5),(38,3),(39,4),(41,3),(42,4),(44,3),(45,7),(46,4),(50,3).
+[note: even and composite moduli in the table are congruence obstructions, not ordinary Legendre/Jacobi nonresidue symbols; A not always square-free.] No code/timing supplied.
+[p. 87] (x^2-5)(x^2-6)(x^2-30) has no roots mod 8 (explicit numerical calculation, details not displayed).
+
 ## Remarks
 
 [p. 10] Author regards Proposition 2.1's smaller sufficient bound and the explicit bound in Lemma 2.3 as improvements.
@@ -453,7 +703,14 @@ External data, not a computation by the author; no method/timing supplied.
 [p. 46] Author anticipates other uses of the bound (3.5.8).
 [p. 49] B_1^2<=B_2 in cubic case differs from [13], giving a lower bound for B_1^2 in author's terminology.
 [p. 51] Chapter 4 results conditional on ABC; thesis discusses a proposed proof but does not check it. Luca's generalization applies to degree >=2 (the overview omits that qualification).
-[p. 61] End of Chapter 4. Continuation begins on PDF p. 62, Chapter 5.
+[p. 61] End of Chapter 4. Chapter 5 starts on PDF p. 62 (below).
+
+[p. 63] [13] gives asymptotic exclusion without explicit n bound. [30] quantifies the second-order imbalance in primes of classes 1 and 3 mod 4; each class asymptotically π(x)/2.
+[p. 81] A shorter or easier proof of no solutions to n!=x^4-1 might exist.
+[p. 83–84] Author compares excluding m>=3 in n!+1=x^m to Fermat–Wiles–Taylor theorem: x^m+y^m!=z^m for positive integers and m>=3; exponent 2 admits infinitely many primitive Fermat triples. [note: this is analogy, not a proof of the factorial statement.]
+[p. 86–89] Local solubility for every prime power is necessary, not sufficient, for infinitely many solutions; the author proposes further checking that all divisors of the polynomial value divide n!.
+[p. 90–92] Prime-density method depends on finding a sufficiently high-degree factor whose possible prime divisors have small enough density. A product of factors can pass the criterion even when each individually fails.
+[p. 93] End of §6.3.2, with opening equation of §6.4.1 recorded. Resume from PDF p. 94; the last installment covers the two examples and conclusion.
 
 ## Cites
 
@@ -487,3 +744,11 @@ External data, not a computation by the author; no method/timing supplied.
 - [38] Nitaj abc website (no year given): Table 4.1.
 - [13] Erdős and Obláth 1937: estimates of T(n,a,b), applications to factorials as differences of powers.
 - [27] Nathanson 2000: asymptotic Fermat theorem and ABC-conditional Catalan finiteness.
+
+[p. 62–93] Additional argument sources.
+- [2] Berend and Harmse 2005 (as dated in thesis): Theorems 6.1, 6.2, Proposition 4.1 (factorial part supported on a prime set), congruence and density methods for polynomial-factorial equations.
+- [13] Erdős and Obláth 1937: fourth-power difference, asymptotic exclusion.
+- [20] Landau 1909: explicit Chebyshev function estimate (5.4.8).
+- [30] Pollack and Shapiro 1973: proof excluding fourth powers, analytic estimates and numerical estimate M.
+- [36] Whittaker and Watson 1944: Stirling bound (5.4.10).
+- [39] Wikipedia, Cyclotomic polynomial (no year given): definition and properties of cyclotomic polynomials.
