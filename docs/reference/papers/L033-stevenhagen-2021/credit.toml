@@ -1,0 +1,18 @@
+key = "L033"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Stevenhagen (2022), Rédei reciprocity, governing fields, and negative Pell. https://doi.org/10.1017/S0305004121000335"
+title = "Redei reciprocity, governing fields, and negative Pell"
+doi = "10.1017/S0305004121000335"
+arxiv = "1806.06250v3"
+url = "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/128E98F4B96AB15B77CDF63E6E27D447/S0305004121000335a.pdf/div-class-title-redei-reciprocity-governing-fields-and-negative-pell-div.pdf"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L033-stevenhagen-2021.pdf, 27 pages"
+sha256 = "73e61807990abbc745d98a901ceeb7fe7051931bbbd081c02196d0711ab96769"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-27"
+from_file = "L033-stevenhagen-2021.pdf"
