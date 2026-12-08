@@ -1,0 +1,17 @@
+key = "L003"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M. Overholt (1993), The Diophantine equation n! + 1 = m², Bull. London Math. Soc. 25, 104. https://doi.org/10.1112/blms/25.2.104"
+title = "The Diophantine Equation n! + 1 = m2"
+doi = "10.1112/blms/25.2.104"
+url = "owner's download, 2026-12-08 (overholt1993.pdf)"
+license = "terms of the source page (see url)"
+pages = "L003-overholt-1993.pdf, 1 pages"
+sha256 = "ecac447cda9aeca1360b41319db2b05201f2d0d3dfefc060ea3ad5e0a4c7d8ec"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-1"
+from_file = "L003-overholt-1993.pdf"
