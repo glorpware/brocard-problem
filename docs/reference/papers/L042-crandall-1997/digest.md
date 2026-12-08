@@ -31,7 +31,7 @@ L042 | pp 1-17 of 17 | done
 - If all 1-bit positions of p form an arithmetic progression, p = 1+2^k+...+2^((t-1)k) = (2^(kt)-1)/(2^k-1).
 - ord_p(2) = kt, hence kt | p-1.
 - 2^(kt) = 1+p(2^k-1) => 2^(p-1) ≡ 1+p(2^k-1)*(p-1)/(kt) != 1 (mod p^2) <= binomial expansion.
-- Thus Fermat primes, Mersenne primes and primes of the displayed binary progression form are not Wieferich; these forms are too rare to affect an exhaustive search [21, p. 154].
+- Thus Fermat primes, Mersenne primes and primes such as p=1000000100000010000001000000100000010000001 (binary) are not Wieferich; these forms are too rare to affect an exhaustive search [21, p. 154].
 - No general method known to the authors other than explicit powering. Standard binary ladder mod p^2 needs intermediate products nearly p^4, with long division. Split residues into base-p digits [16,19].
 
 [p. 3] Base-p doubling and squaring.
@@ -193,7 +193,7 @@ Beeger congruence and Bernoulli computation.
 
 ### §5. Related searches
 [p. 15] Other mod-p^2 properties for which the authors contemplate the 1/p heuristic.
-(4.1) Wall-Sun-Sun primes p>5 satisfy F_(p-(p|5)) ≡ 0 (mod p^2).
+(4.1) Wall-Sun-Sun primes p>5 satisfy F_(p-(p|5)) ≡ 0 (mod p^2) [25,24].
 - Congruence always holds mod p. Failing exponent p in FLT(I) satisfies (4.1) [24].
 - Wieferich composites: composite N with 2^ϕ(N) ≡ 1 (mod N^2); for odd N this holds mod N by Euler. Example N=3279=3*1093 (p. 16) [1].
 - Weaker generalization: gcd(N,(2^l-1)/N)>1, where l is the least positive integer with N | 2^l-1. Under this definition asymptotically all odd N are Wieferich [12] (p. 16).
@@ -209,18 +209,19 @@ Beeger congruence and Bernoulli computation.
     1890830857,+,69; 2062661389,-,55; 2244893621,-,47; 2332252547,-,-33;
     2416644757,-,67; 2461090421,-,47; 2566816313,+,52; 2570948153,+,-41;
     2589186937,+,-85; 2709711233,+,50; 2760945133,-,-77; 2954547209,+,32;
-    3027263587,-,-95; 3133652447,+,87; 3303616961,-,-20; 3520624567,+,-6;
-    3606693551,+,21; 4449676157,-,-15; 5045920247,+,76; 5409537149,-,-66;
+    3027263587,-,-95; 3133652447,+,87; 3303616961,+,-20; 3520624567,+,-6;
+    3606693551,+,21; 4449676157,-,-15; 5045920247,+,76; 5409537149,-,66;
     8843450093,-,-20; 10048450537,+,82; 10329891503,+,79; 11214704947,-,56;
     20051397221,-,-46; 20366156849,+,-95; 36673326289,+,-45; 46262476201,+,5;
     47004625957,-,1; 49819566449,+,27; 53359191887,+,50; 58481216789,-,5;
     76843523891,-,1; 82834772291,-,82; 108058158839,+,58; 130861186019,-,-97;
-    138528575509,-,-23; 239398882511,+,-72; 252074060191,+,61; 252137567497,+,31;
+    138528575509,-,-23; 239398882511,+,-72; 252074060191,+,61; 252137567497,+,-31;
     299948374351,+,-19; 405897532891,-,61; 443168739911,+,64; 504568016327,+,55;
-    703781283787,-,-49; 955840782881,+,-84; 980377925057,+,90; 981086885117,-,85;
+    703781283787,-,-49; 955840782881,+,-84; 980377925057,+,-90; 981086885117,-,85;
     1095406033573,-,42; 1104406423781,-,54; 1180032105761,+,-6; 1722721869859,-,-31;
     1730418792409,+,-46; 1780536689159,+,84; 2207775149407,+,-99; 2424653846701,-,-51;
     2610372685663,+,-28; 3667691800441,+,27; 3713054321579,-,-51; 3729819224423,+,77.
+- [note: Table 1 prints -1-51p for p=3713054321579; direct modular powering gives -1-54p (mod p^2). The printed value is retained, p. 5.]
 - Arithmetic implementations in [9,10], code giants.[ch] in [9] supplement and at the paper's stated ftp://ftp.telospub.com/pub/ScientificComputing/TopicsAdvSciComp/AppendixCode (pp. 5-6; historical location).
 
 [p. 2] Wilson search.
