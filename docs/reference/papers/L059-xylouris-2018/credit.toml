@@ -1,0 +1,17 @@
+key = "L059"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "T. Xylouris (2018), Linniks Konstante ist kleiner als 5, Chebyshevskii Sbornik 19, 80–94. Theorem 1"
+title = "Linniks Konstante ist kleiner als 5"
+doi = "10.22405/2226-8383-2018-19-3-80-94"
+url = "owner's download, 2026-12-08 (507-1076-2-PB.pdf)"
+license = "terms of the source page (see url)"
+pages = "L059-xylouris-2018.pdf, 15 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-15"
+from_file = "L059-xylouris-2018.pdf"
+sha256 = "c2af4fb4d484790c940d7596a7d9a154c0ffd635bf2e5db1fb10fc60710fa2f2"
