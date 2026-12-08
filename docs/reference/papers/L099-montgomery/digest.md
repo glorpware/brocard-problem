@@ -1,4 +1,4 @@
-L099 | pp 1-212 of 494 | partial
+L099 | pp 1-237 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -256,6 +256,50 @@ Theorem 19.17. (Uchiyama 1972) For given real or complex c_n let T*(x)=max_(1<=n
 [p. 202] Theorem 19.19. If M,N,Q are positive integers, for arbitrary complex a_m,b_n,
 (19.33) sum_(q<=Q)(q/φ(q))sum_χ^* sup_y |sum_(1<=m<=M,1<=n<=N,mn<=y)a_m b_n χ(mn)|<<(M+Q^2)^(1/2)(N+Q^2)^(1/2)(sum_(m=1..M)|a_m|^2)^(1/2)(sum_(n=1..N)|b_n|^2)^(1/2) log 2MN.
 
+### [p. 213] Chapter 20: Primes in arithmetic progressions: III; 20.1 Averages of |ψ(x,χ)|
+
+Theorem 20.1. For arbitrary Q>=1 and x>=2,
+(20.1) sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|ψ(y,χ)|<<(x+x^(5/6)Q+x^(1/2)Q^2)(log x)^3.
+
+### [p. 217] 20.2 The Bombieri–Vinogradov Theorem
+
+[p. 218] Theorem 20.2. (The Bombieri–Vinogradov Theorem) Let A be a fixed positive number. Then
+(20.15) sum_(q<=Q)E*(x,q)<<x^(1/2)Q(log x)^3
+for x^(1/2)(log x)^(-A)<=Q<=x^(1/2), E* as in (20.14).
+
+[p. 219] Conjecture 20.1. If (a,q)=1 and q<=x, then ψ(x;q,a)=x/φ(q)+O(x^(1/2+ε)/q^(1/2)).
+
+Conjecture 20.2. (The Elliott–Halberstam Hypothesis) Let A and ε be fixed positive numbers. Then sum_(q<=Q)E*(x,q)<<x(log x)^(-A) provided Q<=x^(1-ε).
+
+[p. 221] Corollary 20.3. For (a,q)=1 let E_ϑ(x;q,a)=ϑ(x;q,a)-x/φ(q), E_π(x;q,a)=π(x;q,a)-li(x)/φ(q); E_ϑ(x,q)=sup_(a,(a,q)=1)|E_ϑ(x;q,a)|, E_π(x,q)=sup_(a,(a,q)=1)|E_π(x;q,a)|; E_ϑ*(x,q)=sup_(y<=x)E_ϑ(y,q), E_π*(x,q)=sup_(y<=x)E_π(y,q). Let A>0 be fixed. Then
+(20.23) sum_(q<=Q)E_ϑ*(x,q)<<x^(1/2)Q(log x)^3,
+(20.24) sum_(q<=Q)E_π*(x,q)<<x^(1/2)Q(log x)^2
+provided x^(1/2)(log x)^(-A)<=Q<=x^(1/2).
+
+[p. 222] Corollary 20.4. Let A>0 be fixed. Then
+(20.25) sum_(q<=Q)q E*(x,q)^2<<x^(3/2)Q(log x)^4,
+(20.26) sum_(q<=Q)q E_ϑ*(x,q)^2<<x^(3/2)Q(log x)^4,
+(20.27) sum_(q<=Q)q E_π*(x,q)^2<<x^(3/2)Q(log x)^2
+provided x^(1/2)(log x)^(-A)<=Q<=x^(1/2).
+
+### [p. 222] 20.3 Applications of the Bombieri–Vinogradov Theorem
+
+[p. 223] Theorem 20.5. The number of representations of a positive integer n as a sum of a prime and the product of two positive integers is
+sum_(p<n)d(n-p)=(ζ(2)ζ(3)/ζ(6))prod_(p|n)(1-p/(p^2-p+1)) n+O(n loglog(3n)/log n).
+[note: statement's range is all positive n, but log n in denominator requires n>1.]
+
+[p. 225] Lemma 20.6. Let S(α), T(α), R(N;h) be as defined above. Then int_0^1|S(α)T(α)|^2 dα=HN log N+2 sum_(h=1..H)(H-h)R(N;h)+O(HN).
+
+[p. 226] Lemma 20.7. Let T(α) as above. If 2<=H<=Q, then sum_(q<=Q)(µ(q)^2/φ(q)^2)sum_(a=1..q,(a,q)=1)|T(a/q)|^2=H log Q+H^2+O(H log H).
+
+[p. 227] Lemma 20.8. Let E_ϑ(N;q,a) be as in Corollary 20.3, U(a/q) as (20.34). If (a,q)=1 and q<=N, then |S(a/q)|^2>=µ(q)^2 N^2/φ(q)^2+U(a/q)+O(N log N).
+
+[p. 228] Lemma 20.9. For positive integers q,H, sum_(m=1..q)|sum_(a=1..q,(a,q)=1)|T(a/q)|^2 e(am/q)|<=q d(q) H. [note: proof on p. 229 obtains q d(q) H^2, which is the bound used in Lemma 20.10. Statement retained.]
+
+[p. 229] Lemma 20.10. If N^(1/2)(log N)^(-A)<=Q<=N^(1/2), then sum_(q<=Q)sum_(a=1..q,(a,q)=1)|T(a/q)|^2 U(a/q)<<H^2 N^(7/4) Q^(1/2)(log N)^4.
+
+Theorem 20.11. (Bombieri–Davenport 1966) Let E as in (20.33). Then E<=1/2.
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -273,6 +317,8 @@ Theorem 19.17. (Uchiyama 1972) For given real or complex c_n let T*(x)=max_(1<=n
 [p. 150] S(α)=sum_(n<=X)Λ(n)e(nα), V(β)=sum_(n<=X)e(nβ) (§18.5; earlier (18.17) includes n=0), S_2(h) binary singular series; I(h),J(q) singular integral and series terms. [p. 151-155] h ordered tuple of offsets, ν_p(h)=number of residue classes represented mod p (ν'_p counts nonzero classes); ρ(y)=limsup_(x->inf)(π(x+y)-π(x)), rho_bar(N)=max over M of count of n in (M,M+N] all of whose prime factors exceed N; P_n nth prime; R(X,h) weighted k-tuple count. Bold α,a vectors of dimension k-1; P=N^δ in heuristic, β_j=α_j-a_j/q, b in (18.39) not explicitly defined (subsequent expansion uses sum_j a_j). Starred sum over a with (a_1,...,a_(k-1),q)=1. f(q;h), S(h;P), S(h) singular-series summands, partial sums and full series; D=prod_(i<j)(h_j-h_i), ω(q) distinct prime-factor count. [p. 156-158] Hcal, A as Theorem 18.18; Q cutoff; g(q;h)=φ(q)^k f(q;h), g*(q) absolute majorant. [p. 159-161] S(x;h) simultaneous squarefree count (different from S(h)), f(n) squarefree indicator, f(n;y) truncated, T_j partially truncated products; d=(d_1,...,d_k), scalar d=prod d_j, vector d^2 componentwise squares, d|r componentwise; ρ(d),ρ*(d) local solution counts; ν_p(h) in squarefree exercises counts classes mod p^2 rather than p. [p. 161-165] π(M;h) counts m<=M with all m+h_j prime, {n;k} Stirling number of second kind, [n;k] of first kind; x^underline(n)=x(x-1)...(x-n+1), x^underline(0)=1 (underlined exponent in source). m_n(λ) Poisson moments, P_r(M,λ) prime-count frequencies. [p. 169-179] T(x) polynomial with N consecutive frequencies M+1,...,M+N; x_r points in T=R/Z, δ minimum modular spacing; Δ large-sieve constant, M_r open arc centred x_r of length δ; U(x) symmetrically supported polynomial; y_r dual coefficients; w(n) majorant weights and W(x) Fourier series. Q Farey order, Qcal set of X denominators in Exercise 12; N_δ(x) local multiplicity, µ nonnegative measure in Exercise 8; λ_m,µ_n separated real sequences in Exercise 14, η,δ gaps, L,M lengths of supporting intervals.
 
 [p. 180] Z(q,h)=sum of c_n over n≡h (mod q) in [M+1,M+N]; Z=Z(1,0)=T(0), average Z/q; Ncal set of Z integers when c_n its indicator; Pcal primes satisfying deletion condition, P its cardinality. [p. 181-183] n_2(p) least positive quadratic nonresidue mod odd prime p; p_k kth prime, c(γ) distribution moment in Theorem 19.11; τ proportion of deleted classes, δ exponent in Vinogradov's hypothesis application (distinct from spacing δ). [p. 184-188] D(p),δ(p),R(p) deleted-class set, its cardinality, remaining classes; R(q),r(q) as Theorem 19.14; L sieve denominator Theorem 19.13; T_1,T_2,T_3 expansion terms in Huxley's identity. [p. 189-191] f(a), fhat(h) finite Fourier transform in Exercise 3; w_±,W_± from Theorem E.5; λ_d sieve weights, P squarefree product of sieving primes, δ(q)=prod_(p|q)δ(p), g(q),y_q,L in Exercise 5. [p. 191-194] N_a(x) counts primes <=x with a primitive root; A(a) Artin's constant; Qcal finite set of moduli, A_q allowed residue classes, r(q)=card A_q in larger sieve. [p. 195-199] S(χ) weighted character sum (19.28), sum_χ^* over primitive χ mod q (else over all χ), τ(χ) Gauss sum; s(n) squarefree part (=rad(n), largest squarefree divisor, not digit sum); χ* primitive character inducing χ. [p. 199-203] T*(x),S*(x) maximal absolute partial sums, K(x) maximizing length, C_H Hunt's constant; fhat(n) Fourier coefficient, s_N(f;x) symmetric Fourier partial sum, s*(f,x) its maximal modulus. In Theorem 19.19 T also truncation height in (E.26); distinct from trigonometric polynomial. [p. 204-207] P_k number that is a product of at most k primes, a exponent in distribution bound (19.37), Mf Hardy–Littlewood maximal function (E.27), Δ(f,δ) discrete squared-norm majorant.
+
+[p. 213] ψ(y,χ)=sum_(n<=y)Λ(n)χ(n); sum_χ^* primitive χ mod q; unstarred sum all χ mod q. S_i(y,χ) Vaughan decomposition, U,V cutoffs, S_2',S_2'' split at U. In §20.1, π(x,χ),ϑ(x,χ),π(x;q,a),ϑ(x;q,a) as (11.20),(11.21). [p. 217-222] E(x;q,a),E(x,q),E*(x,q) (20.12)-(20.14); ψ'(x,χ)=ψ(x,χ)-E_0(χ)x (not derivative), E_0(χ)=1 for principal χ, 0 otherwise; E_ϑ,E_π and their starred maxima as Corollary 20.3. Q_1=(log x)^(A+1). [p. 223-224] c twin-prime constant (20.28) (different from unspecified positive c in error terms); Σ_i hyperbola pieces (20.29), P prime set; d(n) divisor count; E in (20.33) liminf normalized prime gaps (different from progression error). [p. 225-230] S(α)=sum_(p<=N)(log p)e(pα), T(α)=sum_(h=1..H)e(hα), R(N;h)=sum_(p,p'<=N,p-p'=h)(log p)(log p'); U(a/q) cross term (20.34), S_2(h) singular series (18.15), c_q(h) Ramanujan sum. [p. 230-234] Q(x) squarefree count (different from modulus cutoff Q), R(x)=Q(x)-6x/π^2, C_0 Euler constant; f,g local multiplicative functions in Exercises 1,3,6; F(s),G(s) Dirichlet series, D,E,C_1,C_2 constants; λ(n) Liouville function, E_a(N) Egyptian-fraction exceptional count; τ(n) number of squarefree divisors. [p. 235-238] φ_2(n)=n prod_(p|n)(1-2/p); P=prod_(2<p<=z)p; Λ_d real Selberg sieve weights (distinct from von Mangoldt function), y_δ transformed weights, L=sum_(δ<=z,2 not dividing δ)µ(δ)^2/φ_2(δ).
 
 ## Proofs
 
@@ -1578,6 +1624,227 @@ with a=1/3; using Linnik (1960) sixth moment improved to a=3/8.
 - (19.34) and Theorem 19.19 are Lemmas 1 and 2 of Vaughan (1980).
 [p. 207-211] 19.6 References: bibliography excluded per protocol. [p. 212] Blank except running header.
 
+### [p. 213] 20.1 Averages of |ψ(x,χ)|
+
+#### [p. 213] Theorem 20.1
+- If Q^2>x, apply (19.33) with M=1,a_1=1,N=floor(x),b_n=Λ(n), and sum Λ(n)^2<<x log x. Suppose Q<=sqrt(x). Vaughan (17.6) with f(n)=χ(n): ψ(y,χ)=S_1+S_2+S_3+S_4.
+[p. 214]
+(20.2) S_1(y,χ)=sum_(n<=U)Λ(n)χ(n).
+[note: the source omits the restriction n<=y in this display.]
+(20.3) S_2(y,χ)<<(log UV)sum_(t<=UV)|sum_(r<=y/t)χ(rt)|.
+(20.4) S_3(y,χ)<<(log y)sum_(k<=V)sup_w|sum_(w<=m<=y/k)χ(m)|.
+(20.5) S_4(y,χ)=sum_(U<m<=y/V)b(m)sum_(V<k<=y/m)µ(k)χ(mk), b(m)<<log m.
+- By (19.33), sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|sum_(M<m<=2M,U<m<=y/V)b(m)sum_(V<k<=y/m)µ(k)χ(mk)|<<(x+Qx M^(-1/2)+Qx^(1/2)M^(1/2)+Q^2 x^(1/2))(log x)^2.
+- Sum over M=2^ℓ, U/2<=M<=x/V:
+(20.6) sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|S_4(y,χ)|<<(x+Qx U^(-1/2)+Qx V^(-1/2)+Q^2 x^(1/2))(log x)^3.
+(20.7) S_2(y,χ)=sum_(t<=UV)=sum_(t<=U)+sum_(U<t<=UV)=S_2'(y,χ)+S_2''(y,χ).
+- Treat S_2'' as S_4:
+(20.8) sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|S_2''(y,χ)|<<(x+Qx U^(-1/2)+Qx^(1/2)U^(1/2)V^(1/2)+Q^2 x^(1/2))(log x)^3.
+- q=1: S_2'<<y(log U)^2. q>1: Pólya–Vinogradov (Theorem 9.18) gives S_2'<<q^(1/2)U(log qU)^2.
+(20.9) sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|S_2'(y,χ)|<<(x+Q^(5/2)U)(log Ux)^2.
+[p. 215]
+(20.10) sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|S_3(y,χ)|<<(x+Q^(5/2)V)(log Vx)^2 by same argument.
+(20.11) sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|S_1(y,χ)|<<Q^2 U (trivial).
+- Combine (20.6)-(20.11) => LHS (20.1)<<(x+Qx U^(-1/2)+Qx V^(-1/2)+Q^2 x^(1/2)+U^(1/2)V^(1/2)Qx^(1/2)+Q^(5/2)U+Q^(5/2)V)(log xUV)^3.
+- Fixed UV: U=V optimal. For x^(1/3)<=Q<=x^(1/2) take U=V=x^(2/3)/Q; for 1<=Q<=x^(1/3) take U=V=x^(1/3). This yields (20.1).
+
+#### [p. 215] 20.1.1 Exercises (statements, proofs not supplied)
+1. π(x,χ),π(x;q,a),ϑ(x,χ),ϑ(x;q,a) as (11.20),(11.21).
+- (a) Show |ψ(x,χ)-ϑ(x,χ)|<=ψ(x)-ϑ(x)<<x^(1/2).
+- (b) sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|ϑ(y,χ)|<<(x+x^(5/6)Q+x^(1/2)Q^2)(log x)^3.
+- (c) Show π(x,χ)=ψ(x,χ)/log x+int_2^x ψ(u,χ)/(u(log u)^2)du. [note: ψ rather than ϑ printed in identity for unweighted prime count.]
+- (d) π(x,χ)<<(1/log x)sup_(x^(1/2)<=y<=x)|ψ(y,χ)|+x^(1/2).
+- (e) sup_(y<=x)|π(y,χ)|<<(1/log x)sup_(y<=x)|ψ(y,χ)|+x^(1/2).
+[p. 216] (f) If x>=2, sum_(q<=Q)(q/φ(q))sum_χ^* sup_(y<=x)|π(y,χ)|<<(x+x^(5/6)Q+x^(1/2)Q^2)(log x)^3.
+2. Show sum_χ|sum_(n=M+1..M+N)c_nχ(n)|^2=φ(q)sum_(h=1..q,(h,q)=1)|sum_(n=M+1..M+N,n≡h (mod q))c_n|^2, sum over all χ mod q.
+3. Show sum_χ|sum_(n=M+1..M+N)c_nχ(n)|^2<=(N+q)sum_(n=M+1..M+N)|c_n|^2.
+4. Show sum_χ|sum_(m=1..M)sum_(n=1..N)a_m b_n χ(mn)|<=(M+q)^(1/2)(N+q)^(1/2)(sum_m|a_m|^2)^(1/2)(sum_n|b_n|^2)^(1/2).
+5. Show sum_χ sup_y|sum_(1<=m<=M,1<=n<=N,mn<=y)a_m b_n χ(mn)|<<(M+q)^(1/2)(N+q)^(1/2)(sum_m|a_m|^2)^(1/2)(sum_n|b_n|^2)^(1/2)log 2MN.
+6. If q>=x show sum_χ sup_(y<=x)|ψ(y,χ)|<<q x^(1/2)(log 2x)^(3/2).
+7. (a) Show sum_χ sup_(y<=x)|sum_(M<m<=2M,U<m<=y/V)µ(m)sum_(V<k<=y/m)c(k)χ(mk)|<<(x+q^(1/2)x M^(-1/2)+q^(1/2)x^(1/2)M^(1/2)+q x^(1/2))(log x)^2. [note: c(k) not defined in exercise; printed µ(m)c(k) differs from b(m)µ(k) in (20.5).]
+[p. 217] (b) Deduce sum_χ sup_(y<=x)|S_4(y,χ)|<<(x+q^(1/2)x U^(-1/2)+q^(1/2)x V^(-1/2)+q x^(1/2))(log x)^3.
+- (c) S_2',S_2'' as (20.7): sum_χ sup_(y<=x)|S_2''(y,χ)|<<(x+q^(1/2)x U^(-1/2)+q^(1/2)x^(1/2)U^(1/2)V^(1/2)+q x^(1/2))(log x)^3.
+- (d) If 1<q<=x, sum_χ sup_(y<=x)|S_2'(y,χ)|<<q^(3/2)U(log xU)^2.
+- (e) If 1<q<=x, sum_χ sup_(y<=x)|S_3(y,χ)|<<q^(3/2)V(log x)^2.
+- (f) If x>=2,q>1 conclude sum_χ sup_(y<=x)|ψ(y,χ)|<<(x+q^(1/6)x^(2/3)+q x^(1/2))(log 2x)^3.
+
+### [p. 217] 20.2 The Bombieri–Vinogradov Theorem
+
+For (a,q)=1,
+(20.12) E(x;q,a)=ψ(x;q,a)-x/φ(q).
+(20.13) E(x,q)=sup_(a,(a,q)=1)|E(x;q,a)|.
+(20.14) E*(x,q)=sup_(y<=x)E(y,q).
+
+#### [p. 218] Context for Theorem 20.2 and Conjectures 20.1–20.2
+- Constant in (20.15) ineffective (Siegel–Walfisz). For Qcal={q<=Q:E*(x,q)>x/(φ(q)(log x)^B)}, φ(q)<=q => card Qcal<<Q^2 x^(-1/2)(log x)^(B+4) as stated, o(Q) if x^(1/2)(log x)^(-A)<=Q=o(x^(1/2)(log x)^(-B-4)).
+- (11.22): ψ(x;q,a)=(1/φ(q))sum_χ conj(χ(a))ψ(x,χ). Under GRH Theorem 13.7 gives ψ(x,χ)=E_0(χ)x+O(x^(1/2)(log x)(log qx)). Set ψ'(x,χ)=ψ(x,χ)-E_0(χ)x.
+(20.16) ψ(x;q,a)-x/φ(q)=(1/φ(q))sum_χ conj(χ(a))ψ'(x,χ).
+(20.17) E(x,q)<=(1/φ(q))sum_χ|ψ'(x,χ)|.
+(20.18) E(x,q)<<x^(1/2)(log x)^2 on GRH, Corollary 13.8.
+- Brun–Titchmarsh (Theorem 3.9): E(x,q)<<x/φ(q) if q<=x^(1-δ).
+- [p. 219] (20.18) worse than trivial for q>x^(1/2)/log x because no cancellation over χ in (20.16) retained. On GRH RMS E(x;q,a)<<x^(1/2)φ(q)^(-1/2)(log x)^2 when q<=x by Corollary 13.10; motivates Conjecture 20.1 and averaged Conjecture 20.2.
+
+#### [p. 219] Theorem 20.2
+- By (20.17), E*(x,q)<=(1/φ(q))sum_χ sup_(y<=x)|ψ'(y,χ)|.
+- χ mod q induced by primitive χ* mod d, d|q:
+(20.19) ψ'(y,χ*)-ψ'(y,χ)=sum_(p|q)sum_(k,p^k<=y)χ*(p)^k log p<<sum_(p|q)log y=ω(q)log y<<(log qy)^2.
+- Hence sum_(q<=Q)E*(x,q)<<sum_(d<=Q)sum_(χ* mod d)(sup_(y<=x)|ψ'(y,χ*)|+O((log Qx)^2))sum_(q<=Q,d|q)1/φ(q).
+- Write q=dm, φ(dm)>=φ(d)φ(m). [p. 220] sum_(m<=y)1/φ(m)<=sum_(m,p|m=>p<=y)1/φ(m)=prod_(p<=y)(1+1/(p-1)+1/(p(p-1))+...)=prod_(p<=y)(1+p/(p-1)^2)=prod_(p<=y)(1-1/p)^(-1)(1+1/(p(p-1)))<<log 2y by Mertens (Theorem 2.7(e)); alternatives (2.32) κ=1 plus integration by parts, Exercise 2.1.1.13(d).
+(20.20) sum_(q<=Q,d|q)1/φ(q)<=(1/φ(q))sum_(m<=Q/d)1/φ(m)<<(1/φ(d))log(2Q/d).
+[note: middle denominator φ(q) printed instead of φ(d), as derived just above.]
+- Error from replacing χ with χ* totals <<Q(log Qx)^2, counting all characters per modulus. Thus
+(20.21) sum_(q<=Q)E*(x,q)<<Q(log Qx)^2+sum_(q<=Q)(log(2Q/q)/φ(q))sum_χ^* sup_(y<=x)|ψ'(y,χ)|.
+- Q_1=(log x)^(A+1). For Q_1<=U<=Q, primitive χ with U<q<=2U nonprincipal, Theorem 20.1 bounds block of sum in (20.21) by <<(log(4Q/U)/U)sum_(U<q<=2U)(q/φ(q))sum_χ^* sup_(y<=x)|ψ(y,χ)|<<(x/U+x^(5/6)+x^(1/2)U)(log x)^3 log(4Q/U).
+- Sum U=2^k Q_1:
+(20.22) sum_(Q_1<q<=Q)(log(2Q/q)/φ(q))sum_χ^* sup_(y<=x)|ψ'(y,χ)|<<xQ_1^(-1)(log x)^4+x^(5/6)(log x)^5+x^(1/2)Q(log x)^3<<x^(1/2)Q(log x)^3 since Q>=x^(1/2)(log x)^(-A).
+- q<=Q_1: Siegel–Walfisz Corollary 11.18 gives sup_(y<=x)|ψ'(y,χ)|<<x exp(-c_1 sqrt(log x)). Sum over q<=Q_1, primitive χ and log(2Q/q)/φ(q) weights => <<x exp(-c_2 sqrt(log x))<<x^(1/2)Q(log x)^3.
+- [p. 221] Combine with (20.22) in (20.21) for (20.15).
+
+#### [p. 221] Corollary 20.3
+- ψ(y;q,a)-ϑ(y;q,a)<=ψ(y)-ϑ(y)<<y^(1/2); hence |ϑ(y;q,a)-y/φ(q)|<<E(y;q,a)+y^(1/2) as printed. [note: absolute value of E required in this pointwise inequality.]
+- E_ϑ*(x,q)<<E*(x,q)+x^(1/2); (20.23) follows from Theorem 20.2.
+- π(y;q,a)=int_(2-)^y (1/log u)dϑ(u;q,a)=li(y)/φ(q)+int_(2-)^y (1/log u)d(ϑ(u;q,a)-u/φ(u)). [note: φ(u) in last integrand as printed; φ(q) used in next line.]
+- Integration by parts gives last integral =[(ϑ(u;q,a)-u/φ(q))/log u]_(2-)^y-int_2^y (ϑ(u;q,a)-u/φ(q))/(u(log u)^2)du as printed. [note: derivative of reciprocal log gives plus sign in standard integration by parts; sign immaterial to bounding modulus.]
+- [p. 222] For 2<=u<=sqrt(x) use trivial ϑ(u;q,a)<<u(log u)/q; for sqrt(x)<=u<=y use |E_ϑ(u;q,a)|<=E_ϑ*(y,q). Therefore E_π*(x;q,a)<<x^(1/2)/q+E_ϑ*(x,q)/log x as printed. [note: E_π* defined for x,q, not x;q,a; trivial count of an AP has an additional 1 for u<q.] Sum over q using (20.23), proves (20.24).
+
+#### [p. 222] Corollary 20.4
+- If q<=x, <<x/q integers n<=x in class a mod q. Thus ψ(x;q,a)<<x(log x)/q (Brun–Titchmarsh better); qE*(x,q)^2<<E*(x,q)x log x as stated, so Theorem 20.2 gives (20.25). Analogous argument using (20.23) yields (20.26).
+- Trivial π(x;q,a)<<x/q, qE_π*(x,q)^2<<E_π*(x,q)x, (20.24) gives (20.27).
+- [note: these trivial error estimates as used in the proof also involve x/φ(q) or li(x)/φ(q); a uniform replacement of φ(q) by q without further justification is not supplied in text.]
+
+### [p. 222] 20.3 Applications of the Bombieri–Vinogradov Theorem
+- Sieve shifted primes p+2; for most odd d up to x^(1/2)(log x)^(-A) need π(x;d,-2)≈li(x)/φ(d). B–V gives this information.
+- [p. 223] Selberg Λ^2 method (Exercises 20.3.1(6)-(8)) gives count p<=x with p+2 prime <=(4+o(1))cx/(log x)^2, where
+(20.28) c=2 prod_(p>2)(1-1/(p-1)^2).
+- Factor 2 better than Theorem 3.10, factor 4 above conjectural truth. Lower bound sieve application Ch.21.
+
+#### [p. 223] Theorem 20.5
+- Main term >>n/loglog 3n. Set P=primes, Q=n^(1/2)/(log n)^A. By hyperbola:
+(20.29) sum_(p<n)d(n-p)=sum_(d,e,de<=n,n-de in P)1=sum_(d<=Q)π(n;d,n)+sum_(Q<d<=n/Q)π(n;d,n)+sum_(e<=Q)π(n;e,n)-sum_(d<=n/Q,e<=Q,n-de in P)1=Σ_1+Σ_2+Σ_3-Σ_4.
+- (d,n)>1 implies π(n;d,n)<=1. Thus Σ_1=sum_(d<=Q,(d,n)=1)π(n;d,n)+O(Q)=li(n)sum_(d<=Q,(d,n)=1)1/φ(d)+sum_(d<=Q,(d,n)=1)E_π(n;d,n)+O(Q).
+- [p. 224] Exercise 2.1.1.16(c):
+sum_(m<=Q,(m,q)=1)1/φ(m)=(ζ(2)ζ(3)/ζ(6))prod_(p|q)(1-p/(p^2-p+1))(log Q+C_0+sum_(p|q)(log p)/(p-1)-sum_(p not dividing q)(log p)/(p^2-p+1))+O(2^ω(q)(log Q)/Q).
+- Record-breaking q as in Theorem 2.9: sum_(p|q)(log p)/(p-1)<<loglog 3q uniformly q>=1. Corollary 20.3 => 
+(20.30) Σ_1=(ζ(2)ζ(3)/ζ(6))prod_(p|n)(1-p/(p^2-p+1)) n (log Q)/(log n)+O(n loglog n/log n)+O(n(log n)^(-A+2)).
+- Brun–Titchmarsh (Theorem 3.9):
+(20.31) Σ_2<<(n/log n)sum_(Q<d<=n/Q)1/φ(d)<<n loglog n/log n.
+- Σ_3=Σ_1. Σ_4=sum_(e<=Q)sum_(n-ne/Q<=p<=n,p≡n (mod e))1.
+(20.32) Σ_4<<(n/(Q log n))sum_(e<=Q)e/φ(e)<<n/log n by Brun–Titchmarsh.
+- A=3, log Q=(1/2)log n+O(loglog n). Combine (20.30)-(20.32) in (20.29).
+
+#### [p. 224] Prime gaps
+(20.33) E=liminf_(n->inf)(p_(n+1)-p_n)/log p_n.
+- PNT => E<=1. [p. 225] Hardy–Littlewood (unpublished Partitio Numerorum VII, ca.1926) under GRH E<=2/3. Here unconditional E<=1/2; Chapter 22 E=0 and bounded liminf gaps.
+
+#### [p. 225] Lemma 20.6
+- S(α)=sum_(p<=N)(log p)e(pα), T(α)=sum_(h=1..H)e(hα).
+- |T(α)|^2=sum_(h=-H..H)(H-|h|)e(hα).
+- int_0^1 |ST|^2 dα=sum_(h=-H..H)(H-|h|)int_0^1|S(α)|^2 e(hα)dα=H sum_(p<=N)(log p)^2+2sum_(h=1..H)(H-h)R(N;h), R(N;h)=sum_(p,p'<=N,p-p'=h)(log p)(log p').
+- PNT: sum_(p<=N)(log p)^2=N log N+O(N); gives stated identity.
+- Large sieve Corollary 19.5: sum_(q<=Q)sum_(a=1..q,(a,q)=1)|S(a/q)T(a/q)|^2<=(N+H+Q^2)int_0^1|S(α)T(α)|^2dα. Need lower bound for discrete sum; approximate S(a/q)≈µ(q)N/φ(q).
+
+#### [p. 226] Lemma 20.7
+- LHS=sum_(q<=Q)(µ(q)^2/φ(q)^2)sum_(h=-H..H)(H-|h|)c_q(h)=H sum_(q<=Q)µ(q)^2/φ(q)+2 sum_(h=1..H)(H-h)sum_(q<=Q)(µ(q)^2/φ(q)^2)c_q(h).
+- h!=0: (18.15) sum_(q>=1)(µ(q)^2/φ(q)^2)c_q(h)=prod_p(1+c_p(h)/(p-1)^2)=prod_(p|h)(1+1/(p-1))prod_(p not dividing h)(1-1/(p-1)^2)=S_2(h).
+- Tail sum_(q>Q)(µ(q)^2/φ(q)^2)c_q(h)=sum_(q>Q)(µ(q)^2/φ(q)^2)sum_(d|q,d|h)dµ(q/d)<<sum_(d|h)d sum_(q>Q,d|q)µ(q)^2/φ(q)^2<<sum_(d|h)(d/φ(d)^2)sum_(m>Q/d)1/φ(m)^2<<Q^(-1)sum_(d|h)d^2/φ(d)^2<<Q^(-1)d(h)(h/φ(h))^2.
+- Multiply H-h, sum h<=H: sum_(h=1..H)(H-h)sum_(q>Q)(µ(q)^2/φ(q)^2)c_q(h)<<Q^(-1)H^2 log 2H.
+- [p. 227] Thus sum_(q<=Q)sum_(a reduced mod q)|T(a/q)|^2=H sum_(q<=Q)µ(q)^2/φ(q)+2sum_(h=1..H)(H-h)S_2(h)+O(Q^(-1)H^2 log 2H) as printed. [note: missing µ(q)^2/φ(q)^2 weight on LHS, unlike preceding expansion and lemma.]
+- Exercise 2.1.1.17: sum_(q<=Q)µ(q)^2/φ(q)=log Q+O(1). Exercises 3.4.1.3(a),18.2.1.5: sum_(h=1..H)S_2(h)=H+O(log H). Hence 2sum_(h=1..H)(H-h)S_2(h)=2sum_(h=1..H-1)sum_(m=1..h)S_2(m)=2sum_(h=1..H-1)(h+O(log 2h))=H^2+O(H log H); use H<=Q.
+
+#### [p. 227] Lemma 20.8
+(20.34) U(a/q)=2(µ(q)/φ(q))N Re sum_(m=1..q,(m,q)=1) E_ϑ(N;q,m)e(am/q).
+- S(a/q)=sum_(m=1..q)e(am/q)ϑ(N;q,m)=sum_(m=1..q,(m,q)=1)e(am/q)ϑ(N;q,m)+O(log q) since noncoprime primes divide q, sum_(p|q)log p<=log q.
+- [p. 228] Substitute ϑ(N;q,m)=N/φ(q)+E_ϑ(N;q,m); c_q(a)=µ(q) for (a,q)=1. Thus S(a/q)=µ(q)N/φ(q)+sum_(m reduced mod q) E_ϑ(N;q,m)e(am/q)+O(log q).
+- |A|^2=|A+B|^2+O(|AB|+|B|^2); take A=S(a/q)<<N, B error, q<=N. Then |S(a/q)|^2=|µ(q)N/φ(q)+sum_(m reduced)E_ϑ(N;q,m)e(am/q)|^2+O(N log N).
+- Expand square to µ(q)^2 N^2/φ(q)^2+U(a/q)+|sum_(m reduced)E_ϑ(N;q,m)e(am/q)|^2; discard nonnegative last term.
+
+#### [p. 228] Lemma 20.9
+- sum_(a reduced mod q)|T(a/q)|^2 e(am/q)=sum_(h=-H..H)(H-|h|)c_q(m+h)=sum_(h=-H..H)(H-|h|)sum_(d|q,d|(m+h))dµ(q/d).
+- Modulus <=sum_(h=-H..H)(H-|h|)sum_(d|q,d|(m+h))d.
+- [p. 229] Sum m=1..q: RHS=sum_(h=-H..H)(H-|h|)sum_(d|q)sum_(m=1..q,m≡-h (mod d))d=q d(q) H^2. [note: H^2 here, H in statement.]
+
+#### [p. 229] Lemma 20.10
+- LHS=2N sum_(q<=Q)(µ(q)/φ(q))sum_(m reduced mod q)E_ϑ(N;q,m) Re sum_(a reduced mod q)|T(a/q)|^2 e(am/q).
+- Triangle: <<N sum_(q<=Q)(µ(q)^2/φ(q))E_ϑ(N;q)sum_(m=1..q)|sum_(a reduced mod q)|T(a/q)|^2e(am/q)|.
+- Lemma 20.9 (proof's H^2 bound): <<H^2 N sum_(q<=Q)(µ(q)^2 d(q)q/φ(q))E_ϑ(N;q).
+- Cauchy: <=H^2 N (sum_(q<=Q)µ(q)^2 d(q)^2 q/φ(q)^2)^(1/2)(sum_(q<=Q)q E_ϑ(N;q)^2)^(1/2).
+- First sum <=prod_(p<=Q)(1+4p/(p-1)^2)≍prod_(p<=Q)(1-1/p)^(-4)<<(log Q)^4. Second <<N^(3/2)Q(log N)^4 by Corollary 20.4. Multiply.
+
+#### [p. 230] Theorem 20.11
+- Q~N^(1/2)(log N)^(-10). Lemma 20.8 gives sum_(q<=Q)sum_(a reduced mod q)|S(a/q)T(a/q)|^2>=N^2 sum_(q<=Q)(µ(q)^2/φ(q)^2)sum_(a reduced)|T(a/q)|^2+sum_(q<=Q)sum_(a reduced)|T(a/q)|^2 U(a/q)+O(N(log N)sum_(q<=Q)sum_(a reduced)|T(a/q)|^2).
+- H≍log N. Lemma 20.7: first term=N^2((1/2)H log N+H^2)+O(N^2(log N)(loglog N)). Lemma 20.10: second <<N^2 log N. Last error <<N^2(log N)^(-17) since |T|<=H and <=Q^2 terms.
+- Large sieve (Corollary 19.5) and Lemma 20.6 => as printed
+(20.35) (1/2)HN+2sum_(h=1..H)(H-h)R(N;h)>=H^2 N+O(N(log N)(loglog N)).
+[note: first term printed (1/2)HN rather than (1/2)HN log N, whereas preceding terms and following choice of H use logarithmic scale.]
+- H~c log N with c>1/2 => sum_(h=1..H)(H-h)R(N;h)>>_c N(log N)^2. Thus p_(n+1)-p_n<=c log N for many primes p_n<=N.
+
+#### [p. 230] 20.3.1 Exercises (statements, proofs not supplied)
+- Ward (1927) estimate for sum_(n<=x)µ(n)^2/φ(n). Q(x)=squarefree count; Theorem 2.2 elementary estimate, §6.2 analytic M(x)<<x exp(-c sqrt(log x)); [p. 231] Exercises 6.2.1.8,6.2.1.19 give Q(x)=6x/π^2+O(x^(1/2)exp(-c sqrt(log x))). RH estimate Exercise 17.3.1.5(k) yields smaller error.
+1. (a) Explain sum_(n<=y)µ(n)^2 n/φ(n)<=sum_(n<=y)sum_(m|n)µ(m)^2/φ(m)<=sum_(m<=y)µ(m)^2 y/(φ(m)m)<<y; show sum_(n>y)µ(n)^2/(nφ(n))<<y^(-1) by integration by parts or otherwise.
+- (b) Multiplicative f: f(p)=-f(p^2)=1/(p(p-1)), f(p^k)=0 for k>0 as printed; g(n)=1/n. Show µ(n)^2/φ(n)=sum_(m|n)f(m)g(n/m). [note: k>0 contradicts stated f(p),f(p^2); likely k>2 intended, not corrected.]
+- (c) Show sum_(n<=x)µ(n)^2/φ(n)=sum_(m<=x)f(m)(log(x/m)+C_0)+O(sum_(m<=x)|f(m)|m/x).
+- (d) Cube-free m uniquely m=d_1 d_2^2 with d_i squarefree,(d_1,d_2)=1. Show f(m)=µ(d_2)/(d_1 d_2 φ(d_1 d_2)).
+- (e) sum_(m<=x)|f(m)|m<<sum_(d_1<=x)µ(d_1)^2/φ(d_1) sum_(d_2<=(x/d_1)^(1/2))µ(d_2)^2 d_2/φ(d_2)<<x^(1/2).
+[p. 232] (f) sum_(m>x)|f(m)|<<sum_(d_1 d_2^2>x)µ(d_1)^2 µ(d_2)^2/(d_1φ(d_1)d_2φ(d_2))<<sum_(d_1<=x)µ(d_1)^2 (x/d_1)^(-1/2)/(d_1φ(d_1))+sum_(d_1>x)µ(d_1)^2/(d_1φ(d_1))<<x^(-1/2).
+- (g) Deduce sum_(m>x)|f(m)|log(m/x)=int_x^inf sum_(m>y)|f(m)|dy/y<<x^(-1/2).
+- (h) Show sum_(m>=1,(m,q)=1)f(m)=1 for all positive integers q.
+- (i) Deduce sum_(n<=x)µ(n)^2/φ(n)=log x+C_0-sum_(m>=1)f(m)log m+O(x^(-1/2)).
+- (j) Show sum_(m>=1)f(m)log m=sum_(d>=1)Λ(d)sum_(m>=1)f(md).
+- (k) sum_(m>=1)f(pm)=0, sum_(m>=1)f(p^2m)=-1/(p(p-1)).
+- (l) Conclude sum_(n<=x)µ(n)^2/φ(n)=log x+C_0+sum_p 1/(p(p-1))+O(x^(-1/2)).
+2. R(x) defined by Q(x)=6x/π^2+R(x), R(x)<<x^(1/2)exp(-c sqrt(log x)) (Exercises 6.2.1.8,6.2.1.19). Deduce exists D with sum_(n<=x)µ(n)^2/n=(6/π^2)log x+D+O(x^(-1/2)exp(-c sqrt(log x))).
+[p. 233]
+3. (a) If σ>1 show sum_(n>=1)µ(n)^2/(φ(n)n^(s-1))=(ζ(s)/ζ(2s))prod_p(1+1/((p-1)(p^s+1)))=(ζ(s)/ζ(2s))F(s).
+- (b) Show F(s)=sum_n f(n)n^(-s), f(n)=λ(n)prod_(p|n)1/(1-p).
+- (c) Deduce µ(n)^2/φ(n)=sum_(dm=n)(f(d)/d)(µ(m)^2/m).
+- (d) G(s)=prod_p(1+1/((p-1)(p^s-1))) absolutely convergent σ>0. Show G(s)=sum_n g(n)n^(-s), g(n)=prod_(p|n)1/(p-1)=|f(n)|.
+- (e) sum_(n<=x)µ(n)^2/φ(n)=sum_(d<=x)(f(d)/d)sum_(m<=x/d)µ(m)^2/m.
+- (f) Deduce above is
+(20.36) sum_(d<=x)(f(d)/d)((6/π^2)log(x/d)+D)+O(x^(-1/2)exp(-2c sqrt(log x))sum_(d<=x^(3/4))g(d)/d^(1/2))+O(x^(-1/2)sum_(x^(3/4)<d<x)g(d)/d^(1/2)).
+- [note: source prints exp(-2c sqrt(log x)) despite log(x/d)>=(1/4)log x in first range; naming c can absorb a constant, but factor as printed.]
+- (g) Show sum_(n<=x)g(n)<=G(ε)x^ε, so <<_ε x^ε (also Theorem 1.3).
+[p. 234] (h) Fixed α>0: sum_(d>y)g(d)/d^α<<_ε y^(-α+ε).
+- (i) Second error term in (20.36) <<_ε x^(-7/8+ε).
+- (j) (Ward 1927) F(1)=ζ(2); conclude sum_(n<=x)µ(n)^2/φ(n)=log x+E+O(x^(-1/2)exp(-2c sqrt(log x))) for constant E determined in Exercise 1.
+4. (a) Positive integer a; f(p)=sum_(t|(p+1)/a)|µ(t)|d((p+1)/(at)) when p≡-1 (mod a), 0 otherwise. Prove exists C(a)>0 such that X>=X_0(a) implies sum_(p<=X,p≡-1 (mod a))f(p)>C(a)X(log X)^2 as printed. [note: order and exponent of log as stated; not independently verified.]
+- (b) (Vaughan 1970) E_a(N)=#natural n<=N for which a/n=1/x+1/y+1/z insoluble in integers. Prove exists C(a)>0 with E_a(N)<<N exp(-C(a)(log N)^(2/3)).
+5. τ(n)=sum_(m|n)µ(m)^2 (#squarefree divisors). Prove sum_(p<=x)τ(p+1)=x+O(x loglog x/log x).
+[p. 235]
+6. f(n)=prod_(p^α||n)1/(p-1)^α, g(n)=prod_(p^α||n)p^(α-1)/(p-1)^α, multiplicative.
+- (a) Show nf(n)=sum_(d|n)g(d).
+- (b) sum_(n<=z,2 not dividing n)f(n)=sum_(d<=z,2 not dividing d)(g(d)/d)sum_(m<=z/d,2 not dividing m)1/m.
+- (c) sum_(m<=w,2 not dividing m)1/m=(1/2)log w+C_1+O(1/w), C_1=(C_0+log 2)/2.
+- (d) sum_(d>=1,2 not dividing d)g(d)/d=2/c, c as (20.28).
+- (e) sum_(n<=z,2 not dividing n)f(n)=(log z)/c+C_2+O((log z)/z), C_2=(C_0+log 2)/c-(1/2)sum_(d>=1,2 not dividing d)g(d)log d/d.
+7. φ_2(n)=n prod_(p|n)(1-2/p).
+- (a) Show sum_(n<=z,2 not dividing n)µ(n)^2/φ_2(n)=sum_(n<=z,2 not dividing n)(µ(n)^2/φ(n))prod_(p|n)(1+1/(p-1)+1/(p-1)^2+...).
+- [p. 236] For f as Exercise 6 explain RHS>=sum_(n<=z,2 not dividing n)f(n).
+- (b) Conclude sum_(n<=z,2 not dividing n)µ(n)^2/φ_2(n)>=(log z)/c+O(1).
+8. P=prod_(2<p<=z)p, real Λ_d, Λ_1=1, Λ_d=0 for d>z.
+- (a) Show #primes p<=x with p+2 prime <=π(z)+sum_(p<=x)(sum_(d|(p+2))Λ_d)^2. [note: later expansion restricts d|P; no explicit d|P in this first display.]
+- (b) Sum above=sum_(d|P,e|P)Λ_dΛ_e π(x;[d,e],-2).
+- (c) Write as
+(20.37) li(x)sum_(d|P,e|P)Λ_dΛ_e/φ([d,e])+sum_(d|P,e|P)Λ_dΛ_e E_π(x;[d,e],-2).
+- (d) Multiplicative f satisfies f((d,e))f([d,e])=f(d)f(e).
+- (e) For squarefree n, φ(n)=sum_(d|n)φ_2(d).
+- (f) First sum in (20.37)=sum_(δ|P)φ_2(δ)y_δ^2, y_δ=sum_(d|P,δ|d)Λ_d/φ(d).
+- (g) Λ_d=0 for d>z => y_δ=0 for δ>z.
+[p. 237] (h) Show Λ_d=φ(d)sum_(δ|P,d|δ)µ(δ/d)y_δ.
+- (i) y_δ=0 for δ>z => Λ_d=0 for d>z.
+- (j) Explain sum_(δ|P)µ(δ)y_δ=1.
+- (k) L=sum_(δ<=z,2 not dividing δ)µ(δ)^2/φ_2(δ).
+- (l) sum_(δ|P,δ<=z)φ_2(δ)y_δ^2=1/L+sum_(δ|P,δ<=z)φ_2(δ)(y_δ-µ(δ)/(Lφ_2(δ)))^2.
+- (m) Take y_δ=µ(δ)/(Lφ_2(δ)) for δ|P,δ<=z. First term (20.37)<=c li(x)/log z+O(x/((log x)(log z)^2)).
+- (n) Show Λ_d=(µ(d)φ(d)/(Lφ_2(d)))sum_(r<=z/d,(r,2d)=1)µ(r)^2/φ_2(r).
+- (o) Explain (φ(d)/φ_2(d))sum_(r<=z/d,(r,2d)=1)µ(r)^2/φ_2(r)<=L, deduce |Λ_d|<=1 all d.
+- (p) q|P => sum_(d,e,[d,e]=q)|Λ_dΛ_e|<=3^ω(q).
+- (q) Second term of (20.37) has modulus <=sum_(q<=z^2,2 not dividing q)µ(q)^2 3^ω(q) E_π(x,q).
+[p. 238] (r) Show sum_(q<=z^2,2 not dividing q)µ(q)^2 9^ω(q)/q<=prod_(2<p<=z^2)(1+9/p)<<(log z)^9.
+- (s) By (20.27) deduce second term of (20.37)<<x^(3/4)z(log xz)^6.
+- (t) Take z=x^(1/4)(log x)^(-9). Conclude #p<=x with p+2 prime <=(4cx/(log x)^2)(1+O(loglog x/log x)), c as (20.28); factor 2 better than §3.4.
+
+[p. 238] Section boundary: Exercise 20.3.1(8t) above completes §20.3; resume at §20.4 on this PDF page. Progress line counts only fully covered pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -1622,6 +1889,8 @@ with a=1/3; using Linnik (1960) sixth moment improved to a=3/8.
 
 [p. 183] Numerical threshold 4 sqrt(e)=6.59... in Theorem 19.11 remarks. [p. 192] Examples: primes with full decimal period of reciprocal 7,17,19,23,29,47,...; prime pairs (13,3),(29,7),(53,13),(149,37) with p=4q+1. [p. 193] Erdős conjectural exhaustive list 7,15,21,45,75,105, not reported as exhaustive computation. No algorithm, computation range beyond examples, or runtime reported in §§19.2–19.5.
 
+[p. 223] Upper bound for twin-prime count improves previous coefficient by factor 2; no numerical sieve experiment or runtime reported. [p. 224-230] Analytic choices A=3 in Theorem 20.5, Q~N^(1/2)(log N)^(-10) and H~c log N, c>1/2 in Theorem 20.11; these are proof parameters, not numerical experiments. [p. 238] Selberg weight choice z=x^(1/4)(log x)^(-9) in Exercise 20.3.1(8t). No computation, search range or runtime reported in §§20.1–20.3.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -1643,6 +1912,9 @@ with a=1/3; using Linnik (1960) sixth moment improved to a=3/8.
 [p. 170-174] Lower bounds Δ>=max(N,1/δ-1) motivate optimal N coefficient in large sieve for arithmetic progression applications. Duality and smooth weights avoid log loss; Theorem 19.4 gives N+1/δ-1. [p. 178-179] Exercise 14 extends to separated real frequency/sample sequences; Selberg's proposed removal of min(δL,ηM) from his bound, with Preissmann's obstruction to further removal of +1.
 
 [p. 182] Conjecture (19.14) on least quadratic nonresidue stronger than GRH bound; Vinogradov's hypothesis n_2(p)<<_ε p^ε, exceptional primes bounded by Theorem 19.10. [p. 183] Moment restriction γ<1/δ expected; source obtains γ<4 sqrt(e)=6.59.... [p. 184] Prime-modulus-only sieve N/loglog N inferior to N/log N scale; sum all q via Lemma 19.12. [p. 186] Same sieve bound via Selberg Λ^2 and bandlimited weights; Theorem 19.14 gives explicit nonnegative remainder. [p. 191-193] Artin's conjecture (corrected constant), conditional proof by Hooley, examples of primitive-root primes and conjecture on p=4q+1 prime pairs; Erdős conjecture on n-2^k in Exercise 9. [p. 199] Norton's conjecture on mean square short character sums proved by Burgess (1975). [p. 205] Elliott–Halberstam (Conjecture 20.2) and distribution exponent a; source-era claims retained. [p. 206] Notes on sparse moduli, generalizations to other fields and arithmetic geometry, asymptotic large sieve; Hunt's theorem challenging even p=2 (Lacey 2004 exposition). Hardy–Littlewood maximal-function alternative (19.38).
+
+[p. 213] q=1 contributes ~x to (20.1); expected typical |ψ(y,χ)| of size y^(1/2)(log q)^(1/2), expected total <<x+Q^2 x^(1/2)(log Q)^(1/2); GRH gives <<x+Q^2 x^(1/2)(log Qx)^2.
+[p. 218-219] Ineffective constant in B–V due to Siegel–Walfisz. GRH pointwise bound becomes weaker than trivial for large q, owing to loss of cancellation over χ; Conjectures 20.1,20.2 express stronger individual and average estimates. [p. 222-223] B–V enables upper/lower-bound sieving of p+2; improved upper bound remains four times conjectural asymptotic. [p. 225] Source contextualizes E<=1/2 as 1960s result, points to Chapter 22 for E=0 and bounded gaps. [p. 230-231] RH gives improved Q(x) estimate and thus improved error for Ward's sum.
 
 ## Cites
 
@@ -1719,3 +1991,12 @@ with a=1/3; using Linnik (1960) sixth moment improved to a=3/8.
 [p. 199-203] SU72 Uchiyama 1972: Theorem 19.17, Exercise 19.4.1(1); (E.28), Theorem 19.4: dyadic maximal bound; ANK26 Kolmogorov 1926, LC66 Carleson 1966, RAH68 Hunt 1968: Fourier convergence and (19.32); Lemma 19.2: discrete mean; Theorem 19.16, (E.26): Theorem 19.19.
 [p. 204-205] YVL41 Linnik 1941: large sieve; AR48 Rényi 1948: (19.35); AR59 Rényi 1959: (19.36), Theorem G.12 and (G.9),(G.7); Theorem 9.18: Pólya–Vinogradov; MBB63 Barban 1963, YVL60 Linnik 1960: (19.37) with a=1/3 and 3/8; BVL63a,b Levin 1963a,b: thresholds for (19.35); PC-D63 Pan 1963, WY60 Wang 1960: almost-Goldbach bounds; KR65 Roth 1965, EB65 Bombieri 1965: improved large sieves and distribution; MV73,MV74 Montgomery–Vaughan 1973,1974: large sieve bound; HLM78 Montgomery 1978: Selberg proof; BD69 Bombieri–Davenport 1969: small Nδ bound.
 [p. 206-207] YVL41 Linnik 1941, AR48,AR49b Rényi 1948,1949b: predecessors of Theorem 19.7; BD68 Bombieri–Davenport 1968: δ(p)=1 special case of Theorem 19.13; Gallagher: simple proof of (19.20); CH76,CH09 Hooley 1976,2009: larger sieve applications; ML04 Lacey 2004: Hunt exposition; HLM82 Montgomery 1982: (19.38); RV80z Vaughan 1980: (19.34), Theorem 19.19.
+
+[p. 213-215] Theorem 19.19/(19.33): maximal bilinear large sieve; Vaughan (17.6): decomposition; Theorem 9.18: Pólya–Vinogradov.
+[p. 215-217] (11.20),(11.21): character-weighted and AP prime counts; orthogonality and bilinear estimates as in Ch.19 for exercises.
+[p. 218-221] (11.22): AP expansion in characters; Theorem 13.7, Corollaries 13.8,13.10: GRH estimates; Theorem 3.9: Brun–Titchmarsh; Theorem 2.7(e): Mertens, alternative (2.32) and Exercise 2.1.1.13(d); Corollary 11.18: Siegel–Walfisz; Theorem 20.1: large-modulus range; Corollary 11.20: approach for ϑ,π variants.
+[p. 223-224] Theorem 3.10: previous twin-prime upper bound; Exercise 2.1.1.16(c): reciprocal totient sum; Theorem 2.9: record-breaking q; Corollary 20.3 and Theorem 3.9: hyperbola estimates.
+[p. 225] Hardy–Littlewood ca.1926 (unpublished Partitio Numerorum VII): GRH E<=2/3; PNT and orthogonality: Lemma 20.6; Corollary 19.5: large sieve of S T. [p. 226-227] (18.15), Ramanujan sums: Lemma 20.7; Exercise 2.1.1.17: sum µ(q)^2/φ(q); Exercises 3.4.1.3(a),18.2.1.5: mean S_2(h).
+[p. 229-230] Corollary 20.4: squared progression-error bound; Bombieri–Davenport 1966: Theorem 20.11.
+[p. 230-234] DRW27 Ward 1927: reciprocal-totient asymptotic, Exercises 1,3; Theorem 2.2, §6.2, Exercises 6.2.1.8,6.2.1.19: squarefree error; Exercise 17.3.1.5(k): RH-conditional squarefree estimate; Theorem 1.3: bound for g; Vaughan 1970: Exercise 4(b).
+[p. 235-238] (20.28): twin-prime constant; (20.27): sieve error in Exercise 8; §3.4: comparison with earlier upper bound.
