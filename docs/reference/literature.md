@@ -218,3 +218,11 @@ For task 14 (E1.6):
 - Juan Arias de Reyna (2024), *Explicit van der Corput's d-th derivative estimate*, arXiv:2407.02094v1. [HTML](https://arxiv.org/html/2407.02094v1). Theorem 11 (15)–(16) and the introduction's bound <11 on the coefficients reread; d=3,4,5 in A6.30. The Vaughan and Fourier assembly is the written derivation in this repository, not a quoted theorem.
 - L47 Ramaré–Rumely, Theorem 1, p.398, k=1: statement and rendered page checked. L50 Bennett–Martin–O'Bryant–Rechnitzer, Corollary 1.7, p.434: statement and rendered page checked in the A6.24 self-audit. Neither paper was independently reproved.
 - L46 Carlo Sanna, Corollary 1.7, p.119: statement reread in the author-uploaded full text, applied in A6.31 through A6.23. The exception at p=3 is not removed.
+
+### Inputs for the adaptive Pell-index cutoff A6.34–A6.36
+
+- Juan Arias de Reyna (2024), *Explicit van der Corput's d-th derivative estimate*, arXiv:2407.02094v1. [HTML](https://arxiv.org/html/2407.02094v1). Lemma 1, Lemma 10 (14), Theorem 11 (15)–(16), (19) and Table 1 read; orders 1–7 are selected by leading Fourier frequency.
+- I. E. Shparlinski (2024), *Rational numbers with small denominators in short intervals*, Archiv Math. 122, 629–637. [DOI](https://doi.org/10.1007/s00013-024-01993-z). Lemma 3.1 and (3.1) read for the Vaaler approximation; the original Vaaler paper was not independently checked. The parity minorant is derived in A6.34.
+- Ramaré–Rumely, Theorem 1, p.398, k=1, x0=10^30, relative error 10^(-6): rendered page checked. [PDF](https://ramare-olivier.github.io/Maths/rumely.pdf).
+- A. Fiori, H. Kadiri and J. Swidinsky (2023), *Sharper bounds for the error term in the prime number theorem*, Research in Number Theory 9, article 63. [arXiv:2206.12557v2](https://arxiv.org/pdf/2206.12557). Corollary 14 (28), p.8, checked against rendered page; used for exact upper-endpoint bands on bounded log n intervals.
+- Sanna Corollary 1.7 is inherited via A6.23, previously read; not reread in this continuation. No new independent review of any analytic assembly is recorded.

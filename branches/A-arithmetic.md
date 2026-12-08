@@ -2512,3 +2512,465 @@ Lean: Brocard.PellIndex.effective_odd_mass_margin (draft).
 The proof uses rational linear arithmetic followed by multiplication
 by a nonnegative real. Neither the file nor the pinned project
 was built or audited in this session.
+
+
+## A6, continued — adaptive optimization of the explicit Pell-index boundary
+
+Continuation, 2026-12-08. The objective was to reduce A6.31's boundary
+log n >= 95000, not to extend the finite scan. The resulting candidate
+is log n >= 7440, with no change to the finite range A6.32. The numerical
+certificate is exact, but the analytic assembly has not received an
+independent hostile-referee review. Neither the parent workspace rule
+files nor the pinned Lean toolchain were available. No full repository
+build, checker run or axiom audit is claimed. No novelty or optimality
+claim is made. All logarithms below are natural unless indicated.
+
+### A6.34 Adaptive explicit lower bound for odd-valuation mass
+
+Plain statement: put t=log n and let W=sum e_p log p over primes p>=5
+for which e_p=v_p(n!) is odd. For all t>=7440,
+
+    W >= n(t/3 - 1).
+
+This is a candidate written proof using published explicit estimates
+and an exact rational numerical certificate, not a formalized theorem.
+
+Proof idea: allow Fourier degree, derivative order, and the decision
+to keep the final floor term exact to depend on small intervals in
+logarithmic prime scale. In the Vaughan Type II sum keep the geometric
+decay in the longer variable's scale. Count only the dyadic product
+blocks meeting the hyperbolic strip. For the upper endpoint near n
+on bounded ranges of t, replace the Fourier estimate by an exact
+odd-quotient-band sum and an explicit PNT error. The final scalar
+contradiction uses the full 2-block in the k=3 case.
+
+**Published inputs.** Juan Arias de Reyna (2024), Explicit van der
+Corput's d-th derivative estimate, arXiv:2407.02094v1,
+https://arxiv.org/html/2407.02094v1: Lemma 1 (Kusmin-Landau), Lemma
+10 (14) (second derivative), Theorem 11 (15)-(16), and (19) with
+Table 1 (A_d<8, B_d<6, C_d<11). The theorem and the constants
+were checked in the HTML text. For Vaaler's sawtooth approximation
+use the statement in I. E. Shparlinski (2024), Rational numbers with
+small denominators in short intervals, Archiv Math. 122, 629-637,
+Lemma 3.1 and (3.1), https://doi.org/10.1007/s00013-024-01993-z.
+The original Vaaler paper was not independently checked. Ramaré and
+Rumely (1996), Theorem 1 p.398, k=1, x0=10^30, epsilon=10^(-6),
+https://ramare-olivier.github.io/Maths/rumely.pdf, supplies a uniform
+relative theta error. Fiori, Kadiri and Swidinsky (2023), Sharper
+bounds for the error term in the prime number theorem, Research in
+Number Theory 9, article 63, arXiv:2206.12557v2, Corollary 14 (28),
+p.8 of https://arxiv.org/pdf/2206.12557 supplies the decreasing
+theta error used for the upper endpoint. The latter two statements
+were checked against rendered PDF page images. These are unconditional
+published inputs; their proofs are not reproduced here.
+
+**1. Cells and phase derivative coefficients.** For r=1,2,3,
+partition (1/(r+1),1/r] into cells (a,b]=(i/g,(i+1)/g],
+g divisible by 12. In (n^a,n^b], the exact Legendre valuation
+has r terms, including the case a=1/(r+1) since the lower
+endpoint is excluded. Treat either all r floor terms by Fourier
+approximation (m=r), or, if r>=2, keep the last floor term
+exact and approximate only m=r-1 terms. Choose H=2^h-1 as specified
+in the numerical schedule below.
+
+Fix a nonzero frequency vector u_1,...,u_m, |u_i|<=H, with j
+its first nonzero coordinate. Put f(x)=(n/2) sum u_i x^(-i).
+On a nonempty subinterval of the dyadic block (P,2P] inside the
+cell, n^a/2<=P<=n^b. All P>=2^16 H. For Type I put M=P/a0
+where a0<=sqrt P, g(x)=f(a0 x), T=n|u_j|P^(-j), R=T.
+For Type II use dyadic scales M,L, choosing M>=L and interchanging
+coefficient sequences if necessary. Since a pair in the product
+block meets (P,2P], P/4<ML<2P, so ML is P/2 or P. Put
+m0=sqrt(P/2). Then M>=m0>=n^(a/2)/2. With the cutoffs
+U=V=floor(P^(1/4)), L>P^(1/4)/2, giving 1/L<3 n^(-a/4).
+For distinct l1,l2 in (L,2L], put Delta=|l1-l2|,
+R=T Delta/L and g(x)=f(x l1)-f(x l2). In either case
+T>=n^(1-jb), R<=T<=H n P^(-j).
+
+For d=1,...,7 let v_i=i(i+1)...(i+d-1). The leading
+d-th derivative magnitude divided by R M^(-d) is in
+
+    [v_j/2^(j+d+1), v_j/2]             (Type I),
+    [v_j j/2^(j+d+2), v_j j/2]         (Type II).
+
+For the second assertion use the mean-value formula for the
+reciprocal difference: there is l* between l1,l2 with
+
+    x^(-j)|l1^(-j)-l2^(-j)| = j Delta (x l*)^(-j)/l*.
+
+Both products at l1,l2 are in (P,2P], hence so is x l*.
+For higher terms use the ratio of the two reciprocal-power
+integrands, now including x, to obtain relative magnitude
+at most (H/P) sum_{i>j} v_i i/(v_j j). This also bounds
+the Type I ratio. The script checks the finite coefficient sum
+<=2^15, so the total higher derivative magnitude is at most
+half the leading one. With retain=1/2 and expand=3/2 if j<m
+(and both 1 if j=m), take
+
+    lambda0=retain min(v_j/2^(j+d+1),v_j j/2^(j+d+2)),
+    Lambda0=expand v_j j/2.
+
+Then lambda0 R M^(-d) <= |g^(d)| <= Lambda0 R M^(-d)
+with constant sign on the common product subinterval.
+
+**2. Inner sums and scale dependence.** For d>=3, D=2^d,
+multiply Theorem 11 by interval length Y<=M and divide by M.
+The remaining powers of Y are nonnegative for d>=3. The
+normalized bound is at most the sum of
+
+    8 (Lambda0/lambda0)^(2/D) M^(-2/D),
+    6 ((Lambda0^2/lambda0) R M^(-d))^(1/(D-2)),
+    11 (lambda0 R)^(-2/D).
+
+Since M>=m0 and P>=n^a/2,
+
+    R M^(-d) <= 2^(j+d) H n^(1-a(j+d/2)) (M/m0)^(-d).
+
+Thus the terms are bounded respectively by
+
+    A n^(-s1) (M/m0)^(-2/D),
+    B n^(-s2) (M/m0)^(-d/(D-2)),
+    C n^(-s3) (L/Delta)^beta,
+
+where s1=a/D, s2=(a(j+d/2)-1)/(D-2),
+s3=(1-jb)2/D, beta=2/D. Omit the pair factor in Type I.
+The integer constants are ceilings of the corresponding positive
+roots: A>=8(2 Lambda0/lambda0)^(2/D),
+B>=6(2^(j+d)H Lambda0^2/lambda0)^(1/(D-2)),
+C>=11 lambda0^(-2/D). Here the factor 2 in A comes from
+m0>=n^(a/2)/2. The A constant also covers intervals with
+floor Y<=d: A>=2(d+2) covers the trivial integer-point
+count via M>=n^(a/2)/2.
+
+For d=2, Lemma 10 gives the B and C terms with D=4;
+take A=2, s1=a/2 and decay (M/m0)^(-1) for the short
+interval case Y<1. The Type I decay factor may simply be
+discarded. For d=1 use only a pure leading phase (j=m).
+Check v=a(j+1/2)-1>0 and
+Lambda0 2^(j+1)H exp(-v T0)<=1/2. Then |g'|<=1/2
+throughout for t>=T0, and g' is monotone, of constant sign.
+Lemma 1 and conjugation when needed bound the normalized sum
+by C/R with C=ceil(1/lambda0): the minimum derivative
+magnitude is lambda0 R/M, so cot(pi lambda0 R/(2M))
+<= M/(lambda0 R). Here s3=1-jb, with pair factor L/Delta.
+
+**3. Weighted prime sum.** Apply the exact Vaughan identity
+as in A6.30 with U=V=floor(P^(1/4)). The short von Mangoldt
+term is empty. The two Type I terms have a0<=sqrt P.
+Monotone partial summation using tails costs at most log(2P)
+for the inner log weight; for the other coefficient use
+sum_{b|a0} Lambda_vM(b)=log a0. The harmonic sum over a0
+is <=1+(log P)/2<=log(2P), P>=2. Thus their combined
+bound after division by P is 2 log(2P)^2 times the sum
+of the Type I inner bounds divided by M.
+
+For Type II the product of coefficient suprema is at most
+log(2P), irrespective of interchanging the sequences.
+Cauchy in the longer variable and expansion in the shorter
+one costs 1/L for the diagonal in the squared bound after
+division by (ML log(2P))^2. The shorter dyadic interval
+contains L integers. For beta<1,
+
+    sum_{l1!=l2}(L/Delta)^beta <= 2 L^2/(1-beta),
+
+by integration of x^(-beta) from 0 to L. For beta=1
+replace the coefficient by 2(1+log L). Each intersection
+of two product intervals is again an interval and the
+inner estimates apply. Take square roots termwise.
+Since ML<=P, use this bound after division by P.
+
+There are at most 2(log_2 P+1)<=3 log(2P) ordered dyadic
+product blocks, because ML can take only two values.
+For each longer scale M at most four blocks occur, so
+for v>0,
+
+    sum_blocks (M/m0)^(-v) <= 4/(1-2^(-v)) <= 4+6/v.
+
+The last step uses log 2>2/3 and exp(x)>=1+x.
+After the Cauchy square root this gives G1=4+6D for
+d>=3 (16 for d=2) and G2=4+12(D-2)/d.
+Use the smaller of these and the total block bound.
+This improvement avoids summing the first two derivative
+terms as if every block were at the shortest possible scale.
+
+Removing proper prime powers costs at most
+4 sqrt(P) log(2P)^2: count each exponent>=2 up to
+log_2(2P), and at most sqrt(2P) bases per exponent.
+After division by P it costs <=6 log(2P)^2 n^(-a/2).
+Partial summation against 1/p, using the bound on every
+initial subinterval of the selected dyadic piece, costs
+exactly at most 1/P times the unweighted von Mangoldt
+bound (the terminal term and integral weights sum to
+at most the reciprocal of the left endpoint).
+
+Let z=b t+1>=log(2P). For d>=2 the resulting bound for
+the modulus of the prime sum with weights log(p)/p on
+any dyadic piece is the sum of the following monomials:
+
+    z min(G1,3z) ceil(sqrt A) exp(-s1 t/2)
+    z min(G2,3z) ceil(sqrt B) exp(-s2 t/2)
+    3 z^2 ceil(sqrt(2C/(1-beta))) exp(-s3 t/2)
+    2 z^2 A exp(-s1 t)
+    2 z^2 B exp(-s2 t)
+    2 z^2 C exp(-s3 t).
+
+For d=1 replace the six terms by
+
+    3 z^2 sqrt(2C(1+z)) exp(-s3 t/2)
+    2 z^2 C exp(-s3 t).
+
+In either case add the diagonal term 6 z^2 exp(-a t/8)
+using 3 sqrt(3)<6, and the proper-prime-power term
+6 z^2 exp(-a t/2). These are the terms() of the script,
+with the coefficient evaluated (and the square root
+rounded up) at the left endpoint T0 of a t-interval.
+
+The number of dyadic pieces in a cell is at most
+2+1.5(b-a)t. If retaining the last floor exactly,
+split additionally at jumps of floor(n/p^r); there are
+at most n^(1-ra) additional pieces. Put eta=1-ra
+in this case, and otherwise use no additional pieces.
+Each coefficient at t>=T0 is bounded by the coefficient
+at T0 times (t/T0)^3; even the harmonic pair loss in
+d=1 has total growth at most power 5/2. Require
+(s-eta)T0>=3 for every exponential saving s
+(use eta=0 if all terms are approximated). Then
+(t/T0)^3 exp(-(s-eta)(t-T0))<=1 by differentiation.
+After division by t, the total cell error for one mode is
+bounded by
+
+    (1.5(b-a)+2/T0) sum c(T0) exp(-s T0)
+    + (1/T0) sum c(T0) exp(-(s-eta)T0),
+
+where the second line is included only for the exact last
+term. Minimize over valid derivative orders 1..7 separately
+for each leading nonzero coordinate j. This bound holds
+uniformly for every t>=T0; no interpolation of sampled
+factorial indices is used.
+
+**4. Parity-specific Fourier minorant.** Let
+psi(x)={x}-1/2, including at the integers.
+Vaaler's approximation, in the form stated by Shparlinski
+Lemma 3.1, supplies a real trigonometric polynomial psi_H
+with zero constant coefficient, |hat psi_H(h)|<=1/(2 pi |h|)
+for 0<|h|<=H, and
+
+    |psi(x)-psi_H(x)| <= K_H(x)/(2(H+1)),
+
+where K_H is the nonnegative Fejer kernel with coefficients
+1-|h|/(H+1) for |h|<=H. Taking real parts if necessary
+preserves the inequality. Define
+
+    s(x)=(-1)^floor(2{x})=2(psi(x+1/2)-psi(x)),
+    S(x)=2(psi_H(x+1/2)-psi_H(x)),
+    E(x)=(K_H(x+1/2)+K_H(x))/(H+1).
+
+Then |s-S|<=E, including at half-integer grid boundaries.
+The E coefficients are nonnegative and supported on even
+frequencies, E0=e0=2/(H+1), and their sum is 1:
+E(0)=1 since H+1 is even and K_H(1/2)=0.
+The S polynomial has only odd frequencies and mean zero.
+Its coefficient norm is bounded by
+(4/pi) sum_{1<=h<=H, h odd} 1/h
+<= (4/3)(1+0.5 log H)
+<= B_H=(4/3)(1+0.35 hbits), using pi>3 and log2<.7.
+
+Use x_i=n/(2p^i). Its sign is precisely the parity sign
+of floor(n/p^i). Write sigma=1 if all r terms are approximated,
+or the exact sign of floor(n/p^r) if m=r-1. The polynomial
+
+    Q=1-(sigma/2) prod S(x_i) -(1/2) prod(1+E(x_i))
+
+is a minorant for the odd-valuation indicator: expand the
+difference between the products of S and s using |s|=1
+and |S-s|<=E. The absolute difference is at most
+prod(1+E)-1. This argument also applies when sigma=-1.
+On each piece where sigma is constant the mean is
+c0=1-(1+e0)^m/2>0. The coefficient norm of all
+nonconstant terms whose first nonzero coordinate is j is
+bounded by
+
+    (1+e0)^(j-1)(1-e0)2^(m-j)/2 + 1_{j=1} B_H^m/2.
+
+Indeed the product of S has all frequencies nonzero,
+and the product of 1+E has coefficient norm 2 in each
+coordinate. This proves the coefficient() formula.
+
+The prime theorem of Ramaré-Rumely with k=1 gives
+|theta(x)-x|<=epsilon x, epsilon=10^(-6), for x>=10^30.
+Every cell endpoint exceeds that threshold. Integration
+by parts with endpoint cancellation gives
+
+    sum_{n^a<p<=n^b} log(p)/p >= (1-epsilon)(b-a)t-2 epsilon.
+
+The mean c0 is independent of sigma, so its contribution
+sums without an additional endpoint penalty on exact pieces.
+Subtract the sum of the coefficient-norm bounds multiplied
+by the respective normalized mode errors of Step 3.
+For each cell take the largest positive valid lower bound
+over m and permitted H; discard cells with no positive bound.
+Round each lower bound down to a multiple of 10^(-15).
+
+**5. Direct upper endpoint on finite t-intervals.** The
+bound of Fiori-Kadiri-Swidinsky, Corollary 14, implies for
+u=log x in the stated large-x regime
+
+    |theta(x)-x|/x <= 121.0961 (u/5.5666305)^(3/2)
+                        exp(-2 sqrt(u/5.5666305))
+                    <= 9.23 u^(3/2) exp(-.8476 sqrt u).
+
+The rational comparisons are checked by squaring positive
+constants; the function on the right decreases for u>=100
+by its logarithmic derivative. For a finite interval
+T0<=t<=T1, consider a grid endpoint a in [.98,1),
+eta=1-a with eta T0>=6. Put h=floor(n^eta/2)>=50,
+J=2h. For p>n/J>=n^a the factorial valuation is floor(n/p).
+The exact contribution from the odd quotient bands
+j=1,3,...,2h-1 is
+
+    sum j(theta(n/j)-theta(n/(j+1)))
+       >= n( (1/2) H_h - epsilon_a J ),
+
+where H_h is the h-th harmonic number and epsilon_a
+bounds the relative theta error for x>=n^a. Indeed the
+main contribution for each odd j is n/(j+1), and the
+two endpoint errors cost at most 2 epsilon_a n.
+Convexity of eta t-.8476 sqrt(a t) gives
+
+    epsilon_a J <= 9.23 T1^(3/2)
+                 max_{t=T0,T1} exp(eta t-.8476 sqrt(a t)).
+
+Use a downward rational rounding of the square roots
+in the exponent, and an upward integer ceiling for sqrt(T1).
+If the resulting exponent is not negative at both endpoints,
+discard the option. The trapezoidal inequality for convex
+1/x gives H_h>=log(h+1)+1/2-1/(2(h+1)).
+Since h+1>n^eta/2, log 2<.7, h>=50,
+
+    (1/2) H_h >= eta t/2 - .105.
+
+Thus a direct lower bound divided by nt is
+eta/2-(.105+error)/T0. Exclude all reciprocal cells
+in r=1 with b>a, so the direct sum cannot overlap them.
+There may be a gap between n^a and n/J; discarded primes
+only weaken the bound. Optimize over these upper endpoint
+choices including a=1 with zero direct contribution.
+For an unbounded interval use only a=1.
+
+**6. Exact covering and output.** In reciprocal cells use
+e_p>=n/p-1. The loss is at most theta(n^bmax), where
+bmax is the largest retained right endpoint, because cells
+are disjoint. The script checks bmax<1 and
+2 exp(-(1-bmax)T0)<=1/100; thus the loss divided by nt
+is at most 1/(100 T0). All retained primes exceed 3.
+The direct upper endpoint already uses exact valuations.
+
+The certificate uses only integers and rational numbers.
+In expneg(x) for rational x>=0, use an upper bound
+l2=693148/10^6 for log 2, checked with the positive atanh
+series at 1/3 and a geometric tail. For k=floor(x/l2),
+if k>=140 use 2^(-140). Otherwise r=x-k l2>=0 and
+exp(x)>=2^k sum_{i=0}^8 r^i/i!. Invert and round up
+to multiples of 2^(-128). Integer ceiling roots are computed
+by exact bisection. The lower bound for W/(nt) is compared
+to 1/3-1/T1 on finite intervals, and 1/3 on the final
+unbounded interval. These imply W>=n(t/3-1) throughout.
+All endpoint and monotonicity checks are part of the proof
+and program, not a finite sampling of n.
+
+The following exact replay was performed with Python 3.13
+using scripts/arithmetic/pell_adaptive_cutoff.py. For the
+adaptive H choice, hbits ranges over 6,8,10,12,14,16;
+otherwise the single value is fixed. The final column is
+floor(10^9 times the positive rational margin over target).
+
+| T0 | T1 | hbits | grid | upper endpoint | retained cells r=1,2,3 | margin |
+| ---: | ---: | :--- | ---: | :--- | :--- | ---: |
+| 7440 | 7450 | adaptive | 1200 | 397/400 | 591,200,2 | 4433 |
+| 7450 | 7500 | adaptive | 1200 | 397/400 | 591,200,2 | 20790 |
+| 7500 | 7750 | adaptive | 1200 | 397/400 | 591,200,3 | 115335 |
+| 7750 | 8000 | adaptive | 1200 | 397/400 | 591,200,4 | 628420 |
+| 8000 | 8250 | 12 | 2400 | 2383/2400 | 1183,400,5 | 28787 |
+| 8250 | 8750 | 12 | 2400 | 2383/2400 | 1183,400,8 | 608395 |
+| 8750 | 9250 | 11 | 2400 | 149/150 | 1184,400,15 | 1705826 |
+| 9250 | infinity | 11 | 2400 | 1 | 1185,400,27 | 136217 |
+
+The number of r=2 cells with the final term exact was 9 in
+the first four intervals, 19 in the following three, and
+20 in the tail. No r=1 or r=3 cell used that option.
+All eight intervals passed; the run took 26.39 seconds.
+Python bytecode compilation also succeeded. Reproduce:
+
+    python3 scripts/arithmetic/pell_adaptive_cutoff.py
+
+The adjacent trial
+
+    python3 scripts/arithmetic/pell_adaptive_cutoff.py --trial 7435 7450 0 1200
+
+gave a negative margin (floor(10^9 margin)=-6867).
+This is a failure of this particular sufficient certificate,
+not a counterexample to the desired mass inequality or a
+lower bound on the best possible cutoff. Several coarser
+parameter choices and uniform derivative orders were explored
+before retaining the above schedule. No claim is made that
+a different partition or sharper estimate cannot do better.
+
+### A6.35 Improved effective Pell-index restriction
+
+Plain statement: if log n>=7440, any Brown solution has
+positive integer-coordinate Pell index k<=2. In particular
+n>=2^10736 suffices. Written proof conditional on the correctness
+of A6.34's analytic assembly, with no independent review.
+This replaces the candidate boundary in A6.31.
+
+Proof idea: use A6.34 in conjunction with the full 2-block
+for k=3 and with A6.23 for k>=4. This permits a small deficit
+from the critical mass fraction 1/3.
+
+Put F=log(n!), t=log n, A=x_1^2-1>=3 for the fundamental
+positive integer Pell solution. The integral upper bound
+F<=n(t-1)+1+t and n=exp t>=t^2/2 give
+F<=n(t-.99) for t>=7440. Legendre's binary digit identity
+gives e_2>=n-t/log 2-1, hence
+e_2 log 2>=.693n-t-1>=.69n.
+For k=3 the identity n!=A(4A+3)^2 forces every full
+odd-valuation block of p>=5 into A, since gcd(A,4A+3)
+divides 3, and forces the entire 2-block into A since
+4A+3 is odd. Thus log A>=W+.69n>=n(t/3-.31).
+But F/3<=n(t/3-.33), contradicting A^3<=n!.
+
+For every k>=4, use A6.23 (Sanna Corollary 1.7)
+to get log A>=W-2log k. Since A^k<=n! and A>=3,
+k<=F/log 3<=nt, hence log k<=2t and
+2log k<=4t<n/100. This yields
+log A>=n(t/3-1.01)>nt/4>=F/k, a contradiction.
+The scalar comparisons at t>=7440 were checked rationally
+by the same certificate. As 10736*.693>7440, the
+integer-power boundary follows. This argument does not depend
+on the unreviewed all-n restriction A6.24.
+
+The new logarithmic boundary is 95000/7440 times smaller,
+a reduction of about 92.17 percent. The cubic Pell-index
+scan remains A6.32 through 10^8; no extension of that scan
+is claimed. Even with the candidate analytic result the
+finite gap 10^8<n<exp(7440) remains, and Pell indices
+1 and 2 are not addressed. Independent review, a sharper
+analytic method or new structural restrictions are still
+needed. The original Brocard conjecture is not solved.
+
+### A6.36 Scalar adaptive Pell-index margin
+
+Plain statement: let n,t,F,W,A,L be reals with n>0,
+t>=7440, F<=n(t-.99), W>=n(t/3-1), 2L<=n/100,
+A>=0, and k a natural number with k*A<=F.
+If k=3 implies W+.69n<=A and k>=4 implies W-2L<=A,
+then k<=2. Here A represents log(x_1^2-1), not the
+integer A used in A6.35. This is only the conditional
+scalar step, not the proof of any analytic input.
+
+Lean: Brocard.PellIndex.adaptive_pell_index_margin (draft).
+The proof uses linear arithmetic and multiplication by
+positive reals. The pinned project and axiom audit were
+not available, so the file is uncompiled and the claim
+remains heuristic.
+

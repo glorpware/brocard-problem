@@ -605,6 +605,9 @@ INSERT INTO "claims" VALUES('A6.30',30,'Explicit odd-valuation mass via three ba
 INSERT INTO "claims" VALUES('A6.31',31,'Effective uniform Pell-index restriction k ≤ 2','heuristic','For every n with log n≥95000 (in particular n≥2^140000), every Brown solution has integer-coordinate Pell index at most 2. Combines A6.23 and A6.30; does not depend on A6.24.','A-arithmetic.md',NULL,NULL,NULL,'Written derivation; analytic input unreviewed, no full formalization.');
 INSERT INTO "claims" VALUES('A6.32',32,'Dual exact cubic Pell-index scan through 100 million','computed','Both exact C++ valuation scans return no n surviving the necessary conditions of A6.26 for 4≤n≤100000000. The plateau and SPF methods also use different integer weight computations. 497 cumulative exact-factorial regressions agree.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A6.33',33,'Scalar margin for effective Pell-index restriction','heuristic','For real n>0, t≥95000, F≤nt, W≥n((854393751/2560000000)t−8), and L≤n, one has F/3<W−2L.','A-arithmetic.md','Brocard/Arithmetic/EffectivePellOddMassMargin.lean','Brocard.PellIndex.effective_odd_mass_margin','draft','Lean draft, pinned toolchain and axiom audit unavailable.');
+INSERT INTO "claims" VALUES('A6.34',34,'Adaptive explicit odd-valuation mass for log n ≥ 7440','heuristic','For t=log n≥7440, W=Σ_{p≥5, v_p(n!) odd} v_p(n!) log p satisfies W≥n(t/3−1). Adaptive Vaaler parity minorant, derivative orders 1..7 per leading frequency, geometric Type II scale summation, and direct endpoint bands. Eight exact rational interval certificates pass including the unbounded tail.','A-arithmetic.md',NULL,NULL,NULL,'Written analytic assembly requires independent hostile review; exact numerical checks are not a proof review.');
+INSERT INTO "claims" VALUES('A6.35',35,'Improved effective Pell-index restriction at log n ≥ 7440','heuristic','For log n≥7440 (in particular n≥2^10736), every Brown solution has integer-coordinate Pell index k≤2. Uses the full 2-block at k=3 and exact Lucas odd-block loss at k≥4, together with A6.34. Supersedes the candidate boundary of A6.31.','A-arithmetic.md',NULL,NULL,NULL,'Unreviewed analytic input; no full formalization or independent review.');
+INSERT INTO "claims" VALUES('A6.36',36,'Scalar adaptive Pell-index margin','heuristic','For reals n>0,t≥7440,F≤n(t−.99),W≥n(t/3−1),2L≤n/100,A≥0 and natural k with kA≤F, if k=3 implies W+.69n≤A and k≥4 implies W−2L≤A, then k≤2.','A-arithmetic.md','Brocard/Arithmetic/AdaptivePellMassMargin.lean','Brocard.PellIndex.adaptive_pell_index_margin','draft','Lean draft, pinned toolchain and axiom audit unavailable.');
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1042,6 +1045,11 @@ INSERT INTO "dependencies" VALUES('A6.31','A6.30');
 INSERT INTO "dependencies" VALUES('A6.31','A6.33');
 INSERT INTO "dependencies" VALUES('A6.32','A6.26');
 INSERT INTO "dependencies" VALUES('A6.32','A6.27');
+INSERT INTO "dependencies" VALUES('A6.34','A6.30');
+INSERT INTO "dependencies" VALUES('A6.35','A6.23');
+INSERT INTO "dependencies" VALUES('A6.35','A6.26');
+INSERT INTO "dependencies" VALUES('A6.35','A6.34');
+INSERT INTO "dependencies" VALUES('A6.35','A6.36');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1325,4 +1333,11 @@ INSERT INTO "sources" VALUES(847,'A6.31','paper','L46 Carlo Sanna (2016), The p-
 INSERT INTO "sources" VALUES(848,'A6.32','script','scripts/arithmetic/pell_cubic_scan.cpp','Both methods actually compiled and run through 10^8 with g++ 14.2.0.',1);
 INSERT INTO "sources" VALUES(849,'A6.32','script','scripts/arithmetic/pell_tail_checks.py','497 direct-factorial regressions against final C++ binary, actually executed with Python 3.13.5.',1);
 INSERT INTO "sources" VALUES(850,'A6.33','conversation','ChatGPT GPT-6.2 A6 continuation','branches/A-arithmetic.md A6.33; draft Lean proof.',0);
+INSERT INTO "sources" VALUES(851,'A6.34','paper','Juan Arias de Reyna (2024), Explicit van der Corput''s d-th derivative estimate, arXiv:2407.02094v1. https://arxiv.org/html/2407.02094v1','Lemma 1, Lemma 10 (14), Theorem 11 (15)-(16), (19) and Table 1, read in HTML.',1);
+INSERT INTO "sources" VALUES(852,'A6.34','paper','I. E. Shparlinski (2024), Rational numbers with small denominators in short intervals, Archiv Math. 122, 629–637. https://doi.org/10.1007/s00013-024-01993-z','Lemma 3.1 and (3.1), Vaaler sawtooth approximation, read in HTML; original Vaaler paper not independently read.',1);
+INSERT INTO "sources" VALUES(853,'A6.34','paper','Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp.65,397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorem 1 p.398, k=1, x0=10^30, epsilon=10^(-6); rendered page checked.',1);
+INSERT INTO "sources" VALUES(854,'A6.34','paper','Fiori, Kadiri and Swidinsky (2023), Sharper bounds for the error term in the prime number theorem, Research in Number Theory 9, article 63. https://arxiv.org/pdf/2206.12557','arXiv:2206.12557v2, Corollary 14 equation (28), p.8; rendered page checked.',1);
+INSERT INTO "sources" VALUES(855,'A6.34','script','scripts/arithmetic/pell_adaptive_cutoff.py','Executed exact rational covering of 8 t-intervals, exit 0; negative adjacent trial at t=7435. A6.34 gives transcript, conditional on analytic bounds.',1);
+INSERT INTO "sources" VALUES(856,'A6.35','conversation','ChatGPT GPT-6.2 A6 continuation','branches/A-arithmetic.md A6.35; full 2-block at k=3 and A6.23 at k≥4.',0);
+INSERT INTO "sources" VALUES(857,'A6.36','conversation','ChatGPT GPT-6.2 A6 continuation','branches/A-arithmetic.md A6.36; draft scalar Lean proof.',0);
 COMMIT;
