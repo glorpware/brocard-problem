@@ -1,0 +1,15 @@
+key = "L139"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "F. Saidak, appendix on the zero count. https://home.uncg.edu/~f_saidak/Morfismos2005.pdf"
+title = "appendix on the zero count"
+url = "https://home.uncg.edu/~f_saidak/Morfismos2005.pdf"
+license = "terms of the source page (see url)"
+pages = "L139-saidak.pdf, 48 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-48"
+from_file = "L139-saidak.pdf"
