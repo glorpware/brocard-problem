@@ -1,0 +1,16 @@
+key = "L094"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "R. Zhang, honors thesis (Grunwald–Wang example). https://www.ihes.fr/~rzhang/files/HonorsThesis.pdf"
+title = "honors thesis"
+url = "https://www.ihes.fr/~rzhang/files/HonorsThesis.pdf"
+license = "terms of the source page (see url)"
+pages = "L094-zhang.pdf, 24 pages"
+sha256 = "de1b519a5d31ccf22f3995fe44e299cf3e8539102137085ca1e7288dde59d317"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-24"
+from_file = "L094-zhang.pdf"
