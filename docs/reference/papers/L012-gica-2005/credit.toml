@@ -1,0 +1,17 @@
+key = "L012"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. Gica, L. Panaitopol (2005), On a problem of Brocard, Bull. London Math. Soc. 37, 502–506. https://doi.org/10.1112/S0024609305004595"
+title = "ON A PROBLEM OF BROCARD"
+doi = "10.1112/S0024609305004595"
+url = "owner's download, 2026-12-08 (gica2005.pdf)"
+license = "terms of the source page (see url)"
+pages = "L012-gica-2005.pdf, 5 pages"
+sha256 = "e99ba0b204e3da8c7fd861e9aef92aa1406ab5d82706c9239fe3d35afae6134b"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-5"  # pages covered, e.g. "1-12"
+from_file = "L012-gica-2005.pdf"
