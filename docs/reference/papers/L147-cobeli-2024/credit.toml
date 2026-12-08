@@ -1,0 +1,17 @@
+key = "L147"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "C. Cobeli, A. Pitrop, A. Zaharescu (2024), Non-equal neighboring model for factorials (mod p), Filomat 38:13, 4711–4726. https://doi.org/10.2298/FIL2413711C"
+title = "Non-equal neighboring model for factorials (mod p)"
+doi = "10.2298/FIL2413711C"
+url = "owner's download, 2026-12-08 (0354-51802413711C.pdf)"
+license = "terms of the source page (see url)"
+pages = "L147-cobeli-2024.pdf, 16 pages"
+sha256 = "641dae0b1173fee895714a35e9e6e9d2f798f04564389064a9f3c31dfecd1a3d"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-16"
+from_file = "L147-cobeli-2024.pdf"
