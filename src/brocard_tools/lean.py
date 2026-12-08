@@ -16,8 +16,10 @@ from brocard_tools.model import STANDARD_AXIOMS
 # -- Lean output -- #
 # `#print axioms` writes either of these; lake and lean prefix them differently, so the
 # patterns are searched for rather than anchored.
-AXIOMS_LINE = re.compile(r"'(?P<name>[^']+)' depends on axioms: \[(?P<axioms>[^\]]*)\]")
-NO_AXIOMS_LINE = re.compile(r"'(?P<name>[^']+)' does not depend on any axioms")
+AXIOM_REPORT = re.compile(
+    r"'(?P<name>[^'\n]+)' (?:does not depend on any axioms\b|"
+    r"depends on axioms: \[(?P<axioms>[^\[\]']*)\])"
+)
 SORRY_AXIOM = "sorryAx"
 AUDIT_FILE = "Audit.lean"
 OUTPUT_TAIL_LINES = 40
@@ -48,19 +50,12 @@ class VerifyReport:
 def parse_axiom_report(output: str) -> dict[str, tuple[str, ...]]:
     """Return the axioms each audited declaration depends on, from Lean's output."""
     report: dict[str, tuple[str, ...]] = {}
-    for line in output.splitlines():
-        found = AXIOMS_LINE.search(line)
-        if found is not None:
-            axioms = tuple(
-                axiom.strip()
-                for axiom in found.group("axioms").split(",")
-                if axiom.strip()
-            )
-            report[found.group("name")] = axioms
-            continue
-        none_found = NO_AXIOMS_LINE.search(line)
-        if none_found is not None:
-            report[none_found.group("name")] = ()
+    for match in AXIOM_REPORT.finditer(output):
+        # Lean wraps long axiom lists across several lines.
+        names = (match.group("axioms") or "").split(",")
+        report[match.group("name")] = tuple(
+            name.strip() for name in names if name.strip()
+        )
     return report
 
 

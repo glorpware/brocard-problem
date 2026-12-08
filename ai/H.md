@@ -5,6 +5,6 @@ h (computed, scripts removed): .7 .10 .13 (n<=2047); .19 all solutions |A|<=5000
 H2 F: .1 4H+t²=m² iff factor pair; .2 t²4n(n-1)<=n!; .3 lift. h: .4 max K(q²-1),K(q²)>=q; .5 .6 .7
 H3 F: .1 k=2 none, .2 k=4 identity, .3 k=6 only a=2, .4 k=8 none. h: .5 k=3, .6 Faltings, .7 even bound, .8 k=10..32
 H4 F: .1 lag4, .2 r>=2m, .3 not both q²-1,q², .4 7/14, .5-.7 sign identities. h: .8
-H5 F: .1 primes, .2 perturbed roots. h: .3 abc quality, .4 empty blocks, .5 gap>n, .6
+H5 F: .1 primes, .2 perturbed roots. derived .3 abc quality; h: .4 empty blocks, .5 gap>n, .6
 H6 h .1 bounds; .2 J(n) n<=25 (computed, scripts removed)
 todo: referee .6 .11 .12; read L71 L67

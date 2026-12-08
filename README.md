@@ -21,6 +21,13 @@ squares (E1.5). The exact list of indices remains open. The ordinary conjecture
 specifies no numerical value for $K_\varepsilon$.
 [Definition, deductions and evidence](branches/E-geometry.md)
 
+The project also assumes the mathematical claims in the December 2026 announcement
+by Levent Alpöge and an unnamed colleague, at the strength stated there. The
+released rational abc formula gives an explicit, very large upper bound for the
+last possible index. Its constant exceeds the one needed to close the certified
+search. Further deductions identify the particular hypothesis they use.
+[Working rule](AGENTS.md) · [Research synthesis and priorities](docs/conditional-synthesis.md)
+
 ## AI disclosure
 
 The mathematics, the text, the code and the Lean proofs here were written by AI models.
@@ -46,7 +53,15 @@ proofs and checked the registry and generated-file consistency; it did not
 repeat the full Lean build or Python tests. See the [merge review](docs/research-merge-2026-12-08.md)
 for verification scope and reproduction commands.
 
+The conditional synthesis repeated the full pinned build, axiom audit and Python suite.
+[Verification scope and results](docs/conditional-synthesis.md#verification)
+
 ## State
+
+- **Replayed frontier interval (I5.1).** Two independent methods exclude all
+  10,000 indices immediately above $10^{15}$. Twelve of the fourteen original
+  witness primes suffice. The earlier continuous search to $10^{15}$ has
+  separate provenance. [Methods and witness set](branches/B-witness-scales.md#finite-checks)
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
@@ -161,7 +176,7 @@ for verification scope and reproduction commands.
   all below 350. Both exact residual checks are empty (A8.56). The finite exclusion
   uses the q = 3 case of Lean-checked A8.29–A8.30; the unrestricted conjecture remains open.
 
-- **Open:** the exact classification under the working hypothesis, and unconditional finiteness.
+- **Open:** exact classification under the standing hypotheses, and unconditional finiteness. The announced rational abc formula bounds the remaining interval explicitly.
 - **Other Lean results:** for n ≥ 32 a square below
   the root m cannot be closer than n/2 + 1 unless at distance 0 or 1 (A10.16); two
   exclusion criteria from primes near 2n (B7.2; that each applies infinitely often is
@@ -218,8 +233,7 @@ for verification scope and reproduction commands.
 - **Variants:** for fixed non-square offsets, products of 6 or 8 consecutive integers and
   related equations, several complete answers are proved or found by computation
   (branch H).
-- **Earlier computations, now heuristic:** no further solution
-  for 10¹⁵ < n ≤ 10¹⁵ + 10000 (I5.1); for n ≥ 383 no solution has a square w² with
+- **Earlier computations, now heuristic:** for n ≥ 383 no solution has a square w² with
   m − w² from 2 to 10⁸, or w² − m in that range and not of the form u² ± 1 (A10.17);
   neighbors near perfect powers up to n = 2^256 (A8.18). For these and other claims,
   scripts of the computation were removed on 2026-12-07, so two methods no longer stand in
@@ -232,9 +246,13 @@ for verification scope and reproduction commands.
 
 ### Where to look next
 
-Can the finite cubic exclusions through $10^8$ be connected to the explicit tail
-in A8.61? In the doubled Pell case, can the lower bounds on the blocks omitted by
-a matrix vector exclude the remaining indices? [Cubic bounds](branches/A-arithmetic.md) · [Doubled case](branches/B-modular.md)
+The highest-priority target is a practical bound for consecutive smooth integers
+carrying just the powers of 2 and 3 in $n!/4$. Ordinary abc already gives an
+eventual obstruction, and the complete 100-smooth catalogue supplies two
+false-positive indices for testing stronger criteria. The elliptic-curve model
+gives an independent formulation in terms of the smallest possible conductor.
+The cubic and doubled-Pell questions remain useful for their specific subclasses.
+[Ranked questions and prior research](docs/conditional-synthesis.md) · [Two-prime theorem](branches/E-two-prime-obstruction.md) · [Catalogue experiment](branches/T-smooth-profiles.md)
 
 ## How it is organized
 

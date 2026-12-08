@@ -286,9 +286,13 @@ Proof idea: multiply by the conjugate and use the triangle inequality.
 
 Lean: `Brocard.KnownBounds.moving_square_error`.
 
-### H5.3–H5.6 (heuristic: sources not read)
+### H5.3 A further solution has high abc quality
 
-- H5.3 (unreviewed): a further solution with n > 10⁹ would give an abc triple of quality above 9.86.
+**Plain statement:** A further solution with $n>10^9$ gives a consecutive abc triple of quality greater than 9.86. Along any hypothetical unbounded sequence of solutions the quality is asymptotic to $(\log n)/2$.
+
+**Proof idea:** Its exact radical is the primorial through $n$ and its height exceeds $\sqrt{n!}/2$. The explicit global Chebyshev bound of Platt and Trudgian supplies the constant. Stirling and the prime number theorem give the asymptotic. [Derivation and sources](E-conditional-abc.md#the-quality-required-of-a-fourth-solution-h53)
+
+### H5.4–H5.6 (heuristic)
 - H5.4 (unreviewed): long stretches without solutions follow from the counting bound C5.1.
 - H5.5 (unreviewed): n! − ⌊√n!⌋² > n for n ≥ 4, by an elementary proof (weaker than H1.11).
 - H5.6 (unreviewed): factorials within a slowly varying distance of a square are rare.
