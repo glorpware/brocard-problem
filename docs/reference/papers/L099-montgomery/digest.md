@@ -1,4 +1,4 @@
-L099 | pp 1-149 of 494 | partial
+L099 | pp 1-178 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -174,6 +174,43 @@ Corollary 18.14. Assume GRH. Then sum_(a=1..q,(a,q)=1)int_(-δ)^δ |S(a/q+β)-(�
 
 Corollary 18.16. As X->inf, sum_(n<=X)(ψ_2(n)-S_2(n)n)^2=Ω(X^2(log X)^2), and ψ_2(n)-S_2(n)n=Ω(n^(1/2)log n).
 
+### [p. 150] 18.5 Prime k-tuples
+
+[p. 151] Quantitative twin prime conjecture (unnumbered): for fixed positive even h, as X->inf,
+(18.38) sum_(n<=X-h) Λ(n)Λ(n+h)~S_2(h)X.
+
+Definition 18.1. Let h=(h_1,...,h_k) be a k-tuple of distinct nonnegative integers; ν_p(h) is the number of different residue classes mod p among them. If ν_p(h)<p for every prime p, h is admissible.
+
+Conjecture 18.1. (The prime k-tuple conjecture) If h is admissible, infinitely many positive integers n have n+h_1,...,n+h_k simultaneously prime.
+
+[p. 152] Theorem 18.17. Suppose k>=2 and primes p_1,...,p_k satisfy k<p_1<p_2<...<p_k. Then h=(p_1,...,p_k) is admissible. If these p_j are the least distinct primes >k, then p_k-p_1<k log k+k log log k+O(k).
+
+[p. 156] Conjecture 18.2. Suppose h=(h_1,...,h_k) is an admissible k-tuple of distinct integers. Then R(X;h)~XS(h) as X->inf, with S(h) given by (18.41).
+
+Theorem 18.18. (Gallagher, 1976) Let k>=2 be fixed, H run through positive integers. Hcal=set of k-tuples h of distinct integers h_1,...,h_k with 1<=h_j<=H; A=subset of those h also admissible. Then sum_(h in A) S(h)=H^k+O(H^(k-1+ε)).
+
+### [p. 161] 18.6 The distribution of primes in short intervals
+
+[p. 162] Conjecture 18.3. Let m_n(λ) be defined as above (18.48). Let C be an arbitrary positive number. Then for any given n, lim_(M->inf) (1/M)sum_(m=1..M)(π(m+λ log m)-π(m))^n=m_n(λ), uniformly for 0<λ<=C.
+
+[p. 163] Conjecture 18.4. Let P_r(M,λ) be the number of m<=M for which (m,m+λ log m] contains exactly r primes. Then P_r(M,λ)~exp(-λ)(λ^r/r!)M as M->inf, provided |r-λ|<<sqrt(1+λ).
+
+### [p. 169] Chapter 19: The Large Sieve
+
+[p. 170] Lemma 19.1. (Sobolev) Suppose a<b and f continuous complex-valued, with piecewise continuous and bounded first derivative on [a,b]. Then
+(19.5) |f((a+b)/2)|<=1/(b-a) int_a^b |f(x)|dx+(1/2)int_a^b |f'(x)|dx,
+and
+(19.6) |f(x)|<=1/(b-a)int_a^b |f(u)|du+int_a^b |f'(u)|du
+for any x in [a,b].
+
+[p. 171] Lemma 19.2. (Gallagher 1967) Let g continuous, period 1, with piecewise continuous and bounded first derivative. Suppose δ>0 and x_1,...,x_R well-spaced mod 1 as in (19.2). Then sum_(r=1..R)|g(x_r)|^2 <= (1/δ)int_0^1 |g(x)|^2dx+(int_0^1|g(x)|^2dx)^(1/2)(int_0^1|g'(x)|^2 x)^(1/2). [note: last differential printed x without d.]
+
+[p. 172] Theorem 19.3. Suppose M,N integers, N>=1, T trigonometric polynomial (19.1), δ>0, x_r well-spaced as in (19.2). Then sum_(r=1..R)|T(x_r)|^2<=(1/δ+πN)sum_(n=M+1..M+N)|c_n|^2.
+
+[p. 173] Theorem 19.4. Suppose M,N integers, N>=1, T as in (19.1), 0<δ<=1, x_r well-spaced as in (19.2). Then sum_(r=1..R)|T(x_r)|^2<=(N+1/δ-1)sum_(n=M+1..M+N)|c_n|^2.
+
+[p. 174] Corollary 19.5. Let M,N integers, N>=1, T as in (19.1). Then for any positive integer Q, sum_(q=1..Q)sum_(a=1..q,(a,q)=1)|T(a/q)|^2<=(N+Q^2)sum_(n=M+1..M+N)|c_n|^2.
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -187,6 +224,8 @@ Corollary 18.16. As X->inf, sum_(n<=X)(ψ_2(n)-S_2(n)n)^2=Ω(X^2(log X)^2), and 
 [p. 100] §17.4: n=sum_i d_i 2^i, d_i in {0,1}, s(n)=sum_i d_i (digit sum, not the sawtooth of earlier sections); f(n)=(-1)^s(n); w(n), W(α) nonnegative weights and their Fourier sum. [p. 101] P(z) infinite digit-sum generating function, T_J(θ) truncated sum of length 2^J (17.57), α=1-log 3/log 4 (17.58), β as in Lemma 17.7; ||T||_p=(int_0^1|T(θ)|^p dθ)^(1/p), ||T||_inf=max_θ|T(θ)|; g,h in Lemma 17.6. [p. 104] S_J(θ)=sum_(a=1..2^J)|T_J(θ+a/2^J)|. [p. 107] T(θ)=sum_(n<=N)f(n)e(nθ), S_I,S_II two parts of Vaughan S_2, M,K dyadic block endpoints, H differencing length. [p. 109] s_J(n)=s(n mod 2^J), f_J(n)=(-1)^s_J(n), fhat_J(a)=(1/2^J)sum_(n=1..2^J)f_J(n)e(-an/2^J), periodic in a modulo 2^J. [p. 110] a+b=c2^j with c odd; j indexes power of 2, c considered modulo 2^(J-j); [p. 111] w_1,w_2 and W_1,W_2 weights/transforms from Lemma 17.4; g is trigonometric majorant in Theorem E.6 (distinct from Lemma 17.6). [p. 113] B free parameter for count of exceptional a_0, a=a_0+a_1 2^j. [p. 115] f_r(θ)=log|1-re(θ)| in exercises, X_n independent symmetric signs, f_ω random polynomial, u_J fourth moment of T_J. [p. 119] s_q(n) base-q digit sum; π(x;d,a) primes <=x congruent to a mod d.
 
 [p. 123] r_k(n) number of ordered representations (18.1) with primes p_i, r_k(n,X) restricts p_i<=X; S(α) generating function (18.2) for unweighted primes in §18.1, then sum_(n<=X)Λ(n)e(nα) in §§18.2-18.3. S_k(n) singular series (printed fraktur S; distinct from S(α)), ls_k(n) logarithmic convolution (18.14), ls(x)=sum_(1<m<=x)1/log m, ls_k(n,X) restricts each m_i<=X, c_q(n) Ramanujan sum. [p. 125-126] T(u)=sum_(p<=u)(log p)e(pα), U(β) logarithmically weighted sum in Lemma 18.3, P=(log X)^B, Q=X/P, M(q,a) major arc, M union, m minor arcs (sets on T=R/Z), β=α-a/q. [p. 128] I(n) singular integral and J(q) singular-series summand. [p. 131-134] ψ_2(n), ψ_2(n,X) coefficients of weighted S(α)^2, S_2(n,P) truncation, E(X) Goldbach exceptions, E_1(X) dyadic exceptions, V(β) (18.17), w(n,X) coefficients of V^2, T(α) approximate generating function (18.20). f(n) local multiplicative divisor-square function in Lemma 18.6, different f(n) and C in Exercise 18.2.1(5). [p. 138-140] GRH Generalized Riemann Hypothesis, ψ_3(n) weighted ternary sum, Δ(k)=ψ_2(k)-S_2(k)k, ψ(x;d,n) von Mangoldt sum in residue class n mod d, ψ'(X,χ,β) means principal-character main term subtracted, not derivative. E_0(χ) as before, ρ=1/2+iγ nontrivial zeros under GRH; I(β,γ) in Lemma 18.10 (different from I(n)). [p. 142-145] F_Q Farey fractions of order Q, P=Q=floor(sqrt(X)) in §18.3, M(q,a) redefined there by mediants, W(α)=µ(q)V(α-a/q)/φ(q) on M(q,a), M*(q,a) enlarged arc. [p. 148-149] r radial weight in (1/2,1), R=1/(1-r), Q=R^κ with 1/2<κ<1, S(α) radial generating series; T_k moments of difference of generating functions.
+
+[p. 150] S(α)=sum_(n<=X)Λ(n)e(nα), V(β)=sum_(n<=X)e(nβ) (§18.5; earlier (18.17) includes n=0), S_2(h) binary singular series; I(h),J(q) singular integral and series terms. [p. 151-155] h ordered tuple of offsets, ν_p(h)=number of residue classes represented mod p (ν'_p counts nonzero classes); ρ(y)=limsup_(x->inf)(π(x+y)-π(x)), rho_bar(N)=max over M of count of n in (M,M+N] all of whose prime factors exceed N; P_n nth prime; R(X,h) weighted k-tuple count. Bold α,a vectors of dimension k-1; P=N^δ in heuristic, β_j=α_j-a_j/q, b in (18.39) not explicitly defined (subsequent expansion uses sum_j a_j). Starred sum over a with (a_1,...,a_(k-1),q)=1. f(q;h), S(h;P), S(h) singular-series summands, partial sums and full series; D=prod_(i<j)(h_j-h_i), ω(q) distinct prime-factor count. [p. 156-158] Hcal, A as Theorem 18.18; Q cutoff; g(q;h)=φ(q)^k f(q;h), g*(q) absolute majorant. [p. 159-161] S(x;h) simultaneous squarefree count (different from S(h)), f(n) squarefree indicator, f(n;y) truncated, T_j partially truncated products; d=(d_1,...,d_k), scalar d=prod d_j, vector d^2 componentwise squares, d|r componentwise; ρ(d),ρ*(d) local solution counts; ν_p(h) in squarefree exercises counts classes mod p^2 rather than p. [p. 161-165] π(M;h) counts m<=M with all m+h_j prime, {n;k} Stirling number of second kind, [n;k] of first kind; x^underline(n)=x(x-1)...(x-n+1), x^underline(0)=1 (underlined exponent in source). m_n(λ) Poisson moments, P_r(M,λ) prime-count frequencies. [p. 169-179] T(x) polynomial with N consecutive frequencies M+1,...,M+N; x_r points in T=R/Z, δ minimum modular spacing; Δ large-sieve constant, M_r open arc centred x_r of length δ; U(x) symmetrically supported polynomial; y_r dual coefficients; w(n) majorant weights and W(x) Fourier series. Q Farey order, Qcal set of X denominators in Exercise 12; N_δ(x) local multiplicity, µ nonnegative measure in Exercise 8; λ_m,µ_n separated real sequences in Exercise 14, η,δ gaps, L,M lengths of supporting intervals.
 
 ## Proofs
 
@@ -1105,6 +1144,183 @@ where T(α)=sum_(n=0..inf)S_2(n,P)w(n,X)e(nα)=sum_(q<=P)(µ(q)^2/φ(q)^2)sum_(a
 
 [p. 149] End of §18.4; resume §18.5 on p. 150.
 
+### [p. 150] 18.5 Prime k-tuples
+
+#### [p. 150] Heuristic for (18.38)
+- S(α)=sum_(n<=X)Λ(n)e(nα), V(β)=sum_(n<=X)e(nβ). Positive integer h: sum_(n<=X-h)Λ(n)Λ(n+h)=int_0^1|S(α)|^2 e(hα)dα (orthogonality).
+- Major/minor arcs as in Theorems 18.1,18.4. On M(q,a), by (18.22), |S(α)|^2=µ(q)^2|V(β)|^2/φ(q)^2+O(X^2 exp(-c sqrt(log X))).
+- int_M|S|^2e(hα)dα=I(h)sum_(q<=P)J(q)+O(|M|X^2 exp(-c sqrt(log X))), I(h)=int_(-1/Q)^(1/Q)|V(β)|^2e(hβ)dβ=int_0^1|V(β)|^2e(hβ)dβ+O(Q)=X-h+O(Q), J(q)=µ(q)^2 c_q(h)/φ(q)^2.
+- Theorem 4.1: c_(q1 q2)(h)=c_q1(h)c_q2(h) for coprime q1,q2; c_p(h)=p-1 if p|h, -1 otherwise. For squarefree q and h!=0, |c_q(h)|<=|h|, hence series absolutely convergent.
+- [p. 151] S_2(h)=sum_q J(q)=prod_p(1+c_p(h)/(p-1)^2)=prod_(p|h)(1+1/(p-1)) prod_(p not dividing h)(1-1/(p-1)^2), zero for odd h.
+- Missing step for (18.38): minor-arc bound int_m|S|^2dα=o(X) would suffice, compared with trivial int_m|S|^2<=int_0^1|S|^2=sum_(n<=X)Λ(n)^2~X log X.
+
+#### [p. 151] Definition 18.1 and Conjecture 18.1
+- If inadmissible, ν_p(h)=p for some p; for each n at least one n+h_j divisible by p, so for large n cannot all be prime. Conjectured converse.
+- Translation preserves ν_p. [p. 152] ν_p<=k<p for p>k, so check only p<=k. If offsets in interval of length N, ν_p=k for p>N.
+
+#### [p. 152] Theorem 18.17
+- For p>k, ν_p<=k<p. For p<=k, p_j not ≡0 mod p for all j, so ν_p<=p-1<p.
+- Quantitative PNT gives P_n=n log n+n loglog n+O(n), sufficient for diameter bound (more precise estimate Exercise 6.2.1.5).
+- Recall §7.3: ρ(y)=limsup_(x->inf)(π(x+y)-π(x)); rho_bar(N)=max_M sum_(M<n<=M+N,p|n => p>N)1.
+- ρ(N)<=rho_bar(N); the counted numbers form an admissible k-tuple, so Conjecture 18.1 implies equality for all positive N. Theorem 7.16: exists C>0 with rho_bar(N)>=π(N)+CN/(log N)^2 for all sufficiently large N. Theorem 3.3: rho_bar(N)<=2π(N)+O(N/(log N)^2) for N>=2.
+
+#### [p. 152] Conjecture 18.2: singular-series derivation
+- Normalize h=(0,h_1,...,h_(k-1)), text says 0<h_1<...<h_k [note: final index k instead of k-1], R(X,h)=sum_(n_0<=X-h_(k-1))Λ(n_0)Λ(n_0+h_1)...Λ(n_0+h_(k-1)).
+- [p. 153] With α=(α_1,...,α_(k-1)), int_(T^(k-1)) S(α_1+...+α_(k-1))prod_(j=1..k-1)(S(-α_j)e(h_j α_j))dα=sum_(n_0,...,n_(k-1)<=X)prod_(i=0..k-1)Λ(n_i)prod_(j=1..k-1)int_T e((n_0-n_j+h_j)α_j)dα_j=R(X,h).
+- Dirichlet simultaneous approximation (Lemma 15.10): for any α in T^(k-1), integer Q>=1, exists q with 1<=q<=Q^(k-1), ||qα_j||<=1/Q (1<=j<=k-1). Choose nearest integers a_j, so |α_j-a_j/q|<=1/(qQ); divide a_j,q by d=(a_1,...,a_(k-1),q), assume gcd=1.
+- Heuristic major blocks q<=P=N^δ, |β_j|<=1/P, β_j=α_j-a_j/q. [note: N not defined locally; count parameter X.] Approximation S(α)~(µ(q)/φ(q))V(α-a/q) for small displacement and (a,q)=1; because c_q(a)/φ(q)=µ(q/(a,q))/φ(q/(a,q)), expect S(α_j)~(c_q(a_j)/φ(q))V(β_j) even when (a_j,q)>1.
+(18.39) f(q;h)=sum_a^* (c_q(b)/φ(q)^k)prod_(j=1..k-1)(c_q(-a_j)e(a_j h_j/q)).
+- Starred sum 1<=a_j<=q, (a_1,...,a_(k-1),q)=1. [note: b is printed without definition; the following expansion uses b=sum_j a_j.]
+- [p. 154] S(h;P)=sum_(q<=P)f(q;h), J(P)=int_(|β_j|<=1/P) V(β_1+...+β_(k-1))prod_(j=1..k-1)(V(-β_j)e(h_jβ_j))dβ; expect R(X,h)~J(P)S(h;P).
+- J(P) claimed within O(P^(-1+ε)) of integral over T^(k-1); latter=sum_(0<n_i<=X)prod_(j=1..k-1)int_T e((n_0+h_j-n_j)β_j)dβ_j=X-h_(k-1)+O(1). [note: error O(P^(-1+ε)) printed without X factor, not derived.]
+- f(q;h) multiplicative in q. For r>1, c_(p^r)(a)=0 if (a,p)=1; at least one a_j coprime to p, hence f(p^r,h)=0. Thus supported on squarefree q.
+- q=p: excluded term a=(p,...,p) would contribute 1. Sum without restriction then subtract 1. Numerator=sum_(1<=a_1,...,a_(k-1)<=p)c_p(b)prod_j(c_p(-a_j)e(a_j h_j/p))=sum_(n_0=1..p-1)prod_(j=1..k-1)(sum_(a_j=1..p)c_p(-a_j)e(a_j(n_0+h_j)/p)).
+- [p. 155] Each inner sum=p-1-sum_(a_j=1..p-1)e(a_j(n_0+h_j)/p)=p-sum_(a_j=1..p)e(a_j(n_0+h_j)/p), equals p if h_j not ≡-n_0 mod p, else 0. Product p^(k-1) occurs p-1-ν'_p(h)=p-ν_p(h) times, else 0. Hence
+(18.40) f(p;h)=(p-ν_p(h))p^(k-1)/(p-1)^k-1.
+- Let D=prod_(i<j)(h_j-h_i). If p not dividing D then ν_p(h)=k, f(p;h)<<p^(-2), so absolute convergence:
+(18.41) S(h)=sum_(q=1..inf)f(q;h)=prod_p(1+f(p;h))=prod_p(1-ν_p(h)/p)(1-1/p)^(-k).
+(18.42) S(h)<<_k (loglog(3D))^k<<_k (loglog(3 max_j |h_j|))^k.
+- Distinct offsets: if inadmissible, S(h)=0; if admissible, ν_p<=min(k,p-1), so 1-ν_p/p>=1/p for p<=k, >=1-k/p for p>k. Exists C(k)>0 such that admissible iff
+(18.43) S(h)>C(k).
+- [p. 156] Conjecture 18.2 follows as heuristic from singular integral and singular series; lack of suitable bounds off major blocks. Conjectured error <<X^(1/2+ε) with no secondary main terms. X real density, each 1+f(p;h) p-adic density; main term product over valuations of Q.
+
+#### [p. 156] Theorem 18.18
+- k=2: sum_(0<h_1,h_2<=H,h_1!=h_2)S(h_1,h_2)=2sum_(h_2=2..H)sum_(h_1=1..h_2-1)S_2(h_2-h_1)=2sum_(h_2=2..H)(h_2+O(log h_2))=H^2+O(H log H) by Exercise 18.3.1.5(d) as cited. [note: cited exercise appears to be 18.2.1(5d), as covered earlier.]
+- For k>=3 use all h in Hcal since inadmissible contribute zero.
+- [p. 157] f(1,h)=1, total H(H-1)...(H-k+1)=H^k+O(H^(k-1)). For p with ν_p(h)=k, |f(p;h)|<=C_k/p^2, otherwise <=C_k/p by (18.40). Set D=prod_(1<=i<j<=k)|h_j-h_i|<=H^(k(k-1)/2); |f(q;h)|<=q^(-2) C_k^ω(q)(D,q)<<_ε q^(ε-2)(D,q).
+- Free Q>=1: sum_(q>Q)|f(q;h)|<<sum_(r|D)r sum_(q>Q,(D,q)=r)q^(ε-2)<<sum_(r|D)r^(ε-1)sum_(t>Q/r)t^(ε-2)<<Q^(ε-1)d(D). Hence
+(18.44) sum_(q>Q)|f(q;h)|<<Q^(ε-1) H^ε.
+(18.45) g(q;h)=φ(q)^k f(q;h).
+- From (18.39), |g(q;h)|<=g*(q)=sum_(a,(a,q)=1)|c_q(a_1+...+a_(k-1))c_q(-a_1)...c_q(-a_(k-1))|, multiplicative and squarefree support.
+- For p, at least two of -a_1-...-a_(k-1),a_1,...,a_(k-1) are nonmultiples of p. Exactly j divisible by p: each product (p-1)^j, at most binom(k,j)(p-1)^(k-1-j) such terms since linear dependence. [note: first enumeration in source says a_2,...,a_k and a_2+...+a_k rather than the a_1,...,a_(k-1) used elsewhere.]
+- [p. 158] g*(p)<=2^k(p-1)^(k-1); g*(q)φ(q)^(-k)<<q^(ε-1). Repeated coordinates account for O(H^(k-1)) tuples, giving
+(18.46) sum_(h in [1,H]^k minus Hcal)sum_(1<q<=Q)f(q;h)<<H^(k-1)sum_(1<q<=Q)q^(ε-1)<<H^(k-1)Q^ε.
+- In (18.39) for q>1, at least two of a_1,...,a_(k-1),-sum a_i nonzero mod q. If two a_i nonzero, label b_1,b_2; remaining b_3,...,b_(k-1) and negative sum. If only one a_i nonzero, let b_1 that one, b_2=-sum a_i, and write another a_i=-b_1-b_2-s (mod q), s=sum remaining a_t. Summing over h and bounding two geometric sums gives
+- sum_(h in [1,H]^k)g(q;h)<<H^(k-2)sum_(b_1=1..q-1)(|c_q(b_1)|/||b_1/q||) sum_(b_2=1..q-1)(|c_q(b_2)|/||b_2/q||) sum_(b in [1,q]^(k-3))|c_q(b_3)...c_q(b_(k-1))c_q(b_1+...+b_(k-1))|.
+- Inner sum over b (for k=3 interpreted as |c_q(b_1+b_2)|) <=φ(q)(sum_(b=1..q)|c_q(b)|)^(k-3). Since |c_q(b)|<=(q,b), sum_(b=1..q)|c_q(b)|<=sum_(r|q)rφ(q/r)<=d(q)q.
+- Similarly sum_(b=1..q-1)|c_q(b)|/||b/q||<=sum_(r|q)r sum_(a=1..q/r-1)||a/(q/r)||^(-1)<<d(q)q log q.
+- Thus sum_(h in [1,H]^k)sum_(1<q<=Q) f(q,h)<<H^(k-2)Q^(1+ε). Combine with (18.44),(18.46), Q=H; main term as above.
+
+#### [p. 159] 18.5.1 Exercises (statements, proofs not supplied)
+1. (a) For inadmissible h, show number of nonnegative n with all n+h_j prime <=k. (b) If ν_p(h)=p and all h_i>=0, not all n+h_j prime when n>p.
+2. k>=2, 1<q_1<...<q_k, none of q_j divisible by any prime p<=k. Show q_1,...,q_k admissible.
+3. h_j=(2j-1)^2, j=1,...,k. Show h admissible.
+4. h distinct nonnegative h_1,...,h_k is sf-admissible if no p has all residue classes mod p^2 represented. S(x;h)=#n<=x with n+h_j all squarefree. (a) For f squarefree indicator, show S(x;h)=sum_(n<=x)prod_j f(n+h_j), f(n)=sum_(d^2|n)µ(d). (b) 0<δ<1/(3k), y=x^δ, f(n;y)=sum_(d<=y,d^2|n)µ(d). Show for j=1,...,k, S(x;h)=T_j(x;y)+O(x^(1+ε)y^(-1)), T_j=sum_(n<=x)prod_(i=1..j)f(n+h_i;y)prod_(i=j+1..k)f(n+h_i).
+- [p. 160] (c) d=(d_1,...,d_k) positive integers, d=prod d_j, d|r iff d_j|r_j for each j; d^2 tuple of squares, n+h tuple. ρ(d)=#solutions of d^2|n+h in n mod d^2 (scalar modulus). Show ρ(d)<=d^2 and T_k(x;y)=x sum_(d_1,...,d_k<=y)µ(d_1)...µ(d_k)ρ(d)/d^2+O(y^(3k)).
+- (d) ν_p(h) counts classes mod p^2 among h_j. Suppose k=2. Show S(x;h)=x prod_p(1-ν_p(h)/p^2)+O(x^(1-δ)).
+5. d,ρ(d),ν_p as preceding; ρ*(d)=#solutions of d^2|n+h mod lcm[d_1,...,d_k]^2. (a) Show ρ(d)=d^2 lcm[d_1,...,d_k]^(-2)ρ*(d), ρ*(d)<=1.
+- (b) Show sum_(max d_j>y)(µ(d_1)...µ(d_k)/d^2)ρ(d)<<sum_(max d_j>y)µ(d_1)^2...µ(d_k)^2/[d_1,...,d_k]^2<<sum_(m>y)2^(kω(m))/m^2<<y^(ε-1); deduce T_k(x,y)=x sum_(m=1..inf)g(m)/m^2+O(xy^(ε-1)), g(m)=sum_(d,[d_1,...,d_k]=m)µ(d_1)...µ(d_k)ρ*(d).
+- (c) For de=(d_1e_1,...,d_ke_k), [p. 161] if (d,e)=1 then ρ(de)=ρ(d)ρ(e).
+- (d) Show g multiplicative supported on squarefree integers. (e) sum_(m>=1)g(m)/m^2=prod_p(1+g(p)p^(-2)). (f) 1+g(p)p^(-2)=1-ν_p(h)p^(-2).
+- (g) (Pillai [1936]) Show S(x;h)=x prod_p(1-ν_p(h)/p^2)+O(x^(1-δ)); hence sf-admissible implies infinitely many n with n+h_j simultaneously squarefree.
+6. Find minimal diameter max_(i,j)(h_j-h_i) of sf-admissible 20-tuples.
+
+### [p. 161] 18.6 The distribution of primes in short intervals
+
+#### [p. 161] Conjecture 18.3
+- π(M;h)=#m in [1,M] with all m+h_j prime. For positive integers H,n, text writes sum_(m<=M)(π(m+h)-π(m))^n=sum_(m<=M)sum_(m<p_1,...,p_n<=m+H)1. [note: h rather than H in first expression.]
+- Let k=#distinct p_i; partition {1,...,n} into k nonempty subsets S_j grouping equal primes, call common prime p(j). Order p(1)<...<p(k); set h_j=p(j)-m, 0<h_1<...<h_k<=H. {n;k} unordered partitions, k! orders.
+- [p. 162] Thus RHS =
+(18.47) sum_(k=1..n){n;k}k! sum_(0<h_1<...<h_k<=H)π(M;h)=sum_(k=1..n){n;k}sum_(0<h_1,...,h_k<=H, h_j distinct)π(M;h).
+- Assume π(M;h)~S(h)M/(log M)^k uniformly for admissible h with 0<h_1<...<h_k<=H, k<=n, H<=C log M, C arbitrarily large constant. Let 0<λ<=C and H=floor(λ log M); then (18.47)~sum_(k=1..n){n;k} M/(log M)^k sum_(0<h_j<=H,h_j distinct)S(h)~m_n(λ)M by Theorem 18.18, where text prints
+(18.48) m_k(λ)=sum_(k=1..n){n;k}λ^k.
+[note: left index k instead of n, with k also bound summation variable; Conjecture 18.3 refers to m_n.]
+- This suggests Conjecture 18.3 with interval length λ log m.
+
+#### [p. 162] Conjecture 18.4
+- m_n(λ) are moments of Poisson variable X with P(X=r)=exp(-λ)λ^r/r!, r=0,1,... (Exercise 4). Different distributions may share moments, but entire moment generating function ensures uniqueness. [p. 163] Poisson generating function entire (Exercise 5), hence suggested asymptotics in Conjecture 18.4.
+- Constraint on r may relax gradually as M grows; dependence arithmetic. r=0 probability exp(-λ), extreme for large λ; long prime gaps more complicated.
+
+#### [p. 163] Stirling numbers
+- {0;0}=1, {n;0}=0 for n>0. Partition {1,...,n-1} into k-1 parts then add singleton {n}, or partition into k parts and add n to any part:
+(18.49) {n;k}={n-1;k-1}+k{n-1;k}.
+- First kind [n;k] counts permutations of n with k cycles, [n;k]=[n-1;k-1]+(n-1)[n-1;k].
+- Factorial power x^underline(n)=x(x-1)...(x-n+1), x^underline(0)=1. Ordinary powers and falling factorial powers both polynomial bases (text lists 0,1,3 instead of 0,1,2,... for factorial powers); second kind converts ordinary powers into factorial powers, first kind vice versa.
+
+#### [p. 163-164] 18.6.1 Exercises (statements, proofs not supplied)
+1. (a) By inclusion-exclusion or otherwise, #surjections from n-element set to k-element set=sum_(j=0..k)(-1)^j binom(k,j)(k-j)^n. (b) Same count={n;k} k!. (c) Hence {n;k}=(1/k!)sum_(j=0..k)(-1)^j binom(k,j)(k-j)^n. (d) Why sum_(j=0..k)(-1)^j binom(k,j)(k-j)=0 for k>1? (e) Show {p;k}≡0 (mod p) for 1<k<p.
+2. Induct using (18.49) to show
+(18.50) sum_(k=0..n){n;k}x^underline(k)=x^n.
+Hint: x*x^underline(k)=x^underline(k+1)+k x^underline(k).
+3. (a) Integers q>n>=0, count n-tuples (a_1,...,a_n), 1<=a_i<=q. (b) With exactly k distinct values, count={n;k}q^underline(k). (c) Deduce sum_(k=0..n){n;k}q^underline(k)=q^n. (d) Both polynomials in q equal at infinitely many arguments, hence identical.
+4. For X Poisson with parameter λ, [p. 165]
+(18.51) E[X^n]=exp(-λ)sum_(r=0..inf)r^n λ^r/r!.
+Use x=r in (18.50) or otherwise show E[X^n]=m_n(λ) from (18.48).
+5. Moment generating function of X defined as sum_(n=0..inf)E[X^n]z^n/n!; use (18.51) to show sum_(n=0..inf)m_n(λ)z^n/n!=exp(-λ)exp(λ exp(z)).
+6. Show sum_(k=1..n)k{n;k}x^underline(k)=x^(n+1)-x(x-1)^n.
+7. X_1,...,X_k iid with P(X_j=a)=1/p for a=1,...,p; ν(X)=card{X_1,...,X_k}, values 1,...,k.
+- (a) Show P(ν(X)=r)={k;r}p^underline(r)p^(-k), r=1,...,k. (b) Deduce E[1-ν(X)/p]=(1-1/p)^k. (c) Conclude E[(1-ν(X)/p)(1-1/p)^(-k)]=1.
+
+### [p. 165] 18.7 Notes
+- [p. 166] Earlier Goldbach exceptional-set bounds as reported: Vaughan (1975) E(X)<<X exp(-c sqrt(log X)); Montgomery–Vaughan (1975) E(X)<<X^(1-δ) for effectively computable δ>0; Chen–Liu (1989) δ=0.05, improved in Li (1999,2000), Lu (2010); Pintz (2023) announced intent to publish proof E(X)<<X^(3/4). These are source-era reports, not a claim of current best estimates.
+- Gallagher (1976) proof of Theorem 18.18 uses product formula (18.41); identities for Stirling numbers in Graham–Knuth–Patashnik (1989). Historical attribution otherwise in Cites.
+[p. 166-167] 18.8 References: bibliography excluded per protocol. [p. 168] Blank except running header.
+
+### [p. 169] Chapter 19: The Large Sieve; 19.1 Trigonometric polynomials
+
+(19.1) T(x)=sum_(n=M+1..M+N)c_n e(nx).
+(19.2) ||x_r-x_s||>=δ whenever r!=s, δ>0.
+- Seek bound for arbitrary coefficients:
+(19.3) sum_(r=1..R)|T(x_r)|^2<=Δ sum_(n=M+1..M+N)|c_n|^2.
+- For R=1, Cauchy:
+(19.4) |T(x_1)|^2<=N sum_(n=M+1..M+N)|c_n|^2.
+- [p. 170] Sharp by c_n=e(-nx_1), T(x_1)=N, hence Δ>=N. Also int_0^1 sum_(r=1..R)|T(x+r/R)|^2dx=R int_0^1|T(x)|^2dx=R sum_n|c_n|^2; some x has sum>=R sum_n|c_n|^2. R=floor(1/δ) gives spacing (19.2); Δ>=R>=1/δ-1. Let M_r=(x_r-δ/2,x_r+δ/2), disjoint mod 1 under (19.2) in nontrivial case.
+
+#### [p. 170] Lemma 19.1
+- For a<=x<=b, int_x^b f(u)du=[f(u)(u-b)]_x^b-int_x^b f'(u)(u-b)du=(b-x)f(x)-int_x^b f'(u)(u-b)du.
+- [p. 171] Similarly int_a^x f(u)du=(x-a)f(x)-int_a^x f'(u)(u-a)du.
+- Add: (b-a)f(x)=int_a^b f(u)du+int_a^x f'(u)(u-a)du+int_x^b f'(u)(u-b)dx (last differential dx as printed).
+- Triangle: (b-a)|f(x)|<=int_a^b |f(u)|du+(x-a)int_a^x|f'(u)|du+(b-x)int_x^b |f'(u)|du. Both x-a,b-x<=b-a => (19.6).
+- x=(a+b)/2, text says x-a=b-x=(a+b)/2, gives (19.5). [note: last expression should be half interval length, not midpoint; (19.5) itself uses correct coefficient.]
+
+#### [p. 171] Lemma 19.2
+- Apply Lemma 19.1 with f(x)=g(x)^2 on M_r: |g(x_r)|^2<=(1/δ)int_(M_r)|g(x)|^2dx+int_(M_r)|g(x)g'(x)|dx.
+- Sum over disjoint arcs: sum_r |g(x_r)|^2<=(1/δ)int_0^1|g(x)|^2dx+int_0^1|g(x)g'(x)|dx. Cauchy yields statement. [note: with R=1 and δ>1 the arc is not injective modulo 1; Lemma 19.2/Thm 19.3 as printed allow arbitrary δ>0 and do not separately treat this case.]
+
+#### [p. 172] Theorem 19.3
+- U(x)=sum_(k=-K..K)b_k e(kx). Lemma 19.2 and Parseval give sum_r|U(x_r)|^2<=(1/δ)sum_k|b_k|^2+(sum_k|b_k|^2)^(1/2)(sum_k|2πikb_k|^2)^(1/2)<=(1/δ+2πK)sum_k|b_k|^2 since |2πik|<=2πK.
+- Set K=floor(N/2), L=K+M+1, U(x)=T(x)e(-Lx), frequencies in [-K,K], |U|=|T|, 2K<=N => bound.
+- Direct expansion of (19.3) LHS=sum_(m,n=M+1..M+N)c_m conj(c_n)sum_(r=1..R)e((m-n)x_r), difficult inner sum. By bilinear duality Theorem G.1, (19.3) equivalent to for arbitrary y_r:
+(19.7) sum_(n=M+1..M+N)|sum_(r=1..R)y_r e(nx_r)|^2<=Δ sum_(r=1..R)|y_r|^2.
+- [p. 173] Expand dual LHS=sum_(r,s=1..R)y_r conj(y_s)sum_(n=M+1..M+N)e(n(x_r-x_s)). Bound innermost via (16.4) => Δ<=N+O(δ^(-1)log δ^(-1)), good N coefficient but extra log from discontinuity of interval indicator. Smooth weight to improve.
+
+#### [p. 173] Theorem 19.4
+- R=1: (19.4) since δ<=1. R>=2 => δ<=1/2. I=[M+1,M+N], introduce w(n)>=χ_I(n) all integers. Dual LHS <=sum_(n in Z)w(n)|sum_r y_r e(nx_r)|^2. Suppose sum_n w(n)<inf; W(x)=sum_n w(n)e(nx), continuous period 1. Expand to sum_(r,s)y_r conj(y_s) W(x_r-x_s).
+- [p. 174] Illustrative piecewise weight as printed, A>0: w(n)=0 for n<=M+1-A; (n-M-1+A)/A for M+1-A<=n<=M+1; 1 for M+1<=n<=M+N; (N+A-n)/A for N<=n<=N+A; 0 for n>=N+A. [note: right-hand endpoints lack M; definition overlaps inconsistently for general M.] W decays like inverse square, carefully choosing A≍1/δ gives Δ<=N+2/δ.
+- Instead Theorem E.5 supplies w(n) with W(x)=0 if ||x||>=δ and W(0)=N-1+1/δ. By (19.2) all off-diagonal terms vanish, weighted dual form=W(0)sum_r|y_r|^2. Use duality.
+
+#### [p. 174] Corollary 19.5
+- Q=1: |T(1)|^2<=N sum_n|c_n|^2 by Cauchy. Q>=2: Farey fractions include 1/2,1/1; adjacent differ by <=1/2, so ||a/q-a'/q'||=|a/q-a'/q'|=|aq'-a'q|/(qq')>=1/(qq'). Take δ=1/Q^2 in Theorem 19.4, weaken by dropping -1.
+
+#### [p. 174-175] 19.1.1 Exercises (statements, proofs not supplied)
+1. T as (19.1). (a) int_0^1 sum_(q=1..Q)sum_(a=1..q,(a,q)=1)|T(x+a/q)|^2dx=(sum_(q<=Q)φ(q))sum_(n=M+1..M+N)|c_n|^2. (b) Deduce some x with sum_(q=1..Q)sum_(a=1..q,(a,q)=1)|T(x+a/q)|^2 dx ≳(3/π^2)Q^2 sum_n|c_n|^2. [note: dx printed on LHS although no integral.]
+2. f complex-valued continuously differentiable, f(x)->0 as x->±inf. Show |f(x)|<=(1/2)int_(-inf)^inf|f'(u)|du for all real x, hence ||f||_inf<=(1/2)||f'||_1.
+3. a>0, f continuously differentiable on [-a,a]. Show for -a<=x<=a, |f(x)-(1/(2a))int_(-a)^a f(u)du|<=int_(-a)^a|f'(u)|du.
+4. f' continuous on [0,1]. (a) f(x)=int_0^1 f(u)du+int_0^x f'(u)u du+int_x^1 f'(u)(u-1)du for x in [0,1]. (b) max_(0<=x<=1)|f(x)|<=int_0^1|f(u)|du+int_0^1|f'(u)|du.
+5. f(x,y) continuous derivatives through order 2 on [0,1]^2. (a) Show |f(x,y)|<=int_0^1 int_0^1 (|f(u,v)|+|f_1(u,v)|+|f_2(u,v)|+|f_12(u,v)|)du dv throughout square. (b) |f(1/2,1/2)|<=int_0^1 int_0^1 (|f(u,v)|+(1/2)|f_1(u,v)|+(1/2)|f_2(u,v)|+(1/4)|f_12(u,v)|)du dv.
+[p. 176]
+6. (a) If int_0^inf f(x)dx convergent improper Riemann integral, f'(x)->0 then f(x)->0 as x->inf. (b) If g(x)->0 and g''(x)->0 as x->inf then g'(x)->0.
+7. x_1,...,x_R in T, δ>0, N_δ(x)=#r with ||x_r-x||<δ. (a) sum_(1<=r<=R,||x_r-x||<=δ/2)1/N_δ(x_r)<=1 for all x in T. [note: strict inequality in N_δ definition but weak in displayed sum can permit two points at distance exactly δ.] (b) M,N integers N>=1, T as (19.1); show sum_(r=1..R)|T(x_r)|^2/N_δ(x_r)<=(1/δ+πN)sum_n|c_n|^2 for all δ>0. (c) Includes Theorem 19.3.
+8. µ nonnegative measure on T. (a) For T as (19.1), δ>0, show int_T |T(x)|^2dµ(x)<=(max_(x in T)µ((x-δ/2,x+δ/2)))(1/δ+πN)sum_n|c_n|^2. (b) Derive Theorem 19.3.
+9. (P. J. Cohen, oral communication 1977) M,N integers N>=1, T (19.1), x_r spaced (19.2), δ>0; constants A,B and real f(N,δ) with N^(-1)sup_δ f(N,δ)->0 as N->inf, and for all choices sum_r|T(x_r)|^2<=(AN+Bδ^(-1)+f(N,δ))sum_n|c_n|^2.
+- [p. 177] H positive integer, x_rh=(x_r+h)/H (1<=r<=R,0<=h<H); b_n=c_(n/H) when H|n, 0 otherwise; T*(x)=sum_(n=HN+H..HM+HN)b_n e(nx) (lower limit as printed). [note: expected lower limit HM+H, not HN+H for polynomial with original start M+1.]
+- (a) Show min ||x_rh-x_sj||>=δ/H over distinct pairs (r,h),(s,j). (b) Show sum_(r=1..R)sum_(h=0..H-1)|T*(x)|^2<=Δ sum_n|c_n|^2, Δ=A(HN-H+1)+BH/δ+f(HN-H+1,δ/H). [note: T*(x) printed rather than T*(x_rh) in (b),(c).]
+- (c) Show sum_(r=1..R)sum_(h=0..H-1)|T*(x)|^2=H sum_(r=1..R)|T(x_r)|^2. (d) Deduce sum_r|T(x_r)|^2<=(A(N-1)+Bδ^(-1))sum_n|c_n|^2.
+10. δ>0, (19.2). For any y_r show exists θ in [-1,1] with sum_(n=M+1..M+N)|sum_(r=1..R)y_r e(nx_r)|^2=(N-1+θ/δ)sum_r|y_r|^2. [note: as printed, equality would bound form below by N-1-1/δ; compare intended two-sided inequality.]
+11. T(x)=sum_(k=1..K)e(kRx), x_r=r/R for r=1,...,R. [p. 178] (a) Show N=KR-R+1 in (19.1). (b) Compute quantities in (19.2) as cited, show equality achieved. (c) (N-1)δ integer.
+12. (Montgomery (1978)) M,N>=1 integers as printed, T (19.1); Q,X positive integers; Qcal set of X positive integers <=Q, Δ=Δ(N,Q,X) optimal constant in sum_(q in Qcal)sum_(a=1..q,(a,q)=1)|T(a/q)|^2<=Δ sum_n|c_n|^2 for arbitrary c_n and Qcal. Show Δ≍min(N+Q^2,X(N+Q)).
+13. (Burgess (1971)) N_δ as in Exercise 7, points a/q, (a,q)=1, q in Qcal. (a) For δ=(QX)^(-1), show sum_(q in Qcal)sum_(a=1..q,(a,q)=1)N_δ(a/q)<<QX. (b) By Cauchy, (a), Exercise 7, sum_(q in Qcal)sum_(a=1..q,(a,q)=1)|T(a/q)|<<(QX(N+QX)sum_n|c_n|^2)^(1/2).
+14. General bilinear matrix [e(λ_m µ_n)], separated real sequences -L/2<=λ_m<=L/2, |λ_m-λ_(m')|>=η>0 for m!=m'; 0<=µ_n<=M, |µ_n-µ_(n')|>=δ>0 for n!=n'. Seek Δ=Δ(L,η,M,δ) such that
+(19.8) sum_n|sum_m x_m e(λ_m µ_n)|^2<=Δ^2 sum_m|x_m|^2
+for all x_m.
+- [p. 179] (a) S(µ)=sum_m x_m e(λ_m µ). Show sum_n|S(µ_n)|^2<=(1/δ)int_(-δ/2)^(M+δ/2)|S(µ)|^2dµ+int_(-δ/2)^(M+δ/2)|S(µ)S'(µ)|dµ.
+- (b) Selberg majorant S_+(µ) (Theorem E.3) of indicator [a,b], Fourier transform supported in (-η,η), text says sum S_+(0)=b-a+1/η [note: intended Fourier value at zero]. For T(µ)=sum_m c_m e(λ_m µ), show int_a^b|T(µ)|^2dµ<=int_(-inf)^inf S_+(µ)|T(µ)|^2dµ=(b-a+1/η)sum_m|c_m|^2.
+- (c) Deduce int_(-δ/2)^(M+δ/2)|S(µ)|^2dµ<=(M+δ+1/η)sum_m|x_m|^2, int_(-δ/2)^(M+δ/2)|S'(µ)|^2dµ<=π^2 L^2(M+δ+1/η)sum_m|x_m|^2.
+- (d) Deduce (19.8) with Δ^2=(πL+1/δ)(M+δ+1/η). (e) Same bound replacing support intervals by [A,A+L],[B,B+M] any A,B. (f) #m<=1+L/η, hence |S(µ_1)|^2<=(1+L/η)sum_m|x_m|^2. If >=2 values n then δ<=M, so Δ^2<=(πL+1/δ)(2M+1/η).
+- Selberg (1991, pp.221–224) alternative Δ^2=(L+1/δ)(M+1/η)+1+min(δL,ηM), speculates valid without last min term. Preissmann (1985) showed general failure of Δ^2=(L+1/δ)(M+1/η).
+
+[p. 179] Section boundary: Exercise 19.1.1(14) and its following comment above complete §19.1; resume at §19.2 on this page. Progress line counts fully covered pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -1131,6 +1347,22 @@ where T(α)=sum_(n=0..inf)S_2(n,P)w(n,X)e(nα)=sum_(q<=P)(µ(q)^2/φ(q)^2)sum_(a
 
 [p. 101-102] Lemma 17.5: α=1-log 3/log 4=0.20752; exact extrema of polynomial p(u), p(1/3)=128/729=0.1756 and p(3/4)=-27/64=-0.4219 (see proof). [p. 104] Lemma 17.7: β=0.057111674.... [p. 108] Numerical exponent savings β/(10-8β)=0.00598...>1/200, αβ/(3-3β)=0.0038104>1/263. [p. 119] Figure 17.1 (p. 83): rigorous computation of Re g(x) at 10,023 points followed by linear interpolation. Source gives no runtime or further algorithmic detail.
 
+[p. 164] Table 18.1: Stirling numbers of second kind {n;k}, rows n=0,...,10; entries ordered k=0,...,n (remaining columns blank):
+| n | {n;0},...,{n;n} |
+|---|---|
+| 0 | 1 |
+| 1 | 0, 1 |
+| 2 | 0, 1, 1 |
+| 3 | 0, 1, 3, 1 |
+| 4 | 0, 1, 7, 6, 1 |
+| 5 | 0, 1, 15, 20, 10, 1 |
+| 6 | 0, 1, 31, 90, 65, 15, 1 |
+| 7 | 0, 1, 63, 301, 350, 140, 21, 1 |
+| 8 | 0, 1, 127, 966, 1701, 1050, 266, 28, 1 |
+| 9 | 0, 1, 255, 3025, 7770, 6951, 2646, 642, 36, 1 |
+| 10 | 0, 1, 511, 9330, 34105, 42525, 22827, 7140, 930, 45, 1 |
+- Computable by recurrence (18.49) and boundary conditions; no implementation or runtime reported. No numerical experiment for prime k-tuples or the large sieve in these sections.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -1146,6 +1378,10 @@ where T(α)=sum_(n=0..inf)S_2(n,P)w(n,X)e(nα)=sum_(q<=P)(µ(q)^2/φ(q)^2)sum_(a
 [p. 100] Smoothing estimate Lemma 17.4 optimal in order; Theorem E.5 available for sharp constants. [p. 102-103] (17.63) heuristic typical size of |T_J|, compared to exact second moment (17.64). [p. 115] Improving (17.92) to trivial bound in indicated range cannot improve final estimate because (17.93) smaller than (17.87). [p. 117] Digit-sum signs atypical relative to independent random signs. [p. 119] Notes record Rivat–Wu improvement to 243/205 and general base-q digit-sum theorem of Mauduit–Rivat, as well as linear recurrence of order k for even moments (2018); these are source-era results, not updated claims. Near-diagonal restriction via differencing alternative to partition into K_r.
 
 [p. 125] S_3(n)=0 for even n and ≍1 for odd n, so every sufficiently large odd n is a sum of three primes. [p. 131] Conjecture r_2(n)~S_2(n)ls_2(n) as even n->inf; mean-square estimates established, not pointwise. [p. 142] Conjectural (18.28) improves Lemma 18.12. [p. 144-146] Pointwise cancellation in character sum (18.32) and improved individual estimates would give S-W<<X^(1/2+ε) and (18.34); mean-square cancellation in a and β is available (18.35)-(18.37), Theorem 18.13, but improved fourth moment int_0^1|S-W|^4 remains to be established. Exercise 18.3.1(2) suggests logarithmic improvement using weights. [p. 148] Theorem 18.15 and Corollary 18.16 give a lower bound against proposed upper estimates.
+
+[p. 151] Twin-prime conjecture (18.38); minor-arc L^2 bound o(X) would suffice. [p. 152] Prime k-tuple conjecture implies ρ(N)=rho_bar(N). [p. 156] Expect R(X;h)=XS(h)+O(X^(1/2+ε)), no secondary main terms; main barrier non-major-arc integral bounds. [p. 162-163] Conjectures 18.3 and 18.4: Poisson distribution of primes on logarithmic scale, based on uniform quantitative k-tuple conjecture. Range of r in 18.4 may relax; very long prime gaps remain more complicated than Poisson heuristic.
+[p. 166] Notes: successive historical Goldbach exceptional-set estimates, including Pintz's announced X^(3/4) bound, recorded as stated in source.
+[p. 170-174] Lower bounds Δ>=max(N,1/δ-1) motivate optimal N coefficient in large sieve for arithmetic progression applications. Duality and smooth weights avoid log loss; Theorem 19.4 gives N+1/δ-1. [p. 178-179] Exercise 14 extends to separated real frequency/sample sequences; Selberg's proposed removal of min(δL,ηM) from his bound, with Preissmann's obstruction to further removal of +1.
 
 ## Cites
 
@@ -1200,3 +1436,14 @@ where T(α)=sum_(n=0..inf)S_2(n,P)w(n,X)e(nα)=sum_(q<=P)(µ(q)^2/φ(q)^2)sum_(a
 [p. 139-140] Exercise 18.2.1(5): f,C and (18.23); Theorem 10.17: zero counts; Lemma 11.1: bound on logarithmic derivative on Re s=1/4 under GRH.
 [p. 141] Explicit formula (12.14)-(12.17): Lemma 18.10; Theorems 16.1,16.3: Lemma 18.11. [p. 142] Theorem 13.7: ψ'(x,χ) bound under GRH; Theorem 10.17: zero counts in Lemma 18.12.
 [p. 143-146] (9.3), (4.15): Gauss sums and character orthogonality, (18.31),(18.32),(18.35); Parseval: norms of S,W; (16.4): V bound. [p. 147] Plancherel and Theorem 10.17: Theorem 18.13. [p. 149] Exercise 1.2.1.17: sum over q in lower-bound proof; Lemma 18.6, Parseval and Cauchy: Theorem 18.15.
+
+[p. 150-151] (18.22), Theorem 4.1: major arcs and Ramanujan sums.
+[p. 152] quantitative PNT and Exercise 6.2.1.5: nth-prime estimate; §7.3, Theorems 7.16,3.3: bounds on rho_bar(N).
+[p. 153] Lemma 15.10: simultaneous Dirichlet approximation.
+[p. 156-158] PXG76 Gallagher 1976: Theorem 18.18, singular-series mean; Exercise 18.3.1.5(d) as cited: k=2 mean (corresponds to Exercise 18.2.1(5d)); (18.39),(18.40), geometric-sum bound, divisor estimates: general case.
+[p. 159-161] SSP36 Pillai 1936: simultaneous squarefree asymptotic in Exercise 18.5.1(5g).
+[p. 161-165] Conjecture 18.2 and Theorem 18.18: heuristic moments; Exercises 18.6.1(4),(5): Poisson moments and entire generating function.
+[p. 165-166] HL22 Hardy–Littlewood 1922: conditional ternary Goldbach and §§18.3,18.5 arguments; IMV37 Vinogradov 1937: unconditional ternary result; vdC37 van der Corput 1937, Chu38 Chudakov 1938, TE38 Estermann 1938: Theorem 18.4 and Corollary 18.5; RCV75 Vaughan 1975, M&V75 Montgomery–Vaughan 1975, Chen&Liu89 Chen–Liu 1989, Li 1999,2000, Lu 2010, JP23 Pintz 2023: reported exceptional-set bounds; MV73 Montgomery–Vaughan 1973: lower bound in §18.4; AFL61 Lavrik 1961: mean-square prime k-tuple formulae; PXG76 Gallagher 1976: alternative proof via (18.41) and short-interval heuristic; GKP89 Graham–Knuth–Patashnik 1989: Stirling notation/identities.
+[p. 169-172] Sobolev lemma 19.1 (integration by parts); Gallagher 1967: Lemma 19.2; Parseval and Cauchy: Theorem 19.3.
+[p. 172-174] Theorem G.1: duality (19.7); (16.4): geometric sum decay; Theorem E.5: majorant weights yielding Theorem 19.4.
+[p. 176-179] P. J. Cohen (oral communication 1977): Exercise 19.1.1(9); HLM78 Montgomery 1978: Exercise 12; Bur71 Burgess 1971: Exercise 13; Theorem E.3: Selberg majorant in Exercise 14(b); AS91 Selberg 1991, pp.221–224: alternative bilinear bound; EP85 Preissmann 1985: counterexample without additive correction.
