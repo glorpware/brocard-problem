@@ -1,0 +1,16 @@
+key = "L105"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Berrizbeitia, S. Müller, H. C. Williams, Pseudopowers and primality proving. https://cdm.ucalgary.ca/article/download/61953/46665/176782"
+title = "S. Müller, H. C. Williams, Pseudopowers and primality proving"
+url = "https://cdm.ucalgary.ca/article/download/61953/46665/176782"
+license = "terms of the source page (see url)"
+pages = "L105-berrizbeitia.pdf, 18 pages"
+sha256 = "ac27b650749775035e4f583ff21763719c4b2bcbe51b466f03b47b0c8c84a378"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-18"
+from_file = "L105-berrizbeitia.pdf"
