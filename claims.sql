@@ -669,6 +669,10 @@ INSERT INTO "claims" VALUES('E1.14',14,'Thirty-index growth of the factorial div
 INSERT INTO "claims" VALUES('E1.15',15,'A kernel certificate for the initial primorial window','formalized','For 100001≤n≤100030, 4(10^163347)²P(n)³ < n!.','E-geometry.md','Brocard/Geometry/SharpPrimorialWindow.lean','Brocard.sharp_primorial_window','built',NULL);
 INSERT INTO "claims" VALUES('E1.16',16,'The Brocard classification from an abc constant at most 10^163347','formalized','If some real C satisfies AbcHalfBound C and C≤10^163347, the only indices are 4, 5 and 7. The consecutive-triple bound with integer K=10^163347 also suffices.','E-geometry.md','Brocard/Geometry/PrimorialAbcClassification.lean','Brocard.conjecture_of_abc_half_163347','built',NULL);
 INSERT INTO "claims" VALUES('E1.17',17,'The minimum primorial ratio on the first thirty unclassified indices','computed','On 100001≤n≤100030, Q(n)=n!/(4P(n)³) has its unique minimum at n=100003, with 10^326694 < Q(100003) < 10^326696.','E-geometry.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.18',18,'A weighted radical bound for binary forms under abc','derived','For fixed integral binary forms with squarefree product of degree D≥3 and primitive coordinates, under abc multiplicities ≥k_i at primes above n imply H^(δ−η)∏S_i^(1/k_i) ≪ 4^n uniformly in the labels. Here δ=D−2−Σd_i/k_i and S_i is the part supported at primes ≤n.','E-factorial-binary-forms.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.19',19,'Finiteness and boundary heights for factorial divisibility','derived','Assume ordinary abc and E1.18 hypotheses, with n! dividing the nonzero product. Positive δ gives finitely many projected (n,u,v) uniformly in the k_i. At δ=0, H exceeds (n!)^A eventually for each fixed A>0.','E-factorial-binary-forms.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.20',20,'Uniform finiteness for a coupled square and higher power','derived','For coprime a,b>0 and n!|b, a²−6b²=c² and a²+6b²=d^k have finitely many positive solutions for each fixed k≥3 unconditionally. Under abc finiteness holds simultaneously in k≥3, also for a²±6(n!)b² with gcd(a,n!b)=1 and the same assigned powers.','E-factorial-binary-forms.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('E1.21',21,'Four square values with arbitrary factorial divisibility','derived','Unconditionally for every M≥1 infinitely many coprime a,b>0 have M|b and both a²±6b² squares. Under abc, for M=n! all such points eventually satisfy max(a²,b²)>(n!)^A for every fixed A>0.','E-factorial-binary-forms.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1200,6 +1204,9 @@ INSERT INTO "dependencies" VALUES('E1.16','P4');
 INSERT INTO "dependencies" VALUES('E1.16','E1.11');
 INSERT INTO "dependencies" VALUES('E1.16','E1.14');
 INSERT INTO "dependencies" VALUES('E1.16','E1.15');
+INSERT INTO "dependencies" VALUES('E1.19','E1.18');
+INSERT INTO "dependencies" VALUES('E1.20','E1.19');
+INSERT INTO "dependencies" VALUES('E1.21','E1.19');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1243,6 +1250,10 @@ INSERT INTO "reviews" VALUES(26,'C5.6','hostile-referee','passed','OpenAI ChatGP
 INSERT INTO "reviews" VALUES(27,'B3.6','hostile-referee','passed','OpenAI ChatGPT, independent mathematical referee (AI)','2026-12-08','Checked the composite-square case via 2a≤n for n≥8, inclusive upper endpoints, the H-starts-per-prime bound, subtraction of genuine Brocard solutions, the common root 1 for all moduli, and the PNT asymptotics for both logarithmic regimes.');
 INSERT INTO "reviews" VALUES(28,'T1.1','hostile-referee','passed','Independent ChatGPT proof review','2026-12-08','Checked the lower-neighbour convention, strict limsup, factorial asymptotic, numerical comparison, interval endpoints and iterated-log substitution in Pasten.');
 INSERT INTO "reviews" VALUES(29,'T2.2','hostile-referee','passed','Independent ChatGPT proof review','2026-12-08','Checked nonsingularity, substitution, torsion divisibility, coprimality at n=3 and above, and the 7!/8! counterexample to the converse for a given index.');
+INSERT INTO "reviews" VALUES(30,'E1.18','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Verified the squarefree binary-form input, root at infinity, absolute values, small-prime accounting and uniform constants, including when the rough part equals 1.');
+INSERT INTO "reviews" VALUES(31,'E1.19','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked the 1/42 positive gap, all four zero signatures, projection, small indices and order of quantifiers in height escape.');
+INSERT INTO "reviews" VALUES(32,'E1.20','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Verified the moving coefficient, projection to actual tuples, bounded gcd in the direct four-form abc argument and the fixed-k quartic descent via Darmon–Granville Proposition 2.1.');
+INSERT INTO "reviews" VALUES(33,'E1.21','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked Lutz–Nagell, translated duplication, signs, recurrence at all primes including 2 and 3, nonzero distinct affine points, M=1, valuation and denominator conclusions.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1577,4 +1588,9 @@ INSERT INTO "sources" VALUES(929,'T2.3','web','Rational points on x³+y³=h for 
 INSERT INTO "sources" VALUES(930,'E1.11','paper','L11 Luca (2002)','Eq. (4), ordinary abc normalization; Proposition 1 for comparison',1);
 INSERT INTO "sources" VALUES(931,'E1.16','paper','L150 Browkin (2008)','§2 and Theorem 6.1, different conditional classification',1);
 INSERT INTO "sources" VALUES(932,'E1.17','script','scripts/geometry/abc_primorial_threshold.py','main(), exact integer and rational comparisons',1);
+INSERT INTO "sources" VALUES(933,'E1.18','paper','A. Granville (1998), ABC Allows Us to Count Squarefrees, doi:10.1155/S1073792898000592','Theorem 5, p. 994; proof p. 999. Binary-form radical lower bound under rational abc.',1);
+INSERT INTO "sources" VALUES(934,'E1.20','paper','H. Darmon and A. Granville (1995), On the equations z^m=F(x,y) and Ax^p+By^q=Cz^r','Proposition 2.1, p. 523. Unconditional finiteness after the fixed-exponent quartic descent.',1);
+INSERT INTO "sources" VALUES(935,'E1.21','paper','J. S. Milne (2006), Elliptic Curves','Chapter II, Theorems 4.1 and 5.1. Compactness over Q_p and Lutz–Nagell integrality.',1);
+INSERT INTO "sources" VALUES(936,'E1.20','script','lean/FactorialPencilIdentities.lean','Brocard.congruent_six_pythagorean_identity; standalone Lean 4.24.0 algebraic identities only.',1);
+INSERT INTO "sources" VALUES(937,'E1.21','script','lean/FactorialPencilIdentities.lean','Brocard.translated_duplication_numerator and Brocard.congruent_six_duplication_at_root; standalone Lean 4.24.0 algebraic identities only.',1);
 COMMIT;

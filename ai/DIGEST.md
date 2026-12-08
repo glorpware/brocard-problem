@@ -38,7 +38,7 @@ D3 [heuristic] Pade; D3.1 conj
 D4 [heuristic] log forms
 D5 [heuristic] subspace
 E [heuristic] geometry
-E1 [heuristic] abc; .11–17 explicit constants; ai/E.md
+E1 [heuristic] abc; .11–17 constants; .18–21 coupled powers; ai/E.md
 E2 [heuristic] S-unit
 E3 [heuristic] Frey
 E4 [heuristic] hyperell

@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 18 |
+| derived | 22 |
 | computed | 24 |
 | heuristic | 326 |
 | conjecture | 7 |
@@ -308,6 +308,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E1.15**](branches/E-geometry.md) A kernel certificate for the initial primorial window (`formalized`) — Lean: `Brocard.sharp_primorial_window` (built)
     - [**E1.16**](branches/E-geometry.md) The Brocard classification from an abc constant at most 10^163347 (`formalized`) — Lean: `Brocard.conjecture_of_abc_half_163347` (built)
     - [**E1.17**](branches/E-geometry.md) The minimum primorial ratio on the first thirty unclassified indices (`computed`)
+    - [**E1.18**](branches/E-factorial-binary-forms.md) A weighted radical bound for binary forms under abc (`derived`)
+    - [**E1.19**](branches/E-factorial-binary-forms.md) Finiteness and boundary heights for factorial divisibility (`derived`)
+    - [**E1.20**](branches/E-factorial-binary-forms.md) Uniform finiteness for a coupled square and higher power (`derived`)
+    - [**E1.21**](branches/E-factorial-binary-forms.md) Four square values with arbitrary factorial divisibility (`derived`)
   - [**E2**](branches/E-geometry.md) S-unit equations (`heuristic`)
   - [**E3**](branches/E-geometry.md) Frey elliptic curves (`heuristic`)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)

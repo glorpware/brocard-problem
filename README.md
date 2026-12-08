@@ -41,6 +41,13 @@ project, including private helpers. Their dependencies were confined to
 
 ## State
 
+- **Coupled squares and higher powers.** For every $n$, infinitely many coprime positive $a,b$
+  with $n!\mid b$ make both $a^2-6b^2$ and $a^2+6b^2$ squares. Under ordinary abc
+  their heights eventually exceed every fixed power of $n!$. Requiring $a^2+6b^2=d^k$
+  for any $k\ge3$ gives finitely many solutions in total across all such exponents.
+  The proof also handles the varying coefficient $6n!$ under its stated primitivity condition.
+  [The systems, hypotheses and proofs](branches/E-factorial-binary-forms.md)
+
 - **Explicit abc criterion for the three Brown pairs.** A valid abc constant
   at exponent $3/2$ of at most $10^{163347}$ suffices for the exact classification.
   The proof combines the finite search through $100000$ with a bound on the product of
