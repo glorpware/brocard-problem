@@ -16,6 +16,7 @@ import Brocard.Arithmetic.CyclotomicLogMass
 import Brocard.Arithmetic.CyclotomicSupport
 import Brocard.Arithmetic.DyadicDigits
 import Brocard.Arithmetic.DyadicSumBound
+import Brocard.Arithmetic.EffectivePellOddMassMargin
 import Brocard.Arithmetic.ExactValuationInterval
 import Brocard.Arithmetic.ExplicitExponentMargin
 import Brocard.Arithmetic.ExplicitOddPrimeBound

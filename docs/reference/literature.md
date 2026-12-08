@@ -212,3 +212,9 @@ For task 14 (E1.6):
 - L46. Carlo Sanna (2016), *The p-adic valuation of Lucas sequences*, Fibonacci Quarterly 54, 118–124, Corollary 1.7, p. 119. Statement and rendered page inspected; used for the exact valuation loss, excluding p = 2, 3.
 - L26. J. W. Sander (1992), *Prime power divisors of binomial coefficients*, J. Reine Angew. Math. 430, 1–20, Theorem 3, p. 14 and definition of Λ on p. 2. [Scan](https://d-nb.info/1211032906/34). Statements checked against page images; used for the parity mass in A6.28.
 - L47 Theorems 1–2, L50 Corollary 1.7 and L153 p. 2 (unnumbered Proposition): statements and relevant page images rechecked for A6.24. The cited theorems are published inputs, not claims of this repository.
+
+### Sources rechecked for the explicit Pell-index tail A6.30–A6.33
+
+- Juan Arias de Reyna (2024), *Explicit van der Corput's d-th derivative estimate*, arXiv:2407.02094v1. [HTML](https://arxiv.org/html/2407.02094v1). Theorem 11 (15)–(16) and the introduction's bound <11 on the coefficients reread; d=3,4,5 in A6.30. The Vaughan and Fourier assembly is the written derivation in this repository, not a quoted theorem.
+- L47 Ramaré–Rumely, Theorem 1, p.398, k=1: statement and rendered page checked. L50 Bennett–Martin–O'Bryant–Rechnitzer, Corollary 1.7, p.434: statement and rendered page checked in the A6.24 self-audit. Neither paper was independently reproved.
+- L46 Carlo Sanna, Corollary 1.7, p.119: statement reread in the author-uploaded full text, applied in A6.31 through A6.23. The exception at p=3 is not removed.

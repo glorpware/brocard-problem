@@ -20,7 +20,7 @@ passed an independent hostile-referee review.
 
 ## State
 
-- Pell-index branch A6.23–A6.29 (2026-12-08): written unconditional restriction to integer-coordinate indices dividing 6, with the finite degree range checked exactly. Two valuation scans reject index divisible by 3 through n = 10^7; the written asymptotic argument gives index at most 2 eventually, without an effective cutoff. The analytic proofs await independent review. The scalar Lean draft has not been built or audited.
+- Pell-index branch A6.23–A6.33 (2026-12-08): written unconditional restriction to integer-coordinate indices dividing 6. Two exact C++ valuation scans reject index divisible by 3 through n = 10^8 (A6.32). A separate effective written argument gives index at most 2 for log n ≥ 95000 (A6.30–A6.31), without relying on the global k | 6 argument. The finite gap remains huge, and the analytic proofs await independent review. The new scalar Lean drafts have not been built or audited.
 
 - **Absolute odd-exponent restriction (written proof, heuristic):** explicit Ramaré–Rumely
   and Brun–Titchmarsh estimates give contradictions for all odd primes q≥5 and n≥10^6;

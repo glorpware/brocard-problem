@@ -601,6 +601,10 @@ INSERT INTO "claims" VALUES('A6.26',26,'Pointwise cubic Pell-index obstruction',
 INSERT INTO "claims" VALUES('A6.27',27,'Cubic Pell-index exclusion through ten million','computed','Two exact integer valuation scans find no n in 4 ≤ n ≤ 10^7 surviving the necessary conditions of A6.26. Finite conclusion, conditional on that written implication.','A-arithmetic.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A6.28',28,'Uniform eventual restriction to Pell indices 1 and 2','heuristic','For all sufficiently large n, the positive integer-coordinate Pell index of a Brocard solution is at most 2. Uses exact loss A6.23 and Sander Theorem 3; no numerical cutoff.','A-arithmetic.md',NULL,NULL,NULL,'Written asymptotic argument; independent review pending.');
 INSERT INTO "claims" VALUES('A6.29',29,'Scalar large-prime Pell capacity margin','heuristic','If q ≥ 17, ℓ ≥ 11 and (q−2)(ℓ−1) ≤ (q−1)M ≤ 4q+(41/5)(ℓ−3), then False.','A-arithmetic.md','Brocard/Arithmetic/PellIndexMassMargin.lean','Brocard.PellIndex.large_prime_capacity_margin','draft','Draft Lean source only; pinned toolchain and axiom audit unavailable.');
+INSERT INTO "claims" VALUES('A6.30',30,'Explicit odd-valuation mass via three bands','heuristic','If log n≥95000, the odd-valuation factorial mass on three explicit bands satisfies W≥n((854393751/2560000000)log n−8). Uses derivative orders 3,4,5 and averaged Vaughan Type II separations; rational constants checked, analytic assembly unreviewed.','A-arithmetic.md',NULL,NULL,NULL,'Written proof using published inputs; no independent hostile review or Lean build.');
+INSERT INTO "claims" VALUES('A6.31',31,'Effective uniform Pell-index restriction k ≤ 2','heuristic','For every n with log n≥95000 (in particular n≥2^140000), every Brown solution has integer-coordinate Pell index at most 2. Combines A6.23 and A6.30; does not depend on A6.24.','A-arithmetic.md',NULL,NULL,NULL,'Written derivation; analytic input unreviewed, no full formalization.');
+INSERT INTO "claims" VALUES('A6.32',32,'Dual exact cubic Pell-index scan through 100 million','computed','Both exact C++ valuation scans return no n surviving the necessary conditions of A6.26 for 4≤n≤100000000. The plateau and SPF methods also use different integer weight computations. 497 cumulative exact-factorial regressions agree.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.33',33,'Scalar margin for effective Pell-index restriction','heuristic','For real n>0, t≥95000, F≤nt, W≥n((854393751/2560000000)t−8), and L≤n, one has F/3<W−2L.','A-arithmetic.md','Brocard/Arithmetic/EffectivePellOddMassMargin.lean','Brocard.PellIndex.effective_odd_mass_margin','draft','Lean draft, pinned toolchain and axiom audit unavailable.');
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -628,6 +632,7 @@ INSERT INTO "computations" VALUES(64,'A8.36','4 <= n <= 1000000; all odd prime q
 INSERT INTO "computations" VALUES(65,'A8.37','q in {5,7,11,13}; primes p <= 1024','scripts/arithmetic/explicit_exponents.py: Eratosthenes sieve, rational binary-length upper bound','scripts/arithmetic/explicit_exponents.py: trial-division progression enumeration, 12-term rational logarithm series with geometric tail','branches/A-arithmetic.md A8.37: exact certificate and transcript','2026-12-07');
 INSERT INTO "computations" VALUES(66,'A6.25','Primes ≤ 1024, r in {5,7,8,9,11,13}; 4093 admissible index-degree pairs with 4 ≤ n ≤ 1023','scripts/arithmetic/pell_index_checks.py: Eratosthenes and exact binary-log brackets; integer block capacity filters','scripts/arithmetic/pell_index_checks.py: trial-division prime enumeration and rational atanh-series log bounds; direct isqrt and monotone Chebyshev search','All six bounds pass in both methods. Zero capacity survivors and zero exact degree hits. A6.25 contains details.','2026-12-08');
 INSERT INTO "computations" VALUES(67,'A6.27','4 ≤ n ≤ 10000000','scripts/arithmetic/pell_index_checks.py cubic_pointwise: SPF factorization and incremental valuation mass','scripts/arithmetic/pell_index_checks.py cubic_plateaus: Eratosthenes and independent Legendre plateau difference-array accumulation','Both exact integer bracket scans return empty candidate lists. A6.27 records execution and reproduction.','2026-12-08');
+INSERT INTO "computations" VALUES(68,'A6.32','4 ≤ n ≤ 100000000','scripts/arithmetic/pell_cubic_scan.cpp plateaus: Eratosthenes, Legendre plateaus, exact leading-bit weights, difference array','scripts/arithmetic/pell_cubic_scan.cpp pointwise: independent SPF sieve, incremental factorization, weights by integer threshold bisection','Both complete candidate vectors empty. Final warning-free source reproduces complete output. 497 cumulative direct factorial regressions pass; A6.32 documents timing and wrapper timeout.','2026-12-08');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1032,6 +1037,11 @@ INSERT INTO "dependencies" VALUES('A6.25','A6.3');
 INSERT INTO "dependencies" VALUES('A6.26','A6.3');
 INSERT INTO "dependencies" VALUES('A6.27','A6.26');
 INSERT INTO "dependencies" VALUES('A6.28','A6.23');
+INSERT INTO "dependencies" VALUES('A6.31','A6.23');
+INSERT INTO "dependencies" VALUES('A6.31','A6.30');
+INSERT INTO "dependencies" VALUES('A6.31','A6.33');
+INSERT INTO "dependencies" VALUES('A6.32','A6.26');
+INSERT INTO "dependencies" VALUES('A6.32','A6.27');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1308,4 +1318,11 @@ INSERT INTO "sources" VALUES(840,'A6.24','paper','L153 James Maynard (2013), On 
 INSERT INTO "sources" VALUES(841,'A6.25','script','scripts/arithmetic/pell_index_checks.py','constants(), small_checks(); executed',1);
 INSERT INTO "sources" VALUES(842,'A6.27','script','scripts/arithmetic/pell_index_checks.py','cubic_pointwise(), cubic_plateaus(); both executed through 10^7',1);
 INSERT INTO "sources" VALUES(843,'A6.28','paper','L26 J. W. Sander (1992), Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430, 1–20. https://d-nb.info/1211032906/34','Theorem 3, p. 14, and definition of Λ on p. 2; rendered pages inspected',1);
+INSERT INTO "sources" VALUES(844,'A6.30','paper','Juan Arias de Reyna (2024), Explicit van der Corput''s d-th derivative estimate, arXiv:2407.02094v1, https://arxiv.org/html/2407.02094v1','Theorem 11 (15)–(16); introduction bound <11 on all coefficients, statement reread.',1);
+INSERT INTO "sources" VALUES(845,'A6.30','paper','L47 Ramaré and Rumely (1996), Primes in arithmetic progressions, Math. Comp.65,397–425. https://ramare-olivier.github.io/Maths/rumely.pdf','Theorem 1 p.398, k=1 and x0=10^10; rendered page rechecked.',1);
+INSERT INTO "sources" VALUES(846,'A6.30','script','scripts/arithmetic/pell_tail_checks.py','Exact scalar checks executed; not analytic verification.',1);
+INSERT INTO "sources" VALUES(847,'A6.31','paper','L46 Carlo Sanna (2016), The p-adic valuation of Lucas sequences, Fibonacci Quarterly 54, 118–124. https://doi.org/10.1080/00150517.2016.12427821','Corollary 1.7, p.119, statement reread in author-uploaded full text.',1);
+INSERT INTO "sources" VALUES(848,'A6.32','script','scripts/arithmetic/pell_cubic_scan.cpp','Both methods actually compiled and run through 10^8 with g++ 14.2.0.',1);
+INSERT INTO "sources" VALUES(849,'A6.32','script','scripts/arithmetic/pell_tail_checks.py','497 direct-factorial regressions against final C++ binary, actually executed with Python 3.13.5.',1);
+INSERT INTO "sources" VALUES(850,'A6.33','conversation','ChatGPT GPT-6.2 A6 continuation','branches/A-arithmetic.md A6.33; draft Lean proof.',0);
 COMMIT;
