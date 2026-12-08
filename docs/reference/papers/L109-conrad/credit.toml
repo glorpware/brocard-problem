@@ -1,0 +1,16 @@
+key = "L109"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "K. Conrad, Gauss and Jacobi sums on finite fields and Z/mZ. https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf"
+title = "Gauss and Jacobi sums on finite fields and Z/mZ"
+url = "https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf"
+license = "terms of the source page (see url)"
+pages = "L109-conrad.pdf, 19 pages"
+sha256 = "546796c67f82b251c416dcfd10a20602e77efe3c63f0df8749d1e22831d163b7"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-19"
+from_file = "L109-conrad.pdf"
