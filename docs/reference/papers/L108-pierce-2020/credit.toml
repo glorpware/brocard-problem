@@ -1,0 +1,17 @@
+key = "L108"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "L. B. Pierce, J. Xu (2020), Burgess bounds for short character sums evaluated at forms, Algebra Number Theory 14. https://msp.org/ant/2020/14-7/ant-v14-n7-p08-s.pdf"
+title = "Burgess bounds for short character sums evaluated at forms"
+arxiv = "1907.03108v1"
+url = "https://msp.org/ant/2020/14-7/ant-v14-n7-p08-s.pdf"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L108-pierce-2020.pdf, 28 pages"
+sha256 = "8c6f2129d7d11e550a77c927454208c5d5603d886a25872ec01083848c5b3476"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-28"
+from_file = "L108-pierce-2020.pdf"
