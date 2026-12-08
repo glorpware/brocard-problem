@@ -1,0 +1,17 @@
+key = "L125"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M. D. Vose (1988), The distribution of divisors of N!, Acta Arith. 50, 203–209. https://doi.org/10.4064/aa-50-2-203-209"
+title = "The distribution of divisors of N!"
+doi = "10.4064/aa-50-2-203-209"
+url = "owner's download, 2026-12-08 (aa50210.pdf)"
+license = "terms of the source page (see url)"
+pages = "L125-vose-1988.pdf, 4 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-4"
+from_file = "L125-vose-1988.pdf"
+sha256 = "540ef60a71375d963478446c5c30a4f5345aa0539c21ca81dc6be5838c6b648c"
