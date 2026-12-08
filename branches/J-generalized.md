@@ -1,9 +1,7 @@
 # J The generalized equation n! + A = m^k
 
-Here n ≥ 0, A is any integer shift, m an integer and k ≥ 2 unless said otherwise. Prime
-shifts are written p. If the shift is allowed to vary freely there is nothing to ask,
-since p = m^k − n!. The questions are about a prescribed shift, a prime shift, or a small
-shift. Claim statuses are in [INDEX.md](../INDEX.md).
+Here n ≥ 0, A is any integer shift, m an integer and k ≥ 2 unless said otherwise. Section J4 uses $p$ for a prime shift. In J7, $p=m^k-n!$ can be any integer.
+The questions concern the possible indices for a prescribed shift, the smallest shifts in a specified class, and the primes forced to divide them. Claim statuses are in [INDEX.md](../INDEX.md).
 
 ## J1 Domain and exceptional values
 
@@ -57,11 +55,13 @@ Proof idea: a^k divides m^k, so a divides m.
 
 Lean: `Brocard.PowerShift.normalize_perfect_shift`.
 
-### J2.4 (heuristic)
+### J2.4 Solvability at all factorial moduli
 
-The congruence x^k ≡ A mod n! is solvable for every n exactly when A is a signed k-th
-power. Prime moduli alone do not suffice: 16 is an eighth power modulo every prime and
-fails modulo 32 (G14).
+Plain statement: Fix an integer shift $p$ and $k\ge2$. The congruence $x^k\equiv p\pmod{n!}$ is soluble for every positive $n$ exactly when $p$ is a $k$th power in $\mathbb Z$. For positive $p>1$ write $p=\prod q^{e_q}$. At any solution to $n!+p=m^k$ with $n\ge\max_{q\mid p}q(e_q+1)$, the exponent $k$ must divide $\gcd_{q\mid p}e_q$.
+
+Proof idea: Once $q^{e_q+1}\mid n!$, the congruence forces $v_q(x^k)=e_q$. In particular $k\mid e_q$. The threshold displayed above suffices for all prime divisors at once, since there are at least $e_q+1$ multiples of $q$ in the factorial. For $p\ne0$ this gives $|p|=b^k$ with $b>0$, also allowing $|p|=1$. If $p=-b^k$ and $k$ is even, put $t=v_2(|p|)$. At a factorial modulus divisible by $2^{t+2}$, division by $2^t$ would equate an odd even power to the negative of another odd even power modulo four, which is impossible. In all remaining cases an integer $k$th root solves every congruence, including $p=0$. This criterion concerns local solvability. Exact equality with $n!+p$ imposes the additional restrictions in [J7](J-integer-shifts.md).
+
+For example, $p=12$ gives $n<6$ for every $k\ge2$, since $v_3(12)=1$. Testing prime moduli alone can miss a valuation obstruction, as in G14.
 
 ## J3 Higher powers keep away from factorials
 
@@ -249,3 +249,7 @@ a prescribed shift such as +1.
 - J6.1 (unreviewed): Möbius inversion counts perfect powers in an interval.
 - J6.2 (heuristic, scripts removed 2026-12-07): of the shifts 0 ≤ p < 10!, 831 give a
   power with k ≥ 2 and 53 with k ≥ 3; no |p| ≤ 100 does.
+
+## J7 Arbitrary integer shifts under abc
+
+For prescribed, composite and powerful shifts, J7.1–J7.6 give uniform bounds and sharp asymptotics. [Proofs and hypotheses](J-integer-shifts.md)

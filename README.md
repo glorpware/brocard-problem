@@ -33,13 +33,40 @@ matches it). Claims marked `computed` agree between two methods over a stated ra
 `published` ones cite a source an AI read. Claims marked `derived` have a written proof that
 passed an independent hostile-referee review.
 
-The December 8, 2026 integration build used Lean 4.24.0 and the pinned Mathlib
-revision. A separate audit covered all 1,457 theorem declarations in the compiled
+The recorded December 8, 2026 explicit-abc build ([commit 41002b2](https://github.com/glorpware/brocard-problem/commit/41002b2863ad2007125bbd0bd86e1f217783f03a)) used Lean 4.24.0 and the pinned Mathlib
+revision. A separate audit covered all 1,536 theorem declarations in the compiled
 project, including private helpers. Their dependencies were confined to
 `propext`, `Classical.choice` and `Quot.sound`. All 71 Python tests passed.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
+The subsequent E1.18–E1.21 and J2.4/J7.1–J7.6 results retain `derived` status.
+The two standalone Lean files check auxiliary algebra and valuation lemmas, not
+these complete arguments. The December 8 research merge reviewed the written
+proofs and checked the registry and generated-file consistency; it did not
+repeat the full Lean build or Python tests. See the [merge review](docs/research-merge-2026-12-08.md)
+for verification scope and reproduction commands.
+
 ## State
+
+- **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
+  has finitely many solutions across all $k\ge2$. The least positive composite shift
+  has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size
+  $(n!)^{1+o(1)}$. For all sufficiently large $n$, every exponent $k\ge10$ forces
+  a prime greater than $1.001n$ in the shift. [Statements and proofs](branches/J-integer-shifts.md)
+
+- **Coupled squares and higher powers.** For every $n$, infinitely many coprime positive $a,b$
+  with $n!\mid b$ make both $a^2-6b^2$ and $a^2+6b^2$ squares. Under ordinary abc
+  their heights eventually exceed every fixed power of $n!$. Requiring $a^2+6b^2=d^k$
+  for any $k\ge3$ gives finitely many solutions in total across all such exponents.
+  The proof also handles the varying coefficient $6n!$ under its stated primitivity condition.
+  [The systems, hypotheses and proofs](branches/E-factorial-binary-forms.md)
+
+- **Explicit abc criterion for the three Brown pairs.** A valid abc constant
+  at exponent $3/2$ of at most $10^{163347}$ suffices for the exact classification.
+  The proof combines the finite search through $100000$ with a bound on the product of
+  primes up to $n$. A comparison over 30 consecutive indices controls the whole tail.
+  Ordinary abc supplies a constant whose numerical size is unknown.
+  [Argument, hypotheses and certificates](branches/E-geometry.md#explicit-constants-after-the-verified-search)
 
 - **Exact solution pairs through 100,000 (P4, checked in Lean).** For every
   natural $n\le100000$, the only pairs satisfying $n!+1=m^2$ are $(4,5)$,

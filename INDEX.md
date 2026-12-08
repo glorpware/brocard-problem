@@ -5,10 +5,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 249 |
+| formalized | 255 |
 | published | 6 |
-| derived | 18 |
-| computed | 23 |
+| derived | 29 |
+| computed | 24 |
 | heuristic | 326 |
 | conjecture | 7 |
 | refuted | 1 |
@@ -301,6 +301,17 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E1.8**](branches/E-geometry.md) Limits for the quotient by the largest kth-power divisor of a factorial (`derived`)
     - [**E1.9**](branches/E-geometry.md) Two bounds on the common divisor in cubic representations (`derived`)
     - [**E1.10**](branches/E-geometry.md) An explicit unconditional bound on the common divisor in cubic representations (`derived`)
+    - [**E1.11**](branches/E-geometry.md) A consecutive-triple abc constant bounds every factorial solution (`formalized`) — Lean: `Brocard.factorial_lt_of_abc_unit_primorial` (built)
+    - [**E1.12**](branches/E-geometry.md) A factorial tail bound with an adjustable constant (`formalized`) — Lean: `Brocard.explicit_factorial_abc_threshold_shift` (built)
+    - [**E1.13**](branches/E-geometry.md) An explicit Brocard classification and search bound (`formalized`) — Lean: `Brocard.conjecture_of_abc_half_137979` (built)
+    - [**E1.14**](branches/E-geometry.md) Thirty-index growth of the factorial divided by the cubed primorial (`formalized`) — Lean: `Brocard.factorial_primorial_block_growth` (built)
+    - [**E1.15**](branches/E-geometry.md) A kernel certificate for the initial primorial window (`formalized`) — Lean: `Brocard.sharp_primorial_window` (built)
+    - [**E1.16**](branches/E-geometry.md) The Brocard classification from an abc constant at most 10^163347 (`formalized`) — Lean: `Brocard.conjecture_of_abc_half_163347` (built)
+    - [**E1.17**](branches/E-geometry.md) The minimum primorial ratio on the first thirty unclassified indices (`computed`)
+    - [**E1.18**](branches/E-factorial-binary-forms.md) A weighted radical bound for binary forms under abc (`derived`)
+    - [**E1.19**](branches/E-factorial-binary-forms.md) Finiteness and boundary heights for factorial divisibility (`derived`)
+    - [**E1.20**](branches/E-factorial-binary-forms.md) Uniform finiteness for a coupled square and higher power (`derived`)
+    - [**E1.21**](branches/E-factorial-binary-forms.md) Four square values with arbitrary factorial divisibility (`derived`)
   - [**E2**](branches/E-geometry.md) S-unit equations (`heuristic`)
   - [**E3**](branches/E-geometry.md) Frey elliptic curves (`heuristic`)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
@@ -430,7 +441,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**J2.1**](branches/J-generalized.md) Valuation lock (`formalized`) — Lean: `Brocard.PowerShift.valuation_lock` (built)
     - [**J2.2**](branches/J-generalized.md) Index cap from a bad valuation (`formalized`) — Lean: `Brocard.PowerShift.factorial_index_cap` (built)
     - [**J2.3**](branches/J-generalized.md) Perfect-power shifts normalize (`formalized`) — Lean: `Brocard.PowerShift.normalize_perfect_shift` (built)
-    - [**J2.4**](branches/J-generalized.md) Local solvability at every factorial modulus (`heuristic`)
+    - [**J2.4**](branches/J-generalized.md) Local solvability at every factorial modulus (`derived`)
   - [**J3**](branches/J-generalized.md) Higher powers keep away from factorials (`heuristic`)
     - [**J3.1**](branches/J-generalized.md) Exponent reduction (`formalized`) — Lean: `Brocard.GeneralPower.exponent_cover` (built)
     - [**J3.2**](branches/J-generalized.md) Square block (`formalized`) — Lean: `Brocard.GeneralPower.small_square_block` (built)
@@ -469,6 +480,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**J6**](branches/J-generalized.md) Counting when the shift is random (`heuristic`)
     - [**J6.1**](branches/J-generalized.md) Möbius counting of perfect powers (`heuristic`)
     - [**J6.2**](branches/J-generalized.md) Counts at n = 10 (`heuristic`)
+  - [**J7**](branches/J-integer-shifts.md) Arbitrary integer shifts under abc (`heuristic`)
+    - [**J7.1**](branches/J-integer-shifts.md) Prime support of an arbitrary signed shift (`derived`)
+    - [**J7.2**](branches/J-integer-shifts.md) Least composite, powerful and square shifts (`derived`)
+    - [**J7.3**](branches/J-integer-shifts.md) Finiteness for fixed shifts and sharp bounds for varying shifts (`derived`)
+    - [**J7.4**](branches/J-integer-shifts.md) Prime factors occurring once in adjacent power gaps (`derived`)
+    - [**J7.5**](branches/J-integer-shifts.md) Large exponents force a prime above the factorial index (`derived`)
+    - [**J7.6**](branches/J-integer-shifts.md) Sharp growth in the prime support as the exponent increases (`derived`)
 - [**K**](branches/K-gamma.md) Gamma, exponential and logarithm (`heuristic`)
   - [**K1**](branches/K-gamma.md) Logarithmic certificates (`heuristic`)
     - [**K1.1**](branches/K-gamma.md) Size of the log residual (`formalized`) — Lean: `Brocard.GammaLog.residual_bounds` (built)

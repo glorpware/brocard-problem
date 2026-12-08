@@ -132,8 +132,14 @@ import Brocard.Generalized.UpperWilson
 import Brocard.Generalized.ValuationLock
 import Brocard.Geometry.AbcFiniteness
 import Brocard.Geometry.AbcPowerGap
+import Brocard.Geometry.ExplicitAbcBound
+import Brocard.Geometry.ExplicitAbcClassification
+import Brocard.Geometry.FactorialAbcThreshold
 import Brocard.Geometry.FixedPowerGap
 import Brocard.Geometry.NearestPowerSquares
+import Brocard.Geometry.PrimorialAbcClassification
+import Brocard.Geometry.PrimorialBlock
+import Brocard.Geometry.SharpPrimorialWindow
 import Brocard.Geometry.UniformPowerGap
 import Brocard.Models.AnchorCriterion
 import Brocard.Models.BrownHeightOne
