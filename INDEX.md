@@ -5,10 +5,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 249 |
+| formalized | 255 |
 | published | 6 |
 | derived | 18 |
-| computed | 23 |
+| computed | 24 |
 | heuristic | 326 |
 | conjecture | 7 |
 | refuted | 1 |
@@ -301,6 +301,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E1.8**](branches/E-geometry.md) Limits for the quotient by the largest kth-power divisor of a factorial (`derived`)
     - [**E1.9**](branches/E-geometry.md) Two bounds on the common divisor in cubic representations (`derived`)
     - [**E1.10**](branches/E-geometry.md) An explicit unconditional bound on the common divisor in cubic representations (`derived`)
+    - [**E1.11**](branches/E-geometry.md) A consecutive-triple abc constant bounds every factorial solution (`formalized`) — Lean: `Brocard.factorial_lt_of_abc_unit_primorial` (built)
+    - [**E1.12**](branches/E-geometry.md) A factorial tail bound with an adjustable constant (`formalized`) — Lean: `Brocard.explicit_factorial_abc_threshold_shift` (built)
+    - [**E1.13**](branches/E-geometry.md) An explicit Brocard classification and search bound (`formalized`) — Lean: `Brocard.conjecture_of_abc_half_137979` (built)
+    - [**E1.14**](branches/E-geometry.md) Thirty-index growth of the factorial divided by the cubed primorial (`formalized`) — Lean: `Brocard.factorial_primorial_block_growth` (built)
+    - [**E1.15**](branches/E-geometry.md) A kernel certificate for the initial primorial window (`formalized`) — Lean: `Brocard.sharp_primorial_window` (built)
+    - [**E1.16**](branches/E-geometry.md) The Brocard classification from an abc constant at most 10^163347 (`formalized`) — Lean: `Brocard.conjecture_of_abc_half_163347` (built)
+    - [**E1.17**](branches/E-geometry.md) The minimum primorial ratio on the first thirty unclassified indices (`computed`)
   - [**E2**](branches/E-geometry.md) S-unit equations (`heuristic`)
   - [**E3**](branches/E-geometry.md) Frey elliptic curves (`heuristic`)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
