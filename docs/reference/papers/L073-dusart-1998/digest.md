@@ -1,4 +1,4 @@
-L073 | pp 1-44 of 173 | partial
+L073 | pp 1-70 of 173 | partial
 
 # Autour de la fonction qui compte le nombre de nombres premiers
 
@@ -117,6 +117,64 @@ Better than Rosser & Schoenfeld's result for x>=3*10^39.
 
 [p. 43] **Theorem 1.13 ([16], Theorem 11).** Let X=sqrt(log x/R) and ε_0(x)=sqrt(8/(17π))*X^(1/2)exp(-X). Then |θ(x)-x|<xε_0(x) for 101<=x.
 
+[p. 44] §1.8: inequalities involving p_(ab), a p_b and b p_a.
+
+**Proposition 1.11.** For a>=2 and b>=2, or b=1 and a>=5, p_(ab)>a p_b.
+
+[p. 46] **Proposition 1.12.** For all a,b>=1, p_(ab+2)>a p_(b+1).
+
+[p. 47] **Proposition 1.13.** For all a,b>=1, (a p_(b+1)+b p_(a+1))/2<p_(ab+2).
+
+[p. 48–49] Unnumbered conclusions: p_(ab)<=a p_b+b p_a for a>91 and b>91; p_(ab+2)<=a p_(b+1)+b p_(a+1) for all positive integers a,b.
+
+[p. 50] §1.9: Mandl's conjecture.
+**Theorem 1.14.** For n>=9, (p_1+p_2+...+p_n)/n<p_n/2.
+
+**Lemma 1.5.** For x>=11, Li(x)>=(x/log x)(1+1/log x).
+
+**Lemma 1.6.** The following equalities hold:
+int_a^x u/log u du=Li(x^2)-Li(a^2);
+int_a^x u/log^2 u du=[2Li(u^2)-u^2/log u]_a^x.
+
+[p. 52] **Proposition 1.14.** For n>=2, p_(floor(n/2))<=(1/n)sum_(i=1..n)p_i.
+
+**Lemma 1.7.** Let S_k=sum_(i=1..k)p_i. For k>=305494, S_k>=(k^2/2)(log k+loglog k-3/2).
+
+[p. 59] Chapter 2: Hardy–Littlewood's second conjecture.
+(2.1) π(x+y)<=π(x)+π(y) for integers x,y>=2.
+
+[p. 60] **Theorem 2.1 (Udrescu [16]).** If 0<ε<=1 and εx<=y<=x, then π(x+y)<π(x)+π(y) for x,y sufficiently large.
+
+[p. 61] **Proposition 2.1.** Let k,l be integers. Equivalent:
+(i) p_k+p_l<=p_(k+l-1);
+(ii) for every x∈[p_(k-1),p_k) and y∈[p_(l-1),p_l), π(x+y)<=π(x)+π(y).
+
+**Theorem 2.2.** π(2x)<=2π(x) for real x>=3 or x∈[0,1)∪[2,5/2).
+
+[p. 62] **Proposition 2.2.** Let k,l be integers. Equivalent:
+(i) p_k+p_l-1<=p_(k+l-1);
+(ii) for every integer x∈[p_(k-1),p_k) and integer y∈[p_(l-1),p_l), π(x+y)<=π(x)+π(y).
+
+[p. 63] **Corollary 2.1.** For every integer n>=2, π(2n)<=2π(n).
+
+**Theorem 2.3 (Segal [15], Theorem 1).** (2.1) holds for all integers x,y>=2 iff for every integer n>=3 and every integer q with 1<=q<=(n-1)/2, p_n>=p_(n-q)+p_(q+1)-1.
+
+**Conjecture 2.1.** For all k,l>=2, p_k+p_l-1<=p_(k+l-1).
+
+**Theorem 2.4.** Inequality
+(2.7) p_k+p_l<=p_(k+l-1)
+holds if 1/109<=l/k<=109 and k,l>=3.
+
+[p. 67] **Theorem 2.5.** Inequality (2.1) holds if 1/109<=y/x<=1 with x,y real >=3.
+
+[p. 68] **Corollary 2.2.**
+1. For real x>=3 and x=2, (π(x)+π(2x))/2<=π(3x)<=π(x)+π(2x).
+2. For x>=3 and integer k, π(kx)<=kπ(x).
+
+[p. 69] **Proposition 2.3.** For every γ∈(0,1/109) and k>=exp(3.1/log(1+γ)), p_(k+γk-1)>=p_k+p_(γk).
+
+[p. 70] **Proposition 2.4.** In Definition 2.4, it is enough to calculate ρ*(x) for x=p-1 to verify (2.1). For k>=1, trivially p_(k+1)>=p_k+1, then p_(k+2)>=p_k+4, p_(k+3)>=p_k+6, p_(k+4)>=p_k+10, p_(k+5)>=p_k+12, ..., p_(k+31)>=p_k+130. [note: Definition 2.4 is a forward reference, not yet covered; intermediate inequalities are ellipsized in source.]
+
 ## Notation
 
 [p. 8–13] p prime, p_k kth prime (p_1=2), log natural; source ln_2 x denotes loglog x, not log^2 x. θ(x)=sum_(p<=x) log p; ψ(x)=sum_(p,ν:p^ν<=x) log p (ν positive integer); π(x)=sum_(p<=x)1; Li(x)=lim_(ε->0)(int_0^(1-ε)dt/log t+int_(1+ε)^x dt/log t). f~g means lim_(x->inf)f(x)/g(x)=1.
@@ -138,6 +196,12 @@ A: all nontrivial zeros with 0<γ<=A have β=1/2; choose A such that N(A)=F(A). 
 [p. 37–41] Partial summation identity used throughout §1.6:
 (1.10.a) π(x)=π(u)-θ(u)/log u+θ(x)/log x+int_u^x θ(y)/(y log^2 y)dy (2<=u<=x).
 [p. 42–44] In §1.7, R and K as Theorem 1.12, X and ε_0 as Theorem 1.13.
+
+[p. 44–49] In §1.8, a,b positive integer prime indices. p_(ab+2) has index ab+2, not prime value p_(ab)+2. α,β are constants in nth-prime bounds, chosen locally. Br(a), S(a) are cutoff functions defined in the proof of the unnumbered bound following Proposition 1.13.
+
+[p. 50–54] S_k=sum_(i=1..k)p_i; [n/2] integer part of n/2. s(k)=(k^2/2)(log k+loglog k-3/2), f(k)=s(k)-k log k in Lemma 1.7.
+
+[p. 59–70] Chapter 2 citation numbers start again at [1]. γ=l/k in Theorem 2.4, and y/x in ray formulation. Throughout §2.1.3 take y<=x by symmetry. p(k,coeff)=k(log k+loglog k-coeff). h_1,h_2 defined in proof of Theorem 2.4. Prime-index expression p_(γk) implicitly requires integral index, as in l=γk in source. ρ*(x) in Proposition 2.4 refers to Definition 2.4 later in chapter.
 
 ## Proofs
 
@@ -458,6 +522,207 @@ Parts 4–7 and final part 1:
 
 [p. 43] **Theorem 1.13.** <= [16], Thm 11; same θ estimate as Theorem 1.1. Invoked in proof of Theorem 1.12.
 
+[p. 44–45] §1.8.
+**Proposition 1.11.**
+- Input (i) p_k>=k(log k+loglog k-α), α=1 for k>=2 (Theorem 1.5); (ii) p_k<=k(log k+loglog k-β), β=1/2 for k>=20 ([13]).
+- p_(ab)>=ab(log(ab)+loglog(ab)-α) for ab>=2; a p_b<=ab(log b+loglog b-β) for b>=20.
+- Δ=p_(ab)-a p_b>=ab(log a+β-α+log(1+log a/log b))>0 for a>=2,b>=20.
+- For b<=19, exact p_b gives Δ>=a[b(log(ab)+loglog(ab)-α)-p_b]. Sufficient b(log(ab)+loglog(ab)-α)>p_b.
+- Maple: for b=1..19, set P_b=ithprime(b), a=2; while b(log(ab)+loglog(ab)-1)<P_b, increment a; output b,a. Largest a obtained: 10. [note: stopping comparison in program is < rather than <= despite strict target.]
+- Check 2<=a<=10,1<=b<=19: inequality p_(ab)>a p_b fails for b=1,a=2,3,4; holds for b>=2,a>=2 or b=1,a>=5.
+- Source also states non-strict inequality holds except (b=1,a=2..4), in tested domain.
+
+[p. 46] **Proposition 1.12.**
+- Same bounds with α=1,β=1/2. For b+1>=20,a>=2,
+p_(ab+2)-a p_(b+1)>=(ab+2)(log(ab+2)+loglog(ab+2)-1)-a(b+1)(log(b+1)+loglog(b+1)-1/2).
+- Expand and divide by ab; lower bound log(ab+2)-log(b+1)+loglog(ab+2)-loglog(b+1)-1+1/2+(2/(ab))(log(ab+2)+loglog(ab+2)-1)-(1/b)(log(b+1)+loglog(b+1)-1/2).
+- >=log 2+log(1+log 2/log(b+1))-1+1/2+0-(1/b)(log(b+1)+loglog(b+1)-1/2)>0 (as printed). [note: the displayed final lower bound is not positive at b=19; retain source's sign conclusion without repair.]
+- For b<=18, exact p_(b+1) gives p_(ab+2)-a p_(b+1)>=(ab+2)(log(ab+2)+loglog(ab+2)-1)-a p_(b+1)>=a[b(log(ab+2)+loglog(ab+2)-1)-p_(b+1)]+2(log(ab+2)+loglog(ab+2)-1)>=a[b(log(ab+2)+loglog(ab+2)-1)-p_(b+1)].
+- Find smallest a for each b=1..18 such that b(log(ab+2)+loglog(ab+2)-1)>=p_(b+1); maximum a=17. Machine verifies strict inequality for b=1..18 and a<=16.
+
+[p. 47] **Proposition 1.13.**
+- p_(ab+2)>a p_(b+1) and p_(ab+2)>b p_(a+1) <= Proposition 1.12 and symmetry.
+- Add: 2p_(ab+2)>a p_(b+1)+b p_(a+1).
+
+[p. 47–48] Unnumbered bound p_(ab)<=a p_b+b p_a.
+- [9] bounds (i) p_k>=k(log k+loglog k-α), α=1.0072629, k>=2; (ii) p_k<=k(log k+loglog k-β), β=0.9385, k>=7022.
+- A=ab(log(ab)+loglog(ab)-β)>=p_(ab); B=a[b(log b+loglog b-α)]+b[a(log a+loglog a-α)]<=a p_b+b p_a.
+- A<=B iff
+(1.27) loglog(ab)-β<=loglog a+loglog b-2α.
+- Step 1: f=A-B. For a=b, (1.27) becomes loglog(a^2)-β<=2loglog a-2α iff a>=exp(exp(log 2-β+2α))=352... . f(353,353)<0. Source asserts ∇f negative for a>=3,b>=3, hence f(a,b)<=f(353,353)<=0 for a,b>=353. Hypothesis ab>=353^2>=7022 holds. [note: monotonicity of f=A-B, rather than f/(ab), asserted without justification in this range.]
+- Step 2: for a<353 and b arbitrary, use exact p_a; sufficient ab(log(ab)+loglog(ab)-β)-ab(log b+loglog b-α)-b p_a<=0 iff a[log a+log(1+log a/log b)-(β-α)]<=p_a iff log a/log b<=exp(p_a/a+(β-α)-log a)-1 iff b>=Br(a)=exp(log a/(exp(p_a/a+(β-α)-log a)-1)).
+- Require also ab>=7022; choose S(a)=ceil(max(Br(a),7022/a)), compute for a=2..353.
+- Step 3: aS(a)<=10^6 for a=2..353, so check remaining pairs with first million primes. Inequality does not always hold; in particular holds for a=4..62,b>=2715; a=2,3 and 63..90,b>=a; a>91,b>91.
+- Step 4: a=1 trivial; b<a handled by symmetry. Conclusion: p_(ab)<=a p_b+b p_a for a>91,b>91.
+
+[p. 48–49] Adjusting upper bound.
+- Candidate improvements:
+(1.28) p_(ab)<=(a-1)p_b+b p_a.
+(1.29) p_(ab)<=a p_(b-1)+b p_a.
+- For (1.28), A_1=(a-1)p_b+b p_a=ab[log(ab)+loglog a+loglog b+O(1)]-b[log b+loglog b+O(1)], B=p_(ab)=ab[log(ab)+loglog(ab)+O(1)].
+- g(a,b)=(A_1-B)/(ab)=loglog a+loglog b-loglog(ab)-(1/a)(log b+loglog b+O(1))+O(1).
+- For fixed a>0, lim_(b->inf)g(a,b)=lim_(b->inf)(-log b/a)=-inf => (1.28) false at infinity.
+- For (1.29), A_2=a p_(b-1)+b p_a=ab[log(b-1)+log a+loglog a+loglog(b-1)+O(1)]-a[log(b-1)+loglog(b-1)].
+- A_2-B=a[b log((b-1)/b)+b loglog(b-1)-log(b-1)+b loglog a-b loglog(ab)+O(b)]=a h(a,b).
+- Source asserts lim_(b->inf)h(a,b)=lim_(b->inf)b loglog a=+inf for fixed a>=16, hence (1.29) true at infinity but false for small a,b. [note: displayed O(b) error alone does not establish asserted limit for fixed a.]
+- Adjust first index: seek k such that p_(ab-k)<=a p_b+b p_a for all a,b; small-value study suggests k=33 (not established; p_(ab-k) undefined when ab<=k).
+- Alternative: p_(ab+2)<=a p_(b+1)+b p_(a+1).
+- Step 1 of preceding method gives inequality for a,b>=230.
+- Step 2: a p_(b+1)+b p_(a+1)-p_(ab+2)>=a(b+1)(log(b+1)+loglog(b+1)-α)+b p_(a+1)-(ab+2)(log(ab+2)+loglog(ab+2)-β)=f(a,b).
+- Fix a=2..230 and find smallest b with f(a,b)>0 by bisection; resulting bounds smaller than Br(a).
+- Repeat step 3 finite test => p_(ab+2)<=a p_(b+1)+b p_(a+1) for a>0,b>0. [omitted: individual bisection cutoffs and test data not supplied, p.49.]
+
+[p. 50] §1.9. Theorem 1.14 is Mandl's conjecture stated in Rosser–Schoenfeld 1975 p.243.
+- As n->inf, sum_(i=1..n)p_i=(n^2/2)(log n+loglog n-3/2+o(1)), while (n/2)p_n=(n^2/2)(log n+loglog n-1+o(1)).
+
+**Lemma 1.5.**
+- f(x)=(x/log x)(1+1/log x). Li'(x)=1/log x>f'(x)=1/log x-2/log^3 x; Li(11)>f(11) => result for x>=11.
+
+**Lemma 1.6.**
+- Li(x^2)-Li(a^2)=int_(a^2)^(x^2) dt/log t=int_a^x u/log u du by u=sqrt(t).
+[p. 51]
+- Integrate by parts with derivative 1/(t log^2 t) and v=t^2: int_a^x u/log^2 u du=[-t^2/log t]_a^x+2int_a^x t/log t dt; first identity gives second.
+
+**Theorem 1.14.**
+- Stieltjes: sum_(i=1..n)p_i=int_(2-)^(p_n)t dπ(t)=p_n π(p_n)-int_2^(p_n)π(t)dt. Need int_2^(p_n)π(t)dt>n p_n/2.
+- For t>=599, π(t)>=(t/log t)(1+1/log t) <= Theorem 1.10.
+- int_2^(p_n)π(t)dt>=int_2^599 π(t)dt+int_599^(p_n)(t/log t)(1+1/log t)dt=int_2^599 π(t)dt+3Li(p_n^2)-p_n^2/log p_n-3Li(599^2)+599^2/log 599 <= Lemma 1.6.
+- C=int_2^599 π(t)dt-3Li(599^2)+599^2/log 599. Lemma 1.5 => int_2^(p_n)π(t)dt>=C+(p_n^2/(2log p_n))(1+3/(2log p_n)).
+- int_2^599 π(t)dt=sum_(i=1..108)π(p_i)(p_(i+1)-p_i)=35995 => C≈-47.1.
+- π(x)<=(x/log x)(1+1.3/log x) for x>1.
+[p. 52]
+- For n>=109 (p_109=599), (p_n/log p_n)(1+3/(2log p_n))>π(p_n)+0.2*599/log^2 599.
+- int_2^(p_n)π(t)dt>=C+(p_n/2)(p_n/log p_n)(1+3/(2log p_n))>(p_n/2)π(p_n) => claim for n>=109.
+- Machine check for 9<=n<=109 completes proof.
+
+[p. 52–53] **Lemma 1.7.** (Used for Proposition 1.14; proof presented first.)
+- Method from [6]. Set s(k)=(k^2/2)(log k+loglog k-3/2), f(k)=s(k)-k log k.
+- f'(k)=k(log k+loglog k-1+1/(2log k))-log k-1.
+- f''(k)=log k+loglog k+3/(2log k)-1/log^2 k-1/k.
+[note: printed f'' has -1/log^2 k, not the -1/(2log^2 k) obtained by differentiating printed f'.]
+- Taylor: f(k+1)-f(k)=f'(k)+f''(k_1)/2 for k<k_1<k+1; f'' increasing => f(k+1)-f(k)<=f'(k)+f''(k+1)/2<=f'(k)+log k.
+- Theorem 1.6 gives p_k>=k(log k+loglog k-1+(loglog k-2.25)/log k), k>=2; hence p_k>=f(k+1)-f(k) for k>=exp(exp(2.75)).
+- k_0=10^6: S_(k_0-1)>=f(k_0). Induction S_(k-1)>=f(k) => S_k=S_(k-1)+p_k>=f(k)+p_k>=f(k+1).
+- All k>=k_0: S_(k-1)>=f(k) => S_k>=s(k) since p_k>=k log k.
+- Direct check extends S_k>=s(k) to k>=305494.
+
+[p. 52–54] **Proposition 1.14.**
+- Preceding §1.8 gives 2p_n<p_(2n), hence p_(n/2)<p_n/2 (for integral n/2 and applicable n). Asymptotic p_(n/2)=(n/2)(log n+loglog n-1-log 2+o(1)).
+- Theorem 1.7: for k>=27076, p_k<=k(log k+loglog k-1+(loglog k-1.8)/log k).
+- For n>=54152, n p_(n/2)<=(n^2/2)(log n+loglog n-1-log 2+(loglog n-1.8)/(log n-log 2))<=S_n (using Lemma 1.7 where applicable).
+- Direct check n p_(n/2)<=S_n for k<=305494 (source uses k in this last range, though n elsewhere).
+- Conclusion: mean of the first n primes lies between the median term and half the last term. [note: Theorem 1.14 gives upper bound only for n>=9; Proposition 1.14 gives lower bound for n>=2. Printed intermediate formulas write n/2, but statement uses floor(n/2).]
+- Tables 1.1 and 1.2 on pp.54–55 already transcribed under Computations; pp.56–57 bibliography.
+
+[p. 58–60] Chapter 2, §§2.1.1–2.1.2. π(x)=sum_(p<=x)1; π(2)=1, π(10)=4.
+(2.1) π(x+y)<=π(x)+π(y), integers x,y>=2.
+- y=1 fails: choose x=p-1, prime p!=3; π(x+y)=π(p), π(x)+π(y)=π(p-1)+π(1)=π(p)-1.
+- Equivalent interpretation: interval [x+1,x+y] cannot contain more primes than [1,y]. Density π(x)/x≈1/log x.
+- Landau [4]: π(2x)<2π(x) for x sufficiently large; Rosser–Schoenfeld: π(2x)<=2π(x) for real x>=3; π(4)<=2π(2).
+- [13] verifies (2.1) if x or y<=132, [14] extends to 146; [15] verifies if x+y<=101081.
+- [3]: π((1+ε)x)<(1+ε)π(x) for ε>=sqrt(e)-1 and x>=347.
+- [16]: for every ε>0 and x,y>=17 with x+y>=1+exp(4(1+1/ε)), π(x+y)<(1+ε)(π(x)+π(y)).
+
+**Theorem 2.1.** Cited from [16]; no proof here. Author seeks explicit threshold for π((1+ε)x)<=π(x)+π(εx).
+- Infinitely many strict pairs: x=(p-1)!, prime p>3; integer 2<=y<p. π(y+(p-1)!)=π((p-1)!)<π(y)+π((p-1)!) since interval [1+(p-1)!,p-1+(p-1)!] contains no prime (first term divisible by p via Wilson, rest by offsets 2..p-1).
+- Strict inequality eventually for all x,y incompatible with twin-prime conjecture: x=p,y=2 with p+2 prime (as in source).
+- Hensley–Richards [2,6]: incompatibility of (2.1) with prime k-tuples conjecture, because admissible k-tuples can be denser than beginning of prime sequence. Footnote: each admissible k-tuple occurs infinitely often all prime, number of occurrences <=x asymptotically Ω(x/log^k x).
+- Aim: show (2.1) holds for 99% of integer pairs >=2 and then almost all pairs.
+
+[p. 61] **Proposition 2.1.**
+- (i) => (ii): p_(k-1)<=x<p_k, p_(l-1)<=y<p_l.
+(2.2) x+y<p_k+p_l.
+(2.3) π(x+y)<=π(p_k+p_l-1) <= (2.2), prime arguments integral.
+- π(p_(k-1))<=π(x), π(p_(l-1))<=π(y); π(p_(k-1))+π(p_(l-1))=k+l-2=π(p_(k+l-2)).
+(2.4) π(p_(k+l-2))<=π(x)+π(y).
+- (i) => p_k+p_l-1<=p_(k+l-1)-1 => π(p_k+p_l-1)<=π(p_(k+l-1)-1)=π(p_(k+l-2)); combine (2.3),(2.4).
+- (ii) => (i): x=p_k-1/2,y=p_l-1/2; π(x)+π(y)=k+l-2, π(x+y)=π(p_k+p_l-1); (ii) => π(p_k+p_l-1)<=k+l-2 => p_k+p_l-1<=p_(k+l-1)-1.
+
+[p. 61–62] **Theorem 2.2.**
+- Want 2p_k<=p_(2k-1). Previous chapter, [9]: p_k>=k(log k+loglog k-1), k>=2; p_k<=k(log k+loglog k-1/2), k>=20.
+- D=p_(2k-1)-2p_k>=(2k-1)(log(2k-1)+loglog(2k-1)-1)-2k(log k+loglog k-1/2)>0 for k>=20.
+- Verify 2p_k<=p_(2k-1) for k=3..20; Proposition 2.1 gives π(2x)<=2π(x) for x>=p_2=3.
+- For 2<=x<3, π(x)=1 => need π(2x)<=2 iff 2x<5.
+- For 0<=x<2, π(x)=0 => need π(2x)=0 iff 2x<2.
+
+[p. 62] **Proposition 2.2.**
+- (i) => (ii): x+y<=p_k+p_l-2 by integer domain.
+(2.5) π(x+y)<=π(p_k+p_l-2).
+(2.6) π(p_(k+l-2))=π(x)+π(y).
+- (i) => p_k+p_l-2<=p_(k+l-1)-1 => π(p_k+p_l-2)<=π(p_(k+l-1)-1)=π(p_(k+l-2)); combine (2.5),(2.6).
+- (ii) => (i): x=p_k-1,y=p_l-1 => π(x)+π(y)=k+l-2; π(x+y)=π(p_k+p_l-2)<=k+l-2 => p_k+p_l-2<=p_(k+l-1)-1.
+
+[p. 63] **Corollary 2.1.** <= Theorem 2.2.
+**Theorem 2.3.** <= Proposition 2.2, equivalent to Segal [15], Thm 1.
+**Conjecture 2.1.** Equivalent reformulation of (2.1) <= Proposition 2.2.
+
+[p. 63–67] §2.1.3, **Theorem 2.4.** Sufficient to show (2.7), which implies Proposition 2.2(i).
+- Set γ=l/k. Use formally
+(2.8) k(log k+loglog k-α)<=p_k<=k(log k+loglog k-β).
+- p_(k+γk-1)-p_k-p_(γk)>=((1+γ)k-1)(log((1+γ)k-1)+loglog((1+γ)k-1)-α)-k(log k+loglog k-β)-γk(log(γk)+loglog(γk)-β)=: f(k,γ).
+- Source expands this as k[(γ+1)log(γ+1)-α(γ+1)+β(1+γ)-γ log γ]+(γ+1)k log(1-1/((1+γ)k))+γk log(log(k+γk-1)/log k)+k log(log(k+γk-1)/log(γk))-(log((1+γ)k-1)+loglog(k+γk-1)-α). [note: coefficients k and γk of log-ratio terms exchanged relative to expansion of preceding expression.]
+[p. 64]
+- f(k,γ)=k[(γ+1)(log(γ+1)-α+β)-γ log γ]+o(k). For eventual nonnegative difference sufficient (γ+1)(log(γ+1)-α+β)-γ log γ>0. Choose α=1,β=0.9484: holds for 1/109<=γ<=1. Require k>=39017,γk=l>=39017 for (2.8).
+- For monotonicity in γ, differentiate unexpanded f:
+∂f/∂γ=k[log(k+γk-1)+loglog(k+γk-1)-α+1/log(k+γk-1)-log(γk)-loglog(γk)+β-1/log(γk)].
+- Rewrite as k[log(1/γ+1-1/(γk))-α+β+log(1+(log(γ+1-1/k)-log γ)/log(γk))+1/log(k+γk-1)-1/log(γk)].
+- >=k[log(1/γ+1-1/(γk))-α+β-1/log(γk)] for γ<=1,k>=2 (within domain of loglog).
+- >=k[log(2-109/k)-α+β-1/log(k/109)] for 1/109<=γ<=1; >=0 when k>=660.
+[p. 65]
+- For monotonicity in k, ∂f/∂k=(1+γ)[log(k+γk-1)+loglog(k+γk-1)-α+1/log(k+γk-1)]-[log k+loglog k-β+1/log k]-γ[log(γk)+loglog(γk)-β+1/log(γk)].
+- Source rewrites lower bound as log(1+γ-1/k)+(β-α)(1+γ)+γ log(1+1/γ+1/(γk))+log(1+log(1+γ-1/k)/log k)-log(1+γ-1/k)/(log k log(k+γk-1))+γ[log(1+log(1+1/γ+1/(γk))/log(γk))-log(1+1/γ+1/(γk))/(log(γk)log(k+γk-1))].
+- Source concludes this >=log(1+γ)+(β-α)(1+γ)+γ log(1+1/γ)>=0. [note: source uses +1/(γk) despite k+γk-1; final bound has no k dependence, while following text calls minorant increasing in k. Retain intermediate comparison as printed.]
+- For γ=1/109, minorant positive for k>=180 => f(k,1/109) increasing there.
+- Thus for 1/109<=γ<=1,k>=39017, f(k,γ)>=f(k,1/109)>=f(39017,1/109)>0 (use of prime bounds still needs l>=39017).
+- For 2<=l<=39017,l<=k<=109l: direct verification possible using primes through 8*10^7; alternative concavity method follows.
+[p. 66]
+- p(k,coeff)=k(log k+loglog k-coeff). Upper bounds p_k<=p(k,0.9484) for k>=39017; p_k<=p(k,0.935) for k>=7014.
+- For fixed l=415..39017, k∈[39017,109l], h_1(k,l)=p(k+l-1,1)-p(k,0.9484)-p_l; for k∈[max(7014,l),39017], h_2(k,l)=p(k+l-1,1)-p(k,0.935)-p_l.
+- Claims: h_1 concave for k∈[7014,109l] (as printed), h_2 concave on its range; endpoints h_1(39017,l),h_1(109l,l),h_2(415,l),h_2(39017,l)>0.
+- Both have second derivative
+h''_l(k)=1/(k+l-1)-1/k+1/((k+l-1)log(k+l-1))-1/(k log k)-1/((k+l-1)log^2(k+l-1))+1/(k log^2 k).
+- With L=log(1+(l-1)/k), expand h''_l(k)=(1/(k(k+l-1)))[-l+1+(-(l-1)log(k+l-1)-kL)/(log k log(k+l-1))+2kL/(log k log^2(k+l-1))+(l-1)/log^2 k+k L^2/(log k log(k+l-1))^2].
+- For l=l_1..l_2, source bounds this by (1/(2k^2))[-l_1+1+(-(l_1-1)log(k+l_1-1)-k log(1+(l_1-1)/k))/(log k log(k+l_2-1))+2k log(1+(l_2-1)/k)/(log k log^2(k+l_1-1))+(l_2-1)/log^2 k+k log^2(1+(l_2-1)/k)/(log k log(k+l_1-1))^2]<=0.
+[p. 67]
+- Choose l_1=414,l_2=39017 for h_1 concavity when k>=39017; l_1=414,l_2=k for h_2 concavity when k>=7014.
+- Maple verifies four endpoints for every l∈[415,39017]. Concavity yields h_1>=0 on [39017,109l] and h_2>=0 on [max(l,7014),39017] (source checks h_2 at 415, outside stated interval, and does not separately justify extension of concavity there).
+- Thus p_(k+l-1)-p_k-p_l>=h_l(k)>=0 on both ranges. Direct check remaining intervals. Symmetry covers ratios 1..109.
+
+[p. 67–68] **Theorem 2.5.**
+- Fix l>=3. Theorem 2.4 gives p_k+p_l<=p_(k+l-1) for 1/109<=l/k<=1, i.e. l<=k<=109l.
+- Proposition 2.1 gives (2.1) for y∈[p_(l-1),p_l), x∈[p_(k-1),p_k) for k=l..109l, equivalently y∈[p_(l-1),p_l),x∈[p_(l-1),p_(109l)).
+- Source expresses this as
+(2.9) p_(l-1)/p_(109l)<y/x<p_l/p_(l-1).
+[note: ratio alone does not specify preceding rectangle for fixed l.]
+- Show p_(l-1)/p_(109l)<1/109:
+(1/109)p_(109l)-p_(l-1)>=D=l(log(109l)+loglog(109l)-α)-(l-1)(log(l-1)+loglog(l-1)-β).
+- α=1,β=0 by [8,13] gives D>0 for l>=6. Source states p_(k-1)/p_k>1 and p_(l-1)/p_(109l)<1/109, concludes by (2.9). [note: p_(k-1)/p_k>1 reversed as printed; (2.9) uses p_l/p_(l-1).]
+- Check small values as in Theorem 2.4.
+- Remark: p_(ab)>a p_b for a,b>=2 (Proposition 1.11) directly gives p_(109l)>109p_l>109p_(l-1).
+- By symmetry (2.1) holds between y=x/109 and y=109x, representing 99% of plane as stated; Theorem 2.6 will improve this.
+
+[p. 68] §2.1.4, **Corollary 2.2.**
+- Monotonicity gives π(x)<=π(x+y), π(y)<=π(x+y) => π(x)+π(y)<=2π(x+y). Theorem 2.5 for y=2x (using symmetry) gives upper bound in part 1; x=2 included in statement.
+- Part 2: k=0,1 trivial, k=2 by Theorem 2.2. Induct.
+- If k+1 even, π((k+1)x)<=2π(((k+1)/2)x)<=(k+1)π(x) <= Theorem 2.2, induction.
+- If k+1 odd, π((k+1)x)<=π((k/2)x)+π((k/2+1)x)<=(k/2)π(x)+(k/2+1)π(x)=(k+1)π(x) <= Theorem 2.5, induction.
+- More direct proof in [1].
+
+[p. 69] **Proposition 2.3.**
+- p_k>=k(log k+loglog k-1), k>=2; [5] p_k<=k(log k+loglog k-1+1.8741 loglog k/log k), k>=11.
+- Source states lim_(k->inf,l=γk)(p_(k+l-1)-p_k-p_l)=lim_(k->inf)k log(1+γ).
+- Therefore for every γ>0 there exists k_0 such that for every k>=k_0 with γk=l, p_k+p_l<=p_(k+l-1); (2.1) holds on every ray y=γx for sufficiently large x.
+- Using bounds just stated:
+p_(k+γk-1)-p_k-p_(γk)>=k[log(1+γ-1/k)+log(1+log(1+γ-1/k)/log k)-1.8741 loglog k/log k]+γk[log(1+1/γ-1/(γk))+log(1+log(1+1/γ-1/(γk))/log(γk))-1.8741 loglog(γk)/log(γk)]-[log(k+γk-1)+loglog(k+γk-1)-1].
+- >=k[log(1+γ-1/k)-1.8741 loglog k/log k+γ log(1+1/γ-1/(γk))-1.8741γ loglog(γk)/log(γk)-2log(k+γk-1)/k]>=k g(k).
+- g increasing (asserted); plot g composed with f:γ->exp(3.1/log(1+γ)) in Maple for γ∈(0,1] to obtain g(exp(3.1/log(1+γ)))>=0. Hence result for γ∈(0,1/109). [note: g depends on γ; source gives graphical check rather than analytic proof over full continuum.]
+
+[p. 70] **Proposition 2.4.**
+- Suppose (2.1) holds for y=p_l-1 and all x, hence for x=p_k-1.
+- Same argument as Proposition 2.2, varying k => (2.1) for y∈[p_(l-1),p_l-1] and all x (integer context).
+- Example p_(k+3)>=p_k+6: use for all x>=2, π(x+6)<=π(x)+π(6); y=6=p_4-1, Proposition 2.2 gives p_k+p_4-1<=p_(k+4-1).
+- Other listed differences follow by this method with corresponding values of y; source gives no detailed computations for other offsets on this page. [note: Definition 2.4 not yet covered.]
+
 ## Computations
 
 [p. 13,20,23–26] [5] verifies the first 1500000001 zeros (p.13 says 1500000000) are on the critical line; improvement over 3502500 zeros used in [14]. Maple program using Proposition 1.6 and verified A, run with Médicis group machines, reproduces old bounds and computes new ones; Pari checks b=50 row. Direct sum of reciprocal zero moduli at D=158.84998 in [14]. Table 1.2 derived from Brent's Li-π extrema through 10^11 via (1.25); computer extends Theorem 1.3 to 10544111. Direct computer check through 1.04*10^7 for Theorem 1.4. No runtime reported on these pages.
@@ -525,6 +790,12 @@ Parts 4–7 and final part 1:
 
 [p. 44] Evaluation of int_2^101 |θ(t)-t|/(t log^2 t)dt≈3.44088426; [1] small-range max 10; Maple graph comparisons give cutoffs 59 (2K) and 41 (0.44).
 
+[p. 45–49] §1.8: Maple loops for Proposition 1.11 (b=1..19, a increments from 2, max cutoff 10; check 2<=a<=10), Proposition 1.12 (b=1..18, max cutoff 17; machine check a<=16). For unnumbered upper bound, compute S(a) for a=2..353 and aS(a)<=10^6; finite check using first million primes yields ranges stated in proof. Small-value study suggests k=33 for shifted index. Improved two-sided shifted bound uses bisection for each a=2..230 and finite check; no individual cutoffs or runtimes reported.
+
+[p. 51–54] §1.9: exact sum of step-function areas int_2^599 π(t)dt=35995, C≈-47.1. Mandl's conjecture checked for 9<=n<=109; Lemma 1.7 induction base k_0=10^6, direct verification extends to k>=305494; Proposition 1.14 direct check through 305494. Tables 1.1 (p.54) and 1.2 (p.55) transcribed above.
+
+[p. 62–70] Chapter 2: direct check 2p_k<=p_(2k-1) for k=3..20. For Theorem 2.4, small-index range 2<=l<=39017,l<=k<=109l can be checked with primes through 8*10^7; source instead uses Maple endpoint checks h_1(39017,l),h_1(109l,l),h_2(415,l),h_2(39017,l)>0 for l=415..39017 and direct checks in remaining ranges. Small-value verification for Theorem 2.5. Maple graph of g(exp(3.1/log(1+γ))) for γ∈(0,1] supports Proposition 2.3. Proposition 2.4 lists selected prime-gap inequalities using previously verified (2.1) for special offsets. No measured runtimes or full input/output files reported.
+
 ## Remarks
 
 [p. 10,13,20,23–26] Better verified zero height leads to substantial gains for medium x up to exp(4000); the old bound in Proposition 1.7(vi) is almost optimal by the calculations. The author identifies direct θ computation up to 10^11 as an alternative to bounding from the Li-π extrema. Hardy–Littlewood conjecture remains open in the introduction, subject to discussion in Chapter 2.
@@ -532,7 +803,11 @@ Parts 4–7 and final part 1:
 [p. 36] Theorem 1.9 improves Rosser–Schoenfeld for x>=3*10^39.
 [p. 42–44] Explicit π-Li bound motivated by De Koninck's question; source retains a weaker 0.44 coefficient for x>=41.
 
-[note: continuation covers §§1.4–1.7, PDF pp.27–44 (printed pp.26–43), stopping after the proof of Theorem 1.12 on PDF p.44. Section 1.8 starts on that same page with Proposition 1.11 and is not yet digested; resume there. Only pp.1–43 are fully covered, plus the first part of p.44. Tables pp.54–55 and bibliography pp.56–57 consulted for the covered sections. No independent proof verification or automated comparison against literal Markdown has been performed.]
+[p. 48–49] Upper bound p_(ab)<=a p_b+b p_a does not hold for all positive a,b. Source explores optimal shifts: coefficient a cannot be decreased by 1 uniformly; replacing p_b by p_(b-1) works eventually for fixed a>=16 according to source but fails at small indices. Small-range experiment suggests k=33 for p_(ab-k), not established globally. Shifted inequality p_(ab+2)<=a p_(b+1)+b p_(a+1) is reported valid for all positive a,b.
+[p. 50–54] Mandl's conjecture proved as Theorem 1.14; Robin's proposed lower bound for mean is Proposition 1.14.
+[p. 59–70] Chapter 2 treats Hardy–Littlewood subadditivity as conjectural globally despite finite checks and ray/region theorems; prime k-tuples conjecture is incompatible with it (cited [2,6]). A stronger almost-all-pairs result deferred to Theorem 2.6. Proposition 2.4 reduces checks to one less than prime indices and yields selected lower bounds on prime gaps.
+
+[note: continuation covers the remaining part of PDF p.44, §§1.8–1.9, Tables 1.1–1.2 and Chapter 1 bibliography, Chapter 2 §§2.1.1–2.1.4 through Proposition 2.4 on PDF p.70 (printed p.69). Resume at §2.1.5 on that same PDF page, beginning with direct use of π(x) bounds. Only pp.1–69 fully covered, plus first part of p.70. Chapter 2 bibliography pp.86–87 consulted for citations. Source inconsistencies retained and annotated; no independent mathematical proof validation or automated comparison against literal Markdown has been performed.]
 
 ## Cites
 
@@ -560,3 +835,24 @@ Parts 4–7 and final part 1:
 [13] Rosser & Schoenfeld 1962: Theorem 16 p.72, comparisons of π with Li and Li-Li(sqrt(x)) in Theorem 1.10.
 [14] Rosser & Schoenfeld 1975: earlier p_k lower bound cited in Theorem 1.5.
 [16] Schoenfeld 1976: θ error constants and prime interval, max-gap bound p.355, RH error p.339, Thm 11; Theorems 1.5, 1.10–1.13 and Proposition 1.10.
+
+[p. 56–57] Chapter 1: further uses in §§1.8–1.9.
+[6] Massias & Robin 1996: proof method for lower bound on sum of primes in Lemma 1.7.
+[9] Robin 1983: explicit p_k bounds α=1.0072629,β=0.9385 used in §1.8.
+[13] Rosser & Schoenfeld 1962: p_k upper bound for k>=20 in Propositions 1.11–1.12.
+[14] Rosser & Schoenfeld 1975: statement of Mandl's conjecture, p.243.
+
+[p. 86–87] Chapter 2 bibliography (numbers local to Chapter 2; only references used through §2.1.4).
+[1] Ehrhart 1988: direct proof related to Corollary 2.2.
+[2] Hensley & Richards 1974: prime-rich admissible tuples; incompatibility of conjectures.
+[3] Karanikolov 1971: π((1+ε)x)<(1+ε)π(x) in stated range.
+[4] Landau 1901 (1953 reprint of handbook): eventual π(2x)<2π(x).
+[5] Massias & Robin 1996: explicit p_k estimates, including coefficient 1.8741 for k>=11 in Proposition 2.3.
+[6] Richards 1974: incompatibility of Hardy–Littlewood subadditivity and prime k-tuples conjecture.
+[8] Robin 1983: nth-prime estimates used in Theorems 2.4–2.5.
+[9] Rosser & Schoenfeld 1962: p_k upper bound for k>=20 in Theorem 2.2, nth-prime estimates in Theorem 2.4.
+[10] Rosser & Schoenfeld 1975: announcement of π(2x)<=2π(x) used in Theorem 2.2.
+[13] Schinzel & Sierpiński 1958: range x or y<=132; cited for estimates in Theorem 2.5 and definitions/results used for Proposition 2.4.
+[14] Schinzel 1961: extends range to 146.
+[15] Segal 1962: x+y<=101081 and equivalence in Theorem 2.3.
+[16] Udrescu 1975: ε-exactness and Theorem 2.1.
