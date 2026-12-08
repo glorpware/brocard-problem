@@ -1,0 +1,16 @@
+key = "L149"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "Tandi, Gonzalez-Hendrix, Brown (2026), a 43-state machine for Brocard's problem, as cited by L145's repository; not read. https://arxiv.org/abs/2605.20215"
+title = "Measuring Decidability as Related to Busy Beaver Numbers"
+arxiv = "2605.20215v2"
+url = "https://arxiv.org/pdf/2605.20215"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L149-tandi-2026.pdf, 19 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-19"
+from_file = "L149-tandi-2026.pdf"
