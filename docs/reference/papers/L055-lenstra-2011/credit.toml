@@ -1,0 +1,16 @@
+key = "L055"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "H. W. Lenstra Jr., C. Pomerance (2011), Primality testing with Gaussian periods, Lemma 10.1. https://math.dartmouth.edu/~carlp/aks0328.pdf"
+title = "Primality testing with Gaussian periods"
+url = "https://math.dartmouth.edu/~carlp/aks0328.pdf"
+license = "terms of the source page (see url)"
+pages = "L055-lenstra-2011.pdf, 47 pages"
+sha256 = "91ca2733f4476b60c6c6bb8b81f42f05a5a3ab750c9c81c540a657cc5e6d6ac9"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-47"
+from_file = "L055-lenstra-2011.pdf"

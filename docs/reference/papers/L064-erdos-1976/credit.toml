@@ -1,0 +1,16 @@
+key = "L064"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Erdős, R. L. Graham (1976), On products of factorials, Bull. Inst. Math. Acad. Sinica 4"
+title = "On products of factorials, Bull"
+url = "https://users.renyi.hu/~p_erdos/1976-25.pdf"
+license = "terms of the source page (see url)"
+pages = "L064-erdos-1976.pdf, 19 pages"
+sha256 = "bed77d559ca9ec1e4d028382e590acc198014bd5e14607fe078808a4da8576c7"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-19"  # pages covered, e.g. "1-12"
+from_file = "L064-erdos-1976.pdf"

@@ -208,6 +208,9 @@ Proof idea: (n+4)!/n! = Q² − 1.
 
 Lean: `Brocard.Windows.lag_four`.
 
+The same factorial quotient supplies the quadratic unit in the proof that no two
+solution indices differ by four. [Proof of C5.6](C-analytic.md#c56)
+
 ### H4.2 Square multipliers
 
 Plain statement: if F + 1 = m², r ≥ 2 and r²F + 1 is a square, then r ≥ 2m.

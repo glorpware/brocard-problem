@@ -1,0 +1,17 @@
+key = "L119"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "X. Li, The smallest prime that does not split completely in a number field. https://msp.org/ant/2012/6-6/ant-v6-n6-p01-s.pdf"
+title = "The smallest prime that does not split completely in a number field"
+arxiv = "1003.5718v4"
+url = "https://msp.org/ant/2012/6-6/ant-v6-n6-p01-s.pdf"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L119-li-2012.pdf, 35 pages"
+sha256 = "9ad1b43ad4a1e23ba9e8629d01ab4c96af968dd8c8911482cd64e0ebb2ed5777"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-35"
+from_file = "L119-li-2012.pdf"

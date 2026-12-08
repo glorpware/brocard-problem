@@ -1,0 +1,17 @@
+key = "L027"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "Ma Yicen (2026), Weighted equidistribution of factorial prime valuations in fixed power bands, preprint. https://arxiv.org/abs/2609.37460"
+title = "Weighted equidistribution of factorial prime valuations in fixed power bands"
+arxiv = "2609.37460v1"
+url = "https://arxiv.org/pdf/2609.37460"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L027-ma-2026.pdf, 7 pages"
+sha256 = "41179a99fc091dfb9465391c9799c5d468920a98a8d46131dfa743ba9664ac19"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-7"  # pages covered, e.g. "1-12"
+from_file = "L027-ma-2026.pdf"

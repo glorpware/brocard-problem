@@ -1,0 +1,17 @@
+key = "L014"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. Dąbrowski, M. Ulas (2013), Variations on the Brocard–Ramanujan equation, J. Number Theory 133, 1168–1185. https://doi.org/10.1016/j.jnt.2012.09.005"
+title = "Variations on the Brocard–Ramanujan equation"
+doi = "10.1016/j.jnt.2012.09.005"
+url = "owner's download, 2026-12-08 (10.1016@j.jnt.2012.09.005.pdf)"
+license = "terms of the source page (see url)"
+pages = "L014-dabrowski-2012.pdf, 18 pages"
+sha256 = "6ceefe9e7417afbc121b3465dab7b81684f3cc364f962b451520dfa679b09871"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-18"
+from_file = "L014-dabrowski-2012.pdf"

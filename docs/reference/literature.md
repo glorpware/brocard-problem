@@ -137,7 +137,7 @@ Details of unread entries may contain errors.
 | L129 | MIT 18.782 lecture notes 3, quadratic reciprocity. https://math.mit.edu/classes/18.782/2013fa/LectureNotes3.pdf (the first link of L74) |
 | L130 | P. Stevenhagen, H. W. Lenstra, Chebotarëv and his density theorem. https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf |
 | L131 | K. S. Kedlaya, notes on error bounds in the prime number theorem. https://kskedlaya.org/ant/chap-errorbounds2.html |
-| L132 | NIST Digital Library of Mathematical Functions, §5.5 and §27.12. https://dlmf.nist.gov/5.5 https://dlmf.nist.gov/27.12 |
+| L132 | NIST Digital Library of Mathematical Functions, §5.5, §27.2(i) and §27.12. https://dlmf.nist.gov/5.5 https://dlmf.nist.gov/27.2.E3 https://dlmf.nist.gov/27.12 |
 | L133 | L. Habsieger (2019), Explicit bounds for the Diophantine equation A!B! = C!, Fibonacci Quart. 57. https://www.mathstat.dal.ca/FQ/Papers/57-1/habsieger12302018.pdf |
 | L134 | A. A. K. Majumdar (2010), Wandering in the World of Smarandache Numbers, ch. 4. https://fs.unm.edu/Majumdar.pdf |
 | L135 | K. Conrad, Hensel's lemma. https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf |
@@ -206,3 +206,104 @@ For task 14 (E1.6):
   record, and the published text was not checked. Iteration 16 cited it as
   "Theorem 1.1" of an Oxford repository copy, which was not opened here.
   [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)
+
+### Sources read for the Pell-index branch A6.23–A6.29 (2026-12-08)
+
+- L46. Carlo Sanna (2016), *The p-adic valuation of Lucas sequences*, Fibonacci Quarterly 54, 118–124, Corollary 1.7, p. 119. Statement and rendered page inspected; used for the exact valuation loss, excluding p = 2, 3.
+- L26. J. W. Sander (1992), *Prime power divisors of binomial coefficients*, J. Reine Angew. Math. 430, 1–20, Theorem 3, p. 14 and definition of Λ on p. 2. [Scan](https://d-nb.info/1211032906/34). Statements checked against page images; used for the parity mass in A6.28.
+- L47 Theorems 1–2, L50 Corollary 1.7 and L153 p. 2 (unnumbered Proposition): statements and relevant page images rechecked for A6.24. The cited theorems are published inputs, not claims of this repository.
+
+### Sources rechecked for the explicit Pell-index tail A6.30–A6.33
+
+- Juan Arias de Reyna (2024), *Explicit van der Corput's d-th derivative estimate*, arXiv:2407.02094v1. [HTML](https://arxiv.org/html/2407.02094v1). Theorem 11 (15)–(16) and the introduction's bound <11 on the coefficients reread; d=3,4,5 in A6.30. The Vaughan and Fourier assembly is the written derivation in this repository, not a quoted theorem.
+- L47 Ramaré–Rumely, Theorem 1, p.398, k=1: statement and rendered page checked. L50 Bennett–Martin–O'Bryant–Rechnitzer, Corollary 1.7, p.434: statement and rendered page checked in the A6.24 self-audit. Neither paper was independently reproved.
+- L46 Carlo Sanna, Corollary 1.7, p.119: statement reread in the author-uploaded full text, applied in A6.31 through A6.23. The exception at p=3 is not removed.
+
+### Inputs for the adaptive Pell-index cutoff A6.34–A6.36
+
+- Juan Arias de Reyna (2024), *Explicit van der Corput's d-th derivative estimate*, arXiv:2407.02094v1. [HTML](https://arxiv.org/html/2407.02094v1). Lemma 1, Lemma 10 (14), Theorem 11 (15)–(16), (19) and Table 1 read; orders 1–7 are selected by leading Fourier frequency.
+- I. E. Shparlinski (2024), *Rational numbers with small denominators in short intervals*, Archiv Math. 122, 629–637. [DOI](https://doi.org/10.1007/s00013-024-01993-z). Lemma 3.1 and (3.1) read for the Vaaler approximation; the original Vaaler paper was not independently checked. The parity minorant is derived in A6.34.
+- Ramaré–Rumely, Theorem 1, p.398, k=1, x0=10^30, relative error 10^(-6): rendered page checked. [PDF](https://ramare-olivier.github.io/Maths/rumely.pdf).
+- A. Fiori, H. Kadiri and J. Swidinsky (2023), *Sharper bounds for the error term in the prime number theorem*, Research in Number Theory 9, article 63. [arXiv:2206.12557v2](https://arxiv.org/pdf/2206.12557). Corollary 14 (28), p.8, checked against rendered page; used for exact upper-endpoint bands on bounded log n intervals.
+- Sanna Corollary 1.7 is inherited via A6.23, previously read; not reread in this continuation. No new independent review of any analytic assembly is recorded.
+
+### Sources read for the cubic-capacity branch (A8.46–A8.48)
+
+- L26, p. 2 (definition of Λ), pp. 13–14 (Theorems 2–3, rendered page images inspected). Theorem 3 concerns joint fractional parts over primes, with power savings on fixed interior power bands. Its published proof was not fully rechecked. A8.46 derives the fixed-h mass law; it does not establish uniformity in moving h.
+- L27, arXiv:2609.37460, Theorem 1.1, Theorem 3.1 and §§2–6, read in accessible text. The manuscript is a research draft, requests specialist review, and lacks an explicit numerical onset. A8.48 adapts its phase argument to the residue class 2 mod 3; that extension is not a quoted theorem.
+- Juan Arias de Reyna (2024), Explicit van der Corput's d-th derivative estimate, https://arxiv.org/abs/2407.02094, theorem in abstract (explicit constants bounded by 11). Statement only read, full proof not checked.
+
+### Sources rechecked for the cubic-capacity continuation
+
+- L26, Sander (1992), p.2 notation and p.14 Theorem 3: rendered pages rechecked. A7.7 expands the large-modulus tail using this result, not a new theorem attributed to Sander.
+- L13, Berend and Harmse (2006), p.1754 definition of ψ, p.1758 Conjecture 5.1 and p.1759 Theorem 5.4(iii), read on rendered pages of https://scispace.com/pdf/on-polynomial-factorial-diophantine-equations-3tdp9mkzz2.pdf. The fixed-modulus consequence of A8.46 would imply their Conjecture 5.1 as stated; independent review remains necessary.
+- L27, Ma Yicen, arXiv:2609.37460: abstract located and read again; the full text was inaccessible during this continuation. Not used in A7.7 or A8.50.
+- Juan Arias de Reyna, arXiv:2407.02094v1, Theorem 11, equations (15)–(16) and the introduction's uniform constant bound <11, read in https://arxiv.org/html/2407.02094v1. A8.50 uses this statement with d=12. Full proof not independently rechecked.
+- L47, Ramaré and Rumely (1996), Theorems 1–2, p.398, rendered page rechecked for k=1 and 3. The paper's finite zero verification is not a hypothesis of full GRH.
+
+### Sources reread for the third-derivative cubic cutoff
+
+- Juan Arias de Reyna, arXiv:2407.02094v1, https://arxiv.org/html/2407.02094v1, Theorem 11 (15)–(16) and the introduction's bound on the constants (<11). The theorem and hypotheses were reread; the third-derivative application and improved explicit constants are the written assembly A8.54, not a quoted result.
+- L47 Ramaré and Rumely (1996), Theorems 1–2, p.398, rendered page reread for k=1 and k=3. Used in A8.54 with the same conservative bound as A8.50.
+
+## Cubic Wilson offsets and the averaged third-derivative bound, 2026-12-08
+
+- J. S. Milne, *Fields and Galois Theory*, v5.10 (2022), Theorem 5.30, pp. 75–76. The Kummer pairing gives the degree of the extension in A8.60. [Author's notes](https://www.jmilne.org/math/CourseNotes/FT.pdf#page=75)
+- A. V. Sutherland, MIT 18.785 (2021), Lecture 28, Chebotarev's theorem and its natural-density form on p. 8. A8.60 applies it to conjugacy-stable subsets of a group of order 36. [Lecture notes](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=8)
+- A8.61 uses Arias de Reyna, Theorem 11 (15)–(16), and Ramaré–Rumely (L47), Theorems 1–2, p. 398. The new summation over separations and the Fourier coefficient bound are derived in A8.61. [Derivative estimate](https://arxiv.org/html/2407.02094v1) · [Prime progression estimates](https://ramare-olivier.github.io/Maths/rumely.pdf#page=2)
+- L78, Epstein–Glickman, authors' findings on their unrestricted search through 10¹⁵, consulted for the scope comparison; computation not reproduced. [Search report](https://github.com/jhg023/brocard#findings)
+
+### Sources read for B8.23–B8.26
+
+- L26, Sander (1992), pp. 8–14: Lemma 7 (Vaughan decomposition), Lemma 8
+  and Theorems 2–3 were inspected on the page images. The theorem statements
+  are not estimates restricted to a fixed prime progression; the additive-twist
+  extension in B8.23 is a new proof attempt in this repository, not a
+  published claim attributed to Sander. [Full text](https://d-nb.info/1211032906/34).
+- D. R. Heath-Brown, *A New k-th Derivative Estimate for Exponential Sums via
+  Vinogradov's Mean Value*, arXiv:1601.04493v3 (2016), equation (1), p. 1,
+  and Theorem 1, p. 3; statements checked against the page images.
+  The latter supplies the derivative estimate for the reciprocal-power phases.
+  [Full text](https://arxiv.org/pdf/1601.04493).
+- K. S. Kedlaya, *Notes on analytic number theory*, §5.4, Theorem 5.10
+  (fixed-modulus prime number theorem in arithmetic progressions);
+  statement inspected, used via partial summation.
+  [Notes](https://kskedlaya.org/ant/chapter-5.html).
+- L27, Ma Yicen, v1, pp. 1–7, was read in the follow-up review. Theorem 1.1
+  treats fixed valuation classes and fixed power bands, without a restriction
+  on the prime progression. Theorem 3.1 and §§4–5 provide a second treatment
+  of the prime sum and the discontinuities. On p. 2, in the proof of Lemma 2.1,
+  the first intermediate bound after multiplication by Y should be
+  Y^(1−2/K): in (2.1), Λ/λ is bounded. This gives the stated subsequent
+  bound. The draft requests specialist verification. B8.23 uses its own
+  progression argument and Heath-Brown's derivative theorem.
+  [Ma, full text](https://pdfs.assets.alphaxiv.org/2609.37460v1.pdf) ·
+  [Arias de Reyna, derivative estimate](https://arxiv.org/abs/2407.02094).
+- Mathlib current online docs for Real.log_lt_log_iff and Real.log_pow
+  were inspected for B8.26. The follow-up pinned build and axiom audit passed.
+
+### Sources read for P2 and C5 (2026-12-08)
+
+- L05. Berndt and Galway, p. 41, equation (2) and the paragraph following it. Their search through n = 10⁹ tested the first forty primes greater than 10⁹. Only 4, 5 and 7 passed all forty tests. P2.1 records their published computation, which supplies the finite range in C5.6. [DOI](https://doi.org/10.1023/A:1009873805276) · [University publication record](https://experts.illinois.edu/en/publications/on-the-brocard-ramanujan-diophantine-equation-n-1-msup2sup/)
+- L78. Epstein and Glickman, README, “Findings.” The authors report testing the first 10¹⁵ inputs in 2020. The repository retains heuristic status for this larger range. [Report](https://github.com/jhg023/brocard#findings)
+- L16. Bui, Pratt and Zaharescu, Theorem 1.1 and Remark 1.4, pp. 2–3, give C5.1. The dyadic bound for fixed nonzero integer s and integer polynomial P of degree at least two has exponent 33/34. The remark gives the exponent 12√2 − 16 + ε for fixed small ε > 0. Proposition 3.2 in §3 bounds triples with two prescribed offsets in a window of length ⌊N/log N⌋. C5.4 applies it with P(x) = x² − 1, s = 1 and positive even offsets. [Published text](https://ora.ox.ac.uk/objects/uuid%3A0df29972-974c-4109-914e-5955d4399e68/files/r9c67wn78x) · [DOI](https://doi.org/10.1016/j.aim.2023.109021)
+- L160. Yann Bugeaud and Michel Laurent (1996), *Minoration effective de la distance p-adique entre puissances de nombres algébriques*, J. Number Theory 61(2), 311–342. The definitions in §2 and Théorème 4 (p. 316) give C5.6 its valuation bound for two multiplicatively independent algebraic numbers. The paper normalizes v(p) = 1 and gives c(15,10) = 18. C5.6 supplies the quadratic units for the two factorial ratios and treats multiplicative dependence separately. [Author's text, pp. 2–5](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf) · [DOI](https://doi.org/10.1006/jnth.1996.0152)
+
+### Sources read for the modular witness search (2026-12-08)
+
+- L05. Berndt and Galway, p. 41, equation (2) and the following paragraph. Their quadratic-residue tests at the first forty primes above 10⁹ left precisely 4, 5 and 7 through that bound. P2.1 records the published search. [DOI](https://doi.org/10.1023/A:1009873805276)
+- L78. Epstein and Glickman, README, “Findings.” The authors report no additional solutions among the first 10¹⁵ inputs. P2 retains heuristic status for this range. [Software report](https://github.com/jhg023/brocard#findings)
+- L16. Bui, Pratt and Zaharescu, Theorem 1.1, §1, pp. 2–3. For a fixed integer polynomial $P$ of degree at least two and a fixed nonzero integer $s$, the number of $n$ in $[N,2N)$ with $s\,n!=P(x)$ for some integer $x$ is $O_{P,s}(N^{33/34})$. The authors give the corresponding bound up to $N$ for the Brocard equation. B3.6 uses it with $P(x)=x^2-1$ and $s=1$. [Published text](https://ora.ox.ac.uk/objects/uuid%3A0df29972-974c-4109-914e-5955d4399e68/files/r9c67wn78x#page=2) · [DOI](https://doi.org/10.1016/j.aim.2023.109021)
+- L132. NIST DLMF, §27.2(i), equations (27.2.2)–(27.2.3). With $\pi(x)$ counting primes at most $x$, the prime number theorem gives $\pi(x)\sim x/\log x$. B3.6 applies this to $\pi(2X+H)-\pi(X)$ for $H=o(X)$. [Equation (27.2.3)](https://dlmf.nist.gov/27.2.E3)
+
+### Sources read for cross-field connections (T and F4.1)
+
+- L19. Wataru Takeda (2026), *Brocard–Ramanujan problem for polynomials over finite fields*. Propositions 2.2–2.3, Corollary 3.8 and Theorem 3.9 classify the normalized Carlitz equation by characteristic. The numbered results and the explicit example over $\mathbb F_8$ give the field condition in F4.1. [Journal article](https://doi.org/10.1016/j.ffa.2025.102731)
+- L21. D. H. Lehmer (1964), *On a problem of Størmer*. Theorem 7 and Table A, pp. 65–66, give the extremal lower neighbour used in T1.1. [Article](https://doi.org/10.1215/ijm/1256067456)
+- L154. Héctor Pasten (2024), *The largest prime factor of $n^2+1$ and improvements on subexponential ABC*. Corollary 1.5 bounds the largest prime divisor of $xy(x+y)$ for coprime positive $x<y$. [Corollary, arXiv p. 3](https://arxiv.org/pdf/2312.03566#page=3)
+- L155. Erik Mulder, Bruno Sterner and Wessel van Woerden (2026), *Large smooth twins from short lattice vectors*. Theorem 1.1 gives its asymptotic under Heuristic 3.1. [Journal article](https://doi.org/10.1007/s40993-026-00821-3)
+- L156. Jan Nekovář, *Elliptic Curves*, algebraic theory. The Lutz–Nagell theorem, (3.2.6), p. 51, supplies the torsion divisibility in T2.2. [Lecture notes](https://webusers.imj-prg.fr/~jan.nekovar/co/ln/el/el2.pdf#page=51)
+- L157. Michael A. Bennett and Amir Ghadermarzi (2015), *Mordell’s equation: a classical approach*. Introduction and §2 on the equation $Y^2=X^3+k$ and the solved coefficient range. [Author PDF](https://personal.math.ubc.ca/~bennett/BeGh-LMSJCM-2015.pdf)
+- L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
+- L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
+- The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)

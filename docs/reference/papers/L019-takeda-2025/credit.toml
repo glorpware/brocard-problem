@@ -1,0 +1,17 @@
+key = "L019"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "W. Takeda (2026), Brocard–Ramanujan problem for polynomials over finite fields, Finite Fields Appl. 110, 102731. https://doi.org/10.1016/j.ffa.2025.102731"
+title = "Brocard-Ramanujan problem for polynomials over finite fields"
+doi = "10.1016/j.ffa.2025.102731"
+url = "owner's download, 2026-12-08 (Brocard-Ramanujan-problem-for-polynomials-over-finite-fields.pdf)"
+license = "terms of the source page (see url)"
+pages = "L019-takeda-2025.pdf, 10 pages"
+sha256 = "6a88876de5cdc5b8df9cb7920669d2310c5ec022b8d2d713fcad1e895dae2613"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-10"
+from_file = "L019-takeda-2025.pdf"

@@ -1,0 +1,16 @@
+key = "L045"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "W. Howe, G. Huffman, J. Kohlmeyer, L. Kruer (2026), Joint distribution of factorial units and valuations in translated intervals, preprint. https://hexagonmath.org/2611.00310v1"
+title = "Joint distribution of factorial units and valuations in translated intervals"
+url = "https://hexagonmath.org/pdf/2611.00310"
+license = "terms of the source page (see url)"
+pages = "L045-howe-2026.pdf, 7 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-7"
+from_file = "L045-howe-2026.pdf"
+sha256 = "2aa26070ded31fb12712d6f9af7ff4e1984430baf27c2f88cfb4b596a68857f8"

@@ -1,0 +1,17 @@
+key = "L121"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. X. Gallagher (1970), A large sieve density estimate near σ = 1, Invent. Math. 11. https://doi.org/10.1007/BF01403187"
+title = "A large sieve density estimate near σ=1"
+doi = "10.1007/BF01403187"
+url = "owner's download, 2026-12-08 (gallagher1970.pdf)"
+license = "terms of the source page (see url)"
+pages = "L121-gallagher-1970.pdf, 11 pages"
+sha256 = "ecac1c9470521e410ac8731d2f57b77eb364f1fdc0bbd1f71813205afe84adcf"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-11"
+from_file = "L121-gallagher-1970.pdf"

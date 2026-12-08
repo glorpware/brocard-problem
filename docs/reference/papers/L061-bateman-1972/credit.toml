@@ -1,0 +1,17 @@
+key = "L061"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. T. Bateman (1972), The distribution of values of the Euler function, Acta Arith. 21, 329–345. https://doi.org/10.4064/aa-21-1-329-345"
+title = "The distribution of values of the Euler function"
+doi = "10.4064/aa-21-1-329-345"
+url = "owner's download, 2026-12-08 (aa2115.pdf)"
+license = "terms of the source page (see url)"
+pages = "L061-bateman-1972.pdf, 9 pages"
+sha256 = "825b8418b08e32605359c7bc50a152c95f2d59df673fc6a74b70bb3e655332a6"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-9"  # pages covered, e.g. "1-12"
+from_file = "L061-bateman-1972.pdf"
