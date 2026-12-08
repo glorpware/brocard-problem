@@ -1,0 +1,16 @@
+key = "L135"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "K. Conrad, Hensel's lemma. https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf"
+title = "Hensel's lemma"
+url = "https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf"
+license = "terms of the source page (see url)"
+pages = "L135-conrad.pdf, 25 pages"
+sha256 = "3243fe15855aa549d42ed96f476bfd9f5241cdeb8d33f72beee33fd2e6bfdebf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-25"
+from_file = "L135-conrad.pdf"
