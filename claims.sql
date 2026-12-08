@@ -322,7 +322,7 @@ INSERT INTO "claims" VALUES('J2',2,'Valuation obstructions','heuristic','What th
 INSERT INTO "claims" VALUES('J2.1',1,'Valuation lock','formalized','A prime of A fixed below F has exponent divisible by k.','J-generalized.md','Brocard/Generalized/ValuationLock.lean','Brocard.PowerShift.valuation_lock','built',NULL);
 INSERT INTO "claims" VALUES('J2.2',2,'Index cap from a bad valuation','formalized','n < q(t+1) if k does not divide t.','J-generalized.md','Brocard/Generalized/FactorialIndexCap.lean','Brocard.PowerShift.factorial_index_cap','built',NULL);
 INSERT INTO "claims" VALUES('J2.3',3,'Perfect-power shifts normalize','formalized','If k ≠ 0, a^k | F and m^k = F + a^k then a | m.','J-generalized.md','Brocard/Generalized/PerfectShift.lean','Brocard.PowerShift.normalize_perfect_shift','built',NULL);
-INSERT INTO "claims" VALUES('J2.4',4,'Local solvability at every factorial modulus','heuristic','x^k ≡ A mod n! is solvable for all n iff A is a signed k-th power. 16 is an eighth power modulo every prime but not modulo 32.','J-generalized.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('J2.4',4,'Local solvability at every factorial modulus','derived','For each integer p and fixed k≥2, x^k≡p mod n! is soluble for every n if and only if p is a kth power in Z. For p>1, indices n≥max_{q|p} q(v_q(p)+1) require k|gcd_{q|p}v_q(p).','J-generalized.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('J3',3,'Higher powers keep away from factorials','heuristic','The case k ≥ 3.','J-generalized.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('J3.1',1,'Exponent reduction','formalized','k ≥ 3 is divisible by 4 or an odd prime.','J-generalized.md','Brocard/Generalized/ExponentCover.lean','Brocard.GeneralPower.exponent_cover','built',NULL);
 INSERT INTO "claims" VALUES('J3.2',2,'Square block','formalized','If h > 0 and 2h ≤ n then h² | n!.','J-generalized.md','Brocard/Generalized/SmallSquareBlock.lean','Brocard.GeneralPower.small_square_block','built',NULL);
@@ -673,6 +673,13 @@ INSERT INTO "claims" VALUES('E1.18',18,'A weighted radical bound for binary form
 INSERT INTO "claims" VALUES('E1.19',19,'Finiteness and boundary heights for factorial divisibility','derived','Assume ordinary abc and E1.18 hypotheses, with n! dividing the nonzero product. Positive δ gives finitely many projected (n,u,v) uniformly in the k_i. At δ=0, H exceeds (n!)^A eventually for each fixed A>0.','E-factorial-binary-forms.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('E1.20',20,'Uniform finiteness for a coupled square and higher power','derived','For coprime a,b>0 and n!|b, a²−6b²=c² and a²+6b²=d^k have finitely many positive solutions for each fixed k≥3 unconditionally. Under abc finiteness holds simultaneously in k≥3, also for a²±6(n!)b² with gcd(a,n!b)=1 and the same assigned powers.','E-factorial-binary-forms.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('E1.21',21,'Four square values with arbitrary factorial divisibility','derived','Unconditionally for every M≥1 infinitely many coprime a,b>0 have M|b and both a²±6b² squares. Under abc, for M=n! all such points eventually satisfy max(a²,b²)>(n!)^A for every fixed A>0.','E-factorial-binary-forms.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('J7',7,'Arbitrary integer shifts under abc','heuristic','Research group for the equation n!+p=m^k, fixed or varying integer p, and the distribution of prime divisors in its shifts.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('J7.1',1,'Prime support of an arbitrary signed shift','derived','For F=n!, X=m^k, D=|X−F|>0, H=max(F,X), g=gcd(F,X), under abc the radical above n is at least (H/g)^(a−1/k)/(K^aR_n). The product D·s_n(D), where s_n uses primes above n occurring exactly once, is eventually ≥F^(1−η) uniformly in k≥2.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('J7.2',2,'Least composite, powerful and square shifts','derived','Under abc, for fixed h≥2 the least positive composite shift to a power of exponent ≥h has log-size relative to log(n!) tending to 1−1/h. For the least powerful shift to any perfect power, and least square shift to a square, the limiting exponent is 1.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('J7.3',3,'Finiteness for fixed shifts and sharp bounds for varying shifts','derived','Under abc, every fixed nonzero p permits finitely many triples across k≥2, m≥2. For positive shifts ≤X and k≥h fixed below, the largest admissible index is asymptotic to h/(h−1) log X/log log X, also for composite shifts. For powerful shifts and k≥2 the coefficient is 1.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('J7.4',4,'Prime factors occurring once in adjacent power gaps','derived','Under abc for fixed k≥2 and either adjacent kth power m^k, the log-products of primes >n of multiplicity one in D=|m^k−n!| and m divided by log(n!) tend to 1−1/k and 1/k. The log of gcd(D,n!) divided by log(n!) tends to zero.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('J7.5',5,'Large exponents force a prime above the factorial index','derived','Under abc a single N works for all n≥N, m≥1 and k≥10: the product of distinct q>n dividing |m^k−n!| exceeds exp(n/1000) and some such prime exceeds 1.001n.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('J7.6',6,'Sharp growth in the prime support as the exponent increases','derived','Assume abc. For n,k≥2, Q the product of distinct q>n dividing |m^k−n!| and 0<η<1, log Q ≥ (1−η)n log min(k,n)−O_η(n). Leading coefficient 1 is attained by positive shifts for each sequence k→∞ with k≤n. Along n,k→∞ the minimum log Q below n! is asymptotic to n log min(k,n); above n! it is asymptotic to n log k for k≤n and k log(floor((n!)^(1/k))+1) for k≥n.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1207,6 +1214,13 @@ INSERT INTO "dependencies" VALUES('E1.16','E1.15');
 INSERT INTO "dependencies" VALUES('E1.19','E1.18');
 INSERT INTO "dependencies" VALUES('E1.20','E1.19');
 INSERT INTO "dependencies" VALUES('E1.21','E1.19');
+INSERT INTO "dependencies" VALUES('J7.2','J7.1');
+INSERT INTO "dependencies" VALUES('J7.2','H2.2');
+INSERT INTO "dependencies" VALUES('J7.3','J7.2');
+INSERT INTO "dependencies" VALUES('J7.3','J1.2');
+INSERT INTO "dependencies" VALUES('J7.4','J7.1');
+INSERT INTO "dependencies" VALUES('J7.5','J7.1');
+INSERT INTO "dependencies" VALUES('J7.6','J7.1');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1254,6 +1268,14 @@ INSERT INTO "reviews" VALUES(30,'E1.18','hostile-referee','passed','OpenAI ChatG
 INSERT INTO "reviews" VALUES(31,'E1.19','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked the 1/42 positive gap, all four zero signatures, projection, small indices and order of quantifiers in height escape.');
 INSERT INTO "reviews" VALUES(32,'E1.20','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Verified the moving coefficient, projection to actual tuples, bounded gcd in the direct four-form abc argument and the fixed-k quartic descent via Darmon–Granville Proposition 2.1.');
 INSERT INTO "reviews" VALUES(33,'E1.21','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked Lutz–Nagell, translated duplication, signs, recurrence at all primes including 2 and 3, nonzero distinct affine points, M=1, valuation and denominator conclusions.');
+INSERT INTO "reviews" VALUES(34,'J7.1','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked ordered triple, normalization, the treatment of primes above n, both signs and all gcd and height exponents.');
+INSERT INTO "reviews" VALUES(35,'J7.2','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Verified composite witness via a multiple of four and the positive square witness in H2.2 for every n≥7; the uniform lower bounds apply to the respective minima.');
+INSERT INTO "reviews" VALUES(36,'J7.3','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Verified inversion without a monotonicity assumption, scope of maxima, and the unit-base exception for signed shifts.');
+INSERT INTO "reviews" VALUES(37,'J7.4','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked use of a fixed abc exponent before the limit, mean-value bounds, transition to valuation-one primes and distinct prime support in m and D.');
+INSERT INTO "reviews" VALUES(38,'J7.5','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Verified normalized heights, valuations on each fixed band, signs, PNT error uniformity and exact positive margins. Lean independently checked the local inequalities and exact rational constants.');
+INSERT INTO "reviews" VALUES(39,'J7.6','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked Mertens input, lower valuation weights below (1−λ)k, uniform cutoffs, and matching upper construction using the residual kth-power-free part of n!.');
+INSERT INTO "reviews" VALUES(40,'J2.4','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Verified simultaneous valuation lock, negative shifts at even exponents modulo 2^(v_2(p)+2), actual integer roots and the p=0, ±1 endpoints.');
+INSERT INTO "reviews" VALUES(41,'J7.6','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked both signed minima, positive-base restriction, bounds on the maximal kth-power-free residual and g≤mⁿ, and intermediate exponent growth by subsequences.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1593,4 +1615,11 @@ INSERT INTO "sources" VALUES(934,'E1.20','paper','H. Darmon and A. Granville (19
 INSERT INTO "sources" VALUES(935,'E1.21','paper','J. S. Milne (2006), Elliptic Curves','Chapter II, Theorems 4.1 and 5.1. Compactness over Q_p and Lutz–Nagell integrality.',1);
 INSERT INTO "sources" VALUES(936,'E1.20','script','lean/FactorialPencilIdentities.lean','Brocard.congruent_six_pythagorean_identity; standalone Lean 4.24.0 algebraic identities only.',1);
 INSERT INTO "sources" VALUES(937,'E1.21','script','lean/FactorialPencilIdentities.lean','Brocard.translated_duplication_numerator and Brocard.congruent_six_duplication_at_root; standalone Lean 4.24.0 algebraic identities only.',1);
+INSERT INTO "sources" VALUES(938,'J7.1','paper','L11 F. Luca, The Diophantine equation P(x) = n! and a result of M. Overholt (2002)','Eq. (4) for ordinary rational abc; Proposition 1 for the fixed polynomial comparison.',1);
+INSERT INTO "sources" VALUES(939,'J7.3','paper','L11 F. Luca, The Diophantine equation P(x) = n! and a result of M. Overholt (2002)','Eq. (4) for ordinary rational abc; Proposition 1 for the fixed polynomial comparison.',1);
+INSERT INTO "sources" VALUES(940,'J7.4','paper','L152 P. Dusart, Explicit estimates of some functions over primes (2018)','Theorem 4.2 gives the prime-number-theorem consequence θ(x)~x.',1);
+INSERT INTO "sources" VALUES(941,'J7.5','paper','L152 P. Dusart, Explicit estimates of some functions over primes (2018)','Theorem 4.2 gives the prime-number-theorem consequence θ(x)~x.',1);
+INSERT INTO "sources" VALUES(942,'J7.6','paper','L152 P. Dusart, Explicit estimates of some functions over primes (2018)','Theorem 4.2 gives the prime-number-theorem consequence θ(x)~x.',1);
+INSERT INTO "sources" VALUES(943,'J7.5','script','lean/ShiftValuationBands.lean','residue_weight_le_cost, eleven_weight_le_cost and band_margins. Pinned Lean 4.24.0 kernel check and axiom audit for these three lemmas.',1);
+INSERT INTO "sources" VALUES(944,'J7.6','paper','R. C. Vaughan, Introduction to Factorization and Primality Testing','Theorem 9.24, equation (9.7), p. 146. Mertens’ first theorem.',1);
 COMMIT;

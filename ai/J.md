@@ -8,3 +8,4 @@ h: J3.4 2|m^k-n!|>n (k>=3) needs J3.5 published unread + review; J3.7; J4.9; J4.
 conj J4.11 prime values
 todo: read the J3.4 sources L53 L72 and the relevant parts of L30 L86, referee J3.4
 E1.6 derived: abc excludes k≥5 at large n for both signs. E1.7 settles even-degree sums for k≥4. E1.9–10 constrain g=gcd(x,y) for both cubic signs, including g<G exp(−n/10) for n≥7000000 unconditionally, G³ largest cube divisor. See ai/E.md.
+J2.4 derived: exact local kth-power criterion in Z. J7.1–6 derived under abc: composite versus powerful shift scales, prime support and growing k; see ai/J7.md.

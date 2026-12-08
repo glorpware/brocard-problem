@@ -41,6 +41,12 @@ project, including private helpers. Their dependencies were confined to
 
 ## State
 
+- **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
+  has finitely many solutions across all $k\ge2$. The least positive composite shift
+  has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size
+  $(n!)^{1+o(1)}$. For all sufficiently large $n$, every exponent $k\ge10$ forces
+  a prime greater than $1.001n$ in the shift. [Statements and proofs](branches/J-integer-shifts.md)
+
 - **Coupled squares and higher powers.** For every $n$, infinitely many coprime positive $a,b$
   with $n!\mid b$ make both $a^2-6b^2$ and $a^2+6b^2$ squares. Under ordinary abc
   their heights eventually exceed every fixed power of $n!$. Requiring $a^2+6b^2=d^k$
