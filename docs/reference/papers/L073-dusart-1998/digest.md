@@ -1,4 +1,4 @@
-L073 | pp 1-119 of 173 | partial
+L073 | pp 1-125 of 173 | partial
 
 # Autour de la fonction qui compte le nombre de nombres premiers
 
@@ -310,6 +310,21 @@ Let C=min(C_1(k),32π), X_4=max(10,X_0,X_1,X_2,X_3), ε(X)=3 sqrt(k/(φ(k)C)) X^
 |ψ(x;k,l)-x/φ(k)|<=(11/(32π))sqrt(x)log^2 x.
 [note: full GRH(k,inf) is the context and is needed for x>=10^10 by Theorem 3.7; not restated explicitly in this corollary.]
 
+[p. 121] Chapter 4: π(x) in arithmetic progressions.
+**Definition 4.1.** π(x;k,l)=sum_(p<=x,p≡l mod k)1.
+
+**Theorem 4.1.** For l=1 or 2:
+(i) x/(2 log x)<π(x;3,l) for x>=151;
+(ii) π(x;3,l)<0.55x/log x for x>=229869.
+
+**Lemma 4.1.** Let I_n=int_a^x dt/log^n t. Then I_n=x/log^n x-a/log^n a+nI_(n+1). Moreover (x-a)/log^n x<=I_n<=(x-a)/log^n a.
+
+**Theorem 4.2 (Theorem 2 of [6]).** For 1<=x<=10^10, every k<=72 and every l coprime to k,
+max_(1<=y<=x)|θ(y;k,l)-y/φ(k)|<=2.072sqrt(x).
+For x>=10^10 and k=3 or 4, |θ(x;k,l)-x/φ(k)|<=0.002238x/φ(k).
+
+[p. 123] **Lemma 4.2 (McCurley [5]).** For x>=91807 and d=0.49585, θ(x;3,l)>=dx.
+
 ## Notation
 
 [p. 8–13] p prime, p_k kth prime (p_1=2), log natural; source ln_2 x denotes loglog x, not log^2 x. θ(x)=sum_(p<=x) log p; ψ(x)=sum_(p,ν:p^ν<=x) log p (ν positive integer); π(x)=sum_(p<=x)1; Li(x)=lim_(ε->0)(int_0^(1-ε)dt/log t+int_(1+ε)^x dt/log t). f~g means lim_(x->inf)f(x)/g(x)=1.
@@ -351,6 +366,8 @@ A: all nontrivial zeros with 0<γ<=A have β=1/2; choose A such that N(A)=F(A). 
 [p. 102–113] §3.3 notation: R_m(δ) as Lemma 3.11; T=(C_1(k)/k)exp(νX); 1/sqrt(m+1)<=ν<=1; d=log(C_1(k)/(2π)); Y=X(1-ν)^2/ν (different from median Y in Lemma 3.5); U''=X^2/log(kH/C_1(k)), V''=X^2/log(kT/C_1(k))=X/ν. Γ(ν,x)=int_x^inf e^(-u)u^(ν-1)du. G_0=ν^2(ν+d/X), G_1=(m-1)ν^2/(mν^2-1)*(ν+(1+dm)/(mX)), G_2=R_m(δ)(1+πq(T))/2^m; r remainder, ε_1 principal bound plus remainder, K as (3.11). Ã_1,Ã_2 are respectively sums over |γ|<=T and |γ|>T in the proof of Theorem 3.5. C̃_T,D̃_T defined as (3.5),(3.6) with H replaced by T. f(ν),H(ν) local functions in the T-compatibility argument, not f(k) or verified height H.
 
 [p. 116–117] §3.5: x_0=10^10, δ=log x/(πsqrt(x)), T=2R_1(δ)/(δ(2+δ)); δ_1=log x_0/(πsqrt(x_0)), d_1=1+δ_1(1+δ_1)/(2+δ_1); A=C_2 log((2kπsqrt(x)/log x)R_1(δ)/(2+δ))+C_3+C_2/4 (local A, not A(m,δ)); ε' the majorant of ε sqrt(x)/φ(k) in Theorem 3.7.
+
+[p. 121–125] Chapter 4 reference numbers are local. I_n=int_a^x dt/log^n t. K=max_(l=1,2)(π(10^5;3,l)-θ(10^5;3,l)/log(10^5)), KK corresponding minimum. c_0=1.002238/2, c=0.498881, d=0.49585. J(x,α) lower majorant defined in proof of Theorem 4.1(i).
 
 ## Proofs
 
@@ -1273,6 +1290,43 @@ R_1(δ)/(2δ)(C̃_T+D̃_T)=(2+δ)/(4π)[log(kR_1(δ)/(πδ(2+δ)))+1+πδ(2+δ)/
 - sqrt(x)<(11/(32π))sqrt(x)log^2 x for x>=21.
 - Combine with Theorem 3.7(2) for x>=10^10 (under full GRH).
 
+[p. 121] **Definition 4.1.** Counting function as stated (the prose says smaller than x, but displayed sum includes p=x).
+**Lemma 4.1.** Integration by parts and bounding the integrand by endpoint values; source gives identities without a separate derivation.
+**Theorem 4.2.** Cited from [6], no proof reproduced.
+
+[p. 122–123] **Theorem 4.1(ii).** §4.1.1.
+- Partial summation: π(x;k,l)-π(x_0;k,l)=θ(x;k,l)/log x-θ(x_0;k,l)/log x_0+int_(x_0)^x θ(t;k,l)/(t log^2 t)dt.
+- Choose x_0=10^5. θ(10^5;3,1)=49753.417198..., π(10^5;3,1)=4784; θ(10^5;3,2)=49930.873458..., π(10^5;3,2)=4807. K≈470 attained for l=2.
+- x>=10^20: split integral at 10^10 and sqrt(x).
+- int_(10^5)^(10^10) θ(t;k,l)/(t log^2 t)dt < (1/φ(k))int_(10^5)^(10^10)dt/log^2 t+2.072 int_(10^5)^(10^10)dt/(sqrt(t)log^2 t)=10381055.54...=M (k=3).
+- int_(10^10)^sqrt(x) θ(t;3,l)/(t log^2 t)dt<c_0(sqrt(x)-10^10)/log^2(10^10); int_sqrt(x)^x θ(t;3,l)/(t log^2 t)dt<c_0*2(x-sqrt(x))/log x as printed. [note: latter denominator is log x, not log^2 sqrt(x); subsequent numerical conclusion is retained.]
+- Source concludes π(x;3,l)<c_0 x/log x+K+M+c[(sqrt(x)-10^10)/log^2(10^10)+2(x-sqrt(x))/log x] < (x/log x)[c_0+(K+M+c(10^20-10^10)/log^2(10^10))log(10^20)/10^20]<0.545x/log x. [note: c replaces c_0 and the displayed bounds do not directly establish the claimed coefficient.]
+- 10^10<=x<=10^20: 10^5<=sqrt(x)<=10^10. Split at 10^10, bound π(x;3,l)<(x/log x)[c_0+(log x/x)(K+M-10^10(c_0/log^2(10^10)+c_0/log(10^10))+2c_0/log x)]<0.5468x/log x. [note: extracted layout of intermediate expression is ambiguous; coefficient and range retained.]
+- 10^5<=x<=10^10: int_(10^5)^x θ(t;k,l)/(t log^2 t)dt <(1/2)int_(10^5)^x dt/log^2 t+2.072 int_(10^5)^x dt/(sqrt(t)log^2 t).
+- int_a^b dt/(sqrt(t)log^2 t)=[2sqrt(t)/log^2 t]_a^b+4int_a^b dt/(sqrt(t)log^3 t).
+- Hence π(x;3,l)< x/(2 log x)+2.072sqrt(x)/log x+K+(1/2)[x/log^2 x-10^5/log^2(10^5)+2int_(10^5)^x dt/log^3 t]+2.072[2sqrt(x)/log^2 x-2sqrt(10^5)/log^2(10^5)+4int_(10^5)^x dt/(sqrt(t)log^3 t)]<0.55x/log x for x>=6*10^5.
+
+[p. 123–124] §4.1.2, preliminary lower bound.
+- KK≈462; c=(1-0.002238)/2=0.498881.
+- x>=10^10: π(x;3,l)>KK+θ(x;3,l)/log x+int_(10^5)^x θ(t;k,l)/(t log^2 t)dt>cx/log x, since KK>0 and integral positive.
+
+**Lemma 4.2.** Cited from McCurley [5]; better than Theorem 4.2 for x<=2.5*10^5.
+- For 10^5<=x<=10^10 and x_0<=x<=x_1, π(x;3,l)>(x/log x)[d+(KK+int_(10^5)^x_0 θ(t;3,l)/(t log^2 t)dt)log x_1/x_1].
+- Bound integral below by d int_(10^5)^x dt/log^2 t if 10^5<=x<=2.5*10^5; otherwise d int_(10^5)^(2.5*10^5)dt/log^2 t+int_(2.5*10^5)^x(t/2-2sqrt(t))/(t log^2 t)dt. [note: source uses 2 rather than 2.072 here.]
+- Maple checks intervals [10^5,2*10^6], [2*10^6,3*10^7], [3*10^7,3*10^8], [3*10^8,3*10^9], [3*10^9,10^10] => π(x;3,l)>0.499x/log x throughout.
+
+[p. 124] §4.1.3, small values (completes Theorem 4.1(ii)).
+- For x<6*10^5 test π(p;3,l)<0.55p/log p and 0.49888p/log p<π(p-1;3,l) at primes p≡l mod 3.
+- Largest failures p=229849 and p=151 respectively. π(229869;3,l)<=10241<0.55*229869/log(229869)≈10241.0075; π(151;3,l)>=16>0.49888*151/log 151≈15.01.
+- Therefore 0.49888x/log x<π(x;3,l) for x>=151 and π(x;3,l)<0.55x/log x for x>=229869.
+
+[p. 125] **Theorem 4.1(i).** §4.1.4.
+- Theorem 3.6: θ(t;3,l)>t/φ(3)(1-α/log t), α=φ(3)*0.262=0.524 (source writes x in the displayed bound for θ(t)).
+- Partial summation => π(x;3,l)>J(x,α)=KK+x/(φ(k)log x)(1-α/log x)+(1/φ(k))int_(10^5)^x (1-α/log t)dt/log^2 t.
+- J'(x,α)=(1/φ(k))[(1-α/log x)/log x+α/log^3 x]; derivative of x/(φ(k)log x)=(1/φ(k))(1/log x-1/log^2 x).
+- First exceeds second iff α-1<α/log x, true for x>1.
+- J(10^5,0.524)≈4607.75>10^5/(2 log(10^5))≈4342.94; computer checks x<=10^5 for l=1,2. Thus x/(2 log x)<π(x;3,l) for x>=151.
+
 ## Computations
 
 [p. 13,20,23–26] [5] verifies the first 1500000001 zeros (p.13 says 1500000000) are on the critical line; improvement over 3502500 zeros used in [14]. Maple program using Proposition 1.6 and verified A, run with Médicis group machines, reproduces old bounds and computes new ones; Pari checks b=50 row. Direct sum of reciprocal zero moduli at D=158.84998 in [14]. Table 1.2 derived from Brent's Li-π extrema through 10^11 via (1.25); computer extends Theorem 1.3 to 10544111. Direct computer check through 1.04*10^7 for Theorem 1.4. No runtime reported on these pages.
@@ -1372,6 +1426,8 @@ Earlier [3] values 0.001310,0.001813,0.001951,0.002238 used in intervals as in p
 
 [p. 117] For full-GRH estimate, source reports upper constant 0.0777763 at k=45log x for x>=10^10 and maximum 0.1094 for 1<=k<=432 using exact φ(k). Method: evaluate the explicit majorant in proof. Detailed computation files and runtimes not supplied.
 
+[p. 122–125] Numerical initial values θ and π at 10^5, M≈10381055.54, K≈470, KK≈462; five Maple interval checks for preliminary lower bound, finite prime-endpoint tests for upper and lower bounds below 6*10^5, final check through 10^5 for improved lower bound. Exact reported cutoffs and values retained in proof; no runtime or program supplied.
+
 ## Remarks
 
 [p. 10,13,20,23–26] Better verified zero height leads to substantial gains for medium x up to exp(4000); the old bound in Proposition 1.7(vi) is almost optimal by the calculations. The author identifies direct θ computation up to 10^11 as an alternative to bounding from the Li-π extrema. Hardy–Littlewood conjecture remains open in the introduction, subject to discussion in Chapter 2.
@@ -1392,7 +1448,9 @@ Earlier [3] values 0.001310,0.001813,0.001951,0.002238 used in intervals as in p
 [p. 115] Using only prior results [2,3], author reports |θ(x;3,l)-x/2|<0.393x/log x for x>=1 (as printed; expression singular at x=1), compared with 0.262 in Theorem 3.6.
 [p. 117–118] Under full GRH the k=1 estimate is twice as weak as the cited RH estimate; low zero contributions and stronger k=1 zero counting identified as opportunities for improvement.
 
-[note: continuation covers the remaining part of PDF p.102, §§3.3–3.5 and Chapter 3 bibliography through PDF p.119 (printed p.118). Chapters 1–3 covered. Resume at Chapter 4, PDF p.120. Source inconsistencies retained and annotated; no independent mathematical proof validation or automated comparison against literal Markdown has been performed.]
+[p. 121–125] Summing the two lower bounds in Theorem 4.1 recovers x/log x<π(x) for x>=151. The author notes that a constant relative θ bound does not suffice for the sharper lower π bound, motivating use of Theorem 3.6.
+
+[note: continuation covers Chapter 4 introduction and §§4.1.1–4.1.4, PDF pp.120–125 (printed pp.119–124). Resume at §4.2, PDF p.126. The intermediate bounds on p.122 have ambiguous extracted layout and require visual rechecking; no independent proof validation or automated comparison against literal Markdown has been performed.]
 
 ## Cites
 
@@ -1460,3 +1518,5 @@ Earlier [3] values 0.001310,0.001813,0.001951,0.002238 used in intervals as in p
 [5] Rosser & Schoenfeld 1975: tail estimates invoked through Lemma 3.8.
 [6] Schoenfeld 1976: comparison with RH bound at k=1.
 [7] Tenenbaum 1990, Introduction à la théorie analytique et probabiliste des nombres, p.294: full-GRH asymptotic in Proposition 3.2.
+
+[p. 121–125] Chapter 4 references used so far: [5] McCurley, modulus-3 lower θ estimate (Lemma 4.2); [6] Ramaré & Rumely, Theorem 2 (Theorem 4.2). Full chapter bibliography to be consulted in continuation.
