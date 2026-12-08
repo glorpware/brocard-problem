@@ -1,4 +1,4 @@
-L086 | pp 1-32 of 110 | partial
+L086 | pp 1-61 of 110 | partial
 
 # Brocard's problem and variations
 
@@ -48,6 +48,47 @@ uniformly for x>=3 and 1<=a<b.
 
 [p. 32] Corollary 3.6. For positive integer m with an odd prime factor and coprime integers x,y with max{|x|,|y|}>1, n!=x^(2m)±y^(2m) has at most finitely many solutions.
 
+[p. 33] §3.4.2 (unnumbered results). n!=x^2-y^2, |x|>|y|>0, has no solution for n=1,2,3 and has solutions for every n>=4. An even positive integer is a difference of two positive integer squares iff it is divisible by 4 and >=8. The source also claims this representation for all odd positive integers [note: 1 is excluded by the preceding argument with positive squares].
+
+[p. 34] §3.4.3. Lemma 3.7 [17]. A number s is representable as the sum of three squares iff s != 4^e(8k+7) for any e>=0, k>=0.
+
+[p. 35] Lemma 3.8. For n>=2, binom(3*2^(n+1),3*2^n) is 4 times an odd number.
+
+[p. 36] Theorem 3.9. Infinitely many factorials cannot be expressed as a sum of three integer squares; in particular m! for m=3*2^n, n>=2.
+
+[p. 38] §3.4.4. Lemma 3.10 [14]. A positive integer N is not representable as the sum of two squares iff its standard prime factorization includes a prime p≡3 (mod 4) with odd exponent.
+
+[p. 38] Lemma 3.11 [24]. For n>=118, n<p<4n/3 contains a prime of each form 12m+1, 12m+5, 12m+7, 12m+11 (one in each of the φ(12)=4 reduced classes mod 12).
+
+[p. 39] Theorem 3.12. The only factorials representable as sums of two integer squares are 1!=1^2+0^2, 2!=1^2+1^2 and 6!=12^2+24^2.
+
+[p. 39] Corollary 3.13. n!-A^2=x^2 has exactly three solutions {x,A}. [note: signs and interchange of the squares are not specified; the subsection uses nonnegative squares.]
+
+[p. 40] §3.5. Lemma 3.14. For R(a,m)=(1+a)(1+2a)...(1+(m-1)a), a>=1, ν_p(R(a,m))>=ν_p(m!) if p does not divide a, and ν_p(R(a,m))=0 if p|a.
+
+[p. 46–47] §3.5.1. Lemma 3.15. Let T(n,a)=prod_(q≡1 mod a) q^α_q(n) and A_a=a prod_(p|a) p^(1/(p-1)), n,a positive integers >1. For q_0 the least prime of the form ak+1,
+T(n,a)<=A_a^((n/(a-1))(log(n/q_0)+1)).
+[note: statement does not restrict n>=q_0, whereas the proof uses the harmonic bound with x=n/q_0.]
+
+[p. 48–49] §3.6.1 (unnumbered result). n!=x^8-y^8, (x,y)=1, has no solutions.
+
+[p. 49–50] §3.6.2 (unnumbered result). n!=x^3-1, x>1, has no solutions.
+
+[p. 52] §4.2. Theorem 4.1 (Mason) [37]. If polynomials a(x),b(x),c(x) have no common factors and a(x)+b(x)=c(x), max{deg(a),deg(b),deg(c)}<=deg(rad(abc))-1, where rad(f) is a polynomial of minimum degree with the same roots as f, so its degree is the number of distinct roots of f. [note: no nonconstant-polynomial hypothesis appears in the source.]
+
+[p. 52] §4.3. Definition. R(n)=prod_(p|n)p, the largest square-free divisor (square-free core), R(1)=1.
+Definition. q(a,b,c)=log(c)/log(R(abc)), the quality of (a,b,c). ABC Conjecture (quality formulation): for every ε>0, only finitely many triples of coprime positive integers a,b,c with a+b=c have q(a,b,c)>1+ε. Infinitely many such triples have q>1.
+
+[p. 53] Theorem 4.2 (Asymptotic Fermat Theorem) [27]. There exists n_0∈N such that for every n>=n_0, x^n+y^n=z^n has no solutions with gcd(x,y,z)=1. [note: positive x,y,z implicit in proof.]
+Theorem 4.3 [27]. ABC implies the Asymptotic Fermat Theorem.
+
+[p. 54] Theorem 4.4 (Catalan Conjecture) [7]. The only natural-number solution of x^m-y^n=1, x,m,y,n>1, is x=3, a=2, y=2, b=3, i.e. 3^2-2^3=1. [note: a,b in the statement refer to exponents m,n.]
+Theorem 4.5 [27]. ABC implies the Catalan equation has only finitely many solutions.
+
+[p. 55] §4.4. Proposition 4.6 [29]. If Szpiro's conjecture holds, n!+1=m^2 has only finitely many solutions.
+
+[p. 56] Proposition 4.7 [21]. For P(X)∈Z[X] of degree d>=2, assuming ABC, P(x)=n! has only finitely many solutions (x,n) (integer x,n, n>0 as stated immediately before the proposition).
+
 ## Notation
 
 [p. 11] §1.3. N positive integers; Z[X] integer-coefficient polynomials; (a_1,...,a_n) gcd; (a|n) Jacobi symbol; binom(a,b) binomial coefficient; O,o big/little O; B Mertens constant; □ arbitrary square; f(x) ≪ g(x) asymptotic upper bound; floor(x), {x}, ceil(x) integer part, fractional part, ceiling; sf(A) square-free part of A.
@@ -56,6 +97,12 @@ uniformly for x>=3 and 1<=a<b.
 T(n,a,b)=prod_(q≡b mod a) q^α_q(n). [note: the accompanying description says q≡a mod b, reversing a,b.]
 (1.a) sum_(p<=x) 1/p=loglog x+B+O(1/log x) (Mertens formula).
 [p. 13] Λ(n)=log p if n=p^k for prime p and integer k>=1, 0 otherwise.
+
+[p. 39–46] R(a,m)=prod_(k=1..m-1)(1+ka), a>=1 (distinct from one-argument radical R(n)); v_r(m,p)=number of j specified in Lemma 3.14. P(m,a)=(prod_(p|a) p^floor((m-1)/(p-1)))*R(a,m)/m!, m positive. For (a,b)=1, 0<b<a, T(n,a,b)=prod_(q≡b mod a) q^α_q(n); T(n,a)=T(n,a,1). Ψ(x,a,b)=prod_(r>=1) prod_(q≡b mod a,q<=x^(1/r))q; Ψ(x,a)=Ψ(x,a,1). A_a=a prod_(p|a)p^(1/(p-1)); Q(m,a)=prod_(r>=1)prod_(q≡1 mod a,m^(1/r)<q<(ma+1)^(1/r))q. All q,p in these products prime; q_0 least prime ≡1 mod a.
+
+[p. 52] R(n), q(a,b,c), rad(f) as previously defined; q is quality, not a prime in the abc discussion.
+
+[p. 56–61] P(X)=a_0 X^d+a_1 X^(d-1)+...+a_d; c=d^d a_0^(d-1); y=a_0 dx; b_i=d^i a_0^(i-1)a_i; z=y+a_1; Q(X)=X^d+c_2 X^(d-2)+...+c_d. C_i (i=1,2,...) positive constants depending directly or indirectly only on coefficients a_i. Q_1=Q-X^d, j largest i with c_i!=0, Q_2=Q_1/X^(d-j), D=gcd(z^j,Q_2(z)).
 
 ## Proofs
 
@@ -166,6 +213,190 @@ T(n,a,b)=prod_(q≡b mod a) q^α_q(n). [note: the accompanying description says 
 
 [p. 32] Corollaries 3.5 and 3.6: stated following Theorem 3.1; no separate proofs supplied. Note that the cases n!=x^(2^m)±y^(2^m), m>=1, including n!=x^2-1, are not covered.
 
+[p. 33] §3.4.2. Difference of squares.
+- Known 4!=5^2-1^1, 5!=11^2-1^2, 7!=71^2-1^2 as printed; author found representations for 6!,8!,9!,10! (not displayed).
+- WLOG |x|>|y|>0. x^2+y^2>x^2-y^2>=(y+1)^2-y^2>=3>1! (take positive y).
+- For 2!,3! even, x,y same parity => x^2+y^2>x^2-y^2>=(y+2)^2-y^2>=8>3!,2!.
+- [p. 34] Even m=2n=x^2-y^2=(x+y)(x-y) => at least one factor even; same parity => both even, 4|m.
+- Both x,y even: x=2x_1,y=2y_1 => m=2^2(x_1-y_1)(x_1+y_1), x_1+y_1>x_1-y_1>=1 => m>=8.
+- Both odd: x=2x_1+1,y=2y_1+1, x_1>y_1>=0 => m=2^2(x_1-y_1)(x_1+y_1+1)>=8.
+- If 4|n, n=4m=(m+1)^2-(m-1)^2, so any multiple of 4 greater than 8 has the desired representation (the statement includes 8). For n>=4, n!>=8 and 4|n!, so n!=x^2-y^2 has a solution. [note: last sentence of source states evenness rather than divisibility by 4, although the latter is required.]
+
+[p. 34] §3.4.3. Lemma 3.7.
+- (2m)^2≡0 (mod 4), (2m+1)^2≡1 (mod 8) => x^2≡0,1,4 (mod 8) => x^2+y^2+z^2 not ≡7 (mod 8).
+- If x^2+y^2+z^2≡0 (mod 4), x,y,z all even; (x^2+y^2+z^2)/4=(x/2)^2+(y/2)^2+(z/2)^2. Iteration excludes every 4^e(8k+7).
+- Converse quoted from [17], not proved here; the exclusion argument is from [10].
+
+[p. 35] Lemma 3.8.
+- Let m=3*2^n. ν_2(binom(2m,m))=ν_2((2m)!/(m!)^2)=ν_2((2m)!)-2ν_2(m!)=sum_(j>=1)(floor(2m/2^j)-2floor(m/2^j)).
+- 0<=floor(2x)-2floor(x)<=1 and integral. Mathematica array of f(n,j)=floor(3*2^(n+1)/2^j)-2floor(3*2^n/2^j) for 1<=j<=10,2<=n<=10 suggests f=1 iff j=n+1 or n+2 (see Computations).
+- [p. 36] For j<n+1, f(n,j)=2(3*2^n/2^j)-2(3*2^n/2^j)=0 [note: printed first term lacks the factor 2]; for j>n+2, f=0-0 since 2^(n+3)>3*2^(n+1)>3*2^n.
+- Thus valuation=2 for n>=2, binom(3*2^(n+1),3*2^n)=4(2y+1), y integer. [note: the two remaining entries for general n are asserted from the array.]
+
+[p. 36] Theorem 3.9.
+- Part 1: a_n=3*2^n. ν_2(a_2!)=ν_2(12!)=ν_2(479001600)=ν_2(2^10*3^5*5^2*7*11)=10.
+- binom(a_(n+1),a_n)=4(2x+1), x integer <= Lemma 3.8; a_(n+1)!=(a_n!)^2*4(2x+1). Hence ν_2(a_n!) even for n>=2 by induction, m!=4^e o with o odd.
+- [p. 37] Part 2: fix n>=2, s_1=(3*2^n+1,...,3*2^n+3*2^n). Remove powers of 2 from each term and sort: claim s_2=(1,3,5,7,...,3*2^(n+1)-1), the first 3*2^n odds.
+- For any odd 2x+1 in [1,3*2^(n+1)-1], 0<=x<=3*2^n-1, take least a>=0 with 3*2^n<2^a(2x-1); set j=2^a(2x+1)-3*2^n. Then 3*2^n+j=2^a(2x+1) and j<=1 as printed. [note: 2x-1 rather than 2x+1 in the defining inequality, and j<=1 rather than j>=1, conflict with the subsequent argument.]
+- Need j<=3*2^n: otherwise 2^a(2x+1)>3*2^(n+1). If a=0, 3*2^(n+1)-1>=2x+1>3*2^(n+1), contradiction. If a>=1, 2^(a-1)(2x+1)>3*2^n contradicts least a as intended. Thus s_2 is as claimed.
+- Group s_2 as s_3=((1,3,5,7),(8+1,8+3,8+5,8+7),...,(8x+1,8x+3,8x+5,8x+7)), with x:=1+3*2^(n-2) in the source. Product ≡1 (mod 8) <= each group has residues 1,3,5,7. [note: printed endpoint x inconsistent with length of s_2.]
+- Part 3: base n=2, m!=12!=2^10*3^5*5^2*7*11≡7 (mod 8) as printed.
+- [p. 38] (3*2^3)!=(3*2^2)!*((3*2^2+1)...(3*2^2+3*2^2))≡(3*2^2)!*1≡7 (mod 8) <= part 2. Induction gives (3*2^n)!≡(3*2^2)!*1≡7 (mod 8), so m! not sum of three squares. [note: these congruences must refer to odd parts, not factorials themselves, which are divisible by 8; source omits odd-part notation.]
+- Conversely infinite representable factorials: m=2^n, ν_2((2^n)!)=2^n-1 odd for n>=1, so Lemma 3.7 permits representation. Example 4!=2^3*3=24=4^2+2^2+2^2.
+
+[p. 38] §3.4.4. Lemmas 3.10, 3.11: cited, no proofs supplied.
+
+[p. 39] Theorem 3.12.
+- Exhaustive search to N=159 gives 1!,2!,6! only.
+- For N>=160, let n=3N/4. Since n>=120>118, Lemma 3.11 gives prime p=12m+7 with 3N/4<p<N. Hence N/2<p<N, ν_p(N!)=1, p≡3 (mod 4).
+- No representation for N>=160 <= Lemma 3.10. Together with search, result.
+
+[p. 39] Corollary 3.13: follows from Theorem 3.12 as stated, no separate proof.
+
+[p. 40] §3.5. Lemma 3.14.
+- If p|a, no factor 1+ka divisible by p (statement's second case).
+- For p not dividing a, let v_r(m,p)=|{j:1<=j<=m-1, ∃x∈{0,1,...,a-1}, p^r x=1+ja}|. Source identifies this with the count of factors divisible by p^r. [note: restricting x<a can exclude quotients of later factors; this definition is used as printed.]
+- [p. 41] Let j_1 least j satisfying p^r x_1=1+aj_1, j_1<=m-1. From 1<=x_1<a obtain j_1<p^r.
+- If j_1<=(m-1) mod p^r, then p^r x=1+ja,p^r y=1+ia,i>j => p^r(y-x)=a(i-j) => i≡j mod p^r, since (p,a)=1. Count v_r=floor((m-1)/p^r)+1>=floor(m/p^r).
+- If m-1<m<p^r, the two floors are 0 and v_r=1>floor(m/p^r) in this case.
+- If m=p^r α, α positive integer, v_r=floor((m-1)/p^r)+1=floor(m/p^r)=m/p^r=α.
+- floor((m-1)/p^r)!=floor(m/p^r) iff m=p^r α. If j_1>(m-1) mod p^r in that case, (m-1) mod p^r≡p^r α-1-p^r floor((m-1)/p^r)>=1, hence j_1>=p^r(α-floor((m-1)/p^r))>p^r, contradiction. [note: last strict > is printed, although the expression equals p^r.]
+- Thus in case j_1>(m-1) mod p^r, v_r=floor((m-1)/p^r)=floor(m/p^r); in all cases v_r>=floor(m/p^r).
+- [p. 42] ν_p(R(a,m))=sum_(r=1..inf)v_r(m,p)>=sum_(r=1..inf)floor(m/p^r)=ν_p(m!).
+
+[p. 42] §3.5.1. Derivation of Lemma 3.15 (following [13], P from [6]).
+(3.5.1) α_q(n)=floor(n/q)+floor(n/q^2)+floor(n/q^3)+... (Legendre).
+- T(n,a,b)=prod_(q≡b mod a)q^α_q(n)=prod_(q≡b mod a)prod_(r>=1)q^floor(n/q^r).
+- log T=sum_(q≡b mod a)sum_(r>=1)floor(n/q^r)log q=sum_(q≡b mod a)sum_(r>=1)sum_(1<=s<=n/q^r)log q=sum_(s>=1)sum_(r>=1)sum_(q≡b mod a,q<=(n/s)^(1/r))log q.
+- Define Ψ(x,a,b)=prod_(r>=1)prod_(q≡b mod a,q<=x^(1/r))q.
+[p. 43]
+(3.5.2) T(n,a,b)=prod_(s>=1)Ψ(n/s,a,b)=Ψ(n,a,b)Ψ(n/2,a,b)Ψ(n/3,a,b)...
+- Take b=1, abbreviate T(n,a), Ψ(x,a). For m positive, P(m,a)=(prod_(p|a)p^floor((m-1)/(p-1)))*((a+1)(2a+1)...((m-1)a+1)/m!).
+- (ka+1)/(k+1)<=a, 1<=k<=m-1.
+(3.5.3) P(m,a)<=(prod_(p|a)p^((m-1)/(p-1)))*a^(m-1)=A_a^(m-1).
+(3.5.4) A_a=a prod_(p|a)p^(1/(p-1)).
+- Claim P integer. For q not dividing a, ν_q(R(a,m))>=sum_(r>=1)floor(m/q^r)=α_q(m) <= Lemma 3.14. For q|a, (q-1)α_q(m)<(q-1)(m/q+m/q^2+m/q^3+...)=m.
+- [p. 44] Integrality gives (q-1)α_q(m)<=m-1 => α_q(m)<=(m-1)/(q-1) => α_q(m)<=floor((m-1)/(q-1)). Thus P integer.
+- Consider primes q≡1 mod a in intervals (m,ma+1), (sqrt(m),sqrt(ma+1)), (m^(1/3),(ma+1)^(1/3)),... . No such q in intersection of two intervals: otherwise m^(1/r)<q<(ma+1)^(1/(r+1)), so q=q^(r+1)/q^r<(ma+1)/m<=a+1, contradict q>=a+1.
+- If m^(1/s)<q<(ma+1)^(1/s), then m<q^s<ma+1, q^s≡1 mod a. If x satisfies q^s x≡1 mod a, it must be 1 (within residue range as intended); v_s(m,q)=1. floor(m/q^s)=0. Thus ν_q(R(a,m))>α_q(m)=ν_q(m!), P divisible by q.
+- Q(m,a)=prod_(r>=1)prod_(q≡1 mod a,m^(1/r)<q<(ma+1)^(1/r))q divides P (no overlap for eligible primes).
+- [p. 45] Q(m,a)<=A_a^(m-1) <= (3.5.3). Put m_i=ceil(m/a^i) for i=1,...,s, m_s=1 when a^(s-1)<m<=a^s, m_0=m.
+(3.5.5) prod_(r>=1)prod_(q≡1 mod a,q<(ma+1)^(1/r))q <= Q(m,a)Q(m_1,a)...Q(m_s,a)<=A_a^(m+m_1+...+m_s-s-1).
+- First inequality uses am_(r+1)+1>=a(m/a^(r+1))+1=m/a^r+1>m_r, 0<=r<=s-1.
+- q<(ma+1)^(1/r) iff q^r<ma+1 iff q^r<=ma iff q<=(ma)^(1/r).
+- m+m_1+...+m_s<=m+(m+a-1)/a+(m+a^2-1)/a^2+...+(m+a^s-1)/a^s=(m-1)(1+1/a+...+1/a^s)+s+1<(m-1)a/(a-1)+s+1.
+- [p. 46] Hence Ψ(am,a)<=A_a^(m+m_1+...+m_s-s-1)<A_a^((a/(a-1))(m-1)). For x>0 choose m with a(m-1)<x<=am.
+(3.5.6) Ψ(x,a)<=A_a^(x/(a-1)).
+- A_4=4*2=8.
+(3.5.7) Ψ(x,4)=prod_(r>=1)prod_(q≡1 mod 4,q<=x^(1/r))q<=8^(x/3)=2^x.
+- Let q_0 least prime ≡1 mod a. Ψ(x,a)=1 for x<q_0. Thus T(n,a)=prod_(s<=n/q_0) Ψ(n/s,a)<=A_a^((n/(a-1))*sum_(s<=n/q_0)1/s) <= (3.5.2),(3.5.6).
+- sum_(1<=s<=x)1/s<=log x+1 as printed for all x (source does not restrict x>=1).
+(3.5.8) T(n,a)<=A_a^((n/(a-1))(log(n/q_0)+1)).
+- Lemma 3.15 states this estimate (ends p. 47).
+
+[p. 47] §3.6. Applications.
+- a=2p, p odd prime: A_(2p)=2p*2*p^(1/(p-1))=4p^(p/(p-1)); q_0>=2p+1>=7.
+(3.6.1) T(n,2p)<=(4p^(p/(p-1)))^((n/(2p-1))(log n-log 7+1)).
+- a=8: A_8=8*2=16; q_0=17.
+(3.6.2) T(n,8)<=16^((n/7)(log n-log 17+1)).
+
+[p. 48] §3.6.1.
+(3.6.3) n!=x^8-y^8, (x,y)=1.
+- B_1=x^4-y^4, B_2=x^4+y^4, B_1<B_2.
+(3.6.4) n!=B_1 B_2<B_2^2.
+- Odd prime p|B_2 => x^4≡-y^4 (mod p) => u^4≡-1 (mod p) soluble => p≡1 mod 8.
+(3.6.5) B_2<=2T(n,8).
+- Factor 2: if x even,y odd, B_2 odd, 2 does not divide B_2; if both odd, B_2=4z+2, 2^1||B_2. (Coprimality excludes both even.)
+- n!<4*16^((2n/7)(log n-log 17+1)) <= (3.6.2),(3.6.4),(3.6.5).
+- (3.6.a) 2(n/e)^n<n! because 2n^n/n!=n^(n-1)/(n-1)!+n^n/n!<e^n.
+- 2(n/e)^n<n!<4*16^((2n/7)(log n-log 17+1)) => (n/e)^n<2*16^((2n/7)(log n-log 17+1)).
+- [p. 49] Take logs: n log n-n<log 2+(8/7)n log 2*(log n-log 17+1).
+- Numerically 0.208 n log n+0.451 n<0.694, impossible for all n>2 as printed. n=1 no solution. Concludes no coprime difference of eighth powers is factorial. [note: n=2 not separately checked in text; the displayed numerical inequality also excludes it.]
+
+[p. 49] §3.6.2.
+(3.6.6) n!=x^3-1, x>1.
+- B_1=x-1, B_2=x^2+x+1.
+(3.6.7) B_1^2<=B_2.
+(3.6.8) B_2<=3T(n,6).
+- For p|B_2, p|x^3-1; Fermat's little theorem gives p≡1 mod 3 (exception p=3 handled separately). B_2 odd as x odd, so p≡1 mod 6.
+- gcd(x-1,x^2+x+1)=gcd(x-1,3) ∈{1,3}. If 1 then 3 does not divide either factor; if 3 then 3|x-1 and 3||B_2. Gives (3.6.8).
+[p. 50]
+(3.6.9) (n!)^2=B_1^2 B_2^2<=B_2^3<=3^3*(4*3^(3/2))^((3/5)n(log n-log 7+1)) <= (3.6.1),(3.6.7),(3.6.8).
+- Apply (3.6.a), take logs.
+(3.6.10) (2n/3)(log n-1)<log 3-(log 4)/3+(1/5)(log 4+(3/2)log 3)n(log n-log 7+1).
+- (3.6.10) false for all n>=12; check n<12 (details not supplied), no solutions. Hence no solutions to (3.6.6).
+
+[p. 52] §4.2. Theorem 4.1 quoted from [37], no proof supplied.
+
+[p. 52–53] §4.3. Definitions of radical and quality, ABC quality formulation: stated without proof. Typical triples have c<R(abc), q<1; q>1 special, with high powers of small primes. ABC predicts finitely many q>1.01, q>1.001, q>1.0001 (Table 4.1 examples).
+
+[p. 53] Theorems 4.2 and 4.3 (conditional proof).
+- Relatively prime x,y,z, x<z,y<z: R(x^n y^n z^n)=R(xyz)<=xyz<=z as printed. [note: final z is missing exponent 3, as the next bound uses.]
+- ε=1 in ABC: z^n=max(x^n,y^n,z^n)<=K_1 R(x^n y^n z^n)^2<=K_1 z^6.
+- n log z<=log K_1+6 log z.
+- [p. 54] n<=6+(log K_1)/log z<=6+(log K_1)/log 3. Set n_0=7+(log K_1)/log 3; for n>n_0 no solutions. [note: n_0 need not be integral as written; statement uses n>=n_0.]
+
+[p. 54] Theorem 4.4. Quoted from [7]; proved by Mihailescu in April 2002 [26]. Source also cites known special cases: x^2-y^n=1 only x=n=3,y=2; x^m-y^2=1 has no solutions, so need only focus on m,n>3 as printed.
+
+[p. 54] Theorem 4.5.
+- Let (x,y,m,n) solution with m,n>=3, (x,y)=1 since common prime would divide 1. Take ε=1/4, K=K_(1/4) in ABC: max(|a|,|b|,|c|)<=K R(abc)^(5/4).
+- y^n<x^m<=K R(1*x^m*y^n)^(5/4)=K R(xy)^(5/4)<=K(xy)^(5/4).
+- m log x<=log K+(5/4)(log x+log y); n log y<log K+(5/4)(log x+log y).
+- [p. 55] Add: m log x+n log y<=2 log K+(5/2)(log x+log y) => (m-5/2)log x+(n-5/2)log y<2 log K.
+- x,y>=2 => (m-5/2)log 2+(n-5/2)log 2<(m-5/2)log x+(n-5/2)log y<2 log K => m+n<(2 log K)/log 2+5. Thus finitely many exponents.
+- For fixed m,n Catalan equation has finitely many x,y (known result invoked without proof); finite quadruples. The preceding known square cases handle exponents 2.
+
+[p. 55] §4.4. Proposition 4.6 (conditional on Szpiro).
+- n=1 no solution; else n! even => m odd. m=2k+1 => n!=4k(k+1), n>=4 since k>=1.
+- a=1,b=k,c=k+1, coprime. Source writes n^n e^(-n)<=n!/4=k(k+1) [note: the factorial lower bound with divisor 4 fails for n=4 and some other small n].
+- [p. 56] Szpiro: n^n e^(-n)<=(R(k(k+1)))^s=(R(n!/4))^s=(prod_(p<=n)p)^s<=4^(ns). Hence n<=4^s e, upper bound.
+
+[p. 56] Proposition 4.7 (conditional on ABC, Luca [21]).
+(4.4.1) P(x)=n!, n>0, P∈Z[X], deg P=d>=2.
+(4.4.2) P(X)=a_0 X^d+a_1 X^(d-1)+...+a_d, a_i∈Z.
+(4.4.3) a_0 x^d+a_1 x^(d-1)+...+a_d=n!.
+- Set c=d^d a_0^(d-1), y=a_0 dx, b_i=d^i a_0^(i-1)a_i (1<=i<=d); multiply (4.4.3) by c.
+[p. 57]
+(4.4.4) y^d+b_1 y^(d-1)+...+b_d=cn!.
+- Substitute z=y+a_1 to remove term of degree d-1.
+(4.4.5) z^d+c_2 z^(d-2)+...+c_d=cn!.
+(4.4.6) Q(X)=X^d+c_2 X^(d-2)+...+c_d, Q∈Z[X], c_i integers depending on a_i.
+(4.4.7) |z|^d/2<|Q(z)|<2|z|^d for |z| sufficiently large.
+- Proof of (4.4.7): Q(z)=z^d+O(z^(d-2)), so some M>0 gives |z^d|-M|z^(d-2)|<=|z^d+O(z^(d-2))|<=|z^d|+M|z^(d-2)|. Source writes |z|^d(1-M/|z|^2)<=Q(z)<=|z|^d(1+M/|z|^2) [note: Q(z) should have absolute value here].
+(4.4.8) |z|^d/2<|cn!|<2|z|^d <= (4.4.5),(4.4.7).
+- |z|^d/(2n!)<|c|<2|z|^d/n!.
+- [p. 58] log(|z|^d)-log(n!)-log 2<log|c|<log(|z|^d)-log(n!)+log 2 => log(|c|/2)<log(|z|^d)-log(n!)<log(2|c|).
+(4.4.9) |d log|z|-log(n!)|<C_1 for |z|>C_2, solutions (z,n).
+- C_i positive depending only on coefficients a_i. Increase C_2 enough to ensure n>c by (4.4.8): n<=c would bound |z|. [note: the proof uses c rather than |c| in this and later thresholds.]
+(4.4.10) Q(X)=X^d+Q_1(X), Q_1∈Z[X].
+- Case Q_1=0:
+(4.4.11) z^d=cn!.
+- If n>2c, prime p∈(n/2,n) has p>c and exponent 1 in cn!, impossible for d>=2. Thus n<=2c, finite solutions. [note: existence of a prime in the interval is implicit; excluding prime divisors of negative c requires a bound on |c|.]
+- [p. 59] Case Q_1!=0: let 2<=j<=d greatest index with c_j!=0; divide (4.4.5) by z^(d-j).
+(4.4.12) z^j+c_2 z^(j-2)+...+c_j=cn!/z^(d-j).
+(4.4.13) Q_2(X)=Q_1(X)/X^(d-j)=c_2 X^(j-2)+...+c_j, Q_2∈Z[X].
+(4.4.14) z^j+Q_2(z)=cn!/z^(d-j).
+- |c_2 z^(j-2)|-M|z^(j-3)|<|Q_2(z)|<=|c_2 z^(j-2)|+M|z^(j-3)|.
+(4.4.15) 0<|Q_2(z)|<C_3 |z|^(j-2) for |z|>C_4>=C_2; can take C_3=|c_2|+1. [note: strict lower estimate in preceding line not necessarily valid when Q_2 has smaller degree; (4.4.15) is asserted.]
+- D=gcd(z^j,Q_2(z)). Source claims D divides z and therefore divides c_j from (4.4.13). [note: D|z does not follow from D|z^j; this asserted divisibility is not used as a bound in (4.4.18)–(4.4.22).]
+(4.4.16) z^j/D+Q_2(z)/D=cn!/(z^(d-j)D).
+- Let A=z^j/D, B=Q_2(z)/D, C=cn!/(z^(d-j)D). ABC applied to the coprime triple gives max(|A|,|B|,|C|)<C_5 R(z^j Q_2(z) cn!/(D^3 z^(d-j)))^(1+ε), C_5 depends only on ε.
+(4.4.17) |z|^j/D<C_5 R(z^j Q_2(z) cn!/(D^3 z^(d-j)))^(1+ε).
+[p. 60]
+(4.4.18) R(z^j/D)<=R(z^j)<=|z|.
+(4.4.19) R(Q_2(z)/D)<=|Q_2(z)|/D<C_3 |z|^(j-2)/D.
+(4.4.20) R(cn!/(D z^(d-j)))<=R(cn!)=R(n!)=prod_(p<=n)p<4^n for n>c (last bound attributed to π(n)≈n/log n).
+(4.4.21) R(z^j Q_2(z) cn!/(D^3 z^(d-j)))<=R(z^j/D)R(Q_2(z)/D)R(cn!/(D z^(d-j)))<C_3 |z|^(j-1)4^n/D.
+- (4.4.17),(4.4.21) give |z|^j/D<C_6 (|z|^(j-1)4^n/D)^(1+ε), C_6=C_5 C_3^(1+ε).
+- |z|^j<C_6 (|z|^(j-1)4^n)^(1+ε)/D^ε<=C_6 |z|^((j-1)(1+ε)) 4^(n(1+ε)).
+(4.4.22) |z|^(1+ε-εj)<C_6 4^(n(1+ε)).
+- Take ε=1/(2d)<=1/(2j). Then 0<ε<=1/(2j)<=1/2; -1/2<=-εj<0 since ε>0,j>=1 => |z|^(1/2)<|z|^(1+ε-εj)<C_6 4^(n(1+ε)).
+[p. 61]
+(4.4.23) log|z|<C_7 n+C_8, C_7=2(1+ε)log 4, C_8=2 log C_6.
+(4.4.24) d log|z|<C_9 n+C_10, C_9=d C_7, C_10=d C_8.
+- log(n!)<C_1+d log|z|<C_9 n+C_11, C_11=C_1+C_10 <= (4.4.9),(4.4.24).
+- Stirling n log n-n<log(n!) gives n log n-n<C_9 n+C_11 => n<C_12, |z|<C_13. Hence n,z bounded, only finitely many integer (x,n) solving (4.4.1).
+
 ## Computations
 
 [p. 18] Table 2.1: odd primes p<=100, n(p) and p^(1/(2 sqrt(e)))(log p)^2, computed values as printed. Rows are (p,n(p),bound); no method, code or timings supplied.
@@ -179,6 +410,34 @@ T(n,a,b)=prod_(q≡b mod a) q^α_q(n). [note: the accompanying description says 
 (2,3,2.54912,92681.9), (3,5,3.05937,861979.), (5,3,3.85002,1.43108*10^7), (6,7,4.17922,3.90087*10^7), (7,5,3.85002,9.10687*10^7), (10,7,5.25929,6.47634*10^8), (11,3,5.48976,1.09393*10^9), (13,5,5.91836,2.74169*10^9), (14,3,6.11906,4.1213*10^9), (15,13,6.31202,6.02326*10^9), (17,3,6.67773,1.19894*10^10), (19,7,7.02047,2.21042*10^10), (21,11,5.48976,3.83298*10^10), (22,5,4.79924,4.95056*10^10), (23,3,7.65076,6.32169*10^10), (26,3,8.08472,1.24075*10^11), (29,3,8.49129,2.26214*10^11), (30,11,8.62247,2.72582*10^11), (31,7,8.75064,3.26452*10^11), (33,5,9.00033,4.60423*10^11), (34,7,9.12205,5.4258*10^11), (35,3,9.24182,6.36362*10^11), (37,5,9.47584,8.63852*10^11), (38,5,9.59024,1.00032*10^12), (39,11,9.703,1.15395*10^12), (41,7,9.92384,1.51929*10^12), (42,5,10.032,1.73461*10^12), (43,5,10.1388,1.97427*10^12), (46,11,10.4512,2.86087*10^12), (47,5,10.5529,3.22009*10^12), (51,11,10.948,5.04622*10^12), (53,5,11.1391,6.23515*10^12).
 Several listed p exceed (4A)^0.45; the exceptions qualification in Lemma 2.4 is significant.
 
+[p. 34–35] Computer check n<=400 for n!=4^e(8k+7); no code/timing supplied. S={10,12,24,25,48,49,54,60,78,91,96,97,107,114,120,121,142,151,167,170,172,180,192,193,212,222,226,238,240,241,246,252,270,279,301,307,309,318,327,333,344,345,357,360,361,367,375,379,384,385}. Example 10!=2^8*3^4*5^2*7=4^4*3^4*5^2*7=4^4(8k+7), k=253. [note: k=253 as printed does not match 3^4*5^2*7.] Observation n∈S and 8|n implies n+1∈S; subsequence 12,24,48,96,192,... .
+
+[p. 35–36] Mathematica: f(n,j)=floor(3*2^(n+1)/2^j)-2floor(3*2^n/2^j) for rows j=1..10, columns n=2..10. Matrix rows (zero/one strings):
+000000000; 000000000; 100000000; 110000000; 011000000; 001100000; 000110000; 000011000; 000001100; 000000110. No code/timing. Used in Lemma 3.8.
+
+[p. 39] Exhaustive search to N=159, only representable factorials as sum of two squares 1!,2!,6!; no code/timing or search procedure supplied.
+
+[p. 40] Lemma 3.14 example with m=40.
+40!=2^38*3^18*5^9*7^5*11^3*13^3*17^2*19^2*23*29*31*37.
+R(2,40)=3^18*5^10*7^7*11^4*13^3*17^2*19^2*23^2*29*31*37*41*43*47*53*59*61*71*67*71*73*79.
+[note: 71 is printed twice, and 2^38 is printed for 40!; source claims all primes >37 have exponent 1 in R(2,40).] For 13,17,19,29,31,37 valuations equal; other prime factors of R(2,40) have strictly greater valuation than 40!, except 2|a.
+R(5,40)=2^39*3^19*7^7*11^5*13^3*17^2*19^2*23^2*29*31^2*37*41*43*47*53*61*71*73*83*101*131*131*151*181*191. [note: 131 printed twice.] ν_p(R(5,40))>=ν_p(40!) except p=5 as stated.
+
+[p. 49–50] Numeric checks: for eighth-power equation n=1 checked (no details); for cubic equation n<12 checked, no solutions (no procedure/timing stated).
+
+[p. 53] Table 4.1, ten good abc examples from [38], rows (a,b,c,q) as printed:
+1. (2,3^10*109,23^5,1.62991)
+2. (11^2,3^2*5^6*7^3,2^21*23,1.62599)
+3. (19*1307,7*29^2*31^8,2^8*3^22*5^4,1.62349)
+4. (283,5^11*13^2,2^8*3^8*17^3,1.58076)
+5. (1,2*3^7,5^4*7,1.56789)
+6. (7^3,3^10,2^11*29,1.54708)
+7. (7^2*41^2*311^3,11^16*13^2*79,2*3^3*5^23*953,1.54443)
+8. (5^3,2^9*3^17*13^2,11^5*17*31^3*137,1.53671)
+9. (13*19^6,2^30*5,3^13*112*31,1.52700) [note: 112 appears without superscript in source.]
+10. (3^18*23*2269,17^3*29*31^8,2^10*5^2*7^15,1.52216)
+External data, not a computation by the author; no method/timing supplied.
+
 ## Remarks
 
 [p. 10] Author regards Proposition 2.1's smaller sufficient bound and the explicit bound in Lemma 2.3 as improvements.
@@ -186,7 +445,15 @@ Several listed p exceed (4A)^0.45; the exceptions qualification in Lemma 2.4 is 
 [p. 19] Author believes Lemma 2.3 is new.
 [p. 21] Improvement to exponent 0.45 has finite exceptions, impairing its usefulness.
 [p. 24] Erdős and Obláth's stronger result is stated as no integer solutions; Theorem 3.1 establishes only finiteness.
-[p. 32] Explicit C_i in the proof of Theorem 3.1 could in principle be calculated, but the author did not complete that task. The next section (§3.4, overview starts on this page) considers n!=x^2-y^2, asserting no solutions for n=1,2,3 in its intended nonzero-square setting, and other equations. Its substantive proofs begin on p. 33; continuation starts there.
+[p. 32] Explicit C_i in the proof of Theorem 3.1 could in principle be calculated, but the author did not complete that task. The next section (§3.4, overview starts on this page) considers n!=x^2-y^2, asserting no solutions for n=1,2,3 in its intended nonzero-square setting, and other equations. Its substantive proofs begin on p. 33 (below).
+
+[p. 33] Author considers Theorem 3.9 new and the odd-part permutation technique promising for other applications.
+[p. 38] Potential further nonrepresentable subsequence 60,120,240,480,...; characterization of every n in the list remains open in the thesis.
+[p. 39] Lemma 3.14 is the author's elaboration for clarity, used for P(m,a) and estimates of T(n,a,b).
+[p. 46] Author anticipates other uses of the bound (3.5.8).
+[p. 49] B_1^2<=B_2 in cubic case differs from [13], giving a lower bound for B_1^2 in author's terminology.
+[p. 51] Chapter 4 results conditional on ABC; thesis discusses a proposed proof but does not check it. Luca's generalization applies to degree >=2 (the overview omits that qualification).
+[p. 61] End of Chapter 4. Continuation begins on PDF p. 62, Chapter 5.
 
 ## Cites
 
@@ -205,3 +472,18 @@ Several listed p exceed (4A)^0.45; the exceptions qualification in Lemma 2.4 is 
 - [32] Trevino 2011: least odd prime nonresidue bound with exceptions.
 - [33] Szpiro 1981 and [34] Szpiro 1987: Szpiro's conjecture.
 - [35] Vinogradov 1918: bound for least positive quadratic nonresidue.
+
+[p. 34–61] Additional argument sources used in this installment.
+- [6] Breusch 1932; Erdős 1935: expression P(m,a) and prime estimates.
+- [7] Catalan 1844: consecutive perfect powers.
+- [10] Dudley 2009: three-square obstruction proof.
+- [14] Gioia 2001: two-square criterion.
+- [17] Hardy and Wright 1979: three-square characterization.
+- [21] Luca 2002: polynomial-factorial finiteness assuming ABC.
+- [24] Molsen 1941: primes in each reduced residue class modulo 12 in (n,4n/3) for n>=118.
+- [26] Mihailescu 2004: proof of Catalan's conjecture.
+- [29] Overholt 1993 (year as given in thesis): Szpiro-conditional finiteness of Brocard's equation.
+- [37] Stothers 1981: polynomial abc (Mason's theorem).
+- [38] Nitaj abc website (no year given): Table 4.1.
+- [13] Erdős and Obláth 1937: estimates of T(n,a,b), applications to factorials as differences of powers.
+- [27] Nathanson 2000: asymptotic Fermat theorem and ABC-conditional Catalan finiteness.
