@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 33 |
+| computed | 25 |
+| heuristic | 329 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -487,6 +487,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**J7.4**](branches/J-integer-shifts.md) Prime factors occurring once in adjacent power gaps (`derived`)
     - [**J7.5**](branches/J-integer-shifts.md) Large exponents force a prime above the factorial index (`derived`)
     - [**J7.6**](branches/J-integer-shifts.md) Sharp growth in the prime support as the exponent increases (`derived`)
+  - [**J8**](branches/J-gcd-gap-frontier.md) Gap size, common divisors and radical budgets at fixed degree (`heuristic`)
+    - [**J8.1**](branches/J-gcd-gap-frontier.md) Finite gcd-sensitive factorial power gap under abc (`heuristic`) — Lean: `Brocard.GcdGapFrontier.factorial_power_gap_of_abc` (draft)
+    - [**J8.2**](branches/J-gcd-gap-frontier.md) Uniform factorial gap with the kth-root gcd cost (`heuristic`) — Lean: `Brocard.GcdGapFrontier.eventually_factorial_power_gap_of_abc` (draft)
+    - [**J8.3**](branches/J-gcd-gap-frontier.md) Uniform attainment of the fixed-degree gcd-gap boundary (`derived`)
+    - [**J8.4**](branches/J-gcd-gap-frontier.md) The complete fixed-degree gcd-gap region with exact gcds (`derived`)
+    - [**J8.5**](branches/J-gcd-gap-frontier.md) Radical losses are bounded by excess above the gcd-gap boundary (`derived`)
+    - [**J8.6**](branches/J-gcd-gap-frontier.md) Sharp minimum gaps under an exact radical budget (`derived`)
+    - [**J8.7**](branches/J-gcd-gap-frontier.md) Dual exact constructions at 7550 fixed-degree parameters (`computed`)
 - [**K**](branches/K-gamma.md) Gamma, exponential and logarithm (`heuristic`)
   - [**K1**](branches/K-gamma.md) Logarithmic certificates (`heuristic`)
     - [**K1.1**](branches/K-gamma.md) Size of the log residual (`formalized`) — Lean: `Brocard.GammaLog.residual_bounds` (built)

@@ -59,6 +59,8 @@ import Brocard
 #print axioms Brocard.GammaLog.gamma_three_ratios
 #print axioms Brocard.GammaLog.integer_log_isolation
 #print axioms Brocard.GammaLog.residual_bounds
+#print axioms Brocard.GcdGapFrontier.eventually_factorial_power_gap_of_abc
+#print axioms Brocard.GcdGapFrontier.factorial_power_gap_of_abc
 #print axioms Brocard.GeneralPower.exponent_cover
 #print axioms Brocard.GeneralPower.factorial_ne_power
 #print axioms Brocard.GeneralPower.inverse_power_unit

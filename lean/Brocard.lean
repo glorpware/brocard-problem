@@ -136,10 +136,12 @@ import Brocard.Geometry.ExplicitAbcBound
 import Brocard.Geometry.ExplicitAbcClassification
 import Brocard.Geometry.FactorialAbcThreshold
 import Brocard.Geometry.FixedPowerGap
+import Brocard.Geometry.GcdGapFrontier
 import Brocard.Geometry.NearestPowerSquares
 import Brocard.Geometry.PrimorialAbcClassification
 import Brocard.Geometry.PrimorialBlock
 import Brocard.Geometry.SharpPrimorialWindow
+import Brocard.Geometry.UniformGcdGap
 import Brocard.Geometry.UniformPowerGap
 import Brocard.Models.AnchorCriterion
 import Brocard.Models.BrownHeightOne

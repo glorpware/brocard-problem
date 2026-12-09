@@ -48,6 +48,19 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Common divisors and radicals of factorial gaps (J8, written proofs reviewed).**
+  For each fixed $k\ge2$, the limiting pairs
+  $\gamma=\log\gcd(n!,m^k)/\log(n!)$ and
+  $\delta=\log|m^k-n!|/\log(n!)$, with $m^k/n!\to1$, are exactly
+  $0\le\gamma\le1$, $1-1/k+\gamma/k\le\delta\le1$ under ordinary abc.
+  Every point in this region is attained on both sides unconditionally, with
+  exact constructed gcds. For $0<\rho\le1$, the least gap under
+  $\operatorname{rad}(D)\le D^\rho$ has exponent $(k-1)/(k-1+\rho)$ under abc;
+  its matching upper bound is unconditional. For squares and $\rho=1/2$, this
+  is $2/3$. Two independent integer methods agree on 15,100 signed constructed
+  gaps. [Statements, proofs and evidence](branches/J-gcd-gap-frontier.md)
+  · [Verification scope](docs/research/gcd-gap-verification.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

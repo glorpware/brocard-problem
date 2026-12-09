@@ -1,5 +1,5 @@
 # n!+1=m^2; n!/4=a(a+1); n!=D Y², D sqfree.
-P [conjecture] 4,5,7 only? E1.1 finite under assumed abc.
+P [conjecture] 4,5,7? abc finiteness E1.1.
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] 1e15 reported; P2.1 published 1e9
 P3 [formalized] n<=1000 only P1
@@ -78,7 +78,7 @@ I4 [heuristic] coprime splits
 I5 [heuristic] I5.1 h 1e15<n<=1e15+1e4
 G14 [blocked] prime moduli only
 G15 [blocked] quartic density
-J [heuristic] n!+A=m^k; ai/J.md
+J [heuristic] ai/J.md
 J1 [heuristic] domain
 J2 [heuristic] valuation locks
 J3 [heuristic] J3.4 2|m^k-n!|>n unproven here
@@ -86,6 +86,7 @@ J4 [heuristic] prime shift n<2p (J4.1 F)
 J5 [heuristic] equal powers, gcd growth
 J6 [heuristic] shift counts
 J7 [heuristic] ai/J7.md
+J8 [heuristic] ai/J8.md
 G16 [blocked] log precision 1/n!
 K [heuristic] Gamma/log; ai/K.md
 K1 [heuristic] log certificates (F)
