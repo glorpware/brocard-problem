@@ -690,6 +690,12 @@ INSERT INTO "claims" VALUES('R1.19',19,'Sharp index-dependent endpoint-height th
 INSERT INTO "claims" VALUES('R1.20',20,'Finite precision from a square-free Bézout constant','heuristic','For F=S²D with square-free nonconstant D over Q, integer U D+V D''=C≠0, e=v_p(n!), r=v_p(C), K=max(e,r+1)+r+4, universal local squareness of F at p≤n iff D(x) is square mod p^K for every x mod p^K with x²≡1 mod p^e. Zero and constant D handled separately. Unreviewed written proof.','R-index-dependent-probes.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R1.21',21,'Effective local solvability for coupled polynomial systems','heuristic','A fixed square system of integer polynomials P(X,Y) with integral endpoint zeros at ±1 and nonzero Y-Jacobian determinants Δ_s has integral p-adic solutions for every factorial-congruence candidate at every p≤n for all sufficiently large n. With t_p=max_s v_p(Δ_s), sufficient e_p≥2t_p+1 at odd p|Δ_1Δ_-1 and e_2≥2t_2+2, n≥4. Endpoint local solvability necessary by compactness; not sufficient at singular fibers. Unreviewed written proof.','R-index-dependent-probes.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R1.22',22,'Finite two-method general affine replay','computed','For every 4≤n≤24, 1≤v≤u≤25 of equal parity, and p≤n prime, direct square-residue enumeration agrees with the affine valuation inequality in all 20,618 prime decisions across 3,549 index/probe pairs; 5,269,324 projected residues checked, 1,662 passing and 1,887 failing pairs. For n=12..24 the least failing u in the grid equals q_n. Finite evidence only.','R-index-dependent-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.23',23,'Exact smooth parts and factor-pair gcd of shifted probes','heuristic','For n≥12, q least prime >n/3, 2≤a≤q−2, m≥2, n!|m²−1, H=a²+2am+1, G=gcd(m+a,a²−1): G=gcd(m+a,n!) is the full small-prime part of m+a; G²=gcd(H,n!)=gcd(H,m²−1) is the full small-prime part of H. R=H/G²>1 is n-rough; H locally square at p≤n. If H=z², x=(m+a−z)/2,y=(m+a+z)/2 have xy=(m²−1)/4 and gcd(x,y)=G. Unconditional, written proof pending review.','R-global-shift-squareclasses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.24',24,'Linear global squareclass rank and prime production','heuristic','With R1.23 notation, I=2..q−2, v=|I|, nu=v−#distinct squarefree parts of a in I. At most v−nu probes are integer squares. Each prime >n divides at most two probes; pairwise rough gcd is 1 or one prime dividing ab−1. Rank r of their rational squareclasses ≥ceil(nu/2); at least ceil(v/2) distinct rough primes occur. PNT and squarefree count give r≥((1−6/pi²)/6−o(1))n uniformly. Unconditional written proof.','R-global-shift-squareclasses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.25',25,'Exact-cofactor potential sharing graph and matching bounds','heuristic','For Q=(m²−1)/n!, graph Γ(n,Q) on I has edge a<b when p>n divides ab−1 and 4Qn!≡(a−b)² mod p. Actual rough sharing edges lie in Γ. With maximum matching size mu_G, distinct rough primes ≥max(ceil(v/2),v−mu_G), squareclass rank ≥max(ceil(nu/2),nu−mu_G). Exact nullity of nonzero parity rows counts unmarked components of actual double-support graph. Γ(n,1) is determined by n alone. Unconditional written proof, not an exclusion.','R-global-shift-squareclasses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.26',26,'Density-one full squareclass rank in fixed root classes','heuristic','Fix n≥12 and one admissible residue r0 modulo n!. For m=r0+t n!, all probes a∈I have a private prime >n of valuation one, hence full squareclass rank, for a density-one set of t. Exceptional fraction among 0≤t<T is O_n(1/log log T) by a finite CRT sieve. No claim at the Brown height or for growing n. Unconditional written proof.','R-global-shift-squareclasses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.27',27,'Exact two-method shifted-probe rank and gcd replay','computed','For all n=12..30, all roots m in [2,n!−1] and all lifts r+n! of roots r∈[1,n!−1], all 2≤a≤q_n−2: two methods agree on 13,376 root classes, 26,733 candidates, 195,730 probes, 652,609 pair checks. 26,732 full ranks, one square probe n=13,m=10119155201,a=3 with Q=16444027613. Exact smooth gcds checked. Finite evidence only.','R-global-shift-squareclasses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.28',28,'Exact-cofactor sharing graphs through n=600','computed','For every n=12..600 and 2≤a<b≤q_n−2, two methods agree on Γ(n,1) labeled edges across 4,009,791 pairs. 1,441 edges summed over 589 indices, 104 empty graphs, maximum 11 at n=572; rank bound using edge count improves ceil(nu/2) at 570 indices. No maximum matching or new Brown-pair exclusion claimed. Finite evidence only.','R-global-shift-squareclasses.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -732,6 +738,8 @@ INSERT INTO "computations" VALUES(79,'B3.7','0..462915 inclusive, all primes n<q
 INSERT INTO "computations" VALUES(80,'E1.17','100001 ≤ n ≤ 100030 inclusive','Eratosthenes sieve, successive exact ratios, direct factorial at the minimum','Trial division, independent finite products at each offset, Legendre valuations at the minimum','All thirty relative ratios agree; unique minimizer 100003; 10^326694 < Q < 10^326696.','2026-12-08');
 INSERT INTO "computations" VALUES(81,'R1.17','All 7^5 coefficient vectors in [−3,3]^5. At accepted cutoffs6,8,9, (p,k)=(2,8),(3,6),(5,4),(7,3),(11,2),(13,2), only p≤n. Affine roots odd coprime 1≤v<u≤21; every 2≤n≤its sufficient cutoff (max57), every prime p≤n; precisions stated in R1.17.','polynomial_probe_scan.py: synthetic division, Legendre valuations, Horner evaluation, valuation/unit square criterion and affine-ball formula.','polynomial_probe_verify.py: binomial Taylor coefficients, direct factorial division, power-sum evaluation and explicit square-residue sets; imports no generator code.','16,807 classified; 505 nonzero accepted+zero; 16,301 witnesses; 236,462 accepted residues; 47 affines, 5,836,520 affine residues; 4X+5 sharp cutoff9. SHA256 7f19dda23c7f50064eb5b5729dbf5542c67e980a626dbf950275a52cf73e7cdb','2026-12-09');
 INSERT INTO "computations" VALUES(82,'R1.22','4≤n≤24, 1≤v≤u≤25 of equal parity; every prime p≤n; precision 2t+2 odd p, 2t+3 dyadic, t=max(vp(u),vp(v)); exact projected local roots.','Legendre factorial valuations and affine-image inequality.','Direct BigInt factorial division, enumerate root and square residue sets; no affine-image inequality.','20,618 prime decisions; 3,549 index/probe pairs, 1,638 both even; 5,269,324 projected residues; 1,662 passing, 1,887 failing. All agree. n=12..24 first failing u=q_n.','2026-12-09');
+INSERT INTO "computations" VALUES(83,'R1.27','All n=12..30, all roots m≥2 below n! and all lifts r+n!, r in [1,n!−1]; every 2≤a≤q_n−2.','Prime-power CRT, endpoint-sign smooth parts, pairwise rough gcd and GF(2) column elimination.','Unitary-divisor CRT for n!/4, direct prime division and gcd, enumerate every subset product and count integer squares.','13,376 roots; 26,733 candidates; 195,730 probes; 652,609 pairs; 3,996 shared prime incidences; 26,732 full ranks, one square at n13,m10119155201,a3. Record SHA256 f08ed40a57364a9b94214d81c34fad877dde5a220b5deba20f67223ac733d734.','2026-12-09');
+INSERT INTO "computations" VALUES(84,'R1.28','All n=12..600, all 2≤a<b≤q_n−2, Q=1.','Largest-prime-factor sieve for ab−1 and factorial reduction mod p.','Exact gcd(ab−1,4n!−(a−b)²), strip gcd with factorial until coprime.','4,009,791 pairs; 1,441 edges, 104 empty graphs, maximum 11 at 572, strict rank-bound improvement at 570 indices. Complete graph row hash a176139e40d4cbe2cbe9a6394c69f5ef63c05f25a2954a549b39396728135769.','2026-12-09');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1249,6 +1257,16 @@ INSERT INTO "dependencies" VALUES('R1.20','R1.13');
 INSERT INTO "dependencies" VALUES('R1.21','R1.14');
 INSERT INTO "dependencies" VALUES('R1.22','R1.18');
 INSERT INTO "dependencies" VALUES('R1.22','R1.19');
+INSERT INTO "dependencies" VALUES('R1.23','R1.19');
+INSERT INTO "dependencies" VALUES('R1.23','R1.14');
+INSERT INTO "dependencies" VALUES('R1.24','R1.23');
+INSERT INTO "dependencies" VALUES('R1.25','R1.24');
+INSERT INTO "dependencies" VALUES('R1.26','R1.23');
+INSERT INTO "dependencies" VALUES('R1.26','R1.24');
+INSERT INTO "dependencies" VALUES('R1.27','R1.23');
+INSERT INTO "dependencies" VALUES('R1.27','R1.24');
+INSERT INTO "dependencies" VALUES('R1.27','R1.25');
+INSERT INTO "dependencies" VALUES('R1.28','R1.25');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1673,4 +1691,15 @@ INSERT INTO "sources" VALUES(959,'R1.20','conversation','branches/R-index-depend
 INSERT INTO "sources" VALUES(960,'R1.21','conversation','branches/R-index-dependent-probes.md','R1.21',1);
 INSERT INTO "sources" VALUES(961,'R1.22','script','scripts/unit_shift/affine_general_scan.mjs','Both methods, exact finite range',1);
 INSERT INTO "sources" VALUES(962,'R1.22','dataset','docs/certificates/r1-affine-general.json','Complete summary and per-index first failures',1);
+INSERT INTO "sources" VALUES(963,'R1.23','conversation','branches/R-global-shift-squareclasses.md','R1.23, uniform margins and exact gcd proof',1);
+INSERT INTO "sources" VALUES(964,'R1.23','paper','L135 Keith Conrad, Hensel''s Lemma','Example 2.9 and Theorem 4.5 (read in preceding R1 run)',1);
+INSERT INTO "sources" VALUES(965,'R1.23','paper','Mathlib NumberTheory.Bertrand, https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Bertrand.html','Module statement of Bertrand postulate',1);
+INSERT INTO "sources" VALUES(966,'R1.24','conversation','branches/R-global-shift-squareclasses.md','R1.24 height, sharing, and rank proof',1);
+INSERT INTO "sources" VALUES(967,'R1.24','paper','NIST DLMF https://dlmf.nist.gov/27.2','27.2.3 and 27.2.4 (PNT and nth-prime asymptotic)',1);
+INSERT INTO "sources" VALUES(968,'R1.25','conversation','branches/R-global-shift-squareclasses.md','R1.25 potential graph and component nullity',1);
+INSERT INTO "sources" VALUES(969,'R1.26','conversation','branches/R-global-shift-squareclasses.md','R1.26 finite CRT sieve',1);
+INSERT INTO "sources" VALUES(970,'R1.27','script','scripts/unit_shift/shift_squareclasses.py','Root sets, smooth part and rank replay',1);
+INSERT INTO "sources" VALUES(971,'R1.27','dataset','docs/certificates/r1-shift-squareclasses-summary.json','Exact ranges, counts and output hashes',1);
+INSERT INTO "sources" VALUES(972,'R1.28','script','scripts/unit_shift/shift_squareclasses.py','Largest-prime-factor and gcd edge lists',1);
+INSERT INTO "sources" VALUES(973,'R1.28','dataset','docs/certificates/r1-shift-squareclasses-summary.json','Complete-output and graph-row hashes',1);
 COMMIT;

@@ -8,4 +8,5 @@ blocked: G20 local tests, G21 exact exponents, G22 splits
 R1.9 D: 4m+5 local-square cutoff9 sharp. R1.13-.16 D: fixed-polynomial classification, effective cutoff, constructive converse, exact primitive affine thresholds; no abc. ai/R1.13.md.
 R1.17 C: 16807 polynomials, 505 nonzero blind+zero, 16301 witness failures; 47 affine probes, 5836520 residue checks. Two independent scripts.
 h: R1.18-.21 general affine exact thresholds, sharp q_n endpoint/norm bound, square-free finite precision, coupled smooth systems; independent review pending. R1.22 C: 20618 prime decisions, 5269324 residues. ai/R1.18.md.
-todo: referee R1.11,R1.18-.21,R4.3,R4.4; singular/coupled global constraints
+h: R1.23-.26 exact smooth gcd, global rank Ω(n), exact-Q sharing graph/matching, fixed-index density-one full rank; no abc; review pending. C: R1.27 26733 candidates/195730 probes, 26732 full rank; R1.28 4009791 pairs n12..600. ai/R1.23.md.
+todo: independent referee R1.18-.21,R1.23-.26; bound exact-Q graph and exploit global constraints

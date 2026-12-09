@@ -354,3 +354,7 @@ To obtain a genuine exclusion one must derive that necessity, or
 incorporate the exact cofactor 1, size, or primes beyond n. Coupled
 systems with singular endpoints, non-square systems, and the
 complexity of the finite-precision algorithm remain open directions.
+
+## Further continuation
+
+[Global squareclasses and exact-cofactor sharing graphs](R-global-shift-squareclasses.md) (R1.23–R1.28) derive exact smooth gcds, a global height/rank bound, matching bounds for the exact quotient, density-one full rank in a fixed residue class, and two-method finite checks. The new written proofs await independent review.

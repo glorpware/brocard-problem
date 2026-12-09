@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 34 |
-| computed | 26 |
-| heuristic | 329 |
+| computed | 28 |
+| heuristic | 333 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -642,6 +642,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R1.20**](branches/R-index-dependent-probes.md) Finite precision from a square-free Bézout constant (`heuristic`)
     - [**R1.21**](branches/R-index-dependent-probes.md) Effective local solvability for coupled polynomial systems (`heuristic`)
     - [**R1.22**](branches/R-index-dependent-probes.md) Finite two-method general affine replay (`computed`)
+    - [**R1.23**](branches/R-global-shift-squareclasses.md) Exact smooth parts and factor-pair gcd of shifted probes (`heuristic`)
+    - [**R1.24**](branches/R-global-shift-squareclasses.md) Linear global squareclass rank and prime production (`heuristic`)
+    - [**R1.25**](branches/R-global-shift-squareclasses.md) Exact-cofactor potential sharing graph and matching bounds (`heuristic`)
+    - [**R1.26**](branches/R-global-shift-squareclasses.md) Density-one full squareclass rank in fixed root classes (`heuristic`)
+    - [**R1.27**](branches/R-global-shift-squareclasses.md) Exact two-method shifted-probe rank and gcd replay (`computed`)
+    - [**R1.28**](branches/R-global-shift-squareclasses.md) Exact-cofactor sharing graphs through n=600 (`computed`)
   - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
     - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
     - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)
