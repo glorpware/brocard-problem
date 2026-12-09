@@ -323,3 +323,8 @@ approach, but they do not establish that global bound. Further
 computation should seek counterexamples as well as additional
 certificates; any full-cap hit above the word-size limit needs
 higher-precision arithmetic before interpretation. 
+
+The next continuation combines the signed depth with B5 character equations,
+free-even block reduction and sign-sensitive size intervals; see
+[N4.25–N4.30](N4-character-dyadic-certificates.md). The unrestricted
+depth conjecture remains open.

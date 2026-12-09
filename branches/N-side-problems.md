@@ -214,6 +214,13 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
   matching residue queries through n=70, giving all-gcd exclusion
   windows. N4.24: auxiliary unbuilt Lean draft.
   [Dyadic-gap continuation](N4-dyadic-gap-certificates.md).
+- N4.25–N4.28 (heuristic; written proofs awaiting independent review):
+  sign-preserving character-affine decomposition, local digit criterion,
+  reduced dyadic MITM and signed size-family endpoints. N4.29 (computed):
+  dual scan through 1200 leaves only 4, 5, 7 after the size filter; N4.30
+  is an unbuilt auxiliary Lean draft. The finite projected-rank observation
+  is not an asymptotic theorem.
+  [Character-dyadic continuation](N4-character-dyadic-certificates.md).
 - N4.5 (unreviewed): which powers of n! are hypotenuses squared.
 - N4.6 (heuristic, scripts removed 2026-12-07), N4.7: for a random point on x² + y² =
   (n!)², the direction and the size of the reduced triangle become independent.

@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 36 |
-| computed | 28 |
-| heuristic | 332 |
+| computed | 29 |
+| heuristic | 337 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -635,6 +635,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.22**](branches/N4-dyadic-gap-certificates.md) Size-sensitive residues and gcd-adaptive gap exclusion (`heuristic`)
     - [**N4.23**](branches/N4-dyadic-gap-certificates.md) Exact primitive and all-gcd residue windows through 70 (`computed`)
     - [**N4.24**](branches/N4-dyadic-gap-certificates.md) Scalar target bound for the dyadic certificate (Lean draft) (`heuristic`) — Lean: `Brocard.GcdDyadic.target_le_square` (draft)
+    - [**N4.25**](branches/N4-character-dyadic-certificates.md) Sign-preserving affine character families (`heuristic`)
+    - [**N4.26**](branches/N4-character-dyadic-certificates.md) Digit criterion for free even-exponent blocks (`heuristic`)
+    - [**N4.27**](branches/N4-character-dyadic-certificates.md) Exact character-restricted signed dyadic depth (`heuristic`)
+    - [**N4.28**](branches/N4-character-dyadic-certificates.md) Sign-sensitive size filter for character families (`heuristic`)
+    - [**N4.29**](branches/N4-character-dyadic-certificates.md) Exact character-dyadic and size certificates through 1200 (`computed`)
+    - [**N4.30**](branches/N4-character-dyadic-certificates.md) Natural factor size interval necessity (Lean draft) (`heuristic`) — Lean: `Brocard.CharacterDyadic.size_interval_necessary` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

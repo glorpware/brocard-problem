@@ -336,3 +336,9 @@ For task 14 (E1.6):
 
 - Peixoto, arXiv:2606.23485, related generative p-adic sieve / factorial prime-power partitions. [Record](https://arxiv.org/abs/2606.23485). Full text inaccessible during this run; not read and no theorem attributed to it.
 - Mathlib online documentation for natural-number modular equivalences was consulted for auxiliary Lean work; the pinned local toolchain was unavailable. See N4.24 (draft).
+
+### Inputs for N4 character-dyadic continuation (2026-12-09)
+
+- L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected; fixed even-valuation band proportion derived in N4.27.
+- E. Horowitz and S. Sahni (1974), *Computing partitions with applications to the knapsack problem*, JACM 21(2), 277–292. [DOI](https://doi.org/10.1145/321812.321823). Publication record and abstract located; full text not read. Classical meet-in-the-middle lead, not a theorem input.
+- Online [Lean Nat multiplication-order declarations](https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html) inspected; auxiliary N4.30 draft remains unbuilt.

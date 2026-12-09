@@ -48,6 +48,14 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Sign-preserving character/dyadic certificates (N4.25–N4.29).**
+  Quadratic-character projection separates independently free even blocks,
+  then exact modular half-products or discrete logs test each signed target.
+  The two methods agree for every index 4–1200; signed size endpoints remove
+  the false survivor at 6, leaving only 4, 5, 7. The projected rank observation
+  is finite and the written algorithm proofs await independent review.
+  [Proofs and reproducible evidence](branches/N4-character-dyadic-certificates.md)
+
 - **Dyadic gap certificates (N4.19–N4.24).** Two exact algorithms
   agree on signed 2-adic depth through n=180; every n=9..180 has no
   nonempty odd prime-power block product congruent to ±1 modulo the
