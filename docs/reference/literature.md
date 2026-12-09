@@ -333,3 +333,21 @@ For task 14 (E1.6):
   $\sum_{q\le P}\log q/(q-1)<\log P-\gamma+1/(2\log P)$ for $P\ge319$.
   M4.15 combines this published input with factorial valuation bounds;
   the resulting index and prime-support estimates are written deductions here.
+
+### Sources read for the M4 unrestricted-gap continuation (2026-12-09)
+
+- L72, Rosser--Schoenfeld (1962), Theorem 4, equation (3.14), p.70;
+  Theorem 6, equations (3.21)--(3.22), p.70; and Theorem 9, equation (3.32),
+  p.71, were read in the [primary article scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
+  The first and last give an explicit lower bound on
+  `theta(n)-theta(n/2)` for `n>=563`. The prime-sum bounds control the
+  weighted product of factorial primes used in M4.22. The resulting
+  bounded-gap cutoff and asymptotic constant-one deduction are written
+  specializations here, not statements attributed to the paper itself.
+- Kevin A. Broughan (2002), *Asymptotic Order of the Square-free Part of N!*,
+  Integers 2, A10, Theorem 1, proves
+  `log sf(n!)=n log2+O(sqrt(n))`. The statement and proof, pp.3--4, and
+  Section 5 were read in the [author manuscript](https://kevinbroughan.nz/papers/nfac2.pdf);
+  publication details were checked in the [journal volume index](https://math.colgate.edu/~integers/vol2.html).
+  This provided context for a weaker unweighted obstruction. The final
+  weighted M4.22 proof does not depend on this result.

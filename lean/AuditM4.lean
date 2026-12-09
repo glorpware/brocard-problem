@@ -1,13 +1,17 @@
 import Brocard.Distances.M4UnitaryReduction
 import Brocard.Distances.M4SupportRecovery
 import Brocard.Distances.M4ThreeSmoothPairs
+import Brocard.Distances.M4GapBounds
+import Brocard.Distances.M4SquarefreeObstruction
+import Brocard.Distances.M4WeightedObstruction
+import Brocard.Distances.M4PowerBracket
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 /-!
-Audit the axioms of every theorem in the compiled Brocard modules, including
-private helpers and generated declarations. Run `lake env lean AuditAll.lean`
-from the Lean project after `lake build`.
+Audit every theorem in the imported M4 project dependency closure, including
+private helpers and generated declarations. Build the seven imported M4 target
+modules, then run `lake env lean AuditM4.lean` from the Lean project.
 -/
 
 open Lean Elab Command
@@ -44,3 +48,10 @@ run_cmd do
 #print axioms Brocard.CommonBase.shared_shift_iff_unitary
 #print axioms Brocard.CommonBase.recover_power_from_support
 #print axioms Brocard.CommonBase.three_smooth_positive_pairs
+#print axioms Brocard.CommonBase.positive_shift_exponent_multiplier_bound
+#print axioms Brocard.CommonBase.factorial_exponent_gap_barrier
+#print axioms Brocard.CommonBase.squarefree_valuation_obstruction
+#print axioms Brocard.CommonBase.squarefree_valuation_obstruction_dvd
+#print axioms Brocard.CommonBase.weighted_valuation_obstruction
+#print axioms Brocard.CommonBase.weighted_valuation_obstruction_dvd
+#print axioms Brocard.CommonBase.power_difference_bracket

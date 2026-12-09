@@ -11,6 +11,11 @@ has every prime divisor at most \(P\); its magnitude is unrestricted.
 Write \(F=n!\), \(R=(n+t)!/n!\), and \(D=F(R-1)\).
 The existing M4.4 and M4.7 give \(t<P\) and \(n<8P^2\).
 
+The [final research round](M-unrestricted-gap-classification.md) removes the
+prime-support ceiling for bounded gaps, proves an effective index cutoff, and
+shows that the gap itself must grow at least on the scale
+\(n\log\log n/\log n\) along any sequence with \(n\to\infty\).
+
 The investigation restores the 100-smooth computation M4.9 and extends it to
 500-smooth bases. The general unitary-divisor algorithm is already in
 Dubickas--Sha (2018), Section 4.5, Algorithm 1. Here it is specialized to

@@ -5,10 +5,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 258 |
+| formalized | 262 |
 | published | 6 |
-| derived | 33 |
-| computed | 26 |
+| derived | 36 |
+| computed | 27 |
 | heuristic | 325 |
 | conjecture | 7 |
 | refuted | 1 |
@@ -571,6 +571,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**M4.15**](branches/M-smooth-base-classification.md) Prime-support growth for repeated factorial shifts (`derived`)
     - [**M4.16**](branches/M-smooth-base-classification.md) Eventual uniqueness of the common shift under abc (`derived`)
     - [**M4.17**](branches/M-smooth-base-classification.md) Canonical primitive-base descriptions (`derived`)
+    - [**M4.18**](branches/M-unrestricted-gap-classification.md) Exponent-gap barrier for unrestricted bases (`formalized`) — Lean: `Brocard.CommonBase.positive_shift_exponent_multiplier_bound` (built)
+    - [**M4.19**](branches/M-unrestricted-gap-classification.md) Squarefree obstruction from incompatible factorial valuations (`formalized`) — Lean: `Brocard.CommonBase.squarefree_valuation_obstruction` (built)
+    - [**M4.20**](branches/M-unrestricted-gap-classification.md) Weighted prime-valuation obstruction with arbitrary amplification (`formalized`) — Lean: `Brocard.CommonBase.weighted_valuation_obstruction` (built)
+    - [**M4.21**](branches/M-unrestricted-gap-classification.md) Effective finite index bound for every bounded gap (`derived`)
+    - [**M4.22**](branches/M-unrestricted-gap-classification.md) Unconditional asymptotic growth of the index gap (`derived`)
+    - [**M4.23**](branches/M-unrestricted-gap-classification.md) Complete unrestricted-base classification through gap 100 (`computed`)
+    - [**M4.24**](branches/M-unrestricted-gap-classification.md) Exact power-difference bracket and exponent bound (`formalized`) — Lean: `Brocard.CommonBase.power_difference_bracket` (built)
+    - [**M4.25**](branches/M-unrestricted-gap-classification.md) Complete factorization-free enumeration of common shifts (`derived`)
   - [**M5**](branches/M-distances.md) Squares above and beside n! (`heuristic`)
     - [**M5.1**](branches/M-distances.md) Square window through 5000 (`computed`)
     - [**M5.2**](branches/M-distances.md) Power-saving counts of near squares (`heuristic`)
