@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 Claim J2.1: if q^(t+1) divides F and q^t exactly divides A and m^k = F + A, then k divides t.
