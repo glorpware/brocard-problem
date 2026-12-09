@@ -11,9 +11,13 @@ tests. The independent program verify_even_products.py reconstructs the
 polynomial identities and checks the interval by a different algorithm.
 No floating-point arithmetic or unproved number-theoretic input is used.
 
-Example:
-    python scripts/variants/even_product_certificates.py --output /tmp/even.json
-    python scripts/variants/verify_even_products.py /tmp/even.json
+The committed output is docs/data/h3-even-product-certificates.json. The program
+refuses to overwrite a file, so regenerate into a new one and compare:
+
+    python scripts/variants/even_product_certificates.py \
+        --lengths 6 8 10 12 14 16 18 20 22 24 26 28 30 32 \
+        --residue-class-limit 1000000 --output /tmp/h3-certificates.json
+    cmp /tmp/h3-certificates.json docs/data/h3-even-product-certificates.json
 """
 
 import argparse

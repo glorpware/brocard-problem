@@ -17,12 +17,20 @@ The eight lengths listed in H3.8 were already asserted there; length eighteen
 is treated separately below. The work here supplies evidence and reusable
 verification; it makes no novelty claim.
 
-H3.9–H3.12 are formalized in pinned Lean 4.24.0: the reusable square-bracketing
-lemma and the complete classifications for lengths twelve, ten and sixteen.
-The full project build and axiom audits passed, including every private
-theorem. The uniform bound, the other fixed-length classifications and the
-denominator refinement retain reviewed written-proof status. See the
-[research and verification record](../docs/research-h3-2026-12-09.md).
+## Status of each result
+
+The claims database holds the statuses; this is their state on 2026-12-09.
+
+| Claims | Status | What supports it |
+| --- | --- | --- |
+| H3.7, H3.19 | derived | A written proof on this page, refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database). Not formalized in Lean |
+| H3.9, H3.10, H3.11, H3.12 | formalized | Lean 4.24.0 with the pinned Mathlib: the full build of the project passed, and the axiom audit shows only `propext`, `Classical.choice` and `Quot.sound` |
+| H3.18, H3.21 | computed | Two programs that share no code agree on each complete finite range; a third check with other primes and exact square-root tests agrees |
+| H3.8, H3.20 | computed | The part beyond a cutoff is a refereed written proof; the starts below it are excluded by the computations H3.18 and H3.21. A claim that needs a computation is computed, not derived |
+
+For lengths ten, twelve and sixteen the whole statement of H3.8, finite part
+included, is also checked in Lean (H3.10–H3.12). For lengths 14, 18, 20, 24, 28
+and 32 the finite part rests on the programs.
 
 ## Relation to the existing results and literature
 
@@ -36,23 +44,28 @@ The repository already checks lengths two, four, six and eight in Lean.
 In particular, length six has exactly the positive start $a=2$, with root 71.
 See [H3.1–H3.4](H-variants.md#h3-fixed-length-varying-start).
 
-Three primary sources were read for context:
+Three sources give context. No claim on this page depends on any of them.
+The first two were read at the cited pages; the third is an unverified lead.
 
-- Tengely and Ulas, *Power values of sums of certain products of consecutive
-  integers and related results*, [arXiv:1809.04304](https://arxiv.org/abs/1809.04304),
-  §4, pp. 6–7. They use the polynomial part of a square-root expansion,
-  denominator clearing, and explicit bounds in Runge computations for related
-  equations. Their equations do not directly establish the classifications below.
-- Banks and van der Poorten, *Squares from products of integers*, Australian
-  Mathematical Society Gazette 31 (2004), pp. 40–42,
-  [primary issue PDF](https://austms.org.au/wp-content/uploads/2025/01/Mar04-311.pdf),
-  §2 and the theorem on p. 41. Their factor-partition description explains the
-  polynomial-square obstruction and its relation to equal power sums.
-- Levin, *Variations on a theme of Runge: effective determination of integral
-  points on certain varieties*, J. Théor. Nombres Bordeaux 20 (2008), 385–417,
-  [doi:10.5802/jtnb.634](https://doi.org/10.5802/jtnb.634), Theorem 1.2,
-  pp. 386–387. This gives geometric context for effective determination of
-  integral points; none of its hypotheses or constants is used implicitly here.
+- S. Tengely and M. Ulas (2018), *Power values of sums of certain products of
+  consecutive integers and related results*, preprint,
+  [arXiv:1809.04304](https://arxiv.org/abs/1809.04304), §4, pp. 6–7 (read).
+  They take the polynomial part of the expansion of a square root, clear its
+  denominator, and bound the integer solutions by Runge's method, for related
+  equations. Their equations do not establish the classifications below.
+- W. D. Banks and A. J. van der Poorten (2004), *Squares from products of
+  integers*, Australian Mathematical Society Gazette 31, pp. 40–42,
+  [issue PDF](https://austms.org.au/wp-content/uploads/2025/01/Mar04-311.pdf),
+  §2 and the theorem on p. 41 (read). A product of $2m$ linear factors differs
+  from the square of a polynomial by a constant exactly when the factors split
+  into two sets of $m$ whose power sums agree up to degree $m-1$. Step 2 of
+  H3.7 uses the same factor partition.
+- A. Levin (2008), *Variations on a theme of Runge: effective determination of
+  integral points on certain varieties*, J. Théor. Nombres Bordeaux 20,
+  385–417, [doi:10.5802/jtnb.634](https://doi.org/10.5802/jtnb.634). Only the
+  bibliographic data and the abstract were checked. The pointer "Theorem 1.2,
+  pp. 386–387" comes from the research run and was not verified in the paper,
+  so it is a lead. None of its hypotheses or constants is used here.
 
 The elementary proof of H3.7 below is self-contained. In particular it does not
 infer an effective numerical bound from Faltings' theorem.
@@ -65,9 +78,9 @@ Plain statement: if $k\ge6$ is even, $a\ge1$, and $F_k(a)=y^2$, then
 \boxed{a<2^{5k}k^{k+1}.}
 \]
 
-This strengthens the previously unreviewed bound
-$a\le(64k)^{k+2}$. The statement has a written proof and independent AI
-hostile-referee review; the complete uniform argument is not formalized in Lean.
+This strengthens the earlier unreviewed bound $a\le(64k)^{k+2}$. Status:
+derived. The written proof below was refereed on 2026-12-09 by a fresh Claude
+agent (recorded in the claims database). It is not formalized in Lean.
 
 Proof idea: approximate $\sqrt{P_k(a)}$ by its polynomial part over $\mathbb Q$.
 For large $a$, this polynomial is within less than one denominator step of an
@@ -217,10 +230,15 @@ k\in\{10,12,14,16,20,24,28,32\},
 
 there are no positive integers $a$ and integer roots $y$ with $P_k(a)+1=y^2$.
 
-Proof idea: for each length the exact polynomial certificate excludes every
-$a\ge A_k$. Two independent modular sieves cover the complete complementary
-interval $1\le a<A_k$ and leave no solution. This is a complete classification
-because the finite and infinite parts meet at an explicit endpoint.
+Status: computed. The statement has two parts, and they have different
+support. For each length the exact polynomial certificate excludes every
+$a\ge A_k$; this is a written proof (the
+[certificate construction](#certificate-construction-for-a-fixed-length)
+below), refereed on 2026-12-09. The starts $1\le a<A_k$ are excluded by the
+finite computation H3.18: two programs that share no code, and a third check,
+leave no solution. The two parts meet at the explicit endpoint $A_k$, so every
+positive start is covered. In each row the bracket really fails at
+$a=A_k-1$, so no cutoff can be lowered with this certificate.
 
 | Length $k$ | Denominator $D_k$ | Tail begins at $A_k$ | Finite starts covered | Finite solutions |
 | --- | ---: | ---: | ---: | --- |
@@ -234,13 +252,12 @@ because the finite and infinite parts meet at an explicit endpoint.
 | 32 | 1 | 397,277,282 | 397,277,281 | None |
 
 The exact coefficients and translated positivity witnesses are in
-[`even_product_certificates.json`](../scripts/variants/even_product_certificates.json).
+[`h3-even-product-certificates.json`](../docs/data/h3-even-product-certificates.json).
 The separate
-[`even_product_verification.json`](../scripts/variants/even_product_verification.json)
-records independent verification of those identities and each finite interval.
-The full eight-length statement has a written proof and independent AI review;
-its bounded component is registered separately as H3.18. Particular lengths
-have additional Lean proofs, as recorded below and in the claims database.
+[`h3-even-product-verification.json`](../docs/data/h3-even-product-verification.json)
+records the second program's check of those identities and of each finite
+interval. The bounded part is registered separately as H3.18. Lengths ten,
+twelve and sixteen are also checked completely in Lean (H3.10–H3.12).
 
 ### H3.9 A scaled square-bracketing certificate
 
@@ -261,7 +278,10 @@ calculation.
 
 Lean: `Brocard.Windows.not_square_of_scaled_bracket` in
 `Brocard/Variants/EvenProductCertificate.lean`. Auxiliary declarations in the
-same file establish the finite checker's soundness.
+same file establish the finite checker's soundness. In the length-ten and
+length-sixteen files a term elaborator proposes the integer root for each
+start, in batches of 100, and the Lean kernel checks every strict bracket and
+the exact range covered (`decide +kernel`); the proposed roots are not trusted.
 
 ## Certificate construction for a fixed length
 
@@ -402,6 +422,17 @@ strict tail certificate. Tests also reject corrupted coefficients, a shifted
 cutoff that fails at its endpoint, invalid prime inputs, and inconsistent
 finite coverage.
 
+A third check, [`even_product_third_check.py`](../scripts/variants/even_product_third_check.py),
+was added in the referee pass on 2026-12-09. It uses 14 primes that are
+disjoint from the 64 above (the primes in $(k,2k]$, then primes above the
+largest of the 64), so many starts survive its sieve, and it gives every
+survivor an exact integer square-root test: 10,861 starts at length 14,
+285,366 at length 28 and 1,890,511 at length 32. It finds no solution in any
+of the eight intervals and recovers $(2,71)$ at length six. Its tests confirm
+that it strikes no start at length four, where every start is a solution. The
+first two programs remove every start of the large intervals modulo some
+prime, so their exact tests never run there; the third check closes that gap.
+
 The extra certificate records for lengths 22, 26 and 30 contain `finite: null`.
 This explicitly records that a tail certificate alone does not classify the
 unexamined smaller starts. Length eighteen is complete through the separate
@@ -489,9 +520,11 @@ positive start is excluded by the algebraic inequality (5).
 
 The ordinary consecutive-square certificate would require checking the whole
 interval below 153,119,304,152. Preserving the denominator therefore makes this
-classification practical. Its complete proof is reviewed written mathematics
-plus the independently reproduced finite computation H3.21; it is not a
-complete Lean proof.
+classification practical.
+
+Status: computed. The reduction to the exceptional set is the refereed written
+proof H3.19. The exclusion of the 28,879,693 exceptional starts is the finite
+computation H3.21. Nothing of this length is formalized in Lean.
 
 ### H3.21 Independent finite check for length eighteen
 
@@ -517,6 +550,41 @@ implementations:
 This digest is an integrity check on the compact description, not a substitute
 for enumerating and verifying its complete finite ranges.
 
+The third check described under H3.18 also covers this set. It recomputes $C$
+and the 65,536 residues from the certificate's coefficients by direct modular
+powers, and finds the same count and the same largest start. With 20 disjoint
+primes, 379 exceptional starts survive its filter; each gets an exact
+square-root test, and none is a solution.
+
+## Reproduction
+
+From the repository root. The first two programs refuse to overwrite a file,
+so they write new files, which are then compared with the committed ones.
+
+```sh
+uv sync --frozen
+uv run python scripts/variants/even_product_certificates.py \
+  --lengths 6 8 10 12 14 16 18 20 22 24 26 28 30 32 \
+  --residue-class-limit 1000000 \
+  --output /tmp/h3-certificates.json
+cmp /tmp/h3-certificates.json docs/data/h3-even-product-certificates.json
+uv run python scripts/variants/verify_even_products.py \
+  docs/data/h3-even-product-certificates.json --output /tmp/h3-verified.json
+cmp /tmp/h3-verified.json docs/data/h3-even-product-verification.json
+uv run python scripts/variants/even_product_third_check.py
+uv run pytest tests/test_even_product_certificates.py
+```
+
+On 2026-12-09 both comparisons were byte for byte equal, and the three
+programs took about 15, 14 and 21 seconds on one core. The finite ranges hold
+469,175,540 starts for the eight lengths of H3.18 and 28,879,693 for length
+eighteen. The third program prints one line per length with its primes, the
+number of starts it covered, the number it tested exactly and the solutions.
+It fails if the solutions differ from those recorded in the certificate file;
+the count and largest start at length eighteen are printed for comparison, not
+checked by the program. The Lean proofs are rebuilt and audited with the
+project's `uv run claims lean-verify`.
+
 ## Scope and limitations
 
 The uniform theorem gives an effective algorithm for each fixed even $k\ge6$:
@@ -530,12 +598,14 @@ half-integral leading degree, so the rational polynomial and denominator-grid
 argument does not apply. Length four is omitted for the explicit identity
 above. Finite computations are only the bounded component of each complete
 classification; the infinite component is supplied separately by a polynomial
-inequality or H3.7.
+inequality (the tail certificate, or H3.19 at length eighteen).
 
 The residue refinement is not always faster. For example, at length sixteen
 the ordinary tail cutoff is only 1,015, so that certificate is preferable.
 At length twenty-two the refined exceptional set still contains
-12,460,754,188 starts. Its full finite verification was not run here. Lengths
-22, 26 and 30 therefore remain unclassified by this work, even though their
-eventual polynomial inequalities are available. No finite-only or tail-only
-record is promoted to an all-start result.
+12,460,754,188 starts. Its full finite verification was not run here. The
+ordinary tail cutoffs for lengths 22, 26 and 30 are 452,420,485,347,121,
+3,897,700,942,901,197,319 and 23,060,745,354,661,304,625,865; the starts below
+them were not searched. Lengths 22, 26 and 30 therefore remain unclassified by
+this work, even though their eventual polynomial inequalities are available.
+No finite-only or tail-only record is promoted to an all-start result.

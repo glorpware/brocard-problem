@@ -7,7 +7,12 @@ sieve uses periodic byte patterns intersected as large integers; modular
 square tests use Euler's criterion at independently trial-divided primes.
 Surviving products use balanced multiplication and a binary square root.
 
-Usage: python scripts/variants/verify_even_products.py certificate.json
+The committed summary is docs/data/h3-even-product-verification.json. The program
+refuses to overwrite a file, so regenerate into a new one and compare:
+
+    python scripts/variants/verify_even_products.py \
+        docs/data/h3-even-product-certificates.json --output /tmp/h3-verified.json
+    cmp /tmp/h3-verified.json docs/data/h3-even-product-verification.json
 """
 
 import argparse

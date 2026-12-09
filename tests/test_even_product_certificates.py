@@ -13,6 +13,10 @@ import pytest
 SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts/variants"
 GENERATOR = runpy.run_path(str(SCRIPT_DIR / "even_product_certificates.py"))
 VERIFIER = runpy.run_path(str(SCRIPT_DIR / "verify_even_products.py"))
+THIRD = runpy.run_path(str(SCRIPT_DIR / "even_product_third_check.py"))
+DATA_DIR = Path(__file__).resolve().parents[1] / "docs/data"
+CERTIFICATES = DATA_DIR / "h3-even-product-certificates.json"
+VERIFICATION = DATA_DIR / "h3-even-product-verification.json"
 
 
 @pytest.mark.parametrize(
@@ -247,3 +251,105 @@ def test_length_eighteen_prefix_count() -> None:
     assert record["residue_bound"]["threshold"] == 153119304160
     assert sum(c for _, _, c in GENERATOR["residue_progressions"](record)) == 28879693
     assert sum(c for _, _, c in VERIFIER["difference_progressions"](record)) == 28879693
+
+
+@pytest.mark.parametrize("length", [6, 8, 10, 12, 16])
+def test_committed_certificates_regenerate(length: int) -> None:
+    """The committed records of the cheap lengths equal a fresh construction."""
+    document = json.loads(CERTIFICATES.read_text(encoding="utf-8"))
+    stored = {record["length"]: record for record in document["certificates"]}
+    fresh = GENERATOR["certificate"](length)
+    for key, value in fresh.items():
+        assert stored[length][key] == value
+
+
+def test_committed_verification_matches_certificates() -> None:
+    """The committed summary lists every record and marks the finite ones verified."""
+    document = json.loads(CERTIFICATES.read_text(encoding="utf-8"))
+    summary = json.loads(VERIFICATION.read_text(encoding="utf-8"))
+    assert len(summary["results"]) == len(document["certificates"])
+    for record, result in zip(
+        document["certificates"], summary["results"], strict=True
+    ):
+        assert result["length"] == record["length"]
+        assert result["tail_verified"] is True
+        assert result["finite_verified"] is (record["finite"] is not None)
+
+
+@pytest.mark.parametrize("length", [3, 4, 6, 12])
+@pytest.mark.parametrize("segment_size", [1, 7, 64])
+def test_third_check_sieve_matches_direct_scan(length: int, segment_size: int) -> None:
+    """The third sieve strikes only nonsquare residues and keeps every solution."""
+    stop = 301
+    primes = THIRD["disjoint_primes"](length, frozenset(), 5)
+    outcome = THIRD["check_interval"](length, stop, primes, segment_size)
+    direct = GENERATOR["direct_solutions"](length, stop)
+    assert [list(pair) for pair in outcome.solutions] == direct
+    unstruck = 0
+    for start in range(1, stop):
+        value = prod(range(start, start + length)) + 1
+        if all(value % p in {x * x % p for x in range(p)} for p in primes):
+            unstruck += 1
+    assert outcome.exact_tested == unstruck
+    assert (outcome.starts, outcome.largest_start) == (stop - 1, stop - 1)
+    if length == 4:
+        assert outcome.exact_tested == stop - 1
+
+
+def test_third_check_primes_are_disjoint() -> None:
+    """The third check never reuses a prime of the other two programs."""
+    certificates = THIRD["read_certificates"](CERTIFICATES)
+    assert [c.length for c in certificates] == [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        24,
+        28,
+        32,
+    ]
+    for certificate in certificates:
+        primes = THIRD["disjoint_primes"](
+            certificate.length, certificate.used_primes, 14
+        )
+        assert len(set(primes)) == 14
+        assert not set(primes) & certificate.used_primes
+        assert all(p > certificate.length and isqrt(p) ** 2 != p for p in primes)
+        assert all(p % d for p in primes for d in range(2, isqrt(p) + 1))
+
+
+@pytest.mark.parametrize("length", [6, 10])
+def test_third_check_progressions_match_definition(length: int) -> None:
+    """The exceptional starts are exactly those with a * s(a) < C, by brute force."""
+    record = GENERATOR["certificate"](length)
+    threshold = GENERATOR["residue_bound"](record)["threshold"]
+    certificate = THIRD["Certificate"](
+        length=length,
+        denominator=record["denominator"],
+        cutoff=record["cutoff"],
+        numerator=tuple(record["numerator"]),
+        residual=tuple(record["residual"]),
+        method=THIRD["PROGRESSION_METHOD"],
+        used_primes=frozenset(),
+        solutions=(),
+    )
+    assert THIRD["domination_bound"](certificate) == threshold
+    listed: set[int] = set()
+    for progression in THIRD["exceptional_progressions"](certificate):
+        assert not listed & set(progression)
+        listed |= set(progression)
+    expected = set()
+    for start in range(1, threshold + 1):
+        z = sum(c * start**i for i, c in enumerate(record["numerator"]))
+        if start * (1 + (z - 1) % record["denominator"]) < threshold:
+            expected.add(start)
+    assert listed == expected
+    primes = THIRD["disjoint_primes"](length, frozenset(), 6)
+    outcome = THIRD["check_progressions"](certificate, primes)
+    assert outcome.starts == len(expected)
+    assert outcome.largest_start == max(expected)
+    assert list(outcome.solutions) == ([(2, 71)] if length == 6 else [])

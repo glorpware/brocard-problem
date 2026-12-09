@@ -196,11 +196,14 @@ Lean: `Brocard.Windows.eight_no_solution`.
 - H3.6 (unreviewed): for each k ≥ 5 there are only finitely many starts (Faltings).
 
 The even-length work is continued in
-[H3 certified even products](H-even-products.md). H3.7 now has a reviewed
-elementary proof of the stronger uniform bound a < 2^(5k) k^(k+1). H3.8 has
-explicit polynomial tail certificates and two independent complete finite
-checks for k = 10, 12, 14, 16, 20, 24, 28, 32. The page records separate Lean
-proofs and their verification scope, together with the denominator refinement.
+[H3 certified even products](H-even-products.md). H3.7 (derived) has a refereed
+elementary proof of the stronger uniform bound a < 2^(5k) k^(k+1). H3.8
+(computed) excludes k = 10, 12, 14, 16, 20, 24, 28, 32: beyond an explicit
+cutoff by a refereed written proof, and below it by a finite computation with
+two independent programs and a third check (H3.18). Lengths 10, 12 and 16 are
+also checked completely in Lean (H3.10–H3.12). The page also holds the
+denominator refinement H3.19 (derived) and its use at k = 18 (H3.20, computed,
+with the finite part H3.21).
 
 ## H4 Solutions near each other
 
