@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 34 |
+| computed | 25 |
+| heuristic | 325 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -628,10 +628,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R1.6**](branches/R-unit-shift-models.md) Second difference (`formalized`) — Lean: `Brocard.Quartet.probe_second_difference` (built)
     - [**R1.7**](branches/R-unit-shift-models.md) Parameter classes through 9! (`heuristic`)
     - [**R1.8**](branches/R-unit-shift-models.md) Every admissible class is on the family (`heuristic`)
-    - [**R1.9**](branches/R-unit-shift-models.md) Local tests cannot see the family (`heuristic`)
+    - [**R1.9**](branches/R-unit-shift-models.md) Local tests cannot see the family (`derived`)
     - [**R1.10**](branches/R-unit-shift-models.md) An interval of locally square values (`heuristic`)
     - [**R1.11**](branches/R-unit-shift-models.md) Only lengths 2 and 4 (`heuristic`)
     - [**R1.12**](branches/R-unit-shift-models.md) A new member of the family is huge (`heuristic`)
+    - [**R1.13**](branches/R-polynomial-local-blindness.md) Classification of fixed polynomial local square probes (`derived`)
+    - [**R1.14**](branches/R-polynomial-local-blindness.md) Effective cutoff for polynomial local square tests (`derived`)
+    - [**R1.15**](branches/R-polynomial-local-blindness.md) Constructive fixed-prime failure for nonblind probes (`derived`)
+    - [**R1.16**](branches/R-polynomial-local-blindness.md) Sharp affine cutoffs and finite-family consequences (`derived`)
+    - [**R1.17**](branches/R-polynomial-local-blindness.md) Independent exact checks of polynomial probes and affine cutoffs (`computed`)
   - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
     - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
     - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)

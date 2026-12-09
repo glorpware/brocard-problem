@@ -61,12 +61,24 @@ Lean: `Brocard.Quartet.probe_second_difference`.
 - R1.7 (heuristic, scripts removed 2026-12-07), R1.8 (unreviewed): for n ≥ 4, modulo n!
   every admissible root comes from the family, so the divisibility tests cannot tell
   members from non-members.
-- R1.9, R1.10 (unreviewed): the extra condition (4m + 5 square, n ≥ 9), and a whole run of
-  related values (n ≥ 24), hold at every prime up to n.
+- R1.10 (unreviewed): a whole run of related values (n ≥ 24) holds at every prime up to n.
 - R1.11 (unreviewed): only products of 2 (adding 1/4) or 4 (adding 1) consecutive numbers
   give such polynomial identities.
 - R1.12 (unreviewed): a new solution inside the family would have t above 10^3000 (Habsieger's bound,
   source not read).
+
+### R1.9 Local tests cannot see the four-factor family
+
+Plain statement: for every n ≥ 9 and every integer m with n! dividing m² − 1,
+the integer 4m + 5 is a square in Z_p for every prime p ≤ n, equivalently
+modulo every positive power of each such prime. The least eventual cutoff is 9.
+
+Proof idea: the primitive affine probe has endpoint squares 9 and 1. R1.16
+shows that its only exceptional odd prime is 3, requiring v₃(n!) ≥ 3;
+this first holds at n = 9. The dyadic condition holds for every odd m.
+At n = 8, m = 40321 is admissible but 4m + 5 ≡ 18 modulo 27 is not a square.
+The written proof passed independent AI review.
+[Full classification, proof and evidence](R-polynomial-local-blindness.md)
 
 ## R2 The least multiplier and exact exponents
 

@@ -1,0 +1,72 @@
+{
+  "base_commit": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d",
+  "branch": "research/R1-polynomial-local-blindness",
+  "computation_report_review": {
+    "outcome": "passed",
+    "reviewer": "OpenAI ChatGPT subagent computations",
+    "scope": "R1.17 prose against scripts and certificate"
+  },
+  "date": "2026-12-09",
+  "independent_certificate_verifier": {
+    "accepted_nonzero": 505,
+    "accepted_residue_checks": 236462,
+    "affine_probes": 47,
+    "affine_residue_checks": 5836520,
+    "counterexample_witnesses": 16301,
+    "exit_status": 0,
+    "total_polynomials": 16807,
+    "zero": 1
+  },
+  "lean_auxiliary": {
+    "axiom_audit_succeeded": false,
+    "blocker": "Compiled Mathlib modules unavailable after cache preparation hit disk capacity; offline attempt reports unknown module prefix Mathlib.",
+    "claim_status": "draft/unverified",
+    "exit_status": 1,
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "toolchain": "leanprover/lean4:v4.24.0",
+    "verified_declarations": 0
+  },
+  "mathematical_review": {
+    "human_review": false,
+    "outcome": "passed",
+    "reviewer": "OpenAI ChatGPT subagent scout_analytic",
+    "scope": [
+      "R1.9",
+      "R1.13",
+      "R1.14",
+      "R1.15",
+      "R1.16"
+    ]
+  },
+  "mypy": {
+    "exit_status": 0,
+    "source_files": 70
+  },
+  "project_checker": {
+    "errors": 0,
+    "exit_status": 0,
+    "warnings": 0
+  },
+  "pytest": {
+    "exit_status": 0,
+    "passed": 75,
+    "version": "9.2.0"
+  },
+  "python_version": "3.14.6",
+  "ruff_check": {
+    "exit_status": 0
+  },
+  "ruff_format": {
+    "exit_status": 0,
+    "formatted_files": 202
+  },
+  "sha256": {
+    "branches/R-polynomial-local-blindness.md": "cc9d03852f1c97df4e15f621cbe434034664bc8643eba9f61af264721f1090fa",
+    "docs/certificates/r1-polynomial-local-blindness.json": "7f19dda23c7f50064eb5b5729dbf5542c67e980a626dbf950275a52cf73e7cdb",
+    "docs/reviews/R1-lean-auxiliary-build.txt": "49bad191822e68f9387465824841105548104522542eb3b0e34a37444f9e81e0",
+    "docs/reviews/R1-polynomial-local-blindness.md": "c37f7da2558350702178b301ac63f32bccc4002848cb0a9d6e233468977112ec",
+    "lean/PolynomialLocalBlindness.lean": "ab0a6f7b7a47341c56c42bd8a7269c66c2b9b6965df57c08ab3c624258cc399b",
+    "scripts/unit_shift/polynomial_probe_scan.py": "ec4a5eb3b5d6d2069951cddcc5b815c92574fbd1b15e3ee381a264ebfceb34b8",
+    "scripts/unit_shift/polynomial_probe_verify.py": "55707b54b8ec68eae9c355601548480c88276c7c000bc35d1de0e528a75cec4f"
+  }
+}

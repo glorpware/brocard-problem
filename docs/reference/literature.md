@@ -307,3 +307,19 @@ For task 14 (E1.6):
 - L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
+
+### Sources read for polynomial local square probes (R1, 2026-12-09)
+
+- L135. Keith Conrad, *Hensel's Lemma*, Example 2.9, p. 4, and Theorem 4.5,
+  p. 7. The author-hosted text was opened independently by the drafting agent,
+  reviewing agent and integrating agent. These statements give the unit-square
+  criteria at odd primes and at 2. R1.13–R1.16 are deductions written and
+  reviewed in this repository; they are not attributed to Conrad.
+  [Primary text](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf)
+- Mathlib v4.24.0, `Polynomial.sub_dvd_eval_sub` in
+  [Algebra/Polynomial/Div.lean](https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/Algebra/Polynomial/Div.lean),
+  and `padic_polynomial_dist`/`hensels_lemma` in
+  [NumberTheory/Padics/Hensel.lean](https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/NumberTheory/Padics/Hensel.lean).
+  The pinned definitions were inspected for reuse. The standalone helper
+  source covers only auxiliary algebraic statements; it is not a
+  formalization of the p-adic classification.

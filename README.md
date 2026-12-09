@@ -48,6 +48,18 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Classification of fixed polynomial local tests (R1, derived).** Write
+  $F(X)=(X-s)^{r_s}G_s(X)$, $G_s(s)\ne0$, at $s=1,-1$.
+  For a nonzero integer polynomial, every candidate satisfying
+  $n!\mid m^2-1$ eventually makes $F(m)$ a square in every
+  $\mathbb Z_p$, $p\le n$, exactly when both orders are even and
+  both leading values are positive integer squares. The proof gives
+  effective cutoffs and a constructive converse. Primitive affine
+  probes have exact cutoffs; the one for $4m+5$ is 9.
+  Two independent implementations agree on 16,807 polynomials and
+  47 affine probes. The results use no abc and do not classify Brown pairs.
+  [Proofs, finite ranges and review](branches/R-polynomial-local-blindness.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size
@@ -209,7 +221,8 @@ for verification scope and reproduction commands.
 - **Shift 1 (branch R):** formalized: a product of four consecutive integers plus 1 is a
   square (the three known solutions have this form); if every prime exponent of n! is
   matched exactly, the leftover factor is 1 or at least the next prime after n. For n ≥ 9
-  local tests at primes up to n cannot distinguish the four-factor family (unreviewed).
+  local tests at primes up to n cannot distinguish the four-factor family
+  (R1.9, derived; generalized by R1.13–R1.16).
 - **Elsewhere (branch S):** another repository states in Lean that a 27-state Turing
   machine halts exactly if there is a further solution (read, not built here).
 - **Other branches:** a refuted approach (D3.3), other models (F) and a list of
