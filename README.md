@@ -125,6 +125,29 @@ The preceding conditional synthesis repeated the full pinned build, axiom audit 
   Brocard with unbounded length. [Proofs and verification](branches/H-even-products.md)
   · [Run record and reproduction](docs/research-h3-2026-12-09.md)
 
+- **Factorial logarithms and dependence (K4, derived/computed).** For each fixed
+  base $b>1$, the normalized discrepancy of $\log_b(n!)\bmod1$ is
+  $O_b(N^{-1/3})$. Relative tolerances $c n^{-\alpha}$ have a proved counting
+  asymptotic when $0<\alpha<1/3$. Consecutive factorial phases have an explicit
+  family of subsequential laws, and adjacent nontrivial proximity events have
+  no natural-density limit. Weighting indices by $1/n$ restores pairwise
+  independence, while longer blocks retain an arithmetic-progression constraint.
+  The final round gives adjacent rectangle error
+  $O_b(N^{-1/3}(\log(2N))^{2/3})$, shrinking horizon-window pair laws for
+  $\alpha<1/6$, and the exact joint law for any finite family of bases.
+  Two independent integer bases have an effective $O(1/\log N)$ discrepancy
+  bound; the faster polynomial bound K4.14 explicitly requires a Diophantine
+  hypothesis. All fixed power-weight regimes are classified, and any exponent
+  sequence $s_N\to1$ gives the same progression-Haar law.
+  Two certified methods reproduce 16 million marginal indicators and a
+  separate 16 million adjacent indicators through $10^6$ starting indices.
+  Written proofs passed independent AI review. Lean checks the exact window
+  and reciprocal-log resonance helpers; the whole-project promotion gate
+  remains pending. These results concern fixed bases and relative windows.
+  [Claims and proofs](branches/K-gamma.md#k4-relative-distance-to-powers-of-a-fixed-base)
+  · [First verification](docs/research/K4-verification.md)
+  · [Final-round verification](docs/research/K4-final-round.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

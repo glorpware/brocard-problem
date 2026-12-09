@@ -4,6 +4,60 @@
 repository**; an unread one is a lead and supports no `published` claim.
 Details of unread entries may contain errors.
 
+## K4 sources inspected on 2026-12-09
+
+The following specific parts were read for the factorial-phase research. This
+does not assert that every proof or result in each source was independently
+reverified. The complete arguments and source roles are in
+[the phase-law note](../research/K4-factorial-phase-laws.md) and
+[the correlation note](../research/K4-adjacent-correlations.md).
+
+- **L97, Diaconis (1977):** Theorems 1 and 3, printed pp. 74–75, for the
+  established factorial Benford context. No novelty is claimed for that result.
+- **L98, Graham–Kolesnik:** Theorem 2.2 and proof, printed p. 8 of the
+  publisher's excerpt; continuous second-derivative estimate used in K4.6.
+- **L99, Montgomery–Vaughan:** Theorem 16.7 (printed p. 8), Theorem F.3
+  (printed p. 396), and Theorem F.5 (printed p. 405), for the derivative
+  estimate, Erdős–Turán inequality, and multidimensional Weyl criterion.
+- **L102, NIST DLMF:** Equation 5.15.1 for the exact trigamma series;
+  §5.11(i)–(ii) for the positive-real signed Stirling remainder used in the
+  independent numerical method. [Trigamma](https://dlmf.nist.gov/5.15.E1) ·
+  [Stirling remainder](https://dlmf.nist.gov/5.11#ii)
+- **L103, Xu (2019):** abstract, preliminaries and Theorem 3.1 in the
+  [published PDF](https://www.sav.sk/journals/uploads/0315143107%20Xu.pdf),
+  for the known rotating negative-exponential family of logarithm phases.
+  K4 derives its own rotation convention and does not use Xu's quantitative rate.
+- **L104, Cai–Hildebrand–Li:** Definition 2.1, Corollary 2.10(ii), Example
+  2.11(2), and Lemma 3.2; factorials have maximal local Benford order one.
+  K4 derives explicit fixed-block laws rather than assuming independent indices.
+- **Python 3.14 Decimal documentation:** the correctly rounded natural
+  logarithm, neighboring representable numbers, and directed contexts used by
+  the numerical certificates. [Specification](https://docs.python.org/3.14/library/decimal.html#decimal.Decimal.ln)
+
+## Additional K4 final-round inputs inspected on 2026-12-09
+
+- **Montgomery–Vaughan, L99:** Theorem E.4, printed p. 363, for the arc
+  majorants/minorants, and Theorem F.10, printed pp. 410–411, for the product
+  minorant. Both statements and the specific construction used here were
+  inspected. K4.10 and K4.13 derive their own finite Fourier inequalities,
+  constants, endpoint extensions and applications.
+- **J. Arias de Reyna (2024), *Explicit van der Corput's d-th derivative
+  estimate*, arXiv:2407.02094v1:** Section 2, Lemma 5 and its proof, printed
+  pp. 4–5, supply an explicit second derivative estimate with coefficient
+  $2(1+\sqrt{1+3\pi/8})/\sqrt\pi<3$.
+  [Versioned primary PDF](https://arxiv.org/pdf/2407.02094v1).
+  K4.12–K4.14 derive the global factorial-sum coefficient 40 and subsequent
+  discrepancy constants; these constants are not quoted as source theorems.
+
+The full derivations and source roles are in
+[K4-quantitative-pairs.md](../research/K4-quantitative-pairs.md) and
+[K4-multiple-bases.md](../research/K4-multiple-bases.md).
+The weighting results use the already reviewed fixed-character K4.6 estimate
+and elementary summation by parts, with those calculations written out in
+[K4-weighted-sampling.md](../research/K4-weighted-sampling.md).
+
+## Reference catalogue
+
 | Key | Reference |
 | --- | --- |
 | L01 | H. Brocard (1876), Question 166, Nouv. Corresp. Math. 2, 287; (1885), Question 1532, Nouv. Ann. Math. 4, 391 |

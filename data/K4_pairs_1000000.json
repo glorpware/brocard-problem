@@ -1,0 +1,3868 @@
+{
+  "schema_version": 1,
+  "claim": "K4.17",
+  "starting_indices": {
+    "first": 1,
+    "last": 1000000
+  },
+  "factorial_indices": {
+    "first": 1,
+    "last": 1000001
+  },
+  "event": "E_b(n,d) and E_b(n+1,d), where E_b(n,d) means exists integer j>=0: abs(b**j-factorial(n)) <= d*factorial(n)",
+  "endpoint_convention": "closed; each factorial uses its own relative window",
+  "bases": [
+    2,
+    3
+  ],
+  "tolerances": [
+    "1/10000",
+    "1/1000",
+    "1/100",
+    "1/20",
+    "1/10",
+    "1/4",
+    "1/2",
+    "3/4"
+  ],
+  "marginal_indicator_comparisons": 16000016,
+  "adjacent_indicator_comparisons": 16000000,
+  "mismatches": 0,
+  "exact_integer_control_starting_through": 256,
+  "stream_encoding": "one uint16 little endian per starting n; bit=8*base_index+tolerance_index, set iff both factorial events hold",
+  "snapshot_grid": "legacy cutoffs and through; floor(2**18*(1+k/64)) and floor(3**11*(1+2*k/64)), 0<=k<=64; only horizons <= through",
+  "methods": {
+    "cumulative": {
+      "decimal_precision": 40,
+      "scale": "100000000000000000000000000000000",
+      "final_log_interval_width_numerator": 1000002,
+      "fallbacks": [
+        [
+          2,
+          2,
+          1,
+          10000
+        ],
+        [
+          2,
+          2,
+          1,
+          1000
+        ],
+        [
+          2,
+          2,
+          1,
+          100
+        ],
+        [
+          2,
+          2,
+          1,
+          20
+        ],
+        [
+          2,
+          2,
+          1,
+          10
+        ],
+        [
+          2,
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    "stirling": {
+      "decimal_precision": 40,
+      "anchor": 128,
+      "remainder_bound": "0 < R(n) < 1/(1188*n**9)",
+      "max_log_interval_width": "1.763523473341144E-22",
+      "fallbacks": [
+        [
+          2,
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          3,
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "marginal_stream_sha256": {
+    "cumulative": "ed2b05d6ffe3d67e7310ae64350b2040a32f1ccac8c28fbaf0c48a73fc136415",
+    "stirling": "ed2b05d6ffe3d67e7310ae64350b2040a32f1ccac8c28fbaf0c48a73fc136415"
+  },
+  "pair_stream_sha256": {
+    "cumulative": "300a7392ba49d3aed8dded27c6adb32d2e1c5d25fd72eddbf94af326decaf8ea",
+    "stirling": "300a7392ba49d3aed8dded27c6adb32d2e1c5d25fd72eddbf94af326decaf8ea"
+  },
+  "snapshots": [
+    {
+      "last_starting_index": 1000,
+      "last_factorial_index": 1001,
+      "counts": {
+        "base_2": [
+          1,
+          1,
+          7,
+          23,
+          75,
+          541,
+          1000,
+          1000
+        ],
+        "base_3": [
+          0,
+          0,
+          0,
+          5,
+          28,
+          227,
+          1000,
+          1000
+        ]
+      },
+      "cumulative_pair_sha256": "8b250874f4648786f016f56b6890d7003e824c45f09b663a0aeca8f79a1adb81",
+      "stirling_pair_sha256": "8b250874f4648786f016f56b6890d7003e824c45f09b663a0aeca8f79a1adb81"
+    },
+    {
+      "last_starting_index": 10000,
+      "last_factorial_index": 10001,
+      "counts": {
+        "base_2": [
+          1,
+          1,
+          14,
+          238,
+          943,
+          5543,
+          10000,
+          10000
+        ],
+        "base_3": [
+          0,
+          0,
+          2,
+          85,
+          340,
+          2347,
+          10000,
+          10000
+        ]
+      },
+      "cumulative_pair_sha256": "406c53db3eec496e0abfa8aa3044bc7d0a3aa83f700da19356edc654e4578a69",
+      "stirling_pair_sha256": "406c53db3eec496e0abfa8aa3044bc7d0a3aa83f700da19356edc654e4578a69"
+    },
+    {
+      "last_starting_index": 100000,
+      "last_factorial_index": 100001,
+      "counts": {
+        "base_2": [
+          1,
+          1,
+          83,
+          1925,
+          7699,
+          53934,
+          100000,
+          100000
+        ],
+        "base_3": [
+          0,
+          0,
+          19,
+          736,
+          3114,
+          21487,
+          100000,
+          100000
+        ]
+      },
+      "cumulative_pair_sha256": "308d7c8e9db0023f1ad0f467096414c24b95b587daf41e7af0249540b56c0e1b",
+      "stirling_pair_sha256": "308d7c8e9db0023f1ad0f467096414c24b95b587daf41e7af0249540b56c0e1b"
+    },
+    {
+      "last_starting_index": 177147,
+      "last_factorial_index": 177148,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15561,
+          96873,
+          177147,
+          177147
+        ],
+        "base_3": [
+          0,
+          0,
+          44,
+          1475,
+          6070,
+          39353,
+          177147,
+          177147
+        ]
+      },
+      "cumulative_pair_sha256": "79f3e8d1dcef0f1dc131cd7a7042505ffbd6fa98461d49f6f8d022bb11598117",
+      "stirling_pair_sha256": "79f3e8d1dcef0f1dc131cd7a7042505ffbd6fa98461d49f6f8d022bb11598117"
+    },
+    {
+      "last_starting_index": 182682,
+      "last_factorial_index": 182683,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15561,
+          99472,
+          182682,
+          182682
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          1870,
+          6934,
+          41837,
+          182682,
+          182682
+        ]
+      },
+      "cumulative_pair_sha256": "854cdf4b1f1b74210395e151a87e320c41c5cd55ee37a3e7ca486f14f41b7fa1",
+      "stirling_pair_sha256": "854cdf4b1f1b74210395e151a87e320c41c5cd55ee37a3e7ca486f14f41b7fa1"
+    },
+    {
+      "last_starting_index": 188218,
+      "last_factorial_index": 188219,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15561,
+          102124,
+          188218,
+          188218
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2140,
+          7719,
+          44177,
+          188218,
+          188218
+        ]
+      },
+      "cumulative_pair_sha256": "745648572816f09cd4a37c998a93aff51a77abaf7a8373587bcbe09e5fe93760",
+      "stirling_pair_sha256": "745648572816f09cd4a37c998a93aff51a77abaf7a8373587bcbe09e5fe93760"
+    },
+    {
+      "last_starting_index": 193754,
+      "last_factorial_index": 193755,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15561,
+          104760,
+          193754,
+          193754
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2268,
+          8357,
+          46381,
+          193754,
+          193754
+        ]
+      },
+      "cumulative_pair_sha256": "7c3f2a3694544e51b098e32ce1b32569a86c2016ee14da575692f701b2e383d4",
+      "stirling_pair_sha256": "7c3f2a3694544e51b098e32ce1b32569a86c2016ee14da575692f701b2e383d4"
+    },
+    {
+      "last_starting_index": 199290,
+      "last_factorial_index": 199291,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15561,
+          107374,
+          199290,
+          199290
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          8853,
+          48429,
+          199290,
+          199290
+        ]
+      },
+      "cumulative_pair_sha256": "95b1548dc1ff9ca170ef8401640be9a393ee16a00c8b7570dcb73e0bd67c3258",
+      "stirling_pair_sha256": "95b1548dc1ff9ca170ef8401640be9a393ee16a00c8b7570dcb73e0bd67c3258"
+    },
+    {
+      "last_starting_index": 204826,
+      "last_factorial_index": 204827,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15561,
+          110002,
+          204826,
+          204826
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9207,
+          50324,
+          204826,
+          204826
+        ]
+      },
+      "cumulative_pair_sha256": "216d923f59d8ca22de5ff0e0cb3a6167380da7b01f2db37227c68898fe8ecd8a",
+      "stirling_pair_sha256": "216d923f59d8ca22de5ff0e0cb3a6167380da7b01f2db37227c68898fe8ecd8a"
+    },
+    {
+      "last_starting_index": 210362,
+      "last_factorial_index": 210363,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15561,
+          112580,
+          210362,
+          210362
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9425,
+          52084,
+          210362,
+          210362
+        ]
+      },
+      "cumulative_pair_sha256": "9450f3a5f08677076038a45121c9f01d87ce08532af8d8011e39729c1866e43d",
+      "stirling_pair_sha256": "9450f3a5f08677076038a45121c9f01d87ce08532af8d8011e39729c1866e43d"
+    },
+    {
+      "last_starting_index": 215897,
+      "last_factorial_index": 215898,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15570,
+          115213,
+          215897,
+          215897
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9484,
+          53728,
+          215897,
+          215897
+        ]
+      },
+      "cumulative_pair_sha256": "b7fcc58209db80b96b49f15fa5a7f9aec4faa4b297c3b1aa1767b2f675c50de2",
+      "stirling_pair_sha256": "b7fcc58209db80b96b49f15fa5a7f9aec4faa4b297c3b1aa1767b2f675c50de2"
+    },
+    {
+      "last_starting_index": 221433,
+      "last_factorial_index": 221434,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          15740,
+          117858,
+          221433,
+          221433
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          55231,
+          221433,
+          221433
+        ]
+      },
+      "cumulative_pair_sha256": "0f818139132e0eb77e5c1245392b6237c30d367a2bb3e1348769bb016f2d40ce",
+      "stirling_pair_sha256": "0f818139132e0eb77e5c1245392b6237c30d367a2bb3e1348769bb016f2d40ce"
+    },
+    {
+      "last_starting_index": 226969,
+      "last_factorial_index": 226970,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          16096,
+          120688,
+          226969,
+          226969
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          56613,
+          226969,
+          226969
+        ]
+      },
+      "cumulative_pair_sha256": "23a6ca2ea7fe29976529a3101d87f93dfaabaaed522fb7b6b67b1601863eb7b2",
+      "stirling_pair_sha256": "23a6ca2ea7fe29976529a3101d87f93dfaabaaed522fb7b6b67b1601863eb7b2"
+    },
+    {
+      "last_starting_index": 232505,
+      "last_factorial_index": 232506,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3904,
+          16616,
+          123715,
+          232505,
+          232505
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          57869,
+          232505,
+          232505
+        ]
+      },
+      "cumulative_pair_sha256": "1242127727b0f29ccde4260782612c36b82ded8a6ce78e27075bd02cc3693367",
+      "stirling_pair_sha256": "1242127727b0f29ccde4260782612c36b82ded8a6ce78e27075bd02cc3693367"
+    },
+    {
+      "last_starting_index": 238041,
+      "last_factorial_index": 238042,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          3906,
+          17334,
+          126914,
+          238041,
+          238041
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          59025,
+          238041,
+          238041
+        ]
+      },
+      "cumulative_pair_sha256": "51594327cb05425103c772076c939eed1c2d1e53c63950336208c684b78c418e",
+      "stirling_pair_sha256": "51594327cb05425103c772076c939eed1c2d1e53c63950336208c684b78c418e"
+    },
+    {
+      "last_starting_index": 243577,
+      "last_factorial_index": 243578,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          4021,
+          18248,
+          130332,
+          243577,
+          243577
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          60041,
+          243577,
+          243577
+        ]
+      },
+      "cumulative_pair_sha256": "ab3e5ad1a6d475bb07cf885bfe4c58513283232b3cde2bc87a22fff17952e18e",
+      "stirling_pair_sha256": "ab3e5ad1a6d475bb07cf885bfe4c58513283232b3cde2bc87a22fff17952e18e"
+    },
+    {
+      "last_starting_index": 249112,
+      "last_factorial_index": 249113,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          4342,
+          19348,
+          133909,
+          249112,
+          249112
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          60955,
+          249112,
+          249112
+        ]
+      },
+      "cumulative_pair_sha256": "d02ff6e3cd63a14a9da7ddb5326286b877d5cbfd3e8f8cbb999447cace433084",
+      "stirling_pair_sha256": "d02ff6e3cd63a14a9da7ddb5326286b877d5cbfd3e8f8cbb999447cace433084"
+    },
+    {
+      "last_starting_index": 254648,
+      "last_factorial_index": 254649,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          178,
+          4826,
+          20643,
+          137680,
+          254648,
+          254648
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          61755,
+          254648,
+          254648
+        ]
+      },
+      "cumulative_pair_sha256": "29632b7959e536019ce23502f87b8a8221628114d601a0cab37707a699fd7291",
+      "stirling_pair_sha256": "29632b7959e536019ce23502f87b8a8221628114d601a0cab37707a699fd7291"
+    },
+    {
+      "last_starting_index": 260184,
+      "last_factorial_index": 260185,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          207,
+          5473,
+          22095,
+          141610,
+          260184,
+          260184
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          62395,
+          260184,
+          260184
+        ]
+      },
+      "cumulative_pair_sha256": "b8d6a7cf36bd15678a097179957736f82c852e9223d4d42f0aa271bc847e4d0b",
+      "stirling_pair_sha256": "b8d6a7cf36bd15678a097179957736f82c852e9223d4d42f0aa271bc847e4d0b"
+    },
+    {
+      "last_starting_index": 262144,
+      "last_factorial_index": 262145,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          248,
+          5721,
+          22597,
+          142896,
+          262144,
+          262144
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          62611,
+          262144,
+          262144
+        ]
+      },
+      "cumulative_pair_sha256": "66f1d0c4eb5524dba08553378743b4d23c574f185b04a74da736dfe1e6de70ec",
+      "stirling_pair_sha256": "66f1d0c4eb5524dba08553378743b4d23c574f185b04a74da736dfe1e6de70ec"
+    },
+    {
+      "last_starting_index": 265720,
+      "last_factorial_index": 265721,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          310,
+          6175,
+          23541,
+          145347,
+          265720,
+          265720
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          62992,
+          265720,
+          265720
+        ]
+      },
+      "cumulative_pair_sha256": "4d1632f95fdc8eb603141e1a82d637476eb53bd22acd9aae76315a086943dc64",
+      "stirling_pair_sha256": "4d1632f95fdc8eb603141e1a82d637476eb53bd22acd9aae76315a086943dc64"
+    },
+    {
+      "last_starting_index": 266240,
+      "last_factorial_index": 266241,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          317,
+          6236,
+          23682,
+          145724,
+          266240,
+          266240
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          63044,
+          266240,
+          266240
+        ]
+      },
+      "cumulative_pair_sha256": "371a406fb4f3362c486b0dba93b7f234915f2b6d7d135a3fa1761a0d369c366c",
+      "stirling_pair_sha256": "371a406fb4f3362c486b0dba93b7f234915f2b6d7d135a3fa1761a0d369c366c"
+    },
+    {
+      "last_starting_index": 270336,
+      "last_factorial_index": 270337,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          6699,
+          24738,
+          148600,
+          270336,
+          270336
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          63403,
+          270336,
+          270336
+        ]
+      },
+      "cumulative_pair_sha256": "32f02c2bc0d4474e28baec0f64ceb7b5f2140d86e362d973c7bab42c25340eed",
+      "stirling_pair_sha256": "32f02c2bc0d4474e28baec0f64ceb7b5f2140d86e362d973c7bab42c25340eed"
+    },
+    {
+      "last_starting_index": 271256,
+      "last_factorial_index": 271257,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          6786,
+          24957,
+          149237,
+          271256,
+          271256
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          63476,
+          271256,
+          271256
+        ]
+      },
+      "cumulative_pair_sha256": "7cc2a938a0dc8fb97a759fd3b77c263009b3c590a9fef34fce86c9fb14b2d4ce",
+      "stirling_pair_sha256": "7cc2a938a0dc8fb97a759fd3b77c263009b3c590a9fef34fce86c9fb14b2d4ce"
+    },
+    {
+      "last_starting_index": 274432,
+      "last_factorial_index": 274433,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7059,
+          25699,
+          151397,
+          274432,
+          274432
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          63707,
+          274432,
+          274432
+        ]
+      },
+      "cumulative_pair_sha256": "137b09cb1b0d5be65fb3e73c0d3bf7c55def52b26ef24840d036f0b4bf42f5cb",
+      "stirling_pair_sha256": "137b09cb1b0d5be65fb3e73c0d3bf7c55def52b26ef24840d036f0b4bf42f5cb"
+    },
+    {
+      "last_starting_index": 276792,
+      "last_factorial_index": 276793,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7228,
+          26210,
+          152971,
+          276792,
+          276792
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          63887,
+          276792,
+          276792
+        ]
+      },
+      "cumulative_pair_sha256": "c8b75df5bc406c2bb1d8afbb59922e7f646ed21d384afb2617cee237dce416ac",
+      "stirling_pair_sha256": "c8b75df5bc406c2bb1d8afbb59922e7f646ed21d384afb2617cee237dce416ac"
+    },
+    {
+      "last_starting_index": 278528,
+      "last_factorial_index": 278529,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7340,
+          26571,
+          154113,
+          278528,
+          278528
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          63981,
+          278528,
+          278528
+        ]
+      },
+      "cumulative_pair_sha256": "91e4f1eada1948dbf73d2800888481c26928747c3062f5b3b01eba4d4bd49a41",
+      "stirling_pair_sha256": "91e4f1eada1948dbf73d2800888481c26928747c3062f5b3b01eba4d4bd49a41"
+    },
+    {
+      "last_starting_index": 282328,
+      "last_factorial_index": 282329,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7528,
+          27302,
+          156539,
+          282328,
+          282328
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64163,
+          282328,
+          282328
+        ]
+      },
+      "cumulative_pair_sha256": "f83b5026c903d494c6d22bfc7b67768ce72faa0ef628e26f085c93db2c915e70",
+      "stirling_pair_sha256": "f83b5026c903d494c6d22bfc7b67768ce72faa0ef628e26f085c93db2c915e70"
+    },
+    {
+      "last_starting_index": 282624,
+      "last_factorial_index": 282625,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7539,
+          27357,
+          156725,
+          282624,
+          282624
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64177,
+          282624,
+          282624
+        ]
+      },
+      "cumulative_pair_sha256": "36a52725528a0276a728f7393892a8871138bac600ed81d0715293933dc26650",
+      "stirling_pair_sha256": "36a52725528a0276a728f7393892a8871138bac600ed81d0715293933dc26650"
+    },
+    {
+      "last_starting_index": 286720,
+      "last_factorial_index": 286721,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7646,
+          28063,
+          159250,
+          286720,
+          286720
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64289,
+          286720,
+          286720
+        ]
+      },
+      "cumulative_pair_sha256": "eed6bb7802a70147764c4f6632eb89ded9ea47673cccf5c12a98a0a17cf02af3",
+      "stirling_pair_sha256": "eed6bb7802a70147764c4f6632eb89ded9ea47673cccf5c12a98a0a17cf02af3"
+    },
+    {
+      "last_starting_index": 287863,
+      "last_factorial_index": 287864,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7667,
+          28245,
+          159941,
+          287863,
+          287863
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64318,
+          287863,
+          287863
+        ]
+      },
+      "cumulative_pair_sha256": "ac1c8197ff1e28e589a084f355804e1f2c85f945f2d1a7f91642c1a8ed74f3c0",
+      "stirling_pair_sha256": "ac1c8197ff1e28e589a084f355804e1f2c85f945f2d1a7f91642c1a8ed74f3c0"
+    },
+    {
+      "last_starting_index": 290816,
+      "last_factorial_index": 290817,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          28684,
+          161712,
+          290816,
+          290816
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64389,
+          290816,
+          290816
+        ]
+      },
+      "cumulative_pair_sha256": "1f4228953d4a6d1d313a8c85e7de3a137222b3467882b379a1314939991e9456",
+      "stirling_pair_sha256": "1f4228953d4a6d1d313a8c85e7de3a137222b3467882b379a1314939991e9456"
+    },
+    {
+      "last_starting_index": 293399,
+      "last_factorial_index": 293400,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          29029,
+          163215,
+          293399,
+          293399
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64423,
+          293399,
+          293399
+        ]
+      },
+      "cumulative_pair_sha256": "d88ebc66e5924f407a3e7a5e58029c1119db04b4272b30b861faf6ada3ff5414",
+      "stirling_pair_sha256": "d88ebc66e5924f407a3e7a5e58029c1119db04b4272b30b861faf6ada3ff5414"
+    },
+    {
+      "last_starting_index": 294912,
+      "last_factorial_index": 294913,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          29198,
+          164086,
+          294912,
+          294912
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          294912,
+          294912
+        ]
+      },
+      "cumulative_pair_sha256": "ba84bf99114b04769f4184afe4798109af5b3ea3d3db30bf518ebc1ed7165ecd",
+      "stirling_pair_sha256": "ba84bf99114b04769f4184afe4798109af5b3ea3d3db30bf518ebc1ed7165ecd"
+    },
+    {
+      "last_starting_index": 298935,
+      "last_factorial_index": 298936,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          29646,
+          166335,
+          298935,
+          298935
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          298935,
+          298935
+        ]
+      },
+      "cumulative_pair_sha256": "4ec8860ade6d1d4c7c99c3aefa226655b5f7887a62dc2c555951fd9cb49378a0",
+      "stirling_pair_sha256": "4ec8860ade6d1d4c7c99c3aefa226655b5f7887a62dc2c555951fd9cb49378a0"
+    },
+    {
+      "last_starting_index": 299008,
+      "last_factorial_index": 299009,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          29652,
+          166374,
+          299008,
+          299008
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          299008,
+          299008
+        ]
+      },
+      "cumulative_pair_sha256": "59d4c64ec7ef01b24974bef67541cfda68fe2090237af8e14c69b4668f450250",
+      "stirling_pair_sha256": "59d4c64ec7ef01b24974bef67541cfda68fe2090237af8e14c69b4668f450250"
+    },
+    {
+      "last_starting_index": 303104,
+      "last_factorial_index": 303105,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          29997,
+          168582,
+          303104,
+          303104
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          303104,
+          303104
+        ]
+      },
+      "cumulative_pair_sha256": "ee97276bca7ec9720ba6372ee3556a0ea0220893bcf128afff46dae6ebef46f9",
+      "stirling_pair_sha256": "ee97276bca7ec9720ba6372ee3556a0ea0220893bcf128afff46dae6ebef46f9"
+    },
+    {
+      "last_starting_index": 304471,
+      "last_factorial_index": 304472,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30104,
+          169297,
+          304471,
+          304471
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          304471,
+          304471
+        ]
+      },
+      "cumulative_pair_sha256": "2f9a7b3178324b9a24bc6e131cf15b2ab411dab3d1368110f8be8aa43528b557",
+      "stirling_pair_sha256": "2f9a7b3178324b9a24bc6e131cf15b2ab411dab3d1368110f8be8aa43528b557"
+    },
+    {
+      "last_starting_index": 307200,
+      "last_factorial_index": 307201,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30300,
+          170692,
+          307200,
+          307200
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          307200,
+          307200
+        ]
+      },
+      "cumulative_pair_sha256": "d94f8eececde742ea5d2a4b2bb29c4e365662f2fe2e45d5a24dee11050f0aa33",
+      "stirling_pair_sha256": "d94f8eececde742ea5d2a4b2bb29c4e365662f2fe2e45d5a24dee11050f0aa33"
+    },
+    {
+      "last_starting_index": 310007,
+      "last_factorial_index": 310008,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30449,
+          172112,
+          310007,
+          310007
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          310007,
+          310007
+        ]
+      },
+      "cumulative_pair_sha256": "69b1be272b3b2142cc376f3ff4ea18d382db6a8d03ab3cabbb53751dd5c7637b",
+      "stirling_pair_sha256": "69b1be272b3b2142cc376f3ff4ea18d382db6a8d03ab3cabbb53751dd5c7637b"
+    },
+    {
+      "last_starting_index": 311296,
+      "last_factorial_index": 311297,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30510,
+          172750,
+          311296,
+          311296
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          311296,
+          311296
+        ]
+      },
+      "cumulative_pair_sha256": "6175fd9ec7c2195a7ae830f1528d037bedcbb23d4b66ab1871fd2d2c74db4bb4",
+      "stirling_pair_sha256": "6175fd9ec7c2195a7ae830f1528d037bedcbb23d4b66ab1871fd2d2c74db4bb4"
+    },
+    {
+      "last_starting_index": 315392,
+      "last_factorial_index": 315393,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30663,
+          174715,
+          315392,
+          315392
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          315392,
+          315392
+        ]
+      },
+      "cumulative_pair_sha256": "5b1e1c9cc4f0376dd714935982a7d405229ac9794c12c39ed132188c4d91d1e0",
+      "stirling_pair_sha256": "5b1e1c9cc4f0376dd714935982a7d405229ac9794c12c39ed132188c4d91d1e0"
+    },
+    {
+      "last_starting_index": 315543,
+      "last_factorial_index": 315544,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30667,
+          174785,
+          315543,
+          315543
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          315543,
+          315543
+        ]
+      },
+      "cumulative_pair_sha256": "8a80f179599aa0a4fd58afaee2543a380835be2994ac7e926533bdd937a7b323",
+      "stirling_pair_sha256": "8a80f179599aa0a4fd58afaee2543a380835be2994ac7e926533bdd937a7b323"
+    },
+    {
+      "last_starting_index": 319488,
+      "last_factorial_index": 319489,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30717,
+          176635,
+          319488,
+          319488
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64430,
+          319488,
+          319488
+        ]
+      },
+      "cumulative_pair_sha256": "af37995964facad19d9936790482c9fe6c33c0cdb80839f0ad730e2866ecb0c0",
+      "stirling_pair_sha256": "af37995964facad19d9936790482c9fe6c33c0cdb80839f0ad730e2866ecb0c0"
+    },
+    {
+      "last_starting_index": 321078,
+      "last_factorial_index": 321079,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          177378,
+          321078,
+          321078
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64436,
+          321078,
+          321078
+        ]
+      },
+      "cumulative_pair_sha256": "be6f79b6e8c3e32b51308c98598458709b3ad92734bf3e3a68d2a4f5e6751f94",
+      "stirling_pair_sha256": "be6f79b6e8c3e32b51308c98598458709b3ad92734bf3e3a68d2a4f5e6751f94"
+    },
+    {
+      "last_starting_index": 323584,
+      "last_factorial_index": 323585,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          178548,
+          323584,
+          323584
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64459,
+          323584,
+          323584
+        ]
+      },
+      "cumulative_pair_sha256": "4c7931ae1ddac9f5edebf5c5809e905d64ca4c610c0c5d70835335084b345edc",
+      "stirling_pair_sha256": "4c7931ae1ddac9f5edebf5c5809e905d64ca4c610c0c5d70835335084b345edc"
+    },
+    {
+      "last_starting_index": 326614,
+      "last_factorial_index": 326615,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          180000,
+          326614,
+          326614
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64509,
+          326614,
+          326614
+        ]
+      },
+      "cumulative_pair_sha256": "6e334d7dfd7c3892a7c4a1a405216f8ec347c1d9d24d15976e3599c4a3d7f018",
+      "stirling_pair_sha256": "6e334d7dfd7c3892a7c4a1a405216f8ec347c1d9d24d15976e3599c4a3d7f018"
+    },
+    {
+      "last_starting_index": 327680,
+      "last_factorial_index": 327681,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          180502,
+          327680,
+          327680
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64534,
+          327680,
+          327680
+        ]
+      },
+      "cumulative_pair_sha256": "fed7352efa3d4aadea2cbad54e7ddbbf39f74e649233b152b82b02d20b18bd39",
+      "stirling_pair_sha256": "fed7352efa3d4aadea2cbad54e7ddbbf39f74e649233b152b82b02d20b18bd39"
+    },
+    {
+      "last_starting_index": 331776,
+      "last_factorial_index": 331777,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          182386,
+          331776,
+          331776
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64659,
+          331776,
+          331776
+        ]
+      },
+      "cumulative_pair_sha256": "7c44373c68dc27e1f5228934bd5e1941d552a73e9bfd6d4653869cb2e6fc6e95",
+      "stirling_pair_sha256": "7c44373c68dc27e1f5228934bd5e1941d552a73e9bfd6d4653869cb2e6fc6e95"
+    },
+    {
+      "last_starting_index": 332150,
+      "last_factorial_index": 332151,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          182566,
+          332150,
+          332150
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64662,
+          332150,
+          332150
+        ]
+      },
+      "cumulative_pair_sha256": "f454ff0b27098f27da51fa60e7634b20ffade415304342c6d2f9220d221e9c89",
+      "stirling_pair_sha256": "f454ff0b27098f27da51fa60e7634b20ffade415304342c6d2f9220d221e9c89"
+    },
+    {
+      "last_starting_index": 335872,
+      "last_factorial_index": 335873,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          184356,
+          335872,
+          335872
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64820,
+          335872,
+          335872
+        ]
+      },
+      "cumulative_pair_sha256": "ebefdf5d0268b15bfe3e2000d9e198d6aaf205881908d528176e9637254a9dea",
+      "stirling_pair_sha256": "ebefdf5d0268b15bfe3e2000d9e198d6aaf205881908d528176e9637254a9dea"
+    },
+    {
+      "last_starting_index": 337686,
+      "last_factorial_index": 337687,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          185214,
+          337686,
+          337686
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          64914,
+          337686,
+          337686
+        ]
+      },
+      "cumulative_pair_sha256": "3c502211ec901f9fb3fd102644c883b4748a790f266a9079e7589261aee3799c",
+      "stirling_pair_sha256": "3c502211ec901f9fb3fd102644c883b4748a790f266a9079e7589261aee3799c"
+    },
+    {
+      "last_starting_index": 339968,
+      "last_factorial_index": 339969,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          186292,
+          339968,
+          339968
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          65037,
+          339968,
+          339968
+        ]
+      },
+      "cumulative_pair_sha256": "71c7fa050de0e2cf25635fb8a8ef8c9a4830e1d41d0d1fdf17a22d04c1ee5461",
+      "stirling_pair_sha256": "71c7fa050de0e2cf25635fb8a8ef8c9a4830e1d41d0d1fdf17a22d04c1ee5461"
+    },
+    {
+      "last_starting_index": 343222,
+      "last_factorial_index": 343223,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          187822,
+          343222,
+          343222
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          65218,
+          343222,
+          343222
+        ]
+      },
+      "cumulative_pair_sha256": "dd5b4e8e981639212d088db6d2dfe51b36c79db0b7c206b6c753ddc720e7bf3a",
+      "stirling_pair_sha256": "dd5b4e8e981639212d088db6d2dfe51b36c79db0b7c206b6c753ddc720e7bf3a"
+    },
+    {
+      "last_starting_index": 344064,
+      "last_factorial_index": 344065,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          188222,
+          344064,
+          344064
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          65275,
+          344064,
+          344064
+        ]
+      },
+      "cumulative_pair_sha256": "1ff42f287080ae97d004f71614050bedaa6db13e96ca988dbb5564f8ee25b663",
+      "stirling_pair_sha256": "1ff42f287080ae97d004f71614050bedaa6db13e96ca988dbb5564f8ee25b663"
+    },
+    {
+      "last_starting_index": 348160,
+      "last_factorial_index": 348161,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          190188,
+          348160,
+          348160
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          65590,
+          348160,
+          348160
+        ]
+      },
+      "cumulative_pair_sha256": "97c35b630a8487111f84a1cde37ac609e32b44bb0cff57c824f70e7425544ac5",
+      "stirling_pair_sha256": "97c35b630a8487111f84a1cde37ac609e32b44bb0cff57c824f70e7425544ac5"
+    },
+    {
+      "last_starting_index": 348758,
+      "last_factorial_index": 348759,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          190474,
+          348758,
+          348758
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          65637,
+          348758,
+          348758
+        ]
+      },
+      "cumulative_pair_sha256": "4649a67b63e4eec686c83fae24c35ceafb171b090b0ca6c63c91238c3dc878e7",
+      "stirling_pair_sha256": "4649a67b63e4eec686c83fae24c35ceafb171b090b0ca6c63c91238c3dc878e7"
+    },
+    {
+      "last_starting_index": 352256,
+      "last_factorial_index": 352257,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          192120,
+          352256,
+          352256
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          65925,
+          352256,
+          352256
+        ]
+      },
+      "cumulative_pair_sha256": "3896a1cb47191891ab8df2d5ab4f682392ec6967c73fba07bba91d76c4225953",
+      "stirling_pair_sha256": "3896a1cb47191891ab8df2d5ab4f682392ec6967c73fba07bba91d76c4225953"
+    },
+    {
+      "last_starting_index": 354294,
+      "last_factorial_index": 354295,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          193089,
+          354294,
+          354294
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          66112,
+          354294,
+          354294
+        ]
+      },
+      "cumulative_pair_sha256": "1d10a27cf75abb979e28f1f802ce335daa046eef7bf0659a0c774237cd77e1fa",
+      "stirling_pair_sha256": "1d10a27cf75abb979e28f1f802ce335daa046eef7bf0659a0c774237cd77e1fa"
+    },
+    {
+      "last_starting_index": 356352,
+      "last_factorial_index": 356353,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          194061,
+          356352,
+          356352
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          66316,
+          356352,
+          356352
+        ]
+      },
+      "cumulative_pair_sha256": "4f7b74cd6f9f7b895c846f441b76f533e8fc4e39c5a869ffac9737b89aaeb0cd",
+      "stirling_pair_sha256": "4f7b74cd6f9f7b895c846f441b76f533e8fc4e39c5a869ffac9737b89aaeb0cd"
+    },
+    {
+      "last_starting_index": 359829,
+      "last_factorial_index": 359830,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          195741,
+          359829,
+          359829
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          66685,
+          359829,
+          359829
+        ]
+      },
+      "cumulative_pair_sha256": "db4586d5eb057e3e4b48aa223982d6e26d298052f4b98c606c6a166b9b2ff3a9",
+      "stirling_pair_sha256": "db4586d5eb057e3e4b48aa223982d6e26d298052f4b98c606c6a166b9b2ff3a9"
+    },
+    {
+      "last_starting_index": 360448,
+      "last_factorial_index": 360449,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          196042,
+          360448,
+          360448
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          66753,
+          360448,
+          360448
+        ]
+      },
+      "cumulative_pair_sha256": "a24d635f76ef4574e320e1dd16216dc25100ab4b01473c74f9484b630af1f967",
+      "stirling_pair_sha256": "a24d635f76ef4574e320e1dd16216dc25100ab4b01473c74f9484b630af1f967"
+    },
+    {
+      "last_starting_index": 364544,
+      "last_factorial_index": 364545,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          197980,
+          364544,
+          364544
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          67233,
+          364544,
+          364544
+        ]
+      },
+      "cumulative_pair_sha256": "fa195c1dd273a261dfec139a831cd7f66d5e568d5faced0ab6bc2cf07b3540e4",
+      "stirling_pair_sha256": "fa195c1dd273a261dfec139a831cd7f66d5e568d5faced0ab6bc2cf07b3540e4"
+    },
+    {
+      "last_starting_index": 365365,
+      "last_factorial_index": 365366,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          198365,
+          365365,
+          365365
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          67330,
+          365365,
+          365365
+        ]
+      },
+      "cumulative_pair_sha256": "f5d5eac9e7c5ecf02c3abcd020b50b214a301b0bda7573c9000930c50fa42a44",
+      "stirling_pair_sha256": "f5d5eac9e7c5ecf02c3abcd020b50b214a301b0bda7573c9000930c50fa42a44"
+    },
+    {
+      "last_starting_index": 368640,
+      "last_factorial_index": 368641,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          199926,
+          368640,
+          368640
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          67823,
+          368640,
+          368640
+        ]
+      },
+      "cumulative_pair_sha256": "81f316ecf3bf76fd51152d7a9b5cb9b0a1e467c54d2225178fb34a8b2b1e2727",
+      "stirling_pair_sha256": "81f316ecf3bf76fd51152d7a9b5cb9b0a1e467c54d2225178fb34a8b2b1e2727"
+    },
+    {
+      "last_starting_index": 370901,
+      "last_factorial_index": 370902,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          201209,
+          370901,
+          370901
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          68132,
+          370901,
+          370901
+        ]
+      },
+      "cumulative_pair_sha256": "5d3f959322df65c7b11e4aa83e8ae0c1b9fe1fb254b1db2160824b23de108d70",
+      "stirling_pair_sha256": "5d3f959322df65c7b11e4aa83e8ae0c1b9fe1fb254b1db2160824b23de108d70"
+    },
+    {
+      "last_starting_index": 372736,
+      "last_factorial_index": 372737,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          202110,
+          372736,
+          372736
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          68392,
+          372736,
+          372736
+        ]
+      },
+      "cumulative_pair_sha256": "574a05ed1ebefd23215a1dc1b3c39a7080003aecddee6ce6bc062f463497e872",
+      "stirling_pair_sha256": "574a05ed1ebefd23215a1dc1b3c39a7080003aecddee6ce6bc062f463497e872"
+    },
+    {
+      "last_starting_index": 376437,
+      "last_factorial_index": 376438,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          203869,
+          376437,
+          376437
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          68929,
+          376437,
+          376437
+        ]
+      },
+      "cumulative_pair_sha256": "e352e272792e5ee3fad0e5033ef985be5a7632b4484eefd386312e301d909ffd",
+      "stirling_pair_sha256": "e352e272792e5ee3fad0e5033ef985be5a7632b4484eefd386312e301d909ffd"
+    },
+    {
+      "last_starting_index": 376832,
+      "last_factorial_index": 376833,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          204056,
+          376832,
+          376832
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          68989,
+          376832,
+          376832
+        ]
+      },
+      "cumulative_pair_sha256": "a45744ee2f433d914b4ca9e8dfdba281fa20acfa460fd0dbfd76465e3bed13b1",
+      "stirling_pair_sha256": "a45744ee2f433d914b4ca9e8dfdba281fa20acfa460fd0dbfd76465e3bed13b1"
+    },
+    {
+      "last_starting_index": 380928,
+      "last_factorial_index": 380929,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          205990,
+          380928,
+          380928
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          69628,
+          380928,
+          380928
+        ]
+      },
+      "cumulative_pair_sha256": "b2b0586599fd7aa0e352a39761865001b58f05d90b443593c3dcc16b42db65d0",
+      "stirling_pair_sha256": "b2b0586599fd7aa0e352a39761865001b58f05d90b443593c3dcc16b42db65d0"
+    },
+    {
+      "last_starting_index": 381973,
+      "last_factorial_index": 381974,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          206489,
+          381973,
+          381973
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          69802,
+          381973,
+          381973
+        ]
+      },
+      "cumulative_pair_sha256": "764cd2ccd6693757420512c1bbbae87557fb5df0fbb99ebabcad02301f9b33de",
+      "stirling_pair_sha256": "764cd2ccd6693757420512c1bbbae87557fb5df0fbb99ebabcad02301f9b33de"
+    },
+    {
+      "last_starting_index": 385024,
+      "last_factorial_index": 385025,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          207942,
+          385024,
+          385024
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          70326,
+          385024,
+          385024
+        ]
+      },
+      "cumulative_pair_sha256": "f744ea06e50e673ba85176e077999b31932afb979167670d38ec0a859a9c65bc",
+      "stirling_pair_sha256": "f744ea06e50e673ba85176e077999b31932afb979167670d38ec0a859a9c65bc"
+    },
+    {
+      "last_starting_index": 387509,
+      "last_factorial_index": 387510,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          209106,
+          387509,
+          387509
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          70761,
+          387509,
+          387509
+        ]
+      },
+      "cumulative_pair_sha256": "e37c5ac52d61748fe02a3fac4b430ef72907d1dec86f1cf84434f362e8bf4933",
+      "stirling_pair_sha256": "e37c5ac52d61748fe02a3fac4b430ef72907d1dec86f1cf84434f362e8bf4933"
+    },
+    {
+      "last_starting_index": 389120,
+      "last_factorial_index": 389121,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          209876,
+          389120,
+          389120
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          71035,
+          389120,
+          389120
+        ]
+      },
+      "cumulative_pair_sha256": "0dd897b89df203ac34cb56bbf342c6e7895c7d2c772c7b412d188e5e7489acc2",
+      "stirling_pair_sha256": "0dd897b89df203ac34cb56bbf342c6e7895c7d2c772c7b412d188e5e7489acc2"
+    },
+    {
+      "last_starting_index": 393044,
+      "last_factorial_index": 393045,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          211729,
+          393044,
+          393044
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          71756,
+          393044,
+          393044
+        ]
+      },
+      "cumulative_pair_sha256": "7c651f03d701c6de7d087cae931d45f8b97c1bf570dec26205aad753be484304",
+      "stirling_pair_sha256": "7c651f03d701c6de7d087cae931d45f8b97c1bf570dec26205aad753be484304"
+    },
+    {
+      "last_starting_index": 393216,
+      "last_factorial_index": 393217,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          211810,
+          393216,
+          393216
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          71790,
+          393216,
+          393216
+        ]
+      },
+      "cumulative_pair_sha256": "a7fa24f07b64c51f8822bf230e48403f39576ca9f0998aa4671afa9ed7190709",
+      "stirling_pair_sha256": "a7fa24f07b64c51f8822bf230e48403f39576ca9f0998aa4671afa9ed7190709"
+    },
+    {
+      "last_starting_index": 397312,
+      "last_factorial_index": 397313,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          213764,
+          397312,
+          397312
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          72595,
+          397312,
+          397312
+        ]
+      },
+      "cumulative_pair_sha256": "2faa8b6a5065fba2083eeeae2632c7a1c707d688f68d02d15020893370cd3189",
+      "stirling_pair_sha256": "2faa8b6a5065fba2083eeeae2632c7a1c707d688f68d02d15020893370cd3189"
+    },
+    {
+      "last_starting_index": 398580,
+      "last_factorial_index": 398581,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          214382,
+          398580,
+          398580
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          72853,
+          398580,
+          398580
+        ]
+      },
+      "cumulative_pair_sha256": "a6a6d6d3e3e575f3728d066cb45b1000f255a924b5d644f1ce2efc221ce8961e",
+      "stirling_pair_sha256": "a6a6d6d3e3e575f3728d066cb45b1000f255a924b5d644f1ce2efc221ce8961e"
+    },
+    {
+      "last_starting_index": 401408,
+      "last_factorial_index": 401409,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          215730,
+          401408,
+          401408
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          73433,
+          401408,
+          401408
+        ]
+      },
+      "cumulative_pair_sha256": "b79c851d87528a01bedd0eaf0188b1b735d1dce14339fd91a0a054df08f62bb2",
+      "stirling_pair_sha256": "b79c851d87528a01bedd0eaf0188b1b735d1dce14339fd91a0a054df08f62bb2"
+    },
+    {
+      "last_starting_index": 404116,
+      "last_factorial_index": 404117,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          217012,
+          404116,
+          404116
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          73995,
+          404116,
+          404116
+        ]
+      },
+      "cumulative_pair_sha256": "a95e937fc85d2332be85c7081616e083b0a251dfe53eb7ca35adafb9e1b83865",
+      "stirling_pair_sha256": "a95e937fc85d2332be85c7081616e083b0a251dfe53eb7ca35adafb9e1b83865"
+    },
+    {
+      "last_starting_index": 405504,
+      "last_factorial_index": 405505,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          217678,
+          405504,
+          405504
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          74299,
+          405504,
+          405504
+        ]
+      },
+      "cumulative_pair_sha256": "485708510ddf3929bd3b0d6325986d30a09b4ddd206411467673b5fcd1a2d879",
+      "stirling_pair_sha256": "485708510ddf3929bd3b0d6325986d30a09b4ddd206411467673b5fcd1a2d879"
+    },
+    {
+      "last_starting_index": 409600,
+      "last_factorial_index": 409601,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          219628,
+          409600,
+          409600
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          75212,
+          409600,
+          409600
+        ]
+      },
+      "cumulative_pair_sha256": "96b78de0a8b54ba762aaccd2fcd4116398bb999aec4604810b360520d707faad",
+      "stirling_pair_sha256": "96b78de0a8b54ba762aaccd2fcd4116398bb999aec4604810b360520d707faad"
+    },
+    {
+      "last_starting_index": 409652,
+      "last_factorial_index": 409653,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          219652,
+          409652,
+          409652
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          75223,
+          409652,
+          409652
+        ]
+      },
+      "cumulative_pair_sha256": "19b02b5c97203b5ca623a69082d923ea4810135ef7d8e731dc29215d9dc149db",
+      "stirling_pair_sha256": "19b02b5c97203b5ca623a69082d923ea4810135ef7d8e731dc29215d9dc149db"
+    },
+    {
+      "last_starting_index": 413696,
+      "last_factorial_index": 413697,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          221581,
+          413696,
+          413696
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          76162,
+          413696,
+          413696
+        ]
+      },
+      "cumulative_pair_sha256": "d64238764c23858847c911a0ee329ad04bff6ac6e7b2ae6fa92e8a498f41d1cb",
+      "stirling_pair_sha256": "d64238764c23858847c911a0ee329ad04bff6ac6e7b2ae6fa92e8a498f41d1cb"
+    },
+    {
+      "last_starting_index": 415188,
+      "last_factorial_index": 415189,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          222293,
+          415188,
+          415188
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          76517,
+          415188,
+          415188
+        ]
+      },
+      "cumulative_pair_sha256": "cdc0162e8323599759f83d52d516eae9ceff1e4a5b881478fa0ca4534e6091fd",
+      "stirling_pair_sha256": "cdc0162e8323599759f83d52d516eae9ceff1e4a5b881478fa0ca4534e6091fd"
+    },
+    {
+      "last_starting_index": 417792,
+      "last_factorial_index": 417793,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          223698,
+          417792,
+          417792
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          77150,
+          417792,
+          417792
+        ]
+      },
+      "cumulative_pair_sha256": "57590da082134c8d94f2a343140c261483e8dc141ab793d5d6fd5f1c1698c2f5",
+      "stirling_pair_sha256": "57590da082134c8d94f2a343140c261483e8dc141ab793d5d6fd5f1c1698c2f5"
+    },
+    {
+      "last_starting_index": 420724,
+      "last_factorial_index": 420725,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          225086,
+          420724,
+          420724
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          77870,
+          420724,
+          420724
+        ]
+      },
+      "cumulative_pair_sha256": "e908044c9435f5d97b54ff7e66c5d55ea22b5991279bcca24b3760ad891282df",
+      "stirling_pair_sha256": "e908044c9435f5d97b54ff7e66c5d55ea22b5991279bcca24b3760ad891282df"
+    },
+    {
+      "last_starting_index": 421888,
+      "last_factorial_index": 421889,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          225638,
+          421888,
+          421888
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          78171,
+          421888,
+          421888
+        ]
+      },
+      "cumulative_pair_sha256": "303b4451e49cbeb92b4c3454f8ffbb882b6d27ad3aa9ef289efdb3b32f1ba716",
+      "stirling_pair_sha256": "303b4451e49cbeb92b4c3454f8ffbb882b6d27ad3aa9ef289efdb3b32f1ba716"
+    },
+    {
+      "last_starting_index": 425984,
+      "last_factorial_index": 425985,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          227567,
+          425984,
+          425984
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          79241,
+          425984,
+          425984
+        ]
+      },
+      "cumulative_pair_sha256": "338f99c51f470e693f8c485e3f5e26b32ff9429deb6dc3791cd2a1d50d0a4a42",
+      "stirling_pair_sha256": "338f99c51f470e693f8c485e3f5e26b32ff9429deb6dc3791cd2a1d50d0a4a42"
+    },
+    {
+      "last_starting_index": 426259,
+      "last_factorial_index": 426260,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30722,
+          227699,
+          426259,
+          426259
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          79309,
+          426259,
+          426259
+        ]
+      },
+      "cumulative_pair_sha256": "979eee4af07da06a8a0dc93b1bc258d8121dc62d6519b188b6f027c88a31146a",
+      "stirling_pair_sha256": "979eee4af07da06a8a0dc93b1bc258d8121dc62d6519b188b6f027c88a31146a"
+    },
+    {
+      "last_starting_index": 430080,
+      "last_factorial_index": 430081,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30725,
+          229538,
+          430080,
+          430080
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          80345,
+          430080,
+          430080
+        ]
+      },
+      "cumulative_pair_sha256": "1fa68ab2b178deebac41be0ffd45f62a5fac59291eede2b8fd86c25e8acbc92e",
+      "stirling_pair_sha256": "1fa68ab2b178deebac41be0ffd45f62a5fac59291eede2b8fd86c25e8acbc92e"
+    },
+    {
+      "last_starting_index": 431795,
+      "last_factorial_index": 431796,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30738,
+          230379,
+          431795,
+          431795
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          80810,
+          431795,
+          431795
+        ]
+      },
+      "cumulative_pair_sha256": "29c322b3f2c3489b5c5bf1a77055841ab8388d12e4873862b6231f75df753924",
+      "stirling_pair_sha256": "29c322b3f2c3489b5c5bf1a77055841ab8388d12e4873862b6231f75df753924"
+    },
+    {
+      "last_starting_index": 434176,
+      "last_factorial_index": 434177,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30768,
+          231499,
+          434176,
+          434176
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9486,
+          81468,
+          434176,
+          434176
+        ]
+      },
+      "cumulative_pair_sha256": "8506afd2901368770484cf480c814691f1c69dd8740088924638f31cb7d8f249",
+      "stirling_pair_sha256": "8506afd2901368770484cf480c814691f1c69dd8740088924638f31cb7d8f249"
+    },
+    {
+      "last_starting_index": 437331,
+      "last_factorial_index": 437332,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30832,
+          232994,
+          437331,
+          437331
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9496,
+          82360,
+          437331,
+          437331
+        ]
+      },
+      "cumulative_pair_sha256": "208f3633e66942519c91f155cc1a64a53d6acc7e3a0fb4422253b59068b5c388",
+      "stirling_pair_sha256": "208f3633e66942519c91f155cc1a64a53d6acc7e3a0fb4422253b59068b5c388"
+    },
+    {
+      "last_starting_index": 438272,
+      "last_factorial_index": 438273,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          30859,
+          233443,
+          438272,
+          438272
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9499,
+          82632,
+          438272,
+          438272
+        ]
+      },
+      "cumulative_pair_sha256": "0fdf590e568c3b207efd05ed35eaaaa1772d59866a6db0a85dda4e3e21a308b1",
+      "stirling_pair_sha256": "0fdf590e568c3b207efd05ed35eaaaa1772d59866a6db0a85dda4e3e21a308b1"
+    },
+    {
+      "last_starting_index": 442368,
+      "last_factorial_index": 442369,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          31002,
+          235433,
+          442368,
+          442368
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9551,
+          83830,
+          442368,
+          442368
+        ]
+      },
+      "cumulative_pair_sha256": "7bea29ca38f1a5dcf224a597df14c42025d0354b62d6123640f5dea1e261a75f",
+      "stirling_pair_sha256": "7bea29ca38f1a5dcf224a597df14c42025d0354b62d6123640f5dea1e261a75f"
+    },
+    {
+      "last_starting_index": 442867,
+      "last_factorial_index": 442868,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          31025,
+          235681,
+          442867,
+          442867
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9559,
+          83985,
+          442867,
+          442867
+        ]
+      },
+      "cumulative_pair_sha256": "9e6c11988b976dd187740bab987c372c28557fe67d0de4e78e5434aa87a9ff99",
+      "stirling_pair_sha256": "9e6c11988b976dd187740bab987c372c28557fe67d0de4e78e5434aa87a9ff99"
+    },
+    {
+      "last_starting_index": 446464,
+      "last_factorial_index": 446465,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          31213,
+          237476,
+          446464,
+          446464
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9640,
+          85075,
+          446464,
+          446464
+        ]
+      },
+      "cumulative_pair_sha256": "6e0a61530a4647cc4e9b23d453199828737d64416608a2bfe31988327b55d9d1",
+      "stirling_pair_sha256": "6e0a61530a4647cc4e9b23d453199828737d64416608a2bfe31988327b55d9d1"
+    },
+    {
+      "last_starting_index": 448403,
+      "last_factorial_index": 448404,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          31332,
+          238459,
+          448403,
+          448403
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9690,
+          85677,
+          448403,
+          448403
+        ]
+      },
+      "cumulative_pair_sha256": "471664f080f6e411ee149903b920dfd590c7d348cd44f5f10cb94f42f5398d77",
+      "stirling_pair_sha256": "471664f080f6e411ee149903b920dfd590c7d348cd44f5f10cb94f42f5398d77"
+    },
+    {
+      "last_starting_index": 450560,
+      "last_factorial_index": 450561,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          31478,
+          239582,
+          450560,
+          450560
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9762,
+          86346,
+          450560,
+          450560
+        ]
+      },
+      "cumulative_pair_sha256": "2ca747aff19b8597751f1e67c82a23afa6b13b6e21d55b931baa9138f528780b",
+      "stirling_pair_sha256": "2ca747aff19b8597751f1e67c82a23afa6b13b6e21d55b931baa9138f528780b"
+    },
+    {
+      "last_starting_index": 453939,
+      "last_factorial_index": 453940,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          31736,
+          241353,
+          453939,
+          453939
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9880,
+          87421,
+          453939,
+          453939
+        ]
+      },
+      "cumulative_pair_sha256": "bbd6a6089a27d9a265b57caf25b97c6a45c6fb4fb39831bfa8b711232612473f",
+      "stirling_pair_sha256": "bbd6a6089a27d9a265b57caf25b97c6a45c6fb4fb39831bfa8b711232612473f"
+    },
+    {
+      "last_starting_index": 454656,
+      "last_factorial_index": 454657,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          31793,
+          241734,
+          454656,
+          454656
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          9922,
+          87674,
+          454656,
+          454656
+        ]
+      },
+      "cumulative_pair_sha256": "b4fda6a471348888e17cb917b3819b46323e05927ff039ce45fa933d116d9310",
+      "stirling_pair_sha256": "b4fda6a471348888e17cb917b3819b46323e05927ff039ce45fa933d116d9310"
+    },
+    {
+      "last_starting_index": 458752,
+      "last_factorial_index": 458753,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          32138,
+          243934,
+          458752,
+          458752
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          10103,
+          89024,
+          458752,
+          458752
+        ]
+      },
+      "cumulative_pair_sha256": "a195ae2222f5d9eff901ecbe198dabc894359d607f8dc00edeb3f1566d3ca129",
+      "stirling_pair_sha256": "a195ae2222f5d9eff901ecbe198dabc894359d607f8dc00edeb3f1566d3ca129"
+    },
+    {
+      "last_starting_index": 459475,
+      "last_factorial_index": 459476,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          32207,
+          244324,
+          459475,
+          459475
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          10139,
+          89263,
+          459475,
+          459475
+        ]
+      },
+      "cumulative_pair_sha256": "4c68c70898c4b33cb83c714eb77dc2160f3a7d6b5018873094bb466c047e582c",
+      "stirling_pair_sha256": "4c68c70898c4b33cb83c714eb77dc2160f3a7d6b5018873094bb466c047e582c"
+    },
+    {
+      "last_starting_index": 462848,
+      "last_factorial_index": 462849,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          32568,
+          246190,
+          462848,
+          462848
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          10315,
+          90398,
+          462848,
+          462848
+        ]
+      },
+      "cumulative_pair_sha256": "a4999ad0daccf6e5453ab6de4f861f5f0d1fef1a78021387a9ad70f45cd67a43",
+      "stirling_pair_sha256": "a4999ad0daccf6e5453ab6de4f861f5f0d1fef1a78021387a9ad70f45cd67a43"
+    },
+    {
+      "last_starting_index": 465010,
+      "last_factorial_index": 465011,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          32808,
+          247405,
+          465010,
+          465010
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          10438,
+          91143,
+          465010,
+          465010
+        ]
+      },
+      "cumulative_pair_sha256": "004064f9a35f32b0871bed6a569f4766b090803fb8f8858353494173092623ff",
+      "stirling_pair_sha256": "004064f9a35f32b0871bed6a569f4766b090803fb8f8858353494173092623ff"
+    },
+    {
+      "last_starting_index": 466944,
+      "last_factorial_index": 466945,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          33033,
+          248498,
+          466944,
+          466944
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          10559,
+          91806,
+          466944,
+          466944
+        ]
+      },
+      "cumulative_pair_sha256": "dfa7aedc4e742d1a6dba53cfa4362918784e88e687e3112cf4e4a46271946ee4",
+      "stirling_pair_sha256": "dfa7aedc4e742d1a6dba53cfa4362918784e88e687e3112cf4e4a46271946ee4"
+    },
+    {
+      "last_starting_index": 470546,
+      "last_factorial_index": 470547,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          33506,
+          250567,
+          470546,
+          470546
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          10820,
+          93067,
+          470546,
+          470546
+        ]
+      },
+      "cumulative_pair_sha256": "47f050ea4c01985d7f468837cea668833ef2fd1a72cbe3c56c7ee1d7c7337f1f",
+      "stirling_pair_sha256": "47f050ea4c01985d7f468837cea668833ef2fd1a72cbe3c56c7ee1d7c7337f1f"
+    },
+    {
+      "last_starting_index": 471040,
+      "last_factorial_index": 471041,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          33572,
+          250854,
+          471040,
+          471040
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          10853,
+          93242,
+          471040,
+          471040
+        ]
+      },
+      "cumulative_pair_sha256": "93c06726c2e7b020008073dcf4d8bc142b9d3c166a633e80894b21c9882fd6ea",
+      "stirling_pair_sha256": "93c06726c2e7b020008073dcf4d8bc142b9d3c166a633e80894b21c9882fd6ea"
+    },
+    {
+      "last_starting_index": 475136,
+      "last_factorial_index": 475137,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7671,
+          34146,
+          253280,
+          475136,
+          475136
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          11171,
+          94708,
+          475136,
+          475136
+        ]
+      },
+      "cumulative_pair_sha256": "8693c3eed458e4ad05642b3427575f249205ad5f5f2111793108e0ce25e086d0",
+      "stirling_pair_sha256": "8693c3eed458e4ad05642b3427575f249205ad5f5f2111793108e0ce25e086d0"
+    },
+    {
+      "last_starting_index": 476082,
+      "last_factorial_index": 476083,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7679,
+          34288,
+          253844,
+          476082,
+          476082
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          11252,
+          95053,
+          476082,
+          476082
+        ]
+      },
+      "cumulative_pair_sha256": "8fe1a00da47629f86242567d76a37f5ed02a1a185fdac8ff6bb9e9b2ac8ea8c2",
+      "stirling_pair_sha256": "8fe1a00da47629f86242567d76a37f5ed02a1a185fdac8ff6bb9e9b2ac8ea8c2"
+    },
+    {
+      "last_starting_index": 479232,
+      "last_factorial_index": 479233,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7710,
+          34780,
+          255744,
+          479232,
+          479232
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          11525,
+          96220,
+          479232,
+          479232
+        ]
+      },
+      "cumulative_pair_sha256": "e3a95547d8e8ab951f61473f8685e236e09a7d25459887f1243f78bb91392cd9",
+      "stirling_pair_sha256": "e3a95547d8e8ab951f61473f8685e236e09a7d25459887f1243f78bb91392cd9"
+    },
+    {
+      "last_starting_index": 481618,
+      "last_factorial_index": 481619,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7767,
+          35162,
+          257209,
+          481618,
+          481618
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          11738,
+          97108,
+          481618,
+          481618
+        ]
+      },
+      "cumulative_pair_sha256": "4155d25439f4349fb8bff8b937fdc65c8d94d1dc02b78e132b008aeb67066c43",
+      "stirling_pair_sha256": "4155d25439f4349fb8bff8b937fdc65c8d94d1dc02b78e132b008aeb67066c43"
+    },
+    {
+      "last_starting_index": 483328,
+      "last_factorial_index": 483329,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7811,
+          35456,
+          258262,
+          483328,
+          483328
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2281,
+          11894,
+          97754,
+          483328,
+          483328
+        ]
+      },
+      "cumulative_pair_sha256": "488f8debcdcf8c39cd6e4f210d54bff918127fd231122c74685523f2d0723081",
+      "stirling_pair_sha256": "488f8debcdcf8c39cd6e4f210d54bff918127fd231122c74685523f2d0723081"
+    },
+    {
+      "last_starting_index": 487154,
+      "last_factorial_index": 487155,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7923,
+          36144,
+          260637,
+          487154,
+          487154
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2309,
+          12284,
+          99220,
+          487154,
+          487154
+        ]
+      },
+      "cumulative_pair_sha256": "65831865c4dc8f0afad9d641d4df5d0c93916f340cb2c308887c8bae887776e1",
+      "stirling_pair_sha256": "65831865c4dc8f0afad9d641d4df5d0c93916f340cb2c308887c8bae887776e1"
+    },
+    {
+      "last_starting_index": 487424,
+      "last_factorial_index": 487425,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          7930,
+          36196,
+          260806,
+          487424,
+          487424
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2310,
+          12312,
+          99322,
+          487424,
+          487424
+        ]
+      },
+      "cumulative_pair_sha256": "c50f723b036459d0994dd5d0a39ff2ab1e8c0857608d1d78d0d1c0f9a6a56567",
+      "stirling_pair_sha256": "c50f723b036459d0994dd5d0a39ff2ab1e8c0857608d1d78d0d1c0f9a6a56567"
+    },
+    {
+      "last_starting_index": 491520,
+      "last_factorial_index": 491521,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          8100,
+          36981,
+          263427,
+          491520,
+          491520
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2379,
+          12748,
+          100934,
+          491520,
+          491520
+        ]
+      },
+      "cumulative_pair_sha256": "fca5af68c6e2dee137db06a66d7b16a0914c0e0fbcd991c22b61e45063812645",
+      "stirling_pair_sha256": "fca5af68c6e2dee137db06a66d7b16a0914c0e0fbcd991c22b61e45063812645"
+    },
+    {
+      "last_starting_index": 492690,
+      "last_factorial_index": 492691,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          8151,
+          37206,
+          264182,
+          492690,
+          492690
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2401,
+          12880,
+          101396,
+          492690,
+          492690
+        ]
+      },
+      "cumulative_pair_sha256": "a52518aea1d046f5aab02e495a7f272608dfd854c1a50d0fbd838d5593c090a7",
+      "stirling_pair_sha256": "a52518aea1d046f5aab02e495a7f272608dfd854c1a50d0fbd838d5593c090a7"
+    },
+    {
+      "last_starting_index": 495616,
+      "last_factorial_index": 495617,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          8328,
+          37809,
+          266092,
+          495616,
+          495616
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2488,
+          13213,
+          102565,
+          495616,
+          495616
+        ]
+      },
+      "cumulative_pair_sha256": "d311ee53f82096fe576189ba4731251f6eeb2f8643328b162c1910785e28b5a2",
+      "stirling_pair_sha256": "d311ee53f82096fe576189ba4731251f6eeb2f8643328b162c1910785e28b5a2"
+    },
+    {
+      "last_starting_index": 498225,
+      "last_factorial_index": 498226,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          8502,
+          38356,
+          267814,
+          498225,
+          498225
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2560,
+          13530,
+          103618,
+          498225,
+          498225
+        ]
+      },
+      "cumulative_pair_sha256": "fdae2f2290b744df61238a64d2b161548dbaa114bc80ca7d8d3072c7113a7eef",
+      "stirling_pair_sha256": "fdae2f2290b744df61238a64d2b161548dbaa114bc80ca7d8d3072c7113a7eef"
+    },
+    {
+      "last_starting_index": 499712,
+      "last_factorial_index": 499713,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          8610,
+          38680,
+          268798,
+          499712,
+          499712
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2612,
+          13713,
+          104223,
+          499712,
+          499712
+        ]
+      },
+      "cumulative_pair_sha256": "bf9934c4b61e5c7fab2cdfd8ef8e0ce60269a92601812aaadd441d5fb69f1666",
+      "stirling_pair_sha256": "bf9934c4b61e5c7fab2cdfd8ef8e0ce60269a92601812aaadd441d5fb69f1666"
+    },
+    {
+      "last_starting_index": 503761,
+      "last_factorial_index": 503762,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          8935,
+          39595,
+          271528,
+          503761,
+          503761
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2776,
+          14251,
+          105898,
+          503761,
+          503761
+        ]
+      },
+      "cumulative_pair_sha256": "657bffdb284102ee89ec1b009550522473e6055cbacb18bf4231de331945f04c",
+      "stirling_pair_sha256": "657bffdb284102ee89ec1b009550522473e6055cbacb18bf4231de331945f04c"
+    },
+    {
+      "last_starting_index": 503808,
+      "last_factorial_index": 503809,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          8940,
+          39607,
+          271562,
+          503808,
+          503808
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2779,
+          14260,
+          105921,
+          503808,
+          503808
+        ]
+      },
+      "cumulative_pair_sha256": "4774260aa41fd284f0ca6ded147b8312e8ba3d34463867565438c25c31be37ee",
+      "stirling_pair_sha256": "4774260aa41fd284f0ca6ded147b8312e8ba3d34463867565438c25c31be37ee"
+    },
+    {
+      "last_starting_index": 507904,
+      "last_factorial_index": 507905,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          9317,
+          40581,
+          274368,
+          507904,
+          507904
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          2972,
+          14829,
+          107645,
+          507904,
+          507904
+        ]
+      },
+      "cumulative_pair_sha256": "d8b88dd41ade61069eb3f67689c18928a9f4a94dfe15fb9a755b72eeebd33bc4",
+      "stirling_pair_sha256": "d8b88dd41ade61069eb3f67689c18928a9f4a94dfe15fb9a755b72eeebd33bc4"
+    },
+    {
+      "last_starting_index": 509297,
+      "last_factorial_index": 509298,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          9459,
+          40928,
+          275333,
+          509297,
+          509297
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          3040,
+          15020,
+          108229,
+          509297,
+          509297
+        ]
+      },
+      "cumulative_pair_sha256": "a9a13096b3c179932df1894d10487e7c677eb4681a824043e66c8b74c7993376",
+      "stirling_pair_sha256": "a9a13096b3c179932df1894d10487e7c677eb4681a824043e66c8b74c7993376"
+    },
+    {
+      "last_starting_index": 512000,
+      "last_factorial_index": 512001,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          9746,
+          41608,
+          277222,
+          512000,
+          512000
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          3177,
+          15420,
+          109388,
+          512000,
+          512000
+        ]
+      },
+      "cumulative_pair_sha256": "a307ad22fbd0d0672238f4c86c35fa4dd8986752d631cc43b93e8556b277a54a",
+      "stirling_pair_sha256": "a307ad22fbd0d0672238f4c86c35fa4dd8986752d631cc43b93e8556b277a54a"
+    },
+    {
+      "last_starting_index": 514833,
+      "last_factorial_index": 514834,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          321,
+          10070,
+          42347,
+          279223,
+          514833,
+          514833
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          3353,
+          15841,
+          110618,
+          514833,
+          514833
+        ]
+      },
+      "cumulative_pair_sha256": "7c9c9c03fadb00e1ebddc95eb8a49d5da1f575d564154d6ecdae69a6b1ccbb1f",
+      "stirling_pair_sha256": "7c9c9c03fadb00e1ebddc95eb8a49d5da1f575d564154d6ecdae69a6b1ccbb1f"
+    },
+    {
+      "last_starting_index": 516096,
+      "last_factorial_index": 516097,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          324,
+          10222,
+          42682,
+          280124,
+          516096,
+          516096
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          3437,
+          16036,
+          111168,
+          516096,
+          516096
+        ]
+      },
+      "cumulative_pair_sha256": "cce5095467e37912005a13aed8578abe36744fe9dbb5c8f838c4fad36eb6c5ce",
+      "stirling_pair_sha256": "cce5095467e37912005a13aed8578abe36744fe9dbb5c8f838c4fad36eb6c5ce"
+    },
+    {
+      "last_starting_index": 520192,
+      "last_factorial_index": 520193,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          371,
+          10736,
+          43788,
+          283069,
+          520192,
+          520192
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          3718,
+          16689,
+          112979,
+          520192,
+          520192
+        ]
+      },
+      "cumulative_pair_sha256": "8d1d5c7b35b4d0e54a68b5985a6c18b610c9e041f87de04437187ed028a7fb64",
+      "stirling_pair_sha256": "8d1d5c7b35b4d0e54a68b5985a6c18b610c9e041f87de04437187ed028a7fb64"
+    },
+    {
+      "last_starting_index": 520369,
+      "last_factorial_index": 520370,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          373,
+          10759,
+          43837,
+          283196,
+          520369,
+          520369
+        ],
+        "base_3": [
+          0,
+          0,
+          66,
+          3729,
+          16714,
+          113057,
+          520369,
+          520369
+        ]
+      },
+      "cumulative_pair_sha256": "342ca082e8c569baad376d532a4130cea2e1a64db91055dd16ddfb0531313a76",
+      "stirling_pair_sha256": "342ca082e8c569baad376d532a4130cea2e1a64db91055dd16ddfb0531313a76"
+    },
+    {
+      "last_starting_index": 524288,
+      "last_factorial_index": 524289,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          448,
+          11228,
+          44928,
+          286115,
+          524288,
+          524288
+        ],
+        "base_3": [
+          0,
+          0,
+          79,
+          4027,
+          17368,
+          114814,
+          524288,
+          524288
+        ]
+      },
+      "cumulative_pair_sha256": "5969efaab4c55d84d507570af0d653f85a3ae62de4c1caf513d48de918845627",
+      "stirling_pair_sha256": "5969efaab4c55d84d507570af0d653f85a3ae62de4c1caf513d48de918845627"
+    },
+    {
+      "last_starting_index": 525905,
+      "last_factorial_index": 525906,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          474,
+          11372,
+          45350,
+          287325,
+          525905,
+          525905
+        ],
+        "base_3": [
+          0,
+          0,
+          96,
+          4163,
+          17653,
+          115564,
+          525905,
+          525905
+        ]
+      },
+      "cumulative_pair_sha256": "4ad1d0da2898300377e979e4020ccff757ec717ebfe75f2d1126e6a922967d50",
+      "stirling_pair_sha256": "4ad1d0da2898300377e979e4020ccff757ec717ebfe75f2d1126e6a922967d50"
+    },
+    {
+      "last_starting_index": 531441,
+      "last_factorial_index": 531442,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          571,
+          12117,
+          46903,
+          291361,
+          531441,
+          531441
+        ],
+        "base_3": [
+          0,
+          0,
+          161,
+          4600,
+          18552,
+          117883,
+          531441,
+          531441
+        ]
+      },
+      "cumulative_pair_sha256": "3a023e4ccc364e76c8c0b5e2ba47df8af479878a9bc68454cb211d403e5cb58c",
+      "stirling_pair_sha256": "3a023e4ccc364e76c8c0b5e2ba47df8af479878a9bc68454cb211d403e5cb58c"
+    },
+    {
+      "last_starting_index": 1000000,
+      "last_factorial_index": 1000001,
+      "counts": {
+        "base_2": [
+          1,
+          3,
+          590,
+          17007,
+          77276,
+          537466,
+          1000000,
+          1000000
+        ],
+        "base_3": [
+          0,
+          1,
+          246,
+          7070,
+          28819,
+          194052,
+          1000000,
+          1000000
+        ]
+      },
+      "cumulative_pair_sha256": "300a7392ba49d3aed8dded27c6adb32d2e1c5d25fd72eddbf94af326decaf8ea",
+      "stirling_pair_sha256": "300a7392ba49d3aed8dded27c6adb32d2e1c5d25fd72eddbf94af326decaf8ea"
+    }
+  ],
+  "python_version": "3.14.6",
+  "source_sha256": {
+    "k4_common.py": "fb2df2cfd5faa89e094fed3c4c494051c1969a976eb2fd00c8ee2d0a0af3367d",
+    "k4_cumulative.py": "4d4fa6d6834a10f1371a7e009154812a6fffecd647b3f3fb0c74fde36e39a2f7",
+    "k4_stirling.py": "7fd592d425919735e394541edaa49b9746b4443e6ed2dc79a54f75e03ef29b22",
+    "k4_pairs_verify.py": "ad09b82f9842e10e0960bc6e2794e1d00305e8996a1d1f608d0fcb2136c2b398"
+  }
+}
