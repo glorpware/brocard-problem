@@ -45,6 +45,7 @@ import Brocard.Arithmetic.LowerSquareWindow
 import Brocard.Arithmetic.MassContradiction
 import Brocard.Arithmetic.MiddleBlockParity
 import Brocard.Arithmetic.MinusTwoWitness
+import Brocard.Arithmetic.MixedDegreeSixMargin
 import Brocard.Arithmetic.NarrowBandCubicMargin
 import Brocard.Arithmetic.NegativePell
 import Brocard.Arithmetic.NeighborValuation

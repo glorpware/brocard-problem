@@ -329,3 +329,9 @@ For task 14 (E1.6):
 - L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
+
+### A9 mixed-power continuation (2026-12-09)
+
+- Kedlaya, Notes on analytic number theory, §5.4 Theorem 5.10, fixed-modulus prime number theorem in arithmetic progressions, statement reread. https://kskedlaya.org/ant/chapter-5.html
+- L153, Maynard arXiv:1201.1777v2, p.2 unnumbered Proposition (Montgomery–Vaughan Brun–Titchmarsh); rendered page inspected. Only the classical bound is used.
+- Florian Breuer and James Punch (2026), Quadratic Units and Cubic Fields, Lemma 1.1; HTML statement read for the equivalent definitions of Eisenstein discriminants. https://doi.org/10.1080/10586458.2026.2633713. No conjectured density applied to factorial kernels.

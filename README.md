@@ -48,6 +48,15 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Mixed-power cofactors (A9.20–A9.24, continuation).** A written argument
+  under ordinary abc restricts all sufficiently large representations
+  n! = a^q(b^k−1), q,k≥2, to eight exponent pairs: q=2..6 for k=2,
+  (2,3), (2,4), (3,4). A cube square-cofactor cannot have doubled Pell
+  index eventually; a maximal-order half-integral unit gives another
+  obstruction. These arguments await independent review. Two exact
+  methods agree on 23 nontrivial tuples through n=30.
+  [Proofs, scope and evidence](branches/A-mixed-power-cofactors.md)
+
 - **Square cofactors (A9).** Under ordinary abc, every sufficiently large
   factorial has at most two positive representations n! = s²(x²−1), and
   their integer-coordinate Pell indices are 1 or 2. The proof gives an

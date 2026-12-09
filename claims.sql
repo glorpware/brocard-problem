@@ -687,6 +687,11 @@ INSERT INTO "claims" VALUES('A9.16',16,'Under ordinary abc every large factorial
 INSERT INTO "claims" VALUES('A9.17',17,'LCM packing over arbitrary admissible Pell index sets','derived','For finite divisor-closed S, lcm(y_k:k in S)=product(C_k:k in S), C_k=product_(d|k)y_d^mu(k/d) positive integers. For S={k:y_k|Y}, M>=1, sum_(k>1 in S)phi(k)<=[log(Y/y1)+(M-1)/(4D y1²)]/log(alpha).','A-square-cofactor-packing.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A9.18',18,'Dual exact square-cofactor enumeration through 5000','computed','For4<=n<=5000, n!=s²(x²-1),s>=1,x>=2 has exactly16 representations on14 indices; no representations28..5000, last n27, maximum multiplicity2 at7,10. Two exact full-range algorithms agree; independent square-divisor enumeration agrees through50.','A-square-cofactor-packing.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A9.19',19,'Exact integer and sixteen-band abc margin certificates','derived','For natural D,R,B,x, 16D³<x², (x+1)^100<(2B)^100R^101 and B^100R^101<=2^100D^150 are inconsistent. Exact rational helper proves (3/2)(H32-H16)-101/100=18289200427/2750543864640>0.','A-square-cofactor-packing.md','Brocard/Arithmetic/SquareCofactorAbcCertificate.lean','Brocard.Packing.square_cofactor_abc_integer_contradiction','draft',NULL);
+INSERT INTO "claims" VALUES('A9.20',20,'Uniform mixed-exponent restriction under ordinary abc','heuristic','Assuming Brocard.AbcBound, uniformly for sufficiently large n all a>=1,b>=2,q,k>=2 with n!=a^q(b^k-1) have (q,k) in {(2,2),(3,2),(4,2),(5,2),(6,2),(2,3),(2,4),(3,4)}. Necessary only; no numerical cutoff.','A-mixed-power-cofactors.md',NULL,NULL,NULL,'Complete written proof and self-check; independent referee and full Lean build unavailable in this continuation.');
+INSERT INTO "claims" VALUES('A9.21',21,'Cube cofactors exclude the doubled Pell index under abc','heuristic','Assuming ordinary abc, eventually a cube square-cofactor has integer-coordinate Pell index 1; cofactor perfect powers of exponent>=4 are impossible, and if the cofactor is a square or cube the trace is not a perfect power. For arbitrary cofactor trace powers of exponent>=3 are impossible.','A-mixed-power-cofactors.md',NULL,NULL,NULL,'Complete written proof and self-check; independent referee and full Lean build unavailable in this continuation.');
+INSERT INTO "claims" VALUES('A9.22',22,'Maximal-order unit obstruction for square cofactors under abc','heuristic','Assuming ordinary abc, eventually any cofactor representation at D_n congruent to 5 mod8 requires D_n to be Eisenstein: no odd A,B solve A²-D_n B²=4. Half-integral norm-one generator forces an integral index divisible by 3 in the maximal order.','A-mixed-power-cofactors.md',NULL,NULL,NULL,'Complete written proof and self-check; independent referee and full Lean build unavailable in this continuation.');
+INSERT INTO "claims" VALUES('A9.23',23,'Scalar margin for the degree-six radical saving','heuristic','For rational n>0,L, the hypotheses 17*n/100<=L and (2997/1000)*L<=101*n/200 are inconsistent. Scalar certificate only.','A-mixed-power-cofactors.md','Brocard/Arithmetic/MixedDegreeSixMargin.lean','Brocard.Packing.mixed_degree_six_margin','draft','Lean source written, not compiled; no independent review.');
+INSERT INTO "claims" VALUES('A9.24',24,'Dual exact mixed-power enumeration through 30','computed','For 4<=n<=30 and a,b,q,k>=2, n!=a^q(b^k-1) has exactly 23 tuples, last n=27. With a=1, separately the only (n,b,k) are (4,5,2),(5,11,2),(7,71,2); q arbitrary.','A-mixed-power-cofactors.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -730,6 +735,7 @@ INSERT INTO "computations" VALUES(80,'E1.17','100001 ≤ n ≤ 100030 inclusive'
 INSERT INTO "computations" VALUES(81,'A9.8','4<=n<=35; positive s and x>=2','Quadratic-irrational continued fractions and Pell powers, script square_cofactor_scan.py','Direct enumeration of every square divisor s² of n!, integer-square test','All16 triples recovered; full data in A9.18 output, independent direct check extends through50.','2026-12-09');
 INSERT INTO "computations" VALUES(82,'A9.18','4<=n<=1000; direct square-divisor validation through50','Quadratic-irrational CF + Pell unit powers; incremental trial-factor decomposition','Rational sqrt bracket Q=8Y² + Euclidean CF + direct norm tests; Legendre-factorial decomposition','16 triples; full-range SHA256456183df589bcb47ce2efd86e18e4840b4ad1956479e04455d19f6e0a09eae98. Both full algorithms share the CF completeness theorem; divisor prefix independent of Pell theory.','2026-12-09');
 INSERT INTO "computations" VALUES(83,'A9.18','4<=n<=5000 (4997 indices); independent square-divisor enumeration4..50','Quadratic-irrational CF and Pell unit powers; incremental trial-factor factorial decomposition','Rational sqrt bracket Q=8Y², Euclidean CF and direct norm tests; Legendre-factorial decomposition','Complete agreement;16 representations on14 indices; no representations28..5000; max2 at7,10. Full-range result SHA256f8ed6b9ec09d812763a644890f22b7eb56ab05dc15e00b73b397ac4e706942b3. Convergent steps33409379 and33409432. Shared CF completeness theorem disclosed; direct divisor prefix independent of Pell theory.','2026-12-09');
+INSERT INTO "computations" VALUES(84,'A9.24','4<=n<=30, a,b,q,k>=2; pure powers at a=1 compared separately','Trial factor exact factorial; enumerate cofactors; binary roots for every exponent','Legendre valuation reconstruction; residual divisors; Newton roots and recursive prime-power extraction','23 identical tuples, last n27; pure powers three known Brown pairs. Result hash 72329e539f01bcdfbc76dac5c791934e2d3e15fc6c00efa7d23324359fb0fb7d; exact scripts and data in docs/evidence/A9-mixed-powers/.','2026-12-09');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1242,6 +1248,13 @@ INSERT INTO "dependencies" VALUES('A9.16','E1.1');
 INSERT INTO "dependencies" VALUES('A9.17','A9.9');
 INSERT INTO "dependencies" VALUES('A9.12','A9.17');
 INSERT INTO "dependencies" VALUES('A9.18','A9.13');
+INSERT INTO "dependencies" VALUES('A9.20','E1.8');
+INSERT INTO "dependencies" VALUES('A9.20','E1.1');
+INSERT INTO "dependencies" VALUES('A9.20','A9.23');
+INSERT INTO "dependencies" VALUES('A9.21','A9.20');
+INSERT INTO "dependencies" VALUES('A9.21','A9.16');
+INSERT INTO "dependencies" VALUES('A9.22','A9.16');
+INSERT INTO "dependencies" VALUES('A9.24','A9.20');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1665,4 +1678,15 @@ INSERT INTO "sources" VALUES(955,'A9.17','paper','Andrzej Nowicki, Strong divisi
 INSERT INTO "sources" VALUES(956,'A9.8','script','scripts/arithmetic/square_cofactor_scan.py','Methods A,B and direct divisor prefix; exact integer arithmetic.',1);
 INSERT INTO "sources" VALUES(957,'A9.18','script','scripts/arithmetic/square_cofactor_scan.py','Methods A,B and direct divisor prefix; exact integer arithmetic.',1);
 INSERT INTO "sources" VALUES(958,'A9.18','dataset','docs/evidence/A9-square-cofactor/scan-5000.json','Complete deterministic output, SHA25657d2465403948fddee444d2198bd87e3e285b20b0adcca53148212b26e7a2ed8',1);
+INSERT INTO "sources" VALUES(959,'A9.20','conversation','A9 continuation 2026-12-09','branches/A-mixed-power-cofactors.md#a920',1);
+INSERT INTO "sources" VALUES(960,'A9.21','conversation','A9 continuation 2026-12-09','branches/A-mixed-power-cofactors.md#a921',1);
+INSERT INTO "sources" VALUES(961,'A9.22','conversation','A9 continuation 2026-12-09','branches/A-mixed-power-cofactors.md#a922',1);
+INSERT INTO "sources" VALUES(962,'A9.23','conversation','A9 continuation 2026-12-09','branches/A-mixed-power-cofactors.md#a923',1);
+INSERT INTO "sources" VALUES(963,'A9.24','conversation','A9 continuation 2026-12-09','branches/A-mixed-power-cofactors.md#a924',1);
+INSERT INTO "sources" VALUES(964,'A9.20','web','Kedlaya, Notes on analytic number theory, https://kskedlaya.org/ant/chapter-5.html','Section 5.4 Theorem 5.10, fixed-modulus PNT in AP; statement read.',1);
+INSERT INTO "sources" VALUES(965,'A9.20','paper','Maynard, On the Brun-Titchmarsh theorem, arXiv:1201.1777v2 https://arxiv.org/pdf/1201.1777','p.2 unnumbered Proposition, Montgomery–Vaughan BT inequality, rendered page inspected.',1);
+INSERT INTO "sources" VALUES(966,'A9.22','paper','Breuer and Punch, Quadratic Units and Cubic Fields (2026), https://doi.org/10.1080/10586458.2026.2633713','Lemma 1.1, HTML statement read, Eisenstein terminology; no density assumption.',1);
+INSERT INTO "sources" VALUES(967,'A9.23','script','docs/evidence/A9-mixed-powers/mixed_power_checks.py','Exact rational checks and telescoping comparison; no analytic or Lean proof verification.',1);
+INSERT INTO "sources" VALUES(968,'A9.24','script','docs/evidence/A9-mixed-powers/mixed_scan.py','Exact dual enumeration, separate pure-power list.',1);
+INSERT INTO "sources" VALUES(969,'A9.24','dataset','docs/evidence/A9-mixed-powers/mixed_scan.json','Complete tuple table and matching hashes for stated range.',1);
 COMMIT;

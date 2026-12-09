@@ -117,6 +117,7 @@ import Brocard
 #print axioms Brocard.Packing.factorial_cofactor_classification
 #print axioms Brocard.Packing.factorial_cofactor_divisor_iff
 #print axioms Brocard.Packing.factorial_cofactor_pell_iff
+#print axioms Brocard.Packing.mixed_degree_six_margin
 #print axioms Brocard.Packing.pell_cofactor_index_trichotomy
 #print axioms Brocard.Packing.square_cofactor_abc_integer_contradiction
 #print axioms Brocard.PellIndex.adaptive_pell_index_margin

@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 36 |
-| computed | 26 |
-| heuristic | 324 |
+| computed | 27 |
+| heuristic | 328 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -171,6 +171,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A9.17**](branches/A-square-cofactor-packing.md) LCM packing over arbitrary admissible Pell index sets (`derived`)
     - [**A9.18**](branches/A-square-cofactor-packing.md) Dual exact square-cofactor enumeration through 5000 (`computed`)
     - [**A9.19**](branches/A-square-cofactor-packing.md) Exact integer and sixteen-band abc margin certificates (`derived`) — Lean: `Brocard.Packing.square_cofactor_abc_integer_contradiction` (draft)
+    - [**A9.20**](branches/A-mixed-power-cofactors.md) Uniform mixed-exponent restriction under ordinary abc (`heuristic`)
+    - [**A9.21**](branches/A-mixed-power-cofactors.md) Cube cofactors exclude the doubled Pell index under abc (`heuristic`)
+    - [**A9.22**](branches/A-mixed-power-cofactors.md) Maximal-order unit obstruction for square cofactors under abc (`heuristic`)
+    - [**A9.23**](branches/A-mixed-power-cofactors.md) Scalar margin for the degree-six radical saving (`heuristic`) — Lean: `Brocard.Packing.mixed_degree_six_margin` (draft)
+    - [**A9.24**](branches/A-mixed-power-cofactors.md) Dual exact mixed-power enumeration through 30 (`computed`)
   - [**A10**](branches/A-arithmetic.md) Squares near the root m (`heuristic`)
     - [**A10.1**](branches/A-arithmetic.md) Prime test for a shift (`formalized`) — Lean: `Brocard.RootShift.prime_excludes` (built)
     - [**A10.2**](branches/A-arithmetic.md) Shifts u²±1 pass every smooth modulus (`formalized`) — Lean: `Brocard.RootShift.factorial_simple_branch` (built)
