@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 271 |
+| formalized | 275 |
 | published | 6 |
-| derived | 110 |
-| computed | 40 |
-| heuristic | 327 |
+| derived | 114 |
+| computed | 42 |
+| heuristic | 325 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -450,8 +450,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H3.4**](branches/H-variants.md) Length 8: none (`formalized`) — Lean: `Brocard.Windows.eight_no_solution` (built)
     - [**H3.5**](branches/H-variants.md) Length 3: a = 2, 4, 55 (`heuristic`)
     - [**H3.6**](branches/H-variants.md) Finitely many starts for each k ≥ 5 (`heuristic`)
-    - [**H3.7**](branches/H-variants.md) Effective bound for even k ≥ 6 (`heuristic`)
-    - [**H3.8**](branches/H-variants.md) No solutions for k = 10, 12, 14, 16, 20, 24, 28, 32 (`heuristic`)
+    - [**H3.7**](branches/H-even-products.md) Uniform effective bound for even products (`derived`)
+    - [**H3.8**](branches/H-even-products.md) Certified exclusions at eight even lengths (`derived`)
+    - [**H3.9**](branches/H-even-products.md) Scaled square-bracket certificates (`formalized`) — Lean: `Brocard.Windows.not_square_of_scaled_bracket` (built)
+    - [**H3.10**](branches/H-even-products.md) Length twelve: no positive starts (`formalized`) — Lean: `Brocard.Windows.twelve_no_solution` (built)
+    - [**H3.11**](branches/H-even-products.md) Length ten: no positive starts (`formalized`) — Lean: `Brocard.Windows.ten_no_solution` (built)
+    - [**H3.12**](branches/H-even-products.md) Length sixteen: no positive starts (`formalized`) — Lean: `Brocard.Windows.sixteen_no_solution` (built)
+    - [**H3.18**](branches/H-even-products.md) Independent finite checks for eight even lengths (`computed`)
+    - [**H3.19**](branches/H-even-products.md) Residue-aware polynomial square certificate (`derived`)
+    - [**H3.20**](branches/H-even-products.md) Length eighteen: no positive starts (`derived`)
+    - [**H3.21**](branches/H-even-products.md) Independent sparse finite check at length eighteen (`computed`)
   - [**H4**](branches/H-variants.md) Several solutions near each other (`heuristic`)
     - [**H4.1**](branches/H-variants.md) Identity at lag four (`formalized`) — Lean: `Brocard.Windows.lag_four` (built)
     - [**H4.2**](branches/H-variants.md) Square multipliers are large (`formalized`) — Lean: `Brocard.Windows.square_multiplier_lower` (built)
