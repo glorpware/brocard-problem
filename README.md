@@ -23,130 +23,113 @@ squares (E1.5). The exact list of indices remains open. The ordinary conjecture
 specifies no numerical value for $K_\varepsilon$.
 [Definition, deductions and evidence](branches/E-geometry.md)
 
-The project also assumes the mathematical claims in the December 2026 announcement
-by Levent Alpöge and an unnamed colleague, at the strength stated there. The
-released rational abc formula gives an explicit, very large upper bound for the
-last possible index. Its constant exceeds the one needed to close the certified
-search. Further deductions identify the particular hypothesis they use.
-[Working rule](AGENTS.md) · [Research synthesis and priorities](docs/conditional-synthesis.md)
+By the owner's decision the project also assumes the statements of the December 2026
+announcement by Levent Alpöge and an unnamed colleague. They were announced without a
+published proof, and the released Lean archive gives each statement with its proof
+replaced by a placeholder. Nothing here verifies them. The one used so far is the
+explicit rational abc inequality, recorded as the hypothesis E1.43 (status
+`conjecture`): $c\le K_j\operatorname{rad}(abc)^{1+1/(j+1)}$ with
+$K_j=2^{2^{2^{12j+90}}}$, for every integer $j\ge0$. Conditional on E1.43 at $j=0$,
+every Brocard index satisfies $n<2^{2^{90}-88}$ (E1.22; Lean checks the deduction with
+the inequality as an explicit hypothesis). The constant $K_0$ is far larger than the
+$10^{141698}$ that would close the certified search (E1.23), so the classification
+stays open. Each result that uses an announced statement says so and names it.
+[E1.43: statement, source and dependent claims](branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality)
+· [Research synthesis and priorities](docs/conditional-synthesis.md)
+· [Working rule](AGENTS.md)
 
 ## AI disclosure
 
 The mathematics, the text, the code and the Lean proofs here were written by AI models.
-OpenAI ChatGPT generated most of the original mathematics, scripts and Lean proofs,
-including the abc branch (E1) and the odd-exponent results (A8.20–A8.45), and supplied AI
-referee reviews. Anthropic Claude reworked and checked that material, refereed E1.6–E1.10
-again and made the A8 Lean proofs build. **No person has checked them.** What a machine
-has checked: claims marked `formalized` build in Lean with only the standard axioms (this checks the Lean statement, not that the English translation
-matches it). Claims marked `computed` agree between two methods over a stated range, and
-`published` ones cite a source an AI read. Claims marked `derived` have a written proof that
-passed an independent hostile-referee review.
+OpenAI ChatGPT generated most of the mathematics, scripts and Lean proofs, and supplied AI
+referee reviews of its own work. Anthropic Claude reworked and checked parts of that
+material, refereed E1.6–E1.10 again and made the A8 Lean proofs build. On December 9, 2026
+fresh Claude agents refereed the A10, A11, H3, K4, M4 and conditional-synthesis research
+before it was merged. **No person has checked any of it.** What a machine has checked:
+claims marked `formalized` build in Lean with only the standard axioms (this checks the Lean
+statement, not that the English translation matches it). Claims marked `computed` agree
+between two methods over a stated range, and `published` ones cite a source an AI read.
+Claims marked `derived` have a written proof that passed an independent hostile-referee
+review by an AI; the claims database records who reviewed each one and what the pass covered.
 
-The recorded December 8, 2026 explicit-abc build ([commit 41002b2](https://github.com/glorpware/brocard-problem/commit/41002b2863ad2007125bbd0bd86e1f217783f03a)) used Lean 4.24.0 and the pinned Mathlib
-revision. A separate audit covered all 1,536 theorem declarations in the compiled
-project, including private helpers. Their dependencies were confined to
-`propext`, `Classical.choice` and `Quot.sound`. All 71 Python tests passed.
+Verification state on December 9, 2026: Lean 4.24.0 with the pinned Mathlib builds the whole
+project (7,638 jobs). The axiom audit covers all 2,283 theorem declarations in its 287
+modules, private helpers included; it finds no project axiom, and every dependency is
+`propext`, `Classical.choice` or `Quot.sound`. All 279 Python tests pass.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
-The final A10 round on December 9, 2026 completed a further pinned build
-and audit: all 262 registered Lean declarations, 1,549 project theorem-or-axiom
-declarations, and 377 private declarations were covered. No direct project
-axioms were found; dependencies remained confined to the same three standard
-axioms. All 86 Python tests passed. The report records the optional paging
-advice used in this environment and the exact scope of the five A10 formalizations.
-[Final A10 verification record](docs/research-review-A10-final-round-2026-12-09.md#formal-verification)
-
-The subsequent E1.18–E1.21 and J2.4/J7.1–J7.6 results retain `derived` status.
-The two standalone Lean files check auxiliary algebra and valuation lemmas, not
-these complete arguments. The December 8 research merge reviewed the written
-proofs and checked the registry and generated-file consistency; it did not
-repeat the full Lean build or Python tests. See the [merge review](docs/research-merge-2026-12-08.md)
-for verification scope and reproduction commands.
-
-The proof-tree expansion adds two independent verifiers for a 10,000-index lattice certificate, three checked auxiliary Lean implications, and 18 registered claims. [Evidence and reproduction](docs/brocard-proof-tree.md#evidence-and-reproduction)
-
-The preceding conditional synthesis repeated the full pinned build, axiom audit and Python suite.
-[Verification scope and results](docs/conditional-synthesis.md#verification)
+Seven Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
+`ShiftValuationBands`, `DependencyArithmetic`, `HeightCutoffBoundary`,
+`QuadraticLiftBudgets`, `SmoothDepthLattice` and `SmoothPellDepths`. Each compiles on its
+own with `lake env lean`. They check auxiliary algebra and valuation lemmas, not the
+complete arguments of the claims they accompany, and they are outside the build, the audit
+and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status on the
+[December 8 review](docs/research-merge-2026-12-08.md).
 
 ## State
 
-- **Replayed frontier interval (I5.1).** Two independent methods exclude all
-  10,000 indices immediately above $10^{15}$. Twelve of the fourteen original
-  witness primes suffice. The earlier continuous search to $10^{15}$ has
-  separate provenance. [Methods and witness set](branches/B-witness-scales.md#finite-checks)
+- **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
+  exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo
+  which $n!+1$ is a nonsquare. Twelve of the fourteen original witness primes suffice.
+  This says nothing about smaller indices: the search reported up to $10^{15}$ (P2) was
+  not repeated here and stays `heuristic`.
+  [Methods and witness set](branches/B-witness-scales.md#finite-checks)
 
-- **Two factorials shifted to powers of one base (M4).** Two independently
-  implemented exact computations classify every index gap `1<=t<=100` with
-  unrestricted bases. For positive integers `n,t,p,i,d` and `b>=2`,
-  the only `(n,t,p,b,i,d)` tuples in this gap range satisfying
-  `n!+p=b^i`, `(n+t)!+p=b^(i+d)` are `(2,1,2,2,2,1)`, `(3,1,3,3,2,1)`,
-  `(4,1,8,2,5,2)` and `(5,3,81,201,1,1)`. Separately, the complete
-  classification for bases supported on 2 and 3 is checked in Lean, and two
-  exact computations classify all bases whose prime divisors are at most 500.
-  A reviewed unconditional argument now forces
-  $t>(1-\varepsilon)n\log\log n/\log n$ for every fixed positive
-  $\varepsilon$ and all sufficiently large $n$, uniformly in the other
-  parameters. An explicit bound makes every fixed-gap problem finite.
-  The weighted valuation obstruction behind this argument is checked in Lean.
-  Under ordinary abc, each sufficiently large pair of factorial indices
-  admits at most one positive shift, with unrestricted base support.
-  [Unrestricted-base results](branches/M-unrestricted-gap-classification.md)
-  · [Prime-support classification](branches/M-smooth-base-classification.md)
-  · [Verification scope](docs/research-review-M4-final-2026-12-09.md)
+- **Two factorials shifted to powers of one base (M4).** For positive integers
+  `n,t,p,i,d` and `b>=2`, the equations `n!+p=b^i`, `(n+t)!+p=b^(i+d)` have
+  exactly four solutions `(n,t,p,b,i,d)` with gap `t<=100`: `(2,1,2,2,2,1)`,
+  `(3,1,3,3,2,1)`, `(4,1,8,2,5,2)` and `(5,3,81,201,1,1)`. Two exact programs
+  compute this; they share the index cutoff and the filters, which are written
+  proofs. The same four are the only solutions whose base has no prime factor
+  above 500 (computed). For bases with prime factors 2 and 3 the list of three
+  is checked in Lean. A written proof gives
+  $t>(1-\varepsilon)n\log\log n/\log n$ for all solutions with $n$ large.
+  Under ordinary abc, each large pair of indices admits at most one positive
+  shift; this is a published corollary (Dubickas–Sha) applied to $m!-n!$.
+  The written proofs were refereed by a fresh AI agent, not by a person.
+  [Unrestricted bases](branches/M-unrestricted-gap-classification.md)
+  · [Bounded prime support](branches/M-smooth-base-classification.md)
 
-- **Joint factorial squarefree kernels (reviewed A11 results).** The prime-valuation
-  parity profiles of n!, (2n)!, … have explicit logarithmic-support constants.
-  For a fixed number of scales, the complete prime-power blocks of n!
-  instead divide equally among all profiles in the limit (A11.3).
-  In particular, log gcd(D_n,D_2n) = (3 log 2/2 − π/4)n + o(n), and the
-  squarefree part of (2n)!/n! has logarithm asymptotic to πn/2. A relative
-  profile-mass law remains uniform through a stated growing range. A separate
-  short-interval-prime argument realizes every profile in (n/4,n/2] when
-  2^s ≤ 2^(−39/20)n^(19/40), for all sufficiently large n. The prime-interval
-  input used here supplies no numerical onset.
-  The equality of two factorial squarefree kernels is also classified exactly
-  by a reviewed application of Erdős–Selfridge (A11.5).
-  Exact arithmetic lemmas and dual finite tables have separate verification
-  records. Targeted Lean checks passed; the full project build was blocked by
-  paging, so the seven new Lean claims retain draft status.
-  [Proofs and scope](branches/A-dyadic-squarefree.md) ·
-  [Research review](docs/a11-research-review.md)
+- **Joint factorial squarefree kernels (A11).** Let D_n be the squarefree part of n!.
+  The parity profiles of the prime valuations of n!, (2n)!, …, (2^(s−1)n)! have explicit
+  logarithmic-support constants: log gcd(D_n, D_2n) = (3 log 2/2 − π/4)n + o(n), and the
+  squarefree part of (2n)!/n! has logarithm asymptotic to πn/2. For fixed s, the complete
+  prime-power blocks of n! divide equally among the profiles in the limit (A11.3, using
+  Sander's exponential-sum theorem as published; convergence is slow).
+  Baker–Harman–Pintz gives every profile at a prime in (n/4, n/2] when
+  2^s ≤ 2^(−39/20)n^(19/40), for large n, with no numerical onset. D_a = D_b for
+  2 ≤ a < b exactly when b = a + 1 is a square. These proofs are `derived` (AI referee,
+  no person). Seven arithmetic lemmas are formalized in Lean; the finite tables are
+  computed by two methods.
+  [Proofs and scope](branches/A-dyadic-squarefree.md)
 
 - **Certified even products (H3).** For every even length $k\ge6$, a positive
-  start solving $a(a+1)\cdots(a+k-1)+1=y^2$ satisfies
-  $a<2^{5k}k^{k+1}$, by a reviewed elementary argument. Exact polynomial
-  certificates and two independent finite checks give no positive starts at
-  lengths 10, 12, 14, 16, 18, 20, 24, 28 and 32. Keeping the denominator's
-  residue reduces the length-18 calculation from an interval of roughly 153
-  billion starts to 28,879,693 explicit exceptions. The complete classifications
-  for lengths 10, 12 and 16 also have Lean proofs; the pinned project build
-  and full axiom audit passed. Lengths 22, 26 and 30
-  remain incomplete. These results concern fixed lengths; they do not settle
-  Brocard with unbounded length. [Proofs and verification](branches/H-even-products.md)
-  · [Run record and reproduction](docs/research-h3-2026-12-09.md)
+  start $a$ with $a(a+1)\cdots(a+k-1)+1=y^2$ satisfies $a<2^{5k}k^{k+1}$
+  (H3.7, a refereed written proof). A residue refinement of the square-bracket
+  method (H3.19, also a refereed proof) confines solutions to an explicit finite
+  set. Lengths 10, 12 and 16 have no positive start; this is checked completely
+  in Lean (H3.9–H3.12). Lengths 14, 18, 20, 24, 28 and 32 have none either, but
+  that is computed (H3.8, H3.18, H3.20, H3.21): beyond an explicit cutoff a
+  refereed proof applies, and the starts below it are excluded by two
+  independent programs and a third check. Lengths 22, 26 and 30 remain open.
+  These results concern fixed lengths; they do not settle Brocard's equation,
+  where the length grows.
+  [Proofs, data and reproduction](branches/H-even-products.md)
 
-- **Factorial logarithms and dependence (K4, derived/computed).** For each fixed
-  base $b>1$, the normalized discrepancy of $\log_b(n!)\bmod1$ is
-  $O_b(N^{-1/3})$. Relative tolerances $c n^{-\alpha}$ have a proved counting
-  asymptotic when $0<\alpha<1/3$. Consecutive factorial phases have an explicit
-  family of subsequential laws, and adjacent nontrivial proximity events have
-  no natural-density limit. Weighting indices by $1/n$ restores pairwise
-  independence, while longer blocks retain an arithmetic-progression constraint.
-  The final round gives adjacent rectangle error
-  $O_b(N^{-1/3}(\log(2N))^{2/3})$, shrinking horizon-window pair laws for
-  $\alpha<1/6$, and the exact joint law for any finite family of bases.
-  Two independent integer bases have an effective $O(1/\log N)$ discrepancy
-  bound; the faster polynomial bound K4.14 explicitly requires a Diophantine
-  hypothesis. All fixed power-weight regimes are classified, and any exponent
-  sequence $s_N\to1$ gives the same progression-Haar law.
-  Two certified methods reproduce 16 million marginal indicators and a
-  separate 16 million adjacent indicators through $10^6$ starting indices.
-  Written proofs passed independent AI review. Lean checks the exact window
-  and reciprocal-log resonance helpers; the whole-project promotion gate
-  remains pending. These results concern fixed bases and relative windows.
+- **Factorial logarithms near powers of a fixed base (K4).** For a fixed base $b>1$ the
+  phases $\log_b(n!)$ mod 1 are equidistributed with discrepancy $O_b(N^{-1/3})$. This
+  gives counting laws for relative windows, including windows $c n^{-\alpha}$ with
+  $\alpha<1/3$. Consecutive factorials are dependent: adjacent-window frequencies
+  oscillate with $\log_b N$ and have no limit, while weights $1/n$ restore one. Several
+  bases follow Haar measure on a relation subtorus; for bases 2 and 3 the effective rate
+  $O(1/\log N)$ is very weak, and a faster rate (K4.14) needs a stated Diophantine
+  hypothesis. Fourteen statements are written proofs, refereed on 2026-12-09 by a fresh
+  Claude agent. Two exact identities (K4.8, K4.18) are checked in Lean. Counts through
+  $n=10^6$ (K4.4, K4.17) are computed by three methods, one using integers only. Nothing
+  here excludes a solution of $n!+1=m^2$.
   [Claims and proofs](branches/K-gamma.md#k4-relative-distance-to-powers-of-a-fixed-base)
-  · [First verification](docs/research/K4-verification.md)
-  · [Final-round verification](docs/research/K4-final-round.md)
+  · [Counts](docs/data/k4-counts-1000000.json)
+  · [Pair counts](docs/data/k4-pairs-1000000.json)
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
@@ -261,20 +244,23 @@ The preceding conditional synthesis repeated the full pinned build, axiom audit 
   all below 350. Both exact residual checks are empty (A8.56). The finite exclusion
   uses the q = 3 case of Lean-checked A8.29–A8.30; the unrestricted conjecture remains open.
 
-- **Open:** exact classification under the standing hypotheses, and unconditional finiteness. The announced rational abc formula bounds the remaining interval explicitly.
-- **Local classification and lower-square bounds (A10).** If n!+1=m² and
-  m=w²+t²−1 with t≥2, then n<2t+3. In the close-square window, the exceptional
-  prime p must make p, 3p−2, 5p−8, 7p−18, 9p−32 and 11p−50 all prime.
-  The exceptional-prime and companion-prime criteria together complete the
-  classification of tests at primes at most n. Two exact methods reduce the
-  4326 Wilson candidates through n=100000 to 671 after both local criteria
-  and five after the auxiliary prime tests; existing A10.1 tests already
-  exclude all of them. The actual factorial candidate (119191,115781) shows
-  that the empirical fixed cutoff 107 is insufficient. The general theorems
-  passed independent AI review, and five precisely scoped Lean statements
-  passed the full build and audits.
-  [Exceptional-prime classification](branches/A-exceptional-prime-lifting.md)
-  · [Final coupling results and limits](branches/A-exceptional-prime-coupling.md)
+- **Open:** the exact classification, with or without the project's hypotheses, and
+  unconditional finiteness. Conditional on E1.43 (announced, no published proof, assumed
+  here) the open interval is explicit: $110000<n<2^{2^{90}-88}$ on the evidence in this
+  repository (P4 in Lean through 100000, the computed lattice certificate R3.23 through
+  110000), or $10^9<n<2^{2^{90}-88}$ if the published Berndt–Galway search is accepted.
+- **Squares just below the root (A10.23–A10.39).** Suppose n!+1=m² with n≥32 and m=w²+s
+  with 2≤s<n, so that a square lies at distance at least 2 and less than n below m. Then
+  s=p+1 for a prime p dividing w. A complete test decides
+  whether this is possible modulo every number whose prime factors are at most n (A10.26,
+  A10.33, derived). Such a p would make 3p−2, 5p−8, 7p−18, 9p−32 and 11p−50 prime (A10.34,
+  derived); an unrefereed extension adds 4p−1 and 8p−9 (A10.39, heuristic). If m=w²+t²−1
+  with t≥2, then n<2t+3 (A10.35, derived). Five auxiliary statements are checked in Lean.
+  Through n=100000 two computations find 4326 candidate pairs (n,p); the older prime test
+  A10.1 already excludes every one, so the new tests exclude nothing further there. No close
+  lower square is ruled out in general.
+  [Local classification](branches/A-exceptional-prime-lifting.md)
+  · [Companion test, norm primes and distance bound](branches/A-exceptional-prime-coupling.md)
 
 - **Other Lean results:** for n ≥ 32 a square below
   the root m cannot be closer than n/2 + 1 unless at distance 0 or 1 (A10.16); two
@@ -345,13 +331,20 @@ The preceding conditional synthesis repeated the full pinned build, axiom audit 
 
 ### Where to look next
 
-The highest-priority target is a practical bound for consecutive smooth integers
-carrying just the powers of 2 and 3 in $n!/4$. Ordinary abc already gives an
-eventual obstruction, and the complete 100-smooth catalogue supplies two
-false-positive indices for testing stronger criteria. The elliptic-curve model
-gives an independent formulation in terms of the smallest possible conductor.
-The cubic and doubled-Pell questions remain useful for their specific subclasses.
-[Ranked questions and prior research](docs/conditional-synthesis.md) · [Two-prime theorem](branches/E-two-prime-obstruction.md) · [Catalogue experiment](branches/T-smooth-profiles.md)
+The highest-priority target is a practical bound for consecutive $n$-smooth integers
+carrying just the powers of 2 and 3 in $n!/4$. Under ordinary abc these two valuations
+already force a prime above $n$ for all large $n$ (E1.25, derived), with no numerical
+onset. Without any hypothesis, such pairs with at most four distinct primes, and with at
+most five when 2 and 3 divide opposite neighbours, occur only for $n\le8$ (T1.15, T1.20,
+derived); five primes with both powers on one side is open beyond the ranges checked in
+T1.21. The 100-smooth catalogue gives the false-positive indices 6 and 8 for testing
+stronger criteria (T1.2, computed). A second route extends the lattice certificate R3.23
+to a uniform bound over index intervals. The elliptic-curve model restates the problem
+through the smallest possible conductor (E3.1, derived).
+[Ranked questions and prior research](docs/conditional-synthesis.md) ·
+[Proof dependency tree](docs/brocard-proof-tree.md) ·
+[Two-prime theorem](branches/E-two-prime-obstruction.md) ·
+[Prescribed smooth neighbours](docs/prescribed-smooth-neighbours.md)
 
 ## How it is organized
 
@@ -367,7 +360,8 @@ The rules are in the workspace's `rules/mathematics.md`. In short:
 | `parking-lot.md` | Side findings and dropped ideas |
 | `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, `latex_to_md.py` (a paper's LaTeX source to bare-bones Markdown for AI sessions), `digest_progress.py` (progress of the paper digests in `docs/reference/papers/`, made by its `PROTOCOL.md`), and the scripts that reproduce the computations |
 | `src/brocard_tools/` | The `claims` command and the project check |
-| `docs/` | How to work here (`guides/research-prompts.md`) and the literature index (`reference/literature.md`) |
+| `docs/` | Four overview documents; `research/` (proof and computation notes, one per topic, `<GROUP>-<topic>.md`, with the K4 figures and the two Matplotlib scripts that draw them); `data/` (small committed data and certificates, file names starting with the claim group); `guides/research-prompts.md` (how to work here); `reference/literature.md` (the literature index) |
+| `assets.json` | Large input files kept outside Git (path, size, SHA-256); working copies go to the ignored `assets/fetched/` |
 | `tests/` | Tests of the tooling |
 
 Large results live outside the repository, in `../results/`: one SQLite database per

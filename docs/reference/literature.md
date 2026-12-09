@@ -4,58 +4,6 @@
 repository**; an unread one is a lead and supports no `published` claim.
 Details of unread entries may contain errors.
 
-## K4 sources inspected on 2026-12-09
-
-The following specific parts were read for the factorial-phase research. This
-does not assert that every proof or result in each source was independently
-reverified. The complete arguments and source roles are in
-[the phase-law note](../research/K4-factorial-phase-laws.md) and
-[the correlation note](../research/K4-adjacent-correlations.md).
-
-- **L97, Diaconis (1977):** Theorems 1 and 3, printed pp. 74–75, for the
-  established factorial Benford context. No novelty is claimed for that result.
-- **L98, Graham–Kolesnik:** Theorem 2.2 and proof, printed p. 8 of the
-  publisher's excerpt; continuous second-derivative estimate used in K4.6.
-- **L99, Montgomery–Vaughan:** Theorem 16.7 (printed p. 8), Theorem F.3
-  (printed p. 396), and Theorem F.5 (printed p. 405), for the derivative
-  estimate, Erdős–Turán inequality, and multidimensional Weyl criterion.
-- **L102, NIST DLMF:** Equation 5.15.1 for the exact trigamma series;
-  §5.11(i)–(ii) for the positive-real signed Stirling remainder used in the
-  independent numerical method. [Trigamma](https://dlmf.nist.gov/5.15.E1) ·
-  [Stirling remainder](https://dlmf.nist.gov/5.11#ii)
-- **L103, Xu (2019):** abstract, preliminaries and Theorem 3.1 in the
-  [published PDF](https://www.sav.sk/journals/uploads/0315143107%20Xu.pdf),
-  for the known rotating negative-exponential family of logarithm phases.
-  K4 derives its own rotation convention and does not use Xu's quantitative rate.
-- **L104, Cai–Hildebrand–Li:** Definition 2.1, Corollary 2.10(ii), Example
-  2.11(2), and Lemma 3.2; factorials have maximal local Benford order one.
-  K4 derives explicit fixed-block laws rather than assuming independent indices.
-- **Python 3.14 Decimal documentation:** the correctly rounded natural
-  logarithm, neighboring representable numbers, and directed contexts used by
-  the numerical certificates. [Specification](https://docs.python.org/3.14/library/decimal.html#decimal.Decimal.ln)
-
-## Additional K4 final-round inputs inspected on 2026-12-09
-
-- **Montgomery–Vaughan, L99:** Theorem E.4, printed p. 363, for the arc
-  majorants/minorants, and Theorem F.10, printed pp. 410–411, for the product
-  minorant. Both statements and the specific construction used here were
-  inspected. K4.10 and K4.13 derive their own finite Fourier inequalities,
-  constants, endpoint extensions and applications.
-- **J. Arias de Reyna (2024), *Explicit van der Corput's d-th derivative
-  estimate*, arXiv:2407.02094v1:** Section 2, Lemma 5 and its proof, printed
-  pp. 4–5, supply an explicit second derivative estimate with coefficient
-  $2(1+\sqrt{1+3\pi/8})/\sqrt\pi<3$.
-  [Versioned primary PDF](https://arxiv.org/pdf/2407.02094v1).
-  K4.12–K4.14 derive the global factorial-sum coefficient 40 and subsequent
-  discrepancy constants; these constants are not quoted as source theorems.
-
-The full derivations and source roles are in
-[K4-quantitative-pairs.md](../research/K4-quantitative-pairs.md) and
-[K4-multiple-bases.md](../research/K4-multiple-bases.md).
-The weighting results use the already reviewed fixed-character K4.6 estimate
-and elementary summation by parts, with those calculations written out in
-[K4-weighted-sampling.md](../research/K4-weighted-sampling.md).
-
 ## Reference catalogue
 
 | Key | Reference |
@@ -85,7 +33,7 @@ and elementary summation by parts, with those calculations written out in
 | L23 | P. Stevenhagen (1995), Rédei-matrices and applications, in Number Theory (Paris 1992–1993), 245–260. https://doi.org/10.1017/CBO9780511661990.015 |
 | L24 | F. Luca, F. Najman (2011), On the largest prime factor of x² − 1, Math. Comp. 80, 429–435 (an erratum to the computation is reported) |
 | L25 | M. Bagui (2026), Computational approaches to the Brocard–Ramanujan equation, preprint. https://doi.org/10.5281/zenodo.20777494 |
-| L26 | J. W. Sander (1992), Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430, 1–20. Theorem 3, p. 14. https://d-nb.info/1211032906/34 |
+| L26 | J. W. Sander (1992), Prime power divisors of binomial coefficients, J. Reine Angew. Math. 430, 1–20. Theorem 2, p. 13 (used by A11.3); Theorem 3, p. 14. https://doi.org/10.1515/crll.1992.430.1 · scan https://d-nb.info/1211032906/34 |
 | L27 | Ma Yicen (2026), Weighted equidistribution of factorial prime valuations in fixed power bands, preprint. https://arxiv.org/abs/2609.37460 |
 | L28 | R. Breusch (1932), on Bertrand's postulate in residue classes, Math. Z. 34 |
 | L29 | P. Erdős (1935), Über die Primzahlen gewisser arithmetischer Reihen |
@@ -157,8 +105,8 @@ and elementary summation by parts, with those calculations written out in
 | L95 | Formal Conjectures, Erdős problem 399. https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB399%C2%BB/ |
 | L96 | Feng Qi (2014), Integral representations and complete monotonicity related to the remainder of Burnside's formula. https://arxiv.org/abs/1403.0278 |
 | L97 | P. Diaconis (1977), The distribution of leading digits and uniform distribution mod 1. https://web.williams.edu/Mathematics/sjmiller/public_html/BrownClasses/197/benford/Diaconis_DistrLeadingDigitsAndUnifDistrMod1.pdf |
-| L98 | S. W. Graham, G. Kolesnik, Van der Corput's method of exponential sums (excerpt). https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf |
-| L99 | H. Montgomery, R. Vaughan, Multiplicative number theory II. https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf |
+| L98 | S. W. Graham, G. Kolesnik (1991), Van der Corput's method of exponential sums, London Math. Soc. Lecture Note Series 126, Cambridge University Press (publisher's excerpt). https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf |
+| L99 | H. L. Montgomery, R. C. Vaughan, Multiplicative number theory II (unpublished manuscript on the author's page; 494 pages, PDF dated 2024-07-23, retrieved 2026-12-09, SHA-256 65dff4963c90ac009e61a0f7d3f9010743bad1f8a18514c005974f08c4c2abad; theorem numbers of a draft can move). https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf |
 | L100 | L. Kuipers, H. Niederreiter, Uniform distribution of sequences. https://math.rice.edu/~michael/teaching/426_Spr14/Kuipers_Nied_UD.pdf |
 | L101 | S. Gerhold, F. Hubalek, Ž. Tomovski (2020), Asymptotics of some generalized Mathieu series, Appendix B. https://doi.org/10.7146/math.scand.a-121106 |
 | L102 | NIST Digital Library of Mathematical Functions, chapters 4 and 5. https://dlmf.nist.gov/5 |
@@ -194,7 +142,7 @@ and elementary summation by parts, with those calculations written out in
 | L132 | NIST Digital Library of Mathematical Functions, §5.5, §27.2(i) and §27.12. https://dlmf.nist.gov/5.5 https://dlmf.nist.gov/27.2.E3 https://dlmf.nist.gov/27.12 |
 | L133 | L. Habsieger (2019), Explicit bounds for the Diophantine equation A!B! = C!, Fibonacci Quart. 57. https://www.mathstat.dal.ca/FQ/Papers/57-1/habsieger12302018.pdf |
 | L134 | A. A. K. Majumdar (2010), Wandering in the World of Smarandache Numbers, ch. 4. https://fs.unm.edu/Majumdar.pdf |
-| L135 | K. Conrad, Hensel's lemma. https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf |
+| L135 | K. Conrad, Hensel's lemma, expository note, University of Connecticut (undated). https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf |
 | L136 | H. Pasten, J. T.-Y. Wang, on Büchi's problem, introduction. https://www.mat.uc.cl/~hector.pasten/preprints/PWposIMRN.pdf |
 | L137 | E. Kowalski, lecture notes, the smooth explicit formula. https://people.math.ethz.ch/~kowalski/lectures.pdf |
 | L138 | M. J. Mossinghoff, T. S. Trudgian, A. Yang, Explicit zero-free regions for the Riemann zeta-function. https://doi.org/10.1007/s40993-023-00498-y |
@@ -202,13 +150,27 @@ and elementary summation by parts, with those calculations written out in
 | L140 | Y. Bugeaud (2012), Distribution Modulo One and Diophantine Approximation. https://staff.dc.uba.ar/becher/aa/Bugeaud2012.pdf |
 | L141 | M. Waldschmidt, on the abc conjecture. https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/PuneIECM2026abc.pdf |
 | L142 | Forum discussion of four consecutive integers and Brocard's problem. https://mathforums.com/t/a-conjecture-connecting-brocards-problem-to-products-of-four-consecutive-integers.373970/ |
-| L143 | A. V. Sutherland, MIT 18.782 lecture 8, Hensel lifting. https://math.mit.edu/classes/18.782/2013fa/LectureNotes8.pdf |
+| L143 | A. V. Sutherland (2013), MIT 18.782 Introduction to Arithmetic Geometry, lecture 8 (1 October 2013), Hensel lifting. https://math.mit.edu/classes/18.782/2013fa/LectureNotes8.pdf |
 | L144 | Google DeepMind, formal-papers (PaperLib), README. https://github.com/google-deepmind/formal-papers |
 | L145 | Google DeepMind, cryptids, `Cryptids/Semantics/Brocard27.lean`. https://github.com/google-deepmind/cryptids |
 | L146 | Xiyu Hu, A super-square-root lower bound for factorial residues modulo a prime (manuscript and partial Lean; unreviewed). https://github.com/hxypqr/factorial-residues-mod-prime |
 | L147 | C. Cobeli, A. Pitrop, A. Zaharescu (2024), Non-equal neighboring model for factorials (mod p), Filomat 38:13, 4711–4726. https://doi.org/10.2298/FIL2413711C |
 | L148 | Google DeepMind, padic-ml, README. https://github.com/google-deepmind/padic-ml |
 | L149 | Tandi, Gonzalez-Hendrix, Brown (2026), a 43-state machine for Brocard's problem, as cited by L145's repository; not read. https://arxiv.org/abs/2605.20215 |
+| L161 | S. Tengely, M. Ulas (2018), Power values of sums of certain products of consecutive integers and related results, preprint. https://arxiv.org/abs/1809.04304 |
+| L162 | W. D. Banks, A. J. van der Poorten (2004), Squares from products of integers, Australian Mathematical Society Gazette 31, 40–42. https://austms.org.au/wp-content/uploads/2025/01/Mar04-311.pdf |
+| L163 | (not read) A. Levin (2008), Variations on a theme of Runge: effective determination of integral points on certain varieties, J. Théor. Nombres Bordeaux 20(2), 385–417. https://doi.org/10.5802/jtnb.634 |
+| L164 | J. Arias de Reyna (2024), Explicit van der Corput's d-th derivative estimate, arXiv:2407.02094v1. https://arxiv.org/abs/2407.02094v1 |
+| L165 | A. Dubickas, M. Sha (2018), Multiplicative dependence of the translations of algebraic numbers, Rev. Mat. Iberoam. 34(4), 1789–1808. Corollary 4.7, p. 1803; Algorithm 1, p. 1805. https://doi.org/10.4171/RMI/1043 |
+| L166 | Y. Bugeaud, F. Luca (2006), On Pillai's Diophantine equation, New York J. Math. 12, 193–217. Theorem 6.1, p. 206. https://nyjm.albany.edu/nyjm/j/2006/12-12.pdf |
+| L168 | R. Cluckers, A. Herremans (2007), The fundamental theorem of prehomogeneous vector spaces modulo p^m (with an appendix by F. Sato), Bull. Soc. Math. France 135(4), 475–494. https://doi.org/10.24033/bsmf.2543 |
+| L169 | D. Vogan, Beginning number theory, course note, MIT (undated). https://math.mit.edu/~dav/euclidC.pdf |
+| L170 | S. Charlton, Primes – Handout 3: Jacobi symbols, course handout, Universität Hamburg (course folder primes_17). https://www.math.uni-hamburg.de/personen/charlton/teaching/primes_17/handout3_jacobi_symbol.pdf |
+| L171 | A. V. Sutherland (2015), MIT 18.785 Number theory I, lecture 17 (10 November 2015), Dirichlet characters and primes in arithmetic progressions. https://math.mit.edu/classes/18.785/2015fa/LectureNotes17.pdf |
+| L172 | H. Batte, M. Ddamulira, J. Kasozi, F. Luca (2024), On a problem of Pillai involving S-units and Lucas numbers, arXiv:2401.06555v1. Theorem 2.1 and Lemma 2.2 (secondary quotations of Matveev and Bugeaud–Laurent). https://arxiv.org/abs/2401.06555 |
+| L173 | Alpöge's 41 Lean files described, Draft 0.5, 7 December 2026 (description page of the archive released with the December 2026 announcement; AI-written by its own account). https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/ |
+
+L150–L160 have no row in this table; they are described in the sections that follow.
 
 Also named without a full reference: Montgomery and Vaughan, Corollary 11.19 (A6.17); a
 point–line incidence theorem of Stevens and de Zeeuw (S3.1); Faltings' theorem (H3.6).
@@ -362,84 +324,168 @@ For task 14 (E1.6):
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
 
-### Sources read for M4 smooth-base classification (2026-12-09)
+### Sources read for M4 (2026-12-09)
 
-- Artūras Dubickas and Min Sha (2018), *Multiplicative dependence of the
-  translations of algebraic numbers*, Revista Matemática Iberoamericana
-  34(4), 1789–1808, DOI [10.4171/RMI/1043](https://doi.org/10.4171/RMI/1043).
-  Section 4, particularly the primitive-representation convention, Corollary
-  4.7, Theorem 4.8 and Algorithm 1, was read in the
-  [publisher PDF](https://ems.press/content/serial-article-files/38742).
-  Algorithm 1 on p. 1805 already supplies the unitary-divisor/primitive-base
-  enumeration. M4 specializes it to factorial differences and bounded prime
-  support; it does not claim that general algorithm as a new result.
-- Yann Bugeaud and Florian Luca (2006), *On Pillai's Diophantine equation*,
-  New York Journal of Mathematics 12, 193–217. Theorem 6.1 and its surrounding
-  argument, p. 206 onward, were read in the
-  [publisher PDF](https://nyjm.albany.edu/nyjm/j/2006/12-12.pdf).
-  Its finiteness of nontrivial equal differences of powers uses ordinary abc.
-  M4.16 specializes it to eventual uniqueness of the positive shift for each
-  factorial-index pair. No numerical cutoff is asserted.
-- L72, Rosser–Schoenfeld (1962), equation (2.8), p. 65, and Theorem 6,
-  equations (3.21)–(3.24), p. 70, were rechecked in the
-  [article scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
-  Equation (3.22) and the convergent correction series from (2.8) imply
-  $\sum_{q\le P}\log q/(q-1)<\log P-\gamma+1/(2\log P)$ for $P\ge319$.
-  M4.15 combines this published input with factorial valuation bounds;
-  the resulting index and prime-support estimates are written deductions here.
-
-### Sources read for the M4 unrestricted-gap continuation (2026-12-09)
-
-- L72, Rosser--Schoenfeld (1962), Theorem 4, equation (3.14), p.70;
-  Theorem 6, equations (3.21)--(3.22), p.70; and Theorem 9, equation (3.32),
-  p.71, were read in the [primary article scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
-  The first and last give an explicit lower bound on
-  `theta(n)-theta(n/2)` for `n>=563`. The prime-sum bounds control the
-  weighted product of factorial primes used in M4.22. The resulting
-  bounded-gap cutoff and asymptotic constant-one deduction are written
-  specializations here, not statements attributed to the paper itself.
-- Kevin A. Broughan (2002), *Asymptotic Order of the Square-free Part of N!*,
-  Integers 2, A10, Theorem 1, proves
-  `log sf(n!)=n log2+O(sqrt(n))`. The statement and proof, pp.3--4, and
-  Section 5 were read in the [author manuscript](https://kevinbroughan.nz/papers/nfac2.pdf);
-  publication details were checked in the [journal volume index](https://math.colgate.edu/~integers/vol2.html).
-  This provided context for a weaker unweighted obstruction. The final
-  weighted M4.22 proof does not depend on this result.
-
+- L165. Artūras Dubickas and Min Sha (2018), *Multiplicative dependence of the translations of algebraic numbers*, Revista Matemática Iberoamericana 34(4), 1789–1808. Corollary 4.7, p. 1803: under abc, every sufficiently large integer $d$ has at most one representation $d=g^y-g^x$ with $y>x\ge1$ and $g\ge2$ not a perfect power. Algorithm 1, p. 1805: enumeration by unitary divisors and primitive bases. Both were read. M4.16 is Corollary 4.7 at $d=m!-n!$; M4.10 and M4.17 specialize Algorithm 1 and do not claim it. [Journal article](https://doi.org/10.4171/RMI/1043)
+- L166. Yann Bugeaud and Florian Luca (2006), *On Pillai's Diophantine equation*, New York Journal of Mathematics 12, 193–217. Theorem 6.1, p. 206: under abc, $a^{x_1}-a^{x_2}=b^{y_1}-b^{y_2}$ has finitely many positive integer solutions with $a,b>1$, $x_1\ne x_2$, $a^{x_1}\ne b^{y_1}$. The statement was read; it is the source of Dubickas–Sha, Corollary 4.7, and of M4.16. The journal issues no DOI. [Publisher PDF](https://nyjm.albany.edu/nyjm/j/2006/12-12.pdf)
+- L72, Rosser–Schoenfeld (1962), further places read in the [article scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf): equation (2.8), p. 65; Theorem 4, (3.14), p. 70, $\vartheta(x)>x(1-1/(2\log x))$ for $x\ge563$; Theorem 6, (3.21) for $x>1$ and (3.22) for $x\ge319$, p. 70; Theorem 9, (3.32), p. 71, $\vartheta(x)<1.01624x$ for $x>0$. (2.8) and (3.22) give $\sum_{q\le P}\log q/(q-1)<\log P-\gamma+1/(2\log P)$ for $P\ge319$ (M4.15). (3.14) and (3.32) give $\vartheta(n)-\vartheta(n/2)>2n/5$ for $n\ge563$ (M4.21). (3.21) and (3.22) control the weighted prime product of M4.22. The deductions are written in `docs/research/M4-theory-notes.md` and `docs/research/M4-final-theory.md`; they are not statements of the paper.
+- L20, Broughan (2002), *Asymptotic order of the square-free part of N!*, Integers 2, A10. Theorem 1 is cited as $\log s(n!)=n\log2+O(\sqrt n)$ for the squarefree part $s(n!)$. Context for a weaker bound in `docs/research/M4-final-theory.md`, section 5; no M4 claim depends on it. Not opened in the merge review: an unverified lead. [Author manuscript](https://kevinbroughan.nz/papers/nfac2.pdf)
 
 ### Sources read for the A11 joint-profile continuation (2026-12-09)
 
-- L72. Rosser–Schoenfeld (1962), printed p. 71, Theorem 9 (3.32)
-  and Theorem 11 (3.33)–(3.34), including their domains and the exact
-  constant R. Both the author and the independent analytic reviewer
-  checked the rendered primary page. Used for the fixed-support laws,
-  explicit endpoint bounds and growing-dimension relative law.
-  [DOI](https://doi.org/10.1215/ijm/1255631807) ·
-  [Primary-paper PDF](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
-- L63. Baker–Harman–Pintz (2001), Theorem 1 and the immediately following
-  effectiveness remark, p. 532. Statement and rendered page checked
-  independently by the author and the short-interval reviewer. The
-  theorem supplies a prime in the closed interval [x-x^(21/40),x] for
-  every sufficiently large real x; no numerical onset is supplied here.
-  [DOI](https://doi.org/10.1112/plms/83.3.532) ·
-  [Primary-paper PDF](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf).
+- L72. Rosser–Schoenfeld (1962), *Approximate formulas for some functions of prime
+  numbers*, Illinois J. Math. 6, 64–94, printed p. 71: Theorem 9 (3.32),
+  θ(x) < 1.01624x for x > 0, and Theorem 11 (3.33)–(3.34), |θ(x) − x| < x ε(x) for
+  x ≥ 2, with R = 515/(√546 − √322)². Read in the paper. Used for the fixed-support
+  laws, explicit endpoint bounds and growing-dimension relative law (A11.4,
+  A11.13–A11.18). [DOI](https://doi.org/10.1215/ijm/1255631807)
+- L63. Baker–Harman–Pintz (2001), *The difference between consecutive primes, II*,
+  Proc. London Math. Soc. (3) 83, 532–562, Theorem 1 and the remark after it, p. 532:
+  a prime in the closed interval [x − x^(21/40), x] for every sufficiently large real x;
+  the threshold is not made numerical. Read in the paper. Used by A11.19.
+  [DOI](https://doi.org/10.1112/plms/83.3.532)
+- L26. Sander (1992), *Prime power divisors of binomial coefficients*, J. reine angew.
+  Math. 430, 1–20, printed pp. 2 and 13: conventions and the exponential-sum Theorem 2.
+  Read in the paper; Lemmas 1–8 behind Theorem 2 were not re-proved. A11.3 uses
+  Theorem 2 as published input. Theorem 3 (p. 14) was also read; the defect in its
+  printed proof (p. 16) is described in `docs/research/A11-block-mass.md`, Section 8,
+  and A11.3 does not rely on it. [DOI](https://doi.org/10.1515/crll.1992.430.1) ·
+  [Scan](https://d-nb.info/1211032906/34)
+- L22. Erdős–Selfridge (1975), *The product of consecutive integers is never a power*,
+  Illinois J. Math. 19, 292–301, Theorem 1 and equation (1), printed p. 292, with
+  n ≥ 0, k ≥ 2, l ≥ 2. Read in the paper. A11.5 applies the exponent-two case to b!/a!.
+  [Author's copy](https://www.renyi.hu/~p_erdos/1975-46.pdf)
 
-- L26. Sander (1992), printed pp. 2, 13, 14 and 16, directly rendered and
-  independently checked for A11.3. The sufficient route uses Theorem 2's
-  fixed-frequency exponential-sum bound and a direct weighted Fourier
-  argument. Theorem 3's statement was also inspected; its printed
-  mixed-coordinate boundary-strip omission is documented in
-  `docs/a11-block-mass.md` and is not used by the sufficient proof.
-  [Primary-paper scan](https://d-nb.info/1211032906/34).
+The factorial applications are the derivations A11.3–A11.5 and A11.13–A11.20, refereed
+on 2026-12-09 by a fresh Claude agent (recorded in the claims database), not quoted
+theorems from these papers. Their analytic inputs are not formalized by the Lean lemmas
+A11.6–A11.12.
 
-- L22. Erdős–Selfridge (1975), Theorem 1 and introductory equation (1),
-  printed p. 292. The parameter restrictions `n>=0`, `k>=2`, `ell>=2`
-  and the theorem statement were opened and checked on the rendered
-  primary page by the author and an independent reviewer. A11.5 applies
-  the exponent-two case to `b!/a!`; the one-factor case is then handled
-  directly. No new proof of the published theorem is claimed.
-  [Primary-paper PDF](https://www.renyi.hu/~p_erdos/1975-46.pdf).
+### Sources read for K4 (2026-12-09)
 
-The factorial applications are the reviewed derivations A11.3–A11.5 and
-A11.13–A11.20, not quoted theorems from these papers. Their analytic
-inputs are not formalized by the exact arithmetic Lean lemmas.
+The parts named below were read for K4.1–K4.18, and the statements were confirmed against
+the sources again by the referee on the same day. No proof inside a source was reverified.
+
+- **L97, Diaconis (1977):** Theorems 1 and 3, printed pp. 74–75. Context only: the known
+  Benford law for factorials. Not opened by the referee.
+- **L98, Graham–Kolesnik (1991):** Theorem 2.2 and its proof, printed p. 8 of the
+  publisher's excerpt. The continuous second-derivative estimate used in K4.6.
+- **L99, Montgomery–Vaughan (manuscript retrieved 2026-12-09):** Theorem 16.7 (p. 8), the
+  second-derivative estimate; Theorem E.4 (p. 363), arc majorants and minorants;
+  Theorem F.3 (p. 396), Erdős–Turán; Theorem F.5 (p. 405), the multidimensional Weyl
+  criterion; Theorem F.10 (pp. 410–411), the product minorant. K4.10 and K4.13 derive
+  their own finite Fourier inequalities, constants and endpoint extensions.
+- **L102, NIST DLMF:** Equation 5.15.1, the trigamma series; §5.11(i)–(ii), the signed
+  Stirling remainder used by the Stirling-interval method of K4.4. Not opened by the
+  referee, who checked the Bernoulli coefficients by hand.
+  [Trigamma](https://dlmf.nist.gov/5.15.E1) · [Stirling remainder](https://dlmf.nist.gov/5.11#ii)
+- **L103, Xu (2019):** abstract, preliminaries and Theorem 3.1 in the
+  [published PDF](https://www.sav.sk/journals/uploads/0315143107%20Xu.pdf). Context: the
+  known rotating family of laws for logarithm phases. K4 derives its own rotation
+  convention and does not use Xu's rate.
+- **L104, Cai–Hildebrand–Li:** Definition 2.1, Corollary 2.10(ii), Example 2.11(2) and
+  Lemma 3.2. Context: factorials have local Benford order one.
+- **L164, Arias de Reyna (2024), arXiv:2407.02094v1:** Section 2, Lemma 5 and its proof,
+  pp. 4–5: for $Y\ge1$ and $0<\lambda\le f''\le\Lambda$ on $(X,X+Y]$ the exponential sum
+  is at most $A\lambda^{-1/2}(\Lambda Y+2)$ with $A=2(1+\sqrt{1+3\pi/8})/\sqrt\pi<3$.
+  K4.12–K4.14 derive the factorial-sum coefficient 40 and the later discrepancy
+  constants from it. The referee read a text conversion in which the factor
+  $\lambda^{-1/2}$ was garbled and re-derived it from Lemma 4 of the paper.
+  [Versioned PDF](https://arxiv.org/pdf/2407.02094v1)
+- **Python 3.14 Decimal documentation:** the correctly rounded natural logarithm,
+  neighbouring representable numbers and directed rounding contexts, used by the two
+  interval methods of K4.4 and K4.17. The integer-only method does not use them. Not opened by
+  the referee.
+  [Specification](https://docs.python.org/3.14/library/decimal.html#decimal.Decimal.ln)
+
+The derivations are in the five notes `docs/research/K4-*.md` linked from
+[the K4 section](../../branches/K-gamma.md#k4-relative-distance-to-powers-of-a-fixed-base).
+
+### Sources for H3 (2026-12-09; two read, one unverified lead)
+
+These three give context for [the even-product results](../../branches/H-even-products.md).
+No claim depends on any of them.
+
+- **L161, Tengely–Ulas (2018):** §4, pp. 6–7 of the arXiv version, read. They take the
+  polynomial part of the expansion of a square root, clear its denominator and bound the
+  integer solutions by Runge's method, for related equations.
+- **L162, Banks–van der Poorten (2004):** §2 and the theorem on printed p. 41, read. A product
+  of linear factors differs from the square of a polynomial by a constant exactly when the
+  factors split into two sets that form an ideal solution of the Tarry–Escott problem.
+- **L163, Levin (2008):** only the bibliographic data and the abstract on the journal page were
+  checked. The pointer "Theorem 1.2, pp. 386–387" from the research run was not verified in
+  the paper: an unverified lead.
+
+### Sources read for A10 (2026-12-09)
+
+The cited items were read in the linked PDFs during the merge review; they are standard tools,
+and no A10 claim is attributed to them.
+
+- **L135, Conrad:** Theorem 2.1, Remarks 2.3–2.4, Examples 2.8–2.9 (pp. 1–4) and Theorem 4.5
+  (2-adic unit squares). Used in A10.26–A10.28 and A10.33.
+- **L143, Sutherland 18.782:** Theorem 8.4 (p. 2) and Theorem 8.8 (p. 4). Used in A10.26.
+- **L168, Cluckers–Herremans:** Lemma 3.3 (Morse), pp. 482–483. Context for A10.27 only.
+- **L169, Vogan** (pp. 3–4) and **L170, Charlton** (Proposition 3): Jacobi symbol and its
+  reciprocity. Used in A10.34 and A10.39.
+- **L171, Sutherland 18.785:** Theorem 17.1 (Dirichlet). Used in A10.38.
+
+### Sources for the conditional synthesis (referee pass of 2026-12-09)
+
+Read in that pass:
+
+- L172. H. Batte, M. Ddamulira, J. Kasozi and F. Luca (2024), *On a problem of Pillai involving
+  S-units and Lucas numbers*, arXiv:2401.06555v1. Theorem 2.1 (Matveev's real bound, as
+  quoted) and Lemma 2.2 (Bugeaud–Laurent, Corollaire 1, as quoted), pp. 3–5 of the PDF
+  text. Secondary quotations for T1.13, T1.14, T1.16 and T1.20; the statements are copied
+  at the top of `branches/T-depth-sparse.md`. [arXiv](https://arxiv.org/abs/2401.06555)
+- L173. *Alpöge's 41 Lean files described*, Draft 0.5, 7 December 2026: the description page of
+  the archive released with the December 2026 announcement. By its own account an AI
+  model wrote it and two others audited it; it says the archive contains statements only,
+  with every proof replaced by `sorry`, and that nothing on the page is evidence that the
+  statements are true. File 4 (its Section V) confirms the formula of E1.43. Read through
+  an automated summary of the first 100,000 of 107,062 characters, so the accounts of
+  files 7, 13 and 14 (Szpiro, effective subspace, plane-curve Mordell) are not verbatim.
+  [Page](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/)
+- L112, Garaev, Luca and Shparlinski, Theorem 1, in the local copy
+  (`docs/reference/papers/L112-garaev-2004`), for E3.6.
+
+Data files read as data on 2026-12-09 (the papers were not opened then):
+
+- F. Najman, `oddsort.txt`: the corrected table of the 13,374 odd x with P⁺(x²−1) < 100 that belongs to L24 and its erratum (https://doi.org/10.1090/S0025-5718-2013-02696-8). Retrieved 2026-12-09 from https://web.math.pmf.unizg.hr/~fnajman/oddsort.txt; 115,529 bytes; SHA-256 035f2e7342d11bb86d4b7dacad611e7adb5601f8e5352a1e525e0646ad0f4380. Read as data for T1.2 and T1.3; kept outside the repository, in the project's data folder `smooth-pair-tables`.
+- E. Mulder, B. Sterner, W. van Woerden, `all200twins.txt` (data set of L155, version 1): 348,865 lower members of pairs of consecutive 200-smooth integers; completeness beyond 100 is conjectural. Retrieved 2026-12-09 from https://zenodo.org/records/18234089/files/all200twins.txt?download=1 (https://doi.org/10.5281/zenodo.18234089); 4,219,609 bytes; SHA-256 fbc0a9ce238fa417834f6c7cae104864271a534e0928f49ad821799986f1808f. Read as data for T1.4; kept outside the repository, in the project's data folder `smooth-pair-tables`.
+
+Leads, not opened in that pass:
+
+- The released archive (https://alpo.ge/statements_only.tar.gz) and the announcement post
+  (https://x.com/__alpoge__/status/2130080183470411888). The archive's SHA-256
+  `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796` and the line numbers
+  quoted under E1.22 were recorded on 2026-12-08 by the session that wrote E1.22.
+- L160, Bugeaud and Laurent (1996): Corollaire 1 is the two-logarithm bound used in
+  T1.14, T1.16 and T1.20. Only §2 and Théorème 4 are recorded as read (for C5.6);
+  Corollaire 1 has not been read in the primary source.
+- Y. Bugeaud, M. Mignotte and S. Siksek (2006), *Classical and modular approaches to
+  exponential Diophantine equations I. Fibonacci and Lucas perfect powers*, Annals of
+  Mathematics 163, 969–1018, Theorem 9.4 (Matveev's real bound), cited by T1.13, T1.14,
+  T1.16, T1.20–T1.22. [DOI](https://doi.org/10.4007/annals.2006.163.969)
+- E. M. Matveev (2000), *An explicit lower bound for a homogeneous rational linear form
+  in the logarithms of algebraic numbers. II*, Izvestiya: Mathematics 64(6), from p. 1217.
+- Y. Bugeaud, *Estimates for linear forms in logarithms* (survey notes), Theorems G (Yu)
+  and H (Bugeaud–Laurent), p. 6, cited by T1.13, T1.14, T1.16, T1.20, T1.22 and T1.23. The link
+  returned HTTP 403 on 2026-12-09. Yu's own paper is not identified in the branch files.
+  [Notes](https://www.birs.ca/workshops/2012/12ss131/files/bugeaud_LFL.pdf)
+- L21, Lehmer (1964): Lemmas 5–6 (the index cap max(12,(p+1)/2) and Hua's regulator
+  bound (21)), cited by T1.3, T1.8 and T1.11. Theorem 7 and Table A are recorded as read
+  earlier, for T1.1.
+- F. Najman, *Large strings of consecutive smooth integers*, §2, cited by T1.8, T1.20 and
+  T1.21. [Preprint](https://web.math.pmf.unizg.hr/~fnajman/cs.pdf)
+- Chim, Nair and Shorey, Hardy–Ramanujan Journal 41 (2018), Theorem 4.1 (the exponent
+  17/10 in E1.35). [DOI](https://doi.org/10.46298/hrj.2019.5117)
+- Granville and Soundararajan, arXiv:math/0206031, Lemma 2.1 (E3.5). Lamzouri, Li and
+  Soundararajan, arXiv:1309.3595, Theorem 1.5 (T1.12). Harman,
+  doi:10.1007/s00013-007-2404-z, Theorem 1.1 (B3.13). Robert, Stewart and Tenenbaum,
+  doi:10.1112/blms/bdu069, Conjecture A (R3.21). Drmota and Spiegelhofer,
+  arXiv:2501.00850, Theorem 1.2, and Stewart, doi:10.1007/s11511-013-0105-y, Theorem 1.1
+  (T1.19). Zhou, arXiv:2503.14510, Theorem 3.2(i) (E1.38).
+- Platt and Trudgian, *On the first sign change of θ(x)−x*, Corollary 2
+  (θ(x)<1.00000075x), used throughout E1.22–E1.41 and T1; Bach, Theorem 3 (B3.11). The
+  pass used both statements from memory.
