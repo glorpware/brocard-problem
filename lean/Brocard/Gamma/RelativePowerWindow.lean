@@ -6,6 +6,10 @@ import Mathlib.Tactic.Positivity
 Claim K4.8: exact reduction of relative proximity to a fixed-base power to a
 closed logarithmic interval. This is an algebraic helper, not a formalization
 of the exponential-sum or distribution arguments in K4.1--K4.7 and K4.9.
+
+Plain statement: for real F > 0, b > 1, 0 ≤ d < 1 and a natural number j,
+|b^j - F| ≤ d * F holds exactly when
+(log F + log (1 - d)) / log b ≤ j ≤ (log F + log (1 + d)) / log b.
 -/
 
 namespace Brocard.FactorialPhase

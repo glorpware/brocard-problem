@@ -1,12 +1,11 @@
 # K4: a quantitative law for adjacent factorial phases
 
-**Evidence status: derived written proofs, following the independent
-[review](K4-quantitative-pairs-review.md).** The arguments establish K4.10
-and K4.11. They are unconditional,
+**Evidence status: derived written proofs, refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database).**
+The arguments establish K4.10 and K4.11. They are unconditional,
 do not use abc, and are not claimed to have been checked in Lean. No novelty
 claim is made.
 
-Prepared on 2026-12-09 on the research branch, extending the reviewed
+Written on 2026-12-09, extending the
 [adjacent-correlation laws](K4-adjacent-correlations.md). The principal
 improvement is a bound uniform over two circular arcs, including arcs that
 shrink with the observation horizon:
@@ -715,15 +714,15 @@ control the relative scale \(1/n!\) of a fixed additive unit shift nor
 turn all squares into powers of one fixed base. They therefore do not
 prove finiteness of Brocard solutions.
 
-## 8. Proposed claim mapping and review scope
+## 8. Claim mapping
 
-| Proposed claim | Statement in this note | Evidence before review |
+| Claim | Statement in this note | Evidence |
 |---|---|---|
-| K4.10 | Uniform adjacent-pair rectangle error (32), with full cutoff estimate (33) | Draft written proof using inspected primary inputs |
-| K4.11 | Horizon-dependent shrinking pair windows (46)--(51), the transition profile (53)--(58), and normalized cluster values (59)--(60) | Draft written proof, conditional only on the explicit window-size hypotheses |
+| K4.10 | Uniform adjacent-pair rectangle error (32), with full cutoff estimate (33) | Written proof using the cited inputs |
+| K4.11 | Horizon-dependent shrinking pair windows (46)--(51), the transition profile (53)--(58), and normalized cluster values (59)--(60) | Written proof, conditional only on the explicit window-size hypotheses |
 
-Review should check the mixed-frequency constants' permitted dependence,
-the sign and cutoff in (25), the discarded initial indices, the rectangle
-minorant's sign, endpoint limits, the resonant Fourier phase, the uniformity
-needed for (48), and the orientation of the density jump in (55).
+The delicate points of the proof are the mixed-frequency constants' permitted
+dependence, the sign and cutoff in (25), the discarded initial indices, the
+rectangle minorant's sign, endpoint limits, the resonant Fourier phase, the
+uniformity needed for (48), and the orientation of the density jump in (55).
 No numerical experiment is used as evidence for the unrestricted claims.

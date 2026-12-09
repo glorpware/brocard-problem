@@ -1,4 +1,4 @@
-"""Method B: independent Stirling enclosures and integer-in-interval decisions.
+"""Second interval method: direct Stirling enclosures and integer-in-interval decisions.
 
 For x > 0, after the four correction terms displayed in stirling_part,
 0 < R(x) < 1/(1188*x^9). See NIST DLMF 5.11.1 and 5.11(ii).

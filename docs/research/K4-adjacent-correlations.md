@@ -1,13 +1,12 @@
 # K4: adjacent factorial phases and their sampling laws
 
-Status: **derived, following the independent [proof review](K4-correlations-review.md)**. The arguments
-below are unconditional. They do not use the repository's standing abc
-hypothesis. No Lean verification of these complete arguments is claimed.
+Status: **derived written proofs, refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database)**.
+The arguments below are unconditional. They do not use the repository's standing
+abc hypothesis. No Lean verification of these complete arguments is claimed.
 
-The registry statements are K4.6 (fixed blocks and their subsequential
-laws), K4.7 (oscillating proximity-event frequencies), and K4.9 (logarithmic
-sampling). The labels identify the proposed mathematical statements; their
-evidence status must be managed separately in the claims database.
+The claims are K4.6 (fixed blocks and their subsequential laws), K4.7
+(oscillating proximity-event frequencies), and K4.9 (logarithmic sampling).
+The claims database holds their evidence status.
 
 ## 1. Scope and conclusions
 
@@ -125,8 +124,9 @@ Equations (14)--(18) determine our positive rotation and all constants used
 here.
 
 The corresponding repository leads are L98 (Graham--Kolesnik) and L104
-(Cai--Hildebrand--Li). The paper-digests branch contains their detailed source
-digests. The proof here uses the continuous estimate (5), not the separate
+(Cai--Hildebrand--Li); their source digests are
+[L098](../reference/papers/L098-graham/digest.md) and
+[L104](../reference/papers/L104-cai-2018/digest.md). The proof here uses the continuous estimate (5), not the separate
 discrete-derivative lemma stated in L104.
 
 ## 3. Fourier averages for an arbitrary fixed block
@@ -717,8 +717,8 @@ square problem. The explicit dependence is useful for preventing unsupported
 independence assumptions in models of factorials.
 
 This note contains written proofs and primary-source checks. Its mathematical
-claims passed the independent hostile-referee review linked above and have
-derived status. No computation is used as evidence for the
+claims have derived status (see the status line at the top). No computation is
+used as evidence for the
 unrestricted conclusions, and no complete Lean theorem for (17), (38), or
 (46) has been checked here.
 

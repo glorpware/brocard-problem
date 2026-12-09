@@ -71,7 +71,7 @@
       ]
     },
     "stirling": {
-      "description": "Independent direct four-term Stirling enclosure with signed remainder",
+      "description": "Direct four-term Stirling enclosure with signed remainder; shares Decimal.ln with the cumulative method",
       "decimal_precision": 40,
       "anchor": 128,
       "remainder_bound": "0 < R(n) < 1/(1188*n**9)",
@@ -250,9 +250,9 @@
   },
   "python_version": "3.14.6",
   "source_sha256": {
-    "k4_common.py": "fb2df2cfd5faa89e094fed3c4c494051c1969a976eb2fd00c8ee2d0a0af3367d",
-    "k4_cumulative.py": "4d4fa6d6834a10f1371a7e009154812a6fffecd647b3f3fb0c74fde36e39a2f7",
-    "k4_stirling.py": "7fd592d425919735e394541edaa49b9746b4443e6ed2dc79a54f75e03ef29b22",
-    "k4_verify.py": "c20e7988dab8c75eedd000088582aa407638099b5b159ee42c61df54ac618aee"
+    "scripts/gamma/k4_common.py": "fb2df2cfd5faa89e094fed3c4c494051c1969a976eb2fd00c8ee2d0a0af3367d",
+    "scripts/gamma/k4_cumulative.py": "4d4fa6d6834a10f1371a7e009154812a6fffecd647b3f3fb0c74fde36e39a2f7",
+    "scripts/gamma/k4_stirling.py": "d283ed4d7498d227d95b3fa4aa3df683761e9321d9f51a2eb14eb77639fdf607",
+    "scripts/gamma/k4_verify.py": "76fe83dba5be24aab963db74617d9aa37d3b35f0065da1e0c5752236285ef6f7"
   }
 }
