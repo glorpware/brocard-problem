@@ -48,6 +48,20 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Two factorials shifted to powers of one smooth base (M4).** The complete
+  classification for bases supported on 2 and 3 is checked in Lean. Two
+  independent exact computations extend the list to all bases whose prime
+  divisors are at most 500. For positive integers `n,t,p,i,d` and `b>=2`,
+  the only `(n,t,p,b,i,d)` tuples in
+  `n!+p=b^i`, `(n+t)!+p=b^(i+d)` are `(2,1,2,2,2,1)`, `(3,1,3,3,2,1)`,
+  `(4,1,8,2,5,2)` and `(5,3,81,201,1,1)`. A reviewed unconditional argument
+  improves the index bound to $n<(1+\varepsilon)P\log P/\log\log P$ for
+  every fixed positive $\varepsilon$ and sufficiently large prime ceiling $P$.
+  Under ordinary abc, each sufficiently large pair of factorial indices
+  admits at most one positive shift, with unrestricted base support.
+  [Statements, proofs and computations](branches/M-smooth-base-classification.md)
+  · [Verification scope](docs/research-review-M4-2026-12-09.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

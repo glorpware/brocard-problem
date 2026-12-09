@@ -99,7 +99,7 @@ M [heuristic] powers near n!; ai/M.md
 M1 [heuristic] cube gap; M1.1-.4 F (7!)
 M2 [heuristic] shifts d*t^2
 M3 [heuristic] index bounds; M3.1-.3 F
-M4 [heuristic] one base twice; F
+M4 [heuristic] F3smooth; C500; Dgrowth
 M5 [heuristic] near squares; M5.1 computed
 M6 [heuristic] cube-root phase
 G19 [blocked] norm field forgets integrality

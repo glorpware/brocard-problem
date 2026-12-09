@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 255 |
+| formalized | 258 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 33 |
+| computed | 26 |
+| heuristic | 325 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -562,7 +562,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**M4.6**](branches/M-distances.md) Smooth bases: first index below 4Pq (`formalized`) — Lean: `Brocard.CommonBase.smooth_base_pair_cutoff` (built)
     - [**M4.7**](branches/M-distances.md) Polynomial bound (`formalized`) — Lean: `Brocard.CommonBase.smooth_base_pair_square_cutoff` (built)
     - [**M4.8**](branches/M-distances.md) Powers of two, complete (`formalized`) — Lean: `Brocard.CommonBase.binary_positive_pairs` (built)
-    - [**M4.9**](branches/M-distances.md) All repeated pairs for 100-smooth bases (`heuristic`)
+    - [**M4.9**](branches/M-distances.md) All repeated pairs for 100-smooth bases (`computed`)
+    - [**M4.10**](branches/M-smooth-base-classification.md) Exact unitary-divisor reduction (`formalized`) — Lean: `Brocard.CommonBase.shared_shift_iff_unitary` (built)
+    - [**M4.11**](branches/M-smooth-base-classification.md) Recover the first power from exact base support (`formalized`) — Lean: `Brocard.CommonBase.recover_power_from_support` (built)
+    - [**M4.12**](branches/M-smooth-base-classification.md) All positive pairs for 3-smooth bases (`formalized`) — Lean: `Brocard.CommonBase.three_smooth_positive_pairs` (built)
+    - [**M4.13**](branches/M-smooth-base-classification.md) Monotone rough-factorial tail certificate (`derived`)
+    - [**M4.14**](branches/M-smooth-base-classification.md) All positive pairs for 500-smooth bases (`computed`)
+    - [**M4.15**](branches/M-smooth-base-classification.md) Prime-support growth for repeated factorial shifts (`derived`)
+    - [**M4.16**](branches/M-smooth-base-classification.md) Eventual uniqueness of the common shift under abc (`derived`)
+    - [**M4.17**](branches/M-smooth-base-classification.md) Canonical primitive-base descriptions (`derived`)
   - [**M5**](branches/M-distances.md) Squares above and beside n! (`heuristic`)
     - [**M5.1**](branches/M-distances.md) Square window through 5000 (`computed`)
     - [**M5.2**](branches/M-distances.md) Power-saving counts of near squares (`heuristic`)

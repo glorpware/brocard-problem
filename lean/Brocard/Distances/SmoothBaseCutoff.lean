@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import Brocard.Distances.IndexSpan
 import Brocard.Distances.CoprimeDivisorBound
 import Brocard.Generalized.FactorialIndexCap

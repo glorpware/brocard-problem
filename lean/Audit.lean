@@ -13,8 +13,11 @@ import Brocard
 #print axioms Brocard.CommonBase.primary_factor_le_two_pow
 #print axioms Brocard.CommonBase.prime_in_multiplier
 #print axioms Brocard.CommonBase.prime_power_witness
+#print axioms Brocard.CommonBase.recover_power_from_support
+#print axioms Brocard.CommonBase.shared_shift_iff_unitary
 #print axioms Brocard.CommonBase.smooth_base_pair_cutoff
 #print axioms Brocard.CommonBase.smooth_base_pair_square_cutoff
+#print axioms Brocard.CommonBase.three_smooth_positive_pairs
 #print axioms Brocard.Conjecture
 #print axioms Brocard.CubeMinimum.bracket_bound
 #print axioms Brocard.CubeMinimum.factorial_seven_bound
