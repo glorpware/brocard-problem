@@ -2,7 +2,9 @@ import Mathlib
 import Brocard.Problem.Statement
 
 /-!
-Claim A10.23: the exact displacement at the exceptional ramified prime of a close lower square.
+Claim A10.23: if n! + 1 = m², m = w² + p + 1, p ≠ 0 and p divides w, then w = p·z for a
+natural z with n! = p(p + 2) + p²z²(2(p + 1) + p²z²), and the integer quotient
+(n! − p(p + 2)) / p² equals z²(2(p + 1) + p²z²). Primality of p is not needed.
 -/
 
 namespace Brocard.ExceptionalPrime

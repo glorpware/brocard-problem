@@ -2,9 +2,11 @@ import Mathlib
 import Brocard.Problem.Statement
 
 /-!
-Claim A10.32: every factorial prime power at an inert companion divisor
-lies entirely in the square-bearing factor. This is a necessary finite
-congruence for an actual Brown solution, not a local sufficiency theorem.
+Claim A10.32: let q be a prime dividing p + 2 such that 2 is not a square modulo q. If
+n! + 1 = m², m = w² + p + 1 and q^k divides n!, then q^k divides w² + p + 2, and −(p + 2)
+is a square modulo q^k. Neither primality of p nor a bound on p is needed.
+This is a necessary finite congruence for an actual solution, not a local sufficiency
+theorem.
 -/
 
 namespace Brocard.ExceptionalPrime

@@ -2,7 +2,9 @@ import Brocard.Arithmetic.ExceptionalExpansion
 import Brocard.Arithmetic.LowerSquareWindow
 
 /-!
-Claim A10.24: a third-digit obstruction for the exceptional prime of a close lower square.
+Claim A10.24: if n ≥ 32, n! + 1 = m² and m = w² + s with 2 ≤ s < n, then there is a prime p
+with s = p + 1, n < 2p, p ≡ 5 or 7 (mod 8) and p dividing w, such that A/2 is a square
+modulo p (zero allowed), where A = (n! − p(p + 2)) / p².
 -/
 
 namespace Brocard.ExceptionalPrime

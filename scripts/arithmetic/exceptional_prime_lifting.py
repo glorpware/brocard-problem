@@ -15,7 +15,9 @@ trial factorization, and Euler's criterion. Method B enumerates reflected
 Wilson tails, pairs the Wilson block, evaluates the first two coefficients
 of product(X+j), and uses a valuation sieve and Jacobi reciprocity. Singular
 cases in method B are evaluated by exact factorial division. Both methods
-compare every candidate, including its least A10.1 prime witness.
+compare every candidate, including its least A10.1 prime witness. The first
+obstruction exponent is not compared: both methods derive it from the
+valuation by claim A10.26 (valuation plus 3).
 
 Example:
     python3 scripts/arithmetic/exceptional_prime_lifting.py --through 100000 \
@@ -435,6 +437,9 @@ def main() -> None:
             "Necessary-condition candidates only. A least shift witness q is "
             "recorded only when q <= n; it has (-p/q)=(-p-2/q)=-1. "
             "A nonzero full-lift survivor admits all further p-adic lifts. "
+            "The column first_obstruction_exponent is derived from a_valuation "
+            "by claim A10.26 (valuation plus 3); neither algorithm measures it, "
+            "so the agreement of the two tables does not test it. "
             "There is no assertion of a global integer solution."
         ),
         "summaries": summaries,

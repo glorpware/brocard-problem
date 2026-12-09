@@ -444,7 +444,7 @@
   "schema_version": 1,
   "scope": "Necessary conditions only. The five auxiliary primality implications require the written theorem's actual-Brocard hypotheses. All recorded factorial candidates remain covered by earlier A10.1 shift witnesses. The prime-only scan does not impose the factorial Wilson condition.",
   "script": "scripts/arithmetic/exceptional_prime_coupling.py",
-  "source_sha256": "689dfdae2a5d51f2026f0cf0ab831c608580fd5f3ee2ed5be640bbf15c391855",
+  "source_sha256": "6281831228a332a26e1c99d82a6dc8c7a6348ed0c188b007d71f0a4289b4c2d7",
   "square_companion_certificates": {
     "certificate_count_for_3_not_dividing_t": 6666,
     "complete_certificate_rows_sha256": "9db9ed2c386f66167c69d41c2f68a08b170bdf2b6899347d3aba38dd35c4a224",
