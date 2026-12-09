@@ -14,7 +14,7 @@
   "project_check": "0 errors,0 warnings",
   "lean_version": "4.24.0",
   "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
-  "lean_registry_state": "draft pending full-project build and audit",
+  "lean_registry_state": "draft; full-project build and audits incomplete",
   "computation_interpreter": "Python3.12.16; standard library only",
   "computation": {
     "range_start": 4,
@@ -30,7 +30,8 @@
     "method_b_convergent_steps": 33409432,
     "direct_divisor_max": 50
   },
-  "lean_targeted": {
+  "lean_binary_sha256": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c",
+  "lean_component_checks": {
     "four_new_files_compiled": true,
     "six_new_declarations_audited": true,
     "four_existing_dependency_theorems_audited": true,
@@ -39,7 +40,22 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "scope": "Isolated dependency closure; full project gate pending. Temporary import narrowing restored before full gate."
+    "scope": "Successful individual-module checks and targeted axiom audit. Temporary import narrowing restored. Full project gate incomplete; no formal status promotion.",
+    "project_options_recheck": {
+      "autoImplicit": false,
+      "files_passed": 4,
+      "all_exit_codes": 0,
+      "runtime": "ordinary pinned Lean; no LD_PRELOAD",
+      "log": "lean-project-options-build.txt"
+    }
   },
-  "lean_binary_sha256": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c"
+  "lean_full_project": {
+    "status": "incomplete",
+    "whole_project_build_completed": false,
+    "registered_claim_audit_completed": false,
+    "all_declaration_audit_completed": false,
+    "final_exit_code": null,
+    "details": "lean-checks.json",
+    "final_observation_utc": "2026-12-09T21:52:38.848749+00:00"
+  }
 }

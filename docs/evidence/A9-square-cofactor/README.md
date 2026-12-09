@@ -84,3 +84,29 @@ from a running scan and an interrupted slower attempt are not certificates.
 No finite computation in this directory proves an eventual assertion.
 The conditional infinite result is a separate reviewed proof using abc
 with an unspecified constant and sixteen fixed prime bands.
+
+## Lean verification scope
+
+All four new Lean files compiled individually with the pinned Lean 4.24.0
+and Mathlib revision. The three structural modules are recorded in
+`lean-targeted-build.txt`; the scalar certificate's successful build is
+recorded in `lean-full-build-initial.txt`. The targeted audit in
+`lean-targeted-axioms.txt` covers six new declarations and four existing
+dependency theorems, using only `propext`, `Classical.choice` and
+`Quot.sound`. All four files also passed a final recheck with the exact
+project option `-DautoImplicit=false`, recorded in
+`lean-project-options-build.txt`.
+
+The full project gate is **incomplete**. The final attempt did not produce
+a completed build or project audit, and its final exit status was not
+captured after its process session became unavailable. The available raw
+output is `lean-full-build-incomplete.txt`; `lean-checks.json` records
+commands, observations and the boundary of the successful checks.
+The original imports of five temporarily narrowed dependency files were
+restored before that full attempt and are unchanged in the branch.
+
+Claims A9.13, A9.14, A9.15 and A9.19 therefore remain reviewed `derived`
+claims with draft Lean build records. The main abc/PNT theorem A9.16 is
+a written derivation, not an end-to-end Lean theorem. Reproduction on an
+environment that completes the full build and audits is required before
+formal status can be promoted.

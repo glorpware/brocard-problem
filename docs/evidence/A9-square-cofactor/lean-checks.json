@@ -1,0 +1,204 @@
+{
+  "final_status": "incomplete; session unavailable after interruption; final exit status unknown",
+  "inspection_utc": "2026-12-09T21:52:38.848749+00:00",
+  "deadline_inspection_utc": "2026-12-09T21:51:49Z",
+  "repository_head_at_recording": "3797ebe954bb23d2031cab99043f813aa7c53c4d",
+  "toolchain": "Lean 4.24.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "successful_standalone_modules": [
+    {
+      "claim": "A9.13",
+      "source": "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorPell.lean",
+      "source_sha256": "d1772347e316d0ee88b7b75d7a91d654ab851ef22acfc3f6b9069e61f2bb9b12",
+      "main_declaration": "Brocard.Packing.factorial_cofactor_pell_iff",
+      "standalone_compile_exit_code": 0,
+      "standalone_seconds": 6.967,
+      "timing_evidence": "a9-targeted-build.log",
+      "additional_evidence": null
+    },
+    {
+      "claim": "A9.14",
+      "source": "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorDivisors.lean",
+      "source_sha256": "243eafed5edb9976462f0130a5e198fcd5709c7c3f16c85471a8858a68674361",
+      "main_declaration": "Brocard.Packing.factorial_cofactor_divisor_iff",
+      "standalone_compile_exit_code": 0,
+      "standalone_seconds": 2.159,
+      "timing_evidence": "a9-targeted-build.log",
+      "additional_evidence": null
+    },
+    {
+      "claim": "A9.15",
+      "source": "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorTrichotomy.lean",
+      "source_sha256": "feac18b4d431221a0e0c36b74f9ca4b932285f1675cf1eb7bd4b5d60715771a0",
+      "main_declaration": "Brocard.Packing.pell_cofactor_index_trichotomy",
+      "standalone_compile_exit_code": 0,
+      "standalone_seconds": 1.543,
+      "timing_evidence": "a9-targeted-build.log",
+      "additional_evidence": null
+    },
+    {
+      "claim": "A9.19",
+      "source": "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorAbcCertificate.lean",
+      "source_sha256": "17d407f46bd8bbcee467113dd788f216a1063611579ce92afbd78b740918671c",
+      "main_declaration": "Brocard.Packing.square_cofactor_abc_integer_contradiction",
+      "standalone_compile_exit_code": 0,
+      "standalone_seconds": 117.7443720870001,
+      "timing_evidence": "tool output from standalone compile, not a separate saved log",
+      "additional_evidence": "a9-full-build.log: Built Brocard.Arithmetic.SquareCofactorAbcCertificate (5.3s)"
+    }
+  ],
+  "standalone_scope": {
+    "method": "Direct pinned Lean invocations with LEAN_PATH including a9-manual-lean and restored pinned package artifacts; not the full Lake project gate.",
+    "command_pattern": "/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean -o /workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/MODULE.olean /workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/MODULE.lean",
+    "project_options_note": "Initial direct invocations did not explicitly pass -DautoImplicit=false. A subsequent separate targeted recheck used -DautoImplicit=false for all four new files; see exact_project_options_recheck. This remains separate from the incomplete full-project gate.",
+    "dependency_scope": "The five existing dependency source files were temporarily narrowed only at import lines and rebuilt from source. Their original imports were then restored exactly before the full-project attempt.",
+    "dependency_files": [
+      "Brocard/Problem/Statement.lean",
+      "Brocard/Arithmetic/SharedDivisor.lean",
+      "Brocard/Arithmetic/PellDouble.lean",
+      "Brocard/Arithmetic/PellStrongDivisibility.lean",
+      "Brocard/Arithmetic/CofactorClassification.lean"
+    ],
+    "final_existing_source_diff": "none",
+    "log": "/workspace/scratch/7e3c7768047c/a9-targeted-build.log"
+  },
+  "targeted_axiom_audit": {
+    "exit_code": 0,
+    "new_declarations": 6,
+    "existing_dependency_declarations": 4,
+    "axioms_found": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source": "/workspace/scratch/7e3c7768047c/AuditSquareCofactors.lean",
+    "log": "/workspace/scratch/7e3c7768047c/a9-targeted-axiom-audit.log",
+    "scope": "All six new main/helper declarations and four existing dependency theorems; not AuditAll.lean or the full registered-claim gate."
+  },
+  "full_build_ordinary_attempt": {
+    "command": [
+      "lake",
+      "--rehash",
+      "build"
+    ],
+    "wrapper_timeout_seconds": 900,
+    "observed_result": "explicitly interrupted after roughly five minutes",
+    "observed_exit_code": 130,
+    "successful_module": "Brocard.Arithmetic.SquareCofactorAbcCertificate",
+    "successful_module_seconds": 5.3,
+    "log": "/workspace/scratch/7e3c7768047c/a9-full-build.log"
+  },
+  "full_build_random_page_attempt": {
+    "command": [
+      "lake",
+      "--rehash",
+      "build"
+    ],
+    "started_utc": "2026-12-09T21:36:48Z",
+    "wrapper_timeout_seconds": 900,
+    "declared_deadline_utc": "2026-12-09T21:51:48Z",
+    "session_id": 56646,
+    "session_query_result": "write_stdin failed: Unknown process id 56646",
+    "observed_result": "After the declared deadline the log remained header-only, with no successful full-build result or timeout marker. Session was unavailable after interruption. No restart was made.",
+    "observed_exit_code": null,
+    "log": "/workspace/scratch/7e3c7768047c/a9-full-build-random.log",
+    "runtime": {
+      "LD_PRELOAD": "/workspace/scratch/7e3c7768047c/lean_mmap_random.so",
+      "operation": "Apply MADV_RANDOM only to immutable read-only .olean mappings; original mmap results, flags, bytes and errno semantics preserved. Lean binary and proof kernel unmodified.",
+      "shim_source_sha256": "f64fbfa8e81642336eb205f02fae1c00a24276e153807da364ac436439200e77",
+      "shim_binary_sha256": "ee7fa48de9803ae6573dbdb5f25507f7e000847e58c20043d3b75568f2cc2c87",
+      "lean_binary_sha256": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c"
+    }
+  },
+  "required_full_gate": {
+    "whole_project_build_completed": false,
+    "registered_claim_audit_completed": false,
+    "AuditAll_completed": false,
+    "claim_state_action": "Keep A9.13, A9.14, A9.15 and A9.19 derived/draft. No promotion to formalized or built is justified."
+  },
+  "exact_project_options_recheck": {
+    "checked_at_utc": "2026-12-09T21:54:06.303529+00:00",
+    "options": [
+      "-DautoImplicit=false"
+    ],
+    "per_process_timeout_seconds": 180,
+    "runtime": "ordinary pinned Lean binary, no LD_PRELOAD",
+    "scope": "Four new source files against existing isolated dependency closure; no full-project build or formalized-status promotion.",
+    "log": "/workspace/scratch/7e3c7768047c/a9-project-options-build.log",
+    "all_four_passed": true,
+    "results": [
+      {
+        "claim": "A9.13",
+        "module": "SquareCofactorPell",
+        "command": [
+          "/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean",
+          "-DautoImplicit=false",
+          "-o",
+          "/workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/SquareCofactorPell.olean",
+          "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorPell.lean"
+        ],
+        "source_sha256": "d1772347e316d0ee88b7b75d7a91d654ab851ef22acfc3f6b9069e61f2bb9b12",
+        "started_utc": "2026-12-09T21:53:46.695560+00:00",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 13.844906852999884
+      },
+      {
+        "claim": "A9.14",
+        "module": "SquareCofactorDivisors",
+        "command": [
+          "/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean",
+          "-DautoImplicit=false",
+          "-o",
+          "/workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/SquareCofactorDivisors.olean",
+          "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorDivisors.lean"
+        ],
+        "source_sha256": "243eafed5edb9976462f0130a5e198fcd5709c7c3f16c85471a8858a68674361",
+        "started_utc": "2026-12-09T21:54:00.541508+00:00",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.0102576570002384
+      },
+      {
+        "claim": "A9.15",
+        "module": "SquareCofactorTrichotomy",
+        "command": [
+          "/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean",
+          "-DautoImplicit=false",
+          "-o",
+          "/workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/SquareCofactorTrichotomy.olean",
+          "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorTrichotomy.lean"
+        ],
+        "source_sha256": "feac18b4d431221a0e0c36b74f9ca4b932285f1675cf1eb7bd4b5d60715771a0",
+        "started_utc": "2026-12-09T21:54:02.551984+00:00",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.9985768470000949
+      },
+      {
+        "claim": "A9.19",
+        "module": "SquareCofactorAbcCertificate",
+        "command": [
+          "/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean",
+          "-DautoImplicit=false",
+          "-o",
+          "/workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/SquareCofactorAbcCertificate.olean",
+          "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorAbcCertificate.lean"
+        ],
+        "source_sha256": "17d407f46bd8bbcee467113dd788f216a1063611579ce92afbd78b740918671c",
+        "started_utc": "2026-12-09T21:54:04.550809+00:00",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.7517607210002097
+      }
+    ]
+  },
+  "published_evidence": {
+    "a9-targeted-build.log": "lean-targeted-build.txt",
+    "a9-project-options-build.log": "lean-project-options-build.txt",
+    "a9-targeted-axiom-audit.log": "lean-targeted-axioms.txt",
+    "a9-full-build.log": "lean-full-build-initial.txt",
+    "a9-full-build-random.log": "lean-full-build-incomplete.txt",
+    "AuditSquareCofactors.lean": "TargetedAudit.lean"
+  }
+}
