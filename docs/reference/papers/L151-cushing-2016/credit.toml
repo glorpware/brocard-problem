@@ -1,0 +1,17 @@
+key = "L151"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "David Cushing and J. E. Pascoe (2016), *Powerful numbers and the ABC-conjecture*, arXiv preprint, Theorem 4.1. Fixed-width windows for powerful numbers. [arXiv:1611.01192](https://arxiv.org/abs/1611.01192)"
+title = "Powerful numbers and the ABC-conjecture"
+arxiv = "1611.01192v1"
+url = "https://arxiv.org/pdf/1611.01192"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L151-cushing-2016.pdf, 8 pages"
+sha256 = "cd8c8833fa3931428d719867759e7c152c3039da0c9665bab214401b0881312e"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-8"
+from_file = "L151-cushing-2016.pdf"

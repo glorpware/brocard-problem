@@ -1,0 +1,17 @@
+key = "L111"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. X. Gallagher (1971), A larger sieve, Acta Arith. 18, 77–81. https://doi.org/10.4064/aa-18-1-77-81"
+title = "A larger sieve"
+doi = "10.4064/aa-18-1-77-81"
+url = "owner's download, 2026-12-08 (aa1819.pdf)"
+license = "terms of the source page (see url)"
+pages = "L111-gallagher-1971.pdf, 3 pages"
+sha256 = "3e9adb3a74d10ab8988b6bdd35c612f3581b1e713988ba78d909b7a1dd040943"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-3"
+from_file = "L111-gallagher-1971.pdf"

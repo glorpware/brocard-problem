@@ -1,0 +1,17 @@
+key = "L005"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "B. C. Berndt, W. F. Galway (2000), On the Brocard–Ramanujan Diophantine equation n! + 1 = m², Ramanujan J. 4, 41–42. https://doi.org/10.1023/A:1009873805276"
+title = "On the Brocard–Ramanujan Diophantine Equation n! + 1 = m2"
+doi = "10.1023/A:1009873805276"
+url = "owner's download, 2026-12-08 (berndt2000.pdf)"
+license = "terms of the source page (see url)"
+pages = "L005-berndt-2000.pdf, 2 pages"
+sha256 = "e8b7059bcb31760fd82ac1a2ae64f50d00d5c3110cfcce4f757525f1d99188ba"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-2"
+from_file = "L005-berndt-2000.pdf"

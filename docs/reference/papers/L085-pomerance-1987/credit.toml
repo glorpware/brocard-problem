@@ -1,0 +1,16 @@
+key = "L085"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "C. Pomerance, Very short primality proofs. https://math.dartmouth.edu/~carlp/PDF/paper62.pdf"
+title = "Very short primality proofs"
+url = "https://math.dartmouth.edu/~carlp/PDF/paper62.pdf"
+license = "terms of the source page (see url)"
+pages = "L085-pomerance-1987.pdf, 8 pages"
+sha256 = "a141ec35c34c4a0f478205238121fea7e0925f90c7629e6a0aed6cf9b220b1fe"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-8"
+from_file = "L085-pomerance-1987.pdf"

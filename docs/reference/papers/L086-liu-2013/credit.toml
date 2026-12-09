@@ -1,0 +1,34 @@
+key = "L086"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "Yi Liu (2013), Brocard's problem and variations, thesis, University of Waikato. https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/0f8185a1-1b08-4012-9edb-96f16ac09900/content"
+title = "Brocard's problem and variations"
+url = "https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/0f8185a1-1b08-4012-9edb-96f16ac09900/content"
+license = "terms of the source page (see url)"
+pages = "L086-liu-2013.pdf, 110 pages"
+sha256 = "a987c7442e353366da5e6b0e444864a1a351ed3dfcd0d8375284a4bf29b19bba"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-32"
+from_file = "L086-liu-2013.pdf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "33-61"
+from_file = "L086-liu-2013.pdf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "62-93"
+from_file = "L086-liu-2013.pdf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "94-110"
+from_file = "L086-liu-2013.pdf"

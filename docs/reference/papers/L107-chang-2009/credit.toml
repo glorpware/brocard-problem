@@ -1,0 +1,16 @@
+key = "L107"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M.-C. Chang (2009), Burgess inequality in F_p², Geom. Funct. Anal. 19, 1001–1016. https://escholarship.org/content/qt4xv8h0mj/qt4xv8h0mj.pdf"
+title = "Burgess inequality in F_p², Geom"
+url = "https://escholarship.org/content/qt4xv8h0mj/qt4xv8h0mj.pdf"
+license = "terms of the source page (see url)"
+pages = "L107-chang-2009.pdf, 17 pages"
+sha256 = "f25103c387813e17016f14ee1ce6cc2c4e9bdf80d5ab382bcd96606f4adbff4a"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-17"
+from_file = "L107-chang-2009.pdf"

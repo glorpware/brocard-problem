@@ -1,0 +1,17 @@
+key = "L035"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "K. Liu, J. Wu, Z. Yang, A variant of the prime number theorem. https://arxiv.org/abs/2105.10844"
+title = "A variant of the prime number theorem"
+arxiv = "2105.10844v1"
+url = "https://arxiv.org/pdf/2105.10844"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L035-liu-2021.pdf, 9 pages"
+sha256 = "8da5a58a52cc99da472f3724d7a6ad459ee3e841236095bddecfc55c1dd93d24"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-9"
+from_file = "L035-liu-2021.pdf"

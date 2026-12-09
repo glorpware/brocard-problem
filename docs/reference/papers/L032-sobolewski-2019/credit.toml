@@ -1,0 +1,18 @@
+key = "L032"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "B. Sobolewski (2019), On the last nonzero digits of n! in a given base, Acta Arith. 191, 173–189. https://doi.org/10.4064/aa180630-29-1"
+title = "On the last nonzero digits of $n!$ in a given base"
+doi = "10.4064/aa180630-29-1"
+arxiv = "1809.06947v1"
+url = "https://arxiv.org/pdf/1809.06947"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L032-sobolewski-2019.pdf, 14 pages"
+sha256 = "5d62b9ef493ae548c871839fd800de35d3d834458b86204047c0e176d3da70f6"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-14"
+from_file = "L032-sobolewski-2019.pdf"

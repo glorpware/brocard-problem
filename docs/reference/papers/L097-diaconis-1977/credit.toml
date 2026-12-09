@@ -1,0 +1,17 @@
+key = "L097"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Diaconis (1977), The distribution of leading digits and uniform distribution mod 1. https://web.williams.edu/Mathematics/sjmiller/public_html/BrownClasses/197/benford/Diaconis_DistrLeadingDigitsAndUnifDistrMod1.pdf"
+title = "The distribution of leading digits and uniform distribution mod 1"
+doi = "10.1214/aop/1176995891"
+url = "owner's download, 2026-12-08 (diaconis1977.pdf)"
+license = "terms of the source page (see url)"
+pages = "L097-diaconis-1977.pdf, 10 pages"
+sha256 = "a6ba823f12da6ac5ee43bd845d9a796671c9a0c4ad812f1c132e78a1e22708c4"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-10"
+from_file = "L097-diaconis-1977.pdf"

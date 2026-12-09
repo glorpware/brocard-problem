@@ -1,0 +1,16 @@
+key = "L084"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "B. Poonen, M. Stoll, A local-global principle for densities. https://math.mit.edu/~poonen/papers/pennstate.pdf"
+title = "M. Stoll, A local-global principle for densities"
+url = "https://math.mit.edu/~poonen/papers/pennstate.pdf"
+license = "terms of the source page (see url)"
+pages = "L084-poonen.pdf, 4 pages"
+sha256 = "24d03630bd28218df471e60ff31bac0dfce1261621fc31ba469eb0351d44659d"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-4"  # pages covered, e.g. "1-12"
+from_file = "L084-poonen.pdf"

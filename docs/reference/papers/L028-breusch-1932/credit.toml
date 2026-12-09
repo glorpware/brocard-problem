@@ -1,0 +1,17 @@
+key = "L028"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "R. Breusch (1932), on Bertrand's postulate in residue classes, Math. Z. 34"
+title = "on Bertrand's postulate in residue classes"
+doi = "10.1007/BF01180606"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0034/LOG_0034.pdf"
+license = "terms of the source page (see url)"
+pages = "L028-breusch-1932.pdf, 23 pages"
+sha256 = "f4e450848afe575115d7ee8e0d00e00e2edb156bbc244903792cf7d038fc7b6f"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-23"
+from_file = "L028-breusch-1932.pdf"

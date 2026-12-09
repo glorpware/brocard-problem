@@ -1,0 +1,16 @@
+key = "L098"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "S. W. Graham, G. Kolesnik, Van der Corput's method of exponential sums (excerpt). https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf"
+title = "G. Kolesnik, Van der Corput's method of exponential sums"
+url = "https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf"
+license = "terms of the source page (see url)"
+pages = "L098-graham.pdf, 10 pages"
+sha256 = "64de9793a9c9b2316348e1149452da549e7d9bdc94ff5ed0577292678592b5fa"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-10"
+from_file = "L098-graham.pdf"

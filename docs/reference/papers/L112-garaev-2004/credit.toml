@@ -1,0 +1,19 @@
+key = "L112"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M. Z. Garaev, F. Luca, I. E. Shparlinski, Character sums and congruences with n!. https://arxiv.org/abs/math/0403422"
+title = "Character Sums and Congruences with n!"
+arxiv = "math/0403422v1"
+url = "https://arxiv.org/pdf/math/0403422"
+license = "arXiv (no license recorded)"
+pages = "L112-garaev-2004.pdf, 20 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-20"
+from_file = "L112-garaev-2004.pdf"
+from_sha256 = "8885a3c475e6d7e96d3cdc2327f4e0a37144940149f66723c36c1d32724012c2"
+from_text_file = "L112-garaev-2004.md"
+from_text_sha256 = "a992a5dc644f4f8d8606c692960a80fdc918a6ec8c84749ce095049df21e10ad"

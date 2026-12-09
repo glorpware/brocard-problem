@@ -1,0 +1,16 @@
+key = "L020"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "K. A. Broughan (2002), Asymptotic order of the square-free part of n!, Integers 2, A10. https://hdl.handle.net/10289/2103"
+title = "Asymptotic order of the square-free part of n!"
+url = "http://math.colgate.edu/~integers/c10/c10.pdf"
+license = "terms of the source page (see url)"
+pages = "L020-broughan-2002.pdf, 6 pages"
+sha256 = "8aa23d475b1506ece049d55c711036ca6231129d9dc361bb3d56adef88ade100"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-6"
+from_file = "L020-broughan-2002.pdf"

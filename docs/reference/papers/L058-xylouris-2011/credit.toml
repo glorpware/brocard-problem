@@ -1,0 +1,17 @@
+key = "L058"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "T. Xylouris (2011), On the least prime in an arithmetic progression, Acta Arith. 150, 65–91. https://doi.org/10.4064/aa150-1-4"
+title = "On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet L-functions"
+doi = "10.4064/aa150-1-4"
+url = "owner's download, 2026-12-08 (aa150-1-04.pdf)"
+license = "terms of the source page (see url)"
+pages = "L058-xylouris-2011.pdf, 28 pages"
+sha256 = "42b5397015a174a49c3769888cbcb068f686fd604d48bae53e272d51e642fd3b"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-28"
+from_file = "L058-xylouris-2011.pdf"

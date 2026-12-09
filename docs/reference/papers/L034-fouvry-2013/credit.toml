@@ -1,0 +1,17 @@
+key = "L034"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "É. Fouvry, F. Jouve (2013), A positive density of fundamental discriminants with large regulator. https://doi.org/10.2140/pjm.2013.262.81"
+title = "A positive density of fundamental discriminants with large regulator"
+doi = "10.2140/pjm.2013.262.81"
+url = "https://msp.org/pjm/2013/262-1/pjm-v262-n1-p05-s.pdf"
+license = "terms of the source page (see url)"
+pages = "L034-fouvry-2013.pdf, 30 pages"
+sha256 = "bcf06156c13ddd59d29c4acae695e76d194535eefe51f815afdc32a605ef92ba"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-30"
+from_file = "L034-fouvry-2013.pdf"

@@ -1,0 +1,17 @@
+key = "L067"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Pollack, Bounds for the first several prime character nonresidues. https://www.pollack-math.net/hudson.pdf"
+title = "Bounds for the first several prime character nonresidues"
+arxiv = "1508.05035v2"
+url = "https://www.pollack-math.net/hudson.pdf"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L067-pollack-2015.pdf, 12 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-12"
+from_file = "L067-pollack-2015.pdf"
+from_sha256 = "d17fe8568492804f2192e818f7c1cde6e8a41b03cd78b6bd1eedd5235dac4d2f"

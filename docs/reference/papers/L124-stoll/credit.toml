@@ -1,0 +1,16 @@
+key = "L124"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M. Stoll, Introductory Number Theory (lecture notes), §18. https://www.mathe2.uni-bayreuth.de/stoll/lecture-notes/IntroductoryNumberTheory.pdf"
+title = "Introductory Number Theory"
+url = "https://www.mathe2.uni-bayreuth.de/stoll/lecture-notes/IntroductoryNumberTheory.pdf"
+license = "terms of the source page (see url)"
+pages = "L124-stoll.pdf, 80 pages"
+sha256 = "5b29ee0c2da17be9525700b37d12a7e971fcbcfa68532089eb31840d94f08d38"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "32-35"
+from_file = "L124-stoll.pdf"
