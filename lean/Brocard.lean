@@ -111,6 +111,7 @@ import Brocard.Gamma.LogResidual
 import Brocard.Gamma.NoThreeCommonBase
 import Brocard.Gamma.PowerCertificate
 import Brocard.Gamma.RatioClassification
+import Brocard.Gamma.RelativePowerWindow
 import Brocard.Generalized.Barfield
 import Brocard.Generalized.CubicMass
 import Brocard.Generalized.ExponentCover

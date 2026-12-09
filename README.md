@@ -48,6 +48,20 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Factorial logarithms and dependence (K4, derived/computed).** For each fixed
+  base $b>1$, the normalized discrepancy of $\log_b(n!)\bmod1$ is
+  $O_b(N^{-1/3})$. Relative tolerances $c n^{-\alpha}$ have a proved counting
+  asymptotic when $0<\alpha<1/3$. Consecutive factorial phases have an explicit
+  family of subsequential laws, and adjacent nontrivial proximity events have
+  no natural-density limit. Weighting indices by $1/n$ restores pairwise
+  independence, while longer blocks retain an arithmetic-progression constraint.
+  Two certified methods reproduce all 16 million indicators through $10^6$ for
+  the declared base/tolerance grid. Written proofs passed independent AI review.
+  Lean checks the exact logarithmic window helper; its whole-project promotion
+  gate remains pending. These results concern fixed bases and relative windows.
+  [Claims and proofs](branches/K-gamma.md#k4-relative-distance-to-powers-of-a-fixed-base)
+  · [Verification scope](docs/research/K4-verification.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size
