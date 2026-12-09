@@ -10,7 +10,7 @@ are reviewed written consequences. The lower-limit part of E1.9 and the explicit
 in E1.10 are unconditional. Ordinary abc supplies no numerical cutoff for a last Brocard
 solution. In particular, Browkin’s stronger quality bound in Theorem 6.1 is a separate input.
 
-The stronger standing hypothesis has a [numerical cutoff](E-conditional-abc.md). See also the [two-prime reduction](E-two-prime-obstruction.md) and [exact conductor at the factorial $j$-invariant](E-factorial-conductors.md).
+The project also assumes the explicit rational abc inequality announced in December 2026, recorded as the hypothesis [E1.43](E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality). It has no published proof. Conditional on it there is a [numerical cutoff](E-conditional-abc.md#e122-an-explicit-last-index-bound). See also the [two-prime reduction](E-two-prime-obstruction.md) and [exact conductor at the factorial $j$-invariant](E-factorial-conductors.md).
 
 Write $F=n!$. For a positive integer $u$, let $\operatorname{rad}(u)$ be the product of
 its distinct prime factors, with $\operatorname{rad}(1)=1$. The branch assumes the

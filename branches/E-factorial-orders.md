@@ -18,6 +18,8 @@ This places the problem in Kopp and Lagarias's family of unit-generated orders o
 
 ### E3.5 Dirichlet GRH bounds the factorial-order L-value and class number
 
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 checked only the outline and did not open Granville and Soundararajan's Lemma 2.1 (arXiv:math/0206031).
+
 **Plain statement:** Removing all Euler factors through the index confines the L-value to an asymptotic factor of two around one. At a Brown index this forces a two-sided bound for the normalized narrow class number.
 
 **Proof idea:** Truncate the Euler product for the primitive character and cancel the small primes using the conductor of the order.
@@ -62,6 +64,8 @@ The class number formula gives $Z_n=\operatorname{arsinh}(\sqrt F)/R^+$. The int
 
 
 ### E3.6 The geometric mean of the imprimitive L-values
+
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. It rests on E3.5, which is itself `heuristic`. The pass of 2026-12-09 confirmed Garaev, Luca and Shparlinski's Theorem 1 against a local copy of the paper and skimmed the rest.
 
 **Plain statement:** On dyadic intervals the geometric mean of the factorial-order L-values tends to one under Dirichlet GRH. An explicit logarithmic bound also applies on shorter intervals.
 

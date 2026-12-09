@@ -5,9 +5,13 @@ X = 10_000, 100_000 and 1_000_000. All counts use exact integer arithmetic.
 """
 
 import argparse
+import sys
 from bisect import bisect_left
 from math import factorial
+from pathlib import Path
 
+# The sibling module is found in isolated mode (python3 -I) too.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bounded_witnesses import jacobi, sieve_primes
 
 

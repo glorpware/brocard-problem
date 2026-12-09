@@ -17,6 +17,12 @@ PRIMES = primes_up_to(61)
 type Profile = tuple[int, int, int, int, int, int]
 
 
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
+
+
 def pell_unit(d: int) -> tuple[int, int]:
     """Recover the least norm-one unit at the end of one continued-fraction period."""
     root = isqrt(d)
@@ -29,7 +35,7 @@ def pell_unit(d: int) -> tuple[int, int]:
         denominator = (d - m * m) // denominator
         if denominator == 1:
             norm = x * x - d * y * y
-            assert abs(norm) == 1
+            require(abs(norm) == 1, "check failed: abs(norm) == 1")
             if norm == -1:
                 return 2 * x * x + 1, 2 * x * y
             return x, y
@@ -98,7 +104,7 @@ def verify_modular_tail(x: int, y: int, moduli: tuple[int, ...]) -> None:
     trace = (2 * x) % modulus
     previous, current = 0, y % modulus
     for target in moduli:
-        assert current % target
+        require(current % target != 0, "check failed: current % target != 0")
         previous, current = current, (trace * current - previous) % modulus
 
 
@@ -123,7 +129,9 @@ def small_solutions(
                 first_passes = True
             if x_j % 2 and (x_j * x_j - 1) % target == 0:
                 direct.add((x_j - 1) // 2)
-        assert bool(direct) == first_passes
+        require(
+            bool(direct) == first_passes, "check failed: bool(direct) == first_passes"
+        )
         if direct:
             found[n] = direct
     return found
@@ -172,14 +180,17 @@ def main() -> None:
                         f //= p
                         if f % p == 0:
                             f //= p
-                assert modulus % (2**8 * 3**4) == 0
+                require(
+                    modulus % (2**8 * 3**4) == 0,
+                    "check failed: modulus % (2**8 * 3**4) == 0",
+                )
                 moduli.append(modulus)
             targets[d2, d3] = tuple(moduli)
     for d, squarefree in enumerate(squarefree_mask()):
         if d < 2 or not squarefree:
             continue
         x, y = pell_unit(d)
-        assert x * x - d * y * y == 1
+        require(x * x - d * y * y == 1, "check failed: x * x - d * y * y == 1")
         d2, d3 = int(d % 2 == 0), int(d % 3 == 0)
         profile = (*seed_depth(x, y, 2), *seed_depth(x, y, 3), d2, d3)
         profiles[profile] += 1
@@ -201,12 +212,24 @@ def main() -> None:
         for t, count in profiles.items()
         if least_index(t, last) <= max(12, (last + 1) // 2)
     )
-    assert last == 31
-    assert max(t[1] for t in profiles) == 21
-    assert max(t[3] for t in profiles) == 13
-    assert profiles.total() == 607925
-    assert sorted(solutions) == [4, 5, 6, 7, 8]
-    assert sorted(one_prime) == [4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15]
+    require(last == 31, "check failed: last == 31")
+    require(
+        max(t[1] for t in profiles) == 21,
+        "check failed: max(t[1] for t in profiles) == 21",
+    )
+    require(
+        max(t[3] for t in profiles) == 13,
+        "check failed: max(t[3] for t in profiles) == 13",
+    )
+    require(profiles.total() == 607925, "check failed: profiles.total() == 607925")
+    require(
+        sorted(solutions) == [4, 5, 6, 7, 8],
+        "check failed: sorted(solutions) == [4, 5, 6, 7, 8]",
+    )
+    require(
+        sorted(one_prime) == [4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15],
+        "check failed: sorted(one_prime) == [4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15]",
+    )
     print(f"2-depth alone, admitted indices: {sorted(one_prime)}")
     print(f"{profiles.total()} squarefree kernels, {len(profiles)} depth profiles")
     print(f"Last index surviving the local cap: {last} ({count_last} kernels)")

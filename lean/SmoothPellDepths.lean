@@ -1,6 +1,17 @@
 import Lean
 
-/-! Divisibility transfer for the least Pell power meeting a depth condition. -/
+/-! Auxiliary implication for claim T1.8.
+
+Plain statement: when the depth-compatible Pell powers are exactly the multiples of J
+and the coefficients form a divisibility sequence, a compatible power with only
+allowed prime divisors exists if and only if power J has only allowed prime divisors
+(`least_admissible_power`).
+
+This file is a standalone check of auxiliary implications. It is not imported by
+`Brocard.lean`, so it is outside `lake build`, `Audit.lean`, `AuditAll.lean` and the
+project check, and no claim's `formalized` status rests on it. To compile it by
+hand, run `lake env lean SmoothPellDepths.lean` in the `lean` folder. The theorems are
+elementary steps; the claims named above have written proofs that use them. -/
 
 namespace Brocard.SmoothPellDepths
 

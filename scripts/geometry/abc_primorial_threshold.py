@@ -12,6 +12,12 @@ from pathlib import Path
 FIRST = 100_001
 
 
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
+
+
 def prime_by_trial(n: int) -> bool:
     """Decide primality independently of the project sieve."""
     if n < 2 or n % 2 == 0:
@@ -22,7 +28,7 @@ def prime_by_trial(n: int) -> bool:
 def square_decade(numerator: int, denominator: int) -> int:
     """Find k with 10^(2k) <= numerator/denominator < 10^(2k+2)."""
     quotient = numerator // denominator
-    assert quotient >= 1
+    require(quotient >= 1, "check failed: quotient >= 1")
     low = 0
     high = quotient.bit_length() // 6 + 1  # 10^2 > 2^6.
     while high > low + 1:
@@ -56,10 +62,10 @@ def verify_window(power: int, length: int, expected_decade: int) -> None:
         )
         for n in window
     }
-    assert direct == relative
+    require(direct == relative, "check failed: direct == relative")
     minimum = min(direct.values())
     minimizers = [n for n in window if direct[n] == minimum]
-    assert minimizers == [100_003]
+    require(minimizers == [100_003], "check failed: minimizers == [100_003]")
     n = minimizers[0]
 
     # Compare n!/(4 * primorial(n)^power) as an unreduced ratio in both methods.
@@ -75,10 +81,16 @@ def verify_window(power: int, length: int, expected_decade: int) -> None:
             positive *= p**exponent
         else:
             negative *= p ** (-exponent)
-    assert numerator * negative == positive * denominator
+    require(
+        numerator * negative == positive * denominator,
+        "check failed: numerator * negative == positive * denominator",
+    )
     k = square_decade(numerator, denominator)
-    assert k == expected_decade
-    assert negative * 10 ** (2 * k) < positive < negative * 10 ** (2 * k + 2)
+    require(k == expected_decade, "check failed: k == expected_decade")
+    require(
+        negative * 10 ** (2 * k) < positive < negative * 10 ** (2 * k + 2),
+        "check failed: the ratio is outside the decade found by bisection",
+    )
     print(f"Both methods agree on all {len(window)} ratios. Unique minimum at n={n}.")
     print(f"10^(2*{k}) < n!/(4*primorial(n)^{power}) < 10^(2*{k + 1}).")
 

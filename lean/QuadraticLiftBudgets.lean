@@ -1,5 +1,18 @@
 import Lean
 
+/-! Auxiliary implications for claims E1.32, E1.33 and E1.34.
+
+Plain statements: two integer inequalities between the degree of a substitution and
+its radical cost (`quadratic_budget`, `chebyshev_budget`, used for the degree barrier
+of E1.32 and the quadratic lifts of E1.34); the abc inequality m² ≤ A·r² together
+with r³ ≤ m gives m⁴ ≤ A³ (`cube_radical_budget`, E1.33).
+
+This file is a standalone check of auxiliary implications. It is not imported by
+`Brocard.lean`, so it is outside `lake build`, `Audit.lean`, `AuditAll.lean` and the
+project check, and no claim's `formalized` status rests on it. To compile it by
+hand, run `lake env lean QuadraticLiftBudgets.lean` in the `lean` folder. The theorems are
+elementary steps; the claims named above have written proofs that use them. -/
+
 namespace Brocard.NewTriples
 
 theorem quadratic_budget (degree cost : Nat) (hn : 2 ≤ degree)

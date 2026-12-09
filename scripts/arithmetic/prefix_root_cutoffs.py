@@ -1,8 +1,20 @@
-"""Compare increasing prime cutoffs for roots of a(a+1) modulo parts of n!/4."""
+"""Compare increasing prime cutoffs for roots of a(a+1) modulo parts of n!/4.
+
+Standard library only. Claim R3.22 is the run
+python3 scripts/arithmetic/prefix_root_cutoffs.py --limit 1000 --cross-check.
+"""
 
 import argparse
 from collections import Counter
 from math import factorial, isqrt, prod
+
+type Row = tuple[int, int, int, int | None]
+
+
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
 
 
 def primes_through(limit: int) -> list[int]:
@@ -80,12 +92,12 @@ def cutoffs(n: int, primes: list[int]) -> tuple[int, int, int | None]:
         if not first_chain:
             first_chain = p
         least = least_lift(blocks)
-        assert least * (least + 1) % modulus == 0
-        assert least <= chain_bound
+        require(least * (least + 1) % modulus == 0, f"lifted value is no root at n={n}")
+        require(least <= chain_bound, f"least root exceeds the chain bound at n={n}")
         if least > height:
-            assert height * (height + 1) < total
+            require(height * (height + 1) < total, f"excluded index {n} is a solution")
             return first_size, first_chain, p
-    assert height * (height + 1) == total
+    require(height * (height + 1) == total, f"index {n} is neither excluded nor solved")
     return first_size, first_chain, None
 
 
@@ -121,6 +133,20 @@ def direct_cutoffs(n: int, primes: list[int]) -> tuple[int, int, int | None]:
     return first_size, first_chain, None
 
 
+def survey(limit: int, cross_check: bool) -> list[Row]:
+    """Return (n, size cutoff, chain cutoff, excluding cutoff) for 4 <= n <= limit."""
+    primes = primes_through(limit)
+    rows: list[Row] = []
+    for n in range(4, limit + 1):
+        found = cutoffs(n, primes)
+        if cross_check:
+            require(
+                found == direct_cutoffs(n, primes), f"the two methods differ at n={n}"
+            )
+        rows.append((n, *found))
+    return rows
+
+
 def main() -> None:
     """Print the distribution of first excluding prime cutoffs."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -130,15 +156,11 @@ def main() -> None:
     args = parser.parse_args()
     if args.limit < 4:
         parser.error("--limit must be at least 4")
-    primes = primes_through(args.limit)
-    rank = {p: i for i, p in enumerate(primes)}
+    rank = {p: i for i, p in enumerate(primes_through(args.limit))}
     size_lag: Counter[int] = Counter()
     chain_lag: Counter[int] = Counter()
     hits = []
-    for n in range(4, args.limit + 1):
-        first, chain, actual = cutoffs(n, primes)
-        if args.cross_check:
-            assert (first, chain, actual) == direct_cutoffs(n, primes)
+    for n, first, chain, actual in survey(args.limit, args.cross_check):
         if args.rows:
             print(n, first, chain, actual)
         if actual is None:

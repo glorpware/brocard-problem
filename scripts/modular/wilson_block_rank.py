@@ -1,8 +1,12 @@
 """Certify independence of consecutive Wilson squareclasses in two exact ways."""
 
 import argparse
+import sys
 from math import factorial, gcd, isqrt, prod
+from pathlib import Path
 
+# The sibling module is found in isolated mode (python3 -I) too.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bounded_witnesses import jacobi, sieve_primes
 
 

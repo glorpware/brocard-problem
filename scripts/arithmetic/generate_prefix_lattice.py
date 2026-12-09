@@ -1,24 +1,48 @@
-"""Search for a factorial interval certificate using the optional fpylll package."""
+"""Search for a factorial interval certificate by LLL reduction.
+
+NEEDS A PACKAGE OUTSIDE THE STANDARD LIBRARY: fpylll 0.6.4 (with cysignals 1.13.1).
+It is not a dependency of this project and is not an approved tool in the workspace;
+installing it needs the owner's approval. Without it the script stops at once with a
+message. Nothing else depends on this script: the committed certificate of claim R3.23
+(docs/data/r3-prefix-basis-100001-110000.json) is verified with the standard library by
+prefix_lattice_certificate.py and prefix_lattice_dual.py, and LLL is used only to find
+a basis, never to check one.
+"""
 
 import argparse
 import json
+import sys
 from importlib import import_module
 from math import factorial, isqrt, prod
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from types import ModuleType
 
+# The sibling modules are found in isolated mode (python3 -I) too.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prefix_lattice_certificate import require, rounded_weights, verify
 from prefix_root_cutoffs import factorial_blocks, primes_through
+
+MISSING_FPYLLL = (
+    "generate_prefix_lattice.py needs the fpylll package (0.6.4, with cysignals "
+    "1.13.1), which is not installed. It is not an approved tool in this workspace. "
+    "The committed certificate needs no generation: verify it with "
+    "prefix_lattice_certificate.py."
+)
+
+
+def load_fpylll() -> ModuleType:
+    """Return the fpylll module, or stop with a clear message when it is missing."""
+    try:
+        return import_module("fpylll")
+    except ImportError as error:
+        raise SystemExit(MISSING_FPYLLL) from error
 
 
 def discover(first: int, last: int, prime: int, bits: int | None) -> dict[str, object]:
     """Build the rounded lattice and LLL-reduce its standard basis."""
+    fpylll = load_fpylll()
     require(4 <= first <= last and 2 <= prime <= first, "invalid interval or cutoff")
-    try:
-        fpylll = import_module("fpylll")
-    except ImportError as error:
-        msg = "Generation requires fpylll==0.6.4 and cysignals==1.13.1."
-        raise RuntimeError(msg) from error
 
     blocks = [block for _, block in factorial_blocks(first, primes_through(prime))]
     size = len(blocks)
@@ -70,6 +94,8 @@ def main() -> None:
     parser.add_argument("--bits", type=int, help="scale is two to this power")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    # Fail before any work when the optional package is missing.
+    load_fpylll()
     generate(args.first, args.last, args.prime_cutoff, args.bits, args.output)
 
 

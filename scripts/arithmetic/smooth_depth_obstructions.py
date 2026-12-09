@@ -1,8 +1,18 @@
 """Reproduce the finite prime-power and squarefree cases of the two-depth problem."""
 
+import sys
 from math import factorial, isqrt
+from pathlib import Path
 
+# The sibling module is found in isolated mode (python3 -I) too.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from smooth_neighbour_profiles import TABLE_A
+
+
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
 
 
 def prime_factors(value: int) -> dict[int, int]:
@@ -68,7 +78,7 @@ def main() -> None:
     """Check all finite exceptions and the exact endpoints used in the proofs."""
     for n in range(4, 12):
         pairs = prime_power_pairs(n)
-        assert pairs == height_scan(n)
+        require(pairs == height_scan(n), "check failed: pairs == height_scan(n)")
         print(f"n={n}: prime-power lower neighbours {pairs}")
     primorial = 1
     weak = []
@@ -84,15 +94,21 @@ def main() -> None:
                 f //= p
                 d *= p
         if d - 1 <= primorial // 6:
-            assert d - 1 == primorial // 6
+            require(d - 1 == primorial // 6, "check failed: d - 1 == primorial // 6")
             weak.append((n, d - 1))
-    assert weak == [(5, 5), (7, 35)]
+    require(weak == [(5, 5), (7, 35)], "check failed: weak == [(5, 5), (7, 35)]")
     print(f"Same side and squarefree opposite: {weak}")
-    assert 2**192 * 3**97 > (1 << 328) * 199**2 + 1
+    require(
+        2**192 * 3**97 > (1 << 328) * 199**2 + 1,
+        "check failed: 2**192 * 3**97 > (1 << 328) * 199**2 + 1",
+    )
     n = 264
     u = n - n.bit_count() - 2
     v = sum(n // 3**j for j in range(1, 7))
-    assert (1 << u) * 3**v > (1 << 464) + 1
+    require(
+        (1 << u) * 3**v > (1 << 464) + 1,
+        "check failed: (1 << u) * 3**v > (1 << 464) + 1",
+    )
 
 
 if __name__ == "__main__":

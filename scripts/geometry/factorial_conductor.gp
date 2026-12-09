@@ -1,3 +1,11 @@
+\\ Conductor and minimal discriminant of the factorial Frey curve for n = 8..40
+\\ (the worked check next to claim E3.1).
+\\
+\\ NEEDS PARI/GP, which is not installed in this workspace and is not an approved
+\\ tool; installing it needs the owner's approval. No claim's status rests on this
+\\ file: E3.1 is `derived` from its written proof.
+\\
+\\ Run, where PARI/GP exists: gp -q scripts/geometry/factorial_conductor.gp
 checkFrey(n) = {
   my(F = n!, s = core(F+1,1), d = s[1], r = s[2], E, M, N, P);
   if (r%4 != 1, r = -r);

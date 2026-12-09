@@ -1,10 +1,12 @@
 # Additional numerical hypotheses and a Mordell height comparison
 
-Let $F=n!$, $P_n=\prod_{p\le n}p$, and at a solution with $n\ge4$ let $a=(m-1)/2$ and $b=a+1$. Then $F=4ab$ and $\operatorname{rad}(ab)=P_n$. All the numerical inequalities in the product and Baker comparisons below are separate hypotheses. Ordinary abc gives an unspecified constant at the chosen exponent. The standing Alpöge rational statement specifies a different, much larger constant.
+Let $F=n!$, $P_n=\prod_{p\le n}p$, and at a solution with $n\ge4$ let $a=(m-1)/2$ and $b=a+1$. Then $F=4ab$ and $\operatorname{rad}(ab)=P_n$. All the numerical inequalities in the product and Baker comparisons below are separate hypotheses. Ordinary abc gives an unspecified constant at the chosen exponent. The announced inequality [E1.43](E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality), which this project assumes, specifies a different, much larger constant, so none of the cutoffs in this file follows from it.
 
 ### E1.35 Baker’s explicit conjecture
 
 **Plain statement:** Baker's explicit abc inequality gives $b<(6/5)P_n(\log P_n)^{\pi(n)}/\pi(n)!$. Chim, Nair and Shorey deduce $b<P_n^{17/10}$ in their Theorem 4.1. Thus a Brown index must satisfy $F^5<4^5 P_n^{17}$. For $n\ge512$, $F>(n/3)^n>2^{7n}$ while $P_n\le4^n$. Since $35n>34n+10$, the necessary inequality is impossible. Exact comparison at $4\le n\le511$ leaves 35 indices, the last being 47. Applying the unrelaxed Baker expression to those 35 still leaves all 35; direct integer square tests return $4,5,7$. The bound $n\le47$ is the last index permitted by this power comparison. The classification is conditional on the extra numerical hypothesis. [Chim, Nair and Shorey, formula (1.2) and Theorem 4.1](https://doi.org/10.46298/hrj.2019.5117)
+
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 recomputed the 35 survivors and the last index 47, and they agree. It did not open Chim, Nair and Shorey's Theorem 4.1, the source of the exponent $17/10$.
 
 **Proof idea:** The finite calculation uses a rational enclosure for each logarithm in Baker's formula. For $1\le x\le2$ and $t=(x-1)/(x+1)$, truncate $2\sum_{k\ge0}t^{2k+1}/(2k+1)$ after 50 terms. The remaining positive tail is at most $2t^{101}/(101(1-t^2))$. For both rational endpoints $C$ of the resulting Baker bound, the signs of $4C(C-1)-F$ agree at every index checked. [Exact comparison](../scripts/geometry/literature_cutoffs.py)
 
@@ -20,6 +22,8 @@ This number is a cutoff conditional on the displayed product inequality. The sou
 
 ### E1.37 Why the archived effective Mordell estimate fails on all diagonal power-free twists
 
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 did not open the archive. The constant $(15q)^{2\cdot10^9}(1+\eta)$ used below agrees with the description page's account of file 14, which was read only through an automated summary. The archive's plane-curve Mordell estimate is an announced statement with a proof placeholder, like E1.43. It is not a hypothesis of any claim: the conclusion here is that it would not help, even if assumed.
+
 **Plain statement:** The plane-curve estimate in the cited archive leaves the full residual range open on this family. For any integer $q\ge5$, write $F=d u^q$ with $d$ positive and $q$-power-free. A solution supplies an integral point of $y^2=d x^q+1$, a curve of genus $\lfloor(q-1)/2\rfloor\ge2$. Every prime in $(n/2,n]$ divides $d$ exactly once. For $n\ge100000$, Rosser–Schoenfeld's estimates give $\vartheta(n)-\vartheta(n/2)>n/3$ (use $\vartheta(n)>(1-1/\log n)n$ and $\vartheta(n/2)<1.02n/2$). [Rosser and Schoenfeld (1962), (3.16), (3.32)](https://doi.org/10.1215/ijm/1255631807)
 
 **Proof idea:** Permit rational nonzero rescalings $x=A X$, $y=B Y$, and multiplication of the equation by any $c\in\mathbb Q^\times$. Let $\eta$ be the maximum logarithmic height of its coefficients. The ratios $dA^q$ and $B^2$ of coefficients up to sign have heights at most $2\eta$. Every top-band prime has valuation $1\bmod q$ in $dA^q$. For any nonzero rational $t=v/w$ in lowest terms, the product of all primes with nonzero valuation in $t$ is at most $|v|w\le e^{2h(t)}$. Thus $n/3<2h(dA^q)\le4\eta$. At the point $(u/A,m/B)$,
@@ -27,7 +31,7 @@ $$
 q h(u/A)\le q\log u+q h(A)\le\log F+2\eta,\qquad
 h(m/B)\le\log F+\eta.
 $$
-The first bound uses $qh(A)\le h(dA^q)+\log d$. Throughout the earlier residual interval $100000\le n<2^{2^{90}}$, both point heights are below $(12\cdot2^{90}+1)\eta$. Over $\mathbb Q$ the archive's effective Mordell bound has first summand $(15q)^{2\cdot10^9}(1+\eta)$, already larger than that upper estimate. Consequently this application cannot exclude a single index from the residual interval, even if $q$ and the diagonal scalings are chosen separately at each index. A successful use of Mordell here would need a different model or a much smaller family-specific coefficient. [Alpöge archive, MordellPlaneCurves.lean](https://alpo.ge/statements_only.tar.gz) · [Statement guide, §14](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/)
+The first bound uses $qh(A)\le h(dA^q)+\log d$. Throughout the residual interval $100000\le n<2^{2^{90}}$ left by E1.22 (itself conditional on E1.43), both point heights are below $(12\cdot2^{90}+1)\eta$. Over $\mathbb Q$ the archive's effective Mordell bound has first summand $(15q)^{2\cdot10^9}(1+\eta)$, already larger than that upper estimate. Consequently this application cannot exclude a single index from the residual interval, even if $q$ and the diagonal scalings are chosen separately at each index. A successful use of Mordell here would need a different model or a much smaller family-specific coefficient. [Alpöge archive, MordellPlaneCurves.lean](https://alpo.ge/statements_only.tar.gz) · [Description page, file 14](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/)
 
 ### E1.38 A product-error bound for the factorial triples
 
@@ -51,7 +55,9 @@ For $4\le n<3000$ the verifier encloses the logarithms in two ways. The first us
 
 ### E1.42 Two further encodings of the same height obstruction
 
-**Plain statement:** The direct two-dimensional application of the archive's explicit subspace theorem to $(a,b)$ meets its approximation exponent exactly. Its height threshold exceeds every candidate height below the existing upper bound. In the quadratic Pell encoding, every odd-prime saving in the normalized radical from ramification reappears in the normalized field discriminant. These statements concern the specified choices of vectors and fields.
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 did not open the archive files `EffectiveSubspace.lean` and `AbcInequalityRelative.lean`. The subspace threshold $2^{96^{76}}$ agrees with the description page's account of file 13, read only through an automated summary; the all-fields abc constant was not seen at all. Both are announced statements with proof placeholders, like E1.43. Neither is a hypothesis of any claim: the conclusion here is that these two encodings would not help, even if the statements are assumed.
+
+**Plain statement:** The direct two-dimensional application of the archive's explicit subspace theorem to $(a,b)$ meets its approximation exponent exactly. Its height threshold exceeds every candidate height below the upper bound of E1.22. In the quadratic Pell encoding, every odd-prime saving in the normalized radical from ramification reappears in the normalized field discriminant. These statements concern the specified choices of vectors and fields.
 
 **Proof idea:** In the subspace theorem take the forms $X,Y,X-Y$, the archimedean frame $X,X-Y$ and the frame $X,Y$ at each finite prime dividing $ab$. At infinity the normalized product is $a/b^2$, at the finite places it is $1/(ab)$ since $\gcd(a,b)=1$. The product is $b^{-3}$, exactly the required bound at rank two and parameter zero. The height is $\log b$ and the list of forms has height zero. The theorem requires $\log b>C(1+\log R)$, with $R=\operatorname{rad}(ab)$ and $C=\mathrm{singleBound}(2,3,1,0)\ge2^{96^{76}}>MT$. On the whole residual interval $n<M$, $b\le n!\le n^n$ gives $\log b<MT$. If the threshold were met, the output rational hyperplane would have normal vector proportional to $(b,-a)$, so its height would be $\log b\le144$. The obstruction is precisely the threshold. [Source archive, EffectiveSubspace.lean](https://alpo.ge/statements_only.tar.gz)
 
@@ -66,3 +72,21 @@ $$
  \end{cases}
 $$
 In the archive's equal-coefficient all-fields form, the smallest additive constant is already at least $2^{4096^{864}}$, before its degree factor. The Pell encoding therefore keeps the odd-prime cost and raises the available constant. [Source archive, AbcInequalityRelative.lean](https://alpo.ge/statements_only.tar.gz) · [Earlier rational comparison](E-conditional-abc.md)
+
+### E1.44 The abc inequality at exponent two with constant one
+
+**Plain statement:** This is a hypothesis: for all coprime positive integers $u,v,w$ with $u+v=w$, one has $w<\operatorname{rad}(uvw)^2$. Its status is `conjecture`. Ordinary abc gives exponent two only with an unspecified constant, and E1.43 gives it with the constant $K_0=2^{2^{2^{90}}}$, so neither implies it. Only its case $v=1$ is used below: $a+1\le\operatorname{rad}(a(a+1))^2$ for every positive integer $a$. In Lean that case is `Brocard.UnitAbcAtTwo 1`. No source was opened for this inequality, so it is recorded without attribution. It is weaker than the bound $b<P_n^{17/10}$ which E1.35 takes from Baker's explicit conjecture. [Lean definition](../lean/Brocard/Geometry/AnnouncedAbcCutoff.lean)
+
+### E1.45 Exponent two with constant one would settle the classification
+
+**Review state:** `heuristic`. This short argument was written on 2026-12-09 and awaits a hostile-referee pass.
+
+**Plain statement:** Assume E1.44 for consecutive pairs. Then every solution of $n!+1=m^2$ has $n\le148$. Together with the Lean-checked search P4 through $100000$, the solutions are exactly $n=4,5,7$.
+
+**Proof idea:**
+1. At a solution with $n\ge4$ the consecutive integers $a,b$ satisfy $4ab=n!$ and $\operatorname{rad}(ab)=P_n$. The hypothesis gives $b\le P_n^2$.
+2. Apply E1.31 with $C=1$ and $s=2$. Then $H=\log4-1<0.3863$, and a solution needs $n(\log n-1-4c_0)<H$ with $c_0=1.00000075$.
+3. The left side is nonpositive up to $e^{1+4c_0}<148.42$ and increases afterwards. It is below $-0.41$ at $n=148$ and above $0.58$ at $n=149$. Hence $n\le148$.
+4. P4 lists every solution with $n\le100000$.
+
+This is the case $C=1$ of E1.23, which allows any constant up to $10^{141698}$ at exponent two. A single exact integer computation (one method only) finds that $n!<4P_n^4$ holds at 85 indices $n\ge4$, the last being 114. [E1.31](E-abc-cutoffs.md#e131-translating-a-proposed-abc-constant-into-an-index) · [E1.23](E-conditional-abc.md#e123-the-numerical-target-at-exponent-two) · [P4](P-problem.md#p4-proof)

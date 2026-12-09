@@ -11,6 +11,12 @@ THETA_NUM = 4_000_003
 THETA_DEN = 4_000_000
 
 
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
+
+
 @dataclass(frozen=True, slots=True)
 class Bounds:
     """Integer endpoints in units of 10^-12."""
@@ -28,7 +34,7 @@ class Bounds:
 
     def times(self, factor: int) -> Bounds:
         """Multiply by a nonnegative integer."""
-        assert factor >= 0
+        require(factor >= 0, "check failed: factor >= 0")
         return Bounds(factor * self.lo, factor * self.hi)
 
 
@@ -42,7 +48,7 @@ def integer_log(n: int) -> Bounds:
 
 def log_unit(num: int, den: int) -> Bounds:
     """Enclose log(num/den), 1 <= num/den <= 2, using the atanh series."""
-    assert den <= num <= 2 * den
+    require(den <= num <= 2 * den, "check failed: den <= num <= 2 * den")
     lo = SCALE * (num - den) // (num + den)
     hi = lo + 1
     low_power, high_power = lo, hi
@@ -65,7 +71,7 @@ def rational_log(num: int, den: int = 1) -> Bounds:
     shift = num.bit_length() - den.bit_length()
     if num < den << shift:
         shift -= 1
-    assert shift >= 0
+    require(shift >= 0, "check failed: shift >= 0")
     return LOG_TWO.times(shift) + log_unit(num, den << shift)
 
 
@@ -86,9 +92,9 @@ def admissible(height: Bounds, theta: Bounds) -> bool:
     """Decide the conditional comparison, including the L=700 lower endpoint."""
     if height.hi < 700 * SCALE:
         return True
-    assert height.lo >= 700 * SCALE
+    require(height.lo >= 700 * SCALE, "check failed: height.lo >= 700 * SCALE")
     gap = residual(height, theta, 8)
-    assert gap.lo > 0 or gap.hi < 0
+    require(gap.lo > 0 or gap.hi < 0, "check failed: gap.lo > 0 or gap.hi < 0")
     return gap.hi < 0
 
 
@@ -115,7 +121,10 @@ def compare_window() -> int:
         if n < 4:
             continue
         direct = admissible(integer_log(factorial // 4), integer_log(primorial))
-        assert direct == admissible(height, theta)
+        require(
+            direct == admissible(height, theta),
+            "check failed: direct == admissible(height, theta)",
+        )
         if direct:
             last = n
     return last
@@ -128,15 +137,18 @@ def tail(start: int, coefficient: int) -> None:
     )
     ell -= rational_log(4)
     theta_hi = (start * THETA_NUM * SCALE + THETA_DEN - 1) // THETA_DEN
-    assert ell.lo > 700 * SCALE
-    assert ell.lo > 3 * theta_hi
-    assert residual(ell, Bounds(0, theta_hi), coefficient).lo > 0
+    require(ell.lo > 700 * SCALE, "check failed: ell.lo > 700 * SCALE")
+    require(ell.lo > 3 * theta_hi, "check failed: ell.lo > 3 * theta_hi")
+    require(
+        residual(ell, Bounds(0, theta_hi), coefficient).lo > 0,
+        "check failed: residual(ell, Bounds(0, theta_hi), coefficient).lo > 0",
+    )
 
 
 def main() -> None:
     """Verify the endpoint and two weaker family-specific sufficient targets."""
     last = compare_window()
-    assert last == 2721
+    require(last == 2721, "check failed: last == 2721")
     print(f"Last index permitted by the coefficient-eight comparison: {last}")
     for start, coefficient in [(3000, 8), (110001, 55), (10**9 + 1, 5023)]:
         tail(start, coefficient)

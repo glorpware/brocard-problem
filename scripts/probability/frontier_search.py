@@ -2,14 +2,16 @@
 
 Standard library only:
 
-    python frontier_search.py
+    python frontier_search.py OUTPUT_FOLDER
 
-It writes frontier.csv (one witness prime per index), primes.json (Pratt certificates)
-and primes.csv (the same certificates as a table). The independent verifier
-scripts/modular/frontier_cover.py checks the same interval from the witness-prime list.
+It writes into OUTPUT_FOLDER, which it creates when missing: frontier.csv (one witness
+prime per index), primes.json (Pratt certificates) and primes.csv (the same
+certificates as a table). The independent verifier scripts/modular/frontier_cover.py
+checks the same interval from the witness-prime list.
 """
 
 # --- Imports --- #
+import argparse
 import csv
 import json
 from math import gcd, prod
@@ -139,7 +141,9 @@ def certificates(primes: set[int]) -> dict[int, tuple[int, list[tuple[int, int]]
         if p in proofs:
             return
         factors = sorted(factorize(p - 1).items())
-        assert prod(q**e for q, e in factors) == p - 1
+        # An explicit test, because an assert statement vanishes under python -O.
+        if prod(q**e for q, e in factors) != p - 1:
+            raise ValueError(f"the factors found do not multiply to {p - 1}")
         for q, _ in factors:
             certify(q)
         g = 2
@@ -159,20 +163,26 @@ def certificates(primes: set[int]) -> dict[int, tuple[int, list[tuple[int, int]]
 
 ################################################################
 def main() -> int:
-    """Search the interval and write the certificates to the current folder."""
+    """Search the interval and write the certificates to the folder given."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "output", type=Path, help="folder for frontier.csv, primes.json and primes.csv"
+    )
+    output: Path = parser.parse_args().output
+    output.mkdir(parents=True, exist_ok=True)
     found = find_witnesses(BASE, COUNT)
     primes = {p for p, _ in found.values()}
-    with Path("frontier.csv").open("w", newline="") as handle:
+    with (output / "frontier.csv").open("w", newline="") as handle:
         out = csv.writer(handle)
         out.writerow(["n_offset", "p_offset", "residue"])
         for n, (p, residue) in sorted(found.items()):
             out.writerow([n - BASE, p - BASE, residue])
     proofs = certificates(primes)
     data = {str(p): [g, factors] for p, (g, factors) in proofs.items()}
-    Path("primes.json").write_text(
+    (output / "primes.json").write_text(
         json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8"
     )
-    with Path("primes.csv").open("w", newline="") as handle:
+    with (output / "primes.csv").open("w", newline="") as handle:
         out = csv.writer(handle)
         out.writerow(["prime", "generator", "factors_of_p_minus_1"])
         for p, (g, factors) in proofs.items():

@@ -6,6 +6,12 @@ from math import factorial, isqrt
 IUT_LAST = 26_380_143_507_842_888_441_252_793_716
 
 
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
+
+
 def log_unit_bounds(value: Fraction) -> tuple[Fraction, Fraction]:
     """Enclose log(value) on [1,2] by the atanh series and a geometric tail."""
     t = (value - 1) / (value + 1)
@@ -48,8 +54,11 @@ def baker_cutoffs() -> tuple[list[int], list[int]]:
         factor = Fraction(6 * primorial, 5 * factorial(omega))
         a = factor * lower**omega
         b = factor * upper**omega
-        assert a > 1
-        assert (f < 4 * a * (a - 1)) == (f < 4 * b * (b - 1))
+        require(a > 1, "check failed: a > 1")
+        require(
+            (f < 4 * a * (a - 1)) == (f < 4 * b * (b - 1)),
+            "check failed: (f < 4 * a * (a - 1)) == (f < 4 * b * (b - 1))",
+        )
         if f < 4 * a * (a - 1):
             raw_survivors.append(n)
     return power_survivors, raw_survivors
@@ -70,17 +79,21 @@ def factorial_residual(n: int) -> tuple[Fraction, Fraction]:
 def main() -> None:
     """Check all claimed comparisons with fresh rational/integer computations."""
     power, raw = baker_cutoffs()
-    assert len(power) == 35
-    assert raw == power
-    assert max(power) == 47
+    require(len(power) == 35, "check failed: len(power) == 35")
+    require(raw == power, "check failed: raw == power")
+    require(max(power) == 47, "check failed: max(power) == 47")
     solutions = [n for n in raw if isqrt(factorial(n) + 1) ** 2 == factorial(n) + 1]
-    assert solutions == [4, 5, 7]
+    require(solutions == [4, 5, 7], "check failed: solutions == [4, 5, 7]")
     print(f"Baker power corollary: {len(power)} surviving indices, last {power[-1]}")
     print(f"Baker plus raw expression: {len(raw)} indices, last {raw[-1]}")
     print(f"solutions among them: {solutions}")
     left, right = factorial_residual(IUT_LAST), factorial_residual(IUT_LAST + 1)
-    assert -45 < left[0] <= left[1] < -42
-    assert 20 < right[0] <= right[1] < 24
+    require(
+        -45 < left[0] <= left[1] < -42, "check failed: -45 < left[0] <= left[1] < -42"
+    )
+    require(
+        20 < right[0] <= right[1] < 24, "check failed: 20 < right[0] <= right[1] < 24"
+    )
     print(f"2022 product inequality: last index {IUT_LAST}")
 
 
