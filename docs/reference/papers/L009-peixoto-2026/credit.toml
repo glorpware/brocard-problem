@@ -1,0 +1,17 @@
+key = "L009"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "L. V. Peixoto (2026), The Brocard problem: structural invariants, p-adic density, and the generative sieve, preprint. https://arxiv.org/abs/2606.23485"
+title = "The Brocard Problem: Structural Invariants, p-Adic Density, and the Generative Sieve"
+arxiv = "2606.23485v1"
+url = "https://arxiv.org/pdf/2606.23485"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L009-peixoto-2026.pdf, 29 pages"
+sha256 = "371b7eac13dfb056515fa9c830196463c8215b4865e1ddd0bce862dd444e8318"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-29"  # pages covered, e.g. "1-12"
+from_file = "L009-peixoto-2026.pdf"

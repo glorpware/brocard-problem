@@ -1,0 +1,16 @@
+key = "L106"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "K. S. Williams (1974), Mertens' theorem for arithmetic progressions, J. Number Theory 6, 353–359. https://people.math.carleton.ca/~williams/papers/pdf/057.pdf"
+title = "Mertens' theorem for arithmetic progressions, J. Number Theory 6"
+url = "https://people.math.carleton.ca/~williams/papers/pdf/057.pdf"
+license = "terms of the source page (see url)"
+pages = "L106-williams-1974.pdf, 7 pages"
+sha256 = "9e78492d928f8af5654388db11d9d253749fe7c1e1b627effd0f20d1baafc8c0"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-7"
+from_file = "L106-williams-1974.pdf"

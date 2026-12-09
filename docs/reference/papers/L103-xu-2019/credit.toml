@@ -1,0 +1,18 @@
+key = "L103"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "C. Xu (2019), The distributional asymptotics mod 1 of logarithms. https://doi.org/10.2478/udt-2019-0007"
+title = "Distributional asymptotics mod 1 of $(\\log_bn)$"
+doi = "10.2478/udt-2019-0007"
+arxiv = "1609.08207v3"
+url = "https://arxiv.org/pdf/1609.08207"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L103-xu-2019.pdf, 13 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-13"
+from_file = "L103-xu-2019.pdf"
+sha256 = "9e8779661a81e5669e101829d61a4ec9b787cb0745e35aec2cb1718c92b33d4a"

@@ -1,0 +1,16 @@
+key = "L052"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. Gérardin (1906), Contribution à l'étude de l'équation 1·2·…·z+1 = y², Nouv. Ann. Math. 6, 222–226. https://www.numdam.org/item/NAM_1906_4_6__222_1/"
+title = "Contribution à l'étude de l'équation 1·2·…·z+1 = y², Nouv"
+url = "https://www.numdam.org/item/NAM_1906_4_6__222_1.pdf"
+license = "terms of the source page (see url)"
+pages = "L052-gerardin-1906.pdf, 6 pages"
+sha256 = "1eb2054d42bd36acfb65fced1f7d9164d003f82753b4324d6047f663b4d4c031"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-6"
+from_file = "L052-gerardin-1906.pdf"

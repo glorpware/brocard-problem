@@ -1,0 +1,17 @@
+key = "L127"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "J. Nagura (1952), On the interval containing at least one prime number. https://doi.org/10.3792/pja/1195570997"
+title = "On the interval containing at least one prime number"
+doi = "10.3792/pja/1195570997"
+url = "owner's download, 2026-12-08 (nagura1952.pdf)"
+license = "terms of the source page (see url)"
+pages = "L127-nagura-1952.pdf, 5 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-5"
+from_file = "L127-nagura-1952.pdf"
+sha256 = "7982bcc2c0f39a20cf78c840165b4f5bad58d9f59c7cc8af4a168de25e17143c"

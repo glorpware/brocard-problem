@@ -1,0 +1,16 @@
+key = "L080"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "P. Garrett, Fourier series and Weyl equidistribution, Theorem 3.2.1. https://www-users.cse.umn.edu/~garrett/m/mfms/notes_2013-14/04_Fourier-Weyl.pdf"
+title = "Fourier series and Weyl equidistribution"
+url = "owner's download, 2026-12-08 (04_Fourier-Weyl.pdf)"
+license = "terms of the source page (see url)"
+pages = "L080-garrett.pdf, 4 pages"
+sha256 = "911e8c433355357a802d90275d4fa9e7037e847b92d79ff5eb77ef7c92827e93"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-4"
+from_file = "L080-garrett.pdf"

@@ -1,0 +1,17 @@
+key = "L038"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. Alvarado, A. Koutsianas, B. Malmskog, C. Rasmussen, C. Vincent, M. West, A robust implementation for solving the S-unit equation. https://arxiv.org/abs/1903.00977"
+title = "A robust implementation for solving the $S$-unit equation and several applications"
+arxiv = "1903.00977v5"
+url = "https://arxiv.org/pdf/1903.00977"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L038-alvarado-2019.pdf, 40 pages"
+sha256 = "d088c5507fb28a602e38de335fb65cc9b7695246c993f7939b1381c8e50f7edd"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-40"
+from_file = "L038-alvarado-2019.pdf"

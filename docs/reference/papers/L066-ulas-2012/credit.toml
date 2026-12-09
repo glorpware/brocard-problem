@@ -1,0 +1,17 @@
+key = "L066"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "M. Ulas, Some observations on the Diophantine equation y² = x! + A and related results. https://doi.org/10.1017/S0004972712000512"
+title = "SOME OBSERVATIONS ON THE DIOPHANTINE EQUATION y2=x!+A AND RELATED RESULTS"
+doi = "10.1017/S0004972712000512"
+url = "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6AC984405E7AE3AAE4DCB4EF21CB62FA/S0004972712000512a.pdf/div-class-title-some-observations-on-the-diophantine-equation-span-class-italic-y-span-span-class-sup-2-span-class-italic-x-span-span-class-italic-a-span-and-related-results-div.pdf"
+license = "terms of the source page (see url)"
+pages = "L066-ulas-2012.pdf, 12 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-12"
+from_file = "L066-ulas-2012.pdf"
+from_sha256 = "0e963bffed7ec124375b1aad45f123b2f52088d296e6bdb8c3f447804c19aeef"

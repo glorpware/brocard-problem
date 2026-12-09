@@ -1,0 +1,17 @@
+key = "L077"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "B. Poonen, p-adic approaches to rational and integral points on curves. https://math.mit.edu/~poonen/papers/p-adic_approach.pdf"
+title = "A $p$-adic approach to rational points on curves"
+arxiv = "2006.01774v1"
+url = "https://math.mit.edu/~poonen/papers/p-adic_approach.pdf"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L077-poonen-2020.pdf, 14 pages"
+sha256 = "8d5c00b7443da89c368cef7c02b8ffb06ea7c853bfb5559cd77a721e649d3de1"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-14"
+from_file = "L077-poonen-2020.pdf"

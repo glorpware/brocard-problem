@@ -1,0 +1,17 @@
+key = "L056"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "L. Grenié, G. Molteni (2019), An explicit Chebotarev density theorem under GRH, J. Number Theory 200, 441–485. Corollary 1.2"
+title = "An explicit Chebotarev density theorem under GRH, J. Number Theory 200"
+doi = "10.1016/j.jnt.2018.12.005"
+url = "owner's download, 2026-12-08 (10.1016@j.jnt.2018.12.005.pdf)"
+license = "terms of the source page (see url)"
+pages = "L056-grenie-2019.pdf, 45 pages"
+sha256 = "5f248b31cbc02ea1762d506d834eaa1c440f60f6f7ee3e32c986dcccd942f5d6"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-45"
+from_file = "L056-grenie-2019.pdf"

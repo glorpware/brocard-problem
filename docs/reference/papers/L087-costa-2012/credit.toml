@@ -1,0 +1,19 @@
+key = "L087"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "E. Costa, R. Gerbicz, D. Harvey, A search for Wilson primes. https://arxiv.org/abs/1209.3436"
+title = "A search for Wilson primes"
+arxiv = "1209.3436v3"
+url = "https://arxiv.org/pdf/1209.3436"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L087-costa-2012.pdf, 24 pages"
+
+[[contribution]]
+who = "GPT-6.2"
+date = "2026-12-08"
+pages = "1-24"
+from_file = "L087-costa-2012.pdf"
+from_sha256 = "10cd897f34c69fa6082aa27401e198b0f9a98cab982eeeef7e01639ea553d7b1"
+from_text_file = "L087-costa-2012.md"
+from_text_sha256 = "9db4aab2e975915b1670e2db09b057f87af0030187172bfb0c441f6555f9a4f7"

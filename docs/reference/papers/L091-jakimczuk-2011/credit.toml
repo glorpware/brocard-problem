@@ -1,0 +1,16 @@
+key = "L091"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "R. Jakimczuk (2011), On the distribution of perfect powers. https://cs.uwaterloo.ca/journals/JIS/VOL14/Jakimczuk3/jakimczuk21.html"
+title = "On the distribution of perfect powers"
+url = "https://cs.uwaterloo.ca/journals/JIS/VOL14/Jakimczuk3/jakimczuk21.pdf"
+license = "terms of the source page (see url)"
+pages = "L091-jakimczuk-2011.pdf, 9 pages"
+sha256 = "289d6348507754f2114c7ece5bfcf631f229ecd6981410a95558c3295ad3e94a"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-9"
+from_file = "L091-jakimczuk-2011.pdf"

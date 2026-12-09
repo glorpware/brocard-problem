@@ -1,0 +1,18 @@
+key = "L036"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "S. Laishram, F. Luca, M. Sias (2020), On members of Lucas sequences which are products of factorials. https://doi.org/10.1007/s00605-020-01455-y"
+title = "On members of Lucas sequences which are products of factorials"
+doi = "10.1007/s00605-020-01455-y"
+arxiv = "1901.01063v1"
+url = "https://arxiv.org/pdf/1901.01063"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L036-laishram-2020.pdf, 12 pages"
+sha256 = "b1f8f6d820580c7fd5acdcc7a2f5e755180ef063dae7c2333947046a024ae69a"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-12"
+from_file = "L036-laishram-2020.pdf"

@@ -1,0 +1,17 @@
+key = "L068"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "E. Bach (1990), Explicit bounds for primality testing and related problems, Math. Comp. 55. https://doi.org/10.1090/S0025-5718-1990-1023756-8"
+title = "Explicit Bounds for Primality Testing and Related Problems"
+doi = "10.1090/S0025-5718-1990-1023756-8"
+url = "owner's download, 2026-12-08 (S0025-5718-1990-1023756-8.pdf)"
+license = "terms of the source page (see url)"
+pages = "L068-bach-1990.pdf, 26 pages"
+sha256 = "a550983a9758ea38548a73ac33b4d45c9ffd7c900beda7a41cf706951b6fed30"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-26"
+from_file = "L068-bach-1990.pdf"

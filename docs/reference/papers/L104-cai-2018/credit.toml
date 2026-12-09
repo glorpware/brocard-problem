@@ -1,0 +1,17 @@
+key = "L104"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "Z. Cai, A. J. Hildebrand, J. Li, A local Benford law for a class of arithmetic sequences. https://arxiv.org/abs/1808.01496"
+title = "A local Benford Law for a class of arithmetic sequences"
+arxiv = "1808.01496v2"
+url = "https://arxiv.org/pdf/1808.01496"
+license = "arXiv non-exclusive distribution license 1.0"
+pages = "L104-cai-2018.pdf, 23 pages"
+sha256 = "d70c90aff6a38baf57bc4f00b7f53208a02b30a09f029a7d2b8d74923537fba0"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-23"
+from_file = "L104-cai-2018.pdf"

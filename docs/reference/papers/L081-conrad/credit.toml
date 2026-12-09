@@ -1,0 +1,16 @@
+key = "L081"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "K. Conrad, Pell's equation I, §3. https://kconrad.math.uconn.edu/math3240s20/handouts/pelleqn1.pdf"
+title = "Pell's equation I, §3"
+url = "https://kconrad.math.uconn.edu/math3240s20/handouts/pelleqn1.pdf"
+license = "terms of the source page (see url)"
+pages = "L081-conrad.pdf, 9 pages"
+sha256 = "bd4bf7b48297b09ce5725d7069d83af7fcee036351868f2a2dcfdcd9a651a450"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-9"
+from_file = "L081-conrad.pdf"

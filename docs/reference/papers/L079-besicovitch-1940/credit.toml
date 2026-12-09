@@ -1,0 +1,17 @@
+key = "L079"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. S. Besicovitch (1940), On the linear independence of fractional powers of integers. https://doi.org/10.1112/jlms/s1-15.1.3"
+title = "On the Linear Independence of Fractional Powers of Integers"
+doi = "10.1112/jlms/s1-15.1.3"
+url = "owner's download, 2026-12-08 (besicovitch1940.pdf)"
+license = "terms of the source page (see url)"
+pages = "L079-besicovitch-1940.pdf, 4 pages"
+sha256 = "860a2f88c1ab0d4ce8a6a38d8383b01a526ba27a6ff517b246ad29a718073df1"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-4"
+from_file = "L079-besicovitch-1940.pdf"

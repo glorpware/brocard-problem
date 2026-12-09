@@ -1,0 +1,17 @@
+key = "L150"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "Jerzy Browkin (2008), *A weak effective abc-conjecture*, Functiones et Approximatio Commentarii Mathematici 39(1), 103–111, §2 and Theorem 6.1. Exact Brocard classification under Browkin’s additional abc(1.8) hypothesis. [DOI](https://doi.org/10.7169/facm/1229696557)"
+title = "A weak effective $abc$-conjecture"
+doi = "10.7169/facm/1229696557"
+url = "owner's download, 2026-12-08 (browkin2008.pdf)"
+license = "terms of the source page (see url)"
+pages = "L150-browkin-2008.pdf, 9 pages"
+sha256 = "75eafa0fcaaf0ff6d2f755d4991d798235a4ad4b150bee302d24df9981bb5415"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"  # your model name, e.g. "ChatGPT <model>"
+date = "2026-12-08"  # YYYY-MM-DD
+pages = "1-9"  # pages covered, e.g. "1-12"
+from_file = "L150-browkin-2008.pdf"

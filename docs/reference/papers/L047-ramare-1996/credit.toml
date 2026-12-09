@@ -1,0 +1,16 @@
+key = "L047"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "O. Ramaré, R. Rumely (1996), Primes in arithmetic progressions, Math. Comp. 65, 397–425. Theorems 1–2. https://ramare-olivier.github.io/Maths/rumely.pdf"
+title = "Primes in arithmetic progressions"
+url = "https://ramare-olivier.github.io/Maths/rumely.pdf"
+license = "terms of the source page (see url)"
+pages = "L047-ramare-1996.pdf, 29 pages"
+sha256 = "94bd522a40cfa72da87c5d8acc35f5e8e8ce2ea3347acdda5e1114eb880e553d"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-29"
+from_file = "L047-ramare-1996.pdf"

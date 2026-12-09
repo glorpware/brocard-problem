@@ -1,0 +1,16 @@
+key = "L011"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "F. Luca (2002), The Diophantine equation P(x) = n! and a result of M. Overholt, Glasnik Matematički 37(57), 269–273. [Publisher’s full text](https://hrcak.srce.hr/file/7833)"
+title = "The Diophantine equation P(x) = n! and a result of M. Overholt, Glasnik Matematički 37(57)"
+url = "https://hrcak.srce.hr/file/7833"
+license = "terms of the source page (see url)"
+pages = "L011-luca-2002.pdf, 5 pages"
+sha256 = "35e64c3bde53dc87b0411fa41a711c411115084200e77d361310c76005b078e9"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "1-5"
+from_file = "L011-luca-2002.pdf"

@@ -1,0 +1,37 @@
+key = "L134"
+status = "draft"  # in progress | draft | checked
+
+[source]
+citation = "A. A. K. Majumdar (2010), Wandering in the World of Smarandache Numbers, ch. 4. https://fs.unm.edu/Majumdar.pdf"
+title = "Wandering in the World of Smarandache Numbers, ch"
+url = "https://fs.unm.edu/Majumdar.pdf"
+license = "terms of the source page (see url)"
+pages = "L134-majumdar-2010.pdf, 217 pages"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "90-93"
+from_file = "L134-majumdar-2010.pdf"
+from_sha256 = "7c5e072a12f162e5487dd36ccab5586e73a617c5c96c942cfae56fd126f2ebaf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "94-111"
+from_file = "L134-majumdar-2010.pdf"
+from_sha256 = "7c5e072a12f162e5487dd36ccab5586e73a617c5c96c942cfae56fd126f2ebaf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "112-138"
+from_file = "L134-majumdar-2010.pdf"
+from_sha256 = "7c5e072a12f162e5487dd36ccab5586e73a617c5c96c942cfae56fd126f2ebaf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-08"
+pages = "139-169"
+from_file = "L134-majumdar-2010.pdf"
+from_sha256 = "7c5e072a12f162e5487dd36ccab5586e73a617c5c96c942cfae56fd126f2ebaf"
