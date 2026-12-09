@@ -1,0 +1,42 @@
+{
+  "scope": "Only evidence-status prose changed after review; reverse replacements to recover exact reviewed bytes.",
+  "files": [
+    {
+      "path": "docs/research/K4-quantitative-pairs.md",
+      "reviewed_sha256": "a3830c12d95c93157bf992a75ef7c66cc3d4bba7579fafdeaa062845406bac27",
+      "annotated_sha256": "4ee3a3c933cc6a52b9dbb94d7c792caff3d973615512deed3a55503c50aa1d2b",
+      "status_replacements": [
+        {
+          "before": "**Evidence status: draft, awaiting independent hostile review.** The arguments\nbelow are written proofs proposed for K4.10 and K4.11. They are unconditional,",
+          "after": "**Evidence status: derived written proofs, following the independent\n[review](K4-quantitative-pairs-review.md).** The arguments establish K4.10\nand K4.11. They are unconditional,"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/K4-multiple-bases.md",
+      "reviewed_sha256": "3e72f6bfd740c509dc956bb378763336b2e2475ab13dc2b4f6ca1f1b613499fc",
+      "annotated_sha256": "2420c4a356b157f45f08ebcc0aac8077ff7562ca94071412c8081e48a765efce",
+      "status_replacements": [
+        {
+          "before": "**Evidence status:** draft written proofs awaiting independent mathematical\nreview. None of the analytic statements below is claimed to have been checked",
+          "after": "**Evidence status:** derived written proofs following the independent\n[review](K4-multiple-bases-review.md). None of the analytic statements below\nis claimed to have been checked"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/K4-weighted-sampling.md",
+      "reviewed_sha256": "a6af2ec97e4c7013a2ae3f258b9561d80232b085b0369c4a1c798c662137bacb",
+      "annotated_sha256": "8114e3abc5ec2078442b6b219b4b9cc28b2441bdcc7c44ccc0c18bd517c0460c",
+      "status_replacements": [
+        {
+          "before": "**Evidence status: draft written arguments, pending independent review.**",
+          "after": "**Evidence status: derived written proofs, following the independent\n[review](K4-weighted-sampling-review.md).**"
+        },
+        {
+          "before": "The proposed statuses of K4.15 and K4.16 must remain\n`heuristic` until the written arguments pass an independent review.",
+          "after": "K4.15 and K4.16 are recorded as\n`derived` following the independent review."
+        }
+      ]
+    }
+  ]
+}

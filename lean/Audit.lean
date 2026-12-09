@@ -48,6 +48,7 @@ import Brocard
 #print axioms Brocard.ExactMultiplier.factorial_impostor
 #print axioms Brocard.ExactMultiplier.gap
 #print axioms Brocard.ExactMultiplier.sharp_at_six
+#print axioms Brocard.FactorialPhase.reciprocal_log_resonance
 #print axioms Brocard.FactorialPhase.relative_power_window_iff
 #print axioms Brocard.FactorialWindow.kernel_square_mod_multiple
 #print axioms Brocard.FactorialWindow.normalize_quadratic_window

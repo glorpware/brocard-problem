@@ -55,12 +55,21 @@ for verification scope and reproduction commands.
   family of subsequential laws, and adjacent nontrivial proximity events have
   no natural-density limit. Weighting indices by $1/n$ restores pairwise
   independence, while longer blocks retain an arithmetic-progression constraint.
-  Two certified methods reproduce all 16 million indicators through $10^6$ for
-  the declared base/tolerance grid. Written proofs passed independent AI review.
-  Lean checks the exact logarithmic window helper; its whole-project promotion
-  gate remains pending. These results concern fixed bases and relative windows.
+  The final round gives adjacent rectangle error
+  $O_b(N^{-1/3}(\log(2N))^{2/3})$, shrinking horizon-window pair laws for
+  $\alpha<1/6$, and the exact joint law for any finite family of bases.
+  Two independent integer bases have an effective $O(1/\log N)$ discrepancy
+  bound; the faster polynomial bound K4.14 explicitly requires a Diophantine
+  hypothesis. All fixed power-weight regimes are classified, and any exponent
+  sequence $s_N\to1$ gives the same progression-Haar law.
+  Two certified methods reproduce 16 million marginal indicators and a
+  separate 16 million adjacent indicators through $10^6$ starting indices.
+  Written proofs passed independent AI review. Lean checks the exact window
+  and reciprocal-log resonance helpers; the whole-project promotion gate
+  remains pending. These results concern fixed bases and relative windows.
   [Claims and proofs](branches/K-gamma.md#k4-relative-distance-to-powers-of-a-fixed-base)
-  · [Verification scope](docs/research/K4-verification.md)
+  · [First verification](docs/research/K4-verification.md)
+  · [Final-round verification](docs/research/K4-final-round.md)
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift

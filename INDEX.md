@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 37 |
-| computed | 25 |
+| derived | 45 |
+| computed | 26 |
 | heuristic | 322 |
 | conjecture | 7 |
 | refuted | 1 |
@@ -519,6 +519,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**K4.7**](branches/K-gamma.md) Adjacent proximity frequencies have no natural density (`derived`)
     - [**K4.8**](branches/K-gamma.md) Exact logarithmic window equivalence (`derived`) — Lean: `Brocard.FactorialPhase.relative_power_window_iff` (draft)
     - [**K4.9**](branches/K-gamma.md) Logarithmic sampling and pairwise independence (`derived`)
+    - [**K4.10**](branches/K-gamma.md) Uniform quantitative adjacent-pair law (`derived`)
+    - [**K4.11**](branches/K-gamma.md) Horizon-dependent shrinking adjacent windows (`derived`)
+    - [**K4.12**](branches/K-gamma.md) Joint Haar law for any finite family of bases (`derived`)
+    - [**K4.13**](branches/K-gamma.md) Effective logarithmic discrepancy for two integer bases (`derived`)
+    - [**K4.14**](branches/K-gamma.md) Conditional polynomial joint discrepancy (`derived`)
+    - [**K4.15**](branches/K-gamma.md) Complete classification under fixed power weights (`derived`)
+    - [**K4.16**](branches/K-gamma.md) Progression Haar for every exponent sequence tending to one (`derived`)
+    - [**K4.17**](branches/K-gamma.md) Certified adjacent proximity counts through one million (`computed`)
+    - [**K4.18**](branches/K-gamma.md) Exact finite-sum reciprocal-log resonance (`derived`) — Lean: `Brocard.FactorialPhase.reciprocal_log_resonance` (draft)
   - [**K5**](branches/K-gamma.md) Consecutive indices (`heuristic`)
     - [**K5.1**](branches/K-gamma.md) Two ratio pairs (`formalized`) — Lean: `Brocard.LogRun.ratio_classification` (built)
     - [**K5.2**](branches/K-gamma.md) No three in a row (`formalized`) — Lean: `Brocard.LogRun.no_three_from_one` (built)

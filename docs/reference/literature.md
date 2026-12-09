@@ -34,6 +34,28 @@ reverified. The complete arguments and source roles are in
   logarithm, neighboring representable numbers, and directed contexts used by
   the numerical certificates. [Specification](https://docs.python.org/3.14/library/decimal.html#decimal.Decimal.ln)
 
+## Additional K4 final-round inputs inspected on 2026-12-09
+
+- **Montgomery–Vaughan, L99:** Theorem E.4, printed p. 363, for the arc
+  majorants/minorants, and Theorem F.10, printed pp. 410–411, for the product
+  minorant. Both statements and the specific construction used here were
+  inspected. K4.10 and K4.13 derive their own finite Fourier inequalities,
+  constants, endpoint extensions and applications.
+- **J. Arias de Reyna (2024), *Explicit van der Corput's d-th derivative
+  estimate*, arXiv:2407.02094v1:** Section 2, Lemma 5 and its proof, printed
+  pp. 4–5, supply an explicit second derivative estimate with coefficient
+  $2(1+\sqrt{1+3\pi/8})/\sqrt\pi<3$.
+  [Versioned primary PDF](https://arxiv.org/pdf/2407.02094v1).
+  K4.12–K4.14 derive the global factorial-sum coefficient 40 and subsequent
+  discrepancy constants; these constants are not quoted as source theorems.
+
+The full derivations and source roles are in
+[K4-quantitative-pairs.md](../research/K4-quantitative-pairs.md) and
+[K4-multiple-bases.md](../research/K4-multiple-bases.md).
+The weighting results use the already reviewed fixed-character K4.6 estimate
+and elementary summation by parts, with those calculations written out in
+[K4-weighted-sampling.md](../research/K4-weighted-sampling.md).
+
 ## Reference catalogue
 
 | Key | Reference |
