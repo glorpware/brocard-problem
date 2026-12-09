@@ -1,4 +1,4 @@
-L099 | pp 1-413 of 494 | partial
+L099 | pp 1-436 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -497,6 +497,61 @@ Theorem F.1. (Weyl's Criterion) The following are equivalent:
 
 [p. 408] Theorem F.4. Let u_1,...,u_N be given, and suppose K is an integer such that sum_(k=1..K)|sum_(n=1..N)e(ku_n)|<N/8. Then any arc I=[α,β] of T of length β-α>=3/(K+1) contains at least (1/3)(β-α)N of the points u_n.
 
+### [p. 415] F.3 Kronecker's Theorem
+
+Theorem F.5. Let u_1,u_2,... be a sequence of points in T^m. Equivalent:
+(a) {u_n} is uniformly distributed in T^m;
+(b) for every nonzero lattice point k in Z^m, sum_(n=1..N)e(k·u_n)=o(N) as N->inf;
+(c) for f properly Riemann-integrable on T^m, lim_(N->inf)(1/N)sum_(n=1..N)f(u_n)=int_(T^m) f(x)dx;
+(d) D(N)=o(N) as N->inf.
+
+[p. 416] Theorem F.6. Let r_1,...,r_m be real. If the points p_q=(qr_1,...,qr_m) are dense in T^m, then 1,r_1,...,r_m are linearly independent over Q. Conversely, if 1,r_1,...,r_m are linearly independent over Q, then p_q are dense and uniformly distributed in T^m.
+
+[p. 418] Theorem F.7. Suppose r_1,...,r_m real, p(t)=(tr_1,...,tr_m) in T^m, t real. If Pcal={p(t):t in R} dense in T^m, then r_1,...,r_m linearly independent over Q. Conversely, if r_1,...,r_m linearly independent over Q, then Pcal dense and uniformly distributed:
+lim_(T->inf) sup_B |(1/T)meas{t in [0,T]:p(t) in B}-vol B|=0,
+supremum over all boxes B=X_(i=1..m) I_i subset T^m.
+
+[p. 419] Corollary F.8. Suppose f(t)=sum_(r=1..R)a_r e(λ_r t), λ_r real, |a_1|>=|a_2|>=...>=|a_R|. If |a_1|<=sum_(r=2..R)|a_r|, the values for real t lie in the disk |z|<=sum_(r=1..R)|a_r|. If |a_1|>sum_(r=2..R)|a_r|, the values lie in the annulus |a_1|-sum_(r=2..R)|a_r|<=|z|<=|a_1|+sum_(r=2..R)|a_r|. If λ_r linearly independent over Q, the values are dense in this disk or annulus.
+
+Corollary F.9. Suppose r_1,...,r_m real and linearly independent over Q, ε>0. There is H>0 depending only on ε,r_1,...,r_m such that for any real T and any α in T^m there is real t with T<=t<=T+H and ||tr_i-α_i||<=ε for 1<=i<=m.
+
+[p. 420] Theorem F.10. For 1<=i<=m, I_i intervals of R or arcs of T, B their Cartesian product. Suppose S_i^-(x)<=χ_(I_i)(x)<=S_i^+(x) are respectively minorants and majorants of χ_(I_i). Set x=(x_1,...,x_m). Then
+S^-(x)=prod_(i=1..m) S_i^+(x_i)-sum_(i=1..m)(S_i^+(x_i)-S_i^-(x_i))prod_(1<=j<=m,j!=i)S_j^+(x_j)
+minorizes χ_B.
+
+### [p. 423] F.4 Almost periodicity
+
+Definition F.1. Suppose f continuous on R. For ε>0 a real t is an ε almost-period if |f(x+t)-f(x)|<ε for all real x. f is almost periodic if for every ε>0 exists H depending on f,ε such that every interval [T,T+H] contains an ε almost-period of f.
+
+[p. 424] Theorem F.11. Let P(x) be as (F.9). Then P(x) is almost periodic.
+
+### [p. 426] F.5 Notes: full forms of Kronecker's theorem
+
+Theorem A. Let R=[r_ij] be an m*n real matrix, α in R^m. Equivalent:
+1. For every ε>0 exists t in R^n with ||sum_(j=1..n)r_ij t_j-α_i||<ε for 1<=i<=m.
+2. If u in Z^m and sum_(i=1..m)u_i r_ij=0 for 1<=j<=n, then sum_(i=1..m)u_i α_i in Z.
+
+Theorem B. Let R=[r_ij] be an m*n real matrix, α in R^m. Equivalent:
+1. For every ε>0 exists q in Z^n with ||sum_(j=1..n)r_ij q_j-α_i||<ε for 1<=i<=m.
+2. If u in Z^m and sum_(i=1..m)u_i r_ij in Z for 1<=j<=n, then sum_(i=1..m)u_i α_i in Z.
+
+### [p. 431] Appendix G: Bounds for Bilinear Forms; G.1 The operator norm of a matrix
+
+[p. 432] Theorem G.1. (Duality) Let A=[a_mn] be a fixed M*N matrix. Equivalent assertions concerning a positive constant Δ:
+(a) For any x in C^N, sum_(m=1..M)|sum_(n=1..N)a_mn x_n|^2<=Δ^2 sum_(n=1..N)|x_n|^2.
+(b) For any x in C^N, y in C^M, |sum_(m=1..M)sum_(n=1..N)a_mn x_n y_m|<=Δ(sum_(n=1..N)|x_n|^2)^(1/2)(sum_(m=1..M)|y_m|^2)^(1/2).
+(c) For any y in C^M, sum_(n=1..N)|sum_(m=1..M)a_mn y_m|^2<=Δ^2 sum_(m=1..M)|y_m|^2.
+
+[p. 433] Corollary G.2. For any M*N matrix A, ||A||=||A*||<=||A*A||^(1/2).
+
+Theorem G.3. Let A be an M*N matrix. Then ||A||<=(max_m sum_(n=1..N)|a_mn|)^(1/2)(max_n sum_(m=1..M)|a_mn|)^(1/2).
+
+[p. 434] Corollary G.4. Let A=[a_mn] be an M*N matrix. Then ||A||<=(max_(n_1) sum_(n_2=1..N)|sum_(m=1..M)conj(a_(mn_1)) a_(mn_2)|)^(1/2).
+
+Theorem G.5. Let A=[a_mn] be an M*N matrix, but a_mn defined for all integer m. Let w_m>=0 and w_m>=1 for 1<=m<=M. Then ||A||<=(max_(n_1)sum_(n_2=1..N)|sum_(m=-inf..inf)conj(a_(mn_1))a_(mn_2)w_m|)^(1/2) provided inner sum converges for all n_1,n_2.
+
+[p. 435] Theorem G.6. Let A be an M*N matrix. Then ||A||^2>=sum_(m,n)|a_mn|^2/min(M,N).
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -537,6 +592,8 @@ Theorem F.1. (Weyl's Criterion) The following are equivalent:
 [p. 382-386] §E.4: s_K(x)=sum_(n=-K..K)fhat(n)e(nx), D_K Dirichlet kernel (distinct from Dirichlet polynomial D(s)), E_K envelope (E.18), distinct from E_K in Appendix D; s*_K maximal modulus (E.19). For periodic arithmetic f of period q, fhat(k)=(1/q)sum_(n=1..q)f(n)e(-nk/q), fhat(0) mean. D(s) finite Dirichlet polynomial (E.24), U integration cutoff, si(x) sine integral as below. Mf Hardy–Littlewood maximal function (E.27), r,p integrability exponents (locally r also Poisson parameter), F_N envelope of Δ_N as printed on p. 387.
 [p. 387-392] R dyadic subdivision depth; Xcal, Acal dyadic rationals, ε_r binary digits, d_r prefixes, ν_r scaled prefixes, I_s subintervals; M(χ) maximal initial character sum, sum_χ^* primitive χ mod q, χ* primitive character inducing χ, r conductor, s=q/r in induction, H additive Fourier cutoff, a(h,r),b_k(h;r,ν) in (E.33),(E.35),(E.36), d_k divisor convolution. C_H Carleson–Hunt constant (E.37). [p. 393-395] P_r Poisson kernel (E.42) (not sieve P).
 [p. 401-406] T=R/Z, Z(N,α)=card{1<=n<=N:0<=u_n<=α mod 1}; µ_N empirical probability measure (F.3), δ Dirac mass at 0, λ Lebesgue probability measure; µhat(k) Fourier coefficient (F.4); D(N,α)=Z(N,α)-Nα, D*(N)=sup_(0<=α<=1)|D(N,α)| unnormalized discrepancy. [p. 409-414] D(N) supremum over arcs written 0<=α<=β<=1, D*(N;u),D(N;u) for a specified sequence, F_h Fibonacci number, θ golden ratio in Exercise F.2.1(4); s(x) sawtooth (F.6), Var_T(f) total variation, δ_n=u_n-n/N for ordered points in Exercise 12; N(Q) Farey cardinality, M(x) summatory Möbius, distinct from M(χ); normality to integer base b in Exercise 14, u_x={xb^n}.
+
+[p. 414-418] T^m=(R/Z)^m, box B=X_(i=1..m) I_i, I_i=[α_i,β_i] arcs of T of length 0<=β_i-α_i<=1; X denotes Cartesian product, vol B=prod_i(β_i-α_i); Z(N,B) count, D(N,B)=Z(N,B)-N vol B, D(N)=sup_B|D(N,B)|. Dot product k·r=sum_i k_i r_i; ||scalar|| distance to nearest integer. µ_N empirical probability measure (F.7); µ_T from continuous parameter t by time spent in subsets S. [p. 419-423] p_q=q r for integer q, p(t)=tr for real t, Pcal={p(t)}, H return-length bound, B_0=[-ε,ε]^m; S_i^± one-dimensional approximants, S^- multivariate minorant; A_i,P_i in Selberg exercise. [p. 423-428] P(x) exponential polynomial (F.9), λ_m real frequencies; τ maximal Q-linearly independent set of frequencies, A rational coordinate matrix, B=qA, θ=τ/q; c(k) trigonometric polynomial coefficients (also c(λ) generalized Fourier coefficients in Notes), L(f) spectrum set; σ_a absolute-convergence abscissa, E,D domains in Ingham's result; generalized Dirichlet series frequencies λ_n,µ_n. [p. 431-437] A=[a_mn] complex M*N matrix, x in C^N,y in C^M, ||x|| Euclidean norm=(sum_n|x_n|^2)^(1/2); ||A|| operator norm=max_(||x||=1)||Ax||; A* conjugate transpose, A^T transpose, (x,y) Hermitian inner product linear in first entry. Δ constant in (G.1), w_m weight for all integer m, B weighted Gram matrix in G.5; C in Exercise 1 is column space of A*, p',q' Hölder conjugates, C,D positive bounds and u_n,v_m positive weights in Exercise 5. All reused symbols local to these statements.
 
 ## Proofs
 
@@ -3215,6 +3272,150 @@ for all α in [0,1].
 15. Grössencharaktere for Q(sqrt(-1)), continued from Exercise 11.3.14: #integer pairs (a,b) with a^2+b^2<=x prime and 0<=arg(a+ib)<=θ equals (2θ/π)li(x)+O(x exp(-c sqrt(log x))) uniformly 0<=θ<=2π.
 [p. 414] Section boundary: Exercises F.2.1(14)-(15) above complete F.2; resume at F.3 on this PDF page. Progress line counts fully covered pages.
 
+### [p. 414-415] F.3 Kronecker's Theorem
+
+- For points p_q=(qr_1,...,qr_m), work modulo Z^m rather than taking fractional parts. For sequence u_n in T^m, arcs I_i=[α_i,β_i], 0<=β_i-α_i<=1, box B=X_(i=1..m)I_i: Z(N,B)=card{n in [1,N]:u_n in B}, D(N,B)=Z(N,B)-N prod_(i=1..m)(β_i-α_i).
+- Uniformly distributed means D(N,B)=o(N) for every such B; D(N)=sup_(B subset T^m)|D(N,B)|.
+
+#### [p. 415] Theorem F.5
+- §F.1 argument extends except construction of multivariable trigonometric approximants.
+- For each I_i choose trigonometric polynomial T_i>=χ_(I_i) with int_0^1 T_i<=β_i-α_i+ε (Theorem E.1 construction as in F.1). T_+(x)=prod_(i=1..m) T_i(x_i).
+- [p. 416] χ_B<=T_+, int_(T^m)T_+<=prod_i(β_i-α_i+ε)<=vol B+((1+ε)^m-1).
+- For minorant, I_i and I_i^c partition T, so their Cartesian products partition T^m into 2^m boxes B_1=B,...,B_(2^m), sum_(k=1..2^m)χ_(B_k)(x)=1. Choose T_k>=χ_(B_k), int T_k<=vol B_k+ε. Then χ_B=1-sum_(k=2..2^m)χ_(B_k)>=1-sum_(k=2..2^m)T_k=T_-, with int_(T^m) T_->=vol B-(2^m-1)ε.
+- Majorants/minorants yield (b)=>(a), step approximations and (a)=>(c), (c)=>(b) as in Theorem F.1. Uniform discrepancy (d) by finite grid, as in §F.2. [note: source says prior arguments carry over without change, without separately writing the multidimensional grid proof.]
+
+#### [p. 416] Theorem F.6
+- If dependent, u_0+u_1 r_1+...+u_m r_m=0 for integers u_i not all zero. Some u_i with i>=1 nonzero; assume u_m!=0. If ||qr_i||<=ε for i<m, then ||u_m q r_m||=||sum_(i=1..m-1)u_i q r_i||<=sum_(i<m)||u_i q r_i||<=sum_(i<m)|u_i| ||q r_i||<=ε sum_(i<m)|u_i|.
+- Choose ε so last <=1/|5u_m|.
+- [p. 417] Box ||x_i||<=ε for i<m, ||x_m-1/(2u_m)||<=1/(5|u_m|), contains no p_q; thus not dense.
+- If independent, k in Z^m nonzero implies k·r not integer. Lemma 16.4: |sum_(q=1..Q)e(k·p_q)|=|sum_(q=1..Q)e(q k·r)|<=1/(2||k·r||)=O_(k,r)(1)=o(Q); Theorem F.5.
+
+#### [p. 417] Probability-measure formulation
+- Place mass 1/N at each x_n for 1<=n<=N to define µ_N.
+(F.7) µhat(k)=int_(T^m)e(-k·x)dµ(x)=(1/N)sum_(n=1..N)e(-k·x_n).
+[note: printed µhat,µ rather than µhat_N,µ_N in empirical-measure identity.]
+- For arbitrary sequence µ_N of probability measures, Theorem F.5 and proof give equivalence: (a) µ_N(B)->vol B for every box; (b) µhat_N(k)->0 for k in Z^m nonzero; (c) int f dµ_N->int_(T^m) f(x)dx for properly Riemann-integrable f; (d) lim_(N->inf)sup_B|µ_N(B)-vol B|=0.
+- For continuous curve p(t) in T^m put µ_T(S)=(1/T)meas{t in [0,T]:p(t) in S}. Then int_(T^m)f dµ_T=(1/T)int_0^T f(p(t))dt.
+- [p. 418] Curve uniformly distributed iff int_0^T e(k·p(t))dt=o(T) for every nonzero lattice point k.
+
+#### [p. 418] Theorem F.7
+- Theorems F.6,F.7 equivalent by elementary reasoning (Exercise 1); source also gives direct proof.
+- If dependent, choose u in Z^m with u·r=0,u_m>0. If p≡tr (mod Z^m) then u·p=0 as printed (in T). Box B of points |x_i|<=ε for 1<=i< [note: upper bound missing in text; subsequent sum i<=m-1], |x_m-1/(2u_m)|<=1/(5u_m).
+- For x in B, |u·x-1/2|<=|u_m x_m-1/2|+sum_(i=1..m-1)|u_i x_i|<=1/5+ε sum_(i<m)|u_i|. Choose ε with last term <=1/5. Then u·x>=1/10, so u·x!=0 as printed; also upper bound <=9/10 from displayed inequality. Thus box misses curve.
+- If independent, k·r!=0 for nonzero k in Z^m. µhat_T(k)=(1/T)int_0^T e(-k·tr)dt=(1/T)(1-e(-k·Tr))/(2πi(k·r))->0. Probability criterion gives uniform distribution. [note: last sentence calls curve tθ rather than tr.]
+
+#### [p. 419] Corollary F.8
+- Described disk or annulus precisely set of z expressible as sum_(r=1..R)a_r e(α_r) for real α_r (geometric vector addition).
+- If λ_r independent over Q, Theorem F.7 gives for any ε>0 a t with ||λ_r t-α_r||<=ε all r. Then |f(t)-z|<=Cε with C=2π sum_r|a_r|, proving density.
+
+#### [p. 419] Corollary F.9
+- First proof: Theorem F.7 supplies sufficiently large H with |(1/H)meas{t in [0,H]:tr in B}-vol B|<=ε^m for all B. Thus if vol B>ε^m there is t in [0,H] with tr in B.
+- B_0=[-ε,ε]^m, vol=(2ε)^m>ε^m (small ε suffices); c+B_0 box of same size. Choose c_i=α_i-Tr_i; some t in [0,H] has ||tr_i-c_i||<=ε. Then T+t in [T,T+H] has ||(t+T)r_i-α_i||<=ε.
+- [p. 420] Second proof: choose trigonometric minorant T_-<=χ_(B_0) with int_(T^m)T_->0 (construction in F.5). For any T,H,α,
+int_T^(T+H)χ_(B_0)(tr-α)dt>=int_T^(T+H)T_-(tr-α)dt=sum_k That_-(k)e(-k·α)int_T^(T+H)e(t k·r)dt.
+- For θ!=0, int_T^(T+H)e(tθ)dt=(e((T+H)θ)-e(Tθ))/(2πiθ)=sin(πHθ)/(πθ)<=1/(π|θ|) as printed. [note: middle equality drops unit-modulus phase; inequality concerns modulus.]
+- Independence => k·r!=0 for k!=0, so integral of χ_(B_0)>=That_-(0)H-sum_(k!=0)|That_-(k)|/(π|k·r|). Finite sum independent of T,α, That_-(0)>0. Choose H large for RHS>0.
+
+#### [p. 420-421] Theorem F.10
+- Suppose some k with S_k^-(x_k)<=0. Since all differences S_i^+-S_i^->=0 and S_i^+>=0, S^-(x)<=prod_i S_i^+(x_i)-(S_k^+(x_k)-S_k^-(x_k))prod_(j!=k)S_j^+(x_j)=S_k^-(x_k)prod_(j!=k)S_j^+(x_j)<=0. In particular if x outside B some x_k outside I_k and S_k^-(x_k)<=0.
+- Otherwise all S_i^-(x_i)>0, hence x in B. Induct on m to prove
+(F.8) S^-(x)<=prod_(i=1..m)S_i^-(x_i).
+- m=1 clear. Rewrite S^-=S_1^-(x_1)prod_(i=2..m)S_i^+(x_i)-sum_(i=2..m)(S_i^+(x_i)-S_i^-(x_i))prod_(1<=j<=m,j!=i)S_j^+(x_j).
+- Replace S_1^+ by S_1^- in second term, making subtracted quantity smaller. Thus S^-<=S_1^-(x_1)(prod_(i=2..m)S_i^+(x_i)-sum_(i=2..m)(S_i^+(x_i)-S_i^-(x_i))prod_(2<=j<=m,j!=i)S_j^+(x_j))<=S_1^-(x_1)prod_(i=2..m)S_i^-(x_i) by induction. Since 0<S_i^-<=1, S^-<=1=χ_B.
+
+#### [p. 422] F.3.1 Exercises (statements, proofs not supplied)
+1. (a) Apply Theorem F.7 to m+1 numbers 1,r_1,...,r_m to obtain t with ||t-c_0||<ε, ||tr_i-c_i||<ε for 1<=i<=m. Take c_0=0, choose nearby integer q and show ||qr_i-c_i|| small; deduce Theorem F.6. (b) Given linearly independent r_1,...,r_m choose α independent of them, so 1,r_1/α,...,r_m/α independent over Q; use Theorem F.6 with t=q/α for F.7.
+2. For real r_1,...,r_m and α_1,...,α_m show equivalence: (1) for every ε>0 exists integer q with ||qr_i-α_i||<ε all i; (2) for integers u_i, sum_i u_i r_i in Z implies sum_i u_i α_i in Z. Generalizes F.6 allowing dependence.
+3. Same real numbers; show equivalence: (1) for every ε>0 exists real t with ||tr_i-α_i||<ε all i; (2) for integers u_i, sum_i u_i r_i=0 implies sum_i u_i α_i in Z. Generalizes F.7 allowing dependence.
+4. Explain Q-linear independence of log p for primes p.
+5. For f(t)=sum_(r=1..R)a_r cos(λ_r t+θ_r) with a_r,λ_r,θ_r real, A=sum_r|a_r|, show if λ_r independent over Q then (-A,A) subset range f subset [-A,A].
+6. (Selberg) Alternative to F.10. [p. 423] Assume 0<=A_i(x)<=1, P_i(x)>=0 for all x, A_i(x)-P_i(x)<=0 outside I_i. Define S^-(x)=prod_(i=1..m)A_i(x_i)-sum_(i=1..m)P_i(x_i)prod_(1<=j<=m,j!=i)A_j(x_j).
+- (a) S^-(x)<=1 all x.
+- (b) If x_k outside I_k, show S^-(x)<=prod_i A_i(x_i)-P_k(x_k)prod_(j!=k)A_j(x_j)=(A_k(x_k)-P_k(x_k))prod_(j!=k)A_j(x_j)<=0.
+- (c) Deduce minorizes χ_B for B=X_(k=1..m)I_k.
+
+### [p. 423] F.4 Almost periodicity
+(Earlier F.1 in this appendix denotes a theorem, not this definition.)
+(F.9) P(x)=sum_(m=1..M)a_m e(λ_m x).
+- Seek characterization of continuous functions uniformly approximable by (F.9). Mere existence of large ε almost-periods insufficient; Definition F.1 requires bounded gaps between ε almost-periods as suggested by Corollary F.9.
+
+#### [p. 424] Theorem F.11
+- Take maximal linearly independent subset τ_1,τ_1,...,τ_R of λ_m as printed. [note: τ_1 repeated in source.] Then λ=Aτ for M*R rational matrix A. Let q least common denominator of entries of A, B=qA, θ=τ/q. θ_r independent over Q; λ=Bθ integer combinations.
+- Hence P(x)=T(xθ) with T(x)=sum_k c(k)e(k·x) trigonometric polynomial in R variables.
+- Corollary F.9: for ε>0 some H so for every T exists t in [T,T+H] with ||tθ_r||<=ε all r.
+- |P(x+t)-P(x)|=|T((x+t)θ)-T(xθ)|=|sum_k c(k)e(k·xθ)(e(k·tθ)-1)|<=2π sum_k|c(k)| ||k·tθ||<=2πε sum_k|c(k)| sum_(r=1..R)|k_r|=Cε, uniformly in x. Thus t is a Cε almost-period (using smaller ε for strict inequality), P almost periodic.
+
+#### [p. 424] F.4.1 Exercises (statements, proofs not supplied)
+1. Almost periodic f implies f uniformly bounded.
+2. (Bohl 1906) If f_1,...,f_R periodic continuous, sum_r f_r almost periodic.
+3. f(x)=sum_(m=1..inf)a_m e(λ_m x), sum_m|a_m|<inf, distinct real λ_m.
+- [p. 425] (a) f almost-periodic.
+- (b) lim_(T->inf)(1/T)int_0^T f(x)e(-λx)dx=a_m when λ=λ_m for some m, 0 otherwise.
+- (c) lim_(T->inf)(1/T)int_0^T|f(x)|^2 dx=sum_(m=1..inf)|a_m|^2.
+4. α(s)=sum_(n=1..inf)a_n n^(-s) Dirichlet series with absolute convergence abscissa σ_a; fix σ>σ_a, f(t)=α(σ+it). (a) Exercise 3 applies. (b) L(f)={-log n/(2π):a_n!=0}.
+5. (a) If f almost periodic and |f(x)|>=δ>0 all real x, show 1/f almost periodic. (b) p_r primes in increasing order, f(t)=sum_(r=1..inf)p_r^(-it)/(r(r+1)). Show f never zero on R but 1/f not almost-periodic.
+
+### [p. 425] F.5 Notes
+- F.1 Weyl (1916); extended discussion Kuipers–Niederreiter (1974). F.3 proof in Erdős–Turán (1948) with larger constants, F.4 in Vaaler (1985, Corollary 21), Montgomery (1994,p.8).
+- [p. 426] Kronecker (1884) general m*n linear forms versions are Theorems A and B in Results; equivalent just as F.6,F.7. No proofs supplied here. Classical proof Cassels (1957,pp.53-59); Siegel (1989,pp.43-63) vector groups; Gonek–Montgomery (2016b) sharp quantitative n=1.
+- [p. 427] F.10 from Barton–Montgomery–Vaaler (2001,Thm.7). Selberg's construction (Exercise 6) also useful in composition of sieves.
+- Bohl (1906) result Exercise 2; Bohr (1925,pp.119-121) equivalence with localized Kronecker (Corollary F.9). Bohr (1925,1932) theory and later generalizations (Besicovitch 1932).
+- Almost-periodic function facts stated without proof: for every real λ, c(λ)=lim_(T->inf)(1/T)int_0^T f(x)e(-λx)dx exists. L(f)={λ:c(λ)!=0} at most countable; Parseval-type identity lim_(T->inf)(1/T)int_0^T|f(x)|^2dx=sum_(λ in L(f))|c(λ)|^2.
+- For every ε>0 exists polynomial T of form (F.9) with |f(x)-T(x)|<ε all x; can choose λ_m in L(f) for all m. Sum/product of almost-periodic functions again almost-periodic.
+- Ingham (1962) result: f(s)=sum_(n=0..inf)a_n exp(-λ_n s) for σ>0, sum_(n>=0)|a_n|<inf, λ_0=0, λ_n>0 for n>0, λ_n distinct; E={f(s):σ>0}, D a neighborhood in E as printed. If ϕ analytic and bounded in D, [p. 428] g(s)=ϕ(f(s))=sum_(n=0..inf)b_n exp(-µ_n s), sum_(n>=0)|b_n|<inf, µ_n linear combinations with positive integer coefficients of a finite collection of λ_n's. Hewitt–Williamson (1957), Edwards (1957) same for ϕ(z)=1/z by functional analysis.
+- Uniform almost periodicity is based on uniform norm. f(y)=(ψ(exp y)-exp y)/exp(y/2) not uniformly almost-periodic, but mean-square almost-periodic if RH true.
+[p. 428-429] F.6 References: bibliography excluded per protocol. [p. 430] Blank except running header.
+
+### [p. 431] Appendix G: Bounds for Bilinear Forms; G.1 The operator norm of a matrix
+(G.1) |sum_(m=1..M)sum_(n=1..N)a_mn x_n y_m|<=Δ(sum_(n=1..N)|x_n|^2)^(1/2)(sum_(m=1..M)|y_m|^2)^(1/2).
+- Δ depends on coefficient matrix A, independent of x,y. A complex M*N matrix gives map C^N->C^M, x->Ax. Operator norm ||A||=max_(x!=0)||Ax||/||x||=max_(||x||=1)||Ax|| by homogeneity, ||x|| Euclidean. This is optimal Δ in (G.1).
+
+#### [p. 432] Theorem G.1
+- (a),(b),(c) equivalent respectively to ||Ax||<=Δ||x||, |(Ax,y)|<=Δ||x||||y||, ||A*y||<=Δ||y|| (conjugating arbitrary y in bilinear form harmless). A*=(conj A)^T, (Ax,y)=(x,A*y).
+- (a)=>(b): |sum_m(sum_n a_mn x_n)y_m|<=(sum_m|sum_n a_mn x_n|^2)^(1/2)(sum_m|y_m|^2)^(1/2) by Cauchy; apply (a).
+- [p. 433] (b)=>(a): set y_m=sum_n a_mn x_n; S=LHS(a), source prints S=sum_n a_mn x_n conj(y_m). [note: missing sum over m here, as S is sum_m|y_m|^2.] (b) with conjugate y gives S<=Δ(sum_n|x_n|^2)^(1/2)(sum_m|y_m|^2)^(1/2)=Δ(sum_n|x_n|^2)^(1/2) S^(1/2). If S=0 trivial; else square and divide by S.
+- Swap m,n for (b)<=>(c); hence ||A||=||A*||.
+
+#### [p. 433] Corollary G.2
+- Identity by G.1. Choose unit vector x with ||Ax||=||A||. Then ||A||^2=||Ax||^2=(Ax,Ax)=(A*Ax,x)<=||A*A|| by G.1(b). Equality follows later from Corollary G.11.
+
+#### [p. 433] Theorem G.3
+- |sum_(m,n)a_mn x_n y_m|<=(sum_(m,n)|a_mn||x_n|^2)^(1/2)(sum_(m,n)|a_mn||y_m|^2)^(1/2) by Cauchy.
+- First sum=sum_n|x_n|^2 sum_m|a_mn|<=(max_n sum_m|a_mn|)sum_n|x_n|^2. Second likewise with max_m sum_n|a_mn|. Thus Δ=(max_n sum_m|a_mn|)^(1/2)(max_m sum_n|a_mn|)^(1/2) in G.1(b). [p. 434] Conclusion by duality.
+
+#### [p. 434] Corollary G.4
+- Apply G.3 to Hermitian A*A (entry n_1,n_2 is sum_m conj(a_(mn_1))a_(mn_2)), then G.2. Row and column absolute sums coincide for corresponding indices.
+- Bound useful when columns nearly orthonormal, since A*A nearly identity. Apply to transpose for analogous row bound. G.3 itself takes no account of cancellation, useful especially nonnegative entries of similar size or nearly diagonal matrices.
+
+#### [p. 434] Theorem G.5
+- Choose unit vector x with ||Ax||=||A||. By w_m properties, ||Ax||^2=sum_(m=1..M)|sum_(n=1..N)a_mn x_n|^2<=sum_(m in Z)w_m|sum_(n=1..N)a_mn x_n|^2.
+- Expand and take sum over m inside: =sum_(n_1)conj(x_(n_1))sum_(n_2)x_(n_2)sum_m w_m conj(a_(mn_1))a_(mn_2)=(Bx,x), B entries b_(n_1 n_2)=sum_(m=-inf..inf)w_m conj(a_(mn_1))a_(mn_2). Convergence assumed in theorem.
+- G.1(b) gives |(Bx,x)|<=||B||, so ||A||<=||B||^(1/2); G.3 on Hermitian B yields stated maximum.
+- [p. 435] w_m=1 on [1,M], 0 elsewhere recovers G.4. Oscillatory, random-looking entries may make these upper bounds far above true order.
+
+#### [p. 435] Theorem G.6
+- x_n=e(nθ), orthogonality: int_0^1 sum_(m=1..M)|sum_(n=1..N)a_mn e(nθ)|^2 dθ=sum_(m,n)|a_mn|^2.
+- Choose θ with integrand at least average; ||x||=N^(1/2) => ||A||>=(sum_(m,n)|a_mn|^2/N)^(1/2).
+- Apply to A^T for same bound with M instead of N (||A^T||=||A|| by duality and conjugation), giving result.
+
+#### [p. 435] G.1.1 Exercises (statements, proofs not supplied)
+1. A m*n matrix, C subset C^n column space of A*, i.e. {A*y:y in C^m}. Δ optimal in G.1(a), choose y in C^m with ||y||=1,||A*y||=Δ; put x=A*y.
+- (a) ||Ax||=Δ||x||. (b) Deduce max_(x in C^n,x!=0)||Ax||/||x||=max_(x in C,x!=0)||Ax||/||x||. Thus suffice vectors of form A*y when seeking norm bound. [note: for A=0 the second maximum is over empty set; nonzero case implicit.]
+2. [p. 436] ||x||_p=(sum_n|x_n|^p)^(1/p) for real p>1; ||x||_inf=max_n|x_n|. Suppose 1<=p,q<=inf, conjugates 1/p+1/p'=1,1/q+1/q'=1. For M*N A show equivalence of (a) ||Ax||_p<=Δ||x||_q all x in C^N; (b) |sum_(m,n)a_mn x_n y_m|<=Δ||x||_q ||y||_(p') all x in C^N,y in C^M; (c) ||A*y||_(q')<=Δ||y||_(p') all y in C^M.
+3. B,C rectangular, block-diagonal A=[[B,0],[0,C]]. Show ||A||=max(||B|,||C||) as printed. [note: first norm closing bar printed single.]
+4. If |a_mn|<=b_mn all m,n, show ||A||<=||B||.
+5. A M*N, positive C,D,u_1,...,u_N,v_1,...,v_M with sum_(m=1..M)|a_mn|v_m<=C u_n for 1<=n<=N and sum_(n=1..N)|a_mn|u_n<=D v_m for 1<=m<=M.
+- (a) Show if ||x||=||y||=1 then |(Ax,y)|^2<=(sum_(m,n)|a_mn|v_m/u_n)(sum_(m,n)|a_mn|u_n/v_m).
+- (b) Deduce ||A||<=(CD)^(1/2). [note: (a) as printed omits factors |x_n|^2 and |y_m|^2 in weighted Cauchy sums; its displayed RHS alone only gives a weaker bound with NM.]
+[p. 437] 6. A M*N all a_mn=1: ||A||=(MN)^(1/2).
+7. A M*N with real entries: max_(x in R^N,||x||=1)||Ax||=max_(x in C^N,||x||=1)||Ax||.
+8. p,q>1, 1/p+1/p'=1,1/q+1/q'=1. A M*N matrix. Equivalent concerning positive Δ:
+- (a) For any x in C^N, (sum_(m=1..M)|sum_(n=1..N)a_mn x_n|^(q'))^(1/q')<=Δ(sum_(n=1..N)|x_n|^p)^(1/p).
+- (b) For any x in C^N,y in C^M, |sum_(m=1..M)sum_(n=1..N)a_mn x_n y_m|<=Δ(sum_(n=1..N)|x_n|^p)^(1/p)(sum_(m=1..M)|y_m|^q)^(1/q).
+- (c) For any y in C^M, (sum_(n=1..N)|sum_(m=1..M)a_mn y_m|^(p'))^(1/p')<=Δ(sum_(m=1..M)|y_m|^q)^(1/q).
+
+[p. 437] Section boundary: Exercises G.1.1(6)-(8) above complete G.1. Resume at G.2 on this PDF page. Progress line counts fully covered pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -3275,6 +3476,8 @@ for all α in [0,1].
 
 [p. 382-414] No computational experiment, numerical search range, algorithm implementation or runtime reported in E.4–E.5 or F.1–F.2. Formulae for Poisson kernels, Fibonacci denominators, Farey discrepancy and moments are analytic.
 
+[p. 414-437] No computations, numerical experiments, implementation, or runtimes reported in §§F.3–F.5 or G.1. The finite dyadic, box, polynomial and matrix constructions are analytic.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -3316,6 +3519,8 @@ for all α in [0,1].
 [p. 360-362] Source-era bounds: GPY, Zhang, Maynard, Polymath; Dickson conjecture and related extensions; arbitrary c in Ford–Green–Konyagin–Maynard–Tao large-gap normalization remains open in source, with Tao prize $10,000. [p. 368] Beurling function's exponential type and nonintegrability; Fourier-support heuristic. [p. 373-379,382] Optimality of majorants/minorants when scaled interval length integer, nonoptimal S_+ otherwise; exercises establish these results. [p. 380] Majorant g_K simplifies estimates for complex or mixed-sign coefficients by finite Fourier truncation, not necessarily improving magnitude.
 
 [p. 383-385] Elementary maximal bounds sharp up to stated logarithmic losses; weighted envelope emphasizes Fourier coefficients near multiples of q. [p. 387-388] Rademacher–Menchov normally loses log^2 relative to optimal, but dyadic weighting gives sharp-order high moments of M(χ). [p. 392] Carleson–Hunt yields log-free L^p maximal bound. [p. 396-398] Optimal bandlimited majorants/minorants and approximations for nonintegral scaled interval lengths, and applications to zeta/L-functions under RH, discussed in Notes; formulas as printed with discrepancies flagged. [p. 404] Weyl criterion also applies to arbitrary sequences of probability measures. [p. 406-408] Quantitative equivalence of uniform distribution and discrepancy; short arcs improved by using sharper sine factor in (F.5). [p. 409] Golden-ratio example demonstrates Erdős–Turán loses a logarithm relative to direct continued-fraction argument. [p. 413] Farey discrepancy equivalent to RH in Franel–Landau formulations. [p. 414] Normal numbers have full measure but first Baire category.
+
+[p. 419-420] Localized Kronecker guarantees uniformly bounded gaps between returns to every target box, strengthening density. Minorant construction in proof of F.5 via all complementary boxes inefficient quantitatively; F.10 and Selberg exercise provide alternatives useful also for composition of sieves. [p. 423-428] Merely arbitrarily large almost-periods not enough for uniform exponential-polynomial approximation; relatively dense almost-periods characterize uniform almost periodicity. Generalized Fourier spectrum at most countable; mean-square almost-periodicity of normalized ψ error conditional on RH. [p. 434-435] Absolute row/column sums ignore cancellation; Gram and weighted Gram bounds exploit near orthogonality, and G.6 gives a lower bound potentially closer to order for oscillatory matrices.
 
 ## Cites
 
@@ -3450,3 +3655,12 @@ for all α in [0,1].
 [p. 401-404] Weyl criterion: Theorem F.1; Theorem E.1: uniform trigonometric approximation for (b)=>(a); Riemann integrability: step approximation; Lemma 16.4: irrational rotation Theorem F.2.
 [p. 406-408] Theorem E.4: quantitative trigonometric approximation for Erdős–Turán and (F.5); Theorem F.3: Theorem F.4.
 [p. 408-414] Lemma D.1: sawtooth Fourier series in Exercises 9,10; Fejér kernel (E.2): Exercise 11; §4.1: Ramanujan sums in Farey Exercise 13; Franel 1924 and Landau 1924: RH equivalences; Exercise 11.3.14: Gaussian-prime angular distribution Exercise 15.
+
+[p. 415-416] §F.1, Theorem F.1: multidimensional Weyl criterion; §E.1 trigonometric approximation; §F.2 finite-grid discrepancy.
+[p. 416-418] Lemma 16.4: geometric sums in F.6; Theorem F.5 and (F.7): measure formulation and F.7; Exercise F.3.1(1): equivalence F.6,F.7.
+[p. 419-423] Theorem F.7: density and bounded returns; Theorem F.5 minorants: second proof F.9; BMV01 Barton–Montgomery–Vaaler 2001 Thm.7: F.10; Selberg (communication 1982): Exercise F.3.1(6).
+[p. 424-425] Corollary F.9: exponential-polynomial almost periodicity; Bohl 1906: Exercise F.4.1(2).
+[p. 425-427] HW16a Weyl 1916: criterion; KuipNied Kuipers–Niederreiter 1974: uniform distribution; ET48 Erdős–Turán 1948: F.3; JV85 Vaaler 1985 Cor.21, HLM94 Montgomery 1994 p.8: F.4; LK84 Kronecker 1884: Theorems A,B; GM16b Gonek–Montgomery 2016b: quantitative n=1 and proof survey; JFK36 Koksma 1936 pp.83-86: historical review; JWSC57 Cassels 1957 pp.53-59: classical general proof; CLS89 Siegel 1989 pp.43-63: vector-group proof.
+[p. 427-428] Bohl 1906 p.279, BohrAPF Bohr 1925 pp.119-121, HB32 Bohr 1932: almost periodicity and localized Kronecker equivalence; ASB32 Besicovitch 1932: generalizations; AEI62 Ingham 1962: analytic composition of absolutely convergent generalized Dirichlet series; HW57 Hewitt–Williamson 1957, DAE57 Edwards 1957: reciprocal special case.
+[p. 431-437] Cauchy and Euclidean duality: Theorem G.1; G.1: G.2 and G.3; Corollary G.11 (later): equality in G.2; G.2,G.3: G.4; G.1,G.3: weighted G.5; orthogonality and duality: G.6; Hölder and weighted Cauchy: exercises.
+
