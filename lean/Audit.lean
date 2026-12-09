@@ -113,6 +113,7 @@ import Brocard
 #print axioms Brocard.OddPowers.cyclotomic_prime_support
 #print axioms Brocard.OddPowers.mass_contradiction
 #print axioms Brocard.OddPowers.remaining_exponents
+#print axioms Brocard.Packing.binary_fourier_certificate
 #print axioms Brocard.Packing.coordinate_dvd_iff
 #print axioms Brocard.Packing.factorial_cofactor_classification
 #print axioms Brocard.Packing.factorial_cofactor_divisor_iff

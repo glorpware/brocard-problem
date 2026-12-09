@@ -335,3 +335,11 @@ For task 14 (E1.6):
 - Kedlaya, Notes on analytic number theory, §5.4 Theorem 5.10, fixed-modulus prime number theorem in arithmetic progressions, statement reread. https://kskedlaya.org/ant/chapter-5.html
 - L153, Maynard arXiv:1201.1777v2, p.2 unnumbered Proposition (Montgomery–Vaughan Brun–Titchmarsh); rendered page inspected. Only the classical bound is used.
 - Florian Breuer and James Punch (2026), Quadratic Units and Cubic Fields, Lemma 1.1; HTML statement read for the equivalent definitions of Eisenstein discriminants. https://doi.org/10.1080/10586458.2026.2633713. No conjectured density applied to factorial kernels.
+
+### Sources read for A9 local squareclasses (2026-12-09)
+
+- L32, Sobolewski, arXiv:1809.06947v1, Theorem 2 and Corollary 1, p.3; rendered page inspected for related last-nonzero-digit frequencies. The square-root error of A9.25 is proved separately. https://arxiv.org/pdf/1809.06947
+- L45, Howe, Huffman, Kohlmeyer, Kruer, hexagon:2611.00310v1, Theorem 1.1 p.1; rendered page inspected. More general joint-distribution preprint; not assumed in the local proofs. https://hexagonmath.org/pdf/2611.00310v1
+- Breuer and Punch, Quadratic Units and Cubic Fields, arXiv:2507.06579v2, Lemma 1.1 and Proposition 2.1 pp.1–2 reread on rendered pages. Eisenstein unit criterion and class-group/cubic-field connection. https://arxiv.org/pdf/2507.06579
+- Riccardo Bernardini (2026), Upper bounds on class numbers of real quadratic fields, Monatshefte für Mathematik 210, 371–392, equation (1) read in HTML, ordinary class number formula; no GRH estimate used. https://doi.org/10.1007/s00605-026-02202-5
+- Ian Petrow, Introduction to Analytic Number Theory, Theorem 10.3 p.77, statement and rendered page read (Siegel lower bound). https://www.homepages.ucl.ac.uk/~ucahpet/IANTnotes2018.pdf

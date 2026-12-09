@@ -48,6 +48,16 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Local squareclasses and maximal-order obstruction (A9.25–A9.31).** A
+  written unconditional argument gives H/8 ± 12√H counts for every 2-adic
+  factorial squareclass on every interval of H indices, with a sharp error
+  exponent. D_n ≡ 5 (mod 8) is one such class. Two exact continued-quotient
+  methods classify all eleven eligible indices through 85 (Eisenstein only
+  at 37 and 41). The abc height bound also forces h(Q(√D_n)) =
+  D_n^(1/2+o(1)) along any unbounded admissible sequence. The proofs await
+  independent review and full Lean verification.
+  [Proofs, algorithms and evidence](branches/A-local-squareclasses.md)
+
 - **Mixed-power cofactors (A9.20–A9.24, continuation).** A written argument
   under ordinary abc restricts all sufficiently large representations
   n! = a^q(b^k−1), q,k≥2, to eight exponent pairs: q=2..6 for k=2,

@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 36 |
-| computed | 27 |
-| heuristic | 328 |
+| computed | 29 |
+| heuristic | 333 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -176,6 +176,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A9.22**](branches/A-mixed-power-cofactors.md) Maximal-order unit obstruction for square cofactors under abc (`heuristic`)
     - [**A9.23**](branches/A-mixed-power-cofactors.md) Scalar margin for the degree-six radical saving (`heuristic`) — Lean: `Brocard.Packing.mixed_degree_six_margin` (draft)
     - [**A9.24**](branches/A-mixed-power-cofactors.md) Dual exact mixed-power enumeration through 30 (`computed`)
+    - [**A9.25**](branches/A-local-squareclasses.md) Uniform square-root discrepancy for factorial squareclasses at two (`heuristic`)
+    - [**A9.26**](branches/A-local-squareclasses.md) Explicit power saving for fixed odd-prime factorial squareclasses (`heuristic`)
+    - [**A9.27**](branches/A-local-squareclasses.md) Dual exact local squareclass scans through 2^20 minus one (`computed`)
+    - [**A9.28**](branches/A-local-squareclasses.md) Complete Eisenstein test using continued quotients (`heuristic`)
+    - [**A9.29**](branches/A-local-squareclasses.md) Dual Eisenstein classification of factorial kernels through 85 (`computed`)
+    - [**A9.30**](branches/A-local-squareclasses.md) Quadratic class-number obstruction under ordinary abc (`heuristic`)
+    - [**A9.31**](branches/A-local-squareclasses.md) Finite binary Fourier period and norm certificate (`heuristic`) — Lean: `Brocard.Packing.binary_fourier_certificate` (draft)
   - [**A10**](branches/A-arithmetic.md) Squares near the root m (`heuristic`)
     - [**A10.1**](branches/A-arithmetic.md) Prime test for a shift (`formalized`) — Lean: `Brocard.RootShift.prime_excludes` (built)
     - [**A10.2**](branches/A-arithmetic.md) Shifts u²±1 pass every smooth modulus (`formalized`) — Lean: `Brocard.RootShift.factorial_simple_branch` (built)
