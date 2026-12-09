@@ -686,3 +686,7 @@ The coupling constant, characteristic-function estimate, positivity
 assembly and local law are the written derivations here, rather than
 theorems attributed directly to those references. The separate calculation
 and review records specify their own finite ranges and verification methods.
+
+## Continuation (unreviewed draft)
+
+See [Fine local laws and arbitrary prime-prefix assignments](I4-fine-local-law.md) for a subsequent written proof of the full R4.3 fixed b<3/2 width range and a sharp prime-prefix capacity threshold with superpolynomially fine completion. The continuation is not yet independently refereed or Lean-checked; the existing registry statuses are unchanged.

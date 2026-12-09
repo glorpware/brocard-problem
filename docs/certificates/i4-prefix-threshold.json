@@ -1,0 +1,100 @@
+{
+  "schema": "i4-prefix-mass-threshold-v1",
+  "rows": [
+    {
+      "n": 4,
+      "last_non_overweight_prime": 2,
+      "first_overweight_prime": 3
+    },
+    {
+      "n": 5,
+      "last_non_overweight_prime": 2,
+      "first_overweight_prime": 3
+    },
+    {
+      "n": 7,
+      "last_non_overweight_prime": 2,
+      "first_overweight_prime": 3
+    },
+    {
+      "n": 10,
+      "last_non_overweight_prime": 2,
+      "first_overweight_prime": 3
+    },
+    {
+      "n": 20,
+      "last_non_overweight_prime": 3,
+      "first_overweight_prime": 5
+    },
+    {
+      "n": 50,
+      "last_non_overweight_prime": 3,
+      "first_overweight_prime": 5
+    },
+    {
+      "n": 64,
+      "last_non_overweight_prime": 5,
+      "first_overweight_prime": 7
+    },
+    {
+      "n": 100,
+      "last_non_overweight_prime": 5,
+      "first_overweight_prime": 7
+    },
+    {
+      "n": 200,
+      "last_non_overweight_prime": 11,
+      "first_overweight_prime": 13
+    },
+    {
+      "n": 500,
+      "last_non_overweight_prime": 17,
+      "first_overweight_prime": 19
+    },
+    {
+      "n": 1000,
+      "last_non_overweight_prime": 23,
+      "first_overweight_prime": 29
+    },
+    {
+      "n": 2000,
+      "last_non_overweight_prime": 37,
+      "first_overweight_prime": 41
+    },
+    {
+      "n": 5000,
+      "last_non_overweight_prime": 61,
+      "first_overweight_prime": 67
+    },
+    {
+      "n": 10000,
+      "last_non_overweight_prime": 97,
+      "first_overweight_prime": 101
+    },
+    {
+      "n": 20000,
+      "last_non_overweight_prime": 137,
+      "first_overweight_prime": 139
+    },
+    {
+      "n": 50000,
+      "last_non_overweight_prime": 223,
+      "first_overweight_prime": 227
+    },
+    {
+      "n": 100000,
+      "last_non_overweight_prime": 313,
+      "first_overweight_prime": 317
+    },
+    {
+      "n": 200000,
+      "last_non_overweight_prime": 449,
+      "first_overweight_prime": 457
+    }
+  ],
+  "methods": [
+    "factorial/sieve/Legendre floors/square comparison",
+    "trial primes/digit sums/product tree/complement comparison"
+  ],
+  "scope": "exact finite mass threshold only"
+}
