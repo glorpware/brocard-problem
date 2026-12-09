@@ -48,6 +48,17 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Random coprime factorial splits (I4, unconditional).** The normalized log-ratio
+  of a uniform ordered split of n!/4 converges to a strictly positive analytic,
+  non-Gaussian density. Under the common-sign coupling, the mean-square error is
+  asymptotic to (log(2π)−γ) log(n)/n. A local law holds at controlled shrinking
+  widths, while an exact atom-size obstruction prevents extrapolation to the
+  Brocard unit-gap scale. Two integer methods reproduce all split counts for
+  4≤n≤64; a separate interval implementation verifies 64 numerical enclosures.
+  The analytic results have independent AI review; the new auxiliary Lean source
+  remains unbuilt. [Proofs and certificates](branches/I4-random-coprime-splits.md)
+  · [Research and verification record](docs/research-I4-2026-12-09.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

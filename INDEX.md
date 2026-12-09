@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 33 |
+| computed | 26 |
+| heuristic | 324 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -428,8 +428,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I4.1**](branches/I-probability.md) A plateau: small differences are 1 (`formalized`) — Lean: `Brocard.PrimePartition.rough_plateau` (built)
     - [**I4.2**](branches/I-probability.md) A split cannot persist (`formalized`) — Lean: `Brocard.PrimePartition.persistent_exclusion` (built)
     - [**I4.3**](branches/I-probability.md) Moments of a fair signed sum (`formalized`) — Lean: `Brocard.PrimePartition.sign_fourth` (built)
-    - [**I4.4**](branches/I-probability.md) Limit law of the log ratio (`heuristic`)
-    - [**I4.5**](branches/I-probability.md) Exact counts of near-balanced splits (`heuristic`)
+    - [**I4.4**](branches/I4-random-coprime-splits.md) Limit law of the ordered log ratio (`derived`)
+    - [**I4.5**](branches/I4-random-coprime-splits.md) Reproduced exact counts of near-balanced splits (`computed`)
+    - [**I4.6**](branches/I4-random-coprime-splits.md) Sharp error of the common-sign coupling (`derived`)
+    - [**I4.7**](branches/I4-random-coprime-splits.md) A uniform local law at controlled shrinking widths (`derived`)
+    - [**I4.8**](branches/I4-random-coprime-splits.md) Certified moments and finite coefficient errors (`computed`)
+    - [**I4.9**](branches/I4-random-coprime-splits.md) The atom obstruction at the Brown factor-gap scale (`derived`)
   - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
     - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`heuristic`)
 - [**J**](branches/J-generalized.md) The generalized equation n! + A = m^k (`heuristic`)

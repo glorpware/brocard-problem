@@ -268,3 +268,11 @@ Each prime power of n!/4 goes to u or to v; a solution is a split with |v − u|
 - The limiting share 0.239 of splits with the blocks of 2 and 3 together (given balance)
   is a floating-point estimate, not a certified value.
 - G22: all of this stays far above the width that one unit of gap needs.
+
+The separate [I4 study](I4-random-coprime-splits.md) now proves the positive
+analytic limit law, an exact coupling error asymptotic, and a local law for
+positive widths w_n→0 with log(n)/√n=o(w_n). It also proves a discrete
+obstruction at the gap scale and reproduces finite counts only for 4≤n≤64.
+This covers the fixed 0<b<1 part of R4.3 for the normalized variable; it does
+not verify its full b<3/2 range, R4.4–R4.5, the older range to 150, or the
+numerical share 0.239. Those claims retain their existing statuses.

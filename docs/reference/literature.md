@@ -307,3 +307,30 @@ For task 14 (E1.6):
 - L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
+
+### Sources read for the random coprime split law (2026-12-09)
+
+- Rick Durrett, *Probability: Theory and Examples*, fifth edition, author-hosted
+  January 11, 2019 version. Theorem 2.5.6, printed p. 84, gives almost-sure
+  convergence for independent centered summands with summable variances;
+  Theorem 3.3.14, printed p. 130, gives a bounded continuous density by Fourier
+  inversion when the characteristic function is integrable. The statements and
+  adjacent proofs were inspected for I4.4. [Author's text](https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)
+- L132, NIST DLMF, §27.2(i), equation (27.2.3), the prime number theorem.
+  The statement was rechecked. I4.4 and I4.6 derive their weighted prime-tail
+  asymptotic and scaled prime-counting measures from it.
+  [Equation](https://dlmf.nist.gov/27.2.E3)
+- NIST DLMF, §5.11(i), equation (5.11.1), logarithmic Stirling expansion.
+  The statement was read to evaluate the integral in I4.6 as
+  log(2π)−γ−1. The coupling theorem and its constant are the repository's
+  written derivation, not a theorem attributed to DLMF.
+  [Equation](https://dlmf.nist.gov/5.11.E1)
+- Python 3.12.16 documentation, Decimal.ln, Decimal.next_minus and
+  Decimal.next_plus. The correctly rounded logarithm and adjacent-representable
+  specifications were checked for the independent interval verifier in I4.8.
+  [Documentation](https://docs.python.org/3.12/library/decimal.html)
+
+These references support standard ingredients. The strict-positivity argument,
+the sharp common-sign coupling asymptotic, the stated local-law scale and the
+discrete barrier are proved in [the I4 branch](../../branches/I4-random-coprime-splits.md).
+No originality claim is made.

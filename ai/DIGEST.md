@@ -74,7 +74,7 @@ I [heuristic] probability; ai/I.md
 I1 [heuristic] sampling n or m
 I2 [heuristic] dilation models
 I3 [heuristic] local/prime sampling
-I4 [heuristic] coprime splits
+I4 [heuristic] law D; ai/I4.md
 I5 [heuristic] I5.1 h 1e15<n<=1e15+1e4
 G14 [blocked] prime moduli only
 G15 [blocked] quartic density
