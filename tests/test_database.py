@@ -16,10 +16,14 @@ from brocard_tools.database import (
     children_of,
     connect,
     create_database,
+    dependencies_of,
     edit_claim,
     get_claim,
     list_claims,
     parent_of,
+    remove_computation,
+    remove_dependency,
+    remove_review,
     remove_source,
     set_lean_state,
     set_status,
@@ -211,6 +215,56 @@ def test_dependencies_refuse_self_and_unknown(connection: sqlite3.Connection) ->
         add_dependency(connection, "A1", "Z")
     add_dependency(connection, "A1", "B")
     add_dependency(connection, "A1", "B")
+
+
+################################################################
+def test_remove_dependency_removes_only_a_recorded_one(
+    connection: sqlite3.Connection,
+) -> None:
+    """A recorded dependency can be removed once; removing a missing one is refused."""
+    add_dependency(connection, "A1", "B")
+    remove_dependency(connection, "A1", "B")
+    assert dependencies_of(connection, "A1") == []
+    with pytest.raises(ClaimsError, match="does not depend"):
+        remove_dependency(connection, "A1", "B")
+
+
+################################################################
+def test_remove_review_keeps_derived_supported(connection: sqlite3.Connection) -> None:
+    """A superseded review can go, but not the last passed one of a derived claim."""
+    add_review(connection, "A1", "hostile-referee", "passed", "first agent")
+    add_review(connection, "A1", "hostile-referee", "passed", "second agent")
+    set_status(connection, "A1", "derived")
+    rows = connection.execute("SELECT id FROM reviews ORDER BY id").fetchall()
+    first_id, second_id = (int(row["id"]) for row in rows)
+    remove_review(connection, first_id)
+    with pytest.raises(ClaimsError, match="hostile-referee"):
+        remove_review(connection, second_id)
+    assert get_claim(connection, "A1").status == "derived"
+    remaining = connection.execute("SELECT id FROM reviews").fetchall()
+    assert [int(row["id"]) for row in remaining] == [second_id]
+    with pytest.raises(ClaimsError, match="no review"):
+        remove_review(connection, first_id)
+
+
+################################################################
+def test_remove_computation_keeps_computed_supported(
+    connection: sqlite3.Connection,
+) -> None:
+    """A replaced record can go, but not the last one of a computed claim."""
+    add_computation(connection, "A1", "n up to 500", "sieve.py", "isqrt.py")
+    add_computation(connection, "A1", "n up to 500", "sieve.py", "integer.py")
+    set_status(connection, "A1", "computed")
+    rows = connection.execute("SELECT id FROM computations ORDER BY id").fetchall()
+    first_id, second_id = (int(row["id"]) for row in rows)
+    remove_computation(connection, first_id)
+    with pytest.raises(ClaimsError, match="two different methods"):
+        remove_computation(connection, second_id)
+    assert get_claim(connection, "A1").status == "computed"
+    remaining = connection.execute("SELECT id FROM computations").fetchall()
+    assert [int(row["id"]) for row in remaining] == [second_id]
+    with pytest.raises(ClaimsError, match="no computation"):
+        remove_computation(connection, first_id)
 
 
 ################################################################

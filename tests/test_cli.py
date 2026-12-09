@@ -42,6 +42,34 @@ def test_a_session_from_init_to_a_valid_check(
 
 
 ################################################################
+def test_records_can_be_removed_and_the_dump_follows(repo: Path) -> None:
+    """The three removal commands remove one record each and rewrite claims.sql."""
+    dump = repo / "claims.sql"
+    assert claims(repo, "init") == 0
+    assert claims(repo, "add", "A", "Arithmetic", "--branch", "A.md") == 0
+    assert claims(repo, "add", "A1", "Consecutive") == 0
+    assert claims(repo, "depend", "A1", "A") == 0
+    assert '"dependencies" VALUES' in dump.read_text(encoding="utf-8")
+    assert claims(repo, "undepend", "A1", "A") == 0
+    assert '"dependencies" VALUES' not in dump.read_text(encoding="utf-8")
+    assert claims(repo, "undepend", "A1", "A") == 1
+    assert claims(repo, "review", "A1", "passed", "--reviewer", "fresh agent") == 0
+    assert '"reviews" VALUES(1,' in dump.read_text(encoding="utf-8")
+    assert claims(repo, "status", "A1", "derived") == 0
+    assert claims(repo, "unreview", "1") == 1
+    assert '"reviews" VALUES(1,' in dump.read_text(encoding="utf-8")
+    assert claims(repo, "status", "A1", "heuristic") == 0
+    assert claims(repo, "unreview", "1") == 0
+    assert '"reviews" VALUES' not in dump.read_text(encoding="utf-8")
+    compute = ("compute", "A1", "--range", "n up to 500", "--method-a", "sieve.py")
+    assert claims(repo, *compute, "--method-b", "isqrt.py") == 0
+    assert '"computations" VALUES(1,' in dump.read_text(encoding="utf-8")
+    assert claims(repo, "uncompute", "1") == 0
+    assert '"computations" VALUES' not in dump.read_text(encoding="utf-8")
+    assert claims(repo, "uncompute", "1") == 1
+
+
+################################################################
 def test_refusals_are_reported_not_raised(
     repo: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

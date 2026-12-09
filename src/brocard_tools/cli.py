@@ -34,8 +34,11 @@ MUTATING_COMMANDS = frozenset(
         "source",
         "unsource",
         "depend",
+        "undepend",
         "review",
+        "unreview",
         "compute",
+        "uncompute",
         "lean-verify",
     }
 )
@@ -87,6 +90,18 @@ def build_parser() -> argparse.ArgumentParser:
     depend = commands.add_parser("depend", help="record that a claim builds on another")
     depend.add_argument("claim_id")
     depend.add_argument("depends_on")
+
+    undepend = commands.add_parser("undepend", help="remove a dependency")
+    undepend.add_argument("claim_id")
+    undepend.add_argument("depends_on")
+
+    unreview = commands.add_parser("unreview", help="remove a review by number")
+    unreview.add_argument("review_id", type=int)
+
+    uncompute = commands.add_parser(
+        "uncompute", help="remove a computation record by number"
+    )
+    uncompute.add_argument("computation_id", type=int)
 
     review = commands.add_parser("review", help="record a review of a claim")
     review.add_argument("claim_id")
@@ -236,6 +251,14 @@ def dispatch(arguments: argparse.Namespace) -> int:
             database.add_dependency(
                 connection, arguments.claim_id, arguments.depends_on
             )
+        elif command == "undepend":
+            database.remove_dependency(
+                connection, arguments.claim_id, arguments.depends_on
+            )
+        elif command == "unreview":
+            database.remove_review(connection, arguments.review_id)
+        elif command == "uncompute":
+            database.remove_computation(connection, arguments.computation_id)
         elif command == "review":
             database.add_review(
                 connection,
