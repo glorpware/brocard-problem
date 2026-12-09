@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 36 |
+| computed | 25 |
+| heuristic | 324 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -611,13 +611,19 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N3.9**](branches/N-side-problems.md) Size of d(n) (`heuristic`)
     - [**N3.10**](branches/N-side-problems.md) Size of d(n) under GRH (`heuristic`)
   - [**N4**](branches/N-side-problems.md) Distribution of the solutions of n! = m² − t² (`heuristic`)
-    - [**N4.1**](branches/N-side-problems.md) Counts by gcd for small n (`heuristic`)
-    - [**N4.2**](branches/N-side-problems.md) Counts by gcd, all n (`heuristic`)
-    - [**N4.3**](branches/N-side-problems.md) Chance of a small gcd (`heuristic`)
+    - [**N4.1**](branches/N4-factorial-gcd-spectrum.md) Reproduced factorial gcd counts and boundary cases (`computed`)
+    - [**N4.2**](branches/N4-factorial-gcd-spectrum.md) Counts by gcd, all n (`derived`)
+    - [**N4.3**](branches/N4-factorial-gcd-spectrum.md) Chance of a small gcd (`derived`)
     - [**N4.4**](branches/N-side-problems.md) Joint limit of shift size and gcd (`heuristic`)
     - [**N4.5**](branches/N-side-problems.md) Which powers of n! are sums of two positive squares (`heuristic`)
     - [**N4.6**](branches/N-side-problems.md) Primitive hypotenuses through 10! (`heuristic`)
     - [**N4.7**](branches/N-side-problems.md) Direction and reduction become independent (`heuristic`)
+    - [**N4.8**](branches/N4-factorial-gcd-spectrum.md) Complete exact factorial gcd spectrum (`derived`)
+    - [**N4.9**](branches/N4-factorial-gcd-spectrum.md) Exact prime-local gcd distribution and moment product (`derived`)
+    - [**N4.10**](branches/N4-factorial-gcd-spectrum.md) Sharp quadratic range for the gcd prime-band formula (`derived`)
+    - [**N4.11**](branches/N4-factorial-gcd-spectrum.md) Uniform comparison of gcd multiplicities with smooth integers (`derived`)
+    - [**N4.12**](branches/N4-factorial-gcd-spectrum.md) Dickman law and conditional uniformity in polynomial gcd windows (`derived`)
+    - [**N4.13**](branches/N4-factorial-gcd-spectrum.md) Auxiliary quadratic versus power-of-three inequality (Lean draft) (`heuristic`) — Lean: `Brocard.GcdSpectrum.band_growth` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

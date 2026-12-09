@@ -156,6 +156,24 @@ Details of unread entries may contain errors.
 | L148 | Google DeepMind, padic-ml, README. https://github.com/google-deepmind/padic-ml |
 | L149 | Tandi, Gonzalez-Hendrix, Brown (2026), a 43-state machine for Brocard's problem, as cited by L145's repository; not read. https://arxiv.org/abs/2605.20215 |
 
+For the N4 gcd-spectrum investigation (2026-12-09), the following precise
+source statements were read in text and visually checked:
+
+- L126: Section 2, equation (3), and Theorem 1 on page 3 of the
+  [author-hosted 16-page manuscript](https://math.dartmouth.edu/~carlp/factorial.pdf).
+  These supply the asymptotic expansion for log τ(n!) and its leading constant.
+  This is a different pagination from the 19-page copy used for the earlier digest.
+- A. Hildebrand and G. Tenenbaum (1993), *Integers without large prime factors*,
+  Journal de théorie des nombres de Bordeaux 5(2), 411–484,
+  [DOI 10.5802/jtnb.101](https://doi.org/10.5802/jtnb.101).
+  [Journal archive PDF](https://www.numdam.org/item/JTNB_1993__5_2_411_0.pdf),
+  printed pages 414–415, equations (1.5), (1.6), (1.8), and Theorem 1.1.
+  Only the bounded-parameter smooth-number asymptotic is used in N4.12.
+
+The elementary N4.2 proof does not use L127 (Nagura). The full arguments and
+the limits of these source applications are in
+[the N4 research chapter](../../branches/N4-factorial-gcd-spectrum.md).
+
 Also named without a full reference: Montgomery and Vaughan, Corollary 11.19 (A6.17); a
 point–line incidence theorem of Stevens and de Zeeuw (S3.1); Faltings' theorem (H3.6).
 

@@ -190,10 +190,18 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
 
 ## N4 Statistics of the solutions
 
-- N4.1 (heuristic, scripts removed 2026-12-07), N4.2: how many solutions of m² = n! + t²
-  have gcd(m, t) = g ≤ n.
-- N4.3, N4.4 (unreviewed): the chance of a small gcd, and a joint limit law for shift size and gcd.
-  None of these decides whether t = 1 occurs.
+- N4.1 (computed): complete gcd spectra through n = 30, the small-gcd table
+  through n = 5000, and the quadratic table through n = 1000 have reproducible
+  independent checks. The large ranges compare exact counts, not every representation.
+- N4.2–N4.3 (derived): an elementary proof of the g ≤ n table and its exact
+  small-gcd probability. N4.8–N4.12 (derived): the complete gcd formula, local
+  moment product, sharp quadratic range g ≤ n²/25, uniform smooth-number
+  comparison, and Dickman profile for every fixed polynomial gcd window.
+  [Definitions, proofs and evidence](N4-factorial-gcd-spectrum.md).
+- N4.13: auxiliary scalar inequality supplied as an unbuilt Lean draft.
+- N4.4 remains unreviewed: its joint law for shift size and gcd at the natural
+  large scale was not investigated in the gcd-spectrum run. None of the counting
+  results decides whether t = 1 occurs.
 - N4.5 (unreviewed): which powers of n! are hypotenuses squared.
 - N4.6 (heuristic, scripts removed 2026-12-07), N4.7: for a random point on x² + y² =
   (n!)², the direction and the size of the reduced triangle become independent.

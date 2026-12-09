@@ -48,6 +48,16 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Gcd counts for factorial differences of squares (N4, derived).** The exact
+  number of positive representations $n!=m^2-t^2$ with each prescribed gcd is
+  determined by the prime support of $n!/g^2$ and a parity condition. An elementary
+  prime-band formula holds through $g\le n^2/25$; the constant $1/25$ is optimal
+  for that formula. A uniform smooth-number comparison gives a Dickman profile
+  on every fixed polynomial gcd window. Independent exact computations cover
+  all representations through $n=30$ and more than 25 million count comparisons
+  in larger ranges. These unconditional results do not determine whether $t=1$
+  occurs. [Proofs and evidence](branches/N4-factorial-gcd-spectrum.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

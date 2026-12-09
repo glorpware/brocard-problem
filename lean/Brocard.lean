@@ -215,6 +215,7 @@ import Brocard.Side.CommonShiftCutoff
 import Brocard.Side.ConicNorm
 import Brocard.Side.EvenBracket
 import Brocard.Side.FactorialPairCutoff
+import Brocard.Side.GcdBandGrowth
 import Brocard.Side.LeastSharedShifts
 import Brocard.Side.LeastWitnesses
 import Brocard.Side.MidpointNorm

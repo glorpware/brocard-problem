@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "equation": "m^2 - t^2 = n!; integers m > t >= 1",
+  "sampling": "one copy of each positive representation, grouped by gcd(m,t)",
+  "arithmetic": "exact Python integers; no floating-point decisions",
+  "full_spectra": {
+    "range": [
+      4,
+      30
+    ],
+    "methods": [
+      "enumerate divisors of the actual n!/4 and compute ordinary gcds",
+      "multiply local gcd-valuation distributions using Legendre exponents",
+      "enumerate square divisors and apply the primitive quotient formula"
+    ],
+    "additional_direct_square_range": [
+      4,
+      10
+    ],
+    "canonical_records": "ASCII n,g,count\\n, increasing n and g",
+    "sha256": "2851040439f70fee9be22a209c6188c95bba9388a529b719b965a6e02f691aa9",
+    "indices": [
+      {
+        "n": 4,
+        "representations": 2,
+        "distinct_gcds": 1
+      },
+      {
+        "n": 5,
+        "representations": 4,
+        "distinct_gcds": 1
+      },
+      {
+        "n": 6,
+        "representations": 9,
+        "distinct_gcds": 4
+      },
+      {
+        "n": 7,
+        "representations": 18,
+        "distinct_gcds": 4
+      },
+      {
+        "n": 8,
+        "representations": 36,
+        "distinct_gcds": 6
+      },
+      {
+        "n": 9,
+        "representations": 60,
+        "distinct_gcds": 9
+      },
+      {
+        "n": 10,
+        "representations": 105,
+        "distinct_gcds": 24
+      },
+      {
+        "n": 11,
+        "representations": 210,
+        "distinct_gcds": 24
+      },
+      {
+        "n": 12,
+        "representations": 324,
+        "distinct_gcds": 30
+      },
+      {
+        "n": 13,
+        "representations": 648,
+        "distinct_gcds": 30
+      },
+      {
+        "n": 14,
+        "representations": 1080,
+        "distinct_gcds": 60
+      },
+      {
+        "n": 15,
+        "representations": 1680,
+        "distinct_gcds": 80
+      },
+      {
+        "n": 16,
+        "representations": 2352,
+        "distinct_gcds": 112
+      },
+      {
+        "n": 17,
+        "representations": 4704,
+        "distinct_gcds": 112
+      },
+      {
+        "n": 18,
+        "representations": 6480,
+        "distinct_gcds": 160
+      },
+      {
+        "n": 19,
+        "representations": 12960,
+        "distinct_gcds": 160
+      },
+      {
+        "n": 20,
+        "representations": 18360,
+        "distinct_gcds": 270
+      },
+      {
+        "n": 21,
+        "representations": 27200,
+        "distinct_gcds": 270
+      },
+      {
+        "n": 22,
+        "representations": 43200,
+        "distinct_gcds": 540
+      },
+      {
+        "n": 23,
+        "representations": 86400,
+        "distinct_gcds": 540
+      },
+      {
+        "n": 24,
+        "representations": 110880,
+        "distinct_gcds": 792
+      },
+      {
+        "n": 25,
+        "representations": 155232,
+        "distinct_gcds": 1056
+      },
+      {
+        "n": 26,
+        "representations": 243936,
+        "distinct_gcds": 2112
+      },
+      {
+        "n": 27,
+        "representations": 310464,
+        "distinct_gcds": 2464
+      },
+      {
+        "n": 28,
+        "representations": 423360,
+        "distinct_gcds": 4032
+      },
+      {
+        "n": 29,
+        "representations": 846720,
+        "distinct_gcds": 4032
+      },
+      {
+        "n": 30,
+        "representations": 1080000,
+        "distinct_gcds": 4992
+      }
+    ],
+    "examples": {
+      "4": {
+        "1": 2
+      },
+      "7": {
+        "1": 8,
+        "3": 4,
+        "4": 4,
+        "12": 2
+      },
+      "12": {
+        "1": 16,
+        "2": 16,
+        "3": 16,
+        "4": 16,
+        "5": 8,
+        "6": 16,
+        "8": 16,
+        "9": 16,
+        "10": 8,
+        "12": 16,
+        "15": 8,
+        "18": 16,
+        "20": 8,
+        "24": 16,
+        "30": 8,
+        "32": 8,
+        "36": 16,
+        "40": 8,
+        "45": 8,
+        "60": 8,
+        "72": 16,
+        "90": 8,
+        "96": 8,
+        "120": 8,
+        "160": 4,
+        "180": 8,
+        "288": 8,
+        "360": 8,
+        "480": 4,
+        "1440": 4
+      }
+    }
+  },
+  "small_gcds": {
+    "range": [
+      4,
+      5000
+    ],
+    "gcd_range": "1 <= g <= n at every index",
+    "checked_pairs": 12502494,
+    "methods": [
+      "primitive quotient count from the exponents of n!/g^2",
+      "small-gcd table from primes in (n/2,n] and (n/3,n/2]"
+    ],
+    "independent_exponent_checks": "Legendre floor sums against accumulation of trial-factorizations of 1,...,n, at every 4<=n<=through",
+    "scope": "This scan compares two exact count formulas. It does not list all factor pairs at the large indices. Full enumeration is reported separately above.",
+    "canonical_records": "ASCII n,g,log2_count\\n; -1 denotes zero",
+    "sha256": "ab598b95340c24960f18b218870073451df3701b7bc593e8f6c65fd14274e620",
+    "table_failures_below_12": [
+      {
+        "n": 4,
+        "mismatches": [
+          {
+            "g": 2,
+            "actual_log2": -1,
+            "table_log2": 0
+          },
+          {
+            "g": 4,
+            "actual_log2": -1,
+            "table_log2": 0
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "mismatches": [
+          {
+            "g": 2,
+            "actual_log2": -1,
+            "table_log2": 1
+          },
+          {
+            "g": 4,
+            "actual_log2": -1,
+            "table_log2": 1
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "mismatches": [
+          {
+            "g": 2,
+            "actual_log2": -1,
+            "table_log2": 2
+          },
+          {
+            "g": 4,
+            "actual_log2": 1,
+            "table_log2": 2
+          },
+          {
+            "g": 6,
+            "actual_log2": -1,
+            "table_log2": 1
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "mismatches": [
+          {
+            "g": 2,
+            "actual_log2": -1,
+            "table_log2": 3
+          },
+          {
+            "g": 4,
+            "actual_log2": 2,
+            "table_log2": 3
+          },
+          {
+            "g": 6,
+            "actual_log2": -1,
+            "table_log2": 2
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "mismatches": [
+          {
+            "g": 8,
+            "actual_log2": -1,
+            "table_log2": 3
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "mismatches": [
+          {
+            "g": 8,
+            "actual_log2": -1,
+            "table_log2": 3
+          },
+          {
+            "g": 9,
+            "actual_log2": 2,
+            "table_log2": 3
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "mismatches": [
+          {
+            "g": 8,
+            "actual_log2": -1,
+            "table_log2": 3
+          },
+          {
+            "g": 9,
+            "actual_log2": 2,
+            "table_log2": 3
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "mismatches": [
+          {
+            "g": 8,
+            "actual_log2": -1,
+            "table_log2": 4
+          },
+          {
+            "g": 9,
+            "actual_log2": 3,
+            "table_log2": 4
+          }
+        ]
+      }
+    ],
+    "selected_indices": [
+      {
+        "n": 12,
+        "prime_count": 5,
+        "prime_count_through_n_over_3": 2,
+        "gcds_with_no_representations": 2,
+        "gcds_with_half_count": 2,
+        "gcds_with_full_count": 8,
+        "representations_with_gcd_at_most_n": 144
+      },
+      {
+        "n": 25,
+        "prime_count": 9,
+        "prime_count_through_n_over_3": 4,
+        "gcds_with_no_representations": 4,
+        "gcds_with_half_count": 2,
+        "gcds_with_full_count": 19,
+        "representations_with_gcd_at_most_n": 5120
+      },
+      {
+        "n": 30,
+        "prime_count": 10,
+        "prime_count_through_n_over_3": 4,
+        "gcds_with_no_representations": 4,
+        "gcds_with_half_count": 4,
+        "gcds_with_full_count": 22,
+        "representations_with_gcd_at_most_n": 12288
+      },
+      {
+        "n": 100,
+        "prime_count": 25,
+        "prime_count_through_n_over_3": 11,
+        "gcds_with_no_representations": 10,
+        "gcds_with_half_count": 8,
+        "gcds_with_full_count": 82,
+        "representations_with_gcd_at_most_n": 1442840576
+      },
+      {
+        "n": 1000,
+        "prime_count": 168,
+        "prime_count_through_n_over_3": 67,
+        "gcds_with_no_representations": 73,
+        "gcds_with_half_count": 56,
+        "gcds_with_full_count": 871,
+        "representations_with_gcd_at_most_n": 168177916410941660603534421070328119637847469585334272
+      },
+      {
+        "n": 5000,
+        "prime_count": 669,
+        "prime_count_through_n_over_3": 261,
+        "gcds_with_no_representations": 302,
+        "gcds_with_half_count": 212,
+        "gcds_with_full_count": 4486,
+        "representations_with_gcd_at_most_n": 5623918040634629117616132260809082265991522086449902123495961052107535780531399681965344756512596776716947973004442261470990542530278681623629044142280108496312607801012186704877791920724513455692161482752
+      }
+    ]
+  },
+  "quadratic_gcds": {
+    "range": [
+      12,
+      1000
+    ],
+    "gcd_range": "1 <= g <= floor(n^2/25) at every index",
+    "checked_pairs": 13352924,
+    "methods": [
+      "primitive quotient formula using explicit prime exponents",
+      "sieve of prime multiples from the two exceptional prime intervals"
+    ],
+    "scope": "Exact count formulas are compared; large factor pairs are not listed.",
+    "canonical_records": "ASCII n,g,log2_count\\n; -1 denotes zero",
+    "sha256": "942f1d2afc7da1f8c418a621417e1e7faf4cba86912f2a00d1a44c313fd69056",
+    "selected_indices": [
+      {
+        "n": 12,
+        "max_gcd": 5,
+        "prime_count": 5,
+        "twice_count_divided_by_primitive_count": 9,
+        "gcds_with_no_representations": 0,
+        "gcds_with_half_count": 1,
+        "gcds_with_full_count": 4
+      },
+      {
+        "n": 25,
+        "max_gcd": 25,
+        "prime_count": 9,
+        "twice_count_divided_by_primitive_count": 40,
+        "gcds_with_no_representations": 4,
+        "gcds_with_half_count": 2,
+        "gcds_with_full_count": 19
+      },
+      {
+        "n": 100,
+        "max_gcd": 400,
+        "prime_count": 25,
+        "twice_count_divided_by_primitive_count": 500,
+        "gcds_with_no_representations": 132,
+        "gcds_with_half_count": 36,
+        "gcds_with_full_count": 232
+      },
+      {
+        "n": 500,
+        "max_gcd": 10000,
+        "prime_count": 95,
+        "twice_count_divided_by_primitive_count": 10207,
+        "gcds_with_no_representations": 4531,
+        "gcds_with_half_count": 731,
+        "gcds_with_full_count": 4738
+      },
+      {
+        "n": 1000,
+        "max_gcd": 40000,
+        "prime_count": 168,
+        "twice_count_divided_by_primitive_count": 38757,
+        "gcds_with_no_representations": 19268,
+        "gcds_with_half_count": 2707,
+        "gcds_with_full_count": 18025
+      }
+    ]
+  },
+  "sharpness": {
+    "prime_range": [
+      5,
+      1000
+    ],
+    "checked_witnesses": 166,
+    "family": "prime p>=5; n=5p-1; g=p^2",
+    "interpretation": "Counterexamples to extending the two-layer table beyond its quadratic constant; no witness lies in the proved domain.",
+    "canonical_records": "ASCII p,n,g,actual_count,predicted_count\\n",
+    "sha256": "e77ba3eeac007b8fefe75c23ec54699f27c9e25c8f54a6d0e7f5e02b362a2642",
+    "examples": [
+      {
+        "p": 5,
+        "n": 24,
+        "gcd": 25,
+        "proved_gcd_cutoff": 23,
+        "actual_count": 128,
+        "incorrect_two_layer_prediction": 256
+      },
+      {
+        "p": 7,
+        "n": 34,
+        "gcd": 49,
+        "proved_gcd_cutoff": 46,
+        "actual_count": 512,
+        "incorrect_two_layer_prediction": 1024
+      },
+      {
+        "p": 11,
+        "n": 54,
+        "gcd": 121,
+        "proved_gcd_cutoff": 116,
+        "actual_count": 16384,
+        "incorrect_two_layer_prediction": 32768
+      },
+      {
+        "p": 13,
+        "n": 64,
+        "gcd": 169,
+        "proved_gcd_cutoff": 163,
+        "actual_count": 65536,
+        "incorrect_two_layer_prediction": 131072
+      },
+      {
+        "p": 17,
+        "n": 84,
+        "gcd": 289,
+        "proved_gcd_cutoff": 282,
+        "actual_count": 2097152,
+        "incorrect_two_layer_prediction": 4194304
+      },
+      {
+        "p": 19,
+        "n": 94,
+        "gcd": 361,
+        "proved_gcd_cutoff": 353,
+        "actual_count": 4194304,
+        "incorrect_two_layer_prediction": 8388608
+      },
+      {
+        "p": 23,
+        "n": 114,
+        "gcd": 529,
+        "proved_gcd_cutoff": 519,
+        "actual_count": 268435456,
+        "incorrect_two_layer_prediction": 536870912
+      },
+      {
+        "p": 29,
+        "n": 144,
+        "gcd": 841,
+        "proved_gcd_cutoff": 829,
+        "actual_count": 4294967296,
+        "incorrect_two_layer_prediction": 8589934592
+      },
+      {
+        "p": 31,
+        "n": 154,
+        "gcd": 961,
+        "proved_gcd_cutoff": 948,
+        "actual_count": 17179869184,
+        "incorrect_two_layer_prediction": 34359738368
+      },
+      {
+        "p": 37,
+        "n": 184,
+        "gcd": 1369,
+        "proved_gcd_cutoff": 1354,
+        "actual_count": 1099511627776,
+        "incorrect_two_layer_prediction": 2199023255552
+      }
+    ]
+  }
+}
