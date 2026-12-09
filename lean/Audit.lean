@@ -42,7 +42,14 @@ import Brocard
 #print axioms Brocard.DivisorGap.isolated_lift
 #print axioms Brocard.DivisorGap.offset_iff_factors
 #print axioms Brocard.Dyadic.all_32_profiles
+#print axioms Brocard.Dyadic.all_profiles_of_prime_cells
+#print axioms Brocard.Dyadic.binary_profile_iff_residue
 #print axioms Brocard.Dyadic.dyadic_digit
+#print axioms Brocard.Dyadic.factorial_profile_iff_residue
+#print axioms Brocard.Dyadic.pair_odd_iff_quotient_cells
+#print axioms Brocard.Dyadic.pair_odd_iff_residue_three
+#print axioms Brocard.Dyadic.quotient_cell_iff_rational_interval
+#print axioms Brocard.Dyadic.quotient_cell_power_margin
 #print axioms Brocard.ElementaryGap.brown_lower_oddpart
 #print axioms Brocard.EqualPowers.barfield_example
 #print axioms Brocard.EqualPowers.cubic_mass_bound

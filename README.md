@@ -94,6 +94,24 @@ The preceding conditional synthesis repeated the full pinned build, axiom audit 
   · [Prime-support classification](branches/M-smooth-base-classification.md)
   · [Verification scope](docs/research-review-M4-final-2026-12-09.md)
 
+- **Joint factorial squarefree kernels (reviewed A11 results).** The prime-valuation
+  parity profiles of n!, (2n)!, … have explicit logarithmic-support constants.
+  For a fixed number of scales, the complete prime-power blocks of n!
+  instead divide equally among all profiles in the limit (A11.3).
+  In particular, log gcd(D_n,D_2n) = (3 log 2/2 − π/4)n + o(n), and the
+  squarefree part of (2n)!/n! has logarithm asymptotic to πn/2. A relative
+  profile-mass law remains uniform through a stated growing range. A separate
+  short-interval-prime argument realizes every profile in (n/4,n/2] when
+  2^s ≤ 2^(−39/20)n^(19/40), for all sufficiently large n. The prime-interval
+  input used here supplies no numerical onset.
+  The equality of two factorial squarefree kernels is also classified exactly
+  by a reviewed application of Erdős–Selfridge (A11.5).
+  Exact arithmetic lemmas and dual finite tables have separate verification
+  records. Targeted Lean checks passed; the full project build was blocked by
+  paging, so the seven new Lean claims retain draft status.
+  [Proofs and scope](branches/A-dyadic-squarefree.md) ·
+  [Research review](docs/a11-research-review.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

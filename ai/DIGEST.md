@@ -14,7 +14,7 @@ A7 [heuristic] exponent mass; ai/A7.md
 A8 [heuristic] ai/A8.md
 A9 [heuristic] n!=s^2(x^2-1); ai/A9.md
 A10 [heuristic] .23–38 F/D/C lifts,norms,gap; ai/A10.md
-A11 [heuristic] n,2n,4n; A11.2 F
+A11 [heuristic] ai/A11.md
 A6 [heuristic] Pell k|6 h; ai/A6.md
 B [heuristic] ai/B.md
 B1 [heuristic] B1.1 F fixed mod
