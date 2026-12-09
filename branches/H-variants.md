@@ -190,12 +190,17 @@ Proof idea: an exact identity places the next square above P_8(a) too far away; 
 
 Lean: `Brocard.Windows.eight_no_solution`.
 
-### H3.5–H3.8 (heuristic)
+### H3.5–H3.6 (heuristic)
 
 - H3.5 (unreviewed): length 3 has exactly a = 2, 4, 55 (55·56·57 + 1 = 419²), from a curve database.
 - H3.6 (unreviewed): for each k ≥ 5 there are only finitely many starts (Faltings).
-- H3.7 (unreviewed): for even k ≥ 6, a ≤ (64k)^(k+2).
-- H3.8 (unreviewed): no solutions for k = 10, 12, 14, 16, 20, 24, 28, 32, from one program.
+
+The even-length work is continued in
+[H3 certified even products](H-even-products.md). H3.7 now has a reviewed
+elementary proof of the stronger uniform bound a < 2^(5k) k^(k+1). H3.8 has
+explicit polynomial tail certificates and two independent complete finite
+checks for k = 10, 12, 14, 16, 20, 24, 28, 32. The page records separate Lean
+proofs and their verification scope, together with the denominator refinement.
 
 ## H4 Solutions near each other
 
