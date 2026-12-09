@@ -11,3 +11,4 @@ E1.6 derived: abc excludes k≥5 at large n for both signs. E1.7 settles even-de
 J2.4 derived: exact local kth-power criterion in Z. J7.1–6 derived under abc: composite versus powerful shift scales, prime support and growing k; see ai/J7.md.
 J8: fixed-k gcd/gap region; exact-gcd constructions unconditional, converse abc. Radical-budget minimum exponent (k-1)/(k-1+rho), 0<rho<=1. See ai/J8.md; .1-.2 Lean formalized, .3-.6 reviewed derivations, .7 dual exact computation.
 J8.8–14 continuation: exact interval gcd counts/product TV, abc moment transition, Dickman limit, radical-budget counts. Written proofs await independent review; .14 computed. See branches/J-gcd-gap-counting.md.
+J8.15–19: exact smooth-part mass polytope; sharp radical projections; local good-index density and bounded gaps, density-one extension via stated external theorem. See branches/J-gcd-gap-smooth-mass.md. Written proofs h; .18 computed.

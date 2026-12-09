@@ -387,3 +387,12 @@ constant. Neither is assumed by the present asymptotic statements.
 product-law approximation, rare gcd tails, the conditional moment transition,
 a Dickman limit, and bounds for radical-constrained counts. Written proofs
 await independent review; the finite count comparison is computed.
+
+## Continuation: smooth-part mass and sharp radical projections
+
+[J8.15–J8.19](J-gcd-gap-smooth-mass.md) prescribe the full small-prime mass
+polytope by local lifting and CRT, classify both radical projections under
+abc, and attain their simultaneous minimal-sum face. They also establish
+bounded-gap positive-density local indices and record a separate density-one
+extension using a stated external theorem. Written proofs await independent
+review; the dual finite construction checks are computed.

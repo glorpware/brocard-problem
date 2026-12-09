@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 257 |
 | published | 6 |
 | derived | 33 |
-| computed | 26 |
-| heuristic | 333 |
+| computed | 27 |
+| heuristic | 337 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -502,6 +502,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**J8.12**](branches/J-gcd-gap-counting.md) Dickman limit for typical factorial gcds (`heuristic`)
     - [**J8.13**](branches/J-gcd-gap-counting.md) Counts and gcd rigidity under radical budgets (`heuristic`)
     - [**J8.14**](branches/J-gcd-gap-counting.md) Exact finite comparisons of gcd interval counts and masses (`computed`)
+    - [**J8.15**](branches/J-gcd-gap-smooth-mass.md) Local kth-power indices of positive density and bounded gaps (`heuristic`)
+    - [**J8.16**](branches/J-gcd-gap-smooth-mass.md) Complete limiting smooth-part mass polytope (`heuristic`)
+    - [**J8.17**](branches/J-gcd-gap-smooth-mass.md) Sharp radical projections and simultaneous minimal-sum face (`heuristic`)
+    - [**J8.18**](branches/J-gcd-gap-smooth-mass.md) Exact local-state and two-sided smooth-mass construction checks (`computed`)
+    - [**J8.19**](branches/J-gcd-gap-smooth-mass.md) Density-one extension from a stated joint factorial-unit distribution theorem (`heuristic`)
 - [**K**](branches/K-gamma.md) Gamma, exponential and logarithm (`heuristic`)
   - [**K1**](branches/K-gamma.md) Logarithmic certificates (`heuristic`)
     - [**K1.1**](branches/K-gamma.md) Size of the log residual (`formalized`) — Lean: `Brocard.GammaLog.residual_bounds` (built)
