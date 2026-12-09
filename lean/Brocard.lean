@@ -76,6 +76,10 @@ import Brocard.Arithmetic.ShiftPrimeTest
 import Brocard.Arithmetic.ShiftThreeSixth
 import Brocard.Arithmetic.SimpleBranchLifts
 import Brocard.Arithmetic.SpareTwoPower
+import Brocard.Arithmetic.SquareCofactorAbcCertificate
+import Brocard.Arithmetic.SquareCofactorDivisors
+import Brocard.Arithmetic.SquareCofactorPell
+import Brocard.Arithmetic.SquareCofactorTrichotomy
 import Brocard.Arithmetic.SquareNeighborGivenBounds
 import Brocard.Arithmetic.SquareNeighborGivenPrimes
 import Brocard.Arithmetic.ThirdDerivativeCubicMargin

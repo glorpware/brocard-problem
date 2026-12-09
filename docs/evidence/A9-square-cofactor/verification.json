@@ -1,0 +1,45 @@
+{
+  "research_date": "2026-12-09",
+  "base_commit": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d",
+  "branch": "research/A9-square-cofactor-packing",
+  "script": "scripts/arithmetic/square_cofactor_scan.py",
+  "script_sha256": "c77e86b7a169e50f0cb3199a6d048270d9cb8a99091400495d425a9056c367b1",
+  "python_validation": "Python3.14.6; pytest9.2.0,ruff0.17.6,mypy2.4.1",
+  "pytest": {
+    "passed": 77,
+    "new_scientific_tests": 6
+  },
+  "ruff_new_files": "passed",
+  "mypy_new_files": "passed",
+  "project_check": "0 errors,0 warnings",
+  "lean_version": "4.24.0",
+  "mathlib_revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "lean_registry_state": "draft pending full-project build and audit",
+  "computation_interpreter": "Python3.12.16; standard library only",
+  "computation": {
+    "range_start": 4,
+    "range_end": 5000,
+    "indices": 4997,
+    "solution_count": 16,
+    "nonempty_indices": 14,
+    "max_multiplicity": 2,
+    "last_nonempty_index": 27,
+    "full_range_result_sha256": "f8ed6b9ec09d812763a644890f22b7eb56ab05dc15e00b73b397ac4e706942b3",
+    "scan_5000_file_sha256": "57d2465403948fddee444d2198bd87e3e285b20b0adcca53148212b26e7a2ed8",
+    "method_a_convergent_steps": 33409379,
+    "method_b_convergent_steps": 33409432,
+    "direct_divisor_max": 50
+  },
+  "lean_targeted": {
+    "four_new_files_compiled": true,
+    "six_new_declarations_audited": true,
+    "four_existing_dependency_theorems_audited": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Isolated dependency closure; full project gate pending. Temporary import narrowing restored before full gate."
+  },
+  "lean_binary_sha256": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c"
+}

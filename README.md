@@ -48,6 +48,16 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Square cofactors (A9).** Under ordinary abc, every sufficiently large
+  factorial has at most two positive representations n! = s²(x²−1), and
+  their integer-coordinate Pell indices are 1 or 2. The proof gives an
+  exact sufficient inequality involving the unknown abc constant, with no
+  numerical cutoff. Independently of abc, a reviewed LCM/totient argument
+  proves limsup M(n)/√log n ≤ 2.3681287722… . Two exact enumeration
+  algorithms recover 16 representations through n = 5000, all at n ≤ 27;
+  a separate square-divisor enumeration agrees through 50.
+  [Proofs, finite table and verification scope](branches/A-square-cofactor-packing.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

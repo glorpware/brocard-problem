@@ -207,6 +207,28 @@ For task 14 (E1.6):
   "Theorem 1.1" of an Oxford repository copy, which was not opened here.
   [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)
 
+### Sources read for square-cofactor packing A9 (2026-12-09)
+
+- L61. Paul T. Bateman (1972), *The distribution of values of the Euler function*,
+  §1, definition of A(x) and equation (1.1), pp. 329–330. The count includes
+  repeated values of the totient. The original article was opened and read;
+  equation (1.4)'s stronger error term is not needed in A9.12.
+  [Original article](https://matwbn.icm.edu.pl/ksiazki/aa/aa21/aa2115.pdf).
+- Andrzej Nowicki, *Strong divisibility and lcm-sequences*, arXiv:1310.2416v1,
+  Theorem 2.1, pp. 4–5. Its LCM characterization was read. A9.17 gives its own
+  prime-rank proof for arbitrary finite divisor-closed index sets.
+  [Author's preprint](https://arxiv.org/pdf/1310.2416).
+- Atle Selberg (1949), *An Elementary Proof of the Prime-Number Theorem*,
+  equation (1.1), p. 305: theta(x)/x tends to one. The statement was read and
+  used only at fixed dilations, in the sixteen-band abc argument and the
+  fixed-J kernel sandwich. No explicit PNT error term is needed.
+  [Original article scan](https://www.math.lsu.edu/~mahlburg/teaching/handouts/2014-7230/Selberg-ElemPNT1949.pdf).
+- Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`,
+  `Real.exists_rat_eq_convergent`, `Real.exists_convs_eq_rat`, and
+  `Pell.IsFundamental.eq_pow_of_nonneg`. The source statements were read for
+  the enumeration algorithms' mathematical completeness. The first two
+  permit rational inputs as well as irrational ones.
+
 ### Sources read for the Pell-index branch A6.23–A6.29 (2026-12-08)
 
 - L46. Carlo Sanna (2016), *The p-adic valuation of Lucas sequences*, Fibonacci Quarterly 54, 118–124, Corollary 1.7, p. 119. Statement and rendered page inspected; used for the exact valuation loss, excluding p = 2, 3.

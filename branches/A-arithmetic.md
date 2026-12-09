@@ -523,14 +523,23 @@ each s.
 
 Lean: `Brocard.Stability.normalized_ten`.
 
-### A9.7 and A9.8
+### A9.7 Index bounds for any square cofactor
 
 - A9.7 (heuristic: sources not read): for large n, s ≤ (n!)^(1/8 − η) forces index ≤ 2,
   and every cofactor solution has index ≤ (1/(2 log 2) + o(1))·log n. Prime 3 must be
   left out: at t = 4, k = 3 the local formula fails.
-- A9.8 (heuristic, scripts removed 2026-12-07, to 35): there are 16 triples with 4 ≤ n ≤
-  35, the last (27, 2668723200, 39101); indices above 1 occur only at (7, 1, 71) and (10,
-  15, 127). One implementation finds none further up to 5000.
+
+### A9.8 Reproduced cofactor enumeration through 35
+
+There are exactly 16 triples with 4 ≤ n ≤ 35, the last
+(27, 2668723200, 39101). Indices above 1 occur only at (7, 1, 71) and
+(10, 15, 127), both of index 2. Status is restored to `computed`:
+`scripts/arithmetic/square_cofactor_scan.py` agrees with direct enumeration
+of every square divisor. The latter independent check extends through 50;
+A9.18 records the larger two-algorithm scan and its complete stated range.
+[Solution table, algorithms and evidence](A-square-cofactor-packing.md#a918-reproducible-finite-enumeration).
+The former one-implementation assertion through 5000 is now reproduced
+by both complete algorithms in A9.18.
 
 ## A8, continued: perfect powers
 
@@ -607,12 +616,36 @@ Proof idea: s corresponds to a power j of the fundamental solution with j dividi
 
 Lean: `Brocard.Packing.factorial_cofactor_classification`.
 
-### A9.11 and A9.12 (heuristic)
+### A9.11 Number of representations at a Brown index (earlier route)
 
 - A9.11 (unreviewed): representations n! = s²(x² − 1) at a Brown index correspond to the divisors of
   the Pell index, so by A6.14 there are one or two at large n (7! + 12² = 72²).
-- A9.12 (unreviewed): for any n the number of representations is O(√log n), by counting all indices at
-  once with Euler's totient; an integer bound gives at most 5 for n ≤ 5000.
+
+The exact arbitrary-index divisor classification is now A9.14. The older
+unconditional eventual index restriction still has its original status;
+A9.16 gives a separate reviewed result under ordinary abc for every
+square-cofactor representation, not just at Brown indices.
+
+### A9.12 Unconditional count of square-cofactor representations
+
+**Plain statement:** Let M(n) count positive pairs (s,x) with x ≥ 2 and
+n! = s²(x²−1). Unconditionally,
+
+$$
+\limsup_{n\to\infty}\frac{M(n)}{\sqrt{\log n}}
+\le\sqrt{\frac{2\zeta(2)\zeta(3)}{\zeta(6)\log2}}
+=2.3681287722\ldots.
+$$
+
+**Proof idea:** The admissible Pell indices form a finite divisor-closed
+set. A9.17 bounds the sum of their totients by
+(1/log 2 + o(1)) log n. The kernel estimate log D_n ~ n log 2 is proved
+by a fixed-band PNT sandwich, independently of the old A5.1 error term.
+Bateman's inverse-totient counting theorem then gives the displayed
+limsup bound by sorting totients with multiplicities. The complete
+argument passed independent hostile-referee review. The previous
+finite bound through 5000 is kept separate from this asymptotic claim.
+[Full proof and sources](A-square-cofactor-packing.md#unconditional-asymptotic-count-the-completed-a912-argument).
 
 ## A10 Squares near the root m
 

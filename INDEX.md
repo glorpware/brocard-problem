@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 36 |
+| computed | 26 |
+| heuristic | 324 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -159,11 +159,18 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A9.5**](branches/A-arithmetic.md) Eliminating the cofactor (`formalized`) — Lean: `Brocard.Stability.eliminate_cofactor` (built)
     - [**A9.6**](branches/A-arithmetic.md) All cofactors at n = 10 (`formalized`) — Lean: `Brocard.Stability.normalized_ten` (built)
     - [**A9.7**](branches/A-arithmetic.md) Index bounds for any square cofactor (`heuristic`)
-    - [**A9.8**](branches/A-arithmetic.md) All cofactor solutions up to n = 35 (`heuristic`)
+    - [**A9.8**](branches/A-arithmetic.md) All cofactor solutions up to n = 35 (`computed`)
     - [**A9.9**](branches/A-arithmetic.md) Strong divisibility of Pell coordinates (`formalized`) — Lean: `Brocard.Packing.coordinate_dvd_iff` (built)
     - [**A9.10**](branches/A-arithmetic.md) A second square must be (m+1)² (`formalized`) — Lean: `Brocard.Packing.factorial_cofactor_classification` (built)
     - [**A9.11**](branches/A-arithmetic.md) At most two cofactor solutions at a large Brown index (`heuristic`)
-    - [**A9.12**](branches/A-arithmetic.md) Number of cofactor solutions for any n (`heuristic`)
+    - [**A9.12**](branches/A-arithmetic.md) Number of cofactor solutions for any n (`derived`)
+    - [**A9.13**](branches/A-square-cofactor-packing.md) Exact Pell normalization of every square cofactor (`derived`) — Lean: `Brocard.Packing.factorial_cofactor_pell_iff` (draft)
+    - [**A9.14**](branches/A-square-cofactor-packing.md) Unique divisor classification at an arbitrary Brown Pell index (`derived`) — Lean: `Brocard.Packing.factorial_cofactor_divisor_iff` (draft)
+    - [**A9.15**](branches/A-square-cofactor-packing.md) Exact admissible-index trichotomy under a cap of two (`derived`) — Lean: `Brocard.Packing.pell_cofactor_index_trichotomy` (draft)
+    - [**A9.16**](branches/A-square-cofactor-packing.md) Under ordinary abc every large factorial has at most two square cofactors (`derived`)
+    - [**A9.17**](branches/A-square-cofactor-packing.md) LCM packing over arbitrary admissible Pell index sets (`derived`)
+    - [**A9.18**](branches/A-square-cofactor-packing.md) Dual exact square-cofactor enumeration through 5000 (`computed`)
+    - [**A9.19**](branches/A-square-cofactor-packing.md) Exact integer and sixteen-band abc margin certificates (`derived`) — Lean: `Brocard.Packing.square_cofactor_abc_integer_contradiction` (draft)
   - [**A10**](branches/A-arithmetic.md) Squares near the root m (`heuristic`)
     - [**A10.1**](branches/A-arithmetic.md) Prime test for a shift (`formalized`) — Lean: `Brocard.RootShift.prime_excludes` (built)
     - [**A10.2**](branches/A-arithmetic.md) Shifts u²±1 pass every smooth modulus (`formalized`) — Lean: `Brocard.RootShift.factorial_simple_branch` (built)
