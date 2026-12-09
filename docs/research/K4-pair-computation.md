@@ -1,8 +1,8 @@
 # K4.17: certified adjacent-factorial proximity counts
 
-Research date: 9 December 2026. This is a finite computation, with no inference
-to a Brocard exclusion. The analytic input is the already reviewed K4.7 profile;
-the new quantitative K4.10 theorem is not needed to certify the counts.
+Computed on 9 December 2026. This is a finite computation, with no inference
+to a Brocard exclusion. The analytic input is the K4.7 profile;
+the quantitative K4.10 theorem is not needed to certify the counts.
 
 ## Exact question and index convention
 
@@ -38,7 +38,7 @@ of two different bases at the same factorial index.
 Both interval methods agree on all **16,000,000 adjacent indicators** for
 $1\le n\le1,000,000$. Their **16,000,016 marginal comparisons** include
 the extra factorial at index 1,000,001. No disagreement or unresolved case
-occurred. The complete run used Python 3.14.6 and took approximately 155 seconds.
+occurred. The complete run used Python 3.14.6 and took about two minutes.
 
 At tolerance $d=1/10$:
 
@@ -62,7 +62,7 @@ The complete tolerance grid at one million is:
 | 1/2 | 1,000,000 | 1,000,000 |
 | 3/4 | 1,000,000 | 1,000,000 |
 
-The [JSON certificate](../../data/K4_pairs_1000000.json) records 134 distinct
+The [JSON certificate](../data/k4-pairs-1000000.json) records 134 distinct
 horizons: the four previous cutoffs and the exact integer grids
 
 $$
@@ -92,16 +92,16 @@ Each stream uses one unsigned 16-bit little-endian word per index. Its bit
 $8i+j$ records base index $i$ and tolerance index $j$, in the declared
 order. In the pair stream a bit is set precisely when both events hold.
 
-## Two methods and trust boundary
+## Methods and trust boundary
 
-The unchanged implementations [k4_cumulative.py](../../scripts/k4_cumulative.py)
-and [k4_stirling.py](../../scripts/k4_stirling.py) decide every marginal
+The K4.4 implementations [k4_cumulative.py](../../scripts/gamma/k4_cumulative.py)
+and [k4_stirling.py](../../scripts/gamma/k4_stirling.py) decide every marginal
 event independently. Their interval proofs, exact endpoint predicates, and
 shared reliance on Python's correctly rounded Decimal logarithm are detailed
 in the [K4.4 computation note](K4-computation.md). The enclosure arguments
 apply at the additional index 1,000,001 without a change of precision or formula.
 
-The new [driver](../../scripts/k4_pairs_verify.py) keeps the preceding mask
+The [driver](../../scripts/gamma/k4_pairs_verify.py) keeps the preceding mask
 from each method separately. Method A forms its pair mask by bitwise
 intersection. Method B uses Boolean conjunction for each bit and accumulates
 its own counts. Every marginal mask and every pair mask is compared before
@@ -121,9 +121,17 @@ expected results for $(1!,2!)$, guarding against omission of the last
 factorial or a shift in the starting-index convention. The tests also check
 the exact snapshot grid and rejection of out-of-range input.
 
-The JSON records the hashes of all four scripts used. This is a reviewed
-finite certificate within the documented arithmetic trust boundary, not a
-Lean-kernel proof of the computation or of an asymptotic law.
+A third method, [k4_integer.py](../../scripts/gamma/k4_integer.py), uses
+integers only: no logarithm, no Decimal and no floating point. It is described
+in the [K4.4 computation note](K4-computation.md), "Method C". It forms the
+adjacent events from its own marginal masks and reproduces the pair counts and
+the pair-stream digest at all 134 horizons, and the digest of the marginal
+stream through index 1,000,001. The counts therefore do not rest on the Decimal
+logarithm that the two interval methods share.
+
+The JSON records the hashes of all four scripts used by the driver, keyed by
+path. This is a finite certificate within the documented arithmetic trust
+boundary, not a Lean-kernel proof of the computation or of an asymptotic law.
 
 ## Finite counts and the limiting profile
 
@@ -144,11 +152,15 @@ Matplotlib is optional and is used only for the figure.
 ## Reproduction
 
 ```sh
-uv run python -I scripts/k4_pairs_verify.py --through 1000000 --output data/K4_pairs_1000000.json
-uv run pytest -q tests/test_k4_pairs.py
+python3 scripts/restore_db.py
+uv sync --frozen
+uv run python -I scripts/gamma/k4_pairs_verify.py --through 1000000 --output docs/data/k4-pairs-1000000.json
+uv run python -I scripts/gamma/k4_integer.py
+uv run pytest -q tests/test_k4_pairs.py tests/test_k4_integer.py
 python3 docs/research/plot_k4_pairs.py
 ```
 
-The first two commands use the pinned project environment. The last requires
-a Python environment with Matplotlib. The previous K4.4 scripts and certificate
-remain unchanged.
+The first two commands are needed once in a fresh checkout. The driver takes
+about two minutes. The last command requires a Python environment
+with Matplotlib, which is not a project dependency; see
+[figures/README.md](figures/README.md).

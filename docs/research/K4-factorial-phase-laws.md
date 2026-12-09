@@ -1,13 +1,13 @@
 # K4: factorial logarithms and relative proximity to a fixed base
 
-**Evidence status:** derived written proofs, following the independent
-[hostile-referee review](K4-phase-laws-review.md). None of the analytic theorems below is claimed to have been checked in
+**Evidence status:** derived written proofs, refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database).
+None of the analytic theorems below is claimed to have been checked in
 Lean. These arguments are unconditional and do not use the repository's standing
 abc hypothesis. No novelty is claimed.
 
-Prepared on 2026-12-09 for `research/K4-factorial-log-discrepancy`. The intended
-claim mapping is K4.1 (fixed relative tolerance), K4.2 (discrepancy), K4.3
-(two fixed bases), and K4.5 (a tolerance that varies with the index).
+Written on 2026-12-09. The claim mapping is K4.1 (fixed relative tolerance),
+K4.2 (discrepancy), K4.3 (two fixed bases), and K4.5 (a tolerance that varies
+with the index).
 
 ## 1. Definitions and inspected sources
 
@@ -544,7 +544,6 @@ deduced from a fixed-base density theorem.
 The next mathematical questions are quantitative joint distribution with
 explicit Diophantine control of the two logarithms, and stronger discrepancy
 estimates that would widen the shrinking-window range. Neither is assumed
-in the four results proved in this draft. Their registry status must remain
-`heuristic` until an independent hostile-referee review is recorded; any
-Lean helper about the exact logarithmic window checks only that helper's
-statement, not the analytic estimates in this note.
+in the four results proved in this note. The Lean theorem about the exact
+logarithmic window (K4.8) checks only that statement, not the analytic
+estimates in this note.

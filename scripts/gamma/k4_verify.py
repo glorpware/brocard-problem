@@ -1,6 +1,8 @@
-"""Reconstruct K4.4 by two rigorous methods, comparing every event indicator.
+r"""Reconstruct K4.4 by two rigorous methods, comparing every event indicator.
 
-Usage: python3 -I scripts/k4_verify.py --through 1000000 --output data/K4_counts.json
+Usage, from the repository root:
+    python3 -I scripts/gamma/k4_verify.py --through 1000000 \
+        --output docs/data/k4-counts-1000000.json
 Only a compact report is retained. The complete event streams are compared in
 memory and hashed; no large output data or unbounded mathematical claim is made.
 """
@@ -18,6 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from k4_common import BASES, CUTOFFS, TOLERANCES, exact_mask
 from k4_cumulative import CumulativeLog
 from k4_stirling import StirlingLog
+
+# The report names each hashed script by its path from the repository root.
+SOURCE_FOLDER = "scripts/gamma"
 
 
 def add_counts(counts: list[list[int]], mask: int) -> None:
@@ -73,7 +78,7 @@ def reconstruct(through: int, progress: int = 100_000) -> dict[str, Any]:
         raise ArithmeticError("Independent count accumulators disagree.")
     scripts = ("k4_common.py", "k4_cumulative.py", "k4_stirling.py", "k4_verify.py")
     source_hashes = {
-        filename: hashlib.sha256(
+        f"{SOURCE_FOLDER}/{filename}": hashlib.sha256(
             Path(__file__).with_name(filename).read_bytes()
         ).hexdigest()
         for filename in scripts
@@ -105,8 +110,8 @@ def reconstruct(through: int, progress: int = 100_000) -> dict[str, Any]:
             },
             "stirling": {
                 "description": (
-                    "Independent direct four-term Stirling enclosure "
-                    "with signed remainder"
+                    "Direct four-term Stirling enclosure with signed remainder; "
+                    "shares Decimal.ln with the cumulative method"
                 ),
                 "decimal_precision": stirling.nearest.prec,
                 "anchor": stirling.anchor,

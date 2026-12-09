@@ -1,6 +1,6 @@
 """Illustrate certified adjacent counts against ordinary floating-point profiles.
 
-Requires optional matplotlib. The counts come from the independent-method JSON
+Requires optional matplotlib. The counts come from the K4.17 JSON
 certificate; neither the curves nor the rendered coordinates are interval data.
 """
 
@@ -41,7 +41,8 @@ def limiting_profile(base: int, phases: list[float]) -> list[float]:
 def main() -> None:
     """Render one complete horizon cycle in each of the two certified bases."""
     here = Path(__file__).resolve().parent
-    report = json.loads((here.parents[1] / "data/K4_pairs_1000000.json").read_text())
+    certificate = here.parents[1] / "docs/data/k4-pairs-1000000.json"
+    report = json.loads(certificate.read_text())
     tolerance_index = report["tolerances"].index("1/10")
     plt.rcParams.update(
         {

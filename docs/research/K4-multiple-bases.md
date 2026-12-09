@@ -1,14 +1,13 @@
 # K4: several bases, relation subtori, and effective joint discrepancy
 
-**Evidence status:** derived written proofs following the independent
-[review](K4-multiple-bases-review.md). None of the analytic statements below
-is claimed to have been checked
+**Evidence status:** derived written proofs, refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database).
+None of the analytic statements below is claimed to have been checked
 in Lean. All results are unconditional except the explicitly stated
 Diophantine hypothesis in Theorem 6.1. The repository's standing abc hypothesis
 is not used. No novelty is claimed.
 
-Prepared on 2026-12-09 for `research/K4-factorial-log-discrepancy`. Proposed
-claim mapping: K4.12 (the limiting law for finitely many real bases), K4.13
+Written on 2026-12-09. Claim mapping: K4.12 (the limiting law for finitely
+many real bases), K4.13
 (an effective discrepancy bound for two multiplicatively independent integer
 bases), and K4.14 (a conditional polynomial discrepancy bound).
 
@@ -432,6 +431,15 @@ Consequently,
 The finite estimate (5.1) has numerical constants and supplies a computable
 bound for every \(N\). It does not conceal an ineffective constant from a
 Diophantine approximation theorem.
+
+**Remark (size of the bound).** For \(b_1=2\), \(b_2=3\) the right side of
+(5.1), minimized over \(H\), equals the trivial value 1 for every
+\(N\le10^{13}\). A floating-point evaluation of the formula gives about
+0.949 at \(N=10^{14}\) (\(H=5\)), 0.813 at \(10^{15}\), 0.708 at
+\(10^{16}\), 0.558 at \(10^{18}\), 0.455 at \(10^{20}\), 0.228 at
+\(10^{30}\), 0.110 at \(10^{50}\) and 0.046 at \(10^{100}\). The bound
+therefore says nothing about the computed range \(N\le10^6\) of K4.4 and
+K4.17; its content is the effective rate (5.2).
 
 **Proof.** For a nonzero integer vector \(h\) with
 \(\|h\|_\infty\le H\), write

@@ -1,7 +1,11 @@
-"""Certify adjacent-factorial proximity through one million starting indices.
+r"""Certify adjacent-factorial proximity through one million starting indices.
 
 The two unchanged K4 interval algorithms decide the factorial events separately.
 This driver also evaluates (N+1)! so the last counted pair starts at N.
+
+Usage, from the repository root:
+    python3 -I scripts/gamma/k4_pairs_verify.py --through 1000000 \
+        --output docs/data/k4-pairs-1000000.json
 """
 
 import argparse
@@ -17,6 +21,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from k4_common import BASES, CUTOFFS, TOLERANCES, exact_mask
 from k4_cumulative import CumulativeLog
 from k4_stirling import StirlingLog
+
+# The report names each hashed script by its path from the repository root.
+SOURCE_FOLDER = "scripts/gamma"
 
 
 def snapshot_indices(through: int) -> set[int]:
@@ -152,7 +159,7 @@ def reconstruct_pairs(through: int, progress: int = 100_000) -> dict[str, Any]:
         "snapshots": snapshots,
         "python_version": platform.python_version(),
         "source_sha256": {
-            filename: hashlib.sha256(
+            f"{SOURCE_FOLDER}/{filename}": hashlib.sha256(
                 Path(__file__).with_name(filename).read_bytes()
             ).hexdigest()
             for filename in sources

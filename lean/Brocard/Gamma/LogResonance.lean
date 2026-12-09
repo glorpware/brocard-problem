@@ -9,6 +9,11 @@ bases greater than one, and integer coefficients.
 
 This file does not formalize Haar convergence, exponential-sum estimates,
 or the quantitative distribution theorems.
+
+Plain statement: for a finite index set s, real coefficients c i and real
+b i and F, the sum over s of c i * (log F / log (b i)) equals
+log F * (the sum over s of c i / log (b i)). In particular, if the second sum
+is zero, the first sum is zero.
 -/
 
 namespace Brocard.FactorialPhase

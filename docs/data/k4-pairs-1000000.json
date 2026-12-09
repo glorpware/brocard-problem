@@ -3860,9 +3860,9 @@
   ],
   "python_version": "3.14.6",
   "source_sha256": {
-    "k4_common.py": "fb2df2cfd5faa89e094fed3c4c494051c1969a976eb2fd00c8ee2d0a0af3367d",
-    "k4_cumulative.py": "4d4fa6d6834a10f1371a7e009154812a6fffecd647b3f3fb0c74fde36e39a2f7",
-    "k4_stirling.py": "7fd592d425919735e394541edaa49b9746b4443e6ed2dc79a54f75e03ef29b22",
-    "k4_pairs_verify.py": "ad09b82f9842e10e0960bc6e2794e1d00305e8996a1d1f608d0fcb2136c2b398"
+    "scripts/gamma/k4_common.py": "fb2df2cfd5faa89e094fed3c4c494051c1969a976eb2fd00c8ee2d0a0af3367d",
+    "scripts/gamma/k4_cumulative.py": "4d4fa6d6834a10f1371a7e009154812a6fffecd647b3f3fb0c74fde36e39a2f7",
+    "scripts/gamma/k4_stirling.py": "d283ed4d7498d227d95b3fa4aa3df683761e9321d9f51a2eb14eb77639fdf607",
+    "scripts/gamma/k4_pairs_verify.py": "8278233b175f75a07c46d9c26c91c0fa3a7fe555df166a5218739f28dfd4d124"
   }
 }

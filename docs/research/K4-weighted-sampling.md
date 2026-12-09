@@ -1,12 +1,10 @@
 # K4: power weights and the universal transition at logarithmic sampling
 
-**Evidence status: derived written proofs, following the independent
-[review](K4-weighted-sampling-review.md).**
+**Evidence status: derived written proofs, refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database).**
 No complete Lean verification is claimed. These results are unconditional and
 do not use the standing abc hypothesis. No novelty or priority claim is made.
 
-Prepared on 9 December 2026 on `research/K4-factorial-log-discrepancy`, starting
-from commit `8c917711c72549c8e9c4e9da50c7b905cdc10032`. Proposed claim IDs:
+Written on 2026-12-09. Claim IDs:
 **K4.15** for fixed power weights and **K4.16** for the uniform transition when
 the weight exponent tends to one.
 
@@ -76,7 +74,7 @@ compares with the correct moment (1.5).
 
 ### Precisely the existing input used
 
-The [reviewed K4.6 proof, §3](K4-adjacent-correlations.md) establishes the
+The [K4.6 proof, §3](K4-adjacent-correlations.md) establishes the
 following two facts, uniformly over positive integer indices, with constants
 depending only on the fixed $b,r,h$:
 
@@ -744,5 +742,4 @@ These are deterministic weighted empirical laws. They do not make a fixed
 factorial random, establish an additional Brocard exclusion, or control the
 relative tolerance $1/n!$. The weights apply to starting indices and the
 base remains fixed. No finite computation is used to prove an unrestricted
-statement here. K4.15 and K4.16 are recorded as
-`derived` following the independent review.
+statement here. K4.15 and K4.16 are recorded as `derived`.

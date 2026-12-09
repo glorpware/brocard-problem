@@ -18,8 +18,9 @@ $$
 $$
 
 Counts are recorded at $N=1000,10000,100000,1000000$ for each marginal event and
-for $E_2(n,d)\cap E_3(n,d)$. Both algorithms decide each individual event before
-their results are compared. Equal totals alone are not the agreement criterion.
+for $E_2(n,d)\cap E_3(n,d)$. Methods A and B decide each individual event before
+their results are compared. Method C, which uses integers only, is run separately and
+compared through the counts and the stream digests. Equal totals alone are not the agreement criterion.
 This computation is unconditional and finite. It does not establish a limiting
 law or exclude an additional solution of the Brocard equation.
 
@@ -27,7 +28,7 @@ law or exclude an additional solution of the Brocard equation.
 
 On 9 December 2026, both methods agreed on all **16,000,000** marginal event
 indicators. Their intersection indicators and independently accumulated counts
-also agree. The archived [complete report](../../data/K4_counts_1000000.json)
+also agree. The committed [complete report](../data/k4-counts-1000000.json)
 contains every tolerance at all four cutoffs.
 
 At ten percent, the three legacy counts at one million are reproduced exactly:
@@ -63,12 +64,12 @@ for the six unsaturated tolerances at $n=2$, base 2, because the factorial is an
 exact base power and the floor of its enclosed logarithm is ambiguous. Method B
 used it at $n=2,3$, base 3, tolerance $1/2$, where a logarithmic interval endpoint
 is an integer. Every fallback was resolved by integer arithmetic; no unresolved
-or probabilistically classified index remains. The recorded run used Python
-3.14.6 and completed in approximately 149 seconds on this execution environment.
+or probabilistically classified index remains. The run of 2026-12-09 used Python
+3.14.6 and took about two minutes.
 
 ## Method A: cumulative certified logarithms
 
-[k4_cumulative.py](../../scripts/k4_cumulative.py) evaluates each $\log k$ with
+[k4_cumulative.py](../../scripts/gamma/k4_cumulative.py) evaluates each $\log k$ with
 40 significant decimal digits. The Python specification guarantees correct
 rounding of the natural logarithm to nearest, with ties to even. The two
 adjacent representable decimals therefore enclose the exact value. Their exact
@@ -93,7 +94,7 @@ with an exact rational comparison.
 
 ## Method B: direct Stirling intervals
 
-[k4_stirling.py](../../scripts/k4_stirling.py) does not sum the logarithms of
+[k4_stirling.py](../../scripts/gamma/k4_stirling.py) does not sum the logarithms of
 the factors. It evaluates each index directly, using
 
 $$
@@ -137,14 +138,59 @@ Ceilings of the left endpoints and floors of the right endpoints certify either
 existence or absence. An undecided case goes to the exact integer oracle.
 In particular, an equality at a rational tolerance is included.
 
+## Method C: integer enclosures without a logarithm
+
+[k4_integer.py](../../scripts/gamma/k4_integer.py) imports nothing from the
+other K4 scripts and uses neither Decimal nor floating point. For each base
+it keeps the ratio
+
+$$
+\rho_n=\frac{n!}{b^{k}},\qquad b^{k}\le n!<b^{k+1},\qquad 1\le\rho_n<b,
+$$
+
+as two integers $\ell_n\le2^{256}\rho_n\le u_n$, starting from
+$\ell_0=u_0=2^{256}$. The step $n-1\to n$ multiplies both integers by $n$,
+which is exact, and then divides by $b$ while the lower integer is at least
+$b\,2^{256}$, rounding the lower integer down and the upper integer up. If
+the upper integer is then still at least $b\,2^{256}$, the enclosure contains
+a power of $b$ and the exponent $k$ is not determined; the ratio is then
+recomputed from the exact factorial, and the step is recorded.
+
+For $d=a/c$ the event $E_b(n,d)$ is
+
+$$
+\rho_n\le\frac{c}{c-a}\qquad\text{or}\qquad\rho_n\ge\frac{bc}{c+a},
+$$
+
+because the only candidate powers are $b^k$ and $b^{k+1}$. Both conditions
+are tested by comparing $\ell_n,u_n$ with the integers
+$\lfloor2^{256}c/(c-a)\rfloor$ and $\lceil2^{256}bc/(c+a)\rceil$. When
+$c+a\ge b(c-a)$ the two windows cover $[1,b)$ and the event always holds. An
+enclosure that contains a threshold is settled from the exact factorial and
+recorded, like an undetermined exponent.
+
+One division widens an enclosure by at most one unit of $2^{-256}$ while the
+ratio is at least 1, and the scan to $n=10^6+1$ makes fewer than $2\times10^7$
+divisions per base. The relative width therefore stays below $2^{-231}$.
+
+With its default arguments the script scans $1\le n\le10^6+1$ in under half
+a minute and compares its results with both committed reports. It reproduces
+all 32 count triples of this report and the stream digest at each of the four
+cutoffs. For K4.17 it reproduces the pair counts and pair-stream digests at
+all 134 horizons and the digest of the marginal stream through index
+1,000,001. No step needed an exact recomputation. The run of 2026-12-09 used
+Python 3.14.6.
+
 ## What independence does and does not mean
 
-The two methods have separate numerical state, logarithm enclosures,
+Methods A and B have separate numerical state, logarithm enclosures,
 factorial-log constructions and event predicates. Method A's fixed-point sums
 and nearest-power residuals are checked against Method B's direct Stirling
 intervals and integer-containment rule. Both use Python's specified Decimal
-logarithm and Python integer arithmetic. Agreement therefore does not independently
-audit the Decimal implementation itself. The small exact integer controls use
+logarithm and Python integer arithmetic. Their agreement therefore does not
+independently audit the Decimal implementation itself. Method C closes this gap:
+it shares only Python's integer arithmetic and SHA-256 with them, and it
+reproduces the complete event streams. The small exact integer controls use
 no logarithms. The shared exact fallback is restricted to endpoints that the
 enclosures cannot settle; every such call is listed in the JSON report.
 
@@ -162,12 +208,20 @@ search. Monotonicity makes these two tests exhaustive.
 From the repository root:
 
 ```sh
-uv run python -I scripts/k4_verify.py --through 1000000 --output data/K4_counts_1000000.json
-uv run pytest tests/test_k4_certificates.py -q
+python3 scripts/restore_db.py
+uv sync --frozen
+uv run python -I scripts/gamma/k4_verify.py --through 1000000 --output docs/data/k4-counts-1000000.json
+uv run python -I scripts/gamma/k4_integer.py
+uv run pytest -q tests/test_k4_certificates.py tests/test_k4_integer.py
 ```
 
+The first two commands are needed once in a fresh checkout. The driver
+(Methods A and B) takes about two minutes and rewrites the report;
+the integer-only scan reads both committed reports and exits with 1 on any
+difference.
+
 The report stores the 32 count triples, a SHA-256 digest for each method's
-complete event stream at each cutoff, source-file hashes, precision and
+complete event stream at each cutoff, source-file hashes keyed by path, precision and
 remainder parameters, all exact fallbacks, and the maximum or final enclosure
 width. The stream is one two-byte little-endian integer per index; bit
 $8i+j$ is the event for base number $i$ and tolerance number $j$, using the
@@ -179,5 +233,9 @@ The focused tests extend that exact comparison through $n=1000$, check
 inclusion of exact rational endpoints and exclusion just outside them,
 exercise signed interval division, compare factorial-log enclosures with
 80-digit direct logarithms of exact factorials, and check that changing the
-ambient decimal precision cannot change a certificate. These numerical
+ambient decimal precision cannot change a certificate. The tests of Method C
+compare it with a search over all exponents for $n\le40$, with exact
+factorials for $n\le500$ (also at a deliberately coarse scale, which forces
+both kinds of exact recomputation), with hand-computed counts for $N\le3$,
+and with both committed reports at the cutoffs 1000 and 10000. These numerical
 certificates have not been checked by the Lean kernel.

@@ -85,14 +85,25 @@ These use the published estimates of J3.5, which were not read.
 Draw n uniformly and ask whether some b^j lies within d·n! of n!. This is a statement about
 relative size; a fixed shift like +1 corresponds to d = 1/n!, far below its reach.
 
-The December 9, 2026 research rounds supply reviewed written proofs, restore
-the finite computations, and separate independence between bases from
-dependence between consecutive indices. The results are unconditional except
-that K4.14's faster rate requires its stated Diophantine lower bound.
+K4.1–K4.18 give written proofs and finite computations. They separate independence
+between bases from dependence between consecutive indices. The results are unconditional,
+except that K4.14's faster rate requires its stated Diophantine lower bound. The proofs
+and computations were refereed on 2026-12-09 by a fresh Claude agent (recorded in the
+claims database). K4.8 and K4.18 are checked in Lean; every other proof is a written
+proof.
 [Analytic proofs](../docs/research/K4-factorial-phase-laws.md) ·
 [Block laws and correlations](../docs/research/K4-adjacent-correlations.md) ·
-[First-round verification](../docs/research/K4-verification.md) ·
-[Final-round results and verification](../docs/research/K4-final-round.md)
+[Quantitative pairs](../docs/research/K4-quantitative-pairs.md) ·
+[Several bases](../docs/research/K4-multiple-bases.md) ·
+[Weighted sampling](../docs/research/K4-weighted-sampling.md) ·
+[Counts](../docs/research/K4-computation.md) ·
+[Pair counts](../docs/research/K4-pair-computation.md)
+
+Open after K4.1–K4.18: a discrepancy exponent beyond $1/3$ in K4.2; adjacent windows
+whose tolerance changes with every index, and growing block lengths; joint independence
+of the bases 2, 3, 5 and a polynomial Diophantine lower bound for the pair 2, 3; any
+control at relative scale $1/n!$ or for a varying square base. No exclusion of solutions
+of $n!+1=m^2$ follows from this section.
 
 ### K4.1 Fixed relative tolerance (derived)
 
@@ -152,8 +163,15 @@ are compared with independently evaluated Stirling intervals using a signed
 remainder and a different event predicate. Exact integer arithmetic resolves
 every undecided endpoint. Both methods share the specified correctly rounded
 Decimal logarithm, whose implementation is not independently audited here.
+
+A third scan uses no logarithm, no Decimal and no floating point. It keeps
+$n!/b^k\in[1,b)$ as an integer enclosure at scale $2^{256}$ and decides each event by
+comparing integers. It reproduces every count and every stream digest of the report,
+with no step left to an exact recomputation. The counts therefore do not rest on the
+Decimal logarithm.
 [Proof of the enclosures and tables](../docs/research/K4-computation.md) ·
-[Compact report](../data/K4_counts_1000000.json)
+[Compact report](../docs/data/k4-counts-1000000.json) ·
+[Integer-only scan](../scripts/gamma/k4_integer.py)
 
 ### K4.5 Genuinely shrinking tolerances (derived)
 
@@ -212,9 +230,10 @@ increment density $w_b(s)=(\log b)b^s/(b-1)$, $0\le s<1$, rotated by the
 horizon phase. The first Fourier coefficient is nonzero for both nontrivial
 arcs. The resulting absolutely convergent series has truncation error at most
 $\log b/(2\pi^3K^2)$ after $K$ terms; this bound alone does not enclose
-floating-point evaluation. [Integral, series and proof, §5](../docs/research/K4-adjacent-correlations.md)
+floating-point evaluation. [Integral, series and proof, §5](../docs/research/K4-adjacent-correlations.md) ·
+[Illustration](../docs/research/figures/README.md)
 
-### K4.8 Exact logarithmic window (derived; targeted Lean check)
+### K4.8 Exact logarithmic window (formalized)
 
 Plain statement: for real $F>0$, $b>1$, $0\le d<1$ and a natural exponent $j$,
 
@@ -226,17 +245,15 @@ $$
 
 Proof idea: rewrite the absolute-value bound as two positive inequalities,
 apply monotonicity of the logarithm, and divide by $\log b>0$; every step is
-reversible. An independent review checked the English statement against the
-Lean statement and checked its boundary cases.
+reversible. The Lean statement has exactly these hypotheses and the closed
+two-sided window.
 
 Lean: `Brocard.FactorialPhase.relative_power_window_iff`, in
-`Brocard/Gamma/RelativePowerWindow.lean`. The new module built with Lean 4.24.0
-and pinned Mathlib; `AuditK4.lean` reports only `propext`, `Classical.choice`,
-and `Quot.sound`. The registry deliberately retains `lean_state=draft` and
-`derived` status because its whole-project build/audit gate was not rerun.
+`Brocard/Gamma/RelativePowerWindow.lean`. It is part of the full project build
+of 2026-12-09 (Lean 4.24.0, pinned Mathlib) and depends only on the axioms
+`propext`, `Classical.choice` and `Quot.sound`.
 This helper does not formalize the analytic distribution proofs.
-[Independent review](../docs/research/K4-window-review.md) ·
-[Verification scope](../docs/research/K4-verification.md)
+[Lean source](../lean/Brocard/Gamma/RelativePowerWindow.lean)
 
 ### K4.9 Logarithmic index weights (derived)
 
@@ -342,6 +359,12 @@ $|h_1/\log b_1+h_2/\log b_2|\ge
 (b_1b_2)^{-H}/(\log b_1\log b_2)$ for nonzero frequencies of size at most
 $H$. Combine an explicit second derivative bound with a two-dimensional
 arc approximation. The effective constants are conservative.
+
+For bases 2 and 3 the finite inequality (5.1) of the note, minimized over the
+Fourier cutoff, equals the trivial value 1 for every $N\le10^{13}$. It gives about
+0.95 at $N=10^{14}$, 0.46 at $10^{20}$, 0.11 at $10^{50}$ and 0.05 at $10^{100}$
+(floating-point evaluation of the formula). It carries no information about the
+computed range $N\le10^6$ of K4.4 and K4.17.
 [Finite bounds and proof](../docs/research/K4-multiple-bases.md)
 
 ### K4.14 Polynomial joint discrepancy under a Diophantine hypothesis (derived)
@@ -407,8 +430,8 @@ errors permit the exponent to vary with the horizon.
 
 ### K4.17 Certified adjacent-pair counts (computed)
 
-Plain statement: through one million starting indices, both unchanged
-interval algorithms agree on all 16 million adjacent proximity indicators
+Plain statement: through one million starting indices, the two interval
+algorithms of K4.4 agree on all 16 million adjacent proximity indicators
 for bases 2 and 3 and the eight declared rational tolerances. The extra
 factorial at index 1,000,001 is evaluated. At tolerance $1/10$, the counts
 are 77,276 in base 2 and 28,819 in base 3.
@@ -417,10 +440,13 @@ Proof idea: decide each marginal event by cumulative fixed-point logarithms
 and independently by anchored Stirling intervals, form the adjacent events,
 and compare every indicator and the complete stream digests. Exact integer
 controls, endpoint tests, and all 134 recorded horizons are documented.
+The integer-only scan of K4.4 forms the same adjacent events from its own masks
+and reproduces the counts and the pair-stream digest at all 134 horizons.
 [Computation record](../docs/research/K4-pair-computation.md) ·
-[Certificate](../data/K4_pairs_1000000.json)
+[Certificate](../docs/data/k4-pairs-1000000.json) ·
+[Integer-only scan](../scripts/gamma/k4_integer.py)
 
-### K4.18 Exact reciprocal-log resonance (derived; targeted Lean check)
+### K4.18 Exact reciprocal-log resonance (formalized)
 
 Plain statement: for any finite set of indices, real coefficients $c_i$,
 real inputs $b_i,F$, using total real logarithm and division,
@@ -434,15 +460,16 @@ A zero reciprocal-log sum therefore gives an exact zero phase sum.
 The analytic application restricts to $F>0$, $b_i>1$ and integer coefficients.
 
 Proof idea: distribute $\log F$ over the finite sum and commute real
-multiplication. Both Lean declarations compiled with the pinned toolchain
-and passed their targeted axiom audit. They verify these exact identities
-only; the Haar and discrepancy arguments remain written proofs.
-The whole-project gate remains pending, so registry Lean state stays draft.
+multiplication. The Lean declarations verify these exact identities only; the
+Haar and discrepancy arguments remain written proofs. The identity is a helper
+for K4.12, which uses it in the easy direction only.
+
 Lean: `Brocard.FactorialPhase.reciprocal_log_resonance`, supported by
 `Brocard.FactorialPhase.sum_log_phases_eq_log_mul_sum`, in
-`Brocard/Gamma/LogResonance.lean`.
-[Lean source](../lean/Brocard/Gamma/LogResonance.lean) ·
-[Verification](../docs/research/K4-final-round.md)
+`Brocard/Gamma/LogResonance.lean`. Both are part of the full project build of
+2026-12-09 (Lean 4.24.0, pinned Mathlib) and depend only on the axioms
+`propext`, `Classical.choice` and `Quot.sound`.
+[Lean source](../lean/Brocard/Gamma/LogResonance.lean)
 
 ## K5 Consecutive indices
 
