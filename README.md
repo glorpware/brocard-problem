@@ -60,6 +60,17 @@ for verification scope and reproduction commands.
   47 affine probes. The results use no abc and do not classify Brown pairs.
   [Proofs, finite ranges and review](branches/R-polynomial-local-blindness.md)
 
+- **R1 continuation (written proofs pending independent review; finite scans computed).**
+  The later work gives sharp thresholds for varying probes, exact small-prime
+  parts of shifted gaps, squareclass rank lower bounds, character-incidence
+  tests and cofactor-averaged sparse graphs. For exact cofactor 1, all
+  1,789 potential sharing graphs at indices 12 through 1,800 are forests;
+  all 541,918 shifted probes in that range have auxiliary nonsquare
+  certificates. These are structural conditional results, not a new
+  exclusion range. The fixed-cofactor asymptotic and a global rank-defect
+  obstruction remain open. No new Lean theorem is claimed verified.
+  [Final synthesis, evidence statuses and reproduction](docs/research-R1-final-2026-12-09.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

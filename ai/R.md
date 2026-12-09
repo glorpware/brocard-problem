@@ -11,3 +11,5 @@ h: R1.18-.21 general affine exact thresholds, sharp q_n endpoint/norm bound, squ
 h: R1.23-.26 exact smooth gcd, global rank Ω(n), exact-Q sharing graph/matching, fixed-index density-one full rank; no abc; review pending. C: R1.27 26733 candidates/195730 probes, 26732 full rank; R1.28 4009791 pairs n12..600. ai/R1.23.md.
 h: R1.29-.32 pseudosquare D>n², eventually D>n^6 (Lau–Wu); 2-/4-core dependency, rank≥4nu/5 eventual; character edge kernel; cofactor-average mean n/(18log n), a.e. forests, not Q=1; quartic equivalence/qualitative Chebotarev. C: .33 all 1789 graphs n12..1800 forests; .34 all 541918 offsets auxiliary nonsquare witnesses, conditional full rank. ai/R1.29.md.
 todo: independent referee .18-.21,.23-.26,.29-.32; exact-Q sparsity, global rank-defect necessity
+
+Closeout: docs/research-R1-final-2026-12-09.md; statuses preserved, three later scans replayed. Full project/Lean verification still pending; no new Brown exclusion.
