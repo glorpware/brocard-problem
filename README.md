@@ -48,6 +48,17 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Dyadic gap certificates (N4.19–N4.24).** Two exact algorithms
+  agree on signed 2-adic depth through n=180; every n=9..180 has no
+  nonempty odd prime-power block product congruent to ±1 modulo the
+  full power of two in n!/4. Size-sensitive residue computations
+  through n=70 agree on 1,056 queries; at n=70 they certify primitive
+  shift parameters above 127,775,076,387,908 and unrestricted positive
+  shift parameters above 262,143. The arithmetic proofs remain
+  independently unreviewed; the finite computations are reproducible.
+  No global depth bound or new Brocard solution is claimed.
+  [Proofs and exact tables](branches/N4-dyadic-gap-certificates.md)
+
 - **Joint logarithmic shift/gcd law (N4.4, N4.14–N4.16; written, unreviewed).**
   Under uniform positive-representation sampling the natural joint limit is a
   dependent pair of prime-weighted uniform series, with negative mixed covariance

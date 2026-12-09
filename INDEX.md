@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 36 |
-| computed | 26 |
-| heuristic | 328 |
+| computed | 28 |
+| heuristic | 332 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -629,6 +629,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.16**](branches/N4-factorial-gcd-joint-law.md) Conditional small-gcd sign law and asymptotic independence (`heuristic`)
     - [**N4.17**](branches/N4-factorial-gcd-joint-law.md) Exact local moment and conditional factor-ratio checks (`computed`)
     - [**N4.18**](branches/N4-factorial-gcd-joint-law.md) Scalar termwise weight loss (Lean draft) (`heuristic`) — Lean: `Brocard.GcdJoint.weight_loss` (draft)
+    - [**N4.19**](branches/N4-dyadic-gap-certificates.md) Primitive unit-gap obstruction from signed dyadic depth (`heuristic`)
+    - [**N4.20**](branches/N4-dyadic-gap-certificates.md) Exact meet-in-the-middle depth algorithms (`heuristic`)
+    - [**N4.21**](branches/N4-dyadic-gap-certificates.md) Exact signed dyadic depths through 180 (`computed`)
+    - [**N4.22**](branches/N4-dyadic-gap-certificates.md) Size-sensitive residues and gcd-adaptive gap exclusion (`heuristic`)
+    - [**N4.23**](branches/N4-dyadic-gap-certificates.md) Exact primitive and all-gcd residue windows through 70 (`computed`)
+    - [**N4.24**](branches/N4-dyadic-gap-certificates.md) Scalar target bound for the dyadic certificate (Lean draft) (`heuristic`) — Lean: `Brocard.GcdDyadic.target_le_square` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

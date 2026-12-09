@@ -107,7 +107,7 @@ N [heuristic] side problems; ai/N.md
 N1 [heuristic] even powers; F 7!
 N2 [heuristic] shared shift; F least -10044
 N3 [heuristic] square brackets; F conic
-N4 [heuristic] .8-.12 D; .4,.14-.16 h
+N4 [heuristic] .8-.12 D; .21,.23 C
 G20 [blocked] local tests miss 4m+5
 G21 [blocked] exact exponents
 G22 [blocked] split laws too coarse

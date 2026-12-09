@@ -498,3 +498,8 @@ log-ratio widths (with the atom barrier respected); determine whether a
 uniform arithmetic obstruction, rather than a limit law, can exclude the
 specific consecutive factors; and independently referee N4.4 and
 N4.14–N4.16. N4.5–N4.7 remain outside this continuation.
+
+The subsequent [dyadic-gap continuation](N4-dyadic-gap-certificates.md)
+addresses the absolute-gap obstruction using exact modular block products
+and gcd-adaptive residue certificates; the analytic claims above retain
+their own evidence statuses.

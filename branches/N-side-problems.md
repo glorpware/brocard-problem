@@ -206,6 +206,14 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
   gcd/ratio records through n=24. N4.18: unbuilt scalar Lean draft.
   [Joint-law continuation](N4-factorial-gcd-joint-law.md). Neither the count
   nor the limit results decide whether t = 1 occurs.
+- N4.19–N4.20 and N4.22 (heuristic; written proofs awaiting independent
+  review): signed 2-adic depth of odd full-block products, two exact
+  meet-in-the-middle algorithms, and size-sensitive gcd-adaptive gap
+  exclusion. N4.21 (computed): depth strictly below the available
+  modulus exponent for every n=9..180. N4.23 (computed): 1,056
+  matching residue queries through n=70, giving all-gcd exclusion
+  windows. N4.24: auxiliary unbuilt Lean draft.
+  [Dyadic-gap continuation](N4-dyadic-gap-certificates.md).
 - N4.5 (unreviewed): which powers of n! are hypotenuses squared.
 - N4.6 (heuristic, scripts removed 2026-12-07), N4.7: for a random point on x² + y² =
   (n!)², the direction and the size of the reduced triangle become independent.

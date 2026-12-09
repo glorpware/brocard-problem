@@ -331,3 +331,8 @@ For task 14 (E1.6):
 - L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected; theta asymptotic and band counts follow by partial summation. [Statement](https://dlmf.nist.gov/27.2.E3).
 - L125, Vose (1988), publisher record located; download inaccessible, full text not read and not used. [DOI](https://doi.org/10.4064/aa-50-2-203-209).
 - N4.16 inherits the fixed-parameter smooth-number estimate through N4.12. See the joint-law chapter for proof scope and remaining review.
+
+### Leads for N4 dyadic-gap continuation (2026-12-09)
+
+- Peixoto, arXiv:2606.23485, related generative p-adic sieve / factorial prime-power partitions. [Record](https://arxiv.org/abs/2606.23485). Full text inaccessible during this run; not read and no theorem attributed to it.
+- Mathlib online documentation for natural-number modular equivalences was consulted for auxiliary Lean work; the pinned local toolchain was unavailable. See N4.24 (draft).

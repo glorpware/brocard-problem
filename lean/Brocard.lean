@@ -216,6 +216,7 @@ import Brocard.Side.ConicNorm
 import Brocard.Side.EvenBracket
 import Brocard.Side.FactorialPairCutoff
 import Brocard.Side.GcdBandGrowth
+import Brocard.Side.GcdDyadicTarget
 import Brocard.Side.GcdJointWeightLoss
 import Brocard.Side.LeastSharedShifts
 import Brocard.Side.LeastWitnesses
