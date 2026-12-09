@@ -295,6 +295,21 @@ classifies polynomial square probes at factorial roots in the p-adic integers.
 It does not develop the J8 gcd-gap spectrum or radical-constrained minimum.
 No recorded overlapping topic was found in the refreshed inventory.
 
+A final read-only check at 21:47 UTC on the same date found new commits on
+E6 (`87251313a340`), I4 (`8d48a1772581`), and R1 (`d9902aed8f28`). Their theorem
+files were inspected. E6 concerns factorial divisibility of elliptic
+denominators, I4 random complete prime-block allocations of the factorial,
+and R1 polynomial local-square probes and their index dependence. None states
+the J8 spectrum or radical-budget minimum. The new branch
+`research/N4-factorial-gcd-spectrum` was still identical to main. Its title
+suggests possible future overlap, but it contained no new result to compare.
+The inherited N4 questions concern square shifts $m^2=F+t^2$ and
+$\gcd(m,t)$; on that restricted subfamily, the J8 common divisor is
+$\gcd(F,m^2)=\gcd(m,t)^2$. This is a mathematical connection, not evidence
+of a duplicate committed theorem. J8's arbitrary-gap constructions do not
+impose that the gap is a square. The final inventory is retained in the audit
+JSON; the audit does not infer uncommitted intentions from empty branch names.
+
 Primary sources consulted:
 
 - Florian Luca, *The Diophantine equation P(x)=n! and a result of M. Overholt*,

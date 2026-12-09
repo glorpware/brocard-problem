@@ -9,4 +9,4 @@ conj J4.11 prime values
 todo: read the J3.4 sources L53 L72 and the relevant parts of L30 L86, referee J3.4
 E1.6 derived: abc excludes k≥5 at large n for both signs. E1.7 settles even-degree sums for k≥4. E1.9–10 constrain g=gcd(x,y) for both cubic signs, including g<G exp(−n/10) for n≥7000000 unconditionally, G³ largest cube divisor. See ai/E.md.
 J2.4 derived: exact local kth-power criterion in Z. J7.1–6 derived under abc: composite versus powerful shift scales, prime support and growing k; see ai/J7.md.
-J8: fixed-k gcd/gap region; exact-gcd constructions unconditional, converse abc. Radical-budget minimum exponent (k-1)/(k-1+rho), 0<rho<=1. See ai/J8.md; .1-.2 Lean drafts pending full audit, .3-.6 reviewed derivations, .7 dual exact computation.
+J8: fixed-k gcd/gap region; exact-gcd constructions unconditional, converse abc. Radical-budget minimum exponent (k-1)/(k-1+rho), 0<rho<=1. See ai/J8.md; .1-.2 Lean formalized, .3-.6 reviewed derivations, .7 dual exact computation.

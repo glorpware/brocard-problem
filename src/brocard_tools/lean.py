@@ -14,10 +14,12 @@ from brocard_tools.model import STANDARD_AXIOMS
 # --- Configuration --- #
 
 # -- Lean output -- #
-# `#print axioms` writes either of these; lake and lean prefix them differently, so the
-# patterns are searched for rather than anchored.
-AXIOMS_LINE = re.compile(r"'(?P<name>[^']+)' depends on axioms: \[(?P<axioms>[^\]]*)\]")
-NO_AXIOMS_LINE = re.compile(r"'(?P<name>[^']+)' does not depend on any axioms")
+# `#print axioms` writes either of these, with optional prefixes and wrapped lists.
+# Search the entire output; a nested opening bracket starts a different report.
+AXIOMS_LINE = re.compile(
+    r"'(?P<name>[^'\r\n]+)' depends on axioms:\s*\[(?P<axioms>[^\[\]]*)\]"
+)
+NO_AXIOMS_LINE = re.compile(r"'(?P<name>[^'\r\n]+)' does not depend on any axioms")
 SORRY_AXIOM = "sorryAx"
 AUDIT_FILE = "Audit.lean"
 OUTPUT_TAIL_LINES = 40
@@ -48,19 +50,18 @@ class VerifyReport:
 def parse_axiom_report(output: str) -> dict[str, tuple[str, ...]]:
     """Return the axioms each audited declaration depends on, from Lean's output."""
     report: dict[str, tuple[str, ...]] = {}
-    for line in output.splitlines():
-        found = AXIOMS_LINE.search(line)
-        if found is not None:
-            axioms = tuple(
-                axiom.strip()
-                for axiom in found.group("axioms").split(",")
-                if axiom.strip()
-            )
-            report[found.group("name")] = axioms
-            continue
-        none_found = NO_AXIOMS_LINE.search(line)
-        if none_found is not None:
-            report[none_found.group("name")] = ()
+    matches = sorted(
+        [*AXIOMS_LINE.finditer(output), *NO_AXIOMS_LINE.finditer(output)],
+        key=lambda match: match.start(),
+    )
+    for found in matches:
+        raw_axioms = found.groupdict().get("axioms")
+        axioms = (
+            tuple(axiom.strip() for axiom in raw_axioms.split(",") if axiom.strip())
+            if raw_axioms is not None
+            else ()
+        )
+        report[found.group("name")] = axioms
     return report
 
 

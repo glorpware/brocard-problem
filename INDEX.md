@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 255 |
+| formalized | 257 |
 | published | 6 |
 | derived | 33 |
 | computed | 25 |
-| heuristic | 329 |
+| heuristic | 327 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -488,8 +488,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**J7.5**](branches/J-integer-shifts.md) Large exponents force a prime above the factorial index (`derived`)
     - [**J7.6**](branches/J-integer-shifts.md) Sharp growth in the prime support as the exponent increases (`derived`)
   - [**J8**](branches/J-gcd-gap-frontier.md) Gap size, common divisors and radical budgets at fixed degree (`heuristic`)
-    - [**J8.1**](branches/J-gcd-gap-frontier.md) Finite gcd-sensitive factorial power gap under abc (`heuristic`) — Lean: `Brocard.GcdGapFrontier.factorial_power_gap_of_abc` (draft)
-    - [**J8.2**](branches/J-gcd-gap-frontier.md) Uniform factorial gap with the kth-root gcd cost (`heuristic`) — Lean: `Brocard.GcdGapFrontier.eventually_factorial_power_gap_of_abc` (draft)
+    - [**J8.1**](branches/J-gcd-gap-frontier.md) Finite gcd-sensitive factorial power gap under abc (`formalized`) — Lean: `Brocard.GcdGapFrontier.factorial_power_gap_of_abc` (built)
+    - [**J8.2**](branches/J-gcd-gap-frontier.md) Uniform factorial gap with the kth-root gcd cost (`formalized`) — Lean: `Brocard.GcdGapFrontier.eventually_factorial_power_gap_of_abc` (built)
     - [**J8.3**](branches/J-gcd-gap-frontier.md) Uniform attainment of the fixed-degree gcd-gap boundary (`derived`)
     - [**J8.4**](branches/J-gcd-gap-frontier.md) The complete fixed-degree gcd-gap region with exact gcds (`derived`)
     - [**J8.5**](branches/J-gcd-gap-frontier.md) Radical losses are bounded by excess above the gcd-gap boundary (`derived`)

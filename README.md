@@ -48,7 +48,7 @@ for verification scope and reproduction commands.
 
 ## State
 
-- **Common divisors and radicals of factorial gaps (J8, written proofs reviewed).**
+- **Common divisors and radicals of factorial gaps (J8, lower bounds formalized; remaining proofs reviewed).**
   For each fixed $k\ge2$, the limiting pairs
   $\gamma=\log\gcd(n!,m^k)/\log(n!)$ and
   $\delta=\log|m^k-n!|/\log(n!)$, with $m^k/n!\to1$, are exactly

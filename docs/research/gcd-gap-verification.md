@@ -13,21 +13,34 @@ The complete mathematical proofs are recorded in
 
 - J8.3–J8.6 have accepted independent written-proof reviews.
 - J8.7 has a two-method finite computation with all exact comparisons passing.
-- J8.1 and J8.2 have compiled Lean proof source. Their individual axiom audit
-  passed with only `propext`, `Classical.choice`, and `Quot.sound`; the
-  [exact output](gcd-gap-new-axioms.txt) is retained. Their final integrated
-  build and whole-project audit are in progress; they remain `heuristic`
-  with Lean state `draft` until that verification finishes.
+- J8.1 and J8.2 are `formalized`, with Lean state `built`. Both final modules
+  compiled under the pinned toolchain. Their individual axiom audit passed
+  with only `propext`, `Classical.choice`, and `Quot.sound`; the
+  [exact output](gcd-gap-new-axioms.txt) is retained.
+- The integrated Lake build passed. `claims lean-verify` successfully audited
+  all **259** registered Lean declarations.
+- `AuditAll.lean` passed across **260** project modules, **1,561** theorem or
+  axiom declarations, and **389** private declarations. It found **no direct
+  project axioms** and only the three standard transitive axioms above.
 
-The original combined file containing both Lean proofs compiled under the
-pinned toolchain. After separating the two registered main theorems, J8.1's
-module compiled again. A workspace transport interruption prevented recording
-completion of the split J8.2 build and its planned audit. The resumed whole
-project verification is the gate for any promotion to `formalized`.
-The individual audit subsequently succeeded in the final two-file layout.
-Unchanged project modules use the
+The [build and audit output](gcd-gap-build-audit.txt) records all three
+successful gates. Both claims were promoted only after these checks passed.
+The initial research commit preserved their draft status while the integrated
+verification was outstanding. Unchanged project modules use the
 [source- and dependency-matched cache](gcd-gap-cache-provenance.md); this is
 not a claim of freshly recompiling every legacy proof.
+
+### Audit-parser correction
+
+The individual J8.2 report exposed an existing verifier issue: Lean wraps its
+axiom list over several lines, but the parser inspected one line at a time.
+That parser omitted the declaration rather than accepting a forbidden axiom.
+`src/brocard_tools/lean.py` now reads complete reports across line breaks and
+preserves their order. Six additional regression cases cover wrapped standard
+and forbidden axioms, a line break before the opening bracket, malformed
+adjacent records, truncated output, and repeated-report order. The accepted
+axiom set is unchanged. The normal registered verifier was rerun with the
+corrected parser and exited successfully.
 
 ## Pinned proof environment
 
@@ -73,7 +86,7 @@ canonical exact-output SHA-256 is
 `ff80abc885662d1e427abffa1e230af44289f09eba68a41629644c50ef9b6f2b`.
 The approximation columns in the CSV are not used to accept any claim.
 
-The repository's Python suite passed: **71 tests**, Python **3.14.6**, pytest
+The repository's Python suite passed: **77 tests**, Python **3.14.6**, pytest
 **9.2.0**. Repository-wide Ruff passed, and strict Mypy passed on all **69**
 configured source files. The two new computation scripts also passed separately.
 The exact range computation was run with the command recorded in its README.
@@ -88,8 +101,8 @@ uv sync
 uv run python scripts/generalized/gcd_gap_frontier.py --limit 300 \
   --extra 500 1000 2000 --output docs/computations/gcd-gap-frontier
 uv run pytest
-uv run ruff check scripts/generalized/gcd_gap_frontier.py \
-  scripts/generalized/gcd_gap_reference.py
+uv run ruff check .
+uv run mypy
 uv run mypy scripts/generalized/gcd_gap_frontier.py \
   scripts/generalized/gcd_gap_reference.py
 uv run claims lean-verify
@@ -100,6 +113,7 @@ lake env lean AuditAll.lean
 The integrated checker is `python3 -I scripts/check.py` from the repository
 root. It checks the SQL snapshot, evidence requirements, generated files,
 proof ownership, translations and digest limits.
+After the status promotion it completed with **0 errors and 0 warnings**.
 
 ## Repository and access provenance
 
