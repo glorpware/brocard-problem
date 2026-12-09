@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 34 |
-| computed | 25 |
+| derived | 38 |
+| computed | 26 |
 | heuristic | 327 |
 | conjecture | 7 |
 | refuted | 1 |
@@ -323,6 +323,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E6.4**](branches/E-factorial-elliptic-denominators.md) Unconditional factorial height barrier for coupled squares (`derived`)
     - [**E6.5**](branches/E-factorial-elliptic-denominators.md) Certified finite elliptic denominator profile (`computed`)
     - [**E6.6**](branches/E-factorial-elliptic-denominators.md) Only finitely many perfect-power denominators (`derived`)
+    - [**E6.7**](branches/E-factorial-elliptic-refinements.md) Explicit elliptic heights and exact factorial minima (`derived`)
+    - [**E6.8**](branches/E-factorial-elliptic-refinements.md) An effective factorial height barrier (`derived`)
+    - [**E6.9**](branches/E-factorial-elliptic-refinements.md) Stabilizing denominator deficits and a permanent factor 211 (`derived`)
+    - [**E6.10**](branches/E-factorial-elliptic-refinements.md) Exact elliptic local data through 100000 (`computed`)
+    - [**E6.11**](branches/E-factorial-elliptic-refinements.md) Complex multiplication strengthens the factorial height exponent (`derived`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)

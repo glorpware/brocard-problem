@@ -43,7 +43,7 @@ E2 [heuristic] S-unit
 E3 [heuristic] Frey
 E4 [heuristic] hyperell
 E5 [heuristic] norm forms
-E6 [heuristic] elliptic periods; ai/E6.md
+E6 [heuristic] CM heights; ai/E6.md
 F [heuristic] models
 F1 [heuristic] subset sum
 F2 [heuristic] lattice/SAT

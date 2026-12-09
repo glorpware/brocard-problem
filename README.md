@@ -52,12 +52,16 @@ for verification scope and reproduction commands.
   solution of $a^2-6b^2=c^2$, $a^2+6b^2=d^2$ comes from a multiple of
   $Q=(25/4,-35/8)$ on $y^2=x^3-36x$. The condition $n!\mid b$ has an exact
   index period $R_n$, with $R_n\mid n!$ and, for $n\ge3$,
-  $R_n\mid3n!/\prod_{p\le n}p$. Every such tuple eventually has
-  $\max(a^2,b^2)\ge\exp((n!)^{2/3-\varepsilon})$ for each $\varepsilon>0$,
-  without abc. Independent computations through $n=1000$ retain the exceptional
-  initial valuation at $p=211$. The written proofs passed independent AI review;
-  Lean checks 12 auxiliary theorems. [Proofs and computation](branches/E-factorial-elliptic-denominators.md)
-  · [Verification scope](docs/research-e6-audit.md)
+  $R_n\mid3n!/\prod_{p\le n}p$. Complex multiplication now gives
+  $\max(a^2,b^2)\ge\exp((n!)^{5/6-\varepsilon})$ eventually for every
+  $\varepsilon>0$, without abc or GRH. Explicit height constants identify
+  $R_nQ$ as the unique least-height tuple at every index. The factor 211
+  persists in the period deficit for every $n\ge422$; independent local
+  computations extend through 100,000. The written proofs passed independent
+  AI review; Lean checks 19 auxiliary theorems across the two E6 files.
+  [Initial results](branches/E-factorial-elliptic-denominators.md)
+  · [Refinements and proofs](branches/E-factorial-elliptic-refinements.md)
+  · [Verification scope](docs/research-e6-continuation-audit.md)
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift

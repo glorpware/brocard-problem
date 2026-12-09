@@ -1,5 +1,12 @@
 # E6 — Constructive factorial divisibility on the coupled-square curve
 
+**Continuation:** [E6.7–E6.11](E-factorial-elliptic-refinements.md) give explicit
+height constants and an onset, identify the least-height tuple at every index,
+prove the permanent correction at 211, extend the finite local data to 100,000,
+and improve the asymptotic height exponent from $2/3$ to $5/6$ using complex
+multiplication. The original statements and finite certificate below remain
+valid with their stated ranges.
+
 This branch studies the fixed system from E1.21:
 
 $$
@@ -504,13 +511,12 @@ for understanding the zero-defect boundary in E1.19, and cannot by
 itself furnish an obstruction to the original Brocard equation.
 
 The strongest unresolved quantitative question here is the growth
-of $R_n$. The present proof gives a lower coefficient $1/3$ and an
-upper coefficient $1$ relative to $\log(n!)$. The lower coefficient
-comes from the bound $\lambda_p\log p=O(p^2)$ and the cutoff
-$p\le n^{1/3}$; it is not a predicted sharp exponent. A sharper
-bound on accumulated exceptional initial valuations could close
-some of this gap. No density assumption about elliptic Wieferich
-primes has been used.
+of $R_n$. The original proof above gives a lower coefficient $1/3$
+and an upper coefficient $1$ relative to $\log(n!)$.
+[E6.11](E-factorial-elliptic-refinements.md#e611-complex-multiplication-improves-the-leading-exponent)
+now raises the lower coefficient to $5/12$ by improving the local
+valuation bound at split primes. The upper coefficient remains one.
+No density assumption about elliptic Wieferich primes has been used.
 
 The full-group input is essential to the statements about **every**
 primitive tuple. Without it, the local-period and construction
@@ -519,10 +525,11 @@ would initially apply only to the orbit of $Q$. A self-contained
 2-descent and saturation certificate would remove this external
 database dependency.
 
-Numerical canonical-height error bounds could make the onset of
-(11) and the eventual minimum statement effective. This run
-supplies neither those constants nor a numerical cutoff for E6.6.
-The finite certificate makes no claim beyond its recorded ranges.
+[E6.7–E6.8](E-factorial-elliptic-refinements.md) now provide explicit
+canonical-height error bounds, an onset for the earlier factorial
+height barrier, and the minimum at every index. The stronger CM
+bound still has no numerical onset, and E6.6 still has no numerical
+perfect-power cutoff. Each finite certificate retains its recorded range.
 
 ## Verification and provenance
 
