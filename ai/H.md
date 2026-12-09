@@ -3,7 +3,7 @@ F: H1.1 offset_square_mod(p<=n); .2 kernel_square_mod_multiple(3t<=n); .3 reduce
 h: .6 window[-n²,n²]; .8 119/100 (n=10); .11 n!-floor²>=11n²/9; .12 nonsquare up>=5n² (uses L71); .18 n^{4√e}
 h (computed, scripts removed): .7 .10 .13 (n<=2047); .19 all solutions |A|<=5000 (533 rows)
 H2 F: .1 4H+t²=m² iff factor pair; .2 t²4n(n-1)<=n!; .3 lift. h: .4 max K(q²-1),K(q²)>=q; .5 .6 .7
-H3 F: .1 k=2 none, .2 k=4 identity, .3 k=6 only a=2, .4 k=8 none. h: .5 k=3, .6 Faltings, .7 even bound, .8 k=10..32
+H3 F: .1 k=2 none, .2 k=4 identity, .3 k=6 only a=2, .4 k=8 none. D: .7 a<2^(5k)k^(k+1), .8 eight lengths, .19 denominator refinement, .20 k18 none. C: .18 finite prefixes, .21 k18 exceptions. .9-.12 Lean build/audit pending. h: .5 k3, .6 Faltings. ai/H3.md
 H4 F: .1 lag4, .2 r>=2m, .3 not both q²-1,q², .4 7/14, .5-.7 sign identities. h: .8
 H5 F: .1 primes, .2 perturbed roots. h: .3 abc quality, .4 empty blocks, .5 gap>n, .6
 H6 h .1 bounds; .2 J(n) n<=25 (computed, scripts removed)

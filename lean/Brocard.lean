@@ -233,6 +233,7 @@ import Brocard.T.RationalCubeSum
 import Brocard.Variants.AdjacentIndices
 import Brocard.Variants.BalancedFactorOffset
 import Brocard.Variants.BoxContradiction
+import Brocard.Variants.EvenProductCertificate
 import Brocard.Variants.FourSlice
 import Brocard.Variants.IndexCap
 import Brocard.Variants.LagFourIdentity
@@ -246,6 +247,9 @@ import Brocard.Variants.OffsetPrimeTest
 import Brocard.Variants.ProductsOfEight
 import Brocard.Variants.ProductsOfFour
 import Brocard.Variants.ProductsOfSix
+import Brocard.Variants.ProductsOfSixteen
+import Brocard.Variants.ProductsOfTen
+import Brocard.Variants.ProductsOfTwelve
 import Brocard.Variants.ProductsOfTwo
 import Brocard.Variants.ReducedFractionBox
 import Brocard.Variants.SevenFourteen

@@ -48,6 +48,16 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Certified even products (H3).** For every even length $k\ge6$, a positive
+  start solving $a(a+1)\cdots(a+k-1)+1=y^2$ satisfies
+  $a<2^{5k}k^{k+1}$, by a reviewed elementary argument. Exact polynomial
+  certificates and two independent finite checks give no positive starts at
+  lengths 10, 12, 14, 16, 18, 20, 24, 28 and 32. Keeping the denominator's
+  residue reduces the length-18 calculation from an interval of roughly 153
+  billion starts to 28,879,693 explicit exceptions. Lengths 22, 26 and 30
+  remain incomplete. These results concern fixed lengths; they do not settle
+  Brocard with unbounded length. [Proofs and verification](branches/H-even-products.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size
