@@ -1,8 +1,9 @@
 import Brocard.Arithmetic.ExceptionalExpansion
 
 /-!
-Claim A10.25: the normalized displacement at an odd exceptional prime has even valuation.
-This detects singular third-digit candidates as well as nonsingular ones.
+Claim A10.25: if n! + 1 = m², m = w² + p + 1, p is an odd prime and p divides w, then the
+exponent of p in A = (n! − p(p + 2)) / p² is twice the exponent of p in w/p; in particular
+it is even. When A = 0 both sides are 0 by Mathlib's convention for the valuation of zero.
 -/
 
 namespace Brocard.ExceptionalPrime

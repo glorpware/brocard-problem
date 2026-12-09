@@ -391,8 +391,13 @@ def targeted_cutoff_counterexample() -> dict[str, object]:
     primes = old["primes_trial"](isqrt(p + 2) + 1)
     if factor_trial(p, primes) != [(p, 1)]:
         raise AssertionError("The exceptional prime certificate failed")
-    if factor_trial(p + 2, primes) != [(p + 2, 1)] or (p + 2) % 8 != 7:
+    companion_factors = factor_trial(p + 2, primes)
+    if companion_factors != [(p + 2, 1)] or (p + 2) % 8 != 7:
         raise AssertionError("The companion-prime certificate failed")
+    # The companion criterion of A10.33 tests only prime divisors of p + 2 that
+    # are 3 or 5 modulo 8. Here p + 2 is itself a prime that is 7 modulo 8, so
+    # this list is empty and the criterion passes with nothing to test.
+    inert_companion_primes = [q for q, _ in companion_factors if q % 8 in (3, 5)]
     if old["wilson_forward"](n, n, [p]) != [(n, p)]:
         raise AssertionError("The forward Wilson test failed")
     if old["wilson_reflected"](n, n, [p]) != [(n, p)]:
@@ -426,14 +431,19 @@ def targeted_cutoff_counterexample() -> dict[str, object]:
             for sign in (1, -1)
             if (w * w + p + 1 - sign) % q == 0
         )
-        if 4 * w * sign % q == 0:
+        # The search above takes w from 1..q-1 with w^2 + p + 1 = sign modulo q,
+        # so the derivative 4w(w^2 + p + 1) of the quartic is 4*w*sign, a unit
+        # modulo the odd prime q. The root is therefore simple by construction;
+        # this line evaluates the derivative itself and cannot fail unless the
+        # search is changed.
+        if 4 * w * (w * w + p + 1) % q == 0:
             raise AssertionError("A small-prime root was not simple")
         certificates.append({"q": q, "w": w, "m_sign": sign})
     return {
         "n": n,
         "p": p,
         "p_plus_2_prime": p + 2,
-        "complete_companion_pass": True,
+        "complete_companion_pass": not inert_companion_primes,
         "factorial_mod_p_cubed": value % p**3,
         "p_free_factorial_mod_p_squared": modular_unit,
         "displacement_mod_p": displacement % p,

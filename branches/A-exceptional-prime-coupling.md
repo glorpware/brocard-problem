@@ -1,18 +1,20 @@
 # A10 — Coupling the exceptional prime to other constraints
 
-This final research round continues [A10.23–A10.31](A-exceptional-prime-lifting.md).
-The first round completely classified lifting at the exceptional prime. Here
+This note continues [A10.23–A10.31](A-exceptional-prime-lifting.md), which
+completely classified lifting at the exceptional prime. Here
 we determine the missing companion-prime unit condition, combine it with
 quadratic reciprocity, and obtain an explicit bound for an entire family
 of lower-square distances. All new mathematical conclusions are unconditional;
 none uses ordinary abc, an effective abc constant, GRH, or a density hypothesis.
 No claim of novelty or priority is made.
 
-A10.32 is `formalized`; A10.33–A10.35 and A10.38 are `derived` after
-independent hostile review; A10.36–A10.37 are `computed` over their stated
-ranges. The final integrated Lean build and both axiom audits passed.
-See the [verification record](../docs/research-review-A10-final-round-2026-12-09.md)
-for the exact scopes and the earlier four formalizations also completed.
+A10.32 is `formalized`: the full Lean build of the repository (Lean 4.24.0,
+pinned Mathlib) and the axiom audit passed on 2026-12-09 with only the
+standard axioms. A10.33–A10.35 and A10.38 are `derived`: their written
+proofs were refereed on 2026-12-09 by a fresh Claude agent (recorded in the
+claims database). A10.36–A10.37 are `computed` over their stated ranges.
+A10.39 is `heuristic`: it has a written derivation and a numerical check,
+and awaits a referee.
 
 The main window throughout the local-classification sections is
 
@@ -57,7 +59,6 @@ divisibility. The final square witness is w itself.
 
 **Lean:** `Brocard.ExceptionalPrime.companion_prime_power` in
 [CompanionPrimePower.lean](../lean/Brocard/Arithmetic/CompanionPrimePower.lean).
-Its verification state is recorded in the registry and final-round review.
 This finite divisibility statement does not itself formalize all the
 local sufficiency statements that follow.
 
@@ -295,7 +296,9 @@ p=2\pmod3,\qquad p=1\text{ or }2\pmod5,
 Together with p=5 or 7 mod 8, the first two conditions give
 p mod 120 in {47,71,77,101}.
 
-The complete prime pattern is insufficient. The actual Wilson candidate
+These six of the necessary primes are not sufficient, and they are not all
+of the necessary primes: [A10.39](#a1039-the-even-half-of-the-norm-family-heuristic)
+adds 4p-1 and 8p-9 from the other half of the same family. The actual Wilson candidate
 \((n,p)=(274,167)\) passes the full companion and exceptional-prime tests,
 and all six numbers
 
@@ -306,6 +309,7 @@ and all six numbers
 are prime. Nevertheless its least A10.1 witness is 23: both
 \(-167\equiv17\) and \(-169\equiv15\pmod{23}\) are nonsquares.
 This example is independently checked in the computation report.
+Its value 4p-1=667=23*29 is composite, and 23 is exactly the witness (A10.39).
 No sufficiency for Brown solutions or for all local tests is asserted.
 
 
@@ -414,7 +418,22 @@ The cumulative counts are:
 The five final pairs are \((274,167)\), \((6950,6101)\),
 \((11976,6101)\), \((66598,62927)\), and \((94389,62927)\).
 Their existing A10.1 witnesses still exclude each one.
-Exact serialization hashes are recorded in the final-round review.
+
+Reproduction (about one minute; it recomputes both baseline tables of A10.29):
+
+```sh
+uv run python scripts/arithmetic/exceptional_prime_coupling.py \
+  --start 32 --through 100000 --prime-through 1000000 \
+  --witness-through 1000 \
+  --output docs/data/a10-exceptional-prime-coupling.json
+```
+
+The output is deterministic. The report carries the SHA-256 of the script,
+of the baseline rows (`72a43949…`, the same as in A10.29), of the complete
+coupling rows (`6c406aab…`), of the prime-only rows of A10.37 (`7d9a5a87…`)
+and of the lower-distance certificate rows (`9db9ed2c…`). The fields
+`norm_pass`, `full_lift_pass` and `least_shift_witness` are taken over from
+the A10.29 table; the two coupling methods compare only the new fields.
 
 The full companion condition reduces 1517 old norm survivors to 1258,
 and reduces the 797 survivors of norm plus exceptional tests to 671.
@@ -431,9 +450,11 @@ The script also checks 6666 explicit certificates for the lower family
 through t=10000 and 30100 exact valuation identities for its 3-divisible
 branch. These finite checks supplement the unrestricted written proof.
 
-### A10.37 A fixed-cutoff counterexample using an actual factorial
+### A10.37 A Wilson pair whose least A10.1 witness exceeds 107
 
-A targeted extension found the exact Wilson pair
+No claim asserts that 107 bounds the least witness in general: A10.30 found
+that bound only for n up to 100000. A targeted extension beyond that range
+found the exact Wilson pair
 
 \[
  (n,p)=(119191,115781).
@@ -501,13 +522,105 @@ that a simultaneous witness always occurs below p: its least witness is 37.
 It is not a counterexample under the full A10.15 constraints; its Wilson
 index 17 is outside n>=32 and its companion 15 fails the norm condition.
 
+### A10.39 The even half of the norm family (heuristic)
+
+**Status:** heuristic. The derivation below was written during the merge
+review of 2026-12-09 by the reviewing Claude agent. It has a numerical check
+and no referee yet, so nothing may build on it.
+
+**Plain statement:** Assume the hypotheses H and C of A10.34 (p a prime that
+is 5 or 7 modulo 8, n at least p+2, no A10.1 witness up to n, and the
+companion criterion). For an integer j with 0 <= j <= (p-3)/2 put
+
+\[
+N_j=p(p+2)-(p-1-2j)^2=4(j+1)p-(2j+1)^2 .
+\]
+
+Then every N_j has a prime divisor q_j>n, and N_j=c_j q_j with c_j positive,
+odd and less than 4(j+1). In particular, for p>7:
+
+- 4p-1 is prime;
+- 8p-9 is prime;
+- 12p-25 is a prime, or 7 times a prime with p=5 modulo 7.
+
+A10.34 uses the differences D-x^2 with x=p-2r, which is always odd. This is
+the same family with x even, x=p-1-2j. Every actual configuration of A10.15
+satisfies H and C, so these are further necessary conditions on its
+exceptional prime.
+
+**Proof idea:**
+
+1. N_j is positive because 0<p-1-2j<p, and it is 3 modulo 4 because
+   4(j+1)p is divisible by 4 and (2j+1)^2 is 1 modulo 4. It is prime to p
+   because 0<2j+1<p.
+2. Jacobi symbol. Since N_j is 3 modulo 4, (-p/N_j)=-(p/N_j). Reciprocity
+   gives (p/N_j)(N_j/p)=(-1)^((p-1)/2), because (N_j-1)/2 is odd. Also
+   (N_j/p)=(-(2j+1)^2/p)=(-1/p)=(-1)^((p-1)/2). So (p/N_j)=1 and
+
+   \[
+   \left(\frac{-p}{N_j}\right)=-1 .
+   \]
+
+   This step holds for every odd prime p; it needs no condition modulo 8.
+3. So some prime q divides N_j to an odd power with (-p/q)=-1. If q divided
+   p+2, then (2/q)=(-p/q)=-1, C would apply at q, and the argument of A10.34
+   ("Elimination of ramified negative-character factors") would make the
+   exponent of q in D-x^2=N_j even. So q does not divide D=p(p+2). From
+   D=x^2 modulo q the number x is a unit and (-p-2/q)=(-p/q)=-1: q is an
+   A10.1 witness, and H forces q>n.
+4. Since q_j>n>p and N_j<4(j+1)p, the cofactor c_j is below 4(j+1). It is
+   odd because N_j is. Since N_j<p(p+2)<n^2, the prime q_j is unique and
+   occurs once.
+5. j=0: c_0 is 1 or 3. If 3 divides 4p-1 then p=1 modulo 3, so 3 divides
+   p+2 and (-p/3)=-1, while 4p-1=3q_0 contains 3 exactly once. Step 3
+   forbids this. So 4p-1 is prime.
+6. j=1: c_1 is 1, 3, 5 or 7. The number 8p-9 is not divisible by 3. If 5
+   divides it then p=3 modulo 5, so 5 divides p+2 and (-p/5)=-1, with 5
+   occurring exactly once: forbidden by step 3. If 7 divides it then p=2
+   modulo 7, and -p=5, -p-2=3 are both nonsquares modulo 7: a witness at
+   7<=n, against H. So 8p-9 is prime.
+7. j=2: c_2 is odd and below 12. The number 12p-25 is divisible neither by
+   3 nor (for p>5) by 5. If 11 divides it then p=3 modulo 11, and -p=8,
+   -p-2=6 are both nonsquares modulo 11, against H. If 7 divides it then
+   p=5 modulo 7 and -p=2 is a square modulo 7, which nothing above forbids.
+   So c_2 is 1 or 7.
+
+**Numerical check (not a proof):**
+
+- The committed test `test_even_norm_family_lemma` in
+  [test_exceptional_prime_coupling.py](../tests/test_exceptional_prime_coupling.py)
+  checks steps 1–3 without assuming H or C: for every odd prime p<400 and
+  every admissible j<8, the Jacobi symbol is -1, and every prime dividing
+  N_j to an odd power with (-p/q)=-1 either is an A10.1 witness or divides
+  p+2 with C failing there. It also checks the factorizations quoted below.
+- A one-off run of the same check during the review covered every odd prime
+  p<3000 and j<40 (16,683 pairs), and the residue facts of steps 5–7 for
+  every prime 11<=p<200000. Its script is not committed.
+- The conclusions of steps 5–7 cannot be tested on an instance. As for
+  A10.34, no prime 13<p<=10^6 that is 5 or 7 modulo 8 satisfies H even with
+  n=p+2: each has an A10.1 witness below p.
+- As filters on the A10.36 table (a one-off count, script not committed): of
+  the 671 pairs that pass the companion and exceptional criteria, 128 have
+  4p-1 prime and 30 of those also have 8p-9 prime. Of the five final pairs
+  of A10.36 only the two with p=62927 remain (251707 and 503407 are prime).
+  For p=167, 4p-1=667=23*29; for p=6101, 4p-1=24403=23*1061. In both cases
+  23 is the least A10.1 witness of the pair. Every pair in the table is
+  already excluded by A10.1, so this adds no finite coverage either.
+
+**What it would add:** two more necessary primes for the exceptional prime,
+eight linear forms in all with A10.34, and an explanation of why the pair
+(274,167) passes the six forms of A10.34 and still fails A10.1.
+
+**Lean:** none.
+
 
 ## Research decision and evidence boundary
 
-The final round establishes a stronger companion test, an explicit
-moving-prime mechanism and prime pattern, and a quadratic lower bound
-for a structured distance family. It also shows why the old fixed 107
-cutoff was not a universal bound. The general estimate from the first
+This note establishes a stronger companion test, an explicit
+moving-prime mechanism with six necessary primes, and a quadratic lower bound
+for a structured distance family. It also shows that the bound 107 on the
+least witness, observed for n up to 100000 in A10.30, does not persist
+beyond that range. The general estimate from the first
 norm polynomial is q<=3p-2; this alone does not force q<=n when
 p>n/2. No unrestricted exclusion of the A10.15 window is proved.
 
@@ -517,21 +630,34 @@ and (+1,-1) can multiply to (-1,-1) without either prime factor having
 the desired two signs. No such analytic inference is used here.
 
 Written proofs, computation and Lean verification have separate statuses
-in the registry. The exact final review and build record is in
-[research-review-A10-final-round-2026-12-09.md](../docs/research-review-A10-final-round-2026-12-09.md).
-A compiled auxiliary statement does not automatically formalize the
-full local classification or the reciprocity argument.
+in the claims database. The compiled Lean statement A10.32 does not
+formalize the full local classification or the reciprocity argument.
 
 ## Primary sources
 
-- Keith Conrad, *Hensel's lemma*, Theorem 2.1 and the odd-prime and
- 2-adic square-root examples: [author PDF](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf).
-- David Vogan, *Beginning number theory*, pp.3–4, Jacobi factorization
- and reciprocity: [MIT PDF](https://math.mit.edu/~dav/euclidC.pdf).
-- Steven Charlton, *Primes — Handout 3: Jacobi symbols*, Proposition 3:
- [author PDF](https://www.math.uni-hamburg.de/personen/charlton/teaching/primes_17/handout3_jacobi_symbol.pdf).
-- Andrew V. Sutherland, MIT 18.785 Lecture 17 (2015), Theorem 17.1,
- Dirichlet's theorem: [MIT PDF](https://math.mit.edu/classes/18.785/2015fa/LectureNotes17.pdf).
+None of these sources has a DOI. Each cited item was read in the linked PDF
+on 2026-12-09.
+
+- Keith Conrad, *Hensel's lemma*, expository note, University of Connecticut
+  (undated; retrieved 2026-12-09): Theorem 2.1 (simple-root lifting),
+  Example 2.9 (a unit is a square exactly when it is one modulo an odd
+  prime) and Theorem 4.5 (a 2-adic unit is a square exactly when it is 1
+  modulo 8). Used in A10.33.
+  [Author PDF](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf).
+- David Vogan, *Beginning number theory*, course note, MIT (undated;
+  retrieved 2026-12-09): pp. 3–4, definition of the Jacobi symbol by the
+  prime factorization, and its reciprocity laws. Used in A10.34 and A10.39.
+  [MIT PDF](https://math.mit.edu/~dav/euclidC.pdf).
+- Steven Charlton, *Primes — Handout 3: Jacobi symbols*, course handout,
+  Universität Hamburg (course folder `primes_17`; retrieved 2026-12-09):
+  Proposition 3 (quadratic reciprocity for Jacobi symbols). Used in A10.34
+  and A10.39.
+  [Author PDF](https://www.math.uni-hamburg.de/personen/charlton/teaching/primes_17/handout3_jacobi_symbol.pdf).
+- Andrew V. Sutherland (2015), *18.785 Number theory I, Lecture 17:
+  Dirichlet characters and primes in arithmetic progressions*, MIT lecture
+  notes, 10 November 2015: Theorem 17.1 (Dirichlet's theorem). Used in
+  A10.38.
+  [MIT PDF](https://math.mit.edu/classes/18.785/2015fa/LectureNotes17.pdf).
 
 These sources support the standard local and reciprocity tools. The
 Brocard specializations are proved in this note; they are not attributed

@@ -13,9 +13,9 @@
     "first_obstruction_exponent"
   ],
   "schema_version": 1,
-  "scope": "Necessary-condition candidates only. A least shift witness q is recorded only when q <= n; it has (-p/q)=(-p-2/q)=-1. A nonzero full-lift survivor admits all further p-adic lifts. There is no assertion of a global integer solution.",
+  "scope": "Necessary-condition candidates only. A least shift witness q is recorded only when q <= n; it has (-p/q)=(-p-2/q)=-1. A nonzero full-lift survivor admits all further p-adic lifts. The column first_obstruction_exponent is derived from a_valuation by claim A10.26 (valuation plus 3); neither algorithm measures it, so the agreement of the two tables does not test it. There is no assertion of a global integer solution.",
   "script": "scripts/arithmetic/exceptional_prime_lifting.py",
-  "source_sha256": "3b50e7f39ad0bf80815cd25fa364f0b88e1866fa861fc36d4504f6a6005ec62e",
+  "source_sha256": "8a2fba8244bd7a7c70656c05eaf2bd7a8e616f8b48635ab321597d959a777fe0",
   "summaries": {
     "extension_after_20000": {
       "complete_rows_sha256": "f013934f6f2c91bbd7b35dff70ef85f883c89243e4ceaa59f996c75ba39f55a6",

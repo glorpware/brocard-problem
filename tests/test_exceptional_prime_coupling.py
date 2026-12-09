@@ -148,3 +148,44 @@ def test_six_prime_pattern_is_not_sufficient() -> None:
     squares = {w * w % 23 for w in range(23)}
     assert -167 % 23 not in squares
     assert -169 % 23 not in squares
+
+
+def companion_criterion_holds(p: int, q: int, primes: list[int]) -> bool:
+    """Evaluate criterion C of A10.33 at a prime q dividing p+2, by square sets."""
+    exponent = dict(new["factor_trial"](p + 2, primes))[q]
+    unit = -((p + 2) // q**exponent) % q
+    return exponent % 2 == 0 and unit in {w * w % q for w in range(1, q)}
+
+
+def test_even_norm_family_lemma() -> None:
+    """Check the Jacobi identity of A10.39 and the two outcomes at each bad prime."""
+    primes = old["primes_sieve"](1000)
+    for p in primes:
+        if p == 2 or p >= 400:
+            continue
+        # Admissible j are 0..(p-3)/2, so that x = p-1-2j is positive and even.
+        for j in range(min(8, (p - 1) // 2)):
+            x = p - 1 - 2 * j
+            modulus = 4 * (j + 1) * p - (2 * j + 1) ** 2
+            assert modulus == p * (p + 2) - x * x
+            assert modulus > 0
+            assert modulus % 4 == 3
+            assert old["jacobi"](-p, modulus) == -1
+            bad_primes = [
+                q
+                for q, exponent in new["factor_trial"](modulus, primes)
+                if exponent % 2 and old["euler"](-p, q) == -1
+            ]
+            assert bad_primes
+            for q in bad_primes:
+                if (p + 2) % q == 0:
+                    assert not companion_criterion_holds(p, q, primes)
+                    continue
+                squares = {w * w % q for w in range(q)}
+                assert -p % q not in squares
+                assert (-p - 2) % q not in squares
+    # The final pairs of A10.36: p=167 and p=6101 fail at 4p-1, p=62927 passes.
+    assert new["factor_trial"](4 * 167 - 1, primes) == [(23, 1), (29, 1)]
+    assert new["factor_trial"](4 * 6101 - 1, primes) == [(23, 1), (1061, 1)]
+    for value in (4 * 62927 - 1, 8 * 62927 - 9, 8 * 167 - 9, 8 * 6101 - 9):
+        assert new["factor_trial"](value, primes) == [(value, 1)]

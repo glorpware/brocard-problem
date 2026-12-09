@@ -38,15 +38,17 @@ finite-power result is an elementary instance of the established local
 reduction of a nondegenerate quadratic critical point to a quadratic form.
 No novelty claim is made.
 
-All seven mathematical claims in this note have independently reviewed
-written proofs. A10.23–A10.25 and A10.31 are now `formalized`: the final
-round completed the integrated build and both axiom audits. A10.26–A10.28
-remain `derived`, and the two finite experiments are `computed`. See the
-[final verification record](../docs/research-review-A10-final-round-2026-12-09.md#formal-verification)
-for the exact statement boundary and the documented paging workaround.
-The continuation [A10.32–A10.38](A-exceptional-prime-coupling.md) adds
+A10.23–A10.25 and A10.31 are `formalized`: the full Lean build of the
+repository (Lean 4.24.0, pinned Mathlib) and the axiom audit passed on
+2026-12-09 with only the standard axioms. Each Lean theorem is the exact
+statement given in its section and nothing more. A10.26–A10.28 are `derived`:
+their written proofs were refereed on 2026-12-09 by a fresh Claude agent
+(recorded in the claims database). The two finite experiments A10.29 and
+A10.30 are `computed`.
+The continuation [A10.32–A10.39](A-exceptional-prime-coupling.md) adds
 the complete companion criterion, moving norm witnesses, a lower-distance
-bound, and an actual factorial counterexample to the fixed 107 cutoff.
+bound, and a Wilson pair beyond the scanned range whose least A10.1
+witness exceeds 107.
 
 ### A10.23 Exact displacement at the exceptional prime
 
@@ -87,7 +89,8 @@ algebraic implication with the exceptional-prime hypotheses left unproved.
 even. The formal statement also includes zero, using Mathlib's totalized
 convention `padicValInt p 0 = 0`, rather than the extended valuation infinity.
 
-**Proof idea:** In (6), the second factor is 2 modulo \(p\), hence a unit.
+**Proof idea:** In the product \(A=z^2(2(p+1)+p^2z^2)\) of A10.23, the second
+factor is 2 modulo \(p\), hence a unit.
 Valuations add across the product, and the first factor is a square.
 
 **Lean:** `Brocard.ExceptionalPrime.exceptional_displacement_valuation` in
@@ -97,8 +100,8 @@ test are the separately reviewed written result A10.26.
 
 ### A10.26 Complete local classification and the first failing modulus
 
-**Status:** derived; the written proof passed an independent hostile review. This section
-does not claim a Lean verification of the full classification.
+**Status:** derived; the written proof was refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database).
+This section does not claim a Lean verification of the full classification.
 
 **Plain statement:** Let \(p\) be an odd prime, and initially restrict the
 variable to \(w\in p\mathbb Z_p\). Let \(V\in\mathbb Z_p\) (in particular,
@@ -242,8 +245,8 @@ adaptive valuation test terminates for each actual candidate, without abc.
 
 ### A10.27 Exact finite images and numbers of roots
 
-**Status:** derived; the written proof passed an independent hostile review. No full
-Lean verification is claimed here.
+**Status:** derived; the written proof was refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database).
+No full Lean verification is claimed here.
 
 **Plain statement:** For every odd prime \(p\), every \(h\ge1\), and every
 target \(A\) modulo \(p^h\), the two congruences
@@ -355,8 +358,8 @@ at zero, with second derivative \(4(p+1)\) a unit. [Author's full text](https://
 
 ### A10.28 Exact finite counts and local measure
 
-**Status:** derived; the written proof passed an independent hostile review. The counts
-in this section are consequences of A10.27, rather than a scan of factorials.
+**Status:** derived; the written proof was refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database).
+The counts in this section are consequences of A10.27, rather than a scan of factorials.
 
 **Plain statement:** Let \(S_h\) be the number of target residues modulo
 \(p^h\) that are values of \(F_p\). For every odd prime \(p\) and
@@ -446,8 +449,10 @@ not distinct indices and not Brocard solutions.
 
 The companion condition requires even valuations in \(p+2\) at primes
 \(q\equiv3,5\pmod8\), as in A10.8. The two methods agree on every
-candidate's normalized unit, exact valuation, filter outcomes, first
-obstruction exponent, and least A10.1 prime witness.
+candidate's normalized unit, exact valuation, filter outcomes and least
+A10.1 prime witness. The recorded first obstruction exponent is not a
+separate observation: both methods derive it from the valuation by A10.26
+(valuation plus 3).
 
 **Method A:** sieve of Eratosthenes; forward Wilson tails \(k!\equiv-2\);
 direct products for \(n!/p\pmod{p^r}\); trial factorization for the companion
@@ -546,26 +551,32 @@ nonsingular lifts cannot supply it.
 
 ## Sources and verification scope
 
-- Keith Conrad, *Hensel's lemma*, Theorem 2.1, Remarks 2.3–2.4 and
-  Examples 2.8–2.9, pp. 1–4. The statements and finite digit-lifting proof
-  were read in the author's PDF on 2026-12-09.
+None of these sources has a DOI except the journal article. Each cited item
+was read in the linked PDF on 2026-12-09.
+
+- Keith Conrad, *Hensel's lemma*, expository note, University of Connecticut
+  (undated; retrieved 2026-12-09): Theorem 2.1 (simple-root lifting),
+  Remarks 2.3–2.4 (unique lifting at each finite level, and the version over
+  the integers) and Examples 2.8–2.9 (roots of elements of \(1+p\mathbb Z_p\);
+  a unit is a square exactly when it is one modulo an odd \(p\)), pp. 1–4.
   [Full text](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf).
-- Andrew V. Sutherland, MIT 18.782, Lecture 8 (2013), Theorem 8.4, p. 2,
-  and Theorem 8.8, p. 4. The statements were read for the equivalence
-  between roots at all finite precisions and a local root, and for
-  simple-root lifting.
+- Andrew V. Sutherland (2013), *18.782 Introduction to Arithmetic Geometry,
+  Lecture 8*, MIT lecture notes, 1 October 2013: Theorem 8.4, p. 2 (a
+  polynomial has a root in \(\mathbb Z_p\) exactly when it has one modulo
+  every power of \(p\)) and Theorem 8.8, p. 4 (Hensel's lemma).
   [Full text](https://math.mit.edu/classes/18.782/2013fa/LectureNotes8.pdf).
 - Raf Cluckers and Adriaan Herremans (2007), *The fundamental theorem of
-  prehomogeneous vector spaces modulo \(p^m\)*, Bulletin de la Société
-  Mathématique de France 135(4), Lemma 3.3, pp. 482–483. The statement
-  and the square-root change of coordinates in its proof were read as
-  prior context for the local quadratic reduction.
+  prehomogeneous vector spaces modulo \(p^m\)* (with an appendix by F. Sato),
+  Bulletin de la Société Mathématique de France 135(4), 475–494,
+  [doi:10.24033/bsmf.2543](https://doi.org/10.24033/bsmf.2543): Lemma 3.3
+  (Morse), pp. 482–483. The statement and the square-root change of
+  coordinates in its proof were read as prior context for the local
+  quadratic reduction; nothing here depends on it.
   [Author's full text](https://rcluckers.perso.math.cnrs.fr/prints/smf-bull-herr.pdf#page=9).
 
 The algebraic specializations, finite fiber counts, and coefficient measures
 are proved in this note. They are not quoted as theorems about factorials
-from any of these sources. An independent AI hostile referee passed
-A10.23–A10.28 and A10.31. The coefficient domain in A10.26 was explicitly extended to
-\(\mathbb Z_p\). The exact Lean and computation verification scope is recorded
-in the [research review](../docs/research-review-A10-2026-12-09.md). Compiled
-auxiliary statements do not automatically verify the full written classification.
+from any of these sources. The coefficient domain in A10.26 is
+\(\mathbb Z_p\), which the measure statement of A10.28 needs. The compiled
+Lean statements cover A10.23–A10.25 and A10.31 only; they do not verify the
+full written classification A10.26–A10.28.

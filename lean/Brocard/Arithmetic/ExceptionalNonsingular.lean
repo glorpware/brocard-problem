@@ -5,7 +5,10 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 
 /-!
-Claim A10.31: nonsingular exceptional-prime candidates survive every power of the same prime.
+Claim A10.31: let p be an odd prime and A, a integers with p not dividing a and
+2a² ≡ A (mod p). Then for every k ≥ 0 there is an integer z ≡ a (mod p) with
+z²(2(p + 1) + p²z²) ≡ A (mod p^k). So no higher power of the same prime rejects a
+nonsingular third-digit survivor.
 The proof uses integer polynomial Taylor expansion to construct finite Hensel lifts.
 -/
 
