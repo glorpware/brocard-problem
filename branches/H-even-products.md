@@ -17,6 +17,13 @@ The eight lengths listed in H3.8 were already asserted there; length eighteen
 is treated separately below. The work here supplies evidence and reusable
 verification; it makes no novelty claim.
 
+H3.9–H3.12 are formalized in pinned Lean 4.24.0: the reusable square-bracketing
+lemma and the complete classifications for lengths twelve, ten and sixteen.
+The full project build and axiom audits passed, including every private
+theorem. The uniform bound, the other fixed-length classifications and the
+denominator refinement retain reviewed written-proof status. See the
+[research and verification record](../docs/research-h3-2026-12-09.md).
+
 ## Relation to the existing results and literature
 
 The length-four identity is exceptional:

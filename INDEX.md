@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 255 |
+| formalized | 259 |
 | published | 6 |
 | derived | 33 |
 | computed | 26 |
-| heuristic | 328 |
+| heuristic | 324 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -384,10 +384,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H3.6**](branches/H-variants.md) Finitely many starts for each k ≥ 5 (`heuristic`)
     - [**H3.7**](branches/H-even-products.md) Uniform effective bound for even products (`derived`)
     - [**H3.8**](branches/H-even-products.md) Certified exclusions at eight even lengths (`derived`)
-    - [**H3.9**](branches/H-even-products.md) Scaled square-bracket certificates (`heuristic`) — Lean: `Brocard.Windows.not_square_of_scaled_bracket` (draft)
-    - [**H3.10**](branches/H-even-products.md) Length twelve: no positive starts (`heuristic`) — Lean: `Brocard.Windows.twelve_no_solution` (draft)
-    - [**H3.11**](branches/H-even-products.md) Length ten: no positive starts (`heuristic`) — Lean: `Brocard.Windows.ten_no_solution` (draft)
-    - [**H3.12**](branches/H-even-products.md) Length sixteen: no positive starts (`heuristic`) — Lean: `Brocard.Windows.sixteen_no_solution` (draft)
+    - [**H3.9**](branches/H-even-products.md) Scaled square-bracket certificates (`formalized`) — Lean: `Brocard.Windows.not_square_of_scaled_bracket` (built)
+    - [**H3.10**](branches/H-even-products.md) Length twelve: no positive starts (`formalized`) — Lean: `Brocard.Windows.twelve_no_solution` (built)
+    - [**H3.11**](branches/H-even-products.md) Length ten: no positive starts (`formalized`) — Lean: `Brocard.Windows.ten_no_solution` (built)
+    - [**H3.12**](branches/H-even-products.md) Length sixteen: no positive starts (`formalized`) — Lean: `Brocard.Windows.sixteen_no_solution` (built)
     - [**H3.18**](branches/H-even-products.md) Independent finite checks for eight even lengths (`computed`)
     - [**H3.19**](branches/H-even-products.md) Residue-aware polynomial square certificate (`derived`)
     - [**H3.20**](branches/H-even-products.md) Length eighteen: no positive starts (`derived`)

@@ -54,9 +54,12 @@ for verification scope and reproduction commands.
   certificates and two independent finite checks give no positive starts at
   lengths 10, 12, 14, 16, 18, 20, 24, 28 and 32. Keeping the denominator's
   residue reduces the length-18 calculation from an interval of roughly 153
-  billion starts to 28,879,693 explicit exceptions. Lengths 22, 26 and 30
+  billion starts to 28,879,693 explicit exceptions. The complete classifications
+  for lengths 10, 12 and 16 also have Lean proofs; the pinned project build
+  and full axiom audit passed. Lengths 22, 26 and 30
   remain incomplete. These results concern fixed lengths; they do not settle
   Brocard with unbounded length. [Proofs and verification](branches/H-even-products.md)
+  · [Run record and reproduction](docs/research-h3-2026-12-09.md)
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
