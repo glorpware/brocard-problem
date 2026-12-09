@@ -625,3 +625,7 @@ powers (especially the dyadic one), with simultaneous size
 constraints; a result on the specific target residue rather
 than a global uniform law would be needed. This note does not
 assume or prove that support excludes the required target.
+
+## Further continuation: exact reconstruction
+
+[Exact prefix reconstruction and full dyadic support](I4-full-depth-support.md) gives an exact CRT reconstruction theorem at the cube-root prime cutoff, together with complete finite prefix reconstructions and shifted-lattice certificates for the full dyadic divisor condition. The new proof is not yet independently refereed or Lean-verified; registry statuses are preserved.
