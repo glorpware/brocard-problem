@@ -8,9 +8,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 6 |
 | derived | 112 |
-| computed | 47 |
-| heuristic | 328 |
-| conjecture | 8 |
+| computed | 48 |
+| heuristic | 330 |
+| conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
 
@@ -204,8 +204,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.34**](branches/A-exceptional-prime-coupling.md) Moving norm witnesses force six prime values (`derived`)
     - [**A10.35**](branches/A-exceptional-prime-coupling.md) Quadratic bound for square-minus-one lower distances (`derived`)
     - [**A10.36**](branches/A-exceptional-prime-coupling.md) Two-method comparison of the coupled conditions (`computed`)
-    - [**A10.37**](branches/A-exceptional-prime-coupling.md) An actual factorial counterexample to the fixed 107 cutoff (`computed`)
+    - [**A10.37**](branches/A-exceptional-prime-coupling.md) A Wilson pair whose least A10.1 witness exceeds 107 (`computed`)
     - [**A10.38**](branches/A-exceptional-prime-coupling.md) No fixed finite shift-prime list is uniform (`derived`)
+    - [**A10.39**](branches/A-exceptional-prime-coupling.md) Even half of the norm family: 4p−1 and 8p−9 prime (`heuristic`)
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)
@@ -228,6 +229,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A11.19**](branches/A-dyadic-squarefree.md) Growing profiles from primes in short intervals without a delta loss (`derived`)
     - [**A11.20**](branches/A-dyadic-squarefree.md) Many lower-band prime witnesses for every nonempty factorial product (`derived`)
     - [**A11.21**](branches/A-dyadic-squarefree.md) Independent exact dyadic profile tables (`computed`)
+    - [**A11.22**](branches/A-dyadic-squarefree.md) All dyadic profiles occur in the lower prime band for n up to 60000 (`computed`)
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
@@ -247,6 +249,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.12**](branches/B-quadratic-probes.md) Polynomial Jacobi probes specialize at minus one (`derived`)
     - [**B3.13**](branches/B-quadratic-probes.md) Simultaneous failures of Wilson and quadratic probes (`heuristic`)
     - [**B3.14**](branches/B-quadratic-probes.md) A finite comparison of moving quadratic and Wilson probes (`computed`)
+    - [**B3.15**](branches/B-witness-scales.md) Dirichlet GRH (`conjecture`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
@@ -375,6 +378,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E1.41**](branches/E-abc-cutoffs.md) The upper half of the primes can be discarded at zero cost (`derived`)
     - [**E1.42**](branches/E-abc-numerical-hypotheses.md) Height obstructions for the direct subspace and quadratic Pell encodings (`heuristic`)
     - [**E1.43**](branches/E-conditional-abc.md) Announced explicit rational abc inequality (Alpöge, December 2026) (`conjecture`)
+    - [**E1.44**](branches/E-abc-numerical-hypotheses.md) The abc inequality at exponent two with constant one (`conjecture`)
+    - [**E1.45**](branches/E-abc-numerical-hypotheses.md) Exponent two with constant one would settle the classification (`heuristic`)
   - [**E2**](branches/E-geometry.md) S-unit equations (`heuristic`)
   - [**E3**](branches/E-geometry.md) Frey elliptic curves (`heuristic`)
     - [**E3.1**](branches/E-factorial-conductors.md) Minimum conductor at the factorial j-invariant (`derived`)
