@@ -5,8 +5,8 @@ Standard library only:
     python frontier_search.py
 
 It writes frontier.csv (one witness prime per index), primes.json (Pratt certificates)
-and primes.csv (the same certificates as a table). No script in the repository checks
-the output now, so claim I5.1 is heuristic.
+and primes.csv (the same certificates as a table). The independent verifier
+scripts/modular/frontier_cover.py checks the same interval from the witness-prime list.
 """
 
 # --- Imports --- #

@@ -16,3 +16,5 @@ todo: referee B5.1,B5.7,B6.1; formalize matrix from legendreSym
 B5.11 h #classes of sf(b) <= |C/(2C+C[2]+S_n)|; only n=58 survives to 100
 B8.28 derived: a prefix of odd-exponent blocks recovers the possible omitted cofactor. Prime cutoff n^o(1); .30/.31 leave n=7 through 10000. ai/B8.md
 sub-digests: ai/B7.md B8.md
+B3.9–11: (D−1)/2 fixed-width coefficient; GRH logarithmic first moment c/2; individual prime ≤3(log(n!+1))². See B-witness-scales.md.
+B3.12–14: polynomial Jacobi probes, simultaneous blind spots and finite union; B-quadratic-probes.md.

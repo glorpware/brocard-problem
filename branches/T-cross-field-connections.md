@@ -55,6 +55,8 @@ $c>0$ would already suffice. Mulder, Sterner and van Woerden obtain
 $\log H(B)\sim2e\sqrt B$ **assuming their Heuristic 3.1**. That estimate would
 meet the threshold, with no explicit integer cutoff. [Pasten, Corollary 1.5](https://arxiv.org/pdf/2312.03566#page=3) · [Mulder, Sterner and van Woerden, Theorem 1.1 and Heuristic 3.1](https://doi.org/10.1007/s40993-026-00821-3)
 
+The [complete smooth-neighbour catalogue experiment](T-smooth-profiles.md) tests which factorial valuations survive after removing the height equality.
+
 ## T2 — The prescribed point on a Mordell curve
 
 Write $n!=d u^3$ uniquely with $d,u>0$ and $d$ cube-free, by reducing each

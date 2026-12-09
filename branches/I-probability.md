@@ -163,7 +163,10 @@ scale v − u = 1 (G12).
 
 ## I5 Exact exclusions
 
-I5.1 (heuristic, scripts removed 2026-12-07): no n with 10¹⁵ < n ≤ 10¹⁵ + 10000 solves the
-equation. For each, a prime p > n has n! + 1 a nonsquare modulo p; 14 primes cover all
-10,000. The certificates were generated here and checked by two independent programs.
-Excluding everything up to that point also uses the unverified search report to 10¹⁵ (P2).
+I5.1 (computed): fourteen witness primes cover every index $10^{15}<n\le10^{15}+10000$.
+The original generator and an independent Jacobi/trial-division verifier agree on the interval.
+An exhaustive subset check finds a cover of twelve among the fourteen supplied primes.
+The earlier interval ending at $10^{15}$ has the separate P2 evidence status.
+[Certificate, second method and reproduction](B-witness-scales.md#finite-checks)
+
+[Independent Wilson character patterns](I-wilson-blocks.md)

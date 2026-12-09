@@ -132,9 +132,13 @@ import Brocard.Generalized.UpperWilson
 import Brocard.Generalized.ValuationLock
 import Brocard.Geometry.AbcFiniteness
 import Brocard.Geometry.AbcPowerGap
+import Brocard.Geometry.AdjacentRadicalExcess
+import Brocard.Geometry.AnnouncedAbcCutoff
 import Brocard.Geometry.ExplicitAbcBound
 import Brocard.Geometry.ExplicitAbcClassification
 import Brocard.Geometry.FactorialAbcThreshold
+import Brocard.Geometry.FactorialFreyIdentities
+import Brocard.Geometry.FactorialRadicalMass
 import Brocard.Geometry.FixedPowerGap
 import Brocard.Geometry.NearestPowerSquares
 import Brocard.Geometry.PrimorialAbcClassification

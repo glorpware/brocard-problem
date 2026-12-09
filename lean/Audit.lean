@@ -48,6 +48,7 @@ import Brocard
 #print axioms Brocard.ExactMultiplier.factorial_impostor
 #print axioms Brocard.ExactMultiplier.gap
 #print axioms Brocard.ExactMultiplier.sharp_at_six
+#print axioms Brocard.FactorialFrey.squarefree_twist_invariants
 #print axioms Brocard.FactorialWindow.kernel_square_mod_multiple
 #print axioms Brocard.FactorialWindow.normalize_quadratic_window
 #print axioms Brocard.FactorialWindow.offset_square_mod
@@ -219,6 +220,7 @@ import Brocard
 #print axioms Brocard.Windows.square_multiplier_lower
 #print axioms Brocard.Windows.triple_slice
 #print axioms Brocard.Windows.two_bracket
+#print axioms Brocard.adjacent_radical_excess
 #print axioms Brocard.binary_character_linearization
 #print axioms Brocard.composite_dvd_factorial
 #print axioms Brocard.composite_offset_window
@@ -254,6 +256,8 @@ import Brocard
 #print axioms Brocard.shared_divisor_divides_index
 #print axioms Brocard.sharp_primorial_window
 #print axioms Brocard.solution_iff_consecutive
+#print axioms Brocard.solution_mul_lt_of_announced_rational_abc
 #print axioms Brocard.tendsto_log_nearestPowerGap_of_abc
+#print axioms Brocard.tendsto_log_simplePrimeProduct_factorial_add_one_of_abc
 #print axioms Brocard.wilson_offset_square_iff
 #print axioms Brocard.window_counterexample_462915

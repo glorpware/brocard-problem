@@ -94,3 +94,5 @@ satisfy $m^2\equiv-w^2\pmod p$. Dividing by the nonzero square $w^2$
 would make $-1$ a square modulo $p$, which is impossible for these primes.
 
 Lean: `Brocard.modular_negative_square_excludes`. [Proof source](../lean/Brocard/Problem/ModularInterval.lean)
+
+[Dependency tree for exact classification](../docs/brocard-proof-tree.md)
