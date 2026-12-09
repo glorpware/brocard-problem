@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Brocard.Generalized.ValuationLock
 
 /-!

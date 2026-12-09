@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Order.Basic
 import Brocard.Distances.DifferenceIdentity
 
 /-!

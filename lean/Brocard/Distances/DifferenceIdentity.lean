@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Algebra.GroupWithZero.Nat
+import Mathlib.Tactic.Common
 
 /-!
 Claim M4.1: F + p = b^i and F·R + p = b^(i+d) give F·(R−1) = b^i·(b^d − 1).

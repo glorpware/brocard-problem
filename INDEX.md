@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 259 |
+| formalized | 266 |
 | published | 6 |
-| derived | 85 |
-| computed | 32 |
-| heuristic | 324 |
+| derived | 92 |
+| computed | 35 |
+| heuristic | 323 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -601,7 +601,23 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**M4.6**](branches/M-distances.md) Smooth bases: first index below 4Pq (`formalized`) — Lean: `Brocard.CommonBase.smooth_base_pair_cutoff` (built)
     - [**M4.7**](branches/M-distances.md) Polynomial bound (`formalized`) — Lean: `Brocard.CommonBase.smooth_base_pair_square_cutoff` (built)
     - [**M4.8**](branches/M-distances.md) Powers of two, complete (`formalized`) — Lean: `Brocard.CommonBase.binary_positive_pairs` (built)
-    - [**M4.9**](branches/M-distances.md) All repeated pairs for 100-smooth bases (`heuristic`)
+    - [**M4.9**](branches/M-distances.md) All repeated pairs for 100-smooth bases (`computed`)
+    - [**M4.10**](branches/M-smooth-base-classification.md) Exact unitary-divisor reduction (`formalized`) — Lean: `Brocard.CommonBase.shared_shift_iff_unitary` (built)
+    - [**M4.11**](branches/M-smooth-base-classification.md) Recover the first power from exact base support (`formalized`) — Lean: `Brocard.CommonBase.recover_power_from_support` (built)
+    - [**M4.12**](branches/M-smooth-base-classification.md) All positive pairs for 3-smooth bases (`formalized`) — Lean: `Brocard.CommonBase.three_smooth_positive_pairs` (built)
+    - [**M4.13**](branches/M-smooth-base-classification.md) Monotone rough-factorial tail certificate (`derived`)
+    - [**M4.14**](branches/M-smooth-base-classification.md) All positive pairs for 500-smooth bases (`computed`)
+    - [**M4.15**](branches/M-smooth-base-classification.md) Prime-support growth for repeated factorial shifts (`derived`)
+    - [**M4.16**](branches/M-smooth-base-classification.md) Eventual uniqueness of the common shift under abc (`derived`)
+    - [**M4.17**](branches/M-smooth-base-classification.md) Canonical primitive-base descriptions (`derived`)
+    - [**M4.18**](branches/M-unrestricted-gap-classification.md) Exponent-gap barrier for unrestricted bases (`formalized`) — Lean: `Brocard.CommonBase.positive_shift_exponent_multiplier_bound` (built)
+    - [**M4.19**](branches/M-unrestricted-gap-classification.md) Squarefree obstruction from incompatible factorial valuations (`formalized`) — Lean: `Brocard.CommonBase.squarefree_valuation_obstruction` (built)
+    - [**M4.20**](branches/M-unrestricted-gap-classification.md) Weighted prime-valuation obstruction with arbitrary amplification (`formalized`) — Lean: `Brocard.CommonBase.weighted_valuation_obstruction` (built)
+    - [**M4.21**](branches/M-unrestricted-gap-classification.md) Effective finite index bound for every bounded gap (`derived`)
+    - [**M4.22**](branches/M-unrestricted-gap-classification.md) Unconditional asymptotic growth of the index gap (`derived`)
+    - [**M4.23**](branches/M-unrestricted-gap-classification.md) Complete unrestricted-base classification through gap 100 (`computed`)
+    - [**M4.24**](branches/M-unrestricted-gap-classification.md) Exact power-difference bracket and exponent bound (`formalized`) — Lean: `Brocard.CommonBase.power_difference_bracket` (built)
+    - [**M4.25**](branches/M-unrestricted-gap-classification.md) Complete factorization-free enumeration of common shifts (`derived`)
   - [**M5**](branches/M-distances.md) Squares above and beside n! (`heuristic`)
     - [**M5.1**](branches/M-distances.md) Square window through 5000 (`computed`)
     - [**M5.2**](branches/M-distances.md) Power-saving counts of near squares (`heuristic`)

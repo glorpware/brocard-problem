@@ -95,6 +95,13 @@ import Brocard.Distances.DifferenceIdentity
 import Brocard.Distances.DifferenceValuation
 import Brocard.Distances.IndexSpan
 import Brocard.Distances.LinearSlopeCeiling
+import Brocard.Distances.M4GapBounds
+import Brocard.Distances.M4PowerBracket
+import Brocard.Distances.M4SquarefreeObstruction
+import Brocard.Distances.M4SupportRecovery
+import Brocard.Distances.M4ThreeSmoothPairs
+import Brocard.Distances.M4UnitaryReduction
+import Brocard.Distances.M4WeightedObstruction
 import Brocard.Distances.PrimaryPartBound
 import Brocard.Distances.PrimeInMultiplier
 import Brocard.Distances.SevenFactorialBound

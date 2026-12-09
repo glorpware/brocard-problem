@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Nat.Choose.Basic
 import Brocard.Distances.PrimeInMultiplier
 
 /-!
