@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
+| derived | 36 |
+| computed | 26 |
 | heuristic | 326 |
 | conjecture | 7 |
 | refuted | 1 |
@@ -187,6 +187,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.20**](branches/A-arithmetic.md) No square among m+1 … m+14 (`heuristic`)
     - [**A10.21**](branches/A-arithmetic.md) Rarity of the exceptional prime (`heuristic`)
     - [**A10.22**](branches/A-arithmetic.md) Bounds for general shifts (`heuristic`)
+    - [**A10.23**](branches/A-exceptional-prime-lifting.md) Exact exceptional-prime displacement (`derived`) — Lean: `Brocard.ExceptionalPrime.exceptional_factorial_expansion` (draft)
+    - [**A10.24**](branches/A-exceptional-prime-lifting.md) Third digit for close lower squares (`derived`) — Lean: `Brocard.ExceptionalPrime.lower_square_third_digit` (draft)
+    - [**A10.25**](branches/A-exceptional-prime-lifting.md) Exact valuation of the exceptional displacement (`derived`) — Lean: `Brocard.ExceptionalPrime.exceptional_displacement_valuation` (draft)
+    - [**A10.26**](branches/A-exceptional-prime-lifting.md) Complete exceptional-prime local criterion (`derived`)
+    - [**A10.27**](branches/A-exceptional-prime-lifting.md) Quartic images and fibers equal twice-square fibers (`derived`)
+    - [**A10.28**](branches/A-exceptional-prime-lifting.md) Exact coefficient counts and local measure (`derived`)
+    - [**A10.29**](branches/A-exceptional-prime-lifting.md) Independent exceptional-prime comparison through 100000 (`computed`)
+    - [**A10.30**](branches/A-exceptional-prime-lifting.md) Existing shift tests cover every scanned Wilson candidate (`computed`)
+    - [**A10.31**](branches/A-exceptional-prime-lifting.md) Nonsingular candidates lift to every finite precision (`derived`) — Lean: `Brocard.ExceptionalPrime.exceptional_nonsingular_lifts` (draft)
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)

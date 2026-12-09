@@ -162,6 +162,17 @@ for verification scope and reproduction commands.
   uses the q = 3 case of Lean-checked A8.29–A8.30; the unrestricted conjecture remains open.
 
 - **Open:** the exact classification under the working hypothesis, and unconditional finiteness.
+- **Exceptional-prime local classification (A10).** For a square close below a
+  hypothetical Brocard root, the forced prime has a complete local criterion,
+  including singular lifts and the first modulus that can fail. The normalized
+  quartic has exactly the same residue images and root counts as twice a square.
+  Two independent scans through n = 100000 agree on 4326 Wilson candidates,
+  1517 after the companion condition and 797 after the full local test. All are
+  already excluded by existing shift tests, so this gives no increased finite
+  coverage. The written proofs passed independent review; formalization remains
+  pending the integrated build and axiom audit.
+  [Proofs, formal statements and limits](branches/A-exceptional-prime-lifting.md)
+
 - **Other Lean results:** for n ≥ 32 a square below
   the root m cannot be closer than n/2 + 1 unless at distance 0 or 1 (A10.16); two
   exclusion criteria from primes near 2n (B7.2; that each applies infinitely often is
