@@ -199,9 +199,13 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
   comparison, and Dickman profile for every fixed polynomial gcd window.
   [Definitions, proofs and evidence](N4-factorial-gcd-spectrum.md).
 - N4.13: auxiliary scalar inequality supplied as an unbuilt Lean draft.
-- N4.4 remains unreviewed: its joint law for shift size and gcd at the natural
-  large scale was not investigated in the gcd-spectrum run. None of the counting
-  results decides whether t = 1 occurs.
+- N4.4, N4.14–N4.16 (heuristic, written proofs awaiting independent referee):
+  joint limit of logarithmic shift size and gcd, negative mixed covariance,
+  positive analytic signed density, and an independent conditional sign law
+  in small-gcd windows. N4.17 (computed): exact local moments and all
+  gcd/ratio records through n=24. N4.18: unbuilt scalar Lean draft.
+  [Joint-law continuation](N4-factorial-gcd-joint-law.md). Neither the count
+  nor the limit results decide whether t = 1 occurs.
 - N4.5 (unreviewed): which powers of n! are hypotenuses squared.
 - N4.6 (heuristic, scripts removed 2026-12-07), N4.7: for a random point on x² + y² =
   (n!)², the direction and the size of the reduced triangle become independent.

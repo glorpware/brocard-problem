@@ -8,5 +8,6 @@ h(paper): N1.9 D4>11n^2/9 .10 D6; 4|k,6|k in n^2 only 4!-8,6!+9; .11 even k>n^2/
 h: N2.12(Erdos-Selfridge unread) N3.6 .7 .9 .10 N4.4-.5 .7
 D: N4.2-.3 elementary small gcd law; N4.8-.12 exact spectrum, sharp n²/25, smooth comparison/Dickman; ai/N4.md
 N4.13 Lean scalar draft, unbuilt; no new formalization
+h N4.4,.14-.16 joint log shift/gcd limit, negative mixed covariance, analytic signed density, small-gcd conditional sign law; C .17 exact ratios/moments; .18 Lean draft; ai/N4.md
 blocked: G19 norm field forgets integrality
 todo: referee N1.9-.11 (rest on H1.11,H1.12,M3.4,M1.9)

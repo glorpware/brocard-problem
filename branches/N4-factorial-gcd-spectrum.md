@@ -479,8 +479,10 @@ a Brocard solution.
 
 The independent active I4 work studies logarithmic sizes and local laws
 under sampling of coprime splits. This investigation does not reproduce
-that analysis. The earlier N4.4 joint law at its natural large scale and
-N4.5–N4.7 about sums of two squares remain outside the scope of this run.
+that analysis. The earlier N4.4 joint law at its natural large scale was outside the scope
+of this initial run; see the [joint-law continuation](N4-factorial-gcd-joint-law.md)
+for its subsequent written proof and finite checks. N4.5–N4.7 about sums of
+two squares remain outside both runs.
 The sharpness family shows exactly where a new prime-square layer must be
 included in a larger exact formula. The uniform smooth-number bound remains
 valid there, but relative asymptotics for growing exponents would require

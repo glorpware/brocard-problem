@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 36 |
-| computed | 25 |
-| heuristic | 324 |
+| computed | 26 |
+| heuristic | 328 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -614,7 +614,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.1**](branches/N4-factorial-gcd-spectrum.md) Reproduced factorial gcd counts and boundary cases (`computed`)
     - [**N4.2**](branches/N4-factorial-gcd-spectrum.md) Counts by gcd, all n (`derived`)
     - [**N4.3**](branches/N4-factorial-gcd-spectrum.md) Chance of a small gcd (`derived`)
-    - [**N4.4**](branches/N-side-problems.md) Joint limit of shift size and gcd (`heuristic`)
+    - [**N4.4**](branches/N4-factorial-gcd-joint-law.md) Joint limit of shift size and gcd (`heuristic`)
     - [**N4.5**](branches/N-side-problems.md) Which powers of n! are sums of two positive squares (`heuristic`)
     - [**N4.6**](branches/N-side-problems.md) Primitive hypotenuses through 10! (`heuristic`)
     - [**N4.7**](branches/N-side-problems.md) Direction and reduction become independent (`heuristic`)
@@ -624,6 +624,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.11**](branches/N4-factorial-gcd-spectrum.md) Uniform comparison of gcd multiplicities with smooth integers (`derived`)
     - [**N4.12**](branches/N4-factorial-gcd-spectrum.md) Dickman law and conditional uniformity in polynomial gcd windows (`derived`)
     - [**N4.13**](branches/N4-factorial-gcd-spectrum.md) Auxiliary quadratic versus power-of-three inequality (Lean draft) (`heuristic`) — Lean: `Brocard.GcdSpectrum.band_growth` (draft)
+    - [**N4.14**](branches/N4-factorial-gcd-joint-law.md) Finite mixed moments and negative limiting dependence (`heuristic`)
+    - [**N4.15**](branches/N4-factorial-gcd-joint-law.md) Analytic positive density of the joint signed limit (`heuristic`)
+    - [**N4.16**](branches/N4-factorial-gcd-joint-law.md) Conditional small-gcd sign law and asymptotic independence (`heuristic`)
+    - [**N4.17**](branches/N4-factorial-gcd-joint-law.md) Exact local moment and conditional factor-ratio checks (`computed`)
+    - [**N4.18**](branches/N4-factorial-gcd-joint-law.md) Scalar termwise weight loss (Lean draft) (`heuristic`) — Lean: `Brocard.GcdJoint.weight_loss` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

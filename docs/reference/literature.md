@@ -325,3 +325,9 @@ For task 14 (E1.6):
 - L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
+
+### Inputs for N4 joint-law continuation (2026-12-09)
+
+- L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected; theta asymptotic and band counts follow by partial summation. [Statement](https://dlmf.nist.gov/27.2.E3).
+- L125, Vose (1988), publisher record located; download inaccessible, full text not read and not used. [DOI](https://doi.org/10.4064/aa-50-2-203-209).
+- N4.16 inherits the fixed-parameter smooth-number estimate through N4.12. See the joint-law chapter for proof scope and remaining review.

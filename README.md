@@ -48,6 +48,16 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Joint logarithmic shift/gcd law (N4.4, N4.14–N4.16; written, unreviewed).**
+  Under uniform positive-representation sampling the natural joint limit is a
+  dependent pair of prime-weighted uniform series, with negative mixed covariance
+  and positive analytic signed density. Conditioning on any admissible gcd mixture
+  bounded by T with log T=o(n) instead gives a fair-sign limit. At every fixed
+  polynomial gcd window the normalized gcd and shift are asymptotically independent.
+  N4.17 compares 316,712 exact gcd/ratio records and finite rational moments.
+  These results do not detect the shift t=1.
+  [Proof attempts and checks](branches/N4-factorial-gcd-joint-law.md)
+
 - **Gcd counts for factorial differences of squares (N4, derived).** The exact
   number of positive representations $n!=m^2-t^2$ with each prescribed gcd is
   determined by the prime support of $n!/g^2$ and a parity condition. An elementary
