@@ -1,7 +1,8 @@
 # M4 final round: unrestricted bases and bounded index gaps
 
 Research notes, 9 December 2026. These are written mathematical deductions;
-their review and formal-verification status are recorded separately. No novelty
+their status is recorded in the claims database, and sections 2 to 4 were
+refereed on 2026-12-09 by a fresh Claude agent. No novelty
 claim is made. All statements in this file are unconditional unless a hypothesis
 is explicitly displayed; none uses abc.
 
@@ -355,7 +356,9 @@ M4.15 required the largest base prime \(P\) to grow at least on the scale
 to grow on that scale, without placing any ceiling on the base primes.
 Since M4.4 supplies a base prime greater than \(t\), (22) also implies the
 same largest-prime necessary condition. It does not imply the stronger
-short-gap claim \(t\ge(1-o(1))n\).
+short-gap claim \(t\ge(1-o(1))n\). It does make the short-gap clause of the
+earlier notes empty: by (21) no sequence of solutions with \(n\to\infty\) has
+\(t=o(n/\log n)\).
 
 These are exclusion bounds, not existence results. They show that every fixed
 gap admits an effectively finite search over the smaller index, after which

@@ -39,8 +39,7 @@ def test_polynomial_inverse_boundaries() -> None:
             threshold = base**exponent - base
             assert PRIMARY["inverse_power_difference"](threshold, exponent) == base
             assert (
-                PRIMARY["inverse_power_difference"](threshold + 1, exponent)
-                == base + 1
+                PRIMARY["inverse_power_difference"](threshold + 1, exponent) == base + 1
             )
     for exponent in [2, 3, 7, 31]:
         for base in [2**80 + 257, 10**60 + 1]:
@@ -48,8 +47,7 @@ def test_polynomial_inverse_boundaries() -> None:
             assert PRIMARY["inverse_power_difference"](threshold - 1, exponent) == base
             assert PRIMARY["inverse_power_difference"](threshold, exponent) == base
             assert (
-                PRIMARY["inverse_power_difference"](threshold + 1, exponent)
-                == base + 1
+                PRIMARY["inverse_power_difference"](threshold + 1, exponent) == base + 1
             )
 
 

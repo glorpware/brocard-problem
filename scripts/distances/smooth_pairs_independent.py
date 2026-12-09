@@ -105,20 +105,6 @@ def common_base_representations(
     ]
 
 
-def support_checksum(supports: list[Support]) -> str:
-    """Hash the sorted (n,t,Q) support candidates in a reproducible encoding."""
-    encoded = json.dumps(sorted(supports), separators=(",", ":")).encode("ascii")
-    return hashlib.sha256(encoded).hexdigest()
-
-
-def support_transcript_checksum(supports: list[Support]) -> str:
-    """Hash the sorted support transcript shared by the independent runs."""
-    checksum = hashlib.sha256()
-    for n, gap, first_power in sorted(supports):
-        checksum.update(f"{n},{gap},{first_power}\n".encode("ascii"))
-    return checksum.hexdigest()
-
-
 def scan(prime_bound: int) -> dict[str, object]:
     """Enumerate the complete smooth-base family using exact finite bounds."""
     if prime_bound < 2:

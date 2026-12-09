@@ -9,7 +9,7 @@ base using divisors of their exponent gcd. All decisions use integers.
 
 The unitary-divisor method specializes Dubickas--Sha (2018), Section 4.5,
 Algorithm 1, DOI 10.4171/rmi/1043; the factorial cutoff and support filters
-are proved in docs/m4-theory-notes.md.
+are proved in docs/research/M4-theory-notes.md.
 
 Usage: python scripts/distances/smooth_pairs.py --prime-bound 100
 The JSON output is reproducible and contains the complete solution tuples.

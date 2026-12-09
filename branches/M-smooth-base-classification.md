@@ -22,9 +22,12 @@ Dubickas--Sha (2018), Section 4.5, Algorithm 1. Here it is specialized to
 factorial differences, bounded prime support, and exact factorial tail bounds.
 No novelty claim is made for that general algorithm.
 
-[Complete written proofs and primary sources](../docs/m4-theory-notes.md)
-give the arguments behind the statements below. Evidence statuses are recorded
-in [the claim registry](../claims.sql) and [the research review](../docs/research-review-M4-2026-12-09.md).
+[Complete written proofs and primary sources](../docs/research/M4-theory-notes.md)
+give the arguments behind the statements below. Statuses and reviews are recorded
+in [the claims database](../claims.sql). The written proofs of M4.13 and
+M4.15--M4.17 were refereed on 2026-12-09 by a fresh Claude agent. The Lean
+declarations named below are part of the full build of 2026-12-09, which
+passed with the standard axioms only.
 The Python classifications and the full Lean classification are distinguished
 explicitly; none of these statements classifies all solutions of Brocard's
 equation.
@@ -122,10 +125,10 @@ Removing additional allowed primes only makes that part smaller.
 The integer sequence \(C_P(n!)\) is nondecreasing. Meanwhile every bounded
 candidate satisfies \(R\le(N+T-1)^T\), so the displayed certificate
 contradicts the strict inequality \(C_P(n!)<R-1\) throughout the tail.
-See [the full proof](../docs/m4-theory-notes.md#3-exact-factorial-filters-and-a-terminating-search).
+See [the full proof](../docs/research/M4-theory-notes.md#3-exact-factorial-filters-and-a-terminating-search).
 
-This is a reviewed written argument. The Python scripts evaluate its
-certificate integers exactly; there is no extrapolation from numerical trends.
+This is a written argument, refereed on 2026-12-09. The Python scripts evaluate
+its certificate integers exactly; there is no extrapolation from numerical trends.
 
 ### M4.14 Complete computation for 500-smooth bases
 
@@ -176,10 +179,31 @@ uv run python scripts/distances/smooth_pairs.py --prime-bound 500
 uv run python scripts/distances/smooth_pairs_independent.py --prime-bound 500
 ```
 
-The [compact computation record](../docs/certificates/M4-smooth-bases.json)
-contains the exact tail integers and both outputs at all three bounds. This
-classification has `computed` status. Its full 500-smooth enumeration has not
+The [compact computation record](../docs/data/m4-smooth-bases.json)
+contains the exact tail integers and both outputs at all three bounds. A rerun
+of both programs at all three bounds on 2026-12-09 reproduced every value in it.
+This classification has `computed` status. Its full 500-smooth enumeration has not
 been checked in Lean; the complete Lean result is M4.12 for prime bound 3.
+
+What the two programs share: they are two implementations of one method. Both
+use the unitary-divisor reduction M4.10--M4.11, the bounds \(n<8P^2\) and
+\(t<P\) from M4.7 and M4.4, the tail certificate M4.13, the test
+\(C_P(n!)<R-1\), and the requirement that the \(P\)-smooth part of \(D\)
+exceed \(n!\). Agreement of their transcripts therefore checks the coding, not
+these shared steps. Three checks do not depend on either program's shortcuts:
+
+- The tail integers \(C_P(n_0!)\) were recomputed from \(n_0!\) itself for
+  \(P=100,200,500\) and both caps, in the review of 2026-12-09. Each reaches
+  its cap, and \(C_P((n_0-1)!)\) does not. `tests/test_smooth_pairs.py`
+  repeats this for the primary program at \(P\le20\), and
+  `tests/test_m4_oracles.py` recomputes the cap \((N+T-1)^T\) from its
+  definition and checks both programs' tail starts against it.
+- `tests/test_m4_oracles.py` forms every nonempty set of prime-power blocks for
+  every pair below the tail start, with no rough-part or smooth-part shortcut,
+  for \(P=2,3,5,7,10,20\). It reproduces both programs' support counts, transcript
+  digests and solutions.
+- The gap classification M4.23 has no prime ceiling and returns the same four
+  tuples for \(t\le100\).
 
 ### M4.15 Growth required of the base's prime support
 
@@ -211,20 +235,24 @@ sequence of solutions with \(n\to\infty\),
 \liminf\frac{P\log n}{n\log\log n}\ge1.
 \]
 
-Along any such sequence with \(t=o(n/\log n)\), the stronger conclusion is
-\(\liminf P/n\ge e^{\gamma-1}\), approximately 0.6552. This includes
-every fixed positive index gap.
+Superseded: an earlier version added that \(\liminf P/n\ge e^{\gamma-1}\) along
+any such sequence with \(t=o(n/\log n)\). The deduction is valid but empty:
+M4.22 gives \(t>(1-\varepsilon)n\log\log n/\log n\) for all large \(n\), so
+no such sequence exists, and M4.21 leaves finitely many solutions for each fixed
+gap. M4.22 with \(t<P\) (M4.4) also implies the two asymptotic statements
+above. The first two displayed inequalities hold for every single solution and
+are not implied by M4.22.
 
 Proof idea: bound \(\log n!\) below by \(n\log n-n+1\), and bound the
 logarithm of its part supported on \(S\) above using Legendre's formula.
 Compare the remaining logarithmic mass to \(\log(R-1)<t\log(n+t)\).
 Rosser--Schoenfeld, equation (2.8) and Theorem 6 (3.22), give
 \(A(P)<\log P-\gamma+1/(2\log P)\) for \(P\ge319\).
-The asymptotic inversion and the small-gap limit are proved explicitly in
-[the theory notes](../docs/m4-theory-notes.md#4-a-stronger-bound-on-the-largest-base-prime).
+The asymptotic inversion is proved explicitly in
+[the theory notes](../docs/research/M4-theory-notes.md#4-a-stronger-bound-on-the-largest-base-prime).
 
-These are reviewed written, unconditional bounds. They are necessary
-conditions and do not assert that a solution reaches either limiting scale.
+These are written, unconditional bounds, refereed on 2026-12-09. They are
+necessary conditions and do not assert that a solution reaches the limiting scale.
 No numerical threshold for the asymptotic \(\varepsilon\)-statement is claimed.
 
 ### M4.16 Eventual uniqueness of the positive shift under abc
@@ -235,6 +263,13 @@ shift \(p\) makes \(n!+p\) and \(m!+p\) powers of a common integer
 base at least two. The base can depend on \(p\), and its prime support is
 unrestricted. Different base representations of the same shift count once.
 
+This is a specialization of a published result to the differences
+\(D=m!-n!\). Dubickas--Sha, Corollary 4.7, states under abc that every
+sufficiently large integer \(D\) has at most one representation
+\(D=g^y-g^x\) with \(y>x\ge1\) and \(g\ge2\) not a perfect power; it
+follows from Bugeaud--Luca, Theorem 6.1. Nothing about factorials is used
+except that \(m!-n!\) tends to infinity.
+
 Proof idea: Bugeaud--Luca, Theorem 6.1, gives under ordinary abc only finitely
 many nontrivial equalities between two differences of positive powers with
 variable bases. Two distinct shifts for the same factorial pair yield such an
@@ -242,11 +277,11 @@ equality with distinct upper powers. Thus only finitely many exceptional
 differences \(D=m!-n!\) are possible. But
 \(D\ge(m-1)(m-1)!\to\infty\) uniformly in \(n<m\).
 Dubickas--Sha, Corollary 4.7, gives an equivalent route using primitive bases.
-See [the full deduction](../docs/m4-theory-notes.md#5-under-abc-two-distinct-shifts-are-eventually-impossible).
+See [the full deduction](../docs/research/M4-theory-notes.md#5-under-abc-two-distinct-shifts-are-eventually-impossible).
 
-This reviewed written deduction uses the repository's standing abc hypothesis.
-It supplies no numerical value of \(M\) and does not assert existence of a
-shift at any large pair.
+This written deduction, refereed on 2026-12-09, uses the repository's standing
+abc hypothesis. It supplies no numerical value of \(M\) and does not assert
+existence of a shift at any large pair.
 
 ### M4.17 Canonical primitive-base descriptions
 
@@ -272,7 +307,7 @@ taking the gcd of the valuation identities forces \(b=c^h\) and
 \(ih=g\); the second power forces \(dh=v\). Conversely, every displayed
 divisor gives a valid pair. This is the primitive-base reduction in
 Dubickas--Sha, Algorithm 1, with all nonprimitive base descriptions retained.
-See [the complete argument](../docs/m4-theory-notes.md#canonical-reconstruction-of-all-base-descriptions).
+See [the complete argument](../docs/research/M4-theory-notes.md#canonical-reconstruction-of-all-base-descriptions).
 
 ## Limitations and next question
 

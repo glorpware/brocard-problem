@@ -1,9 +1,10 @@
 # M4: exact parametrization and further consequences
 
 Research notes, 9 December 2026. These proofs were written during the
-`research/M4-smooth-base-classification` investigation. Their current evidence
-status and review are recorded in the claim registry and research review. No
-result below is asserted to be new to the literature.
+`research/M4-smooth-base-classification` investigation. Statuses and reviews
+are recorded in the claims database; sections 3 to 5 were refereed on
+2026-12-09 by a fresh Claude agent. No result below is asserted to be new to
+the literature.
 
 Throughout, a factorial pair means
 
@@ -284,7 +285,14 @@ When \(P\ge n\), the ratio in (13) tends to infinity. Otherwise
 \(\log\log P=\log\log n+O(1)\). Rearranging (11), and then letting
 \(\varepsilon\downarrow0\), proves (13).
 
-### Small index gaps force a base prime of linear size
+### Small index gaps (superseded: the statement is empty)
+
+The statement below is proved correctly, but no sequence satisfies its
+hypothesis. The later result M4.22
+([final theory notes](M4-final-theory.md), equation (21)) gives
+\(t>(1-\varepsilon)n\log\log n/\log n\) for all solutions with large \(n\),
+which excludes \(t=o(n/\log n)\); M4.21 leaves finitely many solutions for
+each fixed gap. It is kept for the record and is no longer part of M4.15.
 
 Along any sequence of solutions with \(n\to\infty\) and
 \(t=o(n/\log n)\), the actual largest prime divisor \(P\) of the base obeys
@@ -302,7 +310,7 @@ Along any sequence of solutions with \(n\to\infty\) and
 \log\frac nP<1-\gamma+o(1).
 \]
 
-Exponentiation proves (14). This includes every fixed positive index gap. ∎
+Exponentiation proves (14). ∎
 
 These are necessary conditions. They do not prove existence of a pair close to
 either bound, and do not give a new solution of Brocard's equation.
@@ -345,8 +353,10 @@ most one for all sufficiently large \(D\), under abc. Normalization to a
 primitive base does not change the shift. Different presentations of the same
 \(p\) are not two shifts and are deliberately excluded.
 
-This is a specialization of the cited published result, not a proof of
-unconditional uniqueness. No numerical value of \(M\) is supplied here. In
+This is a specialization of the cited published result to \(D=m!-n!\), not a
+proof of unconditional uniqueness: [DS, Corollary 4.7] already gives the
+conclusion for every sufficiently large integer \(D\), and the only property of
+factorials used is that \(m!-n!\) tends to infinity. No numerical value of \(M\) is supplied here. In
 particular, the conditional statement does not replace the exact finite search
 or resolve all pairs of factorial indices.
 

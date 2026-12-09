@@ -4,7 +4,7 @@ Find every n,t,p,i,d >= 1 and b >= 2 satisfying
     n! + p = b**i, (n+t)! + p = b**(i+d), 1 <= t <= T.
 The base and its prime factors are unrestricted.
 
-The reviewed interval-prime argument in docs/m4-final-theory.md gives
+The interval-prime argument in docs/research/M4-final-theory.md gives
 n < max(563, 10*T*(10*T).bit_length()). This script independently enumerates
 the finite domain without factoring any factorial difference. For each upper
 exponent k=i+d, the only possible base is floor(D**(1/k))+1, where
@@ -34,8 +34,7 @@ def index_bound(gap_bound: int) -> int:
 def prime_flags(bound: int) -> list[bool]:
     """Recognize each prime by trial division, independently of a sieve."""
     return [
-        value >= 2
-        and all(value % divisor for divisor in range(2, isqrt(value) + 1))
+        value >= 2 and all(value % divisor for divisor in range(2, isqrt(value) + 1))
         for value in range(bound + 1)
     ]
 
@@ -209,9 +208,7 @@ def classify(gap_bound: int) -> dict[str, object]:
                 increment //= prime
                 factorial_valuations[prime] = factorial_valuations.get(prime, 0) + 1
         if increment > 1:
-            factorial_valuations[increment] = (
-                factorial_valuations.get(increment, 0) + 1
-            )
+            factorial_valuations[increment] = factorial_valuations.get(increment, 0) + 1
         if flags[n]:
             interval_product *= n
         if n % 2 == 0 and flags[n // 2]:
@@ -250,9 +247,7 @@ def classify(gap_bound: int) -> dict[str, object]:
                 assert factorial_value * ratio + shift == base ** (
                     first_exponent + exponent_gap
                 )
-                solutions.append(
-                    (n, gap, shift, base, first_exponent, exponent_gap)
-                )
+                solutions.append((n, gap, shift, base, first_exponent, exponent_gap))
 
     return {
         "method": "independent-upper-exponent-integer-root",
