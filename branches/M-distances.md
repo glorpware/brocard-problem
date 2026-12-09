@@ -186,7 +186,20 @@ hence p and d.
 
 Lean: `Brocard.CommonBase.binary_positive_pairs`.
 
-M4.9 (heuristic, scripts removed 2026-12-07): every pair for bases with primes up to 100.
+### M4.9 Complete computation for 100-smooth bases
+
+Two independent exact implementations restore the classification whose scripts
+were removed on 2026-12-07. With positive indices and shift, and every prime
+divisor of the base at most 100, the only tuples (n,t,p,b,i,d) are
+(2,1,2,2,2,1), (3,1,3,3,2,1), (4,1,8,2,5,2), and (5,3,81,201,1,1).
+The two methods agree on all 8,619 admissible prime-support candidates as well
+as on the four final tuples. The initial bound n < 80000 is completed by exact
+monotone tail certificates, so no numerical ceiling on the base or shift is
+assumed. This result has `computed` status.
+
+[M4 continuation](M-smooth-base-classification.md) gives the support reduction,
+the complete 3-smooth Lean theorem, the extension to 500-smooth bases, stronger
+unconditional support-growth bounds, and an abc-conditional uniqueness result.
 
 ## M5 Squares above and beside n!
 

@@ -1,0 +1,13 @@
+projectModules=15 theoremOrAxiomDeclarations=324 privateDeclarations=21 directProjectAxioms=[] transitiveAxioms=[propext,
+ Quot.sound,
+ Classical.choice]
+'Brocard.CommonBase.shared_shift_iff_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.recover_power_from_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.three_smooth_positive_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.positive_shift_exponent_multiplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.factorial_exponent_gap_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.squarefree_valuation_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.squarefree_valuation_obstruction_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.weighted_valuation_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.weighted_valuation_obstruction_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.CommonBase.power_difference_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]

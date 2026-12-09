@@ -307,3 +307,47 @@ For task 14 (E1.6):
 - L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
+
+### Sources read for M4 smooth-base classification (2026-12-09)
+
+- Artūras Dubickas and Min Sha (2018), *Multiplicative dependence of the
+  translations of algebraic numbers*, Revista Matemática Iberoamericana
+  34(4), 1789–1808, DOI [10.4171/RMI/1043](https://doi.org/10.4171/RMI/1043).
+  Section 4, particularly the primitive-representation convention, Corollary
+  4.7, Theorem 4.8 and Algorithm 1, was read in the
+  [publisher PDF](https://ems.press/content/serial-article-files/38742).
+  Algorithm 1 on p. 1805 already supplies the unitary-divisor/primitive-base
+  enumeration. M4 specializes it to factorial differences and bounded prime
+  support; it does not claim that general algorithm as a new result.
+- Yann Bugeaud and Florian Luca (2006), *On Pillai's Diophantine equation*,
+  New York Journal of Mathematics 12, 193–217. Theorem 6.1 and its surrounding
+  argument, p. 206 onward, were read in the
+  [publisher PDF](https://nyjm.albany.edu/nyjm/j/2006/12-12.pdf).
+  Its finiteness of nontrivial equal differences of powers uses ordinary abc.
+  M4.16 specializes it to eventual uniqueness of the positive shift for each
+  factorial-index pair. No numerical cutoff is asserted.
+- L72, Rosser–Schoenfeld (1962), equation (2.8), p. 65, and Theorem 6,
+  equations (3.21)–(3.24), p. 70, were rechecked in the
+  [article scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
+  Equation (3.22) and the convergent correction series from (2.8) imply
+  $\sum_{q\le P}\log q/(q-1)<\log P-\gamma+1/(2\log P)$ for $P\ge319$.
+  M4.15 combines this published input with factorial valuation bounds;
+  the resulting index and prime-support estimates are written deductions here.
+
+### Sources read for the M4 unrestricted-gap continuation (2026-12-09)
+
+- L72, Rosser--Schoenfeld (1962), Theorem 4, equation (3.14), p.70;
+  Theorem 6, equations (3.21)--(3.22), p.70; and Theorem 9, equation (3.32),
+  p.71, were read in the [primary article scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
+  The first and last give an explicit lower bound on
+  `theta(n)-theta(n/2)` for `n>=563`. The prime-sum bounds control the
+  weighted product of factorial primes used in M4.22. The resulting
+  bounded-gap cutoff and asymptotic constant-one deduction are written
+  specializations here, not statements attributed to the paper itself.
+- Kevin A. Broughan (2002), *Asymptotic Order of the Square-free Part of N!*,
+  Integers 2, A10, Theorem 1, proves
+  `log sf(n!)=n log2+O(sqrt(n))`. The statement and proof, pp.3--4, and
+  Section 5 were read in the [author manuscript](https://kevinbroughan.nz/papers/nfac2.pdf);
+  publication details were checked in the [journal volume index](https://math.colgate.edu/~integers/vol2.html).
+  This provided context for a weaker unweighted obstruction. The final
+  weighted M4.22 proof does not depend on this result.
