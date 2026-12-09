@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 259 |
 | published | 6 |
-| derived | 68 |
-| computed | 29 |
+| derived | 85 |
+| computed | 32 |
 | heuristic | 324 |
 | conjecture | 7 |
 | refuted | 1 |
@@ -725,6 +725,26 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**T1**](branches/T-cross-field-connections.md) Extremal heights of smooth neighbours (`heuristic`)
     - [**T1.1**](branches/T-cross-field-connections.md) A smooth-neighbour height bound sufficient for finiteness (`derived`)
     - [**T1.2**](branches/T-smooth-profiles.md) Factorial valuation filters in complete smooth-neighbour catalogues (`computed`)
+    - [**T1.3**](branches/T-depth-catalogues.md) Exact depth tradeoffs in the complete catalogue (`computed`)
+    - [**T1.4**](branches/T-depth-catalogues.md) Depths in a larger published sample (`computed`)
+    - [**T1.5**](branches/T-depth-catalogues.md) A bounded-height smoothness test beyond the complete catalogue (`computed`)
+    - [**T1.6**](branches/T-depth-elementary.md) Complete classification when either neighbour is a prime power (`derived`)
+    - [**T1.7**](branches/T-depth-elementary.md) The squarefree member opposite both prescribed powers (`derived`)
+    - [**T1.8**](branches/T-depth-pell.md) One Pell power decides existence at a given squarefree kernel (`derived`)
+    - [**T1.9**](branches/T-depth-pell.md) What a single local depth forces in the fundamental unit (`derived`)
+    - [**T1.10**](branches/T-depth-pell.md) All indices for the first million squarefree kernels (`derived`)
+    - [**T1.11**](branches/T-depth-pell.md) A growing range of squarefree kernels is excluded unconditionally (`derived`)
+    - [**T1.12**](branches/T-depth-pell.md) Under Dirichlet GRH the kernel scale uses a double logarithm (`derived`)
+    - [**T1.13**](branches/T-depth-sparse.md) The total support and its allocation between the neighbours (`derived`)
+    - [**T1.14**](branches/T-depth-sparse.md) Four primes and a sharp local computation for the split allocation (`derived`)
+    - [**T1.15**](branches/T-depth-sparse.md) Complete unconditional classification for at most four distinct primes (`derived`)
+    - [**T1.16**](branches/T-depth-sparse.md) Height required when one neighbour has two prime factors (`derived`)
+    - [**T1.17**](branches/T-depth-allocation.md) Same-side allocation admits a much smaller explicit abc constant (`derived`)
+    - [**T1.18**](branches/T-depth-allocation.md) Which primes are missing, and which can repeat? (`derived`)
+    - [**T1.19**](branches/T-depth-allocation.md) A two-prime member forces large reduced exponents (`derived`)
+    - [**T1.20**](branches/T-depth-sparse.md) Both split orientations with five supporting primes (`derived`)
+    - [**T1.21**](branches/T-depth-sparse.md) Two same-side bases against three other primes through a hundred million (`derived`)
+    - [**T1.22**](branches/T-depth-sparse.md) A fixed set of primes on the side opposite one deep power (`derived`)
   - [**T2**](branches/T-cross-field-connections.md) Mordell curves and rational sums of cubes (`heuristic`)
     - [**T2.1**](branches/T-cross-field-connections.md) An integral Mordell point at the prescribed first coordinate (`formalized`) — Lean: `Brocard.mordell_prescribed_coordinate` (built)
     - [**T2.2**](branches/T-cross-field-connections.md) A Brocard solution forces positive rational rank (`derived`)

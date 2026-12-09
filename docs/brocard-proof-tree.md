@@ -89,6 +89,10 @@ Dirichlet GRH and removal of the Euler factors through $n$ confine the imprimiti
 
 Write $L=dr^2$ with $d$ squarefree and $P_n=\prod_{p\le n}p$. For the prescribed rational $j_n=256(N+1)^3/N^2$, the least elliptic-curve conductor in its fibre is $P_n d^2$ for $n\ge8$. Thus $L$ is nonsquare precisely when every rational curve at that $j$ has an extra bad prime. A sufficient leaf would be a family-specific conductor or discriminant estimate incompatible with conductor $P_n$, using the prescribed local reduction at the old primes. If the argument begins by factoring $L$ to compute $d$, it already used the sought certificate. This route has an exact target but, among these four, the least evidence for a useful quantitative bound. [Conductor theorem and isogeny estimates](../branches/E-factorial-conductors.md)
 
+## Consecutive smooth neighbours with two prescribed powers
+
+Under the two-depth relaxation, at most four supporting primes are now classified for all heights and all indices. The split allocation is also classified with five primes. A separate exact test excludes every squarefree kernel in an explicit growing range. The full factorial product has all primes through $n$, so the remaining support sizes matter for Brocard. [Results, dependencies and next cases](prescribed-smooth-neighbours.md)
+
 ## Which leaf to work on first?
 
 For the leading route there is now an inequality that can be attacked directly. For a block starting at $x$, choose a prime cutoff, a height ceiling for the block endpoint, and a rounding scale $T$ as in R3.23. With $d$ non-anchor prime powers, it suffices to find a basis of the exact congruence lattice whose leading Gram determinants satisfy

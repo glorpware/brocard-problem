@@ -726,6 +726,26 @@ INSERT INTO "claims" VALUES('E1.39',39,'Effective cutoff from a moving prefix of
 INSERT INTO "claims" VALUES('E1.40',40,'Explicit cutoffs from two, ten or eleven factorial prime powers','derived','For n-smooth neighbours with the prescribed depths, the primes 2,3 give n<70log₂K₈, primes through 29 give n<54M, and primes through 31 give n<10M.','E-abc-cutoffs.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('E1.41',41,'The upper half of the primes can be discarded at zero cost','derived','Factorial lower valuations through n/2 in n-smooth neighbours suffice to transfer exactly the comparison (1+sqrt(1+n!))/2≤CP_n^s from b≤C rad(ab)^s for C,s≥1.','E-abc-cutoffs.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('E1.42',42,'Height obstructions for the direct subspace and quadratic Pell encodings','derived','The rank-two subspace estimate reaches its approximation exponent at (a,b), but no remaining index can meet the archive height threshold. In the Pell-unit encoding all odd-prime radical savings return in the normalized discriminant.','E-abc-numerical-hypotheses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.3',3,'Exact depth tradeoffs in the complete catalogue','computed','For 9≤n≤100 the clipped depth region is exactly the union below (1,1/2) and (4/5,1).','T-depth-catalogues.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.4',4,'Depths in a larger published sample','computed','The largest common factorial depth fraction on 101..200 for the 348865 listed 200-smooth pairs is 17/96. Completeness of this larger file is conjectural.','T-depth-catalogues.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.5',5,'A bounded-height smoothness test beyond the complete catalogue','computed','The two depths force a prime >10n below 128Q_n at 101..1000, and a prime >1200000 below 8Q_110001 throughout 110001..120000.','T-depth-catalogues.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.6',6,'Complete classification when either neighbour is a prime power','derived','For n≥4 a two-depth n-smooth pair with a prime-power member occurs only at n=4..8; complete table in branch.','T-depth-elementary.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.7',7,'The squarefree member opposite both prescribed powers','derived','With same-side depths and squarefree opposite member, only (n,X,Y)=(5,6,5),(7,36,35). For n≥10000 the opposite repeat excess exceeds exp(0.24n).','T-depth-elementary.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.8',8,'One Pell power decides existence at a given squarefree kernel','derived','Existence at one squarefree kernel is equivalent to smoothness of D times the coefficient of the least Pell power attaining both local depths.','T-depth-pell.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.9',9,'What a single local depth forces in the fundamental unit','derived','One prescribed 2-depth forces Pell index at most two eventually under ordinary abc; the 3-depth gives at most three. With announced abc the high-index subclasses have explicit bounds.','T-depth-pell.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.10',10,'All indices for the first million squarefree kernels','derived','All two-depth pairs with squarefree kernel ≤10^6 occur only at n=4..8. The local index cap alone excludes n≥32 in this finite kernel range.','T-depth-pell.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.11',11,'A growing range of squarefree kernels is excluded unconditionally','derived','For n≥9 both depths force D>max{10^6,20n,(n log2/(4log n))²}. With only the 2-depth this holds from n=16.','T-depth-pell.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.12',12,'Under Dirichlet GRH the kernel scale uses a double logarithm','derived','Under Dirichlet GRH the single 2-depth forces liminf sqrt(D)loglog(n)/n ≥ log(2)/(12e^γ), with explicit bound for n≥10^7.','T-depth-pell.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.13',13,'The total support and its allocation between the neighbours','derived','An unbounded two-depth n-smooth family needs at least (1−o(1))log(n)/loglog(n) supporting primes, or (2−o(1))log(n)/loglog(n) under split allocation, unconditionally.','T-depth-sparse.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.14',14,'Four primes and a sharp local computation for the split allocation','derived','Four-prime support gives n<10^8; in the split case the analytic cutoff is 4·10^6 and the discrete-log bound gives n≤197.','T-depth-sparse.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.15',15,'Complete unconditional classification for at most four distinct primes','derived','For either allocation, every n-smooth pair with both factorial depths and at most four distinct primes has n≤8, without an assumed height bound or abc.','T-depth-sparse.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.16',16,'Height required when one neighbour has two prime factors','derived','With a two-prime member opposite a prescribed p∈{2,3,5} and b≤n!, n<25 million. At unbounded height the announced abc gives n<5·10^42, or n<2.8·10^40 for split 2,3.','T-depth-sparse.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.17',17,'Same-side allocation admits a much smaller explicit abc constant','derived','Same-side 2,3 depths in n-smooth neighbours force n<17 log₂ K₄ under the announced abc.','T-depth-allocation.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.18',18,'Which primes are missing, and which can repeat?','derived','At smoothness cap cn, ordinary abc puts missing prime weight plus repetition beyond the two prescribed powers below (c−S+o(1))n. This gives many simple primes and the sidewise critical weights.','T-depth-allocation.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.19',19,'A two-prime member forces large reduced exponents','derived','Stewart’s uniform cyclotomic estimate bounds gcd of the two exponents on a same-side 2,3-only member. Digit-sum collisions give infinitely many exclusions for every fixed extra 2,3 multiplier.','T-depth-allocation.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.20',20,'Both split orientations with five supporting primes','derived','All split-allocation pairs with at most five distinct primes and no height bound satisfy n≤8, unconditionally.','T-depth-sparse.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.21',21,'Two same-side bases against three other primes through a hundred million','derived','All five-prime pairs are excluded on 9..401. With a same-side member 2^i 3^j the exclusion reaches 10^8; any such surviving opposite member has a prime exceeding 10^8.','T-depth-sparse.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T1.22',22,'A fixed set of primes on the side opposite one deep power','derived','One factorial-sized depth gives unconditional finiteness when the opposite neighbour has fixed prime support. More generally the support-size and prime-log product obey a quantitative tradeoff.','T-depth-sparse.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -777,6 +797,15 @@ INSERT INTO "computations" VALUES(88,'I3.8','8≤j≤507 (plus two control inter
 INSERT INTO "computations" VALUES(89,'B3.14','41≤n≤2000, six shifts, 11760 comparisons','Jacobi evaluation of two polynomial representatives','factor the quadratic modulus then use direct factorials and Euler criteria','1855 versus 896 indices; 1901 in union, 59 missed.','2026-12-08');
 INSERT INTO "computations" VALUES(90,'E1.30','Two prefix endpoints, 210 candidate indices per endpoint, slopes 1, 3/2 and 2','weighted floor-quotient sieve with integer interval logarithms; exact running prime-step ratios','exact GMP primorial and directed MPFR logs; independent products in the window','All six exponents and individual minimizers agree; unique slope-two minimum beyond 10^9 at 1000000009.','2026-12-08');
 INSERT INTO "computations" VALUES(91,'E1.38','4≤n<3000 and three analytic endpoints','direct exact products and Decimal logs','atanh interval log sums and trial division','Same decisions at all 2996 indices. Last survivor 2721.','2026-12-08');
+INSERT INTO "computations" VALUES(92,'T1.3','97-index published catalogue, feasible region on 9 through 100','earliest eligible index and Pareto maxima of exact fractions','check divisibility at every index and realize each corner','The sharp common depth is 4/5. Individual same-side and split frontiers and seven suffixes agree.','2026-12-09');
+INSERT INTO "computations" VALUES(93,'T1.4','348865 listed pairs, smoothness and depths at 101..200','factorization, earliest index and exact rational comparisons','residue eligibility and divisibility at strict and weak thresholds','Unique earliest achieving pair at n=103, a=5218275295232.','2026-12-09');
+INSERT INTO "computations" VALUES(94,'T1.5','459900 candidates at 900 indices; 31 common candidates for 10000 indices','four CRT classes, repeated gcd stripping against a primorial','complementary CRT construction and modular power smoothness test','All candidates excluded in both height boxes.','2026-12-09');
+INSERT INTO "computations" VALUES(95,'T1.6','4≤n≤11','enumerate prime powers and both neighbouring signs','factor all heights through the established 11-smooth maximum','All 18 index/lower-member combinations agree; maximum index 8.','2026-12-09');
+INSERT INTO "computations" VALUES(96,'T1.10','607925 squarefree D, 950 joint local profiles, infinite n reduced to 4..127','least positive integral units, local-rank lifting and exact admissible power','direct coefficient recurrence modulo the target and complete low-index neighbours','Last local survivor n=31. Exact surviving indices 4,5,6,7,8.','2026-12-09');
+INSERT INTO "computations" VALUES(97,'T1.14','283144 primes 5≤q≤4000000','discrete logarithm plus exact shortest-vector Gauss reduction','continued-fraction exclusion with modular exponent verification','Minimum squared norm at 549737 exceeds 2·10^38.','2026-12-09');
+INSERT INTO "computations" VALUES(98,'T1.15','all 5761453 primes from 5 to 10^8, all nonzero exponents in the 10^19 box','full prime sieve, exact discrete logarithm and inverse determinant bound','segmented sieve, quadratic principal-unit homomorphism and independent Gauss reduction','Zero failures. Both allocations reduce to n≤197, and the complete kernel check gives n≤8.','2026-12-09');
+INSERT INTO "computations" VALUES(99,'T1.20','412847 and 849250 prime inputs; 83503 candidate squarefree kernels','binary and ternary discrete logs and Gauss reduction; lifted local Pell order','continued fractions and independent modular Pell recurrence','Both minimum squared norms exceed 2·10^44. No five-prime split pairs above 8.','2026-12-09');
+INSERT INTO "computations" VALUES(100,'T1.21','5761453 primes in exponent box 10^22; 304615 sparse kernels through 401, 201 indices per kernel','reverse prime kernel and Euclidean basis; lifted binary orders','quadratic homomorphism/Gauss and direct modular Pell coefficients','Zero prime exceptions; no binary Pell coefficient through 201 reached 2^30.','2026-12-09');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1337,6 +1366,45 @@ INSERT INTO "dependencies" VALUES('E1.41','E1.26');
 INSERT INTO "dependencies" VALUES('E1.41','E1.29');
 INSERT INTO "dependencies" VALUES('E1.42','E1.22');
 INSERT INTO "dependencies" VALUES('E1.42','A6.1');
+INSERT INTO "dependencies" VALUES('T1.3','T1.2');
+INSERT INTO "dependencies" VALUES('T1.4','T1.3');
+INSERT INTO "dependencies" VALUES('T1.5','T1.2');
+INSERT INTO "dependencies" VALUES('T1.6','T1.2');
+INSERT INTO "dependencies" VALUES('T1.7','T1.2');
+INSERT INTO "dependencies" VALUES('T1.8','A6.38');
+INSERT INTO "dependencies" VALUES('T1.8','T1.2');
+INSERT INTO "dependencies" VALUES('T1.9','T1.8');
+INSERT INTO "dependencies" VALUES('T1.9','E1.22');
+INSERT INTO "dependencies" VALUES('T1.10','T1.8');
+INSERT INTO "dependencies" VALUES('T1.10','T1.2');
+INSERT INTO "dependencies" VALUES('T1.11','T1.9');
+INSERT INTO "dependencies" VALUES('T1.11','T1.10');
+INSERT INTO "dependencies" VALUES('T1.12','E3.4');
+INSERT INTO "dependencies" VALUES('T1.12','T1.9');
+INSERT INTO "dependencies" VALUES('T1.12','T1.11');
+INSERT INTO "dependencies" VALUES('T1.13','T1.2');
+INSERT INTO "dependencies" VALUES('T1.14','T1.6');
+INSERT INTO "dependencies" VALUES('T1.14','T1.10');
+INSERT INTO "dependencies" VALUES('T1.14','T1.13');
+INSERT INTO "dependencies" VALUES('T1.15','T1.6');
+INSERT INTO "dependencies" VALUES('T1.15','T1.10');
+INSERT INTO "dependencies" VALUES('T1.15','T1.14');
+INSERT INTO "dependencies" VALUES('T1.16','T1.13');
+INSERT INTO "dependencies" VALUES('T1.16','E1.22');
+INSERT INTO "dependencies" VALUES('T1.17','E1.28');
+INSERT INTO "dependencies" VALUES('T1.17','E1.40');
+INSERT INTO "dependencies" VALUES('T1.18','E1.25');
+INSERT INTO "dependencies" VALUES('T1.18','E1.26');
+INSERT INTO "dependencies" VALUES('T1.20','T1.6');
+INSERT INTO "dependencies" VALUES('T1.20','T1.8');
+INSERT INTO "dependencies" VALUES('T1.20','T1.13');
+INSERT INTO "dependencies" VALUES('T1.20','T1.14');
+INSERT INTO "dependencies" VALUES('T1.20','T1.2');
+INSERT INTO "dependencies" VALUES('T1.21','T1.10');
+INSERT INTO "dependencies" VALUES('T1.21','T1.13');
+INSERT INTO "dependencies" VALUES('T1.21','T1.15');
+INSERT INTO "dependencies" VALUES('T1.21','T1.20');
+INSERT INTO "dependencies" VALUES('T1.22','T1.13');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1431,6 +1499,23 @@ INSERT INTO "reviews" VALUES(77,'E1.39','hostile-referee','passed','ChatGPT, ind
 INSERT INTO "reviews" VALUES(78,'E1.40','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked the uniform Legendre error, slopes and margins giving factors 69.7442, 53.9462 and 9.9236 or less.');
 INSERT INTO "reviews" VALUES(79,'E1.41','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Verified the upper-band squarefree contribution vanishes in the excess, the monotone product and the quadratic root; checked an explicit nonfactorial example.');
 INSERT INTO "reviews" VALUES(80,'E1.42','hostile-referee','passed','ChatGPT, independent mathematical referee','2026-12-08','Checked the finite and infinite normalized products, field and parameter constants, projective hyperplane height, quadratic discriminants and the contribution above 2.');
+INSERT INTO "reviews" VALUES(81,'T1.6','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked both signs of the primitive-divisor argument, exact valuations, all small exceptions, and the two-step factorial tail.');
+INSERT INTO "reviews" VALUES(82,'T1.7','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the missing 2 and 3 in the radical, the factorial digit loss, both exact equalities, growth and the square divisor implication.');
+INSERT INTO "reviews" VALUES(83,'T1.8','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Verified the integral Pell model, parity, local subgroup ranks, y_J|y_k, and the exact published index cap.');
+INSERT INTO "reviews" VALUES(84,'T1.9','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the first scalar ranks at 2/3, the three seed factorizations, height slopes and explicit constants.');
+INSERT INTO "reviews" VALUES(85,'T1.10','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the exact Pell-unit normalization, all profile thresholds, independent recurrence and the infinite dyadic tail.');
+INSERT INTO "reviews" VALUES(86,'T1.11','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the Hua regulator upper bound, cutoff at 50000, monotonic correction from n=128 and the missing-prime corollary.');
+INSERT INTO "reviews" VALUES(87,'T1.12','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked normalization of the narrow regulator, the Euler factor at 2, applicability to the primitive discriminant and the explicit threshold.');
+INSERT INTO "reviews" VALUES(88,'T1.13','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Verified Matveev’s height ratio, fixed-prime factors, Yu’s log-exponent dependence, and the two applications on coprime sides.');
+INSERT INTO "reviews" VALUES(89,'T1.14','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the growth substitutions, the two-logarithm coefficients, 3^97 exponent lattice and independent Gauss and convergent exclusions.');
+INSERT INTO "reviews" VALUES(90,'T1.15','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked both reverse-prime kernel witnesses, determinant certificate, exact size crossing, small-kernel conclusion and all positive small pairs.');
+INSERT INTO "reviews" VALUES(91,'T1.16','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the two-logarithm and Yu estimates, heights of the fixed bases, monotonic numerical margins and the n≥M case.');
+INSERT INTO "reviews" VALUES(92,'T1.17','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the same-member height lower bound, digit errors and the first permissible archive slope.');
+INSERT INTO "reviews" VALUES(93,'T1.18','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the exact excess budget, division by n, order of limits, disjoint charging and the boundary radical mass split.');
+INSERT INTO "reviews" VALUES(94,'T1.19','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Verified the cyclotomic factors for both signs, uniform dependence on the two primes, Legendre offsets and the attainable digit-sum pairs.');
+INSERT INTO "reviews" VALUES(95,'T1.20','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked both orientations, powers generating the local scalar subgroups, five-prime exponent ceiling and the Pell closure through 230.');
+INSERT INTO "reviews" VALUES(96,'T1.21','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Verified refined Matveev height, both 10^22 lattice sweeps, the two-step height comparison, and sparse-kernel closure.');
+INSERT INTO "reviews" VALUES(97,'T1.22','hostile-referee','passed','ChatGPT, independent research review','2026-12-09','Checked the actual product in Yu, fixed-parameter constants, the total-support bound, inversion of the greatest-prime-factor inequality and the additional abc consequence.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1818,4 +1903,38 @@ INSERT INTO "sources" VALUES(982,'E1.39','paper','Platt and Trudgian, On the fir
 INSERT INTO "sources" VALUES(983,'E1.39','paper','Alpöge and anonymous colleague, statements_only.tar.gz, SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796','AbcInequalityRationals.lean',1);
 INSERT INTO "sources" VALUES(984,'E1.40','paper','Platt and Trudgian, On the first sign change of θ(x)−x, Corollary 2','global upper estimate',1);
 INSERT INTO "sources" VALUES(985,'E1.42','paper','Alpöge and anonymous colleague, statements_only.tar.gz, SHA-256 8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796','EffectiveSubspace.lean and AbcInequalityRelative.lean',1);
+INSERT INTO "sources" VALUES(986,'T1.3','paper','Florian Luca and Filip Najman, On the largest prime factor of x²−1, doi:10.1090/S0025-5718-2010-02381-6 and erratum doi:10.1090/S0025-5718-2013-02696-8','Corrected odd-solution table; SHA-256 035f2e7342d11bb86d4b7dacad611e7adb5601f8e5352a1e525e0646ad0f4380',1);
+INSERT INTO "sources" VALUES(987,'T1.3','paper','D. H. Lehmer, On a problem of Størmer, doi:10.1215/ijm/1256067456','Lemmas 5–6 and Table A',1);
+INSERT INTO "sources" VALUES(988,'T1.4','paper','Mulder, Sterner and van Woerden, doi:10.5281/zenodo.18234089','200-smooth catalogue, v1, conjectural completeness',1);
+INSERT INTO "sources" VALUES(989,'T1.6','paper','Chris Smyth, The divisibility of aⁿ−bⁿ by powers of n','Theorem 13, Bang–Zsigmondy',1);
+INSERT INTO "sources" VALUES(990,'T1.6','paper','D. H. Lehmer, On a problem of Størmer, doi:10.1215/ijm/1256067456','Lemmas 5–6 and Table A',1);
+INSERT INTO "sources" VALUES(991,'T1.7','paper','Platt and Trudgian, On the first sign change of θ(x)−x','Corollary 2',1);
+INSERT INTO "sources" VALUES(992,'T1.8','paper','Filip Najman, Large strings of consecutive smooth integers','Section 2, squarefree Pell model and index cap',1);
+INSERT INTO "sources" VALUES(993,'T1.8','paper','D. H. Lehmer, On a problem of Størmer, doi:10.1215/ijm/1256067456','Lemmas 5–6 and Table A',1);
+INSERT INTO "sources" VALUES(994,'T1.9','paper','Filip Najman, Large strings of consecutive smooth integers','Section 2, squarefree Pell model and index cap',1);
+INSERT INTO "sources" VALUES(995,'T1.9','paper','Platt and Trudgian, On the first sign change of θ(x)−x','Corollary 2',1);
+INSERT INTO "sources" VALUES(996,'T1.9','paper','Alpöge and anonymous colleague, statements_only.tar.gz','AbcInequalityRationals.lean, standing numerical hypothesis',1);
+INSERT INTO "sources" VALUES(997,'T1.10','paper','Filip Najman, Large strings of consecutive smooth integers','Section 2, squarefree Pell model and index cap',1);
+INSERT INTO "sources" VALUES(998,'T1.10','paper','D. H. Lehmer, On a problem of Størmer, doi:10.1215/ijm/1256067456','Lemmas 5–6 and Table A',1);
+INSERT INTO "sources" VALUES(999,'T1.11','paper','D. H. Lehmer, On a problem of Størmer, doi:10.1215/ijm/1256067456','Lemmas 5–6 and Table A',1);
+INSERT INTO "sources" VALUES(1000,'T1.12','paper','Lamzouri, Li and Soundararajan, arXiv:1309.3595','Theorem 1.5 under Dirichlet GRH',1);
+INSERT INTO "sources" VALUES(1001,'T1.13','paper','Bugeaud, Mignotte and Siksek, doi:10.4007/annals.2006.163.969','Theorem 9.4, Matveev’s real bound',1);
+INSERT INTO "sources" VALUES(1002,'T1.13','paper','Yann Bugeaud, Estimates for linear forms in logarithms','Theorems G and H, p. 6; Yu and Bugeaud–Laurent',1);
+INSERT INTO "sources" VALUES(1003,'T1.14','paper','Bugeaud, Mignotte and Siksek, doi:10.4007/annals.2006.163.969','Theorem 9.4, Matveev’s real bound',1);
+INSERT INTO "sources" VALUES(1004,'T1.14','paper','Yann Bugeaud, Estimates for linear forms in logarithms','Theorems G and H, p. 6; Yu and Bugeaud–Laurent',1);
+INSERT INTO "sources" VALUES(1005,'T1.16','paper','Bugeaud, Mignotte and Siksek, doi:10.4007/annals.2006.163.969','Theorem 9.4, Matveev’s real bound',1);
+INSERT INTO "sources" VALUES(1006,'T1.16','paper','Yann Bugeaud, Estimates for linear forms in logarithms','Theorems G and H, p. 6; Yu and Bugeaud–Laurent',1);
+INSERT INTO "sources" VALUES(1007,'T1.16','paper','Platt and Trudgian, On the first sign change of θ(x)−x','Corollary 2',1);
+INSERT INTO "sources" VALUES(1008,'T1.16','paper','Alpöge and anonymous colleague, statements_only.tar.gz','AbcInequalityRationals.lean, standing numerical hypothesis',1);
+INSERT INTO "sources" VALUES(1009,'T1.17','paper','Platt and Trudgian, On the first sign change of θ(x)−x','Corollary 2',1);
+INSERT INTO "sources" VALUES(1010,'T1.17','paper','Alpöge and anonymous colleague, statements_only.tar.gz','AbcInequalityRationals.lean, standing numerical hypothesis',1);
+INSERT INTO "sources" VALUES(1011,'T1.19','paper','C. L. Stewart, On divisors of Lucas and Lehmer numbers, doi:10.1007/s11511-013-0105-y','Theorem 1.1, dependence of threshold',1);
+INSERT INTO "sources" VALUES(1012,'T1.19','paper','Drmota and Spiegelhofer, arXiv:2501.00850','Theorem 1.2 on attainable digit-sum pairs',1);
+INSERT INTO "sources" VALUES(1013,'T1.20','paper','Bugeaud, Mignotte and Siksek, doi:10.4007/annals.2006.163.969','Theorem 9.4, Matveev’s real bound',1);
+INSERT INTO "sources" VALUES(1014,'T1.20','paper','Yann Bugeaud, Estimates for linear forms in logarithms','Theorems G and H, p. 6; Yu and Bugeaud–Laurent',1);
+INSERT INTO "sources" VALUES(1015,'T1.20','paper','Filip Najman, Large strings of consecutive smooth integers','Section 2, squarefree Pell model and index cap',1);
+INSERT INTO "sources" VALUES(1016,'T1.21','paper','Bugeaud, Mignotte and Siksek, doi:10.4007/annals.2006.163.969','Theorem 9.4, Matveev’s real bound',1);
+INSERT INTO "sources" VALUES(1017,'T1.21','paper','Filip Najman, Large strings of consecutive smooth integers','Section 2, squarefree Pell model and index cap',1);
+INSERT INTO "sources" VALUES(1018,'T1.22','paper','Bugeaud, Mignotte and Siksek, doi:10.4007/annals.2006.163.969','Theorem 9.4, Matveev’s real bound',1);
+INSERT INTO "sources" VALUES(1019,'T1.22','paper','Yann Bugeaud, Estimates for linear forms in logarithms','Theorems G and H, p. 6; Yu and Bugeaud–Laurent',1);
 COMMIT;

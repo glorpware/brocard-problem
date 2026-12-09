@@ -4,3 +4,4 @@ T2 set n!=d u³, d cube-free. E_d: Y²=X³+d². T2.1 formalized: prescribed X=d 
 T3 Bhargava geometric-progression factorial = GL order for prime powers. T3.1 formalized: (q²−1)(q²−q)+1 square iff q=3 over integer q≥2. Group interpretation is by counting independent columns.
 F4.1 published: Carlitz comparison; see ai/F.md.
 T1.2: corrected 100-smooth catalogue, two factorial valuations allow only 4…8; support+band+height+exact v₂ only 4,5,7.
+T1.3 onward: complete small-support and squarefree-kernel subfamilies for consecutive smooth integers with factorial depths; local Pell indices, independent exponent lattices, joint depth regions and remaining cases. See docs/prescribed-smooth-neighbours.md.

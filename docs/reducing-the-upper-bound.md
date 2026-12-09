@@ -25,6 +25,8 @@ A numerical target is now available. For instance, work with **all** $n$-smooth 
 
 **Third, investigate a product bound restricted to smooth-neighbour triples.** Write $L=\log(ab)$. A proof of $L\le3\log P_n+D\sqrt L\log L$ on a family containing the candidate triples would suffice with $D=55$ beyond the local frontier or $D=5023$ beyond the published frontier. These are sufficient targets even if the global coefficient eight in the preprint is set aside. The decreasing relative allowance $D\log L/\sqrt L$ is explicit, so a proposed estimate can be tested at the first uncovered index. Directly invoking the archive's effective Mordell estimate on $m^2=d u^q+1$ leaves the full range open: primes in $(n/2,n]$ force the coefficient height to grow with $n$ under every rational diagonal rescaling. Two other natural encodings also have identifiable obstructions: the direct subspace theorem reaches its approximation exponent but misses its height threshold, and the Pell unit saves exactly as much odd-prime radical as it adds to the quadratic discriminant. [Product targets and the diagonal obstruction](../branches/E-abc-numerical-hypotheses.md)
 
+The [subsequent study of the prescribed powers](prescribed-smooth-neighbours.md) classifies several infinite subfamilies unconditionally, with separate bounds for the same-side and split allocations.
+
 ## Dependencies and verification
 
 | To prove | Sufficient intermediate result | Smaller task or present obstruction |
