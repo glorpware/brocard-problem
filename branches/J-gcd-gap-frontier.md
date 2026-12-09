@@ -380,3 +380,10 @@ optimization statements; the existing growing-exponent analysis remains J7.6.
 A direct continuation would formalize the valuation-rounding and exact-gcd
 construction, or derive effective errors after supplying an explicit abc
 constant. Neither is assumed by the present asymptotic statements.
+
+## Continuation: counting and distribution
+
+[J8.8–J8.14](J-gcd-gap-counting.md) develop exact interval gcd counts,
+product-law approximation, rare gcd tails, the conditional moment transition,
+a Dickman limit, and bounds for radical-constrained counts. Written proofs
+await independent review; the finite count comparison is computed.

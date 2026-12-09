@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 257 |
 | published | 6 |
 | derived | 33 |
-| computed | 25 |
-| heuristic | 327 |
+| computed | 26 |
+| heuristic | 333 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -495,6 +495,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**J8.5**](branches/J-gcd-gap-frontier.md) Radical losses are bounded by excess above the gcd-gap boundary (`derived`)
     - [**J8.6**](branches/J-gcd-gap-frontier.md) Sharp minimum gaps under an exact radical budget (`derived`)
     - [**J8.7**](branches/J-gcd-gap-frontier.md) Dual exact constructions at 7550 fixed-degree parameters (`computed`)
+    - [**J8.8**](branches/J-gcd-gap-counting.md) Exact interval counts for factorial gcd strata (`heuristic`)
+    - [**J8.9**](branches/J-gcd-gap-counting.md) Uniform product law and total variation bound (`heuristic`)
+    - [**J8.10**](branches/J-gcd-gap-counting.md) Rare gcd tails and factorial-scale moment transition (`heuristic`)
+    - [**J8.11**](branches/J-gcd-gap-counting.md) Subcritical gcd moments on the prime-index scale (`heuristic`)
+    - [**J8.12**](branches/J-gcd-gap-counting.md) Dickman limit for typical factorial gcds (`heuristic`)
+    - [**J8.13**](branches/J-gcd-gap-counting.md) Counts and gcd rigidity under radical budgets (`heuristic`)
+    - [**J8.14**](branches/J-gcd-gap-counting.md) Exact finite comparisons of gcd interval counts and masses (`computed`)
 - [**K**](branches/K-gamma.md) Gamma, exponential and logarithm (`heuristic`)
   - [**K1**](branches/K-gamma.md) Logarithmic certificates (`heuristic`)
     - [**K1.1**](branches/K-gamma.md) Size of the log residual (`formalized`) — Lean: `Brocard.GammaLog.residual_bounds` (built)

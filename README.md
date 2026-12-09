@@ -60,6 +60,7 @@ for verification scope and reproduction commands.
   is $2/3$. Two independent integer methods agree on 15,100 signed constructed
   gaps. [Statements, proofs and evidence](branches/J-gcd-gap-frontier.md)
   · [Verification scope](docs/research/gcd-gap-verification.md)
+  · [Continuation: exact counts, gcd moment transition and Dickman law](branches/J-gcd-gap-counting.md) (written proofs awaiting review; finite checks complete).
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
