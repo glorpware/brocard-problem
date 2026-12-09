@@ -68,6 +68,8 @@ import Brocard
 #print axioms Brocard.ExceptionalPrime.exceptional_nonsingular_lifts
 #print axioms Brocard.ExceptionalPrime.lower_square_third_digit
 #print axioms Brocard.FactorialFrey.squarefree_twist_invariants
+#print axioms Brocard.FactorialPhase.reciprocal_log_resonance
+#print axioms Brocard.FactorialPhase.relative_power_window_iff
 #print axioms Brocard.FactorialWindow.kernel_square_mod_multiple
 #print axioms Brocard.FactorialWindow.normalize_quadratic_window
 #print axioms Brocard.FactorialWindow.offset_square_mod

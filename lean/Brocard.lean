@@ -127,9 +127,11 @@ import Brocard.Gamma.GammaInverseBounds
 import Brocard.Gamma.GammaThreeRatios
 import Brocard.Gamma.LogIsolation
 import Brocard.Gamma.LogResidual
+import Brocard.Gamma.LogResonance
 import Brocard.Gamma.NoThreeCommonBase
 import Brocard.Gamma.PowerCertificate
 import Brocard.Gamma.RatioClassification
+import Brocard.Gamma.RelativePowerWindow
 import Brocard.Generalized.Barfield
 import Brocard.Generalized.CubicMass
 import Brocard.Generalized.ExponentCover
