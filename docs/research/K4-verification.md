@@ -1,4 +1,9 @@
-# K4 research record and verification scope
+# K4 first-round research record and verification scope
+
+This record covers K4.1–K4.9 and the first completed research commit,
+8c91771. The [final-round record](K4-final-round.md) covers K4.10–K4.18.
+In particular, K4.14's faster joint-base rate has an explicit additional
+Diophantine hypothesis; the unconditional scope below concerns this first round.
 
 Research date: **9 December 2026**. Branch:
 `research/K4-factorial-log-discrepancy`. Starting commit:
@@ -194,11 +199,14 @@ The following stronger questions remain open in this branch:
 
 1. Improve the discrepancy rate or establish useful shrinking-window results
    at or beyond $\alpha=1/3$. The present exponent is not proved optimal.
-2. Obtain quantitative joint-base rates, controlling small mixed Fourier
-   coefficients; no joint shrinking-window asymptotic follows automatically.
-3. Give uniform rates for the discontinuous adjacent-event law or for block
-   lengths increasing with the horizon. Current block lengths and tolerances
-   are fixed.
+2. The final round addresses quantitative joint-base rates in K4.13 and K4.14.
+   The former is unconditional for independent integer bases; the latter
+   requires its stated Diophantine lower bound. Joint windows changing with
+   each individual index still require further reasoning.
+3. The final round supplies a uniform rate for adjacent arc events in K4.10
+   and shrinking horizon windows in K4.11. Block lengths growing with the
+   horizon and adjacent tolerances changing with each index remain outside
+   the established results.
 4. Connect fixed-base relative-window information to a genuinely new arithmetic
    constraint on a varying square base. A $1/n!$ window is beyond this method's
    established range, and no Brocard classification is claimed.
