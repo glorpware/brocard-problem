@@ -229,3 +229,11 @@ The four-step extrapolation is false. The results do not decide whether
 factorial candidate lifetimes are unbounded, whether a larger uniform bound
 exists, or whether every target beyond seven is excluded. A bound about average
 roots, a root-count formula, and abc finiteness do not supply such a conclusion.
+
+## Continuation
+
+[R3.33–R3.37: exact lifetime frontiers through target 290, the first six-step
+failure at 213, and least-root growth criteria](R-lifetime-frontier.md).
+The new finite profile is computed; the written implications await independent
+review and the standalone Lean drafts are unbuilt. The prior evidence statuses
+remain unchanged.

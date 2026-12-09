@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 260 |
 | published | 6 |
 | derived | 31 |
-| computed | 26 |
-| heuristic | 325 |
+| computed | 27 |
+| heuristic | 329 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -670,6 +670,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.29**](branches/R-factorial-root-transport.md) Complete factorial-index root lift recurrence (`derived`)
     - [**R3.31**](branches/R-factorial-root-transport.md) First four-step failure occurs at target 138 (`computed`)
     - [**R3.32**](branches/R-factorial-root-transport.md) Generic consecutive-multiplier paths have no uniform lifetime bound (`derived`)
+    - [**R3.33**](branches/R-lifetime-frontier.md) Exact maximum factorial-root death delays through target 290 (`computed`)
+    - [**R3.34**](branches/R-lifetime-frontier.md) Exact strict-survivor frontier and anchor-endpoint cap criterion (`heuristic`)
+    - [**R3.35**](branches/R-lifetime-frontier.md) Uniform lifetime cap equivalent to polynomial least-root lower bound (`heuristic`)
+    - [**R3.36**](branches/R-lifetime-frontier.md) Ordinary abc implies sublinear factorial-root candidate lifetimes (`heuristic`)
+    - [**R3.37**](branches/R-lifetime-frontier.md) Conditional lifetime scale from a factorial least-root deficit law (`heuristic`)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)

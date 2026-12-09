@@ -1,0 +1,120 @@
+{
+  "schema": "brocard-r3-lifetime-frontier-v1",
+  "date": "2026-12-09",
+  "modulus_index_range": [
+    4,
+    170
+  ],
+  "target_range": [
+    4,
+    290
+  ],
+  "methods": [
+    "Legendre prime powers; full-modulus negative idempotent circular two-sum",
+    "direct factorial division; alternating-block mixed-radix CRT; quotient-coordinate cyclic successor"
+  ],
+  "all_minima_agree": true,
+  "maximum_half_table": 1048576,
+  "first_unresolved_target": 291,
+  "first_target_requiring_six": 213,
+  "six_step_targets": [
+    213,
+    256,
+    259,
+    267,
+    274,
+    276,
+    285,
+    286
+  ],
+  "solutions": [
+    [
+      4,
+      "5"
+    ],
+    [
+      5,
+      "11"
+    ],
+    [
+      7,
+      "71"
+    ]
+  ],
+  "histogram_all_targets": {
+    "0": 3,
+    "1": 10,
+    "2": 40,
+    "3": 71,
+    "4": 74,
+    "5": 81,
+    "6": 8
+  },
+  "histogram_nonsolution_targets": {
+    "0": 1,
+    "1": 9,
+    "2": 40,
+    "3": 71,
+    "4": 74,
+    "5": 81,
+    "6": 8
+  },
+  "records": [
+    [
+      1,
+      5,
+      4,
+      5
+    ],
+    [
+      2,
+      8,
+      6,
+      8
+    ],
+    [
+      3,
+      21,
+      14,
+      17
+    ],
+    [
+      4,
+      25,
+      16,
+      20
+    ],
+    [
+      5,
+      138,
+      80,
+      85
+    ],
+    [
+      6,
+      213,
+      122,
+      128
+    ]
+  ],
+  "record_fields": [
+    "delay",
+    "target",
+    "anchor",
+    "first_empty"
+  ],
+  "death_delays_4_to_290": "01102221012212222332143322222232132213213232221233332222323223333332322333233323323232334333333433333333333433343343444434333434433344543434444443434554343444444444444454454445545554444545455545444454454444554654545555554545455554555555554545555554555565565555555655555565655555555665555",
+  "witness_213": {
+    "x": "14989957963551678566095981439148240042647485365238071029629928798097982723741298953136180291136101492191859649216589790456274076875465165345474705214025344699516666064013875893380022607743740081787109375",
+    "anchor": 122,
+    "first_death": 128,
+    "remainder_at_128": 34,
+    "v2_product": 119,
+    "v2_m127": 118,
+    "v2_m128": 125
+  },
+  "sha256_canonical_minima": "09e2646fc4620f049769521377a1738085dd729c1c32aa3f5b5a337b06b8ba4f",
+  "sha256_canonical_result": "1d225ed6ec273c896cf73d297d726ef91e85944b8f083e560c24aaac6ece3979",
+  "canonical_serialization": "Python json.dumps(value, sort_keys=True, separators=(',', ':')).encode()",
+  "checks": "Two complete minimum searches through 170 (successive chunks); final strict-window rows from exact cached minima; packaged functions replayed through 100; full mixed-radix enumeration through 64; brute force moduli 4–9 and small target paths; three targeted pytest tests passed. No pinned Lean build, full repository suite, lint/type-check or independent model review."
+}

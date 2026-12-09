@@ -10,3 +10,4 @@ C: R3.17 four-step killing N<=137; R3.31 first failure N138 (h80, dies85); 86293
 D: R3.32 generic nonfactorial chains have unbounded lifetimes. R3.29 complete factorial lift table: prime two digits, composite one; exceptional8 digit -j(2x+5). count2^pi.
 F: R3.25 survivor certificate (completeness explicit), .26 old composite digit, .27 ordinary-abc height family, .28 exceptional8, .30 explicit138 witness.
 Scope: factorial-index lifetimes. R3.19-24 reserved on conditional-synthesis for prime-prefix roots; no overlap claim. See R-factorial-root-transport.md and docs/research/R3-computation.md.
+C: R3.33 strict frontier N<=290, dual exact minima s<=170; first delay6 at N213, eight at6, no7. h: .34 first-empty formula; .35 polynomial-root equivalence; .36 abc sublinear; .37 conditional deficit scale. See R-lifetime-frontier.md. Lean drafts unbuilt.
