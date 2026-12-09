@@ -1,4 +1,4 @@
-L099 | pp 1-456 of 494 | partial
+L099 | pp 1-494 of 494 | done
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -581,6 +581,63 @@ for all ξ in V.
 [p. 454] Theorem G.13. The inequalities of Theorem G.12 hold with
 (G.11) Δ^2=max_(1<=r<=R) sum_(s=1..R)|(ϕ_r,ϕ_s)|.
 
+### [p. 457] G.4 Hilbert's inequality
+
+Classical Hilbert inequalities (unnumbered statements, numbered formulas):
+(G.12) sum_(m,n>=1)x_n y_m/(m+n-1)<=π(sum_(n>=1)|x_n|^2)^(1/2)(sum_(m>=1)|y_m|^2)^(1/2).
+(G.13) sum_(m,n>=1,m!=n)x_n y_m/(m-n)<=π(sum_(n>=1)|x_n|^2)^(1/2)(sum_(m>=1)|y_m|^2)^(1/2).
+[note: printed LHS in both lacks absolute-value bars; see Exercise G.2.1(18) for the corresponding modulus bounds.] Constant π best possible in both, equality attained only when x_n=0 for all n or y_m=0 for all m.
+
+Theorem G.14. Let λ_1,...,λ_N distinct real numbers, δ>0 with |λ_m-λ_n|>=δ whenever m!=n. Then for arbitrary real or complex x_n,y_m,
+(G.14) |sum_(1<=m,n<=N,m!=n)x_n y_m/(λ_m-λ_n)|<=(π/δ)(sum_(n=1..N)|x_n|^2)^(1/2)(sum_(m=1..N)|y_m|^2)^(1/2).
+[p. 458] In particular, for arbitrary real or complex x_n (take y_m=conj(x_m)),
+(G.15) |sum_(1<=m,n<=N,m!=n)x_n conj(x_m)/(λ_m-λ_n)|<=(π/δ)sum_(n=1..N)|x_n|^2.
+
+[p. 461] Theorem G.15. Let α_1,...,α_R distinct modulo 1, δ>0 such that ||α_r-α_s||>=δ whenever r!=s. Then for arbitrary real or complex u_r,v_s,
+(G.22) |sum_(1<=r,s<=R,r!=s)u_r v_s/sin(π(α_r-α_s))|<=(1/δ)(sum_(r=1..R)|u_r|^2)^(1/2)(sum_(s=1..R)|v_s|^2)^(1/2).
+In particular, for arbitrary real or complex u_r,
+(G.23) |sum_(1<=r,s<=R,r!=s)u_r conj(u_s)/sin(π(α_r-α_s))|<=(1/δ)sum_(r=1..R)|u_r|^2.
+
+[p. 462-463] Theorem G.16. Let λ_1,...,λ_N distinct real numbers, δ_n as in (G.26). Then for arbitrary real or complex x_n,y_m,
+(G.27) |sum_(1<=m,n<=N,m!=n)x_m y_n/(λ_m-λ_n)|<=(3π/2)(sum_(n=1..N)|x_n|^2/δ_n)^(1/2)(sum_(m=1..N)|y_m|^2/δ_m)^(1/2).
+In particular for arbitrary real or complex x_n,
+(G.28) |sum_(1<=m,n<=N,m!=n)x_n conj(x_m)/(λ_m-λ_n)|<=(3π/2)sum_(n=1..N)|x_n|^2/δ_n.
+[note: (G.27) numerator x_m y_n as printed; proof uses x_n y_m, equivalent in modulus by interchanging indices.]
+
+[p. 463] Lemma G.17. Let λ_n,δ_n as (G.25),(G.26). Suppose f defined on (0,inf), positive, decreasing, convex upwards, and int_δ^inf f(x)dx<inf for δ>0. Then
+(G.29) sum_(n>r)δ_n f(λ_n-λ_r)<=(λ_(r+1)-λ_r)f(λ_(r+1)-λ_r)+int_(λ_(r+1)-λ_r)^inf f(x)dx for r<N,
+(G.30) sum_(n<r)δ_n f(λ_r-λ_n)<=(λ_r-λ_(r-1))f(λ_r-λ_(r-1))+int_(λ_r-λ_(r-1))^inf f(x)dx for r>1.
+
+[p. 464] Corollary G.18. Let λ_n,δ_n as (G.25),(G.26). For 1<=r<=N,
+(G.31) sum_(1<=n<=N,n!=r)δ_n/(λ_n-λ_r)^2<=4/δ_r,
+(G.32) sum_(1<=n<=N,n!=r)δ_n/(λ_n-λ_r)^4<=8/(3δ_r^3).
+
+Lemma G.19. Let λ_n,δ_n as (G.25),(G.26). If 1<=r,s<=N,r!=s, then
+(G.33) sum_(1<=n<=N,n!=r,n!=s)δ_n/((λ_n-λ_r)^2(λ_n-λ_s)^2)<=(4/(λ_r-λ_s)^2)(1/δ_r+1/δ_s).
+
+[p. 470] Theorem G.20. Let α_1,...,α_R distinct modulo 1, δ_r=min_(1<=s<=R,s!=r)||α_r-α_s||. Then for arbitrary real or complex u_r,v_s,
+(G.45) |sum_(1<=r,s<=R,r!=s)u_r v_s/sin(π(α_r-α_s))|<=(3/2)(sum_(r=1..R)|u_r|^2/δ_r)^(1/2)(sum_(s=1..R)|v_s|^2/δ_s)^(1/2).
+
+### [p. 477] Appendix H: Linear Programming; H.1 Fundamental theory
+
+Theorem H.1. Let C be a closed convex set in R^m, b not in C. There is a hyperplane H={u in R^m:n·u=c} separating b from C in the sense b·n<0 and n·u>=0 for all u in C.
+[note: statement prints comparisons with 0, not c. For general convex sets this assertion need not hold; proof derives b·n<c<=u·n, with C nonempty implicit in choice of u_0.]
+
+Corollary H.2. A closed convex set in R^m is the intersection of its supporting translated half-spaces.
+
+[p. 478] Theorem H.3. (Farkas' Lemma 1902) Suppose b in R^m and A an m*n real matrix. Exactly one holds:
+(i) exists x in R^n with Ax=b and x>=0;
+(ii) exists y in R^m with b·y<0 and A^T y>=0.
+
+Theorem H.4. Suppose b in R^m and A an m*n matrix. Exactly one holds:
+(i) exists x in R^n with Ax<=b and x>=0;
+(ii) exists y in R^m with b·y<0,A^T y>=0,y>=0.
+
+[p. 479] Theorem H.5. Let A an m*n real matrix, b in R^m,c in R^n given. Put X={x in R^n:x>=0,Ax<=b}, Y={y in R^m:y>=0,A^T y>=c}. If both nonempty,
+(H.1) max_(x in X)c·x=min_(y in Y)b·y.
+If X nonempty, sup_(x in X)b·x=+inf iff Y empty. Similarly if Y nonempty, inf_(y in Y)c·y=-inf iff X empty. Both X,Y may be empty.
+[note: in unboundedness assertions b·x,c·y printed, dimensionally inconsistent for m!=n; preceding objectives and proof use c·x,b·y, respectively.]
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -626,6 +683,9 @@ for all ξ in V.
 
 [p. 437-441] A square N*N complex matrix; λ_n its eigenvalues (roots of det(zI-A)); ρ(A)=max_n|λ_n| spectral radius; ν(A)=max_(||x||=1)|(Ax,x)| numerical radius; A* conjugate transpose; ||A|| Euclidean operator norm (§G.1). Similarity B=S^(-1)AS; unitary U satisfies U*=U^(-1); real orthogonal X has X^T=X^(-1); normal A has AA*=A*A; Hermitian A has A*=A. T upper triangular Schur form, D diagonal form. [p. 442-451] Field of values {(Ax,x):||x||=1}; C positive constant in (G.2); u positive vector, not the u of previous exercises. S(x),T(x) trigonometric polynomials in Exercise 17, fhat(k)=int_0^1 f(x)e(-kx)dx; s(x) sawtooth (F.6), U(x) even period-1 function in Exercise 19; circulant C=[f(m-n)], unitary Fourier matrix U=[e(mn/q)/sqrt(q)]; fhat(k) discrete transform in Exercise 20. E=[e(mn/q)] Schur matrix, P shift permutation, E_0 shifted matrix (Exercise 22); G(q)=sum_(n=1..q)e(n^2/q) quadratic Gauss sum, m_a multiplicities of i^a sqrt(q) (Exercise 23). τ(χ) Gauss sum, A_N,B_N,C_N optimal constants in prime-indexed forms, as locally defined. K(u,v)=min(1-u,1-v), F(x)=int_0^x f(u)du (Exercise 33).
 [p. 451-457] ϕ_r arbitrary vectors in complex inner product space V, ξ test vector, y_r coefficients, (ξ,ϕ_r) linear in first argument, C=[(ϕ_r,ϕ_s)] Gram matrix; Δ^2 Bessel bound in (G.7),(G.9), Δ its square root; W=span(ϕ_1,...,ϕ_R), e_k orthonormal basis, a_rk coordinates, v_k=(ξ,e_k), ζ orthogonal remainder; c_r scalar coefficients in Halász and Selberg exercises. All local uses of A,B,C,D,E,U,V and other symbols distinguished by exercise or theorem.
+
+[p. 457-471] §G.4: λ_n distinct real frequencies, δ uniform minimum gap; A skew-Hermitian matrix entries 1/(λ_m-λ_n) for m!=n, 0 on diagonal, or weighted sqrt(δ_m δ_n)/(λ_m-λ_n); λ real with iλ eigenvalue of A. T_1,T_2,T_3 off-diagonal terms in (G.20) and separately (G.44); α_r distinct mod 1, ||·|| distance to nearest integer; δ_r local minimum spacing (G.26) or modular analogue in G.20. M_n=[λ_n-δ_n/2,λ_n+δ_n/2], Rcal=R minus M_r union M_s (i.e. R\(M_r union M_s)); f=(x-λ_r)^(-2)(x-λ_s)^(-2), f_i,f_21,f_22 partial fractions in Lemma G.19; I(X)=[-X,X]; u_n=x_n/sqrt(δ_n),v_m=y_m/sqrt(δ_m), U nonnegative upper bound for |T_1| in weighted proof. [p. 473] C_0 best constant in (G.27), C_1 constant in (G.46) (distinct from Euler's constant elsewhere); β_n>=0, γ_n printed in denominator of (G.47) without explicit identification with λ_n.
+[p. 477-480] Appendix H: R^m Euclidean, C closed convex set, b outside C, n normal vector to separating hyperplane, c its offset (scalar here); vector comparison a>=b means a_i>=b_i for every coordinate. A real m*n matrix, b in R^m,c in R^n in duality (now c vector); A^T transpose, I identity matrix; X primal feasible set, Y dual feasible set, L,R respective optimal bounds, I_L,I_R intervals of objective values, µ scalar separating potential optima, z,q auxiliary certificate variables. [p. 481-484] Acal nonnegative sequence a(k), Pcal finite set of primes, P=prod_(p in Pcal)p, n=2^ω(P), m=2n, S_δ=sum_(k,(k,P)=δ)a(k), X_d=sum_k a(kd)=sum_(d|δ|P)S_δ. Here δ divisor of P, not a spacing. X scalar nominal total, ρ multiplicative on divisors of P, R_d remainder bound; S vector of S_δ, A=[A^+;A^-] constraint matrix, b=[b^+;b^-], c indicator or negative indicator at δ=1, Xcal set of feasible S, Ycal set of dual vectors λ=[λ_d^+;λ_d^-]; signed λ_d assembled from nonnegative components. [p. 484-485] Acal set of 225 integers in Olympiad exercise, A_i subsets, D union, R complement, m(a)=#sets containing a, w(a)=f(m(a)) quadratic weight, λ_1,λ_2 free coefficients.
 
 ## Proofs
 
@@ -3652,6 +3712,197 @@ for 1<=m<=N.
 
 [p. 457] Section boundary: Exercises G.3.1(4d),(5) above complete G.3; resume at G.4 on this PDF page. Progress line counts fully covered pages.
 
+### [p. 457] G.4 Hilbert's inequality
+
+- Classical inequalities (G.12),(G.13): finite-sum proof in Exercise G.2.1.18, constant π sharp, equality only in stated zero cases. Proof of sharpness/nonattainment for infinite sums not supplied here; see classical treatment in G.5.
+
+#### [p. 458] Theorem G.14
+- Cauchy bounds LHS (G.14) by (sum_m|y_m|^2)^(1/2)(sum_m|sum_(n!=m)x_n/(λ_m-λ_n)|^2)^(1/2), so suffice (equivalent by G.1)
+(G.16) sum_(m=1..N)|sum_(1<=n<=N,n!=m)x_n/(λ_m-λ_n)|^2<=(π^2/δ^2)sum_(n=1..N)|x_n|^2.
+- A=[a_mn], a_mn=1/(λ_m-λ_n) for m!=n, 0 for m=n. A*=-A (skew-Hermitian), hence normal. Corollary G.11: ρ(A)=||A||, so suffice x eigenvector of A; (G.15) also equivalent to (G.14) since ν(A)=||A||.
+- -iA Hermitian => its eigenvalues λ real, -iAx=λx iff Ax=iλx; assume x satisfies
+(G.17) sum_(1<=n<=N,n!=m)x_n/(λ_m-λ_n)=iλ x_m
+for all m.
+- [p. 459] Expand LHS (G.16), interchange sums: sum_(r,s=1..N)x_r conj(x_s)sum_(1<=m<=N,m!=r,m!=s)1/((λ_m-λ_r)(λ_m-λ_s)). Diagonal r=s:
+(G.18) sum_(n=1..N)|x_n|^2 sum_(1<=m<=N,m!=n)1/(λ_m-λ_n)^2.
+- Off-diagonal r!=s:
+(G.19) sum_(1<=r,s<=N,r!=s)x_r conj(x_s)sum_(1<=m<=N,m!=r,m!=s)1/((λ_m-λ_r)(λ_m-λ_s)).
+- Partial fractions: 1/((λ_m-λ_r)(λ_m-λ_s))=(1/(λ_r-λ_s))(1/(λ_m-λ_r)-1/(λ_m-λ_s)). Hence (G.19)=sum_(r!=s)(x_r conj(x_s)/(λ_r-λ_s))(sum_(m!=r,m!=s)1/(λ_m-λ_r)-sum_(m!=r,m!=s)1/(λ_m-λ_s)).
+- Insert m=s in first inner sum, m=r in second, compensating for added terms:
+(G.20) (G.19)=2 sum_(1<=r,s<=N,r!=s)x_r conj(x_s)/(λ_r-λ_s)^2+sum_(1<=r,s<=N,r!=s)(x_r conj(x_s)/(λ_r-λ_s))sum_(1<=m<=M,m!=r)1/(λ_m-λ_r)-sum_(1<=r,s<=N,r!=s)(x_r conj(x_s)/(λ_r-λ_s))sum_(1<=m<=M,m!=s)1/(λ_m-λ_s)=2T_1+T_2-T_3.
+[note: inner sums in displayed (G.20) have upper limit M, undefined locally; preceding and subsequent lines use N.]
+- [p. 460] |x_r conj(x_s)|<=|x_r|^2/2+|x_s|^2/2, hence
+(G.21) |T_1|<=sum_(r=1..N)|x_r|^2 sum_(1<=s<=N,s!=r)1/(λ_r-λ_s)^2.
+- T_2=sum_r x_r(sum_(s!=r)conj(x_s)/(λ_r-λ_s))(sum_(m!=r)1/(λ_m-λ_r))=-iλ sum_r|x_r|^2 sum_(m!=r)1/(λ_m-λ_r)  by conjugate (G.17) with m=r.
+- T_3=sum_s conj(x_s)(sum_(r!=s)1/(λ_r-λ_s))(sum_(m!=s)1/(λ_m-λ_s)) as printed. [note: first inner numerator printed 1 rather than x_r; application of (G.17) on next line requires x_r.] Using -(G.17) with m=s, text gives T_3=-i sum_s|x_s|^2 sum_(m!=s)1/(λ_m-λ_s). [note: λ missing in prefactor, despite preceding sentence -iλ x_s and asserted cancellation.]
+- T_2=T_3 by eigenvector equation as argued. Text says (G.19) precisely T_1 [note: (G.20) gives 2T_1 when cancellation holds]. From (G.18),(G.21),(G.20), LHS (G.16)<=3 sum_(n=1..N)|x_n|^2 sum_(m!=n)1/(λ_m-λ_n)^2.
+- Reorder λ_n increasingly: |λ_m-λ_n|>=δ|m-n|. Inner sum<=δ^(-2)sum_(m!=n)1/(m-n)^2<=2ζ(2)/δ^2=π^2/(3δ^2). Thus (G.16), proving (G.14).
+
+#### [p. 461] Theorem G.15
+- Weierstrass product sin(πz)=πz prod_(k=1..inf)(1-z/k)(1+z/k); logarithmic derivative π cot(πz)=1/z+sum_(k=1..inf)(1/(z-k)+1/(z+k)).
+- 1/sin(πz)=(1/2)cot(πz/2)-(1/2)cot(π(z+1)/2). Hence
+(G.24) π/sin(πz)=1/z+sum_(k=1..inf)(-1)^k(1/(z-k)+1/(z+k))=lim_(K->inf)sum_(k=-K..K)(-1)^k/(z-k).
+- [p. 462] Apply G.14 with doubly indexed x_nr,y_ms,λ_nr, obtaining |sum_((n,r)!=(m,s))x_nr y_ms/(λ_nr-λ_ms)|<=(π/δ)(sum_(n,r)|x_nr|^2)^(1/2)(sum_(m,s)|y_ms|^2) (reverse order of λ's immaterial to modulus).
+- Take x_nr=(-1)^n u_r,y_ms=(-1)^m v_s,λ_nr=n+α_r,1<=m,n<=K. Then |sum_((n,r)!=(m,s))(-1)^(n-m)u_r v_s/(n-m+α_r-α_s)|<=(Kπ/δ)(sum_r|u_r|^2)^(1/2)(sum_s|v_s|^2).
+- sum_(1<=m,n<=K,m!=n)(-1)^(n-m)/(n-m)=0 by antisymmetry, so only r!=s. Set k=m-n, divide K: |sum_(r!=s)u_r v_s sum_(k=-K..K)(-1)^k(1-|k|/K)/(α_r-α_s-k)|<=(π/δ)(sum_r|u_r|^2)^(1/2)(sum_s|v_s|^2).
+- As K->inf, (G.24) and Cesàro averaging show LHS tends to |π sum_(r!=s)u_r v_s/sin(π(λ_r-λ_s))| as printed. [note: λ_r-λ_s here instead of α_r-α_s.] Divide π, giving (G.22). (G.23) take v_s=conj(u_s).
+
+#### [p. 462-463] Local spacing
+(G.25) λ_1<λ_2<...<λ_N.
+(G.26) δ_n=min_(m!=n)|λ_m-λ_n|.
+- G.14 takes δ=min_n δ_n; G.16 uses local gaps instead, at cost factor 3/2. Whether constant π suffices instead of 3π/2 unknown in source.
+- Proof of G.16 deferred until after G.17–G.19.
+
+#### [p. 463] Lemma G.17
+- For (G.29), n=r+1 contributes δ_(r+1)f(λ_(r+1)-λ_r)<=(λ_(r+1)-λ_r)f(λ_(r+1)-λ_r) since δ_(r+1)<=λ_(r+1)-λ_r and f positive.
+- For n>r+1 put M_n=[λ_n-δ_n/2,λ_n+δ_n/2]. By convexity δ_n f(λ_n-λ_r)<=int_(M_n)f(x-λ_r)dx. M_n pairwise disjoint (interiors) and in [λ_(r+1),inf).
+- sum_(n>r+1)δ_n f(λ_n-λ_r)<=int_(λ_(r+1))^inf f(x-λ_r)dx by positivity. Add n=r+1, shift variable to prove (G.29). [p. 464] (G.30) analogous on left.
+
+#### [p. 464] Corollary G.18
+- f(x)=x^(-2) in (G.29): sum_(r<n<=N)δ_n/(λ_n-λ_r)^2<=2/(λ_(r+1)-λ_r)<=2/δ_r. (G.30) similarly for n<r. Add for (G.31).
+- f(x)=x^(-4) similarly in (G.29),(G.30) yields (G.32).
+
+#### [p. 464] Lemma G.19
+- f(x)=(x-λ_r)^(-2)(x-λ_s)^(-2)>0 away from poles. f'/f=-2/(x-λ_r)-2/(x-λ_s); derivative (f'/f)'=2/(x-λ_r)^2+2/(x-λ_s)^2.
+- Since (f'/f)'=(f''f-(f')^2)/f^2, f''(x)f(x)=f'(x)^2+f(x)^2(2/(x-λ_r)^2+2/(x-λ_s)^2)>0. [p. 465] Thus f''>0 on each pole-free interval.
+- M_n=[λ_n-δ_n/2,λ_n+δ_n/2]. For n!=r,s, δ_n f(λ_n)<=int_(M_n)f(x)dx by convexity. Sum:
+(G.34) sum_(1<=n<=N,n!=r,n!=s)δ_n f(λ_n)<=sum_(1<=n<=N,n!=r,n!=s)int_(M_n)f(x)dx.
+- λ_n+δ_n/2=λ_(n+1)-(λ_(n+1)-λ_n)+δ_n/2<=λ_(n+1)-(λ_(n+1)-λ_n)/2<=λ_(n+1)-δ_(n+1)/2. Hence intervals pairwise disjoint except possible common endpoints.
+- Put Rcal=R minus (M_r union M_s). Positivity => RHS (G.34)
+(G.35) <=int_(Rcal) f(x)dx.
+- Partial fraction 1/((x-λ_r)(x-λ_s))=(1/(λ_r-λ_s))(1/(x-λ_r)-1/(x-λ_s)). Square, define f=f_1+f_2+f_3 with f_1=1/((λ_r-λ_s)^2(x-λ_r)^2), f_2=-2/((λ_r-λ_s)^2(x-λ_r)(x-λ_s)), f_3=1/((λ_r-λ_s)^2(x-λ_s)^2).
+(G.36) int_(Rcal)f_1<=int_(M_r^c)f_1=(2/(λ_r-λ_s)^2)int_(δ_r/2)^inf x^(-2)dx=4/(δ_r(λ_r-λ_s)^2).
+[p. 466]
+(G.37) int_(Rcal)f_3<=4/(δ_s(λ_r-λ_s)^2).
+- f_2=(-2/(λ_r-λ_s)^3)(1/(x-λ_r)-1/(x-λ_s))=f_21+f_22, with f_21=-2/((λ_r-λ_s)^3(x-λ_r)), f_22=2/((λ_r-λ_s)^3(x-λ_s)).
+- Let I(X)=[-X,X].
+(G.38) int_(Rcal)f_2=lim_(X->inf)int_(Rcal intersect I(X)) f_2=lim_(X->inf)int_(Rcal intersect I(X))f_21+lim_(X->inf)int_(Rcal intersect I(X))f_22.
+- X large: int_(Rcal intersect I(X))f_21=int_(M_r^c intersect I(X))f_21-int_(M_s)f_21<int_(M_r intersect I(X))f_21 as printed, since f_21>0 on M_s. [note: last M_r printed without complement, inconsistent with prior integral and poles; subsequent computation is on M_r^c.]
+- Integral over M_r^c intersect I(X) equals -2/(λ_r-λ_s)^3 times int_(λ_r+δ_r/2)^X dx/(x-λ_r)+int_(-X)^(λ_r-δ_r/2)dx/(x-λ_r) (both integrals within multiplier); their sum=log((X-λ_r)/(X+λ_r))->0. Thus first limit in (G.38) negative as stated.
+- Similarly int_(Rcal intersect I(X))f_22=int_(M_s^c intersect I(X))f_22-int_(M_r)f_22<int_(M_s^c intersect I(X))f_22 since f_22>0 on M_r. Remaining integral equals 2/(λ_r-λ_s)^3 times sum of integrals int_(λ_s+δ_s/2)^X dx/(x-λ_s)+int_(-X)^(λ_s-δ_s/2)dx/(x-λ_s)=log((X-λ_s)/(X+λ_s))->0.
+- Hence second limit negative, int_(Rcal)f_2<0. [p. 467] Combine (G.34)–(G.38) for (G.33).
+
+#### [p. 467] Theorem G.16 (proof)
+- Put u_n=x_n/sqrt(δ_n),v_m=y_m/sqrt(δ_m). Need |sum_(m!=n)sqrt(δ_m δ_n)u_n v_m/(λ_m-λ_n)|<=(3π/2)(sum_n|u_n|^2)^(1/2)(sum_m|v_m|^2) for arbitrary u,v.
+- Cauchy as G.14: enough
+(G.39) sum_(m=1..N)|sum_(1<=n<=N,n!=m)sqrt(δ_m δ_n)u_n/(λ_m-λ_n)|^2<=(9π^2/4)sum_(n=1..N)|u_n|^2.
+- A=[a_mn], a_mn=sqrt(δ_m δ_n)/(λ_m-λ_n) for m!=n, else 0. A*=-A, normal, ρ(A)=||A|| by G.11; -iA Hermitian. May take u eigenvector, eigenvalue iλ with λ real:
+(G.40) sum_(1<=n<=N,n!=m)sqrt(δ_m δ_n)u_n/(λ_m-λ_n)=iλu_m for all m.
+- Normalize:
+(G.41) sum_(n=1..N)|u_n|^2=1.
+- [p. 468] Expand LHS (G.39)=sum_(r,s=1..N)sqrt(δ_r δ_s)u_r conj(u_s)sum_(1<=m<=N,m!=r,m!=s)δ_m/((λ_m-λ_r)(λ_m-λ_s)). Diagonal:
+(G.42) sum_(r=1..N)δ_r|u_r|^2 sum_(1<=m<=N,m!=r)δ_m/(λ_m-λ_r)^2.
+- Off-diagonal:
+(G.43) sum_(1<=r,s<=N,r!=s)sqrt(δ_r δ_s)u_r conj(u_s)sum_(1<=m<=N,m!=r,m!=s)δ_m/((λ_m-λ_r)(λ_m-λ_s)).
+- For r!=s use δ_m/((λ_m-λ_r)(λ_m-λ_s))=(1/(λ_r-λ_s))(δ_m/(λ_m-λ_r)-δ_m/(λ_m-λ_s)). Thus (G.43)=sum_(r!=s)(sqrt(δ_r δ_s)u_r conj(u_s)/(λ_r-λ_s))(sum_(m!=r,m!=s)δ_m/(λ_m-λ_r)-sum_(m!=r,m!=s)δ_m/(λ_m-λ_s)).
+- Insert m=s in first inner sum, m=r in second, compensate:
+(G.44) (G.43)=sum_(1<=r,s<=N,r!=s)(sqrt(δ_r δ_s)(δ_r+δ_s)/(λ_r-λ_s)^2)u_r conj(u_s)+sum_(1<=r,s<=N,r!=s)(sqrt(δ_r δ_s)/(λ_r-λ_s))u_r conj(u_s)sum_(1<=m<=N,m!=r)δ_m/(λ_m-λ_r)-sum_(1<=r,s<=N,r!=s)(sqrt(δ_r δ_s)/(λ_r-λ_s))u_r conj(u_s)sum_(1<=m<=N,m!=s)δ_m/(λ_m-λ_s)=T_1+T_2-T_3.
+- [p. 469] Conjugate (G.40) with m=r: sum_(s!=r)sqrt(δ_r δ_s)conj(u_s)/(λ_r-λ_s)=-iλ conj(u_r). Thus T_2=-iλ sum_(r=1..N)|u_r|^2 sum_(m!=r)δ_m/(λ_m-λ_r).
+- Negate (G.40) with m=s: sum_(r!=s)sqrt(δ_r δ_s)u_r/(λ_r-λ_s)=-iλu_s. Thus T_3=-iλ sum_(s=1..N)|u_s|^2 sum_(m!=s)δ_m/(λ_m-λ_s). Consequently T_2=T_3 and cancel in (G.44) (source refers to (G.40)).
+- |T_1|<=U=sum_(r!=s)sqrt(δ_r δ_s)(δ_r+δ_s)|u_r u_s|/(λ_r-λ_s)^2=2 sum_r |u_r|sum_(s!=r)sqrt(δ_r δ_s)δ_s |u_s|/(λ_r-λ_s)^2 by symmetry.
+- Cauchy: (U/2)^2<=(sum_r|u_r|^2)(sum_r δ_r |sum_(s!=r)δ_s^(3/2)|u_s|/(λ_r-λ_s)^2|^2).
+- [p. 470] First factor 1 by (G.41); expand second: sum_(s,t=1..N)δ_s^(3/2)δ_t^(3/2)|u_s u_t| sum_(1<=r<=N,r!=s,r!=t)δ_r/((λ_r-λ_s)^2(λ_r-λ_t)^2).
+- Separate diagonal s=t: sum_s δ_s^3|u_s|^2 sum_(1<=r<=N,r!=s)δ_r/(δ_r-δ_s)^4 as printed. [note: denominator δ_r-δ_s in source, whereas preceding expression and use of (G.32) require λ_r-λ_s.]
+- Off-diagonal: sum_(s!=t)δ_s^(3/2)δ_t^(3/2)|u_s u_t| sum_(r!=s,r!=t)δ_r/((λ_r-λ_s)^2(λ_r-λ_t)^2).
+- Diagonal <=8/3 by (G.32),(G.41) as argued. Off-diagonal <=4U by (G.33) and definition of U. Therefore (U/2)^2<=8/3+4U, so |T_1|<=U<=8+4sqrt(14/3)<16.641.
+- (G.42)<=4 by (G.31),(G.41). Combined with (G.43),(G.44), LHS (G.39)<=20.641. RHS (G.39)=9π^2/4>=22.206. Thus (G.39) and Theorem G.16.
+
+#### [p. 471] Theorem G.20
+- As for G.15, use doubly indexed λ_nr=n+r for 1<=n<=K,1<=r<=R as printed. [note: source omits α in n+α_r, so printed sequence may contain repetitions; spacing assertion below concerns n+α_r as in G.15.]
+- |λ_nr-λ_ms|>=δ_r if (m,s)!=(n,r) as stated; repeat proof of G.15 using G.16 instead of G.14. Local gaps bounded below by δ_r, and sums over n,m contribute factors K before division by K; (G.24) supplies limiting cosecant. This gives (G.45).
+
+#### [p. 471] G.4.1 Exercise (statement, proof not supplied)
+1. Write cos(πα)=(exp(iπα)+exp(-iπα))/2, apply G.15 twice to show |sum_(1<=r,s<=R,r!=s)u_r v_s cot(π(α_r-α_s))|<=(1/δ)(sum_(r=1..R)|u_r|^2)^(1/2)(sum_(s=1..R)|v_s|^2) for arbitrary real or complex u_r,v_s (spacing as G.15).
+
+### [p. 471] G.5 Notes
+- G.1: Hellinger–Toeplitz (1910) duality and convergence for infinite matrices; F. Riesz (1913) case q=p' of Exercise G.1.1.8, M. Riesz (1927) general case.
+- G.2: G.9 is Satz I of Schur (1909); bound Exercise 17(f) is best possible with essential supremum of |f|, i.e. supremum of V such that {x:|f(x)|>=V} positive measure; adapt Exercise 19 replacing s(x) by arbitrary measurable f. Schur (1921) established |G(q)|=sqrt(q) for odd q, computed det E,E^2,E^4, deduced multiplicities and G(q) values. [p. 472] Morton (1980) constructed q linearly independent eigenvectors of Schur matrix; Balatoni (1969) bounds extreme eigenvalues of Smith-determinant matrix.
+- G.3: Boas, Bellman, Rényi, Heilbronn generalizations of Bessel for nearly orthonormal vectors; Heilbronn bound weaker than Halász Exercise G.3.1(3); G.1/G.12 equivalence in exercises. Historical developments omitted.
+- G.4: Hilbert originally constant 2π in (G.13); Schur (1911) optimal π. Selberg communicated original G.14,G.16 proofs; trigonometric variants via (G.24). Preissmann (1984) improves 3π/2 in (G.27) to 4π/3. Selberg reported 3.2, proof no longer available.
+- [p. 473] Selberg (1991, pp.220–225) different G.14 proof; G.15 follows original unpublished argument. Let C_0 best possible constant replacing 3π/2 in (G.27). Selberg approach requires
+(G.46) sum_(r=1..N)|u_r|sum_(1<=s<=N,s!=r)(sqrt(δ_r δ_s)(δ_r+δ_s)/(λ_r-λ_s)^2)|u_s|<=C_1 sum_(r=1..N)|u_r|^2.
+- Source calls this form Hermitian and positive. [note: the displayed sum has nonnegative coefficients and absolute values; the associated unrestricted quadratic form need not be positive semidefinite.] This approach gives C_0<=sqrt(π^2/3+C_1); C_1=2π^2/3 would yield C_0=π. Yangjit (2023): best C_1>=0.70094π^2. If Selberg's 3.2 followed from estimating C_1, nearly optimal for that approach, which would never give C_0<=3.19 as stated.
+- Montgomery–Vaaler (1998) more general weighted form: λ_n as before, β_n>=0 all n, then
+(G.47) |sum_(1<=m,n<=N,m!=n)z_m conj(z_n)/(β_m+β_n+i(γ_m-γ_n))|<=84 sum_(n=1..N)|z_n|^2/δ_n.
+[note: preceding text refers to λ_n, but denominator contains γ_n without local definition; formula retained.]
+[p. 473-475] G.6 References: bibliography excluded per protocol. [p. 476] Blank except running header.
+
+### [p. 477] Appendix H: Linear Programming; H.1 Fundamental theory
+
+#### [p. 477] Theorem H.1
+- Choose u_0 in C minimizing distance to b. Minimum attained by closedness and restricting to sufficiently large compact subset. Set n=u_0-b!=0,c=u_0·n.
+- b·n=(u_0-n)·n=c-|n|^2<c.
+- For arbitrary u in C, (1-t)u_0+tu in C for 0<=t<=1. Source writes |(1-t)u_0+tu-b|^2=|u+t(u-u_0)|^2=|n|^2+2t(u-u_0)·n+|u-u_0|^2 t^2. [note: middle expression uses u rather than n; final expansion corresponds to n+t(u-u_0).]
+- If (u-u_0)·n<0, for small positive t the squared distance <|n|^2, contradicting choice of u_0. Thus (u-u_0)·n>=0, i.e. u·n>=c. Together b·n<c, yields translated separating hyperplane as proved (statement compares with 0; see Results).
+
+#### [p. 477] Corollary H.2
+- For each b outside C, H.1 as proved gives supporting translated half-space containing C and excluding b. Intersection gives C (immediate corollary; no separate proof supplied).
+
+#### [p. 478] Theorem H.3
+- Write coordinate order a>=b iff a_i>=b_i for all i.
+- Mutual exclusion: if both (i),(ii), 0>y^T b=y^T Ax=(A^T y)^T x>=0.
+- C={Ax:x>=0}, closed convex cone generated by finite set of columns of A (closedness asserted without proof).
+- H.1 as proved: if b in C, (i); otherwise n,c with n·b<c<=n·u for all u in C. 0 in C => c<=0. If some u in C had n·u<0, αu in C for every α>=0, contradiction to lower bound c. Text concludes c=0. [note: proves n·u>=0; can choose separating level 0 since n·b<0, but arbitrary original c need not equal 0.]
+- y=n gives b·y<0. y^T Ax>=0 for every x>=0 iff y^T A>=0 coordinatewise; hence (ii).
+
+#### [p. 478] Theorem H.4
+- If both alternatives, 0>y^T b>=y^T Ax=(y^T A)x>=0, contradiction.
+- Apply H.3 with n replaced by n+m, A by [A|I], x by column [x;w] where w in R^m.
+- Case (i): [A|I][x;w]=b, x,w>=0 => Ax+w=b => Ax<=b, x>=0.
+- [p. 479] Case (ii): b·y<0, y^T[A|I]>=0 => A^T y>=0,y>=0. Thus alternatives.
+
+#### [p. 479] Theorem H.5
+- Let L left and R right optimal bounds in (H.1) if respective feasible sets nonempty. Values c·x on connected X form interval I_L, b·y on connected Y form I_R.
+- For x in X,y in Y, c<=A^T y,x>=0 => c·x=c^T x<=y^T Ax; Ax<=b,y>=0 => y^T Ax<=y^T b=b·y. Thus I_L entirely to left of I_R, L<=R if both nonempty; I_L bounded above, I_R bounded below in that case.
+- Suppose X nonempty and µ>L. No x>=0 satisfies [A;-c^T]x<=[b;-µ] (else feasible x with c·x>=µ).
+- [p. 480] H.4 excludes (i), supplies [z;q] in R^(m+1) with [b^T|-µ][z;q]<0, [A^T|-c][z;q]>=0, z>=0,q>=0. Thus b·z<µq,A^T z>=qc.
+- If q=0, b·z<0,A^T z>=0,z>=0; H.4 then excludes feasibility of X, contrary to hypothesis. Thus q>0. Take y=z/q, y in Y,b·y<µ.
+- Source says if µ can be chosen larger than all members of I_R then Y nonempty and µ>R. [note: argument assumed µ>L, hence larger than all members of I_L, not I_R; conclusion follows from that assumption.] Thus X nonempty => L=+inf iff Y empty. If both feasible, no µ with L<µ<R, so L=R.
+- Swap m,n, b->-c,c->-b,A->-A^T, exchanging X,Y, L->-R,R->-L. Deduce remaining unboundedness assertion. [note: proof shows equality of finite supremum and infimum; attainment (max/min) as stated requires closedness of the projected polyhedral intervals, not separately proved in text. Also objective labels b·x,c·y in statement differ from proof, see Results.]
+
+#### [p. 480] H.1.1 Exercises (statements, proofs not supplied)
+1. C closed convex in R^m,b not in C,u_0 in C closest to b as in H.1. Show u_0 unique.
+2. C convex in R^m,b not in C. Show hyperplane H={u in R^m:n·u=c} separates b from C in sense n·b<=0,n·u>=0 for all u in C. [note: compares with 0 as in H.1, and no explicit nonzero normal condition; translated separation generally involves c, and weak separation for nonclosed C.]
+3. Derive H.3 from H.4 with m->2m, A,b,y respectively replaced by columns [A;-A],[b;-b],[y_1;-y_2]. [note: H.4 requires nonnegative certificate components, so printed negative sign on second block of y requires care.]
+
+### [p. 481] H.2 The application to sieves
+- Acal sequence a(k)>=0,Pcal finite prime set,P=prod_(p in Pcal)p; for δ|P set S_δ=sum_(k,(k,P)=δ)a(k). For d|P, X_d=sum_k a(kd)=sum_(δ,d|δ|P) S_δ.
+- n=2^ω(P) possible divisors δ; S_δ play primal coordinate role. Suppose
+(H.2) |X_d-ρ(d)X|<=R_d for d|P,
+where ρ multiplicative on divisors P and 0<=ρ(p)<=1 for all p|P. This gives m=2n inequalities X_d<=ρ(d)X+R_d, -X_d<=-ρ(d)X+R_d.
+- A m*n partitioned [A^+;A^-] with A^+_(dδ)=1 if d|δ,0 else; A^-_(dδ)=-1 if d|δ,0 else.
+- S column of S_δ; b column [b^+;b^-], b_d^+=ρ(d)X+R_d,b_d^-=-ρ(d)X+R_d. Feasible Xcal={S:S>=0,AS<=b}.
+- [p. 482] Upper bound: c_δ=1 if δ=1,0 if δ>1. c·S=S_1. Dual λ partition [λ_d^+;λ_d^-]>=0; these parts building blocks, not upper/lower sifting functions themselves.
+- Ycal defined by λA>=c (row-vector convention), equivalently sum_(d|δ)λ_d^+-sum_(d|δ)λ_d^->=c_δ=1 if δ=1,0 if δ>1. For λ in Ycal and S in Xcal, H.5 gives S_1<=b·λ=X sum_(d|P)(λ_d^+-λ_d^-)ρ(d)+sum_(d|P)(λ_d^++λ_d^-)R_d.
+- Signed λ_d=λ_d^+-λ_d^- fixed: minimize λ_d^++λ_d^- over nonnegative parts by λ_d^+=λ_d,λ_d^-=0 for λ_d>=0; λ_d^+=0,λ_d^-=-λ_d for λ_d<=0. Thus
+(H.3) S_1<=X sum_(d|P)λ_d ρ(d)+sum_(d|P)|λ_d|R_d,
+where sum_(d|δ)λ_d>=1 if δ=1, >=0 if δ>1.
+- By H.5, minimum RHS (H.3) over admissible weights equals maximum S_1 over Xcal if both feasible sets nonempty.
+- Ycal nonempty via λ_1=1,λ_d=0 for d>1. For Xcal take S_δ=ρ(δ)prod_(p|P/δ)(1-ρ(p))X. [p. 483] This gives X_d=ρ(d)X for all d|P by multiplicativity (nonnegative nominal X implicit). Thus any upper bound from (H.2) >=X prod_(p|P)(1-ρ(p)), any lower <=that value.
+- Lower bound: same A,b,Xcal, but c_1=-1,c_δ=0 if δ>1. Ycal consists of λ=[λ_d^+;λ_d^-]>=0 with A^T λ>=c. Thus sum_(d|δ)λ_d^+-sum_(d|δ)λ_d^->=-1 if δ=1,>=0 if δ>1 (δ|P).
+- Define signed λ_d=λ_d^--λ_d^+ => sum_(d|δ)λ_d<=1 if δ=1,<=0 if δ>1,δ|P. Then -S_1<=b·λ=X sum_(d|P)(λ_d^+-λ_d^-)ρ(d)+sum_(d|P)(λ_d^++λ_d^-)R_d=-X sum_(d|P)λ_dρ(d)+sum_(d|P)(λ_d^++λ_d^-)R_d.
+- For λ_d>=0 choose λ_d^-=λ_d,λ_d^+=0, for λ_d<0 choose λ_d^+=-λ_d,λ_d^-=0. Minimizes sum of parts. Hence X sum_(d|P)λ_dρ(d)-sum_(d|P)|λ_d|R_d<=S_1.
+- H.5: maximum lower bound over admissible λ equals minimum S_1 over feasible S. Xcal nonempty as above; Ycal nonempty since zero weights feasible. [p. 484] Zero may be optimal lower bound, e.g. Acal={2,3,4},Pcal={2,3}.
+- Variables grow exponentially in number of primes. Practical bounds on X_d only for d<=z; set R_d=inf for d>z, forcing weight support [1,z] (finite objective implicit).
+
+#### [p. 484] H.2.1 Exercise (USA Mathematical Olympiad 2011 Problem 6; statements, proofs not supplied)
+1. Acal set of 225 integers, subsets A_1,...,A_11 each cardinality 45, pairwise intersections card(A_i intersect A_j)=9 for 1<=i<j<=11. Let D=union_(i=1..11)A_i, R=Acal minus D. Show card D>=165, best possible.
+- (a) Equivalent card R<=60. For a in Acal define w(a)=1+λ_1 sum_(1<=i<=11,a in A_i)1+λ_2 sum_(1<=i<j<=11,a in A_i intersect A_j)1.
+- (b) If w(a)>=0 all a in Acal and w(a)>=1 all a in R, then card R<=sum_(a in Acal)w(a).
+- (c) Show sum_(a in Acal)w(a)=225+495(λ_1+λ_2).
+- (d) m=m(a)=#i with a in A_i. Show w(a)=1+binom(m,1)λ_1+binom(m,2)λ_2=f(m).
+- [p. 485] (e) Choose λ_1,λ_2 with f(3)=f'(3)=0. Show λ_1+λ_2=-1/3 and f(m)=(m-3)^2/9, so f(0)=1,f(m)>=0 all m, equality only m=3.
+- (f) Conclude card R<=60, card D>=165.
+- (g) Equality requires m(a)=3 all a in D. Since binom(11,3)=165, choose 165 distinct integers, assign one to A_i intersect A_j intersect A_k for every triple 1<=i<j<k<=11, no other members of A_i. Show card D=165, card A_i=45 all i and card A_i intersect A_j=9 all i<j.
+
+### [p. 485] H.3 Notes
+- H.1 separation theorem extends to many other spaces, local convexity important. Fourier (1826) elimination by projecting polyhedron to space of one fewer dimension (Fourier–Motzkin elimination); Farkas (1902), de la Vallée Poussin (1911) minimax iteration, Dantzig simplex method (1947), duality conjectured by von Neumann and independently found by Gale–Kuhn–Tucker. [p. 486] Simplex method often little more than linear running time in applications, artificial cases much slower (Zadeh 1970). Shor (1970) ellipsoidal algorithm, Khachiyan (1979) polynomial-time linear programming, not as fast in practice; Karmarkar (1984) combines projection and scaling, fast in practice as reported. No specific benchmark or runtime supplied.
+- H.2: Merlin (1911,1915) first modification of Möbius function for sifting functions as now understood, inspiration for Brun; Buchstab iterative improvement. Selberg (1971): sifting functions yield optimal bounds as supporting planes of convex body. Authors use linear programming for numerical exploration.
+- Olympiad exercise: 45=225/5,9=225/5^2 not essential to argument. Replacing 225 by N>165, equality construction yields card D=165,card R=N-165 as stated. Source reports exactly two contestants solved problem.
+[p. 487] H.4 References: bibliography excluded per protocol. [p. 488] Blank page. [pp. 489-492] Name index: excluded (navigation, no new mathematical arguments). [pp. 493-494] Subject index: excluded (navigation, no new mathematical arguments).
+
+[p. 494] End of source PDF; all remaining mathematical sections and exercises digested, bibliography and indexes excluded as indicated. Progress complete; provenance status draft, independent check pending.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -3725,6 +3976,8 @@ for 1<=m<=N.
 
 [p. 443] Examples in Exercises 13,14 explicitly specify 2*2 and 3*3 matrices illustrating optimality of the numerical-radius comparison and failure of the converse to G.11 in dimension >=3. [p. 447] Exercise 21(b) gives explicit 2*2 matrices illustrating failure of pairwise eigenvalue multiplication. No computational algorithm, search range or runtime reported in §§G.2–G.3.
 
+[p. 470] Weighted Hilbert proof: analytic bound U<=8+4sqrt(14/3)<16.641, diagonal contribution <=4, total <=20.641<22.206<=9π^2/4. These are explicit proof constants rather than numerical experiments. [p. 472-473] Weighted inequality constants in Notes: 4π/3 (Preissmann), reported 3.2 (Selberg, unavailable proof), best C_1>=0.70094π^2 (Yangjit) precludes the described approach giving C_0<=3.19 as stated. [p. 484-485] Olympiad example analytic extremizer: 225+495(-1/3)=60 survivors, 165 covered; equality by binom(11,3) distinct triples. [p. 486] LP algorithm complexity comments, no measured runtimes, implementation or numerical search results reported in the remaining sections.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -3770,6 +4023,9 @@ for 1<=m<=N.
 [p. 419-420] Localized Kronecker guarantees uniformly bounded gaps between returns to every target box, strengthening density. Minorant construction in proof of F.5 via all complementary boxes inefficient quantitatively; F.10 and Selberg exercise provide alternatives useful also for composition of sieves. [p. 423-428] Merely arbitrarily large almost-periods not enough for uniform exponential-polynomial approximation; relatively dense almost-periods characterize uniform almost periodicity. Generalized Fourier spectrum at most countable; mean-square almost-periodicity of normalized ψ error conditional on RH. [p. 434-435] Absolute row/column sums ignore cancellation; Gram and weighted Gram bounds exploit near orthogonality, and G.6 gives a lower bound potentially closer to order for oscillatory matrices.
 
 [p. 438-439] Spectral radius can vanish even when numerical radius large; numerical radius and norm comparable, equality for Hermitian matrices. Similarity preserves eigenvalues, not necessarily norm; restrict to unitary similarity to preserve metric quantities. [p. 440-443] Normality ensures unitary diagonalization and equality of all three radii; converse fails in dimension >2 (Exercise 14). [p. 445-446] Hilbert bilinear bound π and explicit lower-bound approach to sharp constant (Exercise 19), used in §G.4. [p. 452-454] Extend Bessel to nearly orthogonal families via Gram matrix; if unit vectors have Gram matrix near identity, Δ^2 close to 1 is expected. G.13 bounds squared constant by absolute row sums; Selberg's exercise allows individual row weights instead of their maximum.
+
+[p. 457] Classical Hilbert constants π optimal, nonzero equality impossible. [p. 463] Weighted Hilbert with individual gaps: source open question whether constant π suffices. [p. 472-473] Preissmann's refinement, Selberg's reported 3.2 without surviving proof, Yangjit's lower bound on auxiliary form (G.46) limits Selberg approach; generalized form (G.47). All dated estimates retained as source-era results, not independently updated.
+[p. 477-480] Separation, Farkas alternatives and duality underlie sieve bounds; several apparent statement/proof inconsistencies flagged rather than corrected. [p. 483-484] Sieve weights give optimal bounds among sequences satisfying supplied remainder bounds; best lower bound can be zero. Support truncation handles exponential growth of variables. [p. 486] Convex supporting-plane interpretation (Selberg) motivates LP formulation for numerical exploration; simplex worst-case versus practical complexity and ellipsoidal/interior-point approaches discussed in source.
 
 ## Cites
 
@@ -3919,4 +4175,13 @@ for 1<=m<=N.
 [p. 447-451] Schur 1921: Schur matrix determinant Exercise 22; Carlitz 1959: multiplicities Exercise 23, Table G.1; Corollary 9.16: Gauss sum G(q); Smith 1876: determinant Exercise 28; AM-GM: kernel inequality (G.4), Exercise 33.
 [p. 451-454] Orthonormal expansion: Bessel (G.5),(G.6); Corollary G.11: relation to Gram spectral radius (printed normalization noted); Cauchy, square expansion: Theorem G.12; AM-GM: G.13.
 [p. 454-457] Theorem G.1: coordinate proof G.12 in Exercise 1, converse Exercise 2; Halász: Exercise 3; Selberg (unpublished), cf. Bombieri 1971: weighted Bessel bound Exercise 4.
+
+[p. 457-460] Exercise G.2.1.18: classical Hilbert inequalities (G.12),(G.13); G.1 duality, G.11 normal spectral radius: G.14; Cauchy, partial fractions, eigenvector cancellation, ζ(2)=π^2/6: (G.16).
+[p. 461-462] Weierstrass sine product and logarithmic derivative: (G.24); G.14: G.15 via shifted arrays and Cesàro averaging.
+[p. 463-467] Convexity, disjoint spacing intervals, partial fractions and integral bounds: G.17–G.19; [p. 467-470] G.11, (G.31),(G.32),(G.33), Cauchy and eigenvector cancellation: G.16; [p. 471] G.15,G.16: weighted trigonometric G.20; G.15: cotangent exercise.
+[p. 471-472] H-T10 Hellinger–Toeplitz 1910: G.1 and infinite matrices; FR13 F. Riesz 1913, MR27 M. Riesz 1927: Exercise G.1.1.8; IS09 Schur 1909: G.9; Exercise G.2.1(19): sharp Toeplitz bound; IS21 Schur 1921, EL58 Landau 1958 pp.207–212: Schur matrix and Gauss sums; PM80 Morton 1980: eigenvectors; FB69 Balatoni 1969: Smith matrix eigenvalue bounds; RPB41 Boas 1941, RB44 Bellman 1944, Rényi 1949a–1959, HH58 Heilbronn 1958: generalized Bessel; Exercise G.3.1(3) Halász estimate; G.1,G.12: equivalence.
+[p. 472-473] Hardy–Littlewood–Pólya 1952 pp.213,235–236, §8.12 Ch.IX Appendix III: Hilbert/Schur proofs of (G.12),(G.13); IS11 Schur 1911: optimal constants; Selberg (unpublished communication): G.14,G.16 and G.15 argument; AS91b Selberg 1991 pp.220–225: alternate G.14 proof; EP84 Preissmann 1984: 4π/3 in (G.27); WY23 Yangjit 2023: lower bound in (G.46); XJL05 Li 2005, P-L13 Preissmann–Lévêque 2013: weighted Hilbert constants; M-Vaa98 Montgomery–Vaaler 1998: (G.47).
+[p. 477-480] Euclidean nearest-point separation: H.1,H.2; JF02 Farkas 1902: H.3; H.3 with slack variables: H.4; H.4 with objective constraint: H.5. H.5: dual optimal bounds in H.2.
+[p. 484-485] USA Mathematical Olympiad 2011 Problem 6: H.2.1, quadratic weight and equality construction.
+[p. 485-486] JBJF26 Fourier 1826, D&E73 Dantzig–Eaves 1973, HPW86 Williams 1986: elimination; JF02 Farkas 1902: alternatives; dlVP11 de la Vallée Poussin 1911, RWF06 Farebrother 2006: minimax iteration; vN&M44 von Neumann–Morgenstern 1944: game formulation; GKT51 Gale–Kuhn–Tucker 1951: duality; NZS70 Zadeh 1970: slow simplex examples; Shor 1970, LK79 Khachiyan 1979: ellipsoid and polynomial time; NKK84 Karmarkar 1984: projection/scaling; CC&R20 Chakraborty–Chandru–Rao 2020: algorithm discussion. JM11,JM15a Merlin 1911,1915: early sifting weights; AS71 Selberg 1971: optimal bounds via supporting planes, motivation for H.2.
 

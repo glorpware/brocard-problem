@@ -1,5 +1,5 @@
 key = "L099"
-status = "in progress"  # in progress | draft | checked
+status = "draft"  # in progress | draft | checked
 
 [source]
 citation = "H. Montgomery, R. Vaughan, Multiplicative number theory II. https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf"
@@ -103,4 +103,10 @@ from_file = "L099-montgomery.pdf"
 who = "ChatGPT GPT-6.2"
 date = "2026-12-09"
 pages = "437-456" # starts at G.2 on p. 437; also p. 457 through Exercise G.3.1(5); resume at G.4
+from_file = "L099-montgomery.pdf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-09"
+pages = "457-494" # starts at G.4 on p. 457; completes Appendix G, Appendix H, and back matter
 from_file = "L099-montgomery.pdf"
