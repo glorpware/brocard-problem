@@ -521,3 +521,7 @@ in R1.13. The new arguments are elementary deductions,
 not assertions of novelty. No independent hostile referee or
 Lean build is available in this run. See the
 [research record](../docs/research-R1-squareclasses-2026-12-09.md).
+
+## Further continuation
+
+[Character cores and auxiliary quartic sieve](R-shift-core-and-quartic-sieve.md), R1.29–R1.34, strengthen the rank bounds via local squarefree character conditions, prove cofactor-averaged graph sparsity, and give finite conditional full rank through n=1800. The fixed Q=1 asymptotic sparsity question remains open. The new written proofs await independent review.

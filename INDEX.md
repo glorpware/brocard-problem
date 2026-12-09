@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 34 |
-| computed | 28 |
-| heuristic | 333 |
+| computed | 30 |
+| heuristic | 337 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -648,6 +648,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R1.26**](branches/R-global-shift-squareclasses.md) Density-one full squareclass rank in fixed root classes (`heuristic`)
     - [**R1.27**](branches/R-global-shift-squareclasses.md) Exact two-method shifted-probe rank and gcd replay (`computed`)
     - [**R1.28**](branches/R-global-shift-squareclasses.md) Exact-cofactor sharing graphs through n=600 (`computed`)
+    - [**R1.29**](branches/R-shift-core-and-quartic-sieve.md) Pseudosquare size and core restrictions on shift dependencies (`heuristic`)
+    - [**R1.30**](branches/R-shift-core-and-quartic-sieve.md) Local-character incidence matrix and forced-edge pruning (`heuristic`)
+    - [**R1.31**](branches/R-shift-core-and-quartic-sieve.md) Exact cofactor averaging: sparse graphs and density-one forests (`heuristic`)
+    - [**R1.32**](branches/R-shift-core-and-quartic-sieve.md) Auxiliary quartic equivalence and fixed-parameter sieve completeness (`heuristic`)
+    - [**R1.33**](branches/R-shift-core-and-quartic-sieve.md) Exact sharing graphs and local-character cores through n=1800 (`computed`)
+    - [**R1.34**](branches/R-shift-core-and-quartic-sieve.md) Auxiliary square-probe exclusion certificates through n=1800 (`computed`)
   - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
     - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
     - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)

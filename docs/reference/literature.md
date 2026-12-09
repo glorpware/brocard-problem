@@ -323,3 +323,9 @@ For task 14 (E1.6):
   The pinned definitions were inspected for reuse. The standalone helper
   source covers only auxiliary algebraic statements; it is not a
   formalization of the p-adic classification.
+
+### Sources inspected for shift character cores and quartic witnesses (R1, 2026-12-09)
+
+- Y.-K. Lau and J. Wu, *On the least quadratic non-residue*, Theorem 1, p. 2 (author-hosted [preprint](https://hkumath.hku.hk/~imr/IMRPreprintSeries/2007/IMR2007-4.pdf)). The statement for nonprincipal characters of cubefree modulus provides the nonresidue upper bound used in R1.29; the new core deductions are not in the cited theorem. Only the relevant statement and definitions were inspected.
+- T. H. Chan and I. E. Shparlinski, *On the concentration of points on modular hyperbolas and exponential curves*, Acta Arith. 142.1 (2010), p. 59, equation (1), [publisher text](https://www.impan.pl/shop/en/publication/transaction/download/product/83339), DOI 10.4064/aa142-1-5. The uniform incomplete-Kloosterman box estimate supplies the inverse-pair count for R1.31. The cofactor averaging and graph argument are separate deductions.
+- Andrew V. Sutherland, MIT 18.785 Number theory I, Lecture 28, 8 December 2021, Theorem 28.9, p. 6 ([lecture notes](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf)). The Dirichlet-density form of Chebotarev is the input to R1.32; the fields and prime conditions are verified separately in the branch.
