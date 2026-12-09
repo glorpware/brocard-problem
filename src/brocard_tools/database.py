@@ -474,6 +474,20 @@ def add_dependency(
 
 
 ################################################################
+def remove_dependency(
+    connection: sqlite3.Connection, claim_id: str, depends_on: str
+) -> None:
+    """Remove a dependency that was recorded by mistake or no longer holds."""
+    with connection:
+        cursor = connection.execute(
+            "DELETE FROM dependencies WHERE claim_id = ? AND depends_on = ?",
+            (claim_id, depends_on),
+        )
+    if cursor.rowcount == 0:
+        raise ClaimsError(f"{claim_id} does not depend on {depends_on}")
+
+
+################################################################
 def add_review(
     connection: sqlite3.Connection,
     claim_id: str,
@@ -521,6 +535,32 @@ def add_computation(
                 date.today().isoformat(),
             ),
         )
+
+
+################################################################
+def remove_review(connection: sqlite3.Connection, review_id: int) -> None:
+    """Remove a review record that is wrong or superseded, keeping statuses valid."""
+    row = connection.execute(
+        "SELECT claim_id FROM reviews WHERE id = ?", (review_id,)
+    ).fetchone()
+    if row is None:
+        raise ClaimsError(f"no review {review_id}")
+    with connection:
+        connection.execute("DELETE FROM reviews WHERE id = ?", (review_id,))
+        require_valid(connection, str(row["claim_id"]))
+
+
+################################################################
+def remove_computation(connection: sqlite3.Connection, computation_id: int) -> None:
+    """Remove a wrong or superseded computation record, keeping statuses valid."""
+    row = connection.execute(
+        "SELECT claim_id FROM computations WHERE id = ?", (computation_id,)
+    ).fetchone()
+    if row is None:
+        raise ClaimsError(f"no computation {computation_id}")
+    with connection:
+        connection.execute("DELETE FROM computations WHERE id = ?", (computation_id,))
+        require_valid(connection, str(row["claim_id"]))
 
 
 # --- Detail queries --- #
