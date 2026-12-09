@@ -373,3 +373,13 @@ positive-density and bounded-gap results in J8.15–J8.17 do not require it.
   for points strictly inside $A+B<\sigma$, possibly via counting
   short-interval polynomial values. A simultaneous radical spectrum
   beyond the minimal-sum face is not established here.
+
+## Subsequent continuation
+
+[J8.20–J8.26](J-gcd-gap-rough-squarefree.md) address the above open
+interior. Ordinary abc controls all rough repeats except a critical
+isolated gap square in positive-width shells. A quadratic norm sieve
+settles a nonempty interior subregion unconditionally; the full joint
+region is obtained under an additional bounded-degree Vojta counting
+hypothesis. Neither the general critical-square density under ordinary
+abc alone nor an effective Brown-pair cutoff is established.

@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 257 |
 | published | 6 |
 | derived | 33 |
-| computed | 27 |
-| heuristic | 337 |
+| computed | 28 |
+| heuristic | 343 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -507,6 +507,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**J8.17**](branches/J-gcd-gap-smooth-mass.md) Sharp radical projections and simultaneous minimal-sum face (`heuristic`)
     - [**J8.18**](branches/J-gcd-gap-smooth-mass.md) Exact local-state and two-sided smooth-mass construction checks (`computed`)
     - [**J8.19**](branches/J-gcd-gap-smooth-mass.md) Density-one extension from a stated joint factorial-unit distribution theorem (`heuristic`)
+    - [**J8.20**](branches/J-gcd-gap-rough-squarefree.md) Rough-squarefree bases at density one in positive-width CRT shells (`heuristic`)
+    - [**J8.21**](branches/J-gcd-gap-rough-squarefree.md) Critical isolated prime-square dichotomy under ordinary abc (`heuristic`)
+    - [**J8.22**](branches/J-gcd-gap-rough-squarefree.md) Uniform quadratic norm count in a near-root interval (`heuristic`)
+    - [**J8.23**](branches/J-gcd-gap-rough-squarefree.md) Unconditional quadratic rough-squarefree progression sieve and interior radical region (`heuristic`)
+    - [**J8.24**](branches/J-gcd-gap-rough-squarefree.md) All-index squarefree quadratic gap counts and constrained minimum (`heuristic`)
+    - [**J8.25**](branches/J-gcd-gap-rough-squarefree.md) Complete joint radical spectrum under bounded-degree Vojta counting (`heuristic`)
+    - [**J8.26**](branches/J-gcd-gap-rough-squarefree.md) Dual exact checks of norm bounds and quadratic rough-squarefree sieve (`computed`)
 - [**K**](branches/K-gamma.md) Gamma, exponential and logarithm (`heuristic`)
   - [**K1**](branches/K-gamma.md) Logarithmic certificates (`heuristic`)
     - [**K1.1**](branches/K-gamma.md) Size of the log residual (`formalized`) — Lean: `Brocard.GammaLog.residual_bounds` (built)

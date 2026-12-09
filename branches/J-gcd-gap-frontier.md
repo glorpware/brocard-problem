@@ -396,3 +396,14 @@ abc, and attain their simultaneous minimal-sum face. They also establish
 bounded-gap positive-density local indices and record a separate density-one
 extension using a stated external theorem. Written proofs await independent
 review; the dual finite construction checks are computed.
+
+## Continuation: rough-squarefree gaps and the joint radical interior
+
+[J8.20–J8.26](J-gcd-gap-rough-squarefree.md) prove a base-squarefreeness
+and critical gap-square dichotomy under ordinary abc, an unconditional
+quadratic near-root norm-count bound and rough-squarefree interior region,
+and an all-index squarefree quadratic gap count. The full joint radical
+spectrum follows under the explicitly additional bounded-degree Vojta
+counting conjecture. This stronger hypothesis is not part of
+`Brocard.AbcBound`. Written proofs await independent review; exact dual
+arithmetic checks are recorded in J8.26.
