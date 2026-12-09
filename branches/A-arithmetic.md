@@ -782,6 +782,16 @@ through n = 100000. The finite counts in A10.21 are reproduced there; its separa
 density-zero assertion remains heuristic. Existing A10.1 tests already exclude every
 candidate in the new comparison.
 
+A10.32–A10.38 add the [complete companion test and moving norm arguments](A-exceptional-prime-coupling.md).
+They force six specified expressions in the exceptional prime to be prime,
+and prove n<2t+3 whenever a Brown root is w²+t²−1 with t≥2. The two-method
+comparison leaves five necessary-filter pairs through n=100000, all still
+excluded by A10.1. The actual Wilson pair (119191,115781) shows why the earlier
+fixed cutoff of 107 is not uniform. The final pinned build and both axiom
+audits passed; A10.23–A10.25, A10.31 and A10.32 are formalized. The broader
+classifications and norm arguments retain independently reviewed written
+proof status. See the [final research review](../docs/research-review-A10-final-round-2026-12-09.md).
+
 ## A11 Factorials at n, 2n, 4n, …
 
 ### A11.1 Parities are binary digits

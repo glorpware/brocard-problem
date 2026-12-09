@@ -39,11 +39,14 @@ reduction of a nondegenerate quadratic critical point to a quadratic form.
 No novelty claim is made.
 
 All seven mathematical claims in this note have independently reviewed
-written proofs (`derived`); the two finite experiments are `computed`.
-The four accompanying Lean sources compiled individually, but their
-registry state remains `draft` because the integrated build and full axiom
-audit did not complete. See the [verification record](../docs/research-review-A10-2026-12-09.md#build-and-test-record)
-for the observed environment blocker and exact evidence boundary.
+written proofs. A10.23–A10.25 and A10.31 are now `formalized`: the final
+round completed the integrated build and both axiom audits. A10.26–A10.28
+remain `derived`, and the two finite experiments are `computed`. See the
+[final verification record](../docs/research-review-A10-final-round-2026-12-09.md#formal-verification)
+for the exact statement boundary and the documented paging workaround.
+The continuation [A10.32–A10.38](A-exceptional-prime-coupling.md) adds
+the complete companion criterion, moving norm witnesses, a lower-distance
+bound, and an actual factorial counterexample to the fixed 107 cutoff.
 
 ### A10.23 Exact displacement at the exceptional prime
 

@@ -39,6 +39,14 @@ project, including private helpers. Their dependencies were confined to
 `propext`, `Classical.choice` and `Quot.sound`. All 71 Python tests passed.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
+The final A10 round on December 9, 2026 completed a further pinned build
+and audit: all 262 registered Lean declarations, 1,549 project theorem-or-axiom
+declarations, and 377 private declarations were covered. No direct project
+axioms were found; dependencies remained confined to the same three standard
+axioms. All 86 Python tests passed. The report records the optional paging
+advice used in this environment and the exact scope of the five A10 formalizations.
+[Final A10 verification record](docs/research-review-A10-final-round-2026-12-09.md#formal-verification)
+
 The subsequent E1.18–E1.21 and J2.4/J7.1–J7.6 results retain `derived` status.
 The two standalone Lean files check auxiliary algebra and valuation lemmas, not
 these complete arguments. The December 8 research merge reviewed the written
@@ -162,16 +170,19 @@ for verification scope and reproduction commands.
   uses the q = 3 case of Lean-checked A8.29–A8.30; the unrestricted conjecture remains open.
 
 - **Open:** the exact classification under the working hypothesis, and unconditional finiteness.
-- **Exceptional-prime local classification (A10).** For a square close below a
-  hypothetical Brocard root, the forced prime has a complete local criterion,
-  including singular lifts and the first modulus that can fail. The normalized
-  quartic has exactly the same residue images and root counts as twice a square.
-  Two independent scans through n = 100000 agree on 4326 Wilson candidates,
-  1517 after the companion condition and 797 after the full local test. All are
-  already excluded by existing shift tests, so this gives no increased finite
-  coverage. The written proofs passed independent review; formalization remains
-  pending the integrated build and axiom audit.
-  [Proofs, formal statements and limits](branches/A-exceptional-prime-lifting.md)
+- **Local classification and lower-square bounds (A10).** If n!+1=m² and
+  m=w²+t²−1 with t≥2, then n<2t+3. In the close-square window, the exceptional
+  prime p must make p, 3p−2, 5p−8, 7p−18, 9p−32 and 11p−50 all prime.
+  The exceptional-prime and companion-prime criteria together complete the
+  classification of tests at primes at most n. Two exact methods reduce the
+  4326 Wilson candidates through n=100000 to 671 after both local criteria
+  and five after the auxiliary prime tests; existing A10.1 tests already
+  exclude all of them. The actual factorial candidate (119191,115781) shows
+  that the empirical fixed cutoff 107 is insufficient. The general theorems
+  passed independent AI review, and five precisely scoped Lean statements
+  passed the full build and audits.
+  [Exceptional-prime classification](branches/A-exceptional-prime-lifting.md)
+  · [Final coupling results and limits](branches/A-exceptional-prime-coupling.md)
 
 - **Other Lean results:** for n ≥ 32 a square below
   the root m cannot be closer than n/2 + 1 unless at distance 0 or 1 (A10.16); two
