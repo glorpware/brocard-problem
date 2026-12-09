@@ -234,10 +234,14 @@ import Brocard
 #print axioms Brocard.Windows.four_slice
 #print axioms Brocard.Windows.lag_four
 #print axioms Brocard.Windows.linear_block_product
+#print axioms Brocard.Windows.not_square_of_scaled_bracket
 #print axioms Brocard.Windows.seven_fourteen
 #print axioms Brocard.Windows.six_classification
+#print axioms Brocard.Windows.sixteen_no_solution
 #print axioms Brocard.Windows.square_multiplier_lower
+#print axioms Brocard.Windows.ten_no_solution
 #print axioms Brocard.Windows.triple_slice
+#print axioms Brocard.Windows.twelve_no_solution
 #print axioms Brocard.Windows.two_bracket
 #print axioms Brocard.adjacent_radical_excess
 #print axioms Brocard.binary_character_linearization
