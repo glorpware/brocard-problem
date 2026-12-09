@@ -1,0 +1,727 @@
+{
+  "baseline_rows_sha256": "72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913",
+  "command": "python3 scripts/arithmetic/exceptional_prime_coupling.py --start 32 --through 100000 --prime-through 1000000 --witness-through 1000",
+  "complete_coupling_rows_sha256": "6c406aaba3a6dedd1678bc0fc53fd40656ae91e1e56ae9e4ff11b9ed1c25fc0f",
+  "examples": [
+    {
+      "auxiliary_prime": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "auxiliary_values": [
+        67,
+        107,
+        143,
+        175,
+        203
+      ],
+      "companion_obstructions": [],
+      "companion_pass": true,
+      "exceptional_pass": false,
+      "least_shift_witness": 7,
+      "n": 33,
+      "old_companion_pass": true,
+      "p": 23
+    },
+    {
+      "auxiliary_prime": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "auxiliary_values": [
+        91,
+        147,
+        199,
+        247,
+        291
+      ],
+      "companion_obstructions": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          11,
+          1,
+          8
+        ]
+      ],
+      "companion_pass": false,
+      "exceptional_pass": true,
+      "least_shift_witness": 13,
+      "n": 45,
+      "old_companion_pass": false,
+      "p": 31
+    },
+    {
+      "auxiliary_prime": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "auxiliary_values": [
+        91,
+        147,
+        199,
+        247,
+        291
+      ],
+      "companion_obstructions": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          11,
+          1,
+          8
+        ]
+      ],
+      "companion_pass": false,
+      "exceptional_pass": false,
+      "least_shift_witness": 13,
+      "n": 49,
+      "old_companion_pass": false,
+      "p": 31
+    },
+    {
+      "auxiliary_prime": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "auxiliary_values": [
+        181,
+        297,
+        409,
+        517,
+        621
+      ],
+      "companion_obstructions": [
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "companion_pass": false,
+      "exceptional_pass": true,
+      "least_shift_witness": 17,
+      "n": 66,
+      "old_companion_pass": true,
+      "p": 61
+    },
+    {
+      "auxiliary_prime": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "auxiliary_values": [
+        571,
+        947,
+        1319,
+        1687,
+        2051
+      ],
+      "companion_obstructions": [],
+      "companion_pass": true,
+      "exceptional_pass": true,
+      "least_shift_witness": 7,
+      "n": 209,
+      "old_companion_pass": true,
+      "p": 191
+    },
+    {
+      "auxiliary_prime": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "auxiliary_values": [
+        499,
+        827,
+        1151,
+        1471,
+        1787
+      ],
+      "companion_obstructions": [],
+      "companion_pass": true,
+      "exceptional_pass": true,
+      "least_shift_witness": 23,
+      "n": 274,
+      "old_companion_pass": true,
+      "p": 167
+    }
+  ],
+  "prime_only_scan": {
+    "complete_rows_sha256": "7d9a5a8720f0fba67f7aa2d22af33e51e5679595db31650c7aff18c2b121fe35",
+    "least_witness_greater_than_107": [
+      [
+        36767,
+        137
+      ],
+      [
+        71663,
+        109
+      ],
+      [
+        83221,
+        109
+      ],
+      [
+        115781,
+        149
+      ],
+      [
+        128959,
+        173
+      ],
+      [
+        150301,
+        109
+      ],
+      [
+        172199,
+        167
+      ],
+      [
+        185063,
+        109
+      ],
+      [
+        206639,
+        137
+      ],
+      [
+        212909,
+        113
+      ],
+      [
+        227501,
+        151
+      ],
+      [
+        263621,
+        137
+      ],
+      [
+        322999,
+        113
+      ],
+      [
+        324341,
+        163
+      ],
+      [
+        325231,
+        113
+      ],
+      [
+        326941,
+        109
+      ],
+      [
+        369893,
+        109
+      ],
+      [
+        425783,
+        127
+      ],
+      [
+        441703,
+        199
+      ],
+      [
+        474319,
+        131
+      ],
+      [
+        482359,
+        127
+      ],
+      [
+        496877,
+        109
+      ],
+      [
+        499549,
+        131
+      ],
+      [
+        538093,
+        137
+      ],
+      [
+        547373,
+        167
+      ],
+      [
+        562663,
+        151
+      ],
+      [
+        595943,
+        109
+      ],
+      [
+        596821,
+        113
+      ],
+      [
+        602333,
+        113
+      ],
+      [
+        644549,
+        163
+      ],
+      [
+        647303,
+        157
+      ],
+      [
+        651221,
+        109
+      ],
+      [
+        668029,
+        109
+      ],
+      [
+        706613,
+        137
+      ],
+      [
+        728743,
+        127
+      ],
+      [
+        730999,
+        137
+      ],
+      [
+        736471,
+        109
+      ],
+      [
+        736973,
+        167
+      ],
+      [
+        777421,
+        113
+      ],
+      [
+        784447,
+        151
+      ],
+      [
+        877133,
+        113
+      ],
+      [
+        880589,
+        127
+      ],
+      [
+        888263,
+        137
+      ],
+      [
+        895333,
+        139
+      ],
+      [
+        956861,
+        113
+      ],
+      [
+        958333,
+        139
+      ]
+    ],
+    "least_witness_greater_than_p": [
+      [
+        5,
+        13
+      ],
+      [
+        7,
+        19
+      ],
+      [
+        13,
+        37
+      ]
+    ],
+    "prime_count": 39292,
+    "prime_range_inclusive": [
+      2,
+      1000000
+    ],
+    "record_least_witnesses": [
+      [
+        5,
+        13
+      ],
+      [
+        7,
+        19
+      ],
+      [
+        13,
+        37
+      ],
+      [
+        53,
+        41
+      ],
+      [
+        127,
+        53
+      ],
+      [
+        431,
+        73
+      ],
+      [
+        983,
+        97
+      ],
+      [
+        3407,
+        107
+      ],
+      [
+        36767,
+        137
+      ],
+      [
+        115781,
+        149
+      ],
+      [
+        128959,
+        173
+      ],
+      [
+        441703,
+        199
+      ]
+    ],
+    "scope": "Prime-only enumeration; no factorial Wilson condition is imposed.",
+    "witness_search_through": 1000
+  },
+  "row_columns": [
+    "n",
+    "p",
+    "old_companion_pass",
+    "companion_pass",
+    "exceptional_pass",
+    "companion_obstructions",
+    "auxiliary_values",
+    "auxiliary_prime",
+    "least_shift_witness"
+  ],
+  "schema_version": 1,
+  "scope": "Necessary conditions only. The five auxiliary primality implications require the written theorem's actual-Brocard hypotheses. All recorded factorial candidates remain covered by earlier A10.1 shift witnesses. The prime-only scan does not impose the factorial Wilson condition.",
+  "script": "scripts/arithmetic/exceptional_prime_coupling.py",
+  "source_sha256": "689dfdae2a5d51f2026f0cf0ab831c608580fd5f3ee2ed5be640bbf15c391855",
+  "square_companion_certificates": {
+    "certificate_count_for_3_not_dividing_t": 6666,
+    "complete_certificate_rows_sha256": "9db9ed2c386f66167c69d41c2f68a08b170bdf2b6899347d3aba38dd35c4a224",
+    "scope": "Finite checks of the general written theorem for lower shifts t^2-1. They do not replace its proof or assert a factorial solution.",
+    "t_range_inclusive": [
+      2,
+      10000
+    ],
+    "valuation_cases_with_3_dividing_t": 30100,
+    "valuation_t_range_inclusive": [
+      3,
+      300
+    ],
+    "valuation_w_range_inclusive": [
+      0,
+      300
+    ]
+  },
+  "summaries": {
+    "extension_after_20000": {
+      "companion_unit_rejections_after_old_norm": 173,
+      "companion_unit_rejections_after_old_norm_and_exceptional": 86,
+      "complete_companion_and_exceptional_pairs": 505,
+      "complete_companion_pairs": 954,
+      "final_pairs": [
+        [
+          66598,
+          62927
+        ],
+        [
+          94389,
+          62927
+        ]
+      ],
+      "new_exclusions_beyond_A10_1": 0,
+      "old_companion_pairs": 1127,
+      "pairs_without_existing_A10_1_witness": 0,
+      "range_inclusive": [
+        20001,
+        100000
+      ],
+      "successive_auxiliary_prime_pairs": [
+        89,
+        22,
+        13,
+        4,
+        2
+      ],
+      "wilson_pairs": 3278
+    },
+    "full": {
+      "companion_unit_rejections_after_old_norm": 259,
+      "companion_unit_rejections_after_old_norm_and_exceptional": 126,
+      "complete_companion_and_exceptional_pairs": 671,
+      "complete_companion_pairs": 1258,
+      "final_pairs": [
+        [
+          274,
+          167
+        ],
+        [
+          6950,
+          6101
+        ],
+        [
+          11976,
+          6101
+        ],
+        [
+          66598,
+          62927
+        ],
+        [
+          94389,
+          62927
+        ]
+      ],
+      "new_exclusions_beyond_A10_1": 0,
+      "old_companion_pairs": 1517,
+      "pairs_without_existing_A10_1_witness": 0,
+      "range_inclusive": [
+        32,
+        100000
+      ],
+      "successive_auxiliary_prime_pairs": [
+        135,
+        38,
+        21,
+        7,
+        5
+      ],
+      "wilson_pairs": 4326
+    },
+    "historical_1001_20000": {
+      "companion_unit_rejections_after_old_norm": 74,
+      "companion_unit_rejections_after_old_norm_and_exceptional": 31,
+      "complete_companion_and_exceptional_pairs": 157,
+      "complete_companion_pairs": 283,
+      "final_pairs": [
+        [
+          6950,
+          6101
+        ],
+        [
+          11976,
+          6101
+        ]
+      ],
+      "new_exclusions_beyond_A10_1": 0,
+      "old_companion_pairs": 357,
+      "pairs_without_existing_A10_1_witness": 0,
+      "range_inclusive": [
+        1001,
+        20000
+      ],
+      "successive_auxiliary_prime_pairs": [
+        43,
+        14,
+        6,
+        2,
+        2
+      ],
+      "wilson_pairs": 981
+    }
+  },
+  "targeted_fixed_cutoff_counterexample": {
+    "complete_companion_pass": true,
+    "displacement_mod_p": 1348,
+    "dyadic_square_target_mod_8": 1,
+    "factorial_2_adic_valuation": 119181,
+    "factorial_mod_p_cubed": 18083668938951,
+    "first_exceptional_failure_exponent": 3,
+    "least_A10_1_witness": 149,
+    "n": 119191,
+    "normalized_unit_mod_p": 674,
+    "odd_small_prime_simple_root_certificates": [
+      {
+        "m_sign": 1,
+        "q": 3,
+        "w": 1
+      },
+      {
+        "m_sign": 1,
+        "q": 5,
+        "w": 2
+      },
+      {
+        "m_sign": -1,
+        "q": 7,
+        "w": 2
+      },
+      {
+        "m_sign": 1,
+        "q": 11,
+        "w": 4
+      },
+      {
+        "m_sign": 1,
+        "q": 13,
+        "w": 6
+      },
+      {
+        "m_sign": -1,
+        "q": 17,
+        "w": 2
+      },
+      {
+        "m_sign": 1,
+        "q": 19,
+        "w": 9
+      },
+      {
+        "m_sign": 1,
+        "q": 23,
+        "w": 1
+      },
+      {
+        "m_sign": 1,
+        "q": 29,
+        "w": 4
+      },
+      {
+        "m_sign": 1,
+        "q": 31,
+        "w": 2
+      },
+      {
+        "m_sign": -1,
+        "q": 37,
+        "w": 8
+      },
+      {
+        "m_sign": -1,
+        "q": 41,
+        "w": 1
+      },
+      {
+        "m_sign": -1,
+        "q": 43,
+        "w": 4
+      },
+      {
+        "m_sign": -1,
+        "q": 47,
+        "w": 5
+      },
+      {
+        "m_sign": 1,
+        "q": 53,
+        "w": 17
+      },
+      {
+        "m_sign": 1,
+        "q": 59,
+        "w": 6
+      },
+      {
+        "m_sign": -1,
+        "q": 61,
+        "w": 19
+      },
+      {
+        "m_sign": 1,
+        "q": 67,
+        "w": 14
+      },
+      {
+        "m_sign": 1,
+        "q": 71,
+        "w": 34
+      },
+      {
+        "m_sign": 1,
+        "q": 73,
+        "w": 17
+      },
+      {
+        "m_sign": -1,
+        "q": 79,
+        "w": 30
+      },
+      {
+        "m_sign": 1,
+        "q": 83,
+        "w": 2
+      },
+      {
+        "m_sign": 1,
+        "q": 89,
+        "w": 39
+      },
+      {
+        "m_sign": -1,
+        "q": 97,
+        "w": 36
+      },
+      {
+        "m_sign": -1,
+        "q": 101,
+        "w": 8
+      },
+      {
+        "m_sign": -1,
+        "q": 103,
+        "w": 35
+      },
+      {
+        "m_sign": 1,
+        "q": 107,
+        "w": 10
+      }
+    ],
+    "p": 115781,
+    "p_free_factorial_mod_p_squared": 156188571,
+    "p_plus_2_prime": 115783,
+    "scope": "One targeted actual Wilson factorial pair outside the original range. It is not a Brocard solution or an exhaustive extension scan. The odd old-prime roots are simple; the dyadic square criterion also passes; the exceptional third digit fails.",
+    "small_prime_test_bound": 107
+  },
+  "verification": "Two independent algorithms agree on every new row and witness"
+}

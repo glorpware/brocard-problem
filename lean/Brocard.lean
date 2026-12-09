@@ -12,6 +12,7 @@ import Brocard.Arithmetic.CofactorClassification
 import Brocard.Arithmetic.CofactorElimination
 import Brocard.Arithmetic.CofactorNormalization
 import Brocard.Arithmetic.CofactorTen
+import Brocard.Arithmetic.CompanionPrimePower
 import Brocard.Arithmetic.ConsecutiveFactors
 import Brocard.Arithmetic.CubicBandMargin
 import Brocard.Arithmetic.CubicCapacityCore
@@ -25,6 +26,10 @@ import Brocard.Arithmetic.DyadicDigits
 import Brocard.Arithmetic.DyadicSumBound
 import Brocard.Arithmetic.EffectivePellOddMassMargin
 import Brocard.Arithmetic.ExactValuationInterval
+import Brocard.Arithmetic.ExceptionalExpansion
+import Brocard.Arithmetic.ExceptionalNonsingular
+import Brocard.Arithmetic.ExceptionalThirdDigit
+import Brocard.Arithmetic.ExceptionalValuation
 import Brocard.Arithmetic.ExplicitCubicMassMargin
 import Brocard.Arithmetic.ExplicitExponentMargin
 import Brocard.Arithmetic.ExplicitOddPrimeBound
