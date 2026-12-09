@@ -77,7 +77,7 @@ Details of unread entries may contain errors.
 | L69 | C. Pomerance, I. E. Shparlinski, On pseudosquares and pseudopowers, §1.1. https://math.dartmouth.edu/~carlp/PDF/pseudonew2.pdf |
 | L70 | R. F. Lukes, C. D. Patterson, H. C. Williams (1996), Some results on pseudosquares. https://cr.yp.to/bib/1996/lukes.pdf |
 | L71 | J. P. Sorenson, Sieving for pseudosquares and pseudocubes in parallel. https://arxiv.org/abs/1001.3316 |
-| L72 | J. B. Rosser, L. Schoenfeld (1962), Approximate formulas for some functions of prime numbers, (3.5)–(3.6) |
+| L72 | J. B. Rosser, L. Schoenfeld (1962), Approximate formulas for some functions of prime numbers, (3.5)–(3.6); A11 also uses Theorems 9 and 11, p. 71 |
 | L73 | P. Dusart, thesis on estimates for prime-counting functions, Proposition 1.7(v) |
 | L74 | Lecture notes on quadratic reciprocity and characters: https://math.mit.edu/classes/18.782/2013fa/LectureNotes3.pdf and https://math.stanford.edu/~conrad/248APage/handouts/quadchar.pdf |
 | L75 | E. J. Barbeau, Consecutive integer products close to squares (exercises). https://www.math.toronto.edu/barbeau/consecintegers.pdf |
@@ -307,3 +307,41 @@ For task 14 (E1.6):
 - L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
+
+
+### Sources read for the A11 joint-profile continuation (2026-12-09)
+
+- L72. Rosser–Schoenfeld (1962), printed p. 71, Theorem 9 (3.32)
+  and Theorem 11 (3.33)–(3.34), including their domains and the exact
+  constant R. Both the author and the independent analytic reviewer
+  checked the rendered primary page. Used for the fixed-support laws,
+  explicit endpoint bounds and growing-dimension relative law.
+  [DOI](https://doi.org/10.1215/ijm/1255631807) ·
+  [Primary-paper PDF](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
+- L63. Baker–Harman–Pintz (2001), Theorem 1 and the immediately following
+  effectiveness remark, p. 532. Statement and rendered page checked
+  independently by the author and the short-interval reviewer. The
+  theorem supplies a prime in the closed interval [x-x^(21/40),x] for
+  every sufficiently large real x; no numerical onset is supplied here.
+  [DOI](https://doi.org/10.1112/plms/83.3.532) ·
+  [Primary-paper PDF](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf).
+
+- L26. Sander (1992), printed pp. 2, 13, 14 and 16, directly rendered and
+  independently checked for A11.3. The sufficient route uses Theorem 2's
+  fixed-frequency exponential-sum bound and a direct weighted Fourier
+  argument. Theorem 3's statement was also inspected; its printed
+  mixed-coordinate boundary-strip omission is documented in
+  `docs/a11-block-mass.md` and is not used by the sufficient proof.
+  [Primary-paper scan](https://d-nb.info/1211032906/34).
+
+- L22. Erdős–Selfridge (1975), Theorem 1 and introductory equation (1),
+  printed p. 292. The parameter restrictions `n>=0`, `k>=2`, `ell>=2`
+  and the theorem statement were opened and checked on the rendered
+  primary page by the author and an independent reviewer. A11.5 applies
+  the exponent-two case to `b!/a!`; the one-factor case is then handled
+  directly. No new proof of the published theorem is claimed.
+  [Primary-paper PDF](https://www.renyi.hu/~p_erdos/1975-46.pdf).
+
+The factorial applications are the reviewed derivations A11.3–A11.5 and
+A11.13–A11.20, not quoted theorems from these papers. Their analytic
+inputs are not formalized by the exact arithmetic Lean lemmas.
