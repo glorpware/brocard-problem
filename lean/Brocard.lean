@@ -23,6 +23,13 @@ import Brocard.Arithmetic.CyclotomicCapacity
 import Brocard.Arithmetic.CyclotomicLogMass
 import Brocard.Arithmetic.CyclotomicSupport
 import Brocard.Arithmetic.DyadicDigits
+import Brocard.Arithmetic.DyadicProfileBits
+import Brocard.Arithmetic.DyadicProfileCells
+import Brocard.Arithmetic.DyadicProfilePairCells
+import Brocard.Arithmetic.DyadicProfilePairResidue
+import Brocard.Arithmetic.DyadicProfilePowerMargin
+import Brocard.Arithmetic.DyadicProfileRationalCell
+import Brocard.Arithmetic.DyadicProfileResidue
 import Brocard.Arithmetic.DyadicSumBound
 import Brocard.Arithmetic.EffectivePellOddMassMargin
 import Brocard.Arithmetic.ExactValuationInterval

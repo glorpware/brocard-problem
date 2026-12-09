@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Data.Nat.Choose.Factorization
 
 /-!
 Claim A11.1: for a prime p with T < p², the parity of v_p((T/2^i)!) is the i-th binary digit

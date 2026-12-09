@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 271 |
 | published | 6 |
-| derived | 99 |
-| computed | 39 |
-| heuristic | 323 |
+| derived | 110 |
+| computed | 40 |
+| heuristic | 327 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -209,9 +209,25 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)
-    - [**A11.3**](branches/A-arithmetic.md) Each pattern carries weight 2^{-s} (`heuristic`)
-    - [**A11.4**](branches/A-arithmetic.md) Ramified primes shared by D_n and D_2n (`heuristic`)
-    - [**A11.5**](branches/A-arithmetic.md) When two factorials give the same Pell field (`heuristic`)
+    - [**A11.3**](branches/A-dyadic-squarefree.md) Equal complete-block masses at every fixed number of scales (`derived`)
+    - [**A11.4**](branches/A-dyadic-squarefree.md) Prime support shared by two factorial squarefree kernels (`derived`)
+    - [**A11.5**](branches/A-dyadic-squarefree.md) When two factorials give the same Pell field (`derived`)
+    - [**A11.6**](branches/A-dyadic-squarefree.md) Binary profiles are residues modulo a power of two (`heuristic`) — Lean: `Brocard.Dyadic.binary_profile_iff_residue` (draft)
+    - [**A11.7**](branches/A-dyadic-squarefree.md) Exact residue criterion for a factorial parity profile (`heuristic`) — Lean: `Brocard.Dyadic.factorial_profile_iff_residue` (draft)
+    - [**A11.8**](branches/A-dyadic-squarefree.md) Every factorial profile from one prime in each quotient cell (`heuristic`) — Lean: `Brocard.Dyadic.all_profiles_of_prime_cells` (draft)
+    - [**A11.9**](branches/A-dyadic-squarefree.md) Open and closed endpoints of a quotient cell (`heuristic`) — Lean: `Brocard.Dyadic.quotient_cell_iff_rational_interval` (draft)
+    - [**A11.10**](branches/A-dyadic-squarefree.md) Common odd factorial valuations are residue three modulo four (`heuristic`) — Lean: `Brocard.Dyadic.pair_odd_iff_residue_three` (draft)
+    - [**A11.11**](branches/A-dyadic-squarefree.md) Exact prime cells for the common factorial kernel (`heuristic`) — Lean: `Brocard.Dyadic.pair_odd_iff_quotient_cells` (draft)
+    - [**A11.12**](branches/A-dyadic-squarefree.md) Integer cell-width margin for the short-interval transfer (`heuristic`) — Lean: `Brocard.Dyadic.quotient_cell_power_margin` (draft)
+    - [**A11.13**](branches/A-dyadic-squarefree.md) Joint logarithmic prime support at fixed dyadic scales (`derived`)
+    - [**A11.14**](branches/A-dyadic-squarefree.md) Explicit endpoint and uniform relative-error bounds (`derived`)
+    - [**A11.15**](branches/A-dyadic-squarefree.md) Uniform profile masses and prime counts for growing dimension (`derived`)
+    - [**A11.16**](branches/A-dyadic-squarefree.md) Exact rational enclosures for every support coefficient (`derived`)
+    - [**A11.17**](branches/A-dyadic-squarefree.md) Two-scale support table and consecutive-product kernel (`derived`)
+    - [**A11.18**](branches/A-dyadic-squarefree.md) Common squarefree kernel across a growing dyadic chain (`derived`)
+    - [**A11.19**](branches/A-dyadic-squarefree.md) Growing profiles from primes in short intervals without a delta loss (`derived`)
+    - [**A11.20**](branches/A-dyadic-squarefree.md) Many lower-band prime witnesses for every nonempty factorial product (`derived`)
+    - [**A11.21**](branches/A-dyadic-squarefree.md) Independent exact dyadic profile tables (`computed`)
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
