@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 255 |
+| formalized | 260 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 31 |
+| computed | 26 |
+| heuristic | 325 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -660,8 +660,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.14**](branches/R-unit-shift-models.md) The two digits differ (`formalized`) — Lean: `Brocard.RootTransport.distinct_prime_digits` (built)
     - [**R3.15**](branches/R-unit-shift-models.md) Wilson at the new prime (`formalized`) — Lean: `Brocard.RootTransport.wilson_relation` (built)
     - [**R3.16**](branches/R-unit-shift-models.md) Composite steps (`formalized`) — Lean: `Brocard.RootTransport.composite_step` (built)
-    - [**R3.17**](branches/R-unit-shift-models.md) All paths die quickly through N = 110 (`heuristic`)
+    - [**R3.17**](branches/R-factorial-root-transport.md) Four-step candidate killing through target 137 (`computed`)
     - [**R3.18**](branches/R-unit-shift-models.md) Sizes under abc (`heuristic`)
+    - [**R3.25**](branches/R-factorial-root-transport.md) Sound finite anchor-survivor exclusion certificate (`formalized`) — Lean: `Brocard.RootTransport.anchor_survivor_certificate` (built)
+    - [**R3.26**](branches/R-factorial-root-transport.md) Unique canonical lift digit for a divisor of the old modulus (`formalized`) — Lean: `Brocard.RootTransport.composite_lift_digit` (built)
+    - [**R3.27**](branches/R-factorial-root-transport.md) Uniform rational-exponent abc bound for modular-root height (`formalized`) — Lean: `Brocard.RootTransport.root_height_bound_of_abc` (built)
+    - [**R3.28**](branches/R-factorial-root-transport.md) Exact exceptional factorial lift at index eight (`formalized`) — Lean: `Brocard.RootTransport.exceptional_eight_lift_digit` (built)
+    - [**R3.30**](branches/R-factorial-root-transport.md) A five-step nonsolution candidate at target 138 (`formalized`) — Lean: `Brocard.RootTransport.four_step_counterexample_at_138` (built)
+    - [**R3.29**](branches/R-factorial-root-transport.md) Complete factorial-index root lift recurrence (`derived`)
+    - [**R3.31**](branches/R-factorial-root-transport.md) First four-step failure occurs at target 138 (`computed`)
+    - [**R3.32**](branches/R-factorial-root-transport.md) Generic consecutive-multiplier paths have no uniform lifetime bound (`derived`)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)

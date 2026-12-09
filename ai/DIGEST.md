@@ -114,7 +114,7 @@ G22 [blocked] split laws too coarse
 R [heuristic] shift-1 models; ai/R.md
 R1 [heuristic] four factors; F identity
 R2 [heuristic] least multiplier; F gap
-R3 [heuristic] root lifting; F
+R3 [heuristic] lifetimes; ai/R.md
 R4 [heuristic] balanced splits
 S [heuristic] external; ai/S.md
 S1 [heuristic] TM halting

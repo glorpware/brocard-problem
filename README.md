@@ -48,6 +48,16 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Factorial-root lifetimes (R3).** With the exact target-size window, every
+  nonsolution candidate dies within four factorial steps through target 137.
+  The first failure is **target 138**: its anchor is 80 and an explicit candidate
+  survives through 84 before failing at 85. Two independent methods agree on
+  8,629,394 candidate-target pairs through 134; two further exact algorithms
+  check the boundary through 138. Lean checks the explicit counterexample.
+  This refutes a uniform four-step extrapolation; it is not a further Brocard
+  solution. The complete lift recurrence includes a separate formula at step
+  eight. [Proofs, evidence and verification scope](branches/R-factorial-root-transport.md)
+
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
   has size $(n!)^{1/2+o(1)}$, while the least positive powerful shift has size

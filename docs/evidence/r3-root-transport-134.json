@@ -1,0 +1,3806 @@
+{
+  "schema": "brocard-root-transport-v1",
+  "claim": "R3.17 finite extension",
+  "range_inclusive": [
+    4,
+    134
+  ],
+  "candidate_definition": "0<x<M_h; M_h|x(x+1); x(x+1)<=M_N",
+  "anchor_definition": "least h>=4 with (h!/4)^2>=N!/4",
+  "death_definition": "least k in [h+1,N] with M_k not dividing x(x+1)",
+  "comparison": "all sorted residues and every candidate death index agree",
+  "candidate_total": 8629394,
+  "death_delay_counts": {
+    "1": 8493888,
+    "2": 133313,
+    "3": 2155,
+    "4": 35
+  },
+  "maximum_death_delay": 4,
+  "maximum_delay_targets": [
+    25,
+    92,
+    99,
+    111,
+    115,
+    118,
+    120,
+    121,
+    122,
+    123,
+    125,
+    129,
+    131,
+    132
+  ],
+  "solution_pairs": [
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      7,
+      71
+    ]
+  ],
+  "targets": [
+    {
+      "n": 4,
+      "anchor": 4,
+      "residue_count": 4,
+      "candidate_count": 1,
+      "death_delay_counts": {},
+      "surviving_x": [
+        "2"
+      ],
+      "maximum_death_delay": 0,
+      "maximum_delay_witnesses": [],
+      "residue_sha256": "267d96a474713898817b489c395c3987cc20f08b015ba6ead19f6abb7baa629b",
+      "path_sha256": "1e114374142085811171a477d3a891ae5f57d18abdfce321815ba3bf6a76c0a3"
+    },
+    {
+      "n": 5,
+      "anchor": 4,
+      "residue_count": 4,
+      "candidate_count": 3,
+      "death_delay_counts": {
+        "1": 2
+      },
+      "surviving_x": [
+        "5"
+      ],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "2",
+        "3"
+      ],
+      "residue_sha256": "267d96a474713898817b489c395c3987cc20f08b015ba6ead19f6abb7baa629b",
+      "path_sha256": "12e15b77f5216796266eab39387b191a8048e04145b802d27a27867e9b9394dc"
+    },
+    {
+      "n": 6,
+      "anchor": 5,
+      "residue_count": 8,
+      "candidate_count": 2,
+      "death_delay_counts": {
+        "1": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "5",
+        "9"
+      ],
+      "residue_sha256": "e2cf77bacaf880e90e133ec63824c617fc9ddf7b84e431ee86f544a7c88cd71f",
+      "path_sha256": "65a0abd6fca8e660278d9779d902890d1b4888d438bd0234a10aa5bdab7cd868"
+    },
+    {
+      "n": 7,
+      "anchor": 6,
+      "residue_count": 8,
+      "candidate_count": 1,
+      "death_delay_counts": {},
+      "surviving_x": [
+        "35"
+      ],
+      "maximum_death_delay": 0,
+      "maximum_delay_witnesses": [],
+      "residue_sha256": "4a14140876446a9e97c482c019bf0de8700ea6526a86f5ff8b1f55174d27d72c",
+      "path_sha256": "fd6792a435ce42fbcc6826c4c358186464010c6eab631f9edb4c687f0bc59662"
+    },
+    {
+      "n": 8,
+      "anchor": 6,
+      "residue_count": 8,
+      "candidate_count": 4,
+      "death_delay_counts": {
+        "1": 3,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "35"
+      ],
+      "residue_sha256": "4a14140876446a9e97c482c019bf0de8700ea6526a86f5ff8b1f55174d27d72c",
+      "path_sha256": "663c0e7f3e74bc98826f542a4465cd27554a9f4645bf31f4e54c4fa3522651ef"
+    },
+    {
+      "n": 9,
+      "anchor": 7,
+      "residue_count": 16,
+      "candidate_count": 3,
+      "death_delay_counts": {
+        "1": 2,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "224"
+      ],
+      "residue_sha256": "b248f19b7a34555fe424d6058b77dcff00db416161f41e4791afa3ffb2361d9e",
+      "path_sha256": "3514aef4be59385c7135ef21d9bf521d3e7ecea46e829ebeff9a52efd51ff90a"
+    },
+    {
+      "n": 10,
+      "anchor": 7,
+      "residue_count": 16,
+      "candidate_count": 11,
+      "death_delay_counts": {
+        "1": 10,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "224"
+      ],
+      "residue_sha256": "b248f19b7a34555fe424d6058b77dcff00db416161f41e4791afa3ffb2361d9e",
+      "path_sha256": "d7ab3f3bb8687c122268bcbde376ddf81696fd2123c1bd21c9cd9cd7b3d92965"
+    },
+    {
+      "n": 11,
+      "anchor": 8,
+      "residue_count": 16,
+      "candidate_count": 4,
+      "death_delay_counts": {
+        "1": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "224",
+        "2015",
+        "2079",
+        "2240"
+      ],
+      "residue_sha256": "6fa04a3b7701408b30c7215aabbb3de8115b8b2db79675e118d9333033d3b772",
+      "path_sha256": "29075f9f4c0dbf016d9faac50c1940ce38bdb1cfa50a7320a292d1a56321f1f5"
+    },
+    {
+      "n": 12,
+      "anchor": 9,
+      "residue_count": 16,
+      "candidate_count": 0,
+      "death_delay_counts": {},
+      "surviving_x": [],
+      "maximum_death_delay": 0,
+      "maximum_delay_witnesses": [],
+      "residue_sha256": "e64df0933ae51992cc1e89567118eb361e61c4c5c7a5996379e99337edeb9644",
+      "path_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "n": 13,
+      "anchor": 9,
+      "residue_count": 16,
+      "candidate_count": 5,
+      "death_delay_counts": {
+        "1": 5
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "14175",
+        "18144",
+        "25920",
+        "32319",
+        "32480"
+      ],
+      "residue_sha256": "e64df0933ae51992cc1e89567118eb361e61c4c5c7a5996379e99337edeb9644",
+      "path_sha256": "76b8d0ed634a0906e5308c24b97f5a5089e7cf5f9a5f3c8de748503785388a6f"
+    },
+    {
+      "n": 14,
+      "anchor": 10,
+      "residue_count": 16,
+      "candidate_count": 3,
+      "death_delay_counts": {
+        "1": 2,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "123200"
+      ],
+      "residue_sha256": "45d0e6c7d26ef044b93190378b7d0eded49138dee08579f17626cb138a2406e8",
+      "path_sha256": "d72b0c5dcd416709daf7824c4f9db6d2e7df0871ba470f7963ea8ae8a1aaa87c"
+    },
+    {
+      "n": 15,
+      "anchor": 10,
+      "residue_count": 16,
+      "candidate_count": 10,
+      "death_delay_counts": {
+        "1": 8,
+        "2": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "123200",
+        "467775"
+      ],
+      "residue_sha256": "45d0e6c7d26ef044b93190378b7d0eded49138dee08579f17626cb138a2406e8",
+      "path_sha256": "28ff030d643b152c918ae92a283233ec7e25bbf5d3bf58a87f4f5ef1c2a4e319"
+    },
+    {
+      "n": 16,
+      "anchor": 11,
+      "residue_count": 32,
+      "candidate_count": 8,
+      "death_delay_counts": {
+        "1": 8
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "123200",
+        "467775",
+        "590975",
+        "834624",
+        "957824",
+        "1302399",
+        "1425599",
+        "2203200"
+      ],
+      "residue_sha256": "2946a8b1cc0765cd5d89ab30a6e8872769237dbc4071b257630871e5ce543d58",
+      "path_sha256": "c8684016b98e31bd7df6475985bd3d4d18824f176b1e44ec685417410c74670d"
+    },
+    {
+      "n": 17,
+      "anchor": 11,
+      "residue_count": 32,
+      "candidate_count": 28,
+      "death_delay_counts": {
+        "1": 26,
+        "2": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "7775999",
+        "9144575"
+      ],
+      "residue_sha256": "2946a8b1cc0765cd5d89ab30a6e8872769237dbc4071b257630871e5ce543d58",
+      "path_sha256": "641500b50330adc932a752b1fc759e7f9f3a8365dc3c0164ed62739b36849fbc"
+    },
+    {
+      "n": 18,
+      "anchor": 12,
+      "residue_count": 32,
+      "candidate_count": 9,
+      "death_delay_counts": {
+        "1": 8,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "30405375"
+      ],
+      "residue_sha256": "294b6911eb437639ef5f5dc3bc7bbc6e1b6342e27c9567d4bfeab69379bd0f22",
+      "path_sha256": "8ff061fd3342d3d79741cc6bab641451e2d2b6eedc1835920c0644fbdc302e2e"
+    },
+    {
+      "n": 19,
+      "anchor": 13,
+      "residue_count": 64,
+      "candidate_count": 5,
+      "death_delay_counts": {
+        "1": 4,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "89689599"
+      ],
+      "residue_sha256": "54294171a06451a1965635987c07bce166da49d9b578e8d6da2d6d53fb3dbd6f",
+      "path_sha256": "b324c4dbe04b504db61beb2cb53489b024bd04bb40bf53d540c9d45f3b0f6f30"
+    },
+    {
+      "n": 20,
+      "anchor": 13,
+      "residue_count": 64,
+      "candidate_count": 31,
+      "death_delay_counts": {
+        "1": 28,
+        "2": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "89689599",
+        "672358400",
+        "762048000"
+      ],
+      "residue_sha256": "54294171a06451a1965635987c07bce166da49d9b578e8d6da2d6d53fb3dbd6f",
+      "path_sha256": "0c2d15dbae75b2b264afa34dfa25f54ac9cdd4930e7317628edd6ce7c08aa349"
+    },
+    {
+      "n": 21,
+      "anchor": 14,
+      "residue_count": 64,
+      "candidate_count": 13,
+      "death_delay_counts": {
+        "1": 12,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2985984000"
+      ],
+      "residue_sha256": "c6c963bba56fa0663c10aa8d8b6a653c4adbd2289c58078b24c7fc96b96e5fec",
+      "path_sha256": "11547a7251a83c6beca4d444d386c32b7972c1a542ae87497860f1f2a42cff02"
+    },
+    {
+      "n": 22,
+      "anchor": 14,
+      "residue_count": 64,
+      "candidate_count": 41,
+      "death_delay_counts": {
+        "1": 37,
+        "2": 3,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2985984000"
+      ],
+      "residue_sha256": "c6c963bba56fa0663c10aa8d8b6a653c4adbd2289c58078b24c7fc96b96e5fec",
+      "path_sha256": "c11729ab41c764187b878d51cd6a8d5451ad62e2766a6dfe3181bfcbf43d11b0"
+    },
+    {
+      "n": 23,
+      "anchor": 15,
+      "residue_count": 64,
+      "candidate_count": 20,
+      "death_delay_counts": {
+        "1": 19,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "2985984000"
+      ],
+      "residue_sha256": "821aa2f99909a74fa8ac7b9250bbd743e3b8a8f75727fd12a29eacb8cabb7632",
+      "path_sha256": "d76dc8f2965d3c855f7729b93ca9e10cab9f98f33191febfcdb8ada298a5edc8"
+    },
+    {
+      "n": 24,
+      "anchor": 16,
+      "residue_count": 64,
+      "candidate_count": 4,
+      "death_delay_counts": {
+        "1": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "2985984000",
+        "106748927999",
+        "109734912000",
+        "309414117375"
+      ],
+      "residue_sha256": "0e0133e10b7a8862bcec92dd569f9489bf4dd4ec18c646f0bf046c9c2a6ea955",
+      "path_sha256": "9129f2de26ac0dcf2d8f40dba5721758bf06c6eb9ca04e945d592356c3e7c227"
+    },
+    {
+      "n": 25,
+      "anchor": 16,
+      "residue_count": 64,
+      "candidate_count": 25,
+      "death_delay_counts": {
+        "1": 22,
+        "2": 2,
+        "4": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "591349760000"
+      ],
+      "residue_sha256": "0e0133e10b7a8862bcec92dd569f9489bf4dd4ec18c646f0bf046c9c2a6ea955",
+      "path_sha256": "f34fd580ff16240bf870c4a77b5d69896018c3fe65182845a95d10ed57e7ab85"
+    },
+    {
+      "n": 26,
+      "anchor": 17,
+      "residue_count": 128,
+      "candidate_count": 14,
+      "death_delay_counts": {
+        "1": 12,
+        "2": 1,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "591349760000"
+      ],
+      "residue_sha256": "52499367d15799af3ad82acc1f7cc5b82834acc5df72a575c505de5afa55d710",
+      "path_sha256": "387a5fd67d48329bbae0749b5aee16cc96af85d833f84152a9f1f3fb49bedaf6"
+    },
+    {
+      "n": 27,
+      "anchor": 17,
+      "residue_count": 128,
+      "candidate_count": 75,
+      "death_delay_counts": {
+        "1": 71,
+        "2": 3,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "591349760000"
+      ],
+      "residue_sha256": "52499367d15799af3ad82acc1f7cc5b82834acc5df72a575c505de5afa55d710",
+      "path_sha256": "37cccad4dcd029927f22bba53659296cab27061a84dd807d36e372c9599733b6"
+    },
+    {
+      "n": 28,
+      "anchor": 18,
+      "residue_count": 128,
+      "candidate_count": 18,
+      "death_delay_counts": {
+        "1": 15,
+        "2": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "591349760000",
+        "238707025919999",
+        "239298375680000"
+      ],
+      "residue_sha256": "c956cab88fd404a1666f8e0e5d40f917525940e0d30e6382ba32fa51d9fb8852",
+      "path_sha256": "c9fe4885d56293f6461e6288b91bc36ec017ae7a3b3f1b563b61ac3b13b12eec"
+    },
+    {
+      "n": 29,
+      "anchor": 18,
+      "residue_count": 128,
+      "candidate_count": 117,
+      "death_delay_counts": {
+        "1": 106,
+        "2": 11
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "591349760000",
+        "238707025919999",
+        "239298375680000",
+        "401866160357375",
+        "421086324735999",
+        "421677674496000",
+        "584245459173375",
+        "610877575397375",
+        "822952485093375",
+        "1068657927962624",
+        "1307364953882624"
+      ],
+      "residue_sha256": "c956cab88fd404a1666f8e0e5d40f917525940e0d30e6382ba32fa51d9fb8852",
+      "path_sha256": "1b95f5911304b8fdbdd04be7aba061fe0e6cd077d87a6597427ef2270f6ac5d2"
+    },
+    {
+      "n": 30,
+      "anchor": 19,
+      "residue_count": 256,
+      "candidate_count": 70,
+      "death_delay_counts": {
+        "1": 66,
+        "2": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "2585278259199999",
+        "4503520788479999",
+        "5791496130330624",
+        "7709738659610624"
+      ],
+      "residue_sha256": "eae7edc10eb1f4bcae25632c757bfc0e8aa472cba0c5bf207a6f342ea3f04939",
+      "path_sha256": "abd3501031733887de30814b53925461702debde2cd4151b3b2795a82af7ddcb"
+    },
+    {
+      "n": 31,
+      "anchor": 20,
+      "residue_count": 256,
+      "candidate_count": 22,
+      "death_delay_counts": {
+        "1": 20,
+        "2": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "10803123261669375",
+        "19714392023040000"
+      ],
+      "residue_sha256": "0047d04f5f5b8e0bdace53fc5763eb79540901bfa23c81c012a7d8b3f5065f58",
+      "path_sha256": "dfe802fb6247bb8cba8587dd8d1dd3586bcf3b5094840f8059a214348f927d13"
+    },
+    {
+      "n": 32,
+      "anchor": 20,
+      "residue_count": 256,
+      "candidate_count": 108,
+      "death_delay_counts": {
+        "1": 104,
+        "2": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "10803123261669375",
+        "19714392023040000",
+        "167124312535269375",
+        "233316681195519999"
+      ],
+      "residue_sha256": "0047d04f5f5b8e0bdace53fc5763eb79540901bfa23c81c012a7d8b3f5065f58",
+      "path_sha256": "417769ac0d5f15f6d056ea7d185eb27fc1803f24ab7cf9275e2360db04bf5062"
+    },
+    {
+      "n": 33,
+      "anchor": 21,
+      "residue_count": 256,
+      "candidate_count": 26,
+      "death_delay_counts": {
+        "1": 25,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "823606915748069375"
+      ],
+      "residue_sha256": "b2706b9d90af042d5f1ae696dcb12c2f6666bc26619157bca6fb31ce7b0d148f",
+      "path_sha256": "f9c810189d07c399face98c5c118afa96a4914e188e69d13e727f861c6515485"
+    },
+    {
+      "n": 34,
+      "anchor": 21,
+      "residue_count": 256,
+      "candidate_count": 170,
+      "death_delay_counts": {
+        "1": 161,
+        "2": 8,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "3300132628316159999"
+      ],
+      "residue_sha256": "b2706b9d90af042d5f1ae696dcb12c2f6666bc26619157bca6fb31ce7b0d148f",
+      "path_sha256": "44831479cae9ee8f9e6625167bfde7e1afcf1f53412ef31796e19e204c3c32d1"
+    },
+    {
+      "n": 35,
+      "anchor": 22,
+      "residue_count": 256,
+      "candidate_count": 46,
+      "death_delay_counts": {
+        "1": 43,
+        "2": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "3300132628316159999",
+        "35528261437337370624",
+        "40319187710197760000"
+      ],
+      "residue_sha256": "d647dd0b558e1f70ae6b6ac10037ac203b547018adbaf0ef54b66f19dd418f88",
+      "path_sha256": "4c49071755d45ce9a0d617fbf3a12de94076ccb4105d8a0563980f1da8007676"
+    },
+    {
+      "n": 36,
+      "anchor": 23,
+      "residue_count": 512,
+      "candidate_count": 22,
+      "death_delay_counts": {
+        "1": 22
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "3300132628316159999",
+        "35528261437337370624",
+        "40319187710197760000",
+        "79147581775851290624",
+        "103526382821621760000",
+        "103653573468630810624",
+        "106826515449937919999",
+        "107232369709444890624",
+        "127236882384425189375",
+        "142354776887275290624",
+        "147145703160135680000",
+        "150851690047958810624",
+        "182673964597473050624",
+        "185974097225789210624",
+        "210480088918568730624",
+        "214058885159382810624",
+        "230890455853056000000",
+        "234063397834363109375",
+        "254378072869580570624",
+        "257678205497896730624",
+        "288441385259991039999",
+        "289500480047410970624"
+      ],
+      "residue_sha256": "95562240fceda2ebb1e0cd07c3aacde6c360e6b852db96364315409990b7e0bf",
+      "path_sha256": "8152578fcf81ffd997695245163b2d060e94d49d518f8fcd3b74741ada2891e4"
+    },
+    {
+      "n": 37,
+      "anchor": 23,
+      "residue_count": 512,
+      "candidate_count": 142,
+      "death_delay_counts": {
+        "1": 138,
+        "2": 3,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "1651270592547204890624"
+      ],
+      "residue_sha256": "95562240fceda2ebb1e0cd07c3aacde6c360e6b852db96364315409990b7e0bf",
+      "path_sha256": "b499c3beaa6e4203822fe0d377f1b47b0a63712ca57577dab0cacac3bcc15c60"
+    },
+    {
+      "n": 38,
+      "anchor": 24,
+      "residue_count": 512,
+      "candidate_count": 36,
+      "death_delay_counts": {
+        "1": 33,
+        "2": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "1651270592547204890624",
+        "6280330220123771109375",
+        "9258685871980544000000"
+      ],
+      "residue_sha256": "04b0d250a7270ccf3c3d8dd185869e543bca097d3008aa54ad4b1aa87a767854",
+      "path_sha256": "657391c4d26362227345526c2f918efe2d32f43b6cce908deb3e91d54bc369f2"
+    },
+    {
+      "n": 39,
+      "anchor": 24,
+      "residue_count": 512,
+      "candidate_count": 235,
+      "death_delay_counts": {
+        "1": 227,
+        "2": 8
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "1651270592547204890624",
+        "6280330220123771109375",
+        "9258685871980544000000",
+        "13367251723567104000000",
+        "62378334404769403109375",
+        "64709189428988292890624",
+        "68817755280574852890624",
+        "70989519649112063999999"
+      ],
+      "residue_sha256": "04b0d250a7270ccf3c3d8dd185869e543bca097d3008aa54ad4b1aa87a767854",
+      "path_sha256": "c8314da55b1d5c413df4031e9ac0f48dff1ac93723c2c80dba5e51f8d954d91e"
+    },
+    {
+      "n": 40,
+      "anchor": 25,
+      "residue_count": 512,
+      "candidate_count": 55,
+      "death_delay_counts": {
+        "1": 55
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "1651270592547204890624",
+        "6280330220123771109375",
+        "9258685871980544000000",
+        "13367251723567104000000",
+        "62378334404769403109375",
+        "64709189428988292890624",
+        "68817755280574852890624",
+        "70989519649112063999999",
+        "75098085500698623999999",
+        "76425170560008192000000",
+        "82705500780131963109375",
+        "84356771372679168000000",
+        "109094188284297216000000",
+        "115374518504420987109375",
+        "143749258676305919999999",
+        "145400529268853124890624",
+        "151680859488976895999999",
+        "153007944548286464000000",
+        "157295682563721604890624",
+        "159288274768410235109375",
+        "163576012783845375999999",
+        "193450959656976384000000",
+        "214738778325417983999999",
+        "221825699828861316890624",
+        "228106030048985087999999",
+        "229757300641532292890624",
+        "237364715920965632000000",
+        "241652453936400772890624",
+        "254494717553150340890624",
+        "260775047773274111999999",
+        "262102132832583680000000",
+        "268382463052707451109375",
+        "270033733645254656000000",
+        "290484364453754491109375",
+        "292815219477973380890624",
+        "294772102469189631999999",
+        "299095549698097151999999",
+        "302379517748622971109375",
+        "323832966609715199999999",
+        "325484237202262404890624",
+        "331764567422386175999999",
+        "333091652481695744000000",
+        "337200218333282304000000",
+        "338851488925829508890624",
+        "339371982701819515109375",
+        "343480548553406075109375",
+        "346458904205262848000000",
+        "385401712612706692890624",
+        "391682042832830463999999",
+        "399578552738051707109375",
+        "401909407762270596890624",
+        "408189737982394367999999",
+        "409841008574941572890624",
+        "417448423854374912000000",
+        "421556989705961472000000"
+      ],
+      "residue_sha256": "5dd9020e90acf8090b30984068fef459e371c6334a975b8ff9d49d2733c00ffe",
+      "path_sha256": "39c7a1b050ffb0c0441114b01ff9093b83edb04eb48cfc63e4dec063b86bc6ac"
+    },
+    {
+      "n": 41,
+      "anchor": 25,
+      "residue_count": 512,
+      "candidate_count": 375,
+      "death_delay_counts": {
+        "1": 359,
+        "2": 15,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2015667721743925248000000"
+      ],
+      "residue_sha256": "5dd9020e90acf8090b30984068fef459e371c6334a975b8ff9d49d2733c00ffe",
+      "path_sha256": "b9931cc357db80acfd6353a024446f2a167227ffc2275fbdfdc52a273af72bd4"
+    },
+    {
+      "n": 42,
+      "anchor": 26,
+      "residue_count": 512,
+      "candidate_count": 96,
+      "death_delay_counts": {
+        "1": 93,
+        "2": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "2015667721743925248000000",
+        "7194407339134812159999999",
+        "16021244960320094208000000"
+      ],
+      "residue_sha256": "95c1cb1001d07f69c2a913859ab4a0323fe39d0bfb4683d3a21482037183cd1b",
+      "path_sha256": "40f2dd13bf98510c9421b8ad8f9138fb8a0a63060a0dd10a28c3c2422f689f7e"
+    },
+    {
+      "n": 43,
+      "anchor": 27,
+      "residue_count": 512,
+      "candidate_count": 29,
+      "death_delay_counts": {
+        "1": 29
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "2015667721743925248000000",
+        "7194407339134812159999999",
+        "16021244960320094208000000",
+        "20136053781071956356890624",
+        "26579132155283109499109375",
+        "28974083347193757695999999",
+        "36168490686328569855999999",
+        "40584709393859278459109375",
+        "42979660585769926655999999",
+        "44995328307513851904000000",
+        "50174067924904738815999999",
+        "52189735646648664063999999",
+        "62515408245711107707109375",
+        "65131382088585808260890624",
+        "69558792741053036155109375",
+        "71574460462796961403109375",
+        "72325789427720620420890624",
+        "78768867801931773563109375",
+        "81163818993842421759999999",
+        "85580037701373130363109375",
+        "91710514243868917760000000",
+        "92774445040507942523109375",
+        "95169396232418590719999999",
+        "105716091482445086720000000",
+        "107510736553224959611109375",
+        "114554121048566888059109375",
+        "114705143892359771771109375",
+        "117321117735234472324890624",
+        "121748528387701700219109375"
+      ],
+      "residue_sha256": "7e3127f09b30b24d21c4d4a80aca111594c826f4724481db267eb94151963124",
+      "path_sha256": "84dc4186ed7cf1e8b05a559f59644c52db4faade3b555a275b9d1805177dc022"
+    },
+    {
+      "n": 44,
+      "anchor": 27,
+      "residue_count": 512,
+      "candidate_count": 156,
+      "death_delay_counts": {
+        "1": 148,
+        "2": 7,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "432844397146069076356890624"
+      ],
+      "residue_sha256": "7e3127f09b30b24d21c4d4a80aca111594c826f4724481db267eb94151963124",
+      "path_sha256": "5bb3feefbf05596b32c40430b30aa2225465622f251dfe75b3ece0a9c8504f6f"
+    },
+    {
+      "n": 45,
+      "anchor": 28,
+      "residue_count": 512,
+      "candidate_count": 25,
+      "death_delay_counts": {
+        "1": 24,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "432844397146069076356890624"
+      ],
+      "residue_sha256": "c3f6c485682e1ae99fc8ef4dc82d79e12873bdb81e49f597c5b58ba2c50248b7",
+      "path_sha256": "861b2b5a189dd54362a971774eb66341f63b382da20e8d3a7216fa8d7652d858"
+    },
+    {
+      "n": 46,
+      "anchor": 28,
+      "residue_count": 512,
+      "candidate_count": 255,
+      "death_delay_counts": {
+        "1": 233,
+        "2": 20,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "8642096862075436400640000000",
+        "17317511364736858193919999999"
+      ],
+      "residue_sha256": "c3f6c485682e1ae99fc8ef4dc82d79e12873bdb81e49f597c5b58ba2c50248b7",
+      "path_sha256": "5cbe51102ca6dd5916a7307cecd2c75390b7cd02a5c71b9b342dd6b5bb156cc1"
+    },
+    {
+      "n": 47,
+      "anchor": 29,
+      "residue_count": 1024,
+      "candidate_count": 113,
+      "death_delay_counts": {
+        "1": 108,
+        "2": 5
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "8642096862075436400640000000",
+        "17317511364736858193919999999",
+        "101833896395813384355839999999",
+        "110475993257888820756480000000",
+        "127793504622625678950399999999"
+      ],
+      "residue_sha256": "9ac9df49cc68ccc49658029cfce78dcd075b3420193c797173a218de094070fb",
+      "path_sha256": "87696a74944bfd7cd71df3f80b2daae58e5908ff5bd71dfd248422c2ffb98f07"
+    },
+    {
+      "n": 48,
+      "anchor": 29,
+      "residue_count": 1024,
+      "candidate_count": 816,
+      "death_delay_counts": {
+        "1": 787,
+        "2": 29
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "8642096862075436400640000000",
+        "17317511364736858193919999999",
+        "101833896395813384355839999999",
+        "110475993257888820756480000000",
+        "127793504622625678950399999999",
+        "311828632674879468994559999999",
+        "407133154705821462104452890624",
+        "422304625932768289751039999999",
+        "517609147963710282860932890624",
+        "545463837008768330041732890624",
+        "655939830266657150798212890624",
+        "700852291534831640180347109375",
+        "726811899761643934774907109375",
+        "811328284792720460936827109375",
+        "837287893019532755531387109375",
+        "888956038528302499758080000000",
+        "965167994107319733452799999999",
+        "999432031786191320514560000000",
+        "1075643987365208554209279999999",
+        "1107985446240653102284799999999",
+        "1116627543102728538685440000000",
+        "1133945054467465396879359999999",
+        "1218461439498541923041279999999",
+        "1227103536360617359441920000000",
+        "1244421047725354217635839999999",
+        "1254958225405675406622720000000",
+        "1365434218663564227379200000000",
+        "1662091380111496868727172890624",
+        "1717601834685759818888827109375"
+      ],
+      "residue_sha256": "9ac9df49cc68ccc49658029cfce78dcd075b3420193c797173a218de094070fb",
+      "path_sha256": "3e6ef46f59f07e50a8ddfd7497619641bbf526898bca7f13e4e9536e55967ce5"
+    },
+    {
+      "n": 49,
+      "anchor": 30,
+      "residue_count": 1024,
+      "candidate_count": 194,
+      "death_delay_counts": {
+        "1": 186,
+        "2": 8
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "1874401269765199073839492890624",
+        "2583895658162106150420480000000",
+        "4429377593935652947230719999999",
+        "5254094484562455761455492890624",
+        "5963588872959362838036480000000",
+        "8309362445331883059513732890624",
+        "9274443842974041493995519999999",
+        "10257236253426285803669892890624"
+      ],
+      "residue_sha256": "ee732764b8f431a10bda04d74017fb90192b00204c4824c35604344c4b40ce9d",
+      "path_sha256": "050b529ed88c1c67a9b1a162728a39cb8d8cdf24666d6faab492c65b4fcee1b9"
+    },
+    {
+      "n": 50,
+      "anchor": 31,
+      "residue_count": 2048,
+      "candidate_count": 81,
+      "death_delay_counts": {
+        "1": 81
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 1,
+      "maximum_delay_witnesses": [
+        "1874401269765199073839492890624",
+        "2583895658162106150420480000000",
+        "4429377593935652947230719999999",
+        "5254094484562455761455492890624",
+        "5963588872959362838036480000000",
+        "8309362445331883059513732890624",
+        "9274443842974041493995519999999",
+        "10257236253426285803669892890624",
+        "13154428694370271606278532890624",
+        "13448939815680414217079172890624",
+        "14277585611837871536209919999999",
+        "16211505139492783357952000000000",
+        "16394865836396235850315387109375",
+        "16828633030477670904695172890624",
+        "17657278826635128223825919999999",
+        "17767166985209377045872639999999",
+        "18476661373606284122453627109375",
+        "20351062643371483196293119999999",
+        "20824243430331888797546107109375",
+        "23730755858168739883909119999999",
+        "24704228281728118909829120000000",
+        "25669309679370277344310907109375",
+        "28724577640139704642369147109375",
+        "29549294530766507456593920000000",
+        "29843805652076650067394560000000",
+        "30672451448234107386525307109375",
+        "32104270854936961329985147109375",
+        "32990482658612261406050692890624",
+        "33223498866873906755010560000000",
+        "33978672124702160403824639999999",
+        "34052144663031364074141307109375",
+        "35926545932796563147980799999999",
+        "36562567782864266554245120000000",
+        "36745928479767719046608507109375",
+        "37179695673849154100988292890624",
+        "38008341470006611420119039999999",
+        "39806530784192793260263812890624",
+        "39942260997661523241861120000000",
+        "40125621694564975734224507109375",
+        "40236772118971665852661760000000",
+        "44235908378128446207494532890624",
+        "45081838368010054399426560000000",
+        "47427611940382574620903812890624",
+        "48256257736540031940034559999999",
+        "49375485748476977365059972890624",
+        "50373537961098396254140027109375",
+        "50807305155179831308519812890624",
+        "51635950951337288627650559999999",
+        "52455333498308444526278267109375",
+        "52755178963274234052675972890624",
+        "53574561510245389951303680000000",
+        "54329734768073643600117759999999",
+        "54403207306402847270434427109375",
+        "56277608576168046344273919999999",
+        "57709427982870900287733759999999",
+        "59657301790965303031889919999999",
+        "60157593427564276456556932890624",
+        "62712569751734730329948159999999",
+        "63537286642361533144172932890624",
+        "63822477776778810471219200000000",
+        "64651123572936267790349947109375",
+        "66969154783314421809875332890624",
+        "67202170991576067158835200000000",
+        "67557636000773118876712959999999",
+        "68030816787733524477965947109375",
+        "69786066649738173309255680000000",
+        "69905218057498723551805439999999",
+        "70614712445895630628386427109375",
+        "70724600604469879450433147109375",
+        "71158367798551314504812932890624",
+        "71987013594708771823943679999999",
+        "73106241606645717248969092890624",
+        "73785202908894953664088452890624",
+        "74104293819267136138049147109375",
+        "74215444243673826256486400000000",
+        "79060510492712214803251200000000",
+        "79107435588130966180263547109375",
+        "83354157873179137768884612890624",
+        "83952501837169354727028347109375",
+        "84063652261576044845465600000000",
+        "86733851087976394456500612890624"
+      ],
+      "residue_sha256": "81a1e05c3211685e9ced0cda114034f34d2a3d361e25636e67694a75a5cf2eee",
+      "path_sha256": "4a1e1cca19e728c3db25d5b1bb89e1b2775146579919d71de4632effa013b423"
+    },
+    {
+      "n": 51,
+      "anchor": 31,
+      "residue_count": 2048,
+      "candidate_count": 620,
+      "death_delay_counts": {
+        "1": 597,
+        "2": 23
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "87443345476373301533081600000000",
+        "155351034214419429484134399999999",
+        "167442389923817222477510267109375",
+        "175935113066052558029387387109375",
+        "251803919996510644419229307109375",
+        "259704254206318460264052347109375",
+        "263378458542425859562468987109375",
+        "274390868053680399014952959999999",
+        "279530445424028930172518399999999",
+        "339038062721086012300396932890624",
+        "344065784279011882205771387109375",
+        "349205361649360413363336827109375",
+        "363891975496722352114237439999999",
+        "371792309706530167959060479999999",
+        "413701771198919419141228932890624",
+        "418729492756845289046603387109375",
+        "440016422715250265175558532890624",
+        "456153839779223589900779519999999",
+        "505963635481420656927771012890624",
+        "530817548257056996741611519999999",
+        "532278286997751502962100612890624",
+        "602416521263511871862865920000000",
+        "617753654001019659549996667109375"
+      ],
+      "residue_sha256": "81a1e05c3211685e9ced0cda114034f34d2a3d361e25636e67694a75a5cf2eee",
+      "path_sha256": "18cd8caf9cb9e7b898c75cbf37e757a0115017d6bd33365c319595ef15f4ed71"
+    },
+    {
+      "n": 52,
+      "anchor": 32,
+      "residue_count": 2048,
+      "candidate_count": 140,
+      "death_delay_counts": {
+        "1": 129,
+        "2": 10,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "4259958799947630692993597439999999"
+      ],
+      "residue_sha256": "dbba33c8f2ecda0e5a93f6491fd08940ae7e0ab52923b20e3b53b4f65aa8a463",
+      "path_sha256": "d4bd077ce28f4afe8fd416f853d26d755a5752a0d0695bccfbb4aa8364c54d87"
+    },
+    {
+      "n": 53,
+      "anchor": 32,
+      "residue_count": 2048,
+      "candidate_count": 1014,
+      "death_delay_counts": {
+        "1": 979,
+        "2": 33,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "4259958799947630692993597439999999",
+        "25095935904685959473151344639999999"
+      ],
+      "residue_sha256": "dbba33c8f2ecda0e5a93f6491fd08940ae7e0ab52923b20e3b53b4f65aa8a463",
+      "path_sha256": "911a7054a6dc519a1bc4f8499fa978c3e4b01e49f3c8717e5fffdb927a50cf3c"
+    },
+    {
+      "n": 54,
+      "anchor": 33,
+      "residue_count": 2048,
+      "candidate_count": 218,
+      "death_delay_counts": {
+        "1": 212,
+        "2": 5,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "76747823799372984517794788987109375"
+      ],
+      "residue_sha256": "936204900fc739c1d758d712bcb00895d7bbeb8b1898230944a99b3f2dd96752",
+      "path_sha256": "c3972c4336e886b224b36b51235cf1d411aef30408990c1f3738590d2e36e63f"
+    },
+    {
+      "n": 55,
+      "anchor": 33,
+      "residue_count": 2048,
+      "candidate_count": 1707,
+      "death_delay_counts": {
+        "1": 1662,
+        "2": 43,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "76747823799372984517794788987109375",
+        "630758689773452157688112742399999999"
+      ],
+      "residue_sha256": "936204900fc739c1d758d712bcb00895d7bbeb8b1898230944a99b3f2dd96752",
+      "path_sha256": "29e4014fa4199c3e5f114f48ad3aa15d1e7d5308e27715d41a06830fd4d152cc"
+    },
+    {
+      "n": 56,
+      "anchor": 34,
+      "residue_count": 2048,
+      "candidate_count": 354,
+      "death_delay_counts": {
+        "1": 340,
+        "2": 14
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "76747823799372984517794788987109375",
+        "630758689773452157688112742399999999",
+        "1889125193783783058600624128000000000",
+        "3566504347083600555647644467200000000",
+        "5226104097241973876414899814399999999",
+        "5302851921041346860932694603387109375",
+        "5785606885868087008078665550212890624",
+        "5862354709667459992596460339200000000",
+        "6416365575641539165766778292612890624",
+        "8869356268124947416580339070587109375",
+        "9423367134099026589750657023999999999",
+        "9500114957898399574268451812987109375",
+        "11063701913701762542176147865599999999",
+        "11719217496682886026699472895999999999"
+      ],
+      "residue_sha256": "a10b3a457e831404350ec1e6c8cfd46995bf6a49a4965778f5ddac1d9266e048",
+      "path_sha256": "e518f5ee137a34ab858a178d1b3ee40b4c7374f5f00a457d30e51c12433269cd"
+    },
+    {
+      "n": 57,
+      "anchor": 35,
+      "residue_count": 2048,
+      "candidate_count": 96,
+      "death_delay_counts": {
+        "1": 94,
+        "2": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "39798818616666570466721896857599999999",
+        "52776402617359787394333881139200000000"
+      ],
+      "residue_sha256": "103ea3cec6f59a1803c42cebd7dea8d9fec6733912acf69ac2d3147bc68034bc",
+      "path_sha256": "1b6ac1ebf39c0232ddd78d04779bf450fd941dc7113c956de0004d8badb356e2"
+    },
+    {
+      "n": 58,
+      "anchor": 35,
+      "residue_count": 2048,
+      "candidate_count": 634,
+      "death_delay_counts": {
+        "1": 617,
+        "2": 17
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "39798818616666570466721896857599999999",
+        "52776402617359787394333881139200000000",
+        "178655489114947738684388244916612890624",
+        "189651110703536896617757206705787109375",
+        "214333792518556629422292179353599999999",
+        "224879340805942616692587528779387109375",
+        "231431891732307526078722126055812890624",
+        "308590856710924752633060130815999999999",
+        "319136404998310739903355480241787109375",
+        "383961483184992531224430502939012890624",
+        "394507031472378518494725852364800000000",
+        "447283434089738305889059733504000000000",
+        "487082252706404876355781630361600000000",
+        "573612593888529427842187709644799999999",
+        "661617226608294935311351912857600000000",
+        "755874290800663058522119864320000000000",
+        "760422367159625552958066176231812890624"
+      ],
+      "residue_sha256": "103ea3cec6f59a1803c42cebd7dea8d9fec6733912acf69ac2d3147bc68034bc",
+      "path_sha256": "bf230c982653cb7037b32b5ce4210eb55ea122ced3ca883dccde21b02242502e"
+    },
+    {
+      "n": 59,
+      "anchor": 36,
+      "residue_count": 2048,
+      "candidate_count": 133,
+      "death_delay_counts": {
+        "1": 126,
+        "2": 7
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "950073477863162449575823382937599999999",
+        "1020896027978267733731247443148800000000",
+        "1395446950782012234077502334566399999999",
+        "1728696476546759899185416050510212890624",
+        "3760368550949151500280642370996612890624",
+        "4781264578927419234011889814145412890624",
+        "5356369922045521339044407856332799999999"
+      ],
+      "residue_sha256": "39ab55c4de65024a906fedf6897b8d5cd96497404c43e96bc184904d9d074d4a",
+      "path_sha256": "312417bf841ab9e7624c4d56d58bbfd71da33b0aac756b3d1efa67e65d38d481"
+    },
+    {
+      "n": 60,
+      "anchor": 36,
+      "residue_count": 2048,
+      "candidate_count": 1005,
+      "death_delay_counts": {
+        "1": 950,
+        "2": 54,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "19036628087408894938719330710323199999999"
+      ],
+      "residue_sha256": "39ab55c4de65024a906fedf6897b8d5cd96497404c43e96bc184904d9d074d4a",
+      "path_sha256": "7eb91a6d3210c42509c70bccfc34891f9bf16440466091cea1ad04377a02fc8e"
+    },
+    {
+      "n": 61,
+      "anchor": 37,
+      "residue_count": 4096,
+      "candidate_count": 424,
+      "death_delay_counts": {
+        "1": 416,
+        "2": 8
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "19036628087408894938719330710323199999999",
+        "74226381769489018615439840753022587109375",
+        "234709723311552683857834917304142212890624",
+        "307642212516365209550991044221337600000000",
+        "313009723695426855941722915576217600000000",
+        "324005010937055159006384417163905412890624",
+        "324450384409974008790886096115534212890624",
+        "332046351782835750880442246286540800000000"
+      ],
+      "residue_sha256": "3d9fe93c474868ec33a287ad0a5ea48f42fd188b7b8de776ea4a3a07abb0d869",
+      "path_sha256": "8c589d962222dcfa396a78a0c03cd6686d7cdfe97396b2dbf50972076a366dbc"
+    },
+    {
+      "n": 62,
+      "anchor": 37,
+      "residue_count": 4096,
+      "candidate_count": 3343,
+      "death_delay_counts": {
+        "1": 3266,
+        "2": 75,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "382130961290874158041055745821313412890624",
+        "2398564837760792103484586004702235012890624"
+      ],
+      "residue_sha256": "3d9fe93c474868ec33a287ad0a5ea48f42fd188b7b8de776ea4a3a07abb0d869",
+      "path_sha256": "248b387981284eb202d8316ef5bad89d68a0430c9bcd629b7b07f27399130f7f"
+    },
+    {
+      "n": 63,
+      "anchor": 38,
+      "residue_count": 4096,
+      "candidate_count": 696,
+      "death_delay_counts": {
+        "1": 683,
+        "2": 13
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "382130961290874158041055745821313412890624",
+        "2398564837760792103484586004702235012890624",
+        "3660121596473863659452948602769176187109375",
+        "4357327697864038588585843332252235387109375",
+        "5500837642770499896217905509328486399999999",
+        "5923768519639616453228726047874020987109375",
+        "7971994920950207848429896961150156799999999",
+        "12256730178395330588288334846282956799999999",
+        "15683150611704415233488142414643200000000000",
+        "19235416471408463107022109462528587387109375",
+        "20801857293184040971664992178150372987109375",
+        "21064300230956405412784979969468006400000000",
+        "21183988254474915129706047923971686399999999"
+      ],
+      "residue_sha256": "84b1b7137d81fad986615056342b05d24e0e84cd038c2920c357628df1925d33",
+      "path_sha256": "fc463e5423e880d250172670b32b8fdc5f162e22a976ff70e482ba5ede903be8"
+    },
+    {
+      "n": 64,
+      "anchor": 39,
+      "residue_count": 4096,
+      "candidate_count": 147,
+      "death_delay_counts": {
+        "1": 146,
+        "2": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "109329523461280874564897075244302336000000000"
+      ],
+      "residue_sha256": "d21be8023cd47712fc983b74b6dac431cb1ef4c3adc442303ffd310ec8e2fec4",
+      "path_sha256": "a0370fceba7d69ba7169676ae68b9e51800adb8286fad9f990e731daaf1a1c98"
+    },
+    {
+      "n": 65,
+      "anchor": 39,
+      "residue_count": 4096,
+      "candidate_count": 1142,
+      "death_delay_counts": {
+        "1": 1117,
+        "2": 22,
+        "3": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "688369630382500435130851924979482623999999999",
+        "711347239100172392629129267302629375999999999",
+        "940434132441581530041448882130577585787109375"
+      ],
+      "residue_sha256": "d21be8023cd47712fc983b74b6dac431cb1ef4c3adc442303ffd310ec8e2fec4",
+      "path_sha256": "81b277e5ecc473c61121e69d5911ccbf99c32d3b84c82e9d5c27b6df477df2e8"
+    },
+    {
+      "n": 66,
+      "anchor": 40,
+      "residue_count": 4096,
+      "candidate_count": 223,
+      "death_delay_counts": {
+        "1": 213,
+        "2": 9,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "5986118609015018431935992127253452622212890624"
+      ],
+      "residue_sha256": "631a8a436ca7975bfaf918431652b15c052d9b85ac08e0772116a15545eb3b57",
+      "path_sha256": "83354b49520d28db0d97746efa3dda96e8a7b7f0930674ebb3fe572b20861929"
+    },
+    {
+      "n": 67,
+      "anchor": 40,
+      "residue_count": 4096,
+      "candidate_count": 1909,
+      "death_delay_counts": {
+        "1": 1820,
+        "2": 88,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "5986118609015018431935992127253452622212890624"
+      ],
+      "residue_sha256": "631a8a436ca7975bfaf918431652b15c052d9b85ac08e0772116a15545eb3b57",
+      "path_sha256": "1853044c7583e95557644ce55643ce2e048dd761cb187516be8c370cffc55289"
+    },
+    {
+      "n": 68,
+      "anchor": 41,
+      "residue_count": 8192,
+      "candidate_count": 769,
+      "death_delay_counts": {
+        "1": 751,
+        "2": 17,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "726396951131026092097631781680981403825787109375"
+      ],
+      "residue_sha256": "146aca7f9f87a524654c2299ffbbe54d2e9ba184483b4a12ddd6ef7981e39985",
+      "path_sha256": "3511806d9f7d33507773b5d47844756912dd9f36cb5fb238b93c518a37c0b2a5"
+    },
+    {
+      "n": 69,
+      "anchor": 41,
+      "residue_count": 8192,
+      "candidate_count": 6404,
+      "death_delay_counts": {
+        "1": 6255,
+        "2": 143,
+        "3": 6
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "726396951131026092097631781680981403825787109375",
+        "1598258857997617776772689968871193253710212890624",
+        "2067444816180437008005791875037304717311999999999",
+        "2974141585449379113364666737680392912895999999999",
+        "3066200547435753023950929654062403026943999999999",
+        "5658268279026377677779878517687101423615999999999"
+      ],
+      "residue_sha256": "146aca7f9f87a524654c2299ffbbe54d2e9ba184483b4a12ddd6ef7981e39985",
+      "path_sha256": "067990f9331d364e074ed143581ae1a07188f11d5d5b8b3bbb4cd6e39d40adf4"
+    },
+    {
+      "n": 70,
+      "anchor": 42,
+      "residue_count": 8192,
+      "candidate_count": 1280,
+      "death_delay_counts": {
+        "1": 1215,
+        "2": 64,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "23562924765463814854294585825940073539761787109375"
+      ],
+      "residue_sha256": "9bdc810a33767db52ef011cf088ff3008797f54b902711eb9c18dbf4c4225362",
+      "path_sha256": "8f0d096ffd44afb3edf0965f2fefe5a32dd16777f9fd72536cda23f968151e6b"
+    },
+    {
+      "n": 71,
+      "anchor": 43,
+      "residue_count": 16384,
+      "candidate_count": 504,
+      "death_delay_counts": {
+        "1": 497,
+        "2": 7
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "23562924765463814854294585825940073539761787109375",
+        "88881090917661295554765741259512700993535999999999",
+        "264998365999481794467175206036435734888447999999999",
+        "300650926788638054567025515428575771957070212890624",
+        "308911286168112368690819460203544074590030212890624",
+        "359166363003455964213865831281051647868927999999999",
+        "373041848542282814460071729546096290228401787109375"
+      ],
+      "residue_sha256": "e8afd5921f391343a4fd199f87fa462f1feedfbaa0d793ecf8000c6a1384ce6e",
+      "path_sha256": "6a9ffe3726d0d01e3962579a9f622de1f4d09b397191fe478fde3029d82392ae"
+    },
+    {
+      "n": 72,
+      "anchor": 43,
+      "residue_count": 16384,
+      "candidate_count": 4221,
+      "death_delay_counts": {
+        "1": 4132,
+        "2": 85,
+        "3": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2211491018747379478798473543660018000199680000000000",
+        "2401734398123583531003034330113522259722240000000000",
+        "2751213321900402530608811473833678476410880000000000",
+        "3252497664610134963336747163543836253415601787109375"
+      ],
+      "residue_sha256": "e8afd5921f391343a4fd199f87fa462f1feedfbaa0d793ecf8000c6a1384ce6e",
+      "path_sha256": "889737b70df1bd702e2cec7d6a04600e14c640353ac87127f9865137020e2664"
+    },
+    {
+      "n": 73,
+      "anchor": 44,
+      "residue_count": 16384,
+      "candidate_count": 820,
+      "death_delay_counts": {
+        "1": 790,
+        "2": 30
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "2211491018747379478798473543660018000199680000000000",
+        "2401734398123583531003034330113522259722240000000000",
+        "2751213321900402530608811473833678476410880000000000",
+        "3252497664610134963336747163543836253415601787109375",
+        "4268677690718990326074376194817401909411840000000000",
+        "5119440957205541758408089028247715903105201787109375",
+        "6253748312363506809088392282228365763543039999999999",
+        "6674603501357905933101043210351620202168319999999999",
+        "6937392500631192219147837251147892208435200000000000",
+        "8492555044783556393840791433251796507498318212890624",
+        "9076337899481489464104077540465142461890560000000000",
+        "9343318311270107826174504266682110501191679999999999",
+        "10860782680088695621640068987665833934192639999999999",
+        "11882479302518082930211773012871184803621041787109375",
+        "12257459298874044303033950919605880493369521787109375",
+        "13611996001989098152248880461499512410603520000000000",
+        "14271813291781192171029771808209139830429518212890624",
+        "15330086211844996273192469822693508225433599999999999",
+        "15823487020736477631047354005159530410803200000000000",
+        "16013730400112681683251914791613034670325760000000000",
+        "16864493666599233115585627625043348664019121787109375",
+        "19865744314352604961337272743727878174146559999999999",
+        "22688333901470587616352958001964654872494080000000000",
+        "24673404523115104099366974089375618726625279999999999",
+        "25494475304507181082460653474370697214224561787109375",
+        "25869455300863142455282831381105392903973041787109375",
+        "27883809293770290323278652269708652241033038212890624",
+        "28942082213834094425441350284193020636037119999999999",
+        "31631707136123304064136261187737997048735921787109375",
+        "32194579878444229388778097447736856889452721787109375"
+      ],
+      "residue_sha256": "87959b7aff68e1843f9edd595b917d019a978ca151b7e61495e11e126ab021d2",
+      "path_sha256": "2edf67be8cab8973f1879c270b3f7a3dfb10701c2eb1b69ddcfcb3f165c03517"
+    },
+    {
+      "n": 74,
+      "anchor": 44,
+      "residue_count": 16384,
+      "candidate_count": 7094,
+      "death_delay_counts": {
+        "1": 6938,
+        "2": 156
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "2211491018747379478798473543660018000199680000000000",
+        "2401734398123583531003034330113522259722240000000000",
+        "2751213321900402530608811473833678476410880000000000",
+        "3252497664610134963336747163543836253415601787109375",
+        "4268677690718990326074376194817401909411840000000000",
+        "5119440957205541758408089028247715903105201787109375",
+        "6253748312363506809088392282228365763543039999999999",
+        "6674603501357905933101043210351620202168319999999999",
+        "6937392500631192219147837251147892208435200000000000",
+        "8492555044783556393840791433251796507498318212890624",
+        "9076337899481489464104077540465142461890560000000000",
+        "9343318311270107826174504266682110501191679999999999",
+        "10860782680088695621640068987665833934192639999999999",
+        "11882479302518082930211773012871184803621041787109375",
+        "12257459298874044303033950919605880493369521787109375",
+        "13611996001989098152248880461499512410603520000000000",
+        "14271813291781192171029771808209139830429518212890624",
+        "15330086211844996273192469822693508225433599999999999",
+        "15823487020736477631047354005159530410803200000000000",
+        "16013730400112681683251914791613034670325760000000000",
+        "16864493666599233115585627625043348664019121787109375",
+        "19865744314352604961337272743727878174146559999999999",
+        "22688333901470587616352958001964654872494080000000000",
+        "24673404523115104099366974089375618726625279999999999",
+        "25494475304507181082460653474370697214224561787109375",
+        "25869455300863142455282831381105392903973041787109375",
+        "27883809293770290323278652269708652241033038212890624",
+        "28942082213834094425441350284193020636037119999999999",
+        "31631707136123304064136261187737997048735921787109375",
+        "32194579878444229388778097447736856889452721787109375",
+        "35786407613382518202711244725680723984193358212890624",
+        "38220045259532711082534765369350663616593919999999999",
+        "38285400525104202251615854550875131137228799999999999",
+        "43307582968711643492122368084041962147020800000000000",
+        "45243703138112402216385141649237509459339441787109375",
+        "45741220614861836371945888727711901779421361787109375",
+        "45806575880433327541026977909236369300056241787109375",
+        "49048924691594797355354348043460080178108238212890624",
+        "49398403615371616354960125187180236394796878212890624",
+        "51832041261521809234783645830850176027197439999999999",
+        "53899185848599492556476568261579397482604721787109375",
+        "56919578970700741644371248545541474557624320000000000",
+        "57039917062681986231894375633369740628650161787109375",
+        "58053886325858706695051551799522124418062158212890624",
+        "58904649592345258127385264632952438411755519999999999",
+        "59353216616850934524194769189211414190024881787109375",
+        "62660920693583895507603228504959592588711758212890624",
+        "62785280368704777968376085015591035684972721787109375",
+        "66116254962163475695998453173834883090540721787109375",
+        "67511181850588590708725448723078909893208241787109375",
+        "67980987491826747591489342173417580873646079999999999",
+        "70651913064671084384143256094869253039253681787109375",
+        "71665882327847804847300432261021636828665678212890624",
+        "72451290328762865110553055912927483301724159999999999",
+        "72516645594334356279634145094451950822359039999999999",
+        "76397276370693876120624965477090548095576241787109375",
+        "77986333855821084336025190651930500661247999999999999",
+        "79728250964152573848247333635334395501144241787109375",
+        "81527628228244354574657133453392625763614719999999999",
+        "81592983493815845743738222634917093284249599999999999",
+        "86063286330751963262801936374426995712327679999999999",
+        "88465020728875546793804970704540517972049920000000000",
+        "90020183273027910968497924886644422271113038212890624",
+        "90870946539514462400831637720074736264806399999999999",
+        "91598329857810182488274071113430013071851519999999999",
+        "95139624230233452726906013914892138174218239999999999",
+        "97351115248980832205704487458552156174417920000000000",
+        "97541358628357036257909048245005660433940480000000000",
+        "98392121894843587690242761078435974427633841787109375",
+        "102077016730864644946053851166040030382653440000000000",
+        "103632179275017009120746805348143934681716558212890624",
+        "104482942541503560553080518181574248675409919999999999",
+        "107022103532751535657117786927763322977839281787109375",
+        "107397083529107497029939964834498018667587761787109375",
+        "110963111250969930357953367920051668585021440000000000",
+        "111153354630346134410157928706505172844544000000000000",
+        "111705172335570885418187068872697072613922638212890624",
+        "112004117896832685842491641539935486838237361787109375",
+        "112217578925051238364043481195507320346378239999999999",
+        "112763445255634689520349766887181441008926719999999999",
+        "113138425251990650893171944793916136698675199999999999",
+        "120634099534740633809366667389262835388442801787109375",
+        "120710133969834794757884272628759116853876558212890624",
+        "121009079531096595182188845295997531078191281787109375",
+        "121768406889898598860046970643243485248880639999999999",
+        "125317168337559983570435949334196585024526158212890624",
+        "125829574927040336516292361657006832756981759999999999",
+        "126375441257623787672598647348680953419530239999999999",
+        "126750421253979749045420825255415649109278719999999999",
+        "128231309325163920047295395987120355016704000000000000",
+        "128982822385104136269840748646290153223153841787109375",
+        "129289582245227724149458094001604723411708081787109375",
+        "129786471869316284221988350169224259315767118212890624",
+        "130637235135802835654322063002654573309460479999999999",
+        "134322129971823892910133153090258629264480078212890624",
+        "135380402891887697012295851104742997659484159999999999",
+        "138632900556497831975632598268286833912899761787109375",
+        "141843305327153018199544276448619867427307520000000000",
+        "142594818387093234422089629107789665633757361787109375",
+        "142901578247216822301706974463104235822311601787109375",
+        "142909595418176256029948805944894822631342080000000000",
+        "143398467871305382374237230630723771726370638212890624",
+        "144249231137791933806570943464154085720063999999999999",
+        "147709238455979321439736675808751976374790321787109375",
+        "149038810078832945283382582176471535656822961787109375",
+        "152179541292915438958800389548261878802868401787109375",
+        "152244896558486930127881478729786346323503281787109375",
+        "152904713848279024146662370076495973743329279999999999",
+        "156521591420165354182197686406394335041945600000000000",
+        "157924904598938230695282098930483173859190961787109375",
+        "161255879192396928422904467088727021264758961787109375",
+        "161321234457968419591985556270251488785393841787109375",
+        "162650806080822043435631462637971048067426481787109375",
+        "164594584480719230479637949930947472974151680000000000",
+        "165791537294904537111049270009761391213471921787109375",
+        "166516709850268122298911250537995486153932799999999999",
+        "171536900600927328847530979391982686269794481787109375",
+        "172278961685528283907764680344628090298695679999999999",
+        "173599546114983139819335153687009517214105600000000000",
+        "174867875194386026575153347550226533675362481787109375",
+        "178206580482708328631886830392446985384755200000000000",
+        "181283923319792193247461884100690134538649599999999999",
+        "182675884014464629283439231227474659675996160000000000",
+        "185890957687517382060013560806127602709299199999999999",
+        "187211542116972237971584034148509029624709120000000000",
+        "188805098675121318536873007459051372701477041787109375",
+        "191945829889203812212290814830841715847522481787109375",
+        "194895919321781291399710764562189646949253119999999999",
+        "196287880016453727435688111688974172086599680000000000",
+        "202417094677110416689121887920550885112080561787109375",
+        "205557825891192910364539695292341228258126001787109375",
+        "220693092670027895140915519091493869044176718212890624",
+        "229323074307935843107790544940821217594382158212890624",
+        "229698054304291804480612722847555913284130638212890624",
+        "234305088672016993293164399552993381454780238212890624",
+        "242935070309924941260039425402320730004985678212890624",
+        "243310050306280902632861603309055425694734158212890624",
+        "248044338078512476873568383991388111917547519999999999",
+        "251283793160288443720513506659348047839696718212890624",
+        "259734208710952683206543963845839611148369920000000000",
+        "260553739035027626649365090262715104011223039999999999",
+        "261656334080501575025817264452887624328151039999999999",
+        "264895789162277541872762387120847560250300238212890624",
+        "268739170345216592546241167601901655388323840000000000",
+        "269630076934509116113469167803180246473113599999999999",
+        "273346204712941781358792844307339123558973440000000000",
+        "274165735037016724801613970724214616421826559999999999",
+        "274480512068099746409473147561319773419411278212890624",
+        "277815508244698082010345245142366797850214400000000000",
+        "278635038568773025453166371559242290713067519999999999",
+        "280484223054610283903418706198697288149237760000000000",
+        "282001687423428871698884270919681011582238720000000000",
+        "282351166347205690698490048063401167798927360000000000",
+        "283242072936498214265718048264679758883717119999999999",
+        "283556849967581235873577225101784915881301838212890624",
+        "284407613234067787305910937935215229874995199999999999"
+      ],
+      "residue_sha256": "87959b7aff68e1843f9edd595b917d019a978ca151b7e61495e11e126ab021d2",
+      "path_sha256": "8133f07c6fde7d2af051896f27f5ab58d2a61fc2100b3bc709e6db1db864156f"
+    },
+    {
+      "n": 75,
+      "anchor": 45,
+      "residue_count": 16384,
+      "candidate_count": 1384,
+      "death_delay_counts": {
+        "1": 1357,
+        "2": 25,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "449269910333637210220340874116846295942621361787109375",
+        "757262962685661823074216054678517540643143680000000000"
+      ],
+      "residue_sha256": "a1df0de24033561a0d7dce181b8268b9fa54a28d44315755d3a2850166124906",
+      "path_sha256": "2542eb666390f374b087621aed180bc3c7ed5b023f63f799b88de38bc303d485"
+    },
+    {
+      "n": 76,
+      "anchor": 45,
+      "residue_count": 16384,
+      "candidate_count": 11869,
+      "death_delay_counts": {
+        "1": 11612,
+        "2": 252,
+        "3": 5
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "449269910333637210220340874116846295942621361787109375",
+        "757262962685661823074216054678517540643143680000000000",
+        "6203369982062881365922725785256667262138449920000000000",
+        "10466655641403244602859583164621506654272415921787109375",
+        "15447461237204597832046822193580597414786498560000000000"
+      ],
+      "residue_sha256": "a1df0de24033561a0d7dce181b8268b9fa54a28d44315755d3a2850166124906",
+      "path_sha256": "dc71ed7efc296a471e4dbc5317987f7463bb075a294f409d23d23367f6f851e0"
+    },
+    {
+      "n": 77,
+      "anchor": 46,
+      "residue_count": 16384,
+      "candidate_count": 2265,
+      "death_delay_counts": {
+        "1": 2186,
+        "2": 77,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "158894319388070125952848154693508236994821488640000000000",
+        "171792233709613467281179181107823860879185483598212890624"
+      ],
+      "residue_sha256": "6450836e629ebd73f0cdb63efb9227ec95b95f6005c13d1def7aff04a9f9fa1d",
+      "path_sha256": "1229fa26b3839d6e63e4e78574e1cf692d876a3725890135e149fe2bbd6a2222"
+    },
+    {
+      "n": 78,
+      "anchor": 47,
+      "residue_count": 32768,
+      "candidate_count": 853,
+      "death_delay_counts": {
+        "1": 826,
+        "2": 27
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "158894319388070125952848154693508236994821488640000000000",
+        "171792233709613467281179181107823860879185483598212890624",
+        "274437107371006091920675197996096427111418429439999999999",
+        "404339301835389202511201165481685985626674954239999999999",
+        "517049042429764489227683266754861287728847066958212890624",
+        "651253343484903704948373494179611313731817963520000000000",
+        "682555405856192611638233023152880773565922481998212890624",
+        "686818691515532974875169880532245612958056447999999999999",
+        "756863763150589612157012119465589561684635347121787109375",
+        "757854495327793535340737461872231978148151951360000000000",
+        "766796131467839670916200537482199503848414904319999999999",
+        "819461671547141926869612307179325085894500679679999999999",
+        "851544009960592303626072629482134656555522457599999999999",
+        "921589081595648940907914868415478605282101356721787109375",
+        "1072497730686740244617883220628399990010376355840000000000",
+        "1203093104231209171358866498569509849675239260159999999999",
+        "1204083836408413094542591840976152266138755864398212890624",
+        "1330029752691298999380249857657393726469911347199999999999",
+        "1330804382405387292124236506374990777481575601998212890624",
+        "1349032384408500090217264642057059778687297126400000000000",
+        "1400849454040443929406078745308334726208154501120000000000",
+        "1470715015032045631817985801358936399626318643200000000000",
+        "1474978300691385995054922658738301239018452609201787109375",
+        "1577316166874935462210349769051557064042652631040000000000",
+        "1581579452534275825447286626430921903434786597041787109375",
+        "1606564406413058844979631279086053515146832117759999999999",
+        "1682554214006499409026060811641297302527871740081787109375"
+      ],
+      "residue_sha256": "ee6cdb868f9b59704c7f81d466ff4e35e59d10162c9dc9bb275fc752db06bc5e",
+      "path_sha256": "61aa1a19d072378933a217bea49bc7cea2fc072f21ca1aa8c6bc9ab448680389"
+    },
+    {
+      "n": 79,
+      "anchor": 47,
+      "residue_count": 32768,
+      "candidate_count": 7566,
+      "death_delay_counts": {
+        "1": 7394,
+        "2": 169,
+        "3": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "7534310290154727897477546162046949956069600788480000000000",
+        "12953521299185372119948060485269574520297247402161787109375",
+        "14877563039832704668192016335380109166863146215601787109375"
+      ],
+      "residue_sha256": "ee6cdb868f9b59704c7f81d466ff4e35e59d10162c9dc9bb275fc752db06bc5e",
+      "path_sha256": "1eab93f87ea841ba6af26ccefcc09712f69de4e57628500ea6b5b228effc1879"
+    },
+    {
+      "n": 80,
+      "anchor": 48,
+      "residue_count": 32768,
+      "candidate_count": 1381,
+      "death_delay_counts": {
+        "1": 1349,
+        "2": 31,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "52649445109223519659638408495710078071234950403918212890624"
+      ],
+      "residue_sha256": "ed656b4641bd591c0849703a67bc050c283e8cbd7dd353be39924dab8badf14f",
+      "path_sha256": "723e0bb6434790ab1b35b01329ec7a7086fa61f94dc3297fe49be44124e9c60c"
+    },
+    {
+      "n": 81,
+      "anchor": 48,
+      "residue_count": 32768,
+      "candidate_count": 12639,
+      "death_delay_counts": {
+        "1": 12383,
+        "2": 249,
+        "3": 7
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "52649445109223519659638408495710078071234950403918212890624",
+        "199760687715179676725623418101389584099373481983999999999999",
+        "487332813865196932265047760064529769851290585852081787109375",
+        "807549099183542615191810999339476051939026597123918212890624",
+        "847679146967875909070598174310218689569670100227918212890624",
+        "1071679226140182225147862596779267651640578015231999999999999",
+        "1111809273924515519026649771750010289271221518335999999999999"
+      ],
+      "residue_sha256": "ed656b4641bd591c0849703a67bc050c283e8cbd7dd353be39924dab8badf14f",
+      "path_sha256": "9e5582f2a3808db0900a4ff5b5dda3a02ca4013eb25217d22cab5ae85aa38643"
+    },
+    {
+      "n": 82,
+      "anchor": 49,
+      "residue_count": 32768,
+      "candidate_count": 2348,
+      "death_delay_counts": {
+        "1": 2297,
+        "2": 51
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "52649445109223519659638408495710078071234950403918212890624",
+        "199760687715179676725623418101389584099373481983999999999999",
+        "487332813865196932265047760064529769851290585852081787109375",
+        "807549099183542615191810999339476051939026597123918212890624",
+        "847679146967875909070598174310218689569670100227918212890624",
+        "1071679226140182225147862596779267651640578015231999999999999",
+        "1111809273924515519026649771750010289271221518335999999999999",
+        "1281158888415808233797155738987436412395027693568000000000000",
+        "1415759189919518106869943496254335699044012130304000000000000",
+        "1452570363926278178506996266358023594948903829503999999999999",
+        "1472947181101866491863044547699756715362001679619918212890624",
+        "1833971933314817703600396392275322078711666180096000000000000",
+        "1981083175920773860666381401881001584739804711676081787109375",
+        "2039848033374752006430868184840650951315003801599999999999999",
+        "2318863490000232984504312756399892468647755513855999999999999",
+        "2559392361059345094475316763368419310880040356604081787109375",
+        "2682060583275506017006610708037196223663377806595918212890624",
+        "2696918078335326340667099235241772111439039823872000000000000",
+        "2829171825881462174072595717642875729691516338175999999999999",
+        "3115540324723438341733168272714413946488735399936000000000000",
+        "3295920284543810880557945357080210759268475863039999999999999",
+        "3486302984956275558833016076734735257759943491583999999999999",
+        "3855594660012737262481181110578721756464155921148081787109375",
+        "3910570026582090731144128038528922557987170549760000000000000",
+        "3963219471691314250803766447024632636058405500163918212890624",
+        "4031930039168399182002745169616520570860000509952000000000000",
+        "4073580654404749386756887995217362614126043463679999999999999",
+        "4450552285556511183068814207089162405909696086016000000000000",
+        "4748490648470089059064941623438234354217379692543999999999999",
+        "4783633419462973749885399523669362418507938204412081787109375",
+        "5034898697831496475951629043803900287698983515395918212890624",
+        "5578739349326012034399333361380357919201791112451918212890624",
+        "5855312645603155975033262120448630070148516219644081787109375",
+        "5866311475476029289938757703343498104953708216320000000000000",
+        "5944302647612088111470147848905634220798210211840000000000000",
+        "6136090940298146369536036657617954523765184197891918212890624",
+        "6208432774568727721426199446345425820499761629948081787109375",
+        "6702991792571031884103860294758848759718186319871999999999999",
+        "6817449294564470765301972077972226672942469286652081787109375",
+        "7136471534018964208830417859436066482543543913212081787109375",
+        "7259139756235125131361711804104843395326881363203918212890624",
+        "7745488054014707252706190491062867334986251569916081787109375",
+        "7884205825403563222242191875328187585598404627196081787109375",
+        "8471483494852037050166063793810814941964504599292081787109375",
+        "8600040727818115702242909708688958112297639739392000000000000",
+        "8828166110027762792759548670737003021432021581824000000000000",
+        "8869820192640232781840188662963414531109115720963918212890624",
+        "9097945574849879872356827625011459440243497563395918212890624",
+        "9457097862088706609764060581446041887475215693059918212890624",
+        "9976642189773299697808509159973810247040252248064000000000000",
+        "10519399100926173836461370479778444453507887854851918212890624"
+      ],
+      "residue_sha256": "f34f4567e98d3c83d42c2a5ada1bab1c565c6fbf4a9add62e34070b8255c25fa",
+      "path_sha256": "41a4a3b09a7a69c3ddf96f8070efbaf08d18430d2ceb4301d7343b7b36880695"
+    },
+    {
+      "n": 83,
+      "anchor": 49,
+      "residue_count": 32768,
+      "candidate_count": 21395,
+      "death_delay_counts": {
+        "1": 20958,
+        "2": 429,
+        "3": 8
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "11692933177663405081935940882319969986308665969404081787109375",
+        "21839822896110172947798950899480764065095367000063999999999999",
+        "31784253572064076489828059240991335722421873278975999999999999",
+        "46809853354120841786876336979885406460158276534271999999999999",
+        "76821080417873759931867202040794124597888316080127999999999999",
+        "78594106926184918276704396220876742182580149813247999999999999",
+        "82314128964873946483538346444187305579066077416188081787109375",
+        "95947037772293736038710351375487015505093185041667918212890624"
+      ],
+      "residue_sha256": "f34f4567e98d3c83d42c2a5ada1bab1c565c6fbf4a9add62e34070b8255c25fa",
+      "path_sha256": "dd1ae90c5f45fbbbf25a90f598442da22a9dff788f5f8377d02b533c6a13e398"
+    },
+    {
+      "n": 84,
+      "anchor": 50,
+      "residue_count": 32768,
+      "candidate_count": 3913,
+      "death_delay_counts": {
+        "1": 3825,
+        "2": 85,
+        "3": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "256152014457082551394629257521599389125102578696191999999999999",
+        "370036800654314666876936222219751406437778734448640000000000000",
+        "853457383805546511654757247176800066143965144940543999999999999"
+      ],
+      "residue_sha256": "6bb0095e052d9c4880bef53d73c3dece3fe9b6b27ad1eba44f9a45109f7d0979",
+      "path_sha256": "f040dcd25e26bab9e8ec758002917355dc7ba84e5c682962aa40847ee7ac8074"
+    },
+    {
+      "n": 85,
+      "anchor": 51,
+      "residue_count": 32768,
+      "candidate_count": 723,
+      "death_delay_counts": {
+        "1": 710,
+        "2": 13
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "256152014457082551394629257521599389125102578696191999999999999",
+        "370036800654314666876936222219751406437778734448640000000000000",
+        "853457383805546511654757247176800066143965144940543999999999999",
+        "1781004872817084339911209137313612459908673086223619918212890624",
+        "2153500901242582199446192076355923479694093141934080000000000000",
+        "2317622401927018019957238437271865943436115266502656000000000000",
+        "2573774416384100571351867694793465332561217845198847999999999999",
+        "3261349716166220608481419264035868797929714205526780081787109375",
+        "4354779289201184911263076832107077792469890931422467918212890624",
+        "5119070927037503919689344290316178617355078845270780081787109375",
+        "5226791912127064751743441236526427968249586939592704000000000000",
+        "6854621175989263234195673388499274831375012500141315918212890624",
+        "8123569984314449438132246897026342549845495810883584000000000000"
+      ],
+      "residue_sha256": "efff68404accb2c59c5bed046e617f89104b8bd728ac74887917d594cde3a9c3",
+      "path_sha256": "d3a236142bce07e2ea9f72cd5158c4c31506a1a79ce7f7e3faced04c843ec260"
+    },
+    {
+      "n": 86,
+      "anchor": 51,
+      "residue_count": 32768,
+      "candidate_count": 6566,
+      "death_delay_counts": {
+        "1": 6430,
+        "2": 133,
+        "3": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "17925751530598728398742531444354220558218816269781756081787109375",
+        "39765787723030595510591429465059467880140338064323843918212890624",
+        "65713581506431928162665178561953866953195581070963971918212890624"
+      ],
+      "residue_sha256": "efff68404accb2c59c5bed046e617f89104b8bd728ac74887917d594cde3a9c3",
+      "path_sha256": "8a976547b28dd80d370da49350998f93412ae1d68e7a094e30f7466d8a2259cc"
+    },
+    {
+      "n": 87,
+      "anchor": 52,
+      "residue_count": 32768,
+      "candidate_count": 1230,
+      "death_delay_counts": {
+        "1": 1184,
+        "2": 46
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "17925751530598728398742531444354220558218816269781756081787109375",
+        "39765787723030595510591429465059467880140338064323843918212890624",
+        "65713581506431928162665178561953866953195581070963971918212890624",
+        "85122964048893123090579437823633113821410383380873215999999999999",
+        "87532616964592787841420259157510636690229579101503487999999999999",
+        "105436135095869734849405474863066983443131559565265660081787109375",
+        "105698003375393419394080695236421836542976422934541571918212890624",
+        "118779544293343824957000940102917235309942135343546367999999999999",
+        "127835022216733317032057717922528358053897359346106367999999999999",
+        "128762569705744854860314169812665170447662067287389443918212890624",
+        "148127826188419404623039980828952430502384275988414463999999999999",
+        "158763966162305316188416456777385204899722977207123967999999999999",
+        "161369128857889970873219126599481272328244044939195651918212890624",
+        "163926160158132676983460685445793778464863019448926208000000000000",
+        "184218964129818764574442948352217850913349936091234304000000000000",
+        "216272953271015861310977113231377933332574810582873347918212890624",
+        "234198704801614589709719644675732153890793626852655104000000000000",
+        "261697479959018302370845836128723114275282786390638591999999999999",
+        "274501110053755118900357103440749875254461407097257984000000000000",
+        "276470997285354325041982772099077832033685057319406332081787109375",
+        "282526901459814323641874128335105440207297145213225724081787109375",
+        "331773138192693559665668093015127647883924553976313091918212890624",
+        "340218440713443647551208089244519128645656299547331324081787109375",
+        "372075543444834088856305551780145369247592334220915971918212890624",
+        "378925389317446447080456454600517249318876903773506300081787109375",
+        "386127477041611680995904780700527001059699804648505343999999999999",
+        "398124864959747266693180330121525932355656646301581312000000000000",
+        "408670242125309752905431550413846629076509255224063235918212890624",
+        "418637552964008868341610257055436245099229724597551104000000000000",
+        "431234984850968686803808318018777873654189884853714943999999999999",
+        "437792874104522617507156537583914622638787226670989311999999999999",
+        "447070516400042903768393587002942752149067438367965184000000000000",
+        "449480169315742568519234408336820275017886634088595456000000000000",
+        "452566391430858640178293473554269340397189497599757052081787109375",
+        "462823578513216658626829873576670526884697209866876163918212890624",
+        "510075378539569185300854130008262068830041330975506432000000000000",
+        "513145668793879859166460089175340597785427318870838012081787109375",
+        "541605152378583200415963216729904572904129974327312383999999999999",
+        "613124094119061036790176099276249403209670530626161404081787109375",
+        "647042542643035423201272821928888377798047145958110467918212890624",
+        "653382677657979516566814786263370624149239152813015039999999999999",
+        "675475506079069458628056151876394884847884859728524547918212890624",
+        "705048074720890453078066543146758245728326574835499007999999999999",
+        "714263871389876942549139309682992454672472283990395644081787109375",
+        "718822097494454456184256794512671239752646953560702976000000000000",
+        "723213461131691084630726979225669445581073418668537091918212890624"
+      ],
+      "residue_sha256": "900708d152dbc66da884b5e0a374d8f896ecd6bff8687421f278037b38b3f119",
+      "path_sha256": "1c6ab65a44fbb4c6d97c1fb5199db6582ae99ba48620a45f2ae42b797641b353"
+    },
+    {
+      "n": 88,
+      "anchor": 52,
+      "residue_count": 32768,
+      "candidate_count": 11108,
+      "death_delay_counts": {
+        "1": 10681,
+        "2": 421,
+        "3": 6
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2252816283106081014588516091959498346088424224698725635918212890624",
+        "2904460634075982071101805226720120653010583447066902527999999999999",
+        "3266408186427131851779619375899430291338240502053994496000000000000",
+        "5056904451759072511839028625392693949959918777786171391999999999999",
+        "5717332036393428096126452145011395370906492693502555395918212890624",
+        "6424794891230368745478280448647512096881719316664486652081787109375"
+      ],
+      "residue_sha256": "900708d152dbc66da884b5e0a374d8f896ecd6bff8687421f278037b38b3f119",
+      "path_sha256": "ffef1e1163948ff46b99605170fbcbb79b0fe949af45ebc9c51ebf30c70c21e8"
+    },
+    {
+      "n": 89,
+      "anchor": 53,
+      "residue_count": 65536,
+      "candidate_count": 3927,
+      "death_delay_counts": {
+        "1": 3858,
+        "2": 69
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 2,
+      "maximum_delay_witnesses": [
+        "2252816283106081014588516091959498346088424224698725635918212890624",
+        "2904460634075982071101805226720120653010583447066902527999999999999",
+        "3266408186427131851779619375899430291338240502053994496000000000000",
+        "5056904451759072511839028625392693949959918777786171391999999999999",
+        "5717332036393428096126452145011395370906492693502555395918212890624",
+        "6424794891230368745478280448647512096881719316664486652081787109375",
+        "8157084622023443160052057612400330432205530867489895683918212890624",
+        "10032631880011261670022498650412798225538401686871930115918212890624",
+        "10150338911134310678876064965734490852672363766984212480000000000000",
+        "10387607906190235942451390569577301535518543381732199164081787109375",
+        "10653879544114637156250806996586073971297917713308975104000000000000",
+        "10870634976010132731404063096669501129977991229849007363918212890624",
+        "14089899125392010450596862885595389379606703864257770755918212890624",
+        "14119021757371223315198587872765457373168981835704696831999999999999",
+        "16013555741084571895868036468646011554794011986097078271999999999999",
+        "17991834695773236822075834290347372374158294109527212031999999999999",
+        "18165999558767662336605259867318584851743347316816347135999999999999",
+        "18353782248124386602753648439526682012485951164514304000000000000000",
+        "18500060567575134140371775571082590208180382459395833855999999999999",
+        "18827950085470760438942861506341501295642507308347424768000000000000",
+        "19135243332032557939994624655588953360421615015615791103999999999999",
+        "19371645745318684404148840258445667152363929256127689987918212890624",
+        "21432407745194794188384879243218015143081587818870341632000000000000",
+        "23979730083018722556170294338595392031761419768879183107918212890624",
+        "24428550197077756915987868883838361102323848033913861379918212890624",
+        "24732218424388122584406403026782333381759613951138594816000000000000",
+        "26291403248660551727486904500723583854434918760019981571918212890624",
+        "26739620011056000375215925835653762194686174046015654652081787109375",
+        "29206395819068478066172616936392709094316692498165006335999999999999",
+        "32285021316138885651803847740084042224912329152521043967999999999999",
+        "32472804005495609917952236312292139385654933000219000832000000000000",
+        "32897402828969383647617259065220169648191002333526821628081787109375",
+        "32953860660840760153293118326869689498642093460703674367999999999999",
+        "34074954949337826700736584045065485971891382085302091776000000000000",
+        "34566968498137916246430179704729375323712377193175911164081787109375",
+        "34912556591125624981877841779681074446953971174206341120000000000000",
+        "35086721454120050496407267356652286924539024381495476224000000000000",
+        "37518148212136157407349998082285703366469844151577021180081787109375",
+        "39957900797766172471275603549674638427768882325564361468081787109375",
+        "40086192967671129112798315172588303961139041919928631296000000000000",
+        "40629888627519053078004293924692469817860463867708896515918212890624",
+        "40675794481546810041771128362961452964415806268610969599999999999999",
+        "43437867054888628219183091222712402843272216600996154108081787109375",
+        "43708514124589460663635524728383802948456100522064934147918212890624",
+        "44905619569823662711821185702972347046429521362832001788081787109375",
+        "45590310872571718659920314621384976140221551931715422972081787109375",
+        "45686793079278125589843322550085163767820382645495067907918212890624",
+        "47086072043701452070196296973367316000296700565369389056000000000000",
+        "48752631384504583027619689207946923376228319317892855043918212890624",
+        "50204492202683830817666277208866885206849378239886917631999999999999",
+        "50424844039356875578189321170831275683856186089584721920000000000000",
+        "50592444849296639490731970318218863509790223786995152131918212890624",
+        "51172461921061413715372386195719975147927280714202155772081787109375",
+        "51216258707466054613336960520453686159497020536080302079999999999999",
+        "53543264198339254325659301406330844890408863764102250495999999999999",
+        "53776518126574374684574097220955374565989360770652244732081787109375",
+        "54212103543041128827148571993116492164138628072284880895999999999999",
+        "56344964336320419170262721022899089590035558993076682752000000000000",
+        "57205022429883732502358639339074472767414546951357595648000000000000",
+        "58795888186286715414609553792011054669603811184525243651918212890624",
+        "60543143274369577283057283207109856929566522409543008255999999999999",
+        "61096034267748307654245017582951552725472751337215098879999999999999",
+        "61498451947280424573052107257047138031763073578559539964081787109375",
+        "61742692468508525344876355090904755042956768553434349568000000000000",
+        "61934037363747178715626582029208255629912340880192176127999999999999",
+        "62261926881642805014197667964467166717374465729143767040000000000000",
+        "63111188029904548988505600297412457524235720177894618371918212890624",
+        "63228895061027597997359166612734150151369682258006900736000000000000",
+        "63897734405729472498848437199519797425099446566189531136000000000000"
+      ],
+      "residue_sha256": "ae5d442f60850b7dbc95416c2a39654627583f80610c81be760b743ace98b94d",
+      "path_sha256": "eb25a43eef44ade3a41bebfb0020f21339b7d11194f3ae070face0ce3d7dfd45"
+    },
+    {
+      "n": 90,
+      "anchor": 53,
+      "residue_count": 65536,
+      "candidate_count": 37380,
+      "death_delay_counts": {
+        "1": 36697,
+        "2": 668,
+        "3": 15
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "67587470287974119865714219662051155501701430942891832579918212890624",
+        "72430704803261782389227839861966777813423815325783362300081787109375",
+        "98149474431438498054418815905906070500231050215712557820081787109375",
+        "140018175091235902254942059524017933315125246268675194880000000000000",
+        "157834358671924438898214237718772633658120111280829235200000000000000",
+        "213456487108645960777157519448485668795273551777774960639999999999999",
+        "234222716442046239905319377455068582108949091281482347779918212890624",
+        "238167649522674400309360875429924003815356296484387752700081787109375",
+        "264865477589370715496827700455976122418449495409148559359999999999999",
+        "285887191911907743166385359310452446608697367103558322940081787109375",
+        "360704181017576750594643686637290361794974515292410803459918212890624",
+        "433134885820838532983871526499257139608398330618194165760000000000000",
+        "472390365964720640214680252884992585924305387765870100480000000000000",
+        "530316390533899448140584233418310120167551478359591485439999999999999",
+        "531284360252277031038290342405163210108629380833906723580081787109375"
+      ],
+      "residue_sha256": "ae5d442f60850b7dbc95416c2a39654627583f80610c81be760b743ace98b94d",
+      "path_sha256": "bc6b477e4700c1aa7933c5efe91e019e7935455cdd6ea921bdcf483cb468eb5b"
+    },
+    {
+      "n": 91,
+      "anchor": 54,
+      "residue_count": 65536,
+      "candidate_count": 6607,
+      "death_delay_counts": {
+        "1": 6485,
+        "2": 120,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "1348787632174941214293273023543522976325997192302108543740081787109375",
+        "3642730216864547138788527609875961893991877221175158374400000000000000"
+      ],
+      "residue_sha256": "1c9b0dffc31c12afdd23d039b8ff3d749c8193fa8de6ebda1c18940067e71192",
+      "path_sha256": "d0dadc9ec21c62c26a28bc37043e75ce21af98bd36f8aaf9730ff115b5553c11"
+    },
+    {
+      "n": 92,
+      "anchor": 54,
+      "residue_count": 65536,
+      "candidate_count": 63330,
+      "death_delay_counts": {
+        "1": 62134,
+        "2": 1178,
+        "3": 17,
+        "4": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "8110646608075233717655649074962697165286214548343446369539918212890624"
+      ],
+      "residue_sha256": "1c9b0dffc31c12afdd23d039b8ff3d749c8193fa8de6ebda1c18940067e71192",
+      "path_sha256": "57a175af5233cfafc7fc5a3f7cdaff8492d96d74b0597453a20bfc5e1c4a21d1"
+    },
+    {
+      "n": 93,
+      "anchor": 55,
+      "residue_count": 65536,
+      "candidate_count": 11099,
+      "death_delay_counts": {
+        "1": 10896,
+        "2": 201,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "8110646608075233717655649074962697165286214548343446369539918212890624",
+        "337285697023398869341166079685471968982231633987574547286780081787109375"
+      ],
+      "residue_sha256": "881db6f7de730b33387502b084ac2caee7322da639c2df79bbb863d63b210e98",
+      "path_sha256": "64ca8525c7c1a18f4d72fa72a6e5bf8831be3c834a7b5091ccb4a33b91836f1b"
+    },
+    {
+      "n": 94,
+      "anchor": 56,
+      "residue_count": 65536,
+      "candidate_count": 1949,
+      "death_delay_counts": {
+        "1": 1926,
+        "2": 22,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2062671095625492359372413456047515510774168985703901770347779918212890624"
+      ],
+      "residue_sha256": "feb6da6a01c28f024210e2509b7f1ae95cab6303b3e5b746ca41e8848eba9860",
+      "path_sha256": "7ce912c07e676c02415dca4305c39d736ebcd09d491e342bd3d89a31320c080c"
+    },
+    {
+      "n": 95,
+      "anchor": 56,
+      "residue_count": 65536,
+      "candidate_count": 18720,
+      "death_delay_counts": {
+        "1": 18438,
+        "2": 278,
+        "3": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2062671095625492359372413456047515510774168985703901770347779918212890624",
+        "13733434223071404363891444051308687218333065884302349728281859918212890624",
+        "43830487479201115008721421361697466902363316155599401768714240000000000000",
+        "49649889690748831220667520774140089601418369273044555435868160000000000000"
+      ],
+      "residue_sha256": "feb6da6a01c28f024210e2509b7f1ae95cab6303b3e5b746ca41e8848eba9860",
+      "path_sha256": "14186de4504a45cc55bd3148665c224b7978644f8531d9af7074ca03fdc501a9"
+    },
+    {
+      "n": 96,
+      "anchor": 57,
+      "residue_count": 65536,
+      "candidate_count": 3240,
+      "death_delay_counts": {
+        "1": 3182,
+        "2": 55,
+        "3": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "90033013121508933019609083068933711115679073646287604437284099918212890624",
+        "149876869492284192364319443045668137085820604226263904021181699918212890624",
+        "272752250214443118356337132076866258412442042612269572864081920000000000000"
+      ],
+      "residue_sha256": "5d8132f399fb48b4d7c3778206fe7420612ce870aef2f3c6cec25bb23b5d1fc5",
+      "path_sha256": "de88ed918192f19ae7c823ea2c1d48de6a39ca1453bc4d91b5bac7c48750eb78"
+    },
+    {
+      "n": 97,
+      "anchor": 57,
+      "residue_count": 65536,
+      "candidate_count": 31724,
+      "death_delay_counts": {
+        "1": 31160,
+        "2": 542,
+        "3": 22
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "90033013121508933019609083068933711115679073646287604437284099918212890624",
+        "149876869492284192364319443045668137085820604226263904021181699918212890624",
+        "272752250214443118356337132076866258412442042612269572864081920000000000000",
+        "776473160614299148232381052384625173897178273172676538227752960000000000000",
+        "958763013079271118518925716737402501562515089173378595668423939918212890624",
+        "1530683917890031286251840272019652190011174746738872062081761280000000000000",
+        "1779691364706764782344728265475906971512450393207323879150714880000000000000",
+        "1781584798239668573828344888483139138457046979321257500805494019918212890624",
+        "2324024537782131239312748142199258881026153194374434432126812159999999999999",
+        "2384568476531956037731406142265026855401220831725883419504148480000000000000",
+        "2429023667545150553324827638618906151453977862587152164758686460081787109375",
+        "2452249013559234548146709828701927760687561196710248525584337660081787109375",
+        "2668354109009704488535039029958970141325502388698811477608166659918212890624",
+        "2769276775114099214870838501156733384014957286827229795361751039999999999999",
+        "3313479075795013833699855945206980862104755899370888095774602499918212890624",
+        "3325840388567368172575961410468254086622805595157030697099591680000000000000",
+        "3597177391904772132102701205701106724992449005056261673986293759999999999999",
+        "3695214564593312335049742555294000132974148306270420886607426819918212890624",
+        "4072965944570774767418159183790513661814415017095408192103383040000000000000",
+        "4164259841238720820076134407740933826913671224933207298654863360000000000000",
+        "4193290149786838711476088005897181139579663173493504214491663100081787109375",
+        "4377241218637304266230861158364030634095095656756984424074900739918212890624"
+      ],
+      "residue_sha256": "5d8132f399fb48b4d7c3778206fe7420612ce870aef2f3c6cec25bb23b5d1fc5",
+      "path_sha256": "1335effb02e7701cbd87b4c29dce59aa0a007e1ba6289d9f6868dbfffa83c928"
+    },
+    {
+      "n": 98,
+      "anchor": 58,
+      "residue_count": 65536,
+      "candidate_count": 5403,
+      "death_delay_counts": {
+        "1": 5207,
+        "2": 188,
+        "3": 8
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "5714357046090303999577401862037590528613478889615754572993459459918212890624",
+        "21767664250527030363124501417389147006803960203547617965039744259918212890624",
+        "27541114922017744867705551912589007214714383733794512577966899200000000000000",
+        "28596010287241773518641934206519252467903592468494238121931571200000000000000",
+        "32436438055930655078873192920476384489237179915827185579489817859918212890624",
+        "33189564601490205120764664128412506562320543890612939111215923199999999999999",
+        "35752814328083594594519034892585806148652559608620757557444608000000000000000",
+        "40206635445830049559408898112584255039888372095965845209586073600000000000000"
+      ],
+      "residue_sha256": "b72d28487b24708020a64631aecc85f507eabfb8a0b3bdc65f8667f1f1bacbe3",
+      "path_sha256": "edb3d3cfcd934e2f07c60a12987531d8e1784a6f83d02080c2b46b8e40ca43b8"
+    },
+    {
+      "n": 99,
+      "anchor": 58,
+      "residue_count": 65536,
+      "candidate_count": 53846,
+      "death_delay_counts": {
+        "1": 52002,
+        "2": 1813,
+        "3": 29,
+        "4": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "341857441993074645308362134644763202731626731094362225460746649600000000000000",
+        "392973675286754504075528275470300152604543825057288318050862566140081787109375"
+      ],
+      "residue_sha256": "b72d28487b24708020a64631aecc85f507eabfb8a0b3bdc65f8667f1f1bacbe3",
+      "path_sha256": "37162ed3c8d4e91ba13d80fd11bbb0927907068a5fa997dd085ae8c49e224cfa"
+    },
+    {
+      "n": 100,
+      "anchor": 59,
+      "residue_count": 131072,
+      "candidate_count": 18261,
+      "death_delay_counts": {
+        "1": 17926,
+        "2": 321,
+        "3": 14
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "341857441993074645308362134644763202731626731094362225460746649600000000000000",
+        "392973675286754504075528275470300152604543825057288318050862566140081787109375",
+        "502681853950119730628508214816207967457877012705105909637762252799999999999999",
+        "571632633670247742646609163626164420023406356623292777899858329599999999999999",
+        "717615458798137682468325230285249933785521624802772025635504127999999999999999",
+        "1075435290352209345672572050382516723915479896795895741121329689859918212890624",
+        "2344481548241753303456693761817515656840486949043146620114588338940081787109375",
+        "3906650366989657435863066347947718057176501129748998453924462592000000000000000",
+        "3943960875049725639811637756320878922240567267557295041154960588799999999999999",
+        "3979556727307044624670615210324106292811211619510061716779533798140081787109375",
+        "4026599564881886039684309980430255873090853157652963991574963814400000000000000",
+        "4514019274165676062933687105150594272069562587978547887438739737340081787109375",
+        "4644412087677652379059585489582179617558091455834146866766943155459918212890624",
+        "4686627721931989112728390594260356600059714476844005395096036966399999999999999"
+      ],
+      "residue_sha256": "3935be441dd482afaed5b320180b8e631d0c2b81be6460764f2d56a97cb77cc4",
+      "path_sha256": "aa34460416c7f141609e2346a251a7ffedb2a120e59b44c93b9f1162d64b25fc"
+    },
+    {
+      "n": 101,
+      "anchor": 60,
+      "residue_count": 131072,
+      "candidate_count": 3102,
+      "death_delay_counts": {
+        "1": 3005,
+        "2": 95,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "36444930903228901449138523406972046978033263584882259646804739814659918212890624",
+        "36822438564955179928978515768668329485776258331953910729734409420800000000000000"
+      ],
+      "residue_sha256": "6db0d2101c49b5d2a17c551d3544562482f6720fa5fcfc62c703a62a2e1e7e74",
+      "path_sha256": "10cc078a8968950ee9f2208a1014faa37d8ba79102e2ae9324a95090ada21640"
+    },
+    {
+      "n": 102,
+      "anchor": 60,
+      "residue_count": 131072,
+      "candidate_count": 30939,
+      "death_delay_counts": {
+        "1": 29924,
+        "2": 997,
+        "3": 18
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "36444930903228901449138523406972046978033263584882259646804739814659918212890624",
+        "36822438564955179928978515768668329485776258331953910729734409420800000000000000",
+        "53825485822413067607803645258491406175820638280103691683119780530940081787109375",
+        "110509413345257704142123079998220250930059441510156549102086232473600000000000000",
+        "162033951664529264740877533530734452202766408432520214240764205465600000000000000",
+        "163209337301479371396203614585438168985117538921277879225312031539199999999999999",
+        "176471364742233420662907838215307073474487412518479387314062339405059918212890624",
+        "317847435296803722314286542389522935712749861930295325427301320166140081787109375",
+        "319790461293402544827036061820474791559184262927516186773551610393859918212890624",
+        "358353816057311070694832738638221307179910617496719732962192523264000000000000000",
+        "388510580389272985603003323209301368269094512490008737911056367616000000000000000",
+        "405513627646730873281828452699124444959138892438158518864441738726140081787109375",
+        "411801794217997859822796391535016430847988261029751773562382634188799999999999999",
+        "443058948396377807126185560151589058429740012030861628938331116210940081787109375",
+        "450330057856463367941675262307967366965987051824653160149849997312000000000000000",
+        "453216538503463986601938712154374331755489164611138352040913277875459918212890624",
+        "464327107554726284109781019814818810280738136880889734394568318847740081787109375",
+        "467333105113921255620500391797790443656031431772802941103235368422140081787109375"
+      ],
+      "residue_sha256": "6db0d2101c49b5d2a17c551d3544562482f6720fa5fcfc62c703a62a2e1e7e74",
+      "path_sha256": "77f91c2015182fbf5feffe16fcfb040a57dc8de0693478af7d937c6c800d07a1"
+    },
+    {
+      "n": 103,
+      "anchor": 61,
+      "residue_count": 262144,
+      "candidate_count": 10242,
+      "death_delay_counts": {
+        "1": 10080,
+        "2": 158,
+        "3": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2753080452488610666471676130736814969245484263136293444318227385548799999999999999",
+        "4762573549059917177141211225278538946711759797773535725493532439347200000000000000",
+        "4825949132283063748396391338139807825161219592868034761039213389414399999999999999",
+        "4827846348685266301873210582170558458328297041772320482470226873548800000000000000"
+      ],
+      "residue_sha256": "e9ed39594eea59214e9857cc39aead4e87c3ee4982bcb539783ab0cd9c25818c",
+      "path_sha256": "4a69d94e13c24de9ce0cc9ddb969f9ecba5c72957ebcbb4490b15570d6b74176"
+    },
+    {
+      "n": 104,
+      "anchor": 61,
+      "residue_count": 262144,
+      "candidate_count": 104797,
+      "death_delay_counts": {
+        "1": 103110,
+        "2": 1656,
+        "3": 31
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2753080452488610666471676130736814969245484263136293444318227385548799999999999999",
+        "4762573549059917177141211225278538946711759797773535725493532439347200000000000000",
+        "4825949132283063748396391338139807825161219592868034761039213389414399999999999999",
+        "4827846348685266301873210582170558458328297041772320482470226873548800000000000000",
+        "5851516307320470660062482294092572707133870328863394019902203782758399999999999999",
+        "8717794570598108835354926769150536804772571938276793361045679841151740081787109375",
+        "10878695728924778556575014104726176830986934131111736574406928336358140081787109375",
+        "11203754226014157835937886096336345934514416366581913538713556405452800000000000000",
+        "11626309592563223112322632184088744328757574625251851438900937490431999999999999999",
+        "12341603133831591592009278694155161741118463653777863930850973214310399999999999999",
+        "12343500350233794145486097938185912374285541102682149652281986698444800000000000000",
+        "16551175531127952054924839528069067838725319600465768302912313050854659918212890624",
+        "18767965677589122012622741167820496944679183093229185622675359552178940081787109375",
+        "22983723058478126816009345427407750959983469373940647512977244757887740081787109375",
+        "24066829532676479898537726884084421754682563661375597472724072875750659918212890624",
+        "27110221332914884321722966196797672788029716578477442841140077055180800000000000000",
+        "28217496832730443893531735583288925769890478275760783839855404992230659918212890624",
+        "28361647506163772008743571504036479836104029720997843919803739139148540081787109375",
+        "28974019166556266817032719461103395531747334928657955553505875014451199999999999999",
+        "29874857987770738709271446196160074055132348182747990317689321794893059918212890624",
+        "34625875334463412165335853552813026703986960639387272010951836880076800000000000000",
+        "34689250917686558736591033665674295582436420434481771046497517830143999999999999999",
+        "35512679895503061213269530542436912905510088734981291224331242984114940081787109375",
+        "35733150834278971737144622939304279685847722336670613009667164817126659918212890624",
+        "36489673168104794660645606817118749447704578989567784723317634839347199999999999999",
+        "42011367247110605464313941700702584327045144906147035858470227987660800000000000000",
+        "42204904919235086580203921021689649498393664495391600216309277655039999999999999999",
+        "45841802223640554336658448847253873780573255877260517121728538183142140081787109375",
+        "48252693160204187706289111724627355603481360912683209176935237649894140081787109375",
+        "48561600995891775841209294536528206903420624839289428639802022323814399999999999999",
+        "50572991192369974761745073341768602344747533792531024631630026663526399999999999999"
+      ],
+      "residue_sha256": "e9ed39594eea59214e9857cc39aead4e87c3ee4982bcb539783ab0cd9c25818c",
+      "path_sha256": "08e19ac2b86b5c7cb9ae95794b1e352f878aecb4bff9e69ff986621bb20703b3"
+    },
+    {
+      "n": 105,
+      "anchor": 62,
+      "residue_count": 262144,
+      "candidate_count": 17356,
+      "death_delay_counts": {
+        "1": 17096,
+        "2": 258,
+        "3": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "61121438849634102269109235402087852177366741036534623833481240012390399999999999999",
+        "460684939925206969869891953348807938102334138579392736043259925133849859918212890624"
+      ],
+      "residue_sha256": "4db56919bc9b533c61b45ddf1611e9bb0a46b51a2b279f5b79cb999f3cdd2bbd",
+      "path_sha256": "2af7df9e06e3d3dc09335b444906736047fd57fc220541ca7b9f51a230d02f98"
+    },
+    {
+      "n": 106,
+      "anchor": 62,
+      "residue_count": 262144,
+      "candidate_count": 178368,
+      "death_delay_counts": {
+        "1": 175516,
+        "2": 2810,
+        "3": 42
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "61121438849634102269109235402087852177366741036534623833481240012390399999999999999",
+        "460684939925206969869891953348807938102334138579392736043259925133849859918212890624",
+        "532862080800383342148714208358468264178685589088512510845738961831398140081787109375",
+        "925769057279220117908359512671040310431472990322982799865321049586201859918212890624",
+        "1016646759850212303378312270962446996829694136463795231880979966590975999999999999999",
+        "1151777763733360078920698443394102179218099343849269774688649354412032000000000000000",
+        "1380688404717322165839363642079280959282577033257888128053313838545433859918212890624",
+        "1781556362776119804131202895731243520919161523165330997926593938346674940081787109375",
+        "1824588781999040484923080875982740043344785683040812998592984363281741059918212890624",
+        "2191816687744815503058453963931177208836737470526114833188277640149273340081787109375",
+        "2193118217823564998963010728578799224436617769214375321228850143449778940081787109375",
+        "2281197091168817347296670338963657040881045639587925820453008986739635459918212890624",
+        "2338645497972814498340064406660664580030131261680507200386835877671731199999999999999",
+        "2434558106858987218202598959537098610628391024280739541817128755375437059918212890624",
+        "2581049494924444166042115406582748240952637969906420459275778941171993340081787109375",
+        "2714924596598406071102011917329695014716318648830302681105591308596019199999999999999",
+        "2750207353020259693171872239508220283547587507729551523689092082774835199999999999999",
+        "3022473562179237468855220908375664183741182153999940265982531316775449859918212890624",
+        "3038031958125921617020224989350293888468134088302849424196387148818022400000000000000",
+        "3039643011661754326749103397651989903940628914695490450395852516863309059918212890624",
+        "3061954479311117847302111064619817759929024903862609474051321333022720000000000000000",
+        "3087884148619591270734315705507991673246253128267039405540556737159039740081787109375",
+        "3093626904275060180420317425463175306035086375544413013628545291643980540081787109375",
+        "3400477379750836201539000453553802181731930604877876373774849323953228540081787109375",
+        "3467482187677959762622175639476321556880417645485375305441101463714329859918212890624",
+        "3547306189978835196820610896283289552925324396032268740973407561475686399999999999999",
+        "3650716039471754874629178936392596365146056114059589216088787230969036799999999999999",
+        "3852072824767997159872750484151508169094669650651977643571388821767654140081787109375",
+        "3920644664313009109244827439133520604588447636053853121124486185222143999999999999999",
+        "3979361538205766207797981407500232635234278827764464381647130594797158399999999999999",
+        "4014757684338864737090230307509430327598939010853682112261121102923494659918212890624",
+        "4097260786720719487832680091813462898581479824801436528679046047648972799999999999999",
+        "4216114469635107022333801855268342131547552547446070539743722693722112000000000000000",
+        "4323269493174859448845019022536524767368106178327723503502374352474802940081787109375",
+        "4373326961987248654388829343495233558316362532882788011606535466930866940081787109375",
+        "4390923393253211402629789240347788338751735073813508704949386799900262399999999999999",
+        "4773203604831801716542663366197763190658522285961246742203964633047168259918212890624",
+        "4842287223317792469647473331035170993191874379172299125661644402511052799999999999999",
+        "4923243902424323089882318753073472494297573916291145839682631218474317059918212890624",
+        "5153570067020151015304101017279032782090868965193088312955103581149593599999999999999",
+        "5256637726997145715815828044134976261165263303992695186681371722724147199999999999999",
+        "5259759654740764250968889576388806874244142208461742857771857989473203459918212890624"
+      ],
+      "residue_sha256": "4db56919bc9b533c61b45ddf1611e9bb0a46b51a2b279f5b79cb999f3cdd2bbd",
+      "path_sha256": "82f8a90509b0a28fce07da4ebbac95cb3a6f9be27008846e5d02003cbe2b7f31"
+    },
+    {
+      "n": 107,
+      "anchor": 63,
+      "residue_count": 262144,
+      "candidate_count": 29280,
+      "death_delay_counts": {
+        "1": 28823,
+        "2": 453,
+        "3": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "33460327831678851614423046133132300392292161785193440955030104164007936000000000000000",
+        "45489385961476549251941380294494617996306819252465059944926829168558080000000000000000",
+        "48634104978898343964680379393326837796127429151584268263151891297410943740081787109375",
+        "54952810073899734240020821458344250998120426464388143323332594989268991999999999999999"
+      ],
+      "residue_sha256": "3707f8d4e487063a5dc243c6441c9ea7a57ca45267ffe5dfae7e11e687655241",
+      "path_sha256": "09528d84d782df0556c5eab2bb27cf91a5a551c66ecd3839c5b47352faead39b"
+    },
+    {
+      "n": 108,
+      "anchor": 64,
+      "residue_count": 262144,
+      "candidate_count": 4782,
+      "death_delay_counts": {
+        "1": 4713,
+        "2": 68,
+        "3": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "66880192063690938600913428123813044824107549835432358533169964412493952259918212890624"
+      ],
+      "residue_sha256": "2a52259f331ff9c6c4adf97373308ae67656a4900890a6d6c2092c5a882cac2e",
+      "path_sha256": "d7bd715a43ae25d175d6e92820570b24ce9d13bea099060a06662d1ba28ff091"
+    },
+    {
+      "n": 109,
+      "anchor": 64,
+      "residue_count": 262144,
+      "candidate_count": 49645,
+      "death_delay_counts": {
+        "1": 48900,
+        "2": 732,
+        "3": 13
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "66880192063690938600913428123813044824107549835432358533169964412493952259918212890624",
+        "698531894048873712882732501990446651074940228430409854430943089310826495999999999999999",
+        "1071758911881723326160181266181106164075465396606922254681425311493521408000000000000000",
+        "1616746456196172513824123626053019829287271821208760066924868273898971264259918212890624",
+        "3255631886829920834387752104188652667891333849048914324507693980622856063740081787109375",
+        "3267054569791076042765496661768210654035129533483427814952016238374477952259918212890624",
+        "4044430588177217889020566622094725171744879347846763839481887899360616576259918212890624",
+        "4095836422309210448714816043508830540117072817642006822201619642503397375999999999999999",
+        "4165738790281684440350813827241365444042337625996694718057494820021075967999999999999999",
+        "4367340227933809511398383553181188236847543437254794732229978419156221951999999999999999",
+        "4485553640216272319124830551264467295257540480225966115245392850111692799999999999999999",
+        "4939258535089784286812789158365485542002713220093106749965732218934321280259918212890624",
+        "5944137254907816674372056996422778661254071066864596646113987566015348736000000000000000"
+      ],
+      "residue_sha256": "2a52259f331ff9c6c4adf97373308ae67656a4900890a6d6c2092c5a882cac2e",
+      "path_sha256": "e784f45019064a2923decd4d82aedcd128bbf2972d54193464d12777401b0286"
+    },
+    {
+      "n": 110,
+      "anchor": 65,
+      "residue_count": 262144,
+      "candidate_count": 8018,
+      "death_delay_counts": {
+        "1": 7894,
+        "2": 120,
+        "3": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "34020343010117371386079088721634274624846525029264898631994583316486496127740081787109375",
+        "38089478821643447404101248048387769350176007039425419042644114577258782591740081787109375",
+        "41072167068651737411527012498027245483455984633951830712333297811185467392000000000000000",
+        "41724334765293078926854469069991545280267205779774271089862970694023774207999999999999999"
+      ],
+      "residue_sha256": "77ed56f35ac0bfc948eb26eff90534df6246e3159b07430d1d26555bc9ae84ae",
+      "path_sha256": "21d0ab0c8e04000522b6f99d941005c0f6149eb272226a5ce4b5cccb2910c0ab"
+    },
+    {
+      "n": 111,
+      "anchor": 65,
+      "residue_count": 262144,
+      "candidate_count": 84428,
+      "death_delay_counts": {
+        "1": 83145,
+        "2": 1244,
+        "3": 38,
+        "4": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "310586310509323083732548664832974372722646244857713412917330069249768628095740081787109375"
+      ],
+      "residue_sha256": "77ed56f35ac0bfc948eb26eff90534df6246e3159b07430d1d26555bc9ae84ae",
+      "path_sha256": "fd5617a53a10aa204de8a211099fb934b75438c66bd17c9695fee75e5c742fcd"
+    },
+    {
+      "n": 112,
+      "anchor": 66,
+      "residue_count": 262144,
+      "candidate_count": 13593,
+      "death_delay_counts": {
+        "1": 13168,
+        "2": 414,
+        "3": 11
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "310586310509323083732548664832974372722646244857713412917330069249768628095740081787109375",
+        "2043506043596200691870361380657681261159515434906604933478175505101894901888259918212890624",
+        "2078181017111954247549516843026034439953344421084441034524678428275605766143999999999999999",
+        "2865631868277051136426481290626066027259535484280203624043590749391200116864259918212890624",
+        "3921319023572778809313865190244550436895995080620832439596117405432432033791999999999999999",
+        "4438755502508349081861209277228552361475319151366530718617111630798151147648259918212890624",
+        "4459468159626252625350691270367698639628616516410280991023945910844123963520259918212890624",
+        "4757712556662941199237570016395096100025825079763185852675863017535700918400259918212890624",
+        "5478468325532408892393029111346131267453994442129656295410673980830510932096259918212890624",
+        "5785516077666316301020128712007665071825875086834273492603023675065252257663740081787109375",
+        "6083760474703004874907007458035062532223083650187178354254940781756829212543740081787109375"
+      ],
+      "residue_sha256": "fe9442449610507d2a2dee3549dce61b022efbfb6cf165f9f8786af55dcad063",
+      "path_sha256": "10d3f5fb2091e0320c573acb945cbac03b64a6cebaabdaf8ed7d250b23bbe88d"
+    },
+    {
+      "n": 113,
+      "anchor": 66,
+      "residue_count": 262144,
+      "candidate_count": 143810,
+      "death_delay_counts": {
+        "1": 139519,
+        "2": 4220,
+        "3": 71
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "310586310509323083732548664832974372722646244857713412917330069249768628095740081787109375",
+        "2043506043596200691870361380657681261159515434906604933478175505101894901888259918212890624",
+        "2078181017111954247549516843026034439953344421084441034524678428275605766143999999999999999",
+        "2865631868277051136426481290626066027259535484280203624043590749391200116864259918212890624",
+        "3921319023572778809313865190244550436895995080620832439596117405432432033791999999999999999",
+        "4438755502508349081861209277228552361475319151366530718617111630798151147648259918212890624",
+        "4459468159626252625350691270367698639628616516410280991023945910844123963520259918212890624",
+        "4757712556662941199237570016395096100025825079763185852675863017535700918400259918212890624",
+        "5478468325532408892393029111346131267453994442129656295410673980830510932096259918212890624",
+        "5785516077666316301020128712007665071825875086834273492603023675065252257663740081787109375",
+        "6083760474703004874907007458035062532223083650187178354254940781756829212543740081787109375",
+        "9960058836163606357685392873087006515787493669568973988884085920854515384319999999999999999",
+        "12103849692557789545645102655337238510968565792972126643451655146218824138751999999999999999",
+        "12314897288437934642335012323896925893291323483157389749548492109298215682047999999999999999",
+        "12391109005352406492599486313930211565321266320680142936637195965025228947456000000000000000",
+        "12403857725897469822469866401118513322019914906152806325541250117277257228416259918212890624",
+        "12635606921198340476516442731598539457566694112100859346787441644372363386751740081787109375",
+        "13457732745879190921072562641566924223666714161474458037352856888661668601727740081787109375",
+        "15349813434265080983883651367335954296433003756957440265985129156806169403263740081787109375",
+        "16273726237603771779634577907783291083697921699308609221848068168460141592575999999999999999",
+        "20824310626745405390619023158925871226228383118523690633176304450509251543039999999999999999",
+        "22580485119341635371347164040227619653404013200037788295285401598846078885759740081787109375",
+        "22734151234961859974529538603825858535315911894887137779912744593030502227839740081787109375",
+        "23107205271533474195025406849820956366731561586185718613319612740266415357951999999999999999",
+        "23178835555527597976774141460001300629418394278698318692066328336973316562815740081787109375",
+        "23294203000536298181002826498086768978824302146699965600502433363239302668159740081787109375",
+        "23504397922680326167098090580674956440668931142388957251148340610500051075071999999999999999",
+        "23646259532867344021288461093675478805388197173201970141983111480820461731839999999999999999",
+        "25622991618999582082556012838062302604500391228158155511222086710367998705664000000000000000",
+        "27046301380353601129314971958819376908169910375014064229527287531282513264640000000000000000",
+        "27816136077913326255277936346121531378117553079538452720379524503061779185663999999999999999",
+        "28440659078919856626371077168710626687225103923586409505824773084411007598591999999999999999",
+        "29053626593095911390134773164543747393051468380160197926140728175730877341567740081787109375",
+        "29788169215119392548145991255604043610306541654592763510814273983279042469759740081787109375",
+        "31123225121798815173893316590752115311809692668440844026583632543406449827711740081787109375",
+        "33239340071174033318308066847847058065497112033220874383870555344269754761216000000000000000",
+        "34506897758553393010026014751026992829155850784655899827057579031065027149824000000000000000",
+        "36363130876074090288113176366839262942631082011298253996561705172903902838784000000000000000",
+        "40897717400541607842852103328668591998261450334253002450611645272408115380223999999999999999",
+        "43016311096860863758310025586055938162092910420022200710685391372276063010816000000000000000",
+        "43252555852815936127501722779478511375765280147841418211276051460851815677951999999999999999",
+        "45083430878619729771025397011971902670707093987313678908341472440946992799872259918212890624",
+        "47050345084724219926503969771935321432776678089588302580480383148142800928767999999999999999",
+        "47358142397899696037747064024711159449879440529831531008676321696978476015487740081787109375",
+        "48051236845070112819438712458614942754037288257475883089321833720710562840576000000000000000",
+        "49510277311443958125453190343573212793575149927914998620997231992315802812416000000000000000",
+        "49907469962590810097525874074427212867512519484118237258825959862549438529536000000000000000",
+        "50246982781937418145773538258947603519063919863102548739985663814315972493312000000000000000",
+        "50632659549035314994062079595840693623089631225084919583333860006177819066368000000000000000",
+        "50958221916188043184386028716514349434340168088775558142415872279704553578624259918212890624",
+        "51029852200182166966134763326694693697027000781288158221162587876411454783488000000000000000",
+        "54271461624375801286999000365801205402159841272544027916031306888071295795199999999999999999",
+        "56578794870457791824643565317306850698092748390870841294734342503578092961791999999999999999",
+        "57126193188941740550653036097773194485264021252567407781151182314105157378176259918212890624",
+        "57454666877715175322572365474324027475966448317657523955514536198748936077312000000000000000",
+        "57863331234111869381525592268732358980060640668165267612634132448217728548864000000000000000",
+        "57974892353984592567609163973365165756165656193017707219256921944528748732544259918212890624",
+        "59461992090457485583392166680048397960848006322803657652127976843197300154239740081787109375",
+        "59672509813813604851588606257868338455010867120255585049607196518644484931584000000000000000",
+        "63593828837386383660902471448112888891906862200876417489203313924076916965375999999999999999",
+        "64094468047846799148953597134594222341128880501135479007927683775759115018368259918212890624",
+        "64176998635552034803474777303428643547971068697904902845598114695823354757120000000000000000",
+        "65672009854498337908451988291138923331860206621960858523727992352352522731519999999999999999",
+        "67300789440452091773279886822420848425105038675982282458289264524457502834688000000000000000",
+        "68053296997012636286253162718480587531535478717286698480227259834921040928896259918212890624",
+        "68351541394049324860140041464507984991932687280639603341879176941612617883776259918212890624",
+        "70670532275458460360065733805361144410145458725387391043415437003750693068928259918212890624",
+        "71122038789354460404949177950099115607109724109634451843692448763940648706176259918212890624",
+        "72562612963844350422876822531130174482911748320870373272047709271895193870464259918212890624",
+        "72603881386154269897237607969623167674065940136501779891555496116970150879360259918212890624",
+        "74137057471715641161160170176515650063758562367473876834482200616677870141439999999999999999"
+      ],
+      "residue_sha256": "fe9442449610507d2a2dee3549dce61b022efbfb6cf165f9f8786af55dcad063",
+      "path_sha256": "dc8c98315e19b5cb768aea36fbc47c7f12f91592acf3728ad11acc2c456e8c9a"
+    },
+    {
+      "n": 114,
+      "anchor": 67,
+      "residue_count": 524288,
+      "candidate_count": 45883,
+      "death_delay_counts": {
+        "1": 45182,
+        "2": 693,
+        "3": 8
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "100468499227632001309839219060087562227915318016690556763413104272020356391040259918212890624",
+        "129255545327337832764866090437903497237081037119785922844769381344155589935104000000000000000",
+        "456977972835712233380968331021011418489037527690141433340789196439647864037247740081787109375",
+        "541144083022101917045505975560015779962780545918960047882010307319205355061247999999999999999",
+        "597901643828224751318528163654033867216033884428344870995020685151061904719872000000000000000",
+        "712223081524916851399470801325067047404428214240769171211467775180126823571584259918212890624",
+        "715224191977104313708625800304252236157457951546991695128453143177171406086272259918212890624",
+        "727157189155562584083394254091937364453114921548130793839790066495217494654976000000000000000"
+      ],
+      "residue_sha256": "f5e02239385e6eab7df8f2f860283c6d08c28ac4c3a3fa6b03c3fa33ec063535",
+      "path_sha256": "07541018aa27632258300bf0dcbbf3172edf99a82ca495100f04db272177f860"
+    },
+    {
+      "n": 115,
+      "anchor": 67,
+      "residue_count": 524288,
+      "candidate_count": 491753,
+      "death_delay_counts": {
+        "1": 484569,
+        "2": 7070,
+        "3": 113,
+        "4": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "6236265507530915591121134077493167089688806260118546684265891922696975229575296259918212890624"
+      ],
+      "residue_sha256": "f5e02239385e6eab7df8f2f860283c6d08c28ac4c3a3fa6b03c3fa33ec063535",
+      "path_sha256": "254e63ed3d14d43a6ce998c8a14aa7e0ae589158770119110468ae2a2abc7559"
+    },
+    {
+      "n": 116,
+      "anchor": 68,
+      "residue_count": 524288,
+      "candidate_count": 77682,
+      "death_delay_counts": {
+        "1": 76473,
+        "2": 1194,
+        "3": 15
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "6236265507530915591121134077493167089688806260118546684265891922696975229575296259918212890624",
+        "16319520017735195653127172838802907866864305170241403236078443652497717035343743740081787109375",
+        "16683339796789820156097121941590686510445675053993983789993340609916953427967999999999999999999",
+        "17487819878150630577115479028099247618262781344792815205129039573163066953564159999999999999999",
+        "22983528138552296495130590560322949996044743433323578388118354062859462706798463740081787109375",
+        "38415500287369533155599366895370914167686543697756222072779109394334140805939200000000000000000",
+        "39747343351885858919190831196418392136454903240722775617251265282177574926098303740081787109375",
+        "41649712177533686844704500622170186837313211260895092461868598110086214147112959999999999999999",
+        "41733201865211399626769382242298994707360648963833501771632728902262987864145920000000000000000",
+        "55554207924433470086788710050507741726210312090991404401054454487916527369584640000000000000000",
+        "55962601355732673855790471823183659110112079649621401033808322893608217194004480000000000000000",
+        "59893447498969029487042615569781980658940898711236578500980631854662735898869760000000000000000",
+        "62121398934832667409149342422148836315504988447545672991857554025693550875770879999999999999999",
+        "79873251137291093500420813976955904883183470636318753088451588572401609086074879999999999999999",
+        "83350844970410836230048645841148166319223002956343923413574874373363587497328640000000000000000"
+      ],
+      "residue_sha256": "dfd4ecb3ccf948af702248d5b4180dc3843054c320bc911f9819424e9758a8f5",
+      "path_sha256": "11cb5657de208e3c5f4f400d15869cd71c0feed0f8f4fbdd372c2a48cdba18f9"
+    },
+    {
+      "n": 117,
+      "anchor": 69,
+      "residue_count": 524288,
+      "candidate_count": 12986,
+      "death_delay_counts": {
+        "1": 12788,
+        "2": 188,
+        "3": 10
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "151557262222770715858951357031745451509383110437047473681541814521752269620174976259918212890624",
+        "295475709300100723836613244100383419184214165529074191232762830829374897137909760000000000000000",
+        "444762300570185209907071860166423518593602956896086330264845271666093075685367936259918212890624",
+        "533261235802802354775705431070688925262414500853739863404829251296751574235217919999999999999999",
+        "547343178148884853757896105525874918905154798720084042574701363875882186100891776259918212890624",
+        "547900597243094731645727016970347961944499866229038029949603163116907108929372159999999999999999",
+        "576489844997596957579434143196377314027068991983525026102010426513673312462102656259918212890624",
+        "602579062387767938923699474815986211469675253021610612900378618243226059763875839999999999999999",
+        "684818498025573070634656788102434376771797611290787337086371065818503843855392896259918212890624",
+        "852741593548064103414946745939792210172100674882419650886749239112898194744279040000000000000000"
+      ],
+      "residue_sha256": "8ba88b752f24cbc8eca3ec8fdfb62e7b4dbad7e5961dff93b5d72134ddd2343b",
+      "path_sha256": "86e17b366bcaca900a81f7e078d3429d0c2c567e5426c07f640e63a2de57e192"
+    },
+    {
+      "n": 118,
+      "anchor": 69,
+      "residue_count": 524288,
+      "candidate_count": 133762,
+      "death_delay_counts": {
+        "1": 131838,
+        "2": 1866,
+        "3": 57,
+        "4": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "2380058154373966436015089290678328190316994146883455351277354743895439384625807360000000000000000"
+      ],
+      "residue_sha256": "8ba88b752f24cbc8eca3ec8fdfb62e7b4dbad7e5961dff93b5d72134ddd2343b",
+      "path_sha256": "707eb8d9d22d91f49afe7652cb11e4a16f3ac52c1a11451f8d9b5ff329e4ddf9"
+    },
+    {
+      "n": 119,
+      "anchor": 70,
+      "residue_count": 524288,
+      "candidate_count": 20674,
+      "death_delay_counts": {
+        "1": 20076,
+        "2": 587,
+        "3": 11
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "2380058154373966436015089290678328190316994146883455351277354743895439384625807360000000000000000",
+        "14984141031282442420050687938756584967057364921643890440257465767704996986864271360000000000000000",
+        "17553632385145843837439391400792579320335177691663165890199239024462429737818521600000000000000000",
+        "39274540279565291180851039687725806504825647900521694824576548402172082272475209856259918212890624",
+        "69006683364761824073815220145959851689465771851423686872015325701405140462483873663740081787109375",
+        "72289073224781237464298627161858011473399705188693886879989148756355818308910448639999999999999999",
+        "80479647757583523964868765642120382545744293896747121621389419290406732262624125056259918212890624",
+        "87584477163310438922051866959004780314693514874484004208726096340589054619854758016259918212890624",
+        "92057104229379692655568345579647605985357935576752181928422092199121526466429247616259918212890624",
+        "99112872885589393618853240254981641768574337297924577033056343012574431601429053440000000000000000",
+        "104290670061053318605381971190625775020060616987890920410132309326680239284913438720000000000000000"
+      ],
+      "residue_sha256": "cb8f7e3f32ad004b12fa17369008e8c4c91823dd8a931f6c6d6cd2a2f7454694",
+      "path_sha256": "76351e01a0ce79b7998a349bf70d98968a38fea65f59d608ae0edd346dcd05fa"
+    },
+    {
+      "n": 120,
+      "anchor": 70,
+      "residue_count": 524288,
+      "candidate_count": 226405,
+      "death_delay_counts": {
+        "1": 219980,
+        "2": 6337,
+        "3": 82,
+        "4": 6
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "332811372852913065027087573563416883883349355274349344270331800089502859097108643840000000000000000",
+        "665424576999125037873596651487635321394829605453644888402243100264007616000415498239999999999999999",
+        "708590892197567071857035923051302101875778632632684629873874254037701530629566292096259918212890624",
+        "789076590421351043515265300662418807559416853092246841098591237308769193921914790016259918212890624",
+        "1059799729133805982944264919121674048192796911851648713411637657384709181316594065536259918212890624",
+        "1117194953041989697475872872712260390442178677052916032321385837306228877376985497600000000000000000"
+      ],
+      "residue_sha256": "cb8f7e3f32ad004b12fa17369008e8c4c91823dd8a931f6c6d6cd2a2f7454694",
+      "path_sha256": "a68874d2d5192352df82364708b69b2698b73e15cdd4a31a83bbb8ba17fe9779"
+    },
+    {
+      "n": 121,
+      "anchor": 71,
+      "residue_count": 1048576,
+      "candidate_count": 70177,
+      "death_delay_counts": {
+        "1": 69241,
+        "2": 907,
+        "3": 28,
+        "4": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "3605264271120542737322536373670338581154064544183997802568894104105753141568842309503740081787109375"
+      ],
+      "residue_sha256": "e95f574cb61346966b93c9a04516ad15ee6894a3335d440eaef8d93894b83ab1",
+      "path_sha256": "1c46cdaa02dc7138d149fb9bfd6ea55b3913635e3bea72da2b85ab1883644885"
+    },
+    {
+      "n": 122,
+      "anchor": 71,
+      "residue_count": 1048576,
+      "candidate_count": 774904,
+      "death_delay_counts": {
+        "1": 764149,
+        "2": 10445,
+        "3": 306,
+        "4": 4
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "3605264271120542737322536373670338581154064544183997802568894104105753141568842309503740081787109375",
+        "84545374810335765586354907707083848136833079989587434329133945715404773283035810365440000000000000000",
+        "103699244530606950140537272574062694229669380077361210084180114893895618128851637370879999999999999999",
+        "114507557238737133099576580994331153095048995953944109002833612282970995797402677411840000000000000000"
+      ],
+      "residue_sha256": "e95f574cb61346966b93c9a04516ad15ee6894a3335d440eaef8d93894b83ab1",
+      "path_sha256": "2a89a0a2c25a1fbda02f2ee3e2880975d3349825787a1ff49f6fea44c22b9fa2"
+    },
+    {
+      "n": 123,
+      "anchor": 72,
+      "residue_count": 1048576,
+      "candidate_count": 119433,
+      "death_delay_counts": {
+        "1": 116197,
+        "2": 3198,
+        "3": 36,
+        "4": 2
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "1070809801975446273278657128210490650974060598967935345942640325819118407039509102256256259918212890624",
+        "1192693591653257624123277729200443332473090391472935442767706547664133981477061787648000000000000000000"
+      ],
+      "residue_sha256": "6b6698930be44ccef63953962826678e70f20dd355e6f116a87781ef5c283d10",
+      "path_sha256": "b46c8fa5caa39b70c8a633be503d375d242dc83ba9c1e88e6cd262df7de51ef3"
+    },
+    {
+      "n": 124,
+      "anchor": 73,
+      "residue_count": 2097152,
+      "candidate_count": 36495,
+      "death_delay_counts": {
+        "1": 36006,
+        "2": 483,
+        "3": 6
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "1070809801975446273278657128210490650974060598967935345942640325819118407039509102256256259918212890624",
+        "1192693591653257624123277729200443332473090391472935442767706547664133981477061787648000000000000000000",
+        "1989707742723200261837368503903559626662944900167721405768484661723708247007383813808256259918212890624",
+        "11495933709667494817944877686784730020046818208075395891263167005745776479447690215759743740081787109375",
+        "13939830547359135858548790953809848670204784477619718609787925577247907338248934916096000000000000000000",
+        "17145932444852457185440057986383138297771206525210230666155815487101981314445284999168000000000000000000"
+      ],
+      "residue_sha256": "e762c8c21c71b438f768540da49009618410af9b3608b151caf7ce01f7b9a7bc",
+      "path_sha256": "88eb965d34fe31291f19b74f501a755c9cba96851d9da9124ddd7859e1ed65b5"
+    },
+    {
+      "n": 125,
+      "anchor": 73,
+      "residue_count": 2097152,
+      "candidate_count": 406992,
+      "death_delay_counts": {
+        "1": 401510,
+        "2": 5420,
+        "3": 61,
+        "4": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "42606010612309716445380436950406467518934766016449127166794618184124074183667231260336256259918212890624"
+      ],
+      "residue_sha256": "e762c8c21c71b438f768540da49009618410af9b3608b151caf7ce01f7b9a7bc",
+      "path_sha256": "26ed3805dea500b0b50e47b5c89afc3c6fca7097f1573e330335900aefcf853e"
+    },
+    {
+      "n": 126,
+      "anchor": 74,
+      "residue_count": 2097152,
+      "candidate_count": 61708,
+      "death_delay_counts": {
+        "1": 60904,
+        "2": 794,
+        "3": 10
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "42606010612309716445380436950406467518934766016449127166794618184124074183667231260336256259918212890624",
+        "246650783262640109153665394862758398773332487637861837863732389944191451909202982437199743740081787109375",
+        "389977174501749317792499639994547168647635896720259242210914022686413916205041563500208256259918212890624",
+        "605986393815763255867934739983677385995188977558957658082470392520640382760160522371407743740081787109375",
+        "977725468896094320231265140554566328326703607580355513150741109746686496810653858890063743740081787109375",
+        "1141374447042373030170895710375360817834081311556601544241095498517756442235694278278832256259918212890624",
+        "1933229957562413605646219848103444812918995835019488563804076423409968052196579844849328256259918212890624",
+        "2291515611181471551023212789587630869119940892476040544667326546888307945132208578101248000000000000000000",
+        "2293611961549251089067015870337359838428336226883197628432640850121008745706326490873855999999999999999999",
+        "2302745550256840834415143913358349177816214394838544381925113291479832514694143690145791999999999999999999"
+      ],
+      "residue_sha256": "ac12ce7041bfc36bdd55dcc72af3edc01b6c2e3eba95804ed9ca0e0977a9cb97",
+      "path_sha256": "f5e414b7b389dacab5e4a320d856eef80b168fbac08262b44fc80c0c2eda0235"
+    },
+    {
+      "n": 127,
+      "anchor": 74,
+      "residue_count": 2097152,
+      "candidate_count": 695921,
+      "death_delay_counts": {
+        "1": 686665,
+        "2": 9129,
+        "3": 127
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "42606010612309716445380436950406467518934766016449127166794618184124074183667231260336256259918212890624",
+        "246650783262640109153665394862758398773332487637861837863732389944191451909202982437199743740081787109375",
+        "389977174501749317792499639994547168647635896720259242210914022686413916205041563500208256259918212890624",
+        "605986393815763255867934739983677385995188977558957658082470392520640382760160522371407743740081787109375",
+        "977725468896094320231265140554566328326703607580355513150741109746686496810653858890063743740081787109375",
+        "1141374447042373030170895710375360817834081311556601544241095498517756442235694278278832256259918212890624",
+        "1933229957562413605646219848103444812918995835019488563804076423409968052196579844849328256259918212890624",
+        "2291515611181471551023212789587630869119940892476040544667326546888307945132208578101248000000000000000000",
+        "2293611961549251089067015870337359838428336226883197628432640850121008745706326490873855999999999999999999",
+        "2302745550256840834415143913358349177816214394838544381925113291479832514694143690145791999999999999999999",
+        "2753612595427765662816327180396635276929920258460196434499251889669221200044146533859328000000000000000000",
+        "3212845623972145415966381161266942531091256231585724193579103158559905331134637805371727743740081787109375",
+        "3246319169226980553121665379179354070065204194695614526329550454021416343817382715719680000000000000000000",
+        "3365744722021281304519733544934244393309180987988829473526479000893371552754427125595824256259918212890624",
+        "3366159456372563013708037290985912280254677188951936176067656284359548154512250014531583999999999999999999",
+        "3597771405368066350503188366139082172138167699618062631177629224900311839010297643040432256259918212890624",
+        "3714490482022101084282975411977296407877982019829581230490176984322474879648538436534607743740081787109375",
+        "3856574375347149398632700417925547848345129474833289375720943365530593133464215533649920000000000000000000",
+        "4388432537169576420797080057757622541441397193860769994111578114970520775069433979731967999999999999999999",
+        "4948659291537694510800672636302927623831222551192407797319158837042070613961157042503679999999999999999999",
+        "5290438701557675139683777284414930519072003292854305686145332736987289962753524974190927743740081787109375",
+        "5308653398852210790938064869865089388357117016912367669262236940428293160587739969323343743740081787109375",
+        "5549064719483821387536809292537703247881418589534158908254663745501248858511526405865471999999999999999999",
+        "5657675067554034564731250080573543149374618081427976720734982831247856099644458592632831999999999999999999",
+        "5961884845792506010192144936930626795669460891516023696040610093904071035886006270459568256259918212890624",
+        "6148089986528620949655913207513178717465070367309329920388269912418901078596424111751168000000000000000000",
+        "6159319925603990233047844331283897026161343869671833757646056657010425648158359223795711999999999999999999",
+        "6182742744550375375623481380271338957542661655302992342221666740859740990480549737922560000000000000000000",
+        "6659534956301352637202703947757793674633885051806432872155921016638768016100198312837120000000000000000000",
+        "6666238543644376086244776127359718481646144768010609581262049931408221940023296905969663999999999999999999",
+        "6893452748046092604047344654024761954256903333371075413020711512015388473641514656104112256259918212890624",
+        "7069419999319294814599081579192490379436385706419013569300046524090498464598853339021647743740081787109375",
+        "7126501243301349848343519969007894177083082725786385944820236145989016202166067412042063743740081787109375",
+        "7894240125710119596525008043596481877120985026387073236352347027650350010247025872568655743740081787109375",
+        "8019283305792473398948353095253759130802749918393096473471213151882419142929695832833712256259918212890624",
+        "8062149603743877244988731845130136974650750502177824655643585137202817154745100058460495743740081787109375",
+        "8162695278430550747981514676840682562190124220938282139644116228292723798216539269004976256259918212890624",
+        "8210794446361667844769977289567851197270467017975615113541142022608254906834547617300480000000000000000000",
+        "8253400456973977561215357726518257664789401783992064240707936640792378981018214848560816256259918212890624",
+        "8288053214995731987182925899276417904866993071985726662541333469233218892902340474732208256259918212890624",
+        "8303716180708900456585937740776108795111881239422858037194287501258994007042487998218240000000000000000000",
+        "8396663563065945164377366687312257806360192563879544475021652554979826134035272661499568256259918212890624",
+        "8484086388093515143650231226502523270372110476884627856820049136968944981601624348688383999999999999999999",
+        "8604976294754183475289677608720057649021194257996828477045209097850541873410287496855552000000000000000000",
+        "9142362348615254438625177006661986355857909459830666830521243440719572344590056002945024000000000000000000",
+        "9184968359227564155070557443612392823376844225847115957688038058903696418773723234205360256259918212890624",
+        "9200711640774000070271271050192463863527237137268065360272001708916232953214723231318016000000000000000000",
+        "9256363214086942096884053850760747781712604072720422562978754391145062018735110518178127743740081787109375",
+        "9381599525110231512469161947735094024801109681513159991049704757259747455344525659078655999999999999999999",
+        "9390696860496294258261746593077445957664964479314745794734413324534851868440268235603968000000000000000000",
+        "9487853537540553610062901800452528574007731341131841923262460456860016045156772081860272256259918212890624",
+        "9920429255313960700406336417547297876258434019052870245119304138203722577575427417276751743740081787109375",
+        "10353665214925348796011944634717767843770691394653865200310911684091125099877308636561743743740081787109375",
+        "10516598133427156839107021779975257373628869756570907475553901449290555202110395863301808256259918212890624",
+        "10731692295656910314733333939312206115882709483667829040951358909230421808291416840863743999999999999999999",
+        "11108276112602975833705850084134236815479886696132947578677304418901003194502408099069952000000000000000000",
+        "11247672819060611050184621525667065303182240876513401150840910169093050247011846739754672256259918212890624",
+        "12260199065184058256758897930246007571116859238496620496691460146113407430174751011635199999999999999999999",
+        "12344408463540726262043894439722937090227557260729447803784158302402838479136472753504255999999999999999999",
+        "12618484718803116202135890871730193627317804295953172477554710269591747323110379744887119743740081787109375",
+        "12620426320091725572548288060996931092658885927265201655281096372271909372673242619937103743740081787109375",
+        "13239724653234651496238727467484862793113572151117932584309542442625879204813200565469184000000000000000000",
+        "13303322808712904681690195540040529162381188988865158941497211366273852608419418607714303999999999999999999",
+        "13763323442591419255439506850099804600882773020442157747563822405822065062757238650699776000000000000000000",
+        "13945728282549766551914175979849961054241611153413703383276316300481074992546799067365040256259918212890624",
+        "14202693007663706033988925509125184679219299066457051989886040802182152436250240966426959743740081787109375",
+        "14635924074722197813067107229310567959347498153205488348451484849291146424268681331605503999999999999999999",
+        "14665445897089727182049241347204795066972808035198508268123618729768564616907503253323775999999999999999999",
+        "14915560957098297314335627010061803621477027935768753831755367757425317366227870863294799743740081787109375",
+        "15161328438389815482561760333408016949174067370714062902082043156522161118043276346425008256259918212890624",
+        "16056935404140670344506522720437164439311109247325355375996463255943073808463565141573632000000000000000000",
+        "16099541414752980060951903157387570906830044013341804503163257874127197882647232372833968256259918212890624",
+        "16148134346116536872075899170087448653606608272647447594775328883393926293560330150445391743740081787109375",
+        "16661618104950666936879727820593300269215891105207922800709711492021007146964976809279487999999999999999999",
+        "16662921797956433600374457460420841825306298224884313034078933648463714191223725663945039743740081787109375",
+        "17019903758569724882256720762077486325416836162664474781572961615499347039900605542531407743740081787109375",
+        "17499015903565678718340538247980152939883376307541512797669012959604401149072788493959168000000000000000000",
+        "17990165361703083950152742568540609252230105082344843939800539679353041860660144986422960256259918212890624",
+        "18153858558624603796540990868287617376589458415957695860860563575676009715021248035028992000000000000000000",
+        "18203369601417548794393169438409244625860060184036098682890452797108552053210079129469263743740081787109375",
+        "18348451015322141895529735510024795308431050139801395920663789802831381753595773719674880000000000000000000",
+        "18359680954397511178921666633795513617127323642163899757921576547422906323157708831719423999999999999999999",
+        "18837751603018863939662175861220291114142801871538493057130960821060070081478932985250127743740081787109375",
+        "18953133716132138487902940610180931138335831997683963345377038038909315092097185387380735999999999999999999",
+        "19269781028112815760472903881704106970402365478911079569575566414502979139598202946945359743740081787109375",
+        "19271128833644231234159146286209859930295205272605401983082512980752828228532623420424192000000000000000000",
+        "19654706809508736695009711086576246611449276946943418007174092480843385647473862784614064256259918212890624",
+        "19771425886162771428789498132414460847189091267154936606486640240265548688112103578108239743740081787109375",
+        "20266074061250595689507233520463917105665456834702383876043324907297905881448202635018575743740081787109375",
+        "20372328073680917787100973373181351654872078494321065808256080606898174471260449057800192000000000000000000",
+        "20445367941310246765303602778194786980752506441186125370108041370913594583532999121305599999999999999999999",
+        "20605263238851119189116879927607754728875496205220136255432237317119843008646997380202160256259918212890624",
+        "20875923127433482671807448868264917726756683045664422979754347316296989154265575381270527999999999999999999",
+        "21162989205482427857394865064799892024175307988563773171190029496968383407319585394491727743740081787109375",
+        "21235258737986605818521718213385836713978539535585518799973085318873438085116532921204735999999999999999999",
+        "21347374105698345484190300004852094958383112540179661062141795992930363771217090115764559743740081787109375",
+        "21593544391605663763898711154870022770179484593042070780836335442351777978052161654456655743740081787109375",
+        "22230748437709110297160841912600507328610453077133076471382089680612659582642129685446656000000000000000000",
+        "22244369565763445097875633314268450026798468438024868385219510200587602717389325348864335743740081787109375",
+        "22578154982869281713190318658970985128045173665143973821435831175954955986058768860610224256259918212890624",
+        "22728353444593650066611089848435808210805186917902520397824997430173251055730720270974976000000000000000000",
+        "23170903015360884245963381925846798751607511351072847250189690500897858396808948586905600000000000000000000",
+        "23182132954436253529355313049617517060303784853435351087447477245489382966370883698950143999999999999999999",
+        "23183436647442020192850042689445058616394191973111741320816699401932090010629632553615695743740081787109375",
+        "23194793718535513773792577067782032533216366211269430111256405692447095431170379244109824000000000000000000",
+        "23564882842915998252118575553998402127190744009747810743731814016979674362756503645224624256259918212890624",
+        "23568072177281613938691612419595597794301943784436424068166690862262934032438944474627760256259918212890624",
+        "23588333582501275592467553170095136421899480828231318383381902671592588362077686622092976256259918212890624",
+        "23625348904658749680296423157852163279220542815747727720902711637830490001902955504074752000000000000000000",
+        "24021569542112663688073161387265606389411738203832313338573510217479990884379567841377968256259918212890624",
+        "24285983693010122219478112180922303300863904988521727559497213594327285342291878664470528000000000000000000",
+        "24662803103984703893339453535528488221369814072737696739181924133357120297947244091702960256259918212890624",
+        "24757030438199060233408940361200511442293327997038067626004776296780017043181272024449359743740081787109375",
+        "24929493795294389815394143499976555264133055142550910289771043136527779791366738499600383999999999999999999",
+        "24950975012952165587557383359697259730173291296870039696620267117696933084126066138677248000000000000000000",
+        "24952916614240774957969780548963997195514372928182068874346653220377095133688929013727232000000000000000000",
+        "25257647044914670414777793770629628302838346384593420736268464964859306761678288372891648000000000000000000",
+        "25287779448913447760771136441460741320334000200007462270634293260006119684302367232852303743740081787109375",
+        "25471706964329115709966128649938410464082644114599362454388417689697528861940229402001407999999999999999999",
+        "25473648565617725080378525839205147929423725745911391632114803792377690911503092277051391999999999999999999",
+        "25553922530388813699917552563910682352706718756412544052751396154161913622608154422705840256259918212890624",
+        "25688598340452646827264140078294646600880770438893119342984877714891334480936780410093903743740081787109375",
+        "26084274001945710583187225469320278869217134854498598531726382327669344712617691346927280256259918212890624",
+        "26576195611185827107006595330682392613893438761321377870795317984772886243165338387906224256259918212890624",
+        "26788627699797580659239856659749370555193818730993184416947822165173495616754981982437375999999999999999999",
+        "27253720563209006421972527273055608907989505691708584078545380409176765598820209828823039999999999999999999",
+        "27406177592559328402708243569351437458695692655711321126927768809257485806998920273559887743740081787109375"
+      ],
+      "residue_sha256": "ac12ce7041bfc36bdd55dcc72af3edc01b6c2e3eba95804ed9ca0e0977a9cb97",
+      "path_sha256": "2a767fdce72566936c4c0be2a9934b24eb0fcfa9ad3120d35f75ee9bc59713fa"
+    },
+    {
+      "n": 128,
+      "anchor": 75,
+      "residue_count": 2097152,
+      "candidate_count": 105036,
+      "death_delay_counts": {
+        "1": 103634,
+        "2": 1384,
+        "3": 18
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "32205069750257207216582421890524613092917717519972802970771792139337000102023895292019023743740081787109375",
+        "54804241736790416216687416687704780868706064795105604690170736574068451967938166339698352256259918212890624",
+        "64572950702619538836654263159367766849300338909477378081109636724178782491159810977824768000000000000000000",
+        "83825630210360905332751424926219177428041313446918091717016710235486615860801871536225968256259918212890624",
+        "105394560706034789588453913656010880841442120093519857296616806951801534143756015996239871999999999999999999",
+        "106545559200832337975042146367605554701017325041964414023650347237549081114596292704600064000000000000000000",
+        "109211538464032173546142069088965460302200557463421925188833901129894077716438856518368944256259918212890624",
+        "176389742871090341698083479682721774723472068833633856929609433302230846715497992924692479999999999999999999",
+        "190630144101305283427184349471122194494774153483155336831147563897405980902558506099408895999999999999999999",
+        "202172581158911535641690598705903260783660176522970038348498235815317316736939722266083663743740081787109375",
+        "230971451294401165058059618643785369212603876902177338642054557182068888693055926636118015999999999999999999",
+        "235868931194023082102698840749419156218981330749573324748861108925365174017187170408726528000000000000000000",
+        "240910989385627208464655173552508286543153142881837247132795227492234254028621682354913615743740081787109375",
+        "252283898515711108930424903175149698089423889367143385711707088027441989712242944235568816256259918212890624",
+        "268805637002152821019633304026835626668304359172960272471052387268471589359378437892997119999999999999999999",
+        "274817070802183937064540979715121540186081562674031599575240815229647793648910397012148559743740081787109375",
+        "281506814801611536895736418284072095521789952215670639140431738256046373560336068714168320000000000000000000",
+        "292180949221269920033538078515408690481860093336338563811110449292885265053938702686125744256259918212890624"
+      ],
+      "residue_sha256": "d9f28823dbbc84f77439079865b6e2180a76f64f9318ba2093dde767cc3222c0",
+      "path_sha256": "8213d138b2eddcbc1b95c4dc4113e783f752518883639ef60fb8bc5449ffb271"
+    },
+    {
+      "n": 129,
+      "anchor": 75,
+      "residue_count": 2097152,
+      "candidate_count": 1192289,
+      "death_delay_counts": {
+        "1": 1176637,
+        "2": 15446,
+        "3": 203,
+        "4": 3
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "802440921840233690383643218238757797184480414092861116295497687245938388578943623372242608256259918212890624",
+        "1316845405413414340663714438974952286443019093746882749318341505221215094288047494209502896256259918212890624",
+        "2017504978555827670318541128518116364625285755064263691923368668411422187577906261718466560000000000000000000"
+      ],
+      "residue_sha256": "d9f28823dbbc84f77439079865b6e2180a76f64f9318ba2093dde767cc3222c0",
+      "path_sha256": "9d7abd907c452929052092d996c1226f457d4300838181b40bf2b4b1375989e8"
+    },
+    {
+      "n": 130,
+      "anchor": 76,
+      "residue_count": 2097152,
+      "candidate_count": 178865,
+      "death_delay_counts": {
+        "1": 176534,
+        "2": 2304,
+        "3": 27
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "802440921840233690383643218238757797184480414092861116295497687245938388578943623372242608256259918212890624",
+        "1316845405413414340663714438974952286443019093746882749318341505221215094288047494209502896256259918212890624",
+        "2017504978555827670318541128518116364625285755064263691923368668411422187577906261718466560000000000000000000",
+        "11513741859363591391334329818995722924458518104978477695818262353256976570912070185390932303743740081787109375",
+        "14033136906182142571935708578432110381733278773870912490711654963844093290651747455992561999743740081787109375",
+        "15573861964158319951686895692648299303596430055303765610753367295837916050183844864947388415999999999999999999",
+        "17867794678581003923058861408218786837896058289972653992757503427909773061820786154644668751743740081787109375",
+        "18334084033417137414430375435353631794293812066986331006640416141859034708130147869772775088256259918212890624",
+        "18422236342400524209971361284903187751213137304399461205629740518487454908503384142707917135743740081787109375",
+        "19107864858239745437662064601169540461611818498538662281580841956992189744674754642239815679999999999999999999",
+        "19995985827042797637735286982635723237078753464126377495594797890530529998860601070920400896000000000000000000",
+        "21576456472756756063142892886114167370451978620084564352087239067186137283149724700423225344000000000000000000",
+        "22368540537107354456685233370791919024561026632157733459815900410909892706041002134731751423999999999999999999",
+        "23745818408360642198762369538337762987517074069552288844234369788069086009251248463859941376000000000000000000",
+        "26414026037674462496749633514634217747212514085508748736475887710621917333257565676597117263743740081787109375",
+        "26934504870736402024065119971060912582733324403403238776792433395746276450648523604920107008000000000000000000",
+        "27884435944819661854781013368575486150012231897325017720856181157797493136284243313245028351999999999999999999",
+        "28316468135238772769126868736950101202557032053329349573750723913530257725256873228654838095743740081787109375",
+        "33083668077655221608746321910408803775178557715452995149758327998950153357409061540921868288000000000000000000",
+        "35538926080085921667946819127677143092212957018214045537235751961319929585168298101610381312000000000000000000",
+        "36118222431408935259718687643622854937855372791399607215537050431077078187022573851505590272000000000000000000",
+        "37264550830969604120418006896033678879991814163769179701923180933937902594193892049015243087743740081787109375",
+        "38574865981917892615350820540307544646702894247906015553094349017666157191829206198332456624256259918212890624",
+        "38581396236383018461081721335008631166434833257516062451241522439159117688481939543224745984000000000000000000",
+        "39176567918592658341578368721450506820322762524154143440794335532504575993083034842509082623999999999999999999",
+        "39273625104688930764977712066161892181674884721642112738680405241285635959587960976656596656256259918212890624",
+        "39603246417227905118258940462564718502729672349111249942945816793089352205204809540008443568256259918212890624"
+      ],
+      "residue_sha256": "593753f6d818f630a1afab7887d576a50ebb218a110bec9138699dd0ab65ffe4",
+      "path_sha256": "723bc9a63c1181352e51d7f158733bacaf50021b6c586766a46f94a2ca3fd9c6"
+    },
+    {
+      "n": 131,
+      "anchor": 76,
+      "residue_count": 2097152,
+      "candidate_count": 2047420,
+      "death_delay_counts": {
+        "1": 2020956,
+        "2": 26123,
+        "3": 331,
+        "4": 10
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "94420517567577958567491272816511810653067481401624040239390420796278884047398257620467089072256259918212890624",
+        "101965961731048580119714846040849118173444696790171315911047813308309913944494914269310385840256259918212890624",
+        "122537905034010648527783301730220621512463952257227467721095817908779995670569522574445772800000000000000000000",
+        "131742240627560495325859144189278010898953358172683401071228838563083945818528326218091069440000000000000000000",
+        "177401680960590723592314624153524811575314471166088711264881160514293231660030328050332729343999999999999999999",
+        "214498889306565813080851714958693733315688157178096259921024319620129043384825344851271450959743740081787109375",
+        "240742321551434872551293379385535812212568847391833197253891067673956373942523023450391740080256259918212890624",
+        "265415948863527272917530585746220123417150900655921642473708298192520275773826700484347428863999999999999999999",
+        "298830058199321971784920629788477617715875767252106189266322829983353099501014430081743847423999999999999999999",
+        "407342271155780890243872560395938959079525378029097127818904808513765383806539404899298312191999999999999999999"
+      ],
+      "residue_sha256": "593753f6d818f630a1afab7887d576a50ebb218a110bec9138699dd0ab65ffe4",
+      "path_sha256": "51fd9085960746a38dec36e84af56a822754e0c6f9a54fb0f497ae0de97fd34c"
+    },
+    {
+      "n": 132,
+      "anchor": 77,
+      "residue_count": 2097152,
+      "candidate_count": 305465,
+      "death_delay_counts": {
+        "1": 301557,
+        "2": 3807,
+        "3": 100,
+        "4": 1
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 4,
+      "maximum_delay_witnesses": [
+        "5163664075817882098462810597891101417338457258083096981295615717064813697869164786153982493007743740081787109375"
+      ],
+      "residue_sha256": "c70bc4a78b233228d34525c64d3db0af02056bf0122dca9c92d35d3aa46bcc9e",
+      "path_sha256": "d806a8efd85f249f77851640a11ab12799fda13aea94c612b09e2f5b53196b59"
+    },
+    {
+      "n": 133,
+      "anchor": 78,
+      "residue_count": 2097152,
+      "candidate_count": 45115,
+      "death_delay_counts": {
+        "1": 43981,
+        "2": 1123,
+        "3": 11
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "5163664075817882098462810597891101417338457258083096981295615717064813697869164786153982493007743740081787109375",
+        "10256621572612888645342112178864319478419540231173396881600474908132043138221439197230284144639999999999999999999",
+        "15931084332241994035640978431300617364601030978965353987383485639601562222753424927407210495999999999999999999999",
+        "21653581069570236104003569028772629768698408370701334179926556841405273618092927317105876631887743740081787109375",
+        "31982497135544022952113531617196839104794901675989283443578879938754307317822054948240279437647743740081787109375",
+        "44860636197811953853247646919512286920665165784982638410877452001423081303525142147644204023472256259918212890624",
+        "44999887469649229284521138731021657112128320290358242609955516710682277757274237356896350339407743740081787109375",
+        "50584473374273307916938130171670852607986496119751910161080816190670315244564271162190012088319999999999999999999",
+        "53737379322665381499193190053294630730856489115035616070766762229663728907815565507083377082032256259918212890624",
+        "54058616282464219323094470019972374988100857878252552222476991789564120210466890507287087022080000000000000000000",
+        "54777322437566130318477306545354220449747366125579730002105345742402710819654000156889208618672256259918212890624"
+      ],
+      "residue_sha256": "4998a24a5903ed8a53b1fd6d81c142e5b7b3faa0bcddb8021ba48f799c90ff57",
+      "path_sha256": "77bb36b61ae12963f7903136d7f85684f554c97543c11bc72827e7bf07b82961"
+    },
+    {
+      "n": 134,
+      "anchor": 78,
+      "residue_count": 2097152,
+      "candidate_count": 522919,
+      "death_delay_counts": {
+        "1": 509718,
+        "2": 13040,
+        "3": 161
+      },
+      "surviving_x": [],
+      "maximum_death_delay": 3,
+      "maximum_delay_witnesses": [
+        "5163664075817882098462810597891101417338457258083096981295615717064813697869164786153982493007743740081787109375",
+        "10256621572612888645342112178864319478419540231173396881600474908132043138221439197230284144639999999999999999999",
+        "15931084332241994035640978431300617364601030978965353987383485639601562222753424927407210495999999999999999999999",
+        "21653581069570236104003569028772629768698408370701334179926556841405273618092927317105876631887743740081787109375",
+        "31982497135544022952113531617196839104794901675989283443578879938754307317822054948240279437647743740081787109375",
+        "44860636197811953853247646919512286920665165784982638410877452001423081303525142147644204023472256259918212890624",
+        "44999887469649229284521138731021657112128320290358242609955516710682277757274237356896350339407743740081787109375",
+        "50584473374273307916938130171670852607986496119751910161080816190670315244564271162190012088319999999999999999999",
+        "53737379322665381499193190053294630730856489115035616070766762229663728907815565507083377082032256259918212890624",
+        "54058616282464219323094470019972374988100857878252552222476991789564120210466890507287087022080000000000000000000",
+        "54777322437566130318477306545354220449747366125579730002105345742402710819654000156889208618672256259918212890624",
+        "63298172576922414622591700336891794972692056225381859001353104910065503080044265020355332014080000000000000000000",
+        "66418425517479331729849297349982922707253771852202475270717684478020689307979505433482849124687743740081787109375",
+        "72981173649397661418373144169871934807552667162891440996101819495585496247727917346809005998080000000000000000000",
+        "75040389808948919386968025542155557217709137436258329161835623036446222844388685832710940262399999999999999999999",
+        "79931618475504975720455574575820446222751763815259583729160754696961113345005493535713875689807743740081787109375",
+        "85990896564973984251694536336517151698303554510547966550841369381944837563992844212631719149232256259918212890624",
+        "86289248570234301508882634549243874387345369070325450081690175760960365935558569503329105969487743740081787109375",
+        "88641232717801337749280004137962465380227504045969069546242812214851655830493415613605148098559999999999999999999",
+        "95836790019689114583463185309107379792223001756709930020482001177972360527639874108800068452687743740081787109375",
+        "97310674705698420613018503720983000285888471935819306065372781482380339411312233234291916832432256259918212890624",
+        "104194747776805515351590373961034866056108855547859677544837843135127622992066761402551516528640000000000000000000",
+        "105675505390591205167951597742003816934040144151201698428823398584075656608865411437131443732479999999999999999999",
+        "109477060385420443542886609130088121347404259790450040681376037836142974413383744162329536757759999999999999999999",
+        "116672617687308220377069790301233035759399757501190901155615226799263679110530202657524457111887743740081787109375",
+        "117181497758453390392051840920243951965980069153942280876345272765320016038891297304138173677232256259918212890624",
+        "118146502373317526406625108713108656253065227680300277200506007103671657994202561783016305491632256259918212890624",
+        "122698010458109966484502152185768258139078347780424213984473785067285887514335789170000176087039999999999999999999",
+        "126195132126946889854500308770102206382578352732955026218520466006390053136044325500331491328000000000000000000000",
+        "126296261305202867513022429117390853687476084971199986643226370962662854724442072961416918498992256259918212890624",
+        "133015449901659414204963008098556022065247344886392845985982141052670390102306531575431010713600000000000000000000",
+        "135274593926037505341894388855707049262591351944953527873117163051179687037272418871474189762559999999999999999999",
+        "147215305510724761655505269012829696000592516991693165823078038174752373528723374212505445335040000000000000000000",
+        "163957398827597834867052512993048405396895022119978361646945326184608742691645236705825432535039999999999999999999",
+        "164342601965462145003090283493887423343071995635104738805900333135946116976287126873249631469232256259918212890624",
+        "180593273663808558024222751600055507303748482375768312580928990015595907585638553329084529344847743740081787109375",
+        "186673032337312892425881815009737437113235761146638043829057590214419971823507015498878670602240000000000000000000",
+        "188002473494485709181816436085565818864977626284099933504316279027130831587484320602179764224000000000000000000000",
+        "188951231420924958792349940251982993567634336166918060105284831972751170050065440622835977420800000000000000000000",
+        "210824648208134423023031731467700396763506468389573146109092949838793948178284272733151234621440000000000000000000",
+        "211893210514023910486395989959535417874622693076208800407345130940148533332152585455980431245647743740081787109375",
+        "212998308876702541243313652591255252523150931883319530623479424963754754178012516519265739735040000000000000000000",
+        "214439988975825912535190467062010414732515576451352245428655127010052408400096108613002795385167743740081787109375",
+        "218637589076127994962800008285414078581308632999043302771304054574760265351961046206600267694080000000000000000000",
+        "233834136544321647036920257583380908490327687627800501758612650585046072760902845067990128394240000000000000000000",
+        "234012460023320565057035706048544643723565359109697736708778811913976556656109447392151665409712256259918212890624",
+        "245261318784605947178950315055632960893201590743764857628633364638490699747279331062769831116800000000000000000000",
+        "264647575604962850838019278248392903439896365824641105975766587461605990420586172996572168879792256259918212890624",
+        "265675577543431579484432273691871700884539069714620461927098131374271455014341352911439491235840000000000000000000",
+        "269222062450401302879738138457084931189295129118795212932384870765430580596525317368790279782399999999999999999999",
+        "273214542823912944638138156679027460730846215758913921870972426525821811859559948599788572475727743740081787109375",
+        "275301821123905637281397201866766860998782407889664944180513470964254644834393779538584421039792256259918212890624",
+        "280818333823562213373847513132291167171880686516146877288641983266220516309838271404446423449599999999999999999999",
+        "281710876139010508299059615502653330186540412155001131184016638010377982327991103598331034304847743740081787109375",
+        "284499801208557902751244024967226949066218099982934857992113010752395683741335527898227304038400000000000000000000",
+        "294376446782483733660147007769149683349013758110100133544227802941016584913991090339607719444479999999999999999999",
+        "299255870202672674143191566549670675223907576956546097879117636174862938086357394277157551440207743740081787109375",
+        "301627097663295286098829039448284676408697578626346430974935305713589427188899280558971490172592256259918212890624",
+        "302546703806629614092666220494778986153717167899482102319149863631669300910881432147055422964047743740081787109375",
+        "303254638830088394071113129283550906410142021548422098217143644580509154060711794982421056716799999999999999999999",
+        "314221949920050532164259277188106588301423449409153455542340387476112858353799554725686630121807743740081787109375",
+        "315212274450102839453753612761275339316190513854581104679361028562307903496881418888332108103679999999999999999999",
+        "315561583020298068090991429921962505942529578159573870477090822235131673541264265773332991836160000000000000000000",
+        "322462925330914391892435644440410332375874334370827402110068531334880745771789609107695878831792256259918212890624",
+        "322959441773066684378931328510379561920151618233830829003151632995094309504340882875873656864432256259918212890624",
+        "324410254534755104923600435861735427383626205947851018490960568350448942403823167247974991102287743740081787109375",
+        "326881068702469218925964536118128434845906159709072016495956079600970120982796984080331597414400000000000000000000",
+        "337288393597023035824734551164050875199496470056844373458259140413117716389526254447378915688112256259918212890624",
+        "344262452259350222266706163999240488407004266555053542094220493801876803440914003201501220044799999999999999999999",
+        "345728177904459560508541176334023423910223876399859930710613187977997756290811884152250091405647743740081787109375",
+        "347617309662996822672844513752475084535592963362132322721911463510466750089255382078513318493872256259918212890624",
+        "349153680925906278600193713032905377412046892934054796661545625462391693941530810904504155472207743740081787109375",
+        "355284680098948764319747846359466091456685994886591628818010754875339008910099764482419150061232256259918212890624",
+        "355472036346495270263347840816470984259937684124490030975938379833184932203751905123080678900047743740081787109375",
+        "357047663586630711343514282530189352813600457949358076729478445343836203732344602459248696983887743740081787109375",
+        "358030424050759706246139256166687721222238216264107774321434935690632341545821234263943328530767743740081787109375",
+        "358836681998381525395975156865885517246907503871564378656294340047911687109214463230957829456207743740081787109375",
+        "359032333497445994782062580542320021156042849722115097863539053877056054814403789792205896417279999999999999999999",
+        "369256284852677346192003591258175076577743580601993240552559999590019230799334207118511764930560000000000000000000",
+        "371941782639054349706031702904421110442881935197630929631956470964186469411337100682161717280432256259918212890624",
+        "372427465779984046153944268757969922687402853705790905759445433120316991830478951565659744501759999999999999999999",
+        "376628771230612996527190966824421753937940906414039308132237118973305270842433937853456775937712256259918212890624",
+        "377435029178234815677026867523619549962610194021495912467096523330584616405827166820471276863152256259918212890624",
+        "381783978919094750653946255729544391946502180969701822581765578389114201103437845346512923525120000000000000000000",
+        "388876778004556974828950129470408962926203309661072555002465558102599029310366309613590313697279999999999999999999",
+        "391187936524430951841946224632741451533944671945451171865392675846520956741374847760660571062607743740081787109375",
+        "391423556466358976877744606572883959784096193036216000023775554172502904378309832770612677836799999999999999999999",
+        "395520462878114966087372218283924317996883649611243678257952872878691888286665882743044686479359999999999999999999",
+        "405249220548018418581256470677025681768214514221555132467387656660775254968789106940383015731199999999999999999999",
+        "415275227006614371834059286542823199115220667424899246657795788667396164406769885211074903408640000000000000000000",
+        "416179346178739918912726180324070837152929046107601107063648014525905731402055115355542106963632256259918212890624",
+        "417612383299253287178936844318771518396799200115842492855841769157317262002980250129772688211632256259918212890624",
+        "425531848579227260479401398721687518593640207656072643539396263575528207544991324408305187553280000000000000000000",
+        "432368452293368058570884385901215244554488677089453732742846394579784516348002116508702935613439999999999999999999",
+        "435353558544409517338202613584232665780650348419456961336540188214462360958084356707108072948047743740081787109375",
+        "437015173846359024706332785316196493120105801852082078198781240147197049984945443904266495622832256259918212890624",
+        "441427181106183048609457717190165962430461214677348042355367869658666358801194769659093672296112256259918212890624",
+        "441433317217913851739861676993914595590137627190326692584668788413286425195952818876902214205440000000000000000000",
+        "450521661724284244553615708441938853834213776222932307139301224294011612220937402486103134731952256259918212890624",
+        "458049604954452626911781268944827979203464141818441362544767346642406867080133466196829001482239999999999999999999",
+        "458535498129769708243523201673975938708294990852189381570492650516205985675995601477121483702607743740081787109375",
+        "458560613672651235087446691474972322932617105833738265567491083374480168643516571537646400339632256259918212890624",
+        "460153927541918150337863543402272112366056851430336722911974749102135319955571946952536092868272256259918212890624",
+        "460887482277336744483920571262694529701177125827833001035045286970097275570930447587397525831679999999999999999999",
+        "464092927646525935900480690372568293622324978762555744494610380104261600942630595231189596897279999999999999999999",
+        "464418257099494935495748651402518041845114527522291633435704940509561221656709074142067446251519999999999999999999",
+        "464773487506262041789975286892414989773891126597004950785396829527943362940376079698884146003632256259918212890624",
+        "469836928614393397133644987235252252200917462367846304906723463687655313123255599278989766852272256259918212890624",
+        "470412767705687495509461642586573815832048827712728722933221459138948874114324609386218673962672256259918212890624",
+        "471994417182982784576910991085730282803311338569956702206019709867740663557499424561674720378880000000000000000000",
+        "481723309944955850277527176254820185668353881572313972170178512591388594153820776136121914490879999999999999999999",
+        "483709656990985458325135866644829107599705967933306213639821957781760392161730399718368996229119999999999999999999",
+        "486814957374619288997183665400719124044680698565431164270725943814476402659872720326686440161280000000000000000000",
+        "500445597404174473484589435041055956033182800400559222833067309937389435839290340461045675458559999999999999999999",
+        "500834950656833133536521091879131989454751455024437887961820612594472640377186160379037751738032256259918212890624",
+        "503056198994722949916658396040465839679622816746595714690997521350476653357428162436780408176640000000000000000000",
+        "503234522473721867936773844505629574912860488228492949641163682679407137252634764760941945192112256259918212890624",
+        "504545484658604564118742471636954763566882723677787184774955183403051710744620728267093384888319999999999999999999",
+        "505975804981803609691641747448670120528327660517470676112488262984819208591465667567183294627839999999999999999999",
+        "509953711070178414628714423486794743290631748143685808983919452769414672630499223374956037406720000000000000000000",
+        "516347066042861064745049713313283033029680219934813271878339834775147653490251834929642702110719999999999999999999",
+        "521281425071793579278196040033181612000359556145040193968200535558680754422180669009770064117759999999999999999999",
+        "530479405156445844748042863133641700067795248238310107779800075346821793329122417369412947116367743740081787109375",
+        "532235766673074714815658984974498875235328737427099977450511144288081904206567826702722469756592256259918212890624",
+        "539319322591706557531159621608575477835981075936735440467512713061008041318395636694064698490880000000000000000000",
+        "540647586862563433465415420800416227486834298955502832876541402587176909079215405196869719785807743740081787109375",
+        "546695438028518202550119885071562135983667306042612600953889585413537159991624880053445994741759999999999999999999",
+        "550395626680730622547812287079273046289952414709655407570718743050033238190030594330053402984112256259918212890624",
+        "554492533092486611757439898790313404502739871284683085804896061756222222098386644302485411626672256259918212890624",
+        "557114815277187169239752866060438214667723674624848266913474513140040773567895052944067495198720000000000000000000",
+        "571768766257030916972404358951863917343012297018277315251534734397099881507406749515845702746447743740081787109375",
+        "575875340465782052923489117421287546672460592460696217123656235630918863221574846211748692000432256259918212890624",
+        "579325736021706674603872427768201150518122594078259626874109538340259667153531914495454762794672256259918212890624",
+        "589455454086047853559655525549637968903989073606342565789873564406571544099995507589329127997440000000000000000000",
+        "601196397808519299800967947106972502643550596092488575364218167125704062813088050365639268761599999999999999999999",
+        "602510509032761068214304695833221581634049598504968196096261280755372092147069189259578608157007743740081787109375",
+        "606510456047424338704472689621135806388791599175639586390644011178548296986051571816169195470512256259918212890624",
+        "607250946771528465268248770001500705735731672294455392235835364485604276349494923839331924705280000000000000000000",
+        "609792083943916207480871487161054663029111812456149198217093219550557474404223889336241246699520000000000000000000",
+        "611963145073582281023786274436655075948096846079766685112627415333646928482053349706728468676272256259918212890624",
+        "612767442770884555438663971504539013045770062505179472804057673953931070437312611914414429306880000000000000000000",
+        "616839372113398125552582652209560015724888092480927535654296334275897330685780699447303598276272256259918212890624",
+        "617331049224397572634577370148210422875418958500442658160967514702107831249442485024590327939407743740081787109375",
+        "617507568344141353913590882180365025214151212525628789117435839393736319487716363036562208849920000000000000000000",
+        "622032225476138405594574552099098158610727351836969546499351392746995381395978378914363657420799999999999999999999",
+        "623390327313866581165816331908907128350970749195731040982648129387091555468429835701508171398832256259918212890624",
+        "638492953182968361656586221238332645493586500851628869834222891117302604303873626764409474908159999999999999999999",
+        "641649528230385349033682407215054853876697982824586118691830303885747572427004268934450024284159999999999999999999",
+        "643804586072692213471298290545145868342308228166586645281112896122872310735491857550177831517872256259918212890624",
+        "663675409125447183250331627744406820022399825384709620092085387405811987363070921620024088362672256259918212890624",
+        "664640413740311319264904895537271524309484983911067616416246121744163629318382186098902220177072256259918212890624",
+        "664947875196175255361709427955059207034183882190910083659431451862349542403186429126624019775152256259918212890624",
+        "670897988395862344875677122229532390712988950359180087876773326065461450896247589954590685298352256259918212890624",
+        "676211577906973050253557732133974333143953530959843990149542387323226434956015147502248723710287743740081787109375",
+        "678752715079360792466180449293528290437333671121537796130800242388179633010744112999158045704527743740081787109375",
+        "682291336580477384655216795543656262953440809730713721397670987522050499193883609672042864967680000000000000000000",
+        "684832473752865126867839512703210220246820949892407527378928842587003697248612575168952186961920000000000000000000",
+        "689307663545356871615835132868936529357022440622972766981962054494596275274455262439224828231679999999999999999999",
+        "693709216877718554513785055836992564057012273222460505038818152815244344852902998528391360020480000000000000000000",
+        "699619657076935079135483101306805313992690520628942240423484591464707242890936166756310444933120000000000000000000",
+        "703355740419668190702476414183229819054199524137486065552920211950215549290046516575212870009167743740081787109375"
+      ],
+      "residue_sha256": "4998a24a5903ed8a53b1fd6d81c142e5b7b3faa0bcddb8021ba48f799c90ff57",
+      "path_sha256": "cd4116df605171897487920576230e253718c70a97e45817b4e92dbaa168f645"
+    }
+  ]
+}

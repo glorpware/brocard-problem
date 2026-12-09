@@ -141,9 +141,12 @@ import Brocard.Geometry.PrimorialAbcClassification
 import Brocard.Geometry.PrimorialBlock
 import Brocard.Geometry.SharpPrimorialWindow
 import Brocard.Geometry.UniformPowerGap
+import Brocard.Models.AbcRootHeight
 import Brocard.Models.AnchorCriterion
+import Brocard.Models.AnchorSurvivorCertificate
 import Brocard.Models.BrownHeightOne
 import Brocard.Models.CofactorGap
+import Brocard.Models.CompositeLiftDigit
 import Brocard.Models.CompositeStep
 import Brocard.Models.CoprimeCofactorExists
 import Brocard.Models.DigitIdentity
@@ -151,8 +154,10 @@ import Brocard.Models.DigitsDistinct
 import Brocard.Models.DistantSigns
 import Brocard.Models.ExactSquareGap
 import Brocard.Models.ExactSquareSmallCofactor
+import Brocard.Models.ExceptionalEightLiftDigit
 import Brocard.Models.ExcludeMultiples
 import Brocard.Models.FourConsecutive
+import Brocard.Models.FourStepCounterexample
 import Brocard.Models.GapAttainedAtSix
 import Brocard.Models.LeastRoot
 import Brocard.Models.LeastRootMonotone

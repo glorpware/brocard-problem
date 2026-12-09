@@ -1,0 +1,24 @@
+R3 factorial-root transport targeted verification
+Date: 2026-12-09 UTC
+Lean: 4.24.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+Mathlib: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Compiler option: autoImplicit=false
+
+All five new source modules compiled using the pinned compiler and cached
+dependencies, with isolated build output. The final recompilation of the two
+files changed only to remove linter warnings, followed by AuditRootTransport.lean,
+completed with exit code 0 and the following output:
+
+'Brocard.RootTransport.anchor_survivor_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.RootTransport.composite_lift_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.RootTransport.root_height_bound_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.RootTransport.exceptional_eight_lift_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.RootTransport.four_step_counterexample_at_138' depends on axioms: [propext]
+
+Reproduction after a project build:
+  cd lean
+  lake env lean AuditRootTransport.lean
+
+Scope: this is the targeted transitive axiom audit. It does not replace the
+full-project build and AuditAll.lean, and it does not formally verify the Python
+enumerations or the minimality of target 138.

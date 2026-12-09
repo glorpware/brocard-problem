@@ -252,8 +252,10 @@ inside the factorial; small cases directly.
 
 Lean: `Brocard.RootTransport.composite_step`.
 
-- R3.17 (heuristic, scripts removed 2026-12-07): for N ≤ 110 every candidate path dies
-  within four steps of the anchor, except at the solutions. Nothing says this continues.
+- R3.17 (computed, reproduced and extended): every size-admissible nonsolution
+  candidate dies within four steps through target 137. The first failure is
+  target 138, with anchor 80 and death at 85. The explicit witness has its own
+  Lean statement. [Definitions, proofs and evidence](R-factorial-root-transport.md)
 - R3.18 (unreviewed): where the anchor lies, and what abc would imply.
 
 ## R4 Balanced splits

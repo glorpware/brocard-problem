@@ -1,0 +1,68 @@
+{
+  "schema": "brocard-root-transport-boundary-v1",
+  "method": "direct factorial factorization, extended Euclid, full Gray scan",
+  "residue_assignments_checked": 16777216,
+  "targets": [
+    {
+      "target": 135,
+      "anchor": 79,
+      "modulus_index": 83,
+      "complete_residue_count": 8388608,
+      "least_positive_root": "850484753663191765196851574657138975738087332090281780288503918004898039242298700712059281841880752256259918212890624",
+      "survives_four_steps": false
+    },
+    {
+      "target": 136,
+      "anchor": 79,
+      "modulus_index": 83,
+      "complete_residue_count": 8388608,
+      "least_positive_root": "850484753663191765196851574657138975738087332090281780288503918004898039242298700712059281841880752256259918212890624",
+      "survives_four_steps": false
+    },
+    {
+      "target": 137,
+      "anchor": 80,
+      "modulus_index": 84,
+      "complete_residue_count": 8388608,
+      "least_positive_root": "8824195153084505919819572064341221899743825966106073977512708946209619265752502587838332831614894079999999999999999999",
+      "survives_four_steps": false
+    },
+    {
+      "target": 138,
+      "anchor": 80,
+      "modulus_index": 84,
+      "complete_residue_count": 8388608,
+      "least_positive_root": "8824195153084505919819572064341221899743825966106073977512708946209619265752502587838332831614894079999999999999999999",
+      "survives_four_steps": true
+    }
+  ],
+  "witness": {
+    "target": 138,
+    "anchor": 80,
+    "x": "8824195153084505919819572064341221899743825966106073977512708946209619265752502587838332831614894079999999999999999999",
+    "first_death": 85,
+    "death_delay": 5,
+    "successive_quotient_remainders": [
+      [
+        81,
+        0
+      ],
+      [
+        82,
+        0
+      ],
+      [
+        83,
+        0
+      ],
+      [
+        84,
+        0
+      ],
+      [
+        85,
+        34
+      ]
+    ]
+  }
+}

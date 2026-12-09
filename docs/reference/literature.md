@@ -307,3 +307,29 @@ For task 14 (E1.6):
 - L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
+
+
+### Sources checked for factorial-index root transport (2026-12-09)
+
+- L11, Luca (2002), p.270, equation (4), was read again for the precise
+  ordinary abc quantifiers. R3.27 applies this hypothesis to consecutive
+  integers and formalizes the radical inequality; the lift classification
+  and finite lifetime results do not use abc.
+  [Original paper](https://hrcak.srce.hr/file/7833).
+- Formal Conjectures, `ABC.abc.variants.lt_constant_mul`, was read from its
+  source through the GitHub connection. The project continues to use the
+  explicit type `Brocard.AbcBound`, not the source's open conjecture as a
+  proved theorem.
+  [Source](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean).
+- Mathlib v4.24.0, commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`,
+  `ZMod.chineseRemainder` and the natural-number Chinese remainder
+  implementation were inspected for the canonical residue decomposition.
+  The complete factorial-index lift proof is in this repository's
+  [research note](../research/R3-root-transport-theory.md).
+  [Pinned source](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Data/ZMod/Basic.lean).
+
+Targeted searches for factorial congruence roots, Brocard and abc supplied
+context; no claim of mathematical novelty is made. The separate synthesis
+branch's prime-prefix results R3.19–R3.24 were read to avoid duplicating their
+scope. The contribution here is factorial-index transport, its exact finite
+lifetime experiment, and the certified failure of a four-step extrapolation.

@@ -81,7 +81,7 @@ Side findings and ideas not yet part of a claim. Entries are never deleted.
 | K55 | A lower bound for R*(n) at the exceptional indices | ChatGPT (AI) | The counting theorem handles almost all n; the rest is the problem |
 | K56 | A witness prime above n that 4m + 5 is not a square, for a solution m | ChatGPT (AI) | No prime up to n can witness it (G20) |
 | K57 | The behaviour of splits between the shrinking-band widths and gap 1, and at the critical constant of R4.4 | ChatGPT (AI) | Open on both sides |
-| K58 | Do unsuccessful root paths always die within a few steps of the anchor? | ChatGPT (AI) | Seen only up to N = 110 |
+| K58 | Do unsuccessful root paths always die within a bounded number of steps of the anchor? | ChatGPT (AI) | The constant four is refuted: first failure at target 138, anchor 80, death at 85 (R3.30–R3.31). Any larger uniform bound remains open. |
 | K59 | Search PaperLib's files for linear forms in logarithms, Burgess bounds, primes in progressions, Padé and Pell results | ChatGPT (AI) | Could replace outside inputs; not inspected |
 | K60 | An invariant of the 27-state machine that rules out halting | ChatGPT (AI) | A different shape of the same question |
 | K61 | Study 1!, 2!, 3!, … modulo p as an orbit of fractional linear maps | ChatGPT (AI) | Keeps the dependence that random-square models drop |
@@ -100,4 +100,9 @@ Side findings and ideas not yet part of a claim. Entries are never deleted.
 
 ## Discarded
 
-None yet.
+**Uniform four-step root-path extrapolation.** The finite pattern in R3.17
+holds through target 137 and fails at 138. The explicit candidate, exact
+factorial divisions, independent boundary scans, and Lean witness are recorded
+in [R3.30–R3.31](branches/R-factorial-root-transport.md). The candidate is below
+the target consecutive product and is not a Brocard solution. A larger bound
+or unbounded lifetimes require separate evidence.

@@ -176,12 +176,16 @@ import Brocard
 #print axioms Brocard.RootShift.upper_prime_from_odd_part
 #print axioms Brocard.RootShift.wilson_tail_quotient
 #print axioms Brocard.RootTransport.anchor_iff
+#print axioms Brocard.RootTransport.anchor_survivor_certificate
 #print axioms Brocard.RootTransport.brown_iff_height_one
+#print axioms Brocard.RootTransport.composite_lift_digit
 #print axioms Brocard.RootTransport.composite_step
 #print axioms Brocard.RootTransport.digit_identity
 #print axioms Brocard.RootTransport.distinct_prime_digits
+#print axioms Brocard.RootTransport.exceptional_eight_lift_digit
 #print axioms Brocard.RootTransport.exclude_multiples
 #print axioms Brocard.RootTransport.first_mono
+#print axioms Brocard.RootTransport.four_step_counterexample_at_138
 #print axioms Brocard.RootTransport.hit_iff_first_window
 #print axioms Brocard.RootTransport.hit_iff_height_one
 #print axioms Brocard.RootTransport.new_prime_digits
@@ -189,6 +193,7 @@ import Brocard
 #print axioms Brocard.RootTransport.old_digit
 #print axioms Brocard.RootTransport.plateau_height
 #print axioms Brocard.RootTransport.plateau_iff
+#print axioms Brocard.RootTransport.root_height_bound_of_abc
 #print axioms Brocard.RootTransport.survival_iff
 #print axioms Brocard.RootTransport.wilson_relation
 #print axioms Brocard.Sampling.dyadic_root_unique
