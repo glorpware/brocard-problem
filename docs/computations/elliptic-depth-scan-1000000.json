@@ -1,0 +1,25 @@
+{
+  "bound": 1000000,
+  "counts": {
+    "all": 78498,
+    "split": 39174,
+    "inert": 39320,
+    "small_exact": 4
+  },
+  "exceptions": [
+    [
+      211,
+      53,
+      2,
+      53
+    ]
+  ],
+  "columns": [
+    "p",
+    "rho_p",
+    "lambda_p",
+    "verified_annihilator"
+  ],
+  "depth_sha256": "e7cb95415dba8395dabf1e48e537266544c39482b9d10fcaaf0ee68cf4e02be4",
+  "hash_encoding": "ASCII p,lambda followed by newline, increasing primes"
+}
