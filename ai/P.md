@@ -6,3 +6,4 @@ Assume ordinary abc in project deductions: E1.1 gives finiteness; classification
 branch: branches/P-problem.md
 P3 formalized pairs_up_to_1000. P4 formalized pairs_up_to_100000: exact ordered pairs for n≤100000. Kernel checks 1000 blocks of 100 indices, ten blocks per check, with factorial residues and nonzero negative-square witnesses from 17 fixed primes p≡3 mod 4.
 P4.1 formalized modular_negative_square_excludes: f=n! mod M, p|M prime, p≡3 mod 4, p∤w and f+1+w²≡0 mod p imply ¬IsSolution n m.
+Proof obligations and research priorities: docs/brocard-proof-tree.md. R3.23 independently computed the adjacent 10000-index interval.

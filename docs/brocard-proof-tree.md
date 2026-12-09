@@ -1,0 +1,118 @@
+# A proof dependency tree for the Brocard–Ramanujan problem
+
+**What would finish the problem?** We know the exact answers through $n=100000$. This branch supplies a second, exact integer certificate through 110000. Proving a tail beginning at 110001 would finish the classification on this local evidence. Under the announced rational abc inequality there is also an explicit upper endpoint. The hard part is to cover the interval between these two results. This tree breaks the coverage problem into smaller, testable statements. It distinguishes a consequence that **must** hold if the conjecture is true from a stronger estimate that would be **enough** to prove it. [Certified lower range P4](../branches/P-problem.md#p4-proof) · [Announced upper bound E1.22](../branches/E-conditional-abc.md) · [Prior synthesis](conditional-synthesis.md)
+
+Write $F=n!$, $L=F+1$, $N=F/4$, $H=\lfloor(\sqrt{4N+1}-1)/2\rfloor$. Use these last two quantities for $n\ge4$. A Brown index has $L=m^2$. A *pointwise* obligation applies separately to each index. A *uniform* obligation supplies one argument on a specified range. [Published Berndt–Galway search](https://doi.org/10.1023/A:1009873805276)
+
+## The root and its alternatives
+
+```mermaid
+flowchart TD
+  Root["Only 4, 5 and 7"] --> Both{"Both ranges"}
+  Both --> Base["Through 100000: certified"]
+  Both --> Tail["Above 100000: exclude every index"]
+  Tail --> Each{"For each index, any one certificate"}
+  Each --> A["No small CRT root"]
+  Each --> B["No prescribed Pell unit"]
+  Each --> C["A prime detects nonsquareness"]
+  Each --> D["An unavoidable extra conductor prime"]
+  B --> B1["Local unit order exceeds the index bound"]
+  B --> B2["Quadratic order has a larger regulator"]
+  C --> C1["Negative quadratic character"]
+  C --> C2["Odd prime-factor multiplicity"]
+```
+
+Reading down asks what would discharge an obligation. Reading up gives implications. The four branches at the middle are **individually equivalent** to nonsquareness when stated exactly as below. Their more tractable children usually give only sufficient conditions. Different branches may cover different indices. An eventual estimate and a finite search must overlap. A positive-density family leaves its complement outstanding.
+
+| Parent obligation | Logical relation | Children and present evidence |
+|---|---|---|
+| Exact classification | Equivalent to both children | P4 settles $n\le100000$. R3.23 covers 100001–110000 independently. The next locally uncovered index is 110001. The separate published search reaches $10^9$. |
+| Tail, using the announced rational inequality | Sufficient conjunction | Set $T=2^{90}$ and $B=2^{T+1}/(T-96.213475204445)$. E1.29 excludes $n\ge B$ under that specific inequality. The remaining obligation with just these local certificates is $110001\le n<B$. Accepting the published search instead raises its lower end to $10^9+1$. Ordinary abc alone gives finiteness with no usable endpoint. |
+| Exclude one $n$ | Equivalent descriptions | (A) some prime-power prefix has least positive root above $H$. (B) no positive norm-one integer-coordinate unit of $\mathbb Z[\sqrt D]$ has coefficient $s$ when $F=Ds^2$, $D$ squarefree. (C) some prime occurs to odd order in $L$, equivalently some odd prime has $(L/p)=-1$. (D) every rational elliptic curve at the prescribed factorial $j$ has a bad prime above $n$. |
+| Cover an interval by several methods | Sufficient conjunction | Partition it or use overlapping sets with proved union equal to the interval. For each set supply a pointwise certificate or a theorem covering the whole set. Counts of certificates do not establish the union. |
+
+In (C), a nonsquare odd $L\equiv1\bmod 8$ has a nonprincipal quadratic character: the Chinese remainder theorem supplies a nonresidue class coprime to $L$, and Dirichlet's theorem supplies a prime in it. Reciprocity gives $(L/p)=-1$. Every prime $p\le n$ has residue $L\equiv1\bmod p$. This proves the unrestricted equivalence unconditionally. GRH bounds the least witness *once nonsquareness is known*; it does not supply that premise.
+
+The [upper-bound analysis](reducing-the-upper-bound.md) gives the two-sided limit of the single abc comparison, the same cutoff with every factorial prime above $n/2$ discarded, and the precise constants that would close each verified prefix.
+
+## A. Retain the height and discard most factorial primes
+
+1. **Exact gate.** Put $M(n,y)=\prod_{p\le y}p^{v_p(N)}$. Its least positive root $r$ of $r(r+1)\equiv0\pmod M$ must exceed $H$ for at least one cutoff $y$. At the full modulus $N$, a root at or below $H$ forces $r(r+1)=N$. This gives both directions.
+2. **Sufficient gate.** Stop at the first prime $p_0$ where $M-1>H$, or at one of its successors. Before $p_0$, $M-1$ itself supplies a root. For $M>1$ a second obstruction comes from $\omega(M)$ nested Chinese remainder idempotents: the least root is at most $\lfloor M/\omega(M)\rfloor$.
+3. **Arithmetic leaf.** For each nontrivial coprime split $uv=M$, bound the least positive residue $t$ of $-u^{-1}\bmod v$. The inequality $ut>H$ for *every* such split, and $M-1>H$, certifies exclusion. A single short residue at a proposed cutoff falsifies that cutoff for this index.
+4. **Measured and asymptotic evidence.** For the 994 nonsolutions from 4 through 1000, $p_0$ succeeds 912 times and its immediate successor succeeds in the other 82. Unconditionally every fixed multiplier below $e^{\gamma-1/2}=1.080275\ldots$ eventually gives a prefix too small to exclude a root at $y=c\sqrt n$. Ordinary abc gives $Y(n)=n^{1/2+o(1)}$ for the first successful cutoff. Under the **additional** Robert–Stewart–Tenenbaum refined abc upper bound, all sufficiently large indices need at most one extra prime, and only $O(X/\log X)$ in $[X,2X]$ can need it. The remaining task is a bound valid from a covered index. [Proofs, constants, data and exceptional-set count](../branches/R-prime-prefix-roots.md)
+
+**Turning this route into an interval proof.** A single prefix of $100001!/4$, using the 109 primes through 599, suffices for the entire interval $100001\le n\le110000$. The two choices of neighbour for each prime power are encoded in an integer lattice. A hypothetical root within the largest permitted height would give a nonzero vector of squared length at most 3,133. The supplied integer basis proves that every such vector has squared length at least 945,511,366. This rules out every assignment simultaneously and is independent of abc. An unrelated prime-witness calculation also excludes the 10,000 individual indices. This interval sits inside the published $10^9$ search; the new evidence tests the common-modulus method. [Interval certificate, proof and verifier](../branches/R-prime-prefix-roots.md#r323-one-short-vector-certificate-for-an-entire-interval)
+
+For fixed $1<b<2$, ordinary abc eventually permits a single modulus from the first factorial to cover $[x,\lfloor bx\rfloor]$ using primes only through $x^\alpha$ with $b/2<\alpha<1$. The same least-root test can never cover the endpoint $2x$ even with the full starting factorial. Thus covering the entire announced residual interval by a list of these certificates would require at least $2^{90}-104$ of them. The research target is a uniform lower bound on the shortest relevant vectors over a family of intervals. [Interval scale and ceiling](../branches/R-prime-prefix-roots.md#r324-the-maximum-interval-a-common-modulus-can-cover)
+
+A complementary gate **keeps smoothness and discards the height**. Here the previous two-prime result uses only the factorial powers of 2 and 3. A practical uniform limit on their contribution to repeated prime factors in consecutive $n$-smooth numbers would cover the tail. These two relaxations preserve different information, so failure of one at an index does not invalidate the other. [Two-prime obstruction](../branches/E-two-prime-obstruction.md)
+
+## B. Force a contradiction in the Pell index
+
+```mermaid
+flowchart TD
+  P["A hypothetical solution gives a Pell index k"] --> K["Upper bound k by integer height"]
+  P --> U["Every global unit returns to a scalar modulo s at k"]
+  U --> V["Compute its first scalar return modulo divisors of s"]
+  V --> J["Combine return orders by lcm"]
+  U --> T["Measure 2-adic and 3-adic depths"]
+  T --> J
+  K --> E["Contradiction if a forced divisor exceeds the bound"]
+  J --> E
+```
+
+1. **Necessary for a counterexample.** If $F=Ds^2$, a solution gives $m+s\sqrt D=\varepsilon^k$ for the least positive norm-one unit $\varepsilon>1$ of $\mathbb Z[\sqrt D]$. Chebyshev polynomials give a computable upper bound $k\le K$ using $F,D$ alone. In particular $K=O(\log n)$ asymptotically.
+2. **Sufficient exclusion.** Exhibit any integral, positive, norm-one unit $\gamma$ and $d\mid s$. Its first power that is scalar modulo $d$ has index dividing $k$. The least common multiple of orders from several moduli or several units also divides $k$. If it exceeds $K$, the index is excluded. At $n=10$ the moduli 16 and 9 force orders 2 and 3 for one nonfundamental unit. Either order fits $K=4$. Together they exclude the index.
+3. **Two prime-power leaves.** A solution forces $b_2\ge n/2-O(\log n)$ and $b_3\ge n/4-O(\log n)$ for **every** global unit, where $b_p$ is the $p$-adic valuation of the coefficient of $\sqrt D$ in its first scalar power modulo $p$. Only powers 1, 2 and 3 need inspection. Finding one unit violating the exact finite inequality suffices. Alternatively, for the fundamental unit $b_p$ is the first level at which two consecutive narrow class numbers in the $p$-power conductor tower agree. This gives an independent way to measure it.
+4. **Open leaves.** Construct suitable global units for the changing $D$, or bound when one of those class-number towers first stops growing. A solution with fundamental Pell index $k=1$ still has to satisfy these tests. An independent local unit chosen only in a residue ring need not satisfy them. [Proofs, worked certificates and class towers](../branches/A-pell-order-witnesses.md)
+
+### An exact class-number gate
+
+The same index is Brown exactly when $\mathbb Z[\sqrt F]$ is generated by a single unit. Its least totally positive unit then has logarithm $\operatorname{arsinh}\sqrt F$. Write $h^+(4F)$ for its narrow class number. The exact class number formula gives the statistic
+$$
+Z_n=\frac{h^+(4F)\operatorname{arsinh}\sqrt F}
+ {2\sqrt F\,L(1,\chi_{4F})}.
+$$
+At a solution $Z_n=1$. At any nonsolution $Z_n\le\operatorname{arsinh}(\sqrt F)/\operatorname{arsinh}(2\sqrt F)$. Thus measuring $Z_n$ by independent means with error less than half this separation distinguishes the two cases. The separation is asymptotic to $2\log 2/\log F$.
+
+Dirichlet GRH and removal of the Euler factors through $n$ confine the imprimitive $L$-value to $[1/2-o(1),2+o(1)]$ on the whole sequence. Hence a hypothetical unbounded sequence of Brown indices requires $h^+(4F)\log F/\sqrt F\ge2-o(1)$. This simpler necessary condition is useful for looking for contradictions. It has weaker resolution than the exact gate. Computing the class number by first evaluating the same Pell regulator merely returns the original test. [Quadratic orders, normalization and source theorems](../branches/E-factorial-orders.md)
+
+## C. Find an outside prime and prove it witnesses the index
+
+1. **Exact gate.** Either find a prime with odd valuation in $L$ or find a negative quadratic character of $L$. A prime dividing $L$ just once is a sufficient special case. The abc mass theorem for such primes is asymptotic. A single unconditional witness can settle an individual index.
+2. **Wilson leaf.** For $p=n+1+j$, test the fixed integer $W_j=j!(j!-(-1)^j)$ at $p$. There are two distinct directions of quantification. Varying $p$ for fixed $j$ studies many **different** factorial indices. Fixing $n$ and finding at least one $p$ covers that **one** index.
+3. **New positive result.** The 500 consecutive Wilson squareclasses at $8\le j\le507$ are independent unconditionally. The primes witnessing all 500 indices in $[p-508,p-9]$ therefore have prime density $2^{-500}$. Under ordinary abc, independence holds on every block of length $c\sqrt J$ beginning at sufficiently large $J$, for any fixed $c<2$. Neither gives coverage of all $n$. A pointwise signed-sum inequality in the branch note isolates the required change of quantifiers. [Wilson proofs and finite certificates](../branches/I-wilson-blocks.md)
+4. **Quadratic-probe leaf.** Moduli $n^2+c<(n+1)^2$ isolate at most one prime above $n$. Six shifts gave negative symbols at 1,855 of 1,960 tested indices. With the eight-offset Wilson test, the union covered 1,901. A uniform proof needs a growing or adaptive family, or a different route for the misses. Every fixed Wilson window combined with finitely many shifts of the form $a^4$ has an explicit infinite blind spot. This obstruction has a narrower hypothesis than the six-shift experiment. [Polynomial reduction, simultaneous obstruction and data](../branches/B-quadratic-probes.md)
+
+## D. Force an additional bad prime
+
+Write $L=dr^2$ with $d$ squarefree and $P_n=\prod_{p\le n}p$. For the prescribed rational $j_n=256(N+1)^3/N^2$, the least elliptic-curve conductor in its fibre is $P_n d^2$ for $n\ge8$. Thus $L$ is nonsquare precisely when every rational curve at that $j$ has an extra bad prime. A sufficient leaf would be a family-specific conductor or discriminant estimate incompatible with conductor $P_n$, using the prescribed local reduction at the old primes. If the argument begins by factoring $L$ to compute $d$, it already used the sought certificate. This route has an exact target but, among these four, the least evidence for a useful quantitative bound. [Conductor theorem and isogeny estimates](../branches/E-factorial-conductors.md)
+
+## Consecutive smooth neighbours with two prescribed powers
+
+Under the two-depth relaxation, at most four supporting primes are now classified for all heights and all indices. The split allocation is also classified with five primes. A separate exact test excludes every squarefree kernel in an explicit growing range. The full factorial product has all primes through $n$, so the remaining support sizes matter for Brocard. [Results, dependencies and next cases](prescribed-smooth-neighbours.md)
+
+## Which leaf to work on first?
+
+For the leading route there is now an inequality that can be attacked directly. For a block starting at $x$, choose a prime cutoff, a height ceiling for the block endpoint, and a rounding scale $T$ as in R3.23. With $d$ non-anchor prime powers, it suffices to find a basis of the exact congruence lattice whose leading Gram determinants satisfy
+$$
+D_i/D_{i-1}>d+(1+\lfloor d/2\rfloor)^2
+$$
+at every row, including a proof that the rows span the full lattice. A structural bound of this kind, with explicit constants on a sequence of overlapping intervals, could be combined with the small-index results. It is a stronger goal than needed: one exceptionally short vector can spoil the lattice test even when its coordinates cannot encode a prime-power assignment. A second line of attack is to eliminate just the short vectors with binary assignment coordinates. These alternatives pinpoint what to inspect when the next attempted basis fails.
+
+
+| Priority | Question to test | What progress would count |
+|---|---|---|
+| 1. Least roots on intervals | Can one certify all short Chinese remainder roots are absent using a single basis for an interval of indices? Can its length bound be proved uniformly from the factorial exponents? | An exact interval certificate is now available. A uniform lower bound on the relevant lattice lengths or on the residues of the actual binary splits would advance the proof. |
+| 2. Pell conductor towers | Can one certify an early plateau in the 2- or 3-power class-number tower, or exhibit a global unit with insufficient local depth? | One family covered by a construction independent of the original square test. The ramified case at 3 must be included. |
+| 3. Pointwise prime coverage | How often do outside-prime certificates from different methods cover the *same* index? Can a theorem cover the remaining indices? | A proved pointwise bound on a specified range, or a deterministic second method covering every miss there. The density of a sign pattern at a single prime answers a different question. |
+
+The exact gaps are useful for prioritizing experiments. Classification requires an argument for the worst surviving index. Finiteness, mean values, the absence of extra solutions in a bounded experiment, and a measure-zero exceptional set allow a single further solution. The first two priorities supply explicit numbers at which an individual certificate succeeds or fails.
+
+
+## Evidence and reproduction
+
+This expansion adds 18 claims to the registry, bringing its total to 701. The Gram and adjugate lattice verifiers use standard-library integer arithmetic. The optional LLL generator reproduced the archived basis byte for byte. The 500-row Wilson rank was checked by binary character elimination and by gcds with integer square tests. Two prefix implementations agreed at every index through 1000. The Pell checks covered 3,725 local order comparisons and 66 independent class-number transitions. The quadratic probe experiment comprised 11,760 comparisons.
+
+The pinned Python suite passed all 73 tests, including a regression test that rejects a long basis spanning only a proper sublattice. The registry checker reported zero errors and warnings. Lean 4.24.0 separately checked the signed common-factor implication for the Wilson rows, the partial-modulus exclusion and the Pell-index divisibility bound, using only standard axioms. The new asymptotic theorems and interval-certificate proof have written arguments with independent AI review. The full registered Lean audit for the preceding snapshot is recorded in the prior synthesis. [New Lean source](../lean/DependencyArithmetic.lean) · [Interval verifier](../scripts/arithmetic/prefix_lattice_certificate.py) · [Independent adjugate verifier](../scripts/arithmetic/prefix_lattice_dual.py) · [Previous full Lean verification](conditional-synthesis.md#verification) · [Claim registry](../INDEX.md)

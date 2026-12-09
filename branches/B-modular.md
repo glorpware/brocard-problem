@@ -1157,3 +1157,7 @@ N=1260=6²(6²−1), giving m=71. The finite-range conclusion combines
 the computed scan, the reconstruction proof and the modular check. B8.12
 already reported the same doubled-case survivor using an orientation filter.
 B8.5 and the unrestricted Brocard–Ramanujan conjecture remain open.
+
+The fixed-width asymptotic, logarithmic-width GRH estimate and individual GRH certificate are recorded in [B3.9–B3.11](B-witness-scales.md).
+
+[Quadratic Jacobi probes and simultaneous gaps](B-quadratic-probes.md)

@@ -38,9 +38,9 @@ D3 [heuristic] Pade; D3.1 conj
 D4 [heuristic] log forms
 D5 [heuristic] subspace
 E [heuristic] geometry
-E1 [heuristic] abc; .11–17 constants; .18–21 coupled powers; ai/E.md
+E1 [heuristic] abc; constants, powers, simple primes, 2+3; ai/E.md
 E2 [heuristic] S-unit
-E3 [heuristic] Frey
+E3 [heuristic] conductor
 E4 [heuristic] hyperell
 E5 [heuristic] norm forms
 F [heuristic] models
@@ -75,7 +75,7 @@ I1 [heuristic] sampling n or m
 I2 [heuristic] dilation models
 I3 [heuristic] local/prime sampling
 I4 [heuristic] coprime splits
-I5 [heuristic] I5.1 h 1e15<n<=1e15+1e4
+I5 [heuristic] I5.1 C 1e15<n<=1e15+1e4
 G14 [blocked] prime moduli only
 G15 [blocked] quartic density
 J [heuristic] n!+A=m^k; ai/J.md

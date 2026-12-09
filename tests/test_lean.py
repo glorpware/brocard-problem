@@ -24,6 +24,20 @@ def test_parse_axiom_report_reads_both_forms() -> None:
 
 
 ################################################################
+def test_parse_wrapped_axioms_without_accepting_an_incomplete_report() -> None:
+    """Lean line wrapping preserves every dependency, including a late sorryAx."""
+    output = """\
+'Brocard.incomplete' depends on axioms: [propext,
+'Brocard.complete' depends on axioms: [propext,
+ Classical.choice,
+ sorryAx]
+"""
+    report = parse_axiom_report(output)
+    assert report == {"Brocard.complete": ("propext", "Classical.choice", "sorryAx")}
+    assert judge_axioms(report["Brocard.complete"]) == "depends on sorry"
+
+
+################################################################
 def test_judge_axioms_accepts_only_the_standard_three() -> None:
     """sorry and new axioms are named in the reason."""
     assert judge_axioms(("propext", "Classical.choice", "Quot.sound")) is None
