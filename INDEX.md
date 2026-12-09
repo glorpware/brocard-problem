@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 36 |
-| computed | 29 |
-| heuristic | 333 |
+| computed | 30 |
+| heuristic | 338 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -183,6 +183,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A9.29**](branches/A-local-squareclasses.md) Dual Eisenstein classification of factorial kernels through 85 (`computed`)
     - [**A9.30**](branches/A-local-squareclasses.md) Quadratic class-number obstruction under ordinary abc (`heuristic`)
     - [**A9.31**](branches/A-local-squareclasses.md) Finite binary Fourier period and norm certificate (`heuristic`) — Lean: `Brocard.Packing.binary_fourier_certificate` (draft)
+    - [**A9.32**](branches/A-regulator-class-relations.md) Pointwise regulator packing from non-invariant principal ideals (`heuristic`)
+    - [**A9.33**](branches/A-regulator-class-relations.md) Uniform abc obstruction to short split class-group relations (`heuristic`)
+    - [**A9.34**](branches/A-regulator-class-relations.md) Radical deficit and fixed-prime valuation absorption under abc (`heuristic`)
+    - [**A9.35**](branches/A-regulator-class-relations.md) Additional fixed-prime restrictions at Pell index two (`heuristic`)
+    - [**A9.36**](branches/A-regulator-class-relations.md) Dual exact maximal-order regulator threshold scan through 1000 (`computed`)
+    - [**A9.37**](branches/A-regulator-class-relations.md) Scalar packing margins and finite stress tests (`heuristic`) — Lean: `Brocard.Packing.regulator_relation_margins` (draft)
   - [**A10**](branches/A-arithmetic.md) Squares near the root m (`heuristic`)
     - [**A10.1**](branches/A-arithmetic.md) Prime test for a shift (`formalized`) — Lean: `Brocard.RootShift.prime_excludes` (built)
     - [**A10.2**](branches/A-arithmetic.md) Shifts u²±1 pass every smooth modulus (`formalized`) — Lean: `Brocard.RootShift.factorial_simple_branch` (built)

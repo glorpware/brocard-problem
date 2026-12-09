@@ -343,3 +343,10 @@ For task 14 (E1.6):
 - Breuer and Punch, Quadratic Units and Cubic Fields, arXiv:2507.06579v2, Lemma 1.1 and Proposition 2.1 pp.1–2 reread on rendered pages. Eisenstein unit criterion and class-group/cubic-field connection. https://arxiv.org/pdf/2507.06579
 - Riccardo Bernardini (2026), Upper bounds on class numbers of real quadratic fields, Monatshefte für Mathematik 210, 371–392, equation (1) read in HTML, ordinary class number formula; no GRH estimate used. https://doi.org/10.1007/s00605-026-02202-5
 - Ian Petrow, Introduction to Analytic Number Theory, Theorem 10.3 p.77, statement and rendered page read (Siegel lower bound). https://www.homepages.ucl.ac.uk/~ucahpet/IANTnotes2018.pdf
+
+### Sources read for A9 regulator packing (2026-12-09)
+
+- Yoshihiko Yamamoto (1971), Real quadratic number fields with large fundamental units, Osaka J. Math. 8, 261–270, Theorem 3.1 p.265, rendered statement and proof setup inspected. https://doi.org/10.18910/5199
+- Clifford Reiter (1985), Effective lower bounds on large fundamental units of real quadratic fields, Osaka J. Math. 22, 755–765, Theorem 1.7 pp.756–757, rendered statement inspected. https://www.i-repository.net/contents/osakacu/sugaku/111F0000002-02204-7.pdf
+- Riccardo Bernardini (2026), Upper bounds on class numbers of real quadratic fields, Theorem 3 and Remark 5, HTML read for corrected Halter-Koch–Yamamoto hypotheses. https://doi.org/10.1007/s00605-026-02202-5
+- A9.32 proves a separate pointwise packing inequality directly in the logarithmic unit lattice; no priority or improvement-over-all-literature claim.

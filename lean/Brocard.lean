@@ -71,6 +71,7 @@ import Brocard.Arithmetic.PrimePowerPartition
 import Brocard.Arithmetic.ProgressionCapacityUpper
 import Brocard.Arithmetic.QuarticForm
 import Brocard.Arithmetic.RamifiedBudget
+import Brocard.Arithmetic.RegulatorRelationMargins
 import Brocard.Arithmetic.RemainingExponents
 import Brocard.Arithmetic.ResidualDigits
 import Brocard.Arithmetic.SharedDivisor

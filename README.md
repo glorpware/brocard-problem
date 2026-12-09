@@ -48,6 +48,18 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Regulator packing and short class relations (A9.32–A9.37).** A direct
+  written argument gives a pointwise regulator lower bound from any
+  non-conjugation-invariant principal integral ideal. Under abc, every
+  split-prime class relation in an admissible factorial field requires
+  logarithmic norm at least (0.1221446585−o(1))n, or (0.2698603854−o(1))n
+  at Pell index two. An independent radical-deficit inequality restricts
+  fixed-prime valuations of square cofactors. Two exact bounded unit
+  algorithms agree through n=1000, with Reg>16 log rad(n!) throughout
+  44..1000. No eventual short-relation or regulator-growth theorem is
+  asserted; written arguments await independent review and Lean build.
+  [Proofs and evidence](branches/A-regulator-class-relations.md)
+
 - **Local squareclasses and maximal-order obstruction (A9.25–A9.31).** A
   written unconditional argument gives H/8 ± 12√H counts for every 2-adic
   factorial squareclass on every interval of H indices, with a sharp error
