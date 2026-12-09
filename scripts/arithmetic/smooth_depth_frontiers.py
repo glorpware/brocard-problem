@@ -1,21 +1,35 @@
 """Find the exact joint region of retained factorial depths in smooth neighbours.
 
-The built-in Lehmer catalogue covers n<=42. --odd-table adds Luca--Najman's
-corrected data through 100. --twins200 runs a separately reported sample,
-whose completeness beyond 100 remains conjectural.
+The built-in Lehmer catalogue covers n<=42 and needs no file. --odd-table adds
+Luca--Najman's corrected data through 100 (claim T1.3). --twins200 runs a separately
+reported sample, whose completeness beyond 100 remains conjectural (claim T1.4):
+all200twins.txt of Mulder, Sterner and van Woerden, DOI 10.5281/zenodo.18234089.
+
+The downloaded tables are data and are not in the repository. Each of the two options
+without a path reads its file (oddsort.txt, all200twins.txt) from the folder named by
+the environment variable BROCARD_SMOOTH_PAIR_TABLES; when the variable is unset the
+folder is ../data/smooth-pair-tables relative to the repository root. With a path the
+option reads that file. A file is accepted only when its SHA-256 equals the recorded
+one. Standard library only.
 """
 
 import argparse
+import sys
 from fractions import Fraction
-from hashlib import sha256
 from math import factorial, gcd, isqrt
 from pathlib import Path
 
+# The sibling module is found in isolated mode (python3 -I) too.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from smooth_neighbour_profiles import (
+    ODD_TABLE_NAME,
     PRIMES_41,
     PRIMES_100,
+    TABLES_SETTING,
     extended_pairs,
     lehmer_pairs,
+    read_table,
+    tables_folder,
     valuations,
 )
 
@@ -23,6 +37,13 @@ type Point = tuple[Fraction, Fraction]
 type Entry = tuple[int, int, int, bool]
 type Corners = dict[Point, tuple[int, int]]
 TWINS_HASH = "fbc0a9ce238fa417834f6c7cae104864271a534e0928f49ad821799986f1808f"
+TWINS_NAME = "all200twins.txt"
+
+
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
 
 
 def factorial_depth(n: int, p: int) -> int:
@@ -123,18 +144,28 @@ def check_full_region(
             seen.add(key)
             modes = (0, 1 if same else 2) if v else (0,)
             for mode in modes:
-                assert any(
-                    (x == 1 or u * x.denominator <= a * x.numerator)
-                    and (y == 1 or v * y.denominator <= b * y.numerator)
-                    for x, y in expected[mode]
+                require(
+                    any(
+                        (x == 1 or u * x.denominator <= a * x.numerator)
+                        and (y == 1 or v * y.denominator <= b * y.numerator)
+                        for x, y in expected[mode]
+                    ),
+                    f"check failed: pair {lower} at n={n} is outside the region",
                 )
     for mode, region in enumerate(expected):
         for (x, y), (n, lower) in region.items():
             value = products[lower]
-            assert all(value % p for p in primes if p > n)
-            assert mode == 0 or value % 3 == 0
-            assert mode == 0 or (mode == 1) == (
-                gcd(lower, 6) == 6 or gcd(lower + 1, 6) == 6
+            require(
+                all(value % p for p in primes if p > n),
+                "check failed: corner witness is not n-smooth",
+            )
+            require(
+                mode == 0 or value % 3 == 0, "check failed: mode == 0 or value % 3 == 0"
+            )
+            require(
+                mode == 0
+                or (mode == 1) == (gcd(lower, 6) == 6 or gcd(lower + 1, 6) == 6),
+                "check failed: corner witness has the wrong allocation of 2 and 3",
             )
             a, b = 0, 0
             f = factorial(n) // 4
@@ -144,21 +175,21 @@ def check_full_region(
             while f % 3 == 0:
                 b += 1
                 f //= 3
-            assert (
+            require(
                 value % (2 ** ((x.numerator * a + x.denominator - 1) // x.denominator))
-                == 0
+                == 0,
+                "check failed: corner witness misses its 2-adic depth",
             )
-            assert (
+            require(
                 value % (3 ** ((y.numerator * b + y.denominator - 1) // y.denominator))
-                == 0
+                == 0,
+                "check failed: corner witness misses its 3-adic depth",
             )
 
 
 def read_twins(path: Path, known: dict[int, tuple[int, ...]]) -> dict[int, Entry]:
     """Validate the Zenodo file and compare its full 100-smooth subset."""
-    data = path.read_bytes()
-    if sha256(data).hexdigest() != TWINS_HASH:
-        raise ValueError("unexpected SHA-256 for all200twins.txt")
+    data = read_table(path, TWINS_HASH)
     rows = {}
     primes = tuple(
         n for n in range(2, 201) if all(n % d for d in range(2, isqrt(n) + 1))
@@ -172,8 +203,11 @@ def read_twins(path: Path, known: dict[int, tuple[int, ...]]) -> dict[int, Entry
             raise ValueError("nonsmooth input pair")
         cap = max(p for p, e in zip(primes, ex, strict=True) if e)
         rows[lower] = cap, ex[0], ex[1], lower % 6 in (0, 5)
-    assert len(rows) == 348865
-    assert {a for a, (cap, *_) in rows.items() if cap <= 100} == known.keys()
+    require(len(rows) == 348865, "check failed: len(rows) == 348865")
+    require(
+        {a for a, (cap, *_) in rows.items() if cap <= 100} == known.keys(),
+        "check failed: the 100-smooth subset differs from the smaller catalogue",
+    )
     return rows
 
 
@@ -198,17 +232,35 @@ def check_sample_fraction(rows: dict[int, Entry], common: Fraction) -> None:
     for lower in rows:
         n = max(101, next(p for p in reversed(primes) if lower % p in (0, p - 1)))
         product = lower * (lower + 1)
-        assert product % strict[n] != 0
+        require(product % strict[n] != 0, "check failed: product % strict[n] != 0")
         if product % weak[n] == 0:
             witnesses.append((n, lower))
-    assert witnesses == [(103, 5218275295232)]
+    require(
+        witnesses == [(103, 5218275295232)],
+        "check failed: witnesses == [(103, 5218275295232)]",
+    )
 
 
 def main() -> None:
     """Print the feasible corners and the suffixes' sharp common depth fraction."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--odd-table", type=Path)
-    parser.add_argument("--twins200", type=Path)
+    folder = tables_folder()
+    parser.add_argument(
+        "--odd-table",
+        type=Path,
+        nargs="?",
+        const=folder / ODD_TABLE_NAME,
+        help=f"add the 100-smooth catalogue; without a path, {ODD_TABLE_NAME} in the "
+        f"folder named by {TABLES_SETTING}",
+    )
+    parser.add_argument(
+        "--twins200",
+        type=Path,
+        nargs="?",
+        const=folder / TWINS_NAME,
+        help=f"run the 200-smooth sample; without a path, {TWINS_NAME} in the folder "
+        f"named by {TABLES_SETTING}",
+    )
     args = parser.parse_args()
     pairs = lehmer_pairs()
     primes = PRIMES_41

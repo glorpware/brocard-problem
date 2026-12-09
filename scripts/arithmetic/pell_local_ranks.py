@@ -3,6 +3,12 @@
 from math import lcm
 
 
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
+
+
 def valuation(value: int, prime: int) -> int:
     """Exponent of a prime in a positive integer."""
     exponent = 0
@@ -60,7 +66,7 @@ def main() -> None:
     three_cases = set()
     for x in range(2, 151):
         d, y = squarefree_split(x * x - 1)
-        assert x * x - d * y * y == 1
+        require(x * x - d * y * y == 1, "check failed: x * x - d * y * y == 1")
         seeds += 1
         three_cases.add(seed_depth(x, y, 3)[0])
         for two in range(5):
@@ -68,10 +74,16 @@ def main() -> None:
                 modulus = 2**two * 3**three
                 predicted = scalar_rank(x, y, two, three)
                 actual = direct_rank(x, y, d, modulus)
-                assert actual == predicted, (x, y, d, two, three, predicted, actual)
+                if actual != predicted:
+                    raise ValueError(
+                        f"rank formula gives {predicted}, direct iteration {actual}, "
+                        f"at x={x}, y={y}, d={d}, modulus 2^{two}*3^{three}"
+                    )
                 checks += 1
-    assert three_cases == {1, 2, 3}
-    assert seed_depth(5, 2, 3) == (3, 2)
+    require(three_cases == {1, 2, 3}, "check failed: three_cases == {1, 2, 3}")
+    require(
+        seed_depth(5, 2, 3) == (3, 2), "check failed: seed_depth(5, 2, 3) == (3, 2)"
+    )
     print(f"{checks} exact comparisons across {seeds} Pell units")
 
 

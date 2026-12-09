@@ -3,12 +3,22 @@
 Table A of D. H. Lehmer (1964), DOI 10.1215/ijm/1256067456, supplies the
 global height bound. This script independently enumerates up to that bound
 and checks every prime threshold against Table A before applying the filters.
-Supply --odd-table oddsort.txt for the corrected 100-smooth catalogue at
-https://web.math.pmf.unizg.hr/~fnajman/oddsort.txt . Its global completeness
-comes from the published computation and erratum, DOI 10.1090/S0025-5718-2013-02696-8.
+Without options the script replays the self-contained Lehmer range and needs no
+file. Claim T1.2 needs --odd-table, which adds the corrected 100-smooth catalogue
+oddsort.txt from https://web.math.pmf.unizg.hr/~fnajman/oddsort.txt . Its global
+completeness comes from the published computation and erratum,
+DOI 10.1090/S0025-5718-2013-02696-8.
+
+The downloaded tables are data and are not in the repository. --odd-table without a
+path reads oddsort.txt from the folder named by the environment variable
+BROCARD_SMOOTH_PAIR_TABLES; when the variable is unset the folder is
+../data/smooth-pair-tables relative to the repository root. --odd-table PATH reads
+another file. The file is accepted only when its SHA-256 equals ODD_TABLE_HASH.
+Standard library only.
 """
 
 import argparse
+import os
 from hashlib import sha256
 from math import factorial, gcd, isqrt, prod
 from pathlib import Path
@@ -32,6 +42,30 @@ TABLE_A = (
 PRIMES_41 = tuple(p for p, _, _ in TABLE_A)
 PRIMES_100 = (*PRIMES_41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97)
 ODD_TABLE_HASH = "035f2e7342d11bb86d4b7dacad611e7adb5601f8e5352a1e525e0646ad0f4380"
+# The setting that names the folder of the downloaded tables, and its default.
+TABLES_SETTING = "BROCARD_SMOOTH_PAIR_TABLES"
+REPOSITORY = Path(__file__).resolve().parents[2]
+DEFAULT_TABLES = REPOSITORY.parent / "data" / "smooth-pair-tables"
+ODD_TABLE_NAME = "oddsort.txt"
+
+
+def tables_folder() -> Path:
+    """Return the folder of the downloaded tables, from the setting or its default."""
+    return Path(os.environ.get(TABLES_SETTING) or DEFAULT_TABLES)
+
+
+def read_table(path: Path, expected_hash: str) -> bytes:
+    """Return the bytes of a downloaded table after checking its SHA-256."""
+    if not path.is_file():
+        msg = (
+            f"table {path} not found; set {TABLES_SETTING} to the folder that holds "
+            f"the downloaded tables, or pass the file's path"
+        )
+        raise SystemExit(msg)
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != expected_hash:
+        raise ValueError(f"unexpected SHA-256 for {path.name}")
+    return data
 
 
 def odd_smooth(limit: int) -> list[int]:
@@ -84,9 +118,7 @@ def extended_pairs(
     path: Path, lehmer: dict[int, tuple[int, ...]]
 ) -> dict[int, tuple[int, ...]]:
     """Verify the author-hosted file and compare the full 41-smooth subset."""
-    raw = path.read_bytes()
-    if sha256(raw).hexdigest() != ODD_TABLE_HASH:
-        raise ValueError("unexpected SHA-256 for oddsort.txt")
+    raw = read_table(path, ODD_TABLE_HASH)
     pairs = {}
     for line in raw.splitlines():
         x = int(line)
@@ -156,7 +188,14 @@ def check_by_divisibility(
 def main() -> None:
     """Verify the selected catalogue and report survivors of each relaxation."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--odd-table", type=Path)
+    parser.add_argument(
+        "--odd-table",
+        type=Path,
+        nargs="?",
+        const=tables_folder() / ODD_TABLE_NAME,
+        help=f"add the 100-smooth catalogue; without a path, {ODD_TABLE_NAME} in the "
+        f"folder named by {TABLES_SETTING}",
+    )
     parser.add_argument(
         "--cross-check",
         action="store_true",

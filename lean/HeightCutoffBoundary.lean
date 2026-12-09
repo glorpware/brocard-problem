@@ -1,7 +1,19 @@
 import Lean
 
-/-! Elementary power inequalities delimiting what one adjacent abc triple can
-exclude. The analytic primorial and Stirling bounds are separate written steps. -/
+/-! Auxiliary implications for claims E1.29 and E1.41.
+
+Plain statements: below the elementary height floor the trivial estimate F ≤ n^n
+cannot contradict the radical-free square bound (`radical_free_height_floor`, E1.29);
+a constant that already exceeds the whole slope-two right side makes every later
+slope weaker (`large_constant_dormant`, E1.29); the product bound transfers from
+radical R to radical tR (`transfer_adjacent_product`, E1.41). The analytic primorial
+and Stirling bounds are separate written steps.
+
+This file is a standalone check of auxiliary implications. It is not imported by
+`Brocard.lean`, so it is outside `lake build`, `Audit.lean`, `AuditAll.lean` and the
+project check, and no claim's `formalized` status rests on it. To compile it by
+hand, run `lake env lean HeightCutoffBoundary.lean` in the `lean` folder. The theorems are
+elementary steps; the claims named above have written proofs that use them. -/
 
 namespace Brocard.CutoffBoundary
 

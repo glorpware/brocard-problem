@@ -4,6 +4,12 @@ import argparse
 from math import gcd, isqrt, prod
 
 
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
+
+
 def primes_up_to(n: int) -> list[int]:
     """Generate primes for the smoothness certificates."""
     flags = bytearray(b"\x01") * (n + 1)
@@ -53,13 +59,20 @@ def scan(n: int, blocks: int, primorial: int) -> int:
     residues = (0, q - 1, r, q - 1 - r)
     # Independent CRT in the other direction, and a residue-pair coverage check.
     other = v * (-pow(v, -1, u) % u)
-    assert set(residues) == {0, q - 1, other, q - 1 - other}
-    assert {(j % u, j % v) for j in residues} == {
-        (0, 0),
-        (0, v - 1),
-        (u - 1, 0),
-        (u - 1, v - 1),
-    }
+    require(
+        set(residues) == {0, q - 1, other, q - 1 - other},
+        "check failed: the two CRT constructions give different classes",
+    )
+    require(
+        {(j % u, j % v) for j in residues}
+        == {
+            (0, 0),
+            (0, v - 1),
+            (u - 1, 0),
+            (u - 1, v - 1),
+        },
+        "check failed: the four classes do not cover the four residue pairs",
+    )
     for residue in residues:
         left = (u if residue % u == 0 else 1) * (v if residue % v == 0 else 1)
         right = q // left
@@ -68,8 +81,8 @@ def scan(n: int, blocks: int, primorial: int) -> int:
             if lower == 0:
                 continue
             x, y = lower // left, (lower + 1) // right
-            assert x * left == lower
-            assert y * right == lower + 1
+            require(x * left == lower, "check failed: x * left == lower")
+            require(y * right == lower + 1, "check failed: y * right == lower + 1")
             if peel(x, primorial) and peel(y, primorial):
                 raise ValueError(f"smooth pair in first calculation at n={n}, k={k}")
             if power_test(y, primorial) and power_test(x, primorial):

@@ -12,11 +12,13 @@ An unconditional consequence for a moving window is qualitative. For any integer
 
 ### I3.7 Independent consecutive rows under ordinary abc
 
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 only skimmed it; no step was found wrong and none was checked in full.
+
 **Plain statement:** Fix $0<c<2$. For all sufficiently large $J$, the $h$ Wilson squareclasses at $J\le j<J+h$ are independent for every $1\le h\le c\sqrt J$. For each such fixed block every sign pattern has prime density $2^{-h}$. In particular one prime can certify every one of the $h$ consecutive indices immediately corresponding to these offsets. For $c<\sqrt2$ each individual row also has a prime of multiplicity one occurring in no other row of the block.
 
 **Proof idea:** For either sign, the product $U_j$ of the primes occurring exactly once in $f_j$ has $\log U_j\sim j\log j$ under ordinary abc. E1.24 covers the plus sign. For the minus sign use $1+(j!-1)=j!$. With $P_j=\prod_{q\le j}q$, abc bounds $\operatorname{rad}(f_j)$ below by $(j!/K_\varepsilon)^{1/(1+\varepsilon)}/P_j$. The repeated-prime part is at most $(f_j/\operatorname{rad}(f_j))^2$. Take the upper limit of its relative log size and then let $\varepsilon$ decrease to zero. This proves the same limit on both parity subsequences, uniformly for $J\le j<J+h$ as $J\to\infty$. [E1.24 and its formalized plus-sign version](E-conditional-abc.md)
 
-For $i<j$, a common divisor of $f_i,f_j$ divides $j!/i!-(-1)^{j-i}$. Consequently $\log\gcd(f_i,f_j)\le |j-i|\log(J+h)+\log 2$. The signed cancellation is also checked in [standalone Lean](../lean/DependencyArithmetic.lean). Every prime in $U_j$ exceeds $j$. Removing those that can divide any factorial in the block costs at most $h\log(J+h)$ in log mass. To show a nonempty subset $S$ of the $W_i$ has nonsquare product, choose a median $j\in S$. If $m$ is a median of the entire block, then
+For $i<j$, a common divisor of $f_i,f_j$ divides $j!/i!-(-1)^{j-i}$. Consequently $\log\gcd(f_i,f_j)\le |j-i|\log(J+h)+\log 2$. The signed cancellation is also checked in a [standalone Lean file](../lean/DependencyArithmetic.lean), which compiles standalone with `lake env lean` (Lean 4.24.0, pinned Mathlib, 2026-12-09) and is not part of the build or the axiom audit. Every prime in $U_j$ exceeds $j$. Removing those that can divide any factorial in the block costs at most $h\log(J+h)$ in log mass. To show a nonempty subset $S$ of the $W_i$ has nonsquare product, choose a median $j\in S$. If $m$ is a median of the entire block, then
 $$
 \sum_{i\in S}|j-i|\le\sum_{i\in S}|m-i|\le\sum_{i=J}^{J+h-1}|m-i|=\lfloor h^2/4\rfloor.
 $$

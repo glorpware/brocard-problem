@@ -1,8 +1,19 @@
 import Lean
 
-/-! Integer certificate behind the exclusion of bounded exponents in a
-two-dimensional congruence lattice. The analytic input and finite prime
-enumerations in the research note are separate. -/
+/-! Auxiliary implication for claim T1.15; the exponent-box exclusions of T1.14,
+T1.20 and T1.21 use the same step.
+
+Plain statement: in a two-dimensional lattice of covolume d, a point whose
+determinants with both basis rows are multiples of d and smaller than d in absolute
+value is the zero point (`exclude_lattice_box`). This is the integer step of the
+exponent-box exclusion. The analytic input and the finite prime enumerations are
+separate.
+
+This file is a standalone check of auxiliary implications. It is not imported by
+`Brocard.lean`, so it is outside `lake build`, `Audit.lean`, `AuditAll.lean` and the
+project check, and no claim's `formalized` status rests on it. To compile it by
+hand, run `lake env lean SmoothDepthLattice.lean` in the `lean` folder. The theorems are
+elementary steps; the claims named above have written proofs that use them. -/
 
 namespace Brocard.SmoothDepth
 

@@ -33,9 +33,11 @@ For the upper bound, put $S=M/\operatorname{rad}(M)$. If $M\mid B=a(a+1)$ then $
 $$
 S^{1+\varepsilon}<K_\varepsilon b^{1+2\varepsilon}.
 $$
-The radical costs only $\log\operatorname{rad}(M)\le y\log y=o(n)$ at $y=n^\alpha$, $0<\alpha<1$. If $a\le H$, compare the preceding inequality at $b\le H+1$. The left and right coefficients on $n\log n$ are $(1+\varepsilon)\alpha$ and $(1+2\varepsilon)/2$. For $1/2<\alpha<1$, first fix a small enough positive $\varepsilon$ to make the former larger, then let $n$ grow. For larger $\alpha$ use monotonicity. For any specified numerical $K_j$ at exponent $1+1/(j+1)$, the exact integer test $S^{j+2}\ge K_j^{j+1}(H+1)^{j+3}$ certifies exclusion as well. [The rational abc normalization](E-conditional-abc.md)
+The radical costs only $\log\operatorname{rad}(M)\le y\log y=o(n)$ at $y=n^\alpha$, $0<\alpha<1$. If $a\le H$, compare the preceding inequality at $b\le H+1$. The left and right coefficients on $n\log n$ are $(1+\varepsilon)\alpha$ and $(1+2\varepsilon)/2$. For $1/2<\alpha<1$, first fix a small enough positive $\varepsilon$ to make the former larger, then let $n$ grow. For larger $\alpha$ use monotonicity. For any specified numerical $K_j$ at exponent $1+1/(j+1)$, the exact integer test $S^{j+2}\ge K_j^{j+1}(H+1)^{j+3}$ certifies exclusion as well; with the constants $K_j$ of E1.43 that exclusion is conditional on E1.43. [Statement and source of E1.43](E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality)
 
 ### R3.21 A sharp constant under a stronger error estimate
+
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 only skimmed it and did not open Robert, Stewart and Tenenbaum's Conjecture A.
 
 **Plain statement:** Suppose the adjacent triples $1+a=b$ satisfy
 $$
@@ -84,7 +86,7 @@ At each $n\ge100001$, choose a short prefix and consider every proper split $uv=
 
 ### R3.23 One short-vector certificate for an entire interval
 
-**Plain statement:** There is no positive $a\le H(110000)$ such that $M(100001,599)\mid a(a+1)$. Therefore every one of the 10,000 indices $100001\le n\le110000$ is a nonsolution. The prefix contains 109 prime powers and divides every $n!/4$ on the interval. This certificate uses only integer arithmetic for verification. The interval adjoins P4's Lean-certified range and lies inside the published search range. [Verifier](../scripts/arithmetic/prefix_lattice_certificate.py) · [Integer basis](../scripts/arithmetic/prefix_basis_100001_110000.json)
+**Plain statement:** There is no positive $a\le H(110000)$ such that $M(100001,599)\mid a(a+1)$. Therefore every one of the 10,000 indices $100001\le n\le110000$ is a nonsolution. The prefix contains 109 prime powers and divides every $n!/4$ on the interval. This certificate uses only integer arithmetic for verification. The interval adjoins P4's Lean-certified range and lies inside the published search range. [Verifier](../scripts/arithmetic/prefix_lattice_certificate.py) · [Integer basis](../docs/data/r3-prefix-basis-100001-110000.json)
 
 **Proof idea:** Fix a prefix $M$, a height bound $H$, and $Q=H+1$. Choose an integer $T\ge2$ with $TQ\le M$. Write $M$ as the product of $d+1$ pairwise coprime prime-power blocks. Reserve the first block. For each of the remaining blocks let $e_i\in[0,M)$ be the CRT idempotent that is one on that block and zero on all others. Set $w_i$ to the nearest integer to $T e_i/M$.
 
@@ -108,7 +110,7 @@ $$
 $$
 This proves the stated uniform absence, a stronger assertion than checking the 10,000 factorials individually. The integer basis was obtained by LLL reduction of the rows $(\mathbf e_i,w_i)$ and $(0,\ldots,0,T)$. The verifier recomputes the factorial blocks, height, rounded weights, membership, covolume and every determinant ratio. LLL is needed only to discover a certificate. Run `python scripts/arithmetic/prefix_lattice_certificate.py`. The basis file has SHA-256 `0f872a3d15513380ea55d04cf630a45468086f91e8600027dff04575b27e08fb`. [Lenstra–Lenstra–Lovász, 1982](https://doi.org/10.1007/BF01457454) · [Bareiss, integer-preserving elimination](https://www.ams.org/mcom/1968-22-103/S0025-5718-1968-0226829-0/S0025-5718-1968-0226829-0.pdf)
 
-To discover a certificate for another interval, use the optional generator with fpylll 0.6.4 and cysignals 1.13.1. It takes both endpoints, a prime cutoff and an optional scale, reduces the integer lattice, and writes an output basis only after independent exact verification succeeds. A larger cutoff may help an inconclusive search. The following command regenerates the archived example in a separate file without changing project dependencies. [Optional generator](../scripts/arithmetic/generate_prefix_lattice.py)
+To discover a certificate for another interval, use the optional generator with fpylll 0.6.4 and cysignals 1.13.1. fpylll is not an approved tool in this workspace: the command below downloads it and needs the owner's approval first, and without the package the generator stops with a message. Verifying the committed certificate needs only the standard library. It takes both endpoints, a prime cutoff and an optional scale, reduces the integer lattice, and writes an output basis only after independent exact verification succeeds. A larger cutoff may help an inconclusive search. The following command regenerates the archived example in a separate file without changing project dependencies. [Optional generator](../scripts/arithmetic/generate_prefix_lattice.py)
 
 ```sh
 uv run --no-project --with fpylll==0.6.4 --with cysignals==1.13.1 \
@@ -133,4 +135,4 @@ Indeed $\log(H_u+1)=(b/2)x(\log x+\log b-1)+o(x)$. The floor error in $\log M$ i
 
 For $x\ge4$ let $U(x)$ be the largest integer $u\ge4$ with $r(x,x)>H_u$, whenever this set is nonempty. The preceding result makes it nonempty for all sufficiently large $x$ under abc. At $u=2x$, write $N=x!/4$. Since $(2x)!\ge(x!)^2$, the positive integer $N-1$ satisfies $(N-1)N\le(2x)!/4$. Every prefix of modulus $M>1$ also has the positive root $M-1\le N-1$. Thus $U(x)<2x$ unconditionally whenever it exists. Taking $b$ up to two below proves $U(x)/x\to2$ under ordinary abc.
 
-**Consequence for the dependency tree.** Even a sequence of individually perfect common-modulus interval certificates, each starting from its first factorial, cannot jump from $x$ past $2x-1$. Covering every index from 100001 to the announced endpoint $B-1$, $B=2^{2^{90}-88}$, by such consecutive certificates would require at least $\lceil\log_2(B/100001)\rceil=2^{90}-104$ certificates. A uniform theorem about intervals would avoid listing them. Other kinds of certificate can have different limits. [Tree and proposed next steps](../docs/brocard-proof-tree.md)
+**Consequence for the dependency tree.** Even a sequence of individually perfect common-modulus interval certificates, each starting from its first factorial, cannot jump from $x$ past $2x-1$. Covering every index from 100001 to the endpoint $B-1$, $B=2^{2^{90}-88}$, of E1.22 (which is conditional on E1.43 at $j=0$), by such consecutive certificates would require at least $\lceil\log_2(B/100001)\rceil=2^{90}-104$ certificates. A uniform theorem about intervals would avoid listing them. Other kinds of certificate can have different limits. [Tree and proposed next steps](../docs/brocard-proof-tree.md)

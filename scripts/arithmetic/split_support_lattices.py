@@ -4,6 +4,12 @@ import argparse
 from math import isqrt
 
 
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
+
+
 def primes(limit: int) -> list[int]:
     """List primes at least five by the sieve of Eratosthenes."""
     sieve = bytearray([1]) * (limit + 1)
@@ -44,8 +50,11 @@ def discrete_log(
         t += digit * unit
         if digit:
             value = value * (inverse if digit == 1 else inverse_square) % modulus
-    assert value == 1
-    assert pow(generator, t, modulus) == q * q % modulus
+    require(value == 1, "check failed: value == 1")
+    require(
+        pow(generator, t, modulus) == q * q % modulus,
+        "check failed: pow(generator, t, modulus) == q * q % modulus",
+    )
     return t
 
 
@@ -61,10 +70,15 @@ def shortest_squared_norm(t: int, order: int) -> int:
             first = second
         multiple = (2 * (x * z + y * w) + first) // (2 * first)
         if multiple == 0:
-            assert abs(x * w - y * z) == order
-            assert (x + t * y) % order == 0
-            assert (z + t * w) % order == 0
-            assert 2 * abs(x * z + y * w) <= first
+            require(
+                abs(x * w - y * z) == order, "check failed: abs(x * w - y * z) == order"
+            )
+            require((x + t * y) % order == 0, "check failed: (x + t * y) % order == 0")
+            require((z + t * w) % order == 0, "check failed: (z + t * w) % order == 0")
+            require(
+                2 * abs(x * z + y * w) <= first,
+                "check failed: 2 * abs(x * z + y * w) <= first",
+            )
             return first
         z -= multiple * x
         w -= multiple * y
@@ -82,7 +96,10 @@ def check_exponent_box(t: int, order: int, cap: int) -> None:
         prev_den, den = den, quotient * den + prev_den
         if den > cap:
             break
-        assert abs(num * order - den * t) > cap
+        require(
+            abs(num * order - den * t) > cap,
+            "check failed: abs(num * order - den * t) > cap",
+        )
 
 
 def certify(prime: int, precision: int, limit: int, cap: int) -> tuple[int, int, int]:
@@ -96,7 +113,7 @@ def certify(prime: int, precision: int, limit: int, cap: int) -> tuple[int, int,
     for q in candidates:
         t = discrete_log(q, prime, generator, modulus, table)
         norm = shortest_squared_norm(t, order)
-        assert norm > 2 * cap**2
+        require(norm > 2 * cap**2, "check failed: norm > 2 * cap**2")
         check_exponent_box(t, order, cap)
         smallest = min(smallest, (norm, q))
     print(
@@ -108,27 +125,37 @@ def certify(prime: int, precision: int, limit: int, cap: int) -> tuple[int, int,
 
 def main() -> None:
     """Verify the four-prime lemma or the two orientations for five primes."""
-    if not __debug__:
-        raise RuntimeError("The interval and lattice certificates require assertions.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--five-prime", action="store_true")
     args = parser.parse_args()
     if args.five_prime:
-        assert certify(3, 112, 6_000_000, 10**22) == (
-            412847,
-            165041155334547261491815488654846960225852259017,
-            5080267,
+        require(
+            certify(3, 112, 6_000_000, 10**22)
+            == (
+                412847,
+                165041155334547261491815488654846960225852259017,
+                5080267,
+            ),
+            "check failed: the counts and least norm differ from the recorded ones",
         )
-        assert certify(2, 190, 13_000_000, 10**22) == (
-            849250,
-            81796700878473276309675339760979079540294344265652,
-            12276359,
+        require(
+            certify(2, 190, 13_000_000, 10**22)
+            == (
+                849250,
+                81796700878473276309675339760979079540294344265652,
+                12276359,
+            ),
+            "check failed: the counts and least norm differ from the recorded ones",
         )
     else:
-        assert certify(3, 97, 4_000_000, 10**19) == (
-            283144,
-            7031480541544319530434007597211141409850,
-            549737,
+        require(
+            certify(3, 97, 4_000_000, 10**19)
+            == (
+                283144,
+                7031480541544319530434007597211141409850,
+                549737,
+            ),
+            "check failed: the counts and least norm differ from the recorded ones",
         )
     print(
         "Both the Gauss and continued-fraction certificates exclude the exponent box."

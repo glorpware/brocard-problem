@@ -5,3 +5,4 @@ T3 Bhargava geometric-progression factorial = GL order for prime powers. T3.1 fo
 F4.1 published: Carlitz comparison; see ai/F.md.
 T1.2: corrected 100-smooth catalogue, two factorial valuations allow only 4…8; support+band+height+exact v₂ only 4,5,7.
 T1.3 onward: complete small-support and squarefree-kernel subfamilies for consecutive smooth integers with factorial depths; local Pell indices, independent exponent lattices, joint depth regions and remaining cases. See docs/prescribed-smooth-neighbours.md.
+T1 h, await referee: .12 (GRH), .16, .18, .19, .22, .23 (split-allocation half of old .13; Yu's bound unread). Explicit parts of .9, .16, .17 need E1.43.

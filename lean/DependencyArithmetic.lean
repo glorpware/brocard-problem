@@ -1,7 +1,19 @@
 import Lean
 
-/-! Integer implications used in the dependency tree. These declarations are
-standalone and use no assumption about abc or Dirichlet L-functions. -/
+/-! Auxiliary implications for claims I3.7, R3.19 and A6.37.
+
+Plain statements: a common divisor of two signed shifts divides the signed product
+between them (`shared_signed_factor`, used for the Wilson rows of I3.7); a partial
+modulus with no root inside the height window excludes an exact hit
+(`partial_root_excludes`, the certificate of R3.19); a divisor forced into a positive
+Pell index cannot exceed the bound on that index (`index_witness_excludes`, A6.37).
+They use no assumption about abc or Dirichlet L-functions.
+
+This file is a standalone check of auxiliary implications. It is not imported by
+`Brocard.lean`, so it is outside `lake build`, `Audit.lean`, `AuditAll.lean` and the
+project check, and no claim's `formalized` status rests on it. To compile it by
+hand, run `lake env lean DependencyArithmetic.lean` in the `lean` folder. The theorems are
+elementary steps; the claims named above have written proofs that use them. -/
 
 namespace Brocard.DependencyArithmetic
 

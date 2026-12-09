@@ -1,9 +1,19 @@
 """Check local Pell depths against narrow class numbers counted by reduced forms."""
 
+import sys
 from itertools import pairwise
 from math import gcd, isqrt
+from pathlib import Path
 
+# The sibling module is found in isolated mode (python3 -I) too.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pell_local_ranks import seed_depth
+
+
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
 
 
 def narrow_class_number(discriminant: int) -> int:
@@ -58,7 +68,10 @@ def main() -> None:
                 narrow_class_number(4 * d * prime ** (2 * j)) for j in range(1, 5)
             ]
             for j, (current, following) in enumerate(pairwise(values), start=1):
-                assert following == (prime if j < depth else 1) * current
+                require(
+                    following == (prime if j < depth else 1) * current,
+                    "check failed: following == (prime if j < depth else 1) * current",
+                )
                 comparisons += 1
             if d in (6, 7, 70):
                 print(f"D={d}, p={prime}, depth={depth}, h+(levels 1..4)={values}")

@@ -19,11 +19,10 @@ The relaxed $\{2,3\}$ test leaves false positives at 6 and 8. At $n=6$ the lower
 
 **Reproduction and completeness.** Lehmer’s Table A gives both the number of positive pairs and the largest lower member for prime bounds up to 41. Independent enumeration through that maximum found all 869 41-smooth pairs, with largest lower member $63{,}927{,}525{,}375$. At bound 100, the corrected Luca–Najman catalogue of odd $x$ satisfying $P^+(x^2-1)<100$ supplies $a=(x-1)/2$. Its 13,374 entries are distinct. The script verifies the published input hash, factors every $a(a+1)$, compares its complete 41-smooth subset with the enumeration, then applies each filter with integer arithmetic. A second implementation uses divisibility by a product of allowed prime powers and independent gcd, height and residue tests. All eleven complete candidate sets agreed at each of the 97 indices (1,297,278 index–pair combinations). Its largest lower member is $9{,}591{,}468{,}737{,}351{,}909{,}375$. Completeness above 41 uses the published computation and its erratum. [Lehmer, Table A](https://doi.org/10.1215/ijm/1256067456) · [Luca–Najman](https://doi.org/10.1090/S0025-5718-2010-02381-6) · [Erratum](https://doi.org/10.1090/S0025-5718-2013-02696-8) · [Author’s odd-solution table](https://web.math.pmf.unizg.hr/~fnajman/oddsort.txt)
 
-Run `python3 scripts/arithmetic/smooth_neighbour_profiles.py` for the self-contained check through 41. For the complete second run:
+Run `python3 scripts/arithmetic/smooth_neighbour_profiles.py` for the self-contained check through 41. The complete second run needs the author's table `oddsort.txt` (115,529 bytes, retrieved 2026-12-09). It is data and is kept outside the repository: in `../data/smooth-pair-tables` beside the checkout, or in the folder named by the environment variable `BROCARD_SMOOTH_PAIR_TABLES`. The script refuses a file whose SHA-256 differs from the recorded one.
 
 ```sh
-curl -fsSL https://web.math.pmf.unizg.hr/~fnajman/oddsort.txt -o /tmp/brocard-oddsort.txt
-python3 scripts/arithmetic/smooth_neighbour_profiles.py --cross-check --odd-table /tmp/brocard-oddsort.txt
+python3 scripts/arithmetic/smooth_neighbour_profiles.py --cross-check --odd-table
 ```
 
 The SHA-256 of the table is `035f2e7342d11bb86d4b7dacad611e7adb5601f8e5352a1e525e0646ad0f4380`. Outside these ranges the smoothness bound can admit new primes and new pairs. The analytic result E1.25 supplies eventual exclusion for the two-prime test under ordinary abc. Its first effective bound is far above the table. [Enumeration and filters](../scripts/arithmetic/smooth_neighbour_profiles.py) · [Two-prime obstruction](E-two-prime-obstruction.md)

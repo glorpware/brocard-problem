@@ -19,6 +19,8 @@ For a polynomial depending only on $F$ with fixed nonzero evaluation at $-1$, th
 
 ### B3.13 Simultaneous gaps for linear and quadratic probes
 
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 confirmed the two factorization identities and the divisibility argument. It did not open Harman's Theorem 1.1 (doi:10.1007/s00013-007-2404-z), on which the positive-density paragraph rests.
+
 **Plain statement:** Every fixed Wilson window together with any finite set of positive fourth-power shifts misses infinitely many indices, even before taking characters.
 
 **Proof idea:** Factor every quadratic probe on one progression of square indices and force the larger factors to be composite.

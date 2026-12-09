@@ -1,11 +1,17 @@
-"""Verify the factorial-prefix certificate using the exact dual basis."""
+"""Verify the factorial-prefix certificate using the exact dual basis.
+
+Standard library only, and no code shared with prefix_lattice_certificate.py. Without
+an argument it verifies the committed certificate of claim R3.23,
+docs/data/r3-prefix-basis-100001-110000.json.
+"""
 
 import argparse
 import json
 from math import factorial, isqrt, prod
 from pathlib import Path
 
-DEFAULT_BASIS = Path(__file__).with_name("prefix_basis_100001_110000.json")
+REPOSITORY = Path(__file__).resolve().parents[2]
+DEFAULT_BASIS = REPOSITORY / "docs" / "data" / "r3-prefix-basis-100001-110000.json"
 
 
 def require(condition: bool, message: str) -> None:

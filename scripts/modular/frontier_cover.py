@@ -4,9 +4,13 @@ Run this script directly. Trial division verifies primality, then Jacobi symbols
 certify the interval. No certificate files or factorial tables are required.
 """
 
+import sys
 from itertools import combinations
 from math import isqrt
+from pathlib import Path
 
+# The sibling module is found in isolated mode (python3 -I) too.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bounded_witnesses import jacobi, sieve_primes
 
 BASE = 10**15
@@ -29,17 +33,21 @@ OFFSETS = (
 )
 
 
-def coverage(prime: int) -> int:
-    """Return a bitset; bit i certifies that (BASE + i + 1)! + 1 is nonsquare."""
-    covered = bytearray((COUNT + 7) // 8)
+def coverage(prime: int, base: int = BASE, count: int = COUNT) -> int:
+    """Return a bitset; bit i certifies that (base + i + 1)! + 1 is nonsquare.
+
+    The prime must exceed base; only indices n with base < n <= base + count and
+    n < prime are tested.
+    """
+    covered = bytearray((count + 7) // 8)
     tail = 1
     # j = p - n - 1. Wilson gives n! * j! = (-1)^(j+1) modulo p.
-    for j in range(prime - BASE - 1):
+    for j in range(prime - base - 1):
         n = prime - j - 1
-        if n <= BASE + COUNT:
+        if n <= base + count:
             sign = -1 if j % 2 == 0 else 1
             if jacobi(tail * (tail + sign), prime) == -1:
-                index = n - BASE - 1
+                index = n - base - 1
                 covered[index // 8] |= 1 << (index % 8)
         tail = tail * (j + 1) % prime
     return int.from_bytes(covered, "little")

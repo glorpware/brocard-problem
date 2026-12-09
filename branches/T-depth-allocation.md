@@ -5,11 +5,13 @@ $$S n-2\log n-3\log2-\log3\le\log D\le S n.$$
 
 ### T1.17 Same-side allocation admits a much smaller explicit abc constant
 
-**Plain statement:** If $B$ is $n$-smooth and the powers of 2 and 3 divide the same neighbour, the standing rational abc bound gives $n<17\log_2K_4$, where $K_j=2^{2^{2^{12j+90}}}$. The earlier bound for an unrestricted allocation was $70\log_2K_8$. Thus all candidates left between these bounds have opposite allocations.
+**Plain statement:** This bound is conditional on [E1.43](E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality) at $j=4$: the explicit rational abc inequality with exponent $1+1/5$ and constant $K_4$, where $K_j=2^{2^{2^{12j+90}}}$. It was announced without a published proof, the released archive states it with a proof placeholder, and this project assumes it. Under it, if $B$ is $n$-smooth and the powers of 2 and 3 divide the same neighbour, then $n<17\log_2K_4$. The earlier bound for an unrestricted allocation was $70\log_2K_8$ (E1.40, conditional on E1.43 at $j=8$). Thus, under E1.43, all candidates left between these bounds have opposite allocations.
 
-**Proof idea:** Same-side allocation implies $D\le b$. At $j=4$ and $c=1.00000075$ the adjacent triple gives $\log b\le\log K_4+(6/5)\vartheta(n)<\log K_4+(6/5)cn$. At $n\ge2^{20}$ the displayed digit error costs less than $0.00004n$. Since $S>1.24245$ and $1.24245-0.00004-1.2c>\log2/17$, the bound follows. Smaller $n$ satisfy it immediately. With $j=3$ the slope $5/4$ already exceeds $S$. [Platt–Trudgian, Corollary 2](https://research-information.bris.ac.uk/files/70486800/Skewestheta8.pdf#page=2)
+**Proof idea:** Same-side allocation implies $D\le b$. At $j=4$ and $c=1.00000075$, E1.43 applied to the adjacent triple gives $\log b\le\log K_4+(6/5)\vartheta(n)<\log K_4+(6/5)cn$. At $n\ge2^{20}$ the displayed digit error costs less than $0.00004n$. Since $S>1.24245$ and $1.24245-0.00004-1.2c>\log2/17$, the bound follows. Smaller $n$ satisfy it immediately. With $j=3$ the slope $5/4$ already exceeds $S$. [Platt–Trudgian, Corollary 2](https://research-information.bris.ac.uk/files/70486800/Skewestheta8.pdf#page=2)
 
 ### T1.18 Which primes are missing, and which can repeat?
+
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 only skimmed it; no step was found wrong and none was checked in full.
 
 **Plain statement:** Fix $c>0$ and allow the largest prime divisor of $B$ to be as large as $y=cn$. Put $P_y=\prod_{p\le y}p$ and $X=B/(R D/6)$. This last integer counts all prime powers beyond those forced in the excess by $2,3$. Under ordinary abc, uniformly along such pairs as $n\to\infty$,
 $$
@@ -24,6 +26,8 @@ $$
 Use the prime number theorem for $y=cn$, take the upper limit for fixed $\epsilon$, and then send $\epsilon$ to zero. A missing prime in the test interval costs its log in $m$; a prime occurring at least twice there costs at least its log in $x$ once $\alpha n>3$. Subtract this joint budget from the prime weight of the interval. At the boundary, $\log R,\log E$ and $\log b$ all equal $Sn+o(n)$ for $E=B/R$: the first two follow from the budget, the third from $ab=RE$ and $a=b-1$. The radical under the neighbour carrying both powers then has log weight $o(n)$ and the other neighbour has $Sn+o(n)$. In the split case the neighbour carrying 2 has radical log weight $(\log3)n/2+o(n)$ and the neighbour carrying 3 has $(\log2)n+o(n)$. Indeed the valuation excess of each neighbour differs from its forced contribution by at most $x$ and an absolute constant.
 
 ### T1.19 A two-prime member forces large reduced exponents
+
+**Review state:** `heuristic`. The written argument awaits a completed referee pass. The pass of 2026-12-09 did not open Drmota and Spiegelhofer's Theorem 1.2 (arXiv:2501.00850) or Stewart's Theorem 1.1; the deduction from Stewart's bound as quoted here looked sound.
 
 **Plain statement:** Suppose an $n$-smooth consecutive pair has one member $x=2^u3^v$ which carries both prescribed factorial depths, so $u\ge A=v_2(n!/4)$ and $v\ge B=v_3(n!)$. Put $h=\gcd(u,v)$. Unconditionally, for every fixed $0<\delta<1/104$, for all sufficiently large $n$,
 $$

@@ -2,6 +2,15 @@
 
 The working precision is fixed-point 10^-32 for every outward-rounded bound.
 Only scalar integer logarithms call Decimal.ln, which is correctly rounded.
+
+Without options the script uses the standard library only; this is the one method
+that stands for the constants of claim E1.30 at the frontier 10^9.
+
+THE OPTION --gmp-check NEEDS A PACKAGE OUTSIDE THE STANDARD LIBRARY: gmpy2 (GMP and
+MPFR). It is not a dependency of this project and is not an approved tool in the
+workspace; installing it needs the owner's approval. With the option and without the
+package the script stops at once with a message. A second method in the standard
+library is an open task.
 """
 
 import argparse
@@ -9,9 +18,21 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 from importlib import import_module
 from math import isqrt, prod
+from types import ModuleType
 from typing import NamedTuple
 
 SCALE = 10**32
+MISSING_GMPY2 = (
+    "height_threshold.py --gmp-check needs the gmpy2 package, which is not installed. "
+    "It is not an approved tool in this workspace. Run the script without --gmp-check "
+    "for the standard-library computation."
+)
+
+
+def require(condition: bool, message: str) -> None:
+    """Stop with an error when a verification fails, also under python -O."""
+    if not condition:
+        raise ValueError(message)
 
 
 class Interval(NamedTuple):
@@ -111,7 +132,10 @@ def window_minimum(frontier: int, power: int) -> int:
         ratios.append(ratio)
     if frontier == 10**9 and power == 4:
         # Earlier positions also exceed the first at every smaller slope.
-        assert all(r > ratios[0] for r in ratios[1:8])
+        require(
+            all(r > ratios[0] for r in ratios[1:8]),
+            "check failed: all(r > ratios[0] for r in ratios[1:8])",
+        )
     minimum = min(ratios)
     if ratios.count(minimum) != 1:
         raise ValueError("the minimum is attained more than once")
@@ -136,9 +160,17 @@ def decimal_threshold(n: int, power: int, theta: Interval, logfact: Interval) ->
     return decade
 
 
+def load_gmpy2() -> ModuleType:
+    """Return the gmpy2 module, or stop with a clear message when it is missing."""
+    try:
+        return import_module("gmpy2")
+    except ImportError as error:
+        raise SystemExit(MISSING_GMPY2) from error
+
+
 def gmp_decade(n: int, power: int, primorial: int) -> tuple[int, int]:
     """Independently enclose the threshold using GMP and directed MPFR operations."""
-    gmp = import_module("gmpy2")
+    gmp = load_gmpy2()
     shift = max(0, primorial.bit_length() - 256)
     leading = primorial >> shift
     with gmp.context(precision=256, round=gmp.RoundDown):
@@ -170,7 +202,8 @@ def main() -> None:
     if frontier < 100_000:
         parser.error("the 210-step transfer proof below uses frontier >= 100000")
     results = {}
-    gmp = import_module("gmpy2") if args.gmp_check else None
+    # Fail before any work when the optional package is missing.
+    gmp = load_gmpy2() if args.gmp_check else None
     for power in (2, 3, 4):
         n = window_minimum(frontier, power)
         if n not in results:
@@ -180,7 +213,8 @@ def main() -> None:
         theta, logfact, primorial = results[n]
         exponent = decimal_threshold(n, power, theta, logfact)
         if gmp is not None:
-            assert primorial is not None
+            if primorial is None:
+                raise ValueError("the GMP primorial was not computed")
             # Independent relative comparisons using products from the window origin.
             primes = [p for p in range(frontier + 1, frontier + 211) if gmp.is_prime(p)]
             ratios = [

@@ -1,13 +1,21 @@
-"""Verify short-root exclusion on a factorial interval with integer arithmetic."""
+"""Verify short-root exclusion on a factorial interval with integer arithmetic.
+
+Standard library only. Without an argument it verifies the committed certificate of
+claim R3.23, docs/data/r3-prefix-basis-100001-110000.json.
+"""
 
 import argparse
 import json
+import sys
 from math import factorial, isqrt, prod
 from pathlib import Path
 
+# The sibling module is found in isolated mode (python3 -I) too.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prefix_root_cutoffs import factorial_blocks, primes_through
 
-DEFAULT_BASIS = Path(__file__).with_name("prefix_basis_100001_110000.json")
+REPOSITORY = Path(__file__).resolve().parents[2]
+DEFAULT_BASIS = REPOSITORY / "docs" / "data" / "r3-prefix-basis-100001-110000.json"
 
 
 def require(condition: bool, message: str) -> None:
