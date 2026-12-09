@@ -1,0 +1,190 @@
+{
+  "command": "python3 scripts/arithmetic/exceptional_prime_lifting.py --start 32 --through 100000",
+  "complete_rows_sha256": "72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913",
+  "row_columns": [
+    "n",
+    "p",
+    "norm_pass",
+    "third_digit_pass",
+    "full_lift_pass",
+    "a_valuation",
+    "normalized_unit",
+    "least_shift_witness",
+    "first_obstruction_exponent"
+  ],
+  "schema_version": 1,
+  "scope": "Necessary-condition candidates only. A least shift witness q is recorded only when q <= n; it has (-p/q)=(-p-2/q)=-1. A nonzero full-lift survivor admits all further p-adic lifts. There is no assertion of a global integer solution.",
+  "script": "scripts/arithmetic/exceptional_prime_lifting.py",
+  "source_sha256": "3b50e7f39ad0bf80815cd25fa364f0b88e1866fa861fc36d4504f6a6005ec62e",
+  "summaries": {
+    "extension_after_20000": {
+      "complete_rows_sha256": "f013934f6f2c91bbd7b35dff70ef85f883c89243e4ceaa59f996c75ba39f55a6",
+      "full_lift_survivors_already_obstructed_by_A10_1": 591,
+      "least_A10_1_witness_histogram": {
+        "101": 2,
+        "103": 1,
+        "11": 573,
+        "13": 352,
+        "17": 457,
+        "19": 307,
+        "23": 250,
+        "29": 170,
+        "31": 136,
+        "37": 98,
+        "41": 86,
+        "43": 93,
+        "47": 40,
+        "53": 39,
+        "59": 43,
+        "61": 30,
+        "67": 14,
+        "7": 547,
+        "71": 12,
+        "73": 8,
+        "79": 5,
+        "83": 6,
+        "89": 6,
+        "97": 3
+      },
+      "maximum_least_A10_1_witness": 103,
+      "new_exclusions_beyond_A10_1": 0,
+      "range_inclusive": [
+        20001,
+        100000
+      ],
+      "rejection_modulus_exponents": {
+        "3": 1611,
+        "4": 1
+      },
+      "singular_pairs": [
+        {
+          "a_valuation": 1,
+          "first_obstruction_exponent": 4,
+          "full_lift_pass": false,
+          "least_shift_witness": 19,
+          "n": 42565,
+          "norm_pass": false,
+          "normalized_unit": 21896,
+          "p": 31357,
+          "third_digit_pass": true
+        }
+      ],
+      "third_digit_rejections_after_norm": 536,
+      "third_digit_rejections_already_obstructed_by_A10_1": 536,
+      "wilson_and_norm_and_full_lift_pairs": 591,
+      "wilson_and_norm_and_third_digit_pairs": 591,
+      "wilson_and_norm_pairs": 1127,
+      "wilson_indices": 3210,
+      "wilson_pairs": 3278,
+      "wilson_pairs_without_A10_1_witness": 0
+    },
+    "full": {
+      "complete_rows_sha256": "72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913",
+      "full_lift_survivors_already_obstructed_by_A10_1": 797,
+      "least_A10_1_witness_histogram": {
+        "101": 2,
+        "103": 3,
+        "107": 3,
+        "11": 763,
+        "13": 466,
+        "17": 585,
+        "19": 394,
+        "23": 328,
+        "29": 223,
+        "31": 182,
+        "37": 124,
+        "41": 124,
+        "43": 118,
+        "47": 57,
+        "53": 53,
+        "59": 45,
+        "61": 40,
+        "67": 19,
+        "7": 747,
+        "71": 12,
+        "73": 8,
+        "79": 7,
+        "83": 9,
+        "89": 6,
+        "97": 8
+      },
+      "maximum_least_A10_1_witness": 107,
+      "new_exclusions_beyond_A10_1": 0,
+      "range_inclusive": [
+        32,
+        100000
+      ],
+      "rejection_modulus_exponents": {
+        "3": 2119,
+        "4": 1
+      },
+      "singular_pairs": [
+        {
+          "a_valuation": 1,
+          "first_obstruction_exponent": 4,
+          "full_lift_pass": false,
+          "least_shift_witness": 19,
+          "n": 42565,
+          "norm_pass": false,
+          "normalized_unit": 21896,
+          "p": 31357,
+          "third_digit_pass": true
+        }
+      ],
+      "third_digit_rejections_after_norm": 720,
+      "third_digit_rejections_already_obstructed_by_A10_1": 720,
+      "wilson_and_norm_and_full_lift_pairs": 797,
+      "wilson_and_norm_and_third_digit_pairs": 797,
+      "wilson_and_norm_pairs": 1517,
+      "wilson_indices": 4238,
+      "wilson_pairs": 4326,
+      "wilson_pairs_without_A10_1_witness": 0
+    },
+    "historical_1001_20000": {
+      "complete_rows_sha256": "80ae50b2b605cddb3f641a2373a04bac63899354cec4bb4906807cb06a947315",
+      "full_lift_survivors_already_obstructed_by_A10_1": 188,
+      "least_A10_1_witness_histogram": {
+        "103": 2,
+        "107": 3,
+        "11": 175,
+        "13": 106,
+        "17": 118,
+        "19": 85,
+        "23": 74,
+        "29": 53,
+        "31": 45,
+        "37": 23,
+        "41": 30,
+        "43": 25,
+        "47": 17,
+        "53": 12,
+        "59": 2,
+        "61": 10,
+        "67": 5,
+        "7": 186,
+        "79": 2,
+        "83": 3,
+        "97": 5
+      },
+      "maximum_least_A10_1_witness": 107,
+      "new_exclusions_beyond_A10_1": 0,
+      "range_inclusive": [
+        1001,
+        20000
+      ],
+      "rejection_modulus_exponents": {
+        "3": 476
+      },
+      "singular_pairs": [],
+      "third_digit_rejections_after_norm": 169,
+      "third_digit_rejections_already_obstructed_by_A10_1": 169,
+      "wilson_and_norm_and_full_lift_pairs": 188,
+      "wilson_and_norm_and_third_digit_pairs": 188,
+      "wilson_and_norm_pairs": 357,
+      "wilson_indices": 965,
+      "wilson_pairs": 981,
+      "wilson_pairs_without_A10_1_witness": 0
+    }
+  },
+  "verification": "Two independent algorithms agree on every complete row"
+}

@@ -48,6 +48,10 @@ import Brocard
 #print axioms Brocard.ExactMultiplier.factorial_impostor
 #print axioms Brocard.ExactMultiplier.gap
 #print axioms Brocard.ExactMultiplier.sharp_at_six
+#print axioms Brocard.ExceptionalPrime.exceptional_displacement_valuation
+#print axioms Brocard.ExceptionalPrime.exceptional_factorial_expansion
+#print axioms Brocard.ExceptionalPrime.exceptional_nonsingular_lifts
+#print axioms Brocard.ExceptionalPrime.lower_square_third_digit
 #print axioms Brocard.FactorialWindow.kernel_square_mod_multiple
 #print axioms Brocard.FactorialWindow.normalize_quadratic_window
 #print axioms Brocard.FactorialWindow.offset_square_mod

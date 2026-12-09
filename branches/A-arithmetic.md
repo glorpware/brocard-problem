@@ -776,6 +776,12 @@ Lean: `Brocard.LowerGap.lower_square_linear`.
 - A10.22 (heuristic): for other shifts, |c| + 1 grows at least like n^(1/10) by Linnik's
   theorem; under the extended Riemann hypothesis log|c| grows like √n.
 
+A10.23–A10.31 give the [complete exceptional-prime local criterion](A-exceptional-prime-lifting.md),
+its finite residue images, singular obstruction depths and a two-method comparison
+through n = 100000. The finite counts in A10.21 are reproduced there; its separate
+density-zero assertion remains heuristic. Existing A10.1 tests already exclude every
+candidate in the new comparison.
+
 ## A11 Factorials at n, 2n, 4n, …
 
 ### A11.1 Parities are binary digits

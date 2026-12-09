@@ -25,6 +25,10 @@ import Brocard.Arithmetic.DyadicDigits
 import Brocard.Arithmetic.DyadicSumBound
 import Brocard.Arithmetic.EffectivePellOddMassMargin
 import Brocard.Arithmetic.ExactValuationInterval
+import Brocard.Arithmetic.ExceptionalExpansion
+import Brocard.Arithmetic.ExceptionalNonsingular
+import Brocard.Arithmetic.ExceptionalThirdDigit
+import Brocard.Arithmetic.ExceptionalValuation
 import Brocard.Arithmetic.ExplicitCubicMassMargin
 import Brocard.Arithmetic.ExplicitExponentMargin
 import Brocard.Arithmetic.ExplicitOddPrimeBound
