@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "claim": "K4.4",
+  "range": {
+    "first": 1,
+    "last": 1000000
+  },
+  "event": "exists integer j>=0: abs(b**j-factorial(n)) <= delta*factorial(n)",
+  "endpoint_convention": "closed; rational tolerances are exact",
+  "bases": [
+    2,
+    3
+  ],
+  "tolerances": [
+    "1/10000",
+    "1/1000",
+    "1/100",
+    "1/20",
+    "1/10",
+    "1/4",
+    "1/2",
+    "3/4"
+  ],
+  "indicator_comparisons": 16000000,
+  "mismatches": 0,
+  "exact_integer_control_through": 256,
+  "stream_encoding": "one uint16 little endian per n; bit=8*base_index+tolerance_index",
+  "methods": {
+    "cumulative": {
+      "description": "Outward ln(k) enclosures summed in exact fixed-point integers",
+      "decimal_precision": 40,
+      "scale": "100000000000000000000000000000000",
+      "final_log_interval_width_numerator": 1000001,
+      "fallbacks": [
+        [
+          2,
+          2,
+          1,
+          10000
+        ],
+        [
+          2,
+          2,
+          1,
+          1000
+        ],
+        [
+          2,
+          2,
+          1,
+          100
+        ],
+        [
+          2,
+          2,
+          1,
+          20
+        ],
+        [
+          2,
+          2,
+          1,
+          10
+        ],
+        [
+          2,
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    "stirling": {
+      "description": "Independent direct four-term Stirling enclosure with signed remainder",
+      "decimal_precision": 40,
+      "anchor": 128,
+      "remainder_bound": "0 < R(n) < 1/(1188*n**9)",
+      "max_log_interval_width": "1.763523473341144E-22",
+      "fallbacks": [
+        [
+          2,
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          3,
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "snapshots": [
+    {
+      "n": 1000,
+      "counts": {
+        "base_2": [
+          2,
+          6,
+          36,
+          159,
+          286,
+          740,
+          1000,
+          1000
+        ],
+        "base_3": [
+          1,
+          2,
+          9,
+          88,
+          176,
+          448,
+          1000,
+          1000
+        ],
+        "joint_2_3": [
+          1,
+          1,
+          1,
+          10,
+          45,
+          330,
+          1000,
+          1000
+        ]
+      },
+      "cumulative_sha256": "255cdac684349b558ede4148abdf6928622c21eae144b32387321798b8179009",
+      "stirling_sha256": "255cdac684349b558ede4148abdf6928622c21eae144b32387321798b8179009"
+    },
+    {
+      "n": 10000,
+      "counts": {
+        "base_2": [
+          4,
+          21,
+          289,
+          1463,
+          2894,
+          7394,
+          10000,
+          10000
+        ],
+        "base_3": [
+          1,
+          12,
+          174,
+          881,
+          1775,
+          4643,
+          10000,
+          10000
+        ],
+        "joint_2_3": [
+          1,
+          1,
+          9,
+          137,
+          507,
+          3467,
+          10000,
+          10000
+        ]
+      },
+      "cumulative_sha256": "65025c6f9d60029f4f9744ecf72dc017f8d4e8a3f546f4bb4614487bf2f32824",
+      "stirling_sha256": "65025c6f9d60029f4f9744ecf72dc017f8d4e8a3f546f4bb4614487bf2f32824"
+    },
+    {
+      "n": 100000,
+      "counts": {
+        "base_2": [
+          30,
+          253,
+          2919,
+          14418,
+          29019,
+          73885,
+          100000,
+          100000
+        ],
+        "base_3": [
+          18,
+          163,
+          1752,
+          8940,
+          18074,
+          46469,
+          100000,
+          100000
+        ],
+        "joint_2_3": [
+          1,
+          1,
+          55,
+          1340,
+          5253,
+          34235,
+          100000,
+          100000
+        ]
+      },
+      "cumulative_sha256": "88f65bf481293b3ed86564ecc7249d1b9817587a613c049bf101584b6ca805c1",
+      "stirling_sha256": "88f65bf481293b3ed86564ecc7249d1b9817587a613c049bf101584b6ca805c1"
+    },
+    {
+      "n": 1000000,
+      "counts": {
+        "base_2": [
+          271,
+          2865,
+          28843,
+          144209,
+          289359,
+          737264,
+          1000000,
+          1000000
+        ],
+        "base_3": [
+          182,
+          1847,
+          18261,
+          90821,
+          182010,
+          464652,
+          1000000,
+          1000000
+        ],
+        "joint_2_3": [
+          1,
+          4,
+          517,
+          13322,
+          52876,
+          342377,
+          1000000,
+          1000000
+        ]
+      },
+      "cumulative_sha256": "f24045dda7cf0e52a2cd292c90f0523e029bfb3d7aed27c86d353d0cf8b701fd",
+      "stirling_sha256": "f24045dda7cf0e52a2cd292c90f0523e029bfb3d7aed27c86d353d0cf8b701fd"
+    }
+  ],
+  "legacy_ten_percent_counts": {
+    "n": 1000000,
+    "base_2": 289359,
+    "base_3": 182010,
+    "joint_2_3": 52876
+  },
+  "python_version": "3.14.6",
+  "source_sha256": {
+    "k4_common.py": "fb2df2cfd5faa89e094fed3c4c494051c1969a976eb2fd00c8ee2d0a0af3367d",
+    "k4_cumulative.py": "4d4fa6d6834a10f1371a7e009154812a6fffecd647b3f3fb0c74fde36e39a2f7",
+    "k4_stirling.py": "7fd592d425919735e394541edaa49b9746b4443e6ed2dc79a54f75e03ef29b22",
+    "k4_verify.py": "c20e7988dab8c75eedd000088582aa407638099b5b159ee42c61df54ac618aee"
+  }
+}

@@ -85,11 +85,171 @@ These use the published estimates of J3.5, which were not read.
 Draw n uniformly and ask whether some b^j lies within d·n! of n!. This is a statement about
 relative size; a fixed shift like +1 corresponds to d = 1/n!, far below its reach.
 
-- K4.1 (unreviewed): the limit is min(1, log((1+d)/(1−d))/log b). For b = 2, d = 0.1: 28.95%.
-- K4.2 (unreviewed): error O(N^(−1/3)).
-- K4.3 (unreviewed): bases 2 and 3 are independent in the limit.
-- K4.4 (heuristic, scripts removed 2026-12-07): 289359 of the first million factorials are
-  within 10% of a power of 2.
+The December 9, 2026 research pass supplies reviewed written proofs, restores
+the finite computations, and separates independence between bases from
+dependence between consecutive indices. All K4 results here are unconditional.
+[Analytic proofs](../docs/research/K4-factorial-phase-laws.md) ·
+[Block laws and correlations](../docs/research/K4-adjacent-correlations.md) ·
+[Verification scope](../docs/research/K4-verification.md)
+
+### K4.1 Fixed relative tolerance (derived)
+
+Plain statement: fix a real base $b>1$. Uniformly for $0\le d<1$, the number of
+$1\le n\le N$ with some integer $j\ge0$ satisfying $|b^j-n!|\le d n!$ is
+
+$$
+N\min\!\left(1,\frac{\log((1+d)/(1-d))}{\log b}\right)+O_b(N^{2/3}).
+$$
+
+At $d=0$ the limiting frequency is zero. At $d\ge(b-1)/(b+1)$ every index
+satisfies the event, including equality at the threshold. Indices start at one;
+the exponent zero and both tolerance endpoints are included.
+
+Proof idea: the event is membership of $\log_b(n!)\bmod1$ in a closed circular
+arc. K4.2 controls its count uniformly, including singleton endpoints and arcs
+crossing zero. [Complete argument, §3](../docs/research/K4-factorial-phase-laws.md)
+
+### K4.2 Quantitative discrepancy (derived)
+
+Plain statement: for every fixed real $b>1$, the normalized interval
+discrepancy of $\{\log_b(n!)\}_{n=1}^N$ is $O_b(N^{-1/3})$. The corresponding
+unnormalized count error is $O_b(N^{2/3})$.
+
+Proof idea: the exact trigamma series bounds the second derivative of
+$\log_b\Gamma(x+1)$ between $1/((x+1)\log b)$ and $1/(x\log b)$.
+A dyadic second-derivative estimate and Erdős–Turán with
+$H=\lfloor N^{1/3}\rfloor$ give the rate. The constant depends on the fixed
+base; no optimality claim is made. [Proof and inspected inputs, §§1–2](../docs/research/K4-factorial-phase-laws.md)
+
+### K4.3 Two fixed bases (derived)
+
+Plain statement: if fixed real bases $b_1,b_2>1$ have no common positive integer
+power, their factorial logarithmic phases are jointly equidistributed on the
+two-dimensional torus. Thus fixed relative-proximity events at the same index
+have joint limiting frequency equal to the product of their marginal limits.
+This applies to bases 2 and 3.
+
+Proof idea: every nontrivial integer Fourier projection is a nonzero constant
+times $\log(n!)$, so its normalized exponential sum tends to zero. This proves
+qualitative joint equidistribution. It supplies neither the single-base error
+rate for two bases nor independence across successive indices. Three or more
+bases need an additional reciprocal-logarithm independence hypothesis.
+[Precise quantifiers and proof, §5](../docs/research/K4-factorial-phase-laws.md)
+
+### K4.4 Counts through one million (computed)
+
+For $1\le n\le10^6$ at exactly 10% relative tolerance, the counts are **289359**
+for base 2, **182010** for base 3, and **52876** for both. The historical values
+are reproduced exactly.
+
+Two methods agree on every one of **16 million** marginal indicators: bases
+2 and 3 at eight exact rational tolerances, with counts saved at four cutoffs.
+The tolerances are $1/10000,1/1000,1/100,1/20,1/10,1/4,1/2,3/4$; the cutoffs
+are $1000,10000,100000,1000000$. Cumulative fixed-point logarithm enclosures
+are compared with independently evaluated Stirling intervals using a signed
+remainder and a different event predicate. Exact integer arithmetic resolves
+every undecided endpoint. Both methods share the specified correctly rounded
+Decimal logarithm, whose implementation is not independently audited here.
+[Proof of the enclosures and tables](../docs/research/K4-computation.md) ·
+[Compact report](../data/K4_counts_1000000.json)
+
+### K4.5 Genuinely shrinking tolerances (derived)
+
+Plain statement: for fixed $b>1$, $c>0$ and $0<\alpha<1/3$,
+
+$$
+\#\{n\le N:\exists j\ge0,\ |b^j-n!|\le c n^{-\alpha}n!\}
+=\frac{2c}{(1-\alpha)\log b}N^{1-\alpha}
++O_{b,c,\alpha}(N^{2/3}+N^{1-3\alpha}).
+$$
+
+The one-sided windows above and below $n!$ each have half this leading
+constant. This conclusion handles a tolerance that changes at each index.
+
+Proof idea: both endpoint phases
+$\log_b(n!)+\log_b(1\pm c n^{-\alpha})$ retain curvature comparable to
+$1/x$. Their fractional-part sums cancel in an exact floor-count identity;
+closed lower-endpoint hits are also controlled by discrepancy. A finite initial
+segment is separated before any logarithm is taken. The threshold $1/3$ is the
+reach of this error estimate, not a proved transition.
+[Full proof and cutoff conditions, §4](../docs/research/K4-factorial-phase-laws.md)
+
+### K4.6 Subsequential laws of factorial blocks (derived)
+
+Plain statement: fix $b>1$ and a positive integer block length $r$. Along any
+sequence $N_k\to\infty$ with $\log_b N_k\bmod1\to\tau$ on the circle, the
+empirical law of $(\log_b(n!),\ldots,\log_b((n+r-1)!))\bmod1$, for uniformly
+sampled starting indices $1\le n\le N_k$, converges to
+
+$$
+\bigl(U+j(\tau+\log_b T)\bmod1\bigr)_{j=0}^{r-1},
+$$
+
+where $U,T$ are independent uniforms on $[0,1)$. These are all cluster laws.
+For $r\ge2$ they are distinct as $\tau$ varies, so there is no global weak
+limit. For $r\ge3$ each law is supported on the two-dimensional arithmetic-
+progression torus, despite every individual coordinate being uniform.
+
+Proof idea: for an integer Fourier vector $h$, set $A=\sum_jh_j$ and
+$B=\sum_jj h_j$. Modes with $A\ne0$ have normalized size $O_{b,r,h}(N^{-1/2})$.
+Modes with $A=0$ equal
+$e(B\log_b N)/(1+2\pi i B/\log b)+O_{b,r,h}(\log N/N)$, where
+$e(t)=\exp(2\pi i t)$. Fourier approximation identifies the complete family.
+[Proof, §§3–4](../docs/research/K4-adjacent-correlations.md)
+
+### K4.7 Oscillating adjacent proximity frequencies (derived)
+
+Plain statement: fix $b>1$ and $0<d_0,d_1<(b-1)/(b+1)$. The proportion of
+starting indices for which both $n!$ and $(n+1)!$ are within their respective
+relative tolerances of powers of $b$ has **no limit**. It equals
+$P_{b,d_0,d_1}(\log_b N\bmod1)+o(1)$ for an explicit continuous nonconstant
+periodic function. Its subsequential limits form a nondegenerate interval.
+
+Proof idea: integrate the overlap of the two logarithmic arcs against the
+increment density $w_b(s)=(\log b)b^s/(b-1)$, $0\le s<1$, rotated by the
+horizon phase. The first Fourier coefficient is nonzero for both nontrivial
+arcs. The resulting absolutely convergent series has truncation error at most
+$\log b/(2\pi^3K^2)$ after $K$ terms; this bound alone does not enclose
+floating-point evaluation. [Integral, series and proof, §5](../docs/research/K4-adjacent-correlations.md)
+
+### K4.8 Exact logarithmic window (derived; targeted Lean check)
+
+Plain statement: for real $F>0$, $b>1$, $0\le d<1$ and a natural exponent $j$,
+
+$$
+|b^j-F|\le dF\quad\Longleftrightarrow\quad
+\frac{\log F+\log(1-d)}{\log b}\le j\le
+\frac{\log F+\log(1+d)}{\log b}.
+$$
+
+Proof idea: rewrite the absolute-value bound as two positive inequalities,
+apply monotonicity of the logarithm, and divide by $\log b>0$; every step is
+reversible. An independent review checked the English statement against the
+Lean statement and checked its boundary cases.
+
+Lean: `Brocard.FactorialPhase.relative_power_window_iff`, in
+`Brocard/Gamma/RelativePowerWindow.lean`. The new module built with Lean 4.24.0
+and pinned Mathlib; `AuditK4.lean` reports only `propext`, `Classical.choice`,
+and `Quot.sound`. The registry deliberately retains `lean_state=draft` and
+`derived` status because its whole-project build/audit gate was not rerun.
+This helper does not formalize the analytic distribution proofs.
+[Independent review](../docs/research/K4-window-review.md) ·
+[Verification scope](../docs/research/K4-verification.md)
+
+### K4.9 Logarithmic index weights (derived)
+
+Plain statement: weighting starting index $n$ by $1/(nH_N)$, where
+$H_N=\sum_{n\le N}1/n$, gives a global limiting block law
+$(U+jV\bmod1)_{j=0}^{r-1}$ with independent uniform circle variables $U,V$.
+Any two distinct positions are independent in this limiting law. Blocks of
+three or more positions remain constrained by their arithmetic progression
+and are not mutually independent. In particular, adjacent proximity events
+have logarithmic density equal to the product of their marginal frequencies.
+
+Proof idea: partial summation makes all Fourier modes except those with
+$\sum h_j=\sum jh_j=0$ tend to zero; precisely those remaining modes identify
+uniform measure on the progression torus. This uses a different sampling rule
+from K4.6–K4.7. [Proof, §6](../docs/research/K4-adjacent-correlations.md)
 
 ## K5 Consecutive indices
 

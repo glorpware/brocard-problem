@@ -87,7 +87,7 @@ J5 [heuristic] equal powers, gcd growth
 J6 [heuristic] shift counts
 J7 [heuristic] ai/J7.md
 G16 [blocked] log precision 1/n!
-K [heuristic] Gamma/log; ai/K.md
+K [heuristic] K4 D,C; ai/K.md
 K1 [heuristic] log certificates (F)
 K2 [heuristic] inverse factorial
 K3 [heuristic] small/smooth shifts

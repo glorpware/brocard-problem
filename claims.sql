@@ -386,10 +386,10 @@ INSERT INTO "claims" VALUES('K3.7',7,'Prime shifts in the strip through 100000',
 INSERT INTO "claims" VALUES('K3.8',8,'All higher powers with |p| ≤ n ≤ 100000','heuristic','For n ≤ 100000 the only higher powers n!+p = m^k with |p| ≤ n, |m| ≥ 2 are 3!+2 = 2³, 4!+3 = 3³, 5!+5 = 5³ (K3.6, K3.7).','K-gamma.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('K3.9',9,'Powers of a fixed base stay away from n!','heuristic','For large n every |b^j − n!| is at least the part of n! on the primes of b; for a prime q and n ≥ 3, |q^j − n!| ≥ q^(v_q(n!)).','K-gamma.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('K4',4,'Relative distance to powers of a fixed base','heuristic','Sample n, ask whether some b^j is within d·n! of n!.','K-gamma.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('K4.1',1,'Limit law','heuristic','The density of such n is min(1, log((1+d)/(1−d))/log b) for 0 ≤ d < 1.','K-gamma.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('K4.2',2,'Error term and shrinking tolerances','heuristic','The discrepancy is O(N^(−1/3)), so tolerances n^(−α) with α < 1/3 are still met.','K-gamma.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('K4.3',3,'Two independent bases','heuristic','For bases with no common power the two events are independent in the limit.','K-gamma.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('K4.4',4,'Counts through one million','heuristic','Among n ≤ 10^6, n! is within 10% of a power of 2 for 289359 n, of 3 for 182010, of both for 52876; the table has eight tolerances at four cutoffs.','K-gamma.md',NULL,NULL,NULL,'Was computed. Scripts of its computation were removed on 2026-12-07, so two methods no longer stand in the repository; a new two-method computation would make it computed again.');
+INSERT INTO "claims" VALUES('K4.1',1,'Fixed relative-tolerance law','derived','For each fixed real b>1, uniformly over 0<=d<1, the count for 1<=n<=N of some integer j>=0 with |b^j-n!|<=d n! is N min(1,log((1+d)/(1-d))/log b)+O_b(N^(2/3)). Saturation is exact at d>=(b-1)/(b+1).','K-gamma.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('K4.2',2,'Quantitative factorial-phase discrepancy','derived','For every fixed real b>1, the normalized interval discrepancy of log_b(n!) modulo one for n=1,...,N is O_b(N^(-1/3)); the bound is uniform in the target arc, not in a growing base.','K-gamma.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('K4.3',3,'Qualitative independence between two fixed bases','derived','For fixed real b1,b2>1 with irrational log b1/log b2, the pair of factorial logarithmic phases is equidistributed on the two-dimensional torus. Fixed relative-proximity events at one index have product limiting frequency. No quantitative joint rate is asserted.','K-gamma.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('K4.4',4,'Certified proximity counts through one million','computed','For 1<=n<=10^6 and closed tolerance 1/10 with j>=0, the counts are 289359 for base 2, 182010 for base 3, and 52876 for both at the same n. Two rigorous methods agree on all 16 million marginal indicators for eight declared rational tolerances, with tables at four cutoffs.','K-gamma.md',NULL,NULL,NULL,'The deleted-script evidence was restored on 2026-12-09 by two certified methods. The historical 10% counts are reproduced exactly. The new tolerance/cutoff grid is explicitly declared; source and stream hashes are recorded.');
 INSERT INTO "claims" VALUES('K5',5,'Consecutive indices','heuristic','One base, one shift, neighboring n.','K-gamma.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('K5.1',1,'Two ratio pairs','formalized','n ≥ 2, D > 1, nD(E−1) = (n+1)²(D−1): (D,E) = (n+1,n+2) or ((n+1)²,n+3).','K-gamma.md','Brocard/Gamma/RatioClassification.lean','Brocard.LogRun.ratio_classification','built',NULL);
 INSERT INTO "claims" VALUES('K5.2',2,'No three in a row','formalized','For n ≥ 1, b ≥ 2, integer p: n!+p, (n+1)!+p, (n+2)!+p are not all powers of b.','K-gamma.md','Brocard/Gamma/NoThreeCommonBase.lean','Brocard.LogRun.no_three_from_one','built',NULL);
@@ -680,6 +680,11 @@ INSERT INTO "claims" VALUES('J7.3',3,'Finiteness for fixed shifts and sharp boun
 INSERT INTO "claims" VALUES('J7.4',4,'Prime factors occurring once in adjacent power gaps','derived','Under abc for fixed k≥2 and either adjacent kth power m^k, the log-products of primes >n of multiplicity one in D=|m^k−n!| and m divided by log(n!) tend to 1−1/k and 1/k. The log of gcd(D,n!) divided by log(n!) tends to zero.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('J7.5',5,'Large exponents force a prime above the factorial index','derived','Under abc a single N works for all n≥N, m≥1 and k≥10: the product of distinct q>n dividing |m^k−n!| exceeds exp(n/1000) and some such prime exceeds 1.001n.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('J7.6',6,'Sharp growth in the prime support as the exponent increases','derived','Assume abc. For n,k≥2, Q the product of distinct q>n dividing |m^k−n!| and 0<η<1, log Q ≥ (1−η)n log min(k,n)−O_η(n). Leading coefficient 1 is attained by positive shifts for each sequence k→∞ with k≤n. Along n,k→∞ the minimum log Q below n! is asymptotic to n log min(k,n); above n! it is asymptotic to n log k for k≤n and k log(floor((n!)^(1/k))+1) for k≥n.','J-integer-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('K4.5',5,'Genuinely shrinking relative windows','derived','For fixed real b>1,c>0 and 0<alpha<1/3, the count for 1<=n<=N of some j>=0 with |b^j-n!|<=c n^(-alpha)n! is 2c N^(1-alpha)/((1-alpha)log b)+O_{b,c,alpha}(N^(2/3)+N^(1-3alpha)). Each one-sided window has half the leading constant.','K-gamma.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('K4.6',6,'Complete cluster laws of fixed factorial blocks','derived','For fixed real b>1 and integer r>=1, along log_b N modulo one tending to tau on the circle, uniformly sampled starting indices n<=N give block-phase law (U+j(tau+log_b T) modulo one)_{j<r}, with U,T independent uniforms. These are all cluster laws; no global weak limit exists for r>=2, and r>=3 laws lie on the two-dimensional progression torus.','K-gamma.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('K4.7',7,'Adjacent proximity frequencies have no natural density','derived','For fixed real b>1 and 0<d0,d1<(b-1)/(b+1), the simultaneous proximity frequency of n! and (n+1)! to powers of b equals P(log_b N modulo one)+o(1), with an explicit continuous nonconstant P. Its cluster set is a nondegenerate interval. The explicit Fourier-series truncation error after K terms is at most log b/(2 pi^3 K^2).','K-gamma.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('K4.8',8,'Exact logarithmic window equivalence','derived','For real F>0,b>1,0<=d<1 and natural j, |b^j-F|<=d F iff (log F+log(1-d))/log b<=j<=(log F+log(1+d))/log b. Targeted pinned Lean build and axiom audit passed; the registry whole-project gate remains pending.','K-gamma.md','Brocard/Gamma/RelativePowerWindow.lean','Brocard.FactorialPhase.relative_power_window_iff','draft','Targeted Lean 4.24.0 build and axiom audit passed with standard axioms only. Whole-project build/audit gate remains pending because full cache could not be provisioned; retain draft Lean state and derived status. See docs/research/K4-verification.md.');
+INSERT INTO "claims" VALUES('K4.9',9,'Logarithmic sampling and pairwise independence','derived','For each fixed real b>1 and integer r>=1, weighting the factorial block starting at n by 1/(n H_N) gives the global limiting law (U+jV modulo one)_{j<r}, U,V independent uniform circle variables. Distinct positions are pairwise independent, but r>=3 blocks are not mutually independent. Adjacent proximity events have product logarithmic density.','K-gamma.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -720,6 +725,7 @@ INSERT INTO "computations" VALUES(77,'B8.30','4≤n≤10000 inclusive; exhaustiv
 INSERT INTO "computations" VALUES(78,'B3.3','0..100000 inclusive, all primes n<q≤n+256','Eratosthenes primes scanned by index; Wilson complement, Euler criterion after multiplying by a nonzero square','Trial division primes scanned by modulus; direct ascending factorial block products and binary Jacobi reciprocity','Complete first-witness tables agree; only 4,5,7 lack a witness. Unique maximum distance 215 at n=99888, q=100103. SHA-256 of canonical ASCII data rows c004674d925ea2b9d7b9894ff1a5e6bee8179264b7305e9a149bf0e74fa9f072.','2026-12-08');
 INSERT INTO "computations" VALUES(79,'B3.7','0..462915 inclusive, all primes n<q≤n+320','Eratosthenes primes scanned by index; Wilson complement, Euler criterion after multiplying by a nonzero square','Trial division primes scanned by modulus; direct ascending factorial block products and binary Jacobi reciprocity','Complete first-witness tables agree; only 4,5,7 lack a witness. Up to n=462914 all remaining first witnesses have distance ≤256. At 462915, first prime 463181, distance 266. SHA-256 of canonical ASCII data rows 5985c32ba2b61b952f897da27851c4fb6205568039c7bfd4a50f2764103d5531.','2026-12-08');
 INSERT INTO "computations" VALUES(80,'E1.17','100001 ≤ n ≤ 100030 inclusive','Eratosthenes sieve, successive exact ratios, direct factorial at the minimum','Trial division, independent finite products at each offset, Legendre valuations at the minimum','All thirty relative ratios agree; unique minimizer 100003; 10^326694 < Q < 10^326696.','2026-12-08');
+INSERT INTO "computations" VALUES(81,'K4.4','All 1<=n<=1000000; b=2,3; d in {1/10000,1/1000,1/100,1/20,1/10,1/4,1/2,3/4}; snapshots at 1000,10000,100000,1000000','scripts/k4_cumulative.py: correctly rounded logarithm enclosures summed in exact fixed-point integers; nearest-power residual predicates','scripts/k4_stirling.py: independent direct four-term Stirling intervals with signed remainder, exact 128! anchor, and integer-containment predicates','All 16000000 marginal indicators agree. At d=1/10: base2=289359, base3=182010, joint=52876. Complete stream SHA256 f24045dda7cf0e52a2cd292c90f0523e029bfb3d7aed27c86d353d0cf8b701fd. Eight exact fallback calls. See data/K4_counts_1000000.json and docs/research/K4-computation.md for trust assumptions.','2026-12-09');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -939,7 +945,6 @@ INSERT INTO "dependencies" VALUES('K3.5','J5.10');
 INSERT INTO "dependencies" VALUES('K3.6','J3.4');
 INSERT INTO "dependencies" VALUES('K3.8','K3.6');
 INSERT INTO "dependencies" VALUES('K3.8','K3.7');
-INSERT INTO "dependencies" VALUES('K4.2','K4.1');
 INSERT INTO "dependencies" VALUES('K4.3','K4.1');
 INSERT INTO "dependencies" VALUES('K5.2','K5.1');
 INSERT INTO "dependencies" VALUES('K5.4','K5.1');
@@ -1221,6 +1226,17 @@ INSERT INTO "dependencies" VALUES('J7.3','J1.2');
 INSERT INTO "dependencies" VALUES('J7.4','J7.1');
 INSERT INTO "dependencies" VALUES('J7.5','J7.1');
 INSERT INTO "dependencies" VALUES('J7.6','J7.1');
+INSERT INTO "dependencies" VALUES('K4.1','K4.2');
+INSERT INTO "dependencies" VALUES('K4.1','K4.8');
+INSERT INTO "dependencies" VALUES('K4.3','K4.2');
+INSERT INTO "dependencies" VALUES('K4.4','K4.8');
+INSERT INTO "dependencies" VALUES('K4.5','K4.2');
+INSERT INTO "dependencies" VALUES('K4.5','K4.8');
+INSERT INTO "dependencies" VALUES('K4.6','K4.2');
+INSERT INTO "dependencies" VALUES('K4.7','K4.6');
+INSERT INTO "dependencies" VALUES('K4.7','K4.1');
+INSERT INTO "dependencies" VALUES('K4.7','K4.8');
+INSERT INTO "dependencies" VALUES('K4.9','K4.6');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1276,6 +1292,15 @@ INSERT INTO "reviews" VALUES(38,'J7.5','hostile-referee','passed','OpenAI ChatGP
 INSERT INTO "reviews" VALUES(39,'J7.6','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked Mertens input, lower valuation weights below (1−λ)k, uniform cutoffs, and matching upper construction using the residual kth-power-free part of n!.');
 INSERT INTO "reviews" VALUES(40,'J2.4','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Verified simultaneous valuation lock, negative shifts at even exponents modulo 2^(v_2(p)+2), actual integer roots and the p=0, ±1 endpoints.');
 INSERT INTO "reviews" VALUES(41,'J7.6','hostile-referee','passed','OpenAI ChatGPT, independent mathematical review','2026-12-08','Checked both signed minima, positive-base restriction, bounds on the maximal kth-power-free residual and g≤mⁿ, and intermediate exponent growth by subsequences.');
+INSERT INTO "reviews" VALUES(42,'K4.1','hostile-referee','passed','OpenAI ChatGPT independent agent /root/topic_selection','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-phase-laws-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
+INSERT INTO "reviews" VALUES(43,'K4.2','hostile-referee','passed','OpenAI ChatGPT independent agent /root/topic_selection','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-phase-laws-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
+INSERT INTO "reviews" VALUES(44,'K4.3','hostile-referee','passed','OpenAI ChatGPT independent agent /root/topic_selection','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-phase-laws-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
+INSERT INTO "reviews" VALUES(45,'K4.5','hostile-referee','passed','OpenAI ChatGPT independent agent /root/topic_selection','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-phase-laws-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
+INSERT INTO "reviews" VALUES(46,'K4.6','hostile-referee','passed','OpenAI ChatGPT independent agent /root/k4_feasibility_referee','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-correlations-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
+INSERT INTO "reviews" VALUES(47,'K4.7','hostile-referee','passed','OpenAI ChatGPT independent agent /root/k4_feasibility_referee','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-correlations-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
+INSERT INTO "reviews" VALUES(48,'K4.9','hostile-referee','passed','OpenAI ChatGPT independent agent /root/k4_feasibility_referee','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-correlations-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
+INSERT INTO "reviews" VALUES(49,'K4.8','hostile-referee','passed','OpenAI ChatGPT independent agent /root/branch_audit','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-window-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
+INSERT INTO "reviews" VALUES(50,'K4.4','hostile-referee','passed','OpenAI ChatGPT independent agent /root/k4_feasibility_referee','2026-12-09','Passed written mathematical/code review as scoped in docs/research/K4-computation-review.md. Exact reviewed hashes are in the report; no human review is claimed.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1385,13 +1410,8 @@ INSERT INTO "sources" VALUES(495,'K3.1','paper','L72 Rosser–Schoenfeld 1962','
 INSERT INTO "sources" VALUES(500,'K3.4','paper','L30 Erdős–Obláth 1937','(Va)',0);
 INSERT INTO "sources" VALUES(501,'K3.4','paper','L86 Yi Liu 2013','(5.3.25)',0);
 INSERT INTO "sources" VALUES(505,'K3.7','script','scripts/gamma/band_scan.py','results/2026-12-06-prime-strip',0);
-INSERT INTO "sources" VALUES(511,'K4.1','paper','L97 P. Diaconis 1977, leading digits and uniform distribution mod 1','Theorem 3',0);
-INSERT INTO "sources" VALUES(513,'K4.2','paper','L98 Graham–Kolesnik, Van der Corput''s method','Theorem 2.2',0);
-INSERT INTO "sources" VALUES(514,'K4.2','paper','L99 Montgomery–Vaughan, Multiplicative number theory II','Theorem F.3',0);
-INSERT INTO "sources" VALUES(516,'K4.3','paper','L100 Kuipers–Niederreiter, Uniform distribution of sequences','Chapter I',0);
 INSERT INTO "sources" VALUES(526,'K2.3','paper','L101 Gerhold–Hubalek–Tomovski 2020, inverse Gamma','',0);
 INSERT INTO "sources" VALUES(527,'K2.5','paper','L103 C. Xu 2019, logarithms mod 1','',0);
-INSERT INTO "sources" VALUES(528,'K4.3','paper','L104 Cai–Hildebrand–Li, local Benford law','',0);
 INSERT INTO "sources" VALUES(529,'K2.4','paper','L102 NIST DLMF','§5.15',0);
 INSERT INTO "sources" VALUES(541,'M1.7','script','scripts/distances/cube_checks.py table_screen','results/2026-12-06-cube-distances',0);
 INSERT INTO "sources" VALUES(543,'M1.8','paper','L71 J. P. Sorenson, pseudocube computation to 10^27','table p. 2',0);
@@ -1622,4 +1642,33 @@ INSERT INTO "sources" VALUES(941,'J7.5','paper','L152 P. Dusart, Explicit estima
 INSERT INTO "sources" VALUES(942,'J7.6','paper','L152 P. Dusart, Explicit estimates of some functions over primes (2018)','Theorem 4.2 gives the prime-number-theorem consequence θ(x)~x.',1);
 INSERT INTO "sources" VALUES(943,'J7.5','script','lean/ShiftValuationBands.lean','residue_weight_le_cost, eleven_weight_le_cost and band_margins. Pinned Lean 4.24.0 kernel check and axiom audit for these three lemmas.',1);
 INSERT INTO "sources" VALUES(944,'J7.6','paper','R. C. Vaughan, Introduction to Factorization and Primality Testing','Theorem 9.24, equation (9.7), p. 146. Mertens’ first theorem.',1);
+INSERT INTO "sources" VALUES(945,'K4.1','paper','L99 Montgomery and Vaughan, Multiplicative Number Theory II, author-hosted manuscript: https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf','Theorem 16.7, p.8; Theorem F.3, p.396; Theorem F.5, p.405 (used as specified in the proof)',1);
+INSERT INTO "sources" VALUES(946,'K4.1','web','L102 NIST DLMF: https://dlmf.nist.gov/5.15.E1','Equation 5.15.1',1);
+INSERT INTO "sources" VALUES(947,'K4.1','conversation','Complete written proof: docs/research/K4-factorial-phase-laws.md','K4.1',1);
+INSERT INTO "sources" VALUES(948,'K4.2','paper','L99 Montgomery and Vaughan, Multiplicative Number Theory II, author-hosted manuscript: https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf','Theorem 16.7, p.8; Theorem F.3, p.396; Theorem F.5, p.405 (used as specified in the proof)',1);
+INSERT INTO "sources" VALUES(949,'K4.2','web','L102 NIST DLMF: https://dlmf.nist.gov/5.15.E1','Equation 5.15.1',1);
+INSERT INTO "sources" VALUES(950,'K4.2','conversation','Complete written proof: docs/research/K4-factorial-phase-laws.md','K4.2',1);
+INSERT INTO "sources" VALUES(951,'K4.3','paper','L99 Montgomery and Vaughan, Multiplicative Number Theory II, author-hosted manuscript: https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf','Theorem 16.7, p.8; Theorem F.3, p.396; Theorem F.5, p.405 (used as specified in the proof)',1);
+INSERT INTO "sources" VALUES(952,'K4.3','web','L102 NIST DLMF: https://dlmf.nist.gov/5.15.E1','Equation 5.15.1',1);
+INSERT INTO "sources" VALUES(953,'K4.3','conversation','Complete written proof: docs/research/K4-factorial-phase-laws.md','K4.3',1);
+INSERT INTO "sources" VALUES(954,'K4.5','paper','L99 Montgomery and Vaughan, Multiplicative Number Theory II, author-hosted manuscript: https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf','Theorem 16.7, p.8; Theorem F.3, p.396; Theorem F.5, p.405 (used as specified in the proof)',1);
+INSERT INTO "sources" VALUES(955,'K4.5','web','L102 NIST DLMF: https://dlmf.nist.gov/5.15.E1','Equation 5.15.1',1);
+INSERT INTO "sources" VALUES(956,'K4.5','conversation','Complete written proof: docs/research/K4-factorial-phase-laws.md','K4.5',1);
+INSERT INTO "sources" VALUES(957,'K4.1','paper','L97 Diaconis (1977), The distribution of leading digits and uniform distribution mod 1; DOI 10.1214/aop/1176995891','Theorems 1 and 3, pp.74-75; historical context, not a novelty claim',1);
+INSERT INTO "sources" VALUES(958,'K4.4','web','Python 3.14 Decimal specification: https://docs.python.org/3.14/library/decimal.html','Decimal.ln, Context.next_minus/next_plus, ROUND_FLOOR and ROUND_CEILING',1);
+INSERT INTO "sources" VALUES(959,'K4.4','web','L102 NIST DLMF: https://dlmf.nist.gov/5.11','Equation 5.11.1 and section 5.11(ii), positive-real signed first-omitted-term bound',1);
+INSERT INTO "sources" VALUES(960,'K4.4','script','scripts/k4_common.py','Source SHA256 recorded in data/K4_counts_1000000.json',1);
+INSERT INTO "sources" VALUES(961,'K4.4','script','scripts/k4_cumulative.py','Source SHA256 recorded in data/K4_counts_1000000.json',1);
+INSERT INTO "sources" VALUES(962,'K4.4','script','scripts/k4_stirling.py','Source SHA256 recorded in data/K4_counts_1000000.json',1);
+INSERT INTO "sources" VALUES(963,'K4.4','script','scripts/k4_verify.py','Source SHA256 recorded in data/K4_counts_1000000.json',1);
+INSERT INTO "sources" VALUES(964,'K4.4','dataset','data/K4_counts_1000000.json','Four cutoffs, eight rational tolerances, exact fallbacks and both complete stream hashes',1);
+INSERT INTO "sources" VALUES(965,'K4.6','conversation','Complete written proof: docs/research/K4-adjacent-correlations.md','K4.6',1);
+INSERT INTO "sources" VALUES(966,'K4.7','conversation','Complete written proof: docs/research/K4-adjacent-correlations.md','K4.7',1);
+INSERT INTO "sources" VALUES(967,'K4.9','conversation','Complete written proof: docs/research/K4-adjacent-correlations.md','K4.9',1);
+INSERT INTO "sources" VALUES(968,'K4.6','paper','L98 Graham and Kolesnik, Van der Corput''s method of exponential sums; publisher excerpt https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf','Theorem 2.2, p.8',1);
+INSERT INTO "sources" VALUES(969,'K4.6','web','L102 NIST DLMF: https://dlmf.nist.gov/5.15.E1','Equation 5.15.1',1);
+INSERT INTO "sources" VALUES(970,'K4.6','paper','L104 Cai, Hildebrand and Li, A local Benford law for a class of arithmetic sequences: https://arxiv.org/abs/1808.01496','Definition 2.1, Corollary 2.10(ii), Example 2.11(2), Lemma 3.2; prior-work context and Fourier criterion',1);
+INSERT INTO "sources" VALUES(971,'K4.6','paper','L103 Chuang Xu (2019), The distributional asymptotics mod 1 of logarithms; DOI 10.2478/udt-2019-0007','Abstract, preliminaries, Theorem 3.1; known one-dimensional logarithm law, independent rotation convention used here',1);
+INSERT INTO "sources" VALUES(972,'K4.8','script','lean/Brocard/Gamma/RelativePowerWindow.lean','Brocard.FactorialPhase.relative_power_window_iff',1);
+INSERT INTO "sources" VALUES(973,'K4.8','script','lean/AuditK4.lean','Targeted pinned-toolchain axiom audit; whole-project gate not rerun',1);
 COMMIT;

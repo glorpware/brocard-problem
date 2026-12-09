@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 37 |
+| computed | 25 |
+| heuristic | 322 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -510,10 +510,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**K3.8**](branches/K-gamma.md) All higher powers with |p| ≤ n ≤ 100000 (`heuristic`)
     - [**K3.9**](branches/K-gamma.md) Powers of a fixed base stay away from n! (`heuristic`)
   - [**K4**](branches/K-gamma.md) Relative distance to powers of a fixed base (`heuristic`)
-    - [**K4.1**](branches/K-gamma.md) Limit law (`heuristic`)
-    - [**K4.2**](branches/K-gamma.md) Error term and shrinking tolerances (`heuristic`)
-    - [**K4.3**](branches/K-gamma.md) Two independent bases (`heuristic`)
-    - [**K4.4**](branches/K-gamma.md) Counts through one million (`heuristic`)
+    - [**K4.1**](branches/K-gamma.md) Fixed relative-tolerance law (`derived`)
+    - [**K4.2**](branches/K-gamma.md) Quantitative factorial-phase discrepancy (`derived`)
+    - [**K4.3**](branches/K-gamma.md) Qualitative independence between two fixed bases (`derived`)
+    - [**K4.4**](branches/K-gamma.md) Certified proximity counts through one million (`computed`)
+    - [**K4.5**](branches/K-gamma.md) Genuinely shrinking relative windows (`derived`)
+    - [**K4.6**](branches/K-gamma.md) Complete cluster laws of fixed factorial blocks (`derived`)
+    - [**K4.7**](branches/K-gamma.md) Adjacent proximity frequencies have no natural density (`derived`)
+    - [**K4.8**](branches/K-gamma.md) Exact logarithmic window equivalence (`derived`) — Lean: `Brocard.FactorialPhase.relative_power_window_iff` (draft)
+    - [**K4.9**](branches/K-gamma.md) Logarithmic sampling and pairwise independence (`derived`)
   - [**K5**](branches/K-gamma.md) Consecutive indices (`heuristic`)
     - [**K5.1**](branches/K-gamma.md) Two ratio pairs (`formalized`) — Lean: `Brocard.LogRun.ratio_classification` (built)
     - [**K5.2**](branches/K-gamma.md) No three in a row (`formalized`) — Lean: `Brocard.LogRun.no_three_from_one` (built)
