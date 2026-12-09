@@ -450,3 +450,7 @@ It does not formalize the analytic arguments or introduce a new axiom.
 Independent subagent/referee tools are not available in this session;
 the self-audit above is not a hostile-referee pass. The earlier I4
 certified claims and their evidence are not changed.
+
+## Further continuation (unreviewed draft)
+
+[Joint logarithmic local laws and exact congruences](I4-joint-residue-law.md) extends the Fourier estimates to character twists, proves a joint gap local law and arbitrary-prefix completion with congruences, and records the full prime-power residue-support obstruction. The new finite evidence has been run and replayed. Independent proof review and Lean verification are still pending; registry statuses are unchanged.
