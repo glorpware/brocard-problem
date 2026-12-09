@@ -98,3 +98,9 @@ who = "ChatGPT GPT-6.2"
 date = "2026-12-09"
 pages = "414-436" # starts at F.3 on p. 414; also p. 437 through Exercise G.1.1(8); resume at G.2
 from_file = "L099-montgomery.pdf"
+
+[[contribution]]
+who = "ChatGPT GPT-6.2"
+date = "2026-12-09"
+pages = "437-456" # starts at G.2 on p. 437; also p. 457 through Exercise G.3.1(5); resume at G.4
+from_file = "L099-montgomery.pdf"

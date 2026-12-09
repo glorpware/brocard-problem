@@ -1,4 +1,4 @@
-L099 | pp 1-436 of 494 | partial
+L099 | pp 1-456 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -552,6 +552,35 @@ Theorem G.5. Let A=[a_mn] be an M*N matrix, but a_mn defined for all integer m. 
 
 [p. 435] Theorem G.6. Let A be an M*N matrix. Then ||A||^2>=sum_(m,n)|a_mn|^2/min(M,N).
 
+### [p. 437] G.2 Square matrices
+
+[p. 438] Theorem G.7. For an arbitrary N*N matrix A, ρ(A)<=ν(A)<=||A||.
+
+Theorem G.8. For an N*N matrix A, (1/2)||A||<=ν(A)<=||A||. If A is Hermitian (A*=A), then ν(A)=||A||.
+
+[p. 439] Theorem G.9. (Schur's triangularization theorem) For any N*N matrix A, there is an upper triangular T unitarily similar to A, T=U^(-1)AU. The diagonal entries of T are the eigenvalues of A.
+
+[p. 440] Corollary G.10. A square matrix A is unitarily similar to a diagonal matrix, U*AU=D, iff A is normal.
+
+Corollary G.11. If A is normal, then ρ(A)=ν(A)=||A||.
+
+### [p. 451] G.3 Bessel's Inequality
+
+Bessel's inequality (unnumbered). If ϕ_1,...,ϕ_R are orthonormal vectors in an inner product space V, then
+(G.5) sum_(r=1..R)|(ξ,ϕ_r)|^2<=||ξ||^2
+for all ξ in V.
+
+[p. 452] Theorem G.12. Let ϕ_1,...,ϕ_R be arbitrary vectors in an inner product space V over C. For nonnegative real Δ, equivalent:
+(i) For every ξ in V,
+(G.7) sum_(r=1..R)|(ξ,ϕ_r)|^2<=Δ^2||ξ||^2.
+(ii) For every ξ in V and y in C^R,
+(G.8) |sum_(r=1..R)(ξ,ϕ_r)y_r|<=Δ||ξ||(sum_(r=1..R)|y_r|^2)^(1/2).
+(iii) For every y in C^R,
+(G.9) sum_(r=1..R)sum_(s=1..R)(ϕ_r,ϕ_s)y_r conj(y_s)<=Δ^2 sum_(r=1..R)|y_r|^2.
+
+[p. 454] Theorem G.13. The inequalities of Theorem G.12 hold with
+(G.11) Δ^2=max_(1<=r<=R) sum_(s=1..R)|(ϕ_r,ϕ_s)|.
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -594,6 +623,9 @@ Theorem G.5. Let A=[a_mn] be an M*N matrix, but a_mn defined for all integer m. 
 [p. 401-406] T=R/Z, Z(N,α)=card{1<=n<=N:0<=u_n<=α mod 1}; µ_N empirical probability measure (F.3), δ Dirac mass at 0, λ Lebesgue probability measure; µhat(k) Fourier coefficient (F.4); D(N,α)=Z(N,α)-Nα, D*(N)=sup_(0<=α<=1)|D(N,α)| unnormalized discrepancy. [p. 409-414] D(N) supremum over arcs written 0<=α<=β<=1, D*(N;u),D(N;u) for a specified sequence, F_h Fibonacci number, θ golden ratio in Exercise F.2.1(4); s(x) sawtooth (F.6), Var_T(f) total variation, δ_n=u_n-n/N for ordered points in Exercise 12; N(Q) Farey cardinality, M(x) summatory Möbius, distinct from M(χ); normality to integer base b in Exercise 14, u_x={xb^n}.
 
 [p. 414-418] T^m=(R/Z)^m, box B=X_(i=1..m) I_i, I_i=[α_i,β_i] arcs of T of length 0<=β_i-α_i<=1; X denotes Cartesian product, vol B=prod_i(β_i-α_i); Z(N,B) count, D(N,B)=Z(N,B)-N vol B, D(N)=sup_B|D(N,B)|. Dot product k·r=sum_i k_i r_i; ||scalar|| distance to nearest integer. µ_N empirical probability measure (F.7); µ_T from continuous parameter t by time spent in subsets S. [p. 419-423] p_q=q r for integer q, p(t)=tr for real t, Pcal={p(t)}, H return-length bound, B_0=[-ε,ε]^m; S_i^± one-dimensional approximants, S^- multivariate minorant; A_i,P_i in Selberg exercise. [p. 423-428] P(x) exponential polynomial (F.9), λ_m real frequencies; τ maximal Q-linearly independent set of frequencies, A rational coordinate matrix, B=qA, θ=τ/q; c(k) trigonometric polynomial coefficients (also c(λ) generalized Fourier coefficients in Notes), L(f) spectrum set; σ_a absolute-convergence abscissa, E,D domains in Ingham's result; generalized Dirichlet series frequencies λ_n,µ_n. [p. 431-437] A=[a_mn] complex M*N matrix, x in C^N,y in C^M, ||x|| Euclidean norm=(sum_n|x_n|^2)^(1/2); ||A|| operator norm=max_(||x||=1)||Ax||; A* conjugate transpose, A^T transpose, (x,y) Hermitian inner product linear in first entry. Δ constant in (G.1), w_m weight for all integer m, B weighted Gram matrix in G.5; C in Exercise 1 is column space of A*, p',q' Hölder conjugates, C,D positive bounds and u_n,v_m positive weights in Exercise 5. All reused symbols local to these statements.
+
+[p. 437-441] A square N*N complex matrix; λ_n its eigenvalues (roots of det(zI-A)); ρ(A)=max_n|λ_n| spectral radius; ν(A)=max_(||x||=1)|(Ax,x)| numerical radius; A* conjugate transpose; ||A|| Euclidean operator norm (§G.1). Similarity B=S^(-1)AS; unitary U satisfies U*=U^(-1); real orthogonal X has X^T=X^(-1); normal A has AA*=A*A; Hermitian A has A*=A. T upper triangular Schur form, D diagonal form. [p. 442-451] Field of values {(Ax,x):||x||=1}; C positive constant in (G.2); u positive vector, not the u of previous exercises. S(x),T(x) trigonometric polynomials in Exercise 17, fhat(k)=int_0^1 f(x)e(-kx)dx; s(x) sawtooth (F.6), U(x) even period-1 function in Exercise 19; circulant C=[f(m-n)], unitary Fourier matrix U=[e(mn/q)/sqrt(q)]; fhat(k) discrete transform in Exercise 20. E=[e(mn/q)] Schur matrix, P shift permutation, E_0 shifted matrix (Exercise 22); G(q)=sum_(n=1..q)e(n^2/q) quadratic Gauss sum, m_a multiplicities of i^a sqrt(q) (Exercise 23). τ(χ) Gauss sum, A_N,B_N,C_N optimal constants in prime-indexed forms, as locally defined. K(u,v)=min(1-u,1-v), F(x)=int_0^x f(u)du (Exercise 33).
+[p. 451-457] ϕ_r arbitrary vectors in complex inner product space V, ξ test vector, y_r coefficients, (ξ,ϕ_r) linear in first argument, C=[(ϕ_r,ϕ_s)] Gram matrix; Δ^2 Bessel bound in (G.7),(G.9), Δ its square root; W=span(ϕ_1,...,ϕ_R), e_k orthonormal basis, a_rk coordinates, v_k=(ξ,e_k), ζ orthogonal remainder; c_r scalar coefficients in Halász and Selberg exercises. All local uses of A,B,C,D,E,U,V and other symbols distinguished by exercise or theorem.
 
 ## Proofs
 
@@ -3416,6 +3448,210 @@ int_T^(T+H)χ_(B_0)(tr-α)dt>=int_T^(T+H)T_-(tr-α)dt=sum_k That_-(k)e(-k·α)in
 
 [p. 437] Section boundary: Exercises G.1.1(6)-(8) above complete G.1. Resume at G.2 on this PDF page. Progress line counts fully covered pages.
 
+### [p. 437] G.2 Square matrices
+
+- ρ(A)=max_n|λ_n|, ν(A)=max_(||x||=1)|sum_(m,n)a_mn x_n conj(x_m)|=max_(||x||=1)|(Ax,x)|, with eigenvalues roots of det(zI-A).
+
+#### [p. 438] Theorem G.7
+- If Ax=λx, ||x||=1, then (Ax,x)=λ, so ν(A)>=|λ| for every eigenvalue and ν(A)>=ρ(A).
+- ||A||=max_(||x||=||y||=1)|(Ax,y)| by G.1(b); hence ν(A)<=||A||.
+- First inequality not generally reversible: strictly upper triangular A (a_mn=0 for m>=n) can have large ν(A) though all eigenvalues zero.
+
+#### [p. 438] Theorem G.8
+- Hermitian A satisfies (Ax,y)=(x,Ay). Put u=x+y,v=x-y; then 4 Re(Ax,y)=(Au,u)-(Av,v).
+- Choose unit x,y with (Ax,y)=||A|| by G.1(b) (choose phase). Thus 4||A||=(Au,u)-(Av,v)<=ν(A)(||u||^2+||v||^2). As ||u||^2=2+2 Re(x,y), ||v||^2=2-2 Re(x,y), sum=4 => ||A||<=ν(A). Reverse by G.7.
+- [p. 439] General A=B+iC with B=(A+A*)/2,C=(A-A*)/(2i) Hermitian. ||A||<=||B||+||C||=ν(B)+ν(C). For any x, (Bx,x)=Re(Ax,x), (Cx,x)=Im(Ax,x), so ν(B),ν(C)<=ν(A). Hence ||A||<=2ν(A).
+
+#### [p. 439] Similarity and unitarity
+- Nonsingular S, change of coordinates x=Su gives B=S^(-1)AS. Similar matrices have same trace, determinant, characteristic polynomial and eigenvalues, hence same spectral radius; norm need not agree.
+- Equivalent for square U: (i) U unitary, U*=U^(-1); (ii) columns orthonormal; (iii) rows orthonormal; (iv) ||Ux||=||x|| all x; (v) (Ux,Uy)=(x,y) all x,y. Such U maps one orthonormal basis to another, and conversely. Real analogue: orthogonal X, X^T=X^(-1).
+- For A=U^(-1)BU with unitary U, ||A||=||B|| and ν(A)=ν(B); Hermitian, normal and unitary properties each invariant under unitary similarity.
+
+#### [p. 439-440] Theorem G.9
+- Induct on N, trivial N=1. Choose unit eigenvector v_1 of A for λ_1, complete to orthonormal basis v_1,...,v_N; V=[v_1 ... v_N] unitary.
+- V*AV=[[λ_1,*],[0,B]], B of size N-1. By induction choose unitary W so W^(-1)BW upper triangular. X=diag(1,W), then X*V*AVX=[[λ_1,*],[0,W*BW]] upper triangular; set U=VX.
+- char poly A=char poly T=prod_(n=1..N)(x-t_nn); hence diagonal entries are eigenvalues.
+
+#### [p. 440] Corollary G.10
+- Diagonal D normal; property invariant under unitary similarity.
+- Conversely apply G.9 to normal A, obtain normal upper triangular T. Comparing diagonal entries of T*T and TT*: sum_(m=1..n)|t_mn|^2=sum_(m=n..N)|t_nm|^2 for 1<=n<=N. For n=1, t_1m=0 for m>1. Then n=2 gives t_2m=0 for m>2; inductively all off-diagonal entries vanish. Thus T diagonal.
+
+#### [p. 440] Corollary G.11
+- Diagonal D has ρ(D)=||D||. G.10 and invariance under unitary similarity yield ρ(A)=||A|| for normal A; G.7 implies ν(A) same.
+- [p. 441] In particular Hermitian and unitary matrices normal. As in G.2, ||A||^2=ν(A*A)<=||A*A||; since A*A Hermitian, G.8 gives equality. G.11 adds ||A||^2=ρ(A*A).
+
+#### [p. 441] G.2.1 Exercises (statements, proofs not supplied)
+
+1. (Schur 1909) A=[a_mn] square N*N.
+- (a) Show tr AA*=sum_(m,n=1..N)|a_mn|^2.
+- (b) U unitary, UAU*=T=[t_mn] upper triangular: tr TT*=sum_(1<=m<=n<=N)|t_mn|^2=sum_(m,n=1..N)|a_mn|^2.
+- (c) λ_1,...,λ_N eigenvalues of A: sum_n|λ_n|^2<=sum_(m,n)|a_mn|^2, equality iff A normal.
+2. A M*N, λ_1,...,λ_N eigenvalues of A*A. Show λ_n>=0 and sum_n λ_n=sum_(m,n)|a_mn|^2. Use this for second proof of Theorem G.6.
+3. A M*N.
+- (a) Show A(A*A-zI)^(-1)A*=I+z(AA*-zI)^(-1) for any complex z for which either inverse exists. [note: at z=0 with full rank rectangular A one inverse may exist while the other does not; condition as printed.]
+- (b) Nonzero eigenvalues of A*A coincide with those of AA*.
+
+[p. 442]
+4. A N*N, positive C,u_1,...,u_N such that
+(G.2) sum_(n=1..N)|a_mn|u_n<=C u_m
+for 1<=m<=N.
+- (a) Show ρ(A)<=C. Hint: eigenvector x, choose m maximizing |x_m|/u_m.
+- (b) If a_mn>0 all m,n and C chosen minimally, equality in (G.2) all m; hence ρ(A) eigenvalue and u corresponding eigenvector with positive coordinates. [note: printed condition does not explicitly say C minimized over both C and u; minimization for a fixed arbitrary u would not ensure equality in every row.]
+5. A N*N normal iff its eigenvectors form an orthogonal basis for C^N.
+6. U unitary iff U normal and all eigenvalues unimodular.
+7. X Hermitian iff X normal and all eigenvalues real.
+8. Field of values of A N*N is {(Ax,x):||x||=1}.
+- (a) Unitarily similar A,B have same field of values.
+- (b) For normal A, field of values is convex hull of eigenvalues.
+- (c) Field of values is an interval on real line iff A Hermitian.
+- (d) Field of values convex and contains eigenvalues.
+- (e) For B M*N, fields of values of B*B and BB* are the same. [note: as printed; rectangular full-rank B may give additional zero eigenvalues in the larger matrix, so this assertion does not hold without a further restriction.]
+9. Hermitian A with (Ax,x)>=0 for all x. Show |(Ax,y)|<=(Ax,x)(Ay,y). Hint consider (A(λx+µy),λx+µy). [note: printed inequality lacks square on modulus (or square roots on RHS); standard positive semidefinite Cauchy inequality has those.]
+10. A_1,...,A_K commuting normal matrices; show some unitary U makes all U*A_k U diagonal.
+
+[p. 443]
+11. (Watkins 1980) Real square A,B similar over C, A=S^(-1)BS; write S=P+iQ, P,Q real.
+- (a) PA=BP, QA=BQ.
+- (b) (P+rQ)A=B(P+rQ) for all real r.
+- (c) For p(z)=det(P+zQ), explain p(i)!=0.
+- (d) Some real r has p(r)!=0.
+- (e) Conclude nonsingular real R with A=R^(-1)BR.
+12. For real symmetric A every (Ax,x) with unit x in C^N is also of that form with unit x in R^N.
+13. A=[[0,2],[0,0]]: show ρ(A)=0,ν(A)=1,||A||=2. Thus constant 1/2 in lower bound of G.8 optimal.
+14. (a) A=[[2,0,0],[0,0,1],[0,0,1]]: show eigenvalues of A are 0,1,2, eigenvalues of A*A are 0,2,4, A not normal, yet ρ(A)=ν(A)=||A||=2.
+- (b) Converse of G.11 true for N<=2, false for N>2.
+15. A normal, λ complex, x vector, e=Ax-λx. Show A has an eigenvalue in |z-λ|<=||e||/||x||. Hint singular A-λI trivial, else ρ((A-λI)^(-1))=||(A-λI)^(-1)||>=||x||/||e||.
+16. (a) C N*N Hermitian with (Cx,x)>=0 all x in C^N; show B N*N exists with B*B=C.
+- (b) A M*N, Δ=||A*A||^(1/2); show some B N*N satisfies A*A+B*B=Δ^2 I.
+- [p. 444] (c) If condition (a) of G.1 holds for A M*N, show there exists B N*N such that sum_(m=1..M)|sum_(n=1..N)a_mn x_n|^2+sum_(m=1..N)|sum_(n=1..N)b_mn x_n|^2=Δ^2 sum_n|x_n|^2 all x in C^N.
+17. (Toeplitz 1910) f in L^inf(T), fhat(k)=int_0^1 f(x)e(-kx)dx, S(x)=sum_(n=1..N)x_n e(nx), T(x)=sum_(m=1..N)y_m e(mx).
+- (a) Show int_0^1 f(x)S(-x)T(-x)dx=sum_(m,n=1..N)fhat(m+n)x_n y_m.
+- (b) Show int_0^1 f(x)S(-x)T(x)dx=sum_(m,n=1..N)fhat(m-n)x_n y_m. [note: with printed transform e(-kx) and S,T above, the coefficient from product is fhat(n-m); order as printed.]
+- (c) Explain int_0^1|S(-x)T(-x)|dx<=(int_0^1|S(x)|^2dx)^(1/2)(int_0^1|T(x)|^2dx)^(1/2).
+- (d) int_0^1|S(x)|^2dx=sum_n|x_n|^2, int_0^1|T(x)|^2dx=sum_m|y_m|^2.
+- (e) Show |sum_(m,n=1..N)fhat(m+n)x_n y_m|<=||f||_L^inf (sum_n|x_n|^2)^(1/2)(sum_m|y_m|^2)^(1/2).
+- (f) Same bound with fhat(m-n) in place of fhat(m+n).
+
+[p. 445]
+18. Sawtooth s defined by (F.6), period 1, s(0)=0,s(x)=x-1/2 for 0<x<1.
+- (a) shat(k)=i/(2πk) for k!=0, 0 for k=0.
+- (b) Show |sum_(m,n=1..N)x_n y_m/(m+n-1)|<=π(sum_(n=1..N)|x_n|^2)^(1/2)(sum_(m=1..N)|y_m|^2)^(1/2).
+- (c) Infinite-sum version: |sum_(m,n>=1)x_n y_m/(m+n-1)|<=π(sum_(n>=1)|x_n|^2)^(1/2)(sum_(m>=1)|y_m|^2)^(1/2).
+- (d) |sum_(1<=m,n<=N,m!=n)x_n y_m/(m-n)|<=π(sum_n|x_n|^2)^(1/2)(sum_m|y_m|^2)^(1/2).
+19. Sawtooth s, 0<δ<=1/2.
+- (a) Show s(1-δ+x)+s(1-δ-x)={1-2δ-2δ (δ<x<1-δ)} as printed. [note: malformed cases in source, both candidate values printed on one line; 1-2δ applies for |x|<δ mod 1 away from endpoints, -2δ for δ<x<1-δ; retain the display as printed.]
+- (b) U even, period 1, properly Riemann-integrable on bounded intervals. Show int_0^1 U(x+δ)s(x)dx=(1/2-δ)int_(1-2δ)^1 U(x+δ)dx-δ int_0^(1-2δ) U(x+δ)dx.
+- (c) Above equals (1/2-δ)int_(-δ)^δ U(x)dx-δ int_δ^(1-δ) U(x)dx.
+- (d) Above equals (1/2-δ)int_0^1 U(x)dx-(1/2)int_δ^(1-δ) U(x)dx.
+- [p. 446] (e) U(x)=|sum_(n=1..N)e(nx)|^2: int_0^1 U=N; use (16.4) to show int_δ^(1-δ)U<=(2δ)^(-1).
+- (f) δ=1/(2sqrt(N)): int_0^1 U(x+δ)s(x)dx>=(1/2)N-sqrt(N).
+- (g) In Exercise 17 set x_n=e(nδ), y_m=e(mδ); note S(-x)T(x)=U(x+δ) as printed. [note: the product with these coefficients does not equal modulus square of sum e(n(x+δ)); a conjugation/sign change is required, not made here.]
+- (h) Show best constant of Exercise 18(d) >π-2π/sqrt(N).
+20. (a) U=[e(mn/q)/sqrt(q)] q*q; show unitary.
+- (b) f period q arithmetic, C=[f(m-n)] q*q circulant. Show U*CU diagonal.
+- (c) fhat(k)=(1/q)sum_(h=1..q)f(h)e(-hk/q) (§4.1). Show sum_(m,n=1..q)f(m-n)x_m conj(x_n)=sum_(k=1..q)fhat(k)|sum_(n=1..q)x_n e(kn/q)|^2.
+- (d) Δ=max_k|fhat(k)|. Show |sum_(m,n=1..q)f(m-n)x_m conj(x_n)|<=Δ sum_(n=1..q)|x_n|^2 for arbitrary x_n, and constant best possible. [note: missing factor q on RHS, given the normalized fhat and DFT Parseval applied to (c).]
+21. A square. (a) G.9 or otherwise: eigenvalues of A^2 are squares of those of A.
+- [p. 447] (b) A=[[2,1],[1,3]], B=[[1,2],[-1,4]], C=AB. Show no ordering of eigenvalues of A,B yields eigenvalues of C as pairwise products.
+22. (Schur 1921) q positive integer, Schur matrix E=[e(mn/q)] q*q. P=[p_mn] with p_mn=1 if m≡n+1 (mod q), else 0. Put E_0=PEP^T.
+- (a) E_0=[e((m-1)(n-1)/q)].
+- (b) E_0 Vandermonde => det E=prod_(0<=j<k<q)(e(k/q)-e(j/q)).
+- (c) Equals prod_(0<=j<k<q)2i e((j+k)/(2q)) sin(π(k-j)/q).
+- (d) sum_(0<=j<k<q)(j+k)=sum_(0<k<q)(k(k-1)/2+k^2)=sum_(0<k<q)(3 binom(k,2)+binom(k,1)). Recall or prove sum_(0<k<K)binom(k,r)=binom(K,r+1). Deduce sum=3 binom(q,3)+binom(q,2)=q(q-1)^2/2.
+- (e) Conclude
+(G.3) det E=i^(q(q-1)/2)e(((q-1)/2)^2)prod_(0<=j<k<q)(2 sin(π(k-j)/q)).
+- (f) e(((q-1)/2)^2)=1 for q odd,i for q even.
+23. (Carlitz 1959) E as above, λ_1,...,λ_q eigenvalues.
+- (a) sum_(n=1..q)λ_n=tr E=sum_(n=1..q)e(n^2/q)=G(q).
+- [p. 448] Recall Corollary 9.16: G(q)=(1+i)sqrt(q),sqrt(q),0,i sqrt(q) as q≡0,1,2,3 (mod 4).
+- (b) E^2=B=[b_mn], b_mn=q if m+n≡0 (mod q), else 0.
+- (c) sum_n λ_n^2=tr B=q if q odd,2q if q even.
+- (d) E^4=B^2=q^2 I.
+- (e) |det E|=q^(q/2).
+- (f) Every eigenvalue i^a sqrt(q); let m_a multiplicity, a=0,1,2,3.
+- (g) m_0+m_1+m_2+m_3=q.
+- (h) m_0+i m_1-m_2-i m_3=tr E/sqrt(q)=G(q)/sqrt(q), and m_0-i m_1-m_2+i m_3=conj(G(q)). [note: second equality as printed lacks division by sqrt(q).]
+- (i) m_0-m_1+m_2-m_3=tr E^2/q, equals 1 if q odd,2 if q even.
+- (j) Solve equations to obtain Table G.1 (Computations).
+24. E as above, q odd prime; x_n=(n|q); show x eigenvector of E.
+
+[p. 449]
+25. A=[τ(χ conj(ψ))/φ(q)] φ(q)*φ(q), rows and columns indexed by characters χ,ψ mod q.
+- (a) A unitary.
+- (b) x with x_ψ=ψ(a) is an eigenvector with eigenvalue e(a/q) (for a reduced residue); text repeats "e(a/q) is an eigenvalue of A".
+- (c) Show sum_(χ,ψ)τ(χ conj(ψ))x_χ conj(x_ψ)=sum_(a=1..q,(a,q)=1)|sum_χ χ(a)x_χ|^2 e(a/q).
+- (d) |sum_(χ,ψ)τ(χ conj(ψ))x_χ conj(x_ψ)|<=φ(q)sum_χ|x_χ|^2 arbitrary complex x_χ, constant optimal.
+26. Period-q arithmetic f, A=[f(mn)] φ(q)*φ(q), m,n reduced residue classes.
+- (a) ||A||=Δ=max_χ |sum_(n=1..q)f(n)χ(n)|.
+- (b) For arbitrary complex x_n,y_m, |sum_(m,n=1..q,(mn,q)=1)f(mn)x_n conj(y_m)|<=Δ(sum_(n=1..q,(n,q)=1)|x_n|^2)^(1/2)(sum_(m=1..q,(m,q)=1)|y_m|^2)^(1/2), constant optimal.
+27. S set of N distinct characters mod q.
+- (a) sum_(n=1..q)|sum_(χ in S)χ(n)|^2=Nφ(q).
+- (b) sum_(n=1..q)|sum_(χ in S)χ(n)|^4<=N^3 φ(q).
+- [p. 450] (c) Deduce sum_(n=1..q)|sum_(χ in S)χ(n)|>=φ(q).
+- (d) If q prime,q≡1 (mod N), S consists of N characters with χ^N=χ_0, equality holds in lower bound.
+28. (a) Arithmetic f, F(n)=sum_(d|n)f(d). R=[r_mn] N*N, r_mn=1 if n|m, else 0; Φ diagonal with f(1),...,f(N). A=[F((m,n))]. Show A=RΦR^T.
+- (b) (Smith 1876) A=[(m,n)] N*N, det A=prod_(n=1..N)φ(n) (Smith determinant).
+29. A_N least number such that |sum_(pq<=N)x_p conj(x_q)|<=A_N sum_(p<=N)|x_p|^2/p for all complex x_p, p,q prime. Show A_N≍N(log N)^(-1/2).
+30. B_N least number such that |sum_(p,q<=N,pq>=N)x_p conj(x_q)/(pq)|<=B_N sum_(p<=N)|x_p|^2/p for all complex x_p, p,q prime. Show B_N=1+O(1/log N).
+31. C_N least positive number such that (sum_(p<=N)x_p/sqrt(p))(sum_(p<=N)x_p sqrt(p))<=C_N sum_(p<=N)|x_p|^2 for all complex x_p (text says p and q prime). Show C_N≍N/log N. [note: product as printed lacks modulus/conjugation; comparison of a general complex number to real RHS undefined.]
+[p. 451]
+32. A N*N with a_mn=Λ(n/m)(m/n)^(1/2) if m|n, Λ(m/n)(n/m)^(1/2) if n|m, 0 otherwise. Show ||A||=log N+O(1). Hint x_n=n^(-1/2).
+33. For f in L^2[0,1], F(x)=int_0^x f(u)du for 0<=x<=1, aim to show
+(G.4) int_0^1|F(x)|^2dx<=(4/π^2)int_0^1|f(x)|^2dx.
+- (a) Enough prove f>=0.
+- (b) K(u,v)=min(1-u,1-v): int_0^1 F(x)^2dx=int_0^1 int_0^1 K(u,v)f(u)f(v)du dv.
+- (c) AM-GM: f(u)f(v)<=(1/2)f(u)^2 cos(πv/2)/cos(πu/2)+(1/2)f(v)^2 cos(πu/2)/cos(πv/2) for 0<=u,v<1.
+- (d) For 0<=v<=1, int_0^1 K(u,v)cos(πu/2)du=(4/π^2)cos(πv/2).
+- (e) Deduce (G.4).
+- (f) Equality for f(u)=cos(πu/2).
+
+### [p. 451] G.3 Bessel's Inequality
+
+#### [p. 451-452] Proof of (G.5)
+- For arbitrary y_r, use orthonormality:
+(G.6) 0<=||ξ-sum_(r=1..R)y_r ϕ_r||^2=||ξ||^2-2 Re sum_r conj(y_r)(ξ,ϕ_r)+||sum_r y_r ϕ_r||^2=||ξ||^2-2 Re sum_r conj(y_r)(ξ,ϕ_r)+sum_r|y_r|^2.
+- Choose y_r=(ξ,ϕ_r); RHS=||ξ||^2-sum_r|(ξ,ϕ_r)|^2, proving (G.5).
+
+#### [p. 452] Theorem G.12
+- If ϕ_r orthonormal, (G.9) equality for Δ=1; (G.7) recovers (G.5).
+- Text: C=[(ϕ_r,ϕ_s)] Hermitian, by G.11 best constant Δ in (G.9) is modulus of largest eigenvalue of C, i.e. Δ=ρ(C). [note: (G.9) has Δ^2, so printed assertion is inconsistent with (G.9); best squared constant is spectral radius.]
+- [p. 453] (i)=>(ii): Cauchy gives |sum_r(ξ,ϕ_r)y_r|<=(sum_r|(ξ,ϕ_r)|^2)^(1/2)(sum_r|y_r|^2)^(1/2); (G.7) then (G.8).
+- (ii)=>(iii): take ξ=sum_(r=1..R)y_r ϕ_r. Then
+(G.10) sum_(r=1..R)sum_(s=1..R)(ϕ_r,ϕ_s)y_r conj(y_s)=||ξ||^2.
+- ||ξ||^2=sum_s(ξ,ϕ_s)conj(y_s)<=Δ||ξ||(sum_s|y_s|^2)^(1/2) by (G.8). If ξ=0 trivial; else cancel ||ξ|| and square => (G.9) by (G.10).
+- (iii)=>(i): for arbitrary y_r, 0<=||ξ-sum_r y_r ϕ_r||^2=||ξ||^2-2 Re sum_r conj(y_r)(ξ,ϕ_r)+||sum_r y_r ϕ_r||^2. Last term=sum_(r,s)(ϕ_r,ϕ_s)y_r conj(y_s)<=Δ^2 sum_r|y_r|^2 by (G.9).
+- Hence 0<=||ξ||^2-2 Re sum_r conj(y_r)(ξ,ϕ_r)+Δ^2 sum_r|y_r|^2. Choose y_r=(ξ,ϕ_r)/Δ^2: 0<=||ξ||^2-(1/Δ^2)sum_r|(ξ,ϕ_r)|^2 => (G.7). [note: proof divides by Δ^2; statement allows Δ=0, whose degenerate case is not explicitly treated.]
+
+#### [p. 454] Theorem G.13
+- AM-GM |y_r y_s|<=(1/2)|y_r|^2+(1/2)|y_s|^2; symmetry of |(ϕ_r,ϕ_s)|.
+- sum_(r,s)(ϕ_r,ϕ_s)y_r conj(y_s)<=sum_(r,s)|(ϕ_r,ϕ_s)y_r conj(y_s)|<=sum_r|y_r|^2 sum_s|(ϕ_r,ϕ_s)|<=(max_(1<=r<=R)sum_s|(ϕ_r,ϕ_s)|)sum_r|y_r|^2. Thus (G.9) holds with (G.11), then G.12.
+
+#### [p. 454] G.3.1 Exercises (statements, proofs not supplied)
+1. Derive Theorem G.12 from G.1. e_1,...,e_K orthonormal basis of W=span(ϕ_1,...,ϕ_R), ϕ_r=sum_(k=1..K)a_rk e_k.
+- (a) Show sum_(r,s=1..R)(ϕ_r,ϕ_s)y_r conj(y_s)=||sum_r y_r ϕ_r||^2=sum_(k=1..K)|sum_r a_rk y_r|^2.
+- (b) v_k=(ξ,e_k), ξ=ζ+sum_k v_k e_k, so ζ in W^perp. [p. 455] Show (ξ,ϕ_r)=sum_k conj(a_rk)v_k.
+- (c) Deduce sum_r(ξ,ϕ_r)y_r=sum_(r=1..R,k=1..K)conj(a_rk)y_r v_k, and sum_r|(ξ,ϕ_r)|^2=sum_r|sum_k conj(a_rk)v_k|^2.
+- (d) sum_k|v_k|^2<=||ξ||^2.
+- (e) Use G.1 to prove G.12.
+2. Derive Theorem G.1 from G.12. ξ=(x_1,...,x_N) in C^N, ϕ_r=(a_r1,...,a_rN), r=1,...,R.
+- (a) Explain sum_r|(ξ,ϕ_r)|^2=sum_r|sum_(n=1..N)a_rn x_n|^2.
+- (b) sum_r(ξ,ϕ_r)y_r=sum_(r=1..R,n=1..N)a_rn x_n y_r.
+- (c) ||sum_r y_r ϕ_r||^2=sum_n|sum_r a_rn y_r|^2.
+- (d) Use G.12 to prove G.1. [note: (a),(b) printed with a_rn not conjugated despite ϕ_r coordinates a_rn and inner product conjugate-linear in second argument; one can choose conjugate coordinates, but no change made to printed exercise.]
+3. (Halász) ξ,ϕ_1,...,ϕ_R arbitrary vectors in complex inner product space V.
+- [p. 456] (a) Choose |c_r|=1 so c_r(ξ,ϕ_r)=|(ξ,ϕ_r)|; show sum_r|(ξ,ϕ_r)|=(ξ,sum_r conj(c_r)ϕ_r).
+- (b) RHS<=||ξ||||sum_r conj(c_r)ϕ_r||.
+- (c) ||sum_r conj(c_r)ϕ_r||^2=sum_(r,s=1..R)conj(c_r)c_s(ϕ_r,ϕ_s).
+- (d) Conclude sum_r|(ξ,ϕ_r)|<=(sum_(r,s=1..R)|(ϕ_r,ϕ_s)|)^(1/2)||ξ||. [note: printed LHS "|ξ,ϕ_r)|", missing opening parenthesis.]
+4. (Selberg, unpublished; cf. Bombieri 1971) ξ,ϕ_1,...,ϕ_R in inner product space V.
+- (a) Explain 0<=||ξ-sum_r c_r ϕ_r||^2=||ξ||^2-2 Re sum_r conj(c_r)(ξ,ϕ_r)+sum_(r,s=1..R)c_r conj(c_s)(ϕ_r,ϕ_s).
+- (b) Deduce 2 Re sum_r conj(c_r)(ξ,ϕ_r)<=||ξ||^2+sum_r|c_r|^2 sum_s|(ϕ_r,ϕ_s)|.
+- (c) Take c_r=(ξ,ϕ_r)(sum_(s=1..R)|(ϕ_r,ϕ_s)|)^(-1), conclude sum_r|(ξ,ϕ_r)|^2(sum_s|(ϕ_r,ϕ_s)|)^(-1)<=||ξ||^2.
+- [p. 457] (d) Derive G.13.
+5. For ϕ_1,...,ϕ_R and ψ_1,...,ψ_S arbitrary members of inner product space V, show sum_(r=1..R,s=1..S)|(ϕ_r,ψ_s)|^2<=(sum_(r_1,r_2=1..R)|(ϕ_(r_1),ϕ_(r_2))|^2)^(1/2)(sum_(s_1,s_2=1..S)|(ψ_(s_1),ψ_(s_2))|^2)^(1/2).
+
+[p. 457] Section boundary: Exercises G.3.1(4d),(5) above complete G.3; resume at G.4 on this PDF page. Progress line counts fully covered pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -3478,6 +3714,17 @@ int_T^(T+H)χ_(B_0)(tr-α)dt>=int_T^(T+H)T_-(tr-α)dt=sum_k That_-(k)e(-k·α)in
 
 [p. 414-437] No computations, numerical experiments, implementation, or runtimes reported in §§F.3–F.5 or G.1. The finite dyadic, box, polynomial and matrix constructions are analytic.
 
+[p. 448] Table G.1: multiplicity m_a of eigenvalue i^a sqrt(q) of q*q Schur matrix E=[e(mn/q)], columns a=0,1,2,3, rows q (mod 4). Values derived from Exercise G.2.1(23), not numerical enumeration:
+
+| q (mod 4) | m_0 | m_1 | m_2 | m_3 |
+|---|---:|---:|---:|---:|
+| 0 | q/4+1 | q/4 | q/4 | q/4-1 |
+| 1 | (q+3)/4 | (q-1)/4 | (q-1)/4 | (q-1)/4 |
+| 2 | (q+2)/4 | (q-2)/4 | (q+2)/4 | (q-2)/4 |
+| 3 | (q+1)/4 | (q+1)/4 | (q+1)/4 | (q-3)/4 |
+
+[p. 443] Examples in Exercises 13,14 explicitly specify 2*2 and 3*3 matrices illustrating optimality of the numerical-radius comparison and failure of the converse to G.11 in dimension >=3. [p. 447] Exercise 21(b) gives explicit 2*2 matrices illustrating failure of pairwise eigenvalue multiplication. No computational algorithm, search range or runtime reported in §§G.2–G.3.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -3521,6 +3768,8 @@ int_T^(T+H)χ_(B_0)(tr-α)dt>=int_T^(T+H)T_-(tr-α)dt=sum_k That_-(k)e(-k·α)in
 [p. 383-385] Elementary maximal bounds sharp up to stated logarithmic losses; weighted envelope emphasizes Fourier coefficients near multiples of q. [p. 387-388] Rademacher–Menchov normally loses log^2 relative to optimal, but dyadic weighting gives sharp-order high moments of M(χ). [p. 392] Carleson–Hunt yields log-free L^p maximal bound. [p. 396-398] Optimal bandlimited majorants/minorants and approximations for nonintegral scaled interval lengths, and applications to zeta/L-functions under RH, discussed in Notes; formulas as printed with discrepancies flagged. [p. 404] Weyl criterion also applies to arbitrary sequences of probability measures. [p. 406-408] Quantitative equivalence of uniform distribution and discrepancy; short arcs improved by using sharper sine factor in (F.5). [p. 409] Golden-ratio example demonstrates Erdős–Turán loses a logarithm relative to direct continued-fraction argument. [p. 413] Farey discrepancy equivalent to RH in Franel–Landau formulations. [p. 414] Normal numbers have full measure but first Baire category.
 
 [p. 419-420] Localized Kronecker guarantees uniformly bounded gaps between returns to every target box, strengthening density. Minorant construction in proof of F.5 via all complementary boxes inefficient quantitatively; F.10 and Selberg exercise provide alternatives useful also for composition of sieves. [p. 423-428] Merely arbitrarily large almost-periods not enough for uniform exponential-polynomial approximation; relatively dense almost-periods characterize uniform almost periodicity. Generalized Fourier spectrum at most countable; mean-square almost-periodicity of normalized ψ error conditional on RH. [p. 434-435] Absolute row/column sums ignore cancellation; Gram and weighted Gram bounds exploit near orthogonality, and G.6 gives a lower bound potentially closer to order for oscillatory matrices.
+
+[p. 438-439] Spectral radius can vanish even when numerical radius large; numerical radius and norm comparable, equality for Hermitian matrices. Similarity preserves eigenvalues, not necessarily norm; restrict to unitary similarity to preserve metric quantities. [p. 440-443] Normality ensures unitary diagonalization and equality of all three radii; converse fails in dimension >2 (Exercise 14). [p. 445-446] Hilbert bilinear bound π and explicit lower-bound approach to sharp constant (Exercise 19), used in §G.4. [p. 452-454] Extend Bessel to nearly orthogonal families via Gram matrix; if unit vectors have Gram matrix near identity, Δ^2 close to 1 is expected. G.13 bounds squared constant by absolute row sums; Selberg's exercise allows individual row weights instead of their maximum.
 
 ## Cites
 
@@ -3663,4 +3912,11 @@ int_T^(T+H)χ_(B_0)(tr-α)dt>=int_T^(T+H)T_-(tr-α)dt=sum_k That_-(k)e(-k·α)in
 [p. 425-427] HW16a Weyl 1916: criterion; KuipNied Kuipers–Niederreiter 1974: uniform distribution; ET48 Erdős–Turán 1948: F.3; JV85 Vaaler 1985 Cor.21, HLM94 Montgomery 1994 p.8: F.4; LK84 Kronecker 1884: Theorems A,B; GM16b Gonek–Montgomery 2016b: quantitative n=1 and proof survey; JFK36 Koksma 1936 pp.83-86: historical review; JWSC57 Cassels 1957 pp.53-59: classical general proof; CLS89 Siegel 1989 pp.43-63: vector-group proof.
 [p. 427-428] Bohl 1906 p.279, BohrAPF Bohr 1925 pp.119-121, HB32 Bohr 1932: almost periodicity and localized Kronecker equivalence; ASB32 Besicovitch 1932: generalizations; AEI62 Ingham 1962: analytic composition of absolutely convergent generalized Dirichlet series; HW57 Hewitt–Williamson 1957, DAE57 Edwards 1957: reciprocal special case.
 [p. 431-437] Cauchy and Euclidean duality: Theorem G.1; G.1: G.2 and G.3; Corollary G.11 (later): equality in G.2; G.2,G.3: G.4; G.1,G.3: weighted G.5; orthogonality and duality: G.6; Hölder and weighted Cauchy: exercises.
+
+[p. 438-441] Theorem G.1(b): duality in G.7,G.8; Schur triangularization G.9: Corollaries G.10,G.11; G.2,G.8,G.11: equality ||A||^2=ρ(A*A).
+[p. 441-443] Schur 1909: Exercise G.2.1(1); G.6: alternate norm bound in Exercise 2; G.8,G.11: Examples 13,14; Watkins 1980: real similarity Exercise 11; G.1(a): Exercise 16.
+[p. 444-446] Toeplitz 1910: Fourier-coefficient matrix bounds, Exercise 17; (F.6): sawtooth in Exercises 18,19; (16.4): geometric-sum bound for sharp Hilbert constant; §4.1 DFT: circulants Exercise 20; G.9: eigenvalues of A^2.
+[p. 447-451] Schur 1921: Schur matrix determinant Exercise 22; Carlitz 1959: multiplicities Exercise 23, Table G.1; Corollary 9.16: Gauss sum G(q); Smith 1876: determinant Exercise 28; AM-GM: kernel inequality (G.4), Exercise 33.
+[p. 451-454] Orthonormal expansion: Bessel (G.5),(G.6); Corollary G.11: relation to Gram spectral radius (printed normalization noted); Cauchy, square expansion: Theorem G.12; AM-GM: G.13.
+[p. 454-457] Theorem G.1: coordinate proof G.12 in Exercise 1, converse Exercise 2; Halász: Exercise 3; Selberg (unpublished), cf. Bombieri 1971: weighted Bessel bound Exercise 4.
 
