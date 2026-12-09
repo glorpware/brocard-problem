@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 import Brocard.Arithmetic.DyadicDigits
 
 /-!

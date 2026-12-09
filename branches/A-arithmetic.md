@@ -79,7 +79,8 @@ exponent in n!.
 
 - **A5.1** (heuristic: source not read) Broughan (2002) proves log D_n = n log 2 + O(√n).
 - **A5.2** (heuristic) D_{n+1} is the squarefree part of D_n·(n+1). If D_n = D_m with
-  m > n, then (n+1)(n+2)⋯m is a square; Erdős–Selfridge (1975, not read here) says a
+  m > n, then (n+1)(n+2)⋯m is a square; Erdős–Selfridge (1975, Theorem 1, now read
+  for the reviewed A11.5 proof) says a
   product of two or more consecutive integers is never a power, so m = n+1 is a square.
 
 ## A6 Pell equation reduction
@@ -796,13 +797,29 @@ Proof idea: an explicit prime per pattern, checked with A11.1.
 
 Lean: `Brocard.Dyadic.all_32_profiles`.
 
-### A11.3–A11.5 (heuristic: sources not read)
+### A11.3–A11.5 and the joint-support continuation
 
-- A11.3 (unreviewed): each of the 2^s parity vectors over n!, (2n)!, … carries a 2^(−s) share of the
-  mass of n!.
-- A11.4 (unreviewed): the squarefree parts of n! and (2n)! share primes of total logarithm about
-  (3/2·log 2 − π/4)·n, a different law from A11.3.
-- A11.5 (unreviewed): two factorials a! < b! have the same squarefree part only if b = a + 1 is a square.
+- A11.3 now has a reviewed fixed-s proof: each profile carries a
+  2^(-s)+o(1) share of complete prime-power block mass, with weight
+  v_p(n!) log p and normalization log(n!). The
+  [block-mass note](../docs/a11-block-mass.md) gives the exact XOR argument
+  and a qualitative route from Sander's exponential-sum theorem.
+- A11.4 now has a reviewed proof: the squarefree parts of n! and (2n)!
+  share primes of total logarithm (3/2·log 2 − π/4)·n + o(n).
+  The former growing-pattern clause is stated separately in A11.19, with
+  its precise prime-interval input and threshold.
+- A11.5 is now a reviewed consequence of Erdős–Selfridge's Theorem 1:
+  two factorials a! < b!, for 2 <= a < b, have the same squarefree part
+  exactly when b = a + 1 is a square. The source hypotheses and the
+  valuation-parity proof are recorded in the
+  [A11 continuation](A-dyadic-squarefree.md#a115-equality-of-factorial-squarefree-kernels).
+
+The [A11 continuation](A-dyadic-squarefree.md) proves the fixed-dimensional
+profile law, rational constant enclosures, a uniform relative law for growing
+dimension, and the two-scale consequences. The [growing-profile note](../docs/a11-growing-profiles.md)
+gives all-pattern realization without a delta loss and many lower-band prime
+witnesses for every nonempty product of selected factorials. Written analytic
+proofs, Lean arithmetic lemmas and finite computations have separate statuses.
 
 
 ## A8, continued: normalized cubic neighbors (research iteration 13)
