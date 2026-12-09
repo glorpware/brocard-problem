@@ -11,3 +11,5 @@ M4 continuation: ai/M4.md; branches/M-smooth-base-classification.md
 F: M4.10 unitary iff; .11 full support recovers b^i; .12 exactly3 tuples for 3smooth bases
 C: M4.9 restored 100smooth; .14 extends to500smooth, only4 tuples,984894 supports, matching independent transcript hashes
 D: .13 rough tail; .15 n<=(1+o1)PlogP/loglogP, fixedgap liminf P/n>=exp(gamma-1); .16 abc eventual unique positive shift per pair; .17 primitive base descriptions
+
+M4 finalround .18-.25: unrestricted-base gap classification; effective n<max(563,10T*bit_length(10T)); derived t>=(1-o(1))nloglogn/logn; weighted algebra and power bracket formalized. See ai/M4.md and branches/M-unrestricted-gap-classification.md.

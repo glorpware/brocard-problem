@@ -3,6 +3,11 @@
 Branch: `research/M4-smooth-base-classification`.
 Starting commit: `0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d`.
 
+This is the first-round record, published at commit `dee8253`. The
+[final-round extension](research-review-M4-final-2026-12-09.md) records the
+subsequent unrestricted-base results and expanded audit. Counts below retain
+the initial verification scope; the current `AuditM4.lean` includes both rounds.
+
 The investigation covers positive common shifts of two factorials to powers of
 the same integer base, with particular attention to bounded prime support.
 The mathematical notes, programs and Lean source were written by AI agents.
