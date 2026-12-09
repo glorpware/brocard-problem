@@ -7,4 +7,5 @@ h: R1.8,.10-.12 (.12 Habsieger unread); R2.7 conj <=> R*(n)>=sqrt(p+n!+1); R2.8-
 blocked: G20 local tests, G21 exact exponents, G22 splits
 R1.9 D: 4m+5 local-square cutoff9 sharp. R1.13-.16 D: fixed-polynomial classification, effective cutoff, constructive converse, exact primitive affine thresholds; no abc. ai/R1.13.md.
 R1.17 C: 16807 polynomials, 505 nonzero blind+zero, 16301 witness failures; 47 affine probes, 5836520 residue checks. Two independent scripts.
-todo: referee R1.11, R4.3, R4.4; n-dependent probes outside fixed-family theorem
+h: R1.18-.21 general affine exact thresholds, sharp q_n endpoint/norm bound, square-free finite precision, coupled smooth systems; independent review pending. R1.22 C: 20618 prime decisions, 5269324 residues. ai/R1.18.md.
+todo: referee R1.11,R1.18-.21,R4.3,R4.4; singular/coupled global constraints

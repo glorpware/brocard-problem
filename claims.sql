@@ -685,6 +685,11 @@ INSERT INTO "claims" VALUES('R1.14',14,'Effective cutoff for polynomial local sq
 INSERT INTO "claims" VALUES('R1.15',15,'Constructive fixed-prime failure for nonblind probes','derived','A failed endpoint condition in R1.13 gives one fixed prime p such that at every n≥p there are arbitrarily large positive m with n! | m²−1 but F(m) nonsquare in Z_p. Explicit candidates m=s+n! p^(k−v_p(n!)) realize the required valuation or unit obstruction. Unconditional.','R-polynomial-local-blindness.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R1.16',16,'Sharp affine cutoffs and finite-family consequences','derived','Nonconstant AX+B is eventually locally blind iff A=(u²−v²)/2,B=(u²+v²)/2 for distinct positive same-parity u,v. For primitive A,B the roots are odd coprime, and at n≥2 the property holds exactly when v_p(n!)>2v_p(uv) for every odd p|uv with p≤n. The least eventual cutoff is the maximum inverse-Legendre threshold. Fixed finite families, rational probes A/B via AB, and the all-n family 1+(X²−1)Q are also covered. Unconditional.','R-polynomial-local-blindness.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R1.17',17,'Independent exact checks of polynomial probes and affine cutoffs','computed','Two implementations agree on all 16,807 polynomials of degree≤4 with coefficients in [−3,3]: 505 accepted nonzero, one zero, 16,301 rejected with actual factorial-admissible witnesses. They check 236,462 accepted local residues and 47 primitive affine probes with odd coprime 1≤v<u≤21, examining 5,836,520 affine residue classes each. Ranges, precisions and hashes are in the certificate. Finite evidence only.','R-polynomial-local-blindness.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.18',18,'Exact affine local criterion without primitivity','heuristic','For n≥4, nonconstant AX+B with nonzero square endpoint roots u,v, let e_p=v_p(n!), a_p=v_p(A), t_p=max(v_p(u),v_p(v)). Universal squareness at p≤n iff e_p+a_p≥2t_p+1 for odd p, or e_2+a_2≥2t_2+4 for p=2. Constant squares pass. Unreviewed written proof.','R-index-dependent-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.19',19,'Sharp index-dependent endpoint-height threshold','heuristic','For n≥12 let q_n be the least prime >n/3. All integer polynomials H with nonzero square endpoints u²,v² and max(u,v)<q_n pass the universal local square tests at every p≤n; sharp at q_n. Minimum coefficient l1 norm of a failing such polynomial is q_n². The family a²+2aX+1 passes for all 2≤a≤q_n−2 and fails at a=q_n−1. Unreviewed written proof.','R-index-dependent-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.20',20,'Finite precision from a square-free Bézout constant','heuristic','For F=S²D with square-free nonconstant D over Q, integer U D+V D''=C≠0, e=v_p(n!), r=v_p(C), K=max(e,r+1)+r+4, universal local squareness of F at p≤n iff D(x) is square mod p^K for every x mod p^K with x²≡1 mod p^e. Zero and constant D handled separately. Unreviewed written proof.','R-index-dependent-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.21',21,'Effective local solvability for coupled polynomial systems','heuristic','A fixed square system of integer polynomials P(X,Y) with integral endpoint zeros at ±1 and nonzero Y-Jacobian determinants Δ_s has integral p-adic solutions for every factorial-congruence candidate at every p≤n for all sufficiently large n. With t_p=max_s v_p(Δ_s), sufficient e_p≥2t_p+1 at odd p|Δ_1Δ_-1 and e_2≥2t_2+2, n≥4. Endpoint local solvability necessary by compactness; not sufficient at singular fibers. Unreviewed written proof.','R-index-dependent-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.22',22,'Finite two-method general affine replay','computed','For every 4≤n≤24, 1≤v≤u≤25 of equal parity, and p≤n prime, direct square-residue enumeration agrees with the affine valuation inequality in all 20,618 prime decisions across 3,549 index/probe pairs; 5,269,324 projected residues checked, 1,662 passing and 1,887 failing pairs. For n=12..24 the least failing u in the grid equals q_n. Finite evidence only.','R-index-dependent-probes.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -726,6 +731,7 @@ INSERT INTO "computations" VALUES(78,'B3.3','0..100000 inclusive, all primes n<q
 INSERT INTO "computations" VALUES(79,'B3.7','0..462915 inclusive, all primes n<q≤n+320','Eratosthenes primes scanned by index; Wilson complement, Euler criterion after multiplying by a nonzero square','Trial division primes scanned by modulus; direct ascending factorial block products and binary Jacobi reciprocity','Complete first-witness tables agree; only 4,5,7 lack a witness. Up to n=462914 all remaining first witnesses have distance ≤256. At 462915, first prime 463181, distance 266. SHA-256 of canonical ASCII data rows 5985c32ba2b61b952f897da27851c4fb6205568039c7bfd4a50f2764103d5531.','2026-12-08');
 INSERT INTO "computations" VALUES(80,'E1.17','100001 ≤ n ≤ 100030 inclusive','Eratosthenes sieve, successive exact ratios, direct factorial at the minimum','Trial division, independent finite products at each offset, Legendre valuations at the minimum','All thirty relative ratios agree; unique minimizer 100003; 10^326694 < Q < 10^326696.','2026-12-08');
 INSERT INTO "computations" VALUES(81,'R1.17','All 7^5 coefficient vectors in [−3,3]^5. At accepted cutoffs6,8,9, (p,k)=(2,8),(3,6),(5,4),(7,3),(11,2),(13,2), only p≤n. Affine roots odd coprime 1≤v<u≤21; every 2≤n≤its sufficient cutoff (max57), every prime p≤n; precisions stated in R1.17.','polynomial_probe_scan.py: synthetic division, Legendre valuations, Horner evaluation, valuation/unit square criterion and affine-ball formula.','polynomial_probe_verify.py: binomial Taylor coefficients, direct factorial division, power-sum evaluation and explicit square-residue sets; imports no generator code.','16,807 classified; 505 nonzero accepted+zero; 16,301 witnesses; 236,462 accepted residues; 47 affines, 5,836,520 affine residues; 4X+5 sharp cutoff9. SHA256 7f19dda23c7f50064eb5b5729dbf5542c67e980a626dbf950275a52cf73e7cdb','2026-12-09');
+INSERT INTO "computations" VALUES(82,'R1.22','4≤n≤24, 1≤v≤u≤25 of equal parity; every prime p≤n; precision 2t+2 odd p, 2t+3 dyadic, t=max(vp(u),vp(v)); exact projected local roots.','Legendre factorial valuations and affine-image inequality.','Direct BigInt factorial division, enumerate root and square residue sets; no affine-image inequality.','20,618 prime decisions; 3,549 index/probe pairs, 1,638 both even; 5,269,324 projected residues; 1,662 passing, 1,887 failing. All agree. n=12..24 first failing u=q_n.','2026-12-09');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1236,6 +1242,13 @@ INSERT INTO "dependencies" VALUES('R1.17','R1.13');
 INSERT INTO "dependencies" VALUES('R1.17','R1.14');
 INSERT INTO "dependencies" VALUES('R1.17','R1.15');
 INSERT INTO "dependencies" VALUES('R1.17','R1.16');
+INSERT INTO "dependencies" VALUES('R1.18','R1.14');
+INSERT INTO "dependencies" VALUES('R1.18','R1.16');
+INSERT INTO "dependencies" VALUES('R1.19','R1.18');
+INSERT INTO "dependencies" VALUES('R1.20','R1.13');
+INSERT INTO "dependencies" VALUES('R1.21','R1.14');
+INSERT INTO "dependencies" VALUES('R1.22','R1.18');
+INSERT INTO "dependencies" VALUES('R1.22','R1.19');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1653,4 +1666,11 @@ INSERT INTO "sources" VALUES(952,'R1.16','conversation','Written proof branches/
 INSERT INTO "sources" VALUES(953,'R1.17','script','scripts/unit_shift/polynomial_probe_scan.py','Commands and exact finite ranges in R1.17',1);
 INSERT INTO "sources" VALUES(954,'R1.17','script','scripts/unit_shift/polynomial_probe_verify.py','Commands and exact finite ranges in R1.17',1);
 INSERT INTO "sources" VALUES(955,'R1.17','dataset','docs/certificates/r1-polynomial-local-blindness.json','SHA256 7f19dda23c7f50064eb5b5729dbf5542c67e980a626dbf950275a52cf73e7cdb',1);
+INSERT INTO "sources" VALUES(956,'R1.18','conversation','branches/R-index-dependent-probes.md','R1.18',1);
+INSERT INTO "sources" VALUES(957,'R1.19','conversation','branches/R-index-dependent-probes.md','R1.19',1);
+INSERT INTO "sources" VALUES(958,'R1.19','paper','Formal Book, https://firsching.ch/FormalBook/blueprint/sect0002.html','Theorem 2.1 (Bertrand postulate)',1);
+INSERT INTO "sources" VALUES(959,'R1.20','conversation','branches/R-index-dependent-probes.md','R1.20',1);
+INSERT INTO "sources" VALUES(960,'R1.21','conversation','branches/R-index-dependent-probes.md','R1.21',1);
+INSERT INTO "sources" VALUES(961,'R1.22','script','scripts/unit_shift/affine_general_scan.mjs','Both methods, exact finite range',1);
+INSERT INTO "sources" VALUES(962,'R1.22','dataset','docs/certificates/r1-affine-general.json','Complete summary and per-index first failures',1);
 COMMIT;

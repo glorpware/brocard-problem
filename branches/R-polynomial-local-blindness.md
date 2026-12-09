@@ -662,3 +662,7 @@ cannot replace its quantifiers over all $n,m,p,k$.
 A separate auxiliary Lean source may verify elementary polynomial or
 congruence identities. Unless the complete statements above are compiled
 and their axioms audited, none of R1.13–R1.16 is to be marked `formalized`.
+
+## Continuation
+
+See [index-dependent probes](R-index-dependent-probes.md) for R1.18–R1.22: general affine thresholds, the sharp height boundary, finite precision for square-free probes, and coupled systems. New written deductions await independent review.

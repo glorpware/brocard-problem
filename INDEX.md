@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 34 |
-| computed | 25 |
-| heuristic | 325 |
+| computed | 26 |
+| heuristic | 329 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -637,6 +637,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R1.15**](branches/R-polynomial-local-blindness.md) Constructive fixed-prime failure for nonblind probes (`derived`)
     - [**R1.16**](branches/R-polynomial-local-blindness.md) Sharp affine cutoffs and finite-family consequences (`derived`)
     - [**R1.17**](branches/R-polynomial-local-blindness.md) Independent exact checks of polynomial probes and affine cutoffs (`computed`)
+    - [**R1.18**](branches/R-index-dependent-probes.md) Exact affine local criterion without primitivity (`heuristic`)
+    - [**R1.19**](branches/R-index-dependent-probes.md) Sharp index-dependent endpoint-height threshold (`heuristic`)
+    - [**R1.20**](branches/R-index-dependent-probes.md) Finite precision from a square-free Bézout constant (`heuristic`)
+    - [**R1.21**](branches/R-index-dependent-probes.md) Effective local solvability for coupled polynomial systems (`heuristic`)
+    - [**R1.22**](branches/R-index-dependent-probes.md) Finite two-method general affine replay (`computed`)
   - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
     - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
     - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)

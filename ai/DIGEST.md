@@ -112,7 +112,7 @@ G20 [blocked] local tests miss 4m+5
 G21 [blocked] exact exponents
 G22 [blocked] split laws too coarse
 R [heuristic] shift-1 models; ai/R.md
-R1 [heuristic] .13-.16 D; ai/R1.13.md
+R1 [heuristic] .13-.16 D; .18-.21 h; .22 C; ai/R1.13.md, ai/R1.18.md
 R2 [heuristic] least multiplier; F gap
 R3 [heuristic] root lifting; F
 R4 [heuristic] balanced splits
