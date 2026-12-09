@@ -1,5 +1,13 @@
 # A10 exceptional-prime research review — 2026-12-09
 
+**Final-round update:** this report preserves the first round's mathematical
+and computational record. The later integrated build and both axiom audits
+passed, so A10.23–A10.25 and A10.31 are now `formalized`. The earlier
+environment blocker and original `derived`/`draft` states below are
+historical. See the [final-round report](research-review-A10-final-round-2026-12-09.md)
+for the resolved verification gate, the five exact formal statements,
+and the additional A10.32–A10.38 results.
+
 ## Scope and result
 
 This research run develops the empty branch
@@ -52,8 +60,9 @@ The fresh referee passed A10.26–A10.28, including:
 A supplemental hostile review also passed the written proofs of A10.23,
 A10.24, A10.25 and A10.31, including exact cancellation, use of A10.15,
 the valuation-zero convention, and the finite Taylor-lifting induction.
-These four claims therefore have `derived` status independently of their
-Lean verification state.
+These four claims therefore qualified for `derived` status independently
+of Lean verification in the first round; the final round subsequently
+completed their formal-verification gate.
 
 One scope clarification was requested and applied: A10.26 explicitly allows
 `V ∈ Z_p`, including integer values, so A10.28's Haar-measure calculation
@@ -150,22 +159,24 @@ toolchain. The final A10.31 compilation exited successfully without
 warnings or errors. The pre-change project also completed a full Lake
 build (7609 jobs).
 
-**Integrated verification blocker:** the post-change Lake build did not
-complete in this run. Repeated attempts stalled during broad Mathlib
+**Historical integrated verification blocker:** the post-change Lake build did not
+complete in the first round. Repeated attempts stalled during broad Mathlib
 imports; a separate 60-second direct-compilation diagnostic observed the
 compiler worker in `folio_wait_bit_common`, a filesystem page wait.
 Removing the temporary thread-count override did not resolve the delay;
 that attempt was stopped after more than seven minutes. The exact
 resource cause was not established. These observations are not a Lean
 proof error, but they also do not establish a successful integrated build.
-The full claim audit and `AuditAll.lean` audit consequently remain
-unverified for this branch. No cache traces were manufactured, and no
-claim was promoted to `formalized`. A10.23–A10.25 and A10.31 remain Lean
-`draft` with mathematically reviewed `derived` status.
+The full claim audit and `AuditAll.lean` audit consequently remained
+unverified at that publication. No cache traces were manufactured, and no
+claim was promoted to `formalized` then. A10.23–A10.25 and A10.31 were
+published as Lean `draft` with mathematically reviewed `derived` status.
 
-The remaining formal-verification gate is the recorded
-`claims lean-verify` and `AuditAll.lean` sequence below, using the pinned
-toolchain in an environment where those imports complete.
+The final round completed the full build, generated claim audit and
+`AuditAll.lean` using the pinned toolchain and reviewed paging advice.
+The sequence below remains the standard reproduction procedure. See the
+[later evidence](research-review-A10-final-round-2026-12-09.md#formal-verification)
+for command exits, complete audit counts and current claim states.
 
 The toolchain is Lean 4.24.0, with Mathlib pinned to
 `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. The cached dependency commit

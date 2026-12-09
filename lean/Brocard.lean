@@ -12,6 +12,7 @@ import Brocard.Arithmetic.CofactorClassification
 import Brocard.Arithmetic.CofactorElimination
 import Brocard.Arithmetic.CofactorNormalization
 import Brocard.Arithmetic.CofactorTen
+import Brocard.Arithmetic.CompanionPrimePower
 import Brocard.Arithmetic.ConsecutiveFactors
 import Brocard.Arithmetic.CubicBandMargin
 import Brocard.Arithmetic.CubicCapacityCore

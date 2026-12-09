@@ -48,6 +48,7 @@ import Brocard
 #print axioms Brocard.ExactMultiplier.factorial_impostor
 #print axioms Brocard.ExactMultiplier.gap
 #print axioms Brocard.ExactMultiplier.sharp_at_six
+#print axioms Brocard.ExceptionalPrime.companion_prime_power
 #print axioms Brocard.ExceptionalPrime.exceptional_displacement_valuation
 #print axioms Brocard.ExceptionalPrime.exceptional_factorial_expansion
 #print axioms Brocard.ExceptionalPrime.exceptional_nonsingular_lifts
