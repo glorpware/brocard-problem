@@ -1,4 +1,4 @@
-L099 | pp 1-381 of 494 | partial
+L099 | pp 1-413 of 494 | partial
 
 # Multiplicative Number Theory II: Primes and Sieves
 
@@ -475,6 +475,28 @@ of degree at most N such that:
 
 [p. 380] Theorem E.6. Let integer K>=2, f_K as (E.16), g_K(x)=sum_(k=-K..K)fhat_K(k)(1-|k|/K)e(kx). Then fhat_K(k)<<(1/K)log(3K/(|k|+1)) uniformly for |k|<=K and f_K(x)<<g_K(x) uniformly in x,K.
 
+### [p. 382] E.4 Maximal inequalities
+
+[p. 388] Theorem E.7. (Montgomery & Vaughan 1979) For Dirichlet characters χ modulo q, let M(χ)=max_(1<=N<=q)|sum_(n=1..N)χ(n)|. Then sum_(χ!=χ_0)M(χ)^(2k)<<_k φ(q)q^k for any positive real k.
+
+[p. 392] Carleson–Hunt theorem (unnumbered). If p>1, f in L^p(T), s*(x)=sup_(K>=1)|sum_(k=-K..K)fhat(k)e(kx)|, then int_T s*(x)^p dx<<_p int_T|f(x)|^p dx. In particular the Fourier series converges to f a.e.; the p=2 consequence is (E.37).
+
+### [p. 401] Appendix F: Uniform Distribution; F.1 Uniform distribution (mod 1)
+
+Theorem F.1. (Weyl's Criterion) The following are equivalent:
+(a) The sequence {u_n} is uniformly distributed (mod 1);
+(b) for every integer k!=0, lim_(N->inf)(1/N)sum_(n=1..N)e(ku_n)=0;
+(c) for each period-1 function f properly Riemann-integrable on [0,1],
+(F.2) lim_(N->inf)(1/N)sum_(n=1..N)f(u_n)=int_0^1 f(x)dx.
+
+[p. 404] Theorem F.2. If θ irrational, the numbers nθ are uniformly distributed (mod 1).
+
+### [p. 405-406] F.2 Quantitative estimates
+
+[p. 406] Theorem F.3. (The Erdős–Turán inequality) Let u_1,...,u_N be N numbers in T, I=[α,β] any arc of T of length β-α<=1, K any positive integer. Then |card{n in [1,N]:u_n in I}-(β-α)N|<=N/(K+1)+3sum_(k=1..K)(1/k)|sum_(n=1..N)e(ku_n)|.
+
+[p. 408] Theorem F.4. Let u_1,...,u_N be given, and suppose K is an integer such that sum_(k=1..K)|sum_(n=1..N)e(ku_n)|<N/8. Then any arc I=[α,β] of T of length β-α>=3/(K+1) contains at least (1/3)(β-α)N of the points u_n.
+
 ## Notation
 
 [p. 7] Volume I notation retained. Symbols used here: e(x)=exp(2πix), E_0(χ)=1 for χ=χ_0 and 0 otherwise; s(x) sawtooth; C(T) continuous period-1 functions; ||α||=min_(n in Z)|α-n| (p. 8), floor(x), ceil(x) as usual. [omitted: front-matter notation for later chapters and appendices not used in this part, pp. 7-8.] Contents, dedication and preface excluded.
@@ -511,6 +533,10 @@ of degree at most N such that:
 
 [p. 352-358] §22.3: ς extremal ratio sup_f sum_j I_j(f)/J(f); F,I_j,J,Rcal as §22.1. ν(α)=α/log α, x in (22.16) (not prime-count cutoff), ξ positive root (22.17), g one-variable factor; α,β,γ,τ its moments (22.18)-(22.21); S region sum y_i<=k-x, S* complement in [0,inf)^(k-1), E tail integral, σ=γ/β, ζ in (22.26) (not Riemann zeta), ϱ prime-count threshold (22.28). G,G' finite integer sets, M(m,l,G),N(m,l,G) counts in Corollary 22.8. [p. 358-361] R_k simplex, A_j slice interval, α_k(t)=sum_j t_j, β_k(t)=sum_j t_j^2; M,N matrices in numerical variational calculation, not cutoffs.
 [p. 365-367] Appendix E: T=R/Z, C(T) continuous period-1 functions, e(x)=exp(2πix), fhat(n)=int_0^1 f(x)e(-nx)dx on T; on R, fhat(t)=int_R f(x)e(-tx)dx for real t; σ_N Cesàro partial sum, Δ_N Fejér kernel, ||x|| distance to nearest integer. [p. 368-374] B Beurling function (E.5), V Vaaler function (E.10), sgn sign with sgn(0)=0; E^σ entire functions of exponential type σ (for every ε>0, |f(z)|<exp((σ+ε)|z|) for sufficiently large |z|); χ_I interval/arc indicator, S_± Selberg entire majorant/minorant of χ_I, T_± periodization, W_± Fourier transforms periodized and w_± integer coefficients. [p. 375-379] V_N truncated Vaaler function, φ(t) (E.12) (not totient), P,Q,R trigonometric approximation functions in Exercise 4 (distinct from sieve symbols); Var_T(f) total variation on T, |df| variation measure. [p. 379-382] s(x) sawtooth (E.13), f_K(x) (E.16), g_K its Cesàro sum in Theorem E.6, T_1,T_2 Fourier coefficient integrals in exercise; * convolution on T.
+
+[p. 382-386] §E.4: s_K(x)=sum_(n=-K..K)fhat(n)e(nx), D_K Dirichlet kernel (distinct from Dirichlet polynomial D(s)), E_K envelope (E.18), distinct from E_K in Appendix D; s*_K maximal modulus (E.19). For periodic arithmetic f of period q, fhat(k)=(1/q)sum_(n=1..q)f(n)e(-nk/q), fhat(0) mean. D(s) finite Dirichlet polynomial (E.24), U integration cutoff, si(x) sine integral as below. Mf Hardy–Littlewood maximal function (E.27), r,p integrability exponents (locally r also Poisson parameter), F_N envelope of Δ_N as printed on p. 387.
+[p. 387-392] R dyadic subdivision depth; Xcal, Acal dyadic rationals, ε_r binary digits, d_r prefixes, ν_r scaled prefixes, I_s subintervals; M(χ) maximal initial character sum, sum_χ^* primitive χ mod q, χ* primitive character inducing χ, r conductor, s=q/r in induction, H additive Fourier cutoff, a(h,r),b_k(h;r,ν) in (E.33),(E.35),(E.36), d_k divisor convolution. C_H Carleson–Hunt constant (E.37). [p. 393-395] P_r Poisson kernel (E.42) (not sieve P).
+[p. 401-406] T=R/Z, Z(N,α)=card{1<=n<=N:0<=u_n<=α mod 1}; µ_N empirical probability measure (F.3), δ Dirac mass at 0, λ Lebesgue probability measure; µhat(k) Fourier coefficient (F.4); D(N,α)=Z(N,α)-Nα, D*(N)=sup_(0<=α<=1)|D(N,α)| unnormalized discrepancy. [p. 409-414] D(N) supremum over arcs written 0<=α<=β<=1, D*(N;u),D(N;u) for a specified sequence, F_h Fibonacci number, θ golden ratio in Exercise F.2.1(4); s(x) sawtooth (F.6), Var_T(f) total variation, δ_n=u_n-n/N for ordered points in Exercise 12; N(Q) Farey cardinality, M(x) summatory Möbius, distinct from M(χ); normality to integer base b in Exercise 14, u_x={xb^n}.
 
 ## Proofs
 
@@ -2966,6 +2992,229 @@ W_±(x)=sum_(n=-inf..inf)w_±(n)e(nx)=sum_(k=-inf..inf)Shat_±(k-x).
 - (e) If (β-α)δ not integer, show S_+(x)>χ_I(x), hence S_+ not optimal because some c<1 has c S_+(x)>=χ_I(x) for all x.
 [p. 382] Section boundary: Exercise E.2.1(1e) above completes E.3; resume at E.4 on this PDF page. Progress line counts fully covered pages.
 
+### [p. 382] E.4 Maximal inequalities
+- Aim to bound max_(ν<=N)|sum_(n=1..ν)c_n| from estimates for full sums, with little loss.
+
+### [p. 383] E.4.1 Elementary estimates
+- For f in L^1(T), fhat(n)=int_T f(x)e(-nx)dx, s_N=sum_(n=-N..N)fhat(n)e(nx); D_K(x)=sum_(n=-K..K)e(kx)=sin((2K+1)πx)/sin(πx). [note: summation variable n, exponent k as printed.] Hence s_K=f*D_K, int_T|D_K|≍log 2N as printed (N instead of K).
+(E.18) E_K(x)=min(2K+1,1/||x||).
+- |D_K|<=E_K; E_K decreasing on [0,1/2], so |s_K(x)|<=int_T |f(u)|E_K(x-u)du.
+(E.19) s*_K(x)=max_(1<=k<=K)|s_k(x)|.
+(E.20) s*_K(x)<=int_T |f(u)|E_K(x-u)du.
+- (E.20) follows since E_k<=E_K for 1<=k<=K.
+(E.21) max_x s*_K(x)<<||f||_inf log 2K.
+- Sharp order by f=sgn D_K, s_K(0)=int_T|D_K|≍log 2K.
+- Cauchy: (int_T|f(u)|E_K(x-u)du)^2<=(int_T|f(u)|^2 E_K(x-u)du)(int_T E_K(x-u)du)<<(log 2K)int_T|f(u)|^2 E_K(x-u)du. Integrate in x:
+(E.22) int_T s*_K(x)^2 dx<<(log 2K)^2 int_T|f(u)|^2du.
+[p. 384] Directly by (E.20):
+(E.23) int_T s*_K(x)dx<<(log 2K)int_T|f(u)|du.
+- Period-q arithmetic f: fhat(k)=(1/q)sum_(n=1..q)f(n)e(-nk/q), f(n)=sum_(k=1..q)fhat(k)e(kn/q) by (4.3).
+- For 0<N<=q, sum_(0<n<=N)f(n)-N fhat(0)=sum_(0<k<q)fhat(k)sum_(0<n<=N)e(kn/q) <<sum_(0<k<q)|fhat(k)|min(N,1/||k/q||) by (16.4). [note: source writes equality for real N as well as integers, but mean term then requires floor N; bound stated.]
+- max_(0<N<=q)|sum_(0<n<=N)f(n)-N fhat(0)|<<(q log 2q)max_(0<k<q)|fhat(k)|.
+- For f=χ nonprincipal mod q, fhat(k)<<q^(-1/2) by Gauss sums Theorems 9.7,9.10, yielding Pólya–Vinogradov (Theorem 9.18).
+- [p. 385] Exercise E.4.5(2) for primitive χ: sum_(N=1..q)|sum_(0<n<=N)χ(n)|>>q^(3/2); Pólya–Vinogradov at most factor log q above truth.
+(E.24) D(s)=sum_(n=1..N)a_n n^(-s).
+- For real α,β, U>0, symmetry and sine addition:
+(E.25) int_(-U)^U exp(iβu)sin(αu)du/u=int_(-U)^U cos(βu)sin(αu)du/u=(1/2)int_(-U)^U (sin((α+β)u)+sin((α-β)u))du/u=sgn(α+β)int_0^(|α+β|U)sin u du/u+sgn(α-β)int_0^(|α-β|U)sin u du/u.
+- int_0^inf sin u du/u=π/2; si(x)=-int_x^inf sin u du/u, si(x)<<min(1,1/x) for x>=0 ((5.6)).
+- Hence (E.25)=sgn(α+β)(π/2+si(|α+β|U))+sgn(α-β)(π/2+si(|α-β|U))=πχ_I(β)+O(min(1,1/(U|α-β|))+min(1,1/(U|α+β|))), I=[-α,α].
+- For 0<=K<N integer take α=log(K+1/2), β=-log n, multiply a_n, sum:
+- [p. 386] sum_(n=1..K)a_n=int_(-U)^U D(iu)sin(αu)du/u+O(sum_(n=1..N)|a_n|min(1,1/(U|log(n/(K+1/2))|))) as printed. [note: integral lacks factor 1/π required by preceding πχ_I; final bound only uses implied constants.]
+- sin(αu)/u<<min(|α|,1/|u|), |log(n/(K+1/2))|>>1/N. Thus
+(E.26) max_(y<=N)|sum_(n<=y)a_n|<<int_(-U)^U|D(iu)|min(log N,1/|u|)du+(N/U)sum_(n=1..N)|a_n|.
+- Can replace a_n by a_n n^(-it) and integrate t with or without squaring; used in §19.4.
+
+### [p. 386] E.4.2 The Hardy–Littlewood maximal inequality
+(E.27) Mf(x)=sup_(0<|y|<=1/2)(1/y)int_x^(x+y)|f(u)|du.
+- Equivalently maximum of sup_(0<y<=1/2)(1/y)int_(x-y)^x |f(u)|du and sup_(0<y<=1/2)(1/y)int_x^(x+y)|f(u)|du.
+- Hardy–Littlewood Maximal Theorem (unnumbered): f in L^1(T), r>1, int_T|f|^r<inf => int_T Mf(x)^r dx<=(r/(r-1))^r int_T |f(x)|^r dx.
+- [p. 387] σ_N=f*Δ_N by §E.1. Let F_N(x)=min(1,1/(4N||x||^2)) as printed; text invokes (E.3) to assert 0<=Δ_N<=F_N. [note: Δ_N(0)=N, (E.3) has min(N,...), not min(1,...).]
+- F_N even and decreasing on [0,1/2]; σ_N(x)<<int_(-1/2)^(1/2)|f(x-u)|F_N(u)du<=Mf(x)int_(-1/2)^(1/2)F_N(u)du<<Mf(x).
+- Hence sup_N|σ_N(x)|<<Mf(x), ||sup_N|σ_N|||_L^r(T)<<_r||f||_L^r(T) for r>1. Works for even decreasing envelopes of bounded integral; Abel/Poisson kernel already monotone (Exercise 5).
+
+### [p. 387] E.4.3 The Rademacher–Menchov device
+- R=ceil(log N/log 2), dyadics dN/2^R spaced <=1. Xcal consists of x=sum_(r=1..R)ε_r(x)2^(-r) with ε_r=0 or 1. Text gives max_(1<=ν<=N)|sum_(n=1..ν)c_n|=max_(x in Xcal)|sum_(1<=n<=xN)c_n|. [note: Xcal excludes x=1 so full sum at ν=N is not represented; can separately include it. R=0 for N=1.]
+- d_r(x)=sum_(s<r)ε_s(x)2^(-s), 1<=r<=R+1. sum_(1<=n<=xN)c_n=sum_(r=1..R)sum_(Nd_r<n<=Nd_(r+1))c_n. Cauchy bounds its squared modulus by R sum_r |sum_(Nd_r<n<=Nd_(r+1))c_n|^2.
+- [p. 388] d_r=s/2^(r-1), d_(r+1) either d_r or d_r+1/2^r; majorize by all s=0,...,2^(r-1)-1:
+(E.28) max_(1<=ν<=N)|sum_(n=1..ν)c_n|^2<=R sum_(r=1..R)sum_(s=0..2^(r-1)-1)|sum_(Ns/2^(r-1)<n<=Ns/2^(r-1)+N/2^r)c_n|^2.
+- For fixed r, I_s=(N2^(1-r)s,N2^(1-r)(s+1/2)] disjoint in (0,N], total length N/2. Substitute c_n e(nx), integrate x: orthogonality => int_0^1 max_(1<=ν<=N)|sum_(n=1..ν)c_n e(nx)|^2 dx<<(log N)^2 sum_(n=1..N)|c_n|^2. Other Bessel/bilinear families usable; typically R^2 loss relative to optimal (E.37).
+
+#### [p. 388] Theorem E.7
+- Consequence: for large V, M(χ)<=V sqrt(q) except <<_k φ(q)/V^(2k) characters.
+- Hölder: sufficient prove for integral k>=2 arbitrarily large, constants may depend on k. For q>1 aim
+(E.29) sum_χ^* M(χ)^(2k)<<φ(q)q^k.
+- [p. 389] If χ induced by primitive χ* mod r, r|q, s=q/r, reduce by inclusion-exclusion. Source writes sum_(χ!=χ_0)M(χ)^(2k)<<sum_(r|d,r>1)d(q/r)^(2k)sum_(χ mod r)^* M(χ)^(2k)<<sum_(r|q)d(q/r)^(2k)r^k φ(r)<<q^kφ(q)sum_(s|q)d(s)^(2k)/s^k<<q^kφ(q). [note: first modulus condition r|d instead of r|q as printed.]
+- Acal={a2^(-R):a in Z,0<=a<2^R}. For α in Acal, α=sum_(r=1..R)ε_r2^(-r). ν_1=0, ν_r=2^r sum_(m=1..r-1)ε_m2^(-m), ν_r<2^r; (0,α] disjoint union of (ν_r2^(-r),(ν_r+ε_r)2^(-r)].
+- Choose N=N(χ)<q attaining M(χ). Some α=α(χ) in Acal with N<=αq<N+q2^(-R) as stated. [note: Acal excludes 1, so choice can fail for N close to q; including endpoint or rounding downward changes only the stated short tail.]
+(E.30) M(χ)<=|sum_(1<=n<=αq)χ(n)|+q2^(-R).
+- Take R=floor(log q/(2 log 2)), then suffices
+(E.31) sum_χ^*|sum_(1<=n<=αq)χ(n)|^(2k)<<φ(q)q^k.
+- Hölder with weights r:
+(E.32) |sum_(1<=n<=αq)χ(n)|^(2k)=|sum_(r=1..R)sum_(ν_r2^(-r)q<n<=(ν_r+ε_r)2^(-r)q)χ(n)|^(2k)<=(sum_(r=1..R)r^(-2k/(2k-1)))^(2k-1) sum_(r=1..R)r^(2k)|sum_(ν_r2^(-r)q<n<=(ν_r+ε_r)2^(-r)q)χ(n)|^(2k).
+- [note: printed (E.32) lacks exponent 2k-1 on the first bracket; this bracket is O_k(1) either way.]
+- [p. 390] §9.4 (Vol. I pp. 309–311): primitive χ mod q>1, real u<v, sum_(uq<n<=vq)χ(n)=τ(χ)sum_(0<|h|<=H)conj(χ(h))(e(-hu)-e(-hv))/(2πih)+O(1+qH^(-1)log q).
+(E.33) a(h)=a(h,r)=(e(h/2^r)-1)/h<<min(2^(-r),h^(-1)).
+- For dyadic interval of (E.32), absolute character sum <<q^(1/2)|sum_(0<h<=H)χ(h)e(hν_r/2^r)a(h)|+q^(1/2)|sum_(0<h<=H)conj(χ(h))e(hν_r/2^r)a(h)|+1+qH^(-1)log q.
+- By (E.32), sum_χ^*|sum_(n<=αq)χ(n)|^(2k)<<sum_χ^*sum_(r=1..R)r^(2k)q^k|sum_(0<h<=H)χ(h)e(hν_r/2^r)a(h)|^(2k)+sum_χ^*sum_(r=1..R)r^(2k)(1+(qH^(-1)log q)^(2k)).
+- Last <<φ(q)R^(2k+1)(1+(qH^(-1)log q)^(2k)), acceptable for H≍q^(1/2)(log q)^3. Remove dependence ν_r on χ by summing all ν, and allow all characters. For (E.31) suffices
+(E.34) sum_χ sum_(r=1..R)sum_(ν=0..2^r-1)r^(2k)|sum_(0<h<=H)χ(h)e(hν2^(-r))a(h)|^(2k)<<φ(q).
+(E.35) (sum_(0<h<=H)χ(h)e(hν2^(-r))a(h))^k=sum_(0<h<=H^k)χ(h)b(h).
+(E.36) b(h)=b_k(h;r,ν)<<d_k(h)min(2^(-kr),h^(-1)).
+- (E.36) follows from (E.33).
+- [p. 391] Orthogonality (4.15), Exercise 4.2.1.2: sum_χ|sum_(n=1..q)c_nχ(n)|^2=φ(q)sum_(n=1..q,(n,q)=1)|c_n|^2, hence for range M+1<=n<=M+N, sum_χ|sum_n c_nχ(n)|^2=φ(q)sum_(h=1..q,(h,q)=1)|sum_(n≡h mod q)c_n|^2 (inner n in range).
+- Thus sum_χ|sum_(0<h<=H^k)χ(b)b(h)|^2<<φ(q)sum_(h=1..q)(sum_(m=0..q^k)d_k(h+mq)min(2^(-kr),(h+mq)^(-1)))^2. [note: χ(b) in first display instead of χ(h); subsequent display uses χ(h).]
+- m<=q^k => d_k(h+mq)<<q^ε. Separate m=0 and m>0: bound <<φ(q)sum_(h=1..q)d_k(h)^2 min(2^(-2kr),h^(-2))+φ(q)sum_(h=1..q)(q^(-1+ε)sum_(m=1..q^k)1/m)^2<<φ(q)2^(-kr)r^(k^2-1)+q^(3ε), using sum_(s<=x)d_k(s)^2<<_k x(log 2x)^(k^2-1).
+- Since k>=2 and 2^R<=sqrt(q), LHS (E.34)<<sum_(r=1..R)r^(2k)2^r(φ(q)2^(-kr)r^(k^2-1)+q^(3ε))<<φ(q)+q^(4ε)2^R<<φ(q). Thus (E.34),(E.31),(E.29) and theorem.
+
+### [p. 392] E.4.4 The Carleson–Hunt Theorem
+- For p>1 and f in L^p(T) the theorem in Results bounds the maximal partial sum in L^p; convergence a.e. a corollary. No proof supplied. For p=2, positive frequencies:
+(E.37) int_T max_(1<=ν<=N)|sum_(n=1..ν)a_n e(nx)|^2dx<=C_H sum_(n=1..N)|a_n|^2
+with absolute C_H for arbitrary complex a_n. Used in Ch.19 maximal large sieve.
+
+#### [p. 392] E.4.5 Exercises (statements, proofs not supplied)
+1. E_K,s*_K as (E.18),(E.19). Real 1<p<inf, 1/p+1/q=1. Use Hölder to show ||s*_K||_L^p(T)<<(log 2K)||f||_L^p(T).
+2. Primitive χ mod q>1. Text says χhat(-1)=τ(χ), so χhat(-1)=q^(1/2). [note: with DFT convention p. 384, χhat(-1)=τ(χ)/q and its modulus q^(-1/2); following (a) uses normalization q^(-2).]
+- (a) s(u)=sum_(0<n<=u)χ(n). Show χhat(-1)=(2πi/q^2)int_1^q s(u)e(u/q)du using Riemann–Stieltjes integration by parts or otherwise. [note: sign printed +; boundary term zero and derivative of e(u/q) positive, so integration by parts normally gives -.]
+- (b) Deduce (1/q)int_0^q|s(u)|du>=sqrt(q)/(2π).
+[p. 393] (c) Deduce M(χ)>=sqrt(q)/(2π) for all primitive characters mod q.
+3. f arithmetic period q.
+- (a) M,N integers, 0<N<=q: sum_(n=M+1..M+N)f(n)e(an/q)=sum_(k=1..q)fhat(k)sum_(n=M+1..M+N)e(n(a+k)/q).
+- (b) Above <<sum_(k=1..q)|fhat(k)|min(N,1/||(a+k)/q||).
+- (c) Deduce
+(E.38) max_(1<=M<=q,1<=N<=q)|sum_(n=M+1..M+N)f(n)e(an/q)|<<sum_(k=1..q)|fhat(k)|min(q,1/||(a+k)/q||).
+- (d) Show
+(E.39) max_(1<=M,N,a<=q)|sum_(n=M+1..M+N)f(n)e(an/q)|<<q(log 2q)max_k|fhat(k)|.
+- For M=0,N=q and suitable a, LHS as large as q max |fhat(k)|, within factor log 2q of sharp.
+- (e) Show
+(E.40) sum_(a=1..q)max_(1<=M,N<=q)|sum_(n=M+1..M+N)f(n)e(an/q)|<<q(log 2q)sum_(k=1..q)|fhat(k)|.
+- (f) sum_(k=1..q)|fhat(k)|min(q,1/||(a+k)/q||)<<(q log 2q)^(1/2)(sum_(k=1..q)|fhat(k)|^2 min(q,1/||(a+k)/q||))^(1/2).
+[p. 394] (g) Deduce
+(E.41) sum_(a=1..q)max_(1<=M,N<=q)|sum_(n=M+1..M+N)f(n)e(an/q)|^2<<(q log 2q)^2 sum_(k=1..q)|fhat(k)|^2.
+- For M=0,N=q LHS=q^2 sum_k|fhat(k)|^2, log^2 loss at most.
+4. β real, f(x)=||x||^(-1)(-log||x||)^β. (a) f in L^1(T) for β<-1. (b) With Mf from (E.27), show for β!=-1, Mf(x)≍_β ||x||^(-1)(-log||x||)^(1+β). [note: for β>-1 f not integrable at 0; sup can be infinite; (c) concerns integrable range.] (c) -2<β<-1 implies f in L^1(T) but Mf not in L^1(T).
+5. For 0<=r<1, Poisson kernel:
+(E.42) P_r(x)=sum_(k=-inf..inf)r^|k| e(kx)=1+2sum_(k=1..inf)r^k cos(2πkx).
+- r->11 corresponds to K->inf as printed. [note: source prints 11; later r->1^- clarifies.]
+- (a) For fixed r, series absolutely uniformly convergent, P_r continuous, Phat_r(k)=r^|k| for all integer k.
+- (b) P_r=(1-r^2)/(1-2r cos(2πx)+r^2).
+- (c) P_r=(1-r^2)/((1-r)^2+4r sin^2 πx).
+- (d) int_0^1 P_r dx=1. (e) P_r>=0.
+- (f) 1/2<=r<1 => P_r(x)<=min((1+r)/(1-r),(1-r)/sin^2 πx).
+[p. 395] (g) For f in L^1(T), (f*P_r)(x)=sum_(k=-inf..inf)r^|k| fhat(k)e(kx). (h) f continuous period 1 => f*P_r->f uniformly as r->1^-. (i) P_r decreasing for 0<=x<=1/2. (j) f in L^1(T), |P_r*f|<=Mf all x. (k) f in L^r(T) with r>1 => ||sup_(r<1)|P_r*f|||_L^r(T)<<||f||_L^r(T). [note: r used for both integration exponent and Poisson parameter as printed.]
+6. (a) For arbitrary complex c_n show sum_(χ mod q)|sum_(n=M+1..M+N)c_nχ(n)|^2<=φ(q)(1+floor((N-1)/q))sum_(n=M+1..M+N,(n,q)=1)|c_n|^2.
+- (b) Integers M,N>1,q>1, arbitrary complex c_n: sum_χ max_(1<=ν<=N)|sum_(n=M+1..M+ν)c_nχ(n)|^2<<(φ(q)(log N)^2+N log N)sum_(n=M+1..M+N,(n,q)=1)|c_n|^2.
+
+### [p. 395] E.5 Notes
+- [p. 396] Fejér sums: for f in L^1(T), ||f-σ_N(f)||_1->0; σ_N(f,x)->f(x) a.e. (Lebesgue 1905). Historical motivation omitted.
+- Beurling: if F in E^(2π) and F(x)>=sgn x all real x, int_R(F-sgn)>=1 with equality iff F=B (E.5). For G in E^(2π), int_R|G-sgn|>=1/2 with equality iff G(z)=(sin(2πz)/π)(log 4+sum_(n=-inf..inf)(-1)^n sgn(n)(1/n+1/(2z-n))). [note: n=0 in printed sum has undefined 1/n, convention not supplied.] Better two-sided approximation not one-sided.
+- Graham–Vaaler (1981): unique bandlimited L^1 majorants/minorants for E(λ,x)=exp(-λx) for x>=0, 0 for x<0, λ>0, and sgn(x)exp(-λ|x|),exp(-λ|x|); Fourier support [-1,1]. Precise Wiener–Ikehara theorem.
+- Holt–Vaaler (1996): extremal S^-<=sgn<=S^+ minimizing int_R(S^+-S^-)|x|^(2ν+1)dx, ν>-1; bandlimited. [p. 397] Also characteristic functions of Euclidean balls. Carneiro–Vaaler (2010a,b): unique period-1 trigonometric polynomial u_N degree N majorizing log|e(x)-1|, least int_T u_N=(log 2)/(N+1); sharp upper bound for max_(|z|=1)log|F_N(z)| for monic degree-N polynomial roots on circle in terms of power sums of zeros, harmonic conjugate of discrepancy. Best L^1 entire approximations for even functions; periodized results including log|1-e(x)|. Further RH applications as cited, including |S(t)|<=(1/4+o(1))log t/loglog t and sharp S_n(t) bounds.
+- F_± in L^1(R), F_-<=χ_[-L/2,L/2]<=F_+, supp Fhat_± subset [-δ,δ]. Text displays max int_R(χ_[-L/2,L/2]-F_-(x))dx=L-δ^(-1)f_-(Lδ), min int_R(F_+(x)-χ_[-L/2,L/2])dx=L+δ^(-1)f_+(Lδ). [note: extrema of integrals printed with χ subtracted and constants L retained; inconsistent with extremal integrals of F_± discussed next.]
+- [p. 398] 0<=f_-(x)<=1, 0<f_+(x)<=1, both 1 at positive integers, <1 at nonintegers as stated. Logan (1977) announced identification of f_+; Donoho–Logan (1992) for 0<Lδ<1: max int_R χ_[-L/2,L/2](x)dx=0, min int_R F_+(x)dx=(2/δ)(1+sin(πLδ)/(πLδ))^(-1). [note: first integrand printed χ, not F_-; int χ=L.]
+- Littmann (2013) for Lδ>=1: int_R(F_+-F_-)dx=(2/δ)(1+πLδ/(πLδ))^(-1) as printed. [note: ratio is identically 1; text says useful formulas for f_± difficult to derive.]
+- Hardy–Littlewood family of seven inequalities: three on [a,b], three on T, one on R, proof via equidistributed rearrangement (Zygmund 1968 pp.29–33).
+- Montgomery–Vaughan (1979) also prove sum_(2<p<=P)max_N|sum_(n=1..N)(n|p)|^(2k)<<_k π(P)P^k for all real k>0. Rademacher (1922), Menchov (1923) device; Lacey (2004) accessible L^2 Carleson–Hunt account.
+[p. 398-400] E.6 References: bibliography excluded per protocol.
+
+### [p. 401] Appendix F: Uniform Distribution; F.1 Uniform distribution (mod 1)
+- For 0<=α<=1, Z(N,α)=card{1<=n<=N:0<=u_n<=α mod 1}. Uniform distribution defined by
+(F.1) lim_(N->inf)Z(N,α)/N=α
+for all α in [0,1].
+
+#### [p. 402] Theorem F.1
+- (F.2) linear in f; (a) equivalent to (F.2) for indicators of [0,α], hence period-1 step functions; (b) equivalent to (F.2) for e(kx) including k=0, hence trigonometric polynomials. (c)=> (b) immediate.
+- (b)=>(a): 0<α<1, 2ε<=α<=1-2ε. Continuous periodic piecewise linear L_+ with vertices (0,1+ε),(α,1+ε),(α+ε,ε),(1-ε,ε),(1,1+ε); L_- vertices (0,-ε),(ε,1-ε),(α-ε,1-ε),(α,-ε),(1,-ε).
+- L_-+ε<=χ_[0,α]<=L_+-ε, int_0^1 L_±=α±2ε. Theorem E.1 gives trigonometric polynomials T_± with |L_±-T_±|<ε. Then T_-<=χ_I<=T_+, int T_->=α-3ε, int T_+<=α+3ε.
+- Z(N,α)<=sum_(n=1..N)T_+(u_n); (b) gives limit of normalized sum int T_+<=α+3ε. Thus limsup Z/N<=α+3ε, similarly liminf>=α-3ε by T_-. [p. 403] ε arbitrary => (a).
+- (a)=>(c): proper Riemann integrability gives step S_-<=f<=S_+ with int(f-S_-)<ε,int(S_+-f)<ε. As above, limsup (1/N)sum f(u_n)<=lim (1/N)sum S_+(u_n)=int S_+<int f+ε, analogous liminf. Conclude.
+- Probability measure µ>=0 with µ(T)=1; Dirac δ(S)=1 if 0 in S, 0 otherwise, λ Lebesgue.
+(F.3) µ_N(x)=(1/N)sum_(n=1..N)δ(x-u_n).
+- int_T f dµ_N=(1/N)sum_(n=1..N)f(u_n).
+(F.4) µhat(k)=int_T e(-kx)dµ.
+- [p. 404] µhat_N(k)=(1/N)sum_(n=1..N)e(-ku_n). Weyl equivalent assertions: µ_N([0,α])->α all α (weak convergence to λ); µhat_N(k)->0 each integer k!=0; int f dµ_N->int f dλ for properly Riemann-integrable f. Same proof for any sequence of probability measures, not just empirical (F.3).
+
+#### [p. 404] Theorem F.2
+- Lemma 16.4: |sum_(n=1..N)e(nα)|<=min(N,1/(2||α||)).
+- α=kθ for nonzero integer k, ||kθ||>0 => |(1/N)sum_(n=1..N)e(knθ)|<<1/(N||kθ||)<<_(k,θ)1/N; Theorem F.1(b).
+- Converse obvious. Density mod 1 implies for any real β, ε>0 infinitely many n with ||nθ+β||<ε. [note: preceding sentence says nθ are dense without specifying modulo 1; last inequality specifies meaning.]
+
+#### [p. 404] F.1.1 Exercises (statements, proofs not supplied)
+1. {u_n} uniformly distributed mod 1, c real, v_n=u_n+c: show {v_n} uniformly distributed.
+2. (a) f in L^1(T): for every ε>0 there exists trigonometric polynomial T with int_T|f-T|<ε.
+[p. 405] (b) f real period 1, for every ε>0 polynomials T_-<=f<=T_+ all x and int_T(T_+-T_-)<ε: show Riemann-integrable on [0,1].
+3. f period 1, lim_(N->inf)(1/N)sum_(n=1..N)f(u_n) exists whenever {u_n} uniformly distributed: show f properly Riemann-integrable.
+4. (a) Show limsup_(N->inf)(1/N)card{1<=n<=N:{log n} in [0,1/2]}=(e-exp(1/2))/(e-1).
+- (b) Corresponding liminf=(exp(1/2)-1)/(e-1).
+- (c) Show (1/N)sum_(n=1..N)e(k log n)=N^(2πik)/(2πik+1)+O((|k|+1)log N/N).
+- (d) {log n} not uniformly distributed mod 1.
+5. lim_(n->inf)(u_(n+1)-u_n)=α, α irrational => {u_n} uniformly distributed mod 1.
+6. I,J arcs of T, α irrational,u_n=nα. For each nonnegative integer m, d_m=lim_(N->inf)(1/N)card{n in [1,N]:u_n in I,u_(n-m) in J} exists; prove lim_(M->inf)(1/M)sum_(m=1..M)d_m=|I||J|.
+
+### [p. 405] F.2 Quantitative estimates
+- D(N,α)=Z(N,α)-Nα, 0<=α<=1; [p. 406] D*(N)=sup_(0<=α<=1)|D(N,α)|.
+- Companion to F.1: (d) D*(N)=o(N) as N->inf, equivalent to uniform convergence in (F.1). (d)=>(a) immediate. If 0<=α<=β<=1, D(N,β)-D(N,α)>=-N(β-α) by Z increasing. If |D*(N,m/M)|<εN for m=0,...,M (source uses D* with two args), then |D(N,α)|<(ε+1/M)N all α. Hence (a)=>(d).
+
+#### [p. 406] Theorem F.3
+- [p. 407] Theorem E.4 minorant T_- of degree K: count=sum_(n=1..N)χ_I(u_n)>=sum_n T_-(u_n)=sum_(k=-K..K)That_-(k)sum_n e(ku_n).
+- That_-(0)=β-α-1/(K+1) by E.4(b). |fhat(k)|<=||f||_1 for f in L^1(T); χhat_I(k)=e(-k(α+β)/2) sin(πk(β-α))/(πk) for k!=0.
+- Apply with f=χ_I-T_-: |χhat_I(k)-That_-(k)|<=1/(K+1) by E.4(b). Thus |That_-(k)|<=1/(K+1)+|sin(πk(β-α))/(πk)| for k!=0.
+(F.5) card{n in [1,N]:u_n in I}>=(β-α)N-N/(K+1)-2sum_(k=1..K)(1/(K+1)+|sin(πk(β-α))/(πk)|)|sum_(n=1..N)e(ku_n)|.
+- |sin u|<=1, 2(1/(K+1)+1/(πk))<=2(1/k+1/(3k))<3/k; yields lower bound. Upper analogous with T_+. α=0 and β varying bounds D*(N).
+
+#### [p. 408] Theorem F.4
+- (F.5), |sin u|<=|u|, β-α>=3/(K+1): lower bound >=(β-α)N-(1/3)(β-α)N-(8/3)(β-α)sum_(k=1..K)|sum_(n=1..N)e(ku_n)| >=(1/3)(β-α)N by hypothesis.
+
+#### [p. 408] F.2.1 Exercises (statements, proofs not supplied)
+1. A dense subset of [0,1]; if (F.1) holds all α in A, show holds all α, hence uniform distribution.
+2. p odd prime, u_n=n^2/p for 1<=n<=p. (a) Show |sum_(n=1..p)e(ku_n)|=p if k≡0 mod p, sqrt(p) otherwise. (b) D*(p)<<sqrt(p)log p. (c) Special case of what familiar inequality?
+3. (a) D*(N)>=1/2 for all sequences and N>=1. (b) For N equally spaced points mod 1, D*(N)<=1.
+4. (a) Concatenate u_1,...,u_M and v_1,...,v_N into w with w_m=u_m (m<=M), w_(M+n)=v_n (n<=N). Show D*(M+N;w)<=D*(M;u)+D*(N;v).
+- (b) If ||u_n-v_n||<=δ all n, show |D*(N;u)-D*(N;v)|<=δN all N>=1. [note: modular distance allows wrapping past 0; this bound need not hold for anchored discrepancy as defined.]
+[p. 409] (c) u_n=nθ+β, |θ-a/q|<=A/q^2,(a,q)=1: show D*(q)<=A+1.
+- (d) θ=(1+sqrt(5))/2, F_h hth Fibonacci: F_hθ=F_(h+1)+(-1)^(h+1)θ^(-h); deduce |θ-F_(h+1)/F_h|<=F_h^(-2).
+- (e) (F_h,F_(h+1))=1. (f) N=F_h and any N consecutive members of {nθ}: D*(N)<=2.
+- (g) Every positive integer N=F_(h_1)+...+F_(h_R), h_1>...>h_R.
+- (h) u_n=nθ golden ratio => D*(N)<<log N.
+- (i) sum_(k=1..F_h)1/||kθ||≍F_h log F_h. (j) sum_(k=1..K)1/(k||kθ||)≍(log K)^2. (k) Erdős–Turán yields weaker D*(N)<<(log N)^2.
+5. D(N)=sup_(0<=α<=β<=1)|card{n in [1,N]:α<=u_n<=β mod 1}-(β-α)N|. (a) Show D(N)=sup_(0<=α<=1)D(N,α)-inf_(0<=α<=1)D(N,α). (b) D*(N)<=D(N)<=2D*(N). (c) For v_n=u_n+c, D(N;u)=D(N;v).
+6. µ probability on T, I=[α,β] arc, 0<=β-α<=1. Show for positive integer K, |µ([α,β])-(β-α)|<=1/K+3sum_(k=1..K)(1/k)|µhat(k)|, (F.4).
+[p. 410] 7. f bounded variation on T, given {u_n}: show |sum_(n=1..N)f(u_n)-int_0^1 f(x)dx|<=D*(N)Var_T(f). [note: integral lacks multiplier N in source; constant f gives counterexample to printed formula.] Riemann–Stieltjes int f(α)dD(N,α) not defined when f has jump discontinuity at any u_n.
+8. (a) For k!=0, sum_(n=1..N)e(ku_n)=-2πik int_0^1 D(N,α)e(kα)dα. (b) |sum_n e(ku_n)|<=2π|k|D*(N).
+- (c) Write sum_n e(ku_n)=ρe(θ), ρ=|sum_n e(ku_n)|=sum_n cos(2π(ku_n-θ)). Show sum_n e(ku_n)=2πk int_0^1 D(N,α)sin(2π(kα-θ))dα<=4|k|D*(N). [note: LHS lacks absolute value; RHS real, previous sentence defines ρ.]
+- (d) Show constant 4 cannot be lowered. Suggested N even,N>=4,1<=k<N/2, ε sufficiently small: sequence k repetitions of ε, then 1/N,2/N,...,1/2-k/N,1/2+k/N,1/2+(k+1)/N,...,(N-2)/N,(N-1)/N, then k entries 1-ε. [note: count/endpoints as printed.]
+9. (a) If u_n distinct from 0 and α mod 1, show D(N,α)=sum_n(s(u_n-α)-s(u_n)), where
+(F.6) s(x)={x}-1/2 (x not in Z), 0 (x in Z).
+[p. 411] (b) Show int_0^1 D(N,α)dα=sum_(n=1..N)(1/2-{u_n}).
+- (c) α distinct mod 1 from u_n: Lemma D.1 or otherwise, D(N,α)=sum_n(1/2-{u_n})+(1/(2πi))lim_(K->inf)sum_(0<|k|<=K)(1/k)(sum_n e(-ku_n))e(kα).
+- (d) Deduce int_0^1 D(N,α)^2dα=(sum_n(1/2-{u_n}))^2+(1/(2π^2))sum_(k=1..inf)k^(-2)|sum_n e(ku_n)|^2.
+10. (a) Given δ, if α,α+δ distinct from u_n mod 1, show D(N,α+δ)-D(N,α)=(1/(2πi))lim_(K->inf)sum_(0<|k|<=K)(1/k)(sum_n e(-ku_n))(e(kδ)-1)e(kα).
+- (b) Deduce int_0^1(D(N,α+δ)-D(N,α))^2 dα=sum_(k!=0)(sin(πδk)/(πk))^2 |sum_n e(ku_n)|^2.
+- (c) Show sum_(k=1..K)|sum_n e(ku_n)|^2<=2π^2 K^2 D*(N)^2.
+11. (a) sum_(|k|<K)(1-|k|/K)|sum_n e(ku_n)|^2=sum_(m,n=1..N)Δ_K(u_m-u_n)>=NK, where Δ_K(α)=sum_(|k|<K)(1-|k|/K)e(kα)=(1/K)(sin(πKα)/sin(πα))^2.
+[p. 412] (b) max_(1<=k<=2N)|sum_n e(ku_n)|>=sqrt(N/2).
+12. 0<u_1<=u_2<=...<=u_N=1, δ_n=u_n-n/N.
+- (a) max_(0<=α<=1)D(N,α)=-N min_(1<=n<=N)δ_n.
+- (b) inf_(0<=α<=1)D(N,α)=-1-max_(1<=n<=N)δ_n. [note: missing N multiplier on max δ_n in printed (b).]
+- (c) int_0^1 D(N,α)^2dα=sum_(n=1..N)int_(u_(n-1))^(u_n)(n-1-Nα)^2dα, u_0=0.
+- (d) Deduce sum_(n=1..N)δ_n^2=(1/N)int_0^1 D(N,α)^2dα+(1/N)int_0^1 D(N,α)dα+1/(6N).
+- (e) N>1 => sum_n e(u_n)=sum_n(e(δ_n)-1)e(n/N).
+- (f) |sum_n e(u_n)|<=2π sum_n|δ_n|.
+13. u_n Farey fractions a/q in [0,1), (a,q)=1,q<=Q, N=N(Q)=sum_(q=1..Q)φ(q)~(3/π^2)Q^2.
+- (a) By contribution [1-1/Q,1), show int_0^1 D(N,α)^2dα>=N^2/(3Q^3)≍Q.
+[p. 413] (b) Ramanujan sums (§4.1): sum_(q=1..Q)sum_(a=1..q,(a,q)=1)e(ak/q)=sum_(d|k)d M(Q/d), M(x)=sum_(n<=x)µ(n).
+- (c) D*(N)=o(N). (d) For all Q>=1, int_0^1 D(N,α)^2dα>=M(Q)^2/(2π^2).
+- (e) If Q>=1, int_0^1 D(N,α)^2dα=1/4+(1/12)sum_(r<=Q)(prod_(p|r)(1-p^(-2)))(sum_(s<=Q/r)(1/s)M(Q/(rs)))^2.
+- (f) (Franel 1924) RH equivalent to int_0^1 D(N,α)^2dα<<_ε Q^(1+ε) for every ε>0.
+- (g) (Franel 1924) δ_n as in Exercise 12: RH equivalent to sum_(n=1..N)δ_n^2<<_ε Q^(-1+ε). (h) (Landau 1924) RH equivalent to sum_(n=1..N)|δ_n|<<_ε Q^(1/2+ε).
+14. b integer>1, base-b representation x=0.a_1a_2..., 0<=a_n<b. Normal base b means lim_(N->inf)(1/N)card{n in [1,N]:a_(n+k)=c_k (1<=k<=K)}=1/b^K for all K>=1 and all b^K choices 0<=c_k<b.
+[p. 414] (a) x normal base b iff {xb^n} uniformly distributed mod 1.
+- (b) Normal base-b numbers form a set of first Baire category (countable union of nowhere dense sets).
+- (c) int_0^1|sum_(n=1..N)e(xb^n)|^2 dx=N.
+- (d) D*(N;u_x) discrepancy of {xb^n}_(n=1..N): int_0^1 D*(N;u_x)dx<<sqrt(N)log N.
+- (e) Almost all real x normal base b (Lebesgue); contrast (b).
+15. Grössencharaktere for Q(sqrt(-1)), continued from Exercise 11.3.14: #integer pairs (a,b) with a^2+b^2<=x prime and 0<=arg(a+ib)<=θ equals (2θ/π)li(x)+O(x exp(-c sqrt(log x))) uniformly 0<=θ<=2π.
+[p. 414] Section boundary: Exercises F.2.1(14)-(15) above complete F.2; resume at F.3 on this PDF page. Progress line counts fully covered pages.
+
 ## Computations
 
 [p. 14] Figure 16.1: parametric Fresnel curve, -7<=t<=7, z(t)=int_0^t exp(iu^2)du; [omitted: graphical rendering, p. 14].
@@ -3024,6 +3273,8 @@ W_±(x)=sum_(n=-inf..inf)w_±(n)e(nx)=sum_(k=-inf..inf)Shat_±(k-x).
 [p. 359-360] Explicit polynomial test in Exercise 22.3.1(3): k=5, rational ratio 1417255/708216; θ=1 implies gap<=12. [p. 361] Maynard numerical variational computation: symmetric basis (1-α_k)^b_i β_k^c_i with all nonnegative exponent choices b_i+2c_i<=11, k=105,d=42. Compute generalized eigenvalue of positive definite matrices M,N for quotient a^T M a/(a^T N a); source identifies M N^(-1) largest eigenvalue 4.0020697.... Combined with known admissible 105-tuple diameter 600 (T. Engelsma) and Theorem 22.1, gives (22.31). No algorithm details for assembling matrices, precision guarantee, or runtime reported beyond Exercise 22.3.1(2) integral formula and eigenvalue value. Polymath combination gives gap bound 246 (22.33); further computations not detailed in source.
 [p. 369] Figure E.1: B(x), -3<=x<=3. [p. 371] Figure E.2: S_± and χ_I, I=[-1,1], δ=5. [p. 374] Figure E.3(a): χ_I and T_± for I=[1/3,2/3], K=11; (b) I=[3/8,5/8], K=5. [p. 376] Figure E.4: V(x), -2<=x<=2. [p. 377] Figure E.5: φ(t), -1<=t<=1. [p. 381] Figure E.6: f_10,g_10, -1/2<=x<=1/2. No plotting algorithm, resolution or runtime reported. [omitted: graphical renderings of Figures E.1–E.6, pp. 369,371,374,376,377,381.]
 
+[p. 382-414] No computational experiment, numerical search range, algorithm implementation or runtime reported in E.4–E.5 or F.1–F.2. Formulae for Poisson kernels, Fibonacci denominators, Farey discrepancy and moments are analytic.
+
 ## Remarks
 
 [p. 19] For derivative estimates with implicit A dependence, cut into intervals where A bounded. The second derivative bound can be trivial at either extreme; higher derivatives may improve it. In §16.3 the analytic transformation to the sum over stationary points is developed.
@@ -3063,6 +3314,8 @@ W_±(x)=sum_(n=-inf..inf)w_±(n)e(nx)=sum_(k=-inf..inf)Shat_±(k-x).
 
 [p. 352-353] Corollary 22.8 implies positive lower density of de Polignac numbers; full conjecture remains unproved as stated. Product construction in Theorem 22.5 concentrates mass near axes, making simplex boundary less important; symmetry natural for extremizer.
 [p. 360-362] Source-era bounds: GPY, Zhang, Maynard, Polymath; Dickson conjecture and related extensions; arbitrary c in Ford–Green–Konyagin–Maynard–Tao large-gap normalization remains open in source, with Tao prize $10,000. [p. 368] Beurling function's exponential type and nonintegrability; Fourier-support heuristic. [p. 373-379,382] Optimality of majorants/minorants when scaled interval length integer, nonoptimal S_+ otherwise; exercises establish these results. [p. 380] Majorant g_K simplifies estimates for complex or mixed-sign coefficients by finite Fourier truncation, not necessarily improving magnitude.
+
+[p. 383-385] Elementary maximal bounds sharp up to stated logarithmic losses; weighted envelope emphasizes Fourier coefficients near multiples of q. [p. 387-388] Rademacher–Menchov normally loses log^2 relative to optimal, but dyadic weighting gives sharp-order high moments of M(χ). [p. 392] Carleson–Hunt yields log-free L^p maximal bound. [p. 396-398] Optimal bandlimited majorants/minorants and approximations for nonintegral scaled interval lengths, and applications to zeta/L-functions under RH, discussed in Notes; formulas as printed with discrepancies flagged. [p. 404] Weyl criterion also applies to arbitrary sequences of probability measures. [p. 406-408] Quantitative equivalence of uniform distribution and discrepancy; short arcs improved by using sharper sine factor in (F.5). [p. 409] Golden-ratio example demonstrates Erdős–Turán loses a logarithm relative to direct continued-fraction argument. [p. 413] Farey discrepancy equivalent to RH in Franel–Landau formulations. [p. 414] Normal numbers have full measure but first Baire category.
 
 ## Cites
 
@@ -3188,3 +3441,12 @@ W_±(x)=sum_(n=-inf..inf)w_±(n)e(nx)=sum_(k=-inf..inf)Shat_±(k-x).
 [p. 368-372] Partial fraction for cosecant squared, integration by parts and residues: Beurling function; Theorem E.2: Selberg functions and Fourier support by contour shift. [p. 373-374] Theorem D.3 Poisson summation: periodization and sampled Fourier weights in Theorems E.4,E.5.
 [p. 375-379] Poisson and Riemann–Lebesgue lemma: Exercises 1,3; Theorem E.4 and Vaaler function (E.10),(E.12): Exercise 4,5; Barton et al. 2000: Exercise 7.
 [p. 379-382] Lemma D.1: sawtooth approximation (E.14); Lemma 16.4: geometric sum (E.15); Exercise E.2.1.4 as cited (printed E.1.1.4): sharp trigonometric majorants/minorants; Fejér kernel (E.2): Theorem E.6.
+
+[p. 383-386] Appendix D: Fourier coefficients, Dirichlet kernel; (4.3): DFT expansion; (16.4): geometric sum; Theorems 9.7,9.10,9.18: Gauss sums and Pólya–Vinogradov; (5.6): sine integral estimate; §19.4: application of (E.26).
+[p. 386-388] Hardy–Littlewood maximal theorem; (E.1)-(E.3): Fejér sums; Cauchy and dyadic subdivision: (E.28).
+[p. 388-391] M-V79 Montgomery–Vaughan 1979: Theorem E.7; §9.4 (Vol. I pp.309–311): incomplete character expansion; (4.15), Exercise 4.2.1.2: orthogonality; divisor-square mean bound in proof of (E.34).
+[p. 392-395] LC66a Carleson 1966, RH68 Hunt 1968: maximal theorem and (E.37); §19.4: maximal large sieve; Riemann–Stieltjes integration by parts, Cauchy, Hölder, (E.18),(E.19),(E.27),(E.28): exercises.
+[p. 396-398] HL05 Lebesgue 1905: a.e. Fejér convergence; J-PK81 Kahane 1981: historical survey. Beurling unpublished: sharp sign approximations; AS91a Selberg 1991 p.226, JDV85 Vaaler 1985: construction/proofs; G-V81 Graham–Vaaler 1981: exponential majorants and Wiener–Ikehara improvement over H-L33a,b Heilbronn–Landau 1933; H-V96 Holt–Vaaler 1996: weighted sign and ball extrema; CaV10a,b Carneiro–Vaaler 2010: Hermitian forms, logarithmic majorants and even functions; CaCha11 Carneiro–Chandee 2011, ChaS11 Chandee–Soundararajan 2011, CaLV13 Carneiro–Littmann–Vaaler 2013, CCM13,CCM15 Carneiro–Chandee–Milinovich 2013 (text says 2015),2015, CaF15 Carneiro–Finder 2015, CaChi18 Carneiro–Chirre 2018: extremal-function applications. BL77 Logan 1977, D-L92 Donoho–Logan 1992, FL13 Littmann 2013: interval extrema. Z68 Zygmund 1968 pp.29–33: Hardy–Littlewood proof; HR22 Rademacher 1922, DM23 Menchov 1923: device; M-V79 Montgomery–Vaughan 1979: quadratic-character variant; ML04a Lacey 2004: Carleson–Hunt L^2 exposition.
+[p. 401-404] Weyl criterion: Theorem F.1; Theorem E.1: uniform trigonometric approximation for (b)=>(a); Riemann integrability: step approximation; Lemma 16.4: irrational rotation Theorem F.2.
+[p. 406-408] Theorem E.4: quantitative trigonometric approximation for Erdős–Turán and (F.5); Theorem F.3: Theorem F.4.
+[p. 408-414] Lemma D.1: sawtooth Fourier series in Exercises 9,10; Fejér kernel (E.2): Exercise 11; §4.1: Ramanujan sums in Farey Exercise 13; Franel 1924 and Landau 1924: RH equivalences; Exercise 11.3.14: Gaussian-prime angular distribution Exercise 15.
