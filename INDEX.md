@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 255 |
 | published | 6 |
-| derived | 29 |
-| computed | 24 |
-| heuristic | 326 |
+| derived | 34 |
+| computed | 25 |
+| heuristic | 327 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -316,6 +316,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**E3**](branches/E-geometry.md) Frey elliptic curves (`heuristic`)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
   - [**E5**](branches/E-geometry.md) Norm forms (`heuristic`)
+  - [**E6**](branches/E-factorial-elliptic-denominators.md) Constructive factorial divisibility on the coupled-square curve (`heuristic`)
+    - [**E6.1**](branches/E-factorial-elliptic-denominators.md) Complete parametrization of primitive coupled-square tuples (`derived`)
+    - [**E6.2**](branches/E-factorial-elliptic-denominators.md) Exact elliptic denominator periods (`derived`)
+    - [**E6.3**](branches/E-factorial-elliptic-denominators.md) A compressed explicit factorial construction (`derived`)
+    - [**E6.4**](branches/E-factorial-elliptic-denominators.md) Unconditional factorial height barrier for coupled squares (`derived`)
+    - [**E6.5**](branches/E-factorial-elliptic-denominators.md) Certified finite elliptic denominator profile (`computed`)
+    - [**E6.6**](branches/E-factorial-elliptic-denominators.md) Only finitely many perfect-power denominators (`derived`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)

@@ -30,7 +30,7 @@ C1 [heuristic] Stirling
 C2 [heuristic] smooth
 C3 [heuristic] n! mod q
 C4 [heuristic] prime gaps
-C5 [heuristic] .4 short counts; .6 gap 2 only (5,7), gap 4 none (D)
+C5 [heuristic] .4 short counts; .6 gaps 2/4 (D)
 D [heuristic] approximation
 D1 [heuristic] cont frac
 D2 [heuristic] two solutions
@@ -38,11 +38,12 @@ D3 [heuristic] Pade; D3.1 conj
 D4 [heuristic] log forms
 D5 [heuristic] subspace
 E [heuristic] geometry
-E1 [heuristic] abc; .11–17 constants; .18–21 coupled powers; ai/E.md
+E1 [heuristic] abc; constants/coupled powers; ai/E.md
 E2 [heuristic] S-unit
 E3 [heuristic] Frey
 E4 [heuristic] hyperell
 E5 [heuristic] norm forms
+E6 [heuristic] elliptic periods; ai/E6.md
 F [heuristic] models
 F1 [heuristic] subset sum
 F2 [heuristic] lattice/SAT

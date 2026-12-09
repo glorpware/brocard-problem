@@ -553,3 +553,10 @@ S-unit equations (E2: bounds depend on a prime set that grows with n); Frey curv
 y² = x(x − a)(x + 1), whose conductor involves only primes up to n (E3, **speculation**);
 Chebyshev-factorial equations as hyperelliptic curves (E4, see A6.3); norm forms (E5,
 Takeda 2021).
+
+## Constructive factorial divisibility on a fixed elliptic curve
+
+[E6](E-factorial-elliptic-denominators.md) follows up E1.21 with exact denominator
+periods, explicit constructions, unconditional height bounds for every primitive
+tuple in the fixed coupled-square system, and a perfect-power denominator
+finiteness corollary. The general abc-based binary-form statements are separate.

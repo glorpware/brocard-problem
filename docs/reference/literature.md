@@ -307,3 +307,12 @@ For task 14 (E1.6):
 - L158. Somnath Jha, Dipramit Majumdar and B. Sury (2025), *Binary cubic forms and rational cube sum problem*. Lemma 1.14, p. 4664, relates values of $xy(x-y)$ to rational cube sums. [Journal paper](https://doi.org/10.1090/proc/17366)
 - L159. Manjul Bhargava (2000), *The factorial function and generalizations*. Example 18, p. 792, gives the geometric-progression factorial. Section 10 discusses $q$-factorials and the Carlitz construction. [Journal article](https://doi.org/10.2307/2695734)
 - The cubic-curve table reports rank and torsion for $h=5775$. It is used as an external lookup in T2.3. [Table](https://www.kaynet.or.jp/~kay/misc/nna10000.html)
+
+
+### Sources read for E6 (2026-12-09)
+
+- Maryam Nowroozi and Samir Siksek (2024), *Perfect powers in elliptic divisibility sequences*, Bulletin of the London Mathematical Society 56, 3331–3345. Theorem 3 gives uniform perfect-power finiteness with three extra hypotheses. Proposition 5 and the immediately following paragraph give strong divisibility and exact valuation lifting for even a1, including the prime 2. E6 uses the exact integral model and verifies every hypothesis. [Publisher full text](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/blms.13135)
+- LMFDB, curve 576.c3 (Cremona 576h2): exact equation, full Mordell–Weil group and generators, underlying rank bounds [1,1]. The reliability page was also read. E6.1 uses this recorded full-group computation; this run did not repeat saturation. [Curve](https://www.lmfdb.org/EllipticCurve/Q/576/c/3) · [Data](https://www.lmfdb.org/EllipticCurve/Q/data/576.c3) · [Reliability](https://www.lmfdb.org/EllipticCurve/Q/Reliability)
+- J. S. Milne, *Elliptic Curves* (2006): Chapter II, doubling, reduction, and Theorem 5.1; Chapter IV, Theorem 4.7 and Proposition 4.9 (canonical height), and Theorem 9.4 (Hasse). E6 fixes the height normalization explicitly. [Author text](https://www.jmilne.org/math/Books/ectext6.pdf)
+- Andrew V. Sutherland, MIT 18.783 (Fall 2025), Lecture 5, section 5.5, Theorem 5.21 and Lemma 5.24. Division-polynomial recurrences and coprimality at good reduction underpin the independent finite calculation. [Lecture notes](https://math.mit.edu/classes/18.783/2025/LectureNotes5.pdf)
+- NIST DLMF, equation 27.2.3 (prime number theorem), used by partial summation only for the asymptotic refinement of the exact E6.3 bound. [Equation](https://dlmf.nist.gov/27.2.E3)
