@@ -1,8 +1,8 @@
 # A11: growing dyadic parity profiles from primes in short intervals
 
-Research note, 2026-12-09. This file treats the growing-pattern clause formerly
-bundled into A11.4. The arguments below passed an independent AI hostile-referee
-review on 2026-12-09 and are recorded as A11.19–A11.20 (`derived`). They do not
+Proof note for A11.19–A11.20 (`derived`). This file treats the growing-pattern clause
+formerly bundled into A11.4. The arguments below were refereed on 2026-12-09 by a fresh
+Claude agent (recorded in the claims database). No person has checked them. They do not
 use abc. The external prime-interval
 input is stated separately from its consequences for factorial valuations.
 
@@ -133,7 +133,7 @@ n!,(2n)!,\ldots,(2^{s-1}n)!
 occurs at a prime in `(n/4,n/2]`, with square exceeding the largest factorial
 index. The constant `2^(-39/20)` is approximately `0.25881623096`.
 
-A slightly weaker, simpler sufficient condition is
+A simpler sufficient condition, slightly more restrictive than (4), is
 
 \[
 2^s\le\frac14 n^{19/40}.                                    \tag{5}
@@ -240,7 +240,7 @@ The transfer theorem proves realization uniformly for growing `s`. It gives
 each profile a logarithmic-support lower bound greater than `log(n/4)`.
 It does not prove that the profile has its fixed-`s` limiting mass uniformly
 in this range. A11.3's equal complete-block shares for fixed `s` are proved
-separately in the [reviewed block-mass note](a11-block-mass.md).
+separately in the [block-mass note](A11-block-mass.md).
 
 Indeed, the witness band has `v_p(n!)` equal to two or three once `p^2>T`.
 All complete factorial blocks in that band together weigh only `O(n)`,
@@ -254,13 +254,14 @@ For fixed `s`, the prime-support calculation uses cells with quotient
 `T` are included, is
 
 \[
-c_{q,r}=\sum_{\substack{k\ge1\\k\equiv r\pmod q}}
+\kappa_{q,r}=\sum_{\substack{k\ge1\\k\equiv r\pmod q}}
        \left(\frac1k-\frac1{k+1}\right).
 \]
 
 This coefficient is normalized per `T`: for fixed `s` the full-universe
-weight is `T c_(q,r)+o(T)`. Its coefficient per `n` is `A c_(q,r)`, where
-`A=q/2`. These coefficients are positive and unequal. A statement proved by taking
+weight is `T kappa_(q,r)+o(T)`. Its coefficient per `n` is `A kappa_(q,r)`, where
+`A=q/2`; that product is the full-universe coefficient `d_(s,r)` of
+`branches/A-dyadic-squarefree.md`, Section 3.2. These coefficients are positive and unequal. A statement proved by taking
 `n` to infinity for each fixed `s` cannot be used with `s=s(n)` unless its
 error estimates are also uniform. In particular:
 
@@ -296,7 +297,7 @@ Baker--Harman--Pintz or verify a numerical value of `X_0`.
 No assertion here gives a contradiction to `n!+1=m^2`. These results describe
 the joint squareclasses of factorials at dyadic indices. A11.3 concerns a
 different measure and has its own fixed-`s` proof in the
-[block-mass note](a11-block-mass.md).
+[block-mass note](A11-block-mass.md).
 
 The parameterized hypothesis makes later substitution of a separately
 verified prime-gap improvement straightforward. No claim is made that the
@@ -312,7 +313,6 @@ and proof assessment rather than changing the BHP citation.
   consecutive primes, II*, Proceedings of the London Mathematical Society
   83 (2001), 532--562, Theorem 1 on p. 532.
   [DOI](https://doi.org/10.1112/plms/83.3.532).
-  [Primary-paper PDF](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf).
   The theorem statement and the following effectiveness remark were checked
   directly; the full analytic proof has not been independently re-proved
   in this research iteration.

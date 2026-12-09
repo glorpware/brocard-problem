@@ -82,6 +82,7 @@ exponent in n!.
   m > n, then (n+1)(n+2)⋯m is a square; Erdős–Selfridge (1975, Theorem 1, now read
   for the reviewed A11.5 proof) says a
   product of two or more consecutive integers is never a power, so m = n+1 is a square.
+  The second sentence is the same statement as A11.5 (`derived`), where it is proved.
 
 ## A6 Pell equation reduction
 
@@ -787,11 +788,13 @@ A10.32–A10.38 add the [complete companion test and moving norm arguments](A-ex
 They force six specified expressions in the exceptional prime to be prime,
 and prove n<2t+3 whenever a Brown root is w²+t²−1 with t≥2. The two-method
 comparison leaves five necessary-filter pairs through n=100000, all still
-excluded by A10.1. The actual Wilson pair (119191,115781) shows why the earlier
-fixed cutoff of 107 is not uniform. The final pinned build and both axiom
-audits passed; A10.23–A10.25, A10.31 and A10.32 are formalized. The broader
-classifications and norm arguments retain independently reviewed written
-proof status. See the [final research review](../docs/research-review-A10-final-round-2026-12-09.md).
+excluded by A10.1. The Wilson pair (119191,115781), beyond that range, has least
+A10.1 witness 149, so the bound 107 seen through n=100000 does not persist.
+A10.23–A10.25, A10.31 and A10.32 are formalized (full Lean build and axiom audit
+of 2026-12-09, standard axioms only). The broader classifications and norm
+arguments are derived: refereed on 2026-12-09 by a fresh Claude agent (recorded
+in the claims database). A10.39 (heuristic, awaits a referee) adds the even half
+of the norm family: 4p−1 and 8p−9 would also have to be prime.
 
 ## A11 Factorials at n, 2n, 4n, …
 
@@ -818,7 +821,7 @@ Lean: `Brocard.Dyadic.all_32_profiles`.
 - A11.3 now has a reviewed fixed-s proof: each profile carries a
   2^(-s)+o(1) share of complete prime-power block mass, with weight
   v_p(n!) log p and normalization log(n!). The
-  [block-mass note](../docs/a11-block-mass.md) gives the exact XOR argument
+  [block-mass note](../docs/research/A11-block-mass.md) gives the exact XOR argument
   and a qualitative route from Sander's exponential-sum theorem.
 - A11.4 now has a reviewed proof: the squarefree parts of n! and (2n)!
   share primes of total logarithm (3/2·log 2 − π/4)·n + o(n).
@@ -832,7 +835,7 @@ Lean: `Brocard.Dyadic.all_32_profiles`.
 
 The [A11 continuation](A-dyadic-squarefree.md) proves the fixed-dimensional
 profile law, rational constant enclosures, a uniform relative law for growing
-dimension, and the two-scale consequences. The [growing-profile note](../docs/a11-growing-profiles.md)
+dimension, and the two-scale consequences. The [growing-profile note](../docs/research/A11-growing-profiles.md)
 gives all-pattern realization without a delta loss and many lower-band prime
 witnesses for every nonempty product of selected factorials. Written analytic
 proofs, Lean arithmetic lemmas and finite computations have separate statuses.

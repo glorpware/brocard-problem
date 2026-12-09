@@ -7,11 +7,11 @@ A4.1 F full_modulus_exact: ℤ, 1<=a, 2<=b, ab|b-a-1 -> b=a+1
 A4.2 h (R02): discrete logs mod each p^e: linear congruences, y∈{0,1}, y≠0 <=> solution
 A5.1 h: log D_n = n log2 + O(sqrt n) (Broughan L20 unread). A5.2 h: D_n=D_m, m>n => m=n+1 square (Erdos-Selfridge)
 A3.4 F factorial_valuation_one_upper_half: p prime, n/2<p<=n => v_p(n!)=1
-A5.3 h: E(n)=prod of even-exponent blocks, log E=(1/2+o(1))log n! (Sander Thm3, unread)
+A5.3 h: E(n)=prod of even-exponent blocks, log E=(1/2+o(1))log n! (Sander Thm3; read for A11, printed proof has a gap)
 A5.4 h: large solutions: sf(a)>n^δ, sf(b)=1 or >n^δ (Thorner-Zaman)
 Pell items: ai/A6.md
-todo: referee A4.2,A5.3,A5.4; read L20, L22, L26
+todo: referee A4.2,A5.3,A5.4; read L20
 A5.5 F kernel_square_classes (p||a(a+1): a=cu² => -c □ mod p; a+1=cu² => c □)
 A5.6 h unknown solutions: sf(a)>600, sf(b)=1 or >600 (L50 unread). A5.7 h (computed, scripts removed) inert p in (n/2,n], |d|<=600, 1001..1.6e10
 sub-digests: ai/A6.md A7.md A8.md A9.md
-sub-digests also: A10.md; A11: ai/A11.md; joint support, growing profiles, exact cells; .5 h same Pell field
+sub-digests also: A10.md; A11: ai/A11.md; joint support, growing profiles, exact cells; .5 D same Pell field

@@ -42,7 +42,12 @@ def test_square_cutoff_is_strict() -> None:
     """At p^2=T the missing Legendre term can reverse the last parity."""
     assert 3 in legendre_groups(9, 1)[0]
     assert (9 // 3) % 2 == 1
-    assert 5 in legendre_groups(10, 2)[0]
+    # The former third case (p=5, n=10, two scales) had T=20 < 25, so it never reached
+    # the boundary. These two do: T=25=5^2 at one scale and T=4=2^2 at two scales.
+    assert 5 in legendre_groups(25, 1)[0]
+    assert (25 // 5) % 2 == 1
+    assert 2 in legendre_groups(2, 2)[3]
+    assert (4 // 2) % 4 == 2
 
 
 def test_all_32_existing_profiles() -> None:

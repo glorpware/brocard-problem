@@ -5,6 +5,15 @@ smallest-prime-factor sieve and updates factorial parity by factoring each
 successive integer. The complete prime lists in every profile must agree.
 Logarithms are presentation only; integer log brackets and coefficient
 enclosures are recorded separately. No finite table proves an asymptotic.
+
+The committed record is written from the repository root with
+
+    python scripts/arithmetic/dyadic_profiles.py \
+        --output docs/data/a11-dyadic-profiles.json
+
+A checksum of that whole file also covers its floating-point diagnostic fields
+(`log_mass_over_n_approx`, `midpoint_approx`), which depend on the platform's
+logarithm. The `complete_lists_sha256` value of each table depends on integers only.
 """
 
 from __future__ import annotations

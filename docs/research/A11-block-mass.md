@@ -1,13 +1,14 @@
 # A11.3: complete factorial-block mass at a fixed number of dyadic scales
 
-Research note, 2026-12-09. The complete proof passed an independent AI
-hostile-referee review and is recorded as A11.3 (`derived`). The sufficient
-analytic input is Sander's published exponential-sum Theorem 2, using the
-direct weighted Fourier route in Section 8. The joint-distribution Theorem 3
-provides a second statement-level route whose printed proof caveat is
-recorded there. The result does not use abc and does not assert uniformity
-when the number of scales grows. Its measure is different from the logarithmic prime support in
-`branches/A-dyadic-squarefree.md`.
+Proof note for A11.3 (`derived`). The proof was refereed on 2026-12-09 by a fresh
+Claude agent (recorded in the claims database). No person has checked it.
+
+The proof uses one published analytic input: Sander's exponential-sum Theorem 2
+(Section 2). Sections 3–7 are the proof. Section 8 describes a second route through
+Sander's joint-distribution Theorem 3; A11.3 does not rely on it, because the printed
+proof of that theorem has a recorded defect. The result does not use abc and does not
+assert uniformity when the number of scales grows. Its measure is different from the
+logarithmic prime support in `branches/A-dyadic-squarefree.md`.
 
 ## 1. Statement and normalization
 
@@ -58,51 +59,53 @@ rate uniform in `s` is extracted. The endpoint uniformity in (2) is obtained
 after proving convergence on fixed intervals; it does not require uniform
 Sander estimates with an unbounded number of Legendre terms.
 
-## 2. External input checked in the primary source
+## 2. Published input: Sander's exponential-sum theorem
 
 J. W. Sander, *Prime power divisors of binomial coefficients*, Journal für
-die reine und angewandte Mathematik **430** (1992), 1--20, Theorem 3 on
-printed p. 14, gives the following joint fractional-part estimate. For fixed
-integer `J>=1`, `2<=P<=x^(1/J)`, and `0<sigma_j<=1`, let
+die reine und angewandte Mathematik **430** (1992), 1--20,
+[DOI](https://doi.org/10.1515/crll.1992.430.1).
+
+Conventions (printed p. 2). Let `r` be a positive integer, `h_1,...,h_r` real
+numbers and `j_1,...,j_r` positive integers with
 
 \[
-D(\boldsymbol\sigma;P,x)
-=\#\{p\le P:\{x/p^j\}<\sigma_j\quad(1\le j\le J)\}.
+h=h_1\ge1,\qquad H=\max_i|h_i|,\qquad
+1\le j=j_1<j_2<\cdots<j_r\le J,
 \]
 
-For every positive `epsilon`,
+and put
 
 \[
-D(\boldsymbol\sigma;P,x)
-=\left(\prod_{j=1}^J\sigma_j\right)\pi(P)
-+O\left(
-\left(P^{1-c\Lambda(P,x)}
-+P^{(J+2)/2+\epsilon}x^{-1/2}\right)(\log x)^{4J}
-\right),
+\Lambda(X,Y)=\left(\frac{\log X}{\log Y}\right)^2.
+\]
+
+All explicit and implicit constants may depend only on `J`, and `c` denotes a
+positive constant whose value may change from one line to the next.
+
+**Theorem 2 (printed p. 13).** Let `2<=N<=x^(1/j)`. Then, with
+`e(t)=exp(2 pi i t)`,
+
+\[
+\sum_{p\le N}
+e\left(x\left(\frac{h_1}{p^{j_1}}+\cdots+\frac{h_r}{p^{j_r}}\right)\right)
+\ll\left(
+N^{1-c\Lambda(N,xH)}+N^{(j+2)/2}x^{-1/2}+N^{5/6}H^2
+\right)(\log xH)^{4J}.
 \tag{4}
 \]
 
-where `c>0` and
-
-\[
-\Lambda(P,x)=\left(\frac{\log P}{\log x}\right)^2.
-\]
-
-The theorem statement on p. 14 and the definition of `Lambda` on p. 2 were
-read directly in rendered images of the
-[primary-paper scan](https://d-nb.info/1211032906/34) on 2026-12-09.
-For present purposes all constants are allowed to depend on the fixed
-`J`, `epsilon`, and the finite boxes used below. No numerical value of `c`
-is required.
-
-Strict upper endpoints in (4) are useful: inclusion-exclusion counts a
-half-open box `prod_j[u_j,v_j)` exactly. An anchored box with a zero upper
-endpoint is identically empty; an upper endpoint one is permitted by the
-source. Thus the rational grid below has no unassigned boundary points.
+The conventions and the theorem statement were read in the primary paper
+([scan](https://d-nb.info/1211032906/34)) on 2026-12-09. No numerical value
+of `c` is required below.
 
 The paper is used as a published analytic input, not as a proof formalized
-here. Section 8 records the scope of source checking and a separate route
-from its exponential-sum theorem to the qualitative input actually needed.
+here, and its Lemmas 1–8, which lead to Theorem 2, were not re-proved. The
+repository digest `docs/reference/papers/L026-sander-1992/digest.md` records
+slips elsewhere in the paper: the exponent in the statement of Theorem 1, the
+printed proof of Theorem 3 (Section 8 below), and a case not treated in the
+text of Lemma 6. That last case (`x Delta_1<=2` in the digest's notation) is
+harmless: the bound claimed there is then at least the trivial bound. A11.3
+therefore stands or falls with the statement (4).
 
 ## 3. Exact digit identity on an interior power band
 
@@ -167,71 +170,86 @@ determined. Their union, denoted `U_r`, has Lebesgue measure
 \]
 
 No stochastic independence assumption about actual primes is made here.
-Equation (9) is a finite combinatorial count of the boxes to which the
-published joint-distribution estimate is applied.
+Equation (9) is a finite combinatorial count of the grid boxes; Section 4
+applies the equidistribution argument to their union `U_r`.
 
-## 4. Uniform counting on one fixed band
+## 4. Weighted equidistribution on one fixed band
 
-For an arbitrary cutoff `P`, define the auxiliary count
+Keep the band (5) and `x=n/2`. For large `n`, every cutoff `n^a<=P<=n^b`
+satisfies `P<=(n/2)^(1/J)`, because `b<1/J`.
 
-\[
-N_r(P;x)=\#\{p\le P:(\{x/p\},\ldots,\{x/p^J\})\in U_r\}.
-\]
-
-We claim that there is a positive `delta`, with constants depending on the
-fixed `s,J,a,b`, such that
+For any fixed nonzero integer frequency vector `h=(h_1,...,h_J)`, delete
+zero coordinates and, if necessary, conjugate to make the first remaining
+coefficient positive. Theorem 2 applies to
 
 \[
-N_r(P;n/2)=\frac1q\pi(P)+O_{s,J,a,b}(P^{1-\delta})
-\tag{10}
+\sum_{p\le P}
+e\left(x\sum_{j=1}^J\frac{h_j}{p^j}\right),
+\qquad e(t)=\exp(2\pi it).
 \]
 
-uniformly for `n^a<=P<=n^b` and `0<=r<q`, as `n` grows.
-
-For large `n`, the source hypothesis `P<=(n/2)^(1/J)` holds because
-`b<1/J`. Also `Lambda(P,n/2)>=a^2`. Choose `epsilon>0` with
-`b(J+2epsilon)<1`. The first error term of (4), divided by `P`, has a
-fixed power saving. The second relative error satisfies
+On the fixed band, `H=max|h_j|` is constant. If `j_0` is
+the first nonzero coordinate, then `j_0<=J`; our band also satisfies
+`P<=x^(1/J)<=x^(1/j_0)`. The first error term of (4) has
+a fixed power saving because `Lambda(P,xH)>=a^2/4` eventually. The
+second, divided by `P`, is bounded using `j_0<=J`:
 
 \[
-P^{J/2+\epsilon}(n/2)^{-1/2}
-\le\sqrt2\,n^{(b(J+2\epsilon)-1)/2},                         \tag{11}
+P^{j_0/2}(n/2)^{-1/2}
+\le P^{J/2}(n/2)^{-1/2}
+\le\sqrt2\,n^{(bJ-1)/2},                                     \tag{10}
 \]
 
-which also has a fixed power saving. Since `P` lies between fixed powers
-of `n`, the powers of `log n` can be absorbed by decreasing a positive
-saving exponent. Inclusion-exclusion uses finitely many anchored boxes
-per grid box, and there are only the fixed number `q^(J-1)` of selected
-boxes. This proves (10). It also explains why the assertion is uniform
-in `r` for fixed `s`.
+which has a fixed power saving, and the additional
+`P^(5/6)H^2` term has a fixed power saving as well. Since `P` lies between
+fixed powers of `n`, the powers of `log n` can be absorbed by decreasing a
+positive saving exponent. Hence, for this
+fixed frequency, the displayed exponential sum is `O_h(P^(1-delta_h))`
+for some `delta_h>0`, uniformly for `n^a<=P<=n^b`.
 
-Below `n^a`, `N_r` is only an auxiliary fractional-part count; it need not
-describe the factorial profile. The difference
-`N_r(Z;n/2)-N_r(Y;n/2)` describes exactly the selected primes when
-`n^a<=Y<=Z<=n^b`, because these lower primes cancel. No valuation identity
-is being assumed outside the band (5).
-
-## 5. Partial summation and the complete-block weight
-
-Let `g(t)=log(t)/t`. Applying partial summation to (10) on
-`Y=n^a`, `Z=n^b` gives
+One can now work directly with the desired reciprocal-log weights and
+avoid any separate lower bound for `pi(P)`. Partial summation gives
 
 \[
-\begin{split}
-\sum_{\substack{Y<p\le Z\\r_s(p;n)=r}}\frac{\log p}{p}
-&=\frac1q\sum_{Y<p\le Z}\frac{\log p}{p}
-+O_{s,J,a,b}(Y^{-\delta}\log Y)\\
-&=\frac{b-a}{q}\log n+O_{s,J,a,b}(1).
-\end{split}                                                \tag{12}
+\sum_{n^a<p\le n^b}\frac{\log p}{p}
+ e\left(\frac n2\sum_{j=1}^J\frac{h_j}{p^j}\right)
+=O_h(n^{-a\delta_h}\log n).
+\tag{11}
 \]
 
-For the discrepancy term, the endpoint products are bounded by
-`O(Y^(-delta) log Y)`; the integral is bounded by a constant times
-`integral_Y^infinity (log t)t^(-1-delta)dt`, of the same order. The
-argument also works uniformly in subinterval endpoints within this one
-fixed band.
+The partial summation uses the exponential-sum bound only at cutoffs inside
+the band. No valuation identity is assumed outside the band (5).
 
-For clarity, the elementary estimates needed to pass from (12) to the
+The total positive weight in this band is
+`L_n=(b-a)log n+O(1)` by the elementary estimate (14) of Section 5, which
+does not depend on this section. Normalize the weighted point measure
+at `({x/p},...,{x/p^J})` by `L_n`. Its integral against each nonconstant
+Fourier character tends to zero by (11), and its integral against the
+constant character is one. Thus its integrals against every fixed finite
+trigonometric polynomial tend to the polynomial's torus integral.
+
+Approximate the indicator of the fixed union `U_r` above and below by
+continuous functions, and approximate those uniformly by finite
+trigonometric polynomials. Its boundary has measure zero, so the
+integral gap between the upper and lower approximations can be made
+arbitrarily small. The approximations and their finitely many frequencies
+are chosen before `n` tends to infinity. By (8) and (9) this proves
+
+\[
+\sum_{\substack{n^a<p\le n^b\\r_s(p;n)=r}}
+\frac{\log p}{p}
+=\left(\frac{b-a}{q}+o(1)\right)\log n.
+\tag{12}
+\]
+
+There are only the fixed number `q` of profiles, so (12) is uniform in `r`
+for fixed `s`. This argument needs the published exponential-sum theorem and
+the usual fixed-box Fourier approximation, and no prime-count lower
+estimate. It is not a new proof of the underlying exponential-sum estimate.
+
+## 5. The complete-block weight
+
+The elementary estimates needed to pass from (12) to the
 factorial weight are recorded explicitly. Legendre's formula implies
 
 \[
@@ -268,7 +286,8 @@ Applying (13) to the full factorization of `n!` and using
 first for integer `y`, then for real `y` by taking its integer part.
 The estimate for `log(n!)` follows already by comparing the sum of
 `log k` with its integral; a sharpened Stirling formula is unnecessary.
-Thus (14), used in (12), introduces no additional distribution hypothesis.
+Thus (14), used in Section 4, introduces no additional distribution
+hypothesis.
 
 Combining (12), (13), and `F_n=n log n+O(n)` proves, on every fixed band
 (5),
@@ -349,77 +368,111 @@ B_{s,r}(n;a,b)/F_n=H_{n,r}(b)-H_{n,r}(a),
 which proves (2). This final monotonicity argument makes no assertion
 about a growing value of `s`.
 
-## 8. Source audit scope and a qualitative alternative
+## 8. A second route through Sander's Theorem 3 (not relied on)
 
-The external statement (4) has been checked against the primary source;
-the whole 1992 paper has not been independently re-proved here. The
+This section is a remark. The proof of A11.3 is Sections 2–7 and does not
+use anything below.
+
+Sander's Theorem 3 on printed p. 14 gives a joint fractional-part estimate.
+For fixed integer `J>=1`, `2<=P<=x^(1/J)`, and `0<sigma_j<=1`, let
+
+\[
+D(\boldsymbol\sigma;P,x)
+=\#\{p\le P:\{x/p^j\}<\sigma_j\quad(1\le j\le J)\}.
+\]
+
+For every positive `epsilon`,
+
+\[
+D(\boldsymbol\sigma;P,x)
+=\left(\prod_{j=1}^J\sigma_j\right)\pi(P)
++O\left(
+\left(P^{1-c\Lambda(P,x)}
++P^{(J+2)/2+\epsilon}x^{-1/2}\right)(\log x)^{4J}
+\right).
+\tag{17}
+\]
+
+The theorem statement on p. 14 was read in the primary paper on 2026-12-09.
+All constants are allowed to depend on the fixed `J`, `epsilon`, and the
+finite boxes used below.
+
+**Source caveat.** The statement (17) has been checked against the primary
+source; its proof has not been re-proved here. The
 repository digest records apparent slips in the printed box-approximation
 proof on pp. 15--17. In particular, the p. 16 display that removes two
 corner boxes from an expanded `J`-dimensional box misses mixed-coordinate
 boundary strips when `J>1`. That display was also inspected in the
 original image. The error concerns the written manipulation, and is not
 a counterexample to the published theorem statement: the omitted boundary
-slabs have the usual `O(J Delta)` volume for fixed `J`.
+slabs have the usual `O(J Delta)` volume for fixed `J`. Because of this
+defect the route below is conditional on the statement (17) and is not the
+proof of A11.3.
 
-The present qualitative consequence can alternatively be based on
-Sander's Theorem 2 (p. 13), whose statement was also inspected directly,
-without using that box-manipulation display. For any fixed nonzero integer
-frequency vector `h=(h_1,...,h_J)`, delete zero coordinates and, if
-necessary, conjugate to make the first remaining coefficient positive.
-Theorem 2 applies to
+Strict upper endpoints in (17) are useful: inclusion-exclusion counts a
+half-open box `prod_j[u_j,v_j)` exactly. An anchored box with a zero upper
+endpoint is identically empty; an upper endpoint one is permitted by the
+source. Thus the rational grid of Section 3 has no unassigned boundary points.
+
+**Counting on one fixed band.** For an arbitrary cutoff `P`, define the
+auxiliary count
 
 \[
-\sum_{p\le P}
-e\left(x\sum_{j=1}^J\frac{h_j}{p^j}\right),
-\qquad e(t)=\exp(2\pi it).
+N_r(P;x)=\#\{p\le P:(\{x/p\},\ldots,\{x/p^J\})\in U_r\}.
 \]
 
-On the fixed bands used above, `H=max|h_j|` is constant. If `j_0` is
-the first nonzero coordinate, then `j_0<=J`; our band also satisfies
-`P<=x^(1/J)<=x^(1/j_0)`. The first error term has
-a fixed power saving because `Lambda(P,xH)>=a^2/4` eventually. The
-second is bounded using `j_0<=J` and (11), and the additional
-`P^(5/6)H^2` term has a fixed power saving as well. Hence, for this
-fixed frequency, the displayed exponential sum is `O_h(P^(1-delta_h))`
-for some `delta_h>0`, uniformly for `n^a<=P<=n^b`.
-
-One can now work directly with the desired reciprocal-log weights and
-avoid any separate lower bound for `pi(P)`. Partial summation gives
+Granting (17), there is a positive `delta`, with constants depending on the
+fixed `s,J,a,b`, such that
 
 \[
-\sum_{n^a<p\le n^b}\frac{\log p}{p}
- e\left(\frac n2\sum_{j=1}^J\frac{h_j}{p^j}\right)
-=O_h(n^{-a\delta_h}\log n).
-\tag{17}
-\]
-
-The total positive weight in this band is
-`L_n=(b-a)log n+O(1)` by (14). Normalize the weighted point measure
-at `({x/p},...,{x/p^J})` by `L_n`. Its integral against each nonconstant
-Fourier character tends to zero by (17), and its integral against the
-constant character is one. Thus its integrals against every fixed finite
-trigonometric polynomial tend to the polynomial's torus integral.
-
-Approximate the indicator of the fixed union `U_r` above and below by
-continuous functions, and approximate those uniformly by finite
-trigonometric polynomials. Its boundary has measure zero, so the
-integral gap between the upper and lower approximations can be made
-arbitrarily small. The approximations and their finitely many frequencies
-are chosen before `n` tends to infinity. This proves directly
-
-\[
-\sum_{\substack{n^a<p\le n^b\\r_s(p;n)=r}}
-\frac{\log p}{p}
-=\left(\frac{b-a}{q}+o(1)\right)\log n.
+N_r(P;n/2)=\frac1q\pi(P)+O_{s,J,a,b}(P^{1-\delta})
 \tag{18}
 \]
 
-The qualitative estimate (18), in place of (12), is sufficient for
-(15), (3), and (2) by the already proved weight replacement and cover
-arguments. This second route therefore needs the published exponential-sum
-theorem and the usual fixed-box Fourier approximation, not Theorem 3's
-printed boundary subtraction or a prime-count lower estimate. Neither
-route constitutes a new proof of the underlying exponential-sum estimate.
+uniformly for `n^a<=P<=n^b` and `0<=r<q`, as `n` grows.
+
+For large `n`, the source hypothesis `P<=(n/2)^(1/J)` holds because
+`b<1/J`. Also `Lambda(P,n/2)>=a^2`. Choose `epsilon>0` with
+`b(J+2epsilon)<1`. The first error term of (17), divided by `P`, has a
+fixed power saving. The second relative error satisfies
+
+\[
+P^{J/2+\epsilon}(n/2)^{-1/2}
+\le\sqrt2\,n^{(b(J+2\epsilon)-1)/2},                         \tag{19}
+\]
+
+which also has a fixed power saving. Since `P` lies between fixed powers
+of `n`, the powers of `log n` can be absorbed by decreasing a positive
+saving exponent. Inclusion-exclusion uses finitely many anchored boxes
+per grid box, and there are only the fixed number `q^(J-1)` of selected
+boxes. This gives (18), uniformly in `r` for fixed `s`.
+
+Below `n^a`, `N_r` is only an auxiliary fractional-part count; it need not
+describe the factorial profile. The difference
+`N_r(Z;n/2)-N_r(Y;n/2)` describes exactly the selected primes when
+`n^a<=Y<=Z<=n^b`, because these lower primes cancel. No valuation identity
+is being assumed outside the band (5).
+
+**Partial summation.** Let `g(t)=log(t)/t`. Applying partial summation to
+(18) on `Y=n^a`, `Z=n^b` gives
+
+\[
+\begin{split}
+\sum_{\substack{Y<p\le Z\\r_s(p;n)=r}}\frac{\log p}{p}
+&=\frac1q\sum_{Y<p\le Z}\frac{\log p}{p}
++O_{s,J,a,b}(Y^{-\delta}\log Y)\\
+&=\frac{b-a}{q}\log n+O_{s,J,a,b}(1).
+\end{split}                                                \tag{20}
+\]
+
+For the discrepancy term, the endpoint products are bounded by
+`O(Y^(-delta) log Y)`; the integral is bounded by a constant times
+`integral_Y^infinity (log t)t^(-1-delta)dt`, of the same order. The
+argument also works uniformly in subinterval endpoints within this one
+fixed band.
+
+Equation (20) is a quantitative form of (12). Used in place of (12), it
+gives (15), (3) and (2) by the same weight replacement and cover arguments.
 
 ## 9. Boundaries of the conclusion
 
@@ -442,9 +495,11 @@ of `n!/4`, and provides no exclusion of another Brocard solution by itself.
 
 - J. W. Sander, *Prime power divisors of binomial coefficients*, J. reine
   angew. Math. **430** (1992), 1--20.
+  [DOI](https://doi.org/10.1515/crll.1992.430.1) ·
   [Primary-paper scan](https://d-nb.info/1211032906/34).
-  Definition of `Lambda`, p. 2; exponential-sum Theorem 2, p. 13;
-  joint-distribution Theorem 3, p. 14; box-approximation discussion, p. 16.
+  Conventions and definition of `Lambda`, p. 2; exponential-sum Theorem 2,
+  p. 13 (the input of the proof); joint-distribution Theorem 3, p. 14, and
+  box-approximation discussion, p. 16 (Section 8 only).
 - J. Barkley Rosser and Lowell Schoenfeld, *Approximate formulas for some
   functions of prime numbers*, Illinois J. Math. **6** (1962), 64--94,
   Theorem 9, p. 71, for a global `theta(x)=O(x)` bound.
