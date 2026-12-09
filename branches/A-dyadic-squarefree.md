@@ -6,12 +6,18 @@ joint prime support, with explicit constants and finite error bounds. It does
 not assume independence of the parity patterns and does not infer a Brocard
 exclusion from a support estimate.
 
-**Verification:** the written arguments in Sections 2–7 passed an independent
-AI hostile-referee review on 2026-12-09. They have `derived` status. Finite
-computations and Lean arithmetic lemmas have separate evidence records; the
-analytic theorems below are not thereby Lean-verified. The review findings,
-build scope and reproduction commands are in the
-[research review](../docs/a11-research-review.md).
+**Verification:** the written arguments in Sections 2–7, and those of the two
+proof notes named below, were refereed on 2026-12-09 by a fresh Claude agent
+(recorded in the claims database). They have `derived` status. No person has
+checked them. The Lean arithmetic lemmas A11.6–A11.12 are `formalized`: the
+full project build and axiom audit passed on 2026-12-09 (Lean 4.24.0, pinned
+Mathlib; only `propext`, `Classical.choice` and `Quot.sound`). The analytic
+theorems below are not thereby Lean-verified. The finite computation A11.21
+and its reproduction command are recorded in Section 9.
+
+Three proofs are in separate notes: A11.3 in the
+[block-mass note](../docs/research/A11-block-mass.md), and A11.19 and A11.20
+in the [growing-profile note](../docs/research/A11-growing-profiles.md).
 No novelty claim is made. Ordinary integer abc is the repository's standing
 hypothesis, but none of the arguments in this continuation needs it.
 
@@ -74,8 +80,7 @@ $$
 The published analytic input is J. Barkley Rosser and Lowell Schoenfeld,
 *Approximate formulas for some functions of prime numbers*, Illinois Journal
 of Mathematics **6** (1962), 64–94,
-[DOI](https://doi.org/10.1215/ijm/1255631807),
-[original-paper PDF](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf).
+[DOI](https://doi.org/10.1215/ijm/1255631807).
 The statements on printed page 71 were read from the rendered original paper:
 Theorem 9, equation (3.32), gives $\theta(x)<Cx$ for $x>0$, with
 $C=1.01624$; Theorem 11, equations (3.33)–(3.34), gives, for $x\ge2$,
@@ -233,7 +238,7 @@ $A(1/k-1/(k+1))>0$. ∎
 The limits concern the prime-support measure $\log p$. They do not establish
 the complete-block mass assertion A11.3, which uses
 $v_p(n!)\log p$ and a total mass of order $n\log n$. The separate
-[reviewed block-mass proof](../docs/a11-block-mass.md) establishes that
+[block-mass proof](../docs/research/A11-block-mass.md) establishes that
 fixed-$s$ assertion by a weighted Fourier argument.
 
 ### 3.2 Restricted and full formulas
@@ -753,10 +758,10 @@ The following limitations remain part of the mathematical statement:
 
 - The support arguments use $\log p$. A11.3's complete-block
   equidistribution for $v_p(n!)\log p$ is established separately in the
-  [reviewed block-mass proof](../docs/a11-block-mass.md), for fixed $s$.
+  [block-mass proof](../docs/research/A11-block-mass.md), for fixed $s$.
 - Fixed-$s$ limits and growing-$s$ statements are distinct. The numerical
   exponent $19/40$ attached to the older A11.4 uses the separate
-  [short-interval-prime proof](../docs/a11-growing-profiles.md) and its
+  [short-interval-prime proof](../docs/research/A11-growing-profiles.md) and its
   stated constants and threshold.
 - Asymptotic support relations do not prescribe how prime-power blocks must
   be divided between the adjacent factors of a Brocard solution.
@@ -766,21 +771,20 @@ The following limitations remain part of the mathematical statement:
 - Rational coefficient certificates establish real-number enclosures.
   A finite valuation computation checks selected $n$ and $s$; it does not
   establish the limiting theorems.
-- Independent review of the written analytic arguments and build/audit of
-  any Lean statements must be recorded separately before their statuses
-  change. The primary-source bounds in (2) are external published input,
-  not theorems formalized by this continuation.
+- The AI referee pass of the written analytic arguments and the Lean build and
+  axiom audit of A11.6–A11.12 are separate checks, recorded separately in the
+  claims database. The primary-source bounds in (2) are external published
+  input, not theorems formalized by this continuation.
 
 ## 9. Claim catalogue and formal statement translations
 
 The statements below connect the proofs above, the short-interval
-[continuation](../docs/a11-growing-profiles.md), the claims database and the
-Lean declarations. `formalized` applies only after the recorded pinned build
-and axiom audit; it never includes an unstated prime-distribution input.
-A11.6–A11.12 passed their targeted builds and axiom audits, but the full
-project build was blocked by dependency paging. They therefore retain
-`heuristic`/Lean `draft` status; the details and successful targeted receipts
-are in the [verification record](../docs/a11-research-review.md).
+[continuation](../docs/research/A11-growing-profiles.md), the claims database
+and the Lean declarations. `formalized` applies only after the recorded pinned
+build and axiom audit; it never includes an unstated prime-distribution input.
+A11.6–A11.12 are `formalized`: the full project build and the axiom audit
+passed on 2026-12-09 (Lean 4.24.0, pinned Mathlib; axioms `propext`,
+`Classical.choice` and `Quot.sound` only).
 
 ### A11.3 Equal complete-block masses at fixed dimension
 
@@ -797,10 +801,12 @@ $2^{-s}$ of the corresponding torus. Sander's exponential-sum Theorem 2
 and a direct weighted Fourier argument give the required distribution.
 Replacing $v_p(n!)$ by $n/p$ costs only $O(n)$ over any prime subset;
 controlled band truncation and a monotone cumulative-distribution argument
-finish the proof. The complete reviewed argument, source caveat, limit
-order and fixed-$s$ restriction are in the
-[block-mass note](../docs/a11-block-mass.md). This uses a different measure
-from A11.13 and is compatible with its unequal support coefficients.
+finish the proof. The result uses Sander (1992), Theorem 2, as published
+input; that theorem was read in the source and not re-proved. The complete
+argument, source caveat, limit order and fixed-$s$ restriction are in the
+[block-mass note](../docs/research/A11-block-mass.md). This uses a different
+measure from A11.13 and is compatible with its unequal support coefficients.
+Section 10.1 shows how slowly the shares approach their limit.
 
 ### A11.4 Shared primes of two factorial squarefree kernels
 
@@ -836,10 +842,10 @@ $j!$ is nonsquare by the same published theorem, so $D_j>1$ and these
 kernels identify genuine quadratic fields $\mathbb Q(\sqrt{D_j})$.
 Thus the statement also justifies the original claim's Pell-field title.
 
-This is an independently reviewed consequence of a classical published
-theorem. The source's statement and parameter restrictions were opened
-and checked on the rendered primary page; its full proof is not re-proved
-or formalized here.
+This is a consequence of a classical published theorem, refereed on 2026-12-09
+by a fresh Claude agent (recorded in the claims database). The source's
+statement and parameter restrictions were read on the primary page; its full
+proof is not re-proved or formalized here.
 [Primary paper](https://www.renyi.hu/~p_erdos/1975-46.pdf).
 
 ### A11.6 Binary profiles encode one residue
@@ -992,9 +998,10 @@ The published input supplies no numerical $X_0$ used here.
 
 Proof idea: use the cells with quotients $2^s+r$. Their widths exceed the
 prime-interval width strictly, including at the stated bound's equality
-case. The same hypotheses imply $p^2>T$. The complete reviewed proof and
+case. The same hypotheses imply $p^2>T$. The complete proof and
 the derivation of the earlier delta-loss version are in
-[the growing-profile note](../docs/a11-growing-profiles.md), Sections 1–3.
+[the growing-profile note](../docs/research/A11-growing-profiles.md),
+Sections 1–3. Section 10.2 records a finite check with no threshold.
 
 ### A11.20 Many witnesses for every nonempty selected-factorial product
 
@@ -1005,7 +1012,7 @@ prime factors in $(n/4,n/2]$, and exceeds $(n/4)^{2^{s-1}}$.
 Proof idea: choose one prime for each profile. A nonzero binary linear
 functional is one on exactly half the profiles. Those distinct primes
 have odd valuation in the chosen product. See Section 4 of the
-[growing-profile note](../docs/a11-growing-profiles.md).
+[growing-profile note](../docs/research/A11-growing-profiles.md).
 
 ### A11.21 Reproducible exact profile tables
 
@@ -1020,6 +1027,78 @@ integers while updating parity. Complete prime lists are compared before
 summarizing. The program also records exact rational coefficient
 enclosures and integer logarithm bounds; decimal values are diagnostic.
 
-Reproduce with `python scripts/arithmetic/dyadic_profiles.py --output
-docs/computations/a11-dyadic-profiles.json`. Details and the deterministic
-result checksum are in the [research review](../docs/a11-research-review.md).
+Reproduce from the repository root with
+`python scripts/arithmetic/dyadic_profiles.py --output
+docs/data/a11-dyadic-profiles.json`. The run takes a few seconds and rewrites
+[the record](../docs/data/a11-dyadic-profiles.json) byte for byte (checked on
+2026-12-09 with Python 3.14.6). Its SHA-256 is
+`7d3f517504a363374aad9fa4513b6ed3e6efa03fa0a4bf074d5b6e4f3e8bb2ed`.
+That whole-file checksum also covers the floating-point diagnostic fields
+`log_mass_over_n_approx` and `midpoint_approx`, so a platform with a different
+logarithm routine can change it without changing any exact value. The exact
+certificate is the `complete_lists_sha256` value of each table, which depends
+on integers only.
+
+The record holds, for each of the nine larger tables, the prime count of every
+profile, a hash of the complete prime lists (taken after the two methods' lists
+were compared), and integer bounds on $128\log_2$ of the product of the
+profile's primes. It also holds rational enclosures of the restricted
+coefficients for $s=1,2,3,5$, from 4,096 terms and the tail bounds (15), with
+denominators dividing $2^{80}$. In every case each prime with
+$p^2>2^{s-1}n$ also satisfies the quotient identity (3). The tests in
+`tests/test_dyadic_profiles.py` compare small cases with literal factorials
+and trial division and check the strict boundary $p^2=T$.
+
+## 10. Numerical observations
+
+The two observations below come from finite runs of
+`scripts/arithmetic/dyadic_profile_observations.py`. They prove nothing about
+a limit. The first is not a claim of the database; the second is the computed
+claim A11.22. Reproduce both from the
+repository root, in a few seconds, with
+`PYTHONPATH=src python scripts/arithmetic/dyadic_profile_observations.py`.
+
+### 10.1 Observation: the block-mass shares of A11.3 converge slowly
+
+For each $n$ and $s$ the table gives the least and the largest share of
+$\log(n!)$ carried by the complete prime-power blocks of one profile, over
+the $2^s$ profiles. The values are floating-point diagnostics from a single
+method.
+
+| $n$ | $s=1$ | $s=2$ | $s=3$ | $s=5$ |
+| --- | --- | --- | --- | --- |
+| $10^4$ | 0.4416–0.5584 | 0.2190–0.2935 | 0.0878–0.1659 | 0.0060–0.1011 |
+| $10^5$ | 0.4856–0.5144 | 0.1932–0.3052 | 0.0695–0.1876 | 0.0124–0.0830 |
+| $2\cdot10^6$ | 0.4192–0.5808 | 0.1885–0.3099 | 0.0850–0.1836 | 0.0159–0.0975 |
+| limit (A11.3) | 0.5 | 0.25 | 0.125 | 0.03125 |
+
+The shares do not approach their limits monotonically, and at
+$n=2\cdot10^6$ the two shares for $s=1$ are still 0.42 and 0.58. This does
+not contradict A11.3, whose proof gives no rate.
+
+A heuristic reading, not proved here: one small prime $p$ carries about
+$n\log p/(p-1)$ of the mass, all of it in a single profile, and that profile
+changes with $n$. The prime 2 alone carries about $n\log2$, which is about
+5% of $\log(n!)$ at $n=2\cdot10^6$. This suggests an error of order
+$1/\log n$ (about 0.07 at $n=2\cdot10^6$) and no better. Whether
+$O_s(1/\log n)$ holds is open; it is recorded in the parking lot.
+
+### 10.2 A11.22: every profile occurs in $(n/4,n/2]$ for $n\le60000$ (computed)
+
+For every $4\le n\le60000$ and every $s\ge1$ with
+$2^{78}(2^s)^{40}\le n^{19}$, each of the $2^s$ quotient cells
+$(T/(k+1),T/k]$, $2^s\le k<2^{s+1}$, $T=2^{s-1}n$, contains a prime, and
+every prime of the band $(n/4,n/2]$ satisfies $p^2>T$. So every profile
+occurs at a prime of that band, as in the conclusion of A11.19. There are
+266,955 such pairs $(n,s)$; the range starts at $n=75$ for $s=1$ and reaches
+$2^s=32$.
+
+The check uses exact integers and two methods. The first decides each cell of
+each pair from two values of the prime-counting function. The second walks
+over the primes of the band at the largest admissible $s$ of each $n$; that
+covers the smaller $s$, because a cell at $s$ scales is the union of two
+cells at $s+1$ scales.
+
+This is data, not a consequence of A11.19 and not an input to it: A11.19
+gives the conclusion only for $n\ge\max(4,4X_0)$ with a threshold $X_0$
+that the published prime-interval theorem does not make numerical.
