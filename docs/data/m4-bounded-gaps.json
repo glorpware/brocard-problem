@@ -1791,10 +1791,6 @@
   },
   "schema_version": 1,
   "scope": "All positive n,t,p,i,d and b>=2 satisfying n!+p=b^i,(n+t)!+p=b^(i+d), with 1<=t<=T; no bound on b or its prime factors.",
-  "source_sha256": {
-    "docs/m4-final-theory.md": "2a2adbd71aa35d5da141535482898f3f84deb8c7dca22c521858e08e1f175441",
-    "scripts/distances/gap_pairs.py": "fe82adb9fd06c8cf33e1481e8ef9fc2d34da6f77f8b8d149c54be59e0aeb1a2a",
-    "scripts/distances/gap_pairs_independent.py": "b25b05c6e0b5e34b7459dae45dbb44ccb4ce5cc4675ee081205555a5aab29835"
-  },
+  "source_commit": "899c7f6e1f0c52a3958808ef68821e5f8c1c8953",
   "verification_level": "Two exact programs with reviewed completeness proof; full enumeration is not a Lean certificate."
 }

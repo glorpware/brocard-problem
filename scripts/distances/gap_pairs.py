@@ -1,7 +1,7 @@
 """Classify positive factorial shifts with a bounded index gap and any base.
 
 For 1 <= t <= T, enumerate every positive n,p,i,d and b >= 2 satisfying
-n!+p=b**i and (n+t)!+p=b**(i+d). The proof in docs/m4-final-theory.md
+n!+p=b**i and (n+t)!+p=b**(i+d). The proof in docs/research/M4-final-theory.md
 gives n < max(563, 10*T*(10*T).bit_length()). This implementation uses a
 larger integer cutoff and an independently implemented polynomial-inverse
 search; no factorization oracle or floating-point arithmetic is used.
@@ -95,9 +95,7 @@ def minimum_first_exponent(first: int, ratio: int) -> int:
     return lower_exponent
 
 
-def forced_possible(
-    first: int, ratio: int, valuations: list[tuple[int, int]]
-) -> bool:
+def forced_possible(first: int, ratio: int, valuations: list[tuple[int, int]]) -> bool:
     """Reject an oversized product of factorial primes forced out of the base."""
     lower_exponent = minimum_first_exponent(first, ratio)
     product = 1

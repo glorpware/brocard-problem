@@ -9,7 +9,7 @@ n!+p=b^i,\qquad (n+t)!+p=b^{i+d},
 
 The bound in this round is on the index gap \(t\). There is no bound on the
 base, its prime divisors, the positive shift, or either exponent in the initial
-problem. The computation is written and reviewed by AI agents. Its status is
+problem. The programs and this note were written by AI agents. The status is
 `computed`; the full enumeration is not a Lean certificate.
 
 The completed independent search classifies every solution with
@@ -18,7 +18,7 @@ Section 4, with no additional base descriptions.
 
 ## 1. A rigorous finite index domain
 
-The argument in [the final theory notes](m4-final-theory.md) proves that every
+The argument in [the final theory notes](M4-final-theory.md) proves that every
 solution with \(n\ge563\) satisfies
 
 \[
@@ -230,55 +230,24 @@ against the unfiltered enumerator; and rejection of invalid input domains.
 All eight pass. Ruff and strict mypy checks also pass for the independent source
 and tests.
 
-Reproduce the independent enumeration with
+Reproduce both enumerations and their tests with
 
 ```sh
+uv run python scripts/distances/gap_pairs.py --gap-bound 100
 uv run python scripts/distances/gap_pairs_independent.py --gap-bound 100
-uv run pytest tests/test_gap_pairs_independent.py
+uv run pytest tests/test_gap_pairs.py tests/test_gap_pairs_independent.py tests/test_m4_oracles.py
 ```
 
-## 5. Independent hostile review
+## 5. Review
 
-The independent computation agent reviewed the final theory note with SHA-256
+The theory note, both programs and the tests were refereed on 2026-12-09 by a
+fresh Claude agent (recorded in the claims database). In that review every run
+at gaps 20, 50 and 100 was repeated with both programs, and each value equals
+the committed record `docs/data/m4-bounded-gaps.json`. The Rosser--Schoenfeld
+inputs (3.14), (3.21)--(3.22) and (3.32) were read in the paper with their
+ranges.
 
-```text
-2a2adbd71aa35d5da141535482898f3f84deb8c7dca22c521858e08e1f175441
-```
-
-and the primary script `scripts/distances/gap_pairs.py` with SHA-256
-
-```text
-fe82adb9fd06c8cf33e1481e8ef9fc2d34da6f77f8b8d149c54be59e0aeb1a2a
-```
-
-Both reviews passed. For the written theory, the reviewer independently opened
-the Rosser--Schoenfeld scan and checked the inputs in (3.14), (3.21)--(3.22)
-and (3.32), including their validity thresholds. The argument checks included:
-
-- The distinction between some base prime and every base prime in the original
-  support lemma, and the explicit counterexample to the rejected strengthening.
-- The strict exponent barrier and the two cases in the weighted valuation
-  obstruction, including products over distinct primes.
-- The exact interval-prime filter, its valid small-index cases, the constant
-  \(2/5\), and the monotonicity needed for the finite index cutoff.
-- The square-root and prime-sum ranges in the weighted product estimate.
-- Fixing the amplification parameter before the asymptotic limit, obtaining
-  the constant one uniformly over solutions, and inverting the conclusion
-  using the separately proved effective bound.
-
-For the primary program, the reviewer checked the conservative larger index
-domain, direct omitted-prime product, all three partial valuation budgets,
-the additional forced-factor filter,
-the upper-bound invariant of polynomial Newton iteration and its final exact
-correction, the minimum-difference prefilter, repeated-base jumps, and recovery
-of every base description by stripping the difference.
-
-Executable checks compared the primary program with exhaustive direct bases
-for all 1,920 pairs \(1\le F\le12,1\le D\le160\). They also checked
-25 triples around exact polynomial-inverse thresholds, including 600-bit
-bases, and 270 constructed cross-method pairs including proper-power bases.
-The primary forced-factor filter was separately checked on factorial pairs
-\(1\le n\le40,1\le t\le8\), using incrementally reconstructed
-factorial valuations: all 164 rejections were empty under the independent
-unfiltered enumerator. All comparisons passed. These checks are independent of agreement on the final
-factorial solution list.
+The two programs share every step that discards a case. What they share, and
+which checks use neither program as the oracle, is listed under M4.23 in
+[the branch file](../../branches/M-unrestricted-gap-classification.md). The
+committed oracle tests are in `tests/test_m4_oracles.py`.
