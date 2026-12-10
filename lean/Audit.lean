@@ -4,6 +4,7 @@ import Brocard
 #print axioms Brocard.Analytic.fixed_gap_log_margin
 #print axioms Brocard.Analytic.short_interval_packing
 #print axioms Brocard.Characters.assignment_row
+#print axioms Brocard.Chebotarev.quadratic_gap_cutoff
 #print axioms Brocard.CommonBase.binary_positive_pairs
 #print axioms Brocard.CommonBase.coprime_divisor_lt
 #print axioms Brocard.CommonBase.difference_identity
@@ -195,6 +196,7 @@ import Brocard
 #print axioms Brocard.RootShift.prime_excludes
 #print axioms Brocard.RootShift.ramified_valuation_budget
 #print axioms Brocard.RootShift.shift_three_not_sixth
+#print axioms Brocard.RootShift.signed_shift_budget
 #print axioms Brocard.RootShift.upper_prime_from_odd_part
 #print axioms Brocard.RootShift.wilson_tail_quotient
 #print axioms Brocard.RootTransport.anchor_iff

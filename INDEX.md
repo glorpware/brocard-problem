@@ -6,10 +6,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 284 |
-| published | 6 |
-| derived | 112 |
-| computed | 48 |
-| heuristic | 330 |
+| published | 7 |
+| derived | 116 |
+| computed | 50 |
+| heuristic | 332 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -207,6 +207,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.37**](branches/A-exceptional-prime-coupling.md) A Wilson pair whose least A10.1 witness exceeds 107 (`computed`)
     - [**A10.38**](branches/A-exceptional-prime-coupling.md) No fixed finite shift-prime list is uniform (`derived`)
     - [**A10.39**](branches/A-exceptional-prime-coupling.md) Even half of the norm family: 4p−1 and 8p−9 prime (`heuristic`)
+    - [**A10.51**](branches/A-signed-square-windows.md) Explicit abelian Chebotarev bound under Dirichlet GRH (`published`)
+    - [**A10.52**](branches/A-signed-square-windows.md) A signed witness bound under Dirichlet GRH (`derived`)
+    - [**A10.53**](branches/A-signed-square-windows.md) Scalar cutoff for the signed witness bound (`heuristic`) — Lean: `Brocard.Chebotarev.quadratic_gap_cutoff` (draft)
+    - [**A10.54**](branches/A-signed-square-windows.md) Signed shifts through 262143 and the eight prime-power corrections (`computed`)
+    - [**A10.55**](branches/A-signed-square-windows.md) A factorial budget for both special shifts throughout the window (`derived`)
+    - [**A10.56**](branches/A-signed-square-windows.md) Sharp local classification of signed shifts under Dirichlet GRH (`derived`)
+    - [**A10.57**](branches/A-signed-square-windows.md) Finite prime survivors and covering tests (`computed`)
+    - [**A10.58**](branches/A-signed-square-windows.md) Smallest universal supplements to the prime tests (`derived`)
+    - [**A10.59**](branches/A-signed-square-windows.md) The factorial divisibility behind lifting the special shifts (`heuristic`) — Lean: `Brocard.RootShift.signed_shift_budget` (draft)
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)

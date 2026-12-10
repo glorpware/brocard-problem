@@ -15,3 +15,4 @@ A5.5 F kernel_square_classes (p||a(a+1): a=cu² => -c □ mod p; a+1=cu² => c �
 A5.6 h unknown solutions: sf(a)>600, sf(b)=1 or >600 (L50 unread). A5.7 h (computed, scripts removed) inert p in (n/2,n], |d|<=600, 1001..1.6e10
 sub-digests: ai/A6.md A7.md A8.md A9.md
 sub-digests also: A10.md; A11: ai/A11.md; joint support, growing profiles, exact cells; .5 D same Pell field
+A10.51–59: Dirichlet GRH, sharp signed local classification n≥8. Primes through n plus 39200 (signed) or 288 (upper). See ai/A10.58.md.

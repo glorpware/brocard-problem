@@ -620,6 +620,11 @@ Lean: `Brocard.Packing.factorial_cofactor_classification`.
 
 A lower square distance is s with m = w² + s; an upper one is c with w² = m + c.
 
+**Continuation (10 December 2026).** [A10.51–59](A-signed-square-windows.md)
+classify both signs locally under Dirichlet GRH. From n=8, test the primes
+through n and just 39200 (both signs) or 288 (upper shifts). These are
+the smallest fixed admissible supplements. Special shifts lift unconditionally.
+
 ### A10.1 Prime test for a shift
 
 Plain statement: if n! + 1 = m², w² = m + c and p ≤ n is prime, then w² ≡ c − 1 or c + 1 (mod p). So if

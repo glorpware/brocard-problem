@@ -68,6 +68,23 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 
 ## State
 
+- **Which squares near a Brown root pass every local test? (A10.51–A10.59)**
+  Assuming Dirichlet GRH (B3.15), for every $n\ge8$ and every integer
+  $2\le |c|<n$, the congruence $(W^2-c)^2\equiv n!+1\pmod M$ has a root
+  for each modulus supported on primes through $n$ exactly when $c=u^2\pm1$
+  for a positive integer $u$. With prime tests alone the sharp threshold is
+  73 for signed shifts and 61 for positive shifts. At $n=72$ the shift
+  $-41$ passes every prime through 72 but fails modulo 9. For all $n\ge8$,
+  supplementing the primes through $n$ with just **one fixed modulus**
+  suffices: 39200 for both signs or 288 for positive shifts alone. These
+  are the smallest choices supported on primes through 8.
+  Special shifts lift unconditionally. Passing every test does not supply an
+  integer square. The proof combines a conditional analytic bound with
+  two exact scans of 524,284 signed shifts and a separate small-index check.
+  [Proof and sharp thresholds](branches/A-signed-square-windows.md) ·
+  [Independent AI referee report](docs/reviews/A10-chebotarev-fresh-referee.md) ·
+  [Build and reproduction record](docs/research/A10-verification.md)
+
 - **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
   exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo
   which $n!+1$ is a nonsquare. Twelve of the fourteen original witness primes suffice.
@@ -257,8 +274,8 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
   derived); an unrefereed extension adds 4p−1 and 8p−9 (A10.39, heuristic). If m=w²+t²−1
   with t≥2, then n<2t+3 (A10.35, derived). Five auxiliary statements are checked in Lean.
   Through n=100000 two computations find 4326 candidate pairs (n,p); the older prime test
-  A10.1 already excludes every one, so the new tests exclude nothing further there. No close
-  lower square is ruled out in general.
+  A10.1 already excludes every one, so the new tests exclude nothing further there. An
+  unconditional exclusion of the whole close window remains open.
   [Local classification](branches/A-exceptional-prime-lifting.md)
   · [Companion test, norm primes and distance bound](branches/A-exceptional-prime-coupling.md)
 

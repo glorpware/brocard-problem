@@ -79,6 +79,7 @@ import Brocard.Arithmetic.PowerCharacterTest
 import Brocard.Arithmetic.PowerRootCoprime
 import Brocard.Arithmetic.PrimePowerPartition
 import Brocard.Arithmetic.ProgressionCapacityUpper
+import Brocard.Arithmetic.QuadraticGapCutoff
 import Brocard.Arithmetic.QuarticForm
 import Brocard.Arithmetic.RamifiedBudget
 import Brocard.Arithmetic.RemainingExponents
@@ -86,6 +87,7 @@ import Brocard.Arithmetic.ResidualDigits
 import Brocard.Arithmetic.SharedDivisor
 import Brocard.Arithmetic.ShiftPrimeTest
 import Brocard.Arithmetic.ShiftThreeSixth
+import Brocard.Arithmetic.SignedShiftBudget
 import Brocard.Arithmetic.SimpleBranchLifts
 import Brocard.Arithmetic.SpareTwoPower
 import Brocard.Arithmetic.SquareNeighborGivenBounds

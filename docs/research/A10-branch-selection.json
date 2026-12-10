@@ -1,0 +1,330 @@
+{
+  "research_date": "2026-12-10",
+  "repository": "https://github.com/glorpware/brocard-problem",
+  "base_commit": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+  "reserved_branch": "research/unclaimed-direction-2026-12-10",
+  "reservation_sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+  "topic": "A10: signed local square-shift classification, upper squares and minimal prime-power tests",
+  "initial_remote_branches": [
+    {
+      "name": "main",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    },
+    {
+      "name": "paper-digests",
+      "sha": "ec78b7bd03829ee729158e4c18e444ac9a5b1420"
+    },
+    {
+      "name": "research/A6-pell-index-restriction",
+      "sha": "6096bee1ba33b49d98ec864af4392433a5b8360f"
+    },
+    {
+      "name": "research/A8-cubic-factor-capacity",
+      "sha": "a69d115c15b741573619862a841466e75aecb249"
+    },
+    {
+      "name": "research/A9-square-cofactor-packing",
+      "sha": "9d85f27ad83d19b1628f99e3cb510d6456541daf"
+    },
+    {
+      "name": "research/B8-weighted-kernel-support",
+      "sha": "25026c71c70cfae2f21c553752a9b532e4481c23"
+    },
+    {
+      "name": "research/C5-short-interval-counts",
+      "sha": "1a332cdfe342acc1a8a220193a231bfd2418d3df"
+    },
+    {
+      "name": "research/E1-explicit-abc-classification",
+      "sha": "073d6d49c3f56f76bd5374619e9282ff9e1842a3"
+    },
+    {
+      "name": "research/E6-factorial-elliptic-denominators",
+      "sha": "c290297912ffa61a66b7c4bf7e8c56ff502a5808"
+    },
+    {
+      "name": "research/H3-multistep-even-products",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    },
+    {
+      "name": "research/I3-correlated-wilson-windows",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "name": "research/I4-random-coprime-split-law",
+      "sha": "9237eeea64f8955f452fc68f8fd600124c0ce750"
+    },
+    {
+      "name": "research/J7-generalized-integer-shifts",
+      "sha": "23209bf646c2d3f0a1f778d701b48412661f7235"
+    },
+    {
+      "name": "research/N4-factorial-gcd-spectrum",
+      "sha": "e82a1579582a46771f747e4c55fdb8a6dda115c8"
+    },
+    {
+      "name": "research/P4-certified-factorial-sieve",
+      "sha": "cbd5af9c272dbba2cf2846729d0ca4223560c5d8"
+    },
+    {
+      "name": "research/R1-polynomial-local-blindness",
+      "sha": "b44393982528cea8e458a67d7653ef5fc5fa9ec4"
+    },
+    {
+      "name": "research/R3-factorial-root-transport",
+      "sha": "f51d3748afbbb7666951e49a6e060f520662feae"
+    },
+    {
+      "name": "research/T-cross-field-connections",
+      "sha": "7161d82f81a2bc6177ba3fa4556d2cb30a7a918f"
+    },
+    {
+      "name": "research/abc-radical-gap-profile",
+      "sha": "ce338050d1cd9364fb48cbe80a962286e1d2ed1f"
+    },
+    {
+      "name": "research/branch-review-2026-12-10",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    },
+    {
+      "name": "research/smooth-neighbour-height-bound",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    },
+    {
+      "name": "research/structural-obstruction-2026-12-10",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    }
+  ],
+  "comparisons": [
+    {
+      "branch": "paper-digests",
+      "sha": "ec78b7bd03829ee729158e4c18e444ac9a5b1420",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 49,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/A6-pell-index-restriction",
+      "sha": "6096bee1ba33b49d98ec864af4392433a5b8360f",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 211,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/A8-cubic-factor-capacity",
+      "sha": "a69d115c15b741573619862a841466e75aecb249",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 210,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/A9-square-cofactor-packing",
+      "sha": "9d85f27ad83d19b1628f99e3cb510d6456541daf",
+      "status": "diverged",
+      "ahead_by": 7,
+      "behind_by": 148,
+      "error": false,
+      "paths_examined": 55,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/B8-weighted-kernel-support",
+      "sha": "25026c71c70cfae2f21c553752a9b532e4481c23",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 210,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/C5-short-interval-counts",
+      "sha": "1a332cdfe342acc1a8a220193a231bfd2418d3df",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 213,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/D3-pade-local-nonvanishing",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+      "status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/E1-explicit-abc-classification",
+      "sha": "073d6d49c3f56f76bd5374619e9282ff9e1842a3",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 150,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/E6-factorial-elliptic-denominators",
+      "sha": "c290297912ffa61a66b7c4bf7e8c56ff502a5808",
+      "status": "diverged",
+      "ahead_by": 5,
+      "behind_by": 148,
+      "error": false,
+      "paths_examined": 35,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/H3-multistep-even-products",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+      "status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/I3-correlated-wilson-windows",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 148,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/I4-random-coprime-split-law",
+      "sha": "9237eeea64f8955f452fc68f8fd600124c0ce750",
+      "status": "diverged",
+      "ahead_by": 5,
+      "behind_by": 148,
+      "error": false,
+      "paths_examined": 36,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/J7-generalized-integer-shifts",
+      "sha": "23209bf646c2d3f0a1f778d701b48412661f7235",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 149,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/N4-factorial-gcd-spectrum",
+      "sha": "e82a1579582a46771f747e4c55fdb8a6dda115c8",
+      "status": "diverged",
+      "ahead_by": 7,
+      "behind_by": 148,
+      "error": false,
+      "paths_examined": 45,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/P4-certified-factorial-sieve",
+      "sha": "cbd5af9c272dbba2cf2846729d0ca4223560c5d8",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 213,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/R1-polynomial-local-blindness",
+      "sha": "b44393982528cea8e458a67d7653ef5fc5fa9ec4",
+      "status": "diverged",
+      "ahead_by": 5,
+      "behind_by": 148,
+      "error": false,
+      "paths_examined": 42,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/R3-factorial-root-transport",
+      "sha": "f51d3748afbbb7666951e49a6e060f520662feae",
+      "status": "diverged",
+      "ahead_by": 3,
+      "behind_by": 148,
+      "error": false,
+      "paths_examined": 44,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/T-cross-field-connections",
+      "sha": "7161d82f81a2bc6177ba3fa4556d2cb30a7a918f",
+      "status": "behind",
+      "ahead_by": 0,
+      "behind_by": 213,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/abc-radical-gap-profile",
+      "sha": "ce338050d1cd9364fb48cbe80a962286e1d2ed1f",
+      "status": "diverged",
+      "ahead_by": 6,
+      "behind_by": 148,
+      "error": false,
+      "paths_examined": 46,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/branch-review-2026-12-10",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+      "status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/smooth-neighbour-height-bound",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+      "status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    },
+    {
+      "branch": "research/structural-obstruction-2026-12-10",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+      "status": "identical",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "error": false,
+      "paths_examined": 0,
+      "relevant_paths": []
+    }
+  ],
+  "overlap_result": "No unmerged comparison changed A10, exceptional-prime, LowerSquare, RootShift or Chebotarev files. Empty reservations were treated as occupied. The new D3 reservation observed during reconnaissance was included.",
+  "cloning": "Direct HTTPS git authentication failed. Used git clone --no-hardlinks from an existing authorized local checkout at the live remote main SHA, then set origin to the requested GitHub URL. Remote reads and branch creation used the connected GitHub integration.",
+  "unavailable_parent_instructions": "~/workspace/AGENTS.md and ~/workspace/rules/mathematics.md were absent at their referenced locations. Repository AGENTS.md, user instructions, research guide, and executable evidence rules were read.",
+  "follow_up": "The later local-square-capacity branch (490c4b92c9de39157f600f1062fa47203e4d7818) covers B3, R4 and H5. It does not address A10 signed root shifts. A further empty prime-support-frameworks reservation was also observed.",
+  "pre_push_comparison": {
+    "branch": "research/structural-obstruction-2026-12-10",
+    "sha": "ee5f41b5b85694b08dd5e80a36ed4b1b1713ff9c",
+    "observed": "Concurrent A10.40–49 on lower offsets and integer solutions only. Its scope explicitly leaves out upper squares.",
+    "decision": "Removed the stand-alone lower-square argument, exceptional-prime scans and overlapping Lean filename. A10.51 onward studies the signed local equivalence, upper shifts and optimal additional tests. The common published analytic input is cited independently."
+  }
+}

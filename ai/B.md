@@ -18,4 +18,4 @@ B8.28 derived: a prefix of odd-exponent blocks recovers the possible omitted cof
 sub-digests: ai/B7.md B8.md
 B3.9–11: (D−1)/2 fixed-width coefficient; GRH logarithmic first moment c/2; individual prime ≤3(log(n!+1))². See B-witness-scales.md.
 B3.12–14: polynomial Jacobi probes, simultaneous blind spots (.13 h, Harman unread) and finite union; B-quadratic-probes.md.
-B3.15 conjecture: Dirichlet GRH, hypothesis of B3.10–11, E3.5–6, T1.12.
+B3.15 conjecture: Dirichlet GRH, hypothesis of B3.10–11, E3.5–6, T1.12 and A10.51–52, .56, .58.

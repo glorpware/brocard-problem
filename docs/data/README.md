@@ -11,6 +11,8 @@ in [`assets.json`](../../assets.json).
 | --- | --- | --- | --- |
 | `a10-exceptional-prime-lifting.json` | A10.29, A10.30 | `scripts/arithmetic/exceptional_prime_lifting.py` | [Local classification](../../branches/A-exceptional-prime-lifting.md) |
 | `a10-exceptional-prime-coupling.json` | A10.36, A10.37 | `scripts/arithmetic/exceptional_prime_coupling.py` | [Companion test and norm primes](../../branches/A-exceptional-prime-coupling.md) |
+| `A10-power-basis.json` | A10.57 | `scripts/arithmetic/a10_power_basis.py` | [Minimal additional powers](../../branches/A-signed-square-windows.md) |
+| `A10-signed-windows.json` | A10.54 | `scripts/arithmetic/a10_signed_windows.py` | [Signed scans and prime powers](../../branches/A-signed-square-windows.md) |
 | `a11-dyadic-profiles.json` | A11.21 | `scripts/arithmetic/dyadic_profiles.py` | [Dyadic profiles](../../branches/A-dyadic-squarefree.md) |
 | `h3-even-product-certificates.json` | H3.8, H3.18, H3.20, H3.21 | `scripts/variants/even_product_certificates.py` | [Even products](../../branches/H-even-products.md) |
 | `h3-even-product-verification.json` | H3.8, H3.18, H3.20, H3.21 | `scripts/variants/verify_even_products.py` | [Even products](../../branches/H-even-products.md) |

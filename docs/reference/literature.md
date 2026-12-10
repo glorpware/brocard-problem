@@ -429,6 +429,18 @@ and no A10 claim is attributed to them.
   reciprocity. Used in A10.34 and A10.39.
 - **L171, Sutherland 18.785:** Theorem 17.1 (Dirichlet). Used in A10.38.
 
+### Source read for the A10 signed shifts (2026-12-10)
+
+- **L40, Bach–Sorenson (1996):** *Explicit bounds for primes in residue
+  classes*, Theorem 5.1, p. 1729 (PDF page 13), was read in the original
+  published PDF, including the rendered theorem page. Section 2, p. 1720
+  (PDF page 4), was read for the zeta hypotheses and equations (2.2)–(2.3),
+  including the conductor–discriminant formula. A10.51 records the conditional
+  abelian specialization. A10.52 applies it to multiquadratic fields;
+  Dirichlet GRH B3.15 remains explicit. The uniform constants are 4, 5/2, 5.
+  [DOI](https://doi.org/10.1090/S0025-5718-96-00763-6) ·
+  [Author-uploaded published PDF](https://www.researchgate.net/profile/Jonathan-Sorenson-2/publication/220576951_Explicit_bounds_for_primes_in_residue_classes/links/55100ea70cf2ac2905afbceb/Explicit-bounds-for-primes-in-residue-classes.pdf)
+
 ### Sources for the conditional synthesis (referee pass of 2026-12-09)
 
 Read in that pass:
