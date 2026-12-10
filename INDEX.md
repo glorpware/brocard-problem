@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 291 |
 | published | 6 |
 | derived | 130 |
-| computed | 54 |
-| heuristic | 343 |
+| computed | 57 |
+| heuristic | 351 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -841,6 +841,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.8**](branches/V-carry-orders.md) Almost all intermediate orders force index one (`derived`)
     - [**V1.11**](branches/V-deepening.md) Small prime conductors force primitivity (`heuristic`)
     - [**V1.12**](branches/V-deepening.md) Eleven signed sums suffice for effective primitivity (`heuristic`)
+    - [**V1.13**](branches/V-recursive-descent.md) Explicit elementary conductor support bound (`heuristic`)
+    - [**V1.14**](branches/V-recursive-descent.md) Greedy conductor is a near-optimal support test (`heuristic`)
+    - [**V1.15**](branches/V-recursive-descent.md) Exact greedy conductor prefix scan (`computed`)
   - [**V2**](branches/V-factorial-shifts.md) Powerful signed factorial sums (`heuristic`)
     - [**V2.10**](branches/V-factorial-shifts.md) A single prime factor survives both signs (`formalized`) — Lean: `Brocard.Carries.shift_obstruction` (built)
     - [**V2.1**](branches/V-factorial-shifts.md) Prime constraints on every initial signed sum (`derived`)
@@ -851,6 +854,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V2.6**](branches/V-factorial-shifts.md) Signed triple squares reduce to two square offsets (`derived`)
     - [**V2.11**](branches/V-deepening.md) Uniform square-shift lower bound under ordinary abc (`heuristic`)
     - [**V2.12**](branches/V-deepening.md) Least square shift has logarithmic exponent one half (`heuristic`)
+    - [**V2.13**](branches/V-recursive-descent.md) Berend–Harmse divisor gaps with square-shift parity (`heuristic`)
+    - [**V2.14**](branches/V-recursive-descent.md) Coprime factorial divisor pairing via prime gaps (`heuristic`)
+    - [**V2.15**](branches/V-recursive-descent.md) Three square shifts checked through 100000 (`computed`)
   - [**V3**](branches/V-combinatorics.md) Powers near multinomial coefficients (`heuristic`)
     - [**V3.10**](branches/V-combinatorics.md) Power gap for any positive integer under abc (`formalized`) — Lean: `Brocard.power_gap_of_abc` (built)
     - [**V3.1**](branches/V-combinatorics.md) Uniform prime mass in multinomials (`derived`)
@@ -862,6 +868,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V3.11**](branches/V-deepening.md) Radical functional of limiting multinomial proportions (`heuristic`)
     - [**V3.12**](branches/V-deepening.md) Uniform multinomial cap 1427/10000 (`heuristic`)
     - [**V3.13**](branches/V-deepening.md) Cap one seventh does not ensure the square radical margin (`heuristic`)
+    - [**V3.14**](branches/V-recursive-descent.md) Tighter scalar multinomial threshold (`heuristic`)
   - [**V4**](branches/V-power-differences.md) Factorials as signed sums of cubes (`heuristic`)
     - [**V4.10**](branches/V-power-differences.md) Cubic norm identity (`formalized`) — Lean: `Brocard.Carries.cubic_norm` (built)
     - [**V4.1**](branches/V-power-differences.md) First character system for signed cubes (`derived`)
@@ -872,3 +879,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V4.6**](branches/V-power-differences.md) Factorial sums and differences of cubes through 2000 (`computed`)
     - [**V4.11**](branches/V-deepening.md) Primitive cubic norm needs positive exceptional prime mass (`heuristic`)
     - [**V4.12**](branches/V-deepening.md) Extended two-system cubic minimum sieve (`computed`)
+    - [**V4.13**](branches/V-recursive-descent.md) Eisenstein norm-power descent (`heuristic`)
+    - [**V4.14**](branches/V-recursive-descent.md) Row surplus at each fixed norm-power level (`heuristic`)
+    - [**V4.15**](branches/V-recursive-descent.md) Affine orientation lift for nonzero cubic supports (`heuristic`)
+    - [**V4.16**](branches/V-recursive-descent.md) Recursive cubic sieve through ten thousand (`computed`)

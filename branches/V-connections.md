@@ -1,5 +1,13 @@
 # V — Diophantine equations around the factorial
 
+**Third investigation (2026-12-10):** [V-recursive-descent](V-recursive-descent.md)
+adds an Eisenstein norm-power tower (finite cubic classification through 10000),
+an explicit elementary small-conductor support test, coprime factor-pair and
+published divisor-gap deductions, square shifts through 100000, and a tighter
+entropy–radical threshold bracket. Three exact scans are registered as computed;
+eight written deductions await independent review. The standalone Lean draft
+is not built.
+
 **Follow-up (2026-12-10):** [V-deepening](V-deepening.md) develops eight new
 candidate deductions on small Pell conductors, square-shift scale, the entropy–radical
 functional and cubic exceptional mass, plus a two-method cubic sieve through

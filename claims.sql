@@ -867,6 +867,17 @@ INSERT INTO "claims" VALUES('V3.12',9,'Uniform multinomial cap 1427/10000','heur
 INSERT INTO "claims" VALUES('V3.13',10,'Cap one seventh does not ensure the square radical margin','heuristic','For parts (100r,100r,100r,100r,100r,100r,93r,7r), the limiting radical exponent exceeds 1/2. Rational certificates give λ−H/2>7/10000. No square-shift example is claimed.','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
 INSERT INTO "claims" VALUES('V4.11',8,'Primitive cubic norm needs positive exceptional prime mass','heuristic','Assume ordinary abc. Along signed cubic factorial representations tending to infinity, W_k=product of p≠3 in primitive norm with k∤v_p(B) has liminf log W_k/n≥0.02 uniformly in k≥3; for k=4 the liminf exceeds 0.032. In the first trivial class W_4=sf(z).','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
 INSERT INTO "claims" VALUES('V4.12',9,'Extended two-system cubic minimum sieve','computed','On 2001≤n≤5000, the necessary character, allocation and size tests exclude 2475 indices, with no survivors through 4343; 525 remain unresolved. Combined with V4.6, only 2!=1³+1³ and no positive difference through 4343.','V-deepening.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V1.13',12,'Explicit elementary conductor support bound','heuristic','For every n≥2^16, adding all even-valuation primes p≤floor(4√n) to the squarefree Pell support gives W_C²>4n!, so any Brown unit is fundamental in Z[d√D], with d≤4^(4√n). With V1.4, eventually log d=O(n^δ) for every fixed δ>0.','V-recursive-descent.md',NULL,NULL,NULL,'Written candidate argument, not independently hostile-refereed; pinned Lean build unavailable.');
+INSERT INTO "claims" VALUES('V1.14',13,'Greedy conductor is a near-optimal support test','heuristic','The increasing prime prefix attaining W_C²>4n! minimizes fractional cost by monotone factorial valuations; its multiplier is at most p_last times the minimum admissible support multiplier.','V-recursive-descent.md',NULL,NULL,NULL,'Written candidate argument, not independently hostile-refereed; pinned Lean build unavailable.');
+INSERT INTO "claims" VALUES('V1.15',14,'Exact greedy conductor prefix scan','computed','For 100≤n≤5000, two methods agree on every selected prefix; counts with 0,1,2,3,4 added primes are 2883,1601,398,17,2; maximum multiplier 210, maximum selected prime 7, first attained at 4128.','V-recursive-descent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V2.13',10,'Berend–Harmse divisor gaps with square-shift parity','heuristic','For N=n−4≥2^16, A_min(n)/√(n!)≤2 N^(−(log₂ N)/2+log₂ log₂ N). The last four factorial terms divided by 4 are consecutive factors; apply L43 Theorem 2 at the adjusted divisor target.','V-recursive-descent.md',NULL,NULL,NULL,'Written candidate argument, not independently hostile-refereed; pinned Lean build unavailable.');
+INSERT INTO "claims" VALUES('V2.14',11,'Coprime factorial divisor pairing via prime gaps','heuristic','For K*(n) the least difference of a coprime factor pair of n!/4, K*(n)/√(n!)=O(n^(−19/40)) unconditionally. Under ordinary abc, log K*(n)/log(n!)→1/2. No effective onset.','V-recursive-descent.md',NULL,NULL,NULL,'Written candidate argument, not independently hostile-refereed; pinned Lean build unavailable.');
+INSERT INTO "claims" VALUES('V2.15',12,'Three square shifts checked through 100000','computed','For 4≤n≤100000, n!+1 is square only at n=4,5,7; n!+4 is never square; n!+144 is square only at n=7, root 72. Two Wilson-offset methods agree on all least witnesses within offset 512.','V-recursive-descent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V3.14',11,'Tighter scalar multinomial threshold','heuristic','Uniform radical half-log margin ≥N/(2·10^6) eventually at cap 0.1427045; ordinary abc gives uniform power gaps. At proportions (2855×6,2668,202)/20000 the radical functional exceeds half the entropy by >10^−5. Thus 0.1427045≤c*≤0.14275.','V-recursive-descent.md',NULL,NULL,NULL,'Written candidate argument, not independently hostile-refereed; pinned Lean build unavailable.');
+INSERT INTO "claims" VALUES('V4.13',10,'Eisenstein norm-power descent','heuristic','If the primitive cubic norm is B=3w^k with k a positive power of two ≥2, then for every odd p>3 dividing the primitive linear factor and satisfying 2k|p−(−3/p), (w/p)=1. The zero square class enables descent to B=3z^(2k); nonzero classes need further checks.','V-recursive-descent.md',NULL,NULL,NULL,'Written candidate argument, not independently hostile-refereed; pinned Lean build unavailable.');
+INSERT INTO "claims" VALUES('V4.14',11,'Row surplus at each fixed norm-power level','heuristic','For fixed k=2^j≥2, the normalized row-minus-column count in V4.13 has liminf >1/(12k) in units n/log n. No deterministic rank inference or growing-k uniformity.','V-recursive-descent.md',NULL,NULL,NULL,'Written candidate argument, not independently hostile-refereed; pinned Lean build unavailable.');
+INSERT INTO "claims" VALUES('V4.15',12,'Affine orientation lift for nonzero cubic supports','heuristic','For w=dz² and fixed Eisenstein prime orientations, forced p with 4k|p−(−3/p) gives (z/p)=r_0^(−M_p/4) times the product of (q/p) over flipped q|d. This is a joint affine system in root support and orientation bits.','V-recursive-descent.md',NULL,NULL,NULL,'Written candidate argument, not independently hostile-refereed; pinned Lean build unavailable.');
+INSERT INTO "claims" VALUES('V4.16',13,'Recursive cubic sieve through ten thousand','computed','For 4344≤n≤10000 the three kernel levels and allocation/height checks exclude all 5657 indices by two methods. Combined with V4.6 and V4.12 the only positive cube sum through 10000 is 2!=1³+1³ and no positive difference exists.','V-recursive-descent.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -951,6 +962,9 @@ INSERT INTO "computations" VALUES(134,'V3.6','13889 ordered pairs with qr≤2048
 INSERT INTO "computations" VALUES(135,'V4.3','n=6..800 both signs, 801..2000 d>1, smaller indices by hand','Legendre floors, Euler criterion and row reduction, enumerate linear factors','Trial factors, square tables and column dependencies, enumerate norm divisors','33174 surviving factors through 800, zero hits. No surviving nontrivial class at 801..2000.','2026-12-10');
 INSERT INTO "computations" VALUES(136,'V4.6','6≤n≤2000 for d=1, combined with V4.3 for other classes and small indices','Prime sieve, column dependencies and direct primitive allocations','Factoring successive integers, row elimination and linear-factor exponents','2005 feasible local supports, all minima exceed the height bound. Minimum ratio a³/(4N)=75.','2026-12-10');
 INSERT INTO "computations" VALUES(137,'V4.12','2001..5000, signed cubes, both character systems','Eratosthenes, Legendre floors, Euler criterion, row elimination, minima over gcd exponents','Trial primes, incremental factoring, residue tables, column dependencies, minima over linear-factor exponents','611 nonzero first supports, none locally feasible; second nullity zero; 2475 excluded, 525 unresolved first 4344; minimum floor log2 ratio -521.','2026-12-10');
+INSERT INTO "computations" VALUES(138,'V1.15','100..5000','Factorial product and direct Legendre floor valuations; compare W²>4F','Incremental trial factors and odd/even block products; compare W>4(F/W)','All 4901 prefixes agree; 2883 empty,1601 one,398 two,17 three,2 four; max d=210 and p=7 at n=4128 first.','2026-12-10');
+INSERT INTO "computations" VALUES(139,'V2.15','n=4..100000; a=1,2,12; 1≤p−n≤512','Prime sweep, modular tail recurrence, Euler criterion on cleared denominator, integer square root','Index sweep, exact factorial tail inverse and Jacobi reciprocity, integer Newton iteration','All first-witness arrays agree. Residual hits a=1: 4,5,7; a=2: none; a=12:7 root 72.','2026-12-10');
+INSERT INTO "computations" VALUES(140,'V4.16','4344..10000; levels k=1,2,4, signed cubes','Prime sieve, direct Legendre floors, Euler criterion, row reduction, minimum gcd-exponent allocations','Trial primes, incremental valuations, explicit square residues, column dependencies, direct linear exponent minima','1674 nonzero first supports, none feasible; 5657 at k=2, all trivial, 5525 reach k=4 and fail size, no unresolved index.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1743,6 +1757,29 @@ INSERT INTO "dependencies" VALUES('V4.11','V4.5');
 INSERT INTO "dependencies" VALUES('V4.12','V4.1');
 INSERT INTO "dependencies" VALUES('V4.12','V4.5');
 INSERT INTO "dependencies" VALUES('V4.12','V4.6');
+INSERT INTO "dependencies" VALUES('V1.13','V1.4');
+INSERT INTO "dependencies" VALUES('V1.13','V1.5');
+INSERT INTO "dependencies" VALUES('V1.14','V1.5');
+INSERT INTO "dependencies" VALUES('V1.15','V1.14');
+INSERT INTO "dependencies" VALUES('V2.13','H2.1');
+INSERT INTO "dependencies" VALUES('V2.13','V2.12');
+INSERT INTO "dependencies" VALUES('V2.14','H2.1');
+INSERT INTO "dependencies" VALUES('V2.14','V2.11');
+INSERT INTO "dependencies" VALUES('V2.15','V2.6');
+INSERT INTO "dependencies" VALUES('V2.15','B3');
+INSERT INTO "dependencies" VALUES('V3.14','V3.10');
+INSERT INTO "dependencies" VALUES('V3.14','V3.11');
+INSERT INTO "dependencies" VALUES('V3.14','V3.12');
+INSERT INTO "dependencies" VALUES('V3.14','V3.13');
+INSERT INTO "dependencies" VALUES('V4.13','V4.1');
+INSERT INTO "dependencies" VALUES('V4.13','V4.5');
+INSERT INTO "dependencies" VALUES('V4.13','V4.10');
+INSERT INTO "dependencies" VALUES('V4.14','V4.2');
+INSERT INTO "dependencies" VALUES('V4.14','V4.13');
+INSERT INTO "dependencies" VALUES('V4.15','V4.13');
+INSERT INTO "dependencies" VALUES('V4.16','V4.1');
+INSERT INTO "dependencies" VALUES('V4.16','V4.12');
+INSERT INTO "dependencies" VALUES('V4.16','V4.13');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -2633,4 +2670,12 @@ INSERT INTO "sources" VALUES(1396,'V3.13','script','scripts/v_entropy_radical.py
 INSERT INTO "sources" VALUES(1397,'V4.11','script','scripts/v_entropy_radical.py','Rational cubic prime-mass series bounds',1);
 INSERT INTO "sources" VALUES(1398,'V4.12','script','scripts/v_cubic_kernel.py','Extended exact two-system sieve',1);
 INSERT INTO "sources" VALUES(1399,'V4.12','script','tests/test_v_next.py','Targeted local-minimum and synthetic tests',1);
+INSERT INTO "sources" VALUES(1400,'V1.15','script','scripts/v_pell_conductors.py','Exact prefix scan 100..5000',1);
+INSERT INTO "sources" VALUES(1401,'V2.13','paper','L43, D. Berend and J. E. Harmse (1993), https://doi.org/10.5802/aif.1348','Theorem 2, printed p. 571, rendered PDF page checked',1);
+INSERT INTO "sources" VALUES(1402,'V2.14','paper','R. C. Baker, G. Harman and J. Pintz (2001), https://doi.org/10.1112/plms/83.3.532','Prime-gap exponent 0.525, publisher abstract read',1);
+INSERT INTO "sources" VALUES(1403,'V2.15','script','scripts/v_square_shift_sieve.py','Complete two-method witness scan',1);
+INSERT INTO "sources" VALUES(1404,'V3.14','script','scripts/v_entropy_cap.py','Exact entropy endpoints and dual rational interval enclosures',1);
+INSERT INTO "sources" VALUES(1405,'V4.16','script','scripts/v_cubic_tower.py','Recursive two-method scan',1);
+INSERT INTO "sources" VALUES(1406,'V4.13','script','tests/test_v_third.py','Small finite torus and local-allocation tests',1);
+INSERT INTO "sources" VALUES(1407,'V4.15','script','tests/test_v_third.py','Small affine orientation lift tests',1);
 COMMIT;
