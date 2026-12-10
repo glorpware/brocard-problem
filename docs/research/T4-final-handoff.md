@@ -43,8 +43,8 @@ at the existing recorded evidence level are:
 | T4.12 | Both depths on one member and exactly two opposite prime factors imply at least seven supporting primes for n>=304 |
 | T4.13 | If \(X=2^i3^j,\ i,j>0,\ Y=X\pm1\) is n-smooth, then \(\limsup(\log X)(\log n)^2/n^2\le40\log2\) along unbounded indices, with no bound on opposite support |
 
-T4.3 and T4.7 are registered as computed; the other twelve-numbered
-entries except those two (eleven in total) are registered as derived,
+T4.3 and T4.7 are registered as computed; the other eleven numbered
+entries are registered as derived,
 including the conditional T4.6. No T4 claim is marked formalized.
 Earlier fresh AI reviews and builds are described in the original
 records; the present finalization did not independently repeat those
@@ -65,8 +65,8 @@ database and not certified theorems:
   gives \(n<2\cdot10^8\); opposite both depths, the composite-modulus
   logarithm argument gives \(n<10^6\).
 - Combining the height bounds with inherited T1/T4 evidence and new
-  exact small-range checks would exclude a two-prime member opposite
-  either allocation of a prescribed depth at 2 or 3 for all \(n\ge9\).
+  exact small-range checks would exclude a two-prime member opposite both depths in the
+  same-side case, and either two-prime member in the split-depth case, for all \(n\ge9\).
   The pure deep member \(X=2^i3^j\) would require at least five
   opposite primes. Only the balanced three-versus-three allocation
   could then remain in the six-prime case.
