@@ -11,3 +11,4 @@ D: R3.32 generic nonfactorial chains have unbounded lifetimes. R3.29 complete fa
 F: R3.25 survivor certificate (completeness explicit), .26 old composite digit, .27 ordinary-abc height family, .28 exceptional8, .30 explicit138 witness.
 Scope: factorial-index lifetimes. R3.19-24 reserved on conditional-synthesis for prime-prefix roots; no overlap claim. See R-factorial-root-transport.md and docs/research/R3-computation.md.
 C: R3.33 strict frontier N<=290, dual exact minima s<=170; first delay6 at N213, eight at6, no7. h: .34 first-empty formula; .35 polynomial-root equivalence; .36 abc sublinear; .37 conditional deficit scale. See R-lifetime-frontier.md. Lean drafts unbuilt.
+C: R3.38 explicit delay8 at N1527 (h843, survives850, dies851), restricted 8-list discovery and independent CRT check; no minimality. h: .39 Wilson top-prime window H!< (n-H)/24, n-H>n/2 => min(x,M-1-x)>=M/(6n); 1515 finite subset checks. Closure: R-lifetime-closure.md. Lean draft unbuilt.

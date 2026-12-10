@@ -237,3 +237,9 @@ failure at 213, and least-root growth criteria](R-lifetime-frontier.md).
 The new finite profile is computed; the written implications await independent
 review and the standalone Lean drafts are unbuilt. The prior evidence statuses
 remain unchanged.
+
+[Final continuation and closure: R3.38–R3.39](R-lifetime-closure.md).
+An exact delay-eight candidate at target 1527 refutes the universal cap
+of seven. A written Wilson-spacing proof restricts narrow top-prime
+allocations. No additional Brown solution or unrestricted classification
+is asserted.

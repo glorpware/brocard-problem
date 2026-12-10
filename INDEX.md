@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 260 |
 | published | 6 |
 | derived | 31 |
-| computed | 27 |
-| heuristic | 329 |
+| computed | 28 |
+| heuristic | 330 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -675,6 +675,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.35**](branches/R-lifetime-frontier.md) Uniform lifetime cap equivalent to polynomial least-root lower bound (`heuristic`)
     - [**R3.36**](branches/R-lifetime-frontier.md) Ordinary abc implies sublinear factorial-root candidate lifetimes (`heuristic`)
     - [**R3.37**](branches/R-lifetime-frontier.md) Conditional lifetime scale from a factorial least-root deficit law (`heuristic`)
+    - [**R3.38**](branches/R-lifetime-closure.md) Explicit eight-step factorial candidate at target 1527 (`computed`)
+    - [**R3.39**](branches/R-lifetime-closure.md) Narrow top-prime allocations have at most polynomial least-root deficit (`heuristic`)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)

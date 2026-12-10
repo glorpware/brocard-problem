@@ -325,3 +325,12 @@ the checks actually performed. The existing registry and generated index
 are updated via the connected repository API, with a structural
 regeneration check against the existing index (the full local claims
 CLI was unavailable).
+
+## Closing continuation (2026-12-10)
+
+[R3.38–R3.39: eight-step witness at target 1527 and a deterministic
+restriction on narrow top-prime allocations](R-lifetime-closure.md).
+The new certificate refutes the universal seven-step cap, but is not
+an exhaustive minimum. The previous computed profile through 290 and
+all evidence statuses are preserved. The requested research run is closed;
+the unrestricted least-root growth problem remains open.
