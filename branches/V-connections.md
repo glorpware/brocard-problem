@@ -1,5 +1,11 @@
 # V — Diophantine equations around the factorial
 
+**Follow-up (2026-12-10):** [V-deepening](V-deepening.md) develops eight new
+candidate deductions on small Pell conductors, square-shift scale, the entropy–radical
+functional and cubic exceptional mass, plus a two-method cubic sieve through
+5000 (continuous exclusion through 4343). The written deductions await
+independent review; the standalone Lean draft is not built.
+
 A Brown index satisfies $n!=m^2-1$. There are three quantities one can
 vary independently. Change the way the factorial is factored, replace its
 unit shift by signed factorials, or replace the two squares by other powers.

@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 291 |
 | published | 6 |
 | derived | 130 |
-| computed | 53 |
-| heuristic | 335 |
+| computed | 54 |
+| heuristic | 343 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -839,6 +839,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.6**](branches/V-carry-orders.md) Complete support test through ten million (`computed`)
     - [**V1.7**](branches/V-carry-orders.md) A Brown unit generates the binomial order’s positive norm-one units (`derived`)
     - [**V1.8**](branches/V-carry-orders.md) Almost all intermediate orders force index one (`derived`)
+    - [**V1.11**](branches/V-deepening.md) Small prime conductors force primitivity (`heuristic`)
+    - [**V1.12**](branches/V-deepening.md) Eleven signed sums suffice for effective primitivity (`heuristic`)
   - [**V2**](branches/V-factorial-shifts.md) Powerful signed factorial sums (`heuristic`)
     - [**V2.10**](branches/V-factorial-shifts.md) A single prime factor survives both signs (`formalized`) — Lean: `Brocard.Carries.shift_obstruction` (built)
     - [**V2.1**](branches/V-factorial-shifts.md) Prime constraints on every initial signed sum (`derived`)
@@ -847,6 +849,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V2.4**](branches/V-factorial-shifts.md) Enumeration of signed factorial offsets (`computed`)
     - [**V2.5**](branches/V-factorial-shifts.md) Classification of powerful pairs of distinct factorials (`derived`)
     - [**V2.6**](branches/V-factorial-shifts.md) Signed triple squares reduce to two square offsets (`derived`)
+    - [**V2.11**](branches/V-deepening.md) Uniform square-shift lower bound under ordinary abc (`heuristic`)
+    - [**V2.12**](branches/V-deepening.md) Least square shift has logarithmic exponent one half (`heuristic`)
   - [**V3**](branches/V-combinatorics.md) Powers near multinomial coefficients (`heuristic`)
     - [**V3.10**](branches/V-combinatorics.md) Power gap for any positive integer under abc (`formalized`) — Lean: `Brocard.power_gap_of_abc` (built)
     - [**V3.1**](branches/V-combinatorics.md) Uniform prime mass in multinomials (`derived`)
@@ -855,6 +859,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V3.4**](branches/V-combinatorics.md) Uniform power gaps under ordinary abc (`derived`)
     - [**V3.5**](branches/V-combinatorics.md) A radical condition too weak for square avoidance (`derived`)
     - [**V3.6**](branches/V-combinatorics.md) Square shifts of balanced multinomials (`computed`)
+    - [**V3.11**](branches/V-deepening.md) Radical functional of limiting multinomial proportions (`heuristic`)
+    - [**V3.12**](branches/V-deepening.md) Uniform multinomial cap 1427/10000 (`heuristic`)
+    - [**V3.13**](branches/V-deepening.md) Cap one seventh does not ensure the square radical margin (`heuristic`)
   - [**V4**](branches/V-power-differences.md) Factorials as signed sums of cubes (`heuristic`)
     - [**V4.10**](branches/V-power-differences.md) Cubic norm identity (`formalized`) — Lean: `Brocard.Carries.cubic_norm` (built)
     - [**V4.1**](branches/V-power-differences.md) First character system for signed cubes (`derived`)
@@ -863,3 +870,5 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V4.4**](branches/V-power-differences.md) Cost of a small cubic squarefree kernel (`derived`)
     - [**V4.5**](branches/V-power-differences.md) A second character system for a square primitive cofactor (`derived`)
     - [**V4.6**](branches/V-power-differences.md) Factorial sums and differences of cubes through 2000 (`computed`)
+    - [**V4.11**](branches/V-deepening.md) Primitive cubic norm needs positive exceptional prime mass (`heuristic`)
+    - [**V4.12**](branches/V-deepening.md) Extended two-system cubic minimum sieve (`computed`)

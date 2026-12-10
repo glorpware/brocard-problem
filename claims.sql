@@ -858,6 +858,15 @@ INSERT INTO "claims" VALUES('V4.3',4,'First cubic search','computed','For positi
 INSERT INTO "claims" VALUES('V4.4',5,'Cost of a small cubic squarefree kernel','derived','For a signed cubic representation at n≥7000000, hd/I(h)^3>exp(n/3) in V4 notation. Along representations with n→∞ the normalized logarithm has liminf at least (log 3)/6+1/4. Unconditional.','V-power-differences.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V4.5',6,'A second character system for a square primitive cofactor','derived','When d=1, write B=3z² for the primitive norm. Then (z/p)=1 at p≡11 mod 12 with 3∤e_p or p≡1 mod 12 with e_p=1. This constrains the parity of half the residual norm exponents.','V-power-differences.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V4.6',7,'Factorial sums and differences of cubes through 2000','computed','For 0≤n≤2000 and positive bases with unrestricted gcd, only 2!=1³+1³ occurs. There is no difference of two positive cubes.','V-power-differences.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V1.11',10,'Small prime conductors force primitivity','heuristic','At every sufficiently large Brown index, for each fixed δ>0 there exists a prime p|f, p≤n^δ, such that the Brown unit is fundamental in Z[p√D].','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
+INSERT INTO "claims" VALUES('V1.12',11,'Eleven signed sums suffice for effective primitivity','heuristic','Three band mass errors and eleven signed digit-sum errors bounded by 1/408 imply log W_B/log(n!)≥49/96, sufficient for n≥100. No explicit analytic onset.','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
+INSERT INTO "claims" VALUES('V2.11',8,'Uniform square-shift lower bound under ordinary abc','heuristic','Assume ordinary abc. For every η>0, eventually no n!+a²=m² with 1≤a≤(n!)^(1/2−η). For n-smooth a the gcd g satisfies g>√(n!)/(2Kε P_n^(1+ε)).','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
+INSERT INTO "claims" VALUES('V2.12',9,'Least square shift has logarithmic exponent one half','heuristic','Assume ordinary abc. For A_min(n)=min positive a with n!+a² a square, log A_min(n)/log(n!)→1/2.','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
+INSERT INTO "claims" VALUES('V3.11',8,'Radical functional of limiting multinomial proportions','heuristic','For fixed part count and limiting proportions u, log rad(C)/N→λ(u), the length of the positive first-floor valuation set; log C/N→H(u).','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
+INSERT INTO "claims" VALUES('V3.12',9,'Uniform multinomial cap 1427/10000','heuristic','For maximal part ≤1427N/10000, eventually (log C)/2−log rad(C)≥N/60000 uniformly. Ordinary abc implies a uniform positive power-gap exponent for all k≥2.','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
+INSERT INTO "claims" VALUES('V3.13',10,'Cap one seventh does not ensure the square radical margin','heuristic','For parts (100r,100r,100r,100r,100r,100r,93r,7r), the limiting radical exponent exceeds 1/2. Rational certificates give λ−H/2>7/10000. No square-shift example is claimed.','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
+INSERT INTO "claims" VALUES('V4.11',8,'Primitive cubic norm needs positive exceptional prime mass','heuristic','Assume ordinary abc. Along signed cubic factorial representations tending to infinity, W_k=product of p≠3 in primitive norm with k∤v_p(B) has liminf log W_k/n≥0.02 uniformly in k≥3; for k=4 the liminf exceeds 0.032. In the first trivial class W_4=sf(z).','V-deepening.md',NULL,NULL,NULL,'Written argument; independent hostile-referee review unavailable in this continuation.');
+INSERT INTO "claims" VALUES('V4.12',9,'Extended two-system cubic minimum sieve','computed','On 2001≤n≤5000, the necessary character, allocation and size tests exclude 2475 indices, with no survivors through 4343; 525 remain unresolved. Combined with V4.6, only 2!=1³+1³ and no positive difference through 4343.','V-deepening.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -941,6 +950,7 @@ INSERT INTO "computations" VALUES(133,'V2.4','2≤j<800000, j<k<2p₀, k<n<2q at
 INSERT INTO "computations" VALUES(134,'V3.6','13889 ordered pairs with qr≤2048, both signs','Factorial ratios and isqrt','Binomial recurrence, residue tables, integer Newton iteration','Five signed hits. The extra repeated-letter example is 1680+1=41².','2026-12-10');
 INSERT INTO "computations" VALUES(135,'V4.3','n=6..800 both signs, 801..2000 d>1, smaller indices by hand','Legendre floors, Euler criterion and row reduction, enumerate linear factors','Trial factors, square tables and column dependencies, enumerate norm divisors','33174 surviving factors through 800, zero hits. No surviving nontrivial class at 801..2000.','2026-12-10');
 INSERT INTO "computations" VALUES(136,'V4.6','6≤n≤2000 for d=1, combined with V4.3 for other classes and small indices','Prime sieve, column dependencies and direct primitive allocations','Factoring successive integers, row elimination and linear-factor exponents','2005 feasible local supports, all minima exceed the height bound. Minimum ratio a³/(4N)=75.','2026-12-10');
+INSERT INTO "computations" VALUES(137,'V4.12','2001..5000, signed cubes, both character systems','Eratosthenes, Legendre floors, Euler criterion, row elimination, minima over gcd exponents','Trial primes, incremental factoring, residue tables, column dependencies, minima over linear-factor exponents','611 nonzero first supports, none locally feasible; second nullity zero; 2475 excluded, 525 unresolved first 4344; minimum floor log2 ratio -521.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1720,6 +1730,19 @@ INSERT INTO "dependencies" VALUES('V4.5','V4.1');
 INSERT INTO "dependencies" VALUES('V4.5','V4.10');
 INSERT INTO "dependencies" VALUES('V4.6','V4.3');
 INSERT INTO "dependencies" VALUES('V4.6','V4.5');
+INSERT INTO "dependencies" VALUES('V1.11','V1.4');
+INSERT INTO "dependencies" VALUES('V1.11','V1.5');
+INSERT INTO "dependencies" VALUES('V1.11','V1.8');
+INSERT INTO "dependencies" VALUES('V1.12','V1.4');
+INSERT INTO "dependencies" VALUES('V1.12','V1.5');
+INSERT INTO "dependencies" VALUES('V2.12','V2.11');
+INSERT INTO "dependencies" VALUES('V3.12','V3.10');
+INSERT INTO "dependencies" VALUES('V3.13','V3.11');
+INSERT INTO "dependencies" VALUES('V4.11','V4.1');
+INSERT INTO "dependencies" VALUES('V4.11','V4.5');
+INSERT INTO "dependencies" VALUES('V4.12','V4.1');
+INSERT INTO "dependencies" VALUES('V4.12','V4.5');
+INSERT INTO "dependencies" VALUES('V4.12','V4.6');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -2605,4 +2628,9 @@ INSERT INTO "sources" VALUES(1391,'V4.2','paper','L50, Bennett, Martin, O’Brya
 INSERT INTO "sources" VALUES(1392,'V4.4','paper','L50, Bennett, Martin, O’Bryant and Rechnitzer, https://arxiv.org/pdf/1802.00085','Corollary 1.7',1);
 INSERT INTO "sources" VALUES(1393,'V4.6','script','scripts/v_cubic_lift.py','Main program',1);
 INSERT INTO "sources" VALUES(1394,'V4.6','script','scripts/v_cubic_second.py','Main program',1);
+INSERT INTO "sources" VALUES(1395,'V3.12','script','scripts/v_entropy_radical.py','Exact endpoint entropy margins',1);
+INSERT INTO "sources" VALUES(1396,'V3.13','script','scripts/v_entropy_radical.py','Two exact omitted-interval integrations',1);
+INSERT INTO "sources" VALUES(1397,'V4.11','script','scripts/v_entropy_radical.py','Rational cubic prime-mass series bounds',1);
+INSERT INTO "sources" VALUES(1398,'V4.12','script','scripts/v_cubic_kernel.py','Extended exact two-system sieve',1);
+INSERT INTO "sources" VALUES(1399,'V4.12','script','tests/test_v_next.py','Targeted local-minimum and synthetic tests',1);
 COMMIT;
