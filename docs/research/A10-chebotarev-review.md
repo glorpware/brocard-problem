@@ -97,8 +97,56 @@ The pinned Lean 4.24.0 binary and Mathlib revision
 `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` were obtained in this environment.
 The initial parallel build stalled while loading Mathlib under the available
 resources. The source targets remain drafts until a successful full build and
-axiom audit are recorded. Reproduce the project gate with `uv run claims
+axiom audit are recorded. A scoped Lean check is documented below. Reproduce the project gate with `uv run claims
 lean-verify`, and from `lean/` run `lake env lean AuditAll.lean` for all
 declarations, including private helpers. The parent workspace files named in
 `AGENTS.md` were absent from this checkout environment; the repository's own
 instructions and checks were applied.
+
+## Scoped Lean check and corrections
+
+The initial compile caught two source issues. The real-valued polynomial
+requires a `noncomputable def`; the proof of the modular cast of `s=p+1`
+uses `rw [hsp, Nat.cast_add, Nat.cast_one]`. Both have been corrected.
+After the fixes, a single Lean elaboration of the two targets and the 12
+project dependencies, with one shared Mathlib import, passed. The four
+explicit `#print axioms` queries reported only `propext`, `Classical.choice`
+and `Quot.sound`:
+
+- `Brocard.ChebotarevWindow.cutoff_polynomial_certificate`
+- `Brocard.LowerGap.lower_offset_excluded_of_prime`
+- `Brocard.LowerGap.no_close_lower_square_of_witnesses`
+- `Brocard.LowerGap.lower_square_full_index_of_witnesses`
+
+This scoped check does not establish that the full repository builds.
+The A10.45 argument assumes a simultaneous-prime witness property: it does
+not introduce an axiom supplying that property and does not formalize either
+published analytic theorem. The A10.44 argument checks polynomial arithmetic,
+not the complete comparison involving logarithms and exponentials.
+
+To reproduce just the module-level check, first set up the pinned Mathlib
+cache as in the root README. Then run the following commands from `lean/`.
+Each `lake build` invocation targets a single module so multiple simultaneous
+Mathlib imports are unnecessary. An ordinary full build also supplies these
+artifacts. The audit below is scoped to the four new theorems.
+
+```sh
+for module in \
+  Arithmetic.ChebotarevCutoff Problem.Statement Arithmetic.MinusTwoWitness \
+  Arithmetic.RamifiedBudget Arithmetic.UpperPrimeFromOddPart \
+  Arithmetic.ConsecutiveFactors Arithmetic.LowerOddPart Arithmetic.WilsonDigits \
+  Arithmetic.WilsonEdges Arithmetic.SpareTwoPower Arithmetic.InertCompanion \
+  Arithmetic.LowerSquareWindow Arithmetic.ShiftPrimeTest \
+  Arithmetic.LowerSquareChebotarev
+do
+  LEAN_NUM_THREADS=1 lake build "Brocard.$module" || exit 1
+done
+lake env lean --stdin <<'LEAN'
+import Brocard.Arithmetic.ChebotarevCutoff
+import Brocard.Arithmetic.LowerSquareChebotarev
+#print axioms Brocard.ChebotarevWindow.cutoff_polynomial_certificate
+#print axioms Brocard.LowerGap.lower_offset_excluded_of_prime
+#print axioms Brocard.LowerGap.no_close_lower_square_of_witnesses
+#print axioms Brocard.LowerGap.lower_square_full_index_of_witnesses
+LEAN
+```

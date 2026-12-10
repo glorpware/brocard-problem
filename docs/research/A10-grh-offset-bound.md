@@ -14,11 +14,12 @@ abc is not used. We use a published conditional theorem under B3.15, rather
 than a new deduction from the unpublished announcement archive.
 
 The accompanying [Lean source](../../lean/Brocard/Arithmetic/LowerSquareChebotarev.lean)
-is initially an **unbuilt draft**. It proves an algebraic bridge from an explicit
+is a **draft** with a [scoped Lean check](A10-chebotarev-review.md). It gives
+an algebraic bridge from an explicit
 prime-witness property, using existing A10.15 and A10.1; it does not formalize
 GRH, the number-field arguments, or the analytic bound below. No new axiom or
-`sorry` is introduced. Its build and audit status must be recorded separately
-before it supports any `formalized` claim.
+`sorry` is introduced. The full project build and audit remain a separate gate
+before it can support a `formalized` claim.
 
 ## 1. The published explicit input
 
@@ -442,6 +443,6 @@ certificates for the same close-window exclusion.
 
 No new finite computation is needed to join (9) to P4. Independent scratch
 checks of many offsets are useful consistency tests, but the proof of (3)
-and the tail proof of (9) are not inferred from such data. A newly compiled
-auxiliary Lean lemma would check only its own stated algebraic implication;
-it would not make the number-field or analytic argument Lean-verified.
+and the tail proof of (9) are not inferred from such data. The scoped
+Lean check covers only its stated algebraic implications; the number-field
+and analytic arguments remain written deductions.

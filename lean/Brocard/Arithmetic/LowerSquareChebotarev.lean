@@ -5,7 +5,7 @@ import Brocard.Arithmetic.ShiftPrimeTest
 /-!
 Claim A10.45: conditional bridge for the A10 simultaneous-character investigation.
 
-VERIFICATION STATUS: draft pending the pinned project build and axiom audit.
+Verification scope is recorded in docs/research/A10-chebotarev-review.md.
 
 The explicit analytic witness theorem is a hypothesis, not a new axiom. Neither
 Dirichlet GRH nor Chebotarev is formalized here. The written argument establishing
@@ -50,7 +50,7 @@ theorem no_close_lower_square_of_witnesses
   obtain ⟨q, hq, hqp, hfirst, hsecond⟩ := hwitness p hp hp17 hclasses
   have hqn : q ≤ n := by omega
   have hspq : (s : ZMod q) = (p : ZMod q) + 1 := by
-    exact_mod_cast hsp
+    rw [hsp, Nat.cast_add, Nat.cast_one]
   apply lower_offset_excluded_of_prime hq hqn hB hroot
   · have heq : -(s : ZMod q) - 1 = -(p : ZMod q) - 2 := by
       rw [hspq]

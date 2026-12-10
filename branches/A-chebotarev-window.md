@@ -20,11 +20,11 @@ then rules out \(2\le s<n\).
 
 **Evidence state, 2026-12-10.** A10.40 is `published`: the primary analytic
 theorem was read. A10.41 and A10.43 are `derived`: their written proofs passed
-an independent hostile-referee review by a separate AI agent. A10.42 is
+two AI hostile-referee passes, including one in a fresh context. A10.42 is
 `computed`: two independent exact methods agree on every row in the finite
-range. No person has checked this research. The new Lean sources remain
-drafts pending a successful build with the pinned toolchain and an axiom
-audit; no new result in this note is currently described as `formalized`.
+range. No person has checked this research. The [scoped Lean check and review](../docs/research/A10-chebotarev-review.md)
+record the precise verification boundary. The new Lean sources remain drafts
+pending a successful full project build and axiom audit; no new result in this note is currently described as `formalized`.
 
 ## The precise hypothesis and existing reduction
 
@@ -401,8 +401,8 @@ GRH, Chebotarev, or the logarithmic estimates used in A10.41.
 
 Lean: `Brocard.ChebotarevWindow.cutoff_polynomial_certificate` in
 [ChebotarevCutoff.lean](../lean/Brocard/Arithmetic/ChebotarevCutoff.lean).
-Verification is pending the pinned full build and axiom audit; current
-proof-source status is `draft`, and claim status is `heuristic`.
+The scoped Lean check passed; the full project build and audit are pending.
+Proof-source status is `draft`, and claim status is `heuristic`.
 
 ### A10.45 The algebraic bridge with an explicit witness hypothesis
 
@@ -418,8 +418,8 @@ truth and does not formalize its deduction from GRH.
 
 Lean: `Brocard.LowerGap.lower_square_full_index_of_witnesses` in
 [LowerSquareChebotarev.lean](../lean/Brocard/Arithmetic/LowerSquareChebotarev.lean).
-Verification is pending the pinned full build and axiom audit; current
-proof-source status is `draft`, and claim status is `heuristic`.
+The scoped Lean check passed; the full project build and audit are pending.
+Proof-source status is `draft`, and claim status is `heuristic`.
 
 ### A10.46 An explicit GRH bound for every lower-square offset
 
