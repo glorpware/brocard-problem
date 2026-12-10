@@ -40,6 +40,7 @@ E3 [heuristic] conductor
 E4 [heuristic] hyperell
 E5 [heuristic] norm forms
 E6 [heuristic]
+E7 [heuristic] ai/E7.md
 F [heuristic] models
 F1 [heuristic] subset sum
 F2 [heuristic] lattice/SAT

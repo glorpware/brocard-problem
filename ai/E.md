@@ -16,3 +16,5 @@ E3.4: factorial orders, narrow class numbers. E3.5,.6 h (GRH; await referee). E-
 E1.29–41: sharp cutoff, quadratic lifts, partial valuations (.29,.33,.34,.39,.40 under .43); constants at 110000 and 10^9 (.30, no hyp). .36,.38: separate numerical hyps. h, await referee: .35 (Baker), .37, .42. E1.44 conjecture: c<rad(abc)². E1.45 h: .44 ⇒ n≤148 ⇒ classification with P4. docs/reducing-the-upper-bound.md.
 
 E6: all primitive fixed-curve coupled tuples and exact R_n. Continuation .7–11: explicit heights, exact minima, effective 2/3 onset, permanent 211 deficit, data to100000, and CM height exponent5/6. ai/E6.md. No abc or GRH; complete elliptic proofs remain derived.
+
+E7: integral Frey no odd cyclic isogenies; full class=2-component. ai/E7.md.

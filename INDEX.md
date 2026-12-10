@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
-| computed | 151 |
-| heuristic | 530 |
+| derived | 255 |
+| computed | 152 |
+| heuristic | 531 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -560,6 +560,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E6.9**](branches/E-factorial-elliptic-refinements.md) Stabilizing denominator deficits and a permanent factor 211 (`derived`)
     - [**E6.10**](branches/E-factorial-elliptic-refinements.md) Exact elliptic local data through 100000 (`computed`)
     - [**E6.11**](branches/E-factorial-elliptic-refinements.md) Complex multiplication strengthens the factorial height exponent (`derived`)
+  - [**E7**](branches/E-frey-odd-isogenies.md) Odd-isogeny obstruction for integral factorial Frey curves (`heuristic`)
+    - [**E7.1**](branches/E-frey-odd-isogenies.md) Integral Frey 3-division polynomial has only singular rational-root parameters (`derived`)
+    - [**E7.2**](branches/E-frey-odd-isogenies.md) Integral Frey curves have no odd-prime cyclic isogenies (`derived`)
+    - [**E7.3**](branches/E-frey-odd-isogenies.md) The entire Frey isogeny class is its two-primary component (`derived`)
+    - [**E7.4**](branches/E-frey-odd-isogenies.md) Dual exact rational-root checks for integral Frey parameters (`computed`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)

@@ -15,6 +15,19 @@ One global Pell unit can restrict which factorial prime powers lie on the same s
 
 [Exponent-layer capacity extension (research draft)](docs/research/H-exponent-capacity-extension.md) · [Final research closeout and reproducibility evidence](docs/research/local-square-capacity-closeout-2026-12-10.md)
 
+## Odd-isogeny obstruction (E7)
+
+For every nonsingular integral parameter $A$, the Frey curve
+$y^2=x(x-A)(x+1)$ has no rational cyclic isogeny of odd prime degree.
+Its full rational isogeny class is therefore exactly its 2-isogeny
+component; the same holds for all quadratic twists. The proof passed a
+fresh hostile AI review, and two exact methods agree on 511 finite
+parameter checks. This makes a complete 2-component discriminant analysis
+complete for the full class. It gives no new factorial exclusion or
+numerical bound. The standalone Lean source remains unbuilt.
+[Proof and exact scope](branches/E-frey-odd-isogenies.md) ·
+[Evidence and reproduction](docs/research/E7-odd-isogeny-handoff.md).
+
 ## Working hypothesis
 
 Research in this repository assumes the ordinary integer abc conjecture. For every

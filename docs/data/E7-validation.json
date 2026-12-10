@@ -1,0 +1,55 @@
+{
+  "added_rows": {
+    "claims": 5,
+    "computations": 1,
+    "dependencies": 3,
+    "meta": 0,
+    "reviews": 5,
+    "sources": 6
+  },
+  "claim_scope": "E7,E7.1-E7.4",
+  "database_integrity": "ok",
+  "date": "2026-12-10",
+  "files": {
+    "docs/data/E7-odd-isogeny-arithmetic.json": "a8fdfb24135781e767d133635ddcd4cab484eaf17e2ed051111c2cf8db631d96",
+    "docs/data/E7-odd-isogeny-modular.json": "1a54fbaf0872a266c34e87a5806e54b777e7912ac0af3afece7386b6624f4e84",
+    "lean/FreyOddIsogenyObstruction.lean": "8495ff13a6024889f632b95d3bba3487db20e6169795ae1cb931bd59d6403632",
+    "scripts/geometry/frey_odd_isogeny_check.py": "f9c8b46b8ea375c89d37057ede5bf8dd07b82873c811bc7ca86b14d98c4a9823",
+    "scripts/geometry/frey_odd_isogeny_modular.py": "6e2661ea7b485490cd12152e1af2e3557da30850cae5826ac14bba1d3ed53bb6"
+  },
+  "finite_methods": {
+    "largest_modular_witness": 29,
+    "nonsingular_parameters": 511,
+    "outputs_byte_for_byte_replayed": true,
+    "range": [
+      -256,
+      256
+    ],
+    "rational_candidates": 26124
+  },
+  "foreign_key_violations": [],
+  "full_sparse_checker": {
+    "categories": {
+      "generated": 2,
+      "lean": 335
+    },
+    "finding_count": 337,
+    "non_missing_findings": [],
+    "passed": false,
+    "scope": "337 inherited missing Lean/import files in this sparse checkout; no full project gate claimed"
+  },
+  "generated_index": "exact match",
+  "inherited_rows": "all preserved exactly",
+  "lean": {
+    "available": false,
+    "axiom_audit_executed": false,
+    "build_executed": false,
+    "source": "lean/FreyOddIsogenyObstruction.lean",
+    "status": "unbuilt auxiliary draft"
+  },
+  "new_claim_evidence_and_translations": "passed",
+  "new_claim_findings": [],
+  "python_version": "3.12.16",
+  "reviewed_final_proof_sha256": "aefa5add2f16f6416c018a87be9c9890a4f760874ef8b7971e0fabea3871674a",
+  "working_copy_dump": "exact match"
+}
