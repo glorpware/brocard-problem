@@ -620,9 +620,10 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 - **Open:** the exact classification, with or without the project's hypotheses, and
   unconditional finiteness. Conditional on E1.43 (announced, no published proof, assumed
-  here) the open interval is explicit: $110000<n<2^{2^{90}-88}$ on the evidence in this
-  repository (P4 in Lean through 100000, the computed lattice certificate R3.23 through
-  110000), or $10^9<n<2^{2^{90}-88}$ if the published Berndt–Galway search is accepted.
+  here) the open interval is explicit: $110142<n<2^{2^{90}-88}$ on the local evidence
+  (P4 in Lean through 100000, the exact computed certificate R3.55 through
+  110142), or $10^9<n<2^{2^{90}-88}$ if the published Berndt–Galway search is accepted.
+  [R3 research closeout](docs/research/R3-final-closeout.md).
 - **Squares just below the root (A10.23–A10.39).** Suppose n!+1=m² with n≥32 and m=w²+s
   with 2≤s<n, so that a square lies at distance at least 2 and less than n below m. Then
   s=p+1 for a prime p dividing w. A complete test decides
@@ -720,8 +721,8 @@ $\log X=O(n^2/(\log n)^2)$ even with unrestricted opposite support
 (T4.13). The general case with at least six primes is still open.
 [Proofs, independent computations and remaining cases](branches/T-simultaneous-smooth-depth.md).
 The 100-smooth catalogue gives the false-positive indices 6 and 8 for testing
-stronger criteria (T1.2, computed). A second route extends the lattice certificate R3.23
-to a uniform bound over index intervals. The elliptic-curve model restates the problem
+stronger criteria (T1.2, computed). A second route extends the exact CRT interval certificates R3.23 and R3.55
+to a uniform bound over index intervals; efficient discovery remains open. The elliptic-curve model restates the problem
 through the smallest possible conductor (E3.1, derived).
 [Ranked questions and prior research](docs/conditional-synthesis.md) ·
 [Proof dependency tree](docs/brocard-proof-tree.md) ·

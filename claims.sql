@@ -1227,6 +1227,7 @@ INSERT INTO "claims" VALUES('R3.55',55,'Single 1287-bit multiplier certifies 100
 INSERT INTO "claims" VALUES('R3.56',56,'Prime-block period vectors obstruct the generic fixed-delta LLL gap route','heuristic','Unconditionally, the normalized weighted squared shortest length is at most q_i^2(ell_i/W+1/(4 L^2)) for every nonanchor block. For fixed beta/2<alpha<1 this gives log upper bound O(s^(1-alpha) log s)=o(lattice dimension), too small for the sufficient generic fixed-delta LLL Gram-length guarantee, not a practical failure theorem.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R3.57',57,'Direct ordinary-abc gap for the centered exact CRT ellipsoid','heuristic','Assuming ordinary abc, fixed beta/2<alpha<1 and cutoff y comparable to s^alpha, the nonzero exact anchored CRT lattice has uniform liminf centered squared distance at least 1+8(1-beta/(2 alpha)); binary points have distance at most 1-ell_0/W+delta. Uses only adjacent-integer abc and bad-bit mass. No effective onset or generic reduction guarantee.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R3.58',58,'Draft scalar centered nonbinary square penalty','heuristic','For integers u distinct from 0 and 1, (2u-1)^2>=9. Scalar Lean draft, uncompiled and unaudited.','R-binary-contraction.md','Brocard/Arithmetic/BinaryCenteredPenalty.lean','Brocard.binary_centered_square_ge_nine','draft',NULL);
+INSERT INTO "claims" VALUES('R3.59',59,'Complete signed-form diagnostic for the eleven contraction stalls','computed','For all eleven initial stalls of R3.53 at their exact last excludable endpoint, the complete signed-form system and binary reconstruction leave no height-admissible nonzero point. M(45,29) through 66 has 12 forms of rank 8 and no nonzero binary kernel point; the other ten have 1–31 binary survivors before height comparison. Two methods agree. Bounded diagnostic, not an efficient uniform discovery result.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1411,6 +1412,7 @@ INSERT INTO "computations" VALUES(234,'R3.47','M(24,23), H_36, all c=1..508 and 
 INSERT INTO "computations" VALUES(235,'R3.49','M(32,19), interval 32–41, scale 2^20','Fraction-free weighted Gram determinants','Direct rational Gram–Schmidt and bounded integer-coordinate oracle','Lower bound 17396544/4667 > 3424; only zero in weighted ellipsoid. Old norm 22 <= 23. Singular and modified matrices rejected. docs/data/r3-deep-validation.json','2026-12-10');
 INSERT INTO "computations" VALUES(236,'R3.53','M(50,17) H66; M(24,23) H36; every anchor and eligible c; 401 prefixes at exact last excludable endpoint with 8<=s<=80, prime 5<=y<=min(s,31), 1<=cap<=3000','Sorted full signed forms, optimal exchange stars, exact Legendre blocks and additive CRT minimum roots','Independent exhaustive anchor-based signed-support form enumeration and actual exchange differences, factorial-division blocks and unitary-split CRT minimum roots','Both agree: 390 complete contractions and 11 initial stalls; first demo only repeated c=15 succeeds; second no single c succeeds, four multipliers collapse. Known solutions, damaged certificates, and successor endpoints preserved. docs/data/r3-contraction-validation.json','2026-12-10');
 INSERT INTO "computations" VALUES(237,'R3.55','M(100001,599), interval 100001..110142, successor 110143','New balanced-rounding exact contraction verifier, 109 to 1 in one step','R3.45 exact integer-residue and independent rational-fraction verifiers, maximal height and factorial comparisons','1287-bit positive multiplier; all three accept the interval and reject the successor; old two methods agree on 842945-bit maximal height. docs/data/r3-contraction-large-validation.json','2026-12-10');
+INSERT INTO "computations" VALUES(238,'R3.59','Exactly the eleven archived no-first-exchange cases of R3.53; cap<=3000, at most eleven blocks','Exhaustive anchor-based form enumeration and direct bit-mask filtering with integral modular multiple','Sorted optimal full forms and exact rational RREF with free-bit enumeration','Both methods agree on every complete form set and every binary survivor; one equations-only exclusion at M(45,29) through 66; remaining ten rejected by exact height reconstruction. docs/data/r3-contraction-stalls.json','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -2779,6 +2781,9 @@ INSERT INTO "dependencies" VALUES('R3.57','R3.20');
 INSERT INTO "dependencies" VALUES('R3.57','R3.24');
 INSERT INTO "dependencies" VALUES('R3.57','R3.48');
 INSERT INTO "dependencies" VALUES('R3.58','R3.57');
+INSERT INTO "dependencies" VALUES('R3.59','R3.53');
+INSERT INTO "dependencies" VALUES('R3.59','R3.46');
+INSERT INTO "dependencies" VALUES('R3.59','R3.51');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4434,4 +4439,7 @@ INSERT INTO "sources" VALUES(1989,'R3.55','script','scripts/arithmetic/check_con
 INSERT INTO "sources" VALUES(1990,'R3.55','dataset','docs/data/r3-contraction-large.json; docs/data/r3-contraction-large-validation.json','1287-bit multiplier and executed exact validation',1);
 INSERT INTO "sources" VALUES(1991,'R3.56','web','Chris Peikert, Lattices in Cryptography, Lecture 2, https://web.eecs.umich.edu/~cpeikert/lic13/lec02.pdf','Lemma 3.2 and Corollary 3.3, p.5; standard Gram-Schmidt length inequality (also proved directly)',1);
 INSERT INTO "sources" VALUES(1992,'R3.58','script','lean/Brocard/Arithmetic/BinaryCenteredPenalty.lean','Unbuilt scalar proof draft',1);
+INSERT INTO "sources" VALUES(1993,'R3.59','script','scripts/arithmetic/check_contraction_stalls.py','Two exact paths, executed with byte-verified committed contraction source',1);
+INSERT INTO "sources" VALUES(1994,'R3.59','dataset','docs/data/r3-contraction-stalls.json','Complete eleven-case diagnostic output',1);
+INSERT INTO "sources" VALUES(1995,'R3.59','conversation','docs/research/R3-final-closeout.md','Final audit and scope limitations',1);
 COMMIT;

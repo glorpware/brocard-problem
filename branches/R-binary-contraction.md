@@ -421,3 +421,47 @@ examples. Seek a uniform structural existence theorem for a short
 multiplier list, not a lower bound sufficient for the generic LLL
 approximation factor. Neither the 390/401 finite statistic nor the
 conditional centered gap is such a theorem.
+
+## R3.59 — Complete signed-form diagnostic for the eleven contraction stalls
+
+A final finite diagnostic tests the remaining eleven no-first-exchange
+cases from R3.53 using the complete signed-form system. Since the cases
+stall at singletons, every positive multiplier has at most one valid
+full form (R3.52). Two methods independently construct the full form
+sets: exhaustive anchored rounding choices and sorted optimal full
+rounding. The two sets agree at every multiplier. After anchoring,
+each form has coefficients (-c,h_1,...,h_d) on (kappa,b_1,...,b_d).
+One method directly checks every nonzero binary mask and recovers
+the integral kappa from a form. The other performs exact rational
+RREF, placing kappa first, then enumerates only the free bit variables
+and reconstructs the pivot coordinates. These produce identical sets
+of integer-kappa binary survivors.
+
+| s | t | y | Forms | Rank | Free bits | Nonzero binary survivors |
+|---:|---:|---:|---:|---:|---:|---:|
+| 26 | 40 | 23 | 4 | 4 | 5 | 8 |
+| 31 | 48 | 31 | 4 | 4 | 7 | 5 |
+| 32 | 47 | 23 | 8 | 7 | 2 | 1 |
+| 32 | 50 | 31 | 4 | 4 | 7 | 10 |
+| 38 | 56 | 23 | 6 | 5 | 4 | 1 |
+| 40 | 62 | 31 | 7 | 7 | 4 | 3 |
+| 41 | 62 | 31 | 7 | 7 | 4 | 3 |
+| 45 | 66 | 29 | 12 | 8 | 2 | 0 |
+| 48 | 71 | 31 | 8 | 6 | 5 | 3 |
+| 56 | 84 | 31 | 1 | 1 | 10 | 31 |
+| 65 | 94 | 29 | 5 | 5 | 5 | 6 |
+
+Every surviving point in the other ten cases has reconstructed x outside
+[-H,H+1]. Thus the full linear system by itself excludes one additional
+case; height reconstruction excludes the others. Both independent CRT
+least-root oracles verify the exact endpoint and its successor. This is
+a bounded closeout diagnostic, not a polynomial-time method in arbitrary
+dimension; in particular the rank-one example still has ten free bits.
+A survivor of just the equations is not a Brocard solution.
+[Script](../scripts/arithmetic/check_contraction_stalls.py) ·
+[Exact output](../docs/data/r3-contraction-stalls.json) ·
+[Final handoff](../docs/research/R3-final-closeout.md).
+
+~~~sh
+python3 -I scripts/arithmetic/check_contraction_stalls.py
+~~~

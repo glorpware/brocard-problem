@@ -8,7 +8,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 298 |
 | published | 11 |
 | derived | 221 |
-| computed | 133 |
+| computed | 134 |
 | heuristic | 518 |
 | conjecture | 12 |
 | refuted | 2 |
@@ -1052,6 +1052,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.56**](branches/R-binary-contraction.md) Prime-block period vectors obstruct the generic fixed-delta LLL gap route (`heuristic`)
     - [**R3.57**](branches/R-binary-contraction.md) Direct ordinary-abc gap for the centered exact CRT ellipsoid (`heuristic`)
     - [**R3.58**](branches/R-binary-contraction.md) Draft scalar centered nonbinary square penalty (`heuristic`) — Lean: `Brocard.binary_centered_square_ge_nine` (draft)
+    - [**R3.59**](branches/R-binary-contraction.md) Complete signed-form diagnostic for the eleven contraction stalls (`computed`)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)
