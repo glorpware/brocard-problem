@@ -303,3 +303,7 @@ contains no proof placeholder or new axiom. The pinned Lean 4.24.0 toolchain,
 Mathlib build and axiom-audit environment are unavailable here. The draft
 formalizes only the scalar arithmetic component if it compiles; it does not
 encode the CRT reduction, endpoint height, basis coverage or concrete inputs.
+
+## Deep continuation
+
+[R3.44–R3.50](R-binary-interval-depth.md) develops scale-free signed forms, matrix-free multiplier certificates, rank-deficient ray exclusion, and ordinary-abc conditional uniform mass-weighted shortest-vector separation. The new one-multiplier finite certificate extends the internally verified original interval to 110064. The asymptotic result is ineffective and the written proofs await separate hostile review.

@@ -6,6 +6,7 @@ import Brocard.Arithmetic.AdaptivePellMassMargin
 import Brocard.Arithmetic.AllProfiles
 import Brocard.Arithmetic.BandMass
 import Brocard.Arithmetic.BinaryIntervalCertificate
+import Brocard.Arithmetic.BinaryMassBudget
 import Brocard.Arithmetic.BinarySquareclassCertificate
 import Brocard.Arithmetic.BlockCapacity
 import Brocard.Arithmetic.ChebotarevCutoff

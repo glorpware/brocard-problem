@@ -1212,6 +1212,13 @@ INSERT INTO "claims" VALUES('R3.40',40,'Binary dual-support certificate for fact
 INSERT INTO "claims" VALUES('R3.41',41,'Binary-only lattice separation and sharp fixed-prefix endpoint','computed','Two independent exact verifiers certify M(50,17) through H(64) by binary boxes and through H(66) by signed support, despite actual nonbinary vectors below the old budget. A separate 128-split oracle proves endpoint 66 maximal; admissible assignments at 67 and Brown indices 4,5,7 survive. Twelve family intervals cover 50 through 167; the existing 100001 through 110000 certificate is a positive control.','R-binary-interval-certificates.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R3.42',42,'Explicit recurring binary interval family with unresolved support bound','heuristic','For x_next=ceil(11*x/10), intervals [x,x_next-1], cutoff min(x,first prime p with p^5>=x^3), and maximal admissible power-of-two scale, a uniform dual-support certificate construction remains open. Ordinary abc and R3.24 imply eventual exact prefix-root exclusion, not success of this sufficient test or an effective onset.','R-binary-interval-certificates.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R3.43',43,'Draft scalar binary-support divisibility lemma','heuristic','For integer binary b_i, |z|<=L and T>0, if P=sum b_i*c_i+z*t is divisible by T and its binary support lies strictly inside (-T,T), then P=0. Lean source is an unbuilt draft, not a formalized factorial certificate; the pinned toolchain and audit environment are unavailable.','R-binary-interval-certificates.md','Brocard/Arithmetic/BinaryIntervalCertificate.lean','Brocard.binaryIntervalMultiple_eq_zero','draft',NULL);
+INSERT INTO "claims" VALUES('R3.44',44,'Matrix-free signed CRT multiplier and positive-residue peeling','heuristic','One integer multiplier with all nonanchor residues separated from the signed height interval and no wraparound certifies an interval. Partial elimination can be iterated.','R-binary-interval-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.45',45,'One-multiplier certificates and exact positive-peeling limit','computed','Multiplier -633 certifies 50–65 for M(50,17); two arithmetic paths show no initial positive-peeling step at 66 for any anchor. A 1948-bit multiplier certifies 100001–110064 for M(100001,599). Both endpoint-successor controls reject.','R-binary-interval-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.46',46,'Scale-free signed linear forms and rank-deficient certificates','heuristic','Strict exact signed support forces integer linear forms on the binary assignment and modular multiple to vanish, independent of lattice scale. Rank deficiency one permits direct kernel-ray reconstruction.','R-binary-interval-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.47',47,'Rank-eight obstruction and exact kernel-ray certificate','computed','For M(24,23) through endpoint 36 with 2-block anchor, the complete 19 admissible nonzero signed forms up to sign have rank eight in dimension nine. Exact kernel-ray reconstruction excludes the interval; independent unitary-split oracle confirms the least root.','R-binary-interval-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.48',48,'Ordinary abc gives uniform mass-weighted shortest-vector separation','heuristic','Assuming ordinary integer abc, for fixed 1<beta<2 and beta/2<alpha<1, cutoff y comparable to s^alpha, s<=t<=beta*s and maximal power-of-two scale, the minimum nonzero weighted CRT norm divided by W L^2 tends uniformly to infinity. Uses Granville''s fixed squarefree polynomial radical bound; no effective onset or uniform reduction guarantee.','R-binary-interval-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.49',49,'Weighted Gram certificate beyond the old all-vector budget','computed','For M(32,19) through 41, maximal scale 2^20, weighted Gram lower bound 17396544/4667 exceeds budget 3424 although an actual nonbinary lattice row has old squared norm 22 <= 23. Two exact matrix methods and a direct bounded-integer-coordinate oracle agree.','R-binary-interval-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.50',50,'Draft scalar weighted mass budget','heuristic','Elementary natural-number weighted mass inequality for a set of coordinate magnitudes at least r. Lean draft only, unbuilt and not audited.','R-binary-interval-depth.md','Brocard/Arithmetic/BinaryMassBudget.lean','Brocard.binary_bad_mass_budget','draft',NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1391,6 +1398,9 @@ INSERT INTO "computations" VALUES(229,'A10.81','8≤n≤5000, u≤32, eligible s
 INSERT INTO "computations" VALUES(230,'A10.83','u≤32 both eligible signs, u=51 minus control; 32 periods, inert cutoff 4096','Exact fixed-point atanh logarithm intervals, Jacobi character','Correctly rounded Decimal logarithms with rational padding, explicit reciprocity/residue character','57 positive classes, all lower≥203/1000; d=2599 negative; rigorous interval overlap and outward rounding','2026-12-10');
 INSERT INTO "computations" VALUES(231,'H3.38','k=8,16,...,1024 (128 lengths)','python3 scripts/variants/fixed_divisor_check.py --stop 1024','In scripts/variants: python3 -c "from fixed_divisor_uncentered import check; assert all(check(k) for k in range(8,1025,8))"','Both centered and uncentered implementations passed all 128 lengths.','2026-12-10');
 INSERT INTO "computations" VALUES(232,'R3.41','M(50,17) through endpoint64 and66, admissible endpoint67; Brown controls4,5,7; 8 damaged matrices; twelve intervals covering50..167; positive control100001..110000','Exact binary-support certificate: Legendre blocks, triangular fraction-free inverse, explicit matrix identity and strict column support bounds','Independent factorial-factor counting and full fraction-free Gauss-Jordan verifier, plus direct factorial-division/unitary-split root enumeration for small inputs','50..64: supportmax51920<65536, actual nonbinary norm11<=22;50..66 signed ratio<0.877075405, actual nonbinary norm6. Least root26998508723024620549155412250921724081787109375 lies between H66 and H67. All12 family, known-solution, corruption and regeneration checks passed; old positive-control bounds945511366 and89950 exceed3133.','2026-12-10');
+INSERT INTO "computations" VALUES(233,'R3.45','M(50,17): 50–65, exhaustive initial peeling at 66; M(100001,599): 100001–110064','Exact integer CRT residues and strict height threshold','Independent rational normalized CRT fractions and exact factorial comparisons','Both agree; 2476 signed multipliers across seven anchors at 66 yield no step; next endpoints rejected; known solutions 4,5,7 preserved. docs/data/r3-deep-validation.json','2026-12-10');
+INSERT INTO "computations" VALUES(234,'R3.47','M(24,23), H_36, all c=1..508 and floor/ceil choices','Pruned exact signed-form construction and modular rank check','Direct rounding-choice enumeration and independent enumeration of 512 unitary splits','19 forms, rank 8 of 9, unique possible ray point outside height; least positive root 395267900709928959999. Endpoint 37 and corrupt kernel rejected. docs/data/r3-deep-validation.json','2026-12-10');
+INSERT INTO "computations" VALUES(235,'R3.49','M(32,19), interval 32–41, scale 2^20','Fraction-free weighted Gram determinants','Direct rational Gram–Schmidt and bounded integer-coordinate oracle','Lower bound 17396544/4667 > 3424; only zero in weighted ellipsoid. Old norm 22 <= 23. Singular and modified matrices rejected. docs/data/r3-deep-validation.json','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -2730,6 +2740,18 @@ INSERT INTO "dependencies" VALUES('R3.40','R3.19');
 INSERT INTO "dependencies" VALUES('R3.41','R3.40');
 INSERT INTO "dependencies" VALUES('R3.42','R3.24');
 INSERT INTO "dependencies" VALUES('R3.42','R3.40');
+INSERT INTO "dependencies" VALUES('R3.44','R3.40');
+INSERT INTO "dependencies" VALUES('R3.45','R3.44');
+INSERT INTO "dependencies" VALUES('R3.45','R3.23');
+INSERT INTO "dependencies" VALUES('R3.46','R3.40');
+INSERT INTO "dependencies" VALUES('R3.46','R3.44');
+INSERT INTO "dependencies" VALUES('R3.47','R3.46');
+INSERT INTO "dependencies" VALUES('R3.48','R3.40');
+INSERT INTO "dependencies" VALUES('R3.48','R3.24');
+INSERT INTO "dependencies" VALUES('R3.48','R3.20');
+INSERT INTO "dependencies" VALUES('R3.49','R3.23');
+INSERT INTO "dependencies" VALUES('R3.49','R3.40');
+INSERT INTO "dependencies" VALUES('R3.50','R3.40');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4355,4 +4377,19 @@ INSERT INTO "sources" VALUES(1959,'R3.41','dataset','docs/data/r3-binary-basis-5
 INSERT INTO "sources" VALUES(1960,'R3.41','dataset','docs/data/r3-binary-basis-50-66.json','SHA-256 20c10daff24364ff45941d1e8d04d4809baca1f1bac1a9e678f01afc05d27327; maximal scale 2^10',1);
 INSERT INTO "sources" VALUES(1961,'R3.41','dataset','docs/data/r3-binary-validation.json; docs/data/r3-binary-family/','Complete finite control output and twelve contiguous recurring certificates for 50 through 167',1);
 INSERT INTO "sources" VALUES(1962,'R3.43','script','lean/Brocard/Arithmetic/BinaryIntervalCertificate.lean','Brocard.binaryIntervalMultiple_eq_zero; draft, unbuilt and unaudited',1);
+INSERT INTO "sources" VALUES(1963,'R3.44','conversation','branches/R-binary-interval-depth.md','Written proof, exact scope and limitations',1);
+INSERT INTO "sources" VALUES(1964,'R3.45','conversation','branches/R-binary-interval-depth.md','Written proof, exact scope and limitations',1);
+INSERT INTO "sources" VALUES(1965,'R3.46','conversation','branches/R-binary-interval-depth.md','Written proof, exact scope and limitations',1);
+INSERT INTO "sources" VALUES(1966,'R3.47','conversation','branches/R-binary-interval-depth.md','Written proof, exact scope and limitations',1);
+INSERT INTO "sources" VALUES(1967,'R3.48','conversation','branches/R-binary-interval-depth.md','Written proof, exact scope and limitations',1);
+INSERT INTO "sources" VALUES(1968,'R3.49','conversation','branches/R-binary-interval-depth.md','Written proof, exact scope and limitations',1);
+INSERT INTO "sources" VALUES(1969,'R3.50','conversation','branches/R-binary-interval-depth.md','Written proof, exact scope and limitations',1);
+INSERT INTO "sources" VALUES(1970,'R3.45','script','scripts/arithmetic/prefix_deep_certificates.py','Exact independent arithmetic paths and controls',1);
+INSERT INTO "sources" VALUES(1971,'R3.45','dataset','docs/data/r3-deep-certificates.json; docs/data/r3-deep-validation.json','Executed finite evidence',1);
+INSERT INTO "sources" VALUES(1972,'R3.47','script','scripts/arithmetic/prefix_deep_certificates.py','Exact independent arithmetic paths and controls',1);
+INSERT INTO "sources" VALUES(1973,'R3.47','dataset','docs/data/r3-deep-certificates.json; docs/data/r3-deep-validation.json','Executed finite evidence',1);
+INSERT INTO "sources" VALUES(1974,'R3.49','script','scripts/arithmetic/prefix_deep_certificates.py','Exact independent arithmetic paths and controls',1);
+INSERT INTO "sources" VALUES(1975,'R3.49','dataset','docs/data/r3-deep-certificates.json; docs/data/r3-deep-validation.json','Executed finite evidence',1);
+INSERT INTO "sources" VALUES(1976,'R3.48','paper','Andrew Granville, ABC Allows Us to Count Squarefrees, IMRN 1998(19), 991–1009, DOI 10.1155/S1073792898000592','Corollary 1 p.995; Theorem 5 p.994; https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf',1);
+INSERT INTO "sources" VALUES(1977,'R3.50','script','lean/Brocard/Arithmetic/BinaryMassBudget.lean','Unbuilt scalar proof draft',1);
 COMMIT;

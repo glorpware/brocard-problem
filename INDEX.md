@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 298 |
 | published | 11 |
 | derived | 221 |
-| computed | 128 |
-| heuristic | 508 |
+| computed | 131 |
+| heuristic | 512 |
 | conjecture | 12 |
 | refuted | 2 |
 | blocked | 21 |
@@ -1037,6 +1037,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.41**](branches/R-binary-interval-certificates.md) Binary-only lattice separation and sharp fixed-prefix endpoint (`computed`)
     - [**R3.42**](branches/R-binary-interval-certificates.md) Explicit recurring binary interval family with unresolved support bound (`heuristic`)
     - [**R3.43**](branches/R-binary-interval-certificates.md) Draft scalar binary-support divisibility lemma (`heuristic`) — Lean: `Brocard.binaryIntervalMultiple_eq_zero` (draft)
+    - [**R3.44**](branches/R-binary-interval-depth.md) Matrix-free signed CRT multiplier and positive-residue peeling (`heuristic`)
+    - [**R3.45**](branches/R-binary-interval-depth.md) One-multiplier certificates and exact positive-peeling limit (`computed`)
+    - [**R3.46**](branches/R-binary-interval-depth.md) Scale-free signed linear forms and rank-deficient certificates (`heuristic`)
+    - [**R3.47**](branches/R-binary-interval-depth.md) Rank-eight obstruction and exact kernel-ray certificate (`computed`)
+    - [**R3.48**](branches/R-binary-interval-depth.md) Ordinary abc gives uniform mass-weighted shortest-vector separation (`heuristic`)
+    - [**R3.49**](branches/R-binary-interval-depth.md) Weighted Gram certificate beyond the old all-vector budget (`computed`)
+    - [**R3.50**](branches/R-binary-interval-depth.md) Draft scalar weighted mass budget (`heuristic`) — Lean: `Brocard.binary_bad_mass_budget` (draft)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)

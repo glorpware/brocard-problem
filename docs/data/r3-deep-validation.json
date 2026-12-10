@@ -1,0 +1,46 @@
+{
+  "known_solution_controls": [
+    4,
+    5,
+    7
+  ],
+  "large_multiplier": {
+    "first": 100001,
+    "height_bits": 842285,
+    "last": 110064,
+    "multiplier_bits": 1948,
+    "seconds_primary": 3.875647068999797,
+    "seconds_reference": 4.703400773999874
+  },
+  "positive_peeling_limit": {
+    "anchors": 7,
+    "last": 66,
+    "signed_multipliers": 2476,
+    "steps": 0
+  },
+  "ray": {
+    "forms": 19,
+    "least_root": 395267900709928959999,
+    "multipliers_scanned": 508,
+    "rank": 8,
+    "reconstructed_x": 395267900709928960000,
+    "seconds": 0.00015787699999236793
+  },
+  "small_multiplier": {
+    "first": 50,
+    "height_bits": 151,
+    "last": 65,
+    "multiplier_bits": 10,
+    "seconds_primary": 4.136200004722923e-05,
+    "seconds_reference": 0.00011725699982889637
+  },
+  "weighted": {
+    "budget": 3424,
+    "lower": "17396544/4667",
+    "old_budget": 23,
+    "old_norm": 22,
+    "oracle_leaves": 267633,
+    "oracle_nodes": 320160,
+    "seconds_with_oracle": 0.1074060850000933
+  }
+}
