@@ -4,6 +4,10 @@ Three models of n! + 1 = m²: the product of four consecutive integers, the leas
 passes the divisibility, and balanced factorizations of n!/4. Claim statuses are in
 [INDEX.md](../INDEX.md). None of them excludes a further solution.
 
+[R4.6–R4.9: exact block capacity and necessary support in each factor](R-factor-support.md)
+give unconditional restrictions for the balanced-factor model, including a finite
+table checked by two methods.
+
 ## R1 Four consecutive factors
 
 The three known solutions come from one identity.

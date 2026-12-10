@@ -489,3 +489,11 @@ Leads, not opened in that pass:
 - Platt and Trudgian, *On the first sign change of θ(x)−x*, Corollary 2
   (θ(x)<1.00000075x), used throughout E1.22–E1.41 and T1; Bach, Theorem 3 (B3.11). The
   pass used both statements from memory.
+
+### Sources used in the attachment integration (2026-12-10)
+
+- **L72, Rosser–Schoenfeld (1962):** equation (2.8), printed p. 65; equation (2.31), printed p. 68; Theorem 9, equation (3.32), printed p. 71. The relevant pages of the [primary article scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf) were read and visually checked. Equation (2.8) identifies the constant in the weighted prime sum, and (2.31) gives its asymptotic. Together, after adding the convergent higher-prime-power correction, they yield `sum_{p≤x} log(p)/(p−1) = log(x)−γ+o(1)`, used in R4.7–R4.8. Theorem 9 gives `θ(x)<1.01624x` for every `x>0`, used in H5.7. These local support and 10-free conclusions are deductions in this repository; they are not stated as theorems of Rosser–Schoenfeld. R3.20 already uses the same constant through a different cited source, and M4.15 already uses related weighted-prime estimates.
+- **L05, Berndt–Galway (2000):** H5.7 uses the published range through `n=10^9` recorded as P2.1. The original repository's full-paper read is documented above; this attachment audit additionally checked the publisher's abstract and did not reproduce that historical computation. The separate report through `10^15` in **L78** remains the unreproduced external report P2. Any optional 17-free consequence is conditional on that report.
+- **L135 and L143:** the standard simple-root lifting and 2-adic unit-square criteria are reused from the existing A10 source-read record. The complete elementary proofs of B1.2 and B3.17 are written in `branches/B-local-power-audit.md`; the new counterexamples are local deductions, not quotations from these notes. **L132**, equation (27.2.3), supplies the standard prime-number-theorem conversion in R4.7–R4.8 and is already documented in the modular-witness source-read record.
+
+The finite local-square and factor-capacity audits are supported by the committed scripts and two independent methods per computation, not by the literature records. No proof of the full Brocard conjecture or new external priority claim follows from this integration.

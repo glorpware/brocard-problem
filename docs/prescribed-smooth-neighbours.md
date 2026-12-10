@@ -8,6 +8,14 @@ Only the two displayed valuations are prescribed. Both may be exceeded, and ther
 
 ## What is now classified?
 
+For the exact factorial subfamily $ab=n!/4$, the
+[factor-support bounds R4.6–R4.9](../branches/R-factor-support.md) and
+[exponent bound H5.7](../branches/H-bounded-exponents.md) give additional necessary
+conditions on each neighbor. Those arguments use the full factorial valuations
+and height. The broader two-depth family defined above permits other valuations
+to be larger, so these capacity bounds cannot be transferred to it without
+additional hypotheses.
+
 | Family | Result |
 |---|---|
 | At most four distinct primes divide $ab$, with either allocation of 2 and 3 | Exactly $n=4,5,6,7,8$ occur. All pairs appear in the small table below. |

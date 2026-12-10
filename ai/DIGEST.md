@@ -17,9 +17,9 @@ A10 [heuristic] .16 F; .23-.39 lifts,norms; ai/A10.md
 A11 [heuristic] ai/A11.md
 A6 [heuristic] Pell k|6 h; ai/A6.md
 B [heuristic] ai/B.md
-B1 [heuristic] B1.1 F fixed mod
+B1 [heuristic] fixed/all-power
 B2 [heuristic] moving primes
-B3 [formalized] Wilson; width 215 to 1e5 (B3.3)
+B3 [formalized] Wilson; .16-.20 ai/B.md
 B4 [heuristic] reciprocity
 B5 [heuristic] char matrix
 B7 [heuristic] primes ~2n; ai/B7.md
@@ -66,7 +66,7 @@ H1 [heuristic] n!-x^2>=11n^2/9; nonsq x^2-n!>=5n^2 h
 H2 [heuristic] n!+t^2 factor pairs
 H3 [heuristic] ai/H3.md
 H4 [heuristic] nearby solutions
-H5 [heuristic] further-solution bounds
+H5 [heuristic] .7 D 10-free; ai/H.md
 H6 [heuristic] pseudosquares
 G12 [blocked] split density->gap 1
 G13 [blocked] dilated Pell
@@ -115,7 +115,7 @@ R [heuristic] shift-1 models; ai/R.md
 R1 [heuristic] four factors; F identity
 R2 [heuristic] least multiplier; F gap
 R3 [heuristic] root lifting; F
-R4 [heuristic] balanced splits
+R4 [heuristic] .6-.9 capacity
 S [heuristic] external; ai/S.md
 S1 [heuristic] TM halting
 S2 [heuristic] PaperLib

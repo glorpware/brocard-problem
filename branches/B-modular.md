@@ -2,6 +2,10 @@
 
 To exclude n it is enough to find a modulus q for which n! + 1 is not a square modulo q.
 
+[All-power local solubility, interval counterexamples and singular lifts
+(B1.2, B3.16–B3.20)](B-local-power-audit.md) extend the tests below and record
+their limits.
+
 ## B1 Fixed moduli
 
 ### B1.1 A fixed modulus stops excluding
@@ -39,8 +43,15 @@ $p=n+j+1$ with $j=k-1$. The same file proves the signed product identity
 
 ### B3.1 Q05 (conjecture)
 
-Every large non-solution n has a witness prime within a controlled distance. This is the
-missing step that would turn the sieve into a proof.
+The research question is to specify a growth bound $H(n)$ such that every sufficiently
+large **nonsolution** has a witness prime $n<p\le n+H(n)$. A bound with this premise
+controls the cost of certifying an index already known to be a nonsolution. It does
+not show that every index is a nonsolution. A classification by this route needs a
+witness theorem applying to every $n\ge8$, or another argument covering its exceptions.
+The universal choice $H(n)=n$ fails already at $n=12,15,23$, even if arbitrary powers
+of all primes through $2n$ are allowed; see
+[B3.16–B3.19](B-local-power-audit.md). These finite counterexamples do not refute an
+eventual statement with a separately specified threshold.
 
 ## B5 Character matrices
 

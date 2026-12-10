@@ -17,6 +17,10 @@ For the second bound, use the $0,1$ idempotents of the Chinese remainder theorem
 
 ### R3.20 The unconditional lower threshold and the ordinary abc upper scale
 
+The unconditional prime-mass estimate in this section also gives the
+[factor-support bounds R4.7–R4.8](R-factor-support.md). Those cardinality bounds
+do not use the abc part of R3.20.
+
 **Plain statement:** Put $c_*=e^{\gamma-1/2}=1.0802750286\ldots$. For any fixed $0<c<c_*$ the prefix $y=c\sqrt n$ eventually cannot certify exclusion, even at nonsolutions. Under ordinary integer abc, every fixed $\alpha>1/2$ gives a certificate using primes through $n^\alpha$ for all sufficiently large $n$ (stop at $n$ if necessary). In particular $\log Y(n)/\log n\to1/2$ under abc. Unconditionally, along any sequence where $Y(n)$ exists, $\liminf Y(n)/\sqrt n\ge c_*$.
 
 **Proof idea:** Legendre's digit formula gives

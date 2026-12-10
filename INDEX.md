@@ -7,11 +7,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 284 |
 | published | 6 |
-| derived | 112 |
-| computed | 48 |
-| heuristic | 330 |
+| derived | 119 |
+| computed | 50 |
+| heuristic | 331 |
 | conjecture | 10 |
-| refuted | 1 |
+| refuted | 2 |
 | blocked | 21 |
 
 ## Tree
@@ -233,6 +233,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
+    - [**B1.2**](branches/B-local-power-audit.md) All powers of primes at most the factorial index are locally soluble (`derived`)
   - [**B2**](branches/B-modular.md) Moving prime moduli (`heuristic`)
   - [**B3**](branches/B-modular.md) Wilson reduction for a prime above the index (`formalized`) — Lean: `Brocard.wilson_offset_square_iff` (built)
     - [**B3.1**](branches/B-modular.md) Q05: a witness prime within a controlled offset (`conjecture`)
@@ -250,6 +251,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.13**](branches/B-quadratic-probes.md) Simultaneous failures of Wilson and quadratic probes (`heuristic`)
     - [**B3.14**](branches/B-quadratic-probes.md) A finite comparison of moving quadratic and Wilson probes (`computed`)
     - [**B3.15**](branches/B-witness-scales.md) Dirichlet GRH (`conjecture`)
+    - [**B3.16**](branches/B-local-power-audit.md) Refuted universal witness in the interval (n,2n] (`refuted`)
+    - [**B3.17**](branches/B-local-power-audit.md) Exact odd-prime valuation and unit criterion (`derived`)
+    - [**B3.18**](branches/B-local-power-audit.md) Three nonsquares soluble modulo every 2n-smooth modulus (`derived`)
+    - [**B3.19**](branches/B-local-power-audit.md) Independent local-square audit through 1000 (`computed`)
+    - [**B3.20**](branches/B-local-power-audit.md) Cubic prime-power nonsquare obstruction (`heuristic`) — Lean: `Brocard.LocalSquares.nonsquare_mod_prime_cube_of_nonsquare_unit` (draft)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
@@ -482,6 +488,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H5.4**](branches/H-variants.md) Long intervals without solutions (`heuristic`)
     - [**H5.5**](branches/H-variants.md) Lower square distance exceeds n (`heuristic`)
     - [**H5.6**](branches/H-variants.md) Near-squares are rare with a moving tolerance (`heuristic`)
+    - [**H5.7**](branches/H-bounded-exponents.md) A 10-free adjacent factor forces a known Brown pair (`derived`)
   - [**H6**](branches/H-variants.md) Pseudosquares: when a nonsquare passes all tests (`heuristic`)
     - [**H6.1**](branches/H-variants.md) Two-sided bounds for J(n) (`heuristic`)
     - [**H6.2**](branches/H-variants.md) Exact minima for 6 ≤ n ≤ 25 (`heuristic`)
@@ -789,6 +796,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R4.3**](branches/R-unit-shift-models.md) A local limit at small widths (`heuristic`)
     - [**R4.4**](branches/R-unit-shift-models.md) The prime-prefix threshold (`heuristic`)
     - [**R4.5**](branches/R-unit-shift-models.md) Targets hit infinitely often (`heuristic`)
+    - [**R4.6**](branches/R-factor-support.md) Exact full-block capacity for consecutive factorial factors (`derived`)
+    - [**R4.7**](branches/R-factor-support.md) Asymptotic lower bound for each factorial factor support (`derived`)
+    - [**R4.8**](branches/R-factor-support.md) Omitted-prime refinements of the support lower bound (`derived`)
+    - [**R4.9**](branches/R-factor-support.md) Independent finite support-capacity table (`computed`)
 - [**S**](branches/S-external.md) Related work in other repositories (`heuristic`)
   - [**S1**](branches/S-external.md) The problem as a halting question (`heuristic`)
     - [**S1.1**](branches/S-external.md) A 27-state machine for the conjecture (`published`)

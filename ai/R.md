@@ -7,3 +7,4 @@ h: R1.8-.12 local blindness (.12 Habsieger unread); R2.7 conj <=> R*(n)>=sqrt(p+
 blocked: G20 local tests, G21 exact exponents, G22 splits
 todo: referee R1.9, R1.11, R4.3, R4.4
 R3.19–24: smallest excluding prime prefix, sharp scales under specified abc forms, lattice interval [100001,110000] (.23 computed), twofold endpoint ceiling; .21 h, awaits referee. See R-prime-prefix-roots.md.
+R4.6 D exact sorted complete-block capacity; .7 D each factor omega>=(2e^(gamma-1/2)-o(1))*sqrt(n)/log(n); .8 D fixed excluded S multiplies constant by exp(sum log(p)/(p-1)), odd factor doubles it. No abc. .9 C two methods at13listedindices<=10000, not interval coverage. R-factor-support.md.

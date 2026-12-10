@@ -8,3 +8,4 @@ H4 F: .1 lag4, .2 r>=2m, .3 not both q²-1,q², .4 7/14, .5-.7 sign identities. 
 H5 F: .1 primes, .2 perturbed roots. derived .3 abc quality; h: .4 empty blocks, .5 gap>n, .6
 H6 h .1 bounds; .2 J(n) n<=25 (computed, scripts removed)
 todo: referee .6 .11 .12; read L71 L67
+H5.7 D K(m±1)>(log(n)-1-log(2)/n)/2.03248; each normalized/unnormalized factor needs exponent>=10 at n>=1e9. P2.1 published prefix => three known pairs when either m±1 is10-free. No abc or P2 dependency; optional17-free discussion separately assumes P2. H-bounded-exponents.md.

@@ -204,6 +204,7 @@ import Brocard.Modular.FourthPowerUnit
 import Brocard.Modular.HalfFactorial
 import Brocard.Modular.OmittedCofactor
 import Brocard.Modular.OmittedCofactorExceptions
+import Brocard.Modular.PrimeCubicUnit
 import Brocard.Modular.ReflectedClasses
 import Brocard.Modular.RightShiftBlind
 import Brocard.Modular.RootCharacterRow

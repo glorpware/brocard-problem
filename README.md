@@ -7,6 +7,8 @@ has an evidence status.
 
 [Consecutive smooth integers with prescribed powers](docs/prescribed-smooth-neighbours.md) · [Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md)
 
+[Local square tests and factor-capacity integration](docs/research/B3-R4-H5-integration-2026-12-10.md)
+
 ## Working hypothesis
 
 Research in this repository assumes the ordinary integer abc conjecture. For every
@@ -58,6 +60,13 @@ modules, private helpers included; it finds no project axiom, and every dependen
 `propext`, `Classical.choice` or `Quot.sound`. All 279 Python tests pass.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
+On December 10, 2026 the [local-square and capacity integration](docs/research/B3-R4-H5-integration-2026-12-10.md)
+passed 300 Python tests. A separate AI referee reviewed the written proofs.
+The B3.20 module compiled individually and its five public declarations passed
+individual axiom checks. The full build stalled before the project audit;
+B3.20 therefore remains a Lean draft. The December 9 audit above describes the
+earlier revision.
+
 Seven Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
 `ShiftValuationBands`, `DependencyArithmetic`, `HeightCutoffBoundary`,
 `QuadraticLiftBudgets`, `SmoothDepthLattice` and `SmoothPellDepths`. Each compiles on its
@@ -67,6 +76,30 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 [December 8 review](docs/research-merge-2026-12-08.md).
 
 ## State
+
+- **Local squares at every prime power (B1.2, B3.16–B3.20).** The nonsquares
+  $12!+1$, $15!+1$ and $23!+1$ are squares modulo every positive modulus whose
+  prime divisors are at most $2n$. Thus the proposed universal witness interval
+  $(n,2n]$ fails even with arbitrarily high prime powers. The complete odd-prime
+  test uses both the valuation and its remaining unit: $23!+1$ passes $47^2$
+  but fails $47^3$, and $562!+1$ passes $563^2$ but fails $563^3$. Two independent
+  computations agree on all 72,576 interval-prime profiles through $n=1000$.
+  These are local-method results, not an extension of the search range.
+  [Statements, proofs and certificates](branches/B-local-power-audit.md)
+
+- **Necessary support and large prime powers in both factors (R4.6–R4.9, H5.7).**
+  For a hypothetical solution $n!/4=a(a+1)$, each factor needs at least
+  $(2e^{\gamma-1/2}-o(1))\sqrt n/\log n$ distinct primes; excluding a fixed set
+  of small primes increases the coefficient. Exact integer capacity bounds
+  preserve the assignment of the 2-block. At $n=10000$, for example, the even
+  factor needs at least 26 primes and the odd factor at least 45. The numerical
+  table checks thirteen specified indices by two methods. Separately, the
+  published search through $10^9$ and an explicit prime-product estimate give
+  the three known solutions whenever either $m-1$ or $m+1$ is 10-free. These
+  deductions are unconditional; compatible support bounds do not prove that
+  a factor pair exists.
+  [Factor-support proofs and table](branches/R-factor-support.md)
+  · [Exponent bound and 10-free classification](branches/H-bounded-exponents.md)
 
 - **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
   exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo

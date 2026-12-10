@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "repository_base_commit": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+  "indices": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    15,
+    23,
+    50,
+    100,
+    500,
+    1000,
+    10000
+  ],
+  "methods": [
+    "Eratosthenes sieve, Legendre valuations, sorted blocks, integer square root",
+    "trial factoring 2..n, cardinality dynamic programming, square comparison"
+  ],
+  "rows_sha256": "7b24190dafe86faab91338b8d17be5f195cb92e3aacfaba2d89f99e7e79fa5c5",
+  "rows": [
+    {
+      "n": 4,
+      "available_primes": 2,
+      "each_factor_min_prime_count": 1,
+      "even_factor_min_prime_count": 1,
+      "odd_factor_min_prime_count": 1,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 2
+    },
+    {
+      "n": 5,
+      "available_primes": 3,
+      "each_factor_min_prime_count": 1,
+      "even_factor_min_prime_count": 2,
+      "odd_factor_min_prime_count": 1,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 3
+    },
+    {
+      "n": 6,
+      "available_primes": 3,
+      "each_factor_min_prime_count": 2,
+      "even_factor_min_prime_count": 2,
+      "odd_factor_min_prime_count": 2,
+      "excluded_by_support_counts_alone": true,
+      "target_bit_length": 4
+    },
+    {
+      "n": 7,
+      "available_primes": 4,
+      "each_factor_min_prime_count": 2,
+      "even_factor_min_prime_count": 2,
+      "odd_factor_min_prime_count": 2,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 6
+    },
+    {
+      "n": 8,
+      "available_primes": 4,
+      "each_factor_min_prime_count": 2,
+      "even_factor_min_prime_count": 2,
+      "odd_factor_min_prime_count": 3,
+      "excluded_by_support_counts_alone": true,
+      "target_bit_length": 7
+    },
+    {
+      "n": 12,
+      "available_primes": 5,
+      "each_factor_min_prime_count": 2,
+      "even_factor_min_prime_count": 2,
+      "odd_factor_min_prime_count": 3,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 14
+    },
+    {
+      "n": 15,
+      "available_primes": 6,
+      "each_factor_min_prime_count": 3,
+      "even_factor_min_prime_count": 3,
+      "odd_factor_min_prime_count": 3,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 20
+    },
+    {
+      "n": 23,
+      "available_primes": 9,
+      "each_factor_min_prime_count": 3,
+      "even_factor_min_prime_count": 3,
+      "odd_factor_min_prime_count": 4,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 37
+    },
+    {
+      "n": 50,
+      "available_primes": 15,
+      "each_factor_min_prime_count": 3,
+      "even_factor_min_prime_count": 3,
+      "odd_factor_min_prime_count": 5,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 107
+    },
+    {
+      "n": 100,
+      "available_primes": 25,
+      "each_factor_min_prime_count": 4,
+      "even_factor_min_prime_count": 4,
+      "odd_factor_min_prime_count": 7,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 262
+    },
+    {
+      "n": 500,
+      "available_primes": 95,
+      "each_factor_min_prime_count": 8,
+      "even_factor_min_prime_count": 8,
+      "odd_factor_min_prime_count": 13,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 1883
+    },
+    {
+      "n": 1000,
+      "available_primes": 168,
+      "each_factor_min_prime_count": 10,
+      "even_factor_min_prime_count": 10,
+      "odd_factor_min_prime_count": 17,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 4264
+    },
+    {
+      "n": 10000,
+      "available_primes": 1229,
+      "each_factor_min_prime_count": 26,
+      "even_factor_min_prime_count": 26,
+      "odd_factor_min_prime_count": 45,
+      "excluded_by_support_counts_alone": false,
+      "target_bit_length": 59229
+    }
+  ]
+}

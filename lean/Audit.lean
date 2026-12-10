@@ -102,6 +102,7 @@ import Brocard
 #print axioms Brocard.LocalProbability.one_of_three_neighbors
 #print axioms Brocard.LocalProbability.same_neighbor_sign
 #print axioms Brocard.LocalProbability.wilson_square_iff
+#print axioms Brocard.LocalSquares.nonsquare_mod_prime_cube_of_nonsquare_unit
 #print axioms Brocard.LogRun.no_three_from_one
 #print axioms Brocard.LogRun.ratio_classification
 #print axioms Brocard.LowerGap.lower_square_linear
