@@ -1,0 +1,5 @@
+gcd pairs: 31125
+overlap checks: 7 windows, 130 members, 130 strict certificates
+higher Wilson digit: 369 incidences for odd primes < 1000
+reflected digit: 40 distinct reflected pairs
+exact valuation two: 7 recorded events

@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 6 |
 | derived | 112 |
-| computed | 48 |
-| heuristic | 330 |
+| computed | 49 |
+| heuristic | 345 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -828,3 +828,19 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T2.3**](branches/T-cross-field-connections.md) A Brocard solution gives a rational sum of two cubes (`formalized`) — Lean: `Brocard.double_coefficient_cube_sum` (built)
   - [**T3**](branches/T-cross-field-connections.md) Generalized factorials and orders of finite linear groups (`heuristic`)
     - [**T3.1**](branches/T-cross-field-connections.md) The rank-two order polynomial plus one is a square exactly at three (`formalized`) — Lean: `Brocard.generalLinearTwo_square_iff` (built)
+- [**V**](branches/V-shifted-factorial-independence.md) Prime overlap and independence of factorial successors (`heuristic`)
+  - [**V1**](branches/V-shifted-factorial-independence.md) Unconditional gcd and overlap bounds (`heuristic`)
+    - [**V1.1**](branches/V-shifted-factorial-independence.md) Exact gcd identity and global height bound (`heuristic`)
+    - [**V1.2**](branches/V-shifted-factorial-independence.md) Local multiplicative independence (`heuristic`)
+  - [**V2**](branches/V-shifted-factorial-independence.md) Square-class independence and kernel separation (`heuristic`)
+    - [**V2.1**](branches/V-shifted-factorial-independence.md) Private simple primes under ordinary abc (`heuristic`)
+    - [**V2.2**](branches/V-shifted-factorial-independence.md) Median argument extends the abc window to c<2 (`heuristic`)
+    - [**V2.3**](branches/V-shifted-factorial-independence.md) Shifted quadratic fields eventually never repeat under abc (`heuristic`)
+    - [**V2.4**](branches/V-shifted-factorial-independence.md) Nontrivial squarefree kernel bounds (`heuristic`)
+    - [**V2.5**](branches/V-shifted-factorial-independence.md) Kernel separation and short-window independence of nonsquares (`heuristic`)
+  - [**V3**](branches/V-shifted-factorial-independence.md) Higher Wilson digits and finite prime valuations (`heuristic`)
+    - [**V3.1**](branches/V-shifted-factorial-independence.md) Exact higher Wilson digit and reflection (`heuristic`)
+    - [**V3.2**](branches/V-shifted-factorial-independence.md) Reproduced triangular prime-valuation scan through 50000 (`computed`)
+  - [**V4**](branches/V-shifted-factorial-independence.md) Sparse prime factorizations (`heuristic`)
+    - [**V4.1**](branches/V-shifted-factorial-independence.md) p-adic logarithm support and size tradeoff (`heuristic`)
+  - [**V5**](branches/V-shifted-factorial-independence.md) Research synthesis and open parity target (`heuristic`)
