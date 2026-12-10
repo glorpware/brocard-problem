@@ -59,7 +59,7 @@ INSERT INTO "claims" VALUES('D1',1,'Continued fractions','heuristic','The fundam
 INSERT INTO "claims" VALUES('D2',2,'Simultaneous approximation','heuristic','Several solutions approximate several square roots at once.','D-approximation.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('D2.1',1,'Identity linking two solutions','heuristic','If n and n+h solve, m_{n+h}² − P_h(n) m_n² = 1 − P_h(n), P_h = (n+1)…(n+h).','D-approximation.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('D3',3,'Padé approximants','heuristic','The method behind the power-saving bound.','D-approximation.md',NULL,NULL,NULL,NULL);
-INSERT INTO "claims" VALUES('D3.1',1,'Q02: a better counting exponent for x² − 1','conjecture','Q02 (sharpened target): a specialization to x²−1 gives a counting exponent strictly below 12√2−16. The published general argument already improves on the rounded 33/34; see Remark 1.4.','D-approximation.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('D3.1',1,'Q02: a better counting exponent for x² − 1','derived','The number of Brown indices up to X is O(X^(1/2)), with 1/2 strictly below 12√2−16. The unrestricted cubic-logarithmic bound resolves this numerical target.','D-approximation.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('D4',4,'Linear forms in logarithms','heuristic','Blocked by the growing number of primes.','D-approximation.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('D5',5,'Subspace theorem','heuristic','Uniformity in the growing prime set is the obstacle.','D-approximation.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('E',6,'Algebraic and arithmetic geometry','heuristic','abc, S-units, curves and norm forms.','E-geometry.md',NULL,NULL,NULL,NULL);
@@ -1329,6 +1329,14 @@ INSERT INTO "claims" VALUES('N4.69',69,'Two integral quadratic norms for a Brown
 INSERT INTO "claims" VALUES('C5.10',10,'A seven-adic cutoff for consecutive Brown solutions','derived','For every integer n≥10^15 at least one of n!+1 and (n+1)!+1 is nonsquare, unconditionally. Together with the reported Epstein–Glickman search this would leave only the consecutive indices 4,5; the analytic bound is independent of the reported computation.','C-adjacent-factorial-squares.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C5.11',11,'Real logarithmic margin at the seven-adic cutoff','formalized','For every real n≥10^15, writing L=log n, one has 87.04 L² (L/2−log L+log(6/0.272))² < 0.93√n.','C-adjacent-factorial-squares.md','Brocard/Analytic/AdjacentSevenMargin.lean','Brocard.Analytic.adjacent_seven_log_margin','built',NULL);
 INSERT INTO "claims" VALUES('P2.2',2,'An archived first-prime reduction disagrees with the factorial residue','computed','At n=562942503673650 and first prime p=562942504864393 of partition 36892 in the May 2, 2020 revision, exact factorial input gives a passing Legendre symbol +1, while the archived update gives −1. A separate prime n+23 excludes this particular n.','P-problem.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C5.12',12,'A squared gcd bound for two factorial sides','formalized','For signed integers u≠0, v, R>1 with v(v+1)=Ru(u+1), gcd(u,v)²≤R|u|+|v|. Either signed member of each consecutive pair can be chosen.','C-brown-index-count.md','Brocard/Analytic/FactorialPairGcd.lean','Brocard.Analytic.factorial_pair_gcd_bound','built',NULL);
+INSERT INTO "claims" VALUES('C5.13',13,'Cardinality bound for aligned weighted sign vectors','formalized','Suppose K rows of signs of total nonnegative weight M agree at coordinate weight w, and each off-diagonal weighted inner product is at most E<w. Then K(w−E)≤M−E.','C-brown-index-count.md','Brocard/Analytic/WeightedSignPacking.lean','Brocard.Analytic.weighted_sign_packing','built',NULL);
+INSERT INTO "claims" VALUES('C5.14',14,'An unconditional polylogarithmic count for all Brown indices','derived','For integer N≥64 and 0≤H≤N/(10 log(2N)), the closed interval [N,N+H] contains at most 4 log N Brown indices. The unrestricted number of Brown indices up to X is O((1+log X)³), unconditionally.','C-brown-index-count.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C5.15',15,'A diameter bound for integers in two residue classes','formalized','For distinct integers of diameter at most U, in classes 0 or −1 at pairwise coprime positive moduli q and all zero at one q₀, let M=Σ log q and E=2 log U−M. If E<log q₀ then their count K satisfies K(log q₀−E)≤M−E.','C-brown-index-count.md','Brocard/Analytic/DivisorPacking.lean','Brocard.Analytic.divisor_packing','built',NULL);
+INSERT INTO "claims" VALUES('C5.16',16,'Oriented factorial sides in a common short interval','formalized','For Brown indices in [N,N+H] with N≥64 and H≤N, there are distinct signed integers in classes 0 or −1 at every prime power of N!/4, all 0 at the dyadic block, with diameter ≤4√(N!/4) exp(H log(2N)/2).','C-brown-index-count.md','Brocard/Analytic/BrownWindowData.lean','Brocard.Analytic.brown_window_data','built',NULL);
+INSERT INTO "claims" VALUES('C5.17',17,'An explicit cubic-logarithmic bound for every Brown index','formalized','For every natural X, the number of n∈[0,X] with n!+1 a perfect square is at most 10000 (floor(log₂ X)+2)³, with the natural integer logarithm defined as 0 at X=0. The bound holds without hypotheses.','C-brown-index-count.md','Brocard/Analytic/BrownPolylogCount.lean','Brocard.Analytic.brown_index_count','built',NULL);
+INSERT INTO "claims" VALUES('C5.18',18,'A cubic-logarithmic count for fixed polynomial-factorial equations','derived','Fix a rational polynomial P of degree d≥2 and nonzero rational s. The number of positive n≤X such that P(x)=s n! for an integer x is O_(P,s)((log(2X))³). For some c,C>0 depending only on P,s, at most C log N such indices lie in [N,N+cN/log N] for sufficiently large N.','C-polynomial-factorial-count.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C5.19',19,'Dyadic summation of local logarithmic counts','formalized','Suppose any finite set of indices satisfying P in [N,N+H] has size at most 8 log N when N≥64, H≤N and H log(2N)≤N/16. Then any finite set of such indices in [0,2^k] has size at most 10000(k+1)³.','C-brown-index-count.md','Brocard/Analytic/DyadicPolylogCount.lean','Brocard.Analytic.dyadic_polylog_count','built',NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -3100,6 +3108,15 @@ INSERT INTO "dependencies" VALUES('B8.33','B8.23');
 INSERT INTO "dependencies" VALUES('B8.33','N4.67');
 INSERT INTO "dependencies" VALUES('C5.10','C5.9');
 INSERT INTO "dependencies" VALUES('C5.10','C5.11');
+INSERT INTO "dependencies" VALUES('C5.14','A1.1');
+INSERT INTO "dependencies" VALUES('C5.14','C5.12');
+INSERT INTO "dependencies" VALUES('C5.14','C5.13');
+INSERT INTO "dependencies" VALUES('C5.15','C5.13');
+INSERT INTO "dependencies" VALUES('C5.16','A1.1');
+INSERT INTO "dependencies" VALUES('C5.17','C5.15');
+INSERT INTO "dependencies" VALUES('C5.17','C5.16');
+INSERT INTO "dependencies" VALUES('C5.17','C5.19');
+INSERT INTO "dependencies" VALUES('D3.1','C5.17');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -3566,6 +3583,10 @@ INSERT INTO "reviews" VALUES(531,'B8.32','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(532,'B8.33','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','An independent referee checked uniform saturation, both character signs, the growing sieve moment and the 4c boundary cost.');
 INSERT INTO "reviews" VALUES(533,'C5.10','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','Verified the two primary source statements, including parameter table and conductor parity, lattice heights, split, ramified and inert places, local sign, dependent and zero-exponent cases. Rational interval endpoint upper bound below 0.929112 versus lower bound 0.99; differentiated bound decreases.');
 INSERT INTO "reviews" VALUES(534,'P2.2','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','Confirmed both primes by trial division and Pocklington, the partition, both signs, and FLINT reciprocal from source. No claim about a missed Brown solution or evidence of which binary ran.');
+INSERT INTO "reviews" VALUES(535,'C5.14','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','Verified both pairwise bounds, the orientation, modulus product, binary digit and endpoint constants, and dyadic summation.');
+INSERT INTO "reviews" VALUES(536,'C5.18','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','Checked the change of polynomial basis, coprimality of the two determinant divisors, derivative lifting, multiplicities, signed versions and local-to-global cover.');
+INSERT INTO "reviews" VALUES(537,'C5.18','hostile-referee','passed','Second independent Codex mathematical referee','2026-12-10','Reconstructed the determinant proof including pure powers, rational coefficients, leading-coefficient losses and residue-class selection; checked the published comparison.');
+INSERT INTO "reviews" VALUES(538,'D3.1','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','Verified the implication from the cubic-logarithmic bound, the log base change, n=0, and the strict numerical comparison (33/2)²<288; no Padé-specific construction is asserted.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4994,4 +5015,6 @@ INSERT INTO "sources" VALUES(2174,'B8.32','paper','L112. M. Z. Garaev, F. Luca a
 INSERT INTO "sources" VALUES(2175,'C5.10','paper','Y. Bugeaud and M. Laurent (1996), Minoration effective de la distance p-adique entre puissances de nombres algébriques, Journal of Number Theory 61, 311–342. https://doi.org/10.1006/jnth.1996.0152','§2, Théorème 4, row ν=10 and column μ=8',1);
 INSERT INTO "sources" VALUES(2176,'C5.10','paper','O. Ramaré (2001), Approximate formulae for L(1,χ), Acta Arithmetica 100, 245–266. https://www.impan.pl/shop/publication/transaction/download/product/83550','Corollaries 1 and 3, positive field discriminant',1);
 INSERT INTO "sources" VALUES(2177,'P2.2','web','A. Epstein and J. Glickman, Brocard.cpp (May 2, 2020), revision 1a420d3c2e22904a91e328652d89e83a59c65563. https://github.com/jhg023/brocard/blob/1a420d3c2e22904a91e328652d89e83a59c65563/Brocard.cpp','Lines 45–63, 194–215, 301–319.',1);
+INSERT INTO "sources" VALUES(2178,'C5.14','paper','H. M. Bui, K. Pratt and A. Zaharescu, Power savings for counting solutions to polynomial-factorial equations, Adv. Math. 422 (2023), 109021. https://doi.org/10.1016/j.aim.2023.109021','Theorem 1.1 and Remark 1.4; comparison only.',1);
+INSERT INTO "sources" VALUES(2179,'C5.18','paper','H. M. Bui, K. Pratt and A. Zaharescu, Power savings for counting solutions to polynomial-factorial equations, Adv. Math. 422 (2023), 109021. https://doi.org/10.1016/j.aim.2023.109021','Theorem 1.1 and Remark 1.4; comparison only.',1);
 COMMIT;

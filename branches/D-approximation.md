@@ -17,9 +17,13 @@ the norm identity also gives a 2-adic proof classifying all such pairs.
 
 ## D3 Padé approximants
 
-### D3.1 Q02 (conjecture)
+### D3.1 Q02 A smaller exponent for the Brown-index count
 
-Can specialization to $x^2-1$ improve the best exponent from the published
+**Plain statement:** The number of Brown indices through $X$ is $O(X^{1/2})$, an exponent strictly below $12\sqrt2-16$.
+
+**Proof idea:** C5.17 bounds the entire solution count by a constant times $(1+\log X)^3$. Since $(1+\log X)^3=o(X^{1/2})$ and $(33/2)^2<288=(12\sqrt2)^2$, the exponent $1/2$ satisfies the original numerical target. The Padé height problem below remains a separate question about that method. [Cubic-logarithmic count](C-brown-index-count.md)
+
+**Original question.** Can specialization to $x^2-1$ improve the best exponent from the published
 Padé argument? Bui, Pratt and Zaharescu's Theorem 1.1 gives $33/34$ for
 general polynomials; Remark 1.4 already gives $12\sqrt2-16+\varepsilon$
 for sufficiently small fixed $\varepsilon>0$. The meaningful target
@@ -32,8 +36,7 @@ directions. [Source inspected](https://arxiv.org/html/2204.08423v1#S8)
 bound, sharp degree-one interval thresholds, and a reduction of the
 three-column determinant used in the counting argument. The remaining
 obstacle for maximal-order forms is control of their coefficient heights.
-These results are unconditional. They do not settle D3.1 or the Brocard
-classification. No unproved December announcement or abc assumption is used.
+These Padé results are unconditional. C5.17 subsequently settled D3.1 by the factorial divisibility argument. The Brocard classification remains open.
 
 ### D2.2 Divisibility between two solutions (heuristic)
 

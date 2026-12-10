@@ -835,3 +835,7 @@ This records a source check, not a re-verification of each published proof.
 
 - C5.9–10 use the parameter table in Bugeaud and Laurent’s Théorème 4 at 2 and 7. C5.10 also uses Ramaré’s uniform bounds for even primitive characters, including the sharper bound when the conductor is even. [Bugeaud–Laurent, §2](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=5) · [Ramaré, Corollaries 1 and 3](https://www.impan.pl/shop/publication/transaction/download/product/83550#page=4)
 - B8.32 uses the complete mixed character sum in the proof of Theorem 1 of Garaev, Luca and Shparlinski. N4.67 uses the primitive-character large sieve. The discriminant coefficient in N4.68 comes from the first smoothed prime ideal estimate of Grenié and Molteni under GRH. [Garaev–Luca–Shparlinski, §2](https://arxiv.org/pdf/math/0403422#page=5) · [Kedlaya, Theorem 16.2](https://kskedlaya.org/ant/chap-largesieve2.html) · [Grenié–Molteni, Theorem 1.1](https://arxiv.org/pdf/1312.4465#page=3)
+
+### Counting all solution indices
+
+Bui, Pratt and Zaharescu (L16) count solution indices for a fixed integral polynomial and nonzero integral multiplier. Theorem 1.1 gives exponent 33/34 and Remark 1.4 gives the refinement. C5.14 and C5.17 use an independent argument for the Brown equation. C5.18 gives a determinant argument for the polynomial count. The paper supplies the comparison in these notes. [Authors’ paper, p. 2](https://arxiv.org/pdf/2204.08423#page=2)

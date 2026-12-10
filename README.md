@@ -5,6 +5,8 @@ are the only positive integer pairs $(n,m)$ satisfying $n!+1=m^2$. This reposito
 records reformulations, computations, related problems and Lean proofs. Each claim
 has an evidence status.
 
+**Unconditional counting bound.** Let $B(X)$ count the positive integers $n\le X$ for which $n!+1$ is a square. Then $B(X)=O((1+\log X)^3)$. The bound includes every solution. In a short interval all solutions split the prime powers of one common factorial between two consecutive integers. Aligning their powers of two bounds how many such splits the interval can contain. A separate determinant proof gives the same order of growth for $P(x)=s\,n!$ with fixed rational $P$ of degree at least two, fixed nonzero rational $s$, and integral $x$. The exact list of Brown indices and unconditional finiteness remain open. [Brown-index proof and formalizations](branches/C-brown-index-count.md) · [General polynomial proof](branches/C-polynomial-factorial-count.md)
+
 The [December 10 evening review](docs/research/evening-integration-2026-12-10.md) identifies the five published research tips, reconciles the four conversation exports, and gives the scope of the combined checks.
 
 [Consecutive smooth integers with prescribed powers](docs/prescribed-smooth-neighbours.md) · [Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md) · [U1–U3 prime-support closeout and reproducibility](docs/research/U-closeout.md)
@@ -159,11 +161,11 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   [Proof and scope](branches/R-binary-interval-certificates.md) ·
   [Evidence and reproduction](docs/research/R3-binary-interval-handoff.md)
 
-- **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
+- **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The Padé counting and cluster arguments in that handoff remain proof candidates. C5.17 independently proves the global counting bound above. Full retained module and scalar outputs are committed.
 
 - **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).
 
-- **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified; the published bound remains the accepted benchmark. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
+- **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. This Padé derivation retains heuristic status. C5.17 settles the global exponent question for Brown indices, and C5.18 gives the general polynomial count. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
 
 - **Padé determinants and local zero bounds (D3).** For the square-root
   factorial products in the counting argument, a maximal-order Padé triple

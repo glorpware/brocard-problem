@@ -5,12 +5,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 315 |
+| formalized | 321 |
 | published | 15 |
-| derived | 266 |
+| derived | 269 |
 | computed | 152 |
 | heuristic | 530 |
-| conjecture | 13 |
+| conjecture | 12 |
 | refuted | 6 |
 | blocked | 21 |
 
@@ -464,13 +464,21 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.9**](branches/C-adjacent-factorial-squares.md) An effective cutoff for consecutive Brown indices (`derived`)
     - [**C5.10**](branches/C-adjacent-factorial-squares.md) A seven-adic cutoff for consecutive Brown solutions (`derived`)
     - [**C5.11**](branches/C-adjacent-factorial-squares.md) Real logarithmic margin at the seven-adic cutoff (`formalized`) — Lean: `Brocard.Analytic.adjacent_seven_log_margin` (built)
+    - [**C5.12**](branches/C-brown-index-count.md) A squared gcd bound for two factorial sides (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_gcd_bound` (built)
+    - [**C5.13**](branches/C-brown-index-count.md) Cardinality bound for aligned weighted sign vectors (`formalized`) — Lean: `Brocard.Analytic.weighted_sign_packing` (built)
+    - [**C5.14**](branches/C-brown-index-count.md) An unconditional polylogarithmic count for all Brown indices (`derived`)
+    - [**C5.15**](branches/C-brown-index-count.md) A diameter bound for integers in two residue classes (`formalized`) — Lean: `Brocard.Analytic.divisor_packing` (built)
+    - [**C5.16**](branches/C-brown-index-count.md) Oriented factorial sides in a common short interval (`formalized`) — Lean: `Brocard.Analytic.brown_window_data` (built)
+    - [**C5.17**](branches/C-brown-index-count.md) An explicit cubic-logarithmic bound for every Brown index (`formalized`) — Lean: `Brocard.Analytic.brown_index_count` (built)
+    - [**C5.18**](branches/C-polynomial-factorial-count.md) A cubic-logarithmic count for fixed polynomial-factorial equations (`derived`)
+    - [**C5.19**](branches/C-brown-index-count.md) Dyadic summation of local logarithmic counts (`formalized`) — Lean: `Brocard.Analytic.dyadic_polylog_count` (built)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)
     - [**D2.1**](branches/D-approximation.md) Identity linking two solutions (`heuristic`)
     - [**D2.2**](branches/D-approximation.md) Divisibility between two solutions (`heuristic`)
   - [**D3**](branches/D-approximation.md) Padé approximants (`heuristic`)
-    - [**D3.1**](branches/D-approximation.md) Q02: a better counting exponent for x² − 1 (`conjecture`)
+    - [**D3.1**](branches/D-approximation.md) Q02: a better counting exponent for x² − 1 (`derived`)
     - [**D3.2**](branches/D-approximation.md) A low-order Wronskian is positive (`derived`)
     - [**D3.3**](branches/D-approximation.md) A fixed-sign Wronskian for polynomial coefficients (`refuted`)
     - [**D3.4**](branches/D-approximation.md) Explicit local zero count for polynomial blocks (`derived`)
