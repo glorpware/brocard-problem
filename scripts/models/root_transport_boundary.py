@@ -7,10 +7,16 @@ with the target windows for N=135,136,137,138.  It also verifies the N=138
 witness by direct factorial divisibility.  All comparisons use integers.
 """
 
+# --- Imports --- #
 import argparse
 import json
 from math import factorial, prod
 from pathlib import Path
+
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
 WITNESS = int(
     "882419515308450591981957206434122189974382596610607397751270894620961926575"
@@ -18,6 +24,10 @@ WITNESS = int(
 )
 
 
+# --- Helpers --- #
+
+
+################################################################
 def direct_blocks(modulus: int, bound: int) -> list[int]:
     """Extract full prime-power blocks by trial dividing the actual integer."""
     remaining = modulus
@@ -34,6 +44,7 @@ def direct_blocks(modulus: int, bound: int) -> list[int]:
     return blocks
 
 
+################################################################
 def inverse(a: int, modulus: int) -> int:
     """Compute an inverse by extended Euclid rather than modular exponentiation."""
     old_r, r = a, modulus
@@ -46,6 +57,7 @@ def inverse(a: int, modulus: int) -> int:
     return old_s % modulus
 
 
+################################################################
 def minimum_by_gray(n: int) -> tuple[int, int]:
     """Enumerate all 2^omega roots exactly, using one modular update per root."""
     modulus = factorial(n) // 4
@@ -68,6 +80,7 @@ def minimum_by_gray(n: int) -> tuple[int, int]:
     return least, 1 << len(blocks)
 
 
+################################################################
 def verify_witness() -> dict[str, object]:
     """Check canonical size, target size, anchor minimality and first death."""
     product = WITNESS * (WITNESS + 1)
@@ -96,6 +109,7 @@ def verify_witness() -> dict[str, object]:
     }
 
 
+################################################################
 def scan_boundary() -> dict[str, object]:
     """Verify the two minima and all four target-window comparisons."""
     minima = {n: minimum_by_gray(n) for n in (83, 84)}
@@ -125,6 +139,10 @@ def scan_boundary() -> dict[str, object]:
     }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Run the complete boundary check and optionally save deterministic JSON."""
     parser = argparse.ArgumentParser(description=__doc__)

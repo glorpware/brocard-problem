@@ -8,6 +8,7 @@ must lie inside the primary integer-atanh certificate, checked by exact rational
 cross multiplication.  The infinite tail inequalities are stated in the report.
 """
 
+# --- Imports --- #
 import argparse
 import json
 from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN, Context, Decimal
@@ -15,28 +16,37 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
+# --- Types --- #
 Interval = tuple[Decimal, Decimal]
+# --- Configuration --- #
 PRECISION = 50
 DOWN = Context(prec=PRECISION, rounding=ROUND_FLOOR)
 UP = Context(prec=PRECISION, rounding=ROUND_CEILING)
 NEAREST = Context(prec=PRECISION, rounding=ROUND_HALF_EVEN)
 
 
+# --- Helpers --- #
+
+
+################################################################
 def number(value: int) -> Interval:
     """Embed an integer as an exact interval."""
     return Decimal(value), Decimal(value)
 
 
+################################################################
 def add(left: Interval, right: Interval) -> Interval:
     """Add intervals, rounding each endpoint outward."""
     return DOWN.add(left[0], right[0]), UP.add(left[1], right[1])
 
 
+################################################################
 def subtract(left: Interval, right: Interval) -> Interval:
     """Subtract intervals with the reversed right endpoints."""
     return DOWN.subtract(left[0], right[1]), UP.subtract(left[1], right[0])
 
 
+################################################################
 def multiply(left: Interval, right: Interval) -> Interval:
     """Multiply intervals without a sign restriction."""
     return (
@@ -45,6 +55,7 @@ def multiply(left: Interval, right: Interval) -> Interval:
     )
 
 
+################################################################
 def divide(left: Interval, right: Interval) -> Interval:
     """Divide intervals whose denominator is strictly positive."""
     if right[0] <= 0:
@@ -55,6 +66,7 @@ def divide(left: Interval, right: Interval) -> Interval:
     )
 
 
+################################################################
 def square(value: Interval) -> Interval:
     """Square a nonnegative interval with directed multiplication."""
     if value[0] < 0:
@@ -62,12 +74,14 @@ def square(value: Interval) -> Interval:
     return DOWN.multiply(value[0], value[0]), UP.multiply(value[1], value[1])
 
 
+################################################################
 def logarithm(value: int) -> Interval:
     """Enclose log(value) around its correctly rounded nearest Decimal value."""
     rounded = NEAREST.ln(Decimal(value))
     return DOWN.next_minus(rounded), UP.next_plus(rounded)
 
 
+################################################################
 def trial_primes(bound: int) -> list[int]:
     """Generate primes independently by division by preceding primes."""
     primes = [2] if bound >= 2 else []
@@ -81,6 +95,7 @@ def trial_primes(bound: int) -> list[int]:
     return primes
 
 
+################################################################
 def digit_exponent(n: int, prime: int) -> int:
     """Compute v_p(n!) from its base-p digit sum, independently of floor sums."""
     value, digit_sum = n, 0
@@ -90,6 +105,7 @@ def digit_exponent(n: int, prime: int) -> int:
     return (n - digit_sum) // (prime - 1)
 
 
+################################################################
 def sum_moments(weights: list[Interval]) -> tuple[Interval, Interval]:
     """Enclose the sums of squared and fourth-power weights."""
     second, fourth = number(0), number(0)
@@ -100,6 +116,7 @@ def sum_moments(weights: list[Interval]) -> tuple[Interval, Interval]:
     return second, fourth
 
 
+################################################################
 def moments(second: Interval, fourth: Interval) -> dict[str, Interval]:
     """Convert coefficient sums to the five reported moment quantities."""
     cumulant = multiply(number(-2), fourth)
@@ -112,6 +129,7 @@ def moments(second: Interval, fourth: Interval) -> dict[str, Interval]:
     }
 
 
+################################################################
 def tail_bounds(cutoff: int) -> tuple[Decimal, Decimal]:
     """Enclose all-integer integral upper bounds on the two infinite tails."""
     if cutoff < 3:
@@ -137,6 +155,7 @@ def tail_bounds(cutoff: int) -> tuple[Decimal, Decimal]:
     return second[1], fourth[1]
 
 
+################################################################
 def contained(value: Interval, certificate: dict[str, str], label: str) -> None:
     """Check interval containment by exact integer cross multiplication."""
     low = int(certificate["lower_numerator"])
@@ -152,11 +171,16 @@ def contained(value: Interval, certificate: dict[str, str], label: str) -> None:
             raise AssertionError(f"independent upper endpoint outside {label}")
 
 
+################################################################
 def display(values: dict[str, Interval]) -> dict[str, list[str]]:
     """Serialize exact decimal endpoints, retaining all calculated digits."""
     return {name: [str(value[0]), str(value[1])] for name, value in values.items()}
 
 
+# --- Verification --- #
+
+
+################################################################
 def verify(primary: dict[str, Any]) -> dict[str, Any]:
     """Independently check every moment and finite coupling-error enclosure."""
     data = primary["moments"]
@@ -175,7 +199,8 @@ def verify(primary: dict[str, Any]) -> dict[str, Any]:
                 multiply(number(digit_exponent(n, p) - 2 * (p == 2)), logs[p]),
                 number(n),
             )
-            for p in primes if p <= n
+            for p in primes
+            if p <= n
         ]
         result = moments(*sum_moments(weights))
         for name, value in result.items():
@@ -185,9 +210,7 @@ def verify(primary: dict[str, Any]) -> dict[str, Any]:
     weights = [divide(logs[p], number(p - 1)) for p in primes if p <= cutoff]
     second, fourth = sum_moments(weights)
     second_tail, fourth_tail = tail_bounds(cutoff)
-    contained(
-        (Decimal(0), second_tail), data["variance_tail_upper"], "variance tail"
-    )
+    contained((Decimal(0), second_tail), data["variance_tail_upper"], "variance tail")
     contained(
         (Decimal(0), fourth_tail),
         data["fourth_weight_tail_upper"],
@@ -246,6 +269,10 @@ def verify(primary: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Verify a primary certificate and write the independent interval report."""
     parser = argparse.ArgumentParser(description=__doc__)

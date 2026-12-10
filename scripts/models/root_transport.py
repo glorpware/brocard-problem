@@ -15,6 +15,7 @@ agree, not just their counts or hashes.  All arithmetic is exact.
 Usage: python scripts/models/root_transport.py --through 120 --output FILE.json
 """
 
+# --- Imports --- #
 from __future__ import annotations
 
 import argparse
@@ -26,7 +27,16 @@ from dataclasses import asdict, dataclass
 from math import factorial, gcd, isqrt, prod
 from pathlib import Path
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+
+# --- Types --- #
+
+
+################################################################
 @dataclass(frozen=True)
 class TargetResult:
     """Compact reproducible summary of every path for one target."""
@@ -43,6 +53,10 @@ class TargetResult:
     path_sha256: str
 
 
+# --- Helpers --- #
+
+
+################################################################
 def factorial_moduli(through: int) -> list[int]:
     """Build M_n recursively; indices below four are unused."""
     if through < 4:
@@ -53,6 +67,7 @@ def factorial_moduli(through: int) -> list[int]:
     return values
 
 
+################################################################
 def anchor(n: int, values: list[int]) -> int:
     """Find the least permitted anchor by exact integer comparisons."""
     if n < 4 or n >= len(values):
@@ -63,6 +78,7 @@ def anchor(n: int, values: list[int]) -> int:
     return h
 
 
+################################################################
 def legendre_blocks(h: int) -> list[int]:
     """Obtain the full prime-power blocks of h!/4 by trial primes and Legendre."""
     blocks = []
@@ -78,6 +94,7 @@ def legendre_blocks(h: int) -> list[int]:
     return blocks
 
 
+################################################################
 def crt_roots(h: int) -> tuple[int, list[int]]:
     """Method A: form all CRT subsets of the residues 0 and -1 at each block."""
     if h < 4:
@@ -95,6 +112,7 @@ def crt_roots(h: int) -> tuple[int, list[int]]:
     return modulus, roots
 
 
+################################################################
 def lifted_roots(through: int) -> Iterator[tuple[int, int, list[int]]]:
     """Method B: lift every canonical residue, with no factorization or CRT blocks.
 
@@ -136,6 +154,7 @@ def lifted_roots(through: int) -> Iterator[tuple[int, int, list[int]]]:
         yield k, modulus, roots
 
 
+################################################################
 def death_by_quotient(x: int, h: int, n: int, modulus: int) -> int:
     """Method A: return the first death index, or zero for an endpoint survivor."""
     quotient, remainder = divmod(x * (x + 1), modulus)
@@ -147,6 +166,7 @@ def death_by_quotient(x: int, h: int, n: int, modulus: int) -> int:
     return 0
 
 
+################################################################
 def death_by_modulus(x: int, h: int, n: int, values: list[int]) -> int:
     """Method B: return first failure against the complete target-step modulus."""
     product = x * (x + 1)
@@ -156,6 +176,7 @@ def death_by_modulus(x: int, h: int, n: int, values: list[int]) -> int:
     return 0
 
 
+################################################################
 def residues_digest(roots: list[int]) -> str:
     """Hash ascending decimal residues, with exactly one newline per residue."""
     digest = hashlib.sha256()
@@ -164,6 +185,7 @@ def residues_digest(roots: list[int]) -> str:
     return digest.hexdigest()
 
 
+################################################################
 def inspect_target(
     n: int,
     h: int,
@@ -218,6 +240,10 @@ def inspect_target(
     )
 
 
+# --- Computation --- #
+
+
+################################################################
 def scan(through: int) -> list[TargetResult]:
     """Run both exact methods, comparing all residues and every path."""
     values = factorial_moduli(through)
@@ -240,6 +266,7 @@ def scan(through: int) -> list[TargetResult]:
     return sorted(results, key=lambda row: row.n)
 
 
+################################################################
 def report(through: int, results: list[TargetResult]) -> dict[str, object]:
     """Build a deterministic certificate summary without timestamps or paths."""
     maximum = max(row.maximum_death_delay for row in results)
@@ -267,6 +294,10 @@ def report(through: int, results: list[TargetResult]) -> dict[str, object]:
     }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Write optional JSON and print only the aggregate findings."""
     parser = argparse.ArgumentParser(description=__doc__)

@@ -18,13 +18,19 @@ from brocard_tools.database import (
     unmet_requirements,
 )
 from brocard_tools.model import DATABASE_NAME, DUMP_NAME, Claim
-from brocard_tools.render import render_index, render_lean_audit, render_lean_root
+from brocard_tools.render import (
+    NODE_DIGEST_MAX_BYTES,
+    is_generated_digest,
+    render_index,
+    render_lean_audit,
+    render_lean_root,
+    render_node_digest,
+)
 
 # --- Configuration --- #
 
 # -- Files and limits (rules/mathematics.md) -- #
 DIGEST_MAX_BYTES = 4096
-NODE_DIGEST_MAX_BYTES = 3072
 DIGEST_MAX_DEPTH = 2
 STATEMENT_LABELS = ("Plain statement:", "Proof idea:")
 LEAN_LABEL = "Lean:"
@@ -45,6 +51,7 @@ class Finding:
     where: str
     message: str
 
+    ################################################################
     ############################################################
     def line(self) -> str:
         """Return the finding in the checker's output format."""
@@ -277,17 +284,33 @@ def check_digests(connection: sqlite3.Connection, repo: Path) -> list[Finding]:
     findings: list[Finding] = []
     digest = ai / "DIGEST.md"
     if not digest.is_file():
-        return [Finding("error", "digests", "ai/DIGEST.md", "missing")]
-    findings += _check_digest_file(digest, DIGEST_MAX_BYTES)
-    digest_text = digest.read_text(encoding="utf-8")
-    for claim in claims.values():
-        if claim.depth > DIGEST_MAX_DEPTH:
-            continue
-        expected = f"{claim.claim_id} [{claim.status}]"
-        if not re.search(rf"^{re.escape(expected)}", digest_text, flags=re.MULTILINE):
+        findings.append(Finding("error", "digests", "ai/DIGEST.md", "missing"))
+    else:
+        findings += _check_digest_file(digest, DIGEST_MAX_BYTES)
+        digest_text = digest.read_text(encoding="utf-8")
+        for claim in claims.values():
+            if claim.depth > DIGEST_MAX_DEPTH:
+                continue
+            expected = f"{claim.claim_id} [{claim.status}]"
+            if not re.search(
+                rf"^{re.escape(expected)}", digest_text, flags=re.MULTILINE
+            ):
+                findings.append(
+                    Finding(
+                        "error",
+                        "digests",
+                        "ai/DIGEST.md",
+                        f"no line starting `{expected}`",
+                    )
+                )
+    for claim_id in claims:
+        if not (ai / f"{claim_id}.md").is_file():
             findings.append(
                 Finding(
-                    "error", "digests", "ai/DIGEST.md", f"no line starting `{expected}`"
+                    "error",
+                    "digests",
+                    f"ai/{claim_id}.md",
+                    "missing; run `claims digests`",
                 )
             )
     for path in sorted(ai.glob("*.md")):
@@ -300,9 +323,21 @@ def check_digests(connection: sqlite3.Connection, repo: Path) -> list[Finding]:
                 Finding("error", "digests", f"ai/{path.name}", "belongs to no claim")
             )
             continue
-        first_line = path.read_text(encoding="utf-8").splitlines()[:1]
+        content = path.read_text(encoding="utf-8")
+        if is_generated_digest(content) and content != render_node_digest(
+            connection, owner
+        ):
+            findings.append(
+                Finding(
+                    "error",
+                    "digests",
+                    f"ai/{path.name}",
+                    "out of date; run `claims digests`",
+                )
+            )
+        first_line = content.splitlines()[:1]
         expected_start = f"id={owner.claim_id} status={owner.status}"
-        if not first_line or not first_line[0].startswith(expected_start):
+        if not first_line or first_line[0].split()[:2] != expected_start.split():
             findings.append(
                 Finding(
                     "error",

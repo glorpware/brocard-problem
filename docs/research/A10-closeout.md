@@ -2,8 +2,8 @@
 
 Date: 2026-12-10. Branch: `research/unclaimed-direction-2026-12-10`.
 Research phase closed; remaining mathematical questions are explicitly open.
-All work is confined to this branch. This handoff does not merge into main or
-promote any claim's evidence status.
+The research was conducted on this branch. Its results entered `main` in the
+[December 10 integration](branch-integration-2026-12-10.md).
 
 ## Scope and commit lineage
 

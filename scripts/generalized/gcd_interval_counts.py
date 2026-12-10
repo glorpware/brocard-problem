@@ -1,5 +1,6 @@
 """Compare exact gcd-stratum interval counts with direct integer enumeration."""
 
+# --- Imports --- #
 from __future__ import annotations
 
 import hashlib
@@ -8,7 +9,16 @@ import math
 from collections import Counter
 from itertools import product
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+
+# --- Helpers --- #
+
+
+################################################################
 def valuations(n: int) -> list[tuple[int, int]]:
     """Factor n! using trial primality and Legendre sums."""
     result = []
@@ -23,6 +33,7 @@ def valuations(n: int) -> list[tuple[int, int]]:
     return result
 
 
+################################################################
 def integer_root(x: int, k: int) -> int:
     """Return the floor kth root by bisection."""
     lo, hi = 0, 1 << ((x.bit_length() + k - 1) // k)
@@ -35,6 +46,7 @@ def integer_root(x: int, k: int) -> int:
     return lo
 
 
+################################################################
 def signed_divisors(primes: tuple[int, ...]) -> list[tuple[int, int]]:
     """Return (squarefree divisor, Moebius sign) pairs."""
     terms = [(1, 1)]
@@ -43,11 +55,16 @@ def signed_divisors(primes: tuple[int, ...]) -> list[tuple[int, int]]:
     return terms
 
 
+################################################################
 def exact_count(lo: int, hi: int, h: int, terms: list[tuple[int, int]]) -> int:
     """Evaluate inclusion-exclusion on the interval (lo, hi]."""
     return sum(sign * (hi // (h * q) - lo // (h * q)) for q, sign in terms)
 
 
+# --- Verification --- #
+
+
+################################################################
 def verify() -> dict[str, int | str]:
     """Exhaust every feasible stratum in a fixed suite of finite intervals."""
     cases = windows = strata = bases = period_windows = moment_checks = 0
@@ -82,8 +99,7 @@ def verify() -> dict[str, int | str]:
                 for (p, a), c in zip(vals, caps, strict=True)
             ]
             options = [
-                [(p ** (k * j), p**j, p) for j in range(c)]
-                + [(p**a, p**c, 1)]
+                [(p ** (k * j), p**j, p) for j in range(c)] + [(p**a, p**c, 1)]
                 for (p, a), c in zip(vals, caps, strict=True)
             ]
             seen = set()
@@ -95,7 +111,8 @@ def verify() -> dict[str, int | str]:
                 d = math.prod(v[0] for v in row)
                 h = math.prod(v[1] for v in row)
                 primes = tuple(v[2] for v in row if v[2] > 1)
-                assert d not in seen and f % d == 0
+                assert d not in seen
+                assert f % d == 0
                 seen.add(d)
                 terms = signed_divisors(primes)
                 mass = period // h
@@ -146,5 +163,6 @@ def verify() -> dict[str, int | str]:
     }
 
 
+# --- Entry point --- #
 if __name__ == "__main__":
     print(json.dumps(verify(), indent=2, sort_keys=True))

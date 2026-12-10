@@ -408,7 +408,7 @@ The positive constant $c_0-\log2$ is approximately $0.5646$;
 positivity also follows from
 $c_0=\sum_{k\ge1}\log(1+1/k)/k>\log2$.
 
-### N4.13 Auxiliary scalar inequality — Lean draft
+### N4.13 Auxiliary scalar inequality
 
 Plain statement: for every natural number $r$,
 $$(2r+5)^2\le25\cdot3^r.$$
@@ -418,8 +418,8 @@ by three times the preceding one. This supplies the scalar inequality
 used in the odd-prime threshold proof, after splitting $k$ by parity.
 
 Lean: `Brocard.GcdSpectrum.band_growth`, in
-`lean/Brocard/Side/GcdBandGrowth.lean`, is a draft source only. It has not
-been compiled or audited in this environment. It proves neither the whole
+`lean/Brocard/Side/GcdBandGrowth.lean`, passed the pinned project build
+and axiom audit. It proves neither the whole
 threshold argument nor the counting or asymptotic theorems above.
 
 ### N4.1 Reproduced computations and boundary cases

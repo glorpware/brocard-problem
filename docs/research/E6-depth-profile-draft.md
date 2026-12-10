@@ -510,29 +510,41 @@ Independent exact rational comparison, run from scripts/geometry:
 from fractions import Fraction as F
 from math import isqrt
 import elliptic_depth_scan as s
-P = (F(25,4), F(-35,8))
-def add(P,Q):
-    if P is None: return Q
-    if Q is None: return P
-    x,y=P; u,v=Q
-    if x==u and y==-v: return None
-    t=(3*x*x-36)/(2*y) if P==Q else (v-y)/(u-x)
-    xx=t*t-x-u
-    return xx,t*(x-xx)-y
-T=None
-count=0
-for r in range(1,41):
-    T=add(T,P)
-    xx=T[0]; a,b=xx.numerator,xx.denominator
-    den=isqrt(b); assert den*den==b
+
+P = (F(25, 4), F(-35, 8))
+
+
+def add(P, Q):
+    if P is None:
+        return Q
+    if Q is None:
+        return P
+    x, y = P
+    u, v = Q
+    if x == u and y == -v:
+        return None
+    t = (3 * x * x - 36) / (2 * y) if P == Q else (v - y) / (u - x)
+    xx = t * t - x - u
+    return xx, t * (x - xx) - y
+
+
+T = None
+count = 0
+for r in range(1, 41):
+    T = add(T, P)
+    xx = T[0]
+    a, b = xx.numerator, xx.denominator
+    den = isqrt(b)
+    assert den * den == b
     for p in s.primes(400):
-        if p<11: continue
-        x,z=s.x_ladder(r,p**5,p)
-        assert (x*b-z*a)%p**5==0 and not (x%p==z%p==0)
-        w=s.ward(r,p**3)
-        assert min(s.valuation(den,p),3)==(s.valuation(w,p) if w else 3)
-        count+=1
-assert count==2960
+        if p < 11:
+            continue
+        x, z = s.x_ladder(r, p**5, p)
+        assert (x * b - z * a) % p**5 == 0 and not (x % p == z % p == 0)
+        w = s.ward(r, p**3)
+        assert min(s.valuation(den, p), 3) == (s.valuation(w, p) if w else 3)
+        count += 1
+assert count == 2960
 ~~~
 
 The sieve cross-check separately used

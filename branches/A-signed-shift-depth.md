@@ -6,7 +6,7 @@ solutions, p-adic roots, finite congruences, and densities. No novelty or
 priority claim is made. The written deductions below have been self-checked
 but not independently refereed in this continuation: they retain heuristic
 registry status. The two exact computations are registered separately.
-The algebraic Lean source is an unbuilt draft. The only conjectural inputs
+Lean checks the algebraic norm identities in A10.72. The only conjectural inputs
 are B3.15 in A10.68–69 and ordinary integer abc in A10.71.
 
 Set \(T=n!+1\), \(F_{n,c}(w)=(w^2-c)^2-T\). A supported modulus has all prime
@@ -608,7 +608,7 @@ does not generally improve the original total-radical abc
 bound, and ordinary abc alone supplies no numerical cutoff.
 No number-field abc or unpublished announced statement is used.
 
-### A10.72 Algebraic norm bridge (unbuilt Lean draft)
+### A10.72 Algebraic norm bridge
 
 **Plain statement:** For integers w,c,r,T with r^2=T, the two
 identities
@@ -624,7 +624,7 @@ density, and analytic results are separate.
 
 Lean: Brocard.RootShift.signed_shift_norm, in
 [SignedShiftNorm.lean](../lean/Brocard/Arithmetic/SignedShiftNorm.lean).
-Unbuilt draft; the pinned toolchain was unavailable in this continuation.
+The declaration passed the pinned project build and axiom audit.
 
 ## Next problems and limits
 

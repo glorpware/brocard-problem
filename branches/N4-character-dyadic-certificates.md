@@ -371,15 +371,15 @@ all 8,522 assignments, including empty, through n=35
 for each sign with direct complementary-factor character tests.
 No assertion about all larger indices follows.
 
-### N4.30 Auxiliary Lean draft
+### N4.30 Factor size interval in Lean
 
 Plain statement: [Brocard/Side/CharacterDyadicSize.lean](../lean/Brocard/Side/CharacterDyadicSize.lean)
 contains the elementary natural-number endpoint implication:
 if $0<D$, $DE=H$, $L\le D\le U$, then $E<D$ implies
 $H<U^2$, and $D<E$ implies $L^2<H$.
 The multiplication-order lemmas were checked in the online
-Lean documentation. The source was not built or audited,
-and it does not formalize the character matrix or algorithms.
+Lean documentation. The declaration passed the pinned project build and axiom audit.
+The character matrix and algorithms are separate.
 
 Proof idea: Multiply the strict ordering between the two factors by the positive factor D. Bound D² using the endpoints of its interval.
 

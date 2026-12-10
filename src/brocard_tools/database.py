@@ -32,6 +32,7 @@ CLAIM_ID_PATTERN = re.compile(r"[A-Z](\d+(\.\d+)*)?")
 
 
 # -- Schema -- #
+################################################################
 def _quoted_list(values: tuple[str, ...]) -> str:
     """Return the values as a quoted SQL list for a CHECK constraint."""
     return ", ".join(f"'{value}'" for value in values)
@@ -417,6 +418,25 @@ def set_lean_state(connection: sqlite3.Connection, claim_id: str, state: str) ->
             raise ClaimsError(
                 f"{claim_id} is formalized but its build no longer passes;"
                 " change its status first"
+            )
+
+
+################################################################
+def record_failed_lean_audit(
+    connection: sqlite3.Connection, claim_id: str, reason: str
+) -> None:
+    """Revoke a build rejected by a completed audit, including any formalized status."""
+    claim = get_claim(connection, claim_id)
+    with connection:
+        if claim.status == "formalized":
+            connection.execute(
+                "UPDATE claims SET status = 'heuristic', lean_state = 'draft',"
+                " reason = ? WHERE id = ?",
+                (f"Lean audit: {reason}", claim_id),
+            )
+        else:
+            connection.execute(
+                "UPDATE claims SET lean_state = 'draft' WHERE id = ?", (claim_id,)
             )
 
 

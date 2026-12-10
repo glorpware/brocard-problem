@@ -436,7 +436,7 @@ python3 scripts/side/factorial_gcd_joint.py --local-through 2000 --pairs-through
 python3 -m pytest -q tests/test_factorial_gcd_joint.py
 ~~~
 
-### N4.18 Auxiliary scalar weight-loss inequality (Lean draft)
+### N4.18 Auxiliary scalar weight-loss inequality
 
 Plain statement: if $c\le b$ and $|s|\le1$ for real numbers $b,c,s$,
 then $|bs-cs|\le b-c$.
@@ -447,7 +447,7 @@ the deterministic loss estimate in (7) after the valuation reduction.
 
 Lean: Brocard.GcdJoint.weight_loss in
 [the auxiliary file](../lean/Brocard/Side/GcdJointWeightLoss.lean).
-This is an unbuilt source draft. It does not formalize the exponent
+The declaration passed the pinned project build and axiom audit. It does not formalize the exponent
 reduction, coupling, probability laws or analytic statements.
 
 ## Relation to Brocard and scope of verification

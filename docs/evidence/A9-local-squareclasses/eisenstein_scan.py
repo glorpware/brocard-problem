@@ -5,11 +5,21 @@ Method B: (1+sqrt(D))/2 continued quotients, parity of the norm-one denominator.
 No large convergent coordinates are needed. See the accompanying proof.
 """
 
+# --- Imports --- #
 import argparse
 import json
 from math import isqrt
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+
+# --- Helpers --- #
+
+
+################################################################
 def split_update(n: int, d: int) -> int:
     """Multiply the squarefree kernel by the squareclass of n."""
     p = 2
@@ -23,7 +33,9 @@ def split_update(n: int, d: int) -> int:
     return d
 
 
+################################################################
 def split_legendre(n: int) -> int:
+    """Compute the squarefree kernel of n! from its prime valuations."""
     d = 1
     for p in range(2, n + 1):
         if any(p % q == 0 for q in range(2, isqrt(p) + 1)):
@@ -37,6 +49,7 @@ def split_legendre(n: int) -> int:
     return d
 
 
+################################################################
 def integer_order(d: int, cap: int) -> tuple[bool | None, int]:
     """True means Eisenstein, False means an odd norm-four point exists."""
     if d in (5, 13):  # Explicit odd witnesses (3,1), (11,3).
@@ -55,6 +68,7 @@ def integer_order(d: int, cap: int) -> tuple[bool | None, int]:
     return None, cap
 
 
+################################################################
 def maximal_order(d: int, cap: int) -> tuple[bool | None, int]:
     """Track denominator parity in the different continued fraction."""
     s = isqrt(d)
@@ -65,17 +79,23 @@ def maximal_order(d: int, cap: int) -> tuple[bool | None, int]:
         old, cur = cur, (a * cur + old) % 2
         newP = a * Q - P
         numerator = d - newP * newP
-        assert numerator > 0 and numerator % Q == 0
+        assert numerator > 0
+        assert numerator % Q == 0
         P, Q = newP, numerator // Q
         if i % 2 and Q == 2:
             return cur == 0, i + 1
     return None, cap
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
+    """Run the eisenstein scan calculations and report their results."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--limit', type=int, default=68)
-    parser.add_argument('--step-cap', type=int, default=2_000_000)
+    parser.add_argument("--limit", type=int, default=68)
+    parser.add_argument("--step-cap", type=int, default=2_000_000)
     args = parser.parse_args()
     rows = []
     d = 1
@@ -88,9 +108,23 @@ def main() -> None:
         b, sb = maximal_order(d, args.step_cap)
         if a is not None and b is not None:
             assert a == b, (n, d, a, b)
-        rows.append({'n': n, 'D': d, 'integer_order': a, 'maximal_order': b, 'integer_steps': sa, 'maximal_steps': sb})
-    print(json.dumps({'range': [2, args.limit], 'step_cap': args.step_cap, 'rows': rows}, indent=2))
+        rows.append(
+            {
+                "n": n,
+                "D": d,
+                "integer_order": a,
+                "maximal_order": b,
+                "integer_steps": sa,
+                "maximal_steps": sb,
+            }
+        )
+    print(
+        json.dumps(
+            {"range": [2, args.limit], "step_cap": args.step_cap, "rows": rows},
+            indent=2,
+        )
+    )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

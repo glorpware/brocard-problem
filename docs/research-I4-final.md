@@ -118,7 +118,7 @@ The four exploratory commits preceding this handoff are:
 All were verified on the remote I4 branch before finalization.
 Native Git networking was unavailable in the finalization environment;
 GitHub's authenticated Git-data operations were used for publication.
-The branch is not merged or rebased. Main is not modified by this run.
+The finalization run preserved `main`. The [December 10 integration](research/branch-integration-2026-12-10.md) later merged the reviewed I4 branch.
 The full pinned project suite, lint/type checks and Lean build were not
 rerun in the finalization environment. The first commit's reported
 71 passing tests and AI referee record apply to that commit, not to the

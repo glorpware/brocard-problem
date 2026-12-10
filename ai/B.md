@@ -19,5 +19,5 @@ sub-digests: ai/B7.md B8.md
 B3.9–11: (D−1)/2 fixed-width coefficient; GRH logarithmic first moment c/2; individual prime ≤3(log(n!+1))². See B-witness-scales.md.
 B3.12–14: polynomial Jacobi probes, simultaneous blind spots (.13 h, Harman unread) and finite union; B-quadratic-probes.md.
 B3.15 conjecture: Dirichlet GRH, hypothesis of B3.10–11, E3.5–6, T1.12 and A10.51–52, .56, .58.
-B1.2 D all n-smooth moduli locally soluble. B3.16 refuted universal (n,2n] witness: .18 D n=12,15,23 pass every 2n-smooth modulus yet nonsquare. .17 D odd-prime test v even + square unit, otherwise first failure p^(v+1). .19 C 72576 profiles to1000; .20 h draft cubic Lean core, p47 at23 and p563 at562. B-local-power-audit.md.
+B1.2 D all n-smooth moduli locally soluble. B3.16 refuted universal (n,2n] witness: .18 D n=12,15,23 pass every 2n-smooth modulus yet nonsquare. .17 D odd-prime test v even + square unit, otherwise first failure p^(v+1). .19 C 72576 profiles to1000; .20 h Lean-checked cubic core, p47 at23 and p563 at562. B-local-power-audit.md.
 B3.1 nonsolution premise controls certificate cost, not classification.

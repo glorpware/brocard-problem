@@ -4,6 +4,7 @@ No third-party dependencies. This does not test abc or an asymptotic claim.
 Run without Python -O; output is deterministic JSON.
 """
 
+# --- Imports --- #
 import hashlib
 import json
 import math
@@ -11,19 +12,27 @@ from collections import defaultdict
 from fractions import Fraction
 from functools import cache
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+# --- Types --- #
 type Pair = tuple[int, int]
 
 
+# --- Helpers --- #
+
+
+################################################################
 def tau_by_pairs(n: int) -> int:
     """Count divisors by pairing across the square root."""
     return sum(
-        1 if j * j == n else 2
-        for j in range(1, math.isqrt(n) + 1)
-        if n % j == 0
+        1 if j * j == n else 2 for j in range(1, math.isqrt(n) + 1) if n % j == 0
     )
 
 
+################################################################
 def norm_checks() -> dict[str, int | str]:
     """Compare solution-by-target and solution-by-parameter enumerations."""
     limit, bound = 1200, 80
@@ -76,6 +85,7 @@ def norm_checks() -> dict[str, int | str]:
     }
 
 
+################################################################
 def primes_up_to(n: int) -> list[int]:
     """Return a sieve of Eratosthenes."""
     sieve = bytearray(b"\x01") * (n + 1)
@@ -86,6 +96,7 @@ def primes_up_to(n: int) -> list[int]:
     return [p for p in range(2, n + 1) if sieve[p]]
 
 
+################################################################
 def valuation(n: int, p: int) -> int:
     """Return the p-adic valuation of a positive integer."""
     e = 0
@@ -95,6 +106,7 @@ def valuation(n: int, p: int) -> int:
     return e
 
 
+################################################################
 def cube_root(n: int) -> int:
     """Return the integer floor cube root."""
     lo, hi = 0, 1 << ((n.bit_length() + 2) // 3)
@@ -107,6 +119,7 @@ def cube_root(n: int) -> int:
     return lo
 
 
+################################################################
 def progression(lo: int, hi: int, residue: int, step: int, sign: int) -> list[int]:
     """Take at most 64 consecutive progression points near the root."""
     first = lo + (residue - lo) % step
@@ -118,6 +131,7 @@ def progression(lo: int, hi: int, residue: int, step: int, sign: int) -> list[in
     return list(range(first, last + 1, step))
 
 
+################################################################
 def repeated_primes(n: int, cutoff: int, primes: list[int]) -> set[int]:
     """Find repeated primes above cutoff by trial factorization."""
     result: set[int] = set()
@@ -133,16 +147,20 @@ def repeated_primes(n: int, cutoff: int, primes: list[int]) -> set[int]:
     return result
 
 
+################################################################
 @cache
 def square_roots_mod_p2(y: int, p: int) -> tuple[int, ...]:
     """Use simple-root Hensel lifting, for odd p not dividing y."""
-    assert p > 2 and y % p
+    assert p > 2
+    assert y % p
     return tuple(
         r + p * (((y - r * r) // p) * pow(2 * r, -1, p) % p)
-        for r in range(1, p) if (r * r - y) % p == 0
+        for r in range(1, p)
+        if (r * r - y) % p == 0
     )
 
 
+################################################################
 def sieve_checks() -> dict[str, int | str]:
     """Compare trial factoring, progression roots and cofactor reconstruction."""
     nmax = 13
@@ -150,10 +168,18 @@ def sieve_checks() -> dict[str, int | str]:
     prime_set = set(primes)
     counts = dict.fromkeys(
         (
-            "shells", "candidates", "base_repeat_positions", "gap_repeat_positions",
-            "small_gap_prime_hits", "large_gap_prime_hits", "nonempty_large_tails",
-            "cofactor_cells", "cofactor_solutions", "base_prime_hits",
-        ), 0,
+            "shells",
+            "candidates",
+            "base_repeat_positions",
+            "gap_repeat_positions",
+            "small_gap_prime_hits",
+            "large_gap_prime_hits",
+            "nonempty_large_tails",
+            "cofactor_cells",
+            "cofactor_solutions",
+            "base_prime_hits",
+        ),
+        0,
     )
     digest = hashlib.sha256()
     for n in range(4, nmax + 1):
@@ -161,7 +187,8 @@ def sieve_checks() -> dict[str, int | str]:
         hmax = math.prod(p ** (valuation(f, p) // 2) for p in primes if p <= n)
         for h in sorted({1, 2 ** (valuation(f, 2) // 2), hmax}):
             y = f // (h * h)
-            assert y * h * h == f and math.isqrt(y) ** 2 != y
+            assert y * h * h == f
+            assert math.isqrt(y) ** 2 != y
             tau = math.prod(valuation(y, p) + 1 for p in primes if p <= n)
             for step in (1, 2, 6, 12, 30):
                 if n < 5 and step == 30:
@@ -170,8 +197,11 @@ def sieve_checks() -> dict[str, int | str]:
                     c = math.gcd(step, residue * residue - y)
                     q = math.gcd(step, residue)
                     for sign in (-1, 1):
-                        lo = (math.isqrt(y - 1) + 1 if sign > 0
-                              else math.isqrt((y - 1) // 4) + 1)
+                        lo = (
+                            math.isqrt(y - 1) + 1
+                            if sign > 0
+                            else math.isqrt((y - 1) // 4) + 1
+                        )
                         hi = math.isqrt(9 * y) // 2 if sign > 0 else math.isqrt(y - 1)
                         ts = progression(lo, hi, residue, step, sign)
                         if not ts:
@@ -186,11 +216,13 @@ def sieve_checks() -> dict[str, int | str]:
                         z = max(n, cube_root(v))
                         # Method A: trial factor each value; record every prime hit.
                         base = {
-                            (t, p) for t in ts
+                            (t, p)
+                            for t in ts
                             for p in repeated_primes(t // q, n, primes)
                         }
                         all_gap = {
-                            (t, p) for t, d in zip(ts, vs, strict=True)
+                            (t, p)
+                            for t, d in zip(ts, vs, strict=True)
                             for p in repeated_primes(d, n, primes)
                         }
                         # Method B, base: solve linear congruences in the AP index.
@@ -257,24 +289,50 @@ def sieve_checks() -> dict[str, int | str]:
                         counts["nonempty_large_tails"] += bool(large)
                         counts["cofactor_cells"] += cells
                         counts["cofactor_solutions"] += norm_solutions
-                        row = [n, h, step, residue, c, q, sign, ts, z,
-                               sorted(base), sorted(small), sorted(large),
-                               norm_solutions]
+                        row = [
+                            n,
+                            h,
+                            step,
+                            residue,
+                            c,
+                            q,
+                            sign,
+                            ts,
+                            z,
+                            sorted(base),
+                            sorted(small),
+                            sorted(large),
+                            norm_solutions,
+                        ]
                         line = json.dumps(row, separators=(",", ":"))
                         digest.update((line + "\n").encode())
-    return {"n_min": 4, "n_max": nmax, **counts,
-            "comparison_stream_sha256": digest.hexdigest()}
+    return {
+        "n_min": 4,
+        "n_max": nmax,
+        **counts,
+        "comparison_stream_sha256": digest.hexdigest(),
+    }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Print the full finite evidence, with no floating-point acceptance tests."""
-    print(json.dumps({
-        "quadratic_norm": norm_checks(),
-        "factorial_progressions": sieve_checks(),
-        "scope": (
-            "Exact finite counts and inequalities only; no abc or asymptotic test."
-        ),
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "quadratic_norm": norm_checks(),
+                "factorial_progressions": sieve_checks(),
+                "scope": (
+                    "Exact finite counts and inequalities only; "
+                    "no abc or asymptotic test."
+                ),
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -325,7 +325,7 @@ separate from this numerical check.
     python3 scripts/arithmetic/pollack_companion_check.py --limit 100000 > /tmp/a10-companion.json
     cmp /tmp/a10-companion.json docs/data/a10-pollack-companion.json
 
-### A10.96 Lean draft of the signed algebraic bridge
+### A10.96 Signed algebraic bridge in Lean
 
 Plain statement: if a prime $q\le n$ makes both signed radicands
 nonsquares in ZMod q, no square can occur at the given signed shift
@@ -335,8 +335,8 @@ Proof idea: unpack the witness, install the primality instance and apply
 A10.1. Lean: Brocard.RootShift.signed_square_excluded_of_witness in
 lean/Brocard/Arithmetic/SignedPollackBridge.lean. This is only an
 algebraic implication, not a formalization of Pollack or Tatuzawa.
-The pinned Lean toolchain is unavailable at closeout; the file is
-unbuilt and unaudited and remains draft/heuristic.
+The declaration passed the pinned project build and axiom audit. The claim retains
+its `heuristic` status.
 
 ## Evidence and integration
 

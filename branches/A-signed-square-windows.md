@@ -145,7 +145,8 @@ using \(\log2<25/36\). The left side is positive, so squaring proves
 
 **Lean:** `Brocard.Chebotarev.quadratic_gap_cutoff` in
 [QuadraticGapCutoff.lean](../lean/Brocard/Arithmetic/QuadraticGapCutoff.lean).
-This is a scalar statement, independent of GRH and of number fields.
+This scalar statement is independent of GRH and of number fields. It passed
+the pinned project build and axiom audit.
 
 ### A10.54 Two finite signed scans and eight prime-power corrections
 
@@ -398,5 +399,5 @@ are coprime to $(4u)^2$.
 
 **Lean:** The declaration
 `Brocard.RootShift.signed_shift_budget` proves this divisibility
-only. See the [verification record](../docs/research/A10-verification.md)
-for the targeted audit and the incomplete full build.
+only. It passed the pinned project build and axiom audit. The earlier
+[targeted audit](../docs/research/A10-verification.md) records its individual axioms.

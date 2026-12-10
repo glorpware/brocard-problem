@@ -14,7 +14,7 @@ rows; it is not a claim of novelty for character sieves.
 
 All conclusions are unconditional; abc is not invoked. The written
 arguments await independent hostile-referee review. The finite
-comparison is separately computed; the Lean source is draft.
+comparison is separately computed. Lean checks the cancellation step in N4.35.
 
 ## N4.31 Higher-order signed equations
 
@@ -358,16 +358,15 @@ This scan is not an extension of the repository's much larger
 ordinary square search. Its object is the certificate method
 and the observed dimensions of its assignment space.
 
-### N4.35 Auxiliary Lean draft
+### N4.35 Multiplier cancellation in Lean
 
 Plain statement: [CharacterLifting.lean](../lean/Brocard/Side/CharacterLifting.lean)
 states the scalar cancellation step
 $\operatorname{ModEq}_{2d}(ad,bd)\iff
 \operatorname{ModEq}_2(a,b)$ for $d\ne0$.
 The online Mathlib declaration Nat.ModEq.mul_right_cancel_iff'
-was inspected. The draft is not a formalization of (1)–(6).
-Lean 4.24.0 and lake were unavailable; it was not built
-or axiom-audited.
+was inspected. The cancellation step passed the pinned project build and
+axiom audit. Equations (1)–(6) have separate written arguments.
 
 Proof idea: Cancel the common nonzero right factor d in the two products and in the modulus using the natural-number congruence cancellation lemma.
 

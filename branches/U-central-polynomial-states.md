@@ -482,7 +482,7 @@ independent bounded-radius prime list):
     g++ -O3 -std=c++17 scripts/modular/u2_signblind.cpp -o /tmp/u2sign
     /tmp/u2sign 100000 64 > /tmp/u2sign.csv
     python scripts/modular/u2_summarize.py /tmp/u2tri.csv /tmp/u2sign.csv
-    python scripts/modular/u2_radius_scan.py
+    uv run --frozen --extra research python scripts/modular/u2_radius_scan.py
     python scripts/modular/u2_radius_verify.py docs/data/u2-radius-cert.json
 
 Both C++ programs use unsigned 128-bit multiplication for large

@@ -4,6 +4,7 @@ The target window is strict: x(x+1)<N!/4 for nonsolution candidates.
 Run without -O (the assertions check the exact arithmetic and agreement).
 """
 
+# --- Imports --- #
 from __future__ import annotations
 
 import argparse
@@ -15,7 +16,16 @@ from math import factorial, isqrt, prod
 from pathlib import Path
 from typing import Any
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+
+# --- Helpers --- #
+
+
+################################################################
 def blocks_legendre(n: int) -> list[int]:
     """Extract the prime-power blocks using Legendre valuations."""
     blocks = []
@@ -30,6 +40,7 @@ def blocks_legendre(n: int) -> list[int]:
     return blocks
 
 
+################################################################
 def subset_sums(weights: list[int], modulus: int) -> list[int]:
     """Enumerate all modular subset sums."""
     residues = [0]
@@ -38,6 +49,7 @@ def subset_sums(weights: list[int], modulus: int) -> list[int]:
     return residues
 
 
+################################################################
 def min_sum(n: int, cap: int) -> int:
     """Method A: negative CRT idempotents and circular two-sum."""
     blocks = blocks_legendre(n)
@@ -57,10 +69,12 @@ def min_sum(n: int, cap: int) -> int:
         i = bisect_right(b, m - x)
         if i < len(b):
             best = min(best, x + b[i] - m)
-    assert 0 < best < m and best * (best + 1) % m == 0
+    assert 0 < best < m
+    assert best * (best + 1) % m == 0
     return best
 
 
+################################################################
 def blocks_direct(n: int) -> list[int]:
     """Factor the integer factorial directly, without Legendre's formula."""
     m = factorial(n) // 4
@@ -76,6 +90,7 @@ def blocks_direct(n: int) -> list[int]:
     return blocks
 
 
+################################################################
 def roots_by_lifting(blocks: list[int]) -> tuple[int, list[int]]:
     """Enumerate the canonical roots over pairwise coprime blocks."""
     mod, roots = 1, [0]
@@ -86,6 +101,7 @@ def roots_by_lifting(blocks: list[int]) -> tuple[int, list[int]]:
     return mod, roots
 
 
+################################################################
 def min_mixed(n: int, cap: int) -> int:
     """Method B: mixed-radix CRT lifting and a quotient-coordinate successor."""
     blocks = blocks_direct(n)
@@ -103,10 +119,12 @@ def min_mixed(n: int, cap: int) -> int:
         k = b[i] - z if i < len(b) else b[0] - z + v
         best = min(best, x + u * k)
     assert u * v == factorial(n) // 4
-    assert 0 < best < u * v and best * (best + 1) % (u * v) == 0
+    assert 0 < best < u * v
+    assert best * (best + 1) % (u * v) == 0
     return best
 
 
+################################################################
 def minima_through(last_index: int, cap: int) -> dict[int, int]:
     """Cross-check every exact minimum through the given modulus index."""
     if last_index < 4 or cap < 2:
@@ -122,6 +140,7 @@ def minima_through(last_index: int, cap: int) -> dict[int, int]:
     return minima
 
 
+################################################################
 def target_rows(minima: dict[int, int]) -> list[dict[str, Any]]:
     """Find the first empty strict survivor set, including at solution targets."""
     last_index = max(minima)
@@ -158,13 +177,16 @@ def target_rows(minima: dict[int, int]) -> list[dict[str, Any]]:
         if s > h:
             x = minima[s - 1]
             t = x * (x + 1)
-            assert 0 < x < factorial(h) // 4 and t < m
-            assert t % (factorial(s - 1) // 4) == 0 and t % (factorial(s) // 4) != 0
+            assert 0 < x < factorial(h) // 4
+            assert t < m
+            assert t % (factorial(s - 1) // 4) == 0
+            assert t % (factorial(s) // 4) != 0
             row["witness"] = str(x)
         rows.append(row)
     return rows
 
 
+################################################################
 def result_for(minima: dict[int, int]) -> dict[str, Any]:
     """Assemble the complete minima and target records."""
     return {
@@ -174,6 +196,7 @@ def result_for(minima: dict[int, int]) -> dict[str, Any]:
     }
 
 
+################################################################
 def summarize(result: dict[str, Any]) -> dict[str, Any]:
     """Summarize the exact computation and hash its canonical JSON."""
     records: list[dict[str, Any]] = []
@@ -207,6 +230,10 @@ def summarize(result: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Run the exact scan and write the full evidence record."""
     parser = argparse.ArgumentParser(description=__doc__)

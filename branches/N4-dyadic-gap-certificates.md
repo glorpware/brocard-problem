@@ -272,7 +272,7 @@ for $4\le n\le40$ checks the capped depth against the C++ table.
 The test also checks odd ceiling square roots and empty-set handling.
 The two scans make no floating-point decisions.
 
-### N4.24 Scalar bound auxiliary Lean draft
+### N4.24 Auxiliary scalar bound in Lean
 
 Plain statement: The file lean/Brocard/Side/GcdDyadicTarget.lean contains the simple
 natural-number inequality used for the target $d h^2\le(d a)^2$,
@@ -282,7 +282,8 @@ of the complete arithmetic reductions or computations.
 
 Proof idea: Squaring preserves the order of natural numbers. Multiply by d and use d ≤ d².
 
-Lean: `Brocard.GcdDyadic.target_le_square`.
+Lean: `Brocard.GcdDyadic.target_le_square` passed the pinned project build and
+axiom audit.
 
 ## Scope, overlap and next steps
 
@@ -311,9 +312,8 @@ No independent subagent/hostile-referee interface or pinned Lean
 environment was available in this continuation. The workspace-level
 AGENTS and mathematics-rule files referred to by the repository were
 also unavailable; the repository's AGENTS and existing claim schema
-were followed. The written results remain heuristic in the registry,
-and N4.24 remains draft. The full repository suite, Lean build and
-axiom audit were not rerun. The GitHub connector supplies the source
+were followed. The written results remain heuristic in the registry. The original
+continuation did not run the full repository suite or Lean audit. The GitHub connector supplies the source
 reads and non-force branch update; the locally executed code and
 tables are matched by Git blob hash. Other research branches and main
 are left unchanged.

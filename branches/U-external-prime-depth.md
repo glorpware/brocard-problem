@@ -269,7 +269,10 @@ This compares prime bases, not the sizes of the moduli.
 
 ## Definitions and proof-source scope
 
-### U1.1 Exact complementary tail (Lean draft)
+The five registered Lean declarations below passed the pinned project build and
+axiom audit. Their registry status remains `heuristic`.
+
+### U1.1 Exact complementary tail
 
 **Plain statement:** For $p=n+k+1$ prime put $T=(p-1)\cdots(p-k)$.
 Then $p\nmid T$ and $TF_n=D:=T-1+pW_p$ exactly over the integers.
@@ -279,7 +282,7 @@ factors in the tail is a multiple of $p$.
 
 **Lean:** [complementary_factorial_defect](../lean/Brocard/Modular/ComplementaryFactorialDefect.lean).
 
-### U1.2 Transport by a unit (Lean draft)
+### U1.2 Transport by a unit
 
 **Plain statement:** In a commutative ring, if $D=FT$ with $T$ a unit,
 $F$ is square exactly when $TD$ is square.
@@ -314,7 +317,7 @@ $$
 the integer carry before reducing. For odd $k$ the carry is $-F_k/p$.
 [All higher terms](../docs/research/U-wilson-tails.md#4-all-order-tail-expansion)
 
-### U1.9 Singular first digit (Lean draft)
+### U1.9 Singular first digit
 
 **Plain statement:** If $p\mid F$ but $p^2\nmid F$ for prime $p$, a
 natural number $F$ cannot be square.
@@ -323,7 +326,7 @@ natural number $F$ cannot be square.
 
 **Lean:** [prime_square_singular_obstruction](../lean/Brocard/Modular/PrimeSquareSingularObstruction.lean).
 
-### U1.10 Pairing the central factors (Lean draft)
+### U1.10 Pairing the central factors
 
 **Plain statement:** For $a,r\ge0$, $p=2(a+r)+1$, even without primality,
 
@@ -336,7 +339,7 @@ increasing the lower endpoint by one to keep the center fixed.
 
 **Lean:** [reflected_factorial_product](../lean/Brocard/Modular/ReflectedFactorialProduct.lean).
 
-### U1.16 Simultaneous vanishing (Lean draft)
+### U1.16 Simultaneous vanishing
 
 **Plain statement:** In a commutative ring where two is a unit,
 $G-1=Q(F-1)$ implies $F=G=0$ iff $F+G=0$ and $Q=1$.

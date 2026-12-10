@@ -4,6 +4,7 @@ This implementation does not import the first certificate or use
 Fraction or floating point. The analytic inputs are shared.
 """
 
+# --- Imports --- #
 from __future__ import annotations
 
 import argparse
@@ -15,23 +16,30 @@ from functools import cache
 from math import isqrt
 from pathlib import Path
 
+# --- Configuration --- #
 SCALE = 10**18
 OLD_SCALE = 10**12
 N0 = 10**9
 KS = (1, 10, 100, 1000, 5000, 10000, 14450, 20000, 28900)
 
 
+# --- Helpers --- #
+
+
+################################################################
 def require(condition: bool, message: str) -> None:
     """Keep every certificate check enabled under Python -O."""
     if not condition:
         raise ArithmeticError(message)
 
 
+################################################################
 def ceil_div(a: int, b: int) -> int:
     """Return the upward-rounded quotient for a positive denominator."""
     return -(-a // b)
 
 
+################################################################
 @cache
 def reduced_log(a: int, b: int) -> tuple[int, int]:
     """Enclose log(a/b) on a 10^18 grid for 1 <= a/b <= 2.
@@ -53,6 +61,7 @@ def reduced_log(a: int, b: int) -> tuple[int, int]:
     return lo, hi + ceil_div(2 * pu, 81)
 
 
+################################################################
 @cache
 def log_int(n: int) -> tuple[int, int]:
     """Use binary range reduction and the independent logarithm enclosure."""
@@ -63,6 +72,7 @@ def log_int(n: int) -> tuple[int, int]:
     return lo + j * lo2, hi + j * hi2
 
 
+################################################################
 def primes_to(limit: int) -> list[int]:
     """Generate primes by trial division, rather than a sieve."""
     primes: list[int] = []
@@ -72,6 +82,7 @@ def primes_to(limit: int) -> list[int]:
     return primes
 
 
+################################################################
 def harmonic(k: int) -> tuple[int, int]:
     """Enclose the harmonic sum with termwise directed rounding."""
     return (
@@ -80,6 +91,7 @@ def harmonic(k: int) -> tuple[int, int]:
     )
 
 
+################################################################
 def height() -> tuple[int, int]:
     """Enclose the height lower-bound expression at n=10^9."""
     l10, u10 = log_int(10)
@@ -90,10 +102,11 @@ def height() -> tuple[int, int]:
     )
 
 
+################################################################
 def capacity(k: int) -> tuple[int, int]:
     """Enclose B_k = (1+2e-8) H_k - .99 k/(k+1)."""
-    require(N0 >= (k + 1)**2, "square-root cutoff domain")
-    require(N0 >= 32768 * (k + 1), "Chebyshev lower-bound domain")
+    require((k + 1) ** 2 <= N0, "square-root cutoff domain")
+    require(32768 * (k + 1) <= N0, "Chebyshev lower-bound domain")
     hl, hu = harmonic(k)
     a, b = 99 * k * SCALE, 100 * (k + 1)
     return (
@@ -102,6 +115,7 @@ def capacity(k: int) -> tuple[int, int]:
     )
 
 
+################################################################
 def check_tail_identities() -> int:
     """Compare complete prime exponent profiles, including cutoff endpoints."""
     primes = primes_to(1000)
@@ -126,6 +140,7 @@ def check_tail_identities() -> int:
     return cases
 
 
+################################################################
 def check_uniform_constants() -> None:
     """Verify ELC3's inequalities with independently rounded logarithms."""
     l2, u2 = log_int(2)
@@ -151,6 +166,10 @@ def check_uniform_constants() -> None:
     require(1000 * isqrt(N0) > 32768 * 911, "y >= 32768")
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Compare the independently certified counts and original lower margins."""
     parser = argparse.ArgumentParser(description=__doc__)

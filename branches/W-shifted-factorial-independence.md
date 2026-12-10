@@ -205,7 +205,7 @@ proves valuation one. A zero quotient alone does not prove a square.
 
 This is preserved as the session's derivation. Other agents have
 developed the same topic further in
-[U1](https://github.com/glorpware/brocard-problem/blob/main/branches/U-external-prime-depth.md).
+[U1](U-external-prime-depth.md).
 No separate priority claim is made; their more extensive treatment
 should be preferred during integration.
 

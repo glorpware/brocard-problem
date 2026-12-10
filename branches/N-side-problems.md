@@ -198,12 +198,12 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
   moment product, sharp quadratic range g ≤ n²/25, uniform smooth-number
   comparison, and Dickman profile for every fixed polynomial gcd window.
   [Definitions, proofs and evidence](N4-factorial-gcd-spectrum.md).
-- N4.13: auxiliary scalar inequality supplied as an unbuilt Lean draft.
+- N4.13: Lean checks the auxiliary scalar inequality.
 - N4.4, N4.14–N4.16 (heuristic, written proofs awaiting independent referee):
   joint limit of logarithmic shift size and gcd, negative mixed covariance,
   positive analytic signed density, and an independent conditional sign law
   in small-gcd windows. N4.17 (computed): exact local moments and all
-  gcd/ratio records through n=24. N4.18: unbuilt scalar Lean draft.
+  gcd/ratio records through n=24. N4.18: Lean checks the scalar weight-loss inequality.
   [Joint-law continuation](N4-factorial-gcd-joint-law.md). Neither the count
   nor the limit results decide whether t = 1 occurs.
 - N4.19–N4.20 and N4.22 (heuristic; written proofs awaiting independent
@@ -212,27 +212,26 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
   exclusion. N4.21 (computed): depth strictly below the available
   modulus exponent for every n=9..180. N4.23 (computed): 1,056
   matching residue queries through n=70, giving all-gcd exclusion
-  windows. N4.24: auxiliary unbuilt Lean draft.
+  windows. N4.24: Lean checks the scalar target bound.
   [Dyadic-gap continuation](N4-dyadic-gap-certificates.md).
 - N4.25–N4.28 (heuristic; written proofs awaiting independent review):
   sign-preserving character-affine decomposition, local digit criterion,
   reduced dyadic MITM and signed size-family endpoints. N4.29 (computed):
   dual scan through 1200 leaves only 4, 5, 7 after the size filter; N4.30
-  is an unbuilt auxiliary Lean draft. The finite projected-rank observation
+  gives a Lean-checked factor size bound. The finite projected-rank observation
   is not an asymptotic theorem.
   [Character-dyadic continuation](N4-character-dyadic-certificates.md).
 - N4.31–N4.33 (heuristic; written proofs awaiting independent review):
   signed higher-order character equations, recursive binary lifting and a
   free-column capacity bound at every fixed precision. N4.34 (computed):
   two exact paths through n=2000 leave only 4, 5, 7 after full dyadic checks;
-  at most two simultaneous cores in the combined lift. N4.35 is an unbuilt
-  Lean draft. [Character-lifting continuation](N4-character-lifting.md).
+  at most two simultaneous cores in the combined lift. Lean checks multiplier cancellation in N4.35. [Character-lifting continuation](N4-character-lifting.md).
 - N4.36–N4.39 (heuristic; written proofs awaiting independent review):
   reciprocity rank and kernel projection, small-conductor terminal-row
   obstruction, two-way CRT reconstruction and eventual fixed-block modulus
   dominance. N4.40 (computed): dual scan through 3000, 3378 signed cores;
   only the trivial congruence candidate survives at every n=8..3000.
-  N4.41 is an unbuilt Lean draft. [Structural continuation](N4-structural-character-crt.md).
+  Lean checks the small-side inequality in N4.41. [Structural continuation](N4-structural-character-crt.md).
   [Final research record](../docs/research-N4-final-2026-12-10.md).
 - N4.42–N4.44 (heuristic; written proofs awaiting independent review):
   uniform terminal-prime signatures in moving power-of-two progressions,

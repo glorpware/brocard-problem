@@ -9,6 +9,7 @@ The rational scalar certificate checks arithmetic in the written Chebotarev
 argument. It does not establish GRH or the analytic theorem being applied.
 """
 
+# --- Imports --- #
 from __future__ import annotations
 
 import argparse
@@ -20,11 +21,20 @@ from collections.abc import Sequence
 from fractions import Fraction
 from math import factorial, isqrt
 from pathlib import Path
-from typing import Any
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
+
+# --- Types --- #
 WitnessRow = tuple[int, int]
 
 
+# --- Helpers --- #
+
+
+################################################################
 def primes_up_to(limit: int) -> list[int]:
     """List all primes through an inclusive bound using Eratosthenes."""
     if limit < 2:
@@ -40,6 +50,10 @@ def primes_up_to(limit: int) -> list[int]:
     return [value for value, prime in enumerate(flags) if prime]
 
 
+# --- Computation --- #
+
+
+################################################################
 def scan(limit: int, witness_limit: int) -> list[WitnessRow]:
     """Find the least odd prime witness for each eligible exceptional prime."""
     if limit < 0:
@@ -64,12 +78,14 @@ def scan(limit: int, witness_limit: int) -> list[WitnessRow]:
     return rows
 
 
+################################################################
 def canonical_rows(rows: Sequence[WitnessRow]) -> bytes:
     """Serialize complete rows as ASCII p,q lines, ascending in p, no header."""
     return "".join(f"{p},{q}\n" for p, q in rows).encode("ascii")
 
 
-def scalar_certificate() -> dict[str, Any]:
+################################################################
+def scalar_certificate() -> dict[str, object]:
     """Check the exact polynomial arithmetic used at the analytic cutoff."""
     # Q(t)=P(t)+(t*t+3*t)/64; coefficients are ordered from constant up.
     p = (Fraction(22), Fraction(55, 6), Fraction(5, 6))
@@ -97,6 +113,7 @@ def scalar_certificate() -> dict[str, Any]:
     }
 
 
+################################################################
 def small_windows() -> list[list[int]]:
     """Directly check all close lower-square representations with n below 32."""
     solutions = []
@@ -112,6 +129,10 @@ def small_windows() -> list[list[int]]:
     return solutions
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main(argv: Sequence[str] | None = None) -> None:
     """Run exact certificates and optionally compare the independent program."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -127,7 +148,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         parser.error(str(exc))
     raw = canonical_rows(rows)
     histogram = Counter(q for _, q in rows)
-    report: dict[str, Any] = {
+    report: dict[str, object] = {
         "claims": ["A10.41", "A10.42", "A10.43"],
         "method_a": "Eratosthenes primality and Euler quadratic characters",
         "prime_limit_inclusive": args.limit,

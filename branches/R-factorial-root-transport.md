@@ -23,7 +23,7 @@ The finite minimum is a two-method computation. The explicit counterexample has
 a separate Lean statement. This does not resolve the Brocard conjecture.
 
 This branch concerns transport along the factorial index. The separate
-[`research/conditional-brocard-synthesis` branch](https://github.com/glorpware/brocard-problem/tree/ca43da34fe7b078b2551b5497f142c7e048567dc)
+[prime-prefix study](R-prime-prefix-roots.md)
 studies prime-prefix roots in R3.19–R3.24; those identifiers are reserved there.
 The new claims here therefore start at R3.25. The abc inequality R3.27 formalizes
 a supporting argument already used by that branch; it is not a new analytic

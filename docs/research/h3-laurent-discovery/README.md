@@ -1,7 +1,6 @@
 # Exploratory multiplier discovery
 
-These files preserve the original research search implementation, not
-a trusted verifier or a production API. GMP floating-point Gram–Schmidt
+These scripts implement the original exploratory search. Its [source snapshot](https://github.com/glorpware/brocard-problem/tree/4923dcf6c0d3a8c0576574222ce15b2a18232c10/docs/research/h3-laurent-discovery) identifies the files used for the published run. GMP floating-point Gram–Schmidt
 and integer row operations generate candidate multipliers; exact rational
 bounds and the two replay methods separately certify selected candidates.
 
