@@ -127,3 +127,4 @@ T3 [heuristic] GL orders
 U [heuristic] reflections
 U1 [heuristic] ai/U1.md
 U2 [heuristic] ai/U2.md
+U3 [heuristic] ai/U3.md

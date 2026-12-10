@@ -8,9 +8,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 6 |
 | derived | 121 |
-| computed | 56 |
-| heuristic | 348 |
-| conjecture | 10 |
+| computed | 58 |
+| heuristic | 356 |
+| conjecture | 11 |
 | refuted | 1 |
 | blocked | 21 |
 
@@ -863,3 +863,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**U2.12**](branches/U-central-polynomial-states.md) Growing midpoint windows: unconditional and Dirichlet GRH (`heuristic`)
     - [**U2.13**](branches/U-central-polynomial-states.md) Finite sign-independent midpoint witness comparison (`computed`)
     - [**U2.14**](branches/U-central-polynomial-states.md) Prime-sum incompatibility graph limitation (`heuristic`)
+  - [**U3**](branches/U-correlated-prime-witnesses.md) Correlated unary witnesses and Gaussian squareclasses (`heuristic`)
+    - [**U3.1**](branches/U-correlated-prime-witnesses.md) Gaussian squareclasses and both prime classes (`heuristic`)
+    - [**U3.2**](branches/U-correlated-prime-witnesses.md) Exact local CRT correlations for lower witnesses (`heuristic`)
+    - [**U3.3**](branches/U-correlated-prime-witnesses.md) Uniform local decorrelation of comparable radii (`heuristic`)
+    - [**U3.4**](branches/U-correlated-prime-witnesses.md) Exact 49-pair local correlation table (`computed`)
+    - [**U3.5**](branches/U-correlated-prime-witnesses.md) Quarter-density unary certification in polynomial windows under GRH (`heuristic`)
+    - [**U3.6**](branches/U-correlated-prime-witnesses.md) Averaged twisted prime-tuple hypothesis (`conjecture`)
+    - [**U3.7**](branches/U-correlated-prime-witnesses.md) Conditional density-one and Poisson witness laws (`heuristic`)
+    - [**U3.8**](branches/U-correlated-prime-witnesses.md) Unavoidable prime-gap barrier to universal logarithmic windows (`heuristic`)
+    - [**U3.9**](branches/U-correlated-prime-witnesses.md) Finite classification through one million via both prime classes (`computed`)
+    - [**U3.10**](branches/U-correlated-prime-witnesses.md) Lifted harmonic moment collisions and discriminant precision (`heuristic`)

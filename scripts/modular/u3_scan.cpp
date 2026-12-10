@@ -1,0 +1,21 @@
+// Both prime classes, both reflected endpoints. Euler/normalized vs Jacobi/unscaled.
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <iostream>
+#include <fstream>
+#include <stdexcept>
+#include <vector>
+using U=uint64_t;using W=__uint128_t;
+struct Mod{U p,inv; explicit Mod(U q):p(q),inv(UINT64_MAX/q){} U mul(U a,U b)const{U t=a*b,k=W(t)*inv>>64,v=t-k*p;return v>=p?v-p:v;} U pow(U a,U b)const{U x=1;while(b){if(b&1)x=mul(x,a);a=mul(a,a);b>>=1;}return x;} bool neg(U a)const{return pow(a%p,(p-1)/2)==p-1;}};
+int jac(U a,U b){int s=1;a%=b;while(a){while(!(a&1)){a>>=1;if(b%8==3||b%8==5)s=-s;}if(a%4==3&&b%4==3)s=-s;U t=b%a;b=a;a=t;}return b==1?s:0;}
+bool trial(U p){for(U d=3;d*d<=p;d+=2)if(p%d==0)return false;return true;}
+int main(int argc,char**argv){U N=argc>1?std::stoull(argv[1]):1000000,R=argc>2?std::stoull(argv[2]):128;if(N<4||N>1000000||R<1||R>256)throw std::invalid_argument("range");U lim=2*(N+R)+1;std::vector<bool> sieve(lim+1,true);for(U q=2;q*q<=lim;++q)if(sieve[q])for(U j=q*q;j<=lim;j+=q)sieve[j]=false;
+using A=std::array<uint16_t,4>;std::vector<A> first(N+1);for(auto&v:first)v.fill(UINT16_MAX);std::vector<U> opp(N+1),hits(N+1);U tests[2][2]={},cert[2][2]={},actualchecks=0,primes=0;
+for(U p=3;p<=lim;p+=2){if(sieve[p]!=trial(p))throw std::runtime_error("primality");if(!sieve[p])continue;++primes;U h=(p-1)/2,rr=std::min(R,h-1);if(!rr)continue;Mod mod(p);U i=1,cl=p%4==1?0:1;if(cl==0){U g=2;while(jac(g,p)!=-1)++g;i=mod.pow(g,(p-1)/4);if(mod.mul(i,i)!=p-1)throw std::runtime_error("root");}
+std::vector<U> f;if(p<=20000){f.assign(p,1);for(U k=1;k<p;++k)f[k]=mod.mul(f[k-1],k);}
+U z=1,L=1,t=1;for(U r=1;r<=rr;++r){z=mod.mul(mod.mul(z,2*r-1),(p+1)/2);L=mod.mul(L,2*r-1);t=mod.mul(t,2);if(mod.mul(z,t)!=L)throw std::runtime_error("normalization");U it=mod.mul(i,t),iL=mod.mul(i,L),iz=mod.mul(i,z);bool e[2]={mod.neg(mod.mul(z,(z+i)%p))&&mod.neg(mod.mul(z,(z+p-i)%p)),mod.neg((1+iz)%p)&&mod.neg((1+p-iz)%p)};bool j[2]={jac(mod.mul(L,(L+it)%p),p)==-1&&jac(mod.mul(L,(L+p-it)%p),p)==-1,jac(mod.mul(t,(t+iL)%p),p)==-1&&jac(mod.mul(t,(t+p-iL)%p),p)==-1};for(U side=0;side<2;++side){U n=side?h+r:h-r;if(n<4||n>N)continue;++tests[cl][side];++opp[n];if(e[side]!=j[side])throw std::runtime_error("characters disagree");if(!f.empty()){U x=f[n];U a=side?mod.mul(x,t):mod.mul(x,L),b=side?iL:it;if(a!=b&&a!=p-b)throw std::runtime_error("actual factorial sign");bool k=mod.neg((1+x)%p)&&mod.neg((1+p-x)%p);if(k!=e[side])throw std::runtime_error("direct factorial");++actualchecks;}if(e[side]){if(n==4||n==5||n==7)throw std::runtime_error("known solution");++cert[cl][side];++hits[n];first[n][2*cl+side]=std::min(first[n][2*cl+side],uint16_t(r));}}}}
+std::cout<<"N="<<N<<" R="<<R<<" primes="<<primes<<" direct_checks="<<actualchecks<<'\n';for(U c=0;c<2;++c)for(U s=0;s<2;++s)std::cout<<"pmod4="<<(c?3:1)<<" side="<<s<<" tests="<<tests[c][s]<<" cert="<<cert[c][s]<<'\n';
+for(U r=1;r<=R;r*=2){U a=0,b=0,both=0,l=0,u=0,all=0;for(U n=4;n<=N;++n){bool p1=std::min(first[n][0],first[n][1])<=r,p3=std::min(first[n][2],first[n][3])<=r;a+=p1;b+=p3;both+=p1&&p3;all+=p1||p3;l+=std::min(first[n][0],first[n][2])<=r;u+=std::min(first[n][1],first[n][3])<=r;}std::cout<<"radius="<<r<<" p1="<<a<<" p3="<<b<<" both="<<both<<" union="<<all<<" lower="<<l<<" upper="<<u<<'\n';}
+U remain=0,maxfirst=0;std::vector<U> misses;U mean=0,second=0,opportunities=0;for(U n=4;n<=N;++n){U f=*std::min_element(first[n].begin(),first[n].end());if(f==UINT16_MAX){++remain;if(misses.size()<20)misses.push_back(n);}else maxfirst=std::max(maxfirst,f);mean+=hits[n];second+=hits[n]*hits[n];opportunities+=opp[n];}if(argc>3){std::ofstream out(argv[3]);if(!out)throw std::runtime_error("certificate file");out<<"n,p,r,side\n";for(U n=4;n<=N;++n){auto it=std::min_element(first[n].begin(),first[n].end());U r=*it;if(r==UINT16_MAX){out<<n<<",0,0,-\n";continue;}U side=(it-first[n].begin())%2,p=side?2*(n-r)+1:2*(n+r)+1;out<<n<<','<<p<<','<<r<<','<<(side?'U':'L')<<'\n';if(r==maxfirst)std::cerr<<"max radius n="<<n<<" p="<<p<<" side="<<(side?'U':'L')<<'\n';}}
+std::cout<<"remaining="<<remain<<" max_first_radius="<<maxfirst<<" witness_total="<<mean<<" witness_second_total="<<second<<" opportunities="<<opportunities<<" first_misses=";for(U n:misses)std::cout<<n<<',';std::cout<<'\n';}

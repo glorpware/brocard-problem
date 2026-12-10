@@ -858,6 +858,17 @@ INSERT INTO "claims" VALUES('U2.11',11,'Exact individual fixed-radius lower witn
 INSERT INTO "claims" VALUES('U2.12',12,'Growing midpoint windows: unconditional and Dirichlet GRH','heuristic','The individual lower tests for 2≤r≤H certify (1/4+o(1))HX/log X indices in [X,2X] for H=floor(log log X/log log log X). Under standard Dirichlet GRH, H=floor(log X/256) gives liminf certified fraction ≥1/2048 using p=2(n+r)+1. No independence of prime pairs assumed.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('U2.13',13,'Finite sign-independent midpoint witness comparison','computed','For 4≤n≤100000, 1≤r≤64, p=3 mod 4 and p>2r+1, dual-method scan yields 285334 certificates at 95221 distinct indices; lower 78742, upper 77311. Not a new global cutoff.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('U2.14',14,'Prime-sum incompatibility graph limitation','heuristic','The odd progression n=1 mod 3 is an independent set of relative density 1/3 even in the maximal reflected-prime graph. Every finite anchor set has a positive-density CRT progression with no prime-sum edges to anchors; unary exclusions are essential.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3',3,'Correlated unary witnesses and Gaussian squareclasses','heuristic','Extend U2 to both prime residue classes, exact local correlations, wider window density bounds, finite classification and lifted harmonic states.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.1',1,'Gaussian squareclasses and both prime classes','heuristic','For p>2r+1, z=L_r/2^r, i=1 when p=3 mod 4 or i²=−1 when p=1 mod 4, the lower and upper sign-independent tests are χ(z(z±i))=−1 both and χ(1±iz)=−1 both. For r≥4 in p=1 mod 4 the three independent Gaussian squareclasses give relative endpoint density 1/4, intersection 1/8, union 3/8. Small radii classified separately.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.2',2,'Exact local CRT correlations for lower witnesses','heuristic','For same-parity r,s≥2 the joint conditional acceptance of the four characters among locally prime-admissible classes is a rational 16-term Fourier expansion with local factors 1,0,−χ(±2(s−r))/(q−2),−1/(q−2). This is not a prime-pair theorem.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.3',3,'Uniform local decorrelation of comparable radii','heuristic','For distinct same-parity r,s in [H,2H), H≥3, |α_rs−1/16|≤15/[16(H−1)]. For fixed k admissible radii joint local probability is 4^−k+O_k(H^−1/2). Assuming ordinary abc through U2.6 the respective errors decay exponentially in H; no prime-tuple independence asserted.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.4',4,'Exact 49-pair local correlation table','computed','All same-parity pairs 2≤r<s≤16: α=0 at (2,4),(2,10),(2,16), maximum 39767543/265116321 at (2,6); exact rational CRT calculations, factorization comparison and small-modulus enumeration. Not actual prime counts.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.5',5,'Quarter-density unary certification in polynomial windows under GRH','heuristic','Assume ordinary Dirichlet GRH. For H=floor(X^(1/3)), lower p=3 mod 4 sign-independent witnesses at 2≤r≤H certify liminf at least 1/4 of X≤n<2X via uniform single-prime character estimates and L1 short-interval prime counts. All-prime variant additionally assumes Dedekind GRH for U3.1 fields. Wider window than U2.12.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.6',6,'Averaged twisted prime-tuple hypothesis','conjecture','For fixed k, each of 4^k character products, distinct admissible same-parity radii H≤r<2H, H=floor(log² X) or floor(λ log X), summed absolute deviations of weighted prime-tuple counts from X S(2r) β_r,ε/log^k X are o(X H^k/log^k X). Exact definitions and exceptional-prime exclusions in U3 note. Additional unproved hypothesis, not implied by GRH or ordinary fixed-shift HL.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.7',7,'Conditional density-one and Poisson witness laws','heuristic','Under U3.6 and U3.3, factorial moments of the lower p=3 mod 4 witness count in [H,2H) are asymptotic to (H/(4 log X))^k. For H=floor(log² X), k≤2 suffice for density-one exclusion; for H=floor(λ log X), all fixed k imply Poisson(λ/4). Not unconditional.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.8',8,'Unavoidable prime-gap barrier to universal logarithmic windows','heuristic','For every fixed C>0 infinitely many n have no prime with |p−(2n+1)|≤2C log n, by unbounded normalized prime gaps. Hence no such fixed window of reflected prime tests can reject every large index. Does not imply solutions at those indices.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.9',9,'Finite classification through one million via both prime classes','computed','For 4≤n≤1000000, both prime classes and 1≤r≤256 with p>2r+1, 76226749 endpoint decisions, 19080374 certificates, 999994 individual exclusions independently verified; exactly 4,5,7 remain. Exhaustive scan maximum first radius 180 uniquely at n=158315, p=316991. Generated per-index CSV SHA256 recorded.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U3.10',10,'Lifted harmonic moment collisions and discriminant precision','heuristic','For p odd prime, factorial and t harmonic moment equalities modulo p^j at x,x+d<p (1≤t<p), force p^(jt)|Res(Q_d−1,Q_d''); doubled exponent for even non-reflected gap. Mixed precision f(x)=0 mod p² and f''(x)=0 mod p already implies p²|Disc(f). No single-solution implication.','U-correlated-prime-witnesses.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -944,6 +955,8 @@ INSERT INTO "computations" VALUES(136,'U2.8','r=28,30,32,34,38; all primes via s
 INSERT INTO "computations" VALUES(137,'U2.9','1≤r≤256, 2r+1<p≤1000000, correct p mod 4','Exact integer central constants reduced modulo p²; sieve primes.','Incremental normalized odd product modulo p²; SymPy primes; compare complete hit lists.','docs/data/u2-radius.json; three hits, neither endpoint initially singular, no transfer at depth 3.','2026-12-10');
 INSERT INTO "computations" VALUES(138,'U2.10','All odd primes p≤200000, 0≤n<p','Forward factorial residues modulo p², compute signed digits and sums.','Half factorial plus central polynomial products, divided difference; trial division checks sieve primes.','docs/data/u2-triangle.json; complete unsigned singular rows agree; CSV SHA256 included.','2026-12-10');
 INSERT INTO "computations" VALUES(139,'U2.13','4≤n≤100000, 1≤r≤64, p=3 mod 4, p>2r+1','Direct factorial residues; Euler tests for both signs.','Normalized central odd products; binary Jacobi test; trial division versus sieve.','docs/data/u2-signblind.json; every individual test agrees; CSV SHA256 included.','2026-12-10');
+INSERT INTO "computations" VALUES(140,'U3.4','2≤r<s≤16, r=s mod 2; 49 pairs','Exact rational Fourier/CRT product using quadratic character-sum identities; SymPy factors.','GNU factor complete factor lists, deterministic primality range; direct local enumeration q≤1000 and full CRT at (2,4), M=9345.','docs/data/u3-correlations.json; three zero pairs, maximum at (2,6); no prime-pair claim.','2026-12-10');
+INSERT INTO "computations" VALUES(141,'U3.9','4≤n≤1000000; both prime classes; 1≤r≤256; p>2r+1','C++ Euler criterion with normalized central product; sieve primes.','C++ Jacobi reciprocity with unscaled factors and trial primes; actual factorial tables p≤20000; independent Python exact integer verifier checks one witness per n.','docs/data/u3-million.json; 999994 independently verified exclusions; 4,5,7 known squares; max first radius 180.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1721,6 +1734,21 @@ INSERT INTO "dependencies" VALUES('U2.11','U2.1');
 INSERT INTO "dependencies" VALUES('U2.12','U2.11');
 INSERT INTO "dependencies" VALUES('U2.13','U2.11');
 INSERT INTO "dependencies" VALUES('U2.14','U1.18');
+INSERT INTO "dependencies" VALUES('U3.1','U2.1');
+INSERT INTO "dependencies" VALUES('U3.1','U2.11');
+INSERT INTO "dependencies" VALUES('U3.2','U2.11');
+INSERT INTO "dependencies" VALUES('U3.3','U3.2');
+INSERT INTO "dependencies" VALUES('U3.3','U2.6');
+INSERT INTO "dependencies" VALUES('U3.4','U3.2');
+INSERT INTO "dependencies" VALUES('U3.4','U3.3');
+INSERT INTO "dependencies" VALUES('U3.5','U2.12');
+INSERT INTO "dependencies" VALUES('U3.5','U3.1');
+INSERT INTO "dependencies" VALUES('U3.6','U3.2');
+INSERT INTO "dependencies" VALUES('U3.7','U3.3');
+INSERT INTO "dependencies" VALUES('U3.7','U3.6');
+INSERT INTO "dependencies" VALUES('U3.9','U3.1');
+INSERT INTO "dependencies" VALUES('U3.10','U2.4');
+INSERT INTO "dependencies" VALUES('U3.10','U2.5');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -2611,4 +2639,15 @@ INSERT INTO "sources" VALUES(1404,'U2.12','web','Julia Brandes, Analytic Number 
 INSERT INTO "sources" VALUES(1405,'U2.12','paper','Montgomery and Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge, 2007','Theorem 13.7, Dirichlet-GRH prime-character estimate',1);
 INSERT INTO "sources" VALUES(1406,'U2.13','script','scripts/modular/u2_signblind.cpp','Euler criterion versus binary Jacobi',1);
 INSERT INTO "sources" VALUES(1407,'U2.13','dataset','docs/data/u2-signblind.json','Coverage table and CSV digest',1);
+INSERT INTO "sources" VALUES(1408,'U3.1','paper','Chebotarev density theorem; Fiorilli and Jouve, Distribution of Frobenius elements in families of Galois extensions, https://arxiv.org/abs/2001.05428','Introduction; equation (2) also used for effective conditional version',1);
+INSERT INTO "sources" VALUES(1409,'U3.3','paper','Lidl–Niederreiter, Finite Fields, Theorem 5.41; https://doi.org/10.1007/s11139-024-00888-5','Lemma 2.1, Weil multiplicative-character bound',1);
+INSERT INTO "sources" VALUES(1410,'U3.4','script','scripts/modular/u3_correlations.py','Exact fractions, complete factor comparison and local enumeration',1);
+INSERT INTO "sources" VALUES(1411,'U3.4','dataset','docs/data/u3-correlations.json','49 exact pair probabilities',1);
+INSERT INTO "sources" VALUES(1412,'U3.5','paper','D. Koukoulopoulos, Primes in short arithmetic progressions, Int. J. Number Theory 11 (2015), 1499–1521, https://dms.umontreal.ca/~koukoulo/documents/publications/shortaps.pdf','Theorem 1.1 and unconditional zero-density exponent discussion, p. 2',1);
+INSERT INTO "sources" VALUES(1413,'U3.5','paper','D. Fiorilli and F. Jouve, https://arxiv.org/abs/2001.05428','Equation (2), effective Chebotarev under Dedekind GRH',1);
+INSERT INTO "sources" VALUES(1414,'U3.7','paper','Gallagher singular-series averaging; V. Kuperberg, https://doi.org/10.1093/qmath/haad030','Abstract; fixed-k Gallagher moment framework; stronger twist explicitly assumed here',1);
+INSERT INTO "sources" VALUES(1415,'U3.8','paper','Ford, Green, Konyagin, Tao, Large gaps between consecutive prime numbers, https://doi.org/10.4007/annals.2016.183.3.4','Introduction, Westzynthius''s theorem',1);
+INSERT INTO "sources" VALUES(1416,'U3.9','script','scripts/modular/u3_scan.cpp','Exhaustive two-method scan and certificate generation',1);
+INSERT INTO "sources" VALUES(1417,'U3.9','script','scripts/modular/u3_verify.py','Independent per-index exact certificate verification',1);
+INSERT INTO "sources" VALUES(1418,'U3.9','dataset','docs/data/u3-million.json','Full coverage and SHA256 certificate hash',1);
 COMMIT;

@@ -1,0 +1,153 @@
+{
+  "max_index": 1000000,
+  "max_radius": 256,
+  "odd_primes_enumerated": 148971,
+  "actual_factorial_checks": 1130455,
+  "opportunities": 76226749,
+  "successful_incidences": 19080374,
+  "witness_second_total": 383021012,
+  "verified_exclusions": 999994,
+  "missing": [
+    4,
+    5,
+    7
+  ],
+  "max_first_radius": 180,
+  "at_max": [
+    {
+      "n": 158315,
+      "p": 316991,
+      "side": "L",
+      "L_mod_p": 62649,
+      "t_mod_p": 130236
+    }
+  ],
+  "certificate_sha256": "ca5e9b1e229c3e735961cde1f39db4e39436fb04e7f60fbebad84cc017b4a5c1",
+  "methods": "Euler/normalized vs Jacobi/unscaled; independent exact integer Python certificate verifier",
+  "by_class_side": [
+    {
+      "p_mod4": 1,
+      "side": "L",
+      "tests": 19046862,
+      "certificates": 4800817
+    },
+    {
+      "p_mod4": 1,
+      "side": "U",
+      "tests": 19042278,
+      "certificates": 4761608
+    },
+    {
+      "p_mod4": 3,
+      "side": "L",
+      "tests": 19070801,
+      "certificates": 4786792
+    },
+    {
+      "p_mod4": 3,
+      "side": "U",
+      "tests": 19066808,
+      "certificates": 4731157
+    }
+  ],
+  "coverage_columns": [
+    "radius",
+    "p1",
+    "p3",
+    "both",
+    "union",
+    "lower",
+    "upper"
+  ],
+  "coverage": [
+    [
+      1,
+      37246,
+      55898,
+      0,
+      93144,
+      55854,
+      37290
+    ],
+    [
+      2,
+      111780,
+      74528,
+      8103,
+      178205,
+      111719,
+      74589
+    ],
+    [
+      4,
+      180020,
+      123827,
+      21752,
+      282095,
+      195134,
+      107823
+    ],
+    [
+      8,
+      297029,
+      251656,
+      72886,
+      475799,
+      311564,
+      235802
+    ],
+    [
+      16,
+      486765,
+      452103,
+      218259,
+      720609,
+      497893,
+      441341
+    ],
+    [
+      32,
+      727035,
+      708144,
+      514600,
+      920579,
+      732505,
+      701691
+    ],
+    [
+      64,
+      922649,
+      917230,
+      846358,
+      993521,
+      924180,
+      915159
+    ],
+    [
+      128,
+      993720,
+      993199,
+      986979,
+      999940,
+      993780,
+      992922
+    ],
+    [
+      256,
+      999951,
+      999951,
+      999908,
+      999994,
+      999957,
+      999925
+    ]
+  ],
+  "control_100000_r64": {
+    "p1": 95468,
+    "p3": 95221,
+    "both": 90922,
+    "union": 99767,
+    "lower": 95630,
+    "upper": 95082
+  }
+}
