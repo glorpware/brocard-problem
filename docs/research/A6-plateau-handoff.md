@@ -1,5 +1,11 @@
 # A6 Pell class-number plateaus: result, evidence, and reproduction
 
+**Subsequent expansion:** A6.45–56 are documented in the
+[expanded handoff](A6-plateau-expansion-handoff.md). That work adds an
+imaginary-mirror sufficient family, exact valuation obstructions at `n=11,15`,
+and ramified towers at primes at least five. The results and original
+divisibility-only outcomes recorded below are preserved.
+
 ## Branch and base
 
 - Repository: `glorpware/brocard-problem`.

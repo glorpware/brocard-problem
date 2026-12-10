@@ -6,6 +6,13 @@ precomputed fundamental Pell unit. A class number in a hypothesis is certified
 by enumeration of reduced primitive forms; it is not reconstructed from the
 coefficient being tested.
 
+The subsequent [mirror-field expansion](A-pell-structural-plateaus.md)
+and [exact-valuation and multiprime expansion](A-pell-multiprime-plateaus.md)
+add A6.45–56. They preserve the results below, resolve the earlier inconclusive
+outcomes at `n=11,15` with exact valuation obstructions, and provide further
+independent sufficient families. See the
+[expanded handoff](../docs/research/A6-plateau-expansion-handoff.md).
+
 The useful families are recognized from the squarefree kernel of a factorial,
 one congruence, and one equality of independently calculated class numbers:
 
@@ -90,10 +97,13 @@ No asymptotic $O(\log n)$ estimate is substituted for this inequality in the
 worked exclusions below. All data needed for $D,s,u,v,c,B$ are obtained from
 integer factorial arithmetic and the recurrence for $T_j$.
 
-## A6.41 Theorem: the dyadic family (derived)
+### A6.41 Theorem: the dyadic family (derived)
 
-**Statement.** If $n\ge12$, $D\equiv3\pmod8$, and
+**Plain statement:** If $n\ge12$, $D\equiv3\pmod8$, and
 $h^+(16D)=h^+(4D)$, then $n!+1$ is not a square.
+
+**Proof idea:** The initial equality forces rank two. The norm equation
+modulo eight forces depth two, whose finite order exceeds the Chebyshev cap.
 
 **Proof of the plateau.** Since $2\mid4D$, the character at two is zero.
 The initial class-number ratio is $2/r_2$. Equality therefore forces
@@ -122,10 +132,14 @@ divisibility $t_{2^u}\mid k$. This proves the statement. $\square$
 In this family $D\equiv3\pmod4$, so $f_0=1$, and the relevant absolute
 conductors are $1,2,4,8$. A norm-minus-one unit is impossible modulo four.
 
-## A6.42 Theorem: the ramified triadic family (derived)
+### A6.42 Theorem: the ramified triadic family (derived)
 
-**Statement.** If $n\ge15$, $D\equiv3\pmod9$, and
+**Plain statement:** If $n\ge15$, $D\equiv3\pmod9$, and
 $h^+(36D)=h^+(4D)$, then $n!+1$ is not a square.
+
+**Proof idea:** The initial equality forces rank three. The first ramified
+cubic coefficient has exactly one factor of three because `D/3=1 mod 3`,
+giving an order that exceeds the finite cap.
 
 **Proof of the plateau.** The prime three is ramified in $K_D$, because
 $D$ is squarefree and $3\mid D$. Thus $\chi_{4D}(3)=0$, and the initial
@@ -157,7 +171,13 @@ a factorial counterexample to that depth criterion is given below. It
 refutes the weakened depth assertion, not the nonsquare theorem with its
 stated hypotheses.
 
-## A6.40 Elementary uniform comparison with the finite Pell cap (derived)
+### A6.40 Elementary uniform comparison with the finite Pell cap (derived)
+
+**Plain statement:** For `n>=4`, the cap is less than `n`; moreover
+`2^(u-1)>n` for `n>=12` and `3^v>n` for `n>=15`.
+
+**Proof idea:** Bertrand's theorem bounds the factorial squarefree kernel
+from below, and elementary valuation growth proves the explicit thresholds.
 
 These bounds are deliberately coarse; their role is to prove that every
 member of the displayed sufficient-condition families is excluded.

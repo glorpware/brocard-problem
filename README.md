@@ -62,6 +62,24 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Expanded Pell plateaus and exact valuations (A6.45–56).** An imaginary
+  mirror-field class number now supplies an independent sufficient condition:
+  if $n!=Ds^2$, $D\not\equiv6\pmod9$, and
+  $3\nmid h(\mathbb Q(\sqrt{-3D}))$, every member with $n\ge24$ is excluded.
+  The proof handles the conductor-two unit index and the ramified case at
+  three; sharper residue cases have thresholds 15 and 18. Exact coefficient
+  valuations also exclude the previous divisibility-only survivors $n=11,15$.
+  At every ramified prime $p\ge5$, an initial class-number equality gives a
+  depth-one tower, with a uniform sufficient threshold $n\ge4p$ and one-order
+  genus-bound tests. Independent enumerations agree on 2,514,254 imaginary
+  forms and 1,960,861 real states; all particular exclusions use exact finite
+  comparisons or exact valuation contradictions. The written deductions passed
+  independent AI review. Infinitude and unrestricted coverage remain open;
+  the auxiliary Lean source is unbuilt. No known search range is extended.
+  [Mirror theorem](branches/A-pell-structural-plateaus.md)
+  · [Exact valuations and further towers](branches/A-pell-multiprime-plateaus.md)
+  · [Expanded evidence and reproduction](docs/research/A6-plateau-expansion-handoff.md).
+
 - **Independent Pell class-number plateaus (A6.40–44).** Two unconditional
   sufficient conditions exclude a factorial index using class numbers counted
   without first computing a Pell unit or regulator. For $n\ge12$, the conditions

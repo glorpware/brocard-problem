@@ -94,3 +94,12 @@ $D\equiv3\pmod8$ or $D\equiv3\pmod9$. The latter treats ramification at three
 explicitly. Complete reduced-form certificates supply examples without first
 calculating a Pell unit or regulator. The initial equality alone is not the
 plateau: $n=12$, $D=231$ gives the triadic sequence $8,8,24,24$.
+
+**Expansion, A6.45–56.** An
+[imaginary mirror class-number condition](A-pell-structural-plateaus.md)
+forces a triadic plateau by level two, with the maximal-order conductor and
+ramified exception checked. The
+[exact valuation signature and additional towers](A-pell-multiprime-plateaus.md)
+also detect excessive depth and cross-prime rank conflicts, resolving the old
+finite survivors `n=11,15`. The latter extension requires fundamental-generator
+data from class numbers; it cannot use an arbitrary uncalibrated global unit.

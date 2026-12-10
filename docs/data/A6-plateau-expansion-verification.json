@@ -1,0 +1,101 @@
+{
+  "factorial_indices": 47,
+  "method": "middle-coefficient factor sieve; Cipolla roots; direct two-step orbits",
+  "mirror_exclusions": [
+    9,
+    20,
+    21,
+    22,
+    24,
+    25,
+    29,
+    30,
+    31,
+    32,
+    38,
+    39,
+    41,
+    42,
+    45,
+    50
+  ],
+  "mirror_fields": 44,
+  "positive_definite_forms": 2514254,
+  "ramified_exclusions": [
+    [
+      15,
+      5
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      24,
+      7
+    ],
+    [
+      25,
+      7
+    ],
+    [
+      26,
+      7
+    ],
+    [
+      30,
+      5
+    ],
+    [
+      31,
+      5
+    ],
+    [
+      32,
+      5
+    ],
+    [
+      34,
+      5
+    ],
+    [
+      35,
+      7
+    ],
+    [
+      35,
+      11
+    ],
+    [
+      38,
+      7
+    ],
+    [
+      38,
+      11
+    ],
+    [
+      39,
+      7
+    ],
+    [
+      39,
+      11
+    ]
+  ],
+  "real_orders": 42,
+  "real_reduced_states": 1960861,
+  "rejected_corruptions": [
+    "wrong_imaginary_class_number",
+    "wrong_imaginary_form_hash",
+    "wrong_absolute_conductor",
+    "omitted_real_cycle",
+    "ramified_residue_exception_ignored",
+    "wrong_height_cap"
+  ],
+  "status": "verified"
+}

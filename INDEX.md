@@ -6,12 +6,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 298 |
-| published | 11 |
-| derived | 223 |
-| computed | 128 |
+| published | 12 |
+| derived | 229 |
+| computed | 130 |
 | heuristic | 506 |
 | conjecture | 12 |
-| refuted | 3 |
+| refuted | 6 |
 | blocked | 21 |
 
 ## Tree
@@ -88,6 +88,18 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.42**](branches/A-pell-class-number-plateaus.md) Unconditional ramified triadic early-plateau sufficient family (`derived`)
     - [**A6.43**](branches/A-pell-class-number-plateaus.md) Independent reduced-form certificates for 85 Pell tower orders (`computed`)
     - [**A6.44**](branches/A-pell-class-number-plateaus.md) Initial ramified class-number equality forces depth one (`refuted`)
+    - [**A6.45**](branches/A-pell-structural-plateaus.md) Published quadratic mirror criterion and primitive local three-adic regulator (`published`)
+    - [**A6.46**](branches/A-pell-structural-plateaus.md) Mirror class number forces an early integer-order triadic plateau (`derived`)
+    - [**A6.47**](branches/A-pell-structural-plateaus.md) Unconditional factorial sufficient family from a three-free imaginary mirror class number (`derived`)
+    - [**A6.48**](branches/A-pell-multiprime-plateaus.md) Exact Pell coefficient valuations and rank compatibility (`derived`)
+    - [**A6.49**](branches/A-pell-multiprime-plateaus.md) Late mixed-conductor class-number growth is an exact coefficient obstruction (`derived`)
+    - [**A6.50**](branches/A-pell-multiprime-plateaus.md) Every ramified prime at least five gives a depth-one sufficient family (`derived`)
+    - [**A6.51**](branches/A-pell-multiprime-plateaus.md) One-order and genus-bound certificates for early Pell plateaus (`derived`)
+    - [**A6.52**](branches/A-pell-structural-plateaus.md) Independent mirror and ramified-tower census for factorial indices four through fifty (`computed`)
+    - [**A6.53**](branches/A-pell-multiprime-plateaus.md) Exact valuation replay resolves the previously inconclusive indices eleven and fifteen (`computed`)
+    - [**A6.54**](branches/A-pell-structural-plateaus.md) Maximal-order mirror depths and ranks transfer unchanged through conductor two (`refuted`)
+    - [**A6.55**](branches/A-pell-structural-plateaus.md) A three-free mirror class number forces triadic depth at most two without a residue exception (`refuted`)
+    - [**A6.56**](branches/A-pell-structural-plateaus.md) Genus-minimal base narrow class number forces an initial dyadic plateau (`refuted`)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)
