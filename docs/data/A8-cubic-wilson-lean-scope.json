@@ -1,0 +1,27 @@
+{
+  "scope": "Only the two declarations in CubicWilsonObstruction.lean; no full repository build.",
+  "source_file": "/workspace/scratch/79dd810f655b/CubicWilsonObstruction.lean",
+  "source_sha256": "e1ac62a63d0e4a110b6891c4b33776afebfce23a251255f6b360c23c6ec3c0af",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "cache_command": "lake exe cache get Mathlib/NumberTheory/Wilson.lean Mathlib/Tactic/LinearCombination.lean",
+  "cache_files": 1747,
+  "compile_command": "lake env lean /workspace/scratch/79dd810f655b/CubicWilsonObstruction.lean",
+  "compile_exit_code": 0,
+  "compile_output": "",
+  "audit_command": "lake env lean /workspace/scratch/79dd810f655b/a8-lean-scope/CubicWilsonObstructionAudit.lean",
+  "audit_exit_code": 0,
+  "audit_output": "'Brocard.OddCapacity.cubic_wilson_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Brocard.OddCapacity.cubic_wilson_factorial_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_project_build_run": false,
+  "claim_status_promoted": false,
+  "repository_source_file": "lean/Brocard/Arithmetic/CubicWilsonObstruction.lean",
+  "repository_source_sha256_matches": true,
+  "registry_status": "heuristic",
+  "registry_lean_state": "draft"
+}

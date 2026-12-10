@@ -16,3 +16,4 @@ C: R3.33 strict frontier N<=290, dual exact minima s<=170; first delay6 at N213,
 C: R3.38 explicit delay8 at N1527 (h843, survives850, dies851), restricted 8-list discovery and independent CRT check; no minimality. h: .39 Wilson top-prime window H!< (n-H)/24, n-H>n/2 => min(x,M-1-x)>=M/(6n); 1515 finite subset checks. Closure: R-lifetime-closure.md. Lean draft unbuilt.
 
 R4.6 D exact sorted complete-block capacity; .7 D each factor omega>=(2e^(gamma-1/2)-o(1))*sqrt(n)/log(n); .8 D fixed excluded S multiplies constant by exp(sum log(p)/(p-1)), odd factor doubles it. No abc. .9 C two methods at13listedindices<=10000, not interval coverage. R-factor-support.md.
+R4.10 F Pell signs; .11 D two global patterns; .12 F exact-valuation dilations; .13 C bounded exclusions 8,12,22. .14 F nonidentity descent; .15 D partial mass N^(1/2+o(1)); .16 D square pairs/Wilson family; .17 D compact units, raw height open; .18 C all subsets n=4..18. ai/R4.15.md.

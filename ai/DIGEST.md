@@ -1,13 +1,13 @@
-# Brocard: n!+1=m². See INDEX.md.
+# n!+1=m²; INDEX.md.
 A [heuristic]
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic] unitary divisor
 A3 [heuristic] A3.1,.4 F blocks
 A4 [heuristic] CRT; A4.1 F
 A5 [heuristic] D_n; ai/A.md
-A6 [heuristic] Pell k|6 h; ai/A6.md
+A6 [heuristic] Pell .40–63; ai/A6.md
 A7 [heuristic]
-A8 [heuristic]
+A8 [heuristic] ai/A8.md
 A9 [heuristic]
 A10 [heuristic]
 A11 [heuristic]
@@ -108,7 +108,7 @@ N [heuristic]
 N1 [heuristic] even powers; F 7!
 N2 [heuristic] shared shift; F least -10044
 N3 [heuristic] square brackets; F conic
-N4 [heuristic]
+N4 [heuristic] ai/N4.md
 P [conjecture]
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] 1e15 reported; P2.1 published 1e9
@@ -117,8 +117,8 @@ P4 [formalized] exact pairs to 100000
 R [heuristic]
 R1 [heuristic] four factors; F identity
 R2 [heuristic] least multiplier; F gap
-R3 [heuristic]
-R4 [heuristic] balanced splits
+R3 [heuristic] ai/R3.md
+R4 [heuristic] Pell .10-18 F10,12,14
 S [heuristic] external; ai/S.md
 S1 [heuristic] TM halting
 S2 [heuristic] PaperLib
@@ -133,12 +133,12 @@ U1 [heuristic]
 U2 [heuristic]
 U3 [heuristic]
 V [heuristic]
-V1 [heuristic] Carries and Pell units
-V2 [heuristic] Powerful signed factorial sums
+V1 [heuristic] Carries, Pell
+V2 [heuristic] Powerful sums
 V3 [heuristic] Powers near multinomial coefficients
 V4 [heuristic] Factorials as signed sums of cubes
 W [heuristic]
-W1 [heuristic] Unconditional gcd and overlap bounds
+W1 [heuristic] GCD and overlap
 W2 [heuristic]
 W3 [heuristic]
 W4 [heuristic] Sparse prime factorizations

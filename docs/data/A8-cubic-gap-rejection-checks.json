@@ -1,0 +1,57 @@
+[
+  {
+    "case": "empty",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: empty input"
+  },
+  {
+    "case": "header_only",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: missing selected exponents"
+  },
+  {
+    "case": "wrong_header",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: incorrect TSV header"
+  },
+  {
+    "case": "blank_row",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: empty or malformed row"
+  },
+  {
+    "case": "malformed_row",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: empty or malformed row"
+  },
+  {
+    "case": "trailing_token",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: trailing token in row"
+  },
+  {
+    "case": "duplicate_row",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: duplicate exponent"
+  },
+  {
+    "case": "missing_last_row",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: missing selected exponents"
+  },
+  {
+    "case": "wrong_residue",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: different cubic residue"
+  },
+  {
+    "case": "wrong_depth",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: incorrect rejection depth"
+  },
+  {
+    "case": "rejection_claim_for_control",
+    "exit_code": 1,
+    "stderr": "certificate verification failed: incorrect exclusion flag"
+  }
+]

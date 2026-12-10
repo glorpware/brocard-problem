@@ -61,6 +61,7 @@ import Brocard
 #print axioms Brocard.Dyadic.pair_odd_iff_residue_three
 #print axioms Brocard.Dyadic.quotient_cell_iff_rational_interval
 #print axioms Brocard.Dyadic.quotient_cell_power_margin
+#print axioms Brocard.DyadicRoot.small_root_of_product
 #print axioms Brocard.ElementaryGap.brown_lower_oddpart
 #print axioms Brocard.EqualPowers.barfield_example
 #print axioms Brocard.EqualPowers.cubic_mass_bound
@@ -78,6 +79,7 @@ import Brocard
 #print axioms Brocard.ExceptionalPrime.exceptional_factorial_expansion
 #print axioms Brocard.ExceptionalPrime.exceptional_nonsingular_lifts
 #print axioms Brocard.ExceptionalPrime.lower_square_third_digit
+#print axioms Brocard.FactorAssignmentObstruction.small_congruent_one
 #print axioms Brocard.FactorialFrey.squarefree_twist_invariants
 #print axioms Brocard.FactorialPhase.reciprocal_log_resonance
 #print axioms Brocard.FactorialPhase.relative_power_window_iff
@@ -86,6 +88,7 @@ import Brocard
 #print axioms Brocard.FactorialWindow.offset_square_mod
 #print axioms Brocard.FactorialWindow.reduced_box_injective
 #print axioms Brocard.FactorialWindow.six_local_table
+#print axioms Brocard.FreeMass.small_factor_of_large_other
 #print axioms Brocard.GammaLog.factorial_power_certificate
 #print axioms Brocard.GammaLog.gamma_cell_existsUnique
 #print axioms Brocard.GammaLog.gamma_inverse_cell_bounds
@@ -132,6 +135,7 @@ import Brocard
 #print axioms Brocard.OddCapacity.cubic_band_margin
 #print axioms Brocard.OddCapacity.cubic_lift_unique
 #print axioms Brocard.OddCapacity.cubic_unit_cube
+#print axioms Brocard.OddCapacity.cubic_wilson_obstruction
 #print axioms Brocard.OddCapacity.cyclotomic_capacity
 #print axioms Brocard.OddCapacity.cyclotomic_log_mass
 #print axioms Brocard.OddCapacity.dyadic_sum_bound
@@ -162,9 +166,12 @@ import Brocard
 #print axioms Brocard.Packing.pell_cofactor_index_trichotomy
 #print axioms Brocard.Packing.regulator_relation_margins
 #print axioms Brocard.Packing.square_cofactor_abc_integer_contradiction
+#print axioms Brocard.PellBlockSigns.fundamental_detected
+#print axioms Brocard.PellBlockSigns.scalar_alternatives
 #print axioms Brocard.PellIndex.adaptive_pell_index_margin
 #print axioms Brocard.PellIndex.effective_odd_mass_margin
 #print axioms Brocard.PellIndex.large_prime_capacity_margin
+#print axioms Brocard.PellReturns.valuation_returns
 #print axioms Brocard.PowerShift.factorial_index_cap
 #print axioms Brocard.PowerShift.normalize_perfect_shift
 #print axioms Brocard.PowerShift.valuation_lock
@@ -285,6 +292,9 @@ import Brocard
 #print axioms Brocard.Windows.twelve_no_solution
 #print axioms Brocard.Windows.two_bracket
 #print axioms Brocard.adjacent_radical_excess
+#print axioms Brocard.binaryIntervalMultiple_eq_zero
+#print axioms Brocard.binary_bad_mass_budget
+#print axioms Brocard.binary_centered_square_ge_nine
 #print axioms Brocard.binary_character_linearization
 #print axioms Brocard.composite_dvd_factorial
 #print axioms Brocard.composite_offset_window

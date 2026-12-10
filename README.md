@@ -5,9 +5,13 @@ are the only positive integer pairs $(n,m)$ satisfying $n!+1=m^2$. This reposito
 records reformulations, computations, related problems and Lean proofs. Each claim
 has an evidence status.
 
+The [December 10 evening review](docs/research/evening-integration-2026-12-10.md) identifies the five published research tips, reconciles the four conversation exports, and gives the scope of the combined checks.
+
 [Consecutive smooth integers with prescribed powers](docs/prescribed-smooth-neighbours.md) · [Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md) · [U1–U3 prime-support closeout and reproducibility](docs/research/U-closeout.md)
 
 [Local square tests and factor-capacity integration](docs/research/B3-R4-H5-integration-2026-12-10.md)
+
+One global Pell unit can restrict which factorial prime powers lie on the same side of a solution. At $n=12$ this forces more into the lower factor than it can hold, although $12!+1$ is a square modulo every modulus supported through 24. At $n=10$ infinitely many square multipliers preserve every internal prime valuation. For each $k\ge10$, a shared unit selects one of $4^k-1,4^k$ where blocks of product at most $(n!/4)^{3/4}$ already overflow a factor. A polynomial bound for the expanded unit coordinates remains open. [Block assignments and examples](branches/R-pell-block-signs.md) · [Partial certificates for infinite families](branches/R-pell-block-families.md)
 
 [Exponent-layer capacity extension (research draft)](docs/research/H-exponent-capacity-extension.md) · [Final research closeout and reproducibility evidence](docs/research/local-square-capacity-closeout-2026-12-10.md)
 
@@ -61,6 +65,85 @@ The [December 10 integration review](docs/research/branch-integration-2026-12-10
 The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) identifies source attachments, finite certificate checks and literature leads. The [claim index](INDEX.md) records the current status of each result. The full Lean audit covers the compiled Brocard modules. Standalone files under `lean/` have the individual checks recorded in their research notes.
 
 ## State
+
+- **Pell plateau exploration closeout (A6.40–63).** The final handoff
+  consolidates the independently counted real and imaginary class-number
+  families, exact valuation obstructions and general ramified towers.
+  The last round proposes a $p$-adic $L$-value/normalized valuation
+  bridge and independently computes residues through $n=55$; the combined
+  arithmetic flags 49 of 52 indices, leaving only 4, 5 and 7. Both full
+  producer and verifier reports reproduce byte for byte. The bridge,
+  higher-precision sufficient conditions and CRT proof remain
+  unreviewed written deductions (heuristic), distinct from the computed
+  census and published inputs. The three standalone Lean sources have separate checks for their elementary lemmas. No unconditional finiteness, infinite-family membership or
+  extended Brocard search range is claimed.
+  [Final handoff, evidence and reproduction](docs/research/A6-plateau-final-handoff.md)
+  · [Latest p-adic research](branches/A-pell-padic-plateaus.md).
+
+- **Expanded Pell plateaus and exact valuations (A6.45–56).** An imaginary
+  mirror-field class number now supplies an independent sufficient condition:
+  if $n!=Ds^2$, $D\not\equiv6\pmod9$, and
+  $3\nmid h(\mathbb Q(\sqrt{-3D}))$, every member with $n\ge24$ is excluded.
+  The proof handles the conductor-two unit index and the ramified case at
+  three; sharper residue cases have thresholds 15 and 18. Exact coefficient
+  valuations also exclude the previous divisibility-only survivors $n=11,15$.
+  At every ramified prime $p\ge5$, an initial class-number equality gives a
+  depth-one tower, with a uniform sufficient threshold $n\ge4p$ and one-order
+  genus-bound tests. Independent enumerations agree on 2,514,254 imaginary
+  forms and 1,960,861 real states; all particular exclusions use exact finite
+  comparisons or exact valuation contradictions. The written deductions passed
+  independent AI review. Infinitude and unrestricted coverage remain open;
+  Lean checks the auxiliary algebra. The finite examples lie within previously searched ranges.
+  [Mirror theorem](branches/A-pell-structural-plateaus.md)
+  · [Exact valuations and further towers](branches/A-pell-multiprime-plateaus.md)
+  · [Expanded evidence and reproduction](docs/research/A6-plateau-expansion-handoff.md).
+
+- **Independent Pell class-number plateaus (A6.40–44).** Two unconditional
+  sufficient conditions exclude a factorial index using class numbers counted
+  without first computing a Pell unit or regulator. For $n\ge12$, the conditions
+  $D\equiv3\pmod8$ and $h^+(16D)=h^+(4D)$ force dyadic depth two; for $n\ge15$,
+  $D\equiv3\pmod9$ and $h^+(36D)=h^+(4D)$ force triadic depth one, including
+  ramification at three. Both reach Pell index one. Independent algorithms
+  verify 85 orders and 30,864 reduced-form states, including examples
+  $n=13,21,22,29$. At $n=12$ the sequence $8,8,24,24$ refutes a proposed
+  shortcut that mistakes an initial class-number equality for depth one.
+  The written proofs passed independent AI review. Infinitude of the sufficient
+  families and a uniform bound along all factorial kernels remain open; the
+  auxiliary ramified congruence passed its standalone Lean check.
+  [Theorems and finite inequalities](branches/A-pell-class-number-plateaus.md)
+  · [Evidence, review and reproduction](docs/research/A6-plateau-handoff.md).
+
+- **A8 cubic gap research handoff (A8.63–86).** [Final audit, exact coverage, reproduction commands and remaining review tasks](docs/research/A8-final-handoff.md). Two independent AI referees checked the proof excluding normalized cubic factors for log n ≥ 5500. The interval between the finite results and this cutoff remains open.
+
+- **Cubic Kummer rank and Wilson correlations (A8.78–A8.86).** A written local-global criterion gives prime-obstruction densities 11/18, 2/9 or 0 for integral factorial cubic equations, depending on the discriminant and adjacent cubes. A separate trace-equation capacity scan and dual exact residual checks exclude integer solutions to the trace equation for offsets 2 through 100000001. Offset 3 retains its separate rank-one obstruction density of 2/3. Dual modular tests at the 17 certified large primes produce 19 additional cubic exclusions; 15 exceed 10^15+40000. Individual polynomial witness bounds and growing-window density bounds are conditional on Dedekind GRH. The written deductions passed independent review. The unrestricted classification remains open. [Details and reproducibility](branches/A8-cubic-rank-and-trace.md)
+
+- **A8 cubic gap continuation (A8.71–A8.77).** Two exact methods exclude
+  every index from 10^15+10001 through 10^15+40000, with cubic witness
+  offsets at most 842 and separate ordinary square offsets at most 929.
+  A written quotient-band bound improves the full-decision lift count to
+  O(log n/log log n). Independent referees checked the fixed-offset density criterion and the two-band proof for log n ≥ 5500. Exact arithmetic verifies the numerical margins, and Lean checks the auxiliary scalar identities.
+  [Proofs, checks and limitations](branches/A8-cubic-gap-deepening.md)
+
+- **A cubic factor exclusion family (A8.63–A8.70).** If `n=3q²`, `3∤q`, and
+  `n+1` is prime, neither adjacent factor of `n!/4` can be a cube. The proof
+  combines Wilson with the classical cubic-residue criterion for 2. For
+  `n=3*4^h` with `h>=3` and `n+1` prime, the forced-residue size test rejects by depth `2h+1`.
+  Two exact methods certify fifteen selected indices in the former cubic gap,
+  thirteen above `10^15+10000`; all nine prior capacity survivors are replayed.
+  The written deductions passed a fresh AI referee. The integrated Lean build and axiom audit verified the modular core. This is a cubic-subclass result, not an unrestricted classification.
+  [Family, proofs and exact scope](branches/A8-cubic-forced-residue-gap.md) ·
+  [Reproduction and checks](docs/research/A8-forced-residue-gap-verification.md)
+
+
+- **Binary interval certificates (R3.40–R3.43).** A binary dual-support test
+  certifies 50–64 even though the same lattice has a nonbinary vector of squared
+  norm 11 below the old budget 22. Exact signed rounding extends the fixed prefix
+  to its maximal endpoint 66; an admissible prefix assignment survives at 67.
+  Two verifiers, small independent CRT oracles and corruption controls support
+  these finite results. Twelve recurring intervals cover 50–167; a uniform
+  family remains open. The scalar divisibility lemma passed the integrated Lean audit.
+  [Proof and scope](branches/R-binary-interval-certificates.md) ·
+  [Evidence and reproduction](docs/research/R3-binary-interval-handoff.md)
 
 - **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
 
@@ -372,6 +455,54 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   · [Research and verification record](docs/research-I4-2026-12-09.md)
 
 
+- **Dyadic root reconstruction and signed-core syndromes (N4.58–N4.66).**
+  After depth k every free block is a 2^k-th power; the dyadic root
+  classes compress to two classes modulo 2^(e-k). If the root product W
+  is below 2^(2(e-k)), at most four complete assignments survive the
+  dyadic congruence, with a sharp abstract example. This holds uniformly
+  at depth floor(log2 log2 n) for n≥256; an averaged valuation envelope
+  gives sufficient depth (1/2+ε) log2 log2 n in density. Written
+  deductions await independent review. The complete dual signed-core
+  scan now covers 4–8000 (9022 cores); 43 exceptional indices above 7
+  receive full quartic lifting, and every index 8–8000 is excluded
+  using character lifting and dyadic roots alone. An independent
+  syndrome audit separates character-only rank from the affine
+  2-character right-hand side: last rank defect 474, last odd-e
+  consistent affine system 186. These are finite observations, not
+  eventual rank results. Lean verified the auxiliary root-size inequality.
+  [Proof candidates and full finite results](branches/N4-dyadic-root-and-core-syndromes.md)
+  · [Verification and handoff](docs/research/N4-dyadic-root-verification.md).
+
+- **Free-block mass in density and exact CRT continuation (N4.50–N4.57).**
+  Written proof candidates give the limiting logarithmic free mass
+  `c_k=(1+2*4^(-k))/(3*2^k)` at fixed depth k in natural density, using
+  factorial character sums and a weighted two-prime second moment. At
+  depth one this is 1/4, with sharp prefix exponents 1/6 and 1/3 for
+  two-way and one-way CRT. On the independently defined family V_1^3≤H
+  both entire canonical cores are excluded (negative complement for
+  n≥256); the candidate family has density one. Noncanonical cores and
+  exceptional indices remain open. The finite dual audit checks
+  17,241,768 free-membership tests through 8000, including four depths
+  and independent canonical-negative reconstruction. It is not a full
+  all-core scan beyond 3000. Analytic deductions await independent
+  review. Lean verified the auxiliary factor-size implication.
+  [Proof candidates and certificates](branches/N4-free-block-mass.md)
+  · [Verification and handoff](docs/research/N4-free-mass-continuation-verification.md).
+
+- **Factor-assignment rejection audit and restricted uniform exclusions (N4.45–N4.49).**
+  The complete N4 scan through 3000 rejects 3732 canonical residues by size
+  and only eight by ordinary divisibility; no residue fails the unitary gcd
+  test. Of 378 nontrivial cores at indices at least 8, only the negative core
+  at 1440 reaches the divisibility test. Independently reviewed proofs exclude
+  the refined positive empty core retaining only the 3-block at every
+  `n=9^k+2`, and only free blocks at 3,5,7 at every `n>=256`.
+  These are restricted assignment classes, not exclusions of every assignment
+  at those indices. A counterexample shows why ordinary divisibility cannot
+  replace the unitary condition. N4.38's elementary CRT lemma now has an
+  independent AI review. Lean verified the small-cofactor implication.
+  [Statements, proofs and exact scope](branches/N4-factor-assignment-obstruction.md)
+  · [Verification and handoff](docs/research/N4-factor-assignment-verification.md).
+
 - **Uniform terminal signatures (N4.42–N4.44).** Gallagher's aggregate
   prime-character estimate yields simultaneous signatures in a moving
   power-of-two progression, including control of a possible exceptional
@@ -388,7 +519,8 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   assignments; eventual dominance follows from B8.23. Dual exact methods
   agree through n=3000 on 3378 signed cores; only the trivial D=1 survives
   at every n=8..3000. No full-rank asymptotic or unrestricted Brocard proof
-  is claimed. New written proofs await independent review; Lean is draft.
+  is claimed. The elementary N4.38 lemma has since passed independent review;
+  the other written proofs in that continuation still await review. Lean is draft.
   [Mathematics and computation](branches/N4-structural-character-crt.md) ·
   [Final research record](docs/research-N4-final-2026-12-10.md)
 
@@ -553,8 +685,7 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   await independent proof review.
   Lean verifies the scalar inequalities A6.29, A6.33 and A6.36.
 
-- **Normalized cubic tail.** A8.61 gives a reviewed written bound of log n ≥ 13500
-  (in particular, n ≥ 2^20000) for excluding n!/4 = u³(u³±1), u ≥ 2.
+- **Normalized cubic tail.** A8.76 excludes n!/4 = u³(u³±1), u ≥ 2, for log n ≥ 5500 by a reviewed written proof. A8.61 proved the earlier cutoff of 13500.
   It averages the third-derivative estimates over all nonzero separations in
   Vaughan's identity. A8.62 checks its final scalar inequality in Lean. The
   earlier two-band argument A8.54 has also received independent AI review.
@@ -610,9 +741,7 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 - **Open:** the exact classification, with or without the project's hypotheses, and
   unconditional finiteness. Conditional on E1.43 (announced, no published proof, assumed
-  here) the open interval is explicit: $110000<n<2^{2^{90}-88}$ on the evidence in this
-  repository (P4 in Lean through 100000, the computed lattice certificate R3.23 through
-  110000), or $10^9<n<2^{2^{90}-88}$ if the published Berndt–Galway search is accepted.
+  here), the remaining range lies inside $10^6<n<2^{2^{90}-88}$ using the project's U3.9 prime witnesses. The published Berndt–Galway search raises the lower endpoint to $10^9$. P4 is formalized through 100000, and the R3.55 common-modulus certificate independently covers 100001–110142. [U3.9 prime witnesses](branches/U-correlated-prime-witnesses.md) · [R3.55 certificate](docs/research/R3-final-closeout.md).
 - **Squares just below the root (A10.23–A10.39).** Suppose n!+1=m² with n≥32 and m=w²+s
   with 2≤s<n, so that a square lies at distance at least 2 and less than n below m. Then
   s=p+1 for a prime p dividing w. A complete test decides
@@ -710,8 +839,8 @@ $\log X=O(n^2/(\log n)^2)$ even with unrestricted opposite support
 (T4.13). The general case with at least six primes is still open.
 [Proofs, independent computations and remaining cases](branches/T-simultaneous-smooth-depth.md).
 The 100-smooth catalogue gives the false-positive indices 6 and 8 for testing
-stronger criteria (T1.2, computed). A second route extends the lattice certificate R3.23
-to a uniform bound over index intervals. The elliptic-curve model restates the problem
+stronger criteria (T1.2, computed). A second route extends the exact CRT interval certificates R3.23 and R3.55
+to a uniform bound over index intervals; efficient discovery remains open. The elliptic-curve model restates the problem
 through the smallest possible conductor (E3.1, derived).
 [Ranked questions and prior research](docs/conditional-synthesis.md) ·
 [Proof dependency tree](docs/brocard-proof-tree.md) ·

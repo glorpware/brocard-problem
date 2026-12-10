@@ -38,8 +38,10 @@ COLUMNS = (
 
 
 ################################################################
-def fundamental_bounded(d: int, max_x: int) -> tuple[tuple[int, int] | None, int]:
-    """Return the fundamental solution of x^2 - d*y^2 = 1 if x <= max_x, and the steps.
+def fundamental_bounded(
+    d: int, max_x: int | None
+) -> tuple[tuple[int, int] | None, int]:
+    """Return the fundamental Pell solution and step count, with an optional x cap.
 
     The fundamental solution is a convergent of sqrt(d), and convergent numerators
     increase, so the walk can stop at the first numerator above `max_x`.
@@ -55,7 +57,7 @@ def fundamental_bounded(d: int, max_x: int) -> tuple[tuple[int, int] | None, int
         p_previous, p = p, a * p + p_previous
         q_previous, q = q, a * q + q_previous
         steps += 1
-        if p > max_x:
+        if max_x is not None and p > max_x:
             return None, steps
         if p * p - d * q * q == 1:
             return (p, q), steps

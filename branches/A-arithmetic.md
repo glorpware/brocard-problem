@@ -4702,3 +4702,24 @@ run `lake build` and `lake env lean Audit.lean` in `lean/`.
 ### A12 Arithmetic derivations on adjacent factors
 
 For N=n!/4=a(a+1), the Leibniz rule and D(a)=D(a+1) give D(N)=(2a+1)D(a). In prime coordinates this imposes one necessary congruence on the integer weights. The existence of a useful short, nonzero derivative remains open. [Derivation, source and limitations](../docs/research/discussion-evidence-2026-12-10.md#leads-from-the-1231-literature-survey)
+
+## A8.63–70: a family inside the cubic forced-residue gap
+
+[Written proofs, exact certificates, and limits](A8-cubic-forced-residue-gap.md).
+For `n=3q²`, `3∤q`, and `n+1` prime, the cubic adjacent-factor subclass is
+excluded for both signs. For `n=3*4^h` with `h>=3` and `n+1` prime, the obstruction guarantees forced-size rejection by depth `2h+1`. Fifteen selected gap indices have exact
+prime/residue certificates from two methods; the nine old survivors are
+replayed independently. A fresh AI referee passed the written proofs. The modular core and its signed factorial corollary passed the integrated Lean build and axiom audit. No all-index or unrestricted Brocard conclusion.
+
+## A8.71–77: deeper cubic gap investigation (2026-12-10)
+
+[Proof candidates and exact evidence](A8-cubic-gap-deepening.md).
+The written uniform depth bound is O(log n/log log n); the fixed Wilson
+offset density is classified by an integer trace test. Dual exact searches
+find no trace hits through offset 512 and exclude all 30,000 indices from
+10^15+10001 through 10^15+40000 (cubic offsets at most 842; separate
+ordinary square witnesses at most 929). Two independent referees checked the proof for log n ≥ 5500. The finite scalar checks are recorded in A8.77. No global exclusion is asserted.
+
+## A8.78–86: integral Kummer rank, trace capacity and correlated Wilson offsets
+
+[Continuation, proofs and exact evidence](A8-cubic-rank-and-trace.md). Integral factorial cubic equations have written exact obstruction densities 11/18, 2/9 and 0. The trace-equation scan through m=10^8 leaves 203 capacity survivors, all excluded by two residual methods along with m=1,2,3. At the 17 certified large primes, triple Wilson tests give 19 additional cubic-specific exclusions. For 13 of these, the written forced-residue decision bound is m+1. Conditional polynomial witness ceilings and growing-window density results assume Dedekind GRH. The written deductions passed independent review. A8.76 gives the reviewed cutoff of log n ≥ 5500.

@@ -1,0 +1,2 @@
+'Brocard.OddCapacity.cubic_wilson_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.OddCapacity.cubic_wilson_factorial_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

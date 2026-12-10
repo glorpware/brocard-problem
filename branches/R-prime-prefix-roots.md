@@ -1,5 +1,10 @@
 # R3 — How many factorial primes are needed to exclude a square?
 
+**Binary follow-up:** [R3.40–R3.43](R-binary-interval-certificates.md) retain
+the zero-or-one assignment coordinates. A finite example succeeds even when
+an actual short nonbinary vector prevents the all-vector test, and a signed
+rounding refinement reaches the exact endpoint of its fixed prefix.
+
 For $n\ge4$, put $N=n!/4$ and let $H$ be the greatest integer $x$ with $x(x+1)\le N$. A Brown index satisfies $H(H+1)=N$. For $2\le y\le n$ retain the full factorial powers at just the primes through $y$:
 $$
 M=M(n,y)=\prod_{p\le y}p^{v_p(N)},\qquad
@@ -140,3 +145,5 @@ Indeed $\log(H_u+1)=(b/2)x(\log x+\log b-1)+o(x)$. The floor error in $\log M$ i
 For $x\ge4$ let $U(x)$ be the largest integer $u\ge4$ with $r(x,x)>H_u$, whenever this set is nonempty. The preceding result makes it nonempty for all sufficiently large $x$ under abc. At $u=2x$, write $N=x!/4$. Since $(2x)!\ge(x!)^2$, the positive integer $N-1$ satisfies $(N-1)N\le(2x)!/4$. Every prefix of modulus $M>1$ also has the positive root $M-1\le N-1$. Thus $U(x)<2x$ unconditionally whenever it exists. Taking $b$ up to two below proves $U(x)/x\to2$ under ordinary abc.
 
 **Consequence for the dependency tree.** Even a sequence of individually perfect common-modulus interval certificates, each starting from its first factorial, cannot jump from $x$ past $2x-1$. Covering every index from 100001 to the endpoint $B-1$, $B=2^{2^{90}-88}$, of E1.22 (which is conditional on E1.43 at $j=0$), by such consecutive certificates would require at least $\lceil\log_2(B/100001)\rceil=2^{90}-104$ certificates. A uniform theorem about intervals would avoid listing them. Other kinds of certificate can have different limits. [Tree and proposed next steps](../docs/brocard-proof-tree.md)
+
+**Final R3 continuation:** [R3.40–R3.59 closeout](../docs/research/R3-final-closeout.md) preserves the R3.23 result and extends the local frontier to 110142 with a single exact multiplier. The uniform efficient discovery question remains open.

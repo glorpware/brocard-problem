@@ -1,0 +1,139 @@
+{
+  "all_excluded": true,
+  "cases": [
+    {
+      "blocks": 9,
+      "cap": 223,
+      "first": 26,
+      "forms": 4,
+      "free_bits": 5,
+      "height_admissible_survivors": 0,
+      "last": 40,
+      "nonzero_binary_survivors": 8,
+      "prime": 23,
+      "rank": 4
+    },
+    {
+      "blocks": 11,
+      "cap": 1166,
+      "first": 31,
+      "forms": 4,
+      "free_bits": 7,
+      "height_admissible_survivors": 0,
+      "last": 48,
+      "nonzero_binary_survivors": 5,
+      "prime": 31,
+      "rank": 4
+    },
+    {
+      "blocks": 9,
+      "cap": 287,
+      "first": 32,
+      "forms": 8,
+      "free_bits": 2,
+      "height_admissible_survivors": 0,
+      "last": 47,
+      "nonzero_binary_survivors": 1,
+      "prime": 23,
+      "rank": 7
+    },
+    {
+      "blocks": 11,
+      "cap": 754,
+      "first": 32,
+      "forms": 4,
+      "free_bits": 7,
+      "height_admissible_survivors": 0,
+      "last": 50,
+      "nonzero_binary_survivors": 10,
+      "prime": 31,
+      "rank": 4
+    },
+    {
+      "blocks": 9,
+      "cap": 294,
+      "first": 38,
+      "forms": 6,
+      "free_bits": 4,
+      "height_admissible_survivors": 0,
+      "last": 56,
+      "nonzero_binary_survivors": 1,
+      "prime": 23,
+      "rank": 5
+    },
+    {
+      "blocks": 11,
+      "cap": 1965,
+      "first": 40,
+      "forms": 7,
+      "free_bits": 4,
+      "height_admissible_survivors": 0,
+      "last": 62,
+      "nonzero_binary_survivors": 3,
+      "prime": 31,
+      "rank": 7
+    },
+    {
+      "blocks": 11,
+      "cap": 1965,
+      "first": 41,
+      "forms": 7,
+      "free_bits": 4,
+      "height_admissible_survivors": 0,
+      "last": 62,
+      "nonzero_binary_survivors": 3,
+      "prime": 31,
+      "rank": 7
+    },
+    {
+      "blocks": 10,
+      "cap": 1267,
+      "first": 45,
+      "forms": 12,
+      "free_bits": 2,
+      "height_admissible_survivors": 0,
+      "last": 66,
+      "nonzero_binary_survivors": 0,
+      "prime": 29,
+      "rank": 8
+    },
+    {
+      "blocks": 11,
+      "cap": 2195,
+      "first": 48,
+      "forms": 8,
+      "free_bits": 5,
+      "height_admissible_survivors": 0,
+      "last": 71,
+      "nonzero_binary_survivors": 3,
+      "prime": 31,
+      "rank": 6
+    },
+    {
+      "blocks": 11,
+      "cap": 1201,
+      "first": 56,
+      "forms": 1,
+      "free_bits": 10,
+      "height_admissible_survivors": 0,
+      "last": 84,
+      "nonzero_binary_survivors": 31,
+      "prime": 31,
+      "rank": 1
+    },
+    {
+      "blocks": 10,
+      "cap": 703,
+      "first": 65,
+      "forms": 5,
+      "free_bits": 5,
+      "height_admissible_survivors": 0,
+      "last": 94,
+      "nonzero_binary_survivors": 6,
+      "prime": 29,
+      "rank": 5
+    }
+  ],
+  "equations_only": 1,
+  "needs_height_check": 10
+}
