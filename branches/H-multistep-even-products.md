@@ -1,5 +1,7 @@
 # H3 — Multistep certificates for even consecutive products
 
+**Continuation:** [H3 centered-gap extension](H-centered-gap-extension.md) supersedes the frontier below, with six additional exclusions and new structural proofs. This page records the earlier session.
+
 This research follows parking-lot leads K82 and K85 on branch
 `research/H3-multistep-even-products`, based on commit
 `560e24a4f789da5a76ce2b73696b039e8d1effcf`. It studies

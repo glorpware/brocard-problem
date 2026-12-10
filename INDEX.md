@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 6 |
 | derived | 115 |
-| computed | 51 |
-| heuristic | 330 |
+| computed | 54 |
+| heuristic | 335 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -472,6 +472,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H3.25**](branches/H-multistep-even-products.md) Independent start and gap certificates for lengths 22, 26 and 30 (`computed`)
     - [**H3.26**](branches/H-multistep-even-products.md) Quadratic cutoff from the centered even product (`derived`)
     - [**H3.27**](branches/H-multistep-even-products.md) Lengths 36, 40, 44 and 48 have no positive starts (`computed`)
+    - [**H3.28**](branches/H-centered-gap-extension.md) Exact minimal denominators for every even length (`heuristic`)
+    - [**H3.29**](branches/H-centered-gap-extension.md) Exact dyadic coefficient valuations and scaled-gap image (`heuristic`)
+    - [**H3.30**](branches/H-centered-gap-extension.md) Uniform positive centered Laurent moments and cube-root reduction (`heuristic`)
+    - [**H3.31**](branches/H-centered-gap-extension.md) Exact rational centered-gap finite certificate (`heuristic`)
+    - [**H3.32**](branches/H-centered-gap-extension.md) Fixed-divisor compression of quadratic gap domains (`heuristic`)
+    - [**H3.33**](branches/H-centered-gap-extension.md) Complete exclusions at lengths 34, 38 and 42 (`computed`)
+    - [**H3.34**](branches/H-centered-gap-extension.md) Complete exclusions at lengths 52, 56 and 64 (`computed`)
+    - [**H3.35**](branches/H-centered-gap-extension.md) Independent centered-gap and fixed-divisor computations (`computed`)
   - [**H4**](branches/H-variants.md) Several solutions near each other (`heuristic`)
     - [**H4.1**](branches/H-variants.md) Identity at lag four (`formalized`) — Lean: `Brocard.Windows.lag_four` (built)
     - [**H4.2**](branches/H-variants.md) Square multipliers are large (`formalized`) — Lean: `Brocard.Windows.square_multiplier_lower` (built)

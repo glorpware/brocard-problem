@@ -119,6 +119,10 @@ audit. The new claims rely on reviewed written proofs and independent computatio
   excludes lengths 22, 26, 30, 36, 40, 44 and 48 by two independent computations
   and reviewed polynomial bounds (H3.22–H3.27). This completes the classification
   for every even length through 32 and every multiple of four through 48.
+  The [centered-gap continuation](branches/H-centered-gap-extension.md)
+  (H3.28–H3.35) gives exact denominator and Laurent-bound proofs pending
+  fresh review, and two complete arithmetic scans excluding lengths
+  34, 38, 42, 52, 56, 64. Every even length through 44 is now classified.
   Brocard's equation still requires control as the length grows.
   [Earlier proofs and data](branches/H-even-products.md)
 
