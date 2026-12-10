@@ -6,10 +6,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 298 |
-| published | 11 |
-| derived | 220 |
-| computed | 127 |
-| heuristic | 506 |
+| published | 12 |
+| derived | 224 |
+| computed | 129 |
+| heuristic | 507 |
 | conjecture | 12 |
 | refuted | 2 |
 | blocked | 21 |
@@ -154,6 +154,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.60**](branches/A-arithmetic.md) Joint cubic obstructions at the Wilson offsets two and three (`derived`)
     - [**A8.61**](branches/A-arithmetic.md) Cubic tail bound by averaging third derivatives over separations (`derived`)
     - [**A8.62**](branches/A-arithmetic.md) Scalar margin for the averaged third-derivative bound (`formalized`) — Lean: `Brocard.OddCapacity.narrow_band_cubic_margin` (built)
+    - [**A8.63**](branches/A8-cubic-forced-residue-gap.md) Classical cubic-residue criterion for 2 (`published`)
+    - [**A8.64**](branches/A8-cubic-forced-residue-gap.md) Cubic Wilson obstruction at the preceding prime index (`derived`)
+    - [**A8.65**](branches/A8-cubic-forced-residue-gap.md) Square-parameter cubic exclusion family (`derived`)
+    - [**A8.66**](branches/A8-cubic-forced-residue-gap.md) Controlled forced-residue depth on powers of two (`derived`)
+    - [**A8.67**](branches/A8-cubic-forced-residue-gap.md) Exact prime certificates for selected cubic gap indices (`computed`)
+    - [**A8.68**](branches/A8-cubic-forced-residue-gap.md) Small forced residues at arbitrary depth for nonfactorial inputs (`derived`)
+    - [**A8.69**](branches/A8-cubic-forced-residue-gap.md) Independent forced-residue regressions and false positives (`computed`)
+    - [**A8.70**](branches/A8-cubic-forced-residue-gap.md) Lean modular core of the cubic Wilson obstruction (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_wilson_obstruction` (draft)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)

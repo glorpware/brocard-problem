@@ -1,4 +1,4 @@
-# Brocard: n!+1=m². See INDEX.md.
+# n!+1=m²; INDEX.md.
 A [heuristic]
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic] unitary divisor
@@ -7,7 +7,7 @@ A4 [heuristic] CRT; A4.1 F
 A5 [heuristic] D_n; ai/A.md
 A6 [heuristic] Pell k|6 h; ai/A6.md
 A7 [heuristic]
-A8 [heuristic]
+A8 [heuristic] ai/A8.65.md
 A9 [heuristic]
 A10 [heuristic]
 A11 [heuristic]

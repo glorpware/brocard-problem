@@ -62,6 +62,19 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **A cubic factor exclusion family (A8.63–A8.70).** If `n=3q²`, `3∤q`, and
+  `n+1` is prime, neither adjacent factor of `n!/4` can be a cube. The proof
+  combines Wilson with the classical cubic-residue criterion for 2. For
+  `n=3*4^h`, `h>=3`, the forced-residue size test rejects by depth `2h+1`.
+  Two exact methods certify fifteen selected indices in the former cubic gap,
+  thirteen above `10^15+10000`; all nine prior capacity survivors are replayed.
+  The written deductions passed a fresh AI referee. The Lean modular core
+  passed a scoped compile/audit and remains draft pending the full project
+  gate. This is a cubic-subclass result, not an unrestricted classification.
+  [Family, proofs and exact scope](branches/A8-cubic-forced-residue-gap.md) ·
+  [Reproduction and checks](docs/research/A8-forced-residue-gap-verification.md)
+
+
 - **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
 
 - **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).

@@ -4702,3 +4702,14 @@ run `lake build` and `lake env lean Audit.lean` in `lean/`.
 ### A12 Arithmetic derivations on adjacent factors
 
 For N=n!/4=a(a+1), the Leibniz rule and D(a)=D(a+1) give D(N)=(2a+1)D(a). In prime coordinates this imposes one necessary congruence on the integer weights. The existence of a useful short, nonzero derivative remains open. [Derivation, source and limitations](../docs/research/discussion-evidence-2026-12-10.md#leads-from-the-1231-literature-survey)
+
+## A8.63–70: a family inside the cubic forced-residue gap
+
+[Written proofs, exact certificates, and limits](A8-cubic-forced-residue-gap.md).
+For `n=3q²`, `3∤q`, and `n+1` prime, the cubic adjacent-factor subclass is
+excluded for both signs. The subfamily `n=3*4^h` has guaranteed forced-size
+rejection at depth `2h+1` for `h>=3`. Fifteen selected gap indices have exact
+prime/residue certificates from two methods; the nine old survivors are
+replayed independently. A fresh AI referee passed the written proofs. The
+Lean modular core passed a scoped compile/audit; its registry remains draft
+pending the full project gate. No all-index or unrestricted Brocard conclusion.

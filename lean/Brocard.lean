@@ -21,6 +21,7 @@ import Brocard.Arithmetic.CubicCapacityCore
 import Brocard.Arithmetic.CubicLinearLift
 import Brocard.Arithmetic.CubicRangePrime
 import Brocard.Arithmetic.CubicUnitCube
+import Brocard.Arithmetic.CubicWilsonObstruction
 import Brocard.Arithmetic.CyclotomicCapacity
 import Brocard.Arithmetic.CyclotomicLogMass
 import Brocard.Arithmetic.CyclotomicSupport

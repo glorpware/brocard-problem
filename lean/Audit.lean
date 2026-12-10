@@ -132,6 +132,7 @@ import Brocard
 #print axioms Brocard.OddCapacity.cubic_band_margin
 #print axioms Brocard.OddCapacity.cubic_lift_unique
 #print axioms Brocard.OddCapacity.cubic_unit_cube
+#print axioms Brocard.OddCapacity.cubic_wilson_obstruction
 #print axioms Brocard.OddCapacity.cyclotomic_capacity
 #print axioms Brocard.OddCapacity.cyclotomic_log_mass
 #print axioms Brocard.OddCapacity.dyadic_sum_bound
