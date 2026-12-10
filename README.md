@@ -58,7 +58,7 @@ modules, private helpers included; it finds no project axiom, and every dependen
 `propext`, `Classical.choice` or `Quot.sound`. All 279 Python tests pass.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
-Seven Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
+Seven Lean files at the top of `lean/` were standalone in that build: `FactorialPencilIdentities`,
 `ShiftValuationBands`, `DependencyArithmetic`, `HeightCutoffBoundary`,
 `QuadraticLiftBudgets`, `SmoothDepthLattice` and `SmoothPellDepths`. Each compiles on its
 own with `lake env lean`. They check auxiliary algebra and valuation lemmas, not the
@@ -66,7 +66,27 @@ complete arguments of the claims they accompany, and they are outside the build,
 and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status on the
 [December 8 review](docs/research-merge-2026-12-08.md).
 
+The D3 research adds a separate eighth standalone file,
+[`PadeLocalCertificates.lean`](lean/PadeLocalCertificates.lean). It uses Lean
+core and has its [own seven-theorem audit](docs/data/D3-lean-audit.txt).
+The D3 run passed 284 Python tests. Its analytic theorems are written proofs.
+
 ## State
+
+- **Padé determinants and local zero bounds (D3).** For the square-root
+  factorial products in the counting argument, a maximal-order Padé triple
+  of degree at most $d\ge B-1$ has at most $2B-3$ exceptional nonzero
+  regular points, counted with multiplicity, where $B$ is the largest
+  product index. This bound is independent of $d$. A separate theorem
+  classifies the sharp reciprocal intervals for the degree-one basis
+  $(1,z,f_J,zf_J)$. The written proofs passed independent AI review.
+  Two exact programs verify 70 selected triples with no exceptional integer
+  reciprocal $1/n$ for $n>B$; seven auxiliary integer statements compile
+  in standalone Lean. The coefficient-height requirement for improving the
+  published counting exponent remains open.
+  [Results and scope](branches/D-approximation.md#d3-padé-approximants)
+  · [Proofs](docs/research/D3-pade-determinant.md)
+  · [Reproduction](docs/research/D3-computation.md)
 
 - **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
   exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo

@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 284 |
 | published | 6 |
-| derived | 112 |
-| computed | 48 |
-| heuristic | 330 |
+| derived | 119 |
+| computed | 49 |
+| heuristic | 329 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -329,8 +329,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**D2.2**](branches/D-approximation.md) Divisibility between two solutions (`heuristic`)
   - [**D3**](branches/D-approximation.md) Padé approximants (`heuristic`)
     - [**D3.1**](branches/D-approximation.md) Q02: a better counting exponent for x² − 1 (`conjecture`)
-    - [**D3.2**](branches/D-approximation.md) A low-order Wronskian is positive (`heuristic`)
+    - [**D3.2**](branches/D-approximation.md) A low-order Wronskian is positive (`derived`)
     - [**D3.3**](branches/D-approximation.md) A fixed-sign Wronskian for polynomial coefficients (`refuted`)
+    - [**D3.4**](branches/D-approximation.md) Explicit local zero count for polynomial blocks (`derived`)
+    - [**D3.5**](branches/D-approximation.md) Sharp reciprocal intervals for degree-one blocks (`derived`)
+    - [**D3.6**](branches/D-approximation.md) Exact certificates for 70 Padé triples and nine degree-one intervals (`computed`)
+    - [**D3.7**](branches/D-approximation.md) Reduced degree of the selected Padé determinant (`derived`)
+    - [**D3.8**](branches/D-approximation.md) Maximal-order exception and rank bounds independent of degree (`derived`)
+    - [**D3.9**](branches/D-approximation.md) Arbitrarily placed high-order zeros without the origin condition (`derived`)
+    - [**D3.10**](branches/D-approximation.md) Leading coefficient and divisibility of exceptional denominators (`derived`)
   - [**D4**](branches/D-approximation.md) Linear forms in logarithms (`heuristic`)
   - [**D5**](branches/D-approximation.md) Subspace theorem (`heuristic`)
 - [**E**](branches/E-geometry.md) Algebraic and arithmetic geometry (`heuristic`)

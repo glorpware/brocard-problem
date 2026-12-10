@@ -34,7 +34,7 @@ C5 [heuristic] .4 short counts; .6 gap 2 only (5,7), gap 4 none (D)
 D [heuristic] approximation
 D1 [heuristic] cont frac
 D2 [heuristic] two solutions
-D3 [heuristic] Pade; D3.1 conj
+D3 [heuristic] Padé; ai/D3.md
 D4 [heuristic] log forms
 D5 [heuristic] subspace
 E [heuristic] geometry

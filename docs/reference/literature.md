@@ -298,6 +298,21 @@ For task 14 (E1.6):
 - Mathlib current online docs for Real.log_lt_log_iff and Real.log_pow
   were inspected for B8.26. The follow-up pinned build and axiom audit passed.
 
+### Sources read for D3 (2026-12-10)
+
+- L16. Bui, Pratt and Zaharescu, [arXiv:2204.08423v1](https://arxiv.org/html/2204.08423v1),
+  [journal DOI](https://doi.org/10.1016/j.aim.2023.109021). Theorem 1.1 and
+  Remark 1.4 distinguish the rounded counting exponent from the optimized
+  exponent. Lemma 3.3 uses product indices $J_i=\beta_i-1$; for the
+  quadratic case the backward offsets are even, hence $J_i$ odd. Lemma 4.4
+  constructs controlled-height Padé forms of relaxed order. Equations
+  (12)–(15), (18), Lemmas 5.3–5.6 and 6.3 give the differential determinant
+  and derivative-rank argument. Section 7 uses a polynomial degree budget
+  over many distinct points. Section 8(1) asks about improving the exponent
+  and controlling the coefficients. The [D3 reduction](../research/D3-pade-determinant.md)
+  is proved separately; no priority claim or independent review of the
+  whole paper is intended.
+
 ### Sources read for P2 and C5 (2026-12-08)
 
 - L05. Berndt and Galway, p. 41, equation (2) and the paragraph following it. Their search through n = 10⁹ tested the first forty primes greater than 10⁹. Only 4, 5 and 7 passed all forty tests. P2.1 records their published computation, which supplies the finite range in C5.6. [DOI](https://doi.org/10.1023/A:1009873805276) · [University publication record](https://experts.illinois.edu/en/publications/on-the-brocard-ramanujan-diophantine-equation-n-1-msup2sup/)

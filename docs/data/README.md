@@ -9,6 +9,10 @@ in [`assets.json`](../../assets.json).
 
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
+| [D3-pade-certificates.json](D3-pade-certificates.json) | D3.6–D3.8, D3.10 | Python exact Taylor recurrence; independently verified by binomial convolution | [70 triples and all reciprocal tails](../research/D3-computation.md) |
+| [D3-degree-one-certificates.json](D3-degree-one-certificates.json) | D3.5–D3.6 | Two exact derivative and Taylor methods | [Nine sharp degree-one thresholds](../research/D3-computation.md) |
+| [D3-lean-audit.txt](D3-lean-audit.txt) | Auxiliary arithmetic for D3.5 | Lean 4.24.0 core | [Standalone build and scope](../research/D3-computation.md) |
+| [D3-branch-reservation.json](D3-branch-reservation.json) | Research provenance | GitHub branch inventory at selection | [Scope and reservation](../research/D3-computation.md) |
 | `a10-exceptional-prime-lifting.json` | A10.29, A10.30 | `scripts/arithmetic/exceptional_prime_lifting.py` | [Local classification](../../branches/A-exceptional-prime-lifting.md) |
 | `a10-exceptional-prime-coupling.json` | A10.36, A10.37 | `scripts/arithmetic/exceptional_prime_coupling.py` | [Companion test and norm primes](../../branches/A-exceptional-prime-coupling.md) |
 | `a11-dyadic-profiles.json` | A11.21 | `scripts/arithmetic/dyadic_profiles.py` | [Dyadic profiles](../../branches/A-dyadic-squarefree.md) |

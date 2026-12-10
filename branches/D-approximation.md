@@ -19,23 +19,217 @@ the norm identity also gives a 2-adic proof classifying all such pairs.
 
 ### D3.1 Q02 (conjecture)
 
-Specializing the Padé-approximant argument of C5.1 to x² − 1 should give a better
-exponent than 33/34. Whether Section 8 of that paper lists improving the exponent as open
-was not checked here.
+Can specialization to $x^2-1$ improve the best exponent from the published
+Padé argument? Bui, Pratt and Zaharescu's Theorem 1.1 gives $33/34$ for
+general polynomials; Remark 1.4 already gives $12\sqrt2-16+\varepsilon$
+for sufficiently small fixed $\varepsilon>0$. The meaningful target
+is an exponent **strictly below** $12\sqrt2-16$. Section 8(1) discusses
+explicit approximants, Taylor coefficients and Siegel's lemma as possible
+directions. [Source inspected](https://arxiv.org/html/2204.08423v1#S8)
+· [C5.1](C-analytic.md#c51-power-saving-bound-published).
+
+**Research outcome, 2026-12-10.** D3.2 and D3.4–D3.10 give a local zero
+bound, sharp degree-one interval thresholds, and a reduction of the
+three-column determinant used in the counting argument. The remaining
+obstacle for maximal-order forms is control of their coefficient heights.
+These results are unconditional. They do not settle D3.1 or the Brocard
+classification. No unproved December announcement or abc assumption is used.
 
 ### D2.2 Divisibility between two solutions (heuristic)
 
 If u² = n! + 1 and v² = (n+h)! + 1 and B = (n+1)⋯(n+h), then B·u² − v² = B − 1, so
 gcd(u, v)² divides B − 1, and u, v are coprime when h ≤ 2.
 
-### D3.2 A positive Wronskian (heuristic)
+### D3.2 A positive Wronskian (derived)
 
-With f_J(z) = ∏_{j≤J}(1 − jz)^(−1/2), the Wronskian of 1, f_A, f_B (A < B) is positive on
-0 ≤ z < 1/B, so a constant-coefficient combination has at most two zeros there.
+Plain statement: Put $Q_J(z)=\prod_{j=1}^J(1-jz)$ and
+$f_J(z)=Q_J(z)^{-1/2}$, choosing the positive square root; $f_0=1$.
+For integers $1\le A<B$, the Wronskian $W(1,f_A,f_B)$ is positive
+on $z<1/B$. Every nontrivial real linear combination has at most two
+zeros there, counted with multiplicity. The condition $A\ge1$ excludes
+the duplicate constant function.
+
+Proof idea: Put $x_j=j/(1-jz)$. These are positive and increasing in
+$j$. In the normalized determinant the mixed term is a positive sum
+of $x_ix_j(x_j-x_i)/4$ over $i\le A<j\le B$. The other term is
+positive as well. Division by the first function and Rolle's theorem give
+the zero count from nonvanishing of every initial Wronskian.
+[Complete proof, §4](../docs/research/D3-local-wronskians-theory.md)
 
 ### D3.3 The sign does not extend (refuted)
 
-For 1, z, f_3, z·f_3 the Wronskian is 3(f'')² − 2f'f''', which divided by f² equals 12 at
-z = 0 and −157456/27 at z = 1/4 (a short exact calculation, not recorded as a computation). A Padé argument
-with polynomial coefficients cannot use a global fixed sign; nonvanishing near z = 1/n
-is still open.
+For $1,z,f_3,zf_3$ the Wronskian is $3(f_3'')^2-2f_3'f_3'''$.
+After division by $f_3^2$ it equals 12 at zero and $-157456/27$ at
+$1/4$. Thus a global sign argument fails. D3.5 supplies a sharp local
+replacement. The independent verifier reproduces both values.
+
+### D3.4 An explicit local zero bound for every finite block basis (derived)
+
+Plain statement: Take distinct nonnegative integers $J_1,\ldots,J_t$,
+$t\ge1$, $B=\max J_i\ge1$, and integer $d\ge0$. Let $N=t(d+1)$,
+$S=N(N-1)/2$, and set
+
+$$
+C=2d+B+(4B-2)\max(N-2,0),\qquad U=N!\big((B+1)!\,C\big)^S.
+$$
+
+For **any ordering** of the functions $z^k f_{J_i}$, $0\le k\le d$,
+each initial family of size $r$ has the following property on
+$0<z\le1/(2\max(B,U))$: a nontrivial real linear combination has
+at most $r-1$ zeros, counted with multiplicity. This is the extended
+complete Chebyshev (ECT) property. In particular the full jet matrix at
+$1/n$ is nonsingular for $n\ge2\max(B,U)$. Zero is excluded.
+
+Proof idea: The largest branch point index in a purported dependence
+would equate odd and even orders of vanishing. Clearing derivatives using
+$2Q_B$ then gives a nonzero integer polynomial for each Wronskian.
+Its coefficient norm is at most $U$. Remove any power of $z$ at the
+origin before using the first nonzero coefficient to control the tail.
+Rolle induction gives the zero count. The bound grows too quickly for
+the variable degrees and offsets of the counting problem.
+[Proof and explicit recurrence, §§2–3](../docs/research/D3-local-wronskians-theory.md)
+
+### D3.5 Sharp reciprocal intervals for a degree-one pair of blocks (derived)
+
+Plain statement: For integer $J\ge1$ consider $(1,z,f_J,zf_J)$.
+Among integer denominators $n>J$, the ECT property on $[0,1/n]$
+holds precisely when $n\ge n_0(J)$:
+
+| $J$ | $n_0(J)$ |
+|---|---:|
+| 1, 2 | $J+1$ |
+| 3 | 13 |
+| 4, 5 | 7 |
+| 6 | 8 |
+| 7 | 9 |
+| $J\ge8$ | $J+1$ |
+
+For $J=1,2$ the property extends to the full $[0,1/J)$.
+For every $J\ge3$ it fails somewhere on that full interval. Failure
+on an interval does not assert that its reciprocal endpoint is itself a
+zero.
+
+Proof idea: With $S_r=\sum_{j\le J}x_j^r$, the fourth Wronskian divided
+by $f_J^2$ is $(S_1^4+12S_2^2-16S_1S_3)/16$. At $J\ge12$ a harmonic
+sum bounds $S_1/x_J$ below by $7/3$ throughout $[0,1/(J+1)]$.
+Completing the square proves positivity. Nine polynomial certificates
+for $3\le J\le11$ establish the remaining positive intervals. Negative
+values at preceding regular endpoints prove sharpness for $3\le J\le7$.
+At every $J\ge3$ the expression changes sign before its first pole.
+[Proof, §5](../docs/research/D3-local-wronskians-theory.md)
+· [Integer certificates](../docs/data/D3-degree-one-certificates.json)
+
+### D3.6 Exact finite Padé and degree-one certificates (computed)
+
+Plain statement: For every odd pair $1\le A<B\le9$ and every
+$0\le d\le6$, the Taylor system in D3.8 has a one-dimensional kernel.
+Each of the 70 primitive triples has three exact degree-$d$ components,
+order $3d+2$ at zero, reduced degree $2B-3$, and **no exceptional
+integer $n>B$** for its minimal determinant $\Delta_B(1/n)$.
+The nine degree-one certificates for $J=3,\ldots,11$ also reproduce
+the translations and signs in D3.5.
+
+Method: The generator solves rational Taylor equations via a differential
+recurrence and forms integer polynomial determinants. An independent
+program uses binomial Taylor convolution, rational determinants, rank
+minors and polynomial interpolation checks. Each infinite reciprocal tail
+uses a translated polynomial with nonnegative coefficients and positive
+constant term; the finite prefix is checked exhaustively. The parameter
+grid is finite. This is not a search for Brown pairs.
+[Results and commands](../docs/research/D3-computation.md)
+· [All 70 certificates](../docs/data/D3-pade-certificates.json)
+
+### D3.7 Removing forced factors from the selected determinant (derived)
+
+Plain statement: Let $1\le A<B\le M$, and choose three **nonzero**
+integer polynomials $P_i$ of degree at most $d$. Put
+$R=P_0+P_1 f_A+P_2 f_B$ and $m=\operatorname{ord}_0R\ge2$.
+For the determinant $\Delta_M$ of the first three differential rows of
+Bui–Pratt–Zaharescu, with $T=2Q_M$, one has
+
+$$
+\Delta_M=Q_B(Q_M/Q_B)^3 z^{m-2}E,\qquad
+0\ne E\in\mathbf Z[z],\qquad \deg E\le3d+2B-1-m.
+$$
+
+At distinct nonzero points where $Q_M$ is nonzero, the sum of their
+determinant orders is at most this degree. At a regular point with actual
+order $a$, derivative rows through order $a+2$ have rank three.
+
+Proof idea: Normalize the three Wronskian columns by $1,f_A,f_B$.
+At each pole the three logarithmic residues take only two possible
+values, $0,-1/2$. The triple-pole term is a determinant with repeated
+columns, so $Q_B^2$ clears the poles. A column sum introduces
+$R,R',R''$ and supplies $z^{m-2}$. The degree bound follows at infinity.
+[Complete proof, §§2–3](../docs/research/D3-pade-determinant.md)
+
+### D3.8 A degree-independent exception bound at maximal Taylor order (derived)
+
+Plain statement: A nonzero triple of degree at most $d$ with
+$m\ge3d+2$ always exists. If $d\ge B-1$, every such triple has all
+components nonzero. For each one the residual degree is at most
+$2B-3$, independently of $d$. Hence at most $2B-3$ nonzero regular
+points can be exceptional, counted with multiplicity, and derivative
+rows through order $2B-1$ have rank three at **every nonzero regular
+point**. For $\Delta_M$ regular means $Q_M(\alpha)\ne0$.
+
+Proof idea: There are $3d+3$ coefficients and $3d+2$ homogeneous Taylor
+constraints. A two-term form has order at most $2d+B$ by a two-column
+Wronskian, forcing all components to occur when $d\ge B-1$.
+Then apply D3.7. The dimension-count construction does not provide the
+coefficient heights required for an improved counting exponent.
+[Proof and height comparison, §§4–5](../docs/research/D3-pade-determinant.md)
+
+### D3.9 Without the origin condition, arbitrary regular zeros are possible (derived)
+
+Plain statement: Given rational $0<\alpha<1/B$ and $d\ge2$, some
+three nonzero integer polynomials of degrees at most $d$ and with
+constant polynomial gcd give determinant order at least $d-1$ at
+$\alpha$ for the minimal determinant, and for every $M\ge B$ with
+$Q_M(\alpha)\ne0$.
+
+Proof idea: Before clearing denominators take $P_0=P_1=1$ and truncate
+$f_B(\alpha)/f_B(z)$ through degree $d$ at $\alpha$ for $P_2$.
+The third function is constant up to order $d$, forcing the claimed
+Wronskian zero. This construction lacks the high order at the origin
+used by D3.8. A full-basis Wronskian cannot replace that hypothesis.
+[Proof, §6](../docs/research/D3-pade-determinant.md)
+
+### D3.10 Arithmetic of exceptional denominators (derived)
+
+Plain statement: If all $P_i$ have the same exact degree $d$ with
+leading coefficients $c_i$, then
+$\mathcal N=8Q_B^2 W(P_0,P_1f_A,P_2f_B)/(f_A f_B)$ has degree
+$3d+2B-3$ and leading coefficient
+$C=-AB(B-A)(B!)^2c_0c_1c_2$.
+If $a_n=\operatorname{ord}_{1/n}\mathcal N$ then
+$\prod_{n>B} n^{a_n}$ divides $|C|$. In particular any prime above
+$B$ dividing an exceptional denominator must divide a $c_i$.
+
+Proof idea: The leading determinant at infinity is a Vandermonde
+determinant in $d,d-A/2,d-B/2$. The product of the primitive polynomial
+factors $(nz-1)^{a_n}$ divides $\mathcal N$ over the integers. Compare
+leading coefficients. This explains why the residual degree in all
+70 exact examples attains the bound, without requiring any reciprocal
+zero. [Proof and qualifications](../docs/research/D3-arithmetic-exceptions.md)
+
+## Verification and remaining work
+
+The written arguments received separate AI referee reviews:
+[D3.2, D3.4–D3.5 and D3.10](../docs/research/D3-local-referee.md)
+and [D3.7–D3.9](../docs/research/D3-determinant-referee.md).
+No human review is recorded. The [standalone Lean source](../lean/PadeLocalCertificates.lean)
+checks seven integer auxiliary statements, including the $J=3,4$
+reciprocal polynomial translations and positivity and the cleared moment
+identity. [Compiler and axiom output](../docs/data/D3-lean-audit.txt).
+The unrestricted analytic arguments have written proofs, not complete
+Lean formalizations.
+
+The remaining question is simultaneous control of the Taylor order and the
+height of the **same** triple. The published construction with order
+$\lfloor(3-\varepsilon)d\rfloor$ gives a residual degree bounded by
+$\varepsilon d+2B$ when its components are nonzero. The maximal-order
+construction removes the dependence on $d$ from the exception count, but
+the generic height estimate is too large for the published application.
+Neither a better solution-count exponent nor an additional Brown-pair
+exclusion follows from this research.
