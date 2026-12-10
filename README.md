@@ -62,6 +62,8 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **A8 cubic gap research handoff (A8.63–86).** [Final audit, exact coverage, reproduction commands and remaining review tasks](docs/research/A8-final-handoff.md). The research branch is finalized; written proof candidates retain their evidence statuses and the reviewed analytic threshold remains 13500.
+
 - **Cubic Kummer rank and Wilson correlations (A8.78–A8.86).** A written local-global criterion gives prime-obstruction densities 11/18, 2/9 or 0 for integral factorial cubic equations, depending on the discriminant and adjacent cubes. A separate trace-equation capacity scan and dual exact residual checks rule out exceptional offsets 2 through 100000001. Dual modular tests at the 17 certified large primes produce 19 additional cubic exclusions; 15 exceed 10^15+40000. Individual polynomial witness bounds and growing-window density bounds are conditional on Dedekind GRH. Written proofs await independent review; no new unconditional tail cutoff or unrestricted Brocard classification. [Details and reproducibility](branches/A8-cubic-rank-and-trace.md)
 
 - **A8 cubic gap continuation (A8.71–A8.77).** Two exact methods exclude
