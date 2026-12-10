@@ -14,6 +14,10 @@ in [`assets.json`](../../assets.json).
 | `a11-dyadic-profiles.json` | A11.21 | `scripts/arithmetic/dyadic_profiles.py` | [Dyadic profiles](../../branches/A-dyadic-squarefree.md) |
 | `h3-even-product-certificates.json` | H3.8, H3.18, H3.20, H3.21 | `scripts/variants/even_product_certificates.py` | [Even products](../../branches/H-even-products.md) |
 | `h3-even-product-verification.json` | H3.8, H3.18, H3.20, H3.21 | `scripts/variants/verify_even_products.py` | [Even products](../../branches/H-even-products.md) |
+| `h3-multistep-certificates.json` | H3.24, H3.25 | `scripts/variants/multistep_even_products.py` and `multistep_masks.cpp` | [Multistep products](../../branches/H-multistep-even-products.md#reproduction) |
+| `h3-multistep-verification.json` | H3.24, H3.25 | `scripts/variants/verify_multistep_even_products.py` | [Multistep products](../../branches/H-multistep-even-products.md#reproduction) |
+| `h3-multistep-quadratic-certificates.json` | H3.27 | `scripts/variants/multistep_even_products.py` | [Multistep products](../../branches/H-multistep-even-products.md#reproduction) |
+| `h3-multistep-quadratic-verification.json` | H3.27 | `scripts/variants/verify_multistep_even_products.py` | [Multistep products](../../branches/H-multistep-even-products.md#reproduction) |
 | `k4-counts-1000000.json` | K4.4 | `scripts/gamma/k4_verify.py` | [Computation note](../research/K4-computation.md) |
 | `k4-pairs-1000000.json` | K4.17 | `scripts/gamma/k4_pairs_verify.py` | [Pair computation note](../research/K4-pair-computation.md) |
 | `m4-smooth-bases.json` | M4.9, M4.14 | `scripts/distances/smooth_pairs.py` and `smooth_pairs_independent.py` | [Bounded prime support](../../branches/M-smooth-base-classification.md) |

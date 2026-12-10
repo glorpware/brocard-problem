@@ -58,13 +58,17 @@ modules, private helpers included; it finds no project axiom, and every dependen
 `propext`, `Classical.choice` or `Quot.sound`. All 279 Python tests pass.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
-Seven Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
+Seven standalone Lean files at the top of `lean/` were checked in that review: `FactorialPencilIdentities`,
 `ShiftValuationBands`, `DependencyArithmetic`, `HeightCutoffBoundary`,
 `QuadraticLiftBudgets`, `SmoothDepthLattice` and `SmoothPellDepths`. Each compiles on its
 own with `lake env lean`. They check auxiliary algebra and valuation lemmas, not the
 complete arguments of the claims they accompany, and they are outside the build, the audit
 and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status on the
 [December 8 review](docs/research-merge-2026-12-08.md).
+
+The December 10 H3 extension adds a separate [Lean draft](lean/MultistepEvenProducts.lean).
+Lean and Lake were unavailable for this run. The draft remains outside the build and
+audit. The new claims rely on reviewed written proofs and independent computations.
 
 ## State
 
@@ -111,10 +115,12 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
   in Lean (H3.9–H3.12). Lengths 14, 18, 20, 24, 28 and 32 have none either, but
   that is computed (H3.8, H3.18, H3.20, H3.21): beyond an explicit cutoff a
   refereed proof applies, and the starts below it are excluded by two
-  independent programs and a third check. Lengths 22, 26 and 30 remain open.
-  These results concern fixed lengths; they do not settle Brocard's equation,
-  where the length grows.
-  [Proofs, data and reproduction](branches/H-even-products.md)
+  independent programs and a third check. The [multistep extension](branches/H-multistep-even-products.md)
+  excludes lengths 22, 26, 30, 36, 40, 44 and 48 by two independent computations
+  and reviewed polynomial bounds (H3.22–H3.27). This completes the classification
+  for every even length through 32 and every multiple of four through 48.
+  Brocard's equation still requires control as the length grows.
+  [Earlier proofs and data](branches/H-even-products.md)
 
 - **Factorial logarithms near powers of a fixed base (K4).** For a fixed base $b>1$ the
   phases $\log_b(n!)$ mod 1 are equidistributed with discrepancy $O_b(N^{-1/3})$. This

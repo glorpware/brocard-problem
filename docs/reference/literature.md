@@ -169,6 +169,9 @@ Details of unread entries may contain errors.
 | L171 | A. V. Sutherland (2015), MIT 18.785 Number theory I, lecture 17 (10 November 2015), Dirichlet characters and primes in arithmetic progressions. https://math.mit.edu/classes/18.785/2015fa/LectureNotes17.pdf |
 | L172 | H. Batte, M. Ddamulira, J. Kasozi, F. Luca (2024), On a problem of Pillai involving S-units and Lucas numbers, arXiv:2401.06555v1. Theorem 2.1 and Lemma 2.2 (secondary quotations of Matveev and Bugeaud–Laurent). https://arxiv.org/abs/2401.06555 |
 | L173 | Alpöge's 41 Lean files described, Draft 0.5, 7 December 2026 (description page of the archive released with the December 2026 announcement; AI-written by its own account). https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/ |
+| L174 | N. Abe (2000), On the Diophantine equation x(x+1)...(x+n)+1=y², Proc. Japan Acad. Ser. A Math. Sci. 76(2), 16–17. https://doi.org/10.3792/pjaa.76.16 |
+| L175 | H. Wada (2003), On the Diophantine equation x(x+1)...(x+n)+1=y² (17≤n=odd≤27), Proc. Japan Acad. Ser. A Math. Sci. 79(5), 99–100. https://doi.org/10.3792/pjaa.79.99 |
+| L176 | Yu. F. Bilu, M. Kulkarni, B. Sury (2004), The Diophantine equation x(x+1)...(x+(m−1))+r=yⁿ, Acta Arith. 113(4), 303–308. https://doi.org/10.4064/aa113-4-1 |
 
 L150–L160 have no row in this table; they are described in the sections that follow.
 
@@ -415,6 +418,26 @@ No claim depends on any of them.
 - **L163, Levin (2008):** only the bibliographic data and the abstract on the journal page were
   checked. The pointer "Theorem 1.2, pp. 386–387" from the research run was not verified in
   the paper: an unverified lead.
+
+### Additional H3 sources read on 2026-12-10
+
+- **L174, Abe (2000):** complete paper, pp. 16–17. The theorem treats odd
+  offsets through 15, hence even product lengths through 16. Length four is
+  the identity and length six has the sole positive solution `(2,71)`.
+- **L175, Wada (2003):** complete paper, pp. 99–100. The computer-assisted
+  classification treats every even length from 18 through 28. Lengths 22
+  and 26 in the present research are independent reconfirmations. The paper
+  already uses several denominator steps and explicitly stops before
+  length 30. This is not evidence of present worldwide novelty.
+- **L176, Bilu–Kulkarni–Sury (2004):** Theorem 1.2 and its exceptions,
+  pp. 303–308, give effective fixed-length finiteness. The varying-length
+  hypotheses of Theorems 1.1 and 1.4 exclude the perfect-power shift used
+  here; they do not settle the shift-one classification.
+
+See [the attribution and notation audit](../research/H3-prior-classifications.md).
+The multistep certificates prove their reduction and check their arithmetic
+independently; these papers identify prior work, not an unverified numerical
+input to the new computation.
 
 ### Sources read for A10 (2026-12-09)
 

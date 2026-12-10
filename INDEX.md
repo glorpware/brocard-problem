@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 284 |
 | published | 6 |
-| derived | 112 |
-| computed | 48 |
+| derived | 115 |
+| computed | 51 |
 | heuristic | 330 |
 | conjecture | 10 |
 | refuted | 1 |
@@ -466,6 +466,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H3.19**](branches/H-even-products.md) Residue-aware polynomial square certificate (`derived`)
     - [**H3.20**](branches/H-even-products.md) Length eighteen: no positive starts (`computed`)
     - [**H3.21**](branches/H-even-products.md) Independent sparse finite check at length eighteen (`computed`)
+    - [**H3.22**](branches/H-multistep-even-products.md) Multistep reduction to starts and square-root gaps (`derived`)
+    - [**H3.23**](branches/H-multistep-even-products.md) Modular projection excludes whole square-root gap classes (`derived`)
+    - [**H3.24**](branches/H-multistep-even-products.md) Lengths 22, 26 and 30 have no positive starts (`computed`)
+    - [**H3.25**](branches/H-multistep-even-products.md) Independent start and gap certificates for lengths 22, 26 and 30 (`computed`)
+    - [**H3.26**](branches/H-multistep-even-products.md) Quadratic cutoff from the centered even product (`derived`)
+    - [**H3.27**](branches/H-multistep-even-products.md) Lengths 36, 40, 44 and 48 have no positive starts (`computed`)
   - [**H4**](branches/H-variants.md) Several solutions near each other (`heuristic`)
     - [**H4.1**](branches/H-variants.md) Identity at lag four (`formalized`) — Lean: `Brocard.Windows.lag_four` (built)
     - [**H4.2**](branches/H-variants.md) Square multipliers are large (`formalized`) — Lean: `Brocard.Windows.square_multiplier_lower` (built)

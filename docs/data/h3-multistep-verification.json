@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "method": "balanced polynomials, Euler/Tonelli roots, geometric-series masks",
+  "source_sha256": "fdf3281d7469984b5dd68fd0b168af2e62fb965fe28a9033d1bf3313fcc440e3",
+  "certificates": [
+    {
+      "length": 6,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 5,
+      "gap_limit": 5,
+      "prefix_count": 4,
+      "gap_count": 4,
+      "prefix_survivors": [
+        2
+      ],
+      "gap_survivors": [],
+      "solutions": [
+        {
+          "start": 2,
+          "root": 71
+        }
+      ],
+      "prefix_residue_sha256": "c84d09036fc3352157428ac1d48cdbef7f8772a23d01774bebb0e219583b6da8",
+      "gap_residue_sha256": "34727f783300eb9fbd36112d02c624abcd31c24acca77a893f643b1ac3f9744a"
+    },
+    {
+      "length": 8,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 2,
+      "gap_limit": 3,
+      "prefix_count": 1,
+      "gap_count": 2,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "de67477d6558b1ad7db9dbb746f17ba6abd3602044ec1d6c7283938dc7ea1b7d",
+      "gap_residue_sha256": "ea5934126c69837c1108cdadef689c703982f2f973cce14c32ab43d5ad4db282"
+    },
+    {
+      "length": 10,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 142,
+      "gap_limit": 143,
+      "prefix_count": 141,
+      "gap_count": 142,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "7c560a9636560b33abb8a397cc8e7893567a25cf95a2646c67d68f9e79137e12",
+      "gap_residue_sha256": "55426edc8482be271ff3f6c53d2f54e67e714ac2854cea9e08bdbdf8b4e0fbf7"
+    },
+    {
+      "length": 22,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 21270178,
+      "gap_limit": 21270179,
+      "prefix_count": 21270177,
+      "gap_count": 21270178,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "150dc8740193f485b774b9cea99accdadb07b660982555108b2c92871f432cc8",
+      "gap_residue_sha256": "36d781cd12e47ac59877018389084de4c02771e6666995263afc52a0dcc54195"
+    },
+    {
+      "length": 26,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 1974259594,
+      "gap_limit": 1974259594,
+      "prefix_count": 1974259593,
+      "gap_count": 1974259593,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "77bdfda97d48e65a1701a98271e0adc6e06d2925f0cbc6a959240a4c961c75a2",
+      "gap_residue_sha256": "819729b23cb717ff4544fc407d79ce9890609411939327f623ddaffeeda3853f"
+    },
+    {
+      "length": 30,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 151857648325,
+      "gap_limit": 151857648325,
+      "prefix_count": 151857648324,
+      "gap_count": 151857648324,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "d285a25f389395c0046104be9ae49d5a684a33ac4d68a42ad0dee747ceeb3710",
+      "gap_residue_sha256": "8ac2f559232462fd9a672a06664b4e8976e458fb4cf5f60764ddd5b8287b39ae"
+    }
+  ]
+}
