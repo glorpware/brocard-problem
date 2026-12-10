@@ -1,0 +1,11 @@
+{
+  "branch": "research/side-pell-exact-dilation-spectrum",
+  "verified_commit": "a2cb27474b0d976e0283644001c4166f3e55f670",
+  "verified_parent": "9408f127e160900f34eba5c8c2eec0252bc7c07d",
+  "verified_tree": "a1867e59f02226f66c9a444146f2a22bd821e13a",
+  "all_22_blob_hashes_matched": true,
+  "main_at_readback": "1b9187c444631a7887f18b80a284ffe490832830",
+  "main_unchanged": true,
+  "transport": "Authorized GitHub Git-data API; branch list and commit metadata independently read back",
+  "reservation_commit": "9408f127e160900f34eba5c8c2eec0252bc7c07d"
+}
