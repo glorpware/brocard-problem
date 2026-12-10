@@ -348,3 +348,11 @@ For task 14 (E1.6):
 - L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected, used for the fixed valuation-band proportions in N4.33.
 - Online [Mathlib.Data.Nat.ModEq](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html), Nat.ModEq.mul_right_cancel_iff' inspected for N4.35; pinned toolchain not run.
 - B5, B6, B8 and N4.25–N4.30 inspected for overlap. The cyclic group and recursive binary-lift arguments are supplied directly in the continuation.
+
+### Inputs for N4 structural/CRT continuation (2026-12-10)
+
+- K. Kedlaya, *Notes on analytic number theory*, [§5.4 Theorem 5.10](https://kskedlaya.org/ant/chapter-5.html): fixed coprime progression PNT, inspected for N4.36.
+- O. Ramaré, *Local models and pseudo-caracters* (2010), [lecture notes](https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf), Theorems 11.1–11.2, printed pp. 59–60, and equation (11.4), p. 61. Text and page images inspected; apparent extra “not” in adjusted exceptional sum definition clarified by (11.4). The moving-conductor application in N4.37 uses the favorable sign of the exceptional term.
+- P. X. Gallagher (1970), *A large sieve density estimate near sigma=1*, Invent. Math. 11, 329–339, [DOI](https://doi.org/10.1007/BF01403187). Original bibliographic record located; original full text not read.
+- B8.23: previously derived fixed-modulus valuation mass, inherited in N4.39 with fixed parameters. N4.38 is elementary two-way CRT; related B8.19–B8.28 inspected, no novelty asserted.
+- Online [Lean Nat multiplication-order declarations](https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html): auxiliary N4.41 remains an unbuilt draft.

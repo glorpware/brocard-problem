@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 36 |
-| computed | 30 |
-| heuristic | 341 |
+| computed | 31 |
+| heuristic | 346 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -646,6 +646,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.33**](branches/N4-character-lifting.md) Parameterized lifting complexity and free-column capacity (`heuristic`)
     - [**N4.34**](branches/N4-character-lifting.md) Dual higher-order character/dyadic lifting scan through 2000 (`computed`)
     - [**N4.35**](branches/N4-character-lifting.md) Modular multiplier cancellation for a lifting bit (Lean draft) (`heuristic`) — Lean: `Brocard.CharacterLifting.lift_parity_iff` (draft)
+    - [**N4.36**](branches/N4-structural-character-crt.md) Reciprocity rank bound and self-orthogonal projected kernel (`heuristic`)
+    - [**N4.37**](branches/N4-structural-character-crt.md) Unconditional small-conductor obstruction at terminal character rows (`heuristic`)
+    - [**N4.38**](branches/N4-structural-character-crt.md) Two-way residual CRT reconstructs at most two assignments per signed core (`heuristic`)
+    - [**N4.39**](branches/N4-structural-character-crt.md) Eventual fixed-block modulus dominance and first-level core complexity (`heuristic`)
+    - [**N4.40**](branches/N4-structural-character-crt.md) Exact reciprocity, core CRT and terminal code scan through 3000 (`computed`)
+    - [**N4.41**](branches/N4-structural-character-crt.md) Small-side inequality for two-way CRT (Lean draft) (`heuristic`) — Lean: `Brocard.CharacterCoreCRT.small_side` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

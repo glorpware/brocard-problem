@@ -412,3 +412,9 @@ no eventual theorem. Even with small nullity, a surviving
 complete assignment can fail the full dyadic check or size.
 A general proof requires uniform mathematical control rather
 than extrapolating the finite rank observations.
+
+The final [structural/CRT continuation](N4-structural-character-crt.md)
+proves a deterministic reciprocity rank lower bound and a small-conductor
+obstruction, and replaces the residual subset enumeration by two-way CRT
+once the fixed-block modulus exceeds the square root of the free product.
+See its conservative evidence statuses and the closing research record.

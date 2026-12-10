@@ -3,6 +3,7 @@ import Brocard
 #print axioms Brocard.Analytic.factorial_pair_dyadic_signs
 #print axioms Brocard.Analytic.fixed_gap_log_margin
 #print axioms Brocard.Analytic.short_interval_packing
+#print axioms Brocard.CharacterCoreCRT.small_side
 #print axioms Brocard.CharacterDyadic.size_interval_necessary
 #print axioms Brocard.CharacterLifting.lift_parity_iff
 #print axioms Brocard.Characters.assignment_row

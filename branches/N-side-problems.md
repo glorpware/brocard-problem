@@ -227,6 +227,13 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
   two exact paths through n=2000 leave only 4, 5, 7 after full dyadic checks;
   at most two simultaneous cores in the combined lift. N4.35 is an unbuilt
   Lean draft. [Character-lifting continuation](N4-character-lifting.md).
+- N4.36–N4.39 (heuristic; written proofs awaiting independent review):
+  reciprocity rank and kernel projection, small-conductor terminal-row
+  obstruction, two-way CRT reconstruction and eventual fixed-block modulus
+  dominance. N4.40 (computed): dual scan through 3000, 3378 signed cores;
+  only the trivial congruence candidate survives at every n=8..3000.
+  N4.41 is an unbuilt Lean draft. [Structural continuation](N4-structural-character-crt.md).
+  [Final research record](../docs/research-N4-final-2026-12-10.md).
 - N4.5 (unreviewed): which powers of n! are hypotenuses squared.
 - N4.6 (heuristic, scripts removed 2026-12-07), N4.7: for a random point on x² + y² =
   (n!)², the direction and the size of the reduced triangle become independent.

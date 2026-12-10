@@ -48,6 +48,17 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Final N4 structural/CRT continuation (N4.36–N4.41).** Reciprocity gives
+  a deterministic projected rank bound; terminal quadratic characters give a
+  small-conductor kernel obstruction. For any signed first-level core, a fixed
+  modulus m with m²>V (free product) reconstructs at most two residual
+  assignments; eventual dominance follows from B8.23. Dual exact methods
+  agree through n=3000 on 3378 signed cores; only the trivial D=1 survives
+  at every n=8..3000. No full-rank asymptotic or unrestricted Brocard proof
+  is claimed. New written proofs await independent review; Lean is draft.
+  [Mathematics and computation](branches/N4-structural-character-crt.md) ·
+  [Final research record](docs/research-N4-final-2026-12-10.md)
+
 - **Hierarchical character lifting (N4.31–N4.35).** Signed characters of orders
   2, 4, 8, ... and dyadic log constraints lift through binary systems, leaving
   free blocks only when their exponents are divisible by the next power of two.

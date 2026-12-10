@@ -211,6 +211,7 @@ import Brocard.Problem.KnownSolutions
 import Brocard.Problem.ModularInterval
 import Brocard.Problem.Statement
 import Brocard.Side.BracketConic
+import Brocard.Side.CharacterCoreCRT
 import Brocard.Side.CharacterDyadicSize
 import Brocard.Side.CharacterLifting
 import Brocard.Side.CommonShiftCutoff
