@@ -48,6 +48,15 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Hierarchical character lifting (N4.31–N4.35).** Signed characters of orders
+  2, 4, 8, ... and dyadic log constraints lift through binary systems, leaving
+  free blocks only when their exponents are divisible by the next power of two.
+  Two exact paths agree through 2000: 113 nonempty signed assignments pass the
+  odd-prime power-of-two characters, only 4, 5, 7 pass the full dyadic test.
+  The combined lift never retains more than two simultaneous cores in this
+  finite range. Projected rank asymptotics remain unproved; written proofs
+  await independent review. [Proofs and checks](branches/N4-character-lifting.md)
+
 - **Sign-preserving character/dyadic certificates (N4.25–N4.29).**
   Quadratic-character projection separates independently free even blocks,
   then exact modular half-products or discrete logs test each signed target.

@@ -4,6 +4,7 @@ import Brocard
 #print axioms Brocard.Analytic.fixed_gap_log_margin
 #print axioms Brocard.Analytic.short_interval_packing
 #print axioms Brocard.CharacterDyadic.size_interval_necessary
+#print axioms Brocard.CharacterLifting.lift_parity_iff
 #print axioms Brocard.Characters.assignment_row
 #print axioms Brocard.CommonBase.binary_positive_pairs
 #print axioms Brocard.CommonBase.coprime_divisor_lt

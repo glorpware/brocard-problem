@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 255 |
 | published | 6 |
 | derived | 36 |
-| computed | 29 |
-| heuristic | 337 |
+| computed | 30 |
+| heuristic | 341 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -641,6 +641,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.28**](branches/N4-character-dyadic-certificates.md) Sign-sensitive size filter for character families (`heuristic`)
     - [**N4.29**](branches/N4-character-dyadic-certificates.md) Exact character-dyadic and size certificates through 1200 (`computed`)
     - [**N4.30**](branches/N4-character-dyadic-certificates.md) Natural factor size interval necessity (Lean draft) (`heuristic`) — Lean: `Brocard.CharacterDyadic.size_interval_necessary` (draft)
+    - [**N4.31**](branches/N4-character-lifting.md) Higher-order sign-preserving character equations (`heuristic`)
+    - [**N4.32**](branches/N4-character-lifting.md) Hierarchical exact affine lifting of signed prime-block assignments (`heuristic`)
+    - [**N4.33**](branches/N4-character-lifting.md) Parameterized lifting complexity and free-column capacity (`heuristic`)
+    - [**N4.34**](branches/N4-character-lifting.md) Dual higher-order character/dyadic lifting scan through 2000 (`computed`)
+    - [**N4.35**](branches/N4-character-lifting.md) Modular multiplier cancellation for a lifting bit (Lean draft) (`heuristic`) — Lean: `Brocard.CharacterLifting.lift_parity_iff` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

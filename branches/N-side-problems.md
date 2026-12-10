@@ -221,6 +221,12 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
   is an unbuilt auxiliary Lean draft. The finite projected-rank observation
   is not an asymptotic theorem.
   [Character-dyadic continuation](N4-character-dyadic-certificates.md).
+- N4.31–N4.33 (heuristic; written proofs awaiting independent review):
+  signed higher-order character equations, recursive binary lifting and a
+  free-column capacity bound at every fixed precision. N4.34 (computed):
+  two exact paths through n=2000 leave only 4, 5, 7 after full dyadic checks;
+  at most two simultaneous cores in the combined lift. N4.35 is an unbuilt
+  Lean draft. [Character-lifting continuation](N4-character-lifting.md).
 - N4.5 (unreviewed): which powers of n! are hypotenuses squared.
 - N4.6 (heuristic, scripts removed 2026-12-07), N4.7: for a random point on x² + y² =
   (n!)², the direction and the size of the reduced triangle become independent.

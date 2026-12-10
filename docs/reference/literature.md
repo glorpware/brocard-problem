@@ -342,3 +342,9 @@ For task 14 (E1.6):
 - L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected; fixed even-valuation band proportion derived in N4.27.
 - E. Horowitz and S. Sahni (1974), *Computing partitions with applications to the knapsack problem*, JACM 21(2), 277–292. [DOI](https://doi.org/10.1145/321812.321823). Publication record and abstract located; full text not read. Classical meet-in-the-middle lead, not a theorem input.
 - Online [Lean Nat multiplication-order declarations](https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html) inspected; auxiliary N4.30 draft remains unbuilt.
+
+### Inputs for N4 character-lifting continuation (2026-12-10)
+
+- L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected, used for the fixed valuation-band proportions in N4.33.
+- Online [Mathlib.Data.Nat.ModEq](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html), Nat.ModEq.mul_right_cancel_iff' inspected for N4.35; pinned toolchain not run.
+- B5, B6, B8 and N4.25–N4.30 inspected for overlap. The cyclic group and recursive binary-lift arguments are supplied directly in the continuation.

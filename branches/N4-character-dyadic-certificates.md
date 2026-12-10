@@ -439,3 +439,8 @@ A low nullity is not itself an exclusion theorem: free
 even blocks can have large products and deep modular
 cancellations. The data do not prove an eventual rank
 or depth bound.
+
+The subsequent [hierarchical character-lifting continuation](N4-character-lifting.md)
+addresses target (iii) through exact successive binary projections with
+full terminal character/dyadic checks. Its own evidence and review statuses
+are recorded separately.
