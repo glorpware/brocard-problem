@@ -762,6 +762,12 @@ Proof idea: below n the distance is p + 1 with p > n/2; at n or above the bound 
 
 Lean: `Brocard.LowerGap.lower_square_linear`.
 
+The [A10.40–A10.49 continuation](A-chebotarev-window.md) closes the full
+window `2<=s<n` under the explicit Dirichlet GRH hypothesis B3.15. Its
+all-offset estimate and second proof are in
+[the research note](../docs/research/A10-grh-offset-bound.md). These
+conditional deductions leave the unconditional A10.16 statement intact.
+
 ### A10.17–A10.22
 
 - A10.17 (heuristic, scripts removed 2026-12-07): every lower distance 2 … 10⁸ is excluded

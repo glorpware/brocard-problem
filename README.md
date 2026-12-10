@@ -68,6 +68,20 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 
 ## State
 
+- **Close lower-square configurations under Dirichlet GRH (A10.43–A10.48).**
+  Conditional on the explicit Dirichlet GRH hypothesis B3.15, the only natural
+  tuple satisfying `n!+1=m²`, `m=w²+s` and `2<=s<n` is `(5,11,3,2)`.
+  More generally, every such lower-square offset `s>=2` satisfies
+  `n<(64 log(s)+93)²`, with natural logarithms. Two written proofs close the
+  window: one joins a Chebotarev tail at 65,536 to 3,292 independently computed
+  prime witnesses; the other uses local prime powers and the existing P4
+  classification. A fresh AI referee checked both proofs and reproduced the
+  complete new certificate. These are conditional written deductions, not a
+  classification of all Brocard solutions. Neither proof uses abc.
+  [Prime-witness proof and evidence](branches/A-chebotarev-window.md)
+  · [All-offset bound and second proof](docs/research/A10-grh-offset-bound.md)
+  · [Evidence and hostile review](docs/research/A10-chebotarev-review.md)
+
 - **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
   exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo
   which $n!+1$ is a nonsquare. Twelve of the fourteen original witness primes suffice.
@@ -257,8 +271,9 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
   derived); an unrefereed extension adds 4p−1 and 8p−9 (A10.39, heuristic). If m=w²+t²−1
   with t≥2, then n<2t+3 (A10.35, derived). Five auxiliary statements are checked in Lean.
   Through n=100000 two computations find 4326 candidate pairs (n,p); the older prime test
-  A10.1 already excludes every one, so the new tests exclude nothing further there. No close
-  lower square is ruled out in general.
+  A10.1 already excludes every one, so the new tests exclude nothing further there. The
+  unconditional close-window exclusion remains open; A10.43–A10.48 above
+  close it under the separate Dirichlet GRH hypothesis.
   [Local classification](branches/A-exceptional-prime-lifting.md)
   · [Companion test, norm primes and distance bound](branches/A-exceptional-prime-coupling.md)
 

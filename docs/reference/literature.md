@@ -63,7 +63,7 @@ Details of unread entries may contain errors.
 | L53 | R. M. Pollack, H. N. Shapiro (1973), The next to last case of a factorial diophantine equation, Comm. Pure Appl. Math. 26, 313–325. https://doi.org/10.1002/cpa.3160260303 |
 | L54 | H. L. Montgomery, R. C. Vaughan (1973), The large sieve, Mathematika 20, 119–134. https://doi.org/10.1112/S0025579300004708 |
 | L55 | H. W. Lenstra Jr., C. Pomerance (2011), Primality testing with Gaussian periods, Lemma 10.1. https://math.dartmouth.edu/~carlp/aks0328.pdf |
-| L56 | L. Grenié, G. Molteni (2019), An explicit Chebotarev density theorem under GRH, J. Number Theory 200, 441–485. Corollary 1.2 |
+| L56 | L. Grenié, G. Molteni (2019), An explicit Chebotarev density theorem under GRH, J. Number Theory 200, 441–485. Theorem 1.1 (1.5), Corollary 1.2. https://doi.org/10.1016/j.jnt.2018.12.005 |
 | L57 | D. R. Heath-Brown (1995), A mean value estimate for real character sums, Acta Arith. 72, 235–275. https://doi.org/10.4064/aa-72-3-235-275 |
 | L58 | T. Xylouris (2011), On the least prime in an arithmetic progression, Acta Arith. 150, 65–91. https://doi.org/10.4064/aa150-1-4 |
 | L59 | T. Xylouris (2018), Linniks Konstante ist kleiner als 5, Chebyshevskii Sbornik 19, 80–94. Theorem 1 |
@@ -489,3 +489,22 @@ Leads, not opened in that pass:
 - Platt and Trudgian, *On the first sign change of θ(x)−x*, Corollary 2
   (θ(x)<1.00000075x), used throughout E1.22–E1.41 and T1; Bach, Theorem 3 (B3.11). The
   pass used both statements from memory.
+
+### Sources read for the GRH lower-square window (2026-12-10)
+
+- **L56, Grenié–Molteni:** the authors' complete PDF was opened by the research
+  agents, root and a fresh independent referee. Definition of the unramified
+  prime-power sum on PDF p. 1; Theorem 1.1, equation (1.5), on PDF p. 2.
+  [Author PDF](https://sites.unimi.it/molteni/research/papers-pdf/44-molteni-An_explicit_Chebotarev_density_theorem_under_GRH.pdf).
+  A10.40 records the conditional theorem; A10.41 uses its unramified version
+  with absolute field discriminant and degree, then removes all raw-radicand
+  divisors explicitly. The authors' full analytic proof was not independently
+  reconstructed in this research run.
+- **L40, Bach–Sorenson:** Theorem 5.1, printed p. 1729 (PDF p. 13), and Section 2,
+  printed p. 1720, were read in the
+  [author-uploaded original paper](https://www.researchgate.net/profile/Jonathan-Sorenson-2/publication/220576951_Explicit_bounds_for_primes_in_residue_classes/links/55100ea70cf2ac2905afbceb/Explicit-bounds-for-primes-in-residue-classes.pdf).
+  The uniform constants are 4, 2.5 and 5, with the upper field's absolute
+  discriminant and degree. A10.49 records this published ERH-conditional
+  statement. A10.46–A10.48 use B3.15 to provide the required zeta hypotheses
+  for the stated multiquadratic fields. No additional announcement statement
+  is assumed or treated as verified.

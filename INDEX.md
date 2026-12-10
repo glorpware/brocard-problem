@@ -6,10 +6,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 284 |
-| published | 6 |
-| derived | 112 |
-| computed | 48 |
-| heuristic | 330 |
+| published | 8 |
+| derived | 117 |
+| computed | 49 |
+| heuristic | 332 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -207,6 +207,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.37**](branches/A-exceptional-prime-coupling.md) A Wilson pair whose least A10.1 witness exceeds 107 (`computed`)
     - [**A10.38**](branches/A-exceptional-prime-coupling.md) No fixed finite shift-prime list is uniform (`derived`)
     - [**A10.39**](branches/A-exceptional-prime-coupling.md) Even half of the norm family: 4p−1 and 8p−9 prime (`heuristic`)
+    - [**A10.40**](branches/A-chebotarev-window.md) Published explicit Chebotarev bound for unramified prime powers (`published`)
+    - [**A10.41**](branches/A-chebotarev-window.md) Simultaneous quadratic nonresidue below every large prime under GRH (`derived`)
+    - [**A10.42**](branches/A-chebotarev-window.md) Complete finite witnesses below the Chebotarev cutoff (`computed`)
+    - [**A10.43**](branches/A-chebotarev-window.md) Full-index lower-square gap under Dirichlet GRH (`derived`)
+    - [**A10.44**](branches/A-chebotarev-window.md) Exact polynomial arithmetic for the Chebotarev cutoff (`heuristic`) — Lean: `Brocard.ChebotarevWindow.cutoff_polynomial_certificate` (draft)
+    - [**A10.45**](branches/A-chebotarev-window.md) Lower-square gap from an explicit prime-witness hypothesis (`heuristic`) — Lean: `Brocard.LowerGap.lower_square_full_index_of_witnesses` (draft)
+    - [**A10.46**](branches/A-chebotarev-window.md) Explicit GRH bound for every lower-square offset (`derived`)
+    - [**A10.47**](branches/A-chebotarev-window.md) Direct biquadratic local exclusion of the close-square tail (`derived`)
+    - [**A10.48**](branches/A-chebotarev-window.md) Exact close lower-square configurations under GRH (`derived`)
+    - [**A10.49**](branches/A-chebotarev-window.md) Published Bach-Sorenson least-prime Chebotarev bound (`published`)
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)

@@ -4,6 +4,7 @@ import Brocard
 #print axioms Brocard.Analytic.fixed_gap_log_margin
 #print axioms Brocard.Analytic.short_interval_packing
 #print axioms Brocard.Characters.assignment_row
+#print axioms Brocard.ChebotarevWindow.cutoff_polynomial_certificate
 #print axioms Brocard.CommonBase.binary_positive_pairs
 #print axioms Brocard.CommonBase.coprime_divisor_lt
 #print axioms Brocard.CommonBase.difference_identity
@@ -104,6 +105,7 @@ import Brocard
 #print axioms Brocard.LocalProbability.wilson_square_iff
 #print axioms Brocard.LogRun.no_three_from_one
 #print axioms Brocard.LogRun.ratio_classification
+#print axioms Brocard.LowerGap.lower_square_full_index_of_witnesses
 #print axioms Brocard.LowerGap.lower_square_linear
 #print axioms Brocard.LowerGap.lower_square_window
 #print axioms Brocard.NormRay.bracket_iff_conic

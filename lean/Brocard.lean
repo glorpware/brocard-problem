@@ -6,6 +6,7 @@ import Brocard.Arithmetic.AdaptivePellMassMargin
 import Brocard.Arithmetic.AllProfiles
 import Brocard.Arithmetic.BandMass
 import Brocard.Arithmetic.BlockCapacity
+import Brocard.Arithmetic.ChebotarevCutoff
 import Brocard.Arithmetic.CofactorBlock
 import Brocard.Arithmetic.CofactorBudget
 import Brocard.Arithmetic.CofactorClassification
@@ -52,6 +53,7 @@ import Brocard.Arithmetic.LargeExponentDichotomy
 import Brocard.Arithmetic.LargePrimeResidue
 import Brocard.Arithmetic.LowPrimeSumCertificate
 import Brocard.Arithmetic.LowerOddPart
+import Brocard.Arithmetic.LowerSquareChebotarev
 import Brocard.Arithmetic.LowerSquareLinear
 import Brocard.Arithmetic.LowerSquareWindow
 import Brocard.Arithmetic.MassContradiction
