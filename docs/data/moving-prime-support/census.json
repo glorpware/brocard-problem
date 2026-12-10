@@ -1,0 +1,600 @@
+{
+  "bounded_height_census": {
+    "Y_equals_one": [
+      [
+        4,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      [
+        5,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0
+      ]
+    ],
+    "independent_routes_equal": true,
+    "qualifying_oriented_prime_records": 8270,
+    "range": {
+      "first_n": 4,
+      "last_n": 40,
+      "maximum_of_both_neighbours": 20000
+    },
+    "rank_one_binary_records": [
+      [
+        4,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        4,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      [
+        4,
+        8,
+        9,
+        2,
+        1,
+        3,
+        1
+      ],
+      [
+        5,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        5,
+        4,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      [
+        5,
+        4,
+        5,
+        2,
+        1,
+        2,
+        1
+      ],
+      [
+        5,
+        6,
+        5,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        5,
+        8,
+        9,
+        2,
+        1,
+        3,
+        1
+      ],
+      [
+        5,
+        10,
+        9,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        5,
+        24,
+        25,
+        2,
+        1,
+        3,
+        1
+      ],
+      [
+        5,
+        80,
+        81,
+        2,
+        1,
+        4,
+        1
+      ],
+      [
+        6,
+        4,
+        3,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        6,
+        4,
+        5,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        6,
+        8,
+        9,
+        2,
+        2,
+        3,
+        1
+      ],
+      [
+        6,
+        24,
+        25,
+        2,
+        2,
+        3,
+        1
+      ],
+      [
+        6,
+        80,
+        81,
+        2,
+        2,
+        4,
+        1
+      ],
+      [
+        7,
+        4,
+        3,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        7,
+        4,
+        5,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        7,
+        8,
+        7,
+        2,
+        2,
+        3,
+        1
+      ],
+      [
+        7,
+        8,
+        9,
+        2,
+        2,
+        3,
+        1
+      ],
+      [
+        7,
+        24,
+        25,
+        2,
+        2,
+        3,
+        1
+      ],
+      [
+        7,
+        28,
+        27,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        7,
+        48,
+        49,
+        2,
+        2,
+        4,
+        1
+      ],
+      [
+        7,
+        80,
+        81,
+        2,
+        2,
+        4,
+        1
+      ],
+      [
+        7,
+        2400,
+        2401,
+        2,
+        2,
+        5,
+        1
+      ],
+      [
+        8,
+        2400,
+        2401,
+        2,
+        5,
+        5,
+        1
+      ],
+      [
+        9,
+        2400,
+        2401,
+        2,
+        5,
+        5,
+        1
+      ]
+    ],
+    "records_by_omega_Y": {
+      "0": 2,
+      "1": 431,
+      "2": 3004,
+      "3": 3552,
+      "4": 1259,
+      "5": 22
+    },
+    "row_schema": [
+      "n",
+      "X",
+      "Y",
+      "p",
+      "v_p(n!/4)",
+      "v_p(X)",
+      "omega(Y)"
+    ],
+    "scope": "All consecutive positive n-smooth pairs within the displayed height; no unbounded-height claim.",
+    "sha256_csv_records": "873129290bb5fd6dc62553314c8efaa7126a18555e81d7330a3381974f938603"
+  },
+  "complete_binary_rank_one": {
+    "coverage_lemma": "For Y=q^r and n-smooth X=Y+/-1, r<2*C(n)<=2*n^2; see proof note.",
+    "independent_routes_equal": true,
+    "qualifying_records": 27,
+    "range": {
+      "first_n": 4,
+      "height_bound": null,
+      "last_n": 23
+    },
+    "records_by_n": {
+      "4": [
+        [
+          4,
+          2,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          4,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          8,
+          9,
+          3,
+          2
+        ]
+      ],
+      "5": [
+        [
+          5,
+          2,
+          3,
+          3,
+          1
+        ],
+        [
+          5,
+          4,
+          3,
+          3,
+          1
+        ],
+        [
+          5,
+          4,
+          5,
+          5,
+          1
+        ],
+        [
+          5,
+          6,
+          5,
+          5,
+          1
+        ],
+        [
+          5,
+          8,
+          9,
+          3,
+          2
+        ],
+        [
+          5,
+          10,
+          9,
+          3,
+          2
+        ],
+        [
+          5,
+          24,
+          25,
+          5,
+          2
+        ],
+        [
+          5,
+          80,
+          81,
+          3,
+          4
+        ]
+      ],
+      "6": [
+        [
+          6,
+          4,
+          3,
+          3,
+          1
+        ],
+        [
+          6,
+          4,
+          5,
+          5,
+          1
+        ],
+        [
+          6,
+          8,
+          9,
+          3,
+          2
+        ],
+        [
+          6,
+          24,
+          25,
+          5,
+          2
+        ],
+        [
+          6,
+          80,
+          81,
+          3,
+          4
+        ]
+      ],
+      "7": [
+        [
+          7,
+          4,
+          3,
+          3,
+          1
+        ],
+        [
+          7,
+          4,
+          5,
+          5,
+          1
+        ],
+        [
+          7,
+          8,
+          7,
+          7,
+          1
+        ],
+        [
+          7,
+          8,
+          9,
+          3,
+          2
+        ],
+        [
+          7,
+          24,
+          25,
+          5,
+          2
+        ],
+        [
+          7,
+          28,
+          27,
+          3,
+          3
+        ],
+        [
+          7,
+          48,
+          49,
+          7,
+          2
+        ],
+        [
+          7,
+          80,
+          81,
+          3,
+          4
+        ],
+        [
+          7,
+          2400,
+          2401,
+          7,
+          4
+        ]
+      ],
+      "8": [
+        [
+          8,
+          2400,
+          2401,
+          7,
+          4
+        ]
+      ],
+      "9": [
+        [
+          9,
+          2400,
+          2401,
+          7,
+          4
+        ]
+      ],
+      "10": [],
+      "11": [],
+      "12": [],
+      "13": [],
+      "14": [],
+      "15": [],
+      "16": [],
+      "17": [],
+      "18": [],
+      "19": [],
+      "20": [],
+      "21": [],
+      "22": [],
+      "23": []
+    },
+    "route_A_signed_cases": 17558,
+    "route_B_signed_cases": 103902,
+    "row_schema": [
+      "n",
+      "X",
+      "Y",
+      "q",
+      "r"
+    ],
+    "scope": "Finite low-index computation plus exact anchors for a separately proved induction. No machine-checked proof is asserted.",
+    "sha256_csv_records": "ad704dc4e4ce540463224118ef5316ccab0a0bd18b3884adf1fe279ed064deb1",
+    "tail_anchor_checks": [
+      {
+        "2*n^4": 663552,
+        "2^depth": 1048576,
+        "n": 24
+      },
+      {
+        "2*n^4": 781250,
+        "2^depth": 1048576,
+        "n": 25
+      }
+    ],
+    "tail_ratio_integer_check": {
+      "13^4": 28561,
+      "2*12^4": 41472
+    }
+  },
+  "large_moving_prime_counterfamily": {
+    "examples": [
+      {
+        "X": 17,
+        "Y": 16,
+        "factorization_X": {
+          "17": 1
+        },
+        "j": 2,
+        "n": 17,
+        "omega_Y": 1,
+        "p": 17
+      },
+      {
+        "X": 257,
+        "Y": 256,
+        "factorization_X": {
+          "257": 1
+        },
+        "j": 3,
+        "n": 257,
+        "omega_Y": 1,
+        "p": 257
+      },
+      {
+        "X": 65537,
+        "Y": 65536,
+        "factorization_X": {
+          "65537": 1
+        },
+        "j": 4,
+        "n": 65537,
+        "omega_Y": 1,
+        "p": 65537
+      },
+      {
+        "X": 4294967297,
+        "Y": 4294967296,
+        "factorization_X": {
+          "641": 1,
+          "6700417": 1
+        },
+        "j": 5,
+        "n": 6700417,
+        "omega_Y": 1,
+        "p": 6700417
+      }
+    ],
+    "family_argument": "For every j>=2 take p=P^+(2^(2^j)+1), n=p, X=2^(2^j)+1, Y=2^(2^j). Fermat numbers are pairwise coprime, so these give unbounded distinct n with k=1. Factorization of all Fermat numbers is not required by the argument.",
+    "limitation": "Refutes removing all restrictions on p; does not establish sharpness of alpha=1/2."
+  }
+}

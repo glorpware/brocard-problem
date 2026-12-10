@@ -295,6 +295,7 @@ import Brocard.Side.SevenQuarticEquality
 import Brocard.Side.SharedSquareFactorization
 import Brocard.Side.SharedSquareSize
 import Brocard.Side.WeightedIdentity
+import Brocard.Smooth.MovingPrimeDepthTransfer
 import Brocard.T.GeneralLinearTwo
 import Brocard.T.MordellCoordinate
 import Brocard.T.RationalCubeSum

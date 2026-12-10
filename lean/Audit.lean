@@ -318,6 +318,7 @@ import Brocard
 #print axioms Brocard.known_solutions
 #print axioms Brocard.modular_negative_square_excludes
 #print axioms Brocard.mordell_prescribed_coordinate
+#print axioms Brocard.movingPrimeDepthTransfer
 #print axioms Brocard.n8_matrix_trivial
 #print axioms Brocard.negative_pell_of_prime_dvd
 #print axioms Brocard.pairs_up_to_1000

@@ -128,6 +128,7 @@ T1 [heuristic] smooth twins; D to 4 primes
 T2 [heuristic] Mordell
 T3 [heuristic] GL orders
 T4 [heuristic]
+T5 [heuristic]
 U [heuristic]
 U1 [heuristic]
 U2 [heuristic]

@@ -71,3 +71,26 @@ Do not merge main. Refresh active branch claims before registering IDs.
 Record finite tests separately from proofs. Lean source, if added, stays
 draft unless the pinned build and axiom audit are actually run. Do not
 claim a full project gate from this sparse checkout.
+
+## Post-reservation coordination and first milestone
+
+Refreshed after publishing and again before registering T5.1-T5.8. Main
+remained at the base above. The other published tips inspected were:
+
+- side-pell-exact-dilation-spectrum: 9408f127e160900f34eba5c8c2eec0252bc7c07d;
+  full-prime Pell dilation compatibility, distinct from smooth-support bounds.
+- side-frey-two-isogeny-optimality: c550d9e391b166875ad4e4295f4cfa1f9955a0f4;
+  optimal discriminants in a rational isogeny component.
+- side-pade-triple-cutoff: 600d7ce39638eaccbcd7298ff8de709f8b3fabd3;
+  explicit obstruction to fixed even-gap triples.
+- side-uniform-sparse-support: a60ebea8e7c1b6d34a16c620b594b56a87add36b;
+  its revised plan explicitly leaves moving-prime smooth neighbours to this
+  branch and concentrates on rough prime divisors of n!+1. A short rank-one
+  overlap is acknowledged; neither branch asserts priority for that lemma.
+
+All four compared tips changed only their plan files; none changed claims.sql.
+T5 was absent from main and these active tips immediately before registration.
+The first mathematical milestone registers proof candidates as heuristic,
+the exact two-method certificate as computed, and the auxiliary Lean source
+as draft. Independent hostile reviews are requested separately; they are not
+assumed to have passed.
