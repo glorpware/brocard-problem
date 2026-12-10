@@ -52,31 +52,46 @@ between two methods over a stated range, and `published` ones cite a source an A
 Claims marked `derived` have a written proof that passed an independent hostile-referee
 review by an AI; the claims database records who reviewed each one and what the pass covered.
 
-Verification state on December 10, 2026: Lean 4.24.0 with the pinned Mathlib builds the whole
-project (7,645 jobs). The axiom audit covers all 2,292 theorem declarations in its 294
-modules, private helpers included; it finds no project axiom, and every dependency is
-`propext`, `Classical.choice` or `Quot.sound`. All 289 Python tests pass.
-[Reproduce the full axiom audit](lean/AuditAll.lean)
+Last recorded full verification, at `6d6b50e` on December 10, 2026: Lean 4.24.0 with the
+pinned Mathlib built the whole project (7,645 jobs). The axiom audit covered all 2,292
+theorem declarations in its 294 modules, private helpers included; it found no project
+axiom, and every transitive axiom was `propext`, `Classical.choice` or `Quot.sound`.
+All 289 Python tests passed at that commit. The two later V research rounds were not
+built or audited in Lean. On finalization, all seven new targeted Python tests, all four
+full follow-up scans, and both rational certificate scripts were replayed successfully
+with Python 3.13.5; their eight source/test files matched the Git blobs. The pinned
+Python 3.14 environment, full checker, lint and type checks, and new independent
+referee review remain outstanding. This does not claim full verification of the
+current tree. [Reproduce the earlier full axiom audit](lean/AuditAll.lean) ·
+[V final handoff and evidence](docs/research/V-final-handoff.md)
 
 Seven Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
 `ShiftValuationBands`, `DependencyArithmetic`, `HeightCutoffBoundary`,
 `QuadraticLiftBudgets`, `SmoothDepthLattice` and `SmoothPellDepths`. Each compiles on its
 own with `lake env lean`. They check auxiliary algebra and valuation lemmas, not the
 complete arguments of the claims they accompany, and they are outside the build, the audit
-and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status on the
+and the project check. Two additional standalone files, `VDeepDraft.lean` and
+`VThirdDraft.lean`, are **uncompiled drafts** and also outside the registered build
+and audit. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status on the
 [December 8 review](docs/research-merge-2026-12-08.md).
 
 ## State
 
-- **Factorials, multinomials and Diophantine equations (V).** A Brown solution
-  would generate the positive norm-one units of the order with radicand
-  $n!/(\lfloor n/2\rfloor!)^2$ through $10^7$ and separately for all sufficiently
-  large indices. There is no explicit onset, and the squarefree order can behave
-  differently. The related investigations classify powerful signed factorial
-  pairs with smaller index at least two, give uniform bounds on powers next to
-  multinomials, and check sums and differences of positive cubes through
-  $n=2000$ without coprimality. The only cubic hit is $2!=1^3+1^3$.
-  [Results, limitations and reproduction commands](branches/V-connections.md)
+- **Factorials, multinomials and Diophantine equations (V).** The three completed
+  research rounds add 55 records (7 formalized, 18 AI-refereed derived, 9 computed,
+  21 heuristic, including organizing records). V1 gives binomial-order primitivity
+  through $10^7$ and eventually, and candidate explicit and asymptotic small-conductor
+  reductions; it does not bound the regulator. V2 classifies powerful signed factorial
+  pairs with smaller index at least two, and checks residual square shifts 4 and 144
+  through $100000$ (only $7!+144=72^2$). V3 gives a candidate scalar entropy–radical
+  threshold bracket $[0.1427045,0.14275]$, with conditional power gaps under ordinary
+  abc. V4's recursive Eisenstein sieve excludes the remaining signed cubic cases
+  through $10000$, allowing arbitrary common divisors: only $2!=1^3+1^3$, with no
+  positive difference. The finite computations share mathematical reductions, the
+  newer ones awaiting independent review. Brocard itself remains open.
+  [Research overview](branches/V-connections.md) ·
+  [Final handoff](docs/research/V-final-handoff.md) ·
+  [Replayed data](docs/data/v-followup-results.json)
 
 - **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
   exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo

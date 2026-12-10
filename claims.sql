@@ -2678,4 +2678,12 @@ INSERT INTO "sources" VALUES(1404,'V3.14','script','scripts/v_entropy_cap.py','E
 INSERT INTO "sources" VALUES(1405,'V4.16','script','scripts/v_cubic_tower.py','Recursive two-method scan',1);
 INSERT INTO "sources" VALUES(1406,'V4.13','script','tests/test_v_third.py','Small finite torus and local-allocation tests',1);
 INSERT INTO "sources" VALUES(1407,'V4.15','script','tests/test_v_third.py','Small affine orientation lift tests',1);
+INSERT INTO "sources" VALUES(1408,'V1.15','dataset','docs/data/v-followup-results.json','Normalized final replay output for V1.15',1);
+INSERT INTO "sources" VALUES(1409,'V2.15','dataset','docs/data/v-followup-results.json','Normalized final replay output for V2.15',1);
+INSERT INTO "sources" VALUES(1410,'V3.12','dataset','docs/data/v-followup-results.json','Normalized final replay output for V3.12',1);
+INSERT INTO "sources" VALUES(1411,'V3.13','dataset','docs/data/v-followup-results.json','Normalized final replay output for V3.13',1);
+INSERT INTO "sources" VALUES(1412,'V3.14','dataset','docs/data/v-followup-results.json','Normalized final replay output for V3.14',1);
+INSERT INTO "sources" VALUES(1413,'V4.11','dataset','docs/data/v-followup-results.json','Normalized final replay output for V4.11',1);
+INSERT INTO "sources" VALUES(1414,'V4.12','dataset','docs/data/v-followup-results.json','Normalized final replay output for V4.12',1);
+INSERT INTO "sources" VALUES(1415,'V4.16','dataset','docs/data/v-followup-results.json','Normalized final replay output for V4.16',1);
 COMMIT;

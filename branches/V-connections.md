@@ -1,5 +1,9 @@
 # V — Diophantine equations around the factorial
 
+**Exploration finalized (2026-12-10).** See the [final handoff](../docs/research/V-final-handoff.md)
+for the complete claim inventory, verification boundaries, replay results and next
+research targets. [Normalized replay data](../docs/data/v-followup-results.json).
+
 **Third investigation (2026-12-10):** [V-recursive-descent](V-recursive-descent.md)
 adds an Eisenstein norm-power tower (finite cubic classification through 10000),
 an explicit elementary small-conductor support test, coprime factor-pair and
@@ -27,7 +31,7 @@ unit shift, the exponent, and the factorial's prime powers.
 | [V1. What does a central binomial coefficient remember?](V-carry-orders.md) | A Brown unit would have to be fundamental in the binomial order. Almost all intermediate orders also force this. | The binomial result holds through $10^7$ and separately for all sufficiently large $n$. The intervening range is unspecified. The intermediate-order claim is asymptotic. |
 | [V2. Which signed factorial pairs can be powers?](V-factorial-shifts.md) | For $k>j\ge2$, exactly four values of $k!\pm j!$ are powerful, three are perfect powers. Signed triple squares reduce to two square shifts and two isolated solutions. | Explicit prime estimates above a cutoff in the smallest index, plus two independent finite computations below it. |
 | [V3. Do repeated letters change the obstruction?](V-combinatorics.md) | Large multinomials of exponential size cannot be one above a perfect power. One below a power leaves only exponents 2 and 4. Ordinary abc gives a uniform power gap in specified ranges. | Unconditional residue-class argument, a separate conditional theorem, and both signs checked for 13,889 balanced coefficients indexed by $(q,r)$. |
-| [V4. Can the two bases vary in a cubic analogue?](V-power-differences.md) | With positive bases and unrestricted gcd, $2!=1^3+1^3$ is the only sum and there are no differences through 2000. | Two successive quadratic-character systems, each computed two ways. The conclusion is finite. |
+| [V4. Can the two bases vary in a cubic analogue?](V-power-differences.md) | With positive bases and unrestricted gcd, only $2!=1^3+1^3$ through 10000 and no differences, using [recursive descent](V-recursive-descent.md). | The initial two systems and later recursive sieve use two computational paths; the newer written descent awaits independent review. The conclusion is finite. |
 
 ## What changes for the original equation?
 
@@ -53,7 +57,8 @@ alone does not provide it.
 - In V2 setting $j=1$ removes every prime in the initial upper-half band.
   That is precisely where the original Brocard problem reappears. For
   three factorials, the residual equations $n!+4=m^2$ and $n!+144=m^2$
-  still need an argument for positive square shifts.
+  still need an unbounded argument for positive square shifts.
+  V2.15 checks both through 100000: only the shift 144 at n=7 survives.
 - In V3 the logarithmic mass argument reaches equality for a fourth power.
   The abc result for seven or more equal parts uses a strictly smaller
   radical than the square threshold. It gives no effective last index.
@@ -66,17 +71,21 @@ alone does not provide it.
 
 ## Evidence and reproduction
 
-The [generated index](../INDEX.md) and [claims database](../claims.sql)
-separate seven Lean theorems, eighteen reviewed written arguments and five
-finite computations. Reviews were by other AI agents. No human review or
+At the first research commit, the [generated index](../INDEX.md) and
+[claims database](../claims.sql) recorded seven Lean theorems, eighteen reviewed
+written arguments and five finite computations. The completed V branch contains
+55 records: seven formalized, eighteen derived, nine computed and twenty-one
+heuristic (including organizing records). No later written proof was promoted. Reviews were by other AI agents. No human review or
 literature priority is claimed. V3.4, the sharp boundary argument in V3.5
 and V3.10 use ordinary integer abc. V3.10 factors the general inequality
 out of the existing Lean proof of E1.2, whose statement is unchanged.
 None of V1–V4 uses the announced explicit inequalities.
 
-Run these commands from the root with the project's pinned dependencies
-and Lean toolchain. The carry check uses integer enclosures with arrays
-linear in the specified limit. The cubic search needs both commands.
+The following were the first-round reproduction commands, to run from the root
+with the project's pinned dependencies and Lean toolchain. For the later rounds
+and final replay, use the commands in the [final handoff](../docs/research/V-final-handoff.md).
+The carry check uses integer enclosures with arrays linear in the specified
+limit. The initial cubic search needs both commands.
 
 ```sh
 uv run python scripts/v_carry_mass.py --limit 10000000
@@ -93,8 +102,8 @@ uv run claims lean-verify
 (cd lean && lake env lean AuditAll.lean)
 ```
 
-On 2026-12-10 the full project built with Lean 4.24.0 and the pinned
-Mathlib. The claim audit covered 293 declarations. The all-module audit
+At the first research commit `6d6b50e` on 2026-12-10 the full project built
+with Lean 4.24.0 and the pinned Mathlib. The claim audit covered 293 declarations. The all-module audit
 covered 2,292 declarations in 294 modules, including 710 private declarations.
 There were no direct project axioms. The only transitive axioms were
 `propext`, `Quot.sound` and `Classical.choice`. All 289 tests passed.
