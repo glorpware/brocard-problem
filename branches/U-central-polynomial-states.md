@@ -307,8 +307,9 @@ These are incidences, not distinct indices nor new global exclusions.
 
 [Summary and SHA-256](../docs/data/u2-triangle.json).
 Columns of the raw CSV are p,r,x,y,M,2S,c, with x=a! and y=b! residues
-mod p^2 and the last three residues mod p. The file is generated,
-not committed; rows are sorted by p,r.
+mod p^2 and the last three residues mod p. The CSV is generated, and the closeout now retains its lossless packed
+archive in Git. Rows are sorted by p,r; see the
+[archive manifest](../docs/data/u-final-archives.json).
 
 ## U2.11 — Individual fixed-radius density, without the half-factorial sign
 
@@ -524,3 +525,5 @@ character conditions. The central resultant/moment hierarchy may
 be used to classify rare unsigned states, but stronger state
 constraints cannot be imposed on single Brocard candidates
 without an independent deduction.
+
+**Closeout:** [U1–U3 synthesis and verification record](../docs/research/U-closeout.md). The exact retained CSVs are losslessly archived; see the closeout for reconstruction instructions.

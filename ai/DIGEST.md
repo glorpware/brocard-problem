@@ -116,7 +116,7 @@ R1 [heuristic] four factors; F identity
 R2 [heuristic] least multiplier; F gap
 R3 [heuristic] root lifting; F
 R4 [heuristic] balanced splits
-S [heuristic] external; ai/S.md
+S [heuristic] ai/S.md
 S1 [heuristic] TM halting
 S2 [heuristic] PaperLib
 S3 [heuristic] n! mod p
@@ -124,7 +124,7 @@ T [heuristic] ai/T.md
 T1 [heuristic] smooth twins; D to 4 primes
 T2 [heuristic] Mordell
 T3 [heuristic] GL orders
-U [heuristic] reflections
-U1 [heuristic] ai/U1.md
-U2 [heuristic] ai/U2.md
-U3 [heuristic] ai/U3.md
+U [heuristic]
+U1 [heuristic]
+U2 [heuristic]
+U3 [heuristic]

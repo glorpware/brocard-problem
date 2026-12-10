@@ -1,5 +1,7 @@
 # U1 — Reflected prime divisors of factorial successors
 
+**Closeout:** [U1–U3 synthesis and verification record](../docs/research/U-closeout.md). Further development: [U2](U-central-polynomial-states.md) and [U3](U-correlated-prime-witnesses.md).
+
 Let $F_n=n!+1$. Instead of splitting the primes **in** $n!$, fix a prime
 $p>n$ and examine $n$ together with $k=p-1-n$. At odd indices, $p$ divides
 one successor exactly when it divides the other. Does $p^2$ divide both?

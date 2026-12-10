@@ -451,7 +451,9 @@ ca5e9b1e229c3e735961cde1f39db4e39436fb04e7f60fbebad84cc017b4a5c1.
 It contains one row for every n from 4 through 1000000 in increasing
 order; absent witnesses are represented by 0,0,-. Ties use lower
 p=1 mod4, upper p=1 mod4, lower p=3 mod4, upper p=3 mod4.
-The CSV is generated rather than committed. All counts and the
+The raw CSV is generated; the closeout retains the complete lossless packed
+certificate in Git (see [archive manifest](../docs/data/u-final-archives.json)).
+All counts and the
 verification digest are in [u3-million.json](../docs/data/u3-million.json).
 The algorithms share the mathematical sign-independent test, not
 an assumption about its empirical coverage. The C++ modular
@@ -548,3 +550,5 @@ The prime-gap barrier shows even a successful logarithmic
 density-one theorem requires another framework for exceptional
 indices. The lifted-state resultant framework provides further
 local rigidity but is not itself a universal unary witness.
+
+**Closeout:** [U1–U3 synthesis and verification record](../docs/research/U-closeout.md). The full per-index certificate is archived losslessly and reverified with an independent direct-residue Python verifier.
