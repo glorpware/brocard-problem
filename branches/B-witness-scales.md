@@ -4,6 +4,8 @@ An odd prime $p$ certifies that $A_n=n!+1$ is a nonsquare when its Legendre symb
 
 The GRH input used below is claim B3.15 (status `conjecture`). It concerns Dirichlet $L$-functions: every zero of every Dirichlet $L$-function in the strip $0<\Re s<1$ has real part $1/2$. B3.10 and B3.11 are conditional on it. The [A10 lower-square continuation](A-chebotarev-window.md) also uses B3.15 explicitly in A10.41, A10.43 and A10.46–A10.48. It would follow from the ERH over number fields stated in the archive released with the December 2026 announcement, by factoring the Dedekind zeta functions of cyclotomic fields. That ERH statement, like [E1.43](E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality), was announced without a published proof and appears in the archive with a proof placeholder. It was not opened in the referee pass of 2026-12-09 and has no claim node yet. [Description page of the archive](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/)
 
+The pinned grh-lean declaration `LFunction_eq_zero_re` has the statement of B3.15. The source comparison and a deduction for nontrivial squareclasses at a putative solution are recorded in [R1.35](R-grh-shift-rank.md).
+
 ### B3.9 Fixed windows
 
 **Plain statement:** For integers $X\ge2$, $D\ge2$ and $X\le n<2X$, count primes $n<p\le n+D$ witnessing $n$. Write $M_D(X)$ for the total count of pairs $(n,p)$ and $W_D(X)$ for the number of distinct witnessed indices. For each **fixed** $D$,

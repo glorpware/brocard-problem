@@ -115,7 +115,7 @@ P2 [heuristic] 1e15 reported; P2.1 published 1e9
 P3 [formalized] n<=1000 only P1
 P4 [formalized] exact pairs to 100000
 R [heuristic]
-R1 [heuristic] four factors; F identity
+R1 [heuristic] GRH rank R1.35; four-factor F
 R2 [heuristic] least multiplier; F gap
 R3 [heuristic]
 R4 [heuristic] balanced splits

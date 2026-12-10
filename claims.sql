@@ -1208,6 +1208,7 @@ INSERT INTO "claims" VALUES('A10.84',93,'Explicit conditional small-special-para
 INSERT INTO "claims" VALUES('A10.85',94,'Full large-sieve denominator improves survivor count','heuristic','For N consecutive shifts, prime survivors through n number O(√N(log(2N))^(2/3)) when floor √N≤n. For intervals of length O(n²), O(n(log n)^(2/3)). Use the full squarefree multiplicative denominator and Wirsing; unconditional, not individual exclusion.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
 INSERT INTO "claims" VALUES('A10.86',95,'Algebraic norm identities for neighboring shifts','heuristic','For c∈ℤ, (c−1)²−(c²−1)=−2(c−1) and (c+1)²−(c²−1)=2(c+1). Lean source is unbuilt draft; Artin reciprocity not formalized.','A-class-field-shift-obstructions.md','Brocard/Arithmetic/ShiftNeighborNorm.lean','Brocard.ShiftNeighborNorm.neighbor_norm','draft','Lean source has not been built in the pinned environment.');
 INSERT INTO "claims" VALUES('A12',12,'Arithmetic derivations on adjacent factorial factors','heuristic','For N=n!/4=a(a+1) and m=2a+1, an integer-valued Leibniz derivative with D(a)=D(a+1) satisfies D(N)=mD(a) and N/rad(N) divides D(a). The proposed short-vector obstruction remains open.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.35',35,'Dirichlet GRH forces large relations among nonsquare shifted probes','derived','Assume B3.15. For n>=12, Q>=1 and m²=Q n!+1, let t count nonsquares among the R1.23 probes and r be their rational squareclass rank. Put h=floor(sqrt((n+1)/2)/(2 log n))+1. Every nonempty relation among nonsquare probes involves at least h+1 of them, and t-r<=floor(t/(h+1))=O(sqrt(n) log n) uniformly in Q,m. Consequently r/n>=(1-6/pi²)/3-o(1).','R-grh-shift-rank.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2721,6 +2722,11 @@ INSERT INTO "dependencies" VALUES('H3.41','H3.20');
 INSERT INTO "dependencies" VALUES('H3.41','H3.24');
 INSERT INTO "dependencies" VALUES('H3.41','H3.27');
 INSERT INTO "dependencies" VALUES('H3.41','H3.33');
+INSERT INTO "dependencies" VALUES('R1.35','B3.15');
+INSERT INTO "dependencies" VALUES('R1.35','R1.23');
+INSERT INTO "dependencies" VALUES('R1.35','R1.24');
+INSERT INTO "dependencies" VALUES('R1.35','R1.25');
+INSERT INTO "dependencies" VALUES('R1.35','R1.29');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -3127,6 +3133,7 @@ INSERT INTO "reviews" VALUES(471,'R4.6','hostile-referee','passed','Fresh integr
 INSERT INTO "reviews" VALUES(472,'R4.7','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
 INSERT INTO "reviews" VALUES(473,'R4.8','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
 INSERT INTO "reviews" VALUES(474,'H5.7','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
+INSERT INTO "reviews" VALUES(475,'R1.35','hostile-referee','passed','Independent Codex AI referee, fresh context','2026-12-10','Checked Bach Theorem 2 and its Dirichlet ERH input in the original, endpoint x=n+1, Jacobi kernel, integer rounding, component nullity, the used portions of R1.23–25 and the cofactor-one graph tests. Clarified that relations use nonsquare probes and only unmarked components have the size bound.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4331,4 +4338,6 @@ INSERT INTO "sources" VALUES(1949,'A10.85','web','Harper, Cambridge Part III Lec
 INSERT INTO "sources" VALUES(1950,'A10.85','web','Wirsing theorems, Encyclopedia of Mathematics, https://encyclopediaofmath.org/wiki/Wirsing_theorems','Nonnegative multiplicative mean-value theorem; search extract consulted',0);
 INSERT INTO "sources" VALUES(1951,'A10.91','paper','T. Tatuzawa (1951), On a Theorem of Siegel, Japanese Journal of Mathematics 21, 163–178, doi:10.4099/jjm1924.21.0_163','Theorem 2, printed p. 164. Original theorem page reopened in the integration review: https://www.jstage.jst.go.jp/article/jjm1924/21/0/21_0_163/_pdf/-char/en#page=2',1);
 INSERT INTO "sources" VALUES(1952,'A12','conversation','ChatGPT, Research Brocard Papers, 2026-12-10 12:31','Section 7; docs/research/discussion-evidence-2026-12-10.md',1);
+INSERT INTO "sources" VALUES(1953,'R1.35','paper','Eric Bach (1990), Explicit bounds for primality testing and related problems, Mathematics of Computation 55. https://doi.org/10.1090/S0025-5718-1990-1023756-8','Section 6, Theorem 2, printed p. 372',1);
+INSERT INTO "sources" VALUES(1954,'B3.15','web','lsernau/grh-lean, readable edition, revision 72fead102f663d5c7a407964a13dc0cf9d977207. https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh','src/Statements.lean: DirichletLZerosOnLine and src/Main.lean: LFunction_eq_zero_re. Source read; upstream build and axioms reported in README. No local build.',1);
 COMMIT;
