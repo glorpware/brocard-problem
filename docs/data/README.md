@@ -25,3 +25,6 @@ in [`assets.json`](../../assets.json).
 | `m4-bounded-gaps.json` | M4.23 | `scripts/distances/gap_pairs.py` and `gap_pairs_independent.py` | [Unrestricted bases](../../branches/M-unrestricted-gap-classification.md) |
 | `r3-prefix-basis-100001-110000.json` | R3.23 | `scripts/arithmetic/generate_prefix_lattice.py` (needs fpylll, which is not approved here, so the file was not regenerated in the merge review); verified by `prefix_lattice_certificate.py` and `prefix_lattice_dual.py` | [Prime-prefix roots](../../branches/R-prime-prefix-roots.md) |
 | `D3-module-experiment-summary.json` | D3.24 | `scripts/approximation/pade_module_basis.py`, `pade_short_lattice.py`, `pade_budget_checks.py` | [Module experiments](../research/D3-approximant-modules.md); 100 canonical and 50 weighted cases, full-output hashes and reproduction commands |
+| `D3-module-basis.json` | D3.24 | `scripts/approximation/pade_module_basis.py` | Exact retained stdout, 100 canonical cases |
+| `D3-short-lattice.json` | D3.24 | `scripts/approximation/pade_short_lattice.py` | Exact retained stdout, 50 saturated weighted-lattice cases |
+| `D3-budget-checks.json` | D3.20–22, D3.24 | `scripts/approximation/pade_budget_checks.py` | Exact retained stdout, nine error budgets, five endpoint margins, 998 cluster constants |

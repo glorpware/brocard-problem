@@ -34,8 +34,7 @@ C5 [heuristic] .4 short counts; .6 gap 2 only (5,7), gap 4 none (D)
 D [heuristic] approximation
 D1 [heuristic] cont frac
 D2 [heuristic] two solutions
-D3 [heuristic] Padé; D3.12–13 h uniform H^(5/6) candidate; D3.16 C; ai/D3.md
-D3.17–25 [heuristic except D3.24 computed] logarithmic cluster exclusion, explicit even-gap triple cutoff, near-power counts; balanced monomial-det module; 50/50 short families finite; full-height hypothesis open
+D3 [heuristic] Padé; ai/D3.md
 D4 [heuristic] log forms
 D5 [heuristic] subspace
 E [heuristic] geometry

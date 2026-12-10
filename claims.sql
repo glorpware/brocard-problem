@@ -2572,4 +2572,8 @@ INSERT INTO "sources" VALUES(1402,'D3.24','script','scripts/approximation/pade_s
 INSERT INTO "sources" VALUES(1403,'D3.24','script','scripts/approximation/pade_budget_checks.py','Exact executed computation and certificates',1);
 INSERT INTO "sources" VALUES(1404,'D3.24','dataset','docs/data/D3-module-experiment-summary.json','Summary, reproducible commands and SHA-256 of full outputs',1);
 INSERT INTO "sources" VALUES(1405,'D3.20','conversation','lean/PadeNearMaximalBudgetDraft.lean','Uncompiled auxiliary scalar proof draft, not formalization',1);
+INSERT INTO "sources" VALUES(1406,'D3.24','dataset','docs/data/D3-module-basis.json','Complete retained stdout (100 configurations); SHA-256 b1a067e44490f8c28a4199e1e8b9c6bf141283f62d92ba48a612700f30d7e64b',1);
+INSERT INTO "sources" VALUES(1407,'D3.24','dataset','docs/data/D3-short-lattice.json','Complete retained stdout (50 configurations); SHA-256 25bb2d7e880b1887d8b2e9e96cf51b45e30b927e0a1db565085d5df335fe94b8',1);
+INSERT INTO "sources" VALUES(1408,'D3.24','dataset','docs/data/D3-budget-checks.json','Complete retained scalar stdout; SHA-256 48d07135a42b800c62186abe66a3af39705029e238fedae16b7bfc8d6818f732',1);
+INSERT INTO "sources" VALUES(1409,'D3.24','conversation','docs/research/D3-final-handoff.md','Closeout author replay of canonical and scalar outputs; targeted weighted cases, integrity scope and limitations',1);
 COMMIT;

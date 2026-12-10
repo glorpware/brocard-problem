@@ -23,7 +23,7 @@ Let r>=2, t>=2, 0=J_0<...<J_(t-1)=B, and
  \quad T=2r^2 B,\quad C=t(d+1)2^B+1.
 \]
 Use the real-positive branches at real z<1/B. Write d>=1,
-s-1<=m<t(d+1) where it is sufficient to assume m>=t-1, and
+t-1<=m<t(d+1), and
 \[
  \delta=t(d+1)-m,\quad
  A=m(m-1)/2-td(d+1)/2.

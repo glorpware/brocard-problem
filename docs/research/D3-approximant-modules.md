@@ -275,3 +275,12 @@ session. The exact finite claims have two certificate checks;
 there is no new pinned Lean build or project-wide Python run.
 The previous statuses are preserved. No Brown pair is excluded
 at an individually checked new index by this module experiment.
+
+## 8. Closeout artifacts
+
+The complete retained JSON stdout for the canonical, weighted-lattice and
+scalar-budget runs is now committed (not only the summary hashes):
+[D3-module-basis.json](../data/D3-module-basis.json),
+[D3-short-lattice.json](../data/D3-short-lattice.json), and
+[D3-budget-checks.json](../data/D3-budget-checks.json). The final verification
+scope and replay limitations are in [D3-final-handoff.md](D3-final-handoff.md).

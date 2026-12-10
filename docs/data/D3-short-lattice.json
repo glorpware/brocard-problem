@@ -1,0 +1,847 @@
+{
+  "configurations": 50,
+  "full_module_within_one_vector_threshold": 50,
+  "independent_full_kernel_certificates": 50,
+  "records": [
+    {
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 17
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 28
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 22
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 36
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 26
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 43
+    },
+    {
+      "indices": [
+        0,
+        1,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 30
+    },
+    {
+      "indices": [
+        0,
+        1,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 47
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 24
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 40
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 21
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 33
+    },
+    {
+      "indices": [
+        0,
+        3,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 31
+    },
+    {
+      "indices": [
+        0,
+        3,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 51
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 28
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 48
+    },
+    {
+      "indices": [
+        0,
+        5,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 31
+    },
+    {
+      "indices": [
+        0,
+        5,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 53
+    },
+    {
+      "indices": [
+        0,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "kernel_dimension": 5,
+      "short_vectors": 5,
+      "module_rank": 3,
+      "module_degree_sum": 10,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 33
+    },
+    {
+      "indices": [
+        0,
+        7,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 15,
+      "kernel_dimension": 6,
+      "short_vectors": 6,
+      "module_rank": 3,
+      "module_degree_sum": 15,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 54
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 19
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 31
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 22
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 33
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 26
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 37
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 23
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 35
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 24
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 37
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 25
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 40
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 24
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 34
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 27
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 38
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 27
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 39
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "kernel_dimension": 9,
+      "short_vectors": 9,
+      "module_rank": 4,
+      "module_degree_sum": 11,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 26
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 16,
+      "kernel_dimension": 12,
+      "short_vectors": 12,
+      "module_rank": 4,
+      "module_degree_sum": 16,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 39
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "kernel_dimension": 13,
+      "short_vectors": 13,
+      "module_rank": 5,
+      "module_degree_sum": 12,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 21
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 6,
+      "order": 18,
+      "kernel_dimension": 17,
+      "short_vectors": 17,
+      "module_rank": 5,
+      "module_degree_sum": 18,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 35
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "kernel_dimension": 13,
+      "short_vectors": 13,
+      "module_rank": 5,
+      "module_degree_sum": 12,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 23
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 18,
+      "kernel_dimension": 17,
+      "short_vectors": 17,
+      "module_rank": 5,
+      "module_degree_sum": 18,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 36
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "kernel_dimension": 13,
+      "short_vectors": 13,
+      "module_rank": 5,
+      "module_degree_sum": 12,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 24
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 18,
+      "kernel_dimension": 17,
+      "short_vectors": 17,
+      "module_rank": 5,
+      "module_degree_sum": 18,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 38
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "kernel_dimension": 13,
+      "short_vectors": 13,
+      "module_rank": 5,
+      "module_degree_sum": 12,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 24
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 18,
+      "kernel_dimension": 17,
+      "short_vectors": 17,
+      "module_rank": 5,
+      "module_degree_sum": 18,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 37
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "kernel_dimension": 13,
+      "short_vectors": 13,
+      "module_rank": 5,
+      "module_degree_sum": 12,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 24
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 6,
+      "order": 18,
+      "kernel_dimension": 17,
+      "short_vectors": 17,
+      "module_rank": 5,
+      "module_degree_sum": 18,
+      "generates_full_module": true,
+      "independent_full_kernel_certificate": true,
+      "max_coefficient_bits": 38
+    }
+  ]
+}

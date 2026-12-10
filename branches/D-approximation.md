@@ -243,7 +243,7 @@ exclusion follows from this research.
 For five functions with degree at most d and m=3d Taylor constraints, put T=2r²B and C=5(d+1)2^B+1. Counting degree-weighted input boxes and individual integer row ranges gives a nonzero integral vector of order ≥3d with all component and remainder Taylor coefficients bounded by H T^v, H=r^(2d) C³ T^d. The input/output ratio is at least C^(d+10) T^(9d)>1.
 [Proof or computation](../docs/research/D3-weighted-five-function-count.md#2-integrality-and-a-degree-weighted-box-d311).
 
-### D3.12 Uniform Brocard interval count (proof candidate) (heuristic)
+### D3.12 Uniform Brocard interval count (proof candidate; heuristic)
 
 The written proof gives O(H^(5/6)) Brocard indices in any interval (Y,Y+H], uniformly in Y. Five even-offset solutions with a fixed pattern have at most 1000B occurrences per N/100 window, B=β_4−1≤N^(1/6). The height and derivative-denominator inequalities have strict slack even at the endpoint. Disjoint blocks of nine indices give cost O(H/M+M^5), M=floor(H^(1/6)). This is not yet a reviewed improvement to the published bound.
 [Proof or computation](../docs/research/D3-weighted-five-function-count.md).
@@ -263,7 +263,7 @@ At a branch point with a and b columns in the two residue classes, the normalize
 Full-row-rank scaled Taylor matrices have primitive kernel given by signed maximal minors divided by their gcd. Modular rank drops detect primes in that gcd, but higher valuations are needed for primitive coordinates. Odd-prime valuations survive rescaling; Frobenius gives a finite-polynomial shortcut to truncated series for p≥m.
 [Proof or computation](../docs/research/D3-multicolumn-minors.md#3-scaled-taylor-minors-d315).
 
-### D3.16 Exact leading-prime experiment (computed) (computed)
+### D3.16 Exact leading-prime experiment (computed)
 
 Across 135 odd-index triples (B≤11,d≤8), two exact Taylor and kernel methods agree. 130 have a leading prime >B, 126 have one >3d+2+B; 1485 modular rank checks agree with gcd divisibility. A=1,B=3,d=2 gives a primitive leading coefficient 58761=9·6529, so universal B-smoothness is false. These are finite observations, not asymptotic statements.
 [Proof or computation](../docs/research/D3-multicolumn-minors.md#4-exact-finite-experiment-and-smoothness-obstruction-d316).
@@ -273,42 +273,66 @@ The prior run's conclusion that the maximal-order degree reduction alone does no
 
 ## D3.17–25 — near-maximal pointwise bounds and full approximant modules
 
-Continuation of D3.11–16 (2026-12-10). The earlier (5/6) proof candidate was
+Continuation of D3.11–16 (2026-12-10). The earlier $5/6$ proof candidate was
 rechecked but not independently refereed. The new analytic arguments are
 also **heuristic** pending independent review; D3.24 is a bounded exact
 computation. No standing conjectural input is used.
 
-- **D3.17–18:** [Near-maximal evaluation and occurrence bounds](../docs/research/D3-near-maximal-rank.md).
-  Subtract the imposed order at zero from the Wronskian degree; use exact Hasse
-  denominator degree (d+K(B-1)). The resulting pointwise threshold is
-  (B\log(2r^2 B) < c\log n), with (c<(t/b-1)^2/(4\binom t2)),
-  (b=1+1/\mu), under the stated denominator threshold. In subpower spans
-  the pattern occurrence bound improves from (O(B)) to
-  (O(B\log B/\log N)), without an additive 1.
-- **D3.19–20:** For fixed (t\ge3), exclude same-parity clusters of (t)
-  Brown indices within (c\log n/\log\log n) for
-  (c<(t-2)^2/(8t(t-1))), at sufficiently large (n).
-  The explicit conservative triple cutoff is (n\ge(16B)^{96B}),
-  where the largest even backward gap is (B+1).
-- **D3.21–22:** [Interval envelopes and near-power error savings](../docs/research/D3-scale-and-error-counts.md).
-  Optimize three-, four- and five-function bounds over interval scales;
-  derive quantitative error-dependent savings, including near squares
-  and higher-degree lacunary polynomials. General global (5/6) unchanged.
-- **D3.23–24:** [Full approximant modules and exact weighted lattices](../docs/research/D3-approximant-modules.md).
-  A balanced rational basis has determinant (c w^m) and full rank at
-  every nonzero point. Canonical primitive integer bases: 100/100 degree
-  and determinant certificates, 0/100 all rows within one-vector threshold.
-  Saturated weighted lattice plus exact LLL: 50/50 full-module short
-  families on a smaller grid, both generation certificates pass.
-  [Summary and reproduction hashes](../docs/data/D3-module-experiment-summary.json).
-- **D3.25:** A new uniform short-module height hypothesis would remove
-  differentiation, giving (4/5+\epsilon) with five functions and
-  (O_\epsilon(N^\epsilon)) if available uniformly for every fixed
-  number of functions. This is conditional; the height hypothesis itself
-  is not proved.
+### D3.17–18 Near-maximal evaluation and occurrence bounds (heuristic)
+
+Subtract the imposed origin order from the Wronskian degree; use exact Hasse
+denominator degree $d+K(B-1)$. The pointwise threshold is
+$B\log(2r^2B)\le c\log n$, with $c<(t/b-1)^2/(4\binom t2)$,
+$b=1+1/\mu$, under the stated denominator threshold. In subpower spans
+the occurrence bound improves from $O(B)$ to $O(B\log B/\log N)$,
+without an additive one.
+[Proof candidates](../docs/research/D3-near-maximal-rank.md).
+
+### D3.19–20 Logarithmic clusters and fixed-gap triple cutoff (heuristic)
+
+For fixed $t\ge3$, exclude same-parity clusters of $t$ Brown indices
+within $c\log n/\log\log n$ for $c<(t-2)^2/(8t(t-1))$, at sufficiently
+large $n$. The conservative explicit triple cutoff is $n\ge(16B)^{96B}$,
+where the largest even backward gap is $B+1$.
+[Proof candidates](../docs/research/D3-near-maximal-rank.md#4-logarithmic-clusters-and-an-explicit-three-index-cutoff-d31920).
+
+### D3.21–22 Interval envelopes and near-power error savings (heuristic)
+
+Optimize three-, four- and five-function bounds over interval scales;
+derive quantitative error-dependent savings, including near squares and
+higher-degree lacunary polynomials. General global $5/6$ candidate unchanged.
+[Proof candidates](../docs/research/D3-scale-and-error-counts.md).
+
+### D3.23–24 Full approximant modules and exact weighted lattices
+
+D3.23 (heuristic): a balanced rational basis has determinant $cw^m$ and
+full rank at every nonzero point. D3.24 (computed): canonical primitive
+integer bases, 100/100 degree and determinant certificates, 0/100 all
+rows within the one-vector threshold. Saturated weighted lattice plus
+exact LLL: 50/50 full-module short families on a smaller grid, both
+generation certificates pass.
+[Module note](../docs/research/D3-approximant-modules.md) ·
+[Summary](../docs/data/D3-module-experiment-summary.json) ·
+[Canonical output](../docs/data/D3-module-basis.json) ·
+[Weighted output](../docs/data/D3-short-lattice.json) ·
+[Scalar budgets](../docs/data/D3-budget-checks.json).
+
+### D3.25 Conditional derivative-free counting (heuristic)
+
+A new uniform short-module height hypothesis would remove differentiation,
+giving $O_\varepsilon(N^{4/5+\varepsilon})$ with five functions and
+$O_\varepsilon(N^\varepsilon)$ if available for every fixed number of
+functions. The height hypothesis itself is not proved.
+[Precise hypothesis](../docs/research/D3-approximant-modules.md#6-strong-conditional-consequence-and-the-precise-height-target-d325).
 
 The key open task is no longer polynomial rank or degree balance but control
 of a complete short generating family, or the relevant last successive
 minimum of the saturated weighted Taylor lattice. The finite computations
-are not asymptotic evidence of a theorem. No new independent referee,
-Lean build, or repository-wide Python tests were available in this run.
+are not asymptotic evidence of a theorem.
+
+## Research handoff
+
+The exploration has been closed out on its dedicated branch, with full
+retained experiment outputs, a verification inventory, and explicit limits.
+No claim was promoted solely on the basis of the final author self-audit.
+See [D3 final handoff](../docs/research/D3-final-handoff.md).
