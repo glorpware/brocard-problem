@@ -1,0 +1,144 @@
+{
+  "arithmetic": "integers and fractions only; no factorial values or Brown search",
+  "closed_dyadic_blocks": {
+    "clipped_intervals": 330,
+    "closed_blocks": 30421,
+    "dyadic_exponents_max": 60,
+    "dyadic_exponents_min": 6,
+    "intervals_ending_in_singleton": 116
+  },
+  "empty_and_singleton_cases": "passed",
+  "exhaustive_profiles": [
+    {
+      "admissible_subsets_by_size": {
+        "0": 1,
+        "1": 8,
+        "2": 16,
+        "3": 8,
+        "4": 2
+      },
+      "subsets_examined": 256,
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "admissible_subsets_by_size": {
+        "0": 1,
+        "1": 16,
+        "2": 40
+      },
+      "subsets_examined": 65536,
+      "weights": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "admissible_subsets_by_size": {
+        "0": 1,
+        "1": 16,
+        "2": 56,
+        "3": 32,
+        "4": 8
+      },
+      "subsets_examined": 65536,
+      "weights": [
+        3,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "finite_window_margins": {
+    "N_max": 127,
+    "N_min": 64,
+    "all_w_minus_E_at_least_N_over_2": true,
+    "maximal_H_there": 2,
+    "ratio_lower_scaled_1e12": 520866811817,
+    "ratio_upper_scaled_1e12": 520866811818,
+    "smallest_ratio_at_N": 111
+  },
+  "saturating_codes": [
+    {
+      "E": 0,
+      "M": 2,
+      "coordinates": 3,
+      "rows": 2,
+      "saturates": "even",
+      "w": 1
+    },
+    {
+      "E": 0,
+      "M": 4,
+      "coordinates": 4,
+      "rows": 3,
+      "saturates": "odd",
+      "w": 1
+    },
+    {
+      "E": 0,
+      "M": 4,
+      "coordinates": 7,
+      "rows": 4,
+      "saturates": "even",
+      "w": 1
+    },
+    {
+      "E": 0,
+      "M": 6,
+      "coordinates": 11,
+      "rows": 5,
+      "saturates": "odd",
+      "w": 1
+    },
+    {
+      "E": 0,
+      "M": 6,
+      "coordinates": 21,
+      "rows": 6,
+      "saturates": "even",
+      "w": 1
+    },
+    {
+      "E": 0,
+      "M": 8,
+      "coordinates": 36,
+      "rows": 7,
+      "saturates": "odd",
+      "w": 1
+    },
+    {
+      "E": 0,
+      "M": 8,
+      "coordinates": 71,
+      "rows": 8,
+      "saturates": "even",
+      "w": 1
+    },
+    {
+      "E": 0,
+      "M": 10,
+      "coordinates": 127,
+      "rows": 9,
+      "saturates": "odd",
+      "w": 1
+    },
+    {
+      "E": 0,
+      "M": 10,
+      "coordinates": 253,
+      "rows": 10,
+      "saturates": "even",
+      "w": 1
+    }
+  ]
+}

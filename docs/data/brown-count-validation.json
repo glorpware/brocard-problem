@@ -1,0 +1,174 @@
+{
+  "base_sha": "1b9187c444631a7887f18b80a284ffe490832830",
+  "branch": "research/chatgpt-brown-packing-20261210",
+  "claim_count": 1306,
+  "dates_note": "The task/branch/manuscript label uses the supplied research-brief date. Review and computation dates in claims.sql are inserted automatically by the project tooling during this run.",
+  "lean": {
+    "documented_lake_binary_exists": false,
+    "documented_lean_binary_exists": false,
+    "draft_declarations": [
+      "WeightedSignPackingDraft.scalar_bound",
+      "WeightedSignPackingDraft.nat_zero_or_bound"
+    ],
+    "draft_scope": "Only scalar rearrangement and zero-case wrapper, not factorial/Gram/global/determinant formalization.",
+    "draft_source": "lean/WeightedSignPackingDraft.lean",
+    "generated_manifests": [
+      {
+        "path": "lean/Brocard.lean",
+        "regenerated": true,
+        "unchanged_from_base": true
+      },
+      {
+        "path": "lean/Audit.lean",
+        "regenerated": true,
+        "unchanged_from_base": true
+      }
+    ],
+    "lake_on_path": null,
+    "lean_on_path": null,
+    "new_formalized_claims": 0,
+    "pinned_build_run": false,
+    "pinned_toolchain": "leanprover/lean4:v4.24.0",
+    "standard_axiom_audit_run": false
+  },
+  "new_claim_verification": "C6.1-C6.8 derived after fresh independent AI hostile review; C6.9 computed over explicit finite ranges; C6 organizational heuristic; no new formalized claim.",
+  "new_claims": [
+    {
+      "id": "C6",
+      "lean_decl": null,
+      "status": "heuristic"
+    },
+    {
+      "id": "C6.1",
+      "lean_decl": null,
+      "status": "derived"
+    },
+    {
+      "id": "C6.2",
+      "lean_decl": null,
+      "status": "derived"
+    },
+    {
+      "id": "C6.3",
+      "lean_decl": null,
+      "status": "derived"
+    },
+    {
+      "id": "C6.4",
+      "lean_decl": null,
+      "status": "derived"
+    },
+    {
+      "id": "C6.5",
+      "lean_decl": null,
+      "status": "derived"
+    },
+    {
+      "id": "C6.6",
+      "lean_decl": null,
+      "status": "derived"
+    },
+    {
+      "id": "C6.7",
+      "lean_decl": null,
+      "status": "derived"
+    },
+    {
+      "id": "C6.8",
+      "lean_decl": null,
+      "status": "derived"
+    },
+    {
+      "id": "C6.9",
+      "lean_decl": null,
+      "status": "computed"
+    }
+  ],
+  "precision_note": "Arithmetic/packing/polynomial test decisions use exact integers or rationals. The hostile checker uses exact arithmetic for all recorded determinant/divisibility/code counts; its final malformed-display decimal illustrations and asymptotic coefficient approximation are not proofs.",
+  "project_check": {
+    "command": "python3 -I scripts/check.py",
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "0 error(s), 0 warning(s)\n"
+  },
+  "replays": [
+    {
+      "command": "python3 scripts/brown_count_arithmetic_replay.py",
+      "exit_code": 0,
+      "name": "arithmetic",
+      "output": "docs/data/brown-count-arithmetic.json",
+      "output_sha256": "b3737404abd4539aac72c7298d845cd315e156734a1816e3747bd2dffb68121f",
+      "script": "scripts/brown_count_arithmetic_replay.py",
+      "script_sha256": "73cf94fc0f0eee9e61d06bc4ae3590935f8aeaf086019f85fa431412b750080f",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/analysis/brown_packing_synthetic.py",
+      "exit_code": 0,
+      "name": "packing",
+      "output": "docs/data/brown-count-packing.json",
+      "output_sha256": "5b2ad814a5c1644b868ff4ab460d1e4f2200715bb110e6a9003fd78797e0e147",
+      "script": "scripts/analysis/brown_packing_synthetic.py",
+      "script_sha256": "775f6cdec60477412f52df3b88d79da59af9df86f241cea363b9cd1e26a737be",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/analysis/brown_polynomial_replay.py",
+      "exit_code": 0,
+      "name": "polynomial",
+      "output": "docs/data/brown-count-polynomial.json",
+      "output_sha256": "986cb51d0667a9112ac8893ba5a48c8dee9b25a1712dc895f88f1c2f56bdc7b5",
+      "script": "scripts/analysis/brown_polynomial_replay.py",
+      "script_sha256": "0e501e7dc65c2ffb97fcae7899e5d03d74daffe46a5712b32ca7a1aa01e3ed82",
+      "stderr": ""
+    },
+    {
+      "command": "python3 scripts/analysis/brown_count_hostile_checks.py",
+      "exit_code": 0,
+      "name": "hostile",
+      "output": "docs/data/brown-count-hostile.json",
+      "output_sha256": "e87224c230fc4e6eb219075aaa18842fbc0fb3121b1862eaf9b327ef69db65b2",
+      "script": "scripts/analysis/brown_count_hostile_checks.py",
+      "script_sha256": "e7e948b114c69069080730ec76dd75e0899ca5f9f3290708c840fe65a33d6a9f",
+      "stderr": ""
+    }
+  ],
+  "repository": "glorpware/brocard-problem",
+  "scope_limit": "No unrestricted finiteness, isolated-index exclusion, enlarged published Brown search, external human review, or publication priority is claimed.",
+  "source_sha256": {
+    "branches/C-brown-index-count.md": "3076a4eab09730fb6321865b83e679d4e0b8bd72196e633ea39beab8603e8696",
+    "branches/C-polynomial-factorial-count.md": "48b82b28517c2ef0af02fbc8f44a0b69cef071ef1dac1bfbee2a0958e14bb997",
+    "claims.sql": "964d2d25c275c5be49fc711a673fa0db6f72382f6a8dd9e602a924cb49328a9d",
+    "docs/reviews/brown-count-arithmetic.md": "8fea1cc3afbf4cc5088e10248996ea626ce1aeb78846d1a9fced1daf179b80a7",
+    "docs/reviews/brown-count-hostile-review.md": "db799ecdd9fcd72f0adf37658a3b4518029ccbe7940b79233bf512e057047f44",
+    "docs/reviews/brown-count-literature.md": "2ee566d44bf450b47c6924d68d8791626b7dafb85a8bf326a4a0d1e5276864b6",
+    "docs/reviews/brown-count-packing.md": "d4d29588499d4bf165fdc2b846b0eddc8d00732451bc8f31e4811de1479f6880",
+    "lean/WeightedSignPackingDraft.lean": "4af9c504c00b2a8aadb9124a9a4154e31734e57bd2fd9681882aa139173d7c8a"
+  },
+  "status_counts": {
+    "blocked": 21,
+    "computed": 152,
+    "conjecture": 13,
+    "derived": 260,
+    "formalized": 308,
+    "heuristic": 531,
+    "published": 15,
+    "refuted": 6
+  },
+  "task_date": "2026-12-10",
+  "tooling_tests": {
+    "command": "PYTHONPATH=src:/workspace/scratch/8877bc068a0b/test-deps python3 -m pytest -q tests/test_database.py tests/test_cli.py tests/test_render_and_check.py tests/test_restore_script.py tests/test_lean.py",
+    "exit_code": 0,
+    "full_historical_suite_rerun": false,
+    "passed": 52,
+    "project_declared_python": ">=3.14",
+    "pytest": "9.2.0",
+    "python": "3.12.16",
+    "warning_scope": "Pre-existing anyio pytest plugin imports deprecated CallSpec2 alias; PytestRemovedIn10Warning.",
+    "warnings": 1
+  },
+  "workspace_check": {
+    "reason": "Owner full workspace and referenced ~/workspace/AGENTS.md, ~/workspace/rules/mathematics.md are absent; isolated project checkout only.",
+    "run": false
+  }
+}

@@ -7,3 +7,4 @@ C5.5 formalized: at most T endpoints per ordered pair of positive even offsets <
 C5.6 derived: across all n the only gap-2 solution pair is (5,7); no gap-4 pair. Explicit small quadratic units for d=2,4. Bugeaud–Laurent Thm 4 at p=2, (μ,ν)=(15,10), bounds the independent case; elementary local lifting for dependent units. C5.7 and C5.8 give congruences and strict real margin at 10^9. P2.1 covers small starts (published scan). Independent AI review.
 C5.7 formalized: roots at n,n+d independently ≡±1 mod 2^k if 2^(k+1)|n!.
 C5.8 formalized: ℓ=log(n+4); 10000ℓ(ℓ+.35)(ℓ−5.7)²<.99n for every real n≥10^9.
+C6: unconditional log^3 counting; independently AI-reviewed written deductions, no new formalization. ai/C6.md.

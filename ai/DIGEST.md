@@ -26,7 +26,8 @@ C1 [heuristic] Stirling
 C2 [heuristic] smooth
 C3 [heuristic] n! mod q
 C4 [heuristic] prime gaps
-C5 [heuristic] Counting solutions
+C5 [heuristic] count
+C6 [heuristic] log^3; ai/C6.md
 D [heuristic] approximation
 D1 [heuristic] cont frac
 D2 [heuristic] two solutions

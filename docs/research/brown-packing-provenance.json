@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-10",
+  "repository": "glorpware/brocard-problem",
+  "default_branch": "main",
+  "base_sha": "1b9187c444631a7887f18b80a284ffe490832830",
+  "base_tree": "28983856e8e79864e2f0d87906ee303d082375ba",
+  "new_branch": "research/chatgpt-brown-packing-20261210",
+  "requested_checkpoint": "9ff7d030f19f49ae6f45a0e32c4eeac1e6b4a495",
+  "checkpoint_github_result": {
+    "status": 422,
+    "message": "No commit found for SHA: 9ff7d030f19f49ae6f45a0e32c4eeac1e6b4a495"
+  },
+  "checkpoint_local_result": "Absent from all eight inspected existing Git checkouts; unavailable historical working notes were not imported as established claims.",
+  "ancestry": "No ancestry from the missing checkpoint can be established. Fallback base is current main verified by GitHub branches and Git commit API. Each listed research head compares ahead of that main with main as merge base. New remote ref was created at exactly base_sha and read back.",
+  "open_pull_requests": 0,
+  "remote_heads_before_reservation": [
+    {
+      "branch": "main",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "branch": "research/side-effective-signed-witness-exception",
+      "sha": "7d5d36ab889cff7386bb6451ead51a7611a04158"
+    },
+    {
+      "branch": "research/side-exponent-capacity-sharpness",
+      "sha": "1d5beeae6d1997384b3891d29290c8f5ff70f387"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "sha": "464b25442c56b6e78362c63ea80946c6b0db29aa"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "sha": "614ff8436c2ed95ea9628db3b985e451a74e4844"
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "sha": "eae13d8d1bb3704c8b19f3f2a6dfb0df89e3e9ef"
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "sha": "fc56701abc695a8014424282b025f48a627b82dd"
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e"
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "sha": "0d7cd208be72679fe414c09480f531a65b20905f"
+    }
+  ],
+  "comparisons": [
+    {
+      "branch": "research/side-effective-signed-witness-exception",
+      "sha": "7d5d36ab889cff7386bb6451ead51a7611a04158",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "merge_base": "1b9187c444631a7887f18b80a284ffe490832830",
+      "changed_paths": [
+        "docs/research/side-effective-signed-witness-exception-plan.md"
+      ]
+    },
+    {
+      "branch": "research/side-exponent-capacity-sharpness",
+      "sha": "1d5beeae6d1997384b3891d29290c8f5ff70f387",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "merge_base": "1b9187c444631a7887f18b80a284ffe490832830",
+      "changed_paths": [
+        "docs/research/side-exponent-capacity-sharpness-plan.md"
+      ]
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "sha": "464b25442c56b6e78362c63ea80946c6b0db29aa",
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "merge_base": "1b9187c444631a7887f18b80a284ffe490832830",
+      "changed_paths": [
+        "INDEX.md",
+        "README.md",
+        "ai/DIGEST.md",
+        "ai/E.md",
+        "ai/E7.md",
+        "branches/E-frey-odd-isogenies.md",
+        "claims.sql",
+        "docs/data/E7-odd-isogeny-arithmetic.json",
+        "docs/data/E7-odd-isogeny-modular.json",
+        "docs/data/E7-registration-heads.json",
+        "docs/data/E7-validation.json",
+        "docs/research/E7-odd-isogeny-group-audit.md",
+        "docs/research/E7-odd-isogeny-handoff.md",
+        "docs/research/E7-odd-isogeny-referee.md",
+        "docs/research/side-frey-two-isogeny-envelope-plan.md",
+        "lean/FreyOddIsogenyObstruction.lean",
+        "scripts/geometry/frey_odd_isogeny_check.py",
+        "scripts/geometry/frey_odd_isogeny_modular.py"
+      ]
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "sha": "614ff8436c2ed95ea9628db3b985e451a74e4844",
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "merge_base": "1b9187c444631a7887f18b80a284ffe490832830",
+      "changed_paths": [
+        "INDEX.md",
+        "README.md",
+        "ai/DIGEST.md",
+        "ai/E3.md",
+        "branches/E-frey-two-isogeny-optimality.md",
+        "claims.sql",
+        "docs/data/E3-two-isogeny-catalogue.json",
+        "docs/data/E3-two-isogeny-verifier.json",
+        "docs/research/E3-two-isogeny-verification.md",
+        "docs/research/side-frey-two-isogeny-plan.md",
+        "docs/reviews/E3-frey-isogeny-hostile-review.md",
+        "lean/Audit.lean",
+        "lean/Brocard.lean",
+        "lean/Brocard/Geometry/FreyTwoIsogenyIdentities.lean",
+        "scripts/geometry/frey_two_isogeny.py",
+        "scripts/geometry/verify_frey_two_isogeny.py"
+      ]
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "sha": "eae13d8d1bb3704c8b19f3f2a6dfb0df89e3e9ef",
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "merge_base": "1b9187c444631a7887f18b80a284ffe490832830",
+      "changed_paths": [
+        "INDEX.md",
+        "ai/DIGEST.md",
+        "ai/T.md",
+        "ai/T6.md",
+        "branches/T-moving-prime-smooth-support.md",
+        "claims.sql",
+        "docs/data/moving-prime-support/census.json",
+        "docs/data/moving-prime-support/producer.json",
+        "docs/data/moving-prime-support/registration-heads.json",
+        "docs/data/moving-prime-support/validation.json",
+        "docs/data/moving-prime-support/verifier.json",
+        "docs/research/T-moving-prime-smooth-support-plan.md",
+        "docs/research/T6-moving-prime-closeout.md",
+        "docs/research/T6-registration-and-review-map.md",
+        "docs/research/T6-yu-source-audit.md",
+        "docs/reviews/T6-hostile-review.md",
+        "docs/reviews/T6-source-referee.md",
+        "lean/Audit.lean",
+        "lean/Brocard.lean",
+        "lean/Brocard/Smooth/MovingPrimeDepthTransfer.lean",
+        "scripts/arithmetic/moving_prime_support.py",
+        "scripts/arithmetic/moving_prime_support_census.py",
+        "scripts/arithmetic/verify_moving_prime_support.py"
+      ]
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "sha": "fc56701abc695a8014424282b025f48a627b82dd",
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "merge_base": "1b9187c444631a7887f18b80a284ffe490832830",
+      "changed_paths": [
+        "INDEX.md",
+        "README.md",
+        "ai/D3.11.md",
+        "ai/D3.20.md",
+        "ai/D3.26.md",
+        "ai/D3.27.md",
+        "ai/D3.28.md",
+        "ai/D3.md",
+        "ai/DIGEST.md",
+        "branches/D-approximation.md",
+        "branches/D-pade-triple-cutoff.md",
+        "claims.sql",
+        "docs/data/D3-pade-hasse-verification.json",
+        "docs/data/D3-pade-triple-budget-integer.json",
+        "docs/data/D3-pade-triple-budget.json",
+        "docs/data/D3-triple-registration-heads.json",
+        "docs/data/D3-triple-validation.json",
+        "docs/research/D3-explicit-triple-cutoff.md",
+        "docs/research/D3-near-maximal-rank.md",
+        "docs/research/D3-triple-cutoff-handoff.md",
+        "docs/research/D3-triple-cutoff-reviews.md",
+        "docs/research/D3-weighted-five-function-count.md",
+        "docs/research/side-pade-triple-cutoff-plan.md",
+        "lean/Brocard/Approximation/PadeTripleBudget.lean",
+        "scripts/analysis/pade_triple_budget.py",
+        "scripts/analysis/verify_pade_hasse.py",
+        "scripts/analysis/verify_pade_triple_budget.py"
+      ]
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e",
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "merge_base": "1b9187c444631a7887f18b80a284ffe490832830",
+      "changed_paths": [
+        "INDEX.md",
+        "README.md",
+        "ai/A6.64.md",
+        "ai/A6.65.md",
+        "ai/A6.66.md",
+        "ai/A6.67.md",
+        "ai/A6.68.md",
+        "ai/A6.69.md",
+        "ai/A6.md",
+        "ai/DIGEST.md",
+        "branches/A-pell-exact-dilation-spectrum.md",
+        "claims.sql",
+        "docs/data/pell-exact-dilation-independent.json",
+        "docs/data/pell-exact-dilation-primary.json",
+        "docs/data/pell-exact-dilation-publication.json",
+        "docs/data/pell-exact-dilation-registration-heads.json",
+        "docs/data/pell-exact-dilation-validation.json",
+        "docs/research/A6-exact-dilation-handoff.md",
+        "docs/research/A6-exact-dilation-proof.md",
+        "docs/research/A6-exact-dilation-referee.md",
+        "docs/research/A6-exact-dilation-verification.md",
+        "docs/research/side-pell-exact-dilation-plan.md",
+        "lean/PellExactDilationDraft.lean",
+        "scripts/arithmetic/pell_exact_dilation_spectrum.py",
+        "scripts/arithmetic/verify_pell_exact_dilation_spectrum.py"
+      ]
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "sha": "0d7cd208be72679fe414c09480f531a65b20905f",
+      "status": "ahead",
+      "ahead_by": 5,
+      "behind_by": 0,
+      "merge_base": "1b9187c444631a7887f18b80a284ffe490832830",
+      "changed_paths": [
+        "INDEX.md",
+        "ai/T1.md",
+        "ai/W4.md",
+        "branches/T-prime-power-single-depth.md",
+        "branches/W-uniform-sparse-support.md",
+        "claims.sql",
+        "docs/data/sparse-support-rank-one.json",
+        "docs/research/side-rank-one-hostile-review.md",
+        "docs/research/side-sparse-support-handoff.md",
+        "docs/research/side-sparse-support-hostile-review.md",
+        "docs/research/side-sparse-support-id-migration.md",
+        "docs/research/side-sparse-support-source-audit.md",
+        "docs/research/side-sparse-support-validation.json",
+        "docs/research/side-uniform-sparse-support-plan.md",
+        "lean/SparseSupportTransfer.lean",
+        "scripts/arithmetic/sparse_support_rank_one.py"
+      ]
+    }
+  ],
+  "missing_at_base": {
+    "notes": [
+      "branches/C-brown-index-count.md",
+      "branches/C-polynomial-factorial-count.md",
+      "docs/fable/PACK.md"
+    ],
+    "lean_modules": [
+      "lean/Brocard/Analytic/FactorialPairGcd.lean",
+      "lean/Brocard/Analytic/WeightedSignPacking.lean",
+      "lean/Brocard/Analytic/BrownWindowData.lean",
+      "lean/Brocard/Analytic/DivisorPacking.lean"
+    ],
+    "claims": [
+      "B8.32",
+      "B8.33",
+      "C5.10",
+      "C5.11",
+      "C5.9",
+      "I3.10",
+      "I3.11",
+      "I3.9",
+      "N4.67",
+      "N4.68",
+      "N4.69",
+      "P2.2",
+      "R4.19",
+      "R4.20",
+      "R4.21",
+      "R4.22",
+      "R4.23",
+      "R4.24",
+      "R4.25",
+      "R4.26",
+      "R4.27",
+      "R4.28"
+    ]
+  },
+  "base_claim_count": 1296,
+  "attachment_inputs": [
+    {
+      "name": "Pasted text(1).txt",
+      "id": "libfile_f11e45db813c81918a0bee90ac402fd4"
+    },
+    {
+      "name": "Pasted text.txt",
+      "id": "libfile_d7d92c229e848191a453dd27f22909ad"
+    }
+  ],
+  "attachment_observation": "Both read in full; both contain the same research brief as the user message. They provide attributed candidate mathematics, not additional proof files or a checkout."
+}

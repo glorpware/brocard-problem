@@ -1,0 +1,42 @@
+[
+  {
+    "name": "arithmetic",
+    "command": "python3 scripts/brown_count_arithmetic_replay.py",
+    "exit_code": 0,
+    "script": "scripts/brown_count_arithmetic_replay.py",
+    "script_sha256": "73cf94fc0f0eee9e61d06bc4ae3590935f8aeaf086019f85fa431412b750080f",
+    "output": "docs/data/brown-count-arithmetic.json",
+    "output_sha256": "b3737404abd4539aac72c7298d845cd315e156734a1816e3747bd2dffb68121f",
+    "stderr": ""
+  },
+  {
+    "name": "packing",
+    "command": "python3 scripts/analysis/brown_packing_synthetic.py",
+    "exit_code": 0,
+    "script": "scripts/analysis/brown_packing_synthetic.py",
+    "script_sha256": "775f6cdec60477412f52df3b88d79da59af9df86f241cea363b9cd1e26a737be",
+    "output": "docs/data/brown-count-packing.json",
+    "output_sha256": "5b2ad814a5c1644b868ff4ab460d1e4f2200715bb110e6a9003fd78797e0e147",
+    "stderr": ""
+  },
+  {
+    "name": "polynomial",
+    "command": "python3 scripts/analysis/brown_polynomial_replay.py",
+    "exit_code": 0,
+    "script": "scripts/analysis/brown_polynomial_replay.py",
+    "script_sha256": "0e501e7dc65c2ffb97fcae7899e5d03d74daffe46a5712b32ca7a1aa01e3ed82",
+    "output": "docs/data/brown-count-polynomial.json",
+    "output_sha256": "986cb51d0667a9112ac8893ba5a48c8dee9b25a1712dc895f88f1c2f56bdc7b5",
+    "stderr": ""
+  },
+  {
+    "name": "hostile",
+    "command": "python3 scripts/analysis/brown_count_hostile_checks.py",
+    "exit_code": 0,
+    "script": "scripts/analysis/brown_count_hostile_checks.py",
+    "script_sha256": "e7e948b114c69069080730ec76dd75e0899ca5f9f3290708c840fe65a33d6a9f",
+    "output": "docs/data/brown-count-hostile.json",
+    "output_sha256": "e87224c230fc4e6eb219075aaa18842fbc0fb3121b1862eaf9b327ef69db65b2",
+    "stderr": ""
+  }
+]

@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
-| computed | 151 |
-| heuristic | 530 |
+| derived | 260 |
+| computed | 152 |
+| heuristic | 531 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -458,6 +458,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.6**](branches/C-analytic.md) Classification of solution pairs at index gaps two and four (`derived`)
     - [**C5.7**](branches/C-analytic.md) Dyadic signs of two factorial-square roots (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_dyadic_signs` (built)
     - [**C5.8**](branches/C-analytic.md) Uniform real logarithmic inequality from one billion (`formalized`) — Lean: `Brocard.Analytic.fixed_gap_log_margin` (built)
+  - [**C6**](branches/C-brown-index-count.md) Factorial divisibility and cubic logarithmic counting (`heuristic`)
+    - [**C6.1**](branches/C-brown-index-count.md) Signed factorial blocks and common assignments (`derived`)
+    - [**C6.2**](branches/C-brown-index-count.md) Weighted sign packing with aligned coordinates (`derived`)
+    - [**C6.3**](branches/C-brown-index-count.md) Unconditional Brown window and cubic logarithmic count (`derived`)
+    - [**C6.4**](branches/C-brown-index-count.md) Optimized two-prime Brown counting coefficient (`derived`)
+    - [**C6.5**](branches/C-polynomial-factorial-count.md) Polynomial congruence evaluation determinant (`derived`)
+    - [**C6.6**](branches/C-polynomial-factorial-count.md) Good-prime multiplicity and determinant quotient gain (`derived`)
+    - [**C6.7**](branches/C-polynomial-factorial-count.md) Polynomial perfect powers have a finite factorial cutoff (`derived`)
+    - [**C6.8**](branches/C-polynomial-factorial-count.md) Cubic logarithmic counting for every fixed polynomial (`derived`)
+    - [**C6.9**](branches/C-brown-index-count.md) Exact finite Brown packing and determinant replays (`computed`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

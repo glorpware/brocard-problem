@@ -66,6 +66,19 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Cubic logarithmic counting (C6.1–C6.9).** Independently AI-reviewed
+  written proofs give the unconditional bound `B(X)=O((1+log X)^3)` and
+  `limsup B(X)/(log X)^3 <= 8/[3(log 2+(log 3)/2)^2]`. A separate
+  determinant proof gives the same cubic logarithmic order for every fixed
+  integer polynomial `P` of degree at least two and fixed nonzero integer
+  `s` in `P(x)=s n!`, including repeated roots and nonmonic coefficients.
+  Exact independent replays support the arithmetic lemmas. These results
+  do not prove finiteness or exclude an isolated large solution; they have
+  no complete Lean proof or human review.
+  [Brown proof](branches/C-brown-index-count.md) ·
+  [Polynomial proof](branches/C-polynomial-factorial-count.md) ·
+  [Evidence, provenance and reproducibility](docs/research/brown-packing-handoff.md).
+
 - **Pell plateau exploration closeout (A6.40–63).** The final handoff
   consolidates the independently counted real and imaginary class-number
   families, exact valuation obstructions and general ramified towers.

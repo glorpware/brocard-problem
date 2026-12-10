@@ -1,0 +1,1348 @@
+{
+  "arithmetic": "stdlib integers only; no floating point, logarithms, or author test imports",
+  "bareiss_vs_leibniz_checks": 75,
+  "congruence_determinants": {
+    "bad_prime_coverage": {
+      "cubic_repeated_root": {
+        "leading_bad_primes_retained": [],
+        "resultant_bad_primes_retained": [
+          3
+        ]
+      },
+      "degree_eight_repeated_quadratics": {
+        "leading_bad_primes_retained": [
+          2,
+          7
+        ],
+        "resultant_bad_primes_retained": []
+      },
+      "degree_seven_mixed_multiplicities": {
+        "leading_bad_primes_retained": [],
+        "resultant_bad_primes_retained": [
+          3
+        ]
+      },
+      "degree_six_repeated_roots": {
+        "leading_bad_primes_retained": [
+          5
+        ],
+        "resultant_bad_primes_retained": [
+          2
+        ]
+      },
+      "negative_nonmonic_content": {
+        "leading_bad_primes_retained": [
+          2,
+          3
+        ],
+        "resultant_bad_primes_retained": [
+          5
+        ]
+      },
+      "nonmonic_quintic": {
+        "leading_bad_primes_retained": [
+          2,
+          5
+        ],
+        "resultant_bad_primes_retained": []
+      },
+      "primitive_nonmonic_quadratic": {
+        "leading_bad_primes_retained": [
+          2
+        ],
+        "resultant_bad_primes_retained": []
+      },
+      "pure_linear_power_degenerate": {
+        "leading_bad_primes_retained": [
+          2,
+          3
+        ],
+        "resultant_bad_primes_retained": []
+      },
+      "quadratic_two_roots": {
+        "leading_bad_primes_retained": [],
+        "resultant_bad_primes_retained": [
+          2
+        ]
+      },
+      "quartic_content": {
+        "leading_bad_primes_retained": [
+          2,
+          3
+        ],
+        "resultant_bad_primes_retained": [
+          2,
+          3
+        ]
+      },
+      "quartic_single_squarefree_factor": {
+        "leading_bad_primes_retained": [],
+        "resultant_bad_primes_retained": []
+      },
+      "quintic_repeated_quadratic": {
+        "leading_bad_primes_retained": [],
+        "resultant_bad_primes_retained": [
+          5
+        ]
+      }
+    },
+    "counts": {
+      "determinant_and_divisibility_checks": 1752,
+      "polynomial_modulus_pairs": 408,
+      "positive_J_with_leading_bad_prime_in_M": 484,
+      "positive_J_with_resultant_bad_prime_in_M": 512,
+      "residues_enumerated": 53928,
+      "rootless_moduli": 116
+    }
+  },
+  "exhaustive_R4": {
+    "pair_congruences_certified_by_common_representative": 82886,
+    "polynomial_prime_exponent_cases": 96,
+    "polynomial_roots_enumerated": 1525,
+    "residues_enumerated": 36800,
+    "root_classes_checked": 164
+  },
+  "floor_identities": {
+    "D2_checks": 524416,
+    "D3_checks": 524160,
+    "author_recorded_floor_subrange_checks": 18981,
+    "degree_max": 128,
+    "degree_min": 1,
+    "k_max": 4096,
+    "k_min": 0
+  },
+  "general_determinants": {
+    "evaluation_identities": 624,
+    "gcd_modulus_divisibilities": 1421,
+    "identities_with_zero_P_value": 142,
+    "negative_determinants": 165
+  },
+  "good_prime_quotients": {
+    "checks_by_family": {
+      "cubic_repeated_root": 252,
+      "degree_eight_repeated_quadratics": 144,
+      "degree_seven_mixed_multiplicities": 216,
+      "degree_six_repeated_roots": 324,
+      "negative_nonmonic_content": 180,
+      "nonmonic_quintic": 108,
+      "primitive_nonmonic_quadratic": 72,
+      "pure_linear_power_degenerate": 108,
+      "quadratic_two_roots": 252,
+      "quartic_content": 432,
+      "quartic_single_squarefree_factor": 90,
+      "quintic_repeated_quadratic": 180
+    },
+    "counts": {
+      "E_zero_checks": 393,
+      "P3_P4_and_integer_P1_P2_checks": 2358,
+      "bad_extra_prime_pairs_skipped": 25,
+      "degenerate_e_equals_degree_checks": 108,
+      "exact_extra_exponent_equalities": 1685,
+      "good_polynomial_prime_pairs": 71,
+      "good_root_classes": 131,
+      "good_rootless_prime_pairs": 8,
+      "positive_extra_exponent_checks": 1965,
+      "repeated_root_checks": 1152
+    }
+  },
+  "inputs": {
+    "cofactor_candidates": [
+      1,
+      4,
+      6,
+      12,
+      25,
+      36,
+      60,
+      100,
+      120,
+      210,
+      420
+    ],
+    "congruence_k_rule": "2, r+1, 2r+2",
+    "extra_exponents": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "extra_prime_k_rule": "2, r+1, 2r+1",
+    "extra_primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19
+    ],
+    "families": [
+      {
+        "coefficients_low_to_high": [
+          -1,
+          0,
+          1
+        ],
+        "content": 1,
+        "degree": 2,
+        "factors": [
+          [
+            [
+              -1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            1
+          ]
+        ],
+        "leading_bad_primes": [],
+        "leading_coefficient": 1,
+        "name": "quadratic_two_roots",
+        "pair_resultants": [
+          2
+        ],
+        "resultant_bad_primes": [
+          2
+        ],
+        "squarefree_coefficients_low_to_high": [
+          -1,
+          0,
+          1
+        ],
+        "squarefree_degree": 2,
+        "squarefree_discriminant": 4
+      },
+      {
+        "coefficients_low_to_high": [
+          2,
+          -3,
+          0,
+          1
+        ],
+        "content": 1,
+        "degree": 3,
+        "factors": [
+          [
+            [
+              -1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            1
+          ]
+        ],
+        "leading_bad_primes": [],
+        "leading_coefficient": 1,
+        "name": "cubic_repeated_root",
+        "pair_resultants": [
+          3
+        ],
+        "resultant_bad_primes": [
+          3
+        ],
+        "squarefree_coefficients_low_to_high": [
+          -2,
+          1,
+          1
+        ],
+        "squarefree_degree": 2,
+        "squarefree_discriminant": 9
+      },
+      {
+        "coefficients_low_to_high": [
+          -2,
+          1,
+          -4,
+          2,
+          -2,
+          1
+        ],
+        "content": 1,
+        "degree": 5,
+        "factors": [
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              -2,
+              1
+            ],
+            1
+          ]
+        ],
+        "leading_bad_primes": [],
+        "leading_coefficient": 1,
+        "name": "quintic_repeated_quadratic",
+        "pair_resultants": [
+          5
+        ],
+        "resultant_bad_primes": [
+          5
+        ],
+        "squarefree_coefficients_low_to_high": [
+          -2,
+          1,
+          -2,
+          1
+        ],
+        "squarefree_degree": 3,
+        "squarefree_discriminant": -100
+      },
+      {
+        "coefficients_low_to_high": [
+          6,
+          6,
+          -48,
+          -72
+        ],
+        "content": -6,
+        "degree": 3,
+        "factors": [
+          [
+            [
+              1,
+              2
+            ],
+            2
+          ],
+          [
+            [
+              -1,
+              3
+            ],
+            1
+          ]
+        ],
+        "leading_bad_primes": [
+          2,
+          3
+        ],
+        "leading_coefficient": -72,
+        "name": "negative_nonmonic_content",
+        "pair_resultants": [
+          -5
+        ],
+        "resultant_bad_primes": [
+          5
+        ],
+        "squarefree_coefficients_low_to_high": [
+          -1,
+          1,
+          6
+        ],
+        "squarefree_degree": 2,
+        "squarefree_discriminant": 25
+      },
+      {
+        "coefficients_low_to_high": [
+          48,
+          0,
+          -60,
+          0,
+          12
+        ],
+        "content": 12,
+        "degree": 4,
+        "factors": [
+          [
+            [
+              -1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              -2,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            1
+          ]
+        ],
+        "leading_bad_primes": [
+          2,
+          3
+        ],
+        "leading_coefficient": 12,
+        "name": "quartic_content",
+        "pair_resultants": [
+          2,
+          -1,
+          3,
+          -3,
+          1,
+          4
+        ],
+        "resultant_bad_primes": [
+          2,
+          3
+        ],
+        "squarefree_coefficients_low_to_high": [
+          4,
+          0,
+          -5,
+          0,
+          1
+        ],
+        "squarefree_degree": 4,
+        "squarefree_discriminant": 5184
+      },
+      {
+        "coefficients_low_to_high": [
+          -80,
+          360,
+          -620,
+          630,
+          -540,
+          270
+        ],
+        "content": 10,
+        "degree": 5,
+        "factors": [
+          [
+            [
+              -2,
+              3
+            ],
+            3
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            1
+          ]
+        ],
+        "leading_bad_primes": [
+          2,
+          3,
+          5
+        ],
+        "leading_coefficient": 270,
+        "name": "nonmonic_quintic",
+        "pair_resultants": [
+          13
+        ],
+        "resultant_bad_primes": [
+          13
+        ],
+        "squarefree_coefficients_low_to_high": [
+          -2,
+          3,
+          -2,
+          3
+        ],
+        "squarefree_degree": 3,
+        "squarefree_discriminant": -676
+      },
+      {
+        "coefficients_low_to_high": [
+          -45,
+          30,
+          85,
+          -60,
+          -35,
+          30,
+          -5
+        ],
+        "content": -5,
+        "degree": 6,
+        "factors": [
+          [
+            [
+              -1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              -3,
+              1
+            ],
+            2
+          ]
+        ],
+        "leading_bad_primes": [
+          5
+        ],
+        "leading_coefficient": -5,
+        "name": "degree_six_repeated_roots",
+        "pair_resultants": [
+          2,
+          -2,
+          -4
+        ],
+        "resultant_bad_primes": [
+          2
+        ],
+        "squarefree_coefficients_low_to_high": [
+          3,
+          -1,
+          -3,
+          1
+        ],
+        "squarefree_degree": 3,
+        "squarefree_discriminant": 256
+      },
+      {
+        "coefficients_low_to_high": [
+          12,
+          -120,
+          480,
+          -960,
+          960,
+          -384
+        ],
+        "content": -12,
+        "degree": 5,
+        "factors": [
+          [
+            [
+              -1,
+              2
+            ],
+            5
+          ]
+        ],
+        "leading_bad_primes": [
+          2,
+          3
+        ],
+        "leading_coefficient": -384,
+        "name": "pure_linear_power_degenerate",
+        "pair_resultants": [],
+        "resultant_bad_primes": [],
+        "squarefree_coefficients_low_to_high": [
+          -1,
+          2
+        ],
+        "squarefree_degree": 1,
+        "squarefree_discriminant": 1
+      },
+      {
+        "coefficients_low_to_high": [
+          1,
+          8,
+          27,
+          52,
+          65,
+          54,
+          28,
+          8
+        ],
+        "content": 1,
+        "degree": 7,
+        "factors": [
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            3
+          ]
+        ],
+        "leading_bad_primes": [
+          2
+        ],
+        "leading_coefficient": 8,
+        "name": "degree_seven_mixed_multiplicities",
+        "pair_resultants": [
+          3
+        ],
+        "resultant_bad_primes": [
+          3
+        ],
+        "squarefree_coefficients_low_to_high": [
+          1,
+          3,
+          3,
+          2
+        ],
+        "squarefree_degree": 3,
+        "squarefree_discriminant": -27
+      },
+      {
+        "coefficients_low_to_high": [
+          56,
+          0,
+          56,
+          0,
+          -42,
+          0,
+          -28,
+          0,
+          14
+        ],
+        "content": 14,
+        "degree": 8,
+        "factors": [
+          [
+            [
+              -2,
+              0,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            2
+          ]
+        ],
+        "leading_bad_primes": [
+          2,
+          7
+        ],
+        "leading_coefficient": 14,
+        "name": "degree_eight_repeated_quadratics",
+        "pair_resultants": [
+          9
+        ],
+        "resultant_bad_primes": [
+          3
+        ],
+        "squarefree_coefficients_low_to_high": [
+          -2,
+          0,
+          -1,
+          0,
+          1
+        ],
+        "squarefree_degree": 4,
+        "squarefree_discriminant": -2592
+      },
+      {
+        "coefficients_low_to_high": [
+          2,
+          1,
+          2
+        ],
+        "content": 1,
+        "degree": 2,
+        "factors": [
+          [
+            [
+              2,
+              1,
+              2
+            ],
+            1
+          ]
+        ],
+        "leading_bad_primes": [
+          2
+        ],
+        "leading_coefficient": 2,
+        "name": "primitive_nonmonic_quadratic",
+        "pair_resultants": [],
+        "resultant_bad_primes": [],
+        "squarefree_coefficients_low_to_high": [
+          2,
+          1,
+          2
+        ],
+        "squarefree_degree": 2,
+        "squarefree_discriminant": -15
+      },
+      {
+        "coefficients_low_to_high": [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "content": 1,
+        "degree": 4,
+        "factors": [
+          [
+            [
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            1
+          ]
+        ],
+        "leading_bad_primes": [],
+        "leading_coefficient": 1,
+        "name": "quartic_single_squarefree_factor",
+        "pair_resultants": [],
+        "resultant_bad_primes": [],
+        "squarefree_coefficients_low_to_high": [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "squarefree_degree": 4,
+        "squarefree_discriminant": 229
+      }
+    ],
+    "moduli": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      16,
+      18,
+      24,
+      25,
+      27,
+      30,
+      36,
+      40,
+      45,
+      49,
+      60,
+      72,
+      81,
+      100,
+      120,
+      125,
+      144,
+      210,
+      225,
+      343,
+      360,
+      420,
+      840,
+      1024
+    ],
+    "random_seed": 20261210
+  },
+  "invalid_controls": {
+    "bad_discriminant_prime": {
+      "D": 2,
+      "E": 3,
+      "M": 8,
+      "P_low_to_high": [
+        0,
+        -2,
+        1
+      ],
+      "U": 2,
+      "actual_extra_exponent": 1,
+      "false_extra_exponent": 3,
+      "p": 2,
+      "status": "counterexample confirmed",
+      "wrong_e": 1,
+      "x": [
+        4,
+        6
+      ]
+    },
+    "bad_leading_content_prime": {
+      "D": 2,
+      "E": 2,
+      "M": 4,
+      "P_low_to_high": [
+        0,
+        -2,
+        2
+      ],
+      "U": 2,
+      "actual_extra_exponent": 1,
+      "false_extra_exponent": 2,
+      "p": 2,
+      "status": "counterexample confirmed",
+      "wrong_e": 1,
+      "x": [
+        2,
+        4
+      ]
+    },
+    "double_counting_p_power_fails": {
+      "D": 54,
+      "E": 1,
+      "J": 1,
+      "M": 6,
+      "P_low_to_high": [
+        0,
+        -1,
+        1
+      ],
+      "T": 3,
+      "U": 9,
+      "actual_extra_exponent": 2,
+      "correct_extra_exponent": 2,
+      "e": 1,
+      "false_full_local_exponent": 3,
+      "p": 3,
+      "status": "counterexample confirmed",
+      "x": [
+        0,
+        3,
+        6
+      ]
+    },
+    "dropping_a_power_fails": {
+      "D": 2,
+      "J": 1,
+      "M": 4,
+      "P_low_to_high": [
+        0,
+        -2,
+        2
+      ],
+      "U": 1,
+      "a": 2,
+      "false_claim": "M^J divides D",
+      "status": "counterexample confirmed",
+      "x": [
+        0,
+        1,
+        2
+      ]
+    },
+    "ignoring_repeated_root_multiplicity": {
+      "D": 25,
+      "E": 3,
+      "M": 125,
+      "P_low_to_high": [
+        2,
+        -3,
+        0,
+        1
+      ],
+      "U": 25,
+      "actual_extra_exponent": 2,
+      "false_extra_exponent": 3,
+      "p": 5,
+      "status": "counterexample confirmed",
+      "wrong_e": 1,
+      "x": [
+        26,
+        51
+      ]
+    },
+    "missing_leading_coefficient_log_terms": {
+      "B": 6,
+      "D": 54,
+      "E": 1,
+      "J": 1,
+      "M": 150,
+      "P_low_to_high": [
+        0,
+        -25,
+        25
+      ],
+      "T": 3,
+      "U": 9,
+      "a": 25,
+      "corrected_P1_and_P2": "passed as integer inequalities",
+      "e": 1,
+      "false_P1_without_negative_J_over_T_log_a": "216 >= 1350",
+      "false_P2_without_positive_log_a_over_r": "1350 <= 1296",
+      "k": 3,
+      "p": 3,
+      "squarefree_discriminant": 1,
+      "status": "counterexample confirmed",
+      "x": [
+        0,
+        3,
+        6
+      ]
+    }
+  },
+  "recorded_fifty_six_cases": {
+    "checks": 56,
+    "classes": [
+      {
+        "E": 2,
+        "M": 10800,
+        "P_low_to_high": [
+          -1,
+          0,
+          1
+        ],
+        "actual_quotient_p_valuations": [
+          2,
+          4,
+          9,
+          14,
+          22,
+          28,
+          38
+        ],
+        "e": 1,
+        "family": "recorded_quadratic",
+        "first_eight_roots": [
+          -10799,
+          -9449,
+          -7399,
+          -6049,
+          -5399,
+          -4049,
+          -1999,
+          -649
+        ],
+        "integer_scan_start": -10800,
+        "integers_scanned": 10152,
+        "p": 5,
+        "prefix_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "required_extra_p_exponents": [
+          2,
+          4,
+          8,
+          12,
+          18,
+          24,
+          32
+        ],
+        "root_class": 1
+      },
+      {
+        "E": 2,
+        "M": 10800,
+        "P_low_to_high": [
+          -1,
+          0,
+          1
+        ],
+        "actual_quotient_p_valuations": [
+          2,
+          4,
+          9,
+          14,
+          22,
+          28,
+          38
+        ],
+        "e": 1,
+        "family": "recorded_quadratic",
+        "first_eight_roots": [
+          -10151,
+          -8801,
+          -6751,
+          -5401,
+          -4751,
+          -3401,
+          -1351,
+          -1
+        ],
+        "integer_scan_start": -10800,
+        "integers_scanned": 10800,
+        "p": 5,
+        "prefix_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "required_extra_p_exponents": [
+          2,
+          4,
+          8,
+          12,
+          18,
+          24,
+          32
+        ],
+        "root_class": 4
+      },
+      {
+        "E": 2,
+        "M": 5400,
+        "P_low_to_high": [
+          12,
+          -18,
+          0,
+          6
+        ],
+        "actual_quotient_p_valuations": [
+          1,
+          3,
+          4,
+          6,
+          10,
+          13,
+          17
+        ],
+        "e": 2,
+        "family": "recorded_repeated_cubic",
+        "first_eight_roots": [
+          -5399,
+          -5369,
+          -5354,
+          -5339,
+          -5309,
+          -5294,
+          -5279,
+          -5249
+        ],
+        "integer_scan_start": -5400,
+        "integers_scanned": 152,
+        "p": 5,
+        "prefix_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "required_extra_p_exponents": [
+          1,
+          3,
+          4,
+          6,
+          9,
+          11,
+          14
+        ],
+        "root_class": 1
+      },
+      {
+        "E": 2,
+        "M": 5400,
+        "P_low_to_high": [
+          12,
+          -18,
+          0,
+          6
+        ],
+        "actual_quotient_p_valuations": [
+          2,
+          6,
+          10,
+          16,
+          25,
+          34,
+          45
+        ],
+        "e": 1,
+        "family": "recorded_repeated_cubic",
+        "first_eight_roots": [
+          -5327,
+          -5177,
+          -5102,
+          -5027,
+          -4877,
+          -4802,
+          -4727,
+          -4577
+        ],
+        "integer_scan_start": -5400,
+        "integers_scanned": 824,
+        "p": 5,
+        "prefix_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "required_extra_p_exponents": [
+          2,
+          6,
+          10,
+          16,
+          24,
+          32,
+          42
+        ],
+        "root_class": 3
+      },
+      {
+        "E": 2,
+        "M": 34848,
+        "P_low_to_high": [
+          -90,
+          -480,
+          -730,
+          -60,
+          360,
+          -80
+        ],
+        "actual_quotient_p_valuations": [
+          1,
+          3,
+          6,
+          10,
+          13,
+          17,
+          23
+        ],
+        "e": 3,
+        "family": "recorded_negative_quintic",
+        "first_eight_roots": [
+          -34821,
+          -34733,
+          -34689,
+          -34601,
+          -34557,
+          -34469,
+          -34425,
+          -34337
+        ],
+        "integer_scan_start": -34848,
+        "integers_scanned": 512,
+        "p": 11,
+        "prefix_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "required_extra_p_exponents": [
+          1,
+          3,
+          6,
+          10,
+          13,
+          17,
+          22
+        ],
+        "root_class": 5
+      },
+      {
+        "E": 2,
+        "M": 34848,
+        "P_low_to_high": [
+          -90,
+          -480,
+          -730,
+          -60,
+          360,
+          -80
+        ],
+        "actual_quotient_p_valuations": [
+          1,
+          3,
+          6,
+          10,
+          13,
+          17,
+          23
+        ],
+        "e": 2,
+        "family": "recorded_negative_quintic",
+        "first_eight_roots": [
+          -34845,
+          -34757,
+          -34713,
+          -34625,
+          -34581,
+          -34493,
+          -34449,
+          -34361
+        ],
+        "integer_scan_start": -34848,
+        "integers_scanned": 488,
+        "p": 11,
+        "prefix_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "required_extra_p_exponents": [
+          1,
+          3,
+          6,
+          10,
+          13,
+          17,
+          22
+        ],
+        "root_class": 3
+      },
+      {
+        "E": 2,
+        "M": 28224,
+        "P_low_to_high": [
+          -28,
+          -64,
+          -3,
+          45
+        ],
+        "actual_quotient_p_valuations": [
+          1,
+          3,
+          4,
+          6,
+          9,
+          11,
+          16
+        ],
+        "e": 2,
+        "family": "recorded_nonmonic_cubic",
+        "first_eight_roots": [
+          -27877,
+          -27814,
+          -27310,
+          -26806,
+          -26302,
+          -25798,
+          -25294,
+          -24790
+        ],
+        "integer_scan_start": -28224,
+        "integers_scanned": 3435,
+        "p": 7,
+        "prefix_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "required_extra_p_exponents": [
+          1,
+          3,
+          4,
+          6,
+          9,
+          11,
+          14
+        ],
+        "root_class": 4
+      },
+      {
+        "E": 2,
+        "M": 28224,
+        "P_low_to_high": [
+          -28,
+          -64,
+          -3,
+          45
+        ],
+        "actual_quotient_p_valuations": [
+          2,
+          6,
+          10,
+          16,
+          25,
+          33,
+          43
+        ],
+        "e": 1,
+        "family": "recorded_nonmonic_cubic",
+        "first_eight_roots": [
+          -27958,
+          -24430,
+          -20902,
+          -17374,
+          -16933,
+          -13846,
+          -10318,
+          -6790
+        ],
+        "integer_scan_start": -28224,
+        "integers_scanned": 21435,
+        "p": 7,
+        "prefix_k": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "required_extra_p_exponents": [
+          2,
+          6,
+          10,
+          16,
+          24,
+          32,
+          42
+        ],
+        "root_class": 0
+      }
+    ],
+    "status": "passed"
+  },
+  "scope": "Independent finite arithmetic replay; no asymptotic proof verdict",
+  "status": "passed"
+}
