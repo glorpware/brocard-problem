@@ -1,0 +1,553 @@
+{
+  "arithmetic": {
+    "accepted_positive_pairs_sha256": "929a5b3429f2201845e7a56a417a8e532ecdb43c93c43bf771852dc9b02e2c4f",
+    "counts": {
+      "base_pair_contexts": 848,
+      "full_blocks_in_pair_contexts": 1748,
+      "intersection_square_checks": 3392,
+      "known_anchor_index_contexts": 7,
+      "known_anchor_pair_contexts": 4,
+      "known_signed_root_contexts": 14,
+      "signed_pair_checks": 3392,
+      "synthetic_candidate_positive_pairs": 14304,
+      "synthetic_product_equations": 844
+    },
+    "known_solutions_only": [
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        7,
+        71
+      ]
+    ],
+    "synthetic_range": "1 <= a <= 64, a < b <= 256; R=b(b+1)/a(a+1) integral"
+  },
+  "assertion_counts": {
+    "arithmetic": 82475,
+    "packing": 1016454,
+    "polynomial": 10393399
+  },
+  "independent_source_sha256": "5408519cc2d7b341e9cbf4cc6a3060815b94c849df45ae1a9deab58988fb2649",
+  "limitation": "Finite exact checks only; no proof certification or Brocard search-range extension.",
+  "packing": {
+    "coordinate_weights": [
+      1,
+      2,
+      5
+    ],
+    "counts": {
+      "admissible_empty_multisets": 120,
+      "admissible_singleton_multisets": 777,
+      "admissible_threshold_checks": 5232,
+      "admissible_weighted_multisets": 2616,
+      "hypothesis_E_less_than_w_not_satisfied": 246570,
+      "multisets_with_duplicate_rows": 228705,
+      "negative_E_checks": 2308,
+      "nontrivial_equality_cases": 405,
+      "odd_size_sharper_bound_checks": 576,
+      "weighted_multisets": 249186
+    },
+    "examples": {
+      "negative_E": {
+        "E": "-1",
+        "K": 2,
+        "rows": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "weights": [
+          1,
+          2
+        ]
+      }
+    },
+    "method": "direct weighted pair distances = coordinate disagreement collision counts",
+    "range": "dimensions 1..4; K=0..6; all row multisets aligned at +1 in coordinate 0",
+    "weighted_multisets_by_dimension": {
+      "1": 21,
+      "2": 252,
+      "3": 5670,
+      "4": 243243
+    }
+  },
+  "polynomial": {
+    "counts": {
+      "bad_prime_collision_parameter_contexts": 30,
+      "direct_difference_valuations": 291092,
+      "direct_valuation_identity_checks": 4596,
+      "eligible_integer_contexts": 152872,
+      "integer_roots_excluded": 12,
+      "local_divisibility_contexts": 5184,
+      "negative_closest_root_valuations": 129,
+      "negative_threshold_contexts": 300,
+      "negative_threshold_pair_checks": 1125529,
+      "other_root_separation_checks": 4555,
+      "pair_bound_equalities": 5975716,
+      "pair_checks_involving_a_tie": 4225071,
+      "polynomial_value_checks": 1161,
+      "pure_power_valuation_multiple_checks": 1411,
+      "same_color_pair_lower_bound_checks": 10069825,
+      "single_integer_lower_bound_checks": 305744,
+      "singleton_boundary_cases": 3,
+      "tied_closest_root_points": 1499
+    },
+    "examples": {
+      "negative_threshold": {
+        "C_p": 2,
+        "N": 1,
+        "actual_difference_valuation": 0,
+        "p": 2,
+        "polynomial": "x(x-2)",
+        "root": "0",
+        "s": -1,
+        "threshold": "-2",
+        "x": -64,
+        "y": -63
+      },
+      "tied_pair": {
+        "N": 1,
+        "actual_difference_valuation": 0,
+        "p": 3,
+        "polynomial": "x(x+1)",
+        "root": "0",
+        "s": -1,
+        "threshold": "0",
+        "tie_order": "forward",
+        "x": -63,
+        "y": -62
+      }
+    },
+    "factorial_anchors_N": [
+      1,
+      24
+    ],
+    "integer_range": [
+      -64,
+      64
+    ],
+    "per_polynomial": {
+      "(2x-1)^2(3x+1)": {
+        "C_p_by_s": {
+          "p=2,s=-1": 2,
+          "p=2,s=-12": 0,
+          "p=2,s=1": 2,
+          "p=2,s=2": 1,
+          "p=2,s=30": 1,
+          "p=2,s=6": 1,
+          "p=3,s=-1": 1,
+          "p=3,s=-12": 0,
+          "p=3,s=1": 1,
+          "p=3,s=2": 1,
+          "p=3,s=30": 0,
+          "p=3,s=6": 0,
+          "p=5,s=-1": 3,
+          "p=5,s=-12": 3,
+          "p=5,s=1": 3,
+          "p=5,s=2": 3,
+          "p=5,s=30": 2,
+          "p=5,s=6": 3,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "bad_prime_collision_parameter_contexts": 6,
+          "direct_difference_valuations": 33024,
+          "direct_valuation_identity_checks": 516,
+          "eligible_integer_contexts": 16074,
+          "local_divisibility_contexts": 576,
+          "negative_threshold_contexts": 94,
+          "negative_threshold_pair_checks": 488475,
+          "other_root_separation_checks": 727,
+          "pair_bound_equalities": 392844,
+          "pair_checks_involving_a_tie": 763999,
+          "polynomial_value_checks": 129,
+          "same_color_pair_lower_bound_checks": 1064525,
+          "single_integer_lower_bound_checks": 32148,
+          "tied_closest_root_points": 211
+        }
+      },
+      "(x-1)^2(x+4)^3": {
+        "C_p_by_s": {
+          "p=2,s=-1": 0,
+          "p=2,s=-12": 0,
+          "p=2,s=1": 0,
+          "p=2,s=2": 0,
+          "p=2,s=30": 0,
+          "p=2,s=6": 0,
+          "p=3,s=-1": 0,
+          "p=3,s=-12": 0,
+          "p=3,s=1": 0,
+          "p=3,s=2": 0,
+          "p=3,s=30": 0,
+          "p=3,s=6": 0,
+          "p=5,s=-1": 5,
+          "p=5,s=-12": 5,
+          "p=5,s=1": 5,
+          "p=5,s=2": 5,
+          "p=5,s=30": 4,
+          "p=5,s=6": 5,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "bad_prime_collision_parameter_contexts": 6,
+          "direct_difference_valuations": 32004,
+          "direct_valuation_identity_checks": 508,
+          "eligible_integer_contexts": 22921,
+          "integer_roots_excluded": 2,
+          "local_divisibility_contexts": 576,
+          "negative_threshold_contexts": 139,
+          "negative_threshold_pair_checks": 347008,
+          "other_root_separation_checks": 762,
+          "pair_bound_equalities": 421954,
+          "pair_checks_involving_a_tie": 795332,
+          "polynomial_value_checks": 129,
+          "same_color_pair_lower_bound_checks": 1230054,
+          "single_integer_lower_bound_checks": 45842,
+          "tied_closest_root_points": 254
+        }
+      },
+      "(x-2)^3": {
+        "C_p_by_s": {
+          "p=2,s=-1": 0,
+          "p=2,s=-12": 0,
+          "p=2,s=1": 0,
+          "p=2,s=2": 0,
+          "p=2,s=30": 0,
+          "p=2,s=6": 0,
+          "p=3,s=-1": 0,
+          "p=3,s=-12": 0,
+          "p=3,s=1": 0,
+          "p=3,s=2": 0,
+          "p=3,s=30": 0,
+          "p=3,s=6": 0,
+          "p=5,s=-1": 0,
+          "p=5,s=-12": 0,
+          "p=5,s=1": 0,
+          "p=5,s=2": 0,
+          "p=5,s=30": 0,
+          "p=5,s=6": 0,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "direct_difference_valuations": 32512,
+          "direct_valuation_identity_checks": 512,
+          "eligible_integer_contexts": 17326,
+          "integer_roots_excluded": 1,
+          "local_divisibility_contexts": 576,
+          "pair_bound_equalities": 877110,
+          "polynomial_value_checks": 129,
+          "pure_power_valuation_multiple_checks": 512,
+          "same_color_pair_lower_bound_checks": 1308260,
+          "single_integer_lower_bound_checks": 34652,
+          "singleton_boundary_cases": 1
+        }
+      },
+      "3(2x-1)^4": {
+        "C_p_by_s": {
+          "p=2,s=-1": 4,
+          "p=2,s=-12": 2,
+          "p=2,s=1": 4,
+          "p=2,s=2": 3,
+          "p=2,s=30": 3,
+          "p=2,s=6": 3,
+          "p=3,s=-1": 1,
+          "p=3,s=-12": 0,
+          "p=3,s=1": 1,
+          "p=3,s=2": 1,
+          "p=3,s=30": 0,
+          "p=3,s=6": 0,
+          "p=5,s=-1": 0,
+          "p=5,s=-12": 0,
+          "p=5,s=1": 0,
+          "p=5,s=2": 0,
+          "p=5,s=30": 0,
+          "p=5,s=6": 0,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "direct_difference_valuations": 33024,
+          "direct_valuation_identity_checks": 516,
+          "eligible_integer_contexts": 18397,
+          "local_divisibility_contexts": 576,
+          "negative_closest_root_valuations": 129,
+          "negative_threshold_contexts": 28,
+          "negative_threshold_pair_checks": 132096,
+          "pair_bound_equalities": 984098,
+          "polynomial_value_checks": 129,
+          "pure_power_valuation_multiple_checks": 387,
+          "same_color_pair_lower_bound_checks": 1522528,
+          "single_integer_lower_bound_checks": 36794,
+          "singleton_boundary_cases": 1
+        }
+      },
+      "x(x+1)": {
+        "C_p_by_s": {
+          "p=2,s=-1": 0,
+          "p=2,s=-12": 0,
+          "p=2,s=1": 0,
+          "p=2,s=2": 0,
+          "p=2,s=30": 0,
+          "p=2,s=6": 0,
+          "p=3,s=-1": 0,
+          "p=3,s=-12": 0,
+          "p=3,s=1": 0,
+          "p=3,s=2": 0,
+          "p=3,s=30": 0,
+          "p=3,s=6": 0,
+          "p=5,s=-1": 0,
+          "p=5,s=-12": 0,
+          "p=5,s=1": 0,
+          "p=5,s=2": 0,
+          "p=5,s=30": 0,
+          "p=5,s=6": 0,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "direct_difference_valuations": 32004,
+          "direct_valuation_identity_checks": 508,
+          "eligible_integer_contexts": 15033,
+          "integer_roots_excluded": 2,
+          "local_divisibility_contexts": 576,
+          "other_root_separation_checks": 720,
+          "pair_bound_equalities": 624354,
+          "pair_checks_involving_a_tie": 641844,
+          "polynomial_value_checks": 129,
+          "same_color_pair_lower_bound_checks": 914732,
+          "single_integer_lower_bound_checks": 30066,
+          "tied_closest_root_points": 212
+        }
+      },
+      "x(x-2)": {
+        "C_p_by_s": {
+          "p=2,s=-1": 2,
+          "p=2,s=-12": 0,
+          "p=2,s=1": 2,
+          "p=2,s=2": 1,
+          "p=2,s=30": 1,
+          "p=2,s=6": 1,
+          "p=3,s=-1": 0,
+          "p=3,s=-12": 0,
+          "p=3,s=1": 0,
+          "p=3,s=2": 0,
+          "p=3,s=30": 0,
+          "p=3,s=6": 0,
+          "p=5,s=-1": 0,
+          "p=5,s=-12": 0,
+          "p=5,s=1": 0,
+          "p=5,s=2": 0,
+          "p=5,s=30": 0,
+          "p=5,s=6": 0,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "bad_prime_collision_parameter_contexts": 6,
+          "direct_difference_valuations": 32004,
+          "direct_valuation_identity_checks": 508,
+          "eligible_integer_contexts": 14961,
+          "integer_roots_excluded": 2,
+          "local_divisibility_contexts": 576,
+          "negative_threshold_contexts": 9,
+          "negative_threshold_pair_checks": 33426,
+          "other_root_separation_checks": 785,
+          "pair_bound_equalities": 608842,
+          "pair_checks_involving_a_tie": 662508,
+          "polynomial_value_checks": 129,
+          "same_color_pair_lower_bound_checks": 891164,
+          "single_integer_lower_bound_checks": 29922,
+          "tied_closest_root_points": 277
+        }
+      },
+      "x(x-6)": {
+        "C_p_by_s": {
+          "p=2,s=-1": 2,
+          "p=2,s=-12": 0,
+          "p=2,s=1": 2,
+          "p=2,s=2": 1,
+          "p=2,s=30": 1,
+          "p=2,s=6": 1,
+          "p=3,s=-1": 2,
+          "p=3,s=-12": 1,
+          "p=3,s=1": 2,
+          "p=3,s=2": 2,
+          "p=3,s=30": 1,
+          "p=3,s=6": 1,
+          "p=5,s=-1": 0,
+          "p=5,s=-12": 0,
+          "p=5,s=1": 0,
+          "p=5,s=2": 0,
+          "p=5,s=30": 0,
+          "p=5,s=6": 0,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "bad_prime_collision_parameter_contexts": 12,
+          "direct_difference_valuations": 32004,
+          "direct_valuation_identity_checks": 508,
+          "eligible_integer_contexts": 14853,
+          "integer_roots_excluded": 2,
+          "local_divisibility_contexts": 576,
+          "negative_threshold_contexts": 30,
+          "negative_threshold_pair_checks": 124524,
+          "other_root_separation_checks": 841,
+          "pair_bound_equalities": 561862,
+          "pair_checks_involving_a_tie": 719544,
+          "polynomial_value_checks": 129,
+          "same_color_pair_lower_bound_checks": 888668,
+          "single_integer_lower_bound_checks": 29706,
+          "tied_closest_root_points": 333
+        }
+      },
+      "x^2": {
+        "C_p_by_s": {
+          "p=2,s=-1": 0,
+          "p=2,s=-12": 0,
+          "p=2,s=1": 0,
+          "p=2,s=2": 0,
+          "p=2,s=30": 0,
+          "p=2,s=6": 0,
+          "p=3,s=-1": 0,
+          "p=3,s=-12": 0,
+          "p=3,s=1": 0,
+          "p=3,s=2": 0,
+          "p=3,s=30": 0,
+          "p=3,s=6": 0,
+          "p=5,s=-1": 0,
+          "p=5,s=-12": 0,
+          "p=5,s=1": 0,
+          "p=5,s=2": 0,
+          "p=5,s=30": 0,
+          "p=5,s=6": 0,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "direct_difference_valuations": 32512,
+          "direct_valuation_identity_checks": 512,
+          "eligible_integer_contexts": 14962,
+          "integer_roots_excluded": 1,
+          "local_divisibility_contexts": 576,
+          "pair_bound_equalities": 886934,
+          "polynomial_value_checks": 129,
+          "pure_power_valuation_multiple_checks": 512,
+          "same_color_pair_lower_bound_checks": 1235666,
+          "single_integer_lower_bound_checks": 29924,
+          "singleton_boundary_cases": 1
+        }
+      },
+      "x^2(x+1)": {
+        "C_p_by_s": {
+          "p=2,s=-1": 0,
+          "p=2,s=-12": 0,
+          "p=2,s=1": 0,
+          "p=2,s=2": 0,
+          "p=2,s=30": 0,
+          "p=2,s=6": 0,
+          "p=3,s=-1": 0,
+          "p=3,s=-12": 0,
+          "p=3,s=1": 0,
+          "p=3,s=2": 0,
+          "p=3,s=30": 0,
+          "p=3,s=6": 0,
+          "p=5,s=-1": 0,
+          "p=5,s=-12": 0,
+          "p=5,s=1": 0,
+          "p=5,s=2": 0,
+          "p=5,s=30": 0,
+          "p=5,s=6": 0,
+          "p=7,s=-1": 0,
+          "p=7,s=-12": 0,
+          "p=7,s=1": 0,
+          "p=7,s=2": 0,
+          "p=7,s=30": 0,
+          "p=7,s=6": 0
+        },
+        "counts": {
+          "direct_difference_valuations": 32004,
+          "direct_valuation_identity_checks": 508,
+          "eligible_integer_contexts": 18345,
+          "integer_roots_excluded": 2,
+          "local_divisibility_contexts": 576,
+          "other_root_separation_checks": 720,
+          "pair_bound_equalities": 617718,
+          "pair_checks_involving_a_tie": 641844,
+          "polynomial_value_checks": 129,
+          "same_color_pair_lower_bound_checks": 1014228,
+          "single_integer_lower_bound_checks": 36690,
+          "tied_closest_root_points": 212
+        }
+      }
+    },
+    "premise": "v_p(P(x)) >= v_p(s) + v_p(N!), with P(x) != 0",
+    "primes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "s_values": [
+      -12,
+      -1,
+      1,
+      2,
+      6,
+      30
+    ],
+    "scope": "six multi-root polynomials; three pure powers tested separately with A_p=0",
+    "tie_orders": [
+      "forward",
+      "reverse"
+    ]
+  },
+  "status": "PASS",
+  "total_assertions": 11492328
+}

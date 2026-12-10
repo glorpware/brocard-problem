@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
+| derived | 257 |
 | computed | 151 |
-| heuristic | 530 |
+| heuristic | 532 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -458,6 +458,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.6**](branches/C-analytic.md) Classification of solution pairs at index gaps two and four (`derived`)
     - [**C5.7**](branches/C-analytic.md) Dyadic signs of two factorial-square roots (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_dyadic_signs` (built)
     - [**C5.8**](branches/C-analytic.md) Uniform real logarithmic inequality from one billion (`formalized`) — Lean: `Brocard.Analytic.fixed_gap_log_margin` (built)
+  - [**C6**](branches/C-brown-index-count.md) Prime-power packing of factorial indices (`heuristic`)
+    - [**C6.1**](branches/C-brown-index-count.md) Signed Brown roots and squared common divisors (`derived`)
+    - [**C6.2**](branches/C-brown-index-count.md) Weighted sign packing with an aligned coordinate (`derived`)
+    - [**C6.3**](branches/C-brown-index-count.md) Unconditional cubic-logarithmic Brown index count (`derived`)
+    - [**C6.4**](branches/C-polynomial-factorial-count.md) Multiplicity-weighted p-adic closest-root bound (`derived`)
+    - [**C6.5**](branches/C-polynomial-factorial-count.md) Cubic-logarithmic count for fixed polynomial-factorial equations (`derived`)
+    - [**C6.6**](branches/C-brown-index-count.md) Draft common-divisor-square identity (`heuristic`) — Lean: `Brocard.Analytic.common_factor_sq_dvd_scaled_difference` (draft)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

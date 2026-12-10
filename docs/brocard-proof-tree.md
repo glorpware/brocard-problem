@@ -4,6 +4,17 @@
 
 Write $F=n!$, $L=F+1$, $N=F/4$, $H=\lfloor(\sqrt{4N+1}-1)/2\rfloor$. Use these last two quantities for $n\ge4$. A Brown index has $L=m^2$. A *pointwise* obligation applies separately to each index. A *uniform* obligation supplies one argument on a specified range. [Published Berndt–Galway search](https://doi.org/10.1023/A:1009873805276)
 
+## An unconditional counting restriction
+
+C6.3 gives the reviewed written bound $B(X)=O((1+\log X)^3)$,
+with at most $4\log N$ indices in $[N,N+H]$ for integer $N\ge64$ and
+$0\le H\le N/(10\log(2N))$. C6.5 gives a separate fixed-polynomial
+extension. These deductions use neither abc nor GRH. They constrain
+clusters of possible indices but do not discharge any individual tail
+obligation: for one solution, the packing inequality has no contradiction.
+The written proofs passed an independent AI referee review; the auxiliary
+Lean source is uncompiled. [Counting proofs and verification scope](research/brown-packing-r4-handoff.md).
+
 ## The root and its alternatives
 
 ```mermaid
