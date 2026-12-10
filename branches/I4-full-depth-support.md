@@ -316,11 +316,14 @@ The JSON includes the full solution list, interval parameters,
 search counts and individual exact basis digests. The full
 generated basis JSON has SHA-256
 8b3b2f854e2e98869e85ccf57c6ec5ddeb05b607a7bb5ccb16f244c78a4e0309.
-It is reproducible with the script's default intervals and
---basis-output; it is supplied separately from this Git commit
-because native Git access was unavailable. The exact basis
-digests in the committed certificate permit verification of
-the generated bases, or of separately supplied saved bases.
+The exact original basis archive is now committed as
+[i4-dyadic-box-bases.json.gz](../docs/certificates/i4-dyadic-box-bases.json.gz).
+Its compressed SHA-256 is
+171af2d40797face67532fa64f418682b1f643782d752e2eb04918456dd731df.
+The finalization pass independently replayed every box using direct rational
+Gram-Schmidt rather than fraction-free elimination, reproducing the entire
+certificate byte for byte. See [final replay](../docs/certificates/i4-dyadic-final-replay.json)
+and [research handoff](../docs/research-I4-final.md).
 
 ## 4. Reproduction and limitations
 

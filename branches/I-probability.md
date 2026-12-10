@@ -177,6 +177,8 @@ and is not part of the promoted claim. The previously reported counts through
 
 [Statements, proofs and certificates](I4-random-coprime-splits.md)
 
+[Completed research handoff, continuation drafts and archived certificates](../docs/research-I4-final.md).
+
 ## I5 Exact exclusions
 
 I5.1 (heuristic, scripts removed 2026-12-07): no n with 10¹⁵ < n ≤ 10¹⁵ + 10000 solves the
