@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
+| derived | 258 |
 | computed | 151 |
 | heuristic | 530 |
 | conjecture | 13 |
@@ -458,6 +458,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.6**](branches/C-analytic.md) Classification of solution pairs at index gaps two and four (`derived`)
     - [**C5.7**](branches/C-analytic.md) Dyadic signs of two factorial-square roots (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_dyadic_signs` (built)
     - [**C5.8**](branches/C-analytic.md) Uniform real logarithmic inequality from one billion (`formalized`) — Lean: `Brocard.Analytic.fixed_gap_log_margin` (built)
+    - [**C5.20**](branches/C-brown-index-count-reviewed.md) Exact signed prime-power agreement identities (`derived`)
+    - [**C5.21**](branches/C-brown-index-count-reviewed.md) Weighted packing from one aligned coordinate (`derived`) — Lean: `Brocard.Analytic.weighted_sign_packing_of_energy` (draft)
+    - [**C5.22**](branches/C-brown-index-count-reviewed.md) Logarithmic Brown count in a short closed interval (`derived`)
+    - [**C5.23**](branches/C-brown-index-count-reviewed.md) Unconditional cubic-logarithm Brown index bound (`derived`)
+    - [**C5.24**](branches/C-polynomial-factorial-count-reviewed.md) Cubic-logarithm count for every fixed polynomial (`derived`)
+    - [**C5.25**](branches/C-polynomial-factorial-count-reviewed.md) Bad-prime mass obstructs arbitrary one-prime grouping (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

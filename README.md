@@ -5,6 +5,15 @@ are the only positive integer pairs $(n,m)$ satisfying $n!+1=m^2$. This reposito
 records reformulations, computations, related problems and Lean proofs. Each claim
 has an evidence status.
 
+**Reviewed counting bound (C5.20–C5.25).** A prime-power assignment argument
+gives the unconditional bound $B(X)=O((1+\log X)^3)$. A separate
+multiplicity-weighted Vandermonde proof gives the same order for every fixed
+integer polynomial $P$ of degree at least two and fixed nonzero integer $s$
+in $P(x)=s n!$. Both are written deductions that passed fresh independent AI
+review (`derived`); neither counting theorem is formally verified or claimed
+published. They do not imply finiteness or bound the largest solution index.
+[Proofs, source provenance and checks](docs/research/brown-packing-handoff-2026-12-10.md).
+
 The [December 10 evening review](docs/research/evening-integration-2026-12-10.md) identifies the five published research tips, reconciles the four conversation exports, and gives the scope of the combined checks.
 
 [Consecutive smooth integers with prescribed powers](docs/prescribed-smooth-neighbours.md) · [Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md) · [U1–U3 prime-support closeout and reproducibility](docs/research/U-closeout.md)

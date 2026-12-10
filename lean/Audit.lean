@@ -3,6 +3,7 @@ import Brocard
 #print axioms Brocard.Analytic.factorial_pair_dyadic_signs
 #print axioms Brocard.Analytic.fixed_gap_log_margin
 #print axioms Brocard.Analytic.short_interval_packing
+#print axioms Brocard.Analytic.weighted_sign_packing_of_energy
 #print axioms Brocard.Carries.block_transfer
 #print axioms Brocard.Carries.carry_count
 #print axioms Brocard.Carries.cubic_norm

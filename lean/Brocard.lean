@@ -2,6 +2,7 @@
 import Brocard.Analytic.FactorialPairDyadicSigns
 import Brocard.Analytic.FixedGapLogMargin
 import Brocard.Analytic.ShortIntervalPacking
+import Brocard.Analytic.WeightedSignPacking
 import Brocard.Arithmetic.AdaptivePellMassMargin
 import Brocard.Arithmetic.AllProfiles
 import Brocard.Arithmetic.BandMass

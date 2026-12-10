@@ -1,0 +1,94 @@
+{
+  "arithmetic": "fractions.Fraction; no factorial input",
+  "balanced_column_equalities": [
+    {
+      "pair_ceiling": "-4",
+      "residual_columns": 2,
+      "rows": 2,
+      "sharp_maximum_for_these_scalars": 2
+    },
+    {
+      "pair_ceiling": "2/3",
+      "residual_columns": 3,
+      "rows": 3,
+      "sharp_maximum_for_these_scalars": 4
+    },
+    {
+      "pair_ceiling": "2/3",
+      "residual_columns": 6,
+      "rows": 4,
+      "sharp_maximum_for_these_scalars": 4
+    },
+    {
+      "pair_ceiling": "8/5",
+      "residual_columns": 10,
+      "rows": 5,
+      "sharp_maximum_for_these_scalars": 6
+    },
+    {
+      "pair_ceiling": "8/5",
+      "residual_columns": 20,
+      "rows": 6,
+      "sharp_maximum_for_these_scalars": 6
+    },
+    {
+      "pair_ceiling": "2",
+      "residual_columns": 35,
+      "rows": 7,
+      "sharp_maximum_for_these_scalars": 8
+    },
+    {
+      "pair_ceiling": "2",
+      "residual_columns": 70,
+      "rows": 8,
+      "sharp_maximum_for_these_scalars": 8
+    },
+    {
+      "pair_ceiling": "20/9",
+      "residual_columns": 126,
+      "rows": 9,
+      "sharp_maximum_for_these_scalars": 10
+    },
+    {
+      "pair_ceiling": "20/9",
+      "residual_columns": 252,
+      "rows": 10,
+      "sharp_maximum_for_these_scalars": 10
+    },
+    {
+      "pair_ceiling": "26/11",
+      "residual_columns": 462,
+      "rows": 11,
+      "sharp_maximum_for_these_scalars": 12
+    },
+    {
+      "pair_ceiling": "26/11",
+      "residual_columns": 924,
+      "rows": 12,
+      "sharp_maximum_for_these_scalars": 12
+    }
+  ],
+  "boundary_cases": {
+    "E_equals_a_unbounded_family_orders": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "parity_example": {
+      "E": 0,
+      "M": 3,
+      "a": 1,
+      "ordinary_ratio": 3,
+      "sharp_maximum": 2
+    }
+  },
+  "exhaustive": {
+    "eligible_subsets": 1947,
+    "exact_ceiling_checks": 3165,
+    "subsets_per_weight_choice": 256,
+    "weight_choices": 81
+  },
+  "status": "all exact checks passed"
+}
