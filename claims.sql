@@ -1208,6 +1208,10 @@ INSERT INTO "claims" VALUES('A10.84',93,'Explicit conditional small-special-para
 INSERT INTO "claims" VALUES('A10.85',94,'Full large-sieve denominator improves survivor count','heuristic','For N consecutive shifts, prime survivors through n number O(√N(log(2N))^(2/3)) when floor √N≤n. For intervals of length O(n²), O(n(log n)^(2/3)). Use the full squarefree multiplicative denominator and Wirsing; unconditional, not individual exclusion.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
 INSERT INTO "claims" VALUES('A10.86',95,'Algebraic norm identities for neighboring shifts','heuristic','For c∈ℤ, (c−1)²−(c²−1)=−2(c−1) and (c+1)²−(c²−1)=2(c+1). Lean source is unbuilt draft; Artin reciprocity not formalized.','A-class-field-shift-obstructions.md','Brocard/Arithmetic/ShiftNeighborNorm.lean','Brocard.ShiftNeighborNorm.neighbor_norm','draft','Lean source has not been built in the pinned environment.');
 INSERT INTO "claims" VALUES('A12',12,'Arithmetic derivations on adjacent factorial factors','heuristic','For N=n!/4=a(a+1) and m=2a+1, an integer-valued Leibniz derivative with D(a)=D(a+1) satisfies D(N)=mD(a) and N/rad(N) divides D(a). The proposed short-vector obstruction remains open.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R4.10',10,'Two scalar residues of positive Pell units','formalized','For a positive nonsquare d, L≥2 dividing d, and any integral norm-one unit w with positive x and nonnegative y, if x(w) differs from 1 modulo L, every unit v of the same kind has x(v) congruent to 1 or x(w) modulo L. Both residues occur.','R-pell-block-signs.md','Brocard/Models/PellBlockSigns.lean','Brocard.PellBlockSigns.scalar_alternatives','built',NULL);
+INSERT INTO "claims" VALUES('R4.11',11,'A global unit restricts the allocation of factorial blocks','derived','For n≥4, write n!=DY² with D squarefree. On a nonempty selected set S of primes of N=n!/4, use moduli p for odd p and 4 for p=2. Put c=2^[2 selected] times the selected odd primes outside D. Every sign tuple is locally soluble with second coordinate Y/c. A positive norm-one unit in Z[c√D] with a nonidentity residue determines the two possible global sign tuples. A Brown split can realize a tuple only if its plus and minus block products U,V satisfy U(U+1)≤N and V(V−1)≤N. If neither candidate fits, the index is excluded. At full support the nonidentity tuple gives a solution exactly if V=U+1.','R-pell-block-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R4.12',12,'Exact local factorial valuations recur at unbounded Pell height','derived','At any fixed solution n≥4 with a(a+1)=N=n!/4, for each fixed M≥1 there are infinitely many r>a with r≡a modulo M and N, and r(r+1)=Nt² with t>1 and gcd(t,N)=1. Every factorial block keeps its side and exact valuation in N. The converse fails at n=10: the dilated pair with r=4096575 and t=4301 recurs to arbitrary fixed precision, while 10!+1 is nonsquare.','R-pell-block-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R4.13',13,'Bounded Pell witnesses for block capacity','computed','For 4≤n≤50 and n!=DY², test 2 and the odd primes dividing D. At 1≤z≤1000, 2z≠Y, a positive unit x+z√(4D) with nonidentity first-coordinate residue exists at 17 indices. The two block-capacity tests exclude exactly n=8,12,22 in this experiment.','R-pell-block-signs.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1386,6 +1390,7 @@ INSERT INTO "computations" VALUES(228,'A10.79','16≤n≤100000, 1≤3p−n≤51
 INSERT INTO "computations" VALUES(229,'A10.81','8≤n≤5000, u≤32, eligible signs','Sieve factorizations, Euler tests, forced divisor','Trial factorizations, Jacobi tests, complementary multiple','314148 excluded / 314559; 411 unresolved, last 614; exact equality; SHA256 47ff29395a13882c0364638c3013fe788b0a29f46abbe9f814526fcf651f3b39','2026-12-10');
 INSERT INTO "computations" VALUES(230,'A10.83','u≤32 both eligible signs, u=51 minus control; 32 periods, inert cutoff 4096','Exact fixed-point atanh logarithm intervals, Jacobi character','Correctly rounded Decimal logarithms with rational padding, explicit reciprocity/residue character','57 positive classes, all lower≥203/1000; d=2599 negative; rigorous interval overlap and outward rounding','2026-12-10');
 INSERT INTO "computations" VALUES(231,'H3.38','k=8,16,...,1024 (128 lengths)','python3 scripts/variants/fixed_divisor_check.py --stop 1024','In scripts/variants: python3 -c "from fixed_divisor_uncentered import check; assert all(check(k) for k in range(8,1025,8))"','Both centered and uncentered implementations passed all 128 lengths.','2026-12-10');
+INSERT INTO "computations" VALUES(232,'R4.13','4≤n≤50 inclusive, 1≤z≤1000 and 2z≠Y, S={2} union the odd primes of D','Legendre exponents, direct auxiliary-coefficient scan, individual signs and adjacent block-product inequalities','Factorial division, continued fractions and Pell powers, gcd block saturation and integer height comparison','PYTHONPATH=src python3 scripts/arithmetic/pell_block_signs.py: every witness tuple agreed, 17 witnessed indices, 8, 12 and 22 excluded','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -2721,6 +2726,13 @@ INSERT INTO "dependencies" VALUES('H3.41','H3.20');
 INSERT INTO "dependencies" VALUES('H3.41','H3.24');
 INSERT INTO "dependencies" VALUES('H3.41','H3.27');
 INSERT INTO "dependencies" VALUES('H3.41','H3.33');
+INSERT INTO "dependencies" VALUES('R4.11','R4.10');
+INSERT INTO "dependencies" VALUES('R4.11','A1.1');
+INSERT INTO "dependencies" VALUES('R4.11','A3.1');
+INSERT INTO "dependencies" VALUES('R4.11','A6.1');
+INSERT INTO "dependencies" VALUES('R4.12','A1.1');
+INSERT INTO "dependencies" VALUES('R4.13','R4.11');
+INSERT INTO "dependencies" VALUES('R4.11','B1.2');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -3127,6 +3139,10 @@ INSERT INTO "reviews" VALUES(471,'R4.6','hostile-referee','passed','Fresh integr
 INSERT INTO "reviews" VALUES(472,'R4.7','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
 INSERT INTO "reviews" VALUES(473,'R4.8','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
 INSERT INTO "reviews" VALUES(474,'H5.7','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
+INSERT INTO "reviews" VALUES(475,'R4.10','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Passed scalar multiplicativity, cyclicity, witness sufficiency and attainment. Independently elaborated scalar_alternatives with pinned Lean 4.24.0 and audited only the three standard axioms.');
+INSERT INTO "reviews" VALUES(476,'R4.11','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Passed the corrected order inclusion, norm-one domain, common parity, dyadic sign, whole blocks of N, fixed-coefficient local realizability and the requirement that at least one candidate survive. Independently checked n=7,8,9,12.');
+INSERT INTO "reviews" VALUES(477,'R4.12','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Passed finite-ring return for each preselected modulus, strict coordinate growth and preservation of sides and valuations. Independently verified the factorial n=10 converse counterexample and square bracket.');
+INSERT INTO "reviews" VALUES(478,'R4.13','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Passed inclusive coefficient and index ranges, the excluded target coefficient and agreement of both searches. Verified 17 of 47 witnessed and exactly 8,12,22 excluded; six focused tests passed.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4331,4 +4347,9 @@ INSERT INTO "sources" VALUES(1949,'A10.85','web','Harper, Cambridge Part III Lec
 INSERT INTO "sources" VALUES(1950,'A10.85','web','Wirsing theorems, Encyclopedia of Mathematics, https://encyclopediaofmath.org/wiki/Wirsing_theorems','Nonnegative multiplicative mean-value theorem; search extract consulted',0);
 INSERT INTO "sources" VALUES(1951,'A10.91','paper','T. Tatuzawa (1951), On a Theorem of Siegel, Japanese Journal of Mathematics 21, 163–178, doi:10.4099/jjm1924.21.0_163','Theorem 2, printed p. 164. Original theorem page reopened in the integration review: https://www.jstage.jst.go.jp/article/jjm1924/21/0/21_0_163/_pdf/-char/en#page=2',1);
 INSERT INTO "sources" VALUES(1952,'A12','conversation','ChatGPT, Research Brocard Papers, 2026-12-10 12:31','Section 7; docs/research/discussion-evidence-2026-12-10.md',1);
+INSERT INTO "sources" VALUES(1953,'R4.10','web','Mathlib 4 v4.24.0, NumberTheory/Pell.lean. https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Pell.html','Pell.IsFundamental.exists_of_not_isSquare and eq_pow_of_nonneg at the repository pin',1);
+INSERT INTO "sources" VALUES(1954,'R4.10','script','lean/Brocard/Models/PellBlockSigns.lean','scalar_pow_cases and scalar_alternatives',1);
+INSERT INTO "sources" VALUES(1955,'R4.11','script','branches/R-pell-block-signs.md','R4.11 proof and the examples at 7, 8, 9 and 12',1);
+INSERT INTO "sources" VALUES(1957,'R4.13','script','scripts/arithmetic/pell_block_signs.py','scan_coefficients and scan_unit_powers',1);
+INSERT INTO "sources" VALUES(1958,'R4.12','script','branches/R-pell-block-signs.md','R4.12 finite-ring proof and factorial n=10 converse counterexample',1);
 COMMIT;

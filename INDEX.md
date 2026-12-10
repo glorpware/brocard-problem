@@ -5,10 +5,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 298 |
+| formalized | 299 |
 | published | 11 |
-| derived | 220 |
-| computed | 127 |
+| derived | 222 |
+| computed | 128 |
 | heuristic | 506 |
 | conjecture | 12 |
 | refuted | 2 |
@@ -1043,6 +1043,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R4.7**](branches/R-factor-support.md) Asymptotic lower bound for each factorial factor support (`derived`)
     - [**R4.8**](branches/R-factor-support.md) Omitted-prime refinements of the support lower bound (`derived`)
     - [**R4.9**](branches/R-factor-support.md) Independent finite support-capacity table (`computed`)
+    - [**R4.10**](branches/R-pell-block-signs.md) Two scalar residues of positive Pell units (`formalized`) — Lean: `Brocard.PellBlockSigns.scalar_alternatives` (built)
+    - [**R4.11**](branches/R-pell-block-signs.md) A global unit restricts the allocation of factorial blocks (`derived`)
+    - [**R4.12**](branches/R-pell-block-signs.md) Exact local factorial valuations recur at unbounded Pell height (`derived`)
+    - [**R4.13**](branches/R-pell-block-signs.md) Bounded Pell witnesses for block capacity (`computed`)
 - [**S**](branches/S-external.md) Related work in other repositories (`heuristic`)
   - [**S1**](branches/S-external.md) The problem as a halting question (`heuristic`)
     - [**S1.1**](branches/S-external.md) A 27-state machine for the conjecture (`published`)

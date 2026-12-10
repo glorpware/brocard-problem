@@ -9,6 +9,8 @@ has an evidence status.
 
 [Local square tests and factor-capacity integration](docs/research/B3-R4-H5-integration-2026-12-10.md)
 
+One global Pell unit can restrict which factorial prime powers lie on the same side of a solution. At $n=12$ this forces more into the lower factor than it can hold, although $12!+1$ is a square modulo every modulus supported through 24. At $n=10$ infinitely many square multipliers preserve every internal prime valuation. [Block assignments, proofs and worked examples](branches/R-pell-block-signs.md)
+
 [Exponent-layer capacity extension (research draft)](docs/research/H-exponent-capacity-extension.md) · [Final research closeout and reproducibility evidence](docs/research/local-square-capacity-closeout-2026-12-10.md)
 
 ## Working hypothesis

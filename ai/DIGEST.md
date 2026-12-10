@@ -118,7 +118,7 @@ R [heuristic]
 R1 [heuristic] four factors; F identity
 R2 [heuristic] least multiplier; F gap
 R3 [heuristic]
-R4 [heuristic] balanced splits
+R4 [heuristic] .10-13 Pell signs
 S [heuristic] external; ai/S.md
 S1 [heuristic] TM halting
 S2 [heuristic] PaperLib

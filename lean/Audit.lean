@@ -162,6 +162,7 @@ import Brocard
 #print axioms Brocard.Packing.pell_cofactor_index_trichotomy
 #print axioms Brocard.Packing.regulator_relation_margins
 #print axioms Brocard.Packing.square_cofactor_abc_integer_contradiction
+#print axioms Brocard.PellBlockSigns.scalar_alternatives
 #print axioms Brocard.PellIndex.adaptive_pell_index_margin
 #print axioms Brocard.PellIndex.effective_odd_mass_margin
 #print axioms Brocard.PellIndex.large_prime_capacity_margin
