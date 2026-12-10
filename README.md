@@ -58,9 +58,10 @@ modules, private helpers included; it finds no project axiom, and every dependen
 `propext`, `Classical.choice` or `Quot.sound`. All 279 Python tests pass.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
-Seven Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
+Eight Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
 `ShiftValuationBands`, `DependencyArithmetic`, `HeightCutoffBoundary`,
-`QuadraticLiftBudgets`, `SmoothDepthLattice` and `SmoothPellDepths`. Each compiles on its
+`QuadraticLiftBudgets`, `SmoothDepthLattice`, `SmoothPellDepths` and
+`SimultaneousSmoothDepth`. Each compiles on its
 own with `lake env lean`. They check auxiliary algebra and valuation lemmas, not the
 complete arguments of the claims they accompany, and they are outside the build, the audit
 and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status on the
@@ -336,8 +337,12 @@ carrying just the powers of 2 and 3 in $n!/4$. Under ordinary abc these two valu
 already force a prime above $n$ for all large $n$ (E1.25, derived), with no numerical
 onset. Without any hypothesis, such pairs with at most four distinct primes, and with at
 most five when 2 and 3 divide opposite neighbours, occur only for $n\le8$ (T1.15, T1.20,
-derived); five primes with both powers on one side is open beyond the ranges checked in
-T1.21. The 100-smooth catalogue gives the false-positive indices 6 and 8 for testing
+derived). The simultaneous binary/ternary lattice certificate T4 extends the
+five-prime exclusion, with either allocation and arbitrary height, through 100000.
+For the same-side arrangement $2^i3^j q^k$ opposite $r^u t^v$, a written
+unconditional bound gives $n<1000000$, leaving $100000<n<1000000$.
+[Proofs, independent computations and remaining cases](branches/T-simultaneous-smooth-depth.md).
+The 100-smooth catalogue gives the false-positive indices 6 and 8 for testing
 stronger criteria (T1.2, computed). A second route extends the lattice certificate R3.23
 to a uniform bound over index intervals. The elliptic-curve model restates the problem
 through the smallest possible conductor (E3.1, derived).

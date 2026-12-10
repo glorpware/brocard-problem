@@ -19,3 +19,7 @@ in [`assets.json`](../../assets.json).
 | `m4-smooth-bases.json` | M4.9, M4.14 | `scripts/distances/smooth_pairs.py` and `smooth_pairs_independent.py` | [Bounded prime support](../../branches/M-smooth-base-classification.md) |
 | `m4-bounded-gaps.json` | M4.23 | `scripts/distances/gap_pairs.py` and `gap_pairs_independent.py` | [Unrestricted bases](../../branches/M-unrestricted-gap-classification.md) |
 | `r3-prefix-basis-100001-110000.json` | R3.23 | `scripts/arithmetic/generate_prefix_lattice.py` (needs fpylll, which is not approved here, so the file was not regenerated in the merge review); verified by `prefix_lattice_certificate.py` and `prefix_lattice_dual.py` | [Prime-prefix roots](../../branches/R-prime-prefix-roots.md) |
+| `T4-same-side-primary-100000.json` | T4.3, T4.4 | `scripts/arithmetic/same_side_support_lattice.cpp` | [Square-log CRT and Gauss certificate](../research/T4-computation-audit.md) |
+| `T4-same-side-audit-100000.json` | T4.3, T4.4 | `scripts/arithmetic/audit_same_side_support.cpp` | [Polynomial maps and determinant certificate](../research/T4-computation-audit.md) |
+| `T4-height-comparisons.json` | T4.2, T4.5, T4.6 | `scripts/arithmetic/smooth_height_certificates.py` | [Exact rational comparisons](../research/T4-logarithm-bounds.md) |
+| `T4-reproduction.json` | T4.1–T4.6 | `scripts/arithmetic/check_same_side_results.py` | [Output comparison, extremal witness and source hashes](../research/T4-computation-audit.md) |

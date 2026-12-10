@@ -489,3 +489,35 @@ Leads, not opened in that pass:
 - Platt and Trudgian, *On the first sign change of θ(x)−x*, Corollary 2
   (θ(x)<1.00000075x), used throughout E1.22–E1.41 and T1; Bach, Theorem 3 (B3.11). The
   pass used both statements from memory.
+
+### Primary sources read for T4 (2026-12-10)
+
+The following theorem statements and their parameter definitions were inspected
+in the linked journal PDFs by the research agents and a fresh hostile referee.
+This records a source check, not a re-verification of each published proof.
+
+- **L174. Bugeaud–Mignotte–Siksek (2006)**, *Classical and modular approaches
+  to exponential Diophantine equations I. Fibonacci and Lucas perfect powers*,
+  Annals of Mathematics 163, 969–1018. Theorem 9.4, real-field specialization,
+  and preceding definitions on printed pp. 988–989. This supplies the exact
+  multiplicative form of Matveev's estimate used by T4.2 and T4.5. The earlier
+  entry above accurately describes the 2026-12-09 pass; this later check now
+  opens that theorem directly. [Publisher PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf#page=21)
+  · [DOI](https://doi.org/10.4007/annals.2006.163.969).
+- **L175. Y. Bugeaud (2002)**, *Linear forms in two m-adic logarithms and
+  applications to Diophantine problems*, Compositio Mathematica 132, 137–158.
+  Definitions, hypotheses (H1)/(H2) and the asymmetric exponent condition,
+  pp. 138–139; Theorem 2 and its constant table, p. 140. T4.5 uses modulus
+  `m=24`, independent table parameter `mu=15`, `g=1`, and the multiplicatively
+  independent constant 18. The proof explicitly normalizes the exponents
+  and changes rational bases when needed, so the second exponent is
+  coprime to 6. [Journal PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C29F69887B6E1FDAFA5557110BBA8433/S0010437X02000416a.pdf/linear-forms-in-two-m-adic-logarithms-and-applications-to-diophantine-problems.pdf)
+  · [DOI](https://doi.org/10.1023/A:1015825809661).
+- **L176. K. C. Chim (2025)**, *Lower bounds for linear forms in two p-adic
+  logarithms*, Journal of Number Theory 266, 295–349. Definitions on
+  pp. 297–298 and Theorem 2.1, equations (2.4)–(2.6), p. 299. T4.6 uses
+  the rational specializations at 2,3,5, with linear dependence on the
+  logarithm of the exponent bound, under the separate announced hypothesis
+  E1.43 at `j=0`. The fixed floor makes it less useful for T4.2's smaller
+  unconditional exponent box. [Institutional PDF](https://tugraz.elsevierpure.com/ws/portalfiles/portal/92346766/1-s2.0-S0022314X24001793-main.pdf#page=5)
+  · [DOI](https://doi.org/10.1016/j.jnt.2024.07.012).

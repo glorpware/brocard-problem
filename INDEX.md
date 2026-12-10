@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 284 |
 | published | 6 |
-| derived | 112 |
-| computed | 48 |
-| heuristic | 330 |
+| derived | 117 |
+| computed | 49 |
+| heuristic | 331 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -828,3 +828,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T2.3**](branches/T-cross-field-connections.md) A Brocard solution gives a rational sum of two cubes (`formalized`) — Lean: `Brocard.double_coefficient_cube_sum` (built)
   - [**T3**](branches/T-cross-field-connections.md) Generalized factorials and orders of finite linear groups (`heuristic`)
     - [**T3.1**](branches/T-cross-field-connections.md) The rank-two order polynomial plus one is a square exactly at three (`formalized`) — Lean: `Brocard.generalLinearTwo_square_iff` (built)
+  - [**T4**](branches/T-simultaneous-smooth-depth.md) Simultaneous 2- and 3-adic depth on a two-prime neighbour (`heuristic`)
+    - [**T4.1**](branches/T-simultaneous-smooth-depth.md) Exact common-sign criterion and full two-place lattice index (`derived`)
+    - [**T4.2**](branches/T-simultaneous-smooth-depth.md) Height-free exponent ceilings for five-prime smooth neighbours (`derived`)
+    - [**T4.3**](branches/T-simultaneous-smooth-depth.md) Joint binary and ternary exponent-lattice sweep through prime 100000 (`computed`)
+    - [**T4.4**](branches/T-simultaneous-smooth-depth.md) Complete exclusion for at most five supporting primes through index 100000 (`derived`)
+    - [**T4.5**](branches/T-simultaneous-smooth-depth.md) Unconditional upper bound for the three-versus-two same-side arrangement (`derived`)
+    - [**T4.6**](branches/T-simultaneous-smooth-depth.md) Conditional two-prime neighbour cutoffs via Chim (`derived`)

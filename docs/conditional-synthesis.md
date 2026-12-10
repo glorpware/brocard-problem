@@ -39,6 +39,18 @@ The published Berndt–Galway range reaches $10^9$. P4 is the repository’s ker
 
 ## Which prior research changes these priorities?
 
+**10 December 2026, T4 extension.** The five-prime same-side arrangement
+`2^i3^j t^k` opposite `p^r q^s` now has a simultaneous 2,3-adic lattice
+certificate through index 100000, covering arbitrary heights by a published
+real logarithm bound. A separate application of Bugeaud's simultaneous
+`m`-adic theorem gives `n<1000000` unconditionally for that arrangement.
+Combined with the existing other-allocation results, the finite five-prime
+classification extends from 401 to 100000. Under E1.43 at `j=0`, Chim's 2025
+two-logarithm bound also gives smaller numerical cutoffs for a two-prime
+member with arbitrary support on the opposite side. These remain restricted
+families, with no change to the global Brocard bound.
+[T4 statements, evidence and limits](../branches/T-simultaneous-smooth-depth.md)
+
 The table reads the earlier branches of the claim tree for what they contribute to the model above. It draws on the claim registry, the branch notes and the recorded evidence statuses. It is not a second referee pass of those earlier claims.
 
 | Existing work | What carries into the model |

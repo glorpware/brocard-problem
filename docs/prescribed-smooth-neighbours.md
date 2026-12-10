@@ -12,13 +12,13 @@ Only the two displayed valuations are prescribed. Both may be exceeded, and ther
 |---|---|
 | At most four distinct primes divide $ab$, with either allocation of 2 and 3 | Exactly $n=4,5,6,7,8$ occur. All pairs appear in the small table below. |
 | At most five distinct primes divide $ab$, with 2 and 3 on opposite sides | No pair for any $n\ge9$. |
-| Five or fewer primes, either allocation, $9\le n\le401$ | No pair occurs. If one side is exactly $2^i3^j$ the exclusion extends through $10^8$. |
+| Five or fewer primes, either allocation, $9\le n\le100000$ | No pair occurs (T4.4). If one side is exactly $2^i3^j$ the exclusion extends through $10^8$. |
 | Either member is a prime power | No pair for $n\ge9$. The last is $63,64$ at $n=8$. |
 | Both prescribed powers on one side, other side squarefree | Exactly $5,6$ at $n=5$ and $35,36$ at $n=7$. |
 | The squarefree part $D$ of $ab$ satisfies $D\le\max\{10^6,20n,(n\log2/(4\log n))^2\}$ | Exactly $n=4,5,6,7,8$ occur. Beyond 8, $D$ must contain at least two distinct primes above 3. |
 | All $n$-smooth pairs, arbitrary number of primes and height | The full depths exclude $9\le n\le100$ by the published complete catalogue. Ordinary abc gives eventual exclusion. Locating the last exception in this full family remains open. |
 
-All finite classifications and the growing squarefree-kernel bound are unconditional. They combine written proofs with reproducible integer computations. In particular a candidate above 8 must have at least **five distinct primes** when 2 and 3 are together, and at least **six** when they split. The exact factorial product already has all the primes through $n$. These restrictions advance the broader smooth-neighbour approach. They do not themselves lower the global upper bound for the Brocard equation. [Sparse-support proofs](../branches/T-depth-sparse.md) · [Elementary classifications](../branches/T-depth-elementary.md) · [Pell proofs](../branches/T-depth-pell.md) · [Earlier Brocard bound](reducing-the-upper-bound.md)
+All finite classifications and the growing squarefree-kernel bound are unconditional. They combine written proofs with reproducible integer computations. In particular a candidate above 8 must have at least **five distinct primes** when 2 and 3 are together, and at least **six** when they split; through index 100000, both allocations require at least six. The exact factorial product already has all the primes through $n$. These restrictions advance the broader smooth-neighbour approach. They do not themselves lower the global upper bound for the Brocard equation. [Sparse-support proofs](../branches/T-depth-sparse.md) · [Simultaneous-depth extension](../branches/T-simultaneous-smooth-depth.md) · [Elementary classifications](../branches/T-depth-elementary.md) · [Pell proofs](../branches/T-depth-pell.md) · [Earlier Brocard bound](reducing-the-upper-bound.md)
 
 | $n$ | Lower members $a$ of all pairs with at most four distinct primes |
 |---:|---|
@@ -65,11 +65,11 @@ At the opposite scale, unconditionally any unbounded sequence of pairs must have
 | Remaining case | What an extension needs to control |
 |---|---|
 | Five primes, same side, $2^i3^j$ opposite a product of three prime powers | Excluded throughout $9\le n\le10^8$. Beyond that range the per-prime argument needs an upper bound on the moving primes or a uniform substitute for the sweep. |
-| Five primes, same side, $2^i3^j q^k$ opposite $r^u t^v$ | Excluded throughout $9\le n\le401$. The two-prime member has *two* moving bases. Both the binary and the ternary congruences must hold for the same exponents. A single moving-prime list no longer enumerates all possibilities. |
+| Five primes, same side, $2^i3^j q^k$ opposite $r^u t^v$ | T4 excludes $9\le n\le100000$ and proves $n<1000000$ unconditionally. The residual interval is $100000<n<1000000$. Both local conditions constrain the same two exponents; a simultaneous lattice certificate enumerates the two moving primes. |
 | Six primes, split allocation | A two-prime side still admits a one-variable prime sieve. The first new arrangement with no two-prime side has three primes on each side, which gives a congruence in three exponents. |
 | Arbitrarily many primes | Any proof needs a uniform way to exclude the remaining Pell kernels or control an arbitrary set of prime divisors. Individual exclusions and bounded-height searches leave this obligation open. |
 
-The first case to try is the five-prime same-side arrangement with two moving bases on the opposite member. It is the first place where the new lattice argument loses its one-prime reduction. Simultaneous binary and ternary congruences give two independent conditions to exploit, and a proposed bound can be checked against the exact surviving low-index pairs. [Full proof dependency tree](brocard-proof-tree.md)
+The next bounded case is the five-prime same-side arrangement with two moving bases on the opposite member in $100000<n<1000000$. T4 supplies a simultaneous binary and ternary lattice criterion and an exponent ceiling $2^{68}$ throughout this remaining range. The completed certificate uses two exact implementations through prime 100000; extending it by direct pair enumeration has quadratic cost in the number of primes. The finite extension does not yet address arbitrary support. [T4 proofs, data and limits](../branches/T-simultaneous-smooth-depth.md) · [Full proof dependency tree](brocard-proof-tree.md)
 
 ## Verification
 

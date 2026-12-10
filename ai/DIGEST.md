@@ -13,7 +13,7 @@ A5 [heuristic] D_n; ai/A.md
 A7 [heuristic] exponent mass; ai/A7.md
 A8 [heuristic] ai/A8.md
 A9 [heuristic] n!=s^2(x^2-1); ai/A9.md
-A10 [heuristic] .16 F; .23-.39 lifts,norms; ai/A10.md
+A10 [heuristic] ai/A10.md
 A11 [heuristic] ai/A11.md
 A6 [heuristic] Pell k|6 h; ai/A6.md
 B [heuristic] ai/B.md
@@ -87,7 +87,7 @@ J5 [heuristic] equal powers, gcd growth
 J6 [heuristic] shift counts
 J7 [heuristic] ai/J7.md
 G16 [blocked] log precision 1/n!
-K [heuristic] K4 D,C; .8,.18 F; ai/K.md
+K [heuristic] ai/K.md
 K1 [heuristic] log certificates (F)
 K2 [heuristic] inverse factorial
 K3 [heuristic] small/smooth shifts
@@ -124,3 +124,4 @@ T [heuristic] ai/T.md
 T1 [heuristic] smooth twins; D to 4 primes
 T2 [heuristic] Mordell
 T3 [heuristic] GL orders
+T4 [heuristic] 2+3 lattices; ai/T4.md

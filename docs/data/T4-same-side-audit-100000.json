@@ -1,0 +1,14 @@
+{
+  "method": "quadratic-maps-intersections-determinants",
+  "prime_limit": 100000,
+  "start_n": 100,
+  "depth_2": 95,
+  "depth_3": 48,
+  "exponent_bound": "147573952589676412928",
+  "prime_count": 9590,
+  "pair_count": 45979255,
+  "failed_certificates": 0,
+  "minimum_squared_norm_diagnostic": "3219696046921479608431278176991964199487376",
+  "minimum_determinant_margin": {"numerator": "24782571204673975971106258944", "denominator": "2802255656784773052752923903"},
+  "worst_margin_pair": [55457, 80513]
+}
