@@ -48,6 +48,13 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **A9 research closeout (2026-12-10).** The square-cofactor exploration
+  is consolidated in the [final research report](docs/research-A9-closeout-2026-12-10.md),
+  with an artifact manifest, numerical read-back checks, reproduction
+  commands and the remaining mathematical and formal-verification gaps.
+  The branch is preserved for independent review; no proof of the full
+  conjecture, full new Lean gate or numerical abc cutoff is claimed.
+
 - **Regulator packing and short class relations (A9.32–A9.37).** A direct
   written argument gives a pointwise regulator lower bound from any
   non-conjugation-invariant principal integral ideal. Under abc, every

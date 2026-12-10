@@ -1,0 +1,144 @@
+{
+  "audit_date": "2026-12-10",
+  "audited_commit": "aa8f1ebffc861415e0d2dc15ffeb6822cee06be1",
+  "scope": "Read-back checks of stored datasets and exact recomputation of local squareclass frequencies and Fourier vector certificates. Not a replay of the complete Pell/mixed-power, Eisenstein or regulator continued-fraction scans or the small-field stress test; does not certify completeness of their outputs independently.",
+  "cofactor_exact_rows": 16,
+  "cofactor_1000_and_5000_rows_agree": true,
+  "mixed_exact_rows": 23,
+  "pure_power_rows": 3,
+  "binary_Fourier_all_7": "passed",
+  "local_prime_counts_recomputed": 10,
+  "local_states_processed": 10485760,
+  "Eisenstein_eligible_kernel_lists_and_method_labels": {
+    "85": {
+      "eligible": 11,
+      "positive": [
+        37,
+        41
+      ],
+      "negative": [
+        6,
+        11,
+        20,
+        30,
+        40,
+        47,
+        69,
+        80,
+        81
+      ],
+      "unresolved": []
+    },
+    "150": {
+      "eligible": 21,
+      "positive": [
+        37,
+        41
+      ],
+      "negative": [
+        6,
+        11,
+        20,
+        30,
+        40,
+        47,
+        69,
+        80,
+        81
+      ],
+      "unresolved": [
+        86,
+        90,
+        93,
+        103,
+        106,
+        108,
+        115,
+        117,
+        126,
+        133
+      ]
+    }
+  },
+  "cyclic_cut_maxima_checked": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      6,
+      18
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      9,
+      40
+    ],
+    [
+      10,
+      50
+    ]
+  ],
+  "packing_test_count_consistent": true,
+  "regulator_trace_masks_and_totals": 999,
+  "regulator_thresholds": 15984,
+  "regulator_count_by_exponent": [
+    16,
+    27,
+    30,
+    31,
+    32,
+    32,
+    34,
+    35,
+    35,
+    36,
+    38,
+    38,
+    39,
+    40,
+    40,
+    40
+  ],
+  "regulator_last_by_exponent": [
+    27,
+    40,
+    40,
+    41,
+    41,
+    41,
+    41,
+    41,
+    41,
+    41,
+    41,
+    41,
+    41,
+    43,
+    43,
+    43
+  ],
+  "regulator_steps": [
+    6234945,
+    6234947
+  ]
+}

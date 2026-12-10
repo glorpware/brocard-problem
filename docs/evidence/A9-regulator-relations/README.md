@@ -39,3 +39,25 @@ The Git blob hashes match the locally tested files. C++ compiled with
 warnings enabled and completed with assertions enabled; no full-project
 test/lint/checker, independent referee review, or pinned Lean build
 performed. The draft scalar lemma is not promoted to formalized.
+
+## Archived preliminary runs (2026-12-10 closeout)
+
+Two surviving earlier local CSVs are now archived in original form:
+
+    /tmp/regulator_threshold 100 8 > /tmp/regulator_100_8.csv
+    /tmp/regulator_threshold 1000 8 > /tmp/regulator_1000_8.csv
+
+They are supplementary, not independent new computations or additional
+claim promotions. During closeout all their masks matched the low eight
+bits of the full 16-threshold run, and every recorded in-range trace/sign
+matched that run.
+
+SHA256:
+
+    37a52b85cb4d798b4476edeb517da0a7bbebe5ab971bc293dfa73214e792a91e  regulator_100_8.csv
+    8c0860b15be84d893daf3b657270925212ba615631bae21181749a54741aa554  regulator_1000_8.csv
+
+The [closeout report](../../research-A9-closeout-2026-12-10.md) and
+[read-back checks](../A9-closeout/numeric-readback.json) describe final
+verification scope; no new full pinned Lean build or independent
+mathematical review is claimed.
