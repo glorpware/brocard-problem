@@ -74,7 +74,7 @@ H1 [heuristic] n!-x^2>=11n^2/9; nonsq x^2-n!>=5n^2 h
 H2 [heuristic] n!+t^2 factor pairs
 H3 [heuristic]
 H4 [heuristic] nearby solutions
-H5 [heuristic] further-solution bounds
+H5 [heuristic] ai/H5.md
 H6 [heuristic] pseudosquares
 I [heuristic] probability; ai/I.md
 I1 [heuristic] sampling n or m

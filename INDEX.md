@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
-| computed | 151 |
+| derived | 256 |
+| computed | 153 |
 | heuristic | 530 |
 | conjecture | 13 |
 | refuted | 6 |
@@ -675,6 +675,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H5.5**](branches/H-variants.md) Lower square distance exceeds n (`heuristic`)
     - [**H5.6**](branches/H-variants.md) Near-squares are rare with a moving tolerance (`heuristic`)
     - [**H5.7**](branches/H-bounded-exponents.md) A 10-free adjacent factor forces a known Brown pair (`derived`)
+    - [**H5.8**](branches/H-sharp-exponent-capacity.md) Uniform weighted-prime lower bound from 34000 (`derived`)
+    - [**H5.9**](branches/H-sharp-exponent-capacity.md) Exact weighted-prime prefix and exponent-layer certificate (`computed`)
+    - [**H5.10**](branches/H-sharp-exponent-capacity.md) Square-root-scale odd exponents with explicit constants (`derived`)
+    - [**H5.11**](branches/H-sharp-exponent-capacity.md) 29220-free neighbors and 14610-free odd parts (`derived`)
+    - [**H5.12**](branches/H-sharp-exponent-capacity.md) Optimal capacity constants attained by nonconsecutive near-balanced splits (`derived`)
+    - [**H5.13**](branches/H-sharp-exponent-capacity.md) Exact balanced whole-block constructions at three indices (`computed`)
   - [**H6**](branches/H-variants.md) Pseudosquares: when a nonsquare passes all tests (`heuristic`)
     - [**H6.1**](branches/H-variants.md) Two-sided bounds for J(n) (`heuristic`)
     - [**H6.2**](branches/H-variants.md) Exact minima for 6 ≤ n ≤ 25 (`heuristic`)

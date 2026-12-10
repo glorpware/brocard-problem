@@ -1,0 +1,358 @@
+{
+  "added_table_rows": {
+    "claims": 6,
+    "computations": 2,
+    "dependencies": 5,
+    "meta": 0,
+    "reviews": 5,
+    "sources": 24
+  },
+  "base_commit": "1b9187c444631a7887f18b80a284ffe490832830",
+  "base_table_rows": {
+    "claims": 1296,
+    "computations": 194,
+    "dependencies": 1533,
+    "meta": 1,
+    "reviews": 437,
+    "sources": 1409
+  },
+  "branch": "research/side-exponent-capacity-sharpness",
+  "checks": {
+    "H5-sharp-capacity-converse-referee.md_review_hash": {
+      "passed": true
+    },
+    "H5-sharp-capacity-hostile-review.md_review_hash": {
+      "passed": true
+    },
+    "H5.10_branch_exists": {
+      "passed": true
+    },
+    "H5.10_no_formalization_claim": {
+      "passed": true
+    },
+    "H5.11_branch_exists": {
+      "passed": true
+    },
+    "H5.11_no_formalization_claim": {
+      "passed": true
+    },
+    "H5.12_branch_exists": {
+      "passed": true
+    },
+    "H5.12_explicit_parity": {
+      "passed": true
+    },
+    "H5.12_no_formalization_claim": {
+      "passed": true
+    },
+    "H5.13_branch_exists": {
+      "passed": true
+    },
+    "H5.13_no_formalization_claim": {
+      "passed": true
+    },
+    "H5.8_branch_exists": {
+      "passed": true
+    },
+    "H5.8_no_formalization_claim": {
+      "passed": true
+    },
+    "H5.9_branch_exists": {
+      "passed": true
+    },
+    "H5.9_no_formalization_claim": {
+      "passed": true
+    },
+    "all_metadata_evidence_requirements": {
+      "detail": {},
+      "passed": true
+    },
+    "balanced_all_pairs": {
+      "passed": true
+    },
+    "balanced_corruptions": {
+      "passed": true
+    },
+    "balanced_input_hash": {
+      "passed": true
+    },
+    "canonical_proof_hash": {
+      "passed": true
+    },
+    "claim_registration_no_collisions": {
+      "passed": true
+    },
+    "exact_new_claim_ids": {
+      "passed": true
+    },
+    "foreign_keys": {
+      "passed": true
+    },
+    "generated_index": {
+      "passed": true
+    },
+    "independent_endpoint_count": {
+      "passed": true
+    },
+    "independent_layer_profiles": {
+      "passed": true
+    },
+    "independent_minimum_endpoint": {
+      "passed": true
+    },
+    "independent_prefix_ranges": {
+      "passed": true
+    },
+    "independent_prime_count": {
+      "passed": true
+    },
+    "materialized_digest_conventions": {
+      "detail": [],
+      "passed": true
+    },
+    "new_claim_translation_conventions": {
+      "detail": [],
+      "passed": true
+    },
+    "positive_overlapping_minimum_intervals": {
+      "passed": true
+    },
+    "preserved_base_claims": {
+      "passed": true
+    },
+    "preserved_base_computations": {
+      "passed": true
+    },
+    "preserved_base_dependencies": {
+      "passed": true
+    },
+    "preserved_base_meta": {
+      "passed": true
+    },
+    "preserved_base_reviews": {
+      "passed": true
+    },
+    "preserved_base_sources": {
+      "passed": true
+    },
+    "root_replay_balanced-verifier.json": {
+      "passed": true
+    },
+    "root_replay_prime-sum-verifier.json": {
+      "passed": true
+    },
+    "scalar_margin_positive": {
+      "passed": true
+    },
+    "source_exists_H5.10_docs/data/sharp-exponent-capacity/scalar-margins.json": {
+      "passed": true
+    },
+    "source_exists_H5.10_docs/research/H5-sharp-capacity-proof.md": {
+      "passed": true
+    },
+    "source_exists_H5.10_scripts/arithmetic/sharp_capacity_scalars.py": {
+      "passed": true
+    },
+    "source_exists_H5.11_docs/research/H5-sharp-capacity-proof.md": {
+      "passed": true
+    },
+    "source_exists_H5.12_docs/research/H5-sharp-capacity-proof.md": {
+      "passed": true
+    },
+    "source_exists_H5.13_docs/data/sharp-exponent-capacity/balanced-splits.json": {
+      "passed": true
+    },
+    "source_exists_H5.13_docs/data/sharp-exponent-capacity/balanced-verifier.json": {
+      "passed": true
+    },
+    "source_exists_H5.13_docs/research/H5-sharp-capacity-proof.md": {
+      "passed": true
+    },
+    "source_exists_H5.13_scripts/arithmetic/sharp_capacity_balanced.py": {
+      "passed": true
+    },
+    "source_exists_H5.13_scripts/arithmetic/verify_balanced_capacity_splits.py": {
+      "passed": true
+    },
+    "source_exists_H5.8_docs/research/H5-sharp-capacity-proof.md": {
+      "passed": true
+    },
+    "source_exists_H5.9_docs/data/sharp-exponent-capacity/prime-sum-producer.json": {
+      "passed": true
+    },
+    "source_exists_H5.9_docs/data/sharp-exponent-capacity/prime-sum-verifier.json": {
+      "passed": true
+    },
+    "source_exists_H5.9_docs/research/H5-sharp-capacity-proof.md": {
+      "passed": true
+    },
+    "source_exists_H5.9_scripts/arithmetic/sharp_capacity_balanced.py": {
+      "passed": true
+    },
+    "source_exists_H5.9_scripts/arithmetic/sharp_capacity_prime_sum.cpp": {
+      "passed": true
+    },
+    "source_exists_H5.9_scripts/arithmetic/verify_sharp_capacity.py": {
+      "passed": true
+    },
+    "sqlite_integrity": {
+      "passed": true
+    },
+    "theta_shortcut_exact_counterexample": {
+      "passed": true
+    },
+    "unchanged_generated_lean/Audit.lean": {
+      "detail": {
+        "base_blob": "5bfc9f01a9571e0be5119ac38bb70616fa91d982",
+        "rendered_blob": "5bfc9f01a9571e0be5119ac38bb70616fa91d982"
+      },
+      "passed": true
+    },
+    "unchanged_generated_lean/Brocard.lean": {
+      "detail": {
+        "base_blob": "55b5a00b776162c772e0f564a700784bad575665",
+        "rendered_blob": "55b5a00b776162c772e0f564a700784bad575665"
+      },
+      "passed": true
+    },
+    "working_database_matches_dump": {
+      "passed": true
+    }
+  },
+  "claim_statuses": {
+    "H5.10": "derived",
+    "H5.11": "derived",
+    "H5.12": "derived",
+    "H5.13": "computed",
+    "H5.8": "derived",
+    "H5.9": "computed"
+  },
+  "date": "2026-12-10",
+  "files": {
+    "INDEX.md": {
+      "bytes": 158277,
+      "sha256": "0c022953333639fb1c8aca0a596860b62cb50004a136c4c3d0c7d4f6c6582bbd"
+    },
+    "README.md": {
+      "bytes": 67190,
+      "sha256": "7f919d24b8148dcd778de59fe26d24a018801ee0d61b618b60877f76d7f47514"
+    },
+    "ai/DIGEST.md": {
+      "bytes": 4051,
+      "sha256": "dee029060ff89f423a8174b3611dfe06ff85d9dcc71e7726dfe290e74aade69b"
+    },
+    "ai/H5.md": {
+      "bytes": 2316,
+      "sha256": "e220ee2b4b537976c2c467ea9f53c94557c6c5570d9cd5e4f791597c33dfbf0e"
+    },
+    "branches/H-sharp-exponent-capacity.md": {
+      "bytes": 8112,
+      "sha256": "f9c2d55de64fae946d386045392767983fbd5e67f1ac9866b5cead7162109528"
+    },
+    "claims.sql": {
+      "bytes": 1083861,
+      "sha256": "2efe2ee785ffe4b2724c42cdf931b2a26adaef6d3964155f1f59f36949cea140"
+    },
+    "docs/data/sharp-exponent-capacity/balanced-splits.json": {
+      "bytes": 49628,
+      "sha256": "ea77f042c99f81d2bcbbcafa52234e5c448f94ccfd75871ab3690a0782a9bf03"
+    },
+    "docs/data/sharp-exponent-capacity/balanced-verifier.json": {
+      "bytes": 8264,
+      "sha256": "f885c2c0322a0ad45891d8795df4807bcdf658154168d54e57c629b750b1599d"
+    },
+    "docs/data/sharp-exponent-capacity/prime-sum-producer.json": {
+      "bytes": 632,
+      "sha256": "f6dbc1f5601aff1a6f20a577d8f0159fc0507ea481a3c1e6a217b56d3fae0562"
+    },
+    "docs/data/sharp-exponent-capacity/prime-sum-verifier.json": {
+      "bytes": 2456,
+      "sha256": "232e0a4c1a932277decb47ad8299d8c771d98ef3442a85014e10977ad06be89e"
+    },
+    "docs/data/sharp-exponent-capacity/registration-heads.json": {
+      "bytes": 3541,
+      "sha256": "a595345431aeea74bc6a5426cc1b4558f7892385aea8db7edb64465cd3832f53"
+    },
+    "docs/data/sharp-exponent-capacity/scalar-margins.json": {
+      "bytes": 877,
+      "sha256": "b99bc88135abb36c1aff0a95b52b757aa73f7e144819a81f37b9ef35ad8043e4"
+    },
+    "docs/research/H5-prime-sum-certificate-notes.md": {
+      "bytes": 4317,
+      "sha256": "db207a445501f6a9dd6a0fd7ef6da528cb36dcf674338da50ebae6346b6b4391"
+    },
+    "docs/research/H5-sharp-capacity-converse-referee.md": {
+      "bytes": 9041,
+      "sha256": "30802991af7cd329704a00d1212b87ba78915483d6b7fb5d9079f8a9d5243631"
+    },
+    "docs/research/H5-sharp-capacity-handoff.md": {
+      "bytes": 10388,
+      "sha256": "b13ffbee4930aa6ed75b9d84d2d48e082d3688f482a7c0174d0434c9709563b9"
+    },
+    "docs/research/H5-sharp-capacity-hostile-review.md": {
+      "bytes": 11785,
+      "sha256": "7c29009354d16e67f107ceea9f0bbbc76ebf5bb40b74f208815b24bca6ea7718"
+    },
+    "docs/research/H5-sharp-capacity-proof.md": {
+      "bytes": 23414,
+      "sha256": "eed6b5e678d430b53c6778dc0e484bd925d3832441edcd060cee60d353e9b8fd"
+    },
+    "docs/research/H5-sharp-capacity-registration-audit.md": {
+      "bytes": 4527,
+      "sha256": "5f1e06ba07e38910ac2464a46a78352d50cc8881f6e253442cbe8dcb83a10799"
+    },
+    "docs/research/H5-sharp-capacity-source-audit.md": {
+      "bytes": 5299,
+      "sha256": "1bed1557367a7f1e642ac275bb3d7ef79659e12a9e62de0bce907520d2e80314"
+    },
+    "lean/SharpExponentCapacityDraft.lean": {
+      "bytes": 1764,
+      "sha256": "b719925c0f8a0017511e39412ae27e03a31c61384ea941fee7c6b8c78a87aaa1"
+    },
+    "scripts/arithmetic/exponent_capacity.py": {
+      "bytes": 5104,
+      "sha256": "1a72829bd050f121a11b9401d7dec757186995f9d0df61cee0cbdd3549283785"
+    },
+    "scripts/arithmetic/sharp_capacity_balanced.py": {
+      "bytes": 6615,
+      "sha256": "b0dea34d502b94d40e05cbfecaf461dacb24cec8d8e7e3e758c58ac73c1f61f0"
+    },
+    "scripts/arithmetic/sharp_capacity_prime_sum.cpp": {
+      "bytes": 4186,
+      "sha256": "80d4c2c161d0b3c41093be89ffea1d9efa9916ba38723cd28f2964177cba5f3f"
+    },
+    "scripts/arithmetic/sharp_capacity_scalars.py": {
+      "bytes": 3217,
+      "sha256": "e3f2bd9849102b20cbf9068e927a675e0e273659b60a7aba2f10d7c8744b5e26"
+    },
+    "scripts/arithmetic/verify_balanced_capacity_splits.py": {
+      "bytes": 15159,
+      "sha256": "e53640abd1f76d08c1eb7506a8f60717441a76c463cabeb6c48d8e1254f2028c"
+    },
+    "scripts/arithmetic/verify_sharp_capacity.py": {
+      "bytes": 9294,
+      "sha256": "e35b6d643640d48b238f961d1532d2265411a420a1a7a0282383ca727f91ad90"
+    }
+  },
+  "independent_root_replays": {
+    "balanced-verifier.json": {
+      "byte_equal": true,
+      "sha256": "f885c2c0322a0ad45891d8795df4807bcdf658154168d54e57c629b750b1599d"
+    },
+    "prime-sum-verifier.json": {
+      "byte_equal": true,
+      "sha256": "232e0a4c1a932277decb47ad8299d8c771d98ef3442a85014e10977ad06be89e"
+    }
+  },
+  "python": "3.12.16",
+  "reservation_commit": "1d5beeae6d1997384b3891d29290c8f5ff70f387",
+  "schema": "sharp-capacity-targeted-verification-v1",
+  "scope_exclusions": [
+    "No full-project test/check in this sparse checkout",
+    "No Lean build or axiom audit; standalone draft only",
+    "No rerun of the published Berndt-Galway search",
+    "No claim of human review",
+    "No numerical onset for the asymptotic construction"
+  ],
+  "status": "passed"
+}

@@ -66,6 +66,20 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Sharp exponent capacity (H5.8–H5.13).** For a hypothetical solution with
+  $n\ge10^9$, the odd and even normalized neighbors have an odd-prime exponent
+  exceeding $0.924\sqrt n$ and $0.462\sqrt n$, respectively. With the published
+  search through $10^9$, this classifies solutions having either neighbor
+  29220-free, or either odd part 14610-free. A matching converse constructs
+  nonconsecutive coprime factors of $n!/4$ whose relative sizes tend to equality
+  and whose selected-factor exponent reaches the limiting capacity constant.
+  Thus relative balance alone cannot strengthen that leading constant.
+  The written proofs passed independent AI review; exact finite certificates
+  have independent implementations. The standalone Lean source remains an
+  unbuilt draft. The unrestricted factorial equation remains open.
+  [Claims and scope](branches/H-sharp-exponent-capacity.md) ·
+  [Proof, evidence and reproduction](docs/research/H5-sharp-capacity-handoff.md).
+
 - **Pell plateau exploration closeout (A6.40–63).** The final handoff
   consolidates the independently counted real and imaginary class-number
   families, exact valuation obstructions and general ramified towers.

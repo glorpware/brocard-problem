@@ -1,0 +1,285 @@
+{
+  "construction_cases": 6,
+  "constructions": [
+    {
+      "adjacent_prime_ratio": [
+        8353,
+        8329
+      ],
+      "capacity_sha256_big_endian": "dcb684e1ccd172e30d27688821aa7bc56400f06bf1f8edf0f6843b0d79ead4d5",
+      "ceil_log2_n": 14,
+      "exchange_phases_match_subset_shape": 165,
+      "k": 121,
+      "minimal_depth_crossing": true,
+      "minimal_removed_count": true,
+      "n": 10000,
+      "parity": 0,
+      "removed_count": 169,
+      "samples": [
+        {
+          "actual_maximum_odd_exponent": 121,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 59220,
+          "orientation": "above",
+          "selected_prime_count": 1038,
+          "u_bits": 59229,
+          "v_bits": 59229
+        },
+        {
+          "actual_maximum_odd_exponent": 121,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 59220,
+          "orientation": "below",
+          "selected_prime_count": 1038,
+          "u_bits": 59229,
+          "v_bits": 59229
+        }
+      ],
+      "square_root_cutoff_domain_holds": false,
+      "terminal_count": 560
+    },
+    {
+      "adjacent_prime_ratio": [
+        5333,
+        5323
+      ],
+      "capacity_sha256_big_endian": "e32adcc100ddc9b1010dc0dbb2f4eefc3ad3a047fdf7510f0d2232d10b4463df",
+      "ceil_log2_n": 14,
+      "exchange_phases_match_subset_shape": 150,
+      "k": 55,
+      "minimal_depth_crossing": true,
+      "minimal_removed_count": true,
+      "n": 10000,
+      "parity": 1,
+      "removed_count": 156,
+      "samples": [
+        {
+          "actual_maximum_odd_exponent": 55,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 59220,
+          "orientation": "above",
+          "selected_prime_count": 1034,
+          "u_bits": 59229,
+          "v_bits": 59229
+        },
+        {
+          "actual_maximum_odd_exponent": 55,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 59219,
+          "orientation": "below",
+          "selected_prime_count": 1034,
+          "u_bits": 59229,
+          "v_bits": 59229
+        }
+      ],
+      "square_root_cutoff_domain_holds": true,
+      "terminal_count": 560
+    },
+    {
+      "adjacent_prime_ratio": [
+        10427,
+        10399
+      ],
+      "capacity_sha256_big_endian": "120f69e1401abd19177870db9fbb95dc2fa1206744d4ef1d12f91fa782dafe3f",
+      "ceil_log2_n": 15,
+      "exchange_phases_match_subset_shape": 164,
+      "k": 153,
+      "minimal_depth_crossing": true,
+      "minimal_removed_count": true,
+      "n": 20000,
+      "parity": 0,
+      "removed_count": 173,
+      "samples": [
+        {
+          "actual_maximum_odd_exponent": 153,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 128445,
+          "orientation": "above",
+          "selected_prime_count": 2058,
+          "u_bits": 128454,
+          "v_bits": 128454
+        },
+        {
+          "actual_maximum_odd_exponent": 153,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 128446,
+          "orientation": "below",
+          "selected_prime_count": 2058,
+          "u_bits": 128454,
+          "v_bits": 128454
+        }
+      ],
+      "square_root_cutoff_domain_holds": false,
+      "terminal_count": 1033
+    },
+    {
+      "adjacent_prime_ratio": [
+        10499,
+        10487
+      ],
+      "capacity_sha256_big_endian": "49f4aba5c787d85d5cdb197a91efcbbe9ad5c6835b61c12022ac8c391bd9f332",
+      "ceil_log2_n": 15,
+      "exchange_phases_match_subset_shape": 159,
+      "k": 74,
+      "minimal_depth_crossing": true,
+      "minimal_removed_count": true,
+      "n": 20000,
+      "parity": 1,
+      "removed_count": 173,
+      "samples": [
+        {
+          "actual_maximum_odd_exponent": 74,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 128442,
+          "orientation": "above",
+          "selected_prime_count": 2034,
+          "u_bits": 128454,
+          "v_bits": 128454
+        },
+        {
+          "actual_maximum_odd_exponent": 74,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 128445,
+          "orientation": "below",
+          "selected_prime_count": 2034,
+          "u_bits": 128454,
+          "v_bits": 128454
+        }
+      ],
+      "square_root_cutoff_domain_holds": true,
+      "terminal_count": 1033
+    },
+    {
+      "adjacent_prime_ratio": [
+        69313,
+        69263
+      ],
+      "capacity_sha256_big_endian": "b69543d088c363460cd036babce3820ba8cbebcdd1a00d64f11cda056e6aa58f",
+      "ceil_log2_n": 17,
+      "exchange_phases_match_subset_shape": 214,
+      "k": 320,
+      "minimal_depth_crossing": true,
+      "minimal_removed_count": true,
+      "n": 100000,
+      "parity": 0,
+      "removed_count": 229,
+      "samples": [
+        {
+          "actual_maximum_odd_exponent": 320,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 758340,
+          "orientation": "above",
+          "selected_prime_count": 9299,
+          "u_bits": 758352,
+          "v_bits": 758352
+        },
+        {
+          "actual_maximum_odd_exponent": 320,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 758342,
+          "orientation": "below",
+          "selected_prime_count": 9299,
+          "u_bits": 758352,
+          "v_bits": 758352
+        }
+      ],
+      "square_root_cutoff_domain_holds": false,
+      "terminal_count": 4459
+    },
+    {
+      "adjacent_prime_ratio": [
+        57593,
+        57587
+      ],
+      "capacity_sha256_big_endian": "8b78e073fd7997e62fd0385faa216a80ff0420d6271dc1efa93f1329216630ca",
+      "ceil_log2_n": 17,
+      "exchange_phases_match_subset_shape": 217,
+      "k": 155,
+      "minimal_depth_crossing": true,
+      "minimal_removed_count": true,
+      "n": 100000,
+      "parity": 1,
+      "removed_count": 219,
+      "samples": [
+        {
+          "actual_maximum_odd_exponent": 155,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 758336,
+          "orientation": "above",
+          "selected_prime_count": 9258,
+          "u_bits": 758352,
+          "v_bits": 758352
+        },
+        {
+          "actual_maximum_odd_exponent": 155,
+          "all_checks_passed": true,
+          "consecutive": false,
+          "gap_bits": 758339,
+          "orientation": "below",
+          "selected_prime_count": 9258,
+          "u_bits": 758352,
+          "v_bits": 758352
+        }
+      ],
+      "square_root_cutoff_domain_holds": true,
+      "terminal_count": 4459
+    }
+  ],
+  "corruption_controls": [
+    {
+      "mutation": "duplicate_prime",
+      "reason": "removed primes sorted and distinct",
+      "rejected": true
+    },
+    {
+      "mutation": "nonadjacent_ratio",
+      "reason": "ratio primes are consecutive terminal primes",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_hash",
+      "reason": "u hash",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_bits",
+      "reason": "gap bit count",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_depth",
+      "reason": "capacity hash",
+      "rejected": true
+    }
+  ],
+  "cutoff_boundary_control": {
+    "actual_factorial_valuation": 320,
+    "first_floor_term": 319,
+    "interpretation": "k=320 is a valid exact finite capacity; a depth-319 tail formula would wrongly include the 313-block outside its square-root domain",
+    "n": 100000,
+    "prime": 313
+  },
+  "factor_pairs": 12,
+  "input_sha256": "ea77f042c99f81d2bcbbcafa52234e5c448f94ccfd75871ab3690a0782a9bf03",
+  "layer_profiles": {
+    "n_max": 1000,
+    "profiles": 19615,
+    "sha256": "201a86037ba34bf098aca6a1fc1d5b43b62a00b751184f38f3ea1432fc7af6d9"
+  },
+  "method": "SPF factorization of every integer, accumulated exact valuations, whole-block reconstruction, integer inequalities and hashes",
+  "producer_source_read": false,
+  "schema": "sharp-capacity-balanced-independent-replay-v1",
+  "scope": "Exact replay of the stated six constructions and twelve factor pairs; no numerical asymptotic onset, Brocard solution, or Lean verification is claimed.",
+  "status": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "method": "Eratosthenes; outward fixed-point atanh intervals",
+  "range": [34000, 3600000],
+  "scale": "1000000000000000000",
+  "prime_count": 256726,
+  "endpoints_checked": 253089,
+  "minimum_left_endpoint": 3593311,
+  "minimum_margin_scaled": ["221169975847512", "221169976106111"],
+  "final_sum_scaled": ["14519539078172340445", "14519539078172598344"],
+  "theta_left_at_40751_scaled": ["40427255648574562904076", "40427255648574566104814"],
+  "failed_shortcut": "theta(40751-) < 0.993 * 40751; a uniform lower bound 0.993x from x=34000 is false",
+  "assertion": "S(x) > log(x) - 57721/100000 throughout the real interval"
+}
