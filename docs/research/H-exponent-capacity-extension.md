@@ -270,3 +270,12 @@ A separate review should verify the source domains in sections 2–3,
 the rational certificate and the uniformity of each limit in section 4.
 Do not label ELC1–ELC4 as derived/computed/formalized in the claims
 database until their corresponding evidence requirements are met.
+
+## 6. Final closeout and second computation
+
+See [the final research handoff](local-square-capacity-closeout-2026-12-10.md).
+A second implementation using directed integer logarithm intervals and trial
+division confirms all 18 count values and every positive margin; it also
+checks 19,615 exact exponent-layer profiles through n=1000. Four targeted
+regression tests pass. The candidate labels and formal-verification limits
+above remain in force.
