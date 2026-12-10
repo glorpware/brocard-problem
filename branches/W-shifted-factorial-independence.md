@@ -16,21 +16,23 @@ status and resolves the overlap with concurrent research.
 
 ### W1.1 Exact gcd and global height bound
 
-For 1 <= i < j, write R = j!/i! = (i+1)...j. Then
+**Plain statement:** For 1 <= i < j, write R = j!/i! = (i+1)...j. Then
 
 $$ A_j = R A_i-(R-1),\qquad
 \gcd(A_i,A_j)=\gcd(A_i,R-1). $$
 
-The second identity follows by replacing A_j by R A_i-A_j in the gcd.
+**Proof idea:** The second identity follows by replacing A_j by R A_i-A_j in the gcd.
 In particular, gcd(A_i,A_{i+1}) = gcd(A_i,i) = 1.
 For g = gcd(A_i,A_j), g <= A_i and g+1 <= R. Hence
 
 $$ A_j = (A_i-1)R+1 \ge (g-1)(g+1)+1=g^2. $$
 
-Also g <= R-1 < j^(j-i). These statements are unconditional for all
-positive indices and use no estimate for prime factors. A draft Lean
-arithmetic core is supplied separately; the entire factorial application
-and analytic corollaries have not been formalized.
+More generally, every common divisor $d$ satisfies $d<R\le j^{j-i}$ and
+$d^2\le A_j$. If $d>1$, then $j<d$, since $d\le j$ would make $d$ divide
+both $j!$ and $j!+1$. At adjacent indices the upper bound is $d<j$, so
+the gcd is one. The restriction to positive indices matters here because
+$0!+1=1!+1=2$. Lean checks the identity itself for $0\le i\le j$.
+**Lean:** [`Brocard.FactorialSuccessor.gcd_overlap`](../lean/Brocard/Side/FactorialSuccessorGcd.lean)
 
 ### W1.2 Overlap budget and local multiplicative independence
 
@@ -65,6 +67,19 @@ particular interval. This criterion does not require factoring A_i.
 The exact regression script tests the gcd identity and height bound at
 31,125 pairs with 1<=i<j<=250 and verifies 130 overlap certificates in
 seven sample windows. These are diagnostics, not the proof of the limit.
+
+### W1.3 Exact quadratic test at gap two
+
+**Plain statement:** For every $i\ge0$ put $Q=i^2+3i+1$. Then $\gcd(A_i,A_{i+2})=\gcd(A_i,Q)$.
+For every odd divisor $d$ of $A_i$, one has $d\mid A_{i+2}$ exactly when
+$(2i+3)^2\equiv5\pmod d$.
+
+**Proof idea:** The factorial ratio is $(i+1)(i+2)=Q+1$, so W1.1 gives the gcd and reduces
+common divisibility to $d\mid Q$. Completing the square gives
+$(2i+3)^2-5=4Q$. For odd $d$, coprimality with 4 allows cancellation,
+including for composite $d$. At $i=0$, the even divisor 2 of $A_0$ satisfies
+the congruence and fails to divide $A_2=3$.
+**Lean:** [`Brocard.FactorialSuccessor.gap_two_overlap`](../lean/Brocard/Side/FactorialSuccessorGapTwo.lean)
 
 ## W2 — Independence modulo powers and quadratic-field separation
 
@@ -315,9 +330,7 @@ prove that the character is nonprincipal. A usable uniform
 parity-sensitive overlap or prime-mass bound, together with a certified
 finite range, would be a meaningful advance.
 
-No numerical abc cutoff has been improved. No unrestricted search
-frontier has been extended. No new claim is marked formalized or
-derived: the written deductions await independent hostile-referee
-review, and the standalone Lean draft has not been built. The
-registry records the finite scan separately from the written results.
-See the [closeout and reproduction record](../docs/research/shifted-factorial-primes-2026-12-10/README.md).
+Lean checks the gcd and gap-two results W1.1 and W1.3. The asymptotic
+deduction W1.2 retains its heuristic status. The registry records the
+finite scan separately from the written results.
+See the [original closeout and reproduction record](../docs/research/shifted-factorial-primes-2026-12-10/README.md).
