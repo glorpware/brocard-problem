@@ -8,9 +8,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 298 |
 | published | 12 |
 | derived | 224 |
-| computed | 132 |
-| heuristic | 511 |
-| conjecture | 12 |
+| computed | 134 |
+| heuristic | 517 |
+| conjecture | 13 |
 | refuted | 2 |
 | blocked | 21 |
 
@@ -169,6 +169,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.75**](branches/A8-cubic-gap-deepening.md) Dual exact Wilson frontier at thirty thousand additional indices (`computed`)
     - [**A8.76**](branches/A8-cubic-gap-deepening.md) Refined third-derivative candidate cutoff at log n=5500 (`heuristic`)
     - [**A8.77**](branches/A8-cubic-gap-deepening.md) Dual exact rational certificate for the proposed 5500 cutoff (`computed`)
+    - [**A8.78**](branches/A8-cubic-rank-and-trace.md) Exact Kummer rank and prime obstruction density for integral adjacent powers (`heuristic`)
+    - [**A8.79**](branches/A8-cubic-rank-and-trace.md) Parity capacity for Wilson trace exceptions and eventual rank two (`heuristic`)
+    - [**A8.80**](branches/A8-cubic-rank-and-trace.md) Dual exact trace-capacity exclusion through one hundred million (`computed`)
+    - [**A8.81**](branches/A8-cubic-rank-and-trace.md) Exact three-offset Wilson obstruction correlation (`heuristic`)
+    - [**A8.82**](branches/A8-cubic-rank-and-trace.md) Nineteen additional large-index cubic Wilson certificates (`computed`)
+    - [**A8.83**](branches/A8-cubic-rank-and-trace.md) Neighboring-index forced-residue decision depth (`heuristic`)
+    - [**A8.84**](branches/A8-cubic-rank-and-trace.md) Dedekind generalized Riemann hypothesis (`conjecture`)
+    - [**A8.85**](branches/A8-cubic-rank-and-trace.md) Conditional polynomial individual witness bound for square discriminant (`heuristic`)
+    - [**A8.86**](branches/A8-cubic-rank-and-trace.md) Conditional growing-window lower density of cubic witnesses (`heuristic`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)

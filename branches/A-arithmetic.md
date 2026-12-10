@@ -4725,3 +4725,7 @@ ordinary square witnesses at most 929). A tightened analytic argument
 proposes log n >= 5500, supported by two exact rational scalar certificates.
 The four new written deductions await independent hostile review; the
 reviewed tail cutoff remains 13500. No global exclusion is asserted.
+
+## A8.78–86: integral Kummer rank, trace capacity and correlated Wilson offsets
+
+[Continuation, proofs and exact evidence](A8-cubic-rank-and-trace.md). Integral factorial cubic equations have written exact obstruction densities 11/18, 2/9 and 0. The trace-equation scan through m=10^8 leaves 203 capacity survivors, all excluded by two residual methods along with m=1,2,3. At the 17 certified large primes, triple Wilson tests give 19 additional cubic-specific exclusions. For 13 of these, the written forced-residue decision bound is m+1. Conditional polynomial witness ceilings and growing-window density results assume Dedekind GRH. Independent review and the full project gate remain pending; reviewed analytic cutoff stays 13500.

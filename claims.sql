@@ -1223,6 +1223,15 @@ INSERT INTO "claims" VALUES('A8.74',74,'Fixed-window cubic-only leading asymptot
 INSERT INTO "claims" VALUES('A8.75',75,'Dual exact Wilson frontier at thirty thousand additional indices','computed','For every n=1000000000010001..1000000000040000, two methods agree on the first cubic and square witness offsets within 2048. Maximal cubic offset 842, maximal ordinary square offset 929; both unexcluded lists empty. Ordinary nonsquare witnesses separately exclude unrestricted solutions on this interval. 905 exact primes; complete rows byte-identical. No result claimed for the larger incomplete attempt.','A8-cubic-gap-deepening.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A8.76',76,'Refined third-derivative candidate cutoff at log n=5500','heuristic','Written unconditional proof candidate excludes normalized cubic adjacent factors for log n>=5500. New bands, leading-frequency derivative scaling, exact dyadic product block count, sharper Fourier tail and frequency-grouped norms reduce A8.61''s reviewed logarithmic threshold 13500. A8.77 checks scalar bounds; independent hostile review and full formalization pending.','A8-cubic-gap-deepening.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A8.77',77,'Dual exact rational certificate for the proposed 5500 cutoff','computed','Two rational exponential upper enclosures certify normalized scalar margin over 1/6+1/5500 greater than 1/10000. Floor(10^9 times margin) is 116664 and 116704 respectively. Checks the derivative constants, monotonic hypotheses, band and AP-error margins; not an independent proof of analytic assembly.','A8-cubic-gap-deepening.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.78',78,'Exact Kummer rank and prime obstruction density for integral adjacent powers','heuristic','For N>0 not a q-th power, q an odd prime, put Delta=1+4N. If Delta is nonsquare, E=Q(sqrt(Delta)), K=E(zeta_q), and k=[K:Q], the two discriminant roots have independent q-power classes over K, and natural prime obstruction density for t^(2q)-t^q=N is 1/2+(q-1)^2/(q^2*k). A rational-denominator argument excludes equal classes via the monic trace polynomial. If Delta is square and neither signed root is a q-th power, density is (q-1)/q^2; otherwise there is an integer solution and no modular obstruction. For factorial N=n!/4, n>=4, q=3 the densities are 11/18, 2/9, and 0 respectively. Local-global criterion in this polynomial family, not a proof of absence of solutions. Written proof awaiting independent review.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.79',79,'Parity capacity for Wilson trace exceptions and eventual rank two','heuristic','Write m=d-1. The exceptional equation is (w-1)^2(w+2)=4*(-1)^m*m!. For m>=4, each prime-power block of odd exponent in 4m! except p=3 divides w+2; when v_3(m!) is even and >=4, the block 3^(v_3(m!)-2) also divides w+2. Their product B must satisfy B^3<=16m!. A11.3 gives asymptotic odd-exponent mass 1/2 versus necessary <=1/3+o(1), so only finitely many trace exceptions are possible. Non-effective eventual bound; no global finite classification.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.80',80,'Dual exact trace-capacity exclusion through one hundred million','computed','Two exact prime-valuation capacity scans agree on the same 203 survivors for m=4..10^7 and m=4..10^8; largest 174241. Independent GMP factorial/cube-root substitution and trial-prime Wilson plus exhaustive modular enumeration reject all survivors and m=1,2,3 (206 cases); maximum first modular witness offset 145. Thus no integer trace solution for d=2..100000001. This is a trace equation scan, not a Brocard solution scan.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.81',81,'Exact three-offset Wilson obstruction correlation','heuristic','For p>3 the three residues -1,1,-1/2 for 4(t^6-t^3) fail in precisely zero, two or three of the tests, never one. Joint natural densities of failure sets empty, {2,3}, {1,3}, {1,2}, {1,2,3} are 5/18,7/18,1/9,1/18,1/6 respectively. Uses common sqrt(2), two independent Kummer coordinates and Chebotarev; actual factorial indices require n>=4. Written proof pending independent review.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.82',82,'Nineteen additional large-index cubic Wilson certificates','computed','Two exact field/quotient-ring modular tests and Proth plus full Lucas primality certificates agree on the three-offset patterns at all 17 primes of A8.67. Exhaustive signed residue controls agree at all 301 primes 5..2000. In addition to the 15 prior offset-one exclusions, obtain 19 distinct offset-two/three cubic exclusions with n=3*2^m+1-d; all 10^8<n<exp(5500), 15 above 10^15+40000. Ordinary square test passes at these particular witness primes; no general Brocard exclusion.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.83',83,'Neighboring-index forced-residue decision depth','heuristic','For m>=6, n=3*2^m-1 or 3*2^m-2 with m not congruent to 2 mod 3, 2^v_2(n!/4) divides forced D and D^(m+1)>N. This gives exact-decision rejection depth <=m+1 for 13 of the 19 new certified exclusions; the six others retain the general A8.57 bound. All 13 exponent inequalities checked exactly. No claim of first failing digit.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.84',84,'Dedekind generalized Riemann hypothesis','conjecture','For every number field L, every nontrivial zero of its Dedekind zeta function with real part strictly between zero and one has real part 1/2. Unproved hypothesis; stronger than Dirichlet GRH as used here. Conditional deductions A8.85 and A8.86 explicitly require it.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.85',85,'Conditional polynomial individual witness bound for square discriminant','heuristic','Assume A8.84. For n>=4 with n!+1 square but neither normalized adjacent factor a cube, there is an unramified prime n<p<=(370n+600)^2 obstructing the cubic equation. Construct degree <=36 Galois field from coprime cubefree roots and sqrt(primorial); absolute discriminant <=3^90*4^18*rad(6N)^66. Apply explicit Bach-Sorenson Chebotarev. Combined with B3.11 for nonsquare discriminant gives conditional polynomial witness ceiling for every cubic nonsolution, not a classification of all indices.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A8.86',86,'Conditional growing-window lower density of cubic witnesses','heuristic','Assume A8.84. For H=floor(X^(1/3)), X integer tending to infinity, average witness counts per n in [X,2X) are asymptotic to (11/18)H/log X, and for cubic failure with quadratic pass at the same prime to (1/9)H/log X. The liminf proportions with at least one such witness are >=11/18 and >=2/9 respectively. Uniform Chebotarev via degree <=36 and log discriminant O(d log(2d)), finite exceptional offsets by A8.79, L1 prime short-interval concentration. Not absence of quadratic witnesses elsewhere, density one, or universal coverage.','A8-cubic-rank-and-trace.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1406,6 +1415,8 @@ INSERT INTO "computations" VALUES(233,'A8.69','27 roots for nine A8.59 indices a
 INSERT INTO "computations" VALUES(234,'A8.73','d=2..512; 511 trace targets; signed 3<=|w|<=100 with exact and +/-1 targets (588 controls)','Incremental factorial, integer ceil cube root bracketing','Independent factorial, monotone trace polynomial binary search','Zero hits; 511 agreements and 588 controls. Row SHA256 c3b99554bf6b29189a33838b9a3f6ba59ce89f73028fee955f82a03f2284bf4d.','2026-12-10');
 INSERT INTO "computations" VALUES(235,'A8.75','n=1000000000010001..1000000000040000, inclusive; prime offsets 1..2048','Segmented Eratosthenes; backward Wilson recurrence; Tonelli-Shanks and Euler cubic test','Strong compositeness witnesses plus recursive full Lucas certificates; exact complementary factorials and polynomial quotient-ring common-root test','905 primes; all 30000 first cubic/ordinary witness pairs match byte for byte; maximum offsets 842 and 929; both unexcluded lists empty. Row SHA256 b7f384a1b549a4887e8f7537897d2bfa3fb5c08d03d9d2b24b86eb140460ae97. Summary in docs/data/A8-cubic-frontier-30000.json.','2026-12-10');
 INSERT INTO "computations" VALUES(236,'A8.77','T=5500, H=2^19, two fixed rational bands and all 3 leading-coordinate error groups; explicit uniform monotonic checks','Rational log2 range reduction and degree-eight Taylor lower bound','Integer splitting and degree-twelve Taylor lower sum, upward dyadic rounding','Both margins exceed 1/10000; floor(10^9 margin) 116664 and 116704 respectively. Arithmetic only, no analytic proof review.','2026-12-10');
+INSERT INTO "computations" VALUES(237,'A8.80','m=1..100000000; trace offset d=m+1','Exact floor/ceil log2(p^4) capacity with incremental SPF; GMP exact signed cube-root substitution','Independent Eratosthenes and Legendre plateau differences; trial prime Wilson complementary factorial and exhaustive w mod p','203 identical capacity survivors, maximum 174241; all 206 residual cases excluded by both methods. Maximum modular offset 145. Survivor SHA256 d4552024b1c1ec7cbb7979fa5294c7e9ff2080c358e9dfa8f54131a182cb8a37; residual SHA256 0ccf03469e3a3194dd43d313f181906687a7ba8727b69d1c1b5bc0582c44423e.','2026-12-10');
+INSERT INTO "computations" VALUES(238,'A8.82','17 selected primes from A8.67 and all 301 primes 5..2000','Proth primality certificate, common sqrt(2) field and cubic character arithmetic','Full Lucas certificates, separate quotient-ring Frobenius/root tests, exhaustive t mod p controls','17 identical patterns, 15 prior offset-one exclusions recovered, 19 additional exclusions of which 15 exceed 10^15+40000. All 301 controls agree. JSON SHA256 06bce264dcaa3b649fbbe8eedc3c6a30b08c403271c752e1454a0ea2e50efb0c.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -2765,6 +2776,25 @@ INSERT INTO "dependencies" VALUES('A8.75','A8.64');
 INSERT INTO "dependencies" VALUES('A8.76','A8.30');
 INSERT INTO "dependencies" VALUES('A8.76','A8.61');
 INSERT INTO "dependencies" VALUES('A8.76','A8.77');
+INSERT INTO "dependencies" VALUES('A8.78','A8.72');
+INSERT INTO "dependencies" VALUES('A8.79','A8.72');
+INSERT INTO "dependencies" VALUES('A8.79','A11.3');
+INSERT INTO "dependencies" VALUES('A8.80','A8.79');
+INSERT INTO "dependencies" VALUES('A8.81','A8.72');
+INSERT INTO "dependencies" VALUES('A8.81','A8.73');
+INSERT INTO "dependencies" VALUES('A8.81','A8.60');
+INSERT INTO "dependencies" VALUES('A8.82','A8.81');
+INSERT INTO "dependencies" VALUES('A8.82','A8.67');
+INSERT INTO "dependencies" VALUES('A8.83','A8.57');
+INSERT INTO "dependencies" VALUES('A8.83','A8.82');
+INSERT INTO "dependencies" VALUES('A8.85','A8.78');
+INSERT INTO "dependencies" VALUES('A8.85','A8.84');
+INSERT INTO "dependencies" VALUES('A8.85','B3.11');
+INSERT INTO "dependencies" VALUES('A8.85','E1.11');
+INSERT INTO "dependencies" VALUES('A8.86','A8.72');
+INSERT INTO "dependencies" VALUES('A8.86','A8.79');
+INSERT INTO "dependencies" VALUES('A8.86','A8.84');
+INSERT INTO "dependencies" VALUES('A8.86','U3.5');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4416,4 +4446,25 @@ INSERT INTO "sources" VALUES(1986,'A8.76','paper','Arias de Reyna, https://arxiv
 INSERT INTO "sources" VALUES(1987,'A8.76','paper','Bennett et al., https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf','Corollary 1.7, pp.433-434',1);
 INSERT INTO "sources" VALUES(1988,'A8.77','script','scripts/arithmetic/cubic_tail_5500.py','Two exact rational methods',1);
 INSERT INTO "sources" VALUES(1989,'A8.76','script','lean/CubicForcedDepthDraft.lean','Unbuilt standalone auxiliary scalar identities; not formalized',1);
+INSERT INTO "sources" VALUES(1990,'A8.78','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.78; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1991,'A8.79','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.79; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1992,'A8.80','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.80; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1993,'A8.81','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.81; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1994,'A8.82','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.82; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1995,'A8.83','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.83; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1996,'A8.84','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.84; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1997,'A8.85','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.85; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1998,'A8.86','conversation','branches/A8-cubic-rank-and-trace.md','Section A8.86; written continuation 2026-12-10',1);
+INSERT INTO "sources" VALUES(1999,'A8.78','paper','Milne, Fields and Galois Theory v5.10; https://www.jmilne.org/math/CourseNotes/FT.pdf','Theorem 5.30, Kummer theory',1);
+INSERT INTO "sources" VALUES(2000,'A8.78','paper','Sutherland, MIT 18.785 Lecture 28; https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf','Theorem 28.9 and Remark 28.12',1);
+INSERT INTO "sources" VALUES(2001,'A8.78','script','lean/CubicRankDraft.lean','Unbuilt standalone auxiliary algebra draft only',1);
+INSERT INTO "sources" VALUES(2002,'A8.80','script','scripts/arithmetic/trace_capacity.cpp','SPF and valuation plateaus, exact integer capacity',1);
+INSERT INTO "sources" VALUES(2003,'A8.80','script','scripts/arithmetic/trace_residual.cpp','GMP exact root and exhaustive modular residual',1);
+INSERT INTO "sources" VALUES(2004,'A8.80','dataset','docs/data/A8-trace-survivors-100m.txt','203 survivors',1);
+INSERT INTO "sources" VALUES(2005,'A8.80','dataset','docs/data/A8-trace-residual.csv','206 residual decisions',1);
+INSERT INTO "sources" VALUES(2006,'A8.82','script','scripts/arithmetic/wilson_triples.py','Two methods and exhaustive controls',1);
+INSERT INTO "sources" VALUES(2007,'A8.82','dataset','docs/data/A8-wilson-triples.json','17 certified patterns and 301 prime controls',1);
+INSERT INTO "sources" VALUES(2008,'A8.85','paper','Mayle and Wang, On the effective version of Serre''s open image theorem, https://doi.org/10.1112/blms.13002','Theorem 5 and Corollary 6 (Bach-Sorenson bound)',1);
+INSERT INTO "sources" VALUES(2009,'A8.86','paper','Pierce, Turnage-Butterbaugh and Wood, Invent. Math. 219 (2020), https://doi.org/10.1007/s00222-019-00915-z','Theorem A, effective Chebotarev',1);
+INSERT INTO "sources" VALUES(2010,'A8.86','paper','Koukoulopoulos, Primes in short arithmetic progressions, https://dms.umontreal.ca/~koukoulo/documents/publications/shortaps.pdf','Theorem 1.1',1);
 COMMIT;

@@ -609,3 +609,5 @@ trace factorial equation of .72 via odd-valuation mass; extend the
 dual frontier with bounded-memory exact sieves. The uniform full
 decision depth is not a shallow-size bound and does not resolve
 the cubic subclass globally.
+
+Further continuation: [A8.78–A8.86, Kummer rank, trace capacity and correlated Wilson offsets](A8-cubic-rank-and-trace.md).
