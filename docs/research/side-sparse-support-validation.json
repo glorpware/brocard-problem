@@ -1,0 +1,21 @@
+{
+  "claim_count": 1304,
+  "new_claim_ids": [
+    "T5",
+    "T5.1",
+    "T5.2",
+    "T5.3",
+    "W4.2",
+    "W4.3",
+    "W4.4",
+    "W4.5"
+  ],
+  "all_claim_evidence_requirements": "passed",
+  "new_branch_translations": "passed",
+  "available_ai_digests": "passed",
+  "database_dump_roundtrip": "passed",
+  "generated_index": "passed",
+  "all_preexisting_database_rows": "unchanged",
+  "full_project_check": "not run: isolated sparse checkout omits inherited files",
+  "lean": "not built: Lean/Lake/elan absent"
+}

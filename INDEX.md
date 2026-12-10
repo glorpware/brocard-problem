@@ -6,10 +6,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 308 |
-| published | 15 |
-| derived | 252 |
-| computed | 151 |
-| heuristic | 530 |
+| published | 16 |
+| derived | 257 |
+| computed | 152 |
+| heuristic | 531 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -1195,6 +1195,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T4.11**](branches/T-simultaneous-smooth-depth.md) Growing lower bounds for support opposite a pure two-base member (`derived`)
     - [**T4.12**](branches/T-simultaneous-smooth-depth.md) At least seven supporting primes opposite a two-prime member from index 304 (`derived`)
     - [**T4.13**](branches/T-simultaneous-smooth-depth.md) Height bound for a 2,3-product with a smooth neighbour of arbitrary support (`derived`)
+  - [**T5**](branches/T-prime-power-single-depth.md) Single-depth prime-power smooth neighbours (`heuristic`)
+    - [**T5.1**](branches/T-prime-power-single-depth.md) Elementary exponent ceiling for a smooth neighbour of a small base power (`derived`)
+    - [**T5.2**](branches/T-prime-power-single-depth.md) Complete dual enumeration of one-depth prime-power neighbours (`computed`)
+    - [**T5.3**](branches/T-prime-power-single-depth.md) Sharp global one-depth prime-power-neighbour classification (`derived`)
 - [**V**](branches/V-connections.md) Diophantine equations and combinatorial factorials (`heuristic`)
   - [**V1**](branches/V-carry-orders.md) Carries and Pell units (`heuristic`)
     - [**V1.1**](branches/V-carry-orders.md) Binomial Pell coordinate (`formalized`) — Lean: `Brocard.Carries.half_factorial_iff` (built)
@@ -1311,4 +1315,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**W3.2**](branches/W-shifted-factorial-independence.md) Reproduced triangular prime-valuation scan through 50000 (`computed`)
   - [**W4**](branches/W-shifted-factorial-independence.md) Sparse prime factorizations (`heuristic`)
     - [**W4.1**](branches/W-shifted-factorial-independence.md) p-adic logarithm support and size tradeoff (`heuristic`)
+    - [**W4.2**](branches/W-uniform-sparse-support.md) Published rational Yu estimate with uniform rank constant (`published`)
+    - [**W4.3**](branches/W-uniform-sparse-support.md) Explicit product-log and largest-prime bounds for n!+1 (`derived`)
+    - [**W4.4**](branches/W-uniform-sparse-support.md) Uniform explicit prime-support tradeoff including rank one (`derived`)
+    - [**W4.5**](branches/W-uniform-sparse-support.md) Elementary prime-power size and exponent restriction (`derived`)
   - [**W5**](branches/W-shifted-factorial-independence.md) Research synthesis and open parity target (`heuristic`)
