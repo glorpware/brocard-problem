@@ -62,6 +62,16 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **A8 cubic gap continuation (A8.71–A8.77).** Two exact methods exclude
+  every index from 10^15+10001 through 10^15+40000, with cubic witness
+  offsets at most 842 and separate ordinary square offsets at most 929.
+  A written quotient-band bound improves the full-decision lift count to
+  O(log n/log log n). The fixed-offset density/trace criterion and a refined
+  analytic cutoff log n >= 5500 await independent hostile review; the prior
+  reviewed cutoff remains 13500. The exact trace and scalar arithmetic
+  certificates are computed, and the standalone Lean draft is unbuilt.
+  [Proofs, checks and limitations](branches/A8-cubic-gap-deepening.md)
+
 - **A cubic factor exclusion family (A8.63–A8.70).** If `n=3q²`, `3∤q`, and
   `n+1` is prime, neither adjacent factor of `n!/4` can be a cube. The proof
   combines Wilson with the classical cubic-residue criterion for 2. For

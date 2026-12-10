@@ -445,3 +445,8 @@ The complete commands, evidence status, source-access record, limitations,
 and independent referee verdict are in
 `docs/research/A8-forced-residue-gap-verification.md` and
 `docs/reviews/A8-forced-residue-gap-referee.md`.
+
+## Follow-up
+
+[A8.71–77: uniform depth, Wilson rank, exact frontier extension and refined analytic tail](A8-cubic-gap-deepening.md).
+The additional ordinary-square certificates on a separate finite interval are not inferred from the cubic subclass.

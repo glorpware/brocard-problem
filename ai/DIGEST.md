@@ -7,7 +7,7 @@ A4 [heuristic] CRT; A4.1 F
 A5 [heuristic] D_n; ai/A.md
 A6 [heuristic] Pell k|6 h; ai/A6.md
 A7 [heuristic]
-A8 [heuristic] ai/A8.65.md
+A8 [heuristic] ai/A8.65.md; ai/A8.71.md (2026-12-10 continuation)
 A9 [heuristic]
 A10 [heuristic]
 A11 [heuristic]

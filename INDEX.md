@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 298 |
 | published | 12 |
 | derived | 224 |
-| computed | 129 |
-| heuristic | 507 |
+| computed | 132 |
+| heuristic | 511 |
 | conjecture | 12 |
 | refuted | 2 |
 | blocked | 21 |
@@ -162,6 +162,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A8.68**](branches/A8-cubic-forced-residue-gap.md) Small forced residues at arbitrary depth for nonfactorial inputs (`derived`)
     - [**A8.69**](branches/A8-cubic-forced-residue-gap.md) Independent forced-residue regressions and false positives (`computed`)
     - [**A8.70**](branches/A8-cubic-forced-residue-gap.md) Lean modular core of the cubic Wilson obstruction (`heuristic`) — Lean: `Brocard.OddCapacity.cubic_wilson_obstruction` (draft)
+    - [**A8.71**](branches/A8-cubic-gap-deepening.md) Uniform exact-decision lifting depth from quotient bands (`heuristic`)
+    - [**A8.72**](branches/A8-cubic-gap-deepening.md) Exact Kummer-rank criterion at every fixed Wilson offset (`heuristic`)
+    - [**A8.73**](branches/A8-cubic-gap-deepening.md) Two exact trace searches through Wilson offset 512 (`computed`)
+    - [**A8.74**](branches/A8-cubic-gap-deepening.md) Fixed-window cubic-only leading asymptotic (`heuristic`)
+    - [**A8.75**](branches/A8-cubic-gap-deepening.md) Dual exact Wilson frontier at thirty thousand additional indices (`computed`)
+    - [**A8.76**](branches/A8-cubic-gap-deepening.md) Refined third-derivative candidate cutoff at log n=5500 (`heuristic`)
+    - [**A8.77**](branches/A8-cubic-gap-deepening.md) Dual exact rational certificate for the proposed 5500 cutoff (`computed`)
   - [**A9**](branches/A-arithmetic.md) Square-cofactor equation n! = s²(x²−1) (`heuristic`)
     - [**A9.1**](branches/A-arithmetic.md) Normalizing a shifted square (`formalized`) — Lean: `Brocard.Stability.normalize_shift` (built)
     - [**A9.2**](branches/A-arithmetic.md) Tripled Pell point (`formalized`) — Lean: `Brocard.Stability.triple_coordinates` (built)

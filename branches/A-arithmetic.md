@@ -4713,3 +4713,15 @@ prime/residue certificates from two methods; the nine old survivors are
 replayed independently. A fresh AI referee passed the written proofs. The
 Lean modular core passed a scoped compile/audit; its registry remains draft
 pending the full project gate. No all-index or unrestricted Brocard conclusion.
+
+## A8.71–77: deeper cubic gap investigation (2026-12-10)
+
+[Proof candidates and exact evidence](A8-cubic-gap-deepening.md).
+The written uniform depth bound is O(log n/log log n); the fixed Wilson
+offset density is classified by an integer trace test. Dual exact searches
+find no trace hits through offset 512 and exclude all 30,000 indices from
+10^15+10001 through 10^15+40000 (cubic offsets at most 842; separate
+ordinary square witnesses at most 929). A tightened analytic argument
+proposes log n >= 5500, supported by two exact rational scalar certificates.
+The four new written deductions await independent hostile review; the
+reviewed tail cutoff remains 13500. No global exclusion is asserted.

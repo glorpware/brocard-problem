@@ -1,0 +1,55 @@
+{
+  "count": 30000,
+  "cubic_unexcluded": [],
+  "max_cubic_indices": [
+    1000000000013675
+  ],
+  "max_cubic_offset": 842,
+  "max_square_indices": [
+    1000000000013820
+  ],
+  "max_square_offset": 929,
+  "max_window": 2048,
+  "prime_count": 905,
+  "prime_sha256": "9db0905eea3f1fe761fdc0769d8c780114d3090a40f2bdd13543fcf0c7dc3c3d",
+  "row_sha256": "b7f384a1b549a4887e8f7537897d2bfa3fb5c08d03d9d2b24b86eb140460ae97",
+  "square_unexcluded": [],
+  "start": 1000000000010001,
+  "statistics": {
+    "1024": {
+      "cubic": 30000,
+      "cubic_only": 0,
+      "square": 30000
+    },
+    "128": {
+      "cubic": 26950,
+      "cubic_only": 1611,
+      "square": 25339
+    },
+    "2048": {
+      "cubic": 30000,
+      "cubic_only": 0,
+      "square": 30000
+    },
+    "256": {
+      "cubic": 29619,
+      "cubic_only": 438,
+      "square": 29181
+    },
+    "32": {
+      "cubic": 13004,
+      "cubic_only": 2015,
+      "square": 10989
+    },
+    "512": {
+      "cubic": 29988,
+      "cubic_only": 26,
+      "square": 29962
+    },
+    "64": {
+      "cubic": 20338,
+      "cubic_only": 2282,
+      "square": 18056
+    }
+  }
+}
