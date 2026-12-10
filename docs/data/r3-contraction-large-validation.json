@@ -1,0 +1,18 @@
+{
+  "contraction_seconds": 4.326505035999617,
+  "first": 100001,
+  "group_counts": [
+    109,
+    1
+  ],
+  "height_bound_bits": 842945,
+  "last": 110142,
+  "multiplier_bits": 1287,
+  "new_successor_rejected": true,
+  "old_integer_seconds": 3.605765258000247,
+  "old_integer_successor_rejected": true,
+  "old_rational_seconds": 4.274025443999562,
+  "old_rational_successor_rejected": true,
+  "prime": 599,
+  "python": "3.13.5"
+}

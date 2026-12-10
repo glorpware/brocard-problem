@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 298 |
 | published | 11 |
 | derived | 221 |
-| computed | 131 |
-| heuristic | 512 |
+| computed | 133 |
+| heuristic | 518 |
 | conjecture | 12 |
 | refuted | 2 |
 | blocked | 21 |
@@ -1044,6 +1044,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.48**](branches/R-binary-interval-depth.md) Ordinary abc gives uniform mass-weighted shortest-vector separation (`heuristic`)
     - [**R3.49**](branches/R-binary-interval-depth.md) Weighted Gram certificate beyond the old all-vector budget (`computed`)
     - [**R3.50**](branches/R-binary-interval-depth.md) Draft scalar weighted mass budget (`heuristic`) — Lean: `Brocard.binary_bad_mass_budget` (draft)
+    - [**R3.51**](branches/R-binary-contraction.md) Anchor-independent signed forms and sorted balanced rounding (`heuristic`)
+    - [**R3.52**](branches/R-binary-contraction.md) Exchange graph and monotone CRT block contraction (`heuristic`)
+    - [**R3.53**](branches/R-binary-contraction.md) Exact contraction separations and complete 401-prefix census (`computed`)
+    - [**R3.54**](branches/R-binary-contraction.md) Exact rounded CRT scale transport and dual nearest-plane discovery (`heuristic`)
+    - [**R3.55**](branches/R-binary-contraction.md) Single 1287-bit multiplier certifies 100001 through 110142 (`computed`)
+    - [**R3.56**](branches/R-binary-contraction.md) Prime-block period vectors obstruct the generic fixed-delta LLL gap route (`heuristic`)
+    - [**R3.57**](branches/R-binary-contraction.md) Direct ordinary-abc gap for the centered exact CRT ellipsoid (`heuristic`)
+    - [**R3.58**](branches/R-binary-contraction.md) Draft scalar centered nonbinary square penalty (`heuristic`) — Lean: `Brocard.binary_centered_square_ge_nine` (draft)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)

@@ -1219,6 +1219,14 @@ INSERT INTO "claims" VALUES('R3.47',47,'Rank-eight obstruction and exact kernel-
 INSERT INTO "claims" VALUES('R3.48',48,'Ordinary abc gives uniform mass-weighted shortest-vector separation','heuristic','Assuming ordinary integer abc, for fixed 1<beta<2 and beta/2<alpha<1, cutoff y comparable to s^alpha, s<=t<=beta*s and maximal power-of-two scale, the minimum nonzero weighted CRT norm divided by W L^2 tends uniformly to infinity. Uses Granville''s fixed squarefree polynomial radical bound; no effective onset or uniform reduction guarantee.','R-binary-interval-depth.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R3.49',49,'Weighted Gram certificate beyond the old all-vector budget','computed','For M(32,19) through 41, maximal scale 2^20, weighted Gram lower bound 17396544/4667 exceeds budget 3424 although an actual nonbinary lattice row has old squared norm 22 <= 23. Two exact matrix methods and a direct bounded-integer-coordinate oracle agree.','R-binary-interval-depth.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R3.50',50,'Draft scalar weighted mass budget','heuristic','Elementary natural-number weighted mass inequality for a set of coordinate magnitudes at least r. Lean draft only, unbuilt and not audited.','R-binary-interval-depth.md','Brocard/Arithmetic/BinaryMassBudget.lean','Brocard.binary_bad_mass_budget','draft',NULL);
+INSERT INTO "claims" VALUES('R3.51',51,'Anchor-independent signed forms and sorted balanced rounding','heuristic','Full signed forms with sum h_i=cJ have the same strict support condition for every anchor: sum positive parts of M h_i-c e_i plus c(H+1)<M. At fixed positive c, rounding upwards the fixed number of largest remainders minimizes that condition; sorting replaces exponential rounding-choice enumeration.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.52',52,'Exchange graph and monotone CRT block contraction','heuristic','Differences of valid unit-exchange forms force equality of two assignment bits. The optimal-rounding exchange graph has one nontrivial component at most, determines the affine hull of all valid forms at fixed c, and transports monotonically under contraction. Any fixed finite multiplier set has an order-independent least closed partition. Full collapse excludes the interval.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.53',53,'Exact contraction separations and complete 401-prefix census','computed','M(50,17) through 66 collapses using 15,15; M(24,23) through 36 using 30,4,1,1. Independent anchored form enumeration agrees with sorted exchange construction, including all anchors and one-multiplier censuses. For first indices 8..80, prime cutoffs 5..min(s,31), exact last excludable endpoint and 1<=cap<=3000, two methods agree: 390 of 401 prefixes fully collapse; 11 stall with no initial exchange.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.54',54,'Exact rounded CRT scale transport and dual nearest-plane discovery','heuristic','A rounded CRT row transports between positive scales T,U preserving standard coefficients (u,-kappa); bases map to bases. Reverse-dual nearest plane uses primal Gram–Schmidt recurrence and only the last row of T B inverse for multiplier extraction. Floating-point reduction is discovery, not proof.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.55',55,'Single 1287-bit multiplier certifies 100001 through 110142','computed','For M(100001,599), one positive multiplier of 1287 bits contracts all 109 blocks. New verifier and two prior integer/rational multiplier verifiers agree on exclusion of 100001..110142, and reject 110143 for this multiplier. Extends the internally certified R3.45 interval by 78 indices, not the global published search.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.56',56,'Prime-block period vectors obstruct the generic fixed-delta LLL gap route','heuristic','Unconditionally, the normalized weighted squared shortest length is at most q_i^2(ell_i/W+1/(4 L^2)) for every nonanchor block. For fixed beta/2<alpha<1 this gives log upper bound O(s^(1-alpha) log s)=o(lattice dimension), too small for the sufficient generic fixed-delta LLL Gram-length guarantee, not a practical failure theorem.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.57',57,'Direct ordinary-abc gap for the centered exact CRT ellipsoid','heuristic','Assuming ordinary abc, fixed beta/2<alpha<1 and cutoff y comparable to s^alpha, the nonzero exact anchored CRT lattice has uniform liminf centered squared distance at least 1+8(1-beta/(2 alpha)); binary points have distance at most 1-ell_0/W+delta. Uses only adjacent-integer abc and bad-bit mass. No effective onset or generic reduction guarantee.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.58',58,'Draft scalar centered nonbinary square penalty','heuristic','For integers u distinct from 0 and 1, (2u-1)^2>=9. Scalar Lean draft, uncompiled and unaudited.','R-binary-contraction.md','Brocard/Arithmetic/BinaryCenteredPenalty.lean','Brocard.binary_centered_square_ge_nine','draft',NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1401,6 +1409,8 @@ INSERT INTO "computations" VALUES(232,'R3.41','M(50,17) through endpoint64 and66
 INSERT INTO "computations" VALUES(233,'R3.45','M(50,17): 50–65, exhaustive initial peeling at 66; M(100001,599): 100001–110064','Exact integer CRT residues and strict height threshold','Independent rational normalized CRT fractions and exact factorial comparisons','Both agree; 2476 signed multipliers across seven anchors at 66 yield no step; next endpoints rejected; known solutions 4,5,7 preserved. docs/data/r3-deep-validation.json','2026-12-10');
 INSERT INTO "computations" VALUES(234,'R3.47','M(24,23), H_36, all c=1..508 and floor/ceil choices','Pruned exact signed-form construction and modular rank check','Direct rounding-choice enumeration and independent enumeration of 512 unitary splits','19 forms, rank 8 of 9, unique possible ray point outside height; least positive root 395267900709928959999. Endpoint 37 and corrupt kernel rejected. docs/data/r3-deep-validation.json','2026-12-10');
 INSERT INTO "computations" VALUES(235,'R3.49','M(32,19), interval 32–41, scale 2^20','Fraction-free weighted Gram determinants','Direct rational Gram–Schmidt and bounded integer-coordinate oracle','Lower bound 17396544/4667 > 3424; only zero in weighted ellipsoid. Old norm 22 <= 23. Singular and modified matrices rejected. docs/data/r3-deep-validation.json','2026-12-10');
+INSERT INTO "computations" VALUES(236,'R3.53','M(50,17) H66; M(24,23) H36; every anchor and eligible c; 401 prefixes at exact last excludable endpoint with 8<=s<=80, prime 5<=y<=min(s,31), 1<=cap<=3000','Sorted full signed forms, optimal exchange stars, exact Legendre blocks and additive CRT minimum roots','Independent exhaustive anchor-based signed-support form enumeration and actual exchange differences, factorial-division blocks and unitary-split CRT minimum roots','Both agree: 390 complete contractions and 11 initial stalls; first demo only repeated c=15 succeeds; second no single c succeeds, four multipliers collapse. Known solutions, damaged certificates, and successor endpoints preserved. docs/data/r3-contraction-validation.json','2026-12-10');
+INSERT INTO "computations" VALUES(237,'R3.55','M(100001,599), interval 100001..110142, successor 110143','New balanced-rounding exact contraction verifier, 109 to 1 in one step','R3.45 exact integer-residue and independent rational-fraction verifiers, maximal height and factorial comparisons','1287-bit positive multiplier; all three accept the interval and reject the successor; old two methods agree on 842945-bit maximal height. docs/data/r3-contraction-large-validation.json','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -2752,6 +2762,23 @@ INSERT INTO "dependencies" VALUES('R3.48','R3.20');
 INSERT INTO "dependencies" VALUES('R3.49','R3.23');
 INSERT INTO "dependencies" VALUES('R3.49','R3.40');
 INSERT INTO "dependencies" VALUES('R3.50','R3.40');
+INSERT INTO "dependencies" VALUES('R3.51','R3.46');
+INSERT INTO "dependencies" VALUES('R3.52','R3.51');
+INSERT INTO "dependencies" VALUES('R3.52','R3.44');
+INSERT INTO "dependencies" VALUES('R3.53','R3.52');
+INSERT INTO "dependencies" VALUES('R3.53','R3.45');
+INSERT INTO "dependencies" VALUES('R3.53','R3.47');
+INSERT INTO "dependencies" VALUES('R3.54','R3.23');
+INSERT INTO "dependencies" VALUES('R3.54','R3.40');
+INSERT INTO "dependencies" VALUES('R3.54','R3.52');
+INSERT INTO "dependencies" VALUES('R3.55','R3.52');
+INSERT INTO "dependencies" VALUES('R3.55','R3.44');
+INSERT INTO "dependencies" VALUES('R3.55','R3.54');
+INSERT INTO "dependencies" VALUES('R3.56','R3.48');
+INSERT INTO "dependencies" VALUES('R3.57','R3.20');
+INSERT INTO "dependencies" VALUES('R3.57','R3.24');
+INSERT INTO "dependencies" VALUES('R3.57','R3.48');
+INSERT INTO "dependencies" VALUES('R3.58','R3.57');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4392,4 +4419,19 @@ INSERT INTO "sources" VALUES(1974,'R3.49','script','scripts/arithmetic/prefix_de
 INSERT INTO "sources" VALUES(1975,'R3.49','dataset','docs/data/r3-deep-certificates.json; docs/data/r3-deep-validation.json','Executed finite evidence',1);
 INSERT INTO "sources" VALUES(1976,'R3.48','paper','Andrew Granville, ABC Allows Us to Count Squarefrees, IMRN 1998(19), 991–1009, DOI 10.1155/S1073792898000592','Corollary 1 p.995; Theorem 5 p.994; https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf',1);
 INSERT INTO "sources" VALUES(1977,'R3.50','script','lean/Brocard/Arithmetic/BinaryMassBudget.lean','Unbuilt scalar proof draft',1);
+INSERT INTO "sources" VALUES(1978,'R3.51','conversation','branches/R-binary-contraction.md','Written proof, exact scope, reproducibility and remaining limitations',1);
+INSERT INTO "sources" VALUES(1979,'R3.52','conversation','branches/R-binary-contraction.md','Written proof, exact scope, reproducibility and remaining limitations',1);
+INSERT INTO "sources" VALUES(1980,'R3.53','conversation','branches/R-binary-contraction.md','Written proof, exact scope, reproducibility and remaining limitations',1);
+INSERT INTO "sources" VALUES(1981,'R3.54','conversation','branches/R-binary-contraction.md','Written proof, exact scope, reproducibility and remaining limitations',1);
+INSERT INTO "sources" VALUES(1982,'R3.55','conversation','branches/R-binary-contraction.md','Written proof, exact scope, reproducibility and remaining limitations',1);
+INSERT INTO "sources" VALUES(1983,'R3.56','conversation','branches/R-binary-contraction.md','Written proof, exact scope, reproducibility and remaining limitations',1);
+INSERT INTO "sources" VALUES(1984,'R3.57','conversation','branches/R-binary-contraction.md','Written proof, exact scope, reproducibility and remaining limitations',1);
+INSERT INTO "sources" VALUES(1985,'R3.58','conversation','branches/R-binary-contraction.md','Written proof, exact scope, reproducibility and remaining limitations',1);
+INSERT INTO "sources" VALUES(1986,'R3.53','script','scripts/arithmetic/prefix_contraction.py','--scan; independent full form census and exact CRT minimum roots',1);
+INSERT INTO "sources" VALUES(1987,'R3.53','dataset','docs/data/r3-contraction-validation.json','Executed finite evidence with exact 11 stalled cases',1);
+INSERT INTO "sources" VALUES(1988,'R3.54','script','scripts/arithmetic/discover_contraction_multiplier.mjs','Scale transport, floating LLL, reverse-dual nearest-plane search; arithmetic run, Node CLI wrapper not executed',1);
+INSERT INTO "sources" VALUES(1989,'R3.55','script','scripts/arithmetic/check_contraction_large.py; scripts/arithmetic/prefix_deep_certificates.py','Three exact verification paths and successor rejection; helper executed',1);
+INSERT INTO "sources" VALUES(1990,'R3.55','dataset','docs/data/r3-contraction-large.json; docs/data/r3-contraction-large-validation.json','1287-bit multiplier and executed exact validation',1);
+INSERT INTO "sources" VALUES(1991,'R3.56','web','Chris Peikert, Lattices in Cryptography, Lecture 2, https://web.eecs.umich.edu/~cpeikert/lic13/lec02.pdf','Lemma 3.2 and Corollary 3.3, p.5; standard Gram-Schmidt length inequality (also proved directly)',1);
+INSERT INTO "sources" VALUES(1992,'R3.58','script','lean/Brocard/Arithmetic/BinaryCenteredPenalty.lean','Unbuilt scalar proof draft',1);
 COMMIT;

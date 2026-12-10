@@ -1,0 +1,182 @@
+{
+  "demonstrations": [
+    {
+      "cap": 1238,
+      "first": 50,
+      "full_forms": 231,
+      "group_counts": [
+        7,
+        4,
+        1
+      ],
+      "last": 66,
+      "least_root": 26998508723024620549155412250921724081787109375,
+      "multipliers": [
+        15,
+        15
+      ],
+      "prime": 17,
+      "single_multiplier_successes": [
+        15
+      ]
+    },
+    {
+      "cap": 508,
+      "first": 24,
+      "full_forms": 19,
+      "group_counts": [
+        9,
+        7,
+        4,
+        2,
+        1
+      ],
+      "last": 36,
+      "least_root": 395267900709928959999,
+      "multipliers": [
+        30,
+        4,
+        1,
+        1
+      ],
+      "prime": 23,
+      "single_multiplier_successes": []
+    }
+  ],
+  "known_solution_controls": [
+    4,
+    5,
+    7
+  ],
+  "scan": {
+    "cases": 401,
+    "complete": 390,
+    "max_rounds": 3,
+    "scope": "8<=s<=80, prime 5<=y<=min(s,31), exact last endpoint t>=s, 1<=cap<=3000",
+    "stalled": 11,
+    "stalled_cases": [
+      {
+        "blocks": 9,
+        "cap": 223,
+        "first": 26,
+        "group_counts": [
+          9
+        ],
+        "last": 40,
+        "least_root": 578852672269683076890624,
+        "prime": 23
+      },
+      {
+        "blocks": 11,
+        "cap": 1166,
+        "first": 31,
+        "group_counts": [
+          11
+        ],
+        "last": 48,
+        "least_root": 1874401269765199073839492890624,
+        "prime": 31
+      },
+      {
+        "blocks": 9,
+        "cap": 287,
+        "first": 32,
+        "group_counts": [
+          9
+        ],
+        "last": 47,
+        "least_root": 293836690161341313119867109375,
+        "prime": 23
+      },
+      {
+        "blocks": 11,
+        "cap": 754,
+        "first": 32,
+        "group_counts": [
+          11
+        ],
+        "last": 50,
+        "least_root": 87443345476373301533081600000000,
+        "prime": 31
+      },
+      {
+        "blocks": 9,
+        "cap": 294,
+        "first": 38,
+        "group_counts": [
+          9
+        ],
+        "last": 56,
+        "least_root": 15464367365699386427838562304000000000,
+        "prime": 23
+      },
+      {
+        "blocks": 11,
+        "cap": 1965,
+        "first": 40,
+        "group_counts": [
+          11
+        ],
+        "last": 62,
+        "least_root": 6612809758512436448157777642127359999999999,
+        "prime": 31
+      },
+      {
+        "blocks": 11,
+        "cap": 1965,
+        "first": 41,
+        "group_counts": [
+          11
+        ],
+        "last": 62,
+        "least_root": 6612809758512436448157777642127359999999999,
+        "prime": 31
+      },
+      {
+        "blocks": 10,
+        "cap": 1267,
+        "first": 45,
+        "group_counts": [
+          10
+        ],
+        "last": 66,
+        "least_root": 25638425551711419768027534289419823281787109375,
+        "prime": 29
+      },
+      {
+        "blocks": 11,
+        "cap": 2195,
+        "first": 48,
+        "group_counts": [
+          11
+        ],
+        "last": 71,
+        "least_root": 507096271625396405235768982053599324405759999999999,
+        "prime": 31
+      },
+      {
+        "blocks": 11,
+        "cap": 1201,
+        "first": 56,
+        "group_counts": [
+          11
+        ],
+        "last": 84,
+        "least_root": 1504698851235502949553975020198328436757315882644739918212890624,
+        "prime": 31
+      },
+      {
+        "blocks": 10,
+        "cap": 703,
+        "first": 65,
+        "group_counts": [
+          10
+        ],
+        "last": 94,
+        "least_root": 5685669329282271814270972808420458309045360954640152133631999999999999999,
+        "prime": 29
+      }
+    ]
+  },
+  "seconds": 5.034679305000282
+}

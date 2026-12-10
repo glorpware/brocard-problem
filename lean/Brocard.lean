@@ -5,6 +5,7 @@ import Brocard.Analytic.ShortIntervalPacking
 import Brocard.Arithmetic.AdaptivePellMassMargin
 import Brocard.Arithmetic.AllProfiles
 import Brocard.Arithmetic.BandMass
+import Brocard.Arithmetic.BinaryCenteredPenalty
 import Brocard.Arithmetic.BinaryIntervalCertificate
 import Brocard.Arithmetic.BinaryMassBudget
 import Brocard.Arithmetic.BinarySquareclassCertificate
