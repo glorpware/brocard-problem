@@ -179,6 +179,7 @@ import Brocard.Geometry.FactorialAbcThreshold
 import Brocard.Geometry.FactorialFreyIdentities
 import Brocard.Geometry.FactorialRadicalMass
 import Brocard.Geometry.FixedPowerGap
+import Brocard.Geometry.FreyTwoIsogenyIdentities
 import Brocard.Geometry.GcdGapFrontier
 import Brocard.Geometry.NearestPowerSquares
 import Brocard.Geometry.PrimorialAbcClassification

@@ -36,7 +36,7 @@ D5 [heuristic] subspace
 E [heuristic] geometry
 E1 [heuristic] abc and Szpiro
 E2 [heuristic] S-unit
-E3 [heuristic] conductor
+E3 [heuristic] ai/E3.md
 E4 [heuristic] hyperell
 E5 [heuristic] norm forms
 E6 [heuristic]

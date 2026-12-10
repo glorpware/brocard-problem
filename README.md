@@ -66,6 +66,20 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Optimal Frey degree-two discriminants (E3.20–E3.24).** The full rational
+  degree-two isogeny component has an exact discriminant maximum. Its structural
+  exponent in `F=4a(a+1)` is `5/2`, `11/4`, or `23/8`, according as the upper
+  factor is nonsquare, square but not fourth power, or fourth power. The prime
+  two changes which quotient maximizes the discriminant at small parameters.
+  The written deductions passed an independent AI referee. Two exact methods
+  agree on 3,530 general Frey models; this is
+  not a new Brocard search. Numerical Szpiro benchmarks remain explicitly
+  conditional, and the Lean algebraic source is unbuilt draft.
+  [Exact formulas and proof](branches/E-frey-two-isogeny-optimality.md) ·
+  [Consequences, evidence and reproduction](docs/research/E3-two-isogeny-verification.md).
+  The complementary `side-frey-two-isogeny-envelope` branch owns the
+  odd-isogeny obstruction and transfer to the full rational isogeny class.
+
 - **Pell plateau exploration closeout (A6.40–63).** The final handoff
   consolidates the independently counted real and imaginary class-number
   families, exact valuation obstructions and general ramified towers.
