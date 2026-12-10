@@ -4,6 +4,10 @@ Three models of n! + 1 = m²: the product of four consecutive integers, the leas
 passes the divisibility, and balanced factorizations of n!/4. Claim statuses are in
 [INDEX.md](../INDEX.md). None of them excludes a further solution.
 
+[R4.6–R4.9: exact block capacity and necessary support in each factor](R-factor-support.md)
+give unconditional restrictions for the balanced-factor model, including a finite
+table checked by two methods.
+
 ## R1 Four consecutive factors
 
 The three known solutions come from one identity.
@@ -61,12 +65,24 @@ Lean: `Brocard.Quartet.probe_second_difference`.
 - R1.7 (heuristic, scripts removed 2026-12-07), R1.8 (unreviewed): for n ≥ 4, modulo n!
   every admissible root comes from the family, so the divisibility tests cannot tell
   members from non-members.
-- R1.9, R1.10 (unreviewed): the extra condition (4m + 5 square, n ≥ 9), and a whole run of
-  related values (n ≥ 24), hold at every prime up to n.
+- R1.10 (unreviewed): a whole run of related values (n ≥ 24) holds at every prime up to n.
 - R1.11 (unreviewed): only products of 2 (adding 1/4) or 4 (adding 1) consecutive numbers
   give such polynomial identities.
 - R1.12 (unreviewed): a new solution inside the family would have t above 10^3000 (Habsieger's bound,
   source not read).
+
+### R1.9 Local tests cannot see the four-factor family
+
+Plain statement: for every n ≥ 9 and every integer m with n! dividing m² − 1,
+the integer 4m + 5 is a square in Z_p for every prime p ≤ n, equivalently
+modulo every positive power of each such prime. The least eventual cutoff is 9.
+
+Proof idea: the primitive affine probe has endpoint squares 9 and 1. R1.16
+shows that its only exceptional odd prime is 3, requiring v₃(n!) ≥ 3;
+this first holds at n = 9. The dyadic condition holds for every odd m.
+At n = 8, m = 40321 is admissible but 4m + 5 ≡ 18 modulo 27 is not a square.
+The written proof passed independent AI review.
+[Full classification, proof and evidence](R-polynomial-local-blindness.md)
 
 ## R2 The least multiplier and exact exponents
 
@@ -252,8 +268,10 @@ inside the factorial; small cases directly.
 
 Lean: `Brocard.RootTransport.composite_step`.
 
-- R3.17 (heuristic, scripts removed 2026-12-07): for N ≤ 110 every candidate path dies
-  within four steps of the anchor, except at the solutions. Nothing says this continues.
+- R3.17 (computed, reproduced and extended): every size-admissible nonsolution
+  candidate dies within four steps through target 137. The first failure is
+  target 138, with anchor 80 and death at 85. The explicit witness has its own
+  Lean statement. [Definitions, proofs and evidence](R-factorial-root-transport.md)
 - R3.18 (unreviewed): where the anchor lies, and what abc would imply.
 
 ## R4 Balanced splits
@@ -270,3 +288,12 @@ Each prime power of n!/4 goes to u or to v; a solution is a split with |v − u|
 - G22: all of this stays far above the width that one unit of gap needs.
 
 [Least roots of factorial prime-power prefixes](R-prime-prefix-roots.md)
+
+
+The separate [I4 study](I4-random-coprime-splits.md) now proves the positive
+analytic limit law, an exact coupling error asymptotic, and a local law for
+positive widths w_n→0 with log(n)/√n=o(w_n). It also proves a discrete
+obstruction at the gap scale and reproduces finite counts only for 4≤n≤64.
+This covers the fixed 0<b<1 part of R4.3 for the normalized variable; it does
+not verify its full b<3/2 range, R4.4–R4.5, the older range to 150, or the
+numerical share 0.239. Those claims retain their existing statuses.

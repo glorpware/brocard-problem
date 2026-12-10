@@ -155,11 +155,29 @@ Proof idea: induction on the list of weights.
 Lean: `Brocard.PrimePartition.sign_fourth`. `sign_second` gives
 the second moment z² + V.
 
-### I4.4, I4.5 (heuristic)
+### I4.4–I4.9 Random split law and its limits
 
-log(v/u)/n converges to a random series with a positive smooth density that is not a bell
-curve (value at 0 about 0.32086, numerically). I4.1 shows the density cannot be used at the
-scale v − u = 1 (G12).
+For uniformly chosen ordered coprime splits, log(v/u)/n converges in mean square
+to the independent-sign series Σₚ εₚ log(p)/(p−1). With the same prime signs
+across n, convergence also holds almost surely. Its density is strictly positive,
+analytic and non-Gaussian (I4.4). The exact common-sign mean-square error is
+asymptotic to (log(2π)−γ) log(n)/n (I4.6).
+
+I4.7 proves a uniform local law for positive widths tending to zero more slowly
+than log(n)/√n. I4.9 proves why such a law cannot reach the unit-gap
+scale: each factor assignment already has mass 2^−π(n), whereas the relevant
+window is much narrower. The plateau window |v−u|≤n has probability exactly
+2^(1−π(n)) times the indicator that n!+1 is a square.
+
+I4.5 reproduces exact counts for every 4≤n≤64 by two integer methods. I4.8
+certifies moment enclosures with two independent arithmetic implementations.
+The older floating-point estimate f(0)≈0.32086 is not certified by this run
+and is not part of the promoted claim. The previously reported counts through
+100 and selected indices through 150 are also outside the reproduced range.
+
+[Statements, proofs and certificates](I4-random-coprime-splits.md)
+
+[Completed research handoff, continuation drafts and archived certificates](../docs/research-I4-final.md).
 
 ## I5 Exact exclusions
 

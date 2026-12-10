@@ -1,0 +1,112 @@
+{
+  "schema": "square-cofactor-scan-v1",
+  "equation": "n! = s^2 (x^2 - 1), s >= 1, x >= 2",
+  "range": {
+    "start": 4,
+    "end": 1000,
+    "count": 997
+  },
+  "direct_divisor_range": {
+    "start": 4,
+    "end": 50
+  },
+  "algorithms": {
+    "quadratic_irrational_cf_and_unit_powers": {
+      "convergent_steps": 1007032,
+      "result_sha256": "456183df589bcb47ce2efd86e18e4840b4ad1956479e04455d19f6e0a09eae98"
+    },
+    "rational_bracket_euclidean_cf": {
+      "convergent_steps": 1007101,
+      "result_sha256": "456183df589bcb47ce2efd86e18e4840b4ad1956479e04455d19f6e0a09eae98"
+    },
+    "direct_square_divisors": {
+      "result_sha256": "3ad22e85a14f608eefbee8fe796e9a11886b4d244a230f737c89c3c7f529d0e6"
+    }
+  },
+  "independence_scope": "The two full-range arithmetic algorithms share Pell-convergent completeness. The direct square-divisor prefix does not use Pell theory.",
+  "solution_count": 16,
+  "nonempty_index_count": 14,
+  "maximum_solutions_at_one_index": 2,
+  "solutions": [
+    {
+      "n": 4,
+      "s": 1,
+      "x": 5
+    },
+    {
+      "n": 5,
+      "s": 1,
+      "x": 11
+    },
+    {
+      "n": 6,
+      "s": 3,
+      "x": 9
+    },
+    {
+      "n": 7,
+      "s": 1,
+      "x": 71
+    },
+    {
+      "n": 7,
+      "s": 12,
+      "x": 6
+    },
+    {
+      "n": 10,
+      "s": 15,
+      "x": 127
+    },
+    {
+      "n": 10,
+      "s": 240,
+      "x": 8
+    },
+    {
+      "n": 11,
+      "s": 18,
+      "x": 351
+    },
+    {
+      "n": 12,
+      "s": 288,
+      "x": 76
+    },
+    {
+      "n": 13,
+      "s": 288,
+      "x": 274
+    },
+    {
+      "n": 14,
+      "s": 420,
+      "x": 703
+    },
+    {
+      "n": 17,
+      "s": 10080,
+      "x": 1871
+    },
+    {
+      "n": 18,
+      "s": 181440,
+      "x": 441
+    },
+    {
+      "n": 22,
+      "s": 3991680,
+      "x": 8399
+    },
+    {
+      "n": 26,
+      "s": 31135104000,
+      "x": 645
+    },
+    {
+      "n": 27,
+      "s": 2668723200,
+      "x": 39101
+    }
+  ]
+}

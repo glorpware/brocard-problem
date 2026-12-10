@@ -557,3 +557,11 @@ Chebyshev-factorial equations as hyperelliptic curves (E4, see A6.3); norm forms
 Takeda 2021).
 
 [Unit-generated factorial orders and class numbers](E-factorial-orders.md)
+
+
+## Constructive factorial divisibility on a fixed elliptic curve
+
+[E6](E-factorial-elliptic-denominators.md) follows up E1.21 with exact denominator
+periods, explicit constructions, unconditional height bounds for every primitive
+tuple in the fixed coupled-square system, and a perfect-power denominator
+finiteness corollary. The general abc-based binary-form statements are separate.

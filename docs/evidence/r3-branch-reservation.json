@@ -1,0 +1,209 @@
+{
+  "repository": "glorpware/brocard-problem",
+  "date": "2026-12-09",
+  "research_branch": "research/R3-factorial-root-transport",
+  "base_commit": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d",
+  "reservation": "Remote branch was created at the base commit before research source edits; it remained at the base at the final pre-publication check.",
+  "scope": "Factorial-index canonical root transport, size-bounded anchor candidate lifetimes, and the first failure of the four-step pattern.",
+  "scope_exclusion": "Existing conditional-brocard-synthesis R3.19–R3.24 cover prime-prefix roots and abc interval scales. New IDs on this branch start at R3.25. R3.27 is explicitly a supporting formalization of the existing abc inequality.",
+  "initial_observed_heads": [
+    {
+      "branch": "main",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "paper-digests",
+      "sha": "ec78b7bd03829ee729158e4c18e444ac9a5b1420"
+    },
+    {
+      "branch": "research/A6-pell-index-restriction",
+      "sha": "6096bee1ba33b49d98ec864af4392433a5b8360f"
+    },
+    {
+      "branch": "research/A8-cubic-factor-capacity",
+      "sha": "a69d115c15b741573619862a841466e75aecb249"
+    },
+    {
+      "branch": "research/A9-square-cofactor-packing",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/A10-exceptional-prime-lifting",
+      "sha": "014f805ef7dd139e18d335f79b734d40868b0d84"
+    },
+    {
+      "branch": "research/A11-dyadic-squarefree-correlations",
+      "sha": "93f1b77d2d55f3fe7b397e44d9268121449f2cc0"
+    },
+    {
+      "branch": "research/B8-weighted-kernel-support",
+      "sha": "25026c71c70cfae2f21c553752a9b532e4481c23"
+    },
+    {
+      "branch": "research/C5-short-interval-counts",
+      "sha": "1a332cdfe342acc1a8a220193a231bfd2418d3df"
+    },
+    {
+      "branch": "research/E1-explicit-abc-classification",
+      "sha": "073d6d49c3f56f76bd5374619e9282ff9e1842a3"
+    },
+    {
+      "branch": "research/H3-certified-even-products",
+      "sha": "18cb995386281374b19ff3e448763d9c64f92b17"
+    },
+    {
+      "branch": "research/I3-correlated-wilson-windows",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/I4-random-coprime-split-law",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/J7-generalized-integer-shifts",
+      "sha": "23209bf646c2d3f0a1f778d701b48412661f7235"
+    },
+    {
+      "branch": "research/K4-factorial-log-discrepancy",
+      "sha": "0eafeeb63cc5bf5734daf06995237bab90ac662b"
+    },
+    {
+      "branch": "research/M4-smooth-base-classification",
+      "sha": "899c7f6e1f0c52a3958808ef68821e5f8c1c8953"
+    },
+    {
+      "branch": "research/P4-certified-factorial-sieve",
+      "sha": "cbd5af9c272dbba2cf2846729d0ca4223560c5d8"
+    },
+    {
+      "branch": "research/R1-polynomial-local-blindness",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/R3-factorial-root-transport",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/T-cross-field-connections",
+      "sha": "7161d82f81a2bc6177ba3fa4556d2cb30a7a918f"
+    },
+    {
+      "branch": "research/abc-radical-gap-profile",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/conditional-brocard-synthesis",
+      "sha": "27fe0a1131e91caef47fa7b895d0d5380969e3ec"
+    },
+    {
+      "branch": "research/independent-paths-2026-12-09",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    }
+  ],
+  "later_observed_heads": [
+    {
+      "branch": "main",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "paper-digests",
+      "sha": "ec78b7bd03829ee729158e4c18e444ac9a5b1420"
+    },
+    {
+      "branch": "research/A6-pell-index-restriction",
+      "sha": "6096bee1ba33b49d98ec864af4392433a5b8360f"
+    },
+    {
+      "branch": "research/A8-cubic-factor-capacity",
+      "sha": "a69d115c15b741573619862a841466e75aecb249"
+    },
+    {
+      "branch": "research/A9-square-cofactor-packing",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/A10-exceptional-prime-lifting",
+      "sha": "014f805ef7dd139e18d335f79b734d40868b0d84"
+    },
+    {
+      "branch": "research/A11-dyadic-squarefree-correlations",
+      "sha": "93f1b77d2d55f3fe7b397e44d9268121449f2cc0"
+    },
+    {
+      "branch": "research/B8-weighted-kernel-support",
+      "sha": "25026c71c70cfae2f21c553752a9b532e4481c23"
+    },
+    {
+      "branch": "research/C5-short-interval-counts",
+      "sha": "1a332cdfe342acc1a8a220193a231bfd2418d3df"
+    },
+    {
+      "branch": "research/E1-explicit-abc-classification",
+      "sha": "073d6d49c3f56f76bd5374619e9282ff9e1842a3"
+    },
+    {
+      "branch": "research/E6-factorial-elliptic-denominators",
+      "sha": "87251313a340492930107f13e89ec7480fbcdcf8"
+    },
+    {
+      "branch": "research/H3-certified-even-products",
+      "sha": "18cb995386281374b19ff3e448763d9c64f92b17"
+    },
+    {
+      "branch": "research/I3-correlated-wilson-windows",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/I4-random-coprime-split-law",
+      "sha": "8d48a17725817c8266d0c225bf225751458cbe76"
+    },
+    {
+      "branch": "research/J7-generalized-integer-shifts",
+      "sha": "23209bf646c2d3f0a1f778d701b48412661f7235"
+    },
+    {
+      "branch": "research/K4-factorial-log-discrepancy",
+      "sha": "0eafeeb63cc5bf5734daf06995237bab90ac662b"
+    },
+    {
+      "branch": "research/M4-smooth-base-classification",
+      "sha": "899c7f6e1f0c52a3958808ef68821e5f8c1c8953"
+    },
+    {
+      "branch": "research/N4-factorial-gcd-spectrum",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/P4-certified-factorial-sieve",
+      "sha": "cbd5af9c272dbba2cf2846729d0ca4223560c5d8"
+    },
+    {
+      "branch": "research/R1-polynomial-local-blindness",
+      "sha": "55e49e8347db143f51551d74547a7d47cdb34fc2"
+    },
+    {
+      "branch": "research/R3-factorial-root-transport",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/T-cross-field-connections",
+      "sha": "7161d82f81a2bc6177ba3fa4556d2cb30a7a918f"
+    },
+    {
+      "branch": "research/abc-radical-gap-profile",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "branch": "research/conditional-brocard-synthesis",
+      "sha": "27fe0a1131e91caef47fa7b895d0d5380969e3ec"
+    },
+    {
+      "branch": "research/independent-paths-2026-12-09",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    }
+  ],
+  "later_shared_file_checks": {
+    "research/I4-random-coprime-split-law": "R3 Lifting roots section equals base main byte-for-byte.",
+    "research/R1-polynomial-local-blindness": "R3 Lifting roots section equals base main byte-for-byte."
+  }
+}

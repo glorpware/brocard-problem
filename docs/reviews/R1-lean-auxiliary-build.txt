@@ -1,0 +1,32 @@
+R1 auxiliary Lean verification attempt — 2026-12-09
+
+Source: lean/PolynomialLocalBlindness.lean
+Source SHA-256: ab0a6f7b7a47341c56c42bd8a7269c66c2b9b6965df57c08ab3c624258cc399b
+Pinned toolchain: leanprover/lean4:v4.24.0
+Lean version: Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib commit: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Command (from lean/): lake env lean PolynomialLocalBlindness.lean
+Timeout: 45 seconds
+No further cache/download command was run for this attempt.
+Scope: six auxiliary algebraic declarations; not R1.13–R1.16.
+
+Exit status: 1
+
+STDOUT
+PolynomialLocalBlindness.lean:1:0: error: unknown module prefix 'Mathlib'
+
+No directory 'Mathlib' or file 'Mathlib.olean' in the search path entries:
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/Cli/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/batteries/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/Qq/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/aesop/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/importGraph/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/plausible/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/build_cache/r1-lake/packages/mathlib/.lake/build/lib/lean
+/workspace/scratch/8feae6bf1b57/brocard-problem-exploration/lean/.lake/build/lib/lean
+/home/agent/.cache/ws/brocard-r1-8feae6bf1b57/elan/toolchains/leanprover--lean4---v4.24.0/lib/lean
+/home/agent/.cache/ws/brocard-r1-8feae6bf1b57/elan/toolchains/leanprover--lean4---v4.24.0/lib/lean
+
+STDERR

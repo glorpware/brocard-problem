@@ -1,0 +1,90 @@
+{
+  "canonical_rows_format": "ASCII p,q\\n; ascending p; no header",
+  "canonical_rows_sha256": "32ce898b7713a073574a221728c9d70e798e57e54a07d8908a7843ac1d520098",
+  "claims": [
+    "A10.41",
+    "A10.42",
+    "A10.43"
+  ],
+  "direct_integer_windows_n_below_32": [
+    [
+      5,
+      11,
+      3,
+      2
+    ]
+  ],
+  "exceptions_q_ge_p": [
+    [
+      5,
+      13
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      13,
+      37
+    ]
+  ],
+  "independent_rows_agree": true,
+  "largest_least_witness": 137,
+  "least_witness_histogram": {
+    "7": 543,
+    "11": 548,
+    "13": 373,
+    "17": 456,
+    "19": 311,
+    "23": 252,
+    "29": 175,
+    "31": 141,
+    "37": 94,
+    "41": 105,
+    "43": 77,
+    "47": 58,
+    "53": 32,
+    "59": 35,
+    "61": 25,
+    "67": 21,
+    "71": 10,
+    "73": 7,
+    "79": 8,
+    "83": 7,
+    "89": 4,
+    "97": 5,
+    "103": 1,
+    "107": 3,
+    "137": 1
+  },
+  "method_a": "Eratosthenes primality and Euler quadratic characters",
+  "method_a_source_sha256": "3511b98dde87a6b3857505ff53341e1f80b94ecca75505c05187e70fbcf4b90f",
+  "method_b": "trial-division primality and explicit square-residue sets",
+  "method_b_source_sha256": "d8cc9fec2ffca2f567cc394da09a101ed50613185b78044e32540047d4ec0bc2",
+  "prime_count": 3292,
+  "prime_limit_inclusive": 65535,
+  "prime_residues_mod_8": [
+    5,
+    7
+  ],
+  "scalar_certificate": {
+    "Q_at_log_upper_bound": "46337/200",
+    "Q_coefficients_constant_first": [
+      "22",
+      "1769/192",
+      "163/192"
+    ],
+    "cutoff": 65536,
+    "endpoint_margin": "4863/200",
+    "half_Q_minus_derivative_coefficients": [
+      "343/192",
+      "1117/384",
+      "163/384"
+    ],
+    "log_cutoff_upper_bound": "56/5",
+    "scope": "exact rational arithmetic only; logarithmic bounds are proved in prose",
+    "sqrt_cutoff": 256
+  },
+  "scope": "finite prime-only scan; analytic and GRH claims are separate",
+  "witness_limit_inclusive": 1000
+}

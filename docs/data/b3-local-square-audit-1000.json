@@ -1,0 +1,2218 @@
+{
+  "schema_version": 1,
+  "repository_base_commit": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+  "range": [
+    8,
+    1000
+  ],
+  "counts": {
+    "pairs": 72576,
+    "zero_residues": 268,
+    "valuation_one": 266,
+    "even_valuation_unit_nonsquare": 1
+  },
+  "survivors": {
+    "prime": [
+      12,
+      14,
+      15,
+      23
+    ],
+    "prime_square": [
+      12,
+      15,
+      23
+    ],
+    "all_prime_powers": [
+      12,
+      15,
+      23
+    ]
+  },
+  "integer_square_indices": [],
+  "profile_rows_sha256": "224101cc29ebb40d52f68d9248393c6ef88c73655edf474709b0b91559e2fc61",
+  "zero_rows": [
+    {
+      "n": 10,
+      "p": 11,
+      "valuation": 1,
+      "unit": 1,
+      "local_square": false
+    },
+    {
+      "n": 12,
+      "p": 13,
+      "valuation": 2,
+      "unit": 4,
+      "local_square": true
+    },
+    {
+      "n": 14,
+      "p": 23,
+      "valuation": 1,
+      "unit": 1,
+      "local_square": false
+    },
+    {
+      "n": 16,
+      "p": 17,
+      "valuation": 1,
+      "unit": 5,
+      "local_square": false
+    },
+    {
+      "n": 18,
+      "p": 19,
+      "valuation": 1,
+      "unit": 2,
+      "local_square": false
+    },
+    {
+      "n": 18,
+      "p": 23,
+      "valuation": 1,
+      "unit": 5,
+      "local_square": false
+    },
+    {
+      "n": 18,
+      "p": 29,
+      "valuation": 1,
+      "unit": 19,
+      "local_square": false
+    },
+    {
+      "n": 22,
+      "p": 23,
+      "valuation": 1,
+      "unit": 8,
+      "local_square": false
+    },
+    {
+      "n": 28,
+      "p": 29,
+      "valuation": 1,
+      "unit": 18,
+      "local_square": false
+    },
+    {
+      "n": 30,
+      "p": 31,
+      "valuation": 1,
+      "unit": 19,
+      "local_square": false
+    },
+    {
+      "n": 36,
+      "p": 37,
+      "valuation": 1,
+      "unit": 7,
+      "local_square": false
+    },
+    {
+      "n": 40,
+      "p": 41,
+      "valuation": 1,
+      "unit": 16,
+      "local_square": false
+    },
+    {
+      "n": 40,
+      "p": 59,
+      "valuation": 1,
+      "unit": 56,
+      "local_square": false
+    },
+    {
+      "n": 42,
+      "p": 43,
+      "valuation": 1,
+      "unit": 13,
+      "local_square": false
+    },
+    {
+      "n": 43,
+      "p": 59,
+      "valuation": 1,
+      "unit": 40,
+      "local_square": false
+    },
+    {
+      "n": 46,
+      "p": 47,
+      "valuation": 1,
+      "unit": 6,
+      "local_square": false
+    },
+    {
+      "n": 51,
+      "p": 71,
+      "valuation": 1,
+      "unit": 40,
+      "local_square": false
+    },
+    {
+      "n": 52,
+      "p": 53,
+      "valuation": 1,
+      "unit": 34,
+      "local_square": false
+    },
+    {
+      "n": 55,
+      "p": 79,
+      "valuation": 1,
+      "unit": 14,
+      "local_square": false
+    },
+    {
+      "n": 58,
+      "p": 59,
+      "valuation": 1,
+      "unit": 27,
+      "local_square": false
+    },
+    {
+      "n": 60,
+      "p": 61,
+      "valuation": 1,
+      "unit": 56,
+      "local_square": false
+    },
+    {
+      "n": 61,
+      "p": 71,
+      "valuation": 1,
+      "unit": 57,
+      "local_square": false
+    },
+    {
+      "n": 63,
+      "p": 71,
+      "valuation": 1,
+      "unit": 2,
+      "local_square": false
+    },
+    {
+      "n": 66,
+      "p": 67,
+      "valuation": 1,
+      "unit": 12,
+      "local_square": false
+    },
+    {
+      "n": 69,
+      "p": 83,
+      "valuation": 1,
+      "unit": 63,
+      "local_square": false
+    },
+    {
+      "n": 70,
+      "p": 71,
+      "valuation": 1,
+      "unit": 69,
+      "local_square": false
+    },
+    {
+      "n": 72,
+      "p": 73,
+      "valuation": 1,
+      "unit": 11,
+      "local_square": false
+    },
+    {
+      "n": 78,
+      "p": 79,
+      "valuation": 1,
+      "unit": 73,
+      "local_square": false
+    },
+    {
+      "n": 82,
+      "p": 83,
+      "valuation": 1,
+      "unit": 20,
+      "local_square": false
+    },
+    {
+      "n": 86,
+      "p": 109,
+      "valuation": 1,
+      "unit": 62,
+      "local_square": false
+    },
+    {
+      "n": 88,
+      "p": 89,
+      "valuation": 1,
+      "unit": 70,
+      "local_square": false
+    },
+    {
+      "n": 96,
+      "p": 97,
+      "valuation": 1,
+      "unit": 70,
+      "local_square": false
+    },
+    {
+      "n": 100,
+      "p": 101,
+      "valuation": 1,
+      "unit": 72,
+      "local_square": false
+    },
+    {
+      "n": 101,
+      "p": 137,
+      "valuation": 1,
+      "unit": 27,
+      "local_square": false
+    },
+    {
+      "n": 102,
+      "p": 103,
+      "valuation": 1,
+      "unit": 57,
+      "local_square": false
+    },
+    {
+      "n": 102,
+      "p": 193,
+      "valuation": 1,
+      "unit": 37,
+      "local_square": false
+    },
+    {
+      "n": 106,
+      "p": 107,
+      "valuation": 1,
+      "unit": 1,
+      "local_square": false
+    },
+    {
+      "n": 108,
+      "p": 109,
+      "valuation": 1,
+      "unit": 30,
+      "local_square": false
+    },
+    {
+      "n": 112,
+      "p": 113,
+      "valuation": 1,
+      "unit": 95,
+      "local_square": false
+    },
+    {
+      "n": 126,
+      "p": 127,
+      "valuation": 1,
+      "unit": 71,
+      "local_square": false
+    },
+    {
+      "n": 130,
+      "p": 131,
+      "valuation": 1,
+      "unit": 119,
+      "local_square": false
+    },
+    {
+      "n": 136,
+      "p": 137,
+      "valuation": 1,
+      "unit": 56,
+      "local_square": false
+    },
+    {
+      "n": 138,
+      "p": 139,
+      "valuation": 1,
+      "unit": 67,
+      "local_square": false
+    },
+    {
+      "n": 144,
+      "p": 227,
+      "valuation": 1,
+      "unit": 188,
+      "local_square": false
+    },
+    {
+      "n": 148,
+      "p": 149,
+      "valuation": 1,
+      "unit": 94,
+      "local_square": false
+    },
+    {
+      "n": 150,
+      "p": 151,
+      "valuation": 1,
+      "unit": 86,
+      "local_square": false
+    },
+    {
+      "n": 153,
+      "p": 251,
+      "valuation": 1,
+      "unit": 103,
+      "local_square": false
+    },
+    {
+      "n": 156,
+      "p": 157,
+      "valuation": 1,
+      "unit": 151,
+      "local_square": false
+    },
+    {
+      "n": 162,
+      "p": 163,
+      "valuation": 1,
+      "unit": 108,
+      "local_square": false
+    },
+    {
+      "n": 165,
+      "p": 227,
+      "valuation": 1,
+      "unit": 193,
+      "local_square": false
+    },
+    {
+      "n": 166,
+      "p": 167,
+      "valuation": 1,
+      "unit": 21,
+      "local_square": false
+    },
+    {
+      "n": 172,
+      "p": 173,
+      "valuation": 1,
+      "unit": 106,
+      "local_square": false
+    },
+    {
+      "n": 177,
+      "p": 271,
+      "valuation": 1,
+      "unit": 216,
+      "local_square": false
+    },
+    {
+      "n": 178,
+      "p": 179,
+      "valuation": 1,
+      "unit": 48,
+      "local_square": false
+    },
+    {
+      "n": 180,
+      "p": 181,
+      "valuation": 1,
+      "unit": 72,
+      "local_square": false
+    },
+    {
+      "n": 190,
+      "p": 191,
+      "valuation": 1,
+      "unit": 159,
+      "local_square": false
+    },
+    {
+      "n": 192,
+      "p": 193,
+      "valuation": 1,
+      "unit": 35,
+      "local_square": false
+    },
+    {
+      "n": 196,
+      "p": 197,
+      "valuation": 1,
+      "unit": 147,
+      "local_square": false
+    },
+    {
+      "n": 198,
+      "p": 199,
+      "valuation": 1,
+      "unit": 118,
+      "local_square": false
+    },
+    {
+      "n": 198,
+      "p": 389,
+      "valuation": 1,
+      "unit": 207,
+      "local_square": false
+    },
+    {
+      "n": 210,
+      "p": 211,
+      "valuation": 1,
+      "unit": 173,
+      "local_square": false
+    },
+    {
+      "n": 210,
+      "p": 239,
+      "valuation": 1,
+      "unit": 50,
+      "local_square": false
+    },
+    {
+      "n": 217,
+      "p": 293,
+      "valuation": 1,
+      "unit": 80,
+      "local_square": false
+    },
+    {
+      "n": 220,
+      "p": 311,
+      "valuation": 1,
+      "unit": 55,
+      "local_square": false
+    },
+    {
+      "n": 222,
+      "p": 223,
+      "valuation": 1,
+      "unit": 180,
+      "local_square": false
+    },
+    {
+      "n": 222,
+      "p": 397,
+      "valuation": 1,
+      "unit": 71,
+      "local_square": false
+    },
+    {
+      "n": 225,
+      "p": 257,
+      "valuation": 1,
+      "unit": 193,
+      "local_square": false
+    },
+    {
+      "n": 225,
+      "p": 317,
+      "valuation": 1,
+      "unit": 258,
+      "local_square": false
+    },
+    {
+      "n": 226,
+      "p": 227,
+      "valuation": 1,
+      "unit": 113,
+      "local_square": false
+    },
+    {
+      "n": 227,
+      "p": 401,
+      "valuation": 1,
+      "unit": 397,
+      "local_square": false
+    },
+    {
+      "n": 228,
+      "p": 229,
+      "valuation": 1,
+      "unit": 131,
+      "local_square": false
+    },
+    {
+      "n": 230,
+      "p": 389,
+      "valuation": 1,
+      "unit": 35,
+      "local_square": false
+    },
+    {
+      "n": 232,
+      "p": 233,
+      "valuation": 1,
+      "unit": 169,
+      "local_square": false
+    },
+    {
+      "n": 238,
+      "p": 239,
+      "valuation": 1,
+      "unit": 107,
+      "local_square": false
+    },
+    {
+      "n": 240,
+      "p": 241,
+      "valuation": 1,
+      "unit": 196,
+      "local_square": false
+    },
+    {
+      "n": 243,
+      "p": 307,
+      "valuation": 1,
+      "unit": 139,
+      "local_square": false
+    },
+    {
+      "n": 247,
+      "p": 293,
+      "valuation": 1,
+      "unit": 239,
+      "local_square": false
+    },
+    {
+      "n": 250,
+      "p": 251,
+      "valuation": 1,
+      "unit": 214,
+      "local_square": false
+    },
+    {
+      "n": 252,
+      "p": 307,
+      "valuation": 1,
+      "unit": 58,
+      "local_square": false
+    },
+    {
+      "n": 256,
+      "p": 257,
+      "valuation": 1,
+      "unit": 177,
+      "local_square": false
+    },
+    {
+      "n": 259,
+      "p": 269,
+      "valuation": 1,
+      "unit": 189,
+      "local_square": false
+    },
+    {
+      "n": 262,
+      "p": 263,
+      "valuation": 1,
+      "unit": 73,
+      "local_square": false
+    },
+    {
+      "n": 268,
+      "p": 269,
+      "valuation": 1,
+      "unit": 121,
+      "local_square": false
+    },
+    {
+      "n": 270,
+      "p": 271,
+      "valuation": 1,
+      "unit": 170,
+      "local_square": false
+    },
+    {
+      "n": 276,
+      "p": 277,
+      "valuation": 1,
+      "unit": 25,
+      "local_square": false
+    },
+    {
+      "n": 280,
+      "p": 281,
+      "valuation": 1,
+      "unit": 277,
+      "local_square": false
+    },
+    {
+      "n": 282,
+      "p": 283,
+      "valuation": 1,
+      "unit": 164,
+      "local_square": false
+    },
+    {
+      "n": 282,
+      "p": 503,
+      "valuation": 1,
+      "unit": 57,
+      "local_square": false
+    },
+    {
+      "n": 290,
+      "p": 467,
+      "valuation": 1,
+      "unit": 222,
+      "local_square": false
+    },
+    {
+      "n": 292,
+      "p": 293,
+      "valuation": 1,
+      "unit": 231,
+      "local_square": false
+    },
+    {
+      "n": 297,
+      "p": 383,
+      "valuation": 1,
+      "unit": 34,
+      "local_square": false
+    },
+    {
+      "n": 300,
+      "p": 461,
+      "valuation": 1,
+      "unit": 353,
+      "local_square": false
+    },
+    {
+      "n": 303,
+      "p": 397,
+      "valuation": 1,
+      "unit": 360,
+      "local_square": false
+    },
+    {
+      "n": 306,
+      "p": 307,
+      "valuation": 1,
+      "unit": 271,
+      "local_square": false
+    },
+    {
+      "n": 310,
+      "p": 311,
+      "valuation": 1,
+      "unit": 259,
+      "local_square": false
+    },
+    {
+      "n": 311,
+      "p": 463,
+      "valuation": 1,
+      "unit": 315,
+      "local_square": false
+    },
+    {
+      "n": 312,
+      "p": 313,
+      "valuation": 1,
+      "unit": 288,
+      "local_square": false
+    },
+    {
+      "n": 316,
+      "p": 317,
+      "valuation": 1,
+      "unit": 110,
+      "local_square": false
+    },
+    {
+      "n": 316,
+      "p": 419,
+      "valuation": 1,
+      "unit": 319,
+      "local_square": false
+    },
+    {
+      "n": 324,
+      "p": 619,
+      "valuation": 1,
+      "unit": 520,
+      "local_square": false
+    },
+    {
+      "n": 327,
+      "p": 599,
+      "valuation": 1,
+      "unit": 282,
+      "local_square": false
+    },
+    {
+      "n": 330,
+      "p": 331,
+      "valuation": 1,
+      "unit": 164,
+      "local_square": false
+    },
+    {
+      "n": 334,
+      "p": 607,
+      "valuation": 1,
+      "unit": 594,
+      "local_square": false
+    },
+    {
+      "n": 336,
+      "p": 337,
+      "valuation": 1,
+      "unit": 41,
+      "local_square": false
+    },
+    {
+      "n": 343,
+      "p": 379,
+      "valuation": 1,
+      "unit": 306,
+      "local_square": false
+    },
+    {
+      "n": 346,
+      "p": 347,
+      "valuation": 1,
+      "unit": 235,
+      "local_square": false
+    },
+    {
+      "n": 348,
+      "p": 349,
+      "valuation": 1,
+      "unit": 8,
+      "local_square": false
+    },
+    {
+      "n": 352,
+      "p": 353,
+      "valuation": 1,
+      "unit": 151,
+      "local_square": false
+    },
+    {
+      "n": 358,
+      "p": 359,
+      "valuation": 1,
+      "unit": 184,
+      "local_square": false
+    },
+    {
+      "n": 359,
+      "p": 709,
+      "valuation": 1,
+      "unit": 509,
+      "local_square": false
+    },
+    {
+      "n": 360,
+      "p": 571,
+      "valuation": 1,
+      "unit": 54,
+      "local_square": false
+    },
+    {
+      "n": 361,
+      "p": 673,
+      "valuation": 1,
+      "unit": 16,
+      "local_square": false
+    },
+    {
+      "n": 366,
+      "p": 367,
+      "valuation": 1,
+      "unit": 100,
+      "local_square": false
+    },
+    {
+      "n": 366,
+      "p": 431,
+      "valuation": 1,
+      "unit": 102,
+      "local_square": false
+    },
+    {
+      "n": 370,
+      "p": 503,
+      "valuation": 1,
+      "unit": 27,
+      "local_square": false
+    },
+    {
+      "n": 372,
+      "p": 373,
+      "valuation": 1,
+      "unit": 224,
+      "local_square": false
+    },
+    {
+      "n": 375,
+      "p": 401,
+      "valuation": 1,
+      "unit": 72,
+      "local_square": false
+    },
+    {
+      "n": 377,
+      "p": 569,
+      "valuation": 1,
+      "unit": 565,
+      "local_square": false
+    },
+    {
+      "n": 378,
+      "p": 379,
+      "valuation": 1,
+      "unit": 133,
+      "local_square": false
+    },
+    {
+      "n": 382,
+      "p": 383,
+      "valuation": 1,
+      "unit": 122,
+      "local_square": false
+    },
+    {
+      "n": 383,
+      "p": 613,
+      "valuation": 1,
+      "unit": 253,
+      "local_square": false
+    },
+    {
+      "n": 388,
+      "p": 389,
+      "valuation": 1,
+      "unit": 234,
+      "local_square": false
+    },
+    {
+      "n": 395,
+      "p": 563,
+      "valuation": 1,
+      "unit": 365,
+      "local_square": false
+    },
+    {
+      "n": 396,
+      "p": 397,
+      "valuation": 1,
+      "unit": 219,
+      "local_square": false
+    },
+    {
+      "n": 400,
+      "p": 401,
+      "valuation": 1,
+      "unit": 235,
+      "local_square": false
+    },
+    {
+      "n": 400,
+      "p": 499,
+      "valuation": 1,
+      "unit": 491,
+      "local_square": false
+    },
+    {
+      "n": 408,
+      "p": 409,
+      "valuation": 1,
+      "unit": 151,
+      "local_square": false
+    },
+    {
+      "n": 410,
+      "p": 467,
+      "valuation": 1,
+      "unit": 185,
+      "local_square": false
+    },
+    {
+      "n": 418,
+      "p": 419,
+      "valuation": 1,
+      "unit": 375,
+      "local_square": false
+    },
+    {
+      "n": 420,
+      "p": 421,
+      "valuation": 1,
+      "unit": 7,
+      "local_square": false
+    },
+    {
+      "n": 426,
+      "p": 577,
+      "valuation": 1,
+      "unit": 418,
+      "local_square": false
+    },
+    {
+      "n": 430,
+      "p": 431,
+      "valuation": 1,
+      "unit": 392,
+      "local_square": false
+    },
+    {
+      "n": 432,
+      "p": 433,
+      "valuation": 1,
+      "unit": 371,
+      "local_square": false
+    },
+    {
+      "n": 438,
+      "p": 439,
+      "valuation": 1,
+      "unit": 375,
+      "local_square": false
+    },
+    {
+      "n": 442,
+      "p": 443,
+      "valuation": 1,
+      "unit": 149,
+      "local_square": false
+    },
+    {
+      "n": 442,
+      "p": 521,
+      "valuation": 1,
+      "unit": 37,
+      "local_square": false
+    },
+    {
+      "n": 444,
+      "p": 673,
+      "valuation": 1,
+      "unit": 72,
+      "local_square": false
+    },
+    {
+      "n": 448,
+      "p": 449,
+      "valuation": 1,
+      "unit": 412,
+      "local_square": false
+    },
+    {
+      "n": 450,
+      "p": 727,
+      "valuation": 1,
+      "unit": 443,
+      "local_square": false
+    },
+    {
+      "n": 456,
+      "p": 457,
+      "valuation": 1,
+      "unit": 246,
+      "local_square": false
+    },
+    {
+      "n": 456,
+      "p": 601,
+      "valuation": 1,
+      "unit": 393,
+      "local_square": false
+    },
+    {
+      "n": 457,
+      "p": 647,
+      "valuation": 1,
+      "unit": 105,
+      "local_square": false
+    },
+    {
+      "n": 458,
+      "p": 571,
+      "valuation": 1,
+      "unit": 243,
+      "local_square": false
+    },
+    {
+      "n": 460,
+      "p": 461,
+      "valuation": 1,
+      "unit": 55,
+      "local_square": false
+    },
+    {
+      "n": 462,
+      "p": 463,
+      "valuation": 1,
+      "unit": 417,
+      "local_square": false
+    },
+    {
+      "n": 463,
+      "p": 479,
+      "valuation": 1,
+      "unit": 158,
+      "local_square": false
+    },
+    {
+      "n": 466,
+      "p": 467,
+      "valuation": 1,
+      "unit": 77,
+      "local_square": false
+    },
+    {
+      "n": 478,
+      "p": 479,
+      "valuation": 1,
+      "unit": 299,
+      "local_square": false
+    },
+    {
+      "n": 486,
+      "p": 487,
+      "valuation": 1,
+      "unit": 89,
+      "local_square": false
+    },
+    {
+      "n": 490,
+      "p": 491,
+      "valuation": 1,
+      "unit": 318,
+      "local_square": false
+    },
+    {
+      "n": 495,
+      "p": 631,
+      "valuation": 1,
+      "unit": 317,
+      "local_square": false
+    },
+    {
+      "n": 497,
+      "p": 829,
+      "valuation": 1,
+      "unit": 162,
+      "local_square": false
+    },
+    {
+      "n": 498,
+      "p": 499,
+      "valuation": 1,
+      "unit": 422,
+      "local_square": false
+    },
+    {
+      "n": 498,
+      "p": 641,
+      "valuation": 1,
+      "unit": 597,
+      "local_square": false
+    },
+    {
+      "n": 501,
+      "p": 983,
+      "valuation": 1,
+      "unit": 204,
+      "local_square": false
+    },
+    {
+      "n": 502,
+      "p": 503,
+      "valuation": 1,
+      "unit": 458,
+      "local_square": false
+    },
+    {
+      "n": 502,
+      "p": 727,
+      "valuation": 1,
+      "unit": 204,
+      "local_square": false
+    },
+    {
+      "n": 506,
+      "p": 691,
+      "valuation": 1,
+      "unit": 561,
+      "local_square": false
+    },
+    {
+      "n": 508,
+      "p": 509,
+      "valuation": 1,
+      "unit": 379,
+      "local_square": false
+    },
+    {
+      "n": 514,
+      "p": 787,
+      "valuation": 1,
+      "unit": 128,
+      "local_square": false
+    },
+    {
+      "n": 520,
+      "p": 521,
+      "valuation": 1,
+      "unit": 170,
+      "local_square": false
+    },
+    {
+      "n": 522,
+      "p": 523,
+      "valuation": 1,
+      "unit": 10,
+      "local_square": false
+    },
+    {
+      "n": 540,
+      "p": 541,
+      "valuation": 1,
+      "unit": 194,
+      "local_square": false
+    },
+    {
+      "n": 546,
+      "p": 547,
+      "valuation": 1,
+      "unit": 397,
+      "local_square": false
+    },
+    {
+      "n": 546,
+      "p": 601,
+      "valuation": 1,
+      "unit": 209,
+      "local_square": false
+    },
+    {
+      "n": 548,
+      "p": 809,
+      "valuation": 1,
+      "unit": 785,
+      "local_square": false
+    },
+    {
+      "n": 553,
+      "p": 683,
+      "valuation": 1,
+      "unit": 463,
+      "local_square": false
+    },
+    {
+      "n": 556,
+      "p": 557,
+      "valuation": 1,
+      "unit": 96,
+      "local_square": false
+    },
+    {
+      "n": 562,
+      "p": 563,
+      "valuation": 2,
+      "unit": 290,
+      "local_square": false
+    },
+    {
+      "n": 568,
+      "p": 569,
+      "valuation": 1,
+      "unit": 329,
+      "local_square": false
+    },
+    {
+      "n": 570,
+      "p": 571,
+      "valuation": 1,
+      "unit": 416,
+      "local_square": false
+    },
+    {
+      "n": 576,
+      "p": 577,
+      "valuation": 1,
+      "unit": 431,
+      "local_square": false
+    },
+    {
+      "n": 576,
+      "p": 661,
+      "valuation": 1,
+      "unit": 243,
+      "local_square": false
+    },
+    {
+      "n": 586,
+      "p": 587,
+      "valuation": 1,
+      "unit": 329,
+      "local_square": false
+    },
+    {
+      "n": 592,
+      "p": 593,
+      "valuation": 1,
+      "unit": 249,
+      "local_square": false
+    },
+    {
+      "n": 598,
+      "p": 599,
+      "valuation": 1,
+      "unit": 382,
+      "local_square": false
+    },
+    {
+      "n": 600,
+      "p": 601,
+      "valuation": 1,
+      "unit": 120,
+      "local_square": false
+    },
+    {
+      "n": 606,
+      "p": 607,
+      "valuation": 1,
+      "unit": 394,
+      "local_square": false
+    },
+    {
+      "n": 607,
+      "p": 1187,
+      "valuation": 1,
+      "unit": 583,
+      "local_square": false
+    },
+    {
+      "n": 612,
+      "p": 613,
+      "valuation": 1,
+      "unit": 50,
+      "local_square": false
+    },
+    {
+      "n": 616,
+      "p": 617,
+      "valuation": 1,
+      "unit": 600,
+      "local_square": false
+    },
+    {
+      "n": 618,
+      "p": 619,
+      "valuation": 1,
+      "unit": 332,
+      "local_square": false
+    },
+    {
+      "n": 618,
+      "p": 883,
+      "valuation": 1,
+      "unit": 145,
+      "local_square": false
+    },
+    {
+      "n": 622,
+      "p": 857,
+      "valuation": 1,
+      "unit": 68,
+      "local_square": false
+    },
+    {
+      "n": 630,
+      "p": 631,
+      "valuation": 1,
+      "unit": 615,
+      "local_square": false
+    },
+    {
+      "n": 640,
+      "p": 641,
+      "valuation": 1,
+      "unit": 475,
+      "local_square": false
+    },
+    {
+      "n": 642,
+      "p": 643,
+      "valuation": 1,
+      "unit": 500,
+      "local_square": false
+    },
+    {
+      "n": 643,
+      "p": 661,
+      "valuation": 1,
+      "unit": 642,
+      "local_square": false
+    },
+    {
+      "n": 643,
+      "p": 733,
+      "valuation": 1,
+      "unit": 699,
+      "local_square": false
+    },
+    {
+      "n": 644,
+      "p": 919,
+      "valuation": 1,
+      "unit": 598,
+      "local_square": false
+    },
+    {
+      "n": 646,
+      "p": 647,
+      "valuation": 1,
+      "unit": 490,
+      "local_square": false
+    },
+    {
+      "n": 652,
+      "p": 653,
+      "valuation": 1,
+      "unit": 456,
+      "local_square": false
+    },
+    {
+      "n": 658,
+      "p": 659,
+      "valuation": 1,
+      "unit": 340,
+      "local_square": false
+    },
+    {
+      "n": 660,
+      "p": 661,
+      "valuation": 1,
+      "unit": 431,
+      "local_square": false
+    },
+    {
+      "n": 666,
+      "p": 809,
+      "valuation": 1,
+      "unit": 273,
+      "local_square": false
+    },
+    {
+      "n": 668,
+      "p": 797,
+      "valuation": 1,
+      "unit": 8,
+      "local_square": false
+    },
+    {
+      "n": 672,
+      "p": 673,
+      "valuation": 1,
+      "unit": 624,
+      "local_square": false
+    },
+    {
+      "n": 672,
+      "p": 953,
+      "valuation": 1,
+      "unit": 331,
+      "local_square": false
+    },
+    {
+      "n": 676,
+      "p": 677,
+      "valuation": 1,
+      "unit": 143,
+      "local_square": false
+    },
+    {
+      "n": 681,
+      "p": 733,
+      "valuation": 1,
+      "unit": 149,
+      "local_square": false
+    },
+    {
+      "n": 682,
+      "p": 683,
+      "valuation": 1,
+      "unit": 327,
+      "local_square": false
+    },
+    {
+      "n": 687,
+      "p": 1019,
+      "valuation": 1,
+      "unit": 362,
+      "local_square": false
+    },
+    {
+      "n": 690,
+      "p": 691,
+      "valuation": 1,
+      "unit": 330,
+      "local_square": false
+    },
+    {
+      "n": 691,
+      "p": 881,
+      "valuation": 1,
+      "unit": 846,
+      "local_square": false
+    },
+    {
+      "n": 700,
+      "p": 701,
+      "valuation": 1,
+      "unit": 599,
+      "local_square": false
+    },
+    {
+      "n": 708,
+      "p": 709,
+      "valuation": 1,
+      "unit": 644,
+      "local_square": false
+    },
+    {
+      "n": 712,
+      "p": 719,
+      "valuation": 1,
+      "unit": 200,
+      "local_square": false
+    },
+    {
+      "n": 718,
+      "p": 719,
+      "valuation": 1,
+      "unit": 525,
+      "local_square": false
+    },
+    {
+      "n": 725,
+      "p": 947,
+      "valuation": 1,
+      "unit": 701,
+      "local_square": false
+    },
+    {
+      "n": 726,
+      "p": 727,
+      "valuation": 1,
+      "unit": 79,
+      "local_square": false
+    },
+    {
+      "n": 732,
+      "p": 733,
+      "valuation": 1,
+      "unit": 307,
+      "local_square": false
+    },
+    {
+      "n": 738,
+      "p": 739,
+      "valuation": 1,
+      "unit": 156,
+      "local_square": false
+    },
+    {
+      "n": 742,
+      "p": 743,
+      "valuation": 1,
+      "unit": 666,
+      "local_square": false
+    },
+    {
+      "n": 750,
+      "p": 751,
+      "valuation": 1,
+      "unit": 660,
+      "local_square": false
+    },
+    {
+      "n": 756,
+      "p": 757,
+      "valuation": 1,
+      "unit": 521,
+      "local_square": false
+    },
+    {
+      "n": 760,
+      "p": 761,
+      "valuation": 1,
+      "unit": 466,
+      "local_square": false
+    },
+    {
+      "n": 763,
+      "p": 887,
+      "valuation": 1,
+      "unit": 5,
+      "local_square": false
+    },
+    {
+      "n": 768,
+      "p": 769,
+      "valuation": 1,
+      "unit": 36,
+      "local_square": false
+    },
+    {
+      "n": 768,
+      "p": 853,
+      "valuation": 1,
+      "unit": 371,
+      "local_square": false
+    },
+    {
+      "n": 770,
+      "p": 1499,
+      "valuation": 1,
+      "unit": 164,
+      "local_square": false
+    },
+    {
+      "n": 772,
+      "p": 773,
+      "valuation": 1,
+      "unit": 758,
+      "local_square": false
+    },
+    {
+      "n": 773,
+      "p": 1033,
+      "valuation": 1,
+      "unit": 858,
+      "local_square": false
+    },
+    {
+      "n": 777,
+      "p": 1423,
+      "valuation": 1,
+      "unit": 283,
+      "local_square": false
+    },
+    {
+      "n": 782,
+      "p": 983,
+      "valuation": 1,
+      "unit": 526,
+      "local_square": false
+    },
+    {
+      "n": 786,
+      "p": 787,
+      "valuation": 1,
+      "unit": 117,
+      "local_square": false
+    },
+    {
+      "n": 786,
+      "p": 883,
+      "valuation": 1,
+      "unit": 701,
+      "local_square": false
+    },
+    {
+      "n": 795,
+      "p": 1031,
+      "valuation": 1,
+      "unit": 65,
+      "local_square": false
+    },
+    {
+      "n": 796,
+      "p": 797,
+      "valuation": 1,
+      "unit": 431,
+      "local_square": false
+    },
+    {
+      "n": 808,
+      "p": 809,
+      "valuation": 1,
+      "unit": 774,
+      "local_square": false
+    },
+    {
+      "n": 810,
+      "p": 811,
+      "valuation": 1,
+      "unit": 500,
+      "local_square": false
+    },
+    {
+      "n": 814,
+      "p": 1091,
+      "valuation": 1,
+      "unit": 162,
+      "local_square": false
+    },
+    {
+      "n": 820,
+      "p": 821,
+      "valuation": 1,
+      "unit": 690,
+      "local_square": false
+    },
+    {
+      "n": 822,
+      "p": 823,
+      "valuation": 1,
+      "unit": 99,
+      "local_square": false
+    },
+    {
+      "n": 825,
+      "p": 1531,
+      "valuation": 1,
+      "unit": 819,
+      "local_square": false
+    },
+    {
+      "n": 826,
+      "p": 827,
+      "valuation": 1,
+      "unit": 341,
+      "local_square": false
+    },
+    {
+      "n": 828,
+      "p": 829,
+      "valuation": 1,
+      "unit": 39,
+      "local_square": false
+    },
+    {
+      "n": 829,
+      "p": 1213,
+      "valuation": 1,
+      "unit": 406,
+      "local_square": false
+    },
+    {
+      "n": 838,
+      "p": 839,
+      "valuation": 1,
+      "unit": 271,
+      "local_square": false
+    },
+    {
+      "n": 852,
+      "p": 853,
+      "valuation": 1,
+      "unit": 701,
+      "local_square": false
+    },
+    {
+      "n": 856,
+      "p": 857,
+      "valuation": 1,
+      "unit": 229,
+      "local_square": false
+    },
+    {
+      "n": 858,
+      "p": 859,
+      "valuation": 1,
+      "unit": 512,
+      "local_square": false
+    },
+    {
+      "n": 862,
+      "p": 863,
+      "valuation": 1,
+      "unit": 716,
+      "local_square": false
+    },
+    {
+      "n": 876,
+      "p": 877,
+      "valuation": 1,
+      "unit": 691,
+      "local_square": false
+    },
+    {
+      "n": 880,
+      "p": 881,
+      "valuation": 1,
+      "unit": 408,
+      "local_square": false
+    },
+    {
+      "n": 882,
+      "p": 883,
+      "valuation": 1,
+      "unit": 429,
+      "local_square": false
+    },
+    {
+      "n": 884,
+      "p": 1153,
+      "valuation": 1,
+      "unit": 629,
+      "local_square": false
+    },
+    {
+      "n": 886,
+      "p": 887,
+      "valuation": 1,
+      "unit": 435,
+      "local_square": false
+    },
+    {
+      "n": 888,
+      "p": 1423,
+      "valuation": 1,
+      "unit": 1128,
+      "local_square": false
+    },
+    {
+      "n": 904,
+      "p": 1319,
+      "valuation": 1,
+      "unit": 820,
+      "local_square": false
+    },
+    {
+      "n": 906,
+      "p": 907,
+      "valuation": 1,
+      "unit": 829,
+      "local_square": false
+    },
+    {
+      "n": 910,
+      "p": 911,
+      "valuation": 1,
+      "unit": 862,
+      "local_square": false
+    },
+    {
+      "n": 918,
+      "p": 919,
+      "valuation": 1,
+      "unit": 361,
+      "local_square": false
+    },
+    {
+      "n": 918,
+      "p": 967,
+      "valuation": 1,
+      "unit": 291,
+      "local_square": false
+    },
+    {
+      "n": 928,
+      "p": 929,
+      "valuation": 1,
+      "unit": 312,
+      "local_square": false
+    },
+    {
+      "n": 936,
+      "p": 937,
+      "valuation": 1,
+      "unit": 52,
+      "local_square": false
+    },
+    {
+      "n": 940,
+      "p": 941,
+      "valuation": 1,
+      "unit": 182,
+      "local_square": false
+    },
+    {
+      "n": 946,
+      "p": 947,
+      "valuation": 1,
+      "unit": 547,
+      "local_square": false
+    },
+    {
+      "n": 947,
+      "p": 1201,
+      "valuation": 1,
+      "unit": 660,
+      "local_square": false
+    },
+    {
+      "n": 952,
+      "p": 953,
+      "valuation": 1,
+      "unit": 909,
+      "local_square": false
+    },
+    {
+      "n": 966,
+      "p": 967,
+      "valuation": 1,
+      "unit": 257,
+      "local_square": false
+    },
+    {
+      "n": 970,
+      "p": 971,
+      "valuation": 1,
+      "unit": 547,
+      "local_square": false
+    },
+    {
+      "n": 971,
+      "p": 1021,
+      "valuation": 1,
+      "unit": 396,
+      "local_square": false
+    },
+    {
+      "n": 971,
+      "p": 1511,
+      "valuation": 1,
+      "unit": 471,
+      "local_square": false
+    },
+    {
+      "n": 976,
+      "p": 977,
+      "valuation": 1,
+      "unit": 76,
+      "local_square": false
+    },
+    {
+      "n": 982,
+      "p": 983,
+      "valuation": 1,
+      "unit": 55,
+      "local_square": false
+    },
+    {
+      "n": 987,
+      "p": 1867,
+      "valuation": 1,
+      "unit": 450,
+      "local_square": false
+    },
+    {
+      "n": 990,
+      "p": 991,
+      "valuation": 1,
+      "unit": 778,
+      "local_square": false
+    },
+    {
+      "n": 996,
+      "p": 997,
+      "valuation": 1,
+      "unit": 40,
+      "local_square": false
+    }
+  ],
+  "examples": [
+    {
+      "n": 12,
+      "factorial_plus_one": "479001601",
+      "floor_sqrt": 21886,
+      "rows": [
+        {
+          "p": 13,
+          "residue": 0,
+          "roots_mod_p": [
+            0
+          ],
+          "valuation": 2,
+          "unit": 4,
+          "square_in_Zp": true
+        },
+        {
+          "p": 17,
+          "residue": 13,
+          "roots_mod_p": [
+            8,
+            9
+          ],
+          "valuation": 0,
+          "unit": 13,
+          "square_in_Zp": true
+        },
+        {
+          "p": 19,
+          "residue": 11,
+          "roots_mod_p": [
+            7,
+            12
+          ],
+          "valuation": 0,
+          "unit": 11,
+          "square_in_Zp": true
+        },
+        {
+          "p": 23,
+          "residue": 13,
+          "roots_mod_p": [
+            6,
+            17
+          ],
+          "valuation": 0,
+          "unit": 13,
+          "square_in_Zp": true
+        }
+      ],
+      "first_witnesses_by_prime_base": {
+        "prime": {
+          "least_prime_base": 29,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 29,
+          "residue": 17
+        },
+        "prime_square": {
+          "least_prime_base": 29,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 29,
+          "residue": 17
+        },
+        "all_prime_powers": {
+          "least_prime_base": 29,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 29,
+          "residue": 17
+        }
+      }
+    },
+    {
+      "n": 14,
+      "factorial_plus_one": "87178291201",
+      "floor_sqrt": 295259,
+      "rows": [
+        {
+          "p": 17,
+          "residue": 9,
+          "roots_mod_p": [
+            3,
+            14
+          ],
+          "valuation": 0,
+          "unit": 9,
+          "square_in_Zp": true
+        },
+        {
+          "p": 19,
+          "residue": 16,
+          "roots_mod_p": [
+            4,
+            15
+          ],
+          "valuation": 0,
+          "unit": 16,
+          "square_in_Zp": true
+        },
+        {
+          "p": 23,
+          "residue": 0,
+          "roots_mod_p": [
+            0
+          ],
+          "valuation": 1,
+          "unit": 1,
+          "square_in_Zp": false
+        }
+      ],
+      "first_witnesses_by_prime_base": {
+        "prime": {
+          "least_prime_base": 31,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 31,
+          "residue": 30
+        },
+        "prime_square": {
+          "least_prime_base": 23,
+          "first_failing_exponent": 2,
+          "first_failing_modulus": 529,
+          "residue": 23
+        },
+        "all_prime_powers": {
+          "least_prime_base": 23,
+          "first_failing_exponent": 2,
+          "first_failing_modulus": 529,
+          "residue": 23
+        }
+      }
+    },
+    {
+      "n": 15,
+      "factorial_plus_one": "1307674368001",
+      "floor_sqrt": 1143535,
+      "rows": [
+        {
+          "p": 17,
+          "residue": 2,
+          "roots_mod_p": [
+            6,
+            11
+          ],
+          "valuation": 0,
+          "unit": 2,
+          "square_in_Zp": true
+        },
+        {
+          "p": 19,
+          "residue": 17,
+          "roots_mod_p": [
+            6,
+            13
+          ],
+          "valuation": 0,
+          "unit": 17,
+          "square_in_Zp": true
+        },
+        {
+          "p": 23,
+          "residue": 9,
+          "roots_mod_p": [
+            3,
+            20
+          ],
+          "valuation": 0,
+          "unit": 9,
+          "square_in_Zp": true
+        },
+        {
+          "p": 29,
+          "residue": 7,
+          "roots_mod_p": [
+            6,
+            23
+          ],
+          "valuation": 0,
+          "unit": 7,
+          "square_in_Zp": true
+        }
+      ],
+      "first_witnesses_by_prime_base": {
+        "prime": {
+          "least_prime_base": 37,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 37,
+          "residue": 19
+        },
+        "prime_square": {
+          "least_prime_base": 37,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 37,
+          "residue": 19
+        },
+        "all_prime_powers": {
+          "least_prime_base": 37,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 37,
+          "residue": 19
+        }
+      }
+    },
+    {
+      "n": 23,
+      "factorial_plus_one": "25852016738884976640001",
+      "floor_sqrt": 160785623545,
+      "rows": [
+        {
+          "p": 29,
+          "residue": 23,
+          "roots_mod_p": [
+            9,
+            20
+          ],
+          "valuation": 0,
+          "unit": 23,
+          "square_in_Zp": true
+        },
+        {
+          "p": 31,
+          "residue": 20,
+          "roots_mod_p": [
+            12,
+            19
+          ],
+          "valuation": 0,
+          "unit": 20,
+          "square_in_Zp": true
+        },
+        {
+          "p": 37,
+          "residue": 25,
+          "roots_mod_p": [
+            5,
+            32
+          ],
+          "valuation": 0,
+          "unit": 25,
+          "square_in_Zp": true
+        },
+        {
+          "p": 41,
+          "residue": 23,
+          "roots_mod_p": [
+            8,
+            33
+          ],
+          "valuation": 0,
+          "unit": 23,
+          "square_in_Zp": true
+        },
+        {
+          "p": 43,
+          "residue": 11,
+          "roots_mod_p": [
+            21,
+            22
+          ],
+          "valuation": 0,
+          "unit": 11,
+          "square_in_Zp": true
+        }
+      ],
+      "first_witnesses_by_prime_base": {
+        "prime": {
+          "least_prime_base": 59,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 59,
+          "residue": 39
+        },
+        "prime_square": {
+          "least_prime_base": 59,
+          "first_failing_exponent": 1,
+          "first_failing_modulus": 59,
+          "residue": 39
+        },
+        "all_prime_powers": {
+          "least_prime_base": 47,
+          "first_failing_exponent": 3,
+          "first_failing_modulus": 103823,
+          "residue": 41971
+        }
+      }
+    }
+  ],
+  "singular_lift_examples": [
+    {
+      "n": 23,
+      "p": 47,
+      "valuation": 2,
+      "unit_mod_p": 19,
+      "residue_mod_p_cubed": 41971,
+      "unit_euler_residue": 46
+    },
+    {
+      "n": 562,
+      "p": 563,
+      "valuation": 2,
+      "unit_mod_p": 290,
+      "residue_mod_p_cubed": 91921010,
+      "unit_euler_residue": 562
+    }
+  ],
+  "methods": [
+    "exact factorials, Eratosthenes sieve, Euler criterion",
+    "Wilson tails, trial primes, square sets, adaptive modular valuation"
+  ]
+}

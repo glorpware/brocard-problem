@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-10",
+  "runtime": "Python 3.13.5",
+  "scope": "finite exact experiments only",
+  "canonical": {
+    "grid": {
+      "t": [
+        3,
+        4,
+        5
+      ],
+      "positive_odd_indices_max": 9,
+      "d": [
+        4,
+        8,
+        12,
+        16
+      ],
+      "orders": [
+        "floor(5d/2)",
+        "floor(11d/4)",
+        "3d"
+      ]
+    },
+    "cases": 100,
+    "monomial_determinant_and_ode_checks": 100,
+    "degree_cap": 100,
+    "all_rows_short": 0,
+    "max_coefficient_bits": [
+      [
+        3,
+        4,
+        177
+      ],
+      [
+        3,
+        8,
+        626
+      ],
+      [
+        3,
+        12,
+        1269
+      ],
+      [
+        3,
+        16,
+        2167
+      ],
+      [
+        4,
+        4,
+        224
+      ],
+      [
+        4,
+        8,
+        776
+      ],
+      [
+        4,
+        12,
+        1607
+      ],
+      [
+        4,
+        16,
+        2714
+      ],
+      [
+        5,
+        4,
+        277
+      ],
+      [
+        5,
+        8,
+        935
+      ],
+      [
+        5,
+        12,
+        1939
+      ],
+      [
+        5,
+        16,
+        3397
+      ]
+    ],
+    "command": "python3 scripts/approximation/pade_module_basis.py > /tmp/D3-module-basis.json",
+    "stdout_sha256": "b1a067e44490f8c28a4199e1e8b9c6bf141283f62d92ba48a612700f30d7e64b"
+  },
+  "weighted": {
+    "grid": {
+      "t": [
+        3,
+        4,
+        5
+      ],
+      "positive_odd_indices_max": 9,
+      "d": [
+        4,
+        6
+      ]
+    },
+    "cases": 50,
+    "full_module": 50,
+    "independent_full_kernel_certificates": 50,
+    "max_coefficient_bits": [
+      [
+        3,
+        4,
+        33
+      ],
+      [
+        3,
+        6,
+        54
+      ],
+      [
+        4,
+        4,
+        27
+      ],
+      [
+        4,
+        6,
+        40
+      ],
+      [
+        5,
+        4,
+        24
+      ],
+      [
+        5,
+        6,
+        38
+      ]
+    ],
+    "command": "python3 scripts/approximation/pade_short_lattice.py > /tmp/D3-short-lattice.json",
+    "stdout_sha256": "25bb2d7e880b1887d8b2e9e96cf51b45e30b927e0a1db565085d5df335fe94b8"
+  },
+  "budgets": {
+    "cases": 9,
+    "cluster_constants_checked": 998,
+    "cutoff_margins": {
+      "height_upper": "5221/40000",
+      "prefactor_upper": "557151/400000",
+      "tail_lower": "10045/3456",
+      "first_exponent": "-11/500",
+      "second_exponent": "-3/400"
+    },
+    "command": "python3 scripts/approximation/pade_budget_checks.py > /tmp/D3-budget-checks.json",
+    "stdout_sha256": "48d07135a42b800c62186abe66a3af39705029e238fedae16b7bfc8d6818f732"
+  },
+  "limitations": "No asymptotic height conclusion; larger lattice grids unfinished; no independent referee, Lean build or repository-wide Python checks."
+}

@@ -1,0 +1,90 @@
+{
+  "scope": "Finite evidence, not a search for new Brown pairs.",
+  "candidate_domain": "n=12..30; every root m in [2,n!-1] and every lift r+n! of roots r in [1,n!-1]; all offsets 2<=a<=q_n-2",
+  "roots": 13376,
+  "candidates": 26733,
+  "probe_values": 195730,
+  "pair_checks": 652609,
+  "shared_primes": 3996,
+  "full_rank": 26732,
+  "integer_square_probes": 1,
+  "sole_square": {
+    "n": 13,
+    "m": "10119155201",
+    "a": 3,
+    "H": "60714931216",
+    "z": "246404",
+    "Q": "16444027613",
+    "gcd": 4
+  },
+  "candidate_sha256": "f08ed40a57364a9b94214d81c34fad877dde5a220b5deba20f67223ac733d734",
+  "graph_domain": "n=12..600; exact cofactor 1; all 2<=a<b<=q_n-2",
+  "graph_pair_checks": 4009791,
+  "graph_indices": 589,
+  "graph_edges": 1441,
+  "empty_graphs": 104,
+  "max_edges": 11,
+  "max_edge_index": 572,
+  "strict_rank_bound_improvements": 570,
+  "graph_edge_histogram": {
+    "0": 104,
+    "1": 134,
+    "2": 96,
+    "3": 85,
+    "4": 71,
+    "5": 52,
+    "6": 28,
+    "7": 11,
+    "8": 4,
+    "9": 2,
+    "10": 1,
+    "11": 1
+  },
+  "graph_n600": {
+    "L": 209,
+    "nu": 80,
+    "edges": [
+      [
+        10,
+        202,
+        673
+      ],
+      [
+        18,
+        45,
+        809
+      ],
+      [
+        47,
+        189,
+        4441
+      ],
+      [
+        47,
+        209,
+        1637
+      ],
+      [
+        66,
+        159,
+        1499
+      ],
+      [
+        73,
+        207,
+        1511
+      ],
+      [
+        79,
+        138,
+        991
+      ]
+    ],
+    "rank_lower": 73,
+    "distinct_rough_prime_lower": 201
+  },
+  "graph_rows_sha256": "a176139e40d4cbe2cbe9a6394c69f5ef63c05f25a2954a549b39396728135769",
+  "complete_stdout_sha256": "0d22645fd580710edc5fc3d1940f8eec1a7622937acbae2e39fc8a4c156ea4ae",
+  "script_blob_sha": "8db0ac62f66f791ec01a6ae2b9e53cef4ffac559",
+  "runtime": "Python 3.13.5; standard library only; full scan repeated with identical output, final replay added exact gcd assertions."
+}

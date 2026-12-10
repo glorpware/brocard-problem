@@ -1,0 +1,255 @@
+{
+  "audit_date": "2026-12-10",
+  "audited_commit": "aa8f1ebffc861415e0d2dc15ffeb6822cee06be1",
+  "audited_tree": "ad8b35258cf464811a84c46b0ef4e675432d095f",
+  "scope": "Connector-level read-back and deterministic registry/evidence consistency audit; not the project checker, independent referee, or Lean compilation.",
+  "registry": {
+    "claims": 694,
+    "status_counts": {
+      "formalized": 255,
+      "published": 6,
+      "derived": 36,
+      "computed": 30,
+      "heuristic": 338,
+      "conjecture": 7,
+      "refuted": 1,
+      "blocked": 21
+    },
+    "sources": 395,
+    "reviews": 49,
+    "computations": 38,
+    "dependencies": 535,
+    "unique_ids_and_references": "passed",
+    "status_prerequisites": "passed",
+    "registered_paths": "passed",
+    "generated_index_and_roots": "byte-for-byte match",
+    "digest_caps": "passed",
+    "A9_claims_12_through_37": 26,
+    "A9_Lean_drafts": 7,
+    "A9_sections_checked": 25,
+    "A9_required_translations_checked": 9,
+    "A9_Lean_source_checks": "passed (text checks only; A9.12 is in historical A-arithmetic.md)"
+  },
+  "previous_artifacts": [
+    {
+      "path": "branches/A-local-squareclasses.md",
+      "git_blob_sha": "90bd7ac164b77cbf761cafae639d3c2c3c407766",
+      "bytes": 23543
+    },
+    {
+      "path": "branches/A-mixed-power-cofactors.md",
+      "git_blob_sha": "260b525d277f724de2884ec73b652f1847535a7c",
+      "bytes": 16712
+    },
+    {
+      "path": "branches/A-regulator-class-relations.md",
+      "git_blob_sha": "1197a081e344aae1a0440a8380f4d068314f3c80",
+      "bytes": 24247
+    },
+    {
+      "path": "branches/A-square-cofactor-packing.md",
+      "git_blob_sha": "4eb30fc90ec4fbd527aeaff60eb7817edf07cc5e",
+      "bytes": 18241
+    },
+    {
+      "path": "docs/evidence/A9-local-squareclasses/README.md",
+      "git_blob_sha": "9e9fa66889a13e289bb46dc87b189c7b704ac1e9",
+      "bytes": 2311
+    },
+    {
+      "path": "docs/evidence/A9-local-squareclasses/eisenstein_150.json",
+      "git_blob_sha": "88008073588624080c9b76e5f803db1d256eec8a",
+      "bytes": 3841
+    },
+    {
+      "path": "docs/evidence/A9-local-squareclasses/eisenstein_85.json",
+      "git_blob_sha": "80bd23ae78930a2fb7de7a42cd3e7df6ef3836f6",
+      "bytes": 1913
+    },
+    {
+      "path": "docs/evidence/A9-local-squareclasses/eisenstein_scan.py",
+      "git_blob_sha": "68edd74d0fc7ee25c45e9aab3631c4f4f1cb86dd",
+      "bytes": 2875
+    },
+    {
+      "path": "docs/evidence/A9-local-squareclasses/local_squareclasses.json",
+      "git_blob_sha": "506d1d1b7c27a3569662189bda46be8737be1e8d",
+      "bytes": 4627
+    },
+    {
+      "path": "docs/evidence/A9-local-squareclasses/local_squareclasses.py",
+      "git_blob_sha": "77ecc821e375fa832a47e5f2e159613337d2ec90",
+      "bytes": 4351
+    },
+    {
+      "path": "docs/evidence/A9-mixed-powers/README.md",
+      "git_blob_sha": "d19d69e3dbc34b185dbf73452900a835d9c2c161",
+      "bytes": 1524
+    },
+    {
+      "path": "docs/evidence/A9-mixed-powers/mixed_power_checks.py",
+      "git_blob_sha": "a088eb5d3cc88e0792b1d565e380cf3039559409",
+      "bytes": 2258
+    },
+    {
+      "path": "docs/evidence/A9-mixed-powers/mixed_scan.json",
+      "git_blob_sha": "a440cb322c1d1df18797a1e0278ad4b9096549ce",
+      "bytes": 1904
+    },
+    {
+      "path": "docs/evidence/A9-mixed-powers/mixed_scan.py",
+      "git_blob_sha": "21d2ff3e7e9dde3a6fde75904db2e6ada87c1418",
+      "bytes": 3353
+    },
+    {
+      "path": "docs/evidence/A9-regulator-relations/README.md",
+      "git_blob_sha": "0f8077bc9778920ed053509cbefc57a0978b6e14",
+      "bytes": 2314
+    },
+    {
+      "path": "docs/evidence/A9-regulator-relations/packing_checks.json",
+      "git_blob_sha": "0c1c15632b3b1beb391c609226d35b6fa9f5dc13",
+      "bytes": 1529
+    },
+    {
+      "path": "docs/evidence/A9-regulator-relations/packing_checks.py",
+      "git_blob_sha": "8280934406986ce8c5e3d3a52d243aea4ea3c3e6",
+      "bytes": 5203
+    },
+    {
+      "path": "docs/evidence/A9-regulator-relations/regulator_1000_16.csv",
+      "git_blob_sha": "be524c34548625142b3c60661bd4bbc1c748927f",
+      "bytes": 26656
+    },
+    {
+      "path": "docs/evidence/A9-regulator-relations/regulator_threshold.cpp",
+      "git_blob_sha": "6f0cc8cc6a5066db6c78afa2335213b39fdbfda7",
+      "bytes": 4198
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/README.md",
+      "git_blob_sha": "241b97a55db3fdab00568d807740ca92a89ab337",
+      "bytes": 5390
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/TargetedAudit.lean",
+      "git_blob_sha": "96939edaf1fd3462252cf79294fe5118a9c65e02",
+      "bytes": 672
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/lean-checks.json",
+      "git_blob_sha": "bc781e8d08256b595489fa24c54a95ab80588120",
+      "bytes": 10247
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/lean-full-build-incomplete.txt",
+      "git_blob_sha": "f9002a631839cfd327c692472f428e1c478f2e0c",
+      "bytes": 117
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/lean-full-build-initial.txt",
+      "git_blob_sha": "5037e1ef3480c5334e721361cc36ff470f36fbe9",
+      "bytes": 77
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/lean-project-options-build.txt",
+      "git_blob_sha": "7701cc6a73ef55c36ca9fca672680442bf15d32b",
+      "bytes": 1631
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/lean-targeted-axioms.txt",
+      "git_blob_sha": "186ccfeddd3d718fbbf504d72684bf68e0de51a4",
+      "bytes": 1000
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/lean-targeted-build.txt",
+      "git_blob_sha": "3885f5371e6e9df861d2c7ec2d0a2c84553fcb70",
+      "bytes": 655
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/scan-1000.json",
+      "git_blob_sha": "ff7db6d58f51ce12af76d24bf530bbbe50acf141",
+      "bytes": 1950
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/scan-5000.json",
+      "git_blob_sha": "35b069da05ff30761e6908d64e227eda6fa3e2ec",
+      "bytes": 1953
+    },
+    {
+      "path": "docs/evidence/A9-square-cofactor/verification.json",
+      "git_blob_sha": "73a51c17f6c5372aed9664ee896efa7d2997c371",
+      "bytes": 2359
+    },
+    {
+      "path": "docs/research-A9-2026-12-09.md",
+      "git_blob_sha": "e973d3b9ccbfb6dc9fec4f0f1f13c6d83f37200a",
+      "bytes": 9005
+    },
+    {
+      "path": "docs/reviews/A9-square-cofactor-review.md",
+      "git_blob_sha": "6525df173b37dfcb08523ad5222a129207806906",
+      "bytes": 7339
+    },
+    {
+      "path": "lean/Brocard/Arithmetic/BinarySquareclassCertificate.lean",
+      "git_blob_sha": "b1f50f476e0917ba5d6caba019842818f12bcf70",
+      "bytes": 1471
+    },
+    {
+      "path": "lean/Brocard/Arithmetic/MixedDegreeSixMargin.lean",
+      "git_blob_sha": "1b52cd99a9f425510bcdec40330b12943120b57c",
+      "bytes": 509
+    },
+    {
+      "path": "lean/Brocard/Arithmetic/RegulatorRelationMargins.lean",
+      "git_blob_sha": "94bc47e921b32b8e860b654f45e5b6d7de4a7ff0",
+      "bytes": 680
+    },
+    {
+      "path": "lean/Brocard/Arithmetic/SquareCofactorAbcCertificate.lean",
+      "git_blob_sha": "0a9ef561f5e3860c0ca4cd1345e27626093b1caa",
+      "bytes": 2043
+    },
+    {
+      "path": "lean/Brocard/Arithmetic/SquareCofactorDivisors.lean",
+      "git_blob_sha": "329078fd1bc0613e1cc4740cca41928bbc0f39f8",
+      "bytes": 2719
+    },
+    {
+      "path": "lean/Brocard/Arithmetic/SquareCofactorPell.lean",
+      "git_blob_sha": "9dcaf1c641024e3938c5876677fb5828c907fb9a",
+      "bytes": 2606
+    },
+    {
+      "path": "lean/Brocard/Arithmetic/SquareCofactorTrichotomy.lean",
+      "git_blob_sha": "2c0e5a08a731a56ea203b7b1de49ceba915c992e",
+      "bytes": 1895
+    },
+    {
+      "path": "scripts/arithmetic/square_cofactor_scan.py",
+      "git_blob_sha": "22e634baa5ae24d96a3ef9bde31e51a400984cda",
+      "bytes": 11266
+    },
+    {
+      "path": "tests/test_square_cofactor_scan.py",
+      "git_blob_sha": "6bc47001c73cbfbfd1b322b218997ad794195c9f",
+      "bytes": 3757
+    }
+  ],
+  "supplemental_local_artifacts": [
+    {
+      "path": "docs/evidence/A9-regulator-relations/regulator_1000_8.csv",
+      "git_blob_sha": "b7b2621c4bab325988cff6e8d26f81f3321f628f",
+      "sha256": "8c0860b15be84d893daf3b657270925212ba615631bae21181749a54741aa554",
+      "rows": 999
+    },
+    {
+      "path": "docs/evidence/A9-regulator-relations/regulator_100_8.csv",
+      "git_blob_sha": "e31d1e2e65c0c0cdc6f95fba27e530a172ded7f2",
+      "sha256": "37a52b85cb4d798b4476edeb517da0a7bbebe5ab971bc293dfa73214e792a91e",
+      "rows": 99
+    }
+  ],
+  "supplemental_local_check": "Both local CSVs agree with low 8 bits of the committed 16-threshold run and its in-range trace/sign values; actual local files matched uploaded Git hashes."
+}

@@ -1,0 +1,1 @@
+Pinned Lean 4.24.0; mmap page advice MADV_RANDOM for immutable .olean files only; no source or verification changes.

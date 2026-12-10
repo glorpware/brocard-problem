@@ -1,0 +1,2069 @@
+{
+  "configurations": 100,
+  "all_determinants_verified": true,
+  "all_ode_constraints_verified": true,
+  "within_one_vector_real_threshold": 0,
+  "within_degree_cap": 100,
+  "records": [
+    {
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 55,
+      "weighted_intercept_num_bits": 51,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 182,
+      "weighted_intercept_num_bits": 172,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 377,
+      "weighted_intercept_num_bits": 351,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 637,
+      "weighted_intercept_num_bits": 600,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 98,
+      "weighted_intercept_num_bits": 94,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 333,
+      "weighted_intercept_num_bits": 325,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 680,
+      "weighted_intercept_num_bits": 669,
+      "weighted_intercept_den_bits": 5,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 1173,
+      "weighted_intercept_num_bits": 1157,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 115,
+      "weighted_intercept_num_bits": 111,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 381,
+      "weighted_intercept_num_bits": 373,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 783,
+      "weighted_intercept_num_bits": 768,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 1326,
+      "weighted_intercept_num_bits": 1310,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 145,
+      "weighted_intercept_num_bits": 142,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 483,
+      "weighted_intercept_num_bits": 476,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 982,
+      "weighted_intercept_num_bits": 966,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 1712,
+      "weighted_intercept_num_bits": 1696,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 105,
+      "weighted_intercept_num_bits": 95,
+      "weighted_intercept_den_bits": 3,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 360,
+      "weighted_intercept_num_bits": 342,
+      "weighted_intercept_den_bits": 3,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 729,
+      "weighted_intercept_num_bits": 702,
+      "weighted_intercept_den_bits": 7,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 1218,
+      "weighted_intercept_num_bits": 1178,
+      "weighted_intercept_den_bits": 10,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 86,
+      "weighted_intercept_num_bits": 78,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 250,
+      "weighted_intercept_num_bits": 231,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 478,
+      "weighted_intercept_num_bits": 441,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 802,
+      "weighted_intercept_num_bits": 757,
+      "weighted_intercept_den_bits": 3,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 159,
+      "weighted_intercept_num_bits": 151,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 576,
+      "weighted_intercept_num_bits": 561,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 1226,
+      "weighted_intercept_num_bits": 1199,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 2107,
+      "weighted_intercept_num_bits": 2074,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 134,
+      "weighted_intercept_num_bits": 122,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 437,
+      "weighted_intercept_num_bits": 418,
+      "weighted_intercept_den_bits": 4,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 873,
+      "weighted_intercept_num_bits": 841,
+      "weighted_intercept_den_bits": 7,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 1432,
+      "weighted_intercept_num_bits": 1392,
+      "weighted_intercept_den_bits": 17,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 170,
+      "weighted_intercept_num_bits": 160,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 626,
+      "weighted_intercept_num_bits": 603,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 1269,
+      "weighted_intercept_num_bits": 1228,
+      "weighted_intercept_den_bits": 2,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 2167,
+      "weighted_intercept_num_bits": 2113,
+      "weighted_intercept_den_bits": 6,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 10,
+      "degrees": [
+        4,
+        3,
+        3
+      ],
+      "max_degree": 4,
+      "max_coefficient_bits": 177,
+      "weighted_intercept_num_bits": 163,
+      "weighted_intercept_den_bits": 2,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        7,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 20,
+      "degrees": [
+        7,
+        7,
+        6
+      ],
+      "max_degree": 7,
+      "max_coefficient_bits": 553,
+      "weighted_intercept_num_bits": 531,
+      "weighted_intercept_den_bits": 4,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        7,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 30,
+      "degrees": [
+        10,
+        10,
+        10
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 1076,
+      "weighted_intercept_num_bits": 1041,
+      "weighted_intercept_den_bits": 8,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        7,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 40,
+      "degrees": [
+        14,
+        13,
+        13
+      ],
+      "max_degree": 14,
+      "max_coefficient_bits": 1808,
+      "weighted_intercept_num_bits": 1760,
+      "weighted_intercept_den_bits": 12,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 128,
+      "weighted_intercept_num_bits": 124,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 481,
+      "weighted_intercept_num_bits": 470,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 993,
+      "weighted_intercept_num_bits": 970,
+      "weighted_intercept_den_bits": 4,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 1708,
+      "weighted_intercept_num_bits": 1680,
+      "weighted_intercept_den_bits": 8,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 144,
+      "weighted_intercept_num_bits": 137,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 501,
+      "weighted_intercept_num_bits": 490,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1041,
+      "weighted_intercept_num_bits": 1016,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 1788,
+      "weighted_intercept_num_bits": 1751,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 176,
+      "weighted_intercept_num_bits": 172,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 661,
+      "weighted_intercept_num_bits": 653,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1407,
+      "weighted_intercept_num_bits": 1384,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 2402,
+      "weighted_intercept_num_bits": 2365,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 181,
+      "weighted_intercept_num_bits": 174,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 614,
+      "weighted_intercept_num_bits": 606,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1278,
+      "weighted_intercept_num_bits": 1252,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 2227,
+      "weighted_intercept_num_bits": 2185,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 194,
+      "weighted_intercept_num_bits": 187,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 699,
+      "weighted_intercept_num_bits": 693,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1417,
+      "weighted_intercept_num_bits": 1407,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 2424,
+      "weighted_intercept_num_bits": 2406,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 205,
+      "weighted_intercept_num_bits": 201,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 722,
+      "weighted_intercept_num_bits": 714,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1470,
+      "weighted_intercept_num_bits": 1440,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        7,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 2564,
+      "weighted_intercept_num_bits": 2522,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 171,
+      "weighted_intercept_num_bits": 163,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 556,
+      "weighted_intercept_num_bits": 538,
+      "weighted_intercept_den_bits": 3,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1100,
+      "weighted_intercept_num_bits": 1073,
+      "weighted_intercept_den_bits": 3,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 1871,
+      "weighted_intercept_num_bits": 1834,
+      "weighted_intercept_den_bits": 6,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 206,
+      "weighted_intercept_num_bits": 198,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 776,
+      "weighted_intercept_num_bits": 757,
+      "weighted_intercept_den_bits": 2,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1607,
+      "weighted_intercept_num_bits": 1581,
+      "weighted_intercept_den_bits": 8,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 2714,
+      "weighted_intercept_num_bits": 2675,
+      "weighted_intercept_den_bits": 7,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 204,
+      "weighted_intercept_num_bits": 194,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 725,
+      "weighted_intercept_num_bits": 701,
+      "weighted_intercept_den_bits": 2,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1481,
+      "weighted_intercept_num_bits": 1447,
+      "weighted_intercept_den_bits": 5,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 2498,
+      "weighted_intercept_num_bits": 2460,
+      "weighted_intercept_den_bits": 10,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 11,
+      "degrees": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 224,
+      "weighted_intercept_num_bits": 215,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 22,
+      "degrees": [
+        6,
+        6,
+        5,
+        5
+      ],
+      "max_degree": 6,
+      "max_coefficient_bits": 767,
+      "weighted_intercept_num_bits": 748,
+      "weighted_intercept_den_bits": 4,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 33,
+      "degrees": [
+        9,
+        8,
+        8,
+        8
+      ],
+      "max_degree": 9,
+      "max_coefficient_bits": 1500,
+      "weighted_intercept_num_bits": 1469,
+      "weighted_intercept_den_bits": 5,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 44,
+      "degrees": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "max_degree": 11,
+      "max_coefficient_bits": 2516,
+      "weighted_intercept_num_bits": 2468,
+      "weighted_intercept_den_bits": 3,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "degrees": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 222,
+      "weighted_intercept_num_bits": 220,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 8,
+      "order": 24,
+      "degrees": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "max_degree": 5,
+      "max_coefficient_bits": 767,
+      "weighted_intercept_num_bits": 751,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 12,
+      "order": 36,
+      "degrees": [
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "max_degree": 8,
+      "max_coefficient_bits": 1590,
+      "weighted_intercept_num_bits": 1567,
+      "weighted_intercept_den_bits": 3,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        7
+      ],
+      "degree_cap": 16,
+      "order": 48,
+      "degrees": [
+        10,
+        10,
+        10,
+        9,
+        9
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 2818,
+      "weighted_intercept_num_bits": 2792,
+      "weighted_intercept_den_bits": 3,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "degrees": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 245,
+      "weighted_intercept_num_bits": 242,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 24,
+      "degrees": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "max_degree": 5,
+      "max_coefficient_bits": 881,
+      "weighted_intercept_num_bits": 865,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 36,
+      "degrees": [
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "max_degree": 8,
+      "max_coefficient_bits": 1856,
+      "weighted_intercept_num_bits": 1832,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 48,
+      "degrees": [
+        10,
+        10,
+        10,
+        9,
+        9
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 3271,
+      "weighted_intercept_num_bits": 3245,
+      "weighted_intercept_den_bits": 4,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "degrees": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 267,
+      "weighted_intercept_num_bits": 264,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 24,
+      "degrees": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "max_degree": 5,
+      "max_coefficient_bits": 901,
+      "weighted_intercept_num_bits": 884,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 36,
+      "degrees": [
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "max_degree": 8,
+      "max_coefficient_bits": 1910,
+      "weighted_intercept_num_bits": 1888,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3,
+        7,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 48,
+      "degrees": [
+        10,
+        10,
+        10,
+        9,
+        9
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 3337,
+      "weighted_intercept_num_bits": 3311,
+      "weighted_intercept_den_bits": 4,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "degrees": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 277,
+      "weighted_intercept_num_bits": 274,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 24,
+      "degrees": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "max_degree": 5,
+      "max_coefficient_bits": 935,
+      "weighted_intercept_num_bits": 918,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 36,
+      "degrees": [
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "max_degree": 8,
+      "max_coefficient_bits": 1939,
+      "weighted_intercept_num_bits": 1912,
+      "weighted_intercept_den_bits": 5,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        1,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 48,
+      "degrees": [
+        10,
+        10,
+        10,
+        9,
+        9
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 3397,
+      "weighted_intercept_num_bits": 3363,
+      "weighted_intercept_den_bits": 4,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 4,
+      "order": 12,
+      "degrees": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "max_degree": 3,
+      "max_coefficient_bits": 277,
+      "weighted_intercept_num_bits": 272,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 8,
+      "order": 24,
+      "degrees": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "max_degree": 5,
+      "max_coefficient_bits": 930,
+      "weighted_intercept_num_bits": 911,
+      "weighted_intercept_den_bits": 1,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 12,
+      "order": 36,
+      "degrees": [
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "max_degree": 8,
+      "max_coefficient_bits": 1925,
+      "weighted_intercept_num_bits": 1896,
+      "weighted_intercept_den_bits": 2,
+      "within_one_vector_real_threshold": false
+    },
+    {
+      "indices": [
+        0,
+        3,
+        5,
+        7,
+        9
+      ],
+      "degree_cap": 16,
+      "order": 48,
+      "degrees": [
+        10,
+        10,
+        10,
+        9,
+        9
+      ],
+      "max_degree": 10,
+      "max_coefficient_bits": 3377,
+      "weighted_intercept_num_bits": 3344,
+      "weighted_intercept_den_bits": 4,
+      "within_one_vector_real_threshold": false
+    }
+  ]
+}

@@ -622,7 +622,9 @@ for a structured distance family. It also shows that the bound 107 on the
 least witness, observed for n up to 100000 in A10.30, does not persist
 beyond that range. The general estimate from the first
 norm polynomial is q<=3p-2; this alone does not force q<=n when
-p>n/2. No unrestricted exclusion of the A10.15 window is proved.
+p>n/2. No unconditional exclusion of the A10.15 window is proved. The subsequent
+[A10.40–A10.49 continuation](A-chebotarev-window.md) excludes it under
+Dirichlet GRH B3.15, with a second proof independent of the new prime table.
 
 In particular, one may not convert a simultaneous character bound for
 an integer into a simultaneous prime witness: sign patterns (-1,+1)

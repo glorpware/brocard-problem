@@ -1,0 +1,13 @@
+Pinned Lean 4.24.0; direct targeted checks with exact project option -DautoImplicit=false; existing isolated dependency closure; no full-project rebuild.
+COMMAND ["/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean", "-DautoImplicit=false", "-o", "/workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/SquareCofactorPell.olean", "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorPell.lean"]
+
+EXIT 0; timed_out=False; seconds=13.845
+COMMAND ["/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean", "-DautoImplicit=false", "-o", "/workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/SquareCofactorDivisors.olean", "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorDivisors.lean"]
+
+EXIT 0; timed_out=False; seconds=2.010
+COMMAND ["/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean", "-DautoImplicit=false", "-o", "/workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/SquareCofactorTrichotomy.olean", "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorTrichotomy.lean"]
+
+EXIT 0; timed_out=False; seconds=1.999
+COMMAND ["/workspace/scratch/9f13839eec98/lean-runtime/lean-4.24.0-linux/bin/lean", "-DautoImplicit=false", "-o", "/workspace/scratch/7e3c7768047c/a9-manual-lean/Brocard/Arithmetic/SquareCofactorAbcCertificate.olean", "/workspace/scratch/7e3c7768047c/brocard-problem-exploration/lean/Brocard/Arithmetic/SquareCofactorAbcCertificate.lean"]
+
+EXIT 0; timed_out=False; seconds=1.752

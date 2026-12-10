@@ -1,0 +1,12 @@
+import Brocard.Arithmetic.SquareCofactorTrichotomy
+import Brocard.Arithmetic.SquareCofactorAbcCertificate
+#print axioms Brocard.Packing.factorial_cofactor_pell_iff
+#print axioms Brocard.Packing.pell_cofactor_divisor_iff
+#print axioms Brocard.Packing.factorial_cofactor_divisor_iff
+#print axioms Brocard.Packing.pell_cofactor_index_trichotomy
+#print axioms Brocard.Packing.sixteen_band_abc_margin
+#print axioms Brocard.Packing.square_cofactor_abc_integer_contradiction
+#print axioms Brocard.Packing.coordinate_dvd_iff
+#print axioms Brocard.Packing.factorial_cofactor_classification
+#print axioms Brocard.pell_double_upper
+#print axioms Brocard.shared_divisor_divides_index

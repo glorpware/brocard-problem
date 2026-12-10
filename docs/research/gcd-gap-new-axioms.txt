@@ -1,0 +1,4 @@
+'Brocard.GcdGapFrontier.factorial_power_gap_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.GcdGapFrontier.eventually_factorial_power_gap_of_abc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

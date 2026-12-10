@@ -1,0 +1,275 @@
+{
+  "schema": "A10-prime-power-bases-v1",
+  "domain": "2 <= |c| < n, excluding positive c = u^2 +/- 1",
+  "baseline": "all primes at most n",
+  "availability": "an extra prime power is used when its prime base is at most n",
+  "method_a": "trial prime division and direct quartic root enumeration",
+  "method_b": "prime sieve, modular factorial, square and target root images",
+  "comparison": "exact agreement on every prime survivor and failed power",
+  "row_format": "ASCII n,c,ascending failing powers with LF, sorted by n then c",
+  "positive": {
+    "n_inclusive": [
+      8,
+      60
+    ],
+    "largest_power_considered": 32,
+    "prime_survivors": 97,
+    "positive_prime_survivors": 97,
+    "negative_prime_survivors": 0,
+    "surviving_shifts": [
+      6,
+      7,
+      9,
+      12,
+      13,
+      14,
+      16,
+      22,
+      27,
+      34,
+      36
+    ],
+    "failing_powers_used_by_some_row": [
+      9,
+      16,
+      25,
+      27,
+      32
+    ],
+    "minimum_list_size_within_bound": 2,
+    "all_minimum_size_lists_within_bound": [
+      [
+        9,
+        32
+      ],
+      [
+        25,
+        32
+      ],
+      [
+        27,
+        32
+      ]
+    ],
+    "minimum_possible_largest_modulus": 32,
+    "rows_sha256": "5ff4498c3e70122651b587eba9ae021a48ffe1a16b34053682abd88fa23ba542",
+    "alternative_cover": [
+      9,
+      16,
+      25,
+      49
+    ],
+    "controls": [
+      {
+        "n": 8,
+        "c": 7,
+        "odd_simple_roots_by_prime": {
+          "5": 1,
+          "7": 1
+        },
+        "signs_with_c_plus_sign_equal_to_1_mod_8": [],
+        "remaining_possible_prime_bases": [
+          2,
+          3
+        ],
+        "failing_powers_up_to_window_bound": [
+          9,
+          27,
+          32
+        ]
+      },
+      {
+        "n": 10,
+        "c": 9,
+        "odd_simple_roots_by_prime": {
+          "3": 1,
+          "7": 1
+        },
+        "signs_with_c_plus_sign_equal_to_1_mod_8": [],
+        "remaining_possible_prime_bases": [
+          2,
+          5
+        ],
+        "failing_powers_up_to_window_bound": [
+          25,
+          32
+        ]
+      },
+      {
+        "n": 13,
+        "c": 12,
+        "odd_simple_roots_by_prime": {
+          "3": 1,
+          "5": 1,
+          "7": 2
+        },
+        "signs_with_c_plus_sign_equal_to_1_mod_8": [],
+        "remaining_possible_prime_bases": [
+          2,
+          11,
+          13
+        ],
+        "failing_powers_up_to_window_bound": [
+          16,
+          32
+        ]
+      },
+      {
+        "n": 17,
+        "c": 16,
+        "odd_simple_roots_by_prime": {
+          "7": 1,
+          "11": 2,
+          "13": 2,
+          "17": 7
+        },
+        "signs_with_c_plus_sign_equal_to_1_mod_8": [
+          1
+        ],
+        "remaining_possible_prime_bases": [
+          3,
+          5
+        ],
+        "failing_powers_up_to_window_bound": [
+          9,
+          25,
+          27
+        ]
+      },
+      {
+        "n": 28,
+        "c": 27,
+        "odd_simple_roots_by_prime": {
+          "3": 1,
+          "5": 1,
+          "11": 2,
+          "17": 3,
+          "19": 3,
+          "23": 7
+        },
+        "signs_with_c_plus_sign_equal_to_1_mod_8": [],
+        "remaining_possible_prime_bases": [
+          2,
+          7,
+          13
+        ],
+        "failing_powers_up_to_window_bound": [
+          32
+        ]
+      }
+    ]
+  },
+  "signed": {
+    "n_inclusive": [
+      8,
+      72
+    ],
+    "largest_power_considered": 49,
+    "prime_survivors": 305,
+    "positive_prime_survivors": 97,
+    "negative_prime_survivors": 208,
+    "surviving_shifts": [
+      -41,
+      -36,
+      -22,
+      -18,
+      -16,
+      -14,
+      -12,
+      -11,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -2,
+      6,
+      7,
+      9,
+      12,
+      13,
+      14,
+      16,
+      22,
+      27,
+      34,
+      36
+    ],
+    "failing_powers_used_by_some_row": [
+      9,
+      16,
+      25,
+      27,
+      32,
+      49
+    ],
+    "minimum_list_size_within_bound": 3,
+    "all_minimum_size_lists_within_bound": [
+      [
+        25,
+        32,
+        49
+      ]
+    ],
+    "minimum_possible_largest_modulus": 49,
+    "rows_sha256": "999f49d2762c20f358ac17d4db76e3ac0227f61ccda8944b50d64144b529d44c",
+    "controls": [
+      {
+        "n": 8,
+        "c": -7,
+        "odd_simple_roots_by_prime": {
+          "3": 1,
+          "5": 2,
+          "7": 1
+        },
+        "signs_with_c_plus_sign_equal_to_1_mod_8": [],
+        "remaining_possible_prime_bases": [
+          2
+        ],
+        "failing_powers_up_to_window_bound": [
+          32
+        ]
+      },
+      {
+        "n": 8,
+        "c": -6,
+        "odd_simple_roots_by_prime": {
+          "3": 1,
+          "7": 3
+        },
+        "signs_with_c_plus_sign_equal_to_1_mod_8": [
+          -1
+        ],
+        "remaining_possible_prime_bases": [
+          5
+        ],
+        "failing_powers_up_to_window_bound": [
+          25
+        ]
+      },
+      {
+        "n": 23,
+        "c": -22,
+        "odd_simple_roots_by_prime": {
+          "3": 1,
+          "5": 2,
+          "11": 1,
+          "13": 4,
+          "17": 8,
+          "19": 6,
+          "23": 5
+        },
+        "signs_with_c_plus_sign_equal_to_1_mod_8": [
+          -1
+        ],
+        "remaining_possible_prime_bases": [
+          7
+        ],
+        "failing_powers_up_to_window_bound": [
+          49
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "configurations": 135,
+  "odd_indices_max": 11,
+  "degree_max": 8,
+  "all_maximal_rank": true,
+  "all_exact_component_degrees": true,
+  "modular_rank_checks": 1485,
+  "rank_drops": 296,
+  "some_leading_prime_above_B": 130,
+  "some_leading_prime_above_m_plus_B": 126,
+  "maximum_scaled_minor_content_bits": 422,
+  "maximum_original_coefficient_bits": 555,
+  "box_scalar_checks": 10000,
+  "example": {
+    "A": 1,
+    "B": 3,
+    "d": 2,
+    "primitive_original": [
+      1355640,
+      -885653,
+      58761,
+      -1476736,
+      1881472,
+      -334256,
+      121096,
+      -620739,
+      781984
+    ],
+    "scaled_minor_content": "16384",
+    "large_prime": 6529
+  }
+}

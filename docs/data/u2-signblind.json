@@ -1,0 +1,65 @@
+{
+  "max_index": 100000,
+  "max_radius": 64,
+  "p_mod4": 3,
+  "row_count": 285334,
+  "sha256": "7d48477775bf6d791d44d9ec55569b850537039dcf20df2f158489d44d90ad03",
+  "radii": [
+    {
+      "R": 1,
+      "certificates": 6765,
+      "lower": 4515,
+      "upper": 2250,
+      "union": 6765,
+      "intersection": 0
+    },
+    {
+      "R": 2,
+      "certificates": 9023,
+      "lower": 6773,
+      "upper": 2250,
+      "union": 9023,
+      "intersection": 0
+    },
+    {
+      "R": 4,
+      "certificates": 15844,
+      "lower": 11026,
+      "upper": 4384,
+      "union": 14887,
+      "intersection": 523
+    },
+    {
+      "R": 8,
+      "certificates": 33858,
+      "lower": 19036,
+      "upper": 13088,
+      "union": 29907,
+      "intersection": 2217
+    },
+    {
+      "R": 16,
+      "certificates": 69975,
+      "lower": 33116,
+      "upper": 28161,
+      "union": 52046,
+      "intersection": 9231
+    },
+    {
+      "R": 32,
+      "certificates": 142024,
+      "lower": 54344,
+      "upper": 51091,
+      "union": 77781,
+      "intersection": 27654
+    },
+    {
+      "R": 64,
+      "certificates": 285334,
+      "lower": 78742,
+      "upper": 77311,
+      "union": 95221,
+      "intersection": 60832
+    }
+  ]
+}

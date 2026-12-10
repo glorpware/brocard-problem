@@ -1,0 +1,2 @@
+# Packed certificate byte streams must round-trip on every checkout.
+docs/data/**/*.bin binary

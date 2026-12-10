@@ -1,0 +1,1292 @@
+{
+  "schema": 1,
+  "curve": "y^2=x^3-36*x",
+  "point": {
+    "x": "25/4",
+    "y": "-35/8"
+  },
+  "bounds": {
+    "prime_bound": 1000,
+    "factorial_bound": 1000,
+    "direct_bound": 100
+  },
+  "local_methods": [
+    "affine group law over F_p",
+    "division polynomial zeros mod p"
+  ],
+  "valuation_methods": [
+    "adaptive prime-power division polynomials",
+    "exact integer EDS"
+  ],
+  "local_data": [
+    {
+      "prime": 2,
+      "rank": 1,
+      "initial_valuation": 1,
+      "reduced_group_order": null
+    },
+    {
+      "prime": 3,
+      "rank": 3,
+      "initial_valuation": 1,
+      "reduced_group_order": 3
+    },
+    {
+      "prime": 5,
+      "rank": 2,
+      "initial_valuation": 1,
+      "reduced_group_order": 8
+    },
+    {
+      "prime": 7,
+      "rank": 2,
+      "initial_valuation": 1,
+      "reduced_group_order": 8
+    },
+    {
+      "prime": 11,
+      "rank": 3,
+      "initial_valuation": 1,
+      "reduced_group_order": 12
+    },
+    {
+      "prime": 13,
+      "rank": 5,
+      "initial_valuation": 1,
+      "reduced_group_order": 20
+    },
+    {
+      "prime": 17,
+      "rank": 5,
+      "initial_valuation": 1,
+      "reduced_group_order": 20
+    },
+    {
+      "prime": 19,
+      "rank": 5,
+      "initial_valuation": 1,
+      "reduced_group_order": 20
+    },
+    {
+      "prime": 23,
+      "rank": 3,
+      "initial_valuation": 1,
+      "reduced_group_order": 24
+    },
+    {
+      "prime": 29,
+      "rank": 10,
+      "initial_valuation": 1,
+      "reduced_group_order": 40
+    },
+    {
+      "prime": 31,
+      "rank": 8,
+      "initial_valuation": 1,
+      "reduced_group_order": 32
+    },
+    {
+      "prime": 37,
+      "rank": 3,
+      "initial_valuation": 1,
+      "reduced_group_order": 36
+    },
+    {
+      "prime": 41,
+      "rank": 13,
+      "initial_valuation": 1,
+      "reduced_group_order": 52
+    },
+    {
+      "prime": 43,
+      "rank": 11,
+      "initial_valuation": 1,
+      "reduced_group_order": 44
+    },
+    {
+      "prime": 47,
+      "rank": 3,
+      "initial_valuation": 1,
+      "reduced_group_order": 48
+    },
+    {
+      "prime": 53,
+      "rank": 10,
+      "initial_valuation": 1,
+      "reduced_group_order": 40
+    },
+    {
+      "prime": 59,
+      "rank": 15,
+      "initial_valuation": 1,
+      "reduced_group_order": 60
+    },
+    {
+      "prime": 61,
+      "rank": 13,
+      "initial_valuation": 1,
+      "reduced_group_order": 52
+    },
+    {
+      "prime": 67,
+      "rank": 17,
+      "initial_valuation": 1,
+      "reduced_group_order": 68
+    },
+    {
+      "prime": 71,
+      "rank": 9,
+      "initial_valuation": 1,
+      "reduced_group_order": 72
+    },
+    {
+      "prime": 73,
+      "rank": 5,
+      "initial_valuation": 1,
+      "reduced_group_order": 80
+    },
+    {
+      "prime": 79,
+      "rank": 20,
+      "initial_valuation": 1,
+      "reduced_group_order": 80
+    },
+    {
+      "prime": 83,
+      "rank": 7,
+      "initial_valuation": 1,
+      "reduced_group_order": 84
+    },
+    {
+      "prime": 89,
+      "rank": 25,
+      "initial_valuation": 1,
+      "reduced_group_order": 100
+    },
+    {
+      "prime": 97,
+      "rank": 5,
+      "initial_valuation": 1,
+      "reduced_group_order": 80
+    },
+    {
+      "prime": 101,
+      "rank": 26,
+      "initial_valuation": 1,
+      "reduced_group_order": 104
+    },
+    {
+      "prime": 103,
+      "rank": 26,
+      "initial_valuation": 1,
+      "reduced_group_order": 104
+    },
+    {
+      "prime": 107,
+      "rank": 27,
+      "initial_valuation": 1,
+      "reduced_group_order": 108
+    },
+    {
+      "prime": 109,
+      "rank": 29,
+      "initial_valuation": 1,
+      "reduced_group_order": 116
+    },
+    {
+      "prime": 113,
+      "rank": 25,
+      "initial_valuation": 1,
+      "reduced_group_order": 100
+    },
+    {
+      "prime": 127,
+      "rank": 32,
+      "initial_valuation": 1,
+      "reduced_group_order": 128
+    },
+    {
+      "prime": 131,
+      "rank": 33,
+      "initial_valuation": 1,
+      "reduced_group_order": 132
+    },
+    {
+      "prime": 137,
+      "rank": 29,
+      "initial_valuation": 1,
+      "reduced_group_order": 116
+    },
+    {
+      "prime": 139,
+      "rank": 5,
+      "initial_valuation": 1,
+      "reduced_group_order": 140
+    },
+    {
+      "prime": 149,
+      "rank": 34,
+      "initial_valuation": 1,
+      "reduced_group_order": 136
+    },
+    {
+      "prime": 151,
+      "rank": 38,
+      "initial_valuation": 1,
+      "reduced_group_order": 152
+    },
+    {
+      "prime": 157,
+      "rank": 15,
+      "initial_valuation": 1,
+      "reduced_group_order": 180
+    },
+    {
+      "prime": 163,
+      "rank": 41,
+      "initial_valuation": 1,
+      "reduced_group_order": 164
+    },
+    {
+      "prime": 167,
+      "rank": 21,
+      "initial_valuation": 1,
+      "reduced_group_order": 168
+    },
+    {
+      "prime": 173,
+      "rank": 10,
+      "initial_valuation": 1,
+      "reduced_group_order": 200
+    },
+    {
+      "prime": 179,
+      "rank": 45,
+      "initial_valuation": 1,
+      "reduced_group_order": 180
+    },
+    {
+      "prime": 181,
+      "rank": 41,
+      "initial_valuation": 1,
+      "reduced_group_order": 164
+    },
+    {
+      "prime": 191,
+      "rank": 12,
+      "initial_valuation": 1,
+      "reduced_group_order": 192
+    },
+    {
+      "prime": 193,
+      "rank": 13,
+      "initial_valuation": 1,
+      "reduced_group_order": 208
+    },
+    {
+      "prime": 197,
+      "rank": 50,
+      "initial_valuation": 1,
+      "reduced_group_order": 200
+    },
+    {
+      "prime": 199,
+      "rank": 50,
+      "initial_valuation": 1,
+      "reduced_group_order": 200
+    },
+    {
+      "prime": 211,
+      "rank": 53,
+      "initial_valuation": 2,
+      "reduced_group_order": 212
+    },
+    {
+      "prime": 223,
+      "rank": 56,
+      "initial_valuation": 1,
+      "reduced_group_order": 224
+    },
+    {
+      "prime": 227,
+      "rank": 57,
+      "initial_valuation": 1,
+      "reduced_group_order": 228
+    },
+    {
+      "prime": 229,
+      "rank": 65,
+      "initial_valuation": 1,
+      "reduced_group_order": 260
+    },
+    {
+      "prime": 233,
+      "rank": 13,
+      "initial_valuation": 1,
+      "reduced_group_order": 260
+    },
+    {
+      "prime": 239,
+      "rank": 5,
+      "initial_valuation": 1,
+      "reduced_group_order": 240
+    },
+    {
+      "prime": 241,
+      "rank": 17,
+      "initial_valuation": 1,
+      "reduced_group_order": 272
+    },
+    {
+      "prime": 251,
+      "rank": 9,
+      "initial_valuation": 1,
+      "reduced_group_order": 252
+    },
+    {
+      "prime": 257,
+      "rank": 65,
+      "initial_valuation": 1,
+      "reduced_group_order": 260
+    },
+    {
+      "prime": 263,
+      "rank": 33,
+      "initial_valuation": 1,
+      "reduced_group_order": 264
+    },
+    {
+      "prime": 269,
+      "rank": 74,
+      "initial_valuation": 1,
+      "reduced_group_order": 296
+    },
+    {
+      "prime": 271,
+      "rank": 68,
+      "initial_valuation": 1,
+      "reduced_group_order": 272
+    },
+    {
+      "prime": 277,
+      "rank": 65,
+      "initial_valuation": 1,
+      "reduced_group_order": 260
+    },
+    {
+      "prime": 281,
+      "rank": 73,
+      "initial_valuation": 1,
+      "reduced_group_order": 292
+    },
+    {
+      "prime": 283,
+      "rank": 71,
+      "initial_valuation": 1,
+      "reduced_group_order": 284
+    },
+    {
+      "prime": 293,
+      "rank": 82,
+      "initial_valuation": 1,
+      "reduced_group_order": 328
+    },
+    {
+      "prime": 307,
+      "rank": 77,
+      "initial_valuation": 1,
+      "reduced_group_order": 308
+    },
+    {
+      "prime": 311,
+      "rank": 39,
+      "initial_valuation": 1,
+      "reduced_group_order": 312
+    },
+    {
+      "prime": 313,
+      "rank": 6,
+      "initial_valuation": 1,
+      "reduced_group_order": 288
+    },
+    {
+      "prime": 317,
+      "rank": 74,
+      "initial_valuation": 1,
+      "reduced_group_order": 296
+    },
+    {
+      "prime": 331,
+      "rank": 83,
+      "initial_valuation": 1,
+      "reduced_group_order": 332
+    },
+    {
+      "prime": 337,
+      "rank": 10,
+      "initial_valuation": 1,
+      "reduced_group_order": 320
+    },
+    {
+      "prime": 347,
+      "rank": 87,
+      "initial_valuation": 1,
+      "reduced_group_order": 348
+    },
+    {
+      "prime": 349,
+      "rank": 85,
+      "initial_valuation": 1,
+      "reduced_group_order": 340
+    },
+    {
+      "prime": 353,
+      "rank": 97,
+      "initial_valuation": 1,
+      "reduced_group_order": 388
+    },
+    {
+      "prime": 359,
+      "rank": 9,
+      "initial_valuation": 1,
+      "reduced_group_order": 360
+    },
+    {
+      "prime": 367,
+      "rank": 92,
+      "initial_valuation": 1,
+      "reduced_group_order": 368
+    },
+    {
+      "prime": 373,
+      "rank": 97,
+      "initial_valuation": 1,
+      "reduced_group_order": 388
+    },
+    {
+      "prime": 379,
+      "rank": 19,
+      "initial_valuation": 1,
+      "reduced_group_order": 380
+    },
+    {
+      "prime": 383,
+      "rank": 24,
+      "initial_valuation": 1,
+      "reduced_group_order": 384
+    },
+    {
+      "prime": 389,
+      "rank": 106,
+      "initial_valuation": 1,
+      "reduced_group_order": 424
+    },
+    {
+      "prime": 397,
+      "rank": 109,
+      "initial_valuation": 1,
+      "reduced_group_order": 436
+    },
+    {
+      "prime": 401,
+      "rank": 101,
+      "initial_valuation": 1,
+      "reduced_group_order": 404
+    },
+    {
+      "prime": 409,
+      "rank": 13,
+      "initial_valuation": 1,
+      "reduced_group_order": 416
+    },
+    {
+      "prime": 419,
+      "rank": 7,
+      "initial_valuation": 1,
+      "reduced_group_order": 420
+    },
+    {
+      "prime": 421,
+      "rank": 113,
+      "initial_valuation": 1,
+      "reduced_group_order": 452
+    },
+    {
+      "prime": 431,
+      "rank": 27,
+      "initial_valuation": 1,
+      "reduced_group_order": 432
+    },
+    {
+      "prime": 433,
+      "rank": 25,
+      "initial_valuation": 1,
+      "reduced_group_order": 400
+    },
+    {
+      "prime": 439,
+      "rank": 110,
+      "initial_valuation": 1,
+      "reduced_group_order": 440
+    },
+    {
+      "prime": 443,
+      "rank": 111,
+      "initial_valuation": 1,
+      "reduced_group_order": 444
+    },
+    {
+      "prime": 449,
+      "rank": 109,
+      "initial_valuation": 1,
+      "reduced_group_order": 436
+    },
+    {
+      "prime": 457,
+      "rank": 13,
+      "initial_valuation": 1,
+      "reduced_group_order": 416
+    },
+    {
+      "prime": 461,
+      "rank": 106,
+      "initial_valuation": 1,
+      "reduced_group_order": 424
+    },
+    {
+      "prime": 463,
+      "rank": 116,
+      "initial_valuation": 1,
+      "reduced_group_order": 464
+    },
+    {
+      "prime": 467,
+      "rank": 39,
+      "initial_valuation": 1,
+      "reduced_group_order": 468
+    },
+    {
+      "prime": 479,
+      "rank": 15,
+      "initial_valuation": 1,
+      "reduced_group_order": 480
+    },
+    {
+      "prime": 487,
+      "rank": 122,
+      "initial_valuation": 1,
+      "reduced_group_order": 488
+    },
+    {
+      "prime": 491,
+      "rank": 123,
+      "initial_valuation": 1,
+      "reduced_group_order": 492
+    },
+    {
+      "prime": 499,
+      "rank": 125,
+      "initial_valuation": 1,
+      "reduced_group_order": 500
+    },
+    {
+      "prime": 503,
+      "rank": 21,
+      "initial_valuation": 1,
+      "reduced_group_order": 504
+    },
+    {
+      "prime": 509,
+      "rank": 130,
+      "initial_valuation": 1,
+      "reduced_group_order": 520
+    },
+    {
+      "prime": 521,
+      "rank": 25,
+      "initial_valuation": 1,
+      "reduced_group_order": 500
+    },
+    {
+      "prime": 523,
+      "rank": 131,
+      "initial_valuation": 1,
+      "reduced_group_order": 524
+    },
+    {
+      "prime": 541,
+      "rank": 25,
+      "initial_valuation": 1,
+      "reduced_group_order": 500
+    },
+    {
+      "prime": 547,
+      "rank": 137,
+      "initial_valuation": 1,
+      "reduced_group_order": 548
+    },
+    {
+      "prime": 557,
+      "rank": 130,
+      "initial_valuation": 1,
+      "reduced_group_order": 520
+    },
+    {
+      "prime": 563,
+      "rank": 141,
+      "initial_valuation": 1,
+      "reduced_group_order": 564
+    },
+    {
+      "prime": 569,
+      "rank": 149,
+      "initial_valuation": 1,
+      "reduced_group_order": 596
+    },
+    {
+      "prime": 571,
+      "rank": 143,
+      "initial_valuation": 1,
+      "reduced_group_order": 572
+    },
+    {
+      "prime": 577,
+      "rank": 6,
+      "initial_valuation": 1,
+      "reduced_group_order": 576
+    },
+    {
+      "prime": 587,
+      "rank": 49,
+      "initial_valuation": 1,
+      "reduced_group_order": 588
+    },
+    {
+      "prime": 593,
+      "rank": 137,
+      "initial_valuation": 1,
+      "reduced_group_order": 548
+    },
+    {
+      "prime": 599,
+      "rank": 75,
+      "initial_valuation": 1,
+      "reduced_group_order": 600
+    },
+    {
+      "prime": 601,
+      "rank": 37,
+      "initial_valuation": 1,
+      "reduced_group_order": 592
+    },
+    {
+      "prime": 607,
+      "rank": 152,
+      "initial_valuation": 1,
+      "reduced_group_order": 608
+    },
+    {
+      "prime": 613,
+      "rank": 145,
+      "initial_valuation": 1,
+      "reduced_group_order": 580
+    },
+    {
+      "prime": 617,
+      "rank": 145,
+      "initial_valuation": 1,
+      "reduced_group_order": 580
+    },
+    {
+      "prime": 619,
+      "rank": 155,
+      "initial_valuation": 1,
+      "reduced_group_order": 620
+    },
+    {
+      "prime": 631,
+      "rank": 158,
+      "initial_valuation": 1,
+      "reduced_group_order": 632
+    },
+    {
+      "prime": 641,
+      "rank": 173,
+      "initial_valuation": 1,
+      "reduced_group_order": 692
+    },
+    {
+      "prime": 643,
+      "rank": 161,
+      "initial_valuation": 1,
+      "reduced_group_order": 644
+    },
+    {
+      "prime": 647,
+      "rank": 81,
+      "initial_valuation": 1,
+      "reduced_group_order": 648
+    },
+    {
+      "prime": 653,
+      "rank": 170,
+      "initial_valuation": 1,
+      "reduced_group_order": 680
+    },
+    {
+      "prime": 659,
+      "rank": 165,
+      "initial_valuation": 1,
+      "reduced_group_order": 660
+    },
+    {
+      "prime": 661,
+      "rank": 51,
+      "initial_valuation": 1,
+      "reduced_group_order": 612
+    },
+    {
+      "prime": 673,
+      "rank": 15,
+      "initial_valuation": 1,
+      "reduced_group_order": 720
+    },
+    {
+      "prime": 677,
+      "rank": 170,
+      "initial_valuation": 1,
+      "reduced_group_order": 680
+    },
+    {
+      "prime": 683,
+      "rank": 171,
+      "initial_valuation": 1,
+      "reduced_group_order": 684
+    },
+    {
+      "prime": 691,
+      "rank": 173,
+      "initial_valuation": 1,
+      "reduced_group_order": 692
+    },
+    {
+      "prime": 701,
+      "rank": 178,
+      "initial_valuation": 1,
+      "reduced_group_order": 712
+    },
+    {
+      "prime": 709,
+      "rank": 185,
+      "initial_valuation": 1,
+      "reduced_group_order": 740
+    },
+    {
+      "prime": 719,
+      "rank": 5,
+      "initial_valuation": 1,
+      "reduced_group_order": 720
+    },
+    {
+      "prime": 727,
+      "rank": 182,
+      "initial_valuation": 1,
+      "reduced_group_order": 728
+    },
+    {
+      "prime": 733,
+      "rank": 197,
+      "initial_valuation": 1,
+      "reduced_group_order": 788
+    },
+    {
+      "prime": 739,
+      "rank": 37,
+      "initial_valuation": 1,
+      "reduced_group_order": 740
+    },
+    {
+      "prime": 743,
+      "rank": 31,
+      "initial_valuation": 1,
+      "reduced_group_order": 744
+    },
+    {
+      "prime": 751,
+      "rank": 188,
+      "initial_valuation": 1,
+      "reduced_group_order": 752
+    },
+    {
+      "prime": 757,
+      "rank": 185,
+      "initial_valuation": 1,
+      "reduced_group_order": 740
+    },
+    {
+      "prime": 761,
+      "rank": 181,
+      "initial_valuation": 1,
+      "reduced_group_order": 724
+    },
+    {
+      "prime": 769,
+      "rank": 15,
+      "initial_valuation": 1,
+      "reduced_group_order": 720
+    },
+    {
+      "prime": 773,
+      "rank": 202,
+      "initial_valuation": 1,
+      "reduced_group_order": 808
+    },
+    {
+      "prime": 787,
+      "rank": 197,
+      "initial_valuation": 1,
+      "reduced_group_order": 788
+    },
+    {
+      "prime": 797,
+      "rank": 194,
+      "initial_valuation": 1,
+      "reduced_group_order": 776
+    },
+    {
+      "prime": 809,
+      "rank": 41,
+      "initial_valuation": 1,
+      "reduced_group_order": 820
+    },
+    {
+      "prime": 811,
+      "rank": 203,
+      "initial_valuation": 1,
+      "reduced_group_order": 812
+    },
+    {
+      "prime": 821,
+      "rank": 218,
+      "initial_valuation": 1,
+      "reduced_group_order": 872
+    },
+    {
+      "prime": 823,
+      "rank": 206,
+      "initial_valuation": 1,
+      "reduced_group_order": 824
+    },
+    {
+      "prime": 827,
+      "rank": 23,
+      "initial_valuation": 1,
+      "reduced_group_order": 828
+    },
+    {
+      "prime": 829,
+      "rank": 17,
+      "initial_valuation": 1,
+      "reduced_group_order": 884
+    },
+    {
+      "prime": 839,
+      "rank": 105,
+      "initial_valuation": 1,
+      "reduced_group_order": 840
+    },
+    {
+      "prime": 853,
+      "rank": 15,
+      "initial_valuation": 1,
+      "reduced_group_order": 900
+    },
+    {
+      "prime": 857,
+      "rank": 229,
+      "initial_valuation": 1,
+      "reduced_group_order": 916
+    },
+    {
+      "prime": 859,
+      "rank": 215,
+      "initial_valuation": 1,
+      "reduced_group_order": 860
+    },
+    {
+      "prime": 863,
+      "rank": 18,
+      "initial_valuation": 1,
+      "reduced_group_order": 864
+    },
+    {
+      "prime": 877,
+      "rank": 205,
+      "initial_valuation": 1,
+      "reduced_group_order": 820
+    },
+    {
+      "prime": 881,
+      "rank": 233,
+      "initial_valuation": 1,
+      "reduced_group_order": 932
+    },
+    {
+      "prime": 883,
+      "rank": 221,
+      "initial_valuation": 1,
+      "reduced_group_order": 884
+    },
+    {
+      "prime": 887,
+      "rank": 37,
+      "initial_valuation": 1,
+      "reduced_group_order": 888
+    },
+    {
+      "prime": 907,
+      "rank": 227,
+      "initial_valuation": 1,
+      "reduced_group_order": 908
+    },
+    {
+      "prime": 911,
+      "rank": 19,
+      "initial_valuation": 1,
+      "reduced_group_order": 912
+    },
+    {
+      "prime": 919,
+      "rank": 230,
+      "initial_valuation": 1,
+      "reduced_group_order": 920
+    },
+    {
+      "prime": 929,
+      "rank": 221,
+      "initial_valuation": 1,
+      "reduced_group_order": 884
+    },
+    {
+      "prime": 937,
+      "rank": 61,
+      "initial_valuation": 1,
+      "reduced_group_order": 976
+    },
+    {
+      "prime": 941,
+      "rank": 10,
+      "initial_valuation": 1,
+      "reduced_group_order": 1000
+    },
+    {
+      "prime": 947,
+      "rank": 79,
+      "initial_valuation": 1,
+      "reduced_group_order": 948
+    },
+    {
+      "prime": 953,
+      "rank": 35,
+      "initial_valuation": 1,
+      "reduced_group_order": 980
+    },
+    {
+      "prime": 967,
+      "rank": 242,
+      "initial_valuation": 1,
+      "reduced_group_order": 968
+    },
+    {
+      "prime": 971,
+      "rank": 81,
+      "initial_valuation": 1,
+      "reduced_group_order": 972
+    },
+    {
+      "prime": 977,
+      "rank": 229,
+      "initial_valuation": 1,
+      "reduced_group_order": 916
+    },
+    {
+      "prime": 983,
+      "rank": 41,
+      "initial_valuation": 1,
+      "reduced_group_order": 984
+    },
+    {
+      "prime": 991,
+      "rank": 248,
+      "initial_valuation": 1,
+      "reduced_group_order": 992
+    },
+    {
+      "prime": 997,
+      "rank": 265,
+      "initial_valuation": 1,
+      "reduced_group_order": 1060
+    }
+  ],
+  "exceptional_initial_valuations": [
+    {
+      "prime": 211,
+      "rank": 53,
+      "initial_valuation": 2,
+      "reduced_group_order": 212
+    }
+  ],
+  "factorial_indices": [
+    {
+      "n": 0,
+      "R_n": "1"
+    },
+    {
+      "n": 1,
+      "R_n": "1"
+    },
+    {
+      "n": 2,
+      "R_n": "1"
+    },
+    {
+      "n": 3,
+      "R_n": "3"
+    },
+    {
+      "n": 4,
+      "R_n": "12"
+    },
+    {
+      "n": 5,
+      "R_n": "12"
+    },
+    {
+      "n": 6,
+      "R_n": "72"
+    },
+    {
+      "n": 7,
+      "R_n": "72"
+    },
+    {
+      "n": 8,
+      "R_n": "576"
+    },
+    {
+      "n": 9,
+      "R_n": "5184"
+    },
+    {
+      "n": 10,
+      "R_n": "51840"
+    },
+    {
+      "n": 11,
+      "R_n": "51840"
+    },
+    {
+      "n": 12,
+      "R_n": "622080"
+    },
+    {
+      "n": 13,
+      "R_n": "622080"
+    },
+    {
+      "n": 14,
+      "R_n": "8709120"
+    },
+    {
+      "n": 15,
+      "R_n": "130636800"
+    },
+    {
+      "n": 16,
+      "R_n": "2090188800"
+    },
+    {
+      "n": 17,
+      "R_n": "2090188800"
+    },
+    {
+      "n": 18,
+      "R_n": "37623398400"
+    },
+    {
+      "n": 19,
+      "R_n": "37623398400"
+    },
+    {
+      "n": 20,
+      "R_n": "752467968000"
+    },
+    {
+      "n": 21,
+      "R_n": "15801827328000"
+    },
+    {
+      "n": 22,
+      "R_n": "347640201216000"
+    },
+    {
+      "n": 23,
+      "R_n": "347640201216000"
+    },
+    {
+      "n": 24,
+      "R_n": "8343364829184000"
+    },
+    {
+      "n": 25,
+      "R_n": "208584120729600000"
+    },
+    {
+      "n": 26,
+      "R_n": "5423187138969600000"
+    },
+    {
+      "n": 27,
+      "R_n": "146426052752179200000"
+    },
+    {
+      "n": 28,
+      "R_n": "4099929477061017600000"
+    },
+    {
+      "n": 29,
+      "R_n": "4099929477061017600000"
+    },
+    {
+      "n": 30,
+      "R_n": "122997884311830528000000"
+    },
+    {
+      "n": 50,
+      "R_n": "148388023656921098197502607322880409600000000000"
+    },
+    {
+      "n": 100,
+      "R_n": "121435867738509431947921381490544094948290283753574786084318581332257493622217266635056036567423385600000000000000000000000"
+    },
+    {
+      "n": 200,
+      "R_n": "303332980695243218075057345890291511442028313988861492652910600913537224616167674867700111679539438069260107210252870325259839092815910670016962895544205424609147410739411464995178147703340217358767677814489832673776281705241362006235947556929536000000000000000000000000000000000000000000000000"
+    },
+    {
+      "n": 211,
+      "R_n": "40701799220571411918486644525816941667947904252645457736440973295878436897615555898843971410766818210306900341214691796750114773082969521685448940067461904306891736352120194459849195959727394320222378201089580554465867219447846104714545026830462061913765838559431884800000000000000000000000000000000000000000000000000"
+    },
+    {
+      "n": 421,
+      "R_n": "506393907013916860838360134015011140649159181419695578896027000193042917075066560694937363622823978837896040834577984097621872832677933213618399808943093817899482527945507883919215992604750993982495673263379493210750933340060165040401827590288150185988659210460568996545865390454994548791468505778117783176399758857148689046230958161635853672035125097422223789253063143564724038617806664066124823841702735750374637186514695202244387606935606696327740615867044525287994768185149287642318960331285043072807420026829303958455796627084627541012090241794413807182604948033699657457217514341466301706838266651958810234910742226399671307538355811554064072704000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "n": 422,
+      "R_n": "1012787814027833721676720268030022281298318362839391157792054000386085834150133121389874727245647957675792081669155968195243745665355866427236799617886187635798965055891015767838431985209501987964991346526758986421501866680120330080803655180576300371977318420921137993091730780909989097582937011556235566352799517714297378092461916323271707344070250194844447578506126287129448077235613328132249647683405471500749274373029390404488775213871213392655481231734089050575989536370298575284637920662570086145614840053658607916911593254169255082024180483588827614365209896067399314914435028682932603413676533303917620469821484452799342615076711623108128145408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "n": 423,
+      "R_n": "428409245333773664269252673376699424989188667481062459746038842163314307845506310347917009624909086096860050546052974546588104416445531498721166238365857369942962218641899669795656729743619340909191339580819051256295289605690899624179946141383775057346405692049641371077802120324925388277582355888287644567234195993147790933111390604743932206541715832419201325708091419455756536670664437799941600970080514444816943059791432141098751915467523265093268561023519668393643573884636297345401840440267146439595077342697591148853603946513594899696228344558074080876483786036509910208806017132880491243985173587557153458734487923534121926177449016574738205507584000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "n": 500,
+      "R_n": "138953943174493765428247606940113133503233240673599253184728755558119435203242252130996654700864159623223444814936175307335754441317548476131709881695756076946769979465809202573042307888994390930890088845674193385128069988056321105176258929066159830186727248071653117716533091756572827590626377807103922659339244616044326865214109990813361131814347466699915234775922221316459858467878374258749406423342575932952904704625882986310512645331989492320419835079845242470246407178345159446831915807213915660685501427197772190776462117135636589851269365141461336448757492770654952642290642925875316781790229486643600656194530499628434502956808152871463786717259018939078906878381256136461645169132996968716012813964563110953075870623418181230479931703362716932718223641608792658138685163917408183715361978318848000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "n": 1000,
+      "R_n": "292039121807401264908138932121729021801709626171845220643348070003475015823909486867565119789397605448434388475326001052450026850883892763249568092208546427755796174805436531201318078983889867422339198035445292752949005527996232873729520893795932548492338848898979298855846772748476641045550333113545081779186019003141868695390963284037406297901584921923421971529996696000949686589416997981646591457613564093359120818828895754887160107250711238457519915010259936098112060996822108762000179368819742872113007611638612598194618501651357091536934787704435083822789859932308362399348183507121518295421547409010040821400342146283726997267469076652696334558885131591775551338889653197068086731415852571802942311114136168352656883290953346040911200371632927180963055710255800012439931312193069782431517812284245315030014663223535355030105070594511830175775724826742878319292259135657085497748394147041271388832818556633197469169345399772014743519098404999225582751508306838400502523093255515842364338853867966777187815940386665056891233073127132355094989217400197306783376356941816709130467704617257561058783064464092978550683130534600509501305919804099940209698212224509393193148498003307377389722638127136752047133109046375436457505682556817179442282632989788755965091682698031832120027245556422809320078018218021228698245268213017447330640652554598171567306978436987723074707613944307869928965317915759943810628323623535881260458107408140638651441844924449773512757702816219751611258240177339225923494121536733734661511161202484453991803840420704278639603370859707781055250749633314470513181948224468088816483750365943531528842437656648122740603234733343582412973870376801792923367669912022147931615646423554203636711114857421019391207152296839579431361882633263568451431581553848029874865680191586885907968529969292056662945295758389494334137889197487868503357891368165754878424944345443386616602796071321600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "factorial_checks": {
+    "range": [
+      0,
+      1000
+    ],
+    "all_R_n_divide_factorial": true,
+    "all_R_n_divide_R_next": true,
+    "all_R_n_divide_3_factorial_over_radical_for_n_ge_3": true,
+    "quotient_3_factorial_over_radical_R_n": [
+      {
+        "n_min": 3,
+        "n_max": 421,
+        "quotient": 1
+      },
+      {
+        "n_min": 422,
+        "n_max": 1000,
+        "quotient": 211
+      }
+    ],
+    "complete_sequence_sha256": "2125debad86471056abf525be19aa3a46c87981e3d8a8b64986e9ed1cca26932",
+    "hash_encoding": "ASCII lines n:R_n followed by newline, all n in range",
+    "last_index_decimal_digits": 2151
+  },
+  "direct_checks": {
+    "range": [
+      1,
+      100
+    ],
+    "coordinate_methods": [
+      "Fraction affine addition",
+      "integer EDS recurrence"
+    ],
+    "valuation_comparisons": 16800,
+    "coordinate_sha256": "97770fcb9d8357f0c7faf6413dfa44cb854d82ff470e88d57e0ef8a66d515ea8",
+    "examples": [
+      {
+        "r": 1,
+        "a": 5,
+        "b": 2,
+        "c": 1,
+        "d": 7
+      },
+      {
+        "r": 2,
+        "a": 1201,
+        "b": 140,
+        "c": 1151,
+        "d": 1249
+      },
+      {
+        "r": 3,
+        "a": 7776485,
+        "b": 2639802,
+        "c": 4319999,
+        "d": 10113607
+      },
+      {
+        "r": 4,
+        "a": 2094350404801,
+        "b": 483435791720,
+        "c": 1727438169601,
+        "d": 2405943600001
+      },
+      {
+        "r": 5,
+        "a": 18428872963986767525,
+        "b": 4433082615462019402,
+        "c": 14889930485724000001,
+        "d": 21390107236192900807
+      },
+      {
+        "r": 6,
+        "a": 5405257799550679424342410801,
+        "b": 1793801602727678650180032420,
+        "c": 3148089379276439943192500351,
+        "d": 6965856517277238956726881249
+      }
+    ],
+    "first_factorial_indices_by_direct_search": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 3,
+      "4": 12,
+      "5": 12,
+      "6": 72,
+      "7": 72
+    }
+  },
+  "scope": "Finite arithmetic checks; the branch document supplies the unbounded lifting proof."
+}

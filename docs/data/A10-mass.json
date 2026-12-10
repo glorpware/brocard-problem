@@ -1,0 +1,674 @@
+{
+  "disagreements": 0,
+  "excluded": 314148,
+  "n": [
+    8,
+    5000
+  ],
+  "pairs": 314559,
+  "row_sha256": "47ff29395a13882c0364638c3013fe788b0a29f46abbe9f814526fcf651f3b39",
+  "rows": [
+    {
+      "D": 3,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 1,
+      "unresolved": 0
+    },
+    {
+      "D": 2,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 2,
+      "unresolved": 0
+    },
+    {
+      "D": 6,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 2,
+      "unresolved": 0
+    },
+    {
+      "D": 7,
+      "epsilon": -1,
+      "excluded": 4992,
+      "first_unresolved": [
+        9
+      ],
+      "last_unresolved": 9,
+      "u": 3,
+      "unresolved": 1
+    },
+    {
+      "D": 11,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 3,
+      "unresolved": 0
+    },
+    {
+      "D": 14,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 4,
+      "unresolved": 0
+    },
+    {
+      "D": 18,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 4,
+      "unresolved": 0
+    },
+    {
+      "D": 23,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 5,
+      "unresolved": 0
+    },
+    {
+      "D": 27,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 5,
+      "unresolved": 0
+    },
+    {
+      "D": 34,
+      "epsilon": -1,
+      "excluded": 4983,
+      "first_unresolved": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17,
+        18
+      ],
+      "last_unresolved": 30,
+      "u": 6,
+      "unresolved": 10
+    },
+    {
+      "D": 38,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 6,
+      "unresolved": 0
+    },
+    {
+      "D": 47,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 7,
+      "unresolved": 0
+    },
+    {
+      "D": 51,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 7,
+      "unresolved": 0
+    },
+    {
+      "D": 62,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 66,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 8,
+      "unresolved": 0
+    },
+    {
+      "D": 79,
+      "epsilon": -1,
+      "excluded": 4953,
+      "first_unresolved": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "last_unresolved": 147,
+      "u": 9,
+      "unresolved": 40
+    },
+    {
+      "D": 83,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 9,
+      "unresolved": 0
+    },
+    {
+      "D": 98,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 10,
+      "unresolved": 0
+    },
+    {
+      "D": 102,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 10,
+      "unresolved": 0
+    },
+    {
+      "D": 119,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 11,
+      "unresolved": 0
+    },
+    {
+      "D": 123,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 11,
+      "unresolved": 0
+    },
+    {
+      "D": 142,
+      "epsilon": -1,
+      "excluded": 4981,
+      "first_unresolved": [
+        9,
+        14,
+        28,
+        54,
+        57,
+        63,
+        93,
+        94
+      ],
+      "last_unresolved": 99,
+      "u": 12,
+      "unresolved": 12
+    },
+    {
+      "D": 146,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 12,
+      "unresolved": 0
+    },
+    {
+      "D": 167,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 13,
+      "unresolved": 0
+    },
+    {
+      "D": 171,
+      "epsilon": 1,
+      "excluded": 4988,
+      "first_unresolved": [
+        9,
+        10,
+        19,
+        20,
+        21
+      ],
+      "last_unresolved": 21,
+      "u": 13,
+      "unresolved": 5
+    },
+    {
+      "D": 194,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 14,
+      "unresolved": 0
+    },
+    {
+      "D": 198,
+      "epsilon": 1,
+      "excluded": 4985,
+      "first_unresolved": [
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18
+      ],
+      "last_unresolved": 18,
+      "u": 14,
+      "unresolved": 8
+    },
+    {
+      "D": 223,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 15,
+      "unresolved": 0
+    },
+    {
+      "D": 227,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 15,
+      "unresolved": 0
+    },
+    {
+      "D": 254,
+      "epsilon": -1,
+      "excluded": 4991,
+      "first_unresolved": [
+        23,
+        25
+      ],
+      "last_unresolved": 25,
+      "u": 16,
+      "unresolved": 2
+    },
+    {
+      "D": 258,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 16,
+      "unresolved": 0
+    },
+    {
+      "D": 287,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 17,
+      "unresolved": 0
+    },
+    {
+      "D": 291,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 17,
+      "unresolved": 0
+    },
+    {
+      "D": 322,
+      "epsilon": -1,
+      "excluded": 4989,
+      "first_unresolved": [
+        9,
+        11,
+        12,
+        13
+      ],
+      "last_unresolved": 13,
+      "u": 18,
+      "unresolved": 4
+    },
+    {
+      "D": 326,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 18,
+      "unresolved": 0
+    },
+    {
+      "D": 359,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 19,
+      "unresolved": 0
+    },
+    {
+      "D": 363,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 19,
+      "unresolved": 0
+    },
+    {
+      "D": 398,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 20,
+      "unresolved": 0
+    },
+    {
+      "D": 402,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 20,
+      "unresolved": 0
+    },
+    {
+      "D": 439,
+      "epsilon": -1,
+      "excluded": 4788,
+      "first_unresolved": [
+        9,
+        10,
+        13,
+        15,
+        27,
+        29,
+        30,
+        31
+      ],
+      "last_unresolved": 614,
+      "u": 21,
+      "unresolved": 205
+    },
+    {
+      "D": 443,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 21,
+      "unresolved": 0
+    },
+    {
+      "D": 482,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 22,
+      "unresolved": 0
+    },
+    {
+      "D": 486,
+      "epsilon": 1,
+      "excluded": 4991,
+      "first_unresolved": [
+        9,
+        10
+      ],
+      "last_unresolved": 10,
+      "u": 22,
+      "unresolved": 2
+    },
+    {
+      "D": 527,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 23,
+      "unresolved": 0
+    },
+    {
+      "D": 531,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 23,
+      "unresolved": 0
+    },
+    {
+      "D": 574,
+      "epsilon": -1,
+      "excluded": 4976,
+      "first_unresolved": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        19,
+        20
+      ],
+      "last_unresolved": 64,
+      "u": 24,
+      "unresolved": 17
+    },
+    {
+      "D": 578,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 24,
+      "unresolved": 0
+    },
+    {
+      "D": 623,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 25,
+      "unresolved": 0
+    },
+    {
+      "D": 627,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 25,
+      "unresolved": 0
+    },
+    {
+      "D": 674,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 26,
+      "unresolved": 0
+    },
+    {
+      "D": 678,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 26,
+      "unresolved": 0
+    },
+    {
+      "D": 727,
+      "epsilon": -1,
+      "excluded": 4992,
+      "first_unresolved": [
+        19
+      ],
+      "last_unresolved": 19,
+      "u": 27,
+      "unresolved": 1
+    },
+    {
+      "D": 731,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 27,
+      "unresolved": 0
+    },
+    {
+      "D": 782,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 28,
+      "unresolved": 0
+    },
+    {
+      "D": 786,
+      "epsilon": 1,
+      "excluded": 4991,
+      "first_unresolved": [
+        23,
+        25
+      ],
+      "last_unresolved": 25,
+      "u": 28,
+      "unresolved": 2
+    },
+    {
+      "D": 839,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 29,
+      "unresolved": 0
+    },
+    {
+      "D": 843,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 29,
+      "unresolved": 0
+    },
+    {
+      "D": 898,
+      "epsilon": -1,
+      "excluded": 4894,
+      "first_unresolved": [
+        9,
+        14,
+        28,
+        29,
+        30,
+        39,
+        41,
+        42
+      ],
+      "last_unresolved": 598,
+      "u": 30,
+      "unresolved": 99
+    },
+    {
+      "D": 902,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 30,
+      "unresolved": 0
+    },
+    {
+      "D": 959,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 31,
+      "unresolved": 0
+    },
+    {
+      "D": 963,
+      "epsilon": 1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 31,
+      "unresolved": 0
+    },
+    {
+      "D": 1022,
+      "epsilon": -1,
+      "excluded": 4993,
+      "first_unresolved": [],
+      "last_unresolved": null,
+      "u": 32,
+      "unresolved": 0
+    },
+    {
+      "D": 1026,
+      "epsilon": 1,
+      "excluded": 4990,
+      "first_unresolved": [
+        8,
+        14,
+        15
+      ],
+      "last_unresolved": 15,
+      "u": 32,
+      "unresolved": 3
+    }
+  ],
+  "u": [
+    1,
+    32
+  ]
+}

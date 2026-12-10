@@ -18,7 +18,7 @@ from brocard_tools.model import STANDARD_AXIOMS
 # patterns are searched for rather than anchored.
 AXIOM_REPORT = re.compile(
     r"'(?P<name>[^'\n]+)' (?:does not depend on any axioms\b|"
-    r"depends on axioms: \[(?P<axioms>[^\[\]']*)\])"
+    r"depends on axioms:\s*\[(?P<axioms>[^\[\]']*)\])"
 )
 SORRY_AXIOM = "sorryAx"
 AUDIT_FILE = "Audit.lean"

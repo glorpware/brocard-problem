@@ -1,0 +1,38 @@
+base logarithms: OK
+small prime weights: OK
+prime count through 230: OK
+small height endpoint: OK
+small exponent box: OK
+general height endpoint: OK
+height parameter: OK
+local constant p=2: OK
+Legendre endpoint p=2: OK
+generic coefficient p=2: OK
+local constant p=3: OK
+Legendre endpoint p=3: OK
+generic coefficient p=3: OK
+local constant p=5: OK
+Legendre endpoint p=5: OK
+generic coefficient p=5: OK
+generic local parameter: OK
+generic cutoff 2e8: OK
+split local parameter: OK
+split cutoff p=2: OK
+split cutoff p=3: OK
+split inherited exponent box: OK
+common exponent lifting: OK
+composite parameter: OK
+composite coefficient: OK
+composite cutoff 1e6: OK
+million exponent box: OK
+hundred thousand exponent box: OK
+pure inherited exponent box: OK
+fixed depths: OK
+pure height crossing 440: OK
+pure height crossing 441: OK
+pure crossing propagation: OK
+pure finite box: OK
+six-prime real height box: OK
+triple counts: OK
+three-logarithm constant bound: OK
+three-logarithm generic cutoff: OK

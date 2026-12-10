@@ -5,7 +5,11 @@ are the only positive integer pairs $(n,m)$ satisfying $n!+1=m^2$. This reposito
 records reformulations, computations, related problems and Lean proofs. Each claim
 has an evidence status.
 
-[Consecutive smooth integers with prescribed powers](docs/prescribed-smooth-neighbours.md) · [Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md)
+[Consecutive smooth integers with prescribed powers](docs/prescribed-smooth-neighbours.md) · [Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md) · [U1–U3 prime-support closeout and reproducibility](docs/research/U-closeout.md)
+
+[Local square tests and factor-capacity integration](docs/research/B3-R4-H5-integration-2026-12-10.md)
+
+[Exponent-layer capacity extension (research draft)](docs/research/H-exponent-capacity-extension.md) · [Final research closeout and reproducibility evidence](docs/research/local-square-capacity-closeout-2026-12-10.md)
 
 ## Working hypothesis
 
@@ -52,21 +56,162 @@ between two methods over a stated range, and `published` ones cite a source an A
 Claims marked `derived` have a written proof that passed an independent hostile-referee
 review by an AI; the claims database records who reviewed each one and what the pass covered.
 
-Verification state on December 9, 2026: Lean 4.24.0 with the pinned Mathlib builds the whole
-project (7,638 jobs). The axiom audit covers all 2,283 theorem declarations in its 287
-modules, private helpers included; it finds no project axiom, and every dependency is
-`propext`, `Classical.choice` or `Quot.sound`. All 279 Python tests pass.
-[Reproduce the full axiom audit](lean/AuditAll.lean)
+The [December 10 integration review](docs/research/branch-integration-2026-12-10.md) accounts for all 28 remote branches. The integrated Lean build and axiom audit cover 2,410 declarations in 327 modules.
 
-Seven Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
-`ShiftValuationBands`, `DependencyArithmetic`, `HeightCutoffBoundary`,
-`QuadraticLiftBudgets`, `SmoothDepthLattice` and `SmoothPellDepths`. Each compiles on its
-own with `lake env lean`. They check auxiliary algebra and valuation lemmas, not the
-complete arguments of the claims they accompany, and they are outside the build, the audit
-and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status on the
-[December 8 review](docs/research-merge-2026-12-08.md).
+The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) identifies source attachments, finite certificate checks and literature leads. The [claim index](INDEX.md) records the current status of each result. The full Lean audit covers the compiled Brocard modules. Standalone files under `lean/` have the individual checks recorded in their research notes.
 
 ## State
+
+- **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
+
+- **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).
+
+- **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified; the published bound remains the accepted benchmark. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
+
+- **Padé determinants and local zero bounds (D3).** For the square-root
+  factorial products in the counting argument, a maximal-order Padé triple
+  of degree at most $d\ge B-1$ has at most $2B-3$ exceptional nonzero
+  regular points, counted with multiplicity, where $B$ is the largest
+  product index. This bound is independent of $d$. A separate theorem
+  classifies the sharp reciprocal intervals for the degree-one basis
+  $(1,z,f_J,zf_J)$. The written proofs passed independent AI review.
+  Two exact programs verify 70 selected triples with no exceptional integer
+  reciprocal $1/n$ for $n>B$; seven auxiliary integer statements compile
+  in standalone Lean. The coefficient-height requirement for improving the
+  published counting exponent remains open.
+  [Results and scope](branches/D-approximation.md#d3-padé-approximants)
+  · [Proofs](docs/research/D3-pade-determinant.md)
+  · [Reproduction](docs/research/D3-computation.md)
+
+
+- **Factorials, multinomials and Diophantine equations (V).** The three completed
+  research rounds add 55 records (7 formalized, 18 AI-refereed derived, 9 computed,
+  21 heuristic, including organizing records). V1 gives binomial-order primitivity
+  through $10^7$ and eventually, and candidate explicit and asymptotic small-conductor
+  reductions; it does not bound the regulator. V2 classifies powerful signed factorial
+  pairs with smaller index at least two, and checks residual square shifts 4 and 144
+  through $100000$ (only $7!+144=72^2$). V3 gives a candidate scalar entropy–radical
+  threshold bracket $[0.1427045,0.14275]$, with conditional power gaps under ordinary
+  abc. V4's recursive Eisenstein sieve excludes the remaining signed cubic cases
+  through $10000$, allowing arbitrary common divisors: only $2!=1^3+1^3$, with no
+  positive difference. The finite computations share mathematical reductions, the
+  newer ones awaiting independent review. Brocard itself remains open.
+  [Research overview](branches/V-connections.md) ·
+  [Final handoff](docs/research/V-final-handoff.md) ·
+  [Replayed data](docs/data/v-followup-results.json)
+
+
+- **Local squares at every prime power (B1.2, B3.16–B3.20).** The nonsquares
+  $12!+1$, $15!+1$ and $23!+1$ are squares modulo every positive modulus whose
+  prime divisors are at most $2n$. Thus the proposed universal witness interval
+  $(n,2n]$ fails even with arbitrarily high prime powers. The complete odd-prime
+  test uses both the valuation and its remaining unit: $23!+1$ passes $47^2$
+  but fails $47^3$, and $562!+1$ passes $563^2$ but fails $563^3$. Two independent
+  computations agree on all 72,576 interval-prime profiles through $n=1000$.
+  These are local-method results, not an extension of the search range.
+  [Statements, proofs and certificates](branches/B-local-power-audit.md)
+
+- **Necessary support and large prime powers in both factors (R4.6–R4.9, H5.7).**
+  For a hypothetical solution $n!/4=a(a+1)$, each factor needs at least
+  $(2e^{\gamma-1/2}-o(1))\sqrt n/\log n$ distinct primes; excluding a fixed set
+  of small primes increases the coefficient. Exact integer capacity bounds
+  preserve the assignment of the 2-block. At $n=10000$, for example, the even
+  factor needs at least 26 primes and the odd factor at least 45. The numerical
+  table checks thirteen specified indices by two methods. Separately, the
+  published search through $10^9$ and an explicit prime-product estimate give
+  the three known solutions whenever either $m-1$ or $m+1$ is 10-free. These
+  deductions are unconditional; compatible support bounds do not prove that
+  a factor pair exists.
+  [Factor-support proofs and table](branches/R-factor-support.md)
+  · [Exponent bound and 10-free classification](branches/H-bounded-exponents.md)
+
+
+- **Reflected prime divisors (U1).** For odd indices $a<b$ with $a+b=p-1$
+  and $p$ prime, $p$ divides $a!+1$ exactly when it divides $b!+1$.
+  The next digit depends on a harmonic sum and a product of odd numbers.
+  For gaps through 52 a two-method certificate excludes simultaneous
+  divisibility by $p^2$ for every such prime. For each fixed odd radius
+  $r=(b-a)/2\ge3$, a separate character test excludes simultaneous squares
+  for half the primes $p\equiv1\pmod4$ in the limit. The deductions concern
+  pairs, not single indices. The written arguments received AI review;
+  five new Lean declarations passed individual checks but remain drafts
+  pending the full project gate.
+  [Results and limits](branches/U-external-prime-depth.md) ·
+  [Radius certificate](branches/U-external-prime-depth.md#u117-a-bounded-gap-with-no-prime-cutoff-computed-certificate) ·
+  [Prime scans](docs/research/U-prime-power-jets.md)
+
+
+- **Unconditional signed-square witness bounds (A10.87–A10.96, continuation).**
+  Pollack's weighted theorem yields a written unconditional deduction that any
+  nonspecial signed offset c has a simultaneous raw-prime witness of size
+  O_eta(|c|^(1/2+eta)). Eventually all lower offsets s>=2 exceed n^(2-delta)
+  for every fixed 0<delta<2; the only local upper-shift survivors in that window
+  are u²±1. The onset is not evaluated. A separate elementary argument excludes
+  nonsquarefree p+2 in the exceptional lower-square family. Both written results
+  await independent review. Two exact methods agree for all 2,880,940 eligible
+  primes through 10^8 and 19,999,998 signed shifts through magnitude 10^7; the
+  complete reports reproduced byte for byte at closeout. The exact unconditional
+  classification is open, and the new Lean bridge remains unbuilt/draft.
+  [Proofs, computations and limitations](branches/A-pollack-witnesses.md)
+  · [Final handoff](docs/research/A10-structural-closeout.md)
+
+- **Close lower-square configurations under Dirichlet GRH (A10.43–A10.48).**
+  Conditional on the explicit Dirichlet GRH hypothesis B3.15, the only natural
+  tuple satisfying `n!+1=m²`, `m=w²+s` and `2<=s<n` is `(5,11,3,2)`.
+  More generally, every such lower-square offset `s>=2` satisfies
+  `n<(64 log(s)+93)²`, with natural logarithms. Two written proofs close the
+  window: one joins a Chebotarev tail at 65,536 to 3,292 independently computed
+  prime witnesses; the other uses local prime powers and the existing P4
+  classification. A fresh AI referee checked both proofs and reproduced the
+  complete new certificate. These are conditional written deductions, not a
+  classification of all Brocard solutions. Neither proof uses abc. Both auxiliary
+  Lean modules compiled with their 12 dependencies and passed scoped axiom
+  checks; their registry status remains draft pending the full project gate.
+  [Prime-witness proof and evidence](branches/A-chebotarev-window.md)
+  · [All-offset bound and second proof](docs/research/A10-grh-offset-bound.md)
+  · [Evidence and hostile review](docs/research/A10-chebotarev-review.md)
+
+
+- **A10 research closeout (A10.51–A10.86).** [Final handoff, evidence inventory and reproduction commands](docs/research/A10-closeout.md). All eight computation pairs are retained; the last four were replayed byte for byte at closeout. The later mathematical deductions and four auxiliary Lean files retain their provisional statuses. The December 9 baseline build/test results above are not a build of the final A10 branch.
+
+- **Class-field obstructions and global special-shift mass (A10.73–A10.86).**
+  Written unconditional argument for positive shifts $2\le c<n$ (also odd
+  $c<2n$ for $n\ge16$); negative exceptional shifts remain open. Coupled Wilson
+  identities give simultaneous sharp subsequences of the two frontiers. Four
+  exact comparisons include 498,586 nonspecial raw witnesses, cubic frontiers
+  through 100,000, 314,559 block-capacity configurations and 57 positive
+  mass classes with a negative control. The explicit $n\ge2^{38}$ tail for
+  $u\le32$ assumes Dirichlet GRH. Written deductions await independent hostile
+  review; the Lean norm identity is an unbuilt draft.
+  [Continuation](branches/A-class-field-shift-obstructions.md) ·
+  [Verification record](docs/research/A10-class-field-continuation-verification.md).
+
+- **Arbitrary-depth signed shifts and the quadratic frontier (A10.60–A10.72)**
+  — an exact proposed local depth calculus, asymptotic densities, the unconditional
+  special-shift radius $u\le n/3$, a GRH-conditional quadratic window, and the
+  impossibility of unrestricted finite-modulus compression. Independent arithmetic
+  algorithms agree on 508,428 local residue rows and 1,103,668 prime-specific
+  failures through $n=5000$. The two computations are recorded as `computed`;
+  the new written proofs await independent hostile review, and the Lean bridge
+  is an unbuilt draft. [Continuation](branches/A-signed-shift-depth.md) ·
+  [Verification record](docs/research/A10-depth-continuation-verification.md).
+
+- **Which squares near a Brown root pass every local test? (A10.51–A10.59)**
+  Assuming Dirichlet GRH (B3.15), for every $n\ge8$ and every integer
+  $2\le |c|<n$, the congruence $(W^2-c)^2\equiv n!+1\pmod M$ has a root
+  for each modulus supported on primes through $n$ exactly when $c=u^2\pm1$
+  for a positive integer $u$. With prime tests alone the sharp threshold is
+  73 for signed shifts and 61 for positive shifts. At $n=72$ the shift
+  $-41$ passes every prime through 72 but fails modulo 9. For all $n\ge8$,
+  supplementing the primes through $n$ with just **one fixed modulus**
+  suffices: 39200 for both signs or 288 for positive shifts alone. These
+  are the smallest choices supported on primes through 8.
+  Special shifts lift unconditionally. Passing every test does not supply an
+  integer square. The proof combines a conditional analytic bound with
+  two exact scans of 524,284 signed shifts and a separate small-index check.
+  [Proof and sharp thresholds](branches/A-signed-square-windows.md) ·
+  [Independent AI referee report](docs/reviews/A10-chebotarev-fresh-referee.md) ·
+  [Build and reproduction record](docs/research/A10-verification.md)
 
 - **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
   exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo
@@ -111,10 +256,20 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
   in Lean (H3.9–H3.12). Lengths 14, 18, 20, 24, 28 and 32 have none either, but
   that is computed (H3.8, H3.18, H3.20, H3.21): beyond an explicit cutoff a
   refereed proof applies, and the starts below it are excluded by two
-  independent programs and a third check. Lengths 22, 26 and 30 remain open.
-  These results concern fixed lengths; they do not settle Brocard's equation,
-  where the length grows.
-  [Proofs, data and reproduction](branches/H-even-products.md)
+  independent programs and a third check. The [multistep extension](branches/H-multistep-even-products.md)
+  excludes lengths 22, 26, 30, 36, 40, 44 and 48 by two independent computations
+  and reviewed polynomial bounds (H3.22–H3.27). This completes the classification
+  for every even length through 32 and every multiple of four through 48.
+  The [centered-gap continuation](branches/H-centered-gap-extension.md)
+  (H3.28–H3.35) gives reviewed denominator and valuation proofs. The general Laurent bound H3.30 awaits review. H3.31–H3.32 passed independent review and support two complete arithmetic scans excluding lengths
+  34, 38, 42, 52, 56, 64. The [higher-order Laurent continuation](branches/H-higher-order-laurent.md)
+  (H3.36–H3.43) adds 41 exclusions, classifying every positive even length through
+  128 and excluding 144, 160, 192. Two independent exact replays cover all 49
+  inputs (98 matching report digests); the length-46 certificate reduces to
+  32,377 starts and an empty tail. The quadratic-prefix argument H3.40 passed fresh review. The general dyadic argument H3.36 awaits review; the odd-part valuation formula is
+  conjectural. No new Lean certification or full CI is claimed.
+  Brocard's equation still requires control as the length grows.
+  [Earlier proofs and data](branches/H-even-products.md)
 
 - **Factorial logarithms near powers of a fixed base (K4).** For a fixed base $b>1$ the
   phases $\log_b(n!)$ mod 1 are equidistributed with discrepancy $O_b(N^{-1/3})$. This
@@ -130,6 +285,215 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
   [Claims and proofs](branches/K-gamma.md#k4-relative-distance-to-powers-of-a-fixed-base)
   · [Counts](docs/data/k4-counts-1000000.json)
   · [Pair counts](docs/data/k4-pairs-1000000.json)
+
+
+- **A9 research closeout (2026-12-10).** The square-cofactor exploration
+  is consolidated in the [final research report](docs/research-A9-closeout-2026-12-10.md),
+  with an artifact manifest, numerical read-back checks, reproduction
+  commands and the remaining mathematical and formal-verification gaps.
+  The report records the limits of the checks on that branch. No proof of the full
+  conjecture, full new Lean gate or numerical abc cutoff is claimed.
+
+- **Regulator packing and short class relations (A9.32–A9.37).** A direct
+  written argument gives a pointwise regulator lower bound from any
+  non-conjugation-invariant principal integral ideal. Under abc, every
+  split-prime class relation in an admissible factorial field requires
+  logarithmic norm at least (0.1221446585−o(1))n, or (0.2698603854−o(1))n
+  at Pell index two. An independent radical-deficit inequality restricts
+  fixed-prime valuations of square cofactors. Two exact bounded unit
+  algorithms agree through n=1000, with Reg>16 log rad(n!) throughout
+  44..1000. No eventual short-relation or regulator-growth theorem is
+  asserted; written arguments await independent review and Lean build.
+  [Proofs and evidence](branches/A-regulator-class-relations.md)
+
+- **Local squareclasses and maximal-order obstruction (A9.25–A9.31).** A
+  written unconditional argument gives H/8 ± 12√H counts for every 2-adic
+  factorial squareclass on every interval of H indices, with a sharp error
+  exponent. D_n ≡ 5 (mod 8) is one such class. Two exact continued-quotient
+  methods classify all eleven eligible indices through 85 (Eisenstein only
+  at 37 and 41). The abc height bound also forces h(Q(√D_n)) =
+  D_n^(1/2+o(1)) along any unbounded admissible sequence. The proofs await
+  independent review and full Lean verification.
+  [Proofs, algorithms and evidence](branches/A-local-squareclasses.md)
+
+- **Mixed-power cofactors (A9.20–A9.24, continuation).** A written argument
+  under ordinary abc restricts all sufficiently large representations
+  n! = a^q(b^k−1), q,k≥2, to eight exponent pairs: q=2..6 for k=2,
+  (2,3), (2,4), (3,4). A cube square-cofactor cannot have doubled Pell
+  index eventually; a maximal-order half-integral unit gives another
+  obstruction. These arguments await independent review. Two exact
+  methods agree on 23 nontrivial tuples through n=30.
+  [Proofs, scope and evidence](branches/A-mixed-power-cofactors.md)
+
+- **Square cofactors (A9).** Under ordinary abc, every sufficiently large
+  factorial has at most two positive representations n! = s²(x²−1), and
+  their integer-coordinate Pell indices are 1 or 2. The proof gives an
+  exact sufficient inequality involving the unknown abc constant, with no
+  numerical cutoff. Independently of abc, a reviewed LCM/totient argument
+  proves limsup M(n)/√log n ≤ 2.3681287722… . Two exact enumeration
+  algorithms recover 16 representations through n = 5000, all at n ≤ 27;
+  a separate square-divisor enumeration agrees through 50.
+  [Proofs, finite table and verification scope](branches/A-square-cofactor-packing.md)
+
+
+- **Constructive coupled squares (E6, unconditional).** Every primitive positive
+  solution of $a^2-6b^2=c^2$, $a^2+6b^2=d^2$ comes from a multiple of
+  $Q=(25/4,-35/8)$ on $y^2=x^3-36x$. The condition $n!\mid b$ has an exact
+  index period $R_n$, with $R_n\mid n!$ and, for $n\ge3$,
+  $R_n\mid3n!/\prod_{p\le n}p$. Complex multiplication now gives
+  $\max(a^2,b^2)\ge\exp((n!)^{5/6-\varepsilon})$ eventually for every
+  $\varepsilon>0$, without abc or GRH. Explicit height constants identify
+  $R_nQ$ as the unique least-height tuple at every index. The factor 211
+  persists in the period deficit for every $n\ge422$; independent local
+  computations extend through 100,000. The written proofs passed independent
+  AI review; Lean checks 19 auxiliary theorems across the two E6 files.
+  [Initial results](branches/E-factorial-elliptic-denominators.md)
+  · [Refinements and proofs](branches/E-factorial-elliptic-refinements.md)
+  · [Verification scope](docs/research-e6-continuation-audit.md)
+  · [Final E6 handoff](docs/research/E6-finalization.md)
+
+  Two further research drafts extend the local depth scan through one million
+  and propose an exact perfect-power obstruction, torsion-resolved primitive
+  mass estimates, and large-prime consequences. A separate arithmetic replay
+  reproduced their certificates. These drafts are not registered as derived
+  or formalized claims; independent proof review and full project validation
+  remain outstanding. The handoff links the proofs, code, and certificates.
+
+
+- **Random coprime factorial splits (I4, unconditional).** The normalized log-ratio
+  of a uniform ordered split of n!/4 converges to a strictly positive analytic,
+  non-Gaussian density. Under the common-sign coupling, the mean-square error is
+  asymptotic to (log(2π)−γ) log(n)/n. A local law holds at controlled shrinking
+  widths, while an exact atom-size obstruction prevents extrapolation to the
+  Brocard unit-gap scale. Two integer methods reproduce all split counts for
+  4≤n≤64; a separate interval implementation verifies 64 numerical enclosures.
+  The analytic results have independent AI review; the new auxiliary Lean source
+  remains unbuilt. [Proofs and certificates](branches/I4-random-coprime-splits.md)
+  · [Research and verification record](docs/research-I4-2026-12-09.md)
+
+
+- **Uniform terminal signatures (N4.42–N4.44).** Gallagher's aggregate
+  prime-character estimate yields simultaneous signatures in a moving
+  power-of-two progression, including control of a possible exceptional
+  zero. Signed core differences and nonzero later-stage kernel words
+  obey conductor separation; fixed-depth free-block CRT completion
+  uses a prefix cutoff exponent above 1/(2(2^k-1)).
+  These written deductions await independent review.
+  [Supplement](branches/N4-terminal-signature-supplement.md)
+
+- **Final N4 structural/CRT continuation (N4.36–N4.41).** Reciprocity gives
+  a deterministic projected rank bound; terminal quadratic characters give a
+  small-conductor kernel obstruction. For any signed first-level core, a fixed
+  modulus m with m²>V (free product) reconstructs at most two residual
+  assignments; eventual dominance follows from B8.23. Dual exact methods
+  agree through n=3000 on 3378 signed cores; only the trivial D=1 survives
+  at every n=8..3000. No full-rank asymptotic or unrestricted Brocard proof
+  is claimed. New written proofs await independent review; Lean is draft.
+  [Mathematics and computation](branches/N4-structural-character-crt.md) ·
+  [Final research record](docs/research-N4-final-2026-12-10.md)
+
+- **Hierarchical character lifting (N4.31–N4.35).** Signed characters of orders
+  2, 4, 8, ... and dyadic log constraints lift through binary systems, leaving
+  free blocks only when their exponents are divisible by the next power of two.
+  Two exact paths agree through 2000: 113 nonempty signed assignments pass the
+  odd-prime power-of-two characters, only 4, 5, 7 pass the full dyadic test.
+  The combined lift never retains more than two simultaneous cores in this
+  finite range. Projected rank asymptotics remain unproved; written proofs
+  await independent review. [Proofs and checks](branches/N4-character-lifting.md)
+
+- **Sign-preserving character/dyadic certificates (N4.25–N4.29).**
+  Quadratic-character projection separates independently free even blocks,
+  then exact modular half-products or discrete logs test each signed target.
+  The two methods agree for every index 4–1200; signed size endpoints remove
+  the false survivor at 6, leaving only 4, 5, 7. The projected rank observation
+  is finite and the written algorithm proofs await independent review.
+  [Proofs and reproducible evidence](branches/N4-character-dyadic-certificates.md)
+
+- **Dyadic gap certificates (N4.19–N4.24).** Two exact algorithms
+  agree on signed 2-adic depth through n=180; every n=9..180 has no
+  nonempty odd prime-power block product congruent to ±1 modulo the
+  full power of two in n!/4. Size-sensitive residue computations
+  through n=70 agree on 1,056 queries; at n=70 they certify primitive
+  shift parameters above 127,775,076,387,908 and unrestricted positive
+  shift parameters above 262,143. The arithmetic proofs remain
+  independently unreviewed; the finite computations are reproducible.
+  No global depth bound or new Brocard solution is claimed.
+  [Proofs and exact tables](branches/N4-dyadic-gap-certificates.md)
+
+- **Joint logarithmic shift/gcd law (N4.4, N4.14–N4.16; written, unreviewed).**
+  Under uniform positive-representation sampling the natural joint limit is a
+  dependent pair of prime-weighted uniform series, with negative mixed covariance
+  and positive analytic signed density. Conditioning on any admissible gcd mixture
+  bounded by T with log T=o(n) instead gives a fair-sign limit. At every fixed
+  polynomial gcd window the normalized gcd and shift are asymptotically independent.
+  N4.17 compares 316,712 exact gcd/ratio records and finite rational moments.
+  These results do not detect the shift t=1.
+  [Proof attempts and checks](branches/N4-factorial-gcd-joint-law.md)
+
+- **Gcd counts for factorial differences of squares (N4, derived).** The exact
+  number of positive representations $n!=m^2-t^2$ with each prescribed gcd is
+  determined by the prime support of $n!/g^2$ and a parity condition. An elementary
+  prime-band formula holds through $g\le n^2/25$; the constant $1/25$ is optimal
+  for that formula. A uniform smooth-number comparison gives a Dickman profile
+  on every fixed polynomial gcd window. Independent exact computations cover
+  all representations through $n=30$ and more than 25 million count comparisons
+  in larger ranges. These unconditional results do not determine whether $t=1$
+  occurs. [Proofs and evidence](branches/N4-factorial-gcd-spectrum.md)
+
+
+- **Classification of fixed polynomial local tests (R1, derived).** Write
+  $F(X)=(X-s)^{r_s}G_s(X)$, $G_s(s)\ne0$, at $s=1,-1$.
+  For a nonzero integer polynomial, every candidate satisfying
+  $n!\mid m^2-1$ eventually makes $F(m)$ a square in every
+  $\mathbb Z_p$, $p\le n$, exactly when both orders are even and
+  both leading values are positive integer squares. The proof gives
+  effective cutoffs and a constructive converse. Primitive affine
+  probes have exact cutoffs; the one for $4m+5$ is 9.
+  Two independent implementations agree on 16,807 polynomials and
+  47 affine probes. The results use no abc and do not classify Brown pairs.
+  [Proofs, finite ranges and review](branches/R-polynomial-local-blindness.md)
+
+- **R1 continuation (written proofs pending independent review; finite scans computed).**
+  The later work gives sharp thresholds for varying probes, exact small-prime
+  parts of shifted gaps, squareclass rank lower bounds, character-incidence
+  tests and cofactor-averaged sparse graphs. For exact cofactor 1, all
+  1,789 potential sharing graphs at indices 12 through 1,800 are forests;
+  all 541,918 shifted probes in that range have auxiliary nonsquare
+  certificates. These are structural conditional results, not a new
+  exclusion range. The fixed-cofactor asymptotic and a global rank-defect
+  obstruction remain open. No new Lean theorem is claimed verified.
+  [Final synthesis, evidence statuses and reproduction](docs/research-R1-final-2026-12-09.md)
+
+
+- **Factorial-root lifetimes (R3).** With the exact target-size window, every
+  nonsolution candidate dies within four factorial steps through target 137.
+  The first failure is **target 138**: its anchor is 80 and an explicit candidate
+  survives through 84 before failing at 85. Two independent methods agree on
+  8,629,394 candidate-target pairs through 134; two further exact algorithms
+  check the boundary through 138. Lean checks the explicit counterexample.
+  This refutes a uniform four-step extrapolation; it is not a further Brocard
+  solution. The complete lift recurrence includes a separate formula at step
+  eight. [Proofs, evidence and verification scope](branches/R-factorial-root-transport.md)
+
+
+- **Common divisors and radicals of factorial gaps (J8.1–2 formalized; J8.3–6 independently AI-reviewed; continuations provisional).**
+  For each fixed $k\ge2$, the limiting pairs
+  $\gamma=\log\gcd(n!,m^k)/\log(n!)$ and
+  $\delta=\log|m^k-n!|/\log(n!)$, with $m^k/n!\to1$, are exactly
+  $0\le\gamma\le1$, $1-1/k+\gamma/k\le\delta\le1$ under ordinary abc.
+  Every point in this region is attained on both sides unconditionally, with
+  exact constructed gcds. For $0<\rho\le1$, the least gap under
+  $\operatorname{rad}(D)\le D^\rho$ has exponent $(k-1)/(k-1+\rho)$ under abc;
+  its matching upper bound is unconditional. For squares and $\rho=1/2$, this
+  is $2/3$. Two independent integer methods agree on 15,100 signed constructed
+  gaps. [Statements, proofs and evidence](branches/J-gcd-gap-frontier.md)
+  · [Verification scope](docs/research/gcd-gap-verification.md)
+  · [Continuation: exact counts, gcd moment transition and Dickman law](branches/J-gcd-gap-counting.md) (written proofs awaiting review; finite checks complete).
+  · [Smooth-part mass and radical projections](branches/J-gcd-gap-smooth-mass.md)
+  · [Rough-squarefree gaps and joint spectrum](branches/J-gcd-gap-rough-squarefree.md)
+  · [Final closeout and replay audit](docs/research/gcd-gap-final-2026-12-10.md). J8.25 explicitly requires
+  an additional bounded-degree Vojta counting hypothesis; the other
+  hypotheses and review statuses are distinguished in the closeout.
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
@@ -257,8 +621,9 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
   derived); an unrefereed extension adds 4p−1 and 8p−9 (A10.39, heuristic). If m=w²+t²−1
   with t≥2, then n<2t+3 (A10.35, derived). Five auxiliary statements are checked in Lean.
   Through n=100000 two computations find 4326 candidate pairs (n,p); the older prime test
-  A10.1 already excludes every one, so the new tests exclude nothing further there. No close
-  lower square is ruled out in general.
+  A10.1 already excludes every one, so the new tests exclude nothing further there. The
+  unconditional close-window exclusion remains open; A10.43–A10.48 above
+  close it under the separate Dirichlet GRH hypothesis.
   [Local classification](branches/A-exceptional-prime-lifting.md)
   · [Companion test, norm primes and distance bound](branches/A-exceptional-prime-coupling.md)
 
@@ -309,7 +674,8 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 - **Shift 1 (branch R):** formalized: a product of four consecutive integers plus 1 is a
   square (the three known solutions have this form); if every prime exponent of n! is
   matched exactly, the leftover factor is 1 or at least the next prime after n. For n ≥ 9
-  local tests at primes up to n cannot distinguish the four-factor family (unreviewed).
+  local tests at primes up to n cannot distinguish the four-factor family
+  (R1.9, derived; generalized by R1.13–R1.16).
 - **Elsewhere (branch S):** another repository states in Lean that a 27-state Turing
   machine halts exactly if there is a further solution (read, not built here).
 - **Other branches:** a refuted approach (D3.3), other models (F) and a list of
@@ -334,10 +700,16 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 The highest-priority target is a practical bound for consecutive $n$-smooth integers
 carrying just the powers of 2 and 3 in $n!/4$. Under ordinary abc these two valuations
 already force a prime above $n$ for all large $n$ (E1.25, derived), with no numerical
-onset. Without any hypothesis, such pairs with at most four distinct primes, and with at
-most five when 2 and 3 divide opposite neighbours, occur only for $n\le8$ (T1.15, T1.20,
-derived); five primes with both powers on one side is open beyond the ranges checked in
-T1.21. The 100-smooth catalogue gives the false-positive indices 6 and 8 for testing
+onset. Unconditionally, at most five distinct prime divisors in the product
+are possible exactly for the indices 4 through 8 (T4.10), for either
+allocation and with no upper height restriction. For $n\ge304$, if
+both powers lie on one member and its neighbour has exactly two distinct
+prime divisors, at least seven primes are required in the union (T4.12).
+When one member is $X=2^i3^j$, the new determinant estimates give
+$\log X=O(n^2/(\log n)^2)$ even with unrestricted opposite support
+(T4.13). The general case with at least six primes is still open.
+[Proofs, independent computations and remaining cases](branches/T-simultaneous-smooth-depth.md).
+The 100-smooth catalogue gives the false-positive indices 6 and 8 for testing
 stronger criteria (T1.2, computed). A second route extends the lattice certificate R3.23
 to a uniform bound over index intervals. The elliptic-curve model restates the problem
 through the smallest possible conductor (E3.1, derived).

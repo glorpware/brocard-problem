@@ -1,0 +1,323 @@
+{
+  "schema": "A10-signed-window-local-certificates-v1",
+  "shift_convention": "W^2 = m+c, with n!+1 = m^2",
+  "abs_c_inclusive": [
+    2,
+    262143
+  ],
+  "minimum_n": 32,
+  "search_bound_inclusive": 512,
+  "method_a": "integer square roots, trial primality, Euler criterion",
+  "method_b": "generated square neighbours, sieve, W^2 +- 1 images",
+  "comparison": "all signed shifts agree on exceptions and least odd prime",
+  "row_format": "ASCII c,q with LF, increasing c, '-' for square neighbours",
+  "all_rows_sha256": "f4639dfad93cfea82546a7ff4ecfe7f0bd6689e29bb595aa16d9fce7dae0e217",
+  "negative": {
+    "signed_shifts": 262142,
+    "square_neighbour_exceptions": 0,
+    "shifts_with_prime_witness": 262142,
+    "all_rows_sha256": "a17ee69a5c9a91abc9ce567caf07c955de1304b50ef01c847165034e2e9452d7",
+    "maximum_least_prime": 199,
+    "maximum_attained_at": [
+      -158253
+    ],
+    "least_prime_above_abs_c_plus_one": [
+      [
+        -41,
+        73
+      ],
+      [
+        -36,
+        61
+      ],
+      [
+        -22,
+        43
+      ],
+      [
+        -18,
+        29
+      ],
+      [
+        -16,
+        29
+      ],
+      [
+        -14,
+        37
+      ],
+      [
+        -12,
+        41
+      ],
+      [
+        -11,
+        17
+      ],
+      [
+        -9,
+        29
+      ],
+      [
+        -8,
+        19
+      ],
+      [
+        -7,
+        13
+      ],
+      [
+        -6,
+        13
+      ],
+      [
+        -5,
+        19
+      ],
+      [
+        -4,
+        11
+      ],
+      [
+        -3,
+        7
+      ],
+      [
+        -2,
+        11
+      ]
+    ],
+    "uniform_prime_threshold_in_scanned_range": 73,
+    "threshold_attained_at": [
+      -41
+    ]
+  },
+  "positive": {
+    "signed_shifts": 262142,
+    "square_neighbour_exceptions": 1022,
+    "shifts_with_prime_witness": 261120,
+    "all_rows_sha256": "56d2afecca1594290ba24ba763401499797958d655e01614a70038a430b9bf90",
+    "maximum_least_prime": 263,
+    "maximum_attained_at": [
+      112412
+    ],
+    "least_prime_above_abs_c_plus_one": [
+      [
+        4,
+        7
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        12,
+        31
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        14,
+        19
+      ],
+      [
+        16,
+        23
+      ],
+      [
+        22,
+        31
+      ],
+      [
+        27,
+        41
+      ],
+      [
+        34,
+        47
+      ],
+      [
+        36,
+        61
+      ]
+    ],
+    "uniform_prime_threshold_in_scanned_range": 61,
+    "threshold_attained_at": [
+      36
+    ]
+  },
+  "prime_power_certificates": [
+    {
+      "c": -41,
+      "least_odd_prime": 73,
+      "minimum_n": 42,
+      "prime": 3,
+      "exponent": 2,
+      "modulus": 9,
+      "factorial_valuation": 19,
+      "factorial_remainder": 0,
+      "quartic_root_count": 0
+    },
+    {
+      "c": -36,
+      "least_odd_prime": 61,
+      "minimum_n": 37,
+      "prime": 2,
+      "exponent": 4,
+      "modulus": 16,
+      "factorial_valuation": 34,
+      "factorial_remainder": 0,
+      "quartic_root_count": 0
+    },
+    {
+      "c": -22,
+      "least_odd_prime": 43,
+      "minimum_n": 32,
+      "prime": 7,
+      "exponent": 2,
+      "modulus": 49,
+      "factorial_valuation": 4,
+      "factorial_remainder": 0,
+      "quartic_root_count": 0
+    },
+    {
+      "c": -14,
+      "least_odd_prime": 37,
+      "minimum_n": 32,
+      "prime": 3,
+      "exponent": 2,
+      "modulus": 9,
+      "factorial_valuation": 14,
+      "factorial_remainder": 0,
+      "quartic_root_count": 0
+    },
+    {
+      "c": -12,
+      "least_odd_prime": 41,
+      "minimum_n": 32,
+      "prime": 2,
+      "exponent": 4,
+      "modulus": 16,
+      "factorial_valuation": 31,
+      "factorial_remainder": 0,
+      "quartic_root_count": 0
+    },
+    {
+      "c": 27,
+      "least_odd_prime": 41,
+      "minimum_n": 32,
+      "prime": 2,
+      "exponent": 5,
+      "modulus": 32,
+      "factorial_valuation": 31,
+      "factorial_remainder": 0,
+      "quartic_root_count": 0
+    },
+    {
+      "c": 34,
+      "least_odd_prime": 47,
+      "minimum_n": 35,
+      "prime": 3,
+      "exponent": 2,
+      "modulus": 9,
+      "factorial_valuation": 15,
+      "factorial_remainder": 0,
+      "quartic_root_count": 0
+    },
+    {
+      "c": 36,
+      "least_odd_prime": 61,
+      "minimum_n": 37,
+      "prime": 2,
+      "exponent": 4,
+      "modulus": 16,
+      "factorial_valuation": 34,
+      "factorial_remainder": 0,
+      "quartic_root_count": 0
+    }
+  ],
+  "unresolved_nonexceptional_shifts": [],
+  "small_windows": {
+    "n_inclusive": [
+      8,
+      31
+    ],
+    "abs_c_range": "2 <= |c| < n",
+    "tested_moduli_in_order_when_prime_base_at_most_n": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      9,
+      16,
+      25,
+      27,
+      32,
+      49
+    ],
+    "direct_quartic_and_root_set_intersection_agree": true,
+    "nonexceptional_pairs_obstructed": 682,
+    "positive_square_neighbour_pairs_skipped": 158,
+    "unresolved_nonexceptional_pairs": 0,
+    "first_failing_modulus_counts": {
+      "7": 129,
+      "9": 56,
+      "11": 136,
+      "13": 92,
+      "16": 59,
+      "17": 74,
+      "19": 51,
+      "23": 9,
+      "25": 37,
+      "27": 10,
+      "29": 9,
+      "31": 2,
+      "32": 9,
+      "49": 9
+    },
+    "row_format": "ASCII n,c,first_failing_modulus with LF, increasing n then c",
+    "rows_sha256": "0c635db7a9fbbd7f8a38efa70c599f867a8c00b70eac92addce46f5f446fe814",
+    "actual_factorial_controls": [
+      {
+        "n": 8,
+        "c": -6,
+        "failing_moduli": [
+          25
+        ],
+        "factorial_remainder_mod_25": 20
+      },
+      {
+        "n": 9,
+        "c": -6,
+        "failing_moduli": [
+          25
+        ],
+        "factorial_remainder_mod_25": 5
+      }
+    ],
+    "boundary_control": {
+      "n": 7,
+      "c": 3,
+      "modulus": 32,
+      "factorial_plus_one_remainder": 17,
+      "quartic_root_count": 0
+    }
+  }
+}

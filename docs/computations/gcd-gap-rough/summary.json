@@ -1,0 +1,27 @@
+{
+  "quadratic_norm": {
+    "Y_max": 1200,
+    "absolute_coefficient_max": 80,
+    "coefficient_target_cells": 192000,
+    "nonempty_cells": 15121,
+    "solutions": 17217,
+    "max_observed_count_over_tau": "1",
+    "solution_stream_sha256": "aacae0224d8950f1c142c0f166323da61295890c3bd8d16d2e608b161372d25e"
+  },
+  "factorial_progressions": {
+    "n_min": 4,
+    "n_max": 13,
+    "shells": 607,
+    "candidates": 14229,
+    "base_repeat_positions": 262,
+    "gap_repeat_positions": 502,
+    "small_gap_prime_hits": 377,
+    "large_gap_prime_hits": 135,
+    "nonempty_large_tails": 92,
+    "cofactor_cells": 34222,
+    "cofactor_solutions": 717,
+    "base_prime_hits": 262,
+    "comparison_stream_sha256": "a1e5abdd80e6e3f09da72b51c0d4eb9ee39a0b71cff2e8208f9eec42729af197"
+  },
+  "scope": "Exact finite counts and inequalities only; no abc or asymptotic test."
+}

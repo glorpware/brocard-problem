@@ -1,0 +1,26 @@
+BUILD Brocard.Problem.Statement
+
+EXIT 0; seconds=48.582
+BUILD Brocard.Arithmetic.SharedDivisor
+
+EXIT 0; seconds=210.623
+BUILD Brocard.Arithmetic.PellDouble
+RESTART remaining modules without LD_PRELOAD after ordinary-import timing benchmark
+BUILD Brocard.Arithmetic.PellDouble
+
+EXIT 0; seconds=54.878
+BUILD Brocard.Arithmetic.PellStrongDivisibility
+
+EXIT 0; seconds=70.414
+BUILD Brocard.Arithmetic.CofactorClassification
+
+EXIT 0; seconds=14.496
+BUILD Brocard.Arithmetic.SquareCofactorPell
+
+EXIT 0; seconds=6.967
+BUILD Brocard.Arithmetic.SquareCofactorDivisors
+
+EXIT 0; seconds=2.159
+BUILD Brocard.Arithmetic.SquareCofactorTrichotomy
+
+EXIT 0; seconds=1.543

@@ -1,0 +1,42 @@
+{
+  "range": [
+    12,
+    1800
+  ],
+  "controls": {
+    "smallFields": 7974,
+    "syntheticLabels": [
+      103,
+      223,
+      367
+    ],
+    "otherLabel": 13,
+    "knownSquares": 4
+  },
+  "graph": {
+    "edges": 11276,
+    "empty": 106,
+    "max": 22,
+    "maxn": [
+      1723
+    ],
+    "maxDegree": 3,
+    "coreNonempty": 0,
+    "coreMax": 0,
+    "core4Nonempty": 0,
+    "kernelNonzero": 0,
+    "pruneNonempty": 0,
+    "sha256": "accd619e83b05a8923fbf2f4eef3053743d882b96e7a30e33cb7e51689471889",
+    "coreRows": []
+  },
+  "sieve": {
+    "width": 1536,
+    "offsets": 541918,
+    "certified": 541918,
+    "remaining": [],
+    "checkedWitnesses": 541918,
+    "maxGap": 887,
+    "usedPrimes": 37670,
+    "sha256": "3e3aa4aa5ecf527e791a0f9781073f2ea2ac4361e1e90b3838a89dbce5d6cdbf"
+  }
+}

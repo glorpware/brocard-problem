@@ -1,0 +1,9 @@
+{
+  "bases_enumerated": 135815,
+  "exact_model_moment_checks": 230,
+  "factorial_degree_pairs": 115,
+  "full_period_intervals": 48,
+  "integer_intervals": 623,
+  "sha256": "c3f397b8ee836c6ef9f3206b35cadb3feb217b7d3b4d1c5f9c901834cc0f0fcc",
+  "stratum_interval_comparisons": 659624
+}

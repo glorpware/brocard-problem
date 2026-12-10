@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "method": "balanced polynomials, Euler/Tonelli roots, geometric-series masks",
+  "source_sha256": "5cf9bc47ba6882b4379b465d42152e5df6c13022dc6403c23e91ae2d93018e2d",
+  "certificates": [
+    {
+      "length": 36,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 29303669,
+      "gap_limit": 29303670,
+      "prefix_count": 29303668,
+      "gap_count": 29303669,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "cba1a64a783f55015d8d66d8cc48d2ac444521ea4dc9e62868e2096170951866",
+      "gap_residue_sha256": "64113948dccd0e073cd67ee874af2e5bf0c56d65f9fc3f76f391780a33f0a34a"
+    },
+    {
+      "length": 40,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 67185740,
+      "gap_limit": 67185740,
+      "prefix_count": 67185739,
+      "gap_count": 67185739,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "61b871dcb14a572c8d7cd02f5f1bb9ed29ab31adf0d37f4711c0bd48c972452b",
+      "gap_residue_sha256": "fb8f26b0171a574c216cd8e3d97dcade39178f42b1ce5bd9cf9de932893ee16f"
+    },
+    {
+      "length": 44,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 5257473336,
+      "gap_limit": 5257473336,
+      "prefix_count": 5257473335,
+      "gap_count": 5257473335,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "2f55b718fbf995249b972620139147dc2287acdd0e8ba1035f3cb6dbc50512d1",
+      "gap_residue_sha256": "3c63c9357daa69a28b214693ff000fb1757132b659ee9c2217c657d6733baca9"
+    },
+    {
+      "length": 48,
+      "algebra_verified": true,
+      "complete": true,
+      "cutoff": 10822384101,
+      "gap_limit": 10822384101,
+      "prefix_count": 10822384100,
+      "gap_count": 10822384100,
+      "prefix_survivors": [],
+      "gap_survivors": [],
+      "solutions": [],
+      "prefix_residue_sha256": "f2c26bac32607f5cf4fae9988c448a5ae5450a2873c320737effaf46683207ef",
+      "gap_residue_sha256": "bdbdfe5c0e6b0df1f3f255ab44b7f3b6fd241a0431b82a890c28fb9d161c9e10"
+    }
+  ]
+}

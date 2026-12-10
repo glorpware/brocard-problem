@@ -1,6 +1,8 @@
 """Tests for reading Lean's axiom report."""
 
 # --- Imports --- #
+import pytest
+
 from brocard_tools.lean import judge_axioms, parse_axiom_report
 
 # --- Tests --- #
@@ -35,6 +37,80 @@ def test_parse_wrapped_axioms_without_accepting_an_incomplete_report() -> None:
     report = parse_axiom_report(output)
     assert report == {"Brocard.complete": ("propext", "Classical.choice", "sorryAx")}
     assert judge_axioms(report["Brocard.complete"]) == "depends on sorry"
+
+
+################################################################
+
+
+def test_parse_axiom_report_reads_wrapped_output() -> None:
+    """The actual long J8.2 report and a wrapped opening bracket are preserved."""
+    output = (
+        "'Brocard.GcdGapFrontier.eventually_factorial_power_gap_of_abc' "
+        "depends on axioms: [propext,\n"
+        " Classical.choice,\n"
+        " Quot.sound]\n"
+        "Audit.lean:4:0: 'Brocard.next' depends on axioms:\n"
+        " [propext,\n"
+        " Quot.sound]\n"
+        "'Brocard.none' does not depend on any axioms\n"
+    )
+    assert parse_axiom_report(output) == {
+        "Brocard.GcdGapFrontier.eventually_factorial_power_gap_of_abc": (
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+        ),
+        "Brocard.next": ("propext", "Quot.sound"),
+        "Brocard.none": (),
+    }
+
+
+################################################################
+@pytest.mark.parametrize(
+    ("axiom", "reason"),
+    [
+        ("sorryAx", "depends on sorry"),
+        ("Custom.axiom", "depends on non-standard axioms: Custom.axiom"),
+    ],
+)
+def test_wrapped_forbidden_axioms_remain_rejected(axiom: str, reason: str) -> None:
+    """Wrapping cannot turn a forbidden axiom into an accepted audit result."""
+    output = f"'Brocard.bad' depends on axioms: [propext,\n {axiom},\n Quot.sound]"
+    axioms = parse_axiom_report(output)["Brocard.bad"]
+    assert axioms == ("propext", axiom, "Quot.sound")
+    assert judge_axioms(axioms) == reason
+
+
+################################################################
+def test_unterminated_report_does_not_consume_next_report() -> None:
+    """An unfinished list stays missing while the following valid report survives."""
+    output = """\
+'Brocard.broken' depends on axioms: [propext,
+'Brocard.valid' depends on axioms: [propext, Quot.sound]
+'Brocard.none' does not depend on any axioms
+"""
+    assert parse_axiom_report(output) == {
+        "Brocard.valid": ("propext", "Quot.sound"),
+        "Brocard.none": (),
+    }
+
+
+################################################################
+def test_truncated_report_is_not_accepted() -> None:
+    """A missing closing bracket cannot produce a clean declaration entry."""
+    assert parse_axiom_report("'Brocard.broken' depends on axioms: [propext,\n") == {}
+
+
+################################################################
+def test_report_order_preserves_later_forbidden_axioms() -> None:
+    """Scanning the two report forms retains their original output order."""
+    output = """\
+'Brocard.repeated' does not depend on any axioms
+'Brocard.repeated' depends on axioms: [propext,
+ sorryAx]
+"""
+    axioms = parse_axiom_report(output)["Brocard.repeated"]
+    assert judge_axioms(axioms) == "depends on sorry"
 
 
 ################################################################

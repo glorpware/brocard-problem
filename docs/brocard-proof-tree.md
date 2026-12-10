@@ -35,7 +35,21 @@ In (C), a nonsquare odd $L\equiv1\bmod 8$ has a nonprincipal quadratic character
 
 The [upper-bound analysis](reducing-the-upper-bound.md) gives the two-sided limit of the single abc comparison, the same cutoff with every factorial prime above $n/2$ discarded, and the precise constants that would close each verified prefix.
 
+The [local-power audit](../branches/B-local-power-audit.md) records a limit on
+route (C): the nonsquares at $n=12,15,23$ pass every modulus supported on primes
+at most $2n$, at every exponent. For odd primes, a singular zero fails first at
+$p^{v_p(n!+1)+1}$ exactly when its valuation is odd or its remaining unit is
+nonsquare. A prime-square test alone does not finish this branch. These finite
+counterexamples refute the universal first-interval target from $n=8$; they do
+not decide an eventual target with another cutoff.
+
 ## A. Retain the height and discard most factorial primes
+
+An exact capacity check can first discard assignments with too few prime-power
+blocks to reach the required height. The asymptotic lower support bound and its
+refinements by the allocation of 2 and 3 are unconditional. Passing these
+necessary checks leaves the least-root obligation below unresolved.
+[R4.6–R4.9: capacity bounds and reproducible finite examples](../branches/R-factor-support.md)
 
 1. **Exact gate.** Put $M(n,y)=\prod_{p\le y}p^{v_p(N)}$. Its least positive root $r$ of $r(r+1)\equiv0\pmod M$ must exceed $H$ for at least one cutoff $y$. At the full modulus $N$, a root at or below $H$ forces $r(r+1)=N$. This gives both directions.
 2. **Sufficient gate.** Stop at the first prime $p_0$ where $M-1>H$, or at one of its successors. Before $p_0$, $M-1$ itself supplies a root. For $M>1$ a second obstruction comes from $\omega(M)$ nested Chinese remainder idempotents: the least root is at most $\lfloor M/\omega(M)\rfloor$.
@@ -91,7 +105,7 @@ Write $L=dr^2$ with $d$ squarefree and $P_n=\prod_{p\le n}p$. For the prescribed
 
 ## Consecutive smooth neighbours with two prescribed powers
 
-Under the two-depth relaxation, at most four supporting primes are now classified for all heights and all indices. The split allocation is also classified with five primes. A separate exact test excludes every squarefree kernel in an explicit growing range. The full factorial product has all primes through $n$, so the remaining support sizes matter for Brocard. [Results, dependencies and next cases](prescribed-smooth-neighbours.md)
+Under the two-depth relaxation, at most five supporting primes are now classified for both allocations, all heights and all indices (T4.10). The first unresolved support size is six. A separate exact test excludes every squarefree kernel in an explicit growing range. The full factorial product has all primes through $n$, so the remaining support sizes matter for Brocard. [Results, dependencies and next cases](prescribed-smooth-neighbours.md)
 
 ## Which leaf to work on first?
 

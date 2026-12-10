@@ -63,7 +63,7 @@ Details of unread entries may contain errors.
 | L53 | R. M. Pollack, H. N. Shapiro (1973), The next to last case of a factorial diophantine equation, Comm. Pure Appl. Math. 26, 313–325. https://doi.org/10.1002/cpa.3160260303 |
 | L54 | H. L. Montgomery, R. C. Vaughan (1973), The large sieve, Mathematika 20, 119–134. https://doi.org/10.1112/S0025579300004708 |
 | L55 | H. W. Lenstra Jr., C. Pomerance (2011), Primality testing with Gaussian periods, Lemma 10.1. https://math.dartmouth.edu/~carlp/aks0328.pdf |
-| L56 | L. Grenié, G. Molteni (2019), An explicit Chebotarev density theorem under GRH, J. Number Theory 200, 441–485. Corollary 1.2 |
+| L56 | L. Grenié, G. Molteni (2019), An explicit Chebotarev density theorem under GRH, J. Number Theory 200, 441–485. Theorem 1.1 (1.5), Corollary 1.2. https://doi.org/10.1016/j.jnt.2018.12.005 |
 | L57 | D. R. Heath-Brown (1995), A mean value estimate for real character sums, Acta Arith. 72, 235–275. https://doi.org/10.4064/aa-72-3-235-275 |
 | L58 | T. Xylouris (2011), On the least prime in an arithmetic progression, Acta Arith. 150, 65–91. https://doi.org/10.4064/aa150-1-4 |
 | L59 | T. Xylouris (2018), Linniks Konstante ist kleiner als 5, Chebyshevskii Sbornik 19, 80–94. Theorem 1 |
@@ -169,8 +169,29 @@ Details of unread entries may contain errors.
 | L171 | A. V. Sutherland (2015), MIT 18.785 Number theory I, lecture 17 (10 November 2015), Dirichlet characters and primes in arithmetic progressions. https://math.mit.edu/classes/18.785/2015fa/LectureNotes17.pdf |
 | L172 | H. Batte, M. Ddamulira, J. Kasozi, F. Luca (2024), On a problem of Pillai involving S-units and Lucas numbers, arXiv:2401.06555v1. Theorem 2.1 and Lemma 2.2 (secondary quotations of Matveev and Bugeaud–Laurent). https://arxiv.org/abs/2401.06555 |
 | L173 | Alpöge's 41 Lean files described, Draft 0.5, 7 December 2026 (description page of the archive released with the December 2026 announcement; AI-written by its own account). https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/ |
+| L174 | N. Abe (2000), On the Diophantine equation x(x+1)...(x+n)+1=y², Proc. Japan Acad. Ser. A Math. Sci. 76(2), 16–17. https://doi.org/10.3792/pjaa.76.16 |
+| L175 | H. Wada (2003), On the Diophantine equation x(x+1)...(x+n)+1=y² (17≤n=odd≤27), Proc. Japan Acad. Ser. A Math. Sci. 79(5), 99–100. https://doi.org/10.3792/pjaa.79.99 |
+| L176 | Yu. F. Bilu, M. Kulkarni, B. Sury (2004), The Diophantine equation x(x+1)...(x+(m−1))+r=yⁿ, Acta Arith. 113(4), 303–308. https://doi.org/10.4064/aa113-4-1 |
 
 L150–L160 have no row in this table; they are described in the sections that follow.
+
+For the N4 gcd-spectrum investigation (2026-12-09), the following precise
+source statements were read in text and visually checked:
+
+- L126: Section 2, equation (3), and Theorem 1 on page 3 of the
+  [author-hosted 16-page manuscript](https://math.dartmouth.edu/~carlp/factorial.pdf).
+  These supply the asymptotic expansion for log τ(n!) and its leading constant.
+  This is a different pagination from the 19-page copy used for the earlier digest.
+- A. Hildebrand and G. Tenenbaum (1993), *Integers without large prime factors*,
+  Journal de théorie des nombres de Bordeaux 5(2), 411–484,
+  [DOI 10.5802/jtnb.101](https://doi.org/10.5802/jtnb.101).
+  [Journal archive PDF](https://www.numdam.org/item/JTNB_1993__5_2_411_0.pdf),
+  printed pages 414–415, equations (1.5), (1.6), (1.8), and Theorem 1.1.
+  Only the bounded-parameter smooth-number asymptotic is used in N4.12.
+
+The elementary N4.2 proof does not use L127 (Nagura). The full arguments and
+the limits of these source applications are in
+[the N4 research chapter](../../branches/N4-factorial-gcd-spectrum.md).
 
 Also named without a full reference: Montgomery and Vaughan, Corollary 11.19 (A6.17); a
 point–line incidence theorem of Stevens and de Zeeuw (S3.1); Faltings' theorem (H3.6).
@@ -222,6 +243,28 @@ For task 14 (E1.6):
   record, and the published text was not checked. Iteration 16 cited it as
   "Theorem 1.1" of an Oxford repository copy, which was not opened here.
   [DOI](https://doi.org/10.4064/aa157-3-3) · [arXiv:1201.1777](https://arxiv.org/abs/1201.1777)
+
+### Sources read for square-cofactor packing A9 (2026-12-09)
+
+- L61. Paul T. Bateman (1972), *The distribution of values of the Euler function*,
+  §1, definition of A(x) and equation (1.1), pp. 329–330. The count includes
+  repeated values of the totient. The original article was opened and read;
+  equation (1.4)'s stronger error term is not needed in A9.12.
+  [Original article](https://matwbn.icm.edu.pl/ksiazki/aa/aa21/aa2115.pdf).
+- Andrzej Nowicki, *Strong divisibility and lcm-sequences*, arXiv:1310.2416v1,
+  Theorem 2.1, pp. 4–5. Its LCM characterization was read. A9.17 gives its own
+  prime-rank proof for arbitrary finite divisor-closed index sets.
+  [Author's preprint](https://arxiv.org/pdf/1310.2416).
+- Atle Selberg (1949), *An Elementary Proof of the Prime-Number Theorem*,
+  equation (1.1), p. 305: theta(x)/x tends to one. The statement was read and
+  used only at fixed dilations, in the sixteen-band abc argument and the
+  fixed-J kernel sandwich. No explicit PNT error term is needed.
+  [Original article scan](https://www.math.lsu.edu/~mahlburg/teaching/handouts/2014-7230/Selberg-ElemPNT1949.pdf).
+- Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`,
+  `Real.exists_rat_eq_convergent`, `Real.exists_convs_eq_rat`, and
+  `Pell.IsFundamental.eq_pow_of_nonneg`. The source statements were read for
+  the enumeration algorithms' mathematical completeness. The first two
+  permit rational inputs as well as irrational ones.
 
 ### Sources read for the Pell-index branch A6.23–A6.29 (2026-12-08)
 
@@ -297,6 +340,21 @@ For task 14 (E1.6):
   [Arias de Reyna, derivative estimate](https://arxiv.org/abs/2407.02094).
 - Mathlib current online docs for Real.log_lt_log_iff and Real.log_pow
   were inspected for B8.26. The follow-up pinned build and axiom audit passed.
+
+### Sources read for D3 (2026-12-10)
+
+- L16. Bui, Pratt and Zaharescu, [arXiv:2204.08423v1](https://arxiv.org/html/2204.08423v1),
+  [journal DOI](https://doi.org/10.1016/j.aim.2023.109021). Theorem 1.1 and
+  Remark 1.4 distinguish the rounded counting exponent from the optimized
+  exponent. Lemma 3.3 uses product indices $J_i=\beta_i-1$; for the
+  quadratic case the backward offsets are even, hence $J_i$ odd. Lemma 4.4
+  constructs controlled-height Padé forms of relaxed order. Equations
+  (12)–(15), (18), Lemmas 5.3–5.6 and 6.3 give the differential determinant
+  and derivative-rank argument. Section 7 uses a polynomial degree budget
+  over many distinct points. Section 8(1) asks about improving the exponent
+  and controlling the coefficients. The [D3 reduction](../research/D3-pade-determinant.md)
+  is proved separately; no priority claim or independent review of the
+  whole paper is intended.
 
 ### Sources read for P2 and C5 (2026-12-08)
 
@@ -416,6 +474,26 @@ No claim depends on any of them.
   checked. The pointer "Theorem 1.2, pp. 386–387" from the research run was not verified in
   the paper: an unverified lead.
 
+### Additional H3 sources read on 2026-12-10
+
+- **L174, Abe (2000):** complete paper, pp. 16–17. The theorem treats odd
+  offsets through 15, hence even product lengths through 16. Length four is
+  the identity and length six has the sole positive solution `(2,71)`.
+- **L175, Wada (2003):** complete paper, pp. 99–100. The computer-assisted
+  classification treats every even length from 18 through 28. Lengths 22
+  and 26 in the present research are independent reconfirmations. The paper
+  already uses several denominator steps and explicitly stops before
+  length 30. This is not evidence of present worldwide novelty.
+- **L176, Bilu–Kulkarni–Sury (2004):** Theorem 1.2 and its exceptions,
+  pp. 303–308, give effective fixed-length finiteness. The varying-length
+  hypotheses of Theorems 1.1 and 1.4 exclude the perfect-power shift used
+  here; they do not settle the shift-one classification.
+
+See [the attribution and notation audit](../research/H3-prior-classifications.md).
+The multistep certificates prove their reduction and check their arithmetic
+independently; these papers identify prior work, not an unverified numerical
+input to the new computation.
+
 ### Sources read for A10 (2026-12-09)
 
 The cited items were read in the linked PDFs during the merge review; they are standard tools,
@@ -428,6 +506,18 @@ and no A10 claim is attributed to them.
 - **L169, Vogan** (pp. 3–4) and **L170, Charlton** (Proposition 3): Jacobi symbol and its
   reciprocity. Used in A10.34 and A10.39.
 - **L171, Sutherland 18.785:** Theorem 17.1 (Dirichlet). Used in A10.38.
+
+### Source read for the A10 signed shifts (2026-12-10)
+
+- **L40, Bach–Sorenson (1996):** *Explicit bounds for primes in residue
+  classes*, Theorem 5.1, p. 1729 (PDF page 13), was read in the original
+  published PDF, including the rendered theorem page. Section 2, p. 1720
+  (PDF page 4), was read for the zeta hypotheses and equations (2.2)–(2.3),
+  including the conductor–discriminant formula. A10.51 records the conditional
+  abelian specialization. A10.52 applies it to multiquadratic fields;
+  Dirichlet GRH B3.15 remains explicit. The uniform constants are 4, 5/2, 5.
+  [DOI](https://doi.org/10.1090/S0025-5718-96-00763-6) ·
+  [Author-uploaded published PDF](https://www.researchgate.net/profile/Jonathan-Sorenson-2/publication/220576951_Explicit_bounds_for_primes_in_residue_classes/links/55100ea70cf2ac2905afbceb/Explicit-bounds-for-primes-in-residue-classes.pdf)
 
 ### Sources for the conditional synthesis (referee pass of 2026-12-09)
 
@@ -489,3 +579,247 @@ Leads, not opened in that pass:
 - Platt and Trudgian, *On the first sign change of θ(x)−x*, Corollary 2
   (θ(x)<1.00000075x), used throughout E1.22–E1.41 and T1; Bach, Theorem 3 (B3.11). The
   pass used both statements from memory.
+
+
+### A9 mixed-power continuation (2026-12-09)
+
+- Kedlaya, Notes on analytic number theory, §5.4 Theorem 5.10, fixed-modulus prime number theorem in arithmetic progressions, statement reread. https://kskedlaya.org/ant/chapter-5.html
+- L153, Maynard arXiv:1201.1777v2, p.2 unnumbered Proposition (Montgomery–Vaughan Brun–Titchmarsh); rendered page inspected. Only the classical bound is used.
+- Florian Breuer and James Punch (2026), Quadratic Units and Cubic Fields, Lemma 1.1; HTML statement read for the equivalent definitions of Eisenstein discriminants. https://doi.org/10.1080/10586458.2026.2633713. No conjectured density applied to factorial kernels.
+
+### Sources read for A9 local squareclasses (2026-12-09)
+
+- L32, Sobolewski, arXiv:1809.06947v1, Theorem 2 and Corollary 1, p.3; rendered page inspected for related last-nonzero-digit frequencies. The square-root error of A9.25 is proved separately. https://arxiv.org/pdf/1809.06947
+- L45, Howe, Huffman, Kohlmeyer, Kruer, hexagon:2611.00310v1, Theorem 1.1 p.1; rendered page inspected. More general joint-distribution preprint; not assumed in the local proofs. https://hexagonmath.org/pdf/2611.00310v1
+- Breuer and Punch, Quadratic Units and Cubic Fields, arXiv:2507.06579v2, Lemma 1.1 and Proposition 2.1 pp.1–2 reread on rendered pages. Eisenstein unit criterion and class-group/cubic-field connection. https://arxiv.org/pdf/2507.06579
+- Riccardo Bernardini (2026), Upper bounds on class numbers of real quadratic fields, Monatshefte für Mathematik 210, 371–392, equation (1) read in HTML, ordinary class number formula; no GRH estimate used. https://doi.org/10.1007/s00605-026-02202-5
+- Ian Petrow, Introduction to Analytic Number Theory, Theorem 10.3 p.77, statement and rendered page read (Siegel lower bound). https://www.homepages.ucl.ac.uk/~ucahpet/IANTnotes2018.pdf
+
+### Sources read for A9 regulator packing (2026-12-09)
+
+- Yoshihiko Yamamoto (1971), Real quadratic number fields with large fundamental units, Osaka J. Math. 8, 261–270, Theorem 3.1 p.265, rendered statement and proof setup inspected. https://doi.org/10.18910/5199
+- Clifford Reiter (1985), Effective lower bounds on large fundamental units of real quadratic fields, Osaka J. Math. 22, 755–765, Theorem 1.7 pp.756–757, rendered statement inspected. https://www.i-repository.net/contents/osakacu/sugaku/111F0000002-02204-7.pdf
+- Riccardo Bernardini (2026), Upper bounds on class numbers of real quadratic fields, Theorem 3 and Remark 5, HTML read for corrected Halter-Koch–Yamamoto hypotheses. https://doi.org/10.1007/s00605-026-02202-5
+- A9.32 proves a separate pointwise packing inequality directly in the logarithmic unit lattice; no priority or improvement-over-all-literature claim.
+
+
+
+### Sources read for E6 (2026-12-09)
+
+- Maryam Nowroozi and Samir Siksek (2024), *Perfect powers in elliptic divisibility sequences*, Bulletin of the London Mathematical Society 56, 3331–3345. Theorem 3 gives uniform perfect-power finiteness with three extra hypotheses. Proposition 5 and the immediately following paragraph give strong divisibility and exact valuation lifting for even a1, including the prime 2. E6 uses the exact integral model and verifies every hypothesis. [Publisher full text](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/blms.13135)
+- LMFDB, curve 576.c3 (Cremona 576h2): exact equation, full Mordell–Weil group and generators, underlying rank bounds [1,1]. The reliability page was also read. E6.1 uses this recorded full-group computation; this run did not repeat saturation. [Curve](https://www.lmfdb.org/EllipticCurve/Q/576/c/3) · [Data](https://www.lmfdb.org/EllipticCurve/Q/data/576.c3) · [Reliability](https://www.lmfdb.org/EllipticCurve/Q/Reliability)
+- J. S. Milne, *Elliptic Curves* (2006): Chapter II, doubling, reduction, and Theorem 5.1; Chapter IV, Theorem 4.7 and Proposition 4.9 (canonical height), and Theorem 9.4 (Hasse). E6 fixes the height normalization explicitly. [Author text](https://www.jmilne.org/math/Books/ectext6.pdf)
+- Andrew V. Sutherland, MIT 18.783 (Fall 2025), Lecture 5, section 5.5, Theorem 5.21 and Lemma 5.24. Division-polynomial recurrences and coprimality at good reduction underpin the independent finite calculation. [Lecture notes](https://math.mit.edu/classes/18.783/2025/LectureNotes5.pdf)
+- NIST DLMF, equation 27.2.3 (prime number theorem), used by partial summation only for the asymptotic refinement of the exact E6.3 bound. [Equation](https://dlmf.nist.gov/27.2.E3)
+
+### Sources read for the E6 continuation (2026-12-09)
+
+- Marco Streng (2006), *Elliptic Divisibility Sequences with Complex Multiplication*, master's thesis, Universiteit Utrecht. Chapter III develops formal-group endomorphisms; Chapter VI Lemma 1.4 gives valuation lifting, and Lemma 3.1, Corollary 3.2 and equation (17) give isogeny height scaling and the uniform height error. E6.11 uses the unit case and explicitly normalizes absolute height over $\mathbb Q(i)$. [Author-hosted thesis](https://pub.math.leidenuniv.nl/~strengtc/mthesis.pdf)
+- Tianyu Zhao (2025), *On the mean values of the error terms in Mertens' theorems*, Research in Number Theory 11, article 62. Sections 1.1–1.2, especially the unconditional twisted $o(1)$ statement on p. 4 before Theorem 3, give the bounded weighted sum for $\chi_{-4}$. E6.11 does not use the GRH equivalences in the later theorems. [Paper](https://link.springer.com/content/pdf/10.1007/s40993-025-00640-y.pdf)
+- P. G. Walsh (2022), *A note on the trace of Frobenius for curves of the form $y^2=x^3+dx$*, Annales Mathematicae et Informaticae 55, 184–188, Theorem 2.1 and the preceding inert-prime case. The extension script implements the $a\equiv1\pmod4$ convention and the quartic character of $d=-36$. [Paper](https://ami.uni-eszterhazy.hu/uploads/papers/finalpdf/AMI_55_from184to188.pdf)
+- Andrew V. Sutherland, MIT 18.783 (Spring 2021), Lecture 7, Algorithms 7.4 and 7.9: exact point-order reduction and baby-step/giant-step search. The extension uses two separate coordinate implementations and an independent division-polynomial order certificate. [Lecture notes](https://math.mit.edu/classes/18.783/2021/LectureNotes7.pdf)
+
+
+### Sources read for the random coprime split law (2026-12-09)
+
+- Rick Durrett, *Probability: Theory and Examples*, fifth edition, author-hosted
+  January 11, 2019 version. Theorem 2.5.6, printed p. 84, gives almost-sure
+  convergence for independent centered summands with summable variances;
+  Theorem 3.3.14, printed p. 130, gives a bounded continuous density by Fourier
+  inversion when the characteristic function is integrable. The statements and
+  adjacent proofs were inspected for I4.4. [Author's text](https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)
+- L132, NIST DLMF, §27.2(i), equation (27.2.3), the prime number theorem.
+  The statement was rechecked. I4.4 and I4.6 derive their weighted prime-tail
+  asymptotic and scaled prime-counting measures from it.
+  [Equation](https://dlmf.nist.gov/27.2.E3)
+- NIST DLMF, §5.11(i), equation (5.11.1), logarithmic Stirling expansion.
+  The statement was read to evaluate the integral in I4.6 as
+  log(2π)−γ−1. The coupling theorem and its constant are the repository's
+  written derivation, not a theorem attributed to DLMF.
+  [Equation](https://dlmf.nist.gov/5.11.E1)
+- Python 3.12.16 documentation, Decimal.ln, Decimal.next_minus and
+  Decimal.next_plus. The correctly rounded logarithm and adjacent-representable
+  specifications were checked for the independent interval verifier in I4.8.
+  [Documentation](https://docs.python.org/3.12/library/decimal.html)
+
+These references support standard ingredients. The strict-positivity argument,
+the sharp common-sign coupling asymptotic, the stated local-law scale and the
+discrete barrier are proved in [the I4 branch](../../branches/I4-random-coprime-splits.md).
+No originality claim is made.
+
+
+### Inputs for N4 joint-law continuation (2026-12-09)
+
+- L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected; theta asymptotic and band counts follow by partial summation. [Statement](https://dlmf.nist.gov/27.2.E3).
+- L125, Vose (1988), publisher record located; download inaccessible, full text not read and not used. [DOI](https://doi.org/10.4064/aa-50-2-203-209).
+- N4.16 inherits the fixed-parameter smooth-number estimate through N4.12. See the joint-law chapter for proof scope and remaining review.
+
+### Leads for N4 dyadic-gap continuation (2026-12-09)
+
+- Peixoto, arXiv:2606.23485, related generative p-adic sieve / factorial prime-power partitions. [Record](https://arxiv.org/abs/2606.23485). Full text inaccessible during this run; not read and no theorem attributed to it.
+- Mathlib online documentation for natural-number modular equivalences was consulted for auxiliary Lean work; the pinned local toolchain was unavailable. See N4.24 (draft).
+
+### Inputs for N4 character-dyadic continuation (2026-12-09)
+
+- L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected; fixed even-valuation band proportion derived in N4.27.
+- E. Horowitz and S. Sahni (1974), *Computing partitions with applications to the knapsack problem*, JACM 21(2), 277–292. [DOI](https://doi.org/10.1145/321812.321823). Publication record and abstract located; full text not read. Classical meet-in-the-middle lead, not a theorem input.
+- Online [Lean Nat multiplication-order declarations](https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html) inspected; auxiliary N4.30 draft remains unbuilt.
+
+### Inputs for N4 character-lifting continuation (2026-12-10)
+
+- L132, NIST DLMF §27.2(i), equation (27.2.3): prime number theorem inspected, used for the fixed valuation-band proportions in N4.33.
+- Online [Mathlib.Data.Nat.ModEq](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html), Nat.ModEq.mul_right_cancel_iff' inspected for N4.35; pinned toolchain not run.
+- B5, B6, B8 and N4.25–N4.30 inspected for overlap. The cyclic group and recursive binary-lift arguments are supplied directly in the continuation.
+
+### Inputs for N4 structural/CRT continuation (2026-12-10)
+
+- K. Kedlaya, *Notes on analytic number theory*, [§5.4 Theorem 5.10](https://kskedlaya.org/ant/chapter-5.html): fixed coprime progression PNT, inspected for N4.36.
+- O. Ramaré, *Local models and pseudo-caracters* (2010), [lecture notes](https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf), Theorems 11.1–11.2, printed pp. 59–60, and equation (11.4), p. 61. Text and page images inspected; apparent extra “not” in adjusted exceptional sum definition clarified by (11.4). The moving-conductor application in N4.37 uses the favorable sign of the exceptional term.
+- P. X. Gallagher (1970), *A large sieve density estimate near sigma=1*, Invent. Math. 11, 329–339, [DOI](https://doi.org/10.1007/BF01403187). Original bibliographic record located; original full text not read.
+- B8.23: previously derived fixed-modulus valuation mass, inherited in N4.39 with fixed parameters. N4.38 is elementary two-way CRT; related B8.19–B8.28 inspected, no novelty asserted.
+- Online [Lean Nat multiplication-order declarations](https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html): auxiliary N4.41 remains an unbuilt draft.
+
+### Inputs for N4 terminal-signature supplement (2026-12-10)
+
+- H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory III*,
+  author-hosted draft, Theorem 28.19 (Gallagher), printed pp. 229–230.
+  [PDF](https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf#page=237).
+  The full theorem including its continued exceptional-zero bound was inspected
+  in text and page images. N4.42 derives the simultaneous signature result
+  using character orthogonality and the aggregate error bound.
+- Ma Yicen, [arXiv:2609.37460](https://arxiv.org/abs/2609.37460),
+  Theorem 1.1 and full HTML proof inspected again; PDF inaccessible. N4.44
+  uses the existing independently AI-reviewed B8.23 fixed-parameter mass deduction.
+
+
+### Sources read for polynomial local square probes (R1, 2026-12-09)
+
+- L135. Keith Conrad, *Hensel's Lemma*, Example 2.9, p. 4, and Theorem 4.5,
+  p. 7. The author-hosted text was opened independently by the drafting agent,
+  reviewing agent and integrating agent. These statements give the unit-square
+  criteria at odd primes and at 2. R1.13–R1.16 are deductions written and
+  reviewed in this repository; they are not attributed to Conrad.
+  [Primary text](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf)
+- Mathlib v4.24.0, `Polynomial.sub_dvd_eval_sub` in
+  [Algebra/Polynomial/Div.lean](https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/Algebra/Polynomial/Div.lean),
+  and `padic_polynomial_dist`/`hensels_lemma` in
+  [NumberTheory/Padics/Hensel.lean](https://github.com/leanprover-community/mathlib4/blob/v4.24.0/Mathlib/NumberTheory/Padics/Hensel.lean).
+  The pinned definitions were inspected for reuse. The standalone helper
+  source covers only auxiliary algebraic statements; it is not a
+  formalization of the p-adic classification.
+
+### Sources inspected for shift character cores and quartic witnesses (R1, 2026-12-09)
+
+- Y.-K. Lau and J. Wu, *On the least quadratic non-residue*, Theorem 1, p. 2 (author-hosted [preprint](https://hkumath.hku.hk/~imr/IMRPreprintSeries/2007/IMR2007-4.pdf)). The statement for nonprincipal characters of cubefree modulus provides the nonresidue upper bound used in R1.29; the new core deductions are not in the cited theorem. Only the relevant statement and definitions were inspected.
+- T. H. Chan and I. E. Shparlinski, *On the concentration of points on modular hyperbolas and exponential curves*, Acta Arith. 142.1 (2010), p. 59, equation (1), [publisher text](https://www.impan.pl/shop/en/publication/transaction/download/product/83339), DOI 10.4064/aa142-1-5. The uniform incomplete-Kloosterman box estimate supplies the inverse-pair count for R1.31. The cofactor averaging and graph argument are separate deductions.
+- Andrew V. Sutherland, MIT 18.785 Number theory I, Lecture 28, 8 December 2021, Theorem 28.9, p. 6 ([lecture notes](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf)). The Dirichlet-density form of Chebotarev is the input to R1.32; the fields and prime conditions are verified separately in the branch.
+
+
+
+### Sources checked for factorial-index root transport (2026-12-09)
+
+- L11, Luca (2002), p.270, equation (4), was read again for the precise
+  ordinary abc quantifiers. R3.27 applies this hypothesis to consecutive
+  integers and formalizes the radical inequality; the lift classification
+  and finite lifetime results do not use abc.
+  [Original paper](https://hrcak.srce.hr/file/7833).
+- Formal Conjectures, `ABC.abc.variants.lt_constant_mul`, was read from its
+  source through the GitHub connection. The project continues to use the
+  explicit type `Brocard.AbcBound`, not the source's open conjecture as a
+  proved theorem.
+  [Source](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ABC.lean).
+- Mathlib v4.24.0, commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`,
+  `ZMod.chineseRemainder` and the natural-number Chinese remainder
+  implementation were inspected for the canonical residue decomposition.
+  The complete factorial-index lift proof is in this repository's
+  [research note](../research/R3-root-transport-theory.md).
+  [Pinned source](https://github.com/leanprover-community/mathlib4/blob/f897ebcf72cd16f89ab4577d0c826cd14afaafc7/Mathlib/Data/ZMod/Basic.lean).
+
+Targeted searches for factorial congruence roots, Brocard and abc supplied
+context; no claim of mathematical novelty is made. The separate synthesis
+branch's prime-prefix results R3.19–R3.24 were read to avoid duplicating their
+scope. The contribution here is factorial-index transport, its exact finite
+lifetime experiment, and the certified failure of a four-step extrapolation.
+
+
+### V — Additional source checks on 2026-12-10
+
+- V1.4 uses L26, Sander's Theorem 2 with the conventions on p. 2, through
+  the weighted boxes in A11.3. [Primary scan, p. 13](https://d-nb.info/1211032906/34#page=13)
+- V2.1 and V2.5 use the two-term argument and example list of
+  [L30, §6, pp. 254–255](https://www.renyi.hu/~p_erdos/1937-09.pdf#page=14).
+  For the fixed-number-of-terms result see [Brindza and Erdős, Theorem 1](https://doi.org/10.1017/S1446788700033255).
+- V2.2 uses the final prime-count lower bound of [L63, p. 562](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=31).
+  V2.3 uses [Dusart (2010), Theorem 5.2 and Proposition 6.8](https://arxiv.org/pdf/1002.0442).
+- V3.1 uses L82, Theorem 5.10 and L153, p. 2. V3.5 checks
+  [Takeda, arXiv:1903.01076, Theorem 5.5, p. 19](https://arxiv.org/pdf/1903.01076#page=19)
+  against an explicit sequence. No assertion is made about the wording in the journal version of L15.
+- V4.1 uses L30, pp. 241–242 for the original scope. V4.2 and V4.4 use
+  [L50, Corollary 1.7](https://arxiv.org/pdf/1802.00085#page=7) for the progression estimates.
+
+
+### Sources used in the attachment integration (2026-12-10)
+
+- **L72, Rosser–Schoenfeld (1962):** equation (2.8), printed p. 65; equation (2.31), printed p. 68; Theorem 9, equation (3.32), printed p. 71. The relevant pages of the [primary article scan](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf) were read and visually checked. Equation (2.8) identifies the constant in the weighted prime sum, and (2.31) gives its asymptotic. Together, after adding the convergent higher-prime-power correction, they yield `sum_{p≤x} log(p)/(p−1) = log(x)−γ+o(1)`, used in R4.7–R4.8. Theorem 9 gives `θ(x)<1.01624x` for every `x>0`, used in H5.7. These local support and 10-free conclusions are deductions in this repository; they are not stated as theorems of Rosser–Schoenfeld. R3.20 already uses the same constant through a different cited source, and M4.15 already uses related weighted-prime estimates.
+- **L05, Berndt–Galway (2000):** H5.7 uses the published range through `n=10^9` recorded as P2.1. The original repository's full-paper read is documented above; this attachment audit additionally checked the publisher's abstract and did not reproduce that historical computation. The separate report through `10^15` in **L78** remains the unreproduced external report P2. Any optional 17-free consequence is conditional on that report.
+- **L135 and L143:** the standard simple-root lifting and 2-adic unit-square criteria are reused from the existing A10 source-read record. The complete elementary proofs of B1.2 and B3.17 are written in `branches/B-local-power-audit.md`; the new counterexamples are local deductions, not quotations from these notes. **L132**, equation (27.2.3), supplies the standard prime-number-theorem conversion in R4.7–R4.8 and is already documented in the modular-witness source-read record.
+
+The finite local-square and factor-capacity audits are supported by the committed scripts and two independent methods per computation, not by the literature records. No proof of the full Brocard conjecture or new external priority claim follows from this integration.
+
+
+### Primary sources read for T4 (2026-12-10)
+
+The following theorem statements and their parameter definitions were inspected
+in the linked journal PDFs by the research agents and a fresh hostile referee.
+This records a source check, not a re-verification of each published proof.
+
+- **L177. Bugeaud–Mignotte–Siksek (2006)**, *Classical and modular approaches
+  to exponential Diophantine equations I. Fibonacci and Lucas perfect powers*,
+  Annals of Mathematics 163, 969–1018. Theorem 9.4, real-field specialization,
+  and preceding definitions on printed pp. 988–989. This supplies the exact
+  multiplicative form of Matveev's estimate used by T4.2 and T4.5. The earlier
+  entry above accurately describes the 2026-12-09 pass; this later check now
+  opens that theorem directly. [Publisher PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf#page=21)
+  · [DOI](https://doi.org/10.4007/annals.2006.163.969).
+- **L178. Y. Bugeaud (2002)**, *Linear forms in two m-adic logarithms and
+  applications to Diophantine problems*, Compositio Mathematica 132, 137–158.
+  Definitions, hypotheses (H1)/(H2) and the asymmetric exponent condition,
+  pp. 138–139; Theorem 2 and its constant table, p. 140. T4.5 uses modulus
+  `m=24`, independent table parameter `mu=15`, `g=1`, and the multiplicatively
+  independent constant 18. The proof explicitly normalizes the exponents
+  and changes rational bases when needed, so the second exponent is
+  coprime to 6. [Journal PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C29F69887B6E1FDAFA5557110BBA8433/S0010437X02000416a.pdf/linear-forms-in-two-m-adic-logarithms-and-applications-to-diophantine-problems.pdf)
+  · [DOI](https://doi.org/10.1023/A:1015825809661).
+- **L179. K. C. Chim (2025)**, *Lower bounds for linear forms in two p-adic
+  logarithms*, Journal of Number Theory 266, 295–349. Definitions on
+  pp. 297–298 and Theorem 2.1, equations (2.4)–(2.6), p. 299. T4.6 uses
+  the rational specializations at 2,3,5, with linear dependence on the
+  logarithm of the exponent bound, under the separate announced hypothesis
+  E1.43 at `j=0`. The fixed floor makes it less useful for T4.2's smaller
+  unconditional exponent box. [Institutional PDF](https://tugraz.elsevierpure.com/ws/portalfiles/portal/92346766/1-s2.0-S0022314X24001793-main.pdf#page=5)
+  · [DOI](https://doi.org/10.1016/j.jnt.2024.07.012).
+
+
+### Sources read for the GRH lower-square window (2026-12-10)
+
+- **L56, Grenié–Molteni:** the authors' complete PDF was opened by the research
+  agents, root and a fresh independent referee. Definition of the unramified
+  prime-power sum on PDF p. 1; Theorem 1.1, equation (1.5), on PDF p. 2.
+  [Author PDF](https://sites.unimi.it/molteni/research/papers-pdf/44-molteni-An_explicit_Chebotarev_density_theorem_under_GRH.pdf).
+  A10.40 records the conditional theorem; A10.41 uses its unramified version
+  with absolute field discriminant and degree, then removes all raw-radicand
+  divisors explicitly. The authors' full analytic proof was not independently
+  reconstructed in this research run.
+- **L40, Bach–Sorenson:** Theorem 5.1, printed p. 1729 (PDF p. 13), and Section 2,
+  printed p. 1720, were read in the
+  [author-uploaded original paper](https://www.researchgate.net/profile/Jonathan-Sorenson-2/publication/220576951_Explicit_bounds_for_primes_in_residue_classes/links/55100ea70cf2ac2905afbceb/Explicit-bounds-for-primes-in-residue-classes.pdf).
+  The uniform constants are 4, 2.5 and 5, with the upper field's absolute
+  discriminant and degree. A10.49 records this published ERH-conditional
+  statement. A10.46–A10.48 use B3.15 to provide the required zeta hypotheses
+  for the stated multiquadratic fields. No additional announcement statement
+  is assumed or treated as verified.
+
+### Sources for A10.87–96 (2026-12-10)
+
+- Paul Pollack (2014), Prime splitting in abelian number fields and linear combinations of Dirichlet characters, Int. J. Number Theory 10(4), 885–903, https://doi.org/10.1142/S1793042114500055; https://www.pollack-math.net/generalsplit6.pdf. Definition 1.3, Theorem 1.4, Proposition 3.3, Lemma 3.4, and Section 4 consulted. The theorem and final proof comparison were inspected in PDF page images at closeout. The length and exponent, not group order, control the constant. The proof depends on a Siegel lower bound; no numerical onset is claimed.
+- Tikao Tatuzawa (1951), On a Theorem of Siegel, Japanese Journal of Mathematics 21, 163–178, https://doi.org/10.4099/jjm1924.21.0_163. Theorem 2, p. 164, inspected as original indexed theorem-page text. The original PDF endpoint failed during closeout; the formula is also confirmed by Hoffstein (1980), [On the Siegel–Tatuzawa theorem](https://matwbn.icm.edu.pl/ksiazki/aa/aa38/aa3829.pdf#page=1). The effectivity argument remains a written proposal, with no numerical constant calculated.

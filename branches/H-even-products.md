@@ -606,6 +606,8 @@ At length twenty-two the refined exceptional set still contains
 12,460,754,188 starts. Its full finite verification was not run here. The
 ordinary tail cutoffs for lengths 22, 26 and 30 are 452,420,485,347,121,
 3,897,700,942,901,197,319 and 23,060,745,354,661,304,625,865; the starts below
-them were not searched. Lengths 22, 26 and 30 therefore remain unclassified by
-this work, even though their eventual polynomial inequalities are available.
-No finite-only or tail-only record is promoted to an all-start result.
+them were not searched by this method. The original `finite: null` records
+remain unchanged. The [multistep extension](H-multistep-even-products.md)
+uses separate certificates for lengths 22, 26 and 30 and also excludes
+lengths 36, 40, 44 and 48. Its second finite domain covers all possible
+square-root gaps above the start cutoff.

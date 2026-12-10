@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-10",
+  "timezone": "UTC+01:00",
+  "repository": "https://github.com/glorpware/brocard-problem",
+  "commit": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+  "review_scope": "Attached conversation and targeted repository branches; not a complete line-by-line repository audit.",
+  "source_inputs": [
+    {
+      "file": "branches.md",
+      "size_bytes": 5417,
+      "sha256": "9acae7ad0fa2b626ceb2fae2e8ac4fa990003c348caaaf0a86d842df5bbc500d"
+    },
+    {
+      "file": "conversation.md",
+      "size_bytes": 100155,
+      "sha256": "5637b1081e5b26df49ac7aea6b3a1712107d374a84010d17c2501086e02e05be"
+    },
+    {
+      "file": "exported_details.md",
+      "size_bytes": 99887,
+      "sha256": "9ccaf582a03db980f4b2c83fb1a86f7fac6f1731b4b46bad48cf8d9aa24134b6"
+    },
+    {
+      "file": "metadata.json",
+      "size_bytes": 778899,
+      "sha256": "cc2d187f6127659b0bedda177675021407abad84f3f89acb445b908c52903629"
+    }
+  ],
+  "materialized_repository_files": [
+    {
+      "path": "AGENTS.md",
+      "github_blob_sha": "d73a1e4f33f55a822b59a9b8d3edeb8c2e216ccd",
+      "github_size_bytes": 2736
+    },
+    {
+      "path": "INDEX.md",
+      "github_blob_sha": "95326407cc38ee46f8e00298a94f18599992afc1",
+      "github_size_bytes": 94975
+    },
+    {
+      "path": "README.md",
+      "github_blob_sha": "29de71165959a281e75a7cb014b34be07fbc7e9e",
+      "github_size_bytes": 28304
+    },
+    {
+      "path": "ai/DIGEST.md",
+      "github_blob_sha": "8fbc0a99fd07ca77458003bb5342e95dfed0701d",
+      "github_size_bytes": 4092
+    },
+    {
+      "path": "branches/B-modular.md",
+      "github_blob_sha": "7519c1f040e64fa6cbd1f5d75498dd1719a5dab3",
+      "github_size_bytes": 61616
+    },
+    {
+      "path": "branches/B-witness-scales.md",
+      "github_blob_sha": "960f76ec7db369d3e6b597065e901aa377216ab0",
+      "github_size_bytes": 9414
+    },
+    {
+      "path": "branches/C-analytic.md",
+      "github_blob_sha": "42b272a91256ab5f961ff82613b693659719b693",
+      "github_size_bytes": 16065
+    },
+    {
+      "path": "branches/E-conditional-abc.md",
+      "github_blob_sha": "a7904ad6016fb1f0b4ea4185b7937c73a70d0446",
+      "github_size_bytes": 13186
+    },
+    {
+      "path": "branches/E-two-prime-obstruction.md",
+      "github_blob_sha": "cf8c2a0ee939980b74ca54fb95374e1f8dbccb34",
+      "github_size_bytes": 6710
+    },
+    {
+      "path": "branches/P-problem.md",
+      "github_blob_sha": "d04a06c80c4f78bc7c1aca42ae822722e424f118",
+      "github_size_bytes": 4414
+    },
+    {
+      "path": "branches/R-prime-prefix-roots.md",
+      "github_blob_sha": "9289ce5d9f8de0b2daf3d7269b2795d76456bb9b",
+      "github_size_bytes": 17535
+    },
+    {
+      "path": "docs/brocard-proof-tree.md",
+      "github_blob_sha": "17214185c1ed1a0405efd2f2c3d286a9e57bd811",
+      "github_size_bytes": 18844
+    },
+    {
+      "path": "docs/conditional-synthesis.md",
+      "github_blob_sha": "fc21607cee1451a0c1f98a3a2f10479b18126294",
+      "github_size_bytes": 14182
+    },
+    {
+      "path": "docs/prescribed-smooth-neighbours.md",
+      "github_blob_sha": "ca5f4e8f7970e01920276da617be46e877cc0064",
+      "github_size_bytes": 10688
+    },
+    {
+      "path": "docs/reference/literature.md",
+      "github_blob_sha": "78d1557b75b4e1164b84b4ce6255121ee35fdfc8",
+      "github_size_bytes": 57610
+    },
+    {
+      "path": "docs/reference/papers/L008-naciri-2025/digest.md",
+      "github_blob_sha": "3c543ae0b236a80a091163479859a27ec3718135",
+      "github_size_bytes": 8269
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "verification": {
+    "local_square_range": [
+      8,
+      1000
+    ],
+    "prime_index_pairs": 72576,
+    "profile_rows_sha256": "224101cc29ebb40d52f68d9248393c6ef88c73655edf474709b0b91559e2fc61",
+    "independent_local_square_methods": 2,
+    "new_lean_build": false,
+    "historic_search_rerun": false
+  }
+}

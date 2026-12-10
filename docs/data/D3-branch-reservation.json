@@ -1,0 +1,113 @@
+{
+  "schema": "brocard-d3-branch-reservation-v1",
+  "date": "2026-12-10",
+  "repository": "glorpware/brocard-problem",
+  "base_commit": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+  "research_branch": "research/D3-pade-local-nonvanishing",
+  "remote_reservation": {
+    "created_at_base_commit": true,
+    "verified_before_research_edits": true,
+    "new_commits_at_reservation": 0
+  },
+  "initial_remote_branches": [
+    {
+      "name": "main",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    },
+    {
+      "name": "paper-digests",
+      "sha": "ec78b7bd03829ee729158e4c18e444ac9a5b1420"
+    },
+    {
+      "name": "research/A6-pell-index-restriction",
+      "sha": "6096bee1ba33b49d98ec864af4392433a5b8360f"
+    },
+    {
+      "name": "research/A8-cubic-factor-capacity",
+      "sha": "a69d115c15b741573619862a841466e75aecb249"
+    },
+    {
+      "name": "research/A9-square-cofactor-packing",
+      "sha": "9d85f27ad83d19b1628f99e3cb510d6456541daf"
+    },
+    {
+      "name": "research/B8-weighted-kernel-support",
+      "sha": "25026c71c70cfae2f21c553752a9b532e4481c23"
+    },
+    {
+      "name": "research/C5-short-interval-counts",
+      "sha": "1a332cdfe342acc1a8a220193a231bfd2418d3df"
+    },
+    {
+      "name": "research/E1-explicit-abc-classification",
+      "sha": "073d6d49c3f56f76bd5374619e9282ff9e1842a3"
+    },
+    {
+      "name": "research/E6-factorial-elliptic-denominators",
+      "sha": "c290297912ffa61a66b7c4bf7e8c56ff502a5808"
+    },
+    {
+      "name": "research/H3-multistep-even-products",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    },
+    {
+      "name": "research/I3-correlated-wilson-windows",
+      "sha": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d"
+    },
+    {
+      "name": "research/I4-random-coprime-split-law",
+      "sha": "9237eeea64f8955f452fc68f8fd600124c0ce750"
+    },
+    {
+      "name": "research/J7-generalized-integer-shifts",
+      "sha": "23209bf646c2d3f0a1f778d701b48412661f7235"
+    },
+    {
+      "name": "research/N4-factorial-gcd-spectrum",
+      "sha": "e82a1579582a46771f747e4c55fdb8a6dda115c8"
+    },
+    {
+      "name": "research/P4-certified-factorial-sieve",
+      "sha": "cbd5af9c272dbba2cf2846729d0ca4223560c5d8"
+    },
+    {
+      "name": "research/R1-polynomial-local-blindness",
+      "sha": "b44393982528cea8e458a67d7653ef5fc5fa9ec4"
+    },
+    {
+      "name": "research/R3-factorial-root-transport",
+      "sha": "f51d3748afbbb7666951e49a6e060f520662feae"
+    },
+    {
+      "name": "research/T-cross-field-connections",
+      "sha": "7161d82f81a2bc6177ba3fa4556d2cb30a7a918f"
+    },
+    {
+      "name": "research/abc-radical-gap-profile",
+      "sha": "ce338050d1cd9364fb48cbe80a962286e1d2ed1f"
+    },
+    {
+      "name": "research/branch-review-2026-12-10",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    },
+    {
+      "name": "research/smooth-neighbour-height-bound",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    },
+    {
+      "name": "research/structural-obstruction-2026-12-10",
+      "sha": "560e24a4f789da5a76ce2b73696b039e8d1effcf"
+    }
+  ],
+  "selection": {
+    "topic": "Explicit local Wronskian nonvanishing and the reduced selected-Pade determinant",
+    "repository_target": "branches/D-approximation.md, D3.2-D3.3",
+    "reason": "The existing file states a failed global sign argument and leaves the local replacement open. No D branch existed in the authenticated inventory. Existing named and empty reservations were treated as occupied.",
+    "confidence_scope": "Confidence in obtaining a rigorous tractable partial result; no promised Brocard classification or improved counting exponent."
+  },
+  "clone": {
+    "method": "Independent git clone --no-hardlinks from an existing authentic local clone, with all current branch tips reconciled against authenticated GitHub API.",
+    "history": "Shallow history; all observed branch-tip commit objects and contents present.",
+    "direct_https_git": "Unavailable credentials; authenticated GitHub connector used for remote writes."
+  }
+}

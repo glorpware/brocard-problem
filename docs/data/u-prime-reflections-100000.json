@@ -1,0 +1,21 @@
+{
+  "minimum_prime":3,
+  "maximum_prime":100000,
+  "prime_count":9591,
+  "index_pairs":454396535,
+  "singular_rows":21533,
+  "odd_singular_rows":7186,
+  "lifted_rows":[
+    {"p":5,"n":4,"k":0,"F_n_mod_p_squared":0,"F_k_mod_p_squared":2},
+    {"p":11,"n":5,"k":5,"F_n_mod_p_squared":0,"F_k_mod_p_squared":0},
+    {"p":13,"n":12,"k":0,"F_n_mod_p_squared":0,"F_k_mod_p_squared":2},
+    {"p":47,"n":23,"k":23,"F_n_mod_p_squared":0,"F_k_mod_p_squared":0},
+    {"p":71,"n":7,"k":63,"F_n_mod_p_squared":0,"F_k_mod_p_squared":142},
+    {"p":563,"n":562,"k":0,"F_n_mod_p_squared":0,"F_k_mod_p_squared":2},
+    {"p":613,"n":229,"k":383,"F_n_mod_p_squared":0,"F_k_mod_p_squared":155089}
+  ],
+  "odd_resonant_rows":[
+    {"p":11,"n":5,"k":5,"F_n_mod_p_squared":0,"F_k_mod_p_squared":0},
+    {"p":47,"n":23,"k":23,"F_n_mod_p_squared":0,"F_k_mod_p_squared":0}
+  ]
+}

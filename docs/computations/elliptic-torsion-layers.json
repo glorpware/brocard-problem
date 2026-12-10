@@ -1,0 +1,69 @@
+{
+  "prime_bound": 10000,
+  "good_prime_rank_comparisons": 1227,
+  "torsion_classes": {
+    "a": 185,
+    "c": 27,
+    "d": 161,
+    "None": 854
+  },
+  "local_table_sha256": "9c20d2b51210375336b6a8136b787dd90b01d3abf283923dac10aa8644c7180d",
+  "split_orbit_norm_checks": 609,
+  "split_norm_table_sha256": "8bb6b86b893556fdbe32c116a978451e5ee88dd5d3d2780f71d3a3d8048da6bc",
+  "split_norm_table_encoding": "compact JSON rows [p,rho,norm,component], increasing p",
+  "local_table_encoding": "compact JSON rows [p,rho,lambda,component], increasing p",
+  "rational_checks": {
+    "component_valuation_comparisons": 43008,
+    "torsion_translations": 192,
+    "doubling_checks": 32,
+    "rational_index_bound": 64,
+    "rational_prime_bound": 1000
+  },
+  "factorial_index_bound_checked": 100000,
+  "factorial_layer_examples": {
+    "4": {
+      "minimum_layer_count": 1,
+      "base_two_kernel_exponent": 3
+    },
+    "5": {
+      "minimum_layer_count": 1,
+      "base_two_kernel_exponent": 3
+    },
+    "6": {
+      "minimum_layer_count": 2,
+      "base_two_kernel_exponent": 7
+    },
+    "7": {
+      "minimum_layer_count": 2,
+      "base_two_kernel_exponent": 7
+    },
+    "8": {
+      "minimum_layer_count": 4,
+      "base_two_kernel_exponent": 22
+    },
+    "10": {
+      "minimum_layer_count": 5,
+      "base_two_kernel_exponent": 30
+    },
+    "20": {
+      "minimum_layer_count": 14,
+      "base_two_kernel_exponent": 161
+    },
+    "100": {
+      "minimum_layer_count": 91,
+      "base_two_kernel_exponent": 4732
+    },
+    "1000": {
+      "minimum_layer_count": 985,
+      "base_two_kernel_exponent": 494470
+    },
+    "10000": {
+      "minimum_layer_count": 9982,
+      "base_two_kernel_exponent": 49954919
+    },
+    "100000": {
+      "minimum_layer_count": 99978,
+      "base_two_kernel_exponent": 4999449879
+    }
+  }
+}

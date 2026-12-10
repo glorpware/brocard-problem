@@ -1,0 +1,674 @@
+{
+  "disagreements": 0,
+  "negative_classes": 1,
+  "periods": 32,
+  "positive_classes": 57,
+  "positive_minimum_milli": 203,
+  "prime_cutoff": 4096,
+  "rows": [
+    {
+      "lower_milli": 1848,
+      "params": [
+        [
+          2,
+          -1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          10,
+          -1
+        ],
+        [
+          24,
+          1
+        ]
+      ],
+      "squarefree_d": 2,
+      "upper_milli": 1885
+    },
+    {
+      "lower_milli": 2002,
+      "params": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          19,
+          1
+        ]
+      ],
+      "squarefree_d": 3,
+      "upper_milli": 2036
+    },
+    {
+      "lower_milli": 1683,
+      "params": [
+        [
+          2,
+          1
+        ],
+        [
+          22,
+          1
+        ]
+      ],
+      "squarefree_d": 6,
+      "upper_milli": 1713
+    },
+    {
+      "lower_milli": 1449,
+      "params": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "squarefree_d": 7,
+      "upper_milli": 1478
+    },
+    {
+      "lower_milli": 1419,
+      "params": [
+        [
+          3,
+          1
+        ]
+      ],
+      "squarefree_d": 11,
+      "upper_milli": 1451
+    },
+    {
+      "lower_milli": 1440,
+      "params": [
+        [
+          4,
+          -1
+        ]
+      ],
+      "squarefree_d": 14,
+      "upper_milli": 1472
+    },
+    {
+      "lower_milli": 913,
+      "params": [
+        [
+          13,
+          1
+        ]
+      ],
+      "squarefree_d": 19,
+      "upper_milli": 940
+    },
+    {
+      "lower_milli": 1000,
+      "params": [
+        [
+          14,
+          1
+        ]
+      ],
+      "squarefree_d": 22,
+      "upper_milli": 1027
+    },
+    {
+      "lower_milli": 1367,
+      "params": [
+        [
+          5,
+          -1
+        ]
+      ],
+      "squarefree_d": 23,
+      "upper_milli": 1403
+    },
+    {
+      "lower_milli": 744,
+      "params": [
+        [
+          6,
+          -1
+        ]
+      ],
+      "squarefree_d": 34,
+      "upper_milli": 771
+    },
+    {
+      "lower_milli": 1551,
+      "params": [
+        [
+          6,
+          1
+        ]
+      ],
+      "squarefree_d": 38,
+      "upper_milli": 1591
+    },
+    {
+      "lower_milli": 1547,
+      "params": [
+        [
+          7,
+          -1
+        ]
+      ],
+      "squarefree_d": 47,
+      "upper_milli": 1589
+    },
+    {
+      "lower_milli": 1190,
+      "params": [
+        [
+          7,
+          1
+        ]
+      ],
+      "squarefree_d": 51,
+      "upper_milli": 1219
+    },
+    {
+      "lower_milli": 1080,
+      "params": [
+        [
+          23,
+          1
+        ]
+      ],
+      "squarefree_d": 59,
+      "upper_milli": 1114
+    },
+    {
+      "lower_milli": 1716,
+      "params": [
+        [
+          8,
+          -1
+        ]
+      ],
+      "squarefree_d": 62,
+      "upper_milli": 1760
+    },
+    {
+      "lower_milli": 1304,
+      "params": [
+        [
+          8,
+          1
+        ]
+      ],
+      "squarefree_d": 66,
+      "upper_milli": 1335
+    },
+    {
+      "lower_milli": 332,
+      "params": [
+        [
+          9,
+          -1
+        ]
+      ],
+      "squarefree_d": 79,
+      "upper_milli": 358
+    },
+    {
+      "lower_milli": 1852,
+      "params": [
+        [
+          9,
+          1
+        ]
+      ],
+      "squarefree_d": 83,
+      "upper_milli": 1901
+    },
+    {
+      "lower_milli": 1379,
+      "params": [
+        [
+          10,
+          1
+        ]
+      ],
+      "squarefree_d": 102,
+      "upper_milli": 1412
+    },
+    {
+      "lower_milli": 1342,
+      "params": [
+        [
+          31,
+          1
+        ]
+      ],
+      "squarefree_d": 107,
+      "upper_milli": 1383
+    },
+    {
+      "lower_milli": 953,
+      "params": [
+        [
+          32,
+          1
+        ]
+      ],
+      "squarefree_d": 114,
+      "upper_milli": 982
+    },
+    {
+      "lower_milli": 1258,
+      "params": [
+        [
+          11,
+          -1
+        ]
+      ],
+      "squarefree_d": 119,
+      "upper_milli": 1292
+    },
+    {
+      "lower_milli": 1385,
+      "params": [
+        [
+          11,
+          1
+        ]
+      ],
+      "squarefree_d": 123,
+      "upper_milli": 1419
+    },
+    {
+      "lower_milli": 491,
+      "params": [
+        [
+          12,
+          -1
+        ]
+      ],
+      "squarefree_d": 142,
+      "upper_milli": 520
+    },
+    {
+      "lower_milli": 955,
+      "params": [
+        [
+          12,
+          1
+        ]
+      ],
+      "squarefree_d": 146,
+      "upper_milli": 991
+    },
+    {
+      "lower_milli": 2449,
+      "params": [
+        [
+          13,
+          -1
+        ]
+      ],
+      "squarefree_d": 167,
+      "upper_milli": 2510
+    },
+    {
+      "lower_milli": 1092,
+      "params": [
+        [
+          14,
+          -1
+        ]
+      ],
+      "squarefree_d": 194,
+      "upper_milli": 1130
+    },
+    {
+      "lower_milli": 647,
+      "params": [
+        [
+          15,
+          -1
+        ]
+      ],
+      "squarefree_d": 223,
+      "upper_milli": 678
+    },
+    {
+      "lower_milli": 2826,
+      "params": [
+        [
+          15,
+          1
+        ]
+      ],
+      "squarefree_d": 227,
+      "upper_milli": 2893
+    },
+    {
+      "lower_milli": 547,
+      "params": [
+        [
+          16,
+          -1
+        ]
+      ],
+      "squarefree_d": 254,
+      "upper_milli": 579
+    },
+    {
+      "lower_milli": 1822,
+      "params": [
+        [
+          16,
+          1
+        ]
+      ],
+      "squarefree_d": 258,
+      "upper_milli": 1864
+    },
+    {
+      "lower_milli": 1577,
+      "params": [
+        [
+          17,
+          -1
+        ]
+      ],
+      "squarefree_d": 287,
+      "upper_milli": 1620
+    },
+    {
+      "lower_milli": 690,
+      "params": [
+        [
+          17,
+          1
+        ]
+      ],
+      "squarefree_d": 291,
+      "upper_milli": 719
+    },
+    {
+      "lower_milli": 759,
+      "params": [
+        [
+          18,
+          -1
+        ]
+      ],
+      "squarefree_d": 322,
+      "upper_milli": 789
+    },
+    {
+      "lower_milli": 668,
+      "params": [
+        [
+          18,
+          1
+        ]
+      ],
+      "squarefree_d": 326,
+      "upper_milli": 703
+    },
+    {
+      "lower_milli": 706,
+      "params": [
+        [
+          19,
+          -1
+        ]
+      ],
+      "squarefree_d": 359,
+      "upper_milli": 741
+    },
+    {
+      "lower_milli": 3721,
+      "params": [
+        [
+          20,
+          -1
+        ]
+      ],
+      "squarefree_d": 398,
+      "upper_milli": 3805
+    },
+    {
+      "lower_milli": 2201,
+      "params": [
+        [
+          20,
+          1
+        ]
+      ],
+      "squarefree_d": 402,
+      "upper_milli": 2248
+    },
+    {
+      "lower_milli": 203,
+      "params": [
+        [
+          21,
+          -1
+        ]
+      ],
+      "squarefree_d": 439,
+      "upper_milli": 231
+    },
+    {
+      "lower_milli": 708,
+      "params": [
+        [
+          21,
+          1
+        ]
+      ],
+      "squarefree_d": 443,
+      "upper_milli": 744
+    },
+    {
+      "lower_milli": 1608,
+      "params": [
+        [
+          22,
+          -1
+        ]
+      ],
+      "squarefree_d": 482,
+      "upper_milli": 1656
+    },
+    {
+      "lower_milli": 2034,
+      "params": [
+        [
+          23,
+          -1
+        ]
+      ],
+      "squarefree_d": 527,
+      "upper_milli": 2086
+    },
+    {
+      "lower_milli": 411,
+      "params": [
+        [
+          24,
+          -1
+        ]
+      ],
+      "squarefree_d": 574,
+      "upper_milli": 439
+    },
+    {
+      "lower_milli": 2219,
+      "params": [
+        [
+          25,
+          -1
+        ]
+      ],
+      "squarefree_d": 623,
+      "upper_milli": 2273
+    },
+    {
+      "lower_milli": 1335,
+      "params": [
+        [
+          25,
+          1
+        ]
+      ],
+      "squarefree_d": 627,
+      "upper_milli": 1369
+    },
+    {
+      "lower_milli": 567,
+      "params": [
+        [
+          26,
+          -1
+        ]
+      ],
+      "squarefree_d": 674,
+      "upper_milli": 602
+    },
+    {
+      "lower_milli": 2824,
+      "params": [
+        [
+          26,
+          1
+        ]
+      ],
+      "squarefree_d": 678,
+      "upper_milli": 2880
+    },
+    {
+      "lower_milli": 400,
+      "params": [
+        [
+          27,
+          -1
+        ]
+      ],
+      "squarefree_d": 727,
+      "upper_milli": 431
+    },
+    {
+      "lower_milli": 791,
+      "params": [
+        [
+          27,
+          1
+        ]
+      ],
+      "squarefree_d": 731,
+      "upper_milli": 826
+    },
+    {
+      "lower_milli": 2396,
+      "params": [
+        [
+          28,
+          -1
+        ]
+      ],
+      "squarefree_d": 782,
+      "upper_milli": 2454
+    },
+    {
+      "lower_milli": 511,
+      "params": [
+        [
+          28,
+          1
+        ]
+      ],
+      "squarefree_d": 786,
+      "upper_milli": 540
+    },
+    {
+      "lower_milli": 1315,
+      "params": [
+        [
+          29,
+          -1
+        ]
+      ],
+      "squarefree_d": 839,
+      "upper_milli": 1358
+    },
+    {
+      "lower_milli": 3136,
+      "params": [
+        [
+          29,
+          1
+        ]
+      ],
+      "squarefree_d": 843,
+      "upper_milli": 3197
+    },
+    {
+      "lower_milli": 232,
+      "params": [
+        [
+          30,
+          -1
+        ]
+      ],
+      "squarefree_d": 898,
+      "upper_milli": 262
+    },
+    {
+      "lower_milli": 2569,
+      "params": [
+        [
+          30,
+          1
+        ]
+      ],
+      "squarefree_d": 902,
+      "upper_milli": 2629
+    },
+    {
+      "lower_milli": 1077,
+      "params": [
+        [
+          31,
+          -1
+        ]
+      ],
+      "squarefree_d": 959,
+      "upper_milli": 1114
+    },
+    {
+      "lower_milli": 2860,
+      "params": [
+        [
+          32,
+          -1
+        ]
+      ],
+      "squarefree_d": 1022,
+      "upper_milli": 2923
+    },
+    {
+      "lower_milli": -350,
+      "params": [
+        [
+          51,
+          -1
+        ]
+      ],
+      "squarefree_d": 2599,
+      "upper_milli": -324
+    }
+  ],
+  "scale": 1000000000000000000,
+  "u_through": 32
+}

@@ -1,0 +1,150 @@
+{
+  "by_sign": {
+    "-1": {
+      "failure_rows": 548185,
+      "indices_with_no_failure_u_le_n": [],
+      "maximum_ratio_row": [
+        28,
+        [
+          23,
+          23,
+          2
+        ]
+      ],
+      "minimum_ratio_row": [
+        4988,
+        [
+          1663,
+          1663,
+          4
+        ]
+      ],
+      "n_at_most_half": 4931,
+      "n_strictly_below_half": 4928,
+      "n_within_5_percent_of_n_over_3": 3749,
+      "sample": {
+        "100": [
+          37,
+          37,
+          3
+        ],
+        "1000": [
+          349,
+          349,
+          3
+        ],
+        "16": [
+          7,
+          7,
+          3
+        ],
+        "20": [
+          7,
+          7,
+          4
+        ],
+        "2000": [
+          701,
+          701,
+          3
+        ],
+        "50": [
+          29,
+          29,
+          2
+        ],
+        "500": [
+          167,
+          167,
+          4
+        ],
+        "5000": [
+          1669,
+          1669,
+          3
+        ]
+      }
+    },
+    "1": {
+      "failure_rows": 555483,
+      "indices_with_no_failure_u_le_n": [],
+      "maximum_ratio_row": [
+        16,
+        [
+          11,
+          11,
+          2
+        ]
+      ],
+      "minimum_ratio_row": [
+        5000,
+        [
+          1667,
+          1667,
+          3
+        ]
+      ],
+      "n_at_most_half": 4934,
+      "n_strictly_below_half": 4930,
+      "n_within_5_percent_of_n_over_3": 3774,
+      "sample": {
+        "100": [
+          53,
+          53,
+          2
+        ],
+        "1000": [
+          349,
+          349,
+          3
+        ],
+        "16": [
+          11,
+          11,
+          2
+        ],
+        "20": [
+          11,
+          11,
+          2
+        ],
+        "2000": [
+          683,
+          683,
+          3
+        ],
+        "50": [
+          19,
+          19,
+          3
+        ],
+        "500": [
+          173,
+          173,
+          3
+        ],
+        "5000": [
+          1667,
+          1667,
+          3
+        ]
+      }
+    }
+  },
+  "depth_histogram": {
+    "2": 807225,
+    "3": 295123,
+    "4": 1315,
+    "5": 5
+  },
+  "disagreements": 0,
+  "failure_rows": 1103668,
+  "frontier_sha256": "a6c148bfb16b531e6f5bcde15068316deb5bbf92befa1bb0bfea070564d8ef70",
+  "n": [
+    16,
+    5000
+  ],
+  "row_order": "p,n,u,sign (stored n,u,sign,p,depth)",
+  "row_sha256": "5c0cabd8f0fe2c4ced2d6efa4b613cffdbf4db47f8b700840ff8ebffb7bfdde5",
+  "u": "1..n"
+}

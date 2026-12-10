@@ -14,6 +14,12 @@ $$
 
 Both rows concern the same four linear forms in $U=a^2$, $V=b^2$. The change of exponent determines how large the product of the distinct primes in those four values can be. An elliptic curve constructs solutions in the first row. All conditional statements below assume ordinary integer abc over $\mathbb Q$, in the form used in E1.1. They require no specified value of an abc constant.
 
+**Constructive follow-up for the fixed four-square system.**
+[E6](E-factorial-elliptic-denominators.md) gives all primitive positive tuples,
+an exact index period for $n!\mid b$, and a stronger unconditional height
+barrier. This uses the full Mordell–Weil group of the specific curve
+$y^2=x^3-36x$; the general binary-form result below retains its abc hypothesis.
+
 ### E1.18 A radical inequality with the small-prime factors retained
 
 **Plain statement:** Fix nonconstant homogeneous forms $F_i\in\mathbb Z[X,Y]$ of degrees $d_i$. Suppose their product $G$ has degree $D\ge3$ and no repeated linear factor over $\overline{\mathbb Q}$. Take coprime integers $u,v$ with $G(u,v)\ne0$, let $H=\max(|u|,|v|)$, and fix an index $n\ge0$. For each form choose an integer $k_i\ge2$. Assume every prime $p>n$ dividing $F_i(u,v)$ occurs in that value to exponent at least $k_i$.

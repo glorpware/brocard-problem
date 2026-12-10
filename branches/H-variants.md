@@ -3,6 +3,9 @@
 Related problems that change one ingredient of n! + 1 = m². Claim statuses are in
 [INDEX.md](../INDEX.md).
 
+[H5.7: prime-exponent bounds and the 10-free classification](H-bounded-exponents.md)
+uses the published search through one billion and an explicit prime-product bound.
+
 ## H1 Squares near n!
 
 Here A = x² − n! is the offset of a square from the factorial. A = 1 is the open problem;

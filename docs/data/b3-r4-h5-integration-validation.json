@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "validated_on": "2026-12-10",
+  "base_commit": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+  "new_claims": [
+    "B1.2",
+    "B3.16",
+    "B3.17",
+    "B3.18",
+    "B3.19",
+    "B3.20",
+    "H5.7",
+    "R4.6",
+    "R4.7",
+    "R4.8",
+    "R4.9"
+  ],
+  "changed_existing_claims": [
+    "B3.1"
+  ],
+  "tools": {
+    "python": "3.14.6",
+    "pytest": "9.2.0",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "lean": "4.24.0",
+    "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+  },
+  "checks": [
+    {
+      "command": "uv sync --frozen",
+      "result": "passed; pinned environment installed"
+    },
+    {
+      "command": "uv run --frozen pytest -q",
+      "result": "passed",
+      "tests_passed": 300,
+      "seconds": 52.78
+    },
+    {
+      "command": "uv run --frozen ruff format --check",
+      "result": "passed",
+      "files": 379
+    },
+    {
+      "command": "uv run --frozen ruff check",
+      "result": "passed"
+    },
+    {
+      "command": "uv run --frozen mypy",
+      "result": "passed",
+      "source_files": 124
+    },
+    {
+      "command": "python3 -I scripts/check.py",
+      "result": "passed",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    },
+    {
+      "command": "Dependency closure and baseline SQL comparison",
+      "result": "passed; only B3.1 changed among existing claims; no cycle or P2/abc/announcement dependency introduced"
+    }
+  ],
+  "lean": {
+    "new_module_compile": "passed with pinned toolchain",
+    "new_module_public_axioms": "all five public declarations use only propext, Classical.choice, Quot.sound",
+    "whole_project_build": "incomplete: build and reduced-parallelism retry interrupted after progress stalled at 47 project modules",
+    "whole_project_axiom_audit": "not run; requires completed build",
+    "claim_status": "heuristic",
+    "lean_state": "draft",
+    "commands": [
+      "lake env lean Brocard/Modular/PrimeCubicUnit.lean (in lean/)",
+      "uv run --frozen claims lean-verify",
+      "lake env lean AuditAll.lean (in lean/, after successful build)"
+    ]
+  },
+  "review": {
+    "file": "docs/research/B3-R4-H5-referee-2026-12-10.md",
+    "outcome": "passed for all eleven scopes; formalization gate separate",
+    "kind": "separate AI reasoning process, not human review"
+  },
+  "computation_scope": {
+    "B3.19": {
+      "n_min": 8,
+      "n_max": 1000,
+      "prime_range": "n<p<=2n",
+      "pairs": 72576,
+      "profile_rows_sha256": "224101cc29ebb40d52f68d9248393c6ef88c73655edf474709b0b91559e2fc61"
+    },
+    "R4.9": {
+      "indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        15,
+        23,
+        50,
+        100,
+        500,
+        1000,
+        10000
+      ],
+      "interval_scan": false,
+      "rows_sha256": "7b24190dafe86faab91338b8d17be5f195cb92e3aacfaba2d89f99e7e79fa5c5"
+    }
+  },
+  "sha256": {
+    "scripts/modular/local_square_audit.py": "7aaa5b8fd9c756785d5f8eb0433fd82313d8119e7d635146ca4c668758724c97",
+    "scripts/arithmetic/factor_capacity.py": "fa9be36d3eacc80e44acf2260c4ed54fed35f6d30776d53aa5dc070de82f8243",
+    "tests/test_local_square_audit.py": "d006438c74c3bf757ba5f853498df7ad061d09d18c586e8c429a9bf5b6fbb80d",
+    "tests/test_factor_capacity.py": "114b0e5165f06b2509ab009448d8fb416b800c310b911aa8d272fa1859adc6ff",
+    "docs/data/b3-local-square-audit-1000.json": "01ccd6f37101774f7d7a8879d06a10971b5689a7effeb095b4d79900b83db7de",
+    "docs/data/r4-factor-capacity.json": "130830fd6696c3238738e10c02cfa8c131b281a42d7f8fb4db91810d4e2614ec",
+    "lean/Brocard/Modular/PrimeCubicUnit.lean": "4773fe4d78ffb50c4997c5c73a6c1f5fdb931687048566a2157eaf910ae4e0b0"
+  },
+  "limitations": [
+    "Written p-adic and asymptotic results are not formalized by the cubic Lean module.",
+    "The published search through 10^9 and reported search through 10^15 were not rerun.",
+    "The original workspace AGENTS.md and mathematics.md referenced by project AGENTS.md were unavailable; checked-in evidence gates were preserved."
+  ]
+}

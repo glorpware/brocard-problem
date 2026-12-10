@@ -1,0 +1,203 @@
+{
+  "recorded_on": "2026-12-10",
+  "replayed_tree": "92221cfdf7434048c09317a572c2fee3bf05b133",
+  "python": "3.13.5",
+  "note": "Normalized summaries of the follow-up script output (inclusive ranges); not an independent proof of the common mathematical reductions. Rational certificate bounds are recorded as exact rational lower bounds.",
+  "source_blobs": {
+    "scripts/v_cubic_kernel.py": "6f75e1583586279b47d49982550d7953a3bad2e5",
+    "scripts/v_cubic_tower.py": "18227704ddd67e26a825abaa212db2ede4f2c597",
+    "scripts/v_entropy_cap.py": "46ea7bc067fa1573ca8d715f26a55bb1988273d8",
+    "scripts/v_entropy_radical.py": "704f3937afb05d968e1f6eeb516b85038b6ef787",
+    "scripts/v_pell_conductors.py": "a5aed64bb289c224f91148b5fc1be246432962f2",
+    "scripts/v_square_shift_sieve.py": "cf8a83eec8e8e6153f7175291801c5fe0ba9ea93",
+    "tests/test_v_next.py": "cdfac2ac5278f211eb2ce52ddd5c63b1bcce53ee",
+    "tests/test_v_third.py": "f88a801d6318267bb605d3c58b936dae09ed7f52"
+  },
+  "V1.15": {
+    "range": [
+      100,
+      5000
+    ],
+    "counts": {
+      "0": 2883,
+      "1": 1601,
+      "2": 398,
+      "3": 17,
+      "4": 2
+    },
+    "max_prime": 7,
+    "first_max_prime_at": 4128,
+    "max_d": 210,
+    "first_max_d_at": 4128
+  },
+  "V2.15": {
+    "range": [
+      4,
+      100000
+    ],
+    "width": 512,
+    "shift_roots": {
+      "1": {
+        "residual": [
+          4,
+          5,
+          7
+        ],
+        "hits": [
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            7,
+            71
+          ]
+        ],
+        "max_offset": 215
+      },
+      "2": {
+        "residual": [],
+        "hits": [],
+        "max_offset": 225
+      },
+      "12": {
+        "residual": [
+          7
+        ],
+        "hits": [
+          [
+            7,
+            72
+          ]
+        ],
+        "max_offset": 223
+      }
+    }
+  },
+  "V3.12": {
+    "cap": "1427/10000",
+    "endpoint_margin_strictly_greater_than": "1/30000"
+  },
+  "V3.13": {
+    "counterexample_margin_strictly_greater_than": "7/10000",
+    "quotient_cutoff": 4096
+  },
+  "V3.14": {
+    "cap": "1427045/10000000",
+    "endpoint_margin_strictly_greater_than": "1/1000000",
+    "counterexample_cap": "2855/20000",
+    "counterexample_margin_strictly_greater_than": "1/100000",
+    "quotient_cutoff": 65536
+  },
+  "V4.11": {
+    "fourth_power_mass_margin_strictly_greater_than": "32/1000"
+  },
+  "V4.12": {
+    "range": [
+      2001,
+      5000
+    ],
+    "nonzero_first": 611,
+    "nonzero_second": 0,
+    "feasible_first": 0,
+    "feasible_second": 3000,
+    "max_nullity_first": 3,
+    "max_nullity_second": 0,
+    "min_floor_log2_ratio": -521,
+    "excluded": 2475,
+    "unresolved_count": 525,
+    "unresolved_intervals": [
+      [
+        4344,
+        4356
+      ],
+      [
+        4359,
+        4363
+      ],
+      [
+        4376,
+        4380
+      ],
+      [
+        4382,
+        4382
+      ],
+      [
+        4404,
+        4404
+      ],
+      [
+        4407,
+        4408
+      ],
+      [
+        4466,
+        4536
+      ],
+      [
+        4542,
+        4553
+      ],
+      [
+        4559,
+        4561
+      ],
+      [
+        4563,
+        4789
+      ],
+      [
+        4791,
+        4792
+      ],
+      [
+        4804,
+        4810
+      ],
+      [
+        4816,
+        4816
+      ],
+      [
+        4818,
+        4823
+      ],
+      [
+        4828,
+        4834
+      ],
+      [
+        4839,
+        5000
+      ]
+    ]
+  },
+  "V4.16": {
+    "range": [
+      4344,
+      10000
+    ],
+    "counts": {
+      "1:feasible_zero": 5657,
+      "1:max_nullity": 5,
+      "1:nonzero": 1674,
+      "1:size_zero": 5657,
+      "1:visited": 5657,
+      "2:feasible_zero": 5657,
+      "2:max_nullity": 0,
+      "2:nonzero": 0,
+      "2:size_zero": 5525,
+      "2:visited": 5657,
+      "4:feasible_zero": 5525,
+      "4:max_nullity": 0,
+      "4:nonzero": 0,
+      "4:visited": 5525
+    },
+    "unresolved": []
+  }
+}
