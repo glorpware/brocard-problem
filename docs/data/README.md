@@ -12,6 +12,8 @@ in [`assets.json`](../../assets.json).
 | `a10-exceptional-prime-lifting.json` | A10.29, A10.30 | `scripts/arithmetic/exceptional_prime_lifting.py` | [Local classification](../../branches/A-exceptional-prime-lifting.md) |
 | `a10-exceptional-prime-coupling.json` | A10.36, A10.37 | `scripts/arithmetic/exceptional_prime_coupling.py` | [Companion test and norm primes](../../branches/A-exceptional-prime-coupling.md) |
 | `a10-chebotarev-window.json`, `a10-chebotarev-witnesses.csv` | A10.41–A10.43 | `scripts/arithmetic/chebotarev_window.py` and `chebotarev_window_independent.py` | [GRH window proof](../../branches/A-chebotarev-window.md): complete 3,292-row prime certificate and exact scalar checks; the finite calculation is unconditional |
+| `a10-pollack-witnesses.json` | A10.93–A10.94 | `scripts/arithmetic/pollack_witness_scan.py` | [Signed witnesses](../../branches/A-pollack-witnesses.md): full two-method scans and row hashes; byte-for-byte closeout replay |
+| `a10-pollack-companion.json` | A10.95 (supplementary check) | `scripts/arithmetic/pollack_companion_check.py` | [Elementary companion argument](../../branches/A-pollack-witnesses.md#a1095-elementary-elimination-of-nonsquarefree-companions): 1,214 exact rows; replay matched |
 | `a11-dyadic-profiles.json` | A11.21 | `scripts/arithmetic/dyadic_profiles.py` | [Dyadic profiles](../../branches/A-dyadic-squarefree.md) |
 | `h3-even-product-certificates.json` | H3.8, H3.18, H3.20, H3.21 | `scripts/variants/even_product_certificates.py` | [Even products](../../branches/H-even-products.md) |
 | `h3-even-product-verification.json` | H3.8, H3.18, H3.20, H3.21 | `scripts/variants/verify_even_products.py` | [Even products](../../branches/H-even-products.md) |

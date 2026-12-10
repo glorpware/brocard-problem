@@ -197,6 +197,7 @@ import Brocard
 #print axioms Brocard.RootShift.prime_excludes
 #print axioms Brocard.RootShift.ramified_valuation_budget
 #print axioms Brocard.RootShift.shift_three_not_sixth
+#print axioms Brocard.RootShift.signed_square_excluded_of_witness
 #print axioms Brocard.RootShift.upper_prime_from_odd_part
 #print axioms Brocard.RootShift.wilson_tail_quotient
 #print axioms Brocard.RootTransport.anchor_iff

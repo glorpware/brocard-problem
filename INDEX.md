@@ -6,10 +6,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 284 |
-| published | 8 |
+| published | 10 |
 | derived | 117 |
-| computed | 49 |
-| heuristic | 332 |
+| computed | 51 |
+| heuristic | 338 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -217,6 +217,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.47**](branches/A-chebotarev-window.md) Direct biquadratic local exclusion of the close-square tail (`derived`)
     - [**A10.48**](branches/A-chebotarev-window.md) Exact close lower-square configurations under GRH (`derived`)
     - [**A10.49**](branches/A-chebotarev-window.md) Published Bach-Sorenson least-prime Chebotarev bound (`published`)
+    - [**A10.87**](branches/A-pollack-witnesses.md) Published Pollack weighted Dirichlet-character witness bound (`published`)
+    - [**A10.88**](branches/A-pollack-witnesses.md) Unconditional raw simultaneous witness with a squarefree-kernel bound (`heuristic`)
+    - [**A10.89**](branches/A-pollack-witnesses.md) Eventual unconditional signed subquadratic window (`heuristic`)
+    - [**A10.90**](branches/A-pollack-witnesses.md) Squarefree-kernel constraint for polynomial offsets (`heuristic`)
+    - [**A10.91**](branches/A-pollack-witnesses.md) Published Tatuzawa almost-effective lower bound (`published`)
+    - [**A10.92**](branches/A-pollack-witnesses.md) Proposed effectivization outside one possible exceptional discriminant (`heuristic`)
+    - [**A10.93**](branches/A-pollack-witnesses.md) Two-method prime witnesses through one hundred million (`computed`)
+    - [**A10.94**](branches/A-pollack-witnesses.md) Two-method signed witnesses through ten million (`computed`)
+    - [**A10.95**](branches/A-pollack-witnesses.md) Nonsquarefree companions in the exceptional lower window are impossible (`heuristic`)
+    - [**A10.96**](branches/A-pollack-witnesses.md) Signed square exclusion from an explicit witness (`heuristic`) — Lean: `Brocard.RootShift.signed_square_excluded_of_witness` (draft)
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)

@@ -68,6 +68,20 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 
 ## State
 
+- **Unconditional signed-square witness bounds (A10.87–A10.96, continuation).**
+  Pollack's weighted theorem yields a written unconditional deduction that any
+  nonspecial signed offset c has a simultaneous raw-prime witness of size
+  O_eta(|c|^(1/2+eta)). Eventually all lower offsets s>=2 exceed n^(2-delta)
+  for every fixed 0<delta<2; the only local upper-shift survivors in that window
+  are u²±1. The onset is not evaluated. A separate elementary argument excludes
+  nonsquarefree p+2 in the exceptional lower-square family. Both written results
+  await independent review. Two exact methods agree for all 2,880,940 eligible
+  primes through 10^8 and 19,999,998 signed shifts through magnitude 10^7; the
+  complete reports reproduced byte for byte at closeout. The exact unconditional
+  classification is open, and the new Lean bridge remains unbuilt/draft.
+  [Proofs, computations and limitations](branches/A-pollack-witnesses.md)
+  · [Final handoff](docs/research/A10-structural-closeout.md)
+
 - **Close lower-square configurations under Dirichlet GRH (A10.43–A10.48).**
   Conditional on the explicit Dirichlet GRH hypothesis B3.15, the only natural
   tuple satisfying `n!+1=m²`, `m=w²+s` and `2<=s<n` is `(5,11,3,2)`.

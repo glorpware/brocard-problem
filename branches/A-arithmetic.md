@@ -768,6 +768,13 @@ all-offset estimate and second proof are in
 [the research note](../docs/research/A10-grh-offset-bound.md). These
 conditional deductions leave the unconditional A10.16 statement intact.
 
+The [A10.87–A10.96 continuation](A-pollack-witnesses.md) records an
+unconditional written eventual subquadratic signed-window classification via
+Pollack's weighted character theorem; its numerical onset is not known.
+It also excludes nonsquarefree exceptional companions by an elementary
+norm argument and extends the finite witness evidence through p=10^8 and
+|c|=10^7. The written deductions await an independent referee.
+
 ### A10.17–A10.22
 
 - A10.17 (heuristic, scripts removed 2026-12-07): every lower distance 2 … 10⁸ is excluded

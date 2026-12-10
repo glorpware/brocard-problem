@@ -1,0 +1,10 @@
+{
+  "categories": {
+    "raw_prime": 866,
+    "square_factor": 348
+  },
+  "count": 1214,
+  "limit": 100000,
+  "max_valuation": 6,
+  "sha256": "fe0268dd7990dd55dd92d7c78e5a4ea9d57b8b89579eb0c10cadc887769dac28"
+}

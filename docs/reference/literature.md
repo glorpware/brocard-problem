@@ -508,3 +508,8 @@ Leads, not opened in that pass:
   statement. A10.46–A10.48 use B3.15 to provide the required zeta hypotheses
   for the stated multiquadratic fields. No additional announcement statement
   is assumed or treated as verified.
+
+### Sources for A10.87–96 (2026-12-10)
+
+- Paul Pollack (2014), Prime splitting in abelian number fields and linear combinations of Dirichlet characters, Int. J. Number Theory 10(4), 885–903, https://doi.org/10.1142/S1793042114500055; https://www.pollack-math.net/generalsplit6.pdf. Definition 1.3, Theorem 1.4, Proposition 3.3, Lemma 3.4, and Section 4 consulted. The theorem and final proof comparison were inspected in PDF page images at closeout. The length and exponent, not group order, control the constant. The proof depends on a Siegel lower bound; no numerical onset is claimed.
+- Tikao Tatuzawa (1951), On a Theorem of Siegel, Japanese Journal of Mathematics 21, 163–178, https://doi.org/10.4099/jjm1924.21.0_163. Theorem 2, p. 164, inspected as original indexed theorem-page text. The original PDF endpoint failed during closeout; the formula is also confirmed by Hoffstein (1980), [On the Siegel–Tatuzawa theorem](https://matwbn.icm.edu.pl/ksiazki/aa/aa38/aa3829.pdf#page=1). The effectivity argument remains a written proposal, with no numerical constant calculated.
