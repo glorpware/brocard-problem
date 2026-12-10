@@ -413,3 +413,7 @@ N4.46–N4.48 prove restricted uniform obstructions with explicit assumptions
 and a nonvacuous infinite arithmetic family. A proof that every original
 nontrivial signed core fails for all sufficiently large indices, or even
 for every index in that family, is not supplied.
+
+## Continuation
+
+The next research stage extends the restricted free-block results to a density-one candidate for entire canonical cores, sharp prefix thresholds and an expanded finite audit through 8000. See [N4.50–N4.57](N4-free-block-mass.md). New analytic statements remain unreviewed; the expanded scan is not an all-core scan beyond 3000.

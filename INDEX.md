@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 298 |
 | published | 11 |
 | derived | 224 |
-| computed | 128 |
-| heuristic | 506 |
+| computed | 129 |
+| heuristic | 513 |
 | conjecture | 12 |
 | refuted | 2 |
 | blocked | 21 |
@@ -951,6 +951,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.47**](branches/N4-factor-assignment-obstruction.md) Explicit infinite family with a free 3-block and rejected restricted completion (`derived`)
     - [**N4.48**](branches/N4-factor-assignment-obstruction.md) Uniform exclusion of the free 3,5,7 refinement from index 256 (`derived`)
     - [**N4.49**](branches/N4-factor-assignment-obstruction.md) Auxiliary small congruent cofactor Lean source (`heuristic`) — Lean: `Brocard.FactorAssignmentObstruction.small_congruent_one` (draft)
+    - [**N4.50**](branches/N4-free-block-mass.md) Free-column character criterion and Cesaro logarithmic mass (`heuristic`)
+    - [**N4.51**](branches/N4-free-block-mass.md) Density-one logarithmic free-block mass at every fixed depth (`heuristic`)
+    - [**N4.52**](branches/N4-free-block-mass.md) Sharp CRT prefix exponents in density (`heuristic`)
+    - [**N4.53**](branches/N4-free-block-mass.md) Full-modulus gap dichotomy and entire canonical-core rejection (`heuristic`)
+    - [**N4.54**](branches/N4-free-block-mass.md) Fixed-side mass and support necessary for a Brown-compatible core (`heuristic`)
+    - [**N4.55**](branches/N4-free-block-mass.md) Cesaro cardinality of free prime blocks (`heuristic`)
+    - [**N4.56**](branches/N4-free-block-mass.md) Dual finite free-mass and canonical-core audit through 8000 (`computed`)
+    - [**N4.57**](branches/N4-free-block-mass.md) Auxiliary small factor from large complementary factor Lean source (`heuristic`) — Lean: `Brocard.FreeMass.small_factor_of_large_other` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

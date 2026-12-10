@@ -87,6 +87,7 @@ import Brocard
 #print axioms Brocard.FactorialWindow.offset_square_mod
 #print axioms Brocard.FactorialWindow.reduced_box_injective
 #print axioms Brocard.FactorialWindow.six_local_table
+#print axioms Brocard.FreeMass.small_factor_of_large_other
 #print axioms Brocard.GammaLog.factorial_power_certificate
 #print axioms Brocard.GammaLog.gamma_cell_existsUnique
 #print axioms Brocard.GammaLog.gamma_inverse_cell_bounds

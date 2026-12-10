@@ -271,6 +271,7 @@ import Brocard.Side.ConicNorm
 import Brocard.Side.EvenBracket
 import Brocard.Side.FactorAssignmentObstruction
 import Brocard.Side.FactorialPairCutoff
+import Brocard.Side.FreeMassGap
 import Brocard.Side.GcdBandGrowth
 import Brocard.Side.GcdDyadicTarget
 import Brocard.Side.GcdJointWeightLoss

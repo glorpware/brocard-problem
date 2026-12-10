@@ -372,6 +372,22 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   · [Research and verification record](docs/research-I4-2026-12-09.md)
 
 
+- **Free-block mass in density and exact CRT continuation (N4.50–N4.57).**
+  Written proof candidates give the limiting logarithmic free mass
+  `c_k=(1+2*4^(-k))/(3*2^k)` at fixed depth k in natural density, using
+  factorial character sums and a weighted two-prime second moment. At
+  depth one this is 1/4, with sharp prefix exponents 1/6 and 1/3 for
+  two-way and one-way CRT. On the independently defined family V_1^3≤H
+  both entire canonical cores are excluded (negative complement for
+  n≥256); the candidate family has density one. Noncanonical cores and
+  exceptional indices remain open. The finite dual audit checks
+  17,241,768 free-membership tests through 8000, including four depths
+  and independent canonical-negative reconstruction. It is not a full
+  all-core scan beyond 3000. Analytic deductions await independent
+  review; the auxiliary Lean source is unbuilt.
+  [Proof candidates and certificates](branches/N4-free-block-mass.md)
+  · [Verification and handoff](docs/research/N4-free-mass-continuation-verification.md).
+
 - **Factor-assignment rejection audit and restricted uniform exclusions (N4.45–N4.49).**
   The complete N4 scan through 3000 rejects 3732 canonical residues by size
   and only eight by ordinary divisibility; no residue fails the unitary gcd
