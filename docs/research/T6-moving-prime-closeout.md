@@ -3,14 +3,22 @@
 Research branch: `research/side-moving-prime-smooth-support`.
 Base main: `1b9187c444631a7887f18b80a284ffe490832830`.
 Reservation commit: `76d4280586a68d0fa9f7f6db9ba477dda162791e`.
+First mathematical milestone: `06ce31102971eb1f444c62e9e85d6c02010baf94`.
 
-## First mathematical milestone
+## Completed result and evidence state
 
 The [proof note](../../branches/T-moving-prime-smooth-support.md) gives
-T5.1-T5.8. At this milestone, written deductions are `heuristic`, T5.6
-is `computed`, and T5.8 has an unbuilt `draft` Lean source. Two independent
-hostile AI reviews have been requested; neither is represented as passed
-before receipt of its report. No human review is claimed.
+T6.1-T6.8. T6.1-T6.5 and T6.7-T6.8 are `derived` after independent hostile
+AI proof review. T6.6 is `computed`; T6.8 has an unbuilt `draft` Lean source.
+The complete claims were originally registered as T5.1-T5.8 and renamed
+after a concurrent branch collision; the
+[registration and review map](T6-registration-and-review-map.md) preserves
+the exact unchanged mathematical targets and reviewer reports.
+
+The independent full referee passed T6.1-T6.8 at written-proof and exact-code
+scope. A second independent referee passed T6.1-T6.3 after separately
+checking Yu's original formulas and the complete height/asymptotic argument.
+Both reports identify their inputs by SHA-256. No human review is claimed.
 
 The main necessary condition is
 
@@ -25,6 +33,33 @@ n>=10. A Fermat-number counterfamily supplies infinitely many examples
 with p=n and rank one. These are necessary allocation restrictions;
 they extend no direct Brocard search interval and do not improve R4.7
 under its stronger full-factorial-product hypotheses.
+
+More explicitly, the uniform finite-parameter consequence is
+
+    k(loglog n + 23) > log n - 2log p - loglog n - 6,  n>=4.
+
+For fixed A>=2, 0<=alpha<1/2 and eta>0, this forces
+
+    k >= (1-2alpha-eta) log n / loglog n
+
+for all sufficiently large n with p<=A*n^alpha, with an effective onset
+depending only on A, alpha and eta. The source referee gives an explicit
+large onset. For fixed K and k<=K along any unbounded eligible sequence,
+
+    liminf p (log n)^((K-1)/2) / sqrt(n) >= 1/(4 sqrt(C_K)).
+
+The elementary prime-power result improves the rank-one case to
+liminf p/sqrt(n)>=1/sqrt(2). Its binary specialization has exactly one pair
+at each n=8,9, namely X=2400,Y=2401=7^4, and none at any n>=10.
+The binary cutoff is also independently recorded on the concurrent
+sparse-support branch; neither registration claims publication priority.
+
+For the counterfamily, take X=F_j=2^(2^j)+1, Y=F_j-1 and let p_j be the
+largest prime divisor of F_j. Then n=p_j gives an eligible rank-one pair,
+and the same pair works for every p_j<=n<2p_j. Pairwise coprimality of
+Fermat numbers proves these prescribed primes are unbounded. This closes
+the attempted extension to arbitrary moving primes without assuming
+infinitely many Fermat primes or factoring all Fermat numbers.
 
 ## Evidence actually executed
 
@@ -47,19 +82,28 @@ Its record digest is
 The complete binary lists and diagnostic summary are committed in
 `docs/data/moving-prime-support/`.
 
+The full hostile referee independently reran all three programs, matched
+the complete stored JSON objects and hashes, and checked 329,238 additional
+exact factorial-depth instances for n=8..2000. That finite supplement does
+not replace the proof of the universal depth inequality or the infinite tail.
+
 Scoped registry validation checked every new claim's evidence requirements,
 branch translations and Lean ownership, all generated index/root/audit files,
 the digests, and equality of claims.sql with the working database. It found
 no issues. Every pre-existing claim, source, dependency, review and computation
 row was preserved. `git diff --check` passed. These are scoped validations,
 not a full test-suite or workspace-gate claim.
+The final scoped validation also checks that claim renaming preserves every
+reviewed proof body, every script and every stored computational result.
+Its machine-readable record is
+[`validation.json`](../data/moving-prime-support/validation.json).
 
 ## Literature and correction record
 
 Yu's 2013 original journal PDF was read at printed pages 318-324, with
 visual checks of displayed formulas on pp.320,323,324. The full derivation,
 download URL, theorem locators and source SHA-256 are in
-[T5-yu-source-audit.md](T5-yu-source-audit.md).
+[T6-yu-source-audit.md](T6-yu-source-audit.md).
 
 A draft transcription confused Euler's e in the source coefficient with
 the local ramification index. That omitted e^k. Visual reinspection caught
@@ -72,7 +116,7 @@ project's announced hypotheses are not dependencies of these results.
 ## Formal and environment limitations
 
 The repository pins Lean 4.24.0 and matching Mathlib. No Lean or Lake
-executable is installed here; no build or axiom audit was run. T5.8 is
+executable is installed here; no build or axiom audit was run. T6.8 is
 the scalar multiplication lemma only and remains `draft` in the registry.
 The analytic theorem is not a Lean result.
 

@@ -94,3 +94,26 @@ The first mathematical milestone registers proof candidates as heuristic,
 the exact two-method certificate as computed, and the auxiliary Lean source
 as draft. Independent hostile reviews are requested separately; they are not
 assumed to have passed.
+
+## Final review and collision resolution
+
+The first mathematical milestone was published at
+06ce31102971eb1f444c62e9e85d6c02010baf94; its remote branch head was read back.
+Both independent hostile AI reviewers subsequently returned PASS for their
+specified scopes. Their complete, hash-bound reports are preserved unchanged.
+
+The final refresh found a concurrent T5 registration on the sparse-support
+branch (9b89926fdbd1f2defc42c94fe94d586e651d3b1e; subsequent tip
+94664cf252e0ad7b52e5bd071c3eaa31d5667397). Its elementary binary classification
+overlaps our supplementary binary evidence, while its main W4 theorem is
+about prime divisors of n!+1. We therefore moved this branch's entire new
+organizer and eight claims from T5 to T6. All live claim registries were
+checked immediately before that migration; T6 was free. The full heads and
+registry hashes, mathematical overlap, and one-to-one review mapping are in
+docs/research/T6-registration-and-review-map.md.
+
+The moving-prime/general-rank theorem and the stronger elementary
+moving-prime barrier remain the distinct deliverables. No source theorem,
+proof inequality, exact program, or mathematical review target was changed
+by the identifier migration. Written deductions are now derived, the finite
+certificate stays computed, and Lean remains draft and unbuilt.

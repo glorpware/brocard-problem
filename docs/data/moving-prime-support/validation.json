@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-10",
+  "scope": "T6 additions, generated files, available digests, database consistency, preservation of baseline records and reviewed evidence; not a full workspace or Lean gate",
+  "python": "3.12.16",
+  "base_main": "1b9187c444631a7887f18b80a284ffe490832830",
+  "reviewed_milestone": "06ce31102971eb1f444c62e9e85d6c02010baf94",
+  "lean_executable": null,
+  "lake_executable": null,
+  "check_claims": [],
+  "check_branches": [],
+  "check_lean": [],
+  "check_generated": [],
+  "check_digests": [],
+  "check_working_copy": [],
+  "baseline_rows_preserved": {
+    "claims": 1296,
+    "sources": 1409,
+    "dependencies": 1533,
+    "reviews": 437,
+    "computations": 194
+  },
+  "new_claims": [
+    {
+      "id": "T6",
+      "status": "heuristic",
+      "lean_state": null
+    },
+    {
+      "id": "T6.1",
+      "status": "derived",
+      "lean_state": null
+    },
+    {
+      "id": "T6.2",
+      "status": "derived",
+      "lean_state": null
+    },
+    {
+      "id": "T6.3",
+      "status": "derived",
+      "lean_state": null
+    },
+    {
+      "id": "T6.4",
+      "status": "derived",
+      "lean_state": null
+    },
+    {
+      "id": "T6.5",
+      "status": "derived",
+      "lean_state": null
+    },
+    {
+      "id": "T6.6",
+      "status": "computed",
+      "lean_state": null
+    },
+    {
+      "id": "T6.7",
+      "status": "derived",
+      "lean_state": null
+    },
+    {
+      "id": "T6.8",
+      "status": "derived",
+      "lean_state": "draft"
+    }
+  ],
+  "reviewed_mathematics_preserved": {
+    "proof_body": true,
+    "source_audit_body": true,
+    "lean_source_except_number_comments": true
+  },
+  "unchanged_evidence_sha256": {
+    "scripts/arithmetic/moving_prime_support.py": "5201e8770a8987d96c8b624b0f87f46e90b4ebc834a5084ba04702031aac1f35",
+    "scripts/arithmetic/verify_moving_prime_support.py": "fae3b2e2b2bb9ae6da12c7d5d1b56bbd311b5e0a9b21ef371fe3386be83a9933",
+    "scripts/arithmetic/moving_prime_support_census.py": "676e566f9be6a225fed4878d82744fc984222e2975e47734d7b32bc16e693e69",
+    "docs/data/moving-prime-support/producer.json": "ef44a160b5339ab129868dc80f8bc94b2a950eb4a1b206b1173c050f70a7f500",
+    "docs/data/moving-prime-support/verifier.json": "43c9372e56b7a295dad26cc1d33425af12646a72824782ee57726f1ccb21d225",
+    "docs/data/moving-prime-support/census.json": "952be7ad67cafccc7c589de61da1a2512a47c99f3000a485df7add44782e2fc4"
+  },
+  "review_reports_sha256": {
+    "docs/reviews/T6-hostile-review.md": "7040c4a3ace5436f3ba2905d156b7705724f18e73f49dfb6784cae2975aaaf8c",
+    "docs/reviews/T6-source-referee.md": "57b97bbc5e0143d20164a8996e54c22206e8f8965f7c7590958f05f0da34b86f"
+  },
+  "original_review_targets_sha256": {
+    "branches/T-moving-prime-smooth-support.md": "6793c9fc97f7e13b74da9eb4ff60433b1f863dea50a9dc8b7d2e1a7aea1acd5f",
+    "docs/research/T5-yu-source-audit.md": "1520ffc68b53625fc27caa2eb974850d89ed59950d0c55a2079f961d4556f818"
+  },
+  "git_diff_check": "passed",
+  "digest_bytes": {
+    "DIGEST.md": 4081,
+    "T.md": 1776,
+    "T6.md": 1627
+  },
+  "result": "passed"
+}

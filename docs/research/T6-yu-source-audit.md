@@ -2,7 +2,7 @@
 
 Date: 2026-12-10. Research branch: `research/side-moving-prime-smooth-support`.
 Author: independent source-specialization subagent `scope_smooth`.
-Status: corrected written proof for hostile review; no Lean verification claimed.
+Status: corrected written deduction passed two independent AI hostile reviews; see [review mapping](T6-registration-and-review-map.md). No Lean verification claimed.
 
 **Correction record.** Root identified a transcription error in the first draft: the
 factor in source equation (1.10) is `(a^(2) e p^kappa)^k`, with Euler’s

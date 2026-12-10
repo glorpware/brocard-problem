@@ -1,10 +1,10 @@
 import Mathlib
 
 /-!
-Claim T5.8: auxiliary positive-depth transfer.
+Claim T6.8: auxiliary positive-depth transfer.
 
 Draft, not built in the authoring environment. This scalar lemma is only
-the multiplication step in T5.2, not a formalization of Yu's theorem or
+the multiplication step in T6.2, not a formalization of Yu's theorem or
 the complete smooth-neighbour argument. No new axioms are introduced.
 -/
 

@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-10",
+  "base_main": "1b9187c444631a7887f18b80a284ffe490832830",
+  "own_first_mathematical_milestone": "06ce31102971eb1f444c62e9e85d6c02010baf94",
+  "purpose": "Check T6 is absent from every other live claim registry immediately before renaming this branch's concurrent T5 registrations",
+  "heads": [
+    {
+      "name": "main",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/side-frey-two-isogeny-envelope",
+      "sha": "892c96be5198cd9b472c526a811a43d39dd46caf"
+    },
+    {
+      "name": "research/side-frey-two-isogeny-optimality",
+      "sha": "7d1c94341ed43252529b4490b47670893ec55bd4"
+    },
+    {
+      "name": "research/side-moving-prime-smooth-support",
+      "sha": "06ce31102971eb1f444c62e9e85d6c02010baf94"
+    },
+    {
+      "name": "research/side-pade-triple-cutoff",
+      "sha": "88cfaa21785673e87fd16213036c268ace0ad530"
+    },
+    {
+      "name": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e"
+    },
+    {
+      "name": "research/side-uniform-sparse-support",
+      "sha": "94664cf252e0ad7b52e5bd071c3eaa31d5667397"
+    }
+  ],
+  "registry_checks": [
+    {
+      "branch": "main",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830",
+      "claims_sha": "f234a5193ba0be2a768d0b179d78a7f129c86f0a",
+      "T6": []
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "sha": "892c96be5198cd9b472c526a811a43d39dd46caf",
+      "claims_sha": "f234a5193ba0be2a768d0b179d78a7f129c86f0a",
+      "T6": []
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "sha": "7d1c94341ed43252529b4490b47670893ec55bd4",
+      "claims_sha": "f234a5193ba0be2a768d0b179d78a7f129c86f0a",
+      "T6": []
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "sha": "88cfaa21785673e87fd16213036c268ace0ad530",
+      "claims_sha": "f234a5193ba0be2a768d0b179d78a7f129c86f0a",
+      "T6": []
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e",
+      "claims_sha": "e0a526a7fb2ffd6454a0690846bbcf8903038308",
+      "T6": []
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "sha": "94664cf252e0ad7b52e5bd071c3eaa31d5667397",
+      "claims_sha": "9c1b1652ca3fad40bc11e6fba6d70da0b6d8d580",
+      "T6": []
+    }
+  ]
+}

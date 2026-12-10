@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
+| derived | 259 |
 | computed | 152 |
-| heuristic | 538 |
+| heuristic | 531 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -1195,15 +1195,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T4.11**](branches/T-simultaneous-smooth-depth.md) Growing lower bounds for support opposite a pure two-base member (`derived`)
     - [**T4.12**](branches/T-simultaneous-smooth-depth.md) At least seven supporting primes opposite a two-prime member from index 304 (`derived`)
     - [**T4.13**](branches/T-simultaneous-smooth-depth.md) Height bound for a 2,3-product with a smooth neighbour of arbitrary support (`derived`)
-  - [**T5**](branches/T-moving-prime-smooth-support.md) One factorial valuation at a moving prime (`heuristic`)
-    - [**T5.1**](branches/T-moving-prime-smooth-support.md) Uniform local valuation bound from Yu 2013 (`heuristic`)
-    - [**T5.2**](branches/T-moving-prime-smooth-support.md) Height-free necessary inequality for one factorial depth (`heuristic`)
-    - [**T5.3**](branches/T-moving-prime-smooth-support.md) Uniform moving-prime support growth and square-root transition (`heuristic`)
-    - [**T5.4**](branches/T-moving-prime-smooth-support.md) Elementary prime-power exponent bound and moving-prime barrier (`heuristic`)
-    - [**T5.5**](branches/T-moving-prime-smooth-support.md) Sharp binary-depth prime-power exclusion from index ten (`heuristic`)
-    - [**T5.6**](branches/T-moving-prime-smooth-support.md) Complete finite binary prime-power census and bounded-height diagnostic (`computed`)
-    - [**T5.7**](branches/T-moving-prime-smooth-support.md) Infinite rank-one counterfamily for unrestricted prescribed primes (`heuristic`)
-    - [**T5.8**](branches/T-moving-prime-smooth-support.md) Auxiliary positive-depth multiplication (`heuristic`) — Lean: `Brocard.movingPrimeDepthTransfer` (draft)
+  - [**T6**](branches/T-moving-prime-smooth-support.md) One factorial valuation at a moving prime (`heuristic`)
+    - [**T6.1**](branches/T-moving-prime-smooth-support.md) Uniform local valuation bound from Yu 2013 (`derived`)
+    - [**T6.2**](branches/T-moving-prime-smooth-support.md) Height-free necessary inequality for one factorial depth (`derived`)
+    - [**T6.3**](branches/T-moving-prime-smooth-support.md) Uniform moving-prime support growth and square-root transition (`derived`)
+    - [**T6.4**](branches/T-moving-prime-smooth-support.md) Elementary prime-power exponent bound and moving-prime barrier (`derived`)
+    - [**T6.5**](branches/T-moving-prime-smooth-support.md) Sharp binary-depth prime-power exclusion from index ten (`derived`)
+    - [**T6.6**](branches/T-moving-prime-smooth-support.md) Complete finite binary prime-power census and bounded-height diagnostic (`computed`)
+    - [**T6.7**](branches/T-moving-prime-smooth-support.md) Infinite rank-one counterfamily for unrestricted prescribed primes (`derived`)
+    - [**T6.8**](branches/T-moving-prime-smooth-support.md) Auxiliary positive-depth multiplication (`derived`) — Lean: `Brocard.movingPrimeDepthTransfer` (draft)
 - [**V**](branches/V-connections.md) Diophantine equations and combinatorial factorials (`heuristic`)
   - [**V1**](branches/V-carry-orders.md) Carries and Pell units (`heuristic`)
     - [**V1.1**](branches/V-carry-orders.md) Binomial Pell coordinate (`formalized`) — Lean: `Brocard.Carries.half_factorial_iff` (built)
