@@ -1307,6 +1307,13 @@ INSERT INTO "claims" VALUES('R3.56',56,'Prime-block period vectors obstruct the 
 INSERT INTO "claims" VALUES('R3.57',57,'Direct ordinary-abc gap for the centered exact CRT ellipsoid','heuristic','Assuming ordinary abc, fixed beta/2<alpha<1 and cutoff y comparable to s^alpha, the nonzero exact anchored CRT lattice has uniform liminf centered squared distance at least 1+8(1-beta/(2 alpha)); binary points have distance at most 1-ell_0/W+delta. Uses only adjacent-integer abc and bad-bit mass. No effective onset or generic reduction guarantee.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R3.58',58,'Centered square of a nonbinary integer','formalized','Every integer u outside {0,1} satisfies (2u−1)²≥9.','R-binary-contraction.md','Brocard/Arithmetic/BinaryCenteredPenalty.lean','Brocard.binary_centered_square_ge_nine','built',NULL);
 INSERT INTO "claims" VALUES('R3.59',59,'Complete signed-form diagnostic for the eleven contraction stalls','computed','For all eleven initial stalls of R3.53 at their exact last excludable endpoint, the complete signed-form system and binary reconstruction leave no height-admissible nonzero point. M(45,29) through 66 has 12 forms of rank 8 and no nonzero binary kernel point; the other ten have 1–31 binary survivors before height comparison. Two methods agree. Bounded diagnostic, not an efficient uniform discovery result.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.60',60,'Separate signed equations for the two anchored orientations','derived','The positive and negative anchored heights admit separate strict support equations. Sorting checks at most two upward counts per multiplier. Exchanges and adjacent feasible counts give equalities or forced zero bits, with transport under contraction.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.61',61,'Exact height tests after grouping factorial blocks','derived','With at most two nonanchor groups, multiplier-one support equations force all bits to zero iff the selected orientation has no short root. A partial assignment with block product greater than H leaves at most one possible completion through H, given by a modular inverse.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.62',62,'An orientation-specific certificate for the rank-one stall','derived','At M(56,31) no positive root lies through H(84). Separate signed equations force every bit to zero in both orientations.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.63',63,'Repeated multiplier one is complete through four grouped blocks','derived','For at most four grouped blocks including the anchor, repeated multiplier-one contraction decides whether a chosen orientation has no short root. The threshold is sharp for general grouped coprime moduli.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.64',64,'All signed rows can leave nonzero assignments outside the height interval','derived','An infinite five-block family of grouped congruences has no positive-orientation short root. Its full multiplier support system forces no bit equality or zero bit. Exact reconstructed height eliminates all its nonzero binary survivors.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.65',65,'Projection of signed rows and factorial prime support','derived','A support row at modulus M with multiplier c reduces exactly to M/gcd(M,c) with a coprime multiplier in inherited coordinates. At factorial height H(s) every such divisor retains at least (2 exp(gamma-1/2)-o(1)) sqrt(s)/log(s) primes. The uniform interval bound is sharp for the modulus size condition alone.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.66',66,'Unconditional rank of signed rows from the outer factorial primes','derived','Fix eta>=0, 0<=u<1/2 and C1>C0>exp(gamma-1/2+eta/2). Set yi=Ci sqrt(s) log^u(s). For sufficiently large s and 0<=t-s<=(2u log log s+eta)s/log s, the two-sided signed rows for M(s,y1) through H(t) have rank at least 1+pi(y1)-pi(y0). Their kernel in (b,kappa) has dimension at most pi(y0)-1.','R-binary-contraction.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -3048,6 +3055,16 @@ INSERT INTO "dependencies" VALUES('R3.58','R3.57');
 INSERT INTO "dependencies" VALUES('R3.59','R3.53');
 INSERT INTO "dependencies" VALUES('R3.59','R3.46');
 INSERT INTO "dependencies" VALUES('R3.59','R3.51');
+INSERT INTO "dependencies" VALUES('R3.60','R3.40');
+INSERT INTO "dependencies" VALUES('R3.61','R3.60');
+INSERT INTO "dependencies" VALUES('R3.62','R3.60');
+INSERT INTO "dependencies" VALUES('R3.63','R3.60');
+INSERT INTO "dependencies" VALUES('R3.63','R3.61');
+INSERT INTO "dependencies" VALUES('R3.64','R3.60');
+INSERT INTO "dependencies" VALUES('R3.65','R3.60');
+INSERT INTO "dependencies" VALUES('R3.65','R4.7');
+INSERT INTO "dependencies" VALUES('R3.66','R3.60');
+INSERT INTO "dependencies" VALUES('R3.66','R3.65');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -3499,6 +3516,13 @@ INSERT INTO "reviews" VALUES(516,'A8.83','hostile-referee','passed','gpt-6.2-ast
 INSERT INTO "reviews" VALUES(517,'A8.85','hostile-referee','passed','gpt-6.2-astra, independent cubic referee','2026-12-10','Build the splitting field of the two cube roots and adjoin the square root of the primorial so excluded small primes ramify. Bound the extended field’s degree and discriminant using the unconditional primorial inequality. Effective Chebotarev yields a prime with the required Frobenius action. docs/research/evening-integration-2026-12-10.md');
 INSERT INTO "reviews" VALUES(518,'A8.86','hostile-referee','passed','gpt-6.2-astra, independent cubic referee','2026-12-10','Bound the field degree and discriminant uniformly in the offset. Effective Chebotarev then counts the witnesses across the window with an error smaller than the main term. A short-interval prime estimate bounds the multiplicity at each index on average and gives the lower proportions. docs/research/evening-integration-2026-12-10.md');
 INSERT INTO "reviews" VALUES(519,'R3.40','hostile-referee','passed','gpt-6.2-astra, independent binary-certificate referee','2026-12-10','Checked the anchored CRT reduction, rounding residual, inverse orientation, signed support, strict endpoints and n=4. Both certificate implementations and corruption controls were replayed. docs/research/evening-integration-2026-12-10.md');
+INSERT INTO "reviews" VALUES(520,'R3.60','hostile-referee','passed','Independent Codex orientation referee','2026-12-11','Checked both support rectangles, strictness, the sorting criterion, two-count span, exchanges and exact quotient transport.');
+INSERT INTO "reviews" VALUES(521,'R3.61','hostile-referee','passed','Independent Codex orientation referee','2026-12-11','Checked the two no-wrap cases, reflected orientation and exact inverse progression, including empty-side products. Clarified that completeness is a nonexistence test.');
+INSERT INTO "reviews" VALUES(522,'R3.62','hostile-referee','passed','Independent Codex orientation referee','2026-12-11','Reproduced all block exponents, inverses, rational enclosures, factorial comparison, all 17 support rows and both exact row reductions. Checked the binary exclusions.');
+INSERT INTO "reviews" VALUES(523,'R3.63','hostile-referee','passed','Independent Codex four-block referee','2026-12-11','Checked the three pair-sum cases, strict support and preserved orientations. Independently verified the five-block example.');
+INSERT INTO "reviews" VALUES(524,'R3.64','hostile-referee','passed','Independent Codex reconstructed-height referee','2026-12-11','Checked the complete support roster and exchange margins. Found a missing minus one in the b4 coefficient, then independently passed the corrected reconstruction and both exclusions.');
+INSERT INTO "reviews" VALUES(525,'R3.65','hostile-referee','passed','Independent Codex prime projection referee','2026-12-11','Checked the row and quotient identities, vanished anchor, strict multiplier bound, uniform asymptotics and sharpness at the size gate. Uses unconditional prime-mass estimates only.');
+INSERT INTO "reviews" VALUES(526,'R3.66','hostile-referee','passed','Independent Codex rank referee','2026-12-11','Checked uniform factorial estimates and the logarithmic-window extension, simultaneous approximation upper bound, nonzero outer residuals, coordinate lift and rank. No abc hypothesis is used.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4916,4 +4940,5 @@ INSERT INTO "sources" VALUES(2162,'R3.59','conversation','docs/research/R3-final
 INSERT INTO "sources" VALUES(2163,'A6.57','paper','D. Shanks, P. Sime and L. Washington (1999), Zeros of 2-adic L-functions and congruences for class numbers and fundamental units, Mathematics of Computation 68, 1243–1255. https://doi.org/10.1090/S0025-5718-99-01046-7','§1, p. 1244, displayed 2-adic class number formula',1);
 INSERT INTO "sources" VALUES(2164,'A8.85','web','Mathlib at f897ebcf72cd16f89ab4577d0c826cd14afaafc7, Mathlib/NumberTheory/Primorial.lean','Nat.primorial_le_4_pow, line 63',1);
 INSERT INTO "sources" VALUES(2165,'R3.41','conversation','Investigate Binary Lattice Certificates 4, export 2026-12-10 21:18, SHA-256 6142f43036a057a1cb5b50588ac38166daeab1cbc494efa388f7c1380125f7b9','Preliminary norm-15 observation at scale 2^15, reconciled in docs/research/evening-integration-2026-12-10.md',1);
+INSERT INTO "sources" VALUES(2166,'R3.65','paper','Christian Axler, Effective estimates for some functions defined over primes, Integers 24 (2024), A34. https://doi.org/10.5281/zenodo.10943995','Equations (8), (18) and (19), read in the journal PDF.',1);
 COMMIT;

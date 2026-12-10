@@ -117,7 +117,7 @@ P4 [formalized] exact pairs to 100000
 R [heuristic]
 R1 [heuristic] four factors; F identity
 R2 [heuristic] least multiplier; F gap
-R3 [heuristic] ai/R3.md
+R3 [heuristic] signed .60–66; ai/R3.md
 R4 [heuristic] Pell .10-18 F10,12,14
 S [heuristic] external; ai/S.md
 S1 [heuristic] TM halting

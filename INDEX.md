@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
+| derived | 259 |
 | computed | 151 |
 | heuristic | 530 |
 | conjecture | 13 |
@@ -1123,6 +1123,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.57**](branches/R-binary-contraction.md) Direct ordinary-abc gap for the centered exact CRT ellipsoid (`heuristic`)
     - [**R3.58**](branches/R-binary-contraction.md) Centered square of a nonbinary integer (`formalized`) — Lean: `Brocard.binary_centered_square_ge_nine` (built)
     - [**R3.59**](branches/R-binary-contraction.md) Complete signed-form diagnostic for the eleven contraction stalls (`computed`)
+    - [**R3.60**](branches/R-binary-contraction.md) Separate signed equations for the two anchored orientations (`derived`)
+    - [**R3.61**](branches/R-binary-contraction.md) Exact height tests after grouping factorial blocks (`derived`)
+    - [**R3.62**](branches/R-binary-contraction.md) An orientation-specific certificate for the rank-one stall (`derived`)
+    - [**R3.63**](branches/R-binary-contraction.md) Repeated multiplier one is complete through four grouped blocks (`derived`)
+    - [**R3.64**](branches/R-binary-contraction.md) All signed rows can leave nonzero assignments outside the height interval (`derived`)
+    - [**R3.65**](branches/R-binary-contraction.md) Projection of signed rows and factorial prime support (`derived`)
+    - [**R3.66**](branches/R-binary-contraction.md) Unconditional rank of signed rows from the outer factorial primes (`derived`)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)
