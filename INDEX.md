@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 298 |
 | published | 11 |
-| derived | 220 |
-| computed | 127 |
-| heuristic | 506 |
+| derived | 221 |
+| computed | 128 |
+| heuristic | 508 |
 | conjecture | 12 |
 | refuted | 2 |
 | blocked | 21 |
@@ -1033,6 +1033,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.37**](branches/R-lifetime-frontier.md) Conditional lifetime scale from a factorial least-root deficit law (`heuristic`)
     - [**R3.38**](branches/R-lifetime-closure.md) Explicit eight-step factorial candidate at target 1527 (`computed`)
     - [**R3.39**](branches/R-lifetime-closure.md) Narrow top-prime allocations have at most polynomial least-root deficit (`heuristic`)
+    - [**R3.40**](branches/R-binary-interval-certificates.md) Binary dual-support certificate for factorial intervals (`derived`)
+    - [**R3.41**](branches/R-binary-interval-certificates.md) Binary-only lattice separation and sharp fixed-prefix endpoint (`computed`)
+    - [**R3.42**](branches/R-binary-interval-certificates.md) Explicit recurring binary interval family with unresolved support bound (`heuristic`)
+    - [**R3.43**](branches/R-binary-interval-certificates.md) Draft scalar binary-support divisibility lemma (`heuristic`) — Lean: `Brocard.binaryIntervalMultiple_eq_zero` (draft)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)

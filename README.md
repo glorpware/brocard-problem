@@ -62,6 +62,16 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Binary interval certificates (R3.40–R3.43).** A binary dual-support test
+  certifies 50–64 even though the same lattice has a nonbinary vector of squared
+  norm 11 below the old budget 22. Exact signed rounding extends the fixed prefix
+  to its maximal endpoint 66; an admissible prefix assignment survives at 67.
+  Two verifiers, small independent CRT oracles and corruption controls support
+  these finite results. Twelve recurring intervals cover 50–167; a uniform
+  family remains open. The scalar Lean source is an unbuilt draft.
+  [Proof and scope](branches/R-binary-interval-certificates.md) ·
+  [Evidence and reproduction](docs/research/R3-binary-interval-handoff.md)
+
 - **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
 
 - **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).

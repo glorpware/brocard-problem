@@ -285,6 +285,7 @@ import Brocard
 #print axioms Brocard.Windows.twelve_no_solution
 #print axioms Brocard.Windows.two_bracket
 #print axioms Brocard.adjacent_radical_excess
+#print axioms Brocard.binaryIntervalMultiple_eq_zero
 #print axioms Brocard.binary_character_linearization
 #print axioms Brocard.composite_dvd_factorial
 #print axioms Brocard.composite_offset_window

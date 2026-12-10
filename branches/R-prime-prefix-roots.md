@@ -1,5 +1,10 @@
 # R3 — How many factorial primes are needed to exclude a square?
 
+**Binary follow-up:** [R3.40–R3.43](R-binary-interval-certificates.md) retain
+the zero-or-one assignment coordinates. A finite example succeeds even when
+an actual short nonbinary vector prevents the all-vector test, and a signed
+rounding refinement reaches the exact endpoint of its fixed prefix.
+
 For $n\ge4$, put $N=n!/4$ and let $H$ be the greatest integer $x$ with $x(x+1)\le N$. A Brown index satisfies $H(H+1)=N$. For $2\le y\le n$ retain the full factorial powers at just the primes through $y$:
 $$
 M=M(n,y)=\prod_{p\le y}p^{v_p(N)},\qquad
