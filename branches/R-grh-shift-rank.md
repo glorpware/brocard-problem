@@ -7,6 +7,8 @@ Dirichlet GRH bounds how many independent multiplicative relations their
 squarefree parts can satisfy. This applies even when the factorial has
 cofactor one, the case that matters for Brocard.
 
+The follow-up traces the upstream covolume and zero-density arguments and computes the Néron–Tate heights of the shifted probes. [Source guide and R1.36–41](../docs/research/GRH-covolumes-and-factorial-heights.md)
+
 ## Which theorem transfers
 
 At revision `72fead102f663d5c7a407964a13dc0cf9d977207`, the readable

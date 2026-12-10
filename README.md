@@ -62,6 +62,8 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **The GRH proof and signed elliptic heights (R1.35–41).** For $M=\sqrt{n!+1}$ and $n\ge12$, the canonical heights at the offsets $2$ and $-2$ on $y^2=x(x^2+2Mx+1)$ agree exactly when $M$ is irrational. An integral root gives an explicit positive gap at the prime 3. The normalized determinant of the positive-offset points has the same limit in both cases. The signed local heights recover the assignment of factorial prime powers to $M-1$ and $M+1$. Excluding the integral case still requires a global estimate. [GRH proof, factorial deductions and verification](docs/research/GRH-covolumes-and-factorial-heights.md)
+
 - **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
 
 - **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).

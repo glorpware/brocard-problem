@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 298 |
 | published | 11 |
-| derived | 221 |
+| derived | 227 |
 | computed | 127 |
 | heuristic | 506 |
 | conjecture | 12 |
@@ -983,6 +983,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R1.33**](branches/R-shift-core-and-quartic-sieve.md) Exact sharing graphs and local-character cores through n=1800 (`computed`)
     - [**R1.34**](branches/R-shift-core-and-quartic-sieve.md) Auxiliary square-probe exclusion certificates through n=1800 (`computed`)
     - [**R1.35**](branches/R-grh-shift-rank.md) Dirichlet GRH forces large relations among nonsquare shifted probes (`derived`)
+    - [**R1.36**](branches/R-elliptic-probe-heights.md) Independent elliptic points at all positive shifted offsets (`derived`)
+    - [**R1.37**](branches/R-elliptic-probe-heights.md) Normalized height determinant at the factorial cofactor scale (`derived`)
+    - [**R1.38**](branches/R-elliptic-probe-heights.md) Prescribed elliptic twists have positive rational rank and central zeros (`derived`)
+    - [**R1.39**](branches/R-conjugate-height-test.md) Signed absolute canonical heights detect the degree of the factorial root (`derived`)
+    - [**R1.40**](branches/R-conjugate-height-test.md) The positive-offset determinant attains the same limit on nonsolutions (`derived`)
+    - [**R1.41**](branches/R-conjugate-height-test.md) Signed finite height losses isolate the prime powers assigned to each neighbor (`derived`)
   - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
     - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
     - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)
