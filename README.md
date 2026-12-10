@@ -122,7 +122,13 @@ audit. The new claims rely on reviewed written proofs and independent computatio
   The [centered-gap continuation](branches/H-centered-gap-extension.md)
   (H3.28–H3.35) gives exact denominator and Laurent-bound proofs pending
   fresh review, and two complete arithmetic scans excluding lengths
-  34, 38, 42, 52, 56, 64. Every even length through 44 is now classified.
+  34, 38, 42, 52, 56, 64. The [higher-order Laurent continuation](branches/H-higher-order-laurent.md)
+  (H3.36–H3.43) adds 41 exclusions, classifying every positive even length through
+  128 and excluding 144, 160, 192. Two independent exact replays cover all 49
+  inputs (98 matching report digests); the length-46 certificate reduces to
+  32,377 starts and an empty tail. General dyadic and quadratic-prefix proofs
+  are written but pending fresh review; the odd-part valuation formula is
+  conjectural. No new Lean certification or full CI is claimed.
   Brocard's equation still requires control as the length grows.
   [Earlier proofs and data](branches/H-even-products.md)
 

@@ -837,6 +837,14 @@ INSERT INTO "claims" VALUES('H3.32',27,'Fixed-divisor compression of quadratic g
 INSERT INTO "claims" VALUES('H3.33',28,'Complete exclusions at lengths 34, 38 and 42','computed','Exact centered-gap certificates and two completed modular scans exclude all positive starts for k=34,38,42. No conjecture used. Proof pending fresh hostile review; not Lean-certified.','H-centered-gap-extension.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('H3.34',29,'Complete exclusions at lengths 52, 56 and 64','computed','Exact quadratic certificates and compressed gap progression scans exclude all positive starts for k=52,56,64. Two completed implementations agree. No conjecture used; not Lean-certified.','H-centered-gap-extension.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('H3.35',30,'Independent centered-gap and fixed-divisor computations','computed','Both traversal engines complete every target prefix and tail progression, all survivor lists empty. Independently reconstructed polynomial coefficients and phased table digests match full-run records. Exact results in docs/data/h3-centered-extension-summary.json; controls and replay in branch note.','H-centered-gap-extension.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('H3.36',31,'Exact dyadic fixed divisor at powers of two','heuristic','For every complete residue system b_i modulo L=2^r, r>=3, write sqrt(prod_i(1+b_i u))=sum_j s_j u^j and m=L/2. All s_j are 2-adically integral, v2(s_m)=m-2, and v2(s_j)>=m-1 for j>m. Translation yields v2(Q_L(a))=L/2-2 for every integer a. Written induction pending independent hostile review.','H-higher-order-laurent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('H3.37',32,'Odd-part fixed-divisor conjecture','conjecture','For k=2^r h with r>=3 and h odd, conjecturally v2(Q_k(a))=k/2-3h+s_2(h) for every integer a, where s_2 is binary digit sum. The case h=1 has a written proof; the general formula, including odd multiples of eight, remains conjectural.','H-higher-order-laurent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('H3.38',33,'Exact finite-difference verification of the odd-part formula','computed','For all multiples of 8 through 1024, centered exact modular square-root coefficients and first degree+1 evaluations verify Q_k(a)=2^e modulo 2^(e+1), e=k/2-3h+s_2(h), for all integer a by Newton differences. Independent uncentered verification agrees through 512; only that overlapping range is dual-implemented.','H-higher-order-laurent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('H3.39',34,'Higher-order rational finite certificate','heuristic','With S=(2a+k-1)^2, e=(k/2) mod 2, W=T^e Z and Y2=D^2 T^(2e) F, any integral multiplier M and integral nonconstant part H give r=M T^e(Z-D|y|)-H integer at a square. Let C be the constant Laurent part, V=MW-H-C, E=V^2-M^2Y2. The exact error r-C=E/(V+M sqrt(Y2)) admits rigorous leading-term or shifted-coefficient bounds and modular projection onto a finite interval. Written argument pending review.','H-higher-order-laurent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('H3.40',35,'Quadratic prefix and bounded-degree tail-root reduction','heuristic','For each even k>=6 a weighted pigeonhole construction gives an effectively computable nonzero polynomial E_k with rational coefficients and degree O(k log k) such that every square solution at a>=32k^2 is a root of E_k((2a+k-1)^2). This is an existence and finite-candidate result, not a polynomial-time algorithm, not an exclusion of all tail roots, and not used by the numerical certificates. Proof pending review.','H-higher-order-laurent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('H3.41',36,'Complete exclusions through length 128 and at 144, 160, 192','computed','Two exact finite-certificate implementations exclude all positive starts for even k=46,48,...,128 and k=144,160,192. There are 41 newly excluded lengths relative to H3.35. Combining earlier results classifies every positive even length through 128: k=4 is identically square; k=6 has only a=2; all others are excluded. Smallest unclassified even length is 130. No abc assumption.','H-higher-order-laurent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('H3.42',37,'Length 46 with 32377 starts and an empty tail','computed','Degree-24 multiplier at A=32378 gives zero possible integer tail values in both exact bound constructions. Both modular scans of starts 1..32377 find no survivors; direct integer square-root checks of every start independently find no squares.','H-higher-order-laurent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('H3.43',38,'Exact dual replay of higher-order Laurent certificates','computed','All 49 exact multiplier inputs, including controls and repeated k=46, independently replay through both polynomial reconstructions, exact bounds and disjoint modular tables/engines. All 98 full-report SHA-256 digests match. Every tail is exhausted, only genuine prefix solution is the k=6 control. Prefix positions per method: 15553034329; tail A: 188450460; tail B: 20288959. No reliance on floating-point search.','H-higher-order-laurent.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -921,6 +929,10 @@ INSERT INTO "computations" VALUES(134,'H3.27','k=36: starts 1<=a<29303669, gaps 
 INSERT INTO "computations" VALUES(135,'H3.33','k34 A=5732058891, tail count=5732058889; k38 A=132997795282, tail count=132997795282; k42 A=4143651725396, tail count=4143651725394. Prefix 1<=a<A; scaled gap progression mod8.','h3_centered_extension.py and h3_centered_words.cpp: exact polynomial recurrence, direct modular multiplication, 64-bit periodic word masks.','h3_centered_bytes.cpp independent residue-marked byte masks with 65537-byte blocks; final independent binomial coefficient and Horner input reconstruction reconciled with complete scan digests.','Both complete target scans have empty survivor lists; see docs/data/h3-centered-extension-summary.json and branches/H-centered-gap-extension.md. Length-six control has a genuine start and a modular tail survivor; not a complete new exclusion.','2026-12-10');
 INSERT INTO "computations" VALUES(136,'H3.34','k52 A=1194491967674, tail count=1194491967673; k56 A=270705243206, tail count=270705243203; k64 A=642593707951, tail count=642593707951. Prefix 1<=a<A; gap moduli 2,1024,1073741824.','h3_centered_extension.py and h3_centered_words.cpp: exact polynomial recurrence, direct modular multiplication, 64-bit periodic word masks.','h3_centered_bytes.cpp independent residue-marked byte masks with 65537-byte blocks; final independent binomial coefficient and Horner input reconstruction reconciled with complete scan digests.','Both complete target scans have empty survivor lists; see docs/data/h3-centered-extension-summary.json and branches/H-centered-gap-extension.md. Length-six control has a genuine start and a modular tail survivor; not a complete new exclusion.','2026-12-10');
 INSERT INTO "computations" VALUES(137,'H3.35','All six target domains, plus controls k6,22,30; coefficient reconstructions even k2..80 and 120 small-domain direct-mask controls per engine.','h3_centered_extension.py and h3_centered_words.cpp: exact polynomial recurrence, direct modular multiplication, 64-bit periodic word masks.','h3_centered_bytes.cpp independent residue-marked byte masks with 65537-byte blocks; final independent binomial coefficient and Horner input reconstruction reconciled with complete scan digests.','Both complete target scans have empty survivor lists; see docs/data/h3-centered-extension-summary.json and branches/H-centered-gap-extension.md. Length-six control has a genuine start and a modular tail survivor; not a complete new exclusion.','2026-12-10');
+INSERT INTO "computations" VALUES(138,'H3.38','Every multiple of 8 from 8 through 1024; all integer starts via finite differences. Independent overlap through 512.','fixed_divisor_check.py: centered exact modular reconstruction and finite differences.','fixed_divisor_uncentered.py: original-coordinate modular reconstruction through k=512; same congruence checked independently.','Both pass in their stated ranges. Beyond 512 one implementation, not dual-verified.','2026-12-10');
+INSERT INTO "computations" VALUES(139,'H3.41','Even k=46,48,...,128, plus 144,160,192; controls 6,8,22.','h3_laurent_certificates.py A: centered Laurent and exact leading-term bounds; 64-bit word-mask sieve.','h3_laurent_certificates.py B: uncentered polynomial reconstruction, shifted coefficient bounds; independent byte-mask sieve and disjoint primes.','No target squares; control k=6 only a=2, y=71. All 45 target lengths covered; 41 new exclusions.','2026-12-10');
+INSERT INTO "computations" VALUES(140,'H3.42','k=46, A=32378, degree-24 multiplier, all 32377 prefix starts; zero tail candidates.','Exact certificate A, direct word-mask prefix scan.','Exact certificate B, disjoint primes and byte masks; third direct isqrt at every prefix start.','All agree: no square. Both tail intervals contain no integer.','2026-12-10');
+INSERT INTO "computations" VALUES(141,'H3.43','49 multiplier inputs; 98 full reports. 15553034329 prefix positions per method, 188450460 A and 20288959 B tail positions.','Centered normalized series, leading-term coefficient bounds, direct roots and product multiplication, 64-bit word sieve.','Uncentered product reconstruction, shifted coefficient ratios, independent squared-residue recurrence and Horner evaluation, disjoint prime sets and byte sieve.','98 exact report hashes matched retained summary. All tail survivor lists empty; sole genuine solution is k=6 control.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1681,6 +1693,19 @@ INSERT INTO "dependencies" VALUES('H3.34','H3.23');
 INSERT INTO "dependencies" VALUES('H3.34','H3.26');
 INSERT INTO "dependencies" VALUES('H3.34','H3.32');
 INSERT INTO "dependencies" VALUES('H3.34','H3.35');
+INSERT INTO "dependencies" VALUES('H3.36','H3.28');
+INSERT INTO "dependencies" VALUES('H3.36','H3.32');
+INSERT INTO "dependencies" VALUES('H3.37','H3.36');
+INSERT INTO "dependencies" VALUES('H3.38','H3.28');
+INSERT INTO "dependencies" VALUES('H3.38','H3.32');
+INSERT INTO "dependencies" VALUES('H3.39','H3.23');
+INSERT INTO "dependencies" VALUES('H3.39','H3.28');
+INSERT INTO "dependencies" VALUES('H3.40','H3.39');
+INSERT INTO "dependencies" VALUES('H3.41','H3.39');
+INSERT INTO "dependencies" VALUES('H3.41','H3.43');
+INSERT INTO "dependencies" VALUES('H3.42','H3.39');
+INSERT INTO "dependencies" VALUES('H3.42','H3.43');
+INSERT INTO "dependencies" VALUES('H3.43','H3.39');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -2585,4 +2610,30 @@ INSERT INTO "sources" VALUES(1425,'H3.35','script','scripts/variants/h3_centered
 INSERT INTO "sources" VALUES(1426,'H3.35','script','scripts/variants/h3_centered_words.cpp','Exact finite domains and replay',1);
 INSERT INTO "sources" VALUES(1427,'H3.35','script','scripts/variants/h3_centered_bytes.cpp','Exact finite domains and replay',1);
 INSERT INTO "sources" VALUES(1428,'H3.35','dataset','docs/data/h3-centered-extension-summary.json','Exact finite domains and replay',1);
+INSERT INTO "sources" VALUES(1429,'H3.36','conversation','OpenAI ChatGPT research, 2026-12-10, branches/H-higher-order-laurent.md','H3.36',1);
+INSERT INTO "sources" VALUES(1430,'H3.37','conversation','OpenAI ChatGPT research, 2026-12-10, branches/H-higher-order-laurent.md','H3.37',1);
+INSERT INTO "sources" VALUES(1431,'H3.38','conversation','OpenAI ChatGPT research, 2026-12-10, branches/H-higher-order-laurent.md','H3.38',1);
+INSERT INTO "sources" VALUES(1432,'H3.39','conversation','OpenAI ChatGPT research, 2026-12-10, branches/H-higher-order-laurent.md','H3.39',1);
+INSERT INTO "sources" VALUES(1433,'H3.40','conversation','OpenAI ChatGPT research, 2026-12-10, branches/H-higher-order-laurent.md','H3.40',1);
+INSERT INTO "sources" VALUES(1434,'H3.41','conversation','OpenAI ChatGPT research, 2026-12-10, branches/H-higher-order-laurent.md','H3.41',1);
+INSERT INTO "sources" VALUES(1435,'H3.42','conversation','OpenAI ChatGPT research, 2026-12-10, branches/H-higher-order-laurent.md','H3.42',1);
+INSERT INTO "sources" VALUES(1436,'H3.43','conversation','OpenAI ChatGPT research, 2026-12-10, branches/H-higher-order-laurent.md','H3.43',1);
+INSERT INTO "sources" VALUES(1437,'H3.38','script','scripts/variants/fixed_divisor_check.py','Exact modular valuation checks',1);
+INSERT INTO "sources" VALUES(1438,'H3.38','script','scripts/variants/fixed_divisor_uncentered.py','Exact modular valuation checks',1);
+INSERT INTO "sources" VALUES(1439,'H3.41','script','scripts/variants/h3_laurent_certificates.py','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1440,'H3.41','script','scripts/variants/h3_laurent_replay.py','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1441,'H3.41','script','scripts/variants/h3_centered_words.cpp','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1442,'H3.41','script','scripts/variants/h3_centered_bytes.cpp','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1443,'H3.41','dataset','docs/data/h3-laurent-verification-summary.json','Exact input/report digest index',1);
+INSERT INTO "sources" VALUES(1444,'H3.42','script','scripts/variants/h3_laurent_certificates.py','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1445,'H3.42','script','scripts/variants/h3_laurent_replay.py','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1446,'H3.42','script','scripts/variants/h3_centered_words.cpp','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1447,'H3.42','script','scripts/variants/h3_centered_bytes.cpp','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1448,'H3.42','dataset','docs/data/h3-laurent-verification-summary.json','Exact input/report digest index',1);
+INSERT INTO "sources" VALUES(1449,'H3.43','script','scripts/variants/h3_laurent_certificates.py','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1450,'H3.43','script','scripts/variants/h3_laurent_replay.py','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1451,'H3.43','script','scripts/variants/h3_centered_words.cpp','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1452,'H3.43','script','scripts/variants/h3_centered_bytes.cpp','Finite certificate and replay',1);
+INSERT INTO "sources" VALUES(1453,'H3.43','dataset','docs/data/h3-laurent-verification-summary.json','Exact input/report digest index',1);
+INSERT INTO "sources" VALUES(1454,'H3.42','dataset','docs/data/h3-laurent-length46-zero.json','Exact degree-24 multiplier',1);
 COMMIT;

@@ -8,9 +8,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 6 |
 | derived | 115 |
-| computed | 54 |
-| heuristic | 335 |
-| conjecture | 10 |
+| computed | 58 |
+| heuristic | 338 |
+| conjecture | 11 |
 | refuted | 1 |
 | blocked | 21 |
 
@@ -480,6 +480,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H3.33**](branches/H-centered-gap-extension.md) Complete exclusions at lengths 34, 38 and 42 (`computed`)
     - [**H3.34**](branches/H-centered-gap-extension.md) Complete exclusions at lengths 52, 56 and 64 (`computed`)
     - [**H3.35**](branches/H-centered-gap-extension.md) Independent centered-gap and fixed-divisor computations (`computed`)
+    - [**H3.36**](branches/H-higher-order-laurent.md) Exact dyadic fixed divisor at powers of two (`heuristic`)
+    - [**H3.37**](branches/H-higher-order-laurent.md) Odd-part fixed-divisor conjecture (`conjecture`)
+    - [**H3.38**](branches/H-higher-order-laurent.md) Exact finite-difference verification of the odd-part formula (`computed`)
+    - [**H3.39**](branches/H-higher-order-laurent.md) Higher-order rational finite certificate (`heuristic`)
+    - [**H3.40**](branches/H-higher-order-laurent.md) Quadratic prefix and bounded-degree tail-root reduction (`heuristic`)
+    - [**H3.41**](branches/H-higher-order-laurent.md) Complete exclusions through length 128 and at 144, 160, 192 (`computed`)
+    - [**H3.42**](branches/H-higher-order-laurent.md) Length 46 with 32377 starts and an empty tail (`computed`)
+    - [**H3.43**](branches/H-higher-order-laurent.md) Exact dual replay of higher-order Laurent certificates (`computed`)
   - [**H4**](branches/H-variants.md) Several solutions near each other (`heuristic`)
     - [**H4.1**](branches/H-variants.md) Identity at lag four (`formalized`) — Lean: `Brocard.Windows.lag_four` (built)
     - [**H4.2**](branches/H-variants.md) Square multipliers are large (`formalized`) — Lean: `Brocard.Windows.square_multiplier_lower` (built)

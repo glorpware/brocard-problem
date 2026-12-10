@@ -1,5 +1,7 @@
 # H3 continuation: exact denominators, centered Laurent moments and compressed gap sieves
 
+**Continuation and final frontier:** [Higher-order Laurent certificates and dyadic fixed divisors (H3.36–H3.43)](H-higher-order-laurent.md). All even lengths through 128 are now classified, with additional exclusions at 144, 160 and 192. The old frontier below records the earlier stage, not the current open range.
+
 Research session 2026-12-10, continuation of H3.22–H3.27. Written theoretical arguments below are pending a fresh hostile review (repository status heuristic); numerical exclusions have two complete arithmetic implementations (computed). No claim of literature priority or Lean verification.
 
 ## H3.28: exact denominator theorem
