@@ -489,3 +489,18 @@ Leads, not opened in that pass:
 - Platt and Trudgian, *On the first sign change of θ(x)−x*, Corollary 2
   (θ(x)<1.00000075x), used throughout E1.22–E1.41 and T1; Bach, Theorem 3 (B3.11). The
   pass used both statements from memory.
+
+### V — Additional source checks on 2026-12-10
+
+- V1.4 uses L26, Sander's Theorem 2 with the conventions on p. 2, through
+  the weighted boxes in A11.3. [Primary scan, p. 13](https://d-nb.info/1211032906/34#page=13)
+- V2.1 and V2.5 use the two-term argument and example list of
+  [L30, §6, pp. 254–255](https://www.renyi.hu/~p_erdos/1937-09.pdf#page=14).
+  For the fixed-number-of-terms result see [Brindza and Erdős, Theorem 1](https://doi.org/10.1017/S1446788700033255).
+- V2.2 uses the final prime-count lower bound of [L63, p. 562](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=31).
+  V2.3 uses [Dusart (2010), Theorem 5.2 and Proposition 6.8](https://arxiv.org/pdf/1002.0442).
+- V3.1 uses L82, Theorem 5.10 and L153, p. 2. V3.5 checks
+  [Takeda, arXiv:1903.01076, Theorem 5.5, p. 19](https://arxiv.org/pdf/1903.01076#page=19)
+  against an explicit sequence. No assertion is made about the wording in the journal version of L15.
+- V4.1 uses L30, pp. 241–242 for the original scope. V4.2 and V4.4 use
+  [L50, Corollary 1.7](https://arxiv.org/pdf/1802.00085#page=7) for the progression estimates.

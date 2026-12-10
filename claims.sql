@@ -823,6 +823,41 @@ INSERT INTO "claims" VALUES('A11.22',22,'All dyadic profiles occur in the lower 
 INSERT INTO "claims" VALUES('E1.44',44,'The abc inequality at exponent two with constant one','conjecture','For all coprime positive integers u+v=w: w < rad(uvw)^2. Only the case v=1 is used: a+1 ≤ rad(a(a+1))^2 for every positive integer a (in Lean, Brocard.UnitAbcAtTwo 1). A hypothesis of its own: neither ordinary abc nor E1.43 implies it. No source was opened for it.','E-abc-numerical-hypotheses.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('E1.45',45,'Exponent two with constant one would settle the classification','heuristic','Assume E1.44 for consecutive pairs. Then every solution of n!+1=m² has n≤148 (E1.31 with C=1, s=2: n(log n−1−4·1.00000075)<log 4−1), and with P4 the solutions are exactly n=4,5,7. Written 2026-12-09; awaits a hostile-referee pass.','E-abc-numerical-hypotheses.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B3.15',15,'Dirichlet GRH','conjecture','Every zero of every Dirichlet L-function L(s,χ) in the strip 0<Re(s)<1 has real part 1/2. Hypothesis of B3.10, B3.11, E3.5, E3.6, N3.10 and T1.12. It would follow from the ERH over number fields of the December 2026 announcement, which has no claim node and whose statement was not opened.','B-witness-scales.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V',18,'Diophantine equations and combinatorial factorials','heuristic','Which multiplicative obstructions persist when the factorial or the two powers vary?','V-connections.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V1',1,'Carries and Pell units','heuristic','Detect when a Brown unit generates the positive norm-one units in a smaller quadratic order.','V-carry-orders.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V2',2,'Powerful signed factorial sums','heuristic','Use primes occurring once in the smallest factorial to bound subsequent indices.','V-factorial-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V3',3,'Powers near multinomial coefficients','heuristic','Compare growing alphabets, repeated letters and the factorial row.','V-combinatorics.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V4',4,'Factorials as signed sums of cubes','heuristic','Test both signs without a coprimality hypothesis on the positive bases.','V-power-differences.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V1.1',1,'Binomial Pell coordinate','formalized','With h=⌊n/2⌋ and B=binom(2h,h) times n for odd n, or binom(2h,h) for even n, a Brown solution is equivalent to B(h!)²+1=m².','V-carry-orders.md','Brocard/V/HalfFactorial.lean','Brocard.Carries.half_factorial_iff','built',NULL);
+INSERT INTO "claims" VALUES('V1.2',2,'Prime-power transfer','formalized','For prime p dividing A but not k, if every common divisor of A,U divides k then p^e | AU² implies p^e | A.','V-carry-orders.md','Brocard/V/BlockTransfer.lean','Brocard.Carries.block_transfer','built',NULL);
+INSERT INTO "claims" VALUES('V1.3',3,'Doubling bound','formalized','If A>0, F=4(A+1)A and W | 4A, then W²<4F.','V-carry-orders.md','Brocard/V/DoubleBound.lean','Brocard.Carries.double_bound','built',NULL);
+INSERT INTO "claims" VALUES('V1.9',4,'Legendre sum of odd quotients','formalized','For prime p, the excess of v_p(n!) over twice v_p(⌊n/2⌋!) counts odd Legendre quotients.','V-carry-orders.md','Brocard/V/CarryCount.lean','Brocard.Carries.carry_count','built',NULL);
+INSERT INTO "claims" VALUES('V2.10',1,'A single prime factor survives both signs','formalized','For naturals a≤b and p | a, p² ∤ a, p² | b, both b+a and b−a are divisible by p but not by p².','V-factorial-shifts.md','Brocard/V/ShiftObstruction.lean','Brocard.Carries.shift_obstruction','built',NULL);
+INSERT INTO "claims" VALUES('V3.10',1,'Power gap for any positive integer under abc','formalized','Under ordinary integer abc, for ε>0 there exists K≥1 such that for all B,m≥1, k≥2, B≠m^k, with g=gcd(B,m^k), H=max(B,m^k), a=1/(1+ε), the distance is ≥g^(1−a)H^(a−1/k)/(K^a rad B).','V-combinatorics.md','Brocard/V/PowerGap.lean','Brocard.power_gap_of_abc','built',NULL);
+INSERT INTO "claims" VALUES('V4.10',1,'Cubic norm identity','formalized','For all integers u,v, 4(u²−uv+v²)=(u+v)²+3(u−v)².','V-power-differences.md','Brocard/V/CubicNorm.lean','Brocard.Carries.cubic_norm','built',NULL);
+INSERT INTO "claims" VALUES('V1.4',5,'Factorial weight by number of odd quotients','derived','Under weight v_p(n!) log p / log(n!), the number v_p(n!/(⌊n/2⌋!)²) has limiting law Σ_{j≥1} Binomial(j,1/2)/(j(j+1)). Its positive part has probability log 2.','V-carry-orders.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V1.5',6,'A support test for a fundamental Pell unit','derived','For n≥100, n!=Ct² with C,t positive, let W_C be the complete prime powers of n! over the primes of C, multiplied together. If W_C²>4n!, any Brown unit must be fundamental in ℤ[√C].','V-carry-orders.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V1.6',7,'Complete support test through ten million','computed','For C=n!/(⌊n/2⌋!)², W_C²>4n! holds exactly at n≥3 in 1..10000000.','V-carry-orders.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V1.7',8,'A Brown unit generates the binomial order’s positive norm-one units','derived','For 4≤n≤10^7 and separately for all sufficiently large n, n!+1 is square iff the least positive norm-one unit greater than 1 in ℤ[√(n!/(⌊n/2⌋!)²)] has second coordinate ⌊n/2⌋!.','V-carry-orders.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V1.8',9,'Almost all intermediate orders force index one','derived','For any fixed η∈(0,1/2), at every sufficiently large Brown index n, write n!/(⌊n/2⌋!)²=Df² with D squarefree. The Brown unit is fundamental in ℤ[d√D] except for at most a fraction 2^(−n^(1/2−η)) of d|f.','V-carry-orders.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V2.1',2,'Prime constraints on every initial signed sum','derived','In a powerful signed sum of distinct factorials, smallest index j≥2, each partial sum divided by j! is divisible by every prime p in (j/2,j] with 2p at most the next index, taken as infinity at the end.','V-factorial-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V2.2',3,'A lower bound on the number of factorials','derived','Any powerful signed sum of r distinct factorials with smallest index j→∞ requires r≥(0.475−o(1)) log j / log log j.','V-factorial-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V2.3',4,'Uniform smallest-index cutoff for two or three terms','derived','No powerful signed sum of two or three distinct factorials has smallest index ≥800000.','V-factorial-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V2.4',5,'Enumeration of signed factorial offsets','computed','On 2≤j<800000 the upper-half prime test leaves seven pairs and fourteen additional signed triples outside those pairs. None of the fourteen is a square.','V-factorial-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V2.5',6,'Classification of powerful pairs of distinct factorials','derived','For k>j≥2 the only powerful values of k!±j! are 3!−2!, 3!+2!, 5!+4! and 13!−10!. The first three alone are perfect powers.','V-factorial-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V2.6',7,'Signed triple squares reduce to two square offsets','derived','For n>k>j≥2 all squares n!±(k!±j!) reduce to n!+3!−2!, n!+5!+4!, 4!−3!−2! or 6!−5!−4!. The first two families require independent square tests.','V-factorial-shifts.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V3.1',2,'Uniform prime mass in multinomials','derived','For fixed c>0 and any multinomial B of weight N with log B≥cN, the fraction of log B contributed by each reduced class mod d equals 1/φ(d)+o(1) uniformly over compositions and d≥2.','V-combinatorics.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V3.2',3,'Unit shifts of large multinomials','derived','Fix c>0. Uniformly for multinomials B of weight N with log B≥cN, eventually B−1 cannot be a perfect power and B+1=m^k with k≥2 requires k=2 or 4.','V-combinatorics.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V3.3',4,'Balanced radical thresholds','derived','For fixed q≥2, B=(qr)!/(r!)^q has log rad(B)/log B → (1−Σ_{j≥1}1/(qj(qj+1)))/log q. The ratio limit is below 1−1/k exactly for q≥7, or q≥4 and k≥3, or q≥3 and k≥5, for k≥2.','V-combinatorics.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V3.4',5,'Uniform power gaps under ordinary abc','derived','Assume ordinary abc. Some δ>0 gives |B−m^k|≥B^δ for all sufficiently large weights, every m≥1 and every balanced multinomial and exponent in the strict ranges of V3.3. Also all compositions with largest part ≤N/8 and all k≥2.','V-combinatorics.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V3.5',6,'A radical condition too weak for square avoidance','derived','F=n!(n!+2) satisfies rad(F)=o(F) and F+1=(n!+1)². Under ordinary abc, a limsup of log rad(F)/log F below 1/2 suffices for eventual exclusion for F→∞ and this boundary is sharp.','V-combinatorics.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V3.6',7,'Square shifts of balanced multinomials','computed','For q≥2,r≥1,qr≤2048 the only positive square shifts +1 occur at (q,r)=(3,3),(4,1),(5,1),(7,1). The only −1 hit is (2,1).','V-combinatorics.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V4.1',2,'First character system for signed cubes','derived','For n≥6, a signed cube representation forces the squarefree part d of 3Q into the column kernel of V4.1 and the listed allocation, character and size tests. An exact quadratic test then recovers the bases.','V-power-differences.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V4.2',3,'A surplus of mandatory character equations','derived','The first system has asymptotically (s₃/2−5/12)n/log n more rows than columns, with s₃=Σ_{3∤j}1/(j(j+1))>5/6. No rank conclusion.','V-power-differences.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V4.3',4,'First cubic search','computed','For positive bases only 2!=1³+1³ through n=800. For 801..2000 a representation of either sign requires d=1.','V-power-differences.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V4.4',5,'Cost of a small cubic squarefree kernel','derived','For a signed cubic representation at n≥7000000, hd/I(h)^3>exp(n/3) in V4 notation. Along representations with n→∞ the normalized logarithm has liminf at least (log 3)/6+1/4. Unconditional.','V-power-differences.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V4.5',6,'A second character system for a square primitive cofactor','derived','When d=1, write B=3z² for the primitive norm. Then (z/p)=1 at p≡11 mod 12 with 3∤e_p or p≡1 mod 12 with e_p=1. This constrains the parity of half the residual norm exponents.','V-power-differences.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V4.6',7,'Factorial sums and differences of cubes through 2000','computed','For 0≤n≤2000 and positive bases with unrestricted gcd, only 2!=1³+1³ occurs. There is no difference of two positive cubes.','V-power-differences.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -901,6 +936,11 @@ INSERT INTO "computations" VALUES(128,'K4.4','All 1<=n<=1000000; b=2,3; d in {1/
 INSERT INTO "computations" VALUES(129,'K4.17','All starting indices 1<=n<=1000000, using factorials through 1000001; b=2,3; d in {1/10000,1/1000,1/100,1/20,1/10,1/4,1/2,3/4}; 134 snapshot horizons: 1000, 10000, 100000, 1000000 and the integer grids floor(2^18(1+k/64)), floor(3^11(1+2k/64)), 0<=k<=64','scripts/gamma/k4_pairs_verify.py: the two interval methods of K4.4 (scripts/gamma/k4_cumulative.py and scripts/gamma/k4_stirling.py, both using the Python Decimal.ln) decide every marginal event; each keeps its own previous mask and accumulator, and every marginal mask and pair mask is compared.','scripts/gamma/k4_integer.py: integers only; no logarithm, no Decimal, no floating point, no code shared with method A. Integer enclosures of n!/b^k at scale 2^256; adjacent events are formed from its own masks. (This program is called Method C in docs/research/K4-computation.md, where Method B is the Stirling interval method.)','Method B reproduces the pair counts and the pair-stream SHA-256 of method A at all 134 horizons and the marginal-stream SHA-256 through index 1000001, with zero exact recomputations. At d=1/10: base2 adjacent=77276, base3 adjacent=28819. Pair stream SHA-256 300a7392ba49d3aed8dded27c6adb32d2e1c5d25fd72eddbf94af326decaf8ea; marginal stream SHA-256 ed2b05d6ffe3d67e7310ae64350b2040a32f1ccac8c28fbaf0c48a73fc136415. Inside method A all 16000000 adjacent and 16000016 marginal comparisons agree, with eight exact fallback calls. Report: docs/data/k4-pairs-1000000.json. Note: docs/research/K4-pair-computation.md. Python 3.14.6.','2026-12-09');
 INSERT INTO "computations" VALUES(130,'A10.29','32≤n≤100000; p prime, p≡5 or 7 mod 8, p+2≤n<2p','Forward Wilson factorials; sieve primes; p-free products at adaptive p-power precision; Euler criterion and trial factorization','Reflected Wilson factorials; trial primes; paired Wilson block and polynomial coefficients; Jacobi reciprocity, valuation sieve and exact factorial for singulars','4326 Wilson, 1517 after norm, 797 after complete lifting; unique singular (42565,31357), v=1; every candidate has A10.1 witness≤107. Historical counts 981→357→188. Full-row SHA-256 72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913.','2026-12-09');
 INSERT INTO "computations" VALUES(131,'A10.30','32≤n≤100000; p prime, p≡5 or 7 mod 8, p+2≤n<2p','Forward Wilson factorials; sieve primes; p-free products at adaptive p-power precision; Euler criterion and trial factorization','Reflected Wilson factorials; trial primes; paired Wilson block and polynomial coefficients; Jacobi reciprocity, valuation sieve and exact factorial for singulars','4326 Wilson, 1517 after norm, 797 after complete lifting; unique singular (42565,31357), v=1; every candidate has A10.1 witness≤107. Historical counts 981→357→188. Full-row SHA-256 72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913.','2026-12-09');
+INSERT INTO "computations" VALUES(132,'V1.6','n=1..10000000','Successive quotient valuations via smallest prime factors, 16-bit scaled logarithms and gcd saturation','Prime multiples with Legendre sums and odd quotient counts, 9-bit scaled logarithms and exact products','Only 1 and 2 fail. The two Boolean streams agree everywhere.','2026-12-10');
+INSERT INTO "computations" VALUES(133,'V2.4','2≤j<800000, j<k<2p₀, k<n<2q at first failed band prime q','Grouped prime gaps, binary bounds and full products','Trial division, per-index modular recurrences and individual prime tests','7 pairs, 14 residual triples, no residual square. Bisection and isqrt for finite offsets.','2026-12-10');
+INSERT INTO "computations" VALUES(134,'V3.6','13889 ordered pairs with qr≤2048, both signs','Factorial ratios and isqrt','Binomial recurrence, residue tables, integer Newton iteration','Five signed hits. The extra repeated-letter example is 1680+1=41².','2026-12-10');
+INSERT INTO "computations" VALUES(135,'V4.3','n=6..800 both signs, 801..2000 d>1, smaller indices by hand','Legendre floors, Euler criterion and row reduction, enumerate linear factors','Trial factors, square tables and column dependencies, enumerate norm divisors','33174 surviving factors through 800, zero hits. No surviving nontrivial class at 801..2000.','2026-12-10');
+INSERT INTO "computations" VALUES(136,'V4.6','6≤n≤2000 for d=1, combined with V4.3 for other classes and small indices','Prime sieve, column dependencies and direct primitive allocations','Factoring successive integers, row elimination and linear-factor exponents','2005 feasible local supports, all minima exceed the height bound. Minimum ratio a³/(4N)=75.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1640,6 +1680,46 @@ INSERT INTO "dependencies" VALUES('E3.5','B3.15');
 INSERT INTO "dependencies" VALUES('T1.12','B3.15');
 INSERT INTO "dependencies" VALUES('E3.6','B3.15');
 INSERT INTO "dependencies" VALUES('N3.10','B3.15');
+INSERT INTO "dependencies" VALUES('E1.2','V3.10');
+INSERT INTO "dependencies" VALUES('V1.4','A11.3');
+INSERT INTO "dependencies" VALUES('V1.4','V1.9');
+INSERT INTO "dependencies" VALUES('V1.5','A6.6');
+INSERT INTO "dependencies" VALUES('V1.5','V1.2');
+INSERT INTO "dependencies" VALUES('V1.5','V1.3');
+INSERT INTO "dependencies" VALUES('V1.6','V1.9');
+INSERT INTO "dependencies" VALUES('V1.7','P3');
+INSERT INTO "dependencies" VALUES('V1.7','V1.1');
+INSERT INTO "dependencies" VALUES('V1.7','V1.4');
+INSERT INTO "dependencies" VALUES('V1.7','V1.5');
+INSERT INTO "dependencies" VALUES('V1.7','V1.6');
+INSERT INTO "dependencies" VALUES('V1.8','V1.4');
+INSERT INTO "dependencies" VALUES('V1.8','V1.5');
+INSERT INTO "dependencies" VALUES('V2.2','V2.1');
+INSERT INTO "dependencies" VALUES('V2.3','V2.1');
+INSERT INTO "dependencies" VALUES('V2.4','V2.1');
+INSERT INTO "dependencies" VALUES('V2.5','V2.1');
+INSERT INTO "dependencies" VALUES('V2.5','V2.3');
+INSERT INTO "dependencies" VALUES('V2.5','V2.4');
+INSERT INTO "dependencies" VALUES('V2.6','V2.1');
+INSERT INTO "dependencies" VALUES('V2.6','V2.3');
+INSERT INTO "dependencies" VALUES('V2.6','V2.4');
+INSERT INTO "dependencies" VALUES('V2.6','V2.5');
+INSERT INTO "dependencies" VALUES('V2.6','V2.10');
+INSERT INTO "dependencies" VALUES('V3.2','V3.1');
+INSERT INTO "dependencies" VALUES('V3.4','V3.3');
+INSERT INTO "dependencies" VALUES('V3.4','V3.10');
+INSERT INTO "dependencies" VALUES('V3.5','V3.10');
+INSERT INTO "dependencies" VALUES('V4.1','V4.10');
+INSERT INTO "dependencies" VALUES('V4.2','V4.1');
+INSERT INTO "dependencies" VALUES('V4.3','V4.1');
+INSERT INTO "dependencies" VALUES('V4.4','V4.1');
+INSERT INTO "dependencies" VALUES('V4.4','E1.8');
+INSERT INTO "dependencies" VALUES('V4.4','E1.9');
+INSERT INTO "dependencies" VALUES('V4.4','E1.10');
+INSERT INTO "dependencies" VALUES('V4.5','V4.1');
+INSERT INTO "dependencies" VALUES('V4.5','V4.10');
+INSERT INTO "dependencies" VALUES('V4.6','V4.3');
+INSERT INTO "dependencies" VALUES('V4.6','V4.5');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1857,6 +1937,24 @@ INSERT INTO "reviews" VALUES(282,'M4.16','hostile-referee','passed','Anthropic C
 INSERT INTO "reviews" VALUES(283,'M4.17','hostile-referee','passed','Anthropic Claude (claude-fable-5-2), fresh agent with no inherited context, merge review','2026-12-09','Proof checked; matches Dubickas-Sha Algorithm 1 (p. 1805, read); exercised by both smooth-base programs and by an own oracle.');
 INSERT INTO "reviews" VALUES(284,'M4.25','hostile-referee','passed','Anthropic Claude (claude-fable-5-2), fresh agent with no inherited context, merge review','2026-12-09','Each step proved by hand; both implementations read line by line; constructed solutions with arbitrary F and enumerators without prefilters (n <= 120, t <= 40; full factorization n <= 40, t <= 12) agree.');
 INSERT INTO "reviews" VALUES(285,'A10.37','hostile-referee','passed','Anthropic Claude (claude-fable-5-2), fresh agent with no inherited context, merge review','2026-12-09','Computation: script rerun byte for byte; the targeted pair (n! mod p^3, A mod p = 1348, 674 a nonresidue, least A10.1 witness 149) and the prime-only scan to 10^6 (39,292 primes, 46 least witnesses above 107) were recomputed independently.');
+INSERT INTO "reviews" VALUES(286,'V1.4','hostile-referee','passed','ChatGPT (AI, independent combinatorics agent)','2026-12-10','Checked Sander Theorem 2 and weighted boxes before XOR, odd n, truncation at fixed dimension and the three generating-function constants.');
+INSERT INTO "reviews" VALUES(287,'V1.5','hostile-referee','passed','ChatGPT (AI, independent combinatorics agent)','2026-12-10','Checked the Pell group theorem in a nonsquare order, exceptional primes and both index cases, the inequality 100!>27^100, and all divisibility steps.');
+INSERT INTO "reviews" VALUES(288,'V1.7','hostile-referee','passed','ChatGPT (AI, independent combinatorics agent)','2026-12-10','Checked the two distinct ranges, finite verification logic, smaller coordinates at n=4,5,7 and n=10 example. No effective asymptotic onset.');
+INSERT INTO "reviews" VALUES(289,'V1.8','hostile-referee','passed','ChatGPT (AI, independent combinatorics agent)','2026-12-10','Verified the odd index obstruction, loss at 2, full blocks in the two-carry band, the exponent-one prime count and suborder index divisibility.');
+INSERT INTO "reviews" VALUES(290,'V2.1','hostile-referee','passed','ChatGPT (AI, independent cubes agent)','2026-12-10','Checked signed dominance and the boundary 2p equal to the next index, including j=2.');
+INSERT INTO "reviews" VALUES(291,'V2.2','hostile-referee','passed','ChatGPT (AI, independent cubes agent)','2026-12-10','Checked the final lower bound of Baker–Harman–Pintz (not just prime existence), interval packing, terminal index and constants independent of r. Li is a separate preprint comparison.');
+INSERT INTO "reviews" VALUES(292,'V2.3','hostile-referee','passed','ChatGPT (AI, independent cubes agent)','2026-12-10','Checked both Dusart inputs, logarithmic inequalities and endpoints, including the strict 0.36 versus 0.49 separation.');
+INSERT INTO "reviews" VALUES(293,'V2.5','hostile-referee','passed','ChatGPT (AI, independent cubes agent)','2026-12-10','Inspected skips in both enumerations, reran both methods, verified all seven factorizations, exponent gcds and diagonal discussion.');
+INSERT INTO "reviews" VALUES(294,'V2.6','hostile-referee','passed','ChatGPT (AI, independent cubes agent)','2026-12-10','Checked all signs, valuation thresholds at 11,101,19,5,2, residues for negative square shifts and residual searches. Verified both normalizations.');
+INSERT INTO "reviews" VALUES(295,'V3.1','hostile-referee','passed','ChatGPT (AI, independent factorial shifts agent)','2026-12-10','Checked the two prime distribution inputs, subsequence argument, fractional-part variation and small-part entropy estimate for unbounded part counts.');
+INSERT INTO "reviews" VALUES(296,'V3.2','hostile-referee','passed','ChatGPT (AI, independent factorial shifts agent)','2026-12-10','Checked the exceptional prime valuation for both signs, order eight, growth of the balanced family and the m=1 endpoint.');
+INSERT INTO "reviews" VALUES(297,'V3.3','hostile-referee','passed','ChatGPT (AI, independent factorial shifts agent)','2026-12-10','Checked the zero bands and tail and reran the exact rational comparisons including q=7.');
+INSERT INTO "reviews" VALUES(298,'V3.4','hostile-referee','passed','ChatGPT (AI, independent factorial shifts agent)','2026-12-10','Checked V3.10 normalization, 15-part merge, uniformity over q and k, perturbations and the m=1 case. No numerical onset.');
+INSERT INTO "reviews" VALUES(299,'V3.5','hostile-referee','passed','ChatGPT (AI, independent factorial shifts agent)','2026-12-10','Checked the arXiv statement only, the example, and the scope of the abc hypothesis for the sharp exponent.');
+INSERT INTO "reviews" VALUES(300,'V4.1','hostile-referee','passed','ChatGPT (AI, independent combinatorics agent)','2026-12-10','Checked signs, primitive gcd, primes 2 and 3, split/inert cases, table and converse.');
+INSERT INTO "reviews" VALUES(301,'V4.2','hostile-referee','passed','ChatGPT (AI, independent combinatorics agent)','2026-12-10','Verified the omission of e=2, fixed-band PNT and tail, and strict integral bound.');
+INSERT INTO "reviews" VALUES(302,'V4.4','hostile-referee','passed','ChatGPT (AI, independent combinatorics agent)','2026-12-10','Verified disjoint contributions, the unconditional part of E1.10, progression constants and limiting argument. Sequence explicitly requires n→∞.');
+INSERT INTO "reviews" VALUES(303,'V4.5','hostile-referee','passed','ChatGPT (AI, independent combinatorics agent)','2026-12-10','Checked gcd 1 or 4 in the secondary factorization, mandatory rows, the local valuation lists and synthetic signed examples.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2492,4 +2590,19 @@ INSERT INTO "sources" VALUES(1376,'A10.29','script','scripts/arithmetic/exceptio
 INSERT INTO "sources" VALUES(1377,'A10.29','dataset','docs/data/a10-exceptional-prime-lifting.json','Full-row SHA-256 72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913',1);
 INSERT INTO "sources" VALUES(1378,'A10.30','script','scripts/arithmetic/exceptional_prime_lifting.py','--start 32 --through 100000; two complete independent tables',1);
 INSERT INTO "sources" VALUES(1379,'A10.30','dataset','docs/data/a10-exceptional-prime-lifting.json','Full-row SHA-256 72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913',1);
+INSERT INTO "sources" VALUES(1380,'V1.4','paper','L26, Sander, Prime power divisors of binomial coefficients, https://d-nb.info/1211032906/34','Conventions p. 2 and Theorem 2 p. 13',1);
+INSERT INTO "sources" VALUES(1381,'V1.6','script','scripts/v_carry_mass.py','Main program',1);
+INSERT INTO "sources" VALUES(1382,'V2.1','paper','L30, Erdős and Obláth (1937), https://www.renyi.hu/~p_erdos/1937-09.pdf','§6 pp. 254–255, the original two-term argument',1);
+INSERT INTO "sources" VALUES(1383,'V2.2','paper','L63, Baker, Harman and Pintz (2001), The difference between consecutive primes II','p. 562, final displayed prime-count lower bound',1);
+INSERT INTO "sources" VALUES(1384,'V2.3','paper','Dusart (2010), Estimates of Some Functions Over Primes without R.H., https://arxiv.org/pdf/1002.0442','Theorem 5.2 and Proposition 6.8',1);
+INSERT INTO "sources" VALUES(1385,'V2.4','script','scripts/v_factorial_shifts.py','Main program',1);
+INSERT INTO "sources" VALUES(1386,'V3.1','paper','L153, Maynard, On the Brun–Titchmarsh theorem, https://arxiv.org/pdf/1201.1777','p. 2, Montgomery–Vaughan inequality',1);
+INSERT INTO "sources" VALUES(1387,'V3.1','web','L82, Kedlaya, https://kskedlaya.org/ant/chapter-5.html','Theorem 5.10',1);
+INSERT INTO "sources" VALUES(1388,'V3.5','paper','Takeda, arXiv:1903.01076, https://arxiv.org/pdf/1903.01076','Theorem 5.5 p. 19, preprint formulation only',1);
+INSERT INTO "sources" VALUES(1389,'V3.6','script','scripts/v_combinatorics.py','Main program',1);
+INSERT INTO "sources" VALUES(1390,'V4.3','script','scripts/v_power_differences.py','Main program',1);
+INSERT INTO "sources" VALUES(1391,'V4.2','paper','L50, Bennett, Martin, O’Bryant and Rechnitzer, https://arxiv.org/pdf/1802.00085','Corollary 1.7',1);
+INSERT INTO "sources" VALUES(1392,'V4.4','paper','L50, Bennett, Martin, O’Bryant and Rechnitzer, https://arxiv.org/pdf/1802.00085','Corollary 1.7',1);
+INSERT INTO "sources" VALUES(1393,'V4.6','script','scripts/v_cubic_lift.py','Main program',1);
+INSERT INTO "sources" VALUES(1394,'V4.6','script','scripts/v_cubic_second.py','Main program',1);
 COMMIT;

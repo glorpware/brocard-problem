@@ -3,6 +3,12 @@ import Brocard
 #print axioms Brocard.Analytic.factorial_pair_dyadic_signs
 #print axioms Brocard.Analytic.fixed_gap_log_margin
 #print axioms Brocard.Analytic.short_interval_packing
+#print axioms Brocard.Carries.block_transfer
+#print axioms Brocard.Carries.carry_count
+#print axioms Brocard.Carries.cubic_norm
+#print axioms Brocard.Carries.double_bound
+#print axioms Brocard.Carries.half_factorial_iff
+#print axioms Brocard.Carries.shift_obstruction
 #print axioms Brocard.Characters.assignment_row
 #print axioms Brocard.CommonBase.binary_positive_pairs
 #print axioms Brocard.CommonBase.coprime_divisor_lt
@@ -275,6 +281,7 @@ import Brocard
 #print axioms Brocard.pairs_up_to_100000
 #print axioms Brocard.pell_double_upper
 #print axioms Brocard.pell_y_growth
+#print axioms Brocard.power_gap_of_abc
 #print axioms Brocard.prime_power_partition
 #print axioms Brocard.quartic_iff
 #print axioms Brocard.residual_digits

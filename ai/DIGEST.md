@@ -10,10 +10,10 @@ A2 [heuristic] unitary divisor
 A3 [heuristic] A3.1,.4 F blocks
 A4 [heuristic] CRT; A4.1 F
 A5 [heuristic] D_n; ai/A.md
-A7 [heuristic] exponent mass; ai/A7.md
+A7 [heuristic] ai/A7.md
 A8 [heuristic] ai/A8.md
-A9 [heuristic] n!=s^2(x^2-1); ai/A9.md
-A10 [heuristic] .16 F; .23-.39 lifts,norms; ai/A10.md
+A9 [heuristic] ai/A9.md
+A10 [heuristic] ai/A10.md
 A11 [heuristic] ai/A11.md
 A6 [heuristic] Pell k|6 h; ai/A6.md
 B [heuristic] ai/B.md
@@ -22,7 +22,7 @@ B2 [heuristic] moving primes
 B3 [formalized] Wilson; width 215 to 1e5 (B3.3)
 B4 [heuristic] reciprocity
 B5 [heuristic] char matrix
-B7 [heuristic] primes ~2n; ai/B7.md
+B7 [heuristic] ai/B7.md
 B8 [heuristic] .28 D cofactor cutoff; ai/B8.md
 B6 [heuristic] higher order
 C [heuristic] analytic
@@ -78,7 +78,7 @@ I4 [heuristic] coprime splits
 I5 [heuristic] I5.1 C 1e15<n<=1e15+1e4
 G14 [blocked] prime moduli only
 G15 [blocked] quartic density
-J [heuristic] n!+A=m^k; ai/J.md
+J [heuristic] ai/J.md
 J1 [heuristic] domain
 J2 [heuristic] valuation locks
 J3 [heuristic] J3.4 2|m^k-n!|>n unproven here
@@ -87,7 +87,7 @@ J5 [heuristic] equal powers, gcd growth
 J6 [heuristic] shift counts
 J7 [heuristic] ai/J7.md
 G16 [blocked] log precision 1/n!
-K [heuristic] K4 D,C; .8,.18 F; ai/K.md
+K [heuristic] ai/K.md
 K1 [heuristic] log certificates (F)
 K2 [heuristic] inverse factorial
 K3 [heuristic] small/smooth shifts
@@ -95,7 +95,7 @@ K4 [heuristic] near powers of b
 K5 [heuristic] consecutive n; K5.2 F
 G17 [blocked] inert primes fail at d=+1
 G18 [blocked] one-prime sums stop at n^2/4
-M [heuristic] powers near n!; ai/M.md
+M [heuristic] ai/M.md
 M1 [heuristic] cube gap; M1.1-.4 F (7!)
 M2 [heuristic] shifts d*t^2
 M3 [heuristic] index bounds; M3.1-.3 F
@@ -103,7 +103,7 @@ M4 [heuristic] F weights; C t<=100,P<=500; D gap
 M5 [heuristic] near squares; M5.1 computed
 M6 [heuristic] cube-root phase
 G19 [blocked] norm field forgets integrality
-N [heuristic] side problems; ai/N.md
+N [heuristic] ai/N.md
 N1 [heuristic] even powers; F 7!
 N2 [heuristic] shared shift; F least -10044
 N3 [heuristic] square brackets; F conic
@@ -111,7 +111,7 @@ N4 [heuristic] solution statistics
 G20 [blocked] local tests miss 4m+5
 G21 [blocked] exact exponents
 G22 [blocked] split laws too coarse
-R [heuristic] shift-1 models; ai/R.md
+R [heuristic] ai/R.md
 R1 [heuristic] four factors; F identity
 R2 [heuristic] least multiplier; F gap
 R3 [heuristic] root lifting; F
@@ -124,3 +124,8 @@ T [heuristic] ai/T.md
 T1 [heuristic] smooth twins; D to 4 primes
 T2 [heuristic] Mordell
 T3 [heuristic] GL orders
+V [heuristic] ai/V.md
+V1 [heuristic] carries/Pell
+V2 [heuristic] signed sums
+V3 [heuristic] multinomials
+V4 [heuristic] cubes

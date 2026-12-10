@@ -52,10 +52,10 @@ between two methods over a stated range, and `published` ones cite a source an A
 Claims marked `derived` have a written proof that passed an independent hostile-referee
 review by an AI; the claims database records who reviewed each one and what the pass covered.
 
-Verification state on December 9, 2026: Lean 4.24.0 with the pinned Mathlib builds the whole
-project (7,638 jobs). The axiom audit covers all 2,283 theorem declarations in its 287
+Verification state on December 10, 2026: Lean 4.24.0 with the pinned Mathlib builds the whole
+project (7,645 jobs). The axiom audit covers all 2,292 theorem declarations in its 294
 modules, private helpers included; it finds no project axiom, and every dependency is
-`propext`, `Classical.choice` or `Quot.sound`. All 279 Python tests pass.
+`propext`, `Classical.choice` or `Quot.sound`. All 289 Python tests pass.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
 Seven Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
@@ -67,6 +67,16 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 [December 8 review](docs/research-merge-2026-12-08.md).
 
 ## State
+
+- **Factorials, multinomials and Diophantine equations (V).** A Brown solution
+  would generate the positive norm-one units of the order with radicand
+  $n!/(\lfloor n/2\rfloor!)^2$ through $10^7$ and separately for all sufficiently
+  large indices. There is no explicit onset, and the squarefree order can behave
+  differently. The related investigations classify powerful signed factorial
+  pairs with smaller index at least two, give uniform bounds on powers next to
+  multinomials, and check sums and differences of positive cubes through
+  $n=2000$ without coprimality. The only cubic hit is $2!=1^3+1^3$.
+  [Results, limitations and reproduction commands](branches/V-connections.md)
 
 - **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
   exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo
