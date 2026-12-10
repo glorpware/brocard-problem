@@ -1208,6 +1208,11 @@ INSERT INTO "claims" VALUES('A10.84',93,'Explicit conditional small-special-para
 INSERT INTO "claims" VALUES('A10.85',94,'Full large-sieve denominator improves survivor count','heuristic','For N consecutive shifts, prime survivors through n number O(√N(log(2N))^(2/3)) when floor √N≤n. For intervals of length O(n²), O(n(log n)^(2/3)). Use the full squarefree multiplicative denominator and Wirsing; unconditional, not individual exclusion.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
 INSERT INTO "claims" VALUES('A10.86',95,'Algebraic norm identities for neighboring shifts','heuristic','For c∈ℤ, (c−1)²−(c²−1)=−2(c−1) and (c+1)²−(c²−1)=2(c+1). Lean source is unbuilt draft; Artin reciprocity not formalized.','A-class-field-shift-obstructions.md','Brocard/Arithmetic/ShiftNeighborNorm.lean','Brocard.ShiftNeighborNorm.neighbor_norm','draft','Lean source has not been built in the pinned environment.');
 INSERT INTO "claims" VALUES('A12',12,'Arithmetic derivations on adjacent factorial factors','heuristic','For N=n!/4=a(a+1) and m=2a+1, an integer-valued Leibniz derivative with D(a)=D(a+1) satisfies D(N)=mD(a) and N/rad(N) divides D(a). The proposed short-vector obstruction remains open.','A-arithmetic.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.40',40,'Explicit finite height and factorial-depth margins for early plateaus','derived','For n>=4, write n!=Ds^2 with D squarefree, c=ceil(sqrt(D+1)), and K=max{j:T_j(c)^2<=n!+1}. Then K<n. With u=v2(s), v=v3(s), one has 2^(u-1)>n for every n>=12 and 3^v>n for every n>=15. These unconditional finite inequalities supply explicit early-plateau thresholds.','A-pell-class-number-plateaus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.41',41,'Unconditional dyadic early-plateau sufficient family','derived','For every n>=12 with n!=Ds^2 and D squarefree, D=3 mod 8 and h+(16D)=h+(4D) imply that n!+1 is not a square. In the tower Z[2^j sqrt(D)], the fundamental positive norm-one unit has r2=2 and b2=2, so t_(2^u)=2^(u-1)>K for u=v2(s). Initial class numbers can be certified by reduced forms without calculating a Pell unit or regulator. The family excludes Pell index one; its infinitude is not asserted.','A-pell-class-number-plateaus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.42',42,'Unconditional ramified triadic early-plateau sufficient family','derived','For every n>=15 with n!=Ds^2 and D squarefree, D=3 mod 9 and h+(36D)=h+(4D) imply that n!+1 is not a square. At ramified 3 the initial ratio gives r3=3; the factor 1+4(D/3)y^2 is 2 mod 3, giving b3=1 and t_(3^v)=3^v>K for v=v3(s). The tower has absolute conductor f0*3^j, f0=2 if D=1 mod 4 and 1 otherwise. The class numbers are independently certifiable without a Pell-unit/regulator input. Pell index one is excluded; infinitude is not asserted.','A-pell-class-number-plateaus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.43',43,'Independent reduced-form certificates for 85 Pell tower orders','computed','Two independent exact implementations agree on all 85 order class numbers and 30864 reduced states for n in {4,5,7,8,9,10,11,12,13,14,15,18,21,22,29}. They certify the early-plateau families at n=13,21,22,29, preserve the known solutions, and exclude n=8,9,10,12,13,14,18,21,22,29 by strict finite order-height inequalities. At n=11,15 the joint test is inconclusive. Neither method constructs a fundamental Pell unit or regulator. Six deliberately corrupted certificates are rejected. This is a finite method check, not an enlarged search range.','A-pell-class-number-plateaus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.44',44,'Initial ramified class-number equality forces depth one','refuted','Proposed criterion: for a squarefree factorial kernel D divisible by 3, h+(36D)=h+(4D) implies b3=1. This depth criterion is false: at n=12, D=231, the triadic class-number sequence at levels 0..3 is 8,8,24,24, so r3=3 and b3=2.','A-pell-class-number-plateaus.md',NULL,NULL,NULL,'Counterexample n=12,D=231: H3,0..3=(8,8,24,24), so b3=2. Independently enumerated in A6.43 and reviewed in docs/research/A6-plateau-referee.md. The triadic order equals its cap 3; this refutes the depth shortcut, not A6.42.');
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1386,6 +1391,7 @@ INSERT INTO "computations" VALUES(228,'A10.79','16≤n≤100000, 1≤3p−n≤51
 INSERT INTO "computations" VALUES(229,'A10.81','8≤n≤5000, u≤32, eligible signs','Sieve factorizations, Euler tests, forced divisor','Trial factorizations, Jacobi tests, complementary multiple','314148 excluded / 314559; 411 unresolved, last 614; exact equality; SHA256 47ff29395a13882c0364638c3013fe788b0a29f46abbe9f814526fcf651f3b39','2026-12-10');
 INSERT INTO "computations" VALUES(230,'A10.83','u≤32 both eligible signs, u=51 minus control; 32 periods, inert cutoff 4096','Exact fixed-point atanh logarithm intervals, Jacobi character','Correctly rounded Decimal logarithms with rational padding, explicit reciprocity/residue character','57 positive classes, all lower≥203/1000; d=2599 negative; rigorous interval overlap and outward rounding','2026-12-10');
 INSERT INTO "computations" VALUES(231,'H3.38','k=8,16,...,1024 (128 lengths)','python3 scripts/variants/fixed_divisor_check.py --stop 1024','In scripts/variants: python3 -c "from fixed_divisor_uncentered import check; assert all(check(k) for k in range(8,1025,8))"','Both centered and uncentered implementations passed all 128 lengths.','2026-12-10');
+INSERT INTO "computations" VALUES(232,'A6.43','85 orders, 30864 reduced states; n=4,5,7,8,9,10,11,12,13,14,15,18,21,22,29; 6 targeted corruption regressions','scripts/arithmetic/pell_plateau_certificate.py: half-middle-coefficient divisor enumeration, ordinary-cycle parity, Legendre valuations, Chebyshev recurrence','scripts/arithmetic/verify_pell_plateau_certificate.py: leading-coefficient full-middle enumeration, direct two-step orbits, factorial division, binomial Chebyshev sum','All retained orders and finite conclusions agree; exact replay byte-identical; known solutions preserved; -O and six negative regressions passed. Data SHA256 37eb3c108a52ae81387a8c8f025eaa9a6cd95abb34213ee0ff10009f6c5d38c4.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -2721,6 +2727,21 @@ INSERT INTO "dependencies" VALUES('H3.41','H3.20');
 INSERT INTO "dependencies" VALUES('H3.41','H3.24');
 INSERT INTO "dependencies" VALUES('H3.41','H3.27');
 INSERT INTO "dependencies" VALUES('H3.41','H3.33');
+INSERT INTO "dependencies" VALUES('A6.40','A6.37');
+INSERT INTO "dependencies" VALUES('A6.40','A3.4');
+INSERT INTO "dependencies" VALUES('A6.41','A6.38');
+INSERT INTO "dependencies" VALUES('A6.41','A6.39');
+INSERT INTO "dependencies" VALUES('A6.41','A6.40');
+INSERT INTO "dependencies" VALUES('A6.42','A6.38');
+INSERT INTO "dependencies" VALUES('A6.42','A6.39');
+INSERT INTO "dependencies" VALUES('A6.42','A6.40');
+INSERT INTO "dependencies" VALUES('A6.43','A6.37');
+INSERT INTO "dependencies" VALUES('A6.43','A6.38');
+INSERT INTO "dependencies" VALUES('A6.43','A6.39');
+INSERT INTO "dependencies" VALUES('A6.43','A6.41');
+INSERT INTO "dependencies" VALUES('A6.43','A6.42');
+INSERT INTO "dependencies" VALUES('A6.44','A6.39');
+INSERT INTO "dependencies" VALUES('A6.44','A6.43');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -3127,6 +3148,9 @@ INSERT INTO "reviews" VALUES(471,'R4.6','hostile-referee','passed','Fresh integr
 INSERT INTO "reviews" VALUES(472,'R4.7','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
 INSERT INTO "reviews" VALUES(473,'R4.8','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
 INSERT INTO "reviews" VALUES(474,'H5.7','hostile-referee','passed','Fresh integration referee (gpt-6.2-astra)','2026-12-10','Checked odd-prime Hensel and the dyadic case, stripped unit criteria, witnesses at n=12,15,23, maximum full-block capacity and decreasing prime weights, the fixed-S subtraction and both exponent-ten normalizations.');
+INSERT INTO "reviews" VALUES(475,'A6.40','hostile-referee','passed','independent ChatGPT agent /root/plateau_referee','2026-12-10','2026-12-10 independent review of the complete written proof, quantifiers, strict finite inequalities, conductor normalization and ramification. See docs/research/A6-plateau-referee.md. No Lean verification claimed.');
+INSERT INTO "reviews" VALUES(476,'A6.41','hostile-referee','passed','independent ChatGPT agent /root/plateau_referee','2026-12-10','2026-12-10 independent review of the complete written proof, quantifiers, strict finite inequalities, conductor normalization and ramification. See docs/research/A6-plateau-referee.md. No Lean verification claimed.');
+INSERT INTO "reviews" VALUES(477,'A6.42','hostile-referee','passed','independent ChatGPT agent /root/plateau_referee','2026-12-10','2026-12-10 independent review of the complete written proof, quantifiers, strict finite inequalities, conductor normalization and ramification. See docs/research/A6-plateau-referee.md. No Lean verification claimed.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4331,4 +4355,19 @@ INSERT INTO "sources" VALUES(1949,'A10.85','web','Harper, Cambridge Part III Lec
 INSERT INTO "sources" VALUES(1950,'A10.85','web','Wirsing theorems, Encyclopedia of Mathematics, https://encyclopediaofmath.org/wiki/Wirsing_theorems','Nonnegative multiplicative mean-value theorem; search extract consulted',0);
 INSERT INTO "sources" VALUES(1951,'A10.91','paper','T. Tatuzawa (1951), On a Theorem of Siegel, Japanese Journal of Mathematics 21, 163–178, doi:10.4099/jjm1924.21.0_163','Theorem 2, printed p. 164. Original theorem page reopened in the integration review: https://www.jstage.jst.go.jp/article/jjm1924/21/0/21_0_163/_pdf/-char/en#page=2',1);
 INSERT INTO "sources" VALUES(1952,'A12','conversation','ChatGPT, Research Brocard Papers, 2026-12-10 12:31','Section 7; docs/research/discussion-evidence-2026-12-10.md',1);
+INSERT INTO "sources" VALUES(1953,'A6.40','web','Research proof and scope: branches/A-pell-class-number-plateaus.md','A6.40',1);
+INSERT INTO "sources" VALUES(1954,'A6.40','web','Mathlib Bertrand documentation, https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Bertrand.html','Nat.exists_prime_lt_and_le_two_mul, applied at floor(n/2)',1);
+INSERT INTO "sources" VALUES(1955,'A6.41','web','Research proof and scope: branches/A-pell-class-number-plateaus.md','A6.41',1);
+INSERT INTO "sources" VALUES(1956,'A6.41','paper','Kaneko, Sakata and Takeuchi, On the parity of calibers of real quadratic orders, https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/54calibar_parity.pdf','Sections 1-2 and Proposition 2',1);
+INSERT INTO "sources" VALUES(1957,'A6.42','web','Research proof and scope: branches/A-pell-class-number-plateaus.md','A6.42',1);
+INSERT INTO "sources" VALUES(1958,'A6.42','paper','Kaneko, Sakata and Takeuchi, On the parity of calibers of real quadratic orders, https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/54calibar_parity.pdf','Sections 1-2 and Proposition 2',1);
+INSERT INTO "sources" VALUES(1959,'A6.42','script','lean/PellPlateauRamified.lean: draft auxiliary congruence only; pinned Lean/Lake unavailable, not built or audited','Brocard.PellPlateau.ramified_cubic_factor_mod_nine (not the full claim)',1);
+INSERT INTO "sources" VALUES(1960,'A6.43','web','Research proof and scope: branches/A-pell-class-number-plateaus.md','A6.43',1);
+INSERT INTO "sources" VALUES(1961,'A6.43','paper','Kaneko, Sakata and Takeuchi, On the parity of calibers of real quadratic orders, https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/54calibar_parity.pdf','Sections 1-2 and Proposition 2',1);
+INSERT INTO "sources" VALUES(1962,'A6.43','script','scripts/arithmetic/pell_plateau_certificate.py','complete exact finite computation',1);
+INSERT INTO "sources" VALUES(1963,'A6.43','script','scripts/arithmetic/verify_pell_plateau_certificate.py','complete exact finite computation',1);
+INSERT INTO "sources" VALUES(1964,'A6.43','dataset','docs/data/A6-plateau-certificates.json','complete retained output for the stated range',1);
+INSERT INTO "sources" VALUES(1965,'A6.43','dataset','docs/data/A6-plateau-verification.json','complete retained output for the stated range',1);
+INSERT INTO "sources" VALUES(1966,'A6.44','web','Research proof and scope: branches/A-pell-class-number-plateaus.md','A6.44',1);
+INSERT INTO "sources" VALUES(1967,'A6.44','paper','Kaneko, Sakata and Takeuchi, On the parity of calibers of real quadratic orders, https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/54calibar_parity.pdf','Sections 1-2 and Proposition 2',1);
 COMMIT;

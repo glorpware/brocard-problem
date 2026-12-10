@@ -86,3 +86,11 @@ Consequently, for $j\ge1$, the ratio $h_{j+1}^+/h_j^+$ is $p$ when $j<b_p$ and i
 A second experiment directly counts narrow form classes for $D=2,3,6,7,10,13,21,30,35,70,77$ and levels $j=1,2,3,4$ for each of 2 and 3. Enumerate the reduced primitive quadratic irrationals of a given discriminant and count cycles of two successive ordinary continued-fraction steps. A single step has determinant $-1$, so the even shifts give proper equivalence. All 66 adjacent class-number ratios agree with the formula from the least positive Pell unit. For $D=6$ the levels at 3 have narrow class numbers $2,6,6,6$; for $D=7$ the levels at 2 give $2,4,8,16$ and those at 3 give $4,4,4,4$. Run `python scripts/arithmetic/pell_class_towers.py`. [Reduction theory and period parity, §2](https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/54calibar_parity.pdf)
 
 [Exact order check](../scripts/arithmetic/pell_local_ranks.py) · [Class-tower check](../scripts/arithmetic/pell_class_towers.py) · [Standalone Lean divisibility step](../lean/DependencyArithmetic.lean)
+
+**Continuation, A6.40–44.**
+[Independent early-plateau families](A-pell-class-number-plateaus.md) give
+unconditional sufficient conditions from an initial class-number equality and
+$D\equiv3\pmod8$ or $D\equiv3\pmod9$. The latter treats ramification at three
+explicitly. Complete reduced-form certificates supply examples without first
+calculating a Pell unit or regulator. The initial equality alone is not the
+plateau: $n=12$, $D=231$ gives the triadic sequence $8,8,24,24$.

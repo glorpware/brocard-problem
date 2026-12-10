@@ -7,11 +7,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 298 |
 | published | 11 |
-| derived | 220 |
-| computed | 127 |
+| derived | 223 |
+| computed | 128 |
 | heuristic | 506 |
 | conjecture | 12 |
-| refuted | 2 |
+| refuted | 3 |
 | blocked | 21 |
 
 ## Tree
@@ -83,6 +83,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.37**](branches/A-pell-order-witnesses.md) Local scalar orders of any global Pell unit (`derived`)
     - [**A6.38**](branches/A-pell-order-witnesses.md) Factorial depths at two fixed primes in a global unit (`derived`)
     - [**A6.39**](branches/A-pell-order-witnesses.md) Conductor-tower plateaus recover the local depth (`derived`)
+    - [**A6.40**](branches/A-pell-class-number-plateaus.md) Explicit finite height and factorial-depth margins for early plateaus (`derived`)
+    - [**A6.41**](branches/A-pell-class-number-plateaus.md) Unconditional dyadic early-plateau sufficient family (`derived`)
+    - [**A6.42**](branches/A-pell-class-number-plateaus.md) Unconditional ramified triadic early-plateau sufficient family (`derived`)
+    - [**A6.43**](branches/A-pell-class-number-plateaus.md) Independent reduced-form certificates for 85 Pell tower orders (`computed`)
+    - [**A6.44**](branches/A-pell-class-number-plateaus.md) Initial ramified class-number equality forces depth one (`refuted`)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)

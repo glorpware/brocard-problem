@@ -62,6 +62,21 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Independent Pell class-number plateaus (A6.40–44).** Two unconditional
+  sufficient conditions exclude a factorial index using class numbers counted
+  without first computing a Pell unit or regulator. For $n\ge12$, the conditions
+  $D\equiv3\pmod8$ and $h^+(16D)=h^+(4D)$ force dyadic depth two; for $n\ge15$,
+  $D\equiv3\pmod9$ and $h^+(36D)=h^+(4D)$ force triadic depth one, including
+  ramification at three. Both reach Pell index one. Independent algorithms
+  verify 85 orders and 30,864 reduced-form states, including examples
+  $n=13,21,22,29$. At $n=12$ the sequence $8,8,24,24$ refutes a proposed
+  shortcut that mistakes an initial class-number equality for depth one.
+  The written proofs passed independent AI review. Infinitude of the sufficient
+  families and a uniform bound along all factorial kernels remain open; the
+  auxiliary Lean source is unbuilt. This does not extend the known search range.
+  [Theorems and finite inequalities](branches/A-pell-class-number-plateaus.md)
+  · [Evidence, review and reproduction](docs/research/A6-plateau-handoff.md).
+
 - **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
 
 - **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).

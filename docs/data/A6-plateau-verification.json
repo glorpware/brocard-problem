@@ -1,0 +1,151 @@
+{
+  "indices": [
+    {
+      "D": 6,
+      "K": 1,
+      "certified_divisor": 1,
+      "dyadic_family": false,
+      "excluded": false,
+      "n": 4,
+      "ramified_family": false
+    },
+    {
+      "D": 30,
+      "K": 1,
+      "certified_divisor": 1,
+      "dyadic_family": false,
+      "excluded": false,
+      "n": 5,
+      "ramified_family": false
+    },
+    {
+      "D": 35,
+      "K": 2,
+      "certified_divisor": 2,
+      "dyadic_family": false,
+      "excluded": false,
+      "n": 7,
+      "ramified_family": false
+    },
+    {
+      "D": 70,
+      "K": 2,
+      "certified_divisor": 4,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 8,
+      "ramified_family": false
+    },
+    {
+      "D": 70,
+      "K": 2,
+      "certified_divisor": 12,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 9,
+      "ramified_family": false
+    },
+    {
+      "D": 7,
+      "K": 4,
+      "certified_divisor": 6,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 10,
+      "ramified_family": false
+    },
+    {
+      "D": 77,
+      "K": 3,
+      "certified_divisor": 2,
+      "dyadic_family": false,
+      "excluded": false,
+      "n": 11,
+      "ramified_family": false
+    },
+    {
+      "D": 231,
+      "K": 3,
+      "certified_divisor": 24,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 12,
+      "ramified_family": false
+    },
+    {
+      "D": 3003,
+      "K": 2,
+      "certified_divisor": 48,
+      "dyadic_family": true,
+      "excluded": true,
+      "n": 13,
+      "ramified_family": false
+    },
+    {
+      "D": 858,
+      "K": 3,
+      "certified_divisor": 12,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 14,
+      "ramified_family": false
+    },
+    {
+      "D": 1430,
+      "K": 3,
+      "certified_divisor": 2,
+      "dyadic_family": false,
+      "excluded": false,
+      "n": 15,
+      "ramified_family": false
+    },
+    {
+      "D": 12155,
+      "K": 3,
+      "certified_divisor": 576,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 18,
+      "ramified_family": false
+    },
+    {
+      "D": 969969,
+      "K": 3,
+      "certified_divisor": 81,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 21,
+      "ramified_family": true
+    },
+    {
+      "D": 176358,
+      "K": 3,
+      "certified_divisor": 81,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 22,
+      "ramified_family": true
+    },
+    {
+      "D": 1292646,
+      "K": 4,
+      "certified_divisor": 729,
+      "dyadic_family": false,
+      "excluded": true,
+      "n": 29,
+      "ramified_family": true
+    }
+  ],
+  "method": "a-first forms; two-step orbits; direct factorial division; binomial Chebyshev",
+  "orders": 85,
+  "reduced_states": 30864,
+  "rejected_corruptions": [
+    "omitted_reduced_state",
+    "wrong_narrow_class_number",
+    "wrong_absolute_conductor",
+    "reordered_cycle",
+    "wrong_height_bound",
+    "invalid_ramified_shortcut"
+  ],
+  "status": "verified"
+}
