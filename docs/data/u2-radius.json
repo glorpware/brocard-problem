@@ -1,0 +1,34 @@
+{
+  "max_radius": 256,
+  "max_prime": 1000000,
+  "prime_count": 78497,
+  "rows": [
+    {
+      "r": 3,
+      "p": 17,
+      "a": 5,
+      "b": 11,
+      "Fa_mod_p3": 121,
+      "Fb_mod_p3": 3589,
+      "transfer_mod_p3": false
+    },
+    {
+      "r": 4,
+      "p": 11,
+      "a": 1,
+      "b": 9,
+      "Fa_mod_p3": 2,
+      "Fb_mod_p3": 849,
+      "transfer_mod_p3": false
+    },
+    {
+      "r": 52,
+      "p": 107,
+      "a": 1,
+      "b": 105,
+      "Fa_mod_p3": 2,
+      "Fb_mod_p3": 103043,
+      "transfer_mod_p3": false
+    }
+  ]
+}

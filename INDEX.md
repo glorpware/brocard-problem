@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 6 |
 | derived | 121 |
-| computed | 52 |
-| heuristic | 337 |
+| computed | 56 |
+| heuristic | 348 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -848,3 +848,18 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**U1.16**](branches/U-external-prime-depth.md) Sum and quotient criterion for two vanishing values (`heuristic`) — Lean: `Brocard.PrimeJets.reflected_double_lift` (draft)
     - [**U1.17**](branches/U-external-prime-depth.md) Reflected singular pairs at gaps through 52, with no prime cutoff (`computed`)
     - [**U1.18**](branches/U-external-prime-depth.md) Quadratic characters exclude simultaneous squares at fixed radii (`derived`)
+  - [**U2**](branches/U-central-polynomial-states.md) Central polynomial jets, harmonic moments and unary prime witnesses (`heuristic`)
+    - [**U2.1**](branches/U-central-polynomial-states.md) Exact central polynomial transport (`heuristic`)
+    - [**U2.2**](branches/U-central-polynomial-states.md) Unsigned digits and sign-independent singular exclusion (`heuristic`)
+    - [**U2.3**](branches/U-central-polynomial-states.md) Midpoint singular-window barriers (`heuristic`)
+    - [**U2.4**](branches/U-central-polynomial-states.md) Higher harmonic moments and resultant multiplicity (`heuristic`)
+    - [**U2.5**](branches/U-central-polynomial-states.md) Unique persistent unsigned collision gap and second-moment repair (`heuristic`)
+    - [**U2.6**](branches/U-central-polynomial-states.md) Conditional radical mass and superlogarithmic reflected radius (`heuristic`)
+    - [**U2.7**](branches/U-central-polynomial-states.md) Higher precision central transfer (`heuristic`)
+    - [**U2.8**](branches/U-central-polynomial-states.md) Five additional all-prime even radius certificates (`computed`)
+    - [**U2.9**](branches/U-central-polynomial-states.md) Bounded central prime-square divisor scan (`computed`)
+    - [**U2.10**](branches/U-central-polynomial-states.md) Unsigned and signed triangle through 200000 (`computed`)
+    - [**U2.11**](branches/U-central-polynomial-states.md) Exact individual fixed-radius lower witness density (`heuristic`)
+    - [**U2.12**](branches/U-central-polynomial-states.md) Growing midpoint windows: unconditional and Dirichlet GRH (`heuristic`)
+    - [**U2.13**](branches/U-central-polynomial-states.md) Finite sign-independent midpoint witness comparison (`computed`)
+    - [**U2.14**](branches/U-central-polynomial-states.md) Prime-sum incompatibility graph limitation (`heuristic`)

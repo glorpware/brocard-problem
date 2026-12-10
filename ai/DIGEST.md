@@ -126,3 +126,4 @@ T2 [heuristic] Mordell
 T3 [heuristic] GL orders
 U [heuristic] reflections
 U1 [heuristic] ai/U1.md
+U2 [heuristic] ai/U2.md

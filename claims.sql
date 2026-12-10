@@ -843,6 +843,21 @@ INSERT INTO "claims" VALUES('U1.15',15,'Midpoint prime test through one million'
 INSERT INTO "claims" VALUES('U1.16',16,'Sum and quotient criterion for two vanishing values','heuristic','In a commutative ring where 2 is a unit, if G−1=Q(F−1), then F=G=0 iff F+G=0 and Q=1.','U-external-prime-depth.md','Brocard/Modular/ReflectedDoubleLift.lean','Brocard.PrimeJets.reflected_double_lift','draft',NULL);
 INSERT INTO "claims" VALUES('U1.17',17,'Reflected singular pairs at gaps through 52, with no prime cutoff','computed','For odd positive a<b, a+b=p−1 with p prime and 1≤(b−a)/2≤26, p² cannot divide both a!+1 and b!+1. Thus p dividing one of these successors excludes simultaneous squares. Finite radii certificate plus U1.11.','U-external-prime-depth.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('U1.18',18,'Quadratic characters exclude simultaneous squares at fixed radii','derived','For fixed odd r≥3, p>2r+1 prime congruent to 1 mod 4, simultaneous squares at (p−1)/2±r require the Legendre symbol of (2r−1)!! to be +1. The −1 classes have relative density 1/2. For fixed even r≥2 a sufficient pattern excludes a set of relative density 1/4 among primes 3 mod 4.','U-external-prime-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2',2,'Central polynomial jets, harmonic moments and unary prime witnesses','heuristic','Extend reflected factorial arithmetic to both signs, higher moments, all-prime radius certificates, and individual exclusion by near-midpoint primes.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.1',1,'Exact central polynomial transport','heuristic','For p=2h+1 prime, B=h!, a=h−r, b=h+r and P_r(X)=∏(X+2j−1), P_r(−p)a!=(−2)^r B and 2^r b!=B P_r(p). These give exact unit-square transports and reciprocal odd moment expansions.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.2',2,'Unsigned digits and sign-independent singular exclusion','heuristic','With e=(−1)^(h+1), L=P_r(0), z=L/2^r, M=(1−eB²)/p, c=(ez²−1)/p when p|L²−e4^r, the digits of a!²−1,b!²−1 are 2S−M∓c mod p. If (2/p)=−1, a nonzero digit excludes an individual successor irrespective of factorial sign.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.3',3,'Midpoint singular-window barriers','heuristic','For r≥1, p>2r+1 and singular endpoint, p divides L²−e4^r. Radius asymptotically at least (1−o(1))log p/log log p for p=3 mod 4 and (1/2−o(1)) times that scale for p=1 mod 4. In a dyadic prime window r≤H, unsigned singular incidences O(H² log(2H)/log X).','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.4',4,'Higher harmonic moments and resultant multiplicity','heuristic','Equal signed factorial residues and t reciprocal-power sums at x,x+d<p force p^t|Res(Q_d−1,Q_d''), Q_d(X)=∏(X+j); if d even and not reflected, p^(2t) divides. For fixed t gap lower bounds follow from U1.12.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.5',5,'Unique persistent unsigned collision gap and second-moment repair','heuristic','For each d≠4 the resultant Res(Q_d+1,Q_d'') is nonzero. Q_4+1=(X²+5X+5)² gives exactly two opposite-sign gap-four unsigned factorial-harmonic collisions for each p>5 with (5/p)=1; their second harmonic moment difference is 10 mod p, so adding it removes the persistent exception.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.6',6,'Conditional radical mass and superlogarithmic reflected radius','heuristic','Assuming ordinary abc, D=|L_r²±4^r| has log(D/rad D)=o(r log r); along distinct odd reflected simultaneous double lifts with p→∞, r/(log p/log log p)→∞. No numerical onset.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.7',7,'Higher precision central transfer','heuristic','Given one odd reflected endpoint vanishes modulo p^j, the other does iff central transfer holds. At j=3,4 the criterion is C_r≡p²L_r²∑(2i−1)^−2 modulo p^j.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.8',8,'Five additional all-prime even radius certificates','computed','C_r=L_r²−4^r is squarefree for r in {28,30,32,34,38}. Complete factors and 204 recursive order witnesses certify no simultaneous p² divisibility for odd reflected endpoints at these radii for any prime. Not a contiguous extension.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.9',9,'Bounded central prime-square divisor scan','computed','For 1≤r≤256, 2r+1<p≤10^6 and p in the correct class mod 4, only (3,17),(4,11),(52,107) have p²|C_r. Both successors are 2 mod p in each case and transfer at p³ fails.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.10',10,'Unsigned and signed triangle through 200000','computed','Across all 1709600811 pairs (n,p) for odd primes p≤200000, 0≤n<p, seven p² hits and only two odd negative resonant rows, both midpoints. Two nontrivial off-midpoint unsigned resonances at p=61,467 have even endpoints and opposite signs.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.11',11,'Exact individual fixed-radius lower witness density','heuristic','For fixed r≥2, p=3 mod 4 and p>2r+1, the condition χ(L(L−2^r))=χ(L(L+2^r))=−1 excludes (h−r)!+1 independently of the sign of h!. Relative density exactly 1/4 in this prime class; upper densities classified separately.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.12',12,'Growing midpoint windows: unconditional and Dirichlet GRH','heuristic','The individual lower tests for 2≤r≤H certify (1/4+o(1))HX/log X indices in [X,2X] for H=floor(log log X/log log log X). Under standard Dirichlet GRH, H=floor(log X/256) gives liminf certified fraction ≥1/2048 using p=2(n+r)+1. No independence of prime pairs assumed.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.13',13,'Finite sign-independent midpoint witness comparison','computed','For 4≤n≤100000, 1≤r≤64, p=3 mod 4 and p>2r+1, dual-method scan yields 285334 certificates at 95221 distinct indices; lower 78742, upper 77311. Not a new global cutoff.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('U2.14',14,'Prime-sum incompatibility graph limitation','heuristic','The odd progression n=1 mod 3 is an independent set of relative density 1/3 even in the maximal reflected-prime graph. Every finite anchor set has a positive-density CRT progression with no prime-sum edges to anchors; unary exclusions are essential.','U-central-polynomial-states.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -925,6 +940,10 @@ INSERT INTO "computations" VALUES(132,'U1.8','4≤n≤100000, n<p≤n+256 prime'
 INSERT INTO "computations" VALUES(133,'U1.14','All odd primes p≤100000; 0≤n<p','Sieve and direct factorial table modulo p²; test reflected digit sum.','Trial division and backward Wilson product; differentiate the complementary tail and compare harmonic residues.','docs/data/u-prime-reflections-100000.json; see docs/research/U-prime-power-jets.md','2026-12-10');
 INSERT INTO "computations" VALUES(134,'U1.15','11≤p≤1000000 prime, p≡3 mod 4','Sieve and GMP accumulating remainder trees for Wilson and half-factorial residues; Fermat quotient.','Trial division and direct half-factorial products mod p²; compare signs and squared residues at every prime.','docs/data/u-midpoint-1000000.json; see docs/research/U-prime-power-jets.md','2026-12-10');
 INSERT INTO "computations" VALUES(135,'U1.17','All radii 1..26; p unrestricted via the central product restriction','Direct odd products; multiply full prime lists certified by 309 recursive order proofs.','GNU factor on the factorial quotient form, splitting even radii into the two linear factors; check both endpoints.','docs/data/u-reflected-radius.json; repeated prime factors only (r,p)=(3,17),(4,11), both fail initial divisibility.','2026-12-10');
+INSERT INTO "computations" VALUES(136,'U2.8','r=28,30,32,34,38; all primes via squarefree constants','GNU factor on L_r−2^r and L_r+2^r; complete factor lists.','Exact products and recursive full-order primality certificates, also rechecked with independent BigInt modular exponentiation.','docs/data/u2-radius-cert.json; 204 certificates; all five constants squarefree.','2026-12-10');
+INSERT INTO "computations" VALUES(137,'U2.9','1≤r≤256, 2r+1<p≤1000000, correct p mod 4','Exact integer central constants reduced modulo p²; sieve primes.','Incremental normalized odd product modulo p²; SymPy primes; compare complete hit lists.','docs/data/u2-radius.json; three hits, neither endpoint initially singular, no transfer at depth 3.','2026-12-10');
+INSERT INTO "computations" VALUES(138,'U2.10','All odd primes p≤200000, 0≤n<p','Forward factorial residues modulo p², compute signed digits and sums.','Half factorial plus central polynomial products, divided difference; trial division checks sieve primes.','docs/data/u2-triangle.json; complete unsigned singular rows agree; CSV SHA256 included.','2026-12-10');
+INSERT INTO "computations" VALUES(139,'U2.13','4≤n≤100000, 1≤r≤64, p=3 mod 4, p>2r+1','Direct factorial residues; Euler tests for both signs.','Normalized central odd products; binary Jacobi test; trial division versus sieve.','docs/data/u2-signblind.json; every individual test agrees; CSV SHA256 included.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1685,6 +1704,23 @@ INSERT INTO "dependencies" VALUES('U1.15','U1.13');
 INSERT INTO "dependencies" VALUES('U1.11','U1.16');
 INSERT INTO "dependencies" VALUES('U1.17','U1.11');
 INSERT INTO "dependencies" VALUES('U1.18','U1.11');
+INSERT INTO "dependencies" VALUES('U2.1','U1.10');
+INSERT INTO "dependencies" VALUES('U2.2','U2.1');
+INSERT INTO "dependencies" VALUES('U2.2','U1.11');
+INSERT INTO "dependencies" VALUES('U2.3','U2.2');
+INSERT INTO "dependencies" VALUES('U2.4','U1.12');
+INSERT INTO "dependencies" VALUES('U2.5','U2.4');
+INSERT INTO "dependencies" VALUES('U2.6','U1.11');
+INSERT INTO "dependencies" VALUES('U2.7','U1.11');
+INSERT INTO "dependencies" VALUES('U2.7','U2.1');
+INSERT INTO "dependencies" VALUES('U2.8','U1.11');
+INSERT INTO "dependencies" VALUES('U2.9','U2.7');
+INSERT INTO "dependencies" VALUES('U2.10','U2.2');
+INSERT INTO "dependencies" VALUES('U2.10','U1.14');
+INSERT INTO "dependencies" VALUES('U2.11','U2.1');
+INSERT INTO "dependencies" VALUES('U2.12','U2.11');
+INSERT INTO "dependencies" VALUES('U2.13','U2.11');
+INSERT INTO "dependencies" VALUES('U2.14','U1.18');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -2564,4 +2600,15 @@ INSERT INTO "sources" VALUES(1393,'U1.13','paper','Aebi and Cairns, https://arxi
 INSERT INTO "sources" VALUES(1394,'U1.17','script','scripts/modular/reflected_radius.py','Default verification and --gnu comparison',1);
 INSERT INTO "sources" VALUES(1395,'U1.17','dataset','docs/data/u-reflected-radius.json','Complete prime factorizations and recursive witnesses',1);
 INSERT INTO "sources" VALUES(1396,'U1.18','web','Prime number theorem for arithmetic progressions, https://personal.science.psu.edu/rcv4/568s20/568chapter11.pdf','Chapter 11, §3; fixed radius, fixed moduli',1);
+INSERT INTO "sources" VALUES(1397,'U2.8','script','scripts/modular/u2_radius_verify.py','Recursive order verification; optional GNU factor generator',1);
+INSERT INTO "sources" VALUES(1398,'U2.8','dataset','docs/data/u2-radius-cert.json','Exact integer factors and witnesses',1);
+INSERT INTO "sources" VALUES(1399,'U2.9','script','scripts/modular/u2_radius_scan.py','Two independent arithmetic scans',1);
+INSERT INTO "sources" VALUES(1400,'U2.9','dataset','docs/data/u2-radius.json','Complete hits',1);
+INSERT INTO "sources" VALUES(1401,'U2.10','script','scripts/modular/u2_triangle.cpp','Two exact scan methods',1);
+INSERT INTO "sources" VALUES(1402,'U2.10','dataset','docs/data/u2-triangle.json','Counts, exceptional rows and CSV digest',1);
+INSERT INTO "sources" VALUES(1403,'U2.12','paper','Lichtman and Teräväinen, On the Hardy–Littlewood–Chowla conjecture on average, Forum of Mathematics Sigma 10 (2022), e57, https://doi.org/10.1017/fms.2022.54','Lemma 2.3, uniform Selberg sieve',1);
+INSERT INTO "sources" VALUES(1404,'U2.12','web','Julia Brandes, Analytic Number Theory, https://www.math.chalmers.se/~brjulia/ANT/notes.pdf','Theorem II.2.5, Siegel–Walfisz',1);
+INSERT INTO "sources" VALUES(1405,'U2.12','paper','Montgomery and Vaughan, Multiplicative Number Theory I: Classical Theory, Cambridge, 2007','Theorem 13.7, Dirichlet-GRH prime-character estimate',1);
+INSERT INTO "sources" VALUES(1406,'U2.13','script','scripts/modular/u2_signblind.cpp','Euler criterion versus binary Jacobi',1);
+INSERT INTO "sources" VALUES(1407,'U2.13','dataset','docs/data/u2-signblind.json','Coverage table and CSV digest',1);
 COMMIT;
