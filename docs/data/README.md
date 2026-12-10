@@ -9,6 +9,8 @@ in [`assets.json`](../../assets.json).
 
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
+| `A10-local-depth.json` | A10.63 | `scripts/arithmetic/a10_local_depth.py` | [Local depth and finite densities](../../branches/A-signed-shift-depth.md) |
+| `A10-special-frontier.json` | A10.66 | `scripts/arithmetic/a10_special_frontier.py` | [Two-band special-shift frontier](../../branches/A-signed-shift-depth.md) |
 | `a10-exceptional-prime-lifting.json` | A10.29, A10.30 | `scripts/arithmetic/exceptional_prime_lifting.py` | [Local classification](../../branches/A-exceptional-prime-lifting.md) |
 | `a10-exceptional-prime-coupling.json` | A10.36, A10.37 | `scripts/arithmetic/exceptional_prime_coupling.py` | [Companion test and norm primes](../../branches/A-exceptional-prime-coupling.md) |
 | `A10-power-basis.json` | A10.57 | `scripts/arithmetic/a10_power_basis.py` | [Minimal additional powers](../../branches/A-signed-square-windows.md) |

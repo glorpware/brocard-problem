@@ -1,0 +1,13 @@
+{
+  "disagreements": 0,
+  "literal_quartic_rows": 25675,
+  "max_exponent": 8,
+  "modulus_cases": 1146,
+  "n": [
+    8,
+    40
+  ],
+  "prime_powers_max": 4096,
+  "residue_rows": 508428,
+  "row_sha256": "610574ef4aec88c871cc960bc989fdb24b38fd6090887ea435fcb17e0be085ca"
+}

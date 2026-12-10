@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 7 |
 | derived | 116 |
-| computed | 50 |
-| heuristic | 332 |
+| computed | 52 |
+| heuristic | 343 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -216,6 +216,19 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.57**](branches/A-signed-square-windows.md) Finite prime survivors and covering tests (`computed`)
     - [**A10.58**](branches/A-signed-square-windows.md) Smallest universal supplements to the prime tests (`derived`)
     - [**A10.59**](branches/A-signed-square-windows.md) The factorial divisibility behind lifting the special shifts (`heuristic`) — Lean: `Brocard.RootShift.signed_shift_budget` (draft)
+    - [**A10.60**](branches/A-signed-shift-depth.md) Exact local failure depth for arbitrary signed shifts (`heuristic`)
+    - [**A10.61**](branches/A-signed-shift-depth.md) Exact local and global densities of admissible shifts (`heuristic`)
+    - [**A10.62**](branches/A-signed-shift-depth.md) Finite-depth density convergence and asymptotic loss from prime-only testing (`heuristic`)
+    - [**A10.63**](branches/A-signed-shift-depth.md) Exact computation of arbitrary-shift local depth and density (`computed`)
+    - [**A10.64**](branches/A-signed-shift-depth.md) Complete two-band local criterion for special shifts through u=n (`heuristic`)
+    - [**A10.65**](branches/A-signed-shift-depth.md) Sharp asymptotic universal radius of special-shift lifting (`heuristic`)
+    - [**A10.66**](branches/A-signed-shift-depth.md) Exact computation of the special-shift failure frontier (`computed`)
+    - [**A10.67**](branches/A-signed-shift-depth.md) Unbounded first failure depth and impossibility of finite exact compression (`heuristic`)
+    - [**A10.68**](branches/A-signed-shift-depth.md) Radical-sensitive simultaneous nonresidue bound under Dirichlet GRH (`heuristic`)
+    - [**A10.69**](branches/A-signed-shift-depth.md) Quadratic-window local classification under Dirichlet GRH (`heuristic`)
+    - [**A10.70**](branches/A-signed-shift-depth.md) Unconditional radical bound and large-sieve count of admissible shifts (`heuristic`)
+    - [**A10.71**](branches/A-signed-shift-depth.md) Separate factorial-factor radical constraints for special shifts under abc (`heuristic`)
+    - [**A10.72**](branches/A-signed-shift-depth.md) Algebraic norm bridge for signed shifts (`heuristic`) — Lean: `Brocard.RootShift.signed_shift_norm` (draft)
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)

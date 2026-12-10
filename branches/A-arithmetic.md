@@ -625,6 +625,12 @@ classify both signs locally under Dirichlet GRH. From n=8, test the primes
 through n and just 39200 (both signs) or 288 (upper shifts). These are
 the smallest fixed admissible supplements. Special shifts lift unconditionally.
 
+**Arbitrary-depth continuation.** [A10.60–72](A-signed-shift-depth.md)
+propose an exact local failure-depth calculus, local densities, a sharp asymptotic
+special-shift radius, and a GRH-conditional quadratic window. The two finite
+comparisons are computed; the written proofs and unbuilt Lean bridge await
+independent review and build verification.
+
 ### A10.1 Prime test for a shift
 
 Plain statement: if n! + 1 = m², w² = m + c and p ≤ n is prime, then w² ≡ c − 1 or c + 1 (mod p). So if

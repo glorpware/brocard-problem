@@ -68,6 +68,16 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 
 ## State
 
+- **Arbitrary-depth signed shifts and the quadratic frontier (A10.60–A10.72)**
+  — an exact proposed local depth calculus, asymptotic densities, the unconditional
+  special-shift radius $u\le n/3$, a GRH-conditional quadratic window, and the
+  impossibility of unrestricted finite-modulus compression. Independent arithmetic
+  algorithms agree on 508,428 local residue rows and 1,103,668 prime-specific
+  failures through $n=5000$. The two computations are recorded as `computed`;
+  the new written proofs await independent hostile review, and the Lean bridge
+  is an unbuilt draft. [Continuation](branches/A-signed-shift-depth.md) ·
+  [Verification record](docs/research/A10-depth-continuation-verification.md).
+
 - **Which squares near a Brown root pass every local test? (A10.51–A10.59)**
   Assuming Dirichlet GRH (B3.15), for every $n\ge8$ and every integer
   $2\le |c|<n$, the congruence $(W^2-c)^2\equiv n!+1\pmod M$ has a root
