@@ -1,0 +1,604 @@
+{
+  "triadic_rows": 52,
+  "triadic_measure_checks": 92,
+  "dyadic": [
+    {
+      "n": 4,
+      "u": 1,
+      "g": 0,
+      "t": 2,
+      "residue": 2,
+      "ell": 1,
+      "B": 1,
+      "K": 1
+    },
+    {
+      "n": 5,
+      "u": 1,
+      "g": 1,
+      "t": 3,
+      "residue": 4,
+      "ell": 2,
+      "B": 1,
+      "K": 1
+    },
+    {
+      "n": 6,
+      "u": 2,
+      "g": -1,
+      "t": 2,
+      "residue": 2,
+      "ell": 1,
+      "B": 1,
+      "K": 2
+    },
+    {
+      "n": 7,
+      "u": 2,
+      "g": 1,
+      "t": 3,
+      "residue": 4,
+      "ell": 2,
+      "B": 2,
+      "K": 2
+    },
+    {
+      "n": 8,
+      "u": 3,
+      "g": 1,
+      "t": 3,
+      "residue": 4,
+      "ell": 2,
+      "B": 4,
+      "K": 2
+    },
+    {
+      "n": 9,
+      "u": 3,
+      "g": 1,
+      "t": 3,
+      "residue": 4,
+      "ell": 2,
+      "B": 4,
+      "K": 2
+    },
+    {
+      "n": 10,
+      "u": 4,
+      "g": 0,
+      "t": 4,
+      "residue": 8,
+      "ell": 3,
+      "B": 2,
+      "K": 4
+    },
+    {
+      "n": 11,
+      "u": 4,
+      "g": 0,
+      "t": 4,
+      "residue": 8,
+      "ell": 3,
+      "B": 2,
+      "K": 3
+    },
+    {
+      "n": 12,
+      "u": 5,
+      "g": 2,
+      "t": 5,
+      "residue": 16,
+      "ell": 4,
+      "B": 8,
+      "K": 3
+    },
+    {
+      "n": 13,
+      "u": 5,
+      "g": 3,
+      "t": 5,
+      "residue": 16,
+      "ell": 4,
+      "B": 16,
+      "K": 2
+    },
+    {
+      "n": 14,
+      "u": 5,
+      "g": 2,
+      "t": 6,
+      "residue": 32,
+      "ell": 5,
+      "B": 4,
+      "K": 3
+    },
+    {
+      "n": 15,
+      "u": 5,
+      "g": 2,
+      "t": 8,
+      "residue": 128,
+      "ell": 7,
+      "B": 1,
+      "K": 3
+    },
+    {
+      "n": 16,
+      "u": 7,
+      "g": 2,
+      "t": 8,
+      "residue": 128,
+      "ell": 7,
+      "B": 4,
+      "K": 3
+    },
+    {
+      "n": 17,
+      "u": 7,
+      "g": 3,
+      "t": 6,
+      "residue": 32,
+      "ell": 5,
+      "B": 32,
+      "K": 3
+    }
+  ],
+  "quintic": [
+    {
+      "n": 15,
+      "w": 1,
+      "t": 1,
+      "residue": 3,
+      "B": 5,
+      "K": 3
+    },
+    {
+      "n": 16,
+      "w": 1,
+      "t": 1,
+      "residue": 3,
+      "B": 5,
+      "K": 3
+    }
+  ],
+  "narrow": [
+    {
+      "disc": 5,
+      "hplus": 1,
+      "cycles": [
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "disc": 20,
+      "hplus": 1,
+      "cycles": [
+        [
+          [
+            1,
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "disc": 77,
+      "hplus": 2,
+      "cycles": [
+        [
+          [
+            1,
+            7
+          ],
+          [
+            7,
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "disc": 308,
+      "hplus": 2,
+      "cycles": [
+        [
+          [
+            1,
+            16
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            13,
+            10
+          ]
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "n": 4,
+      "K": 1,
+      "combined": 1,
+      "overshoot": null,
+      "excluded": false
+    },
+    {
+      "n": 5,
+      "K": 1,
+      "combined": 1,
+      "overshoot": null,
+      "excluded": false
+    },
+    {
+      "n": 6,
+      "K": 2,
+      "combined": 1,
+      "overshoot": -1,
+      "excluded": true
+    },
+    {
+      "n": 7,
+      "K": 2,
+      "combined": 2,
+      "overshoot": null,
+      "excluded": false
+    },
+    {
+      "n": 8,
+      "K": 2,
+      "combined": 4,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 9,
+      "K": 2,
+      "combined": 12,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 10,
+      "K": 4,
+      "combined": 6,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 11,
+      "K": 3,
+      "combined": 2,
+      "overshoot": -1,
+      "excluded": true
+    },
+    {
+      "n": 12,
+      "K": 3,
+      "combined": 24,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 13,
+      "K": 2,
+      "combined": 48,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 14,
+      "K": 3,
+      "combined": 12,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 15,
+      "K": 3,
+      "combined": 5,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 16,
+      "K": 3,
+      "combined": 20,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 17,
+      "K": 3,
+      "combined": 96,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 18,
+      "K": 3,
+      "combined": 9,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 19,
+      "K": 2,
+      "combined": 9,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 20,
+      "K": 3,
+      "combined": 9,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 21,
+      "K": 3,
+      "combined": 81,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 22,
+      "K": 3,
+      "combined": 81,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 23,
+      "K": 3,
+      "combined": 27,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 24,
+      "K": 3,
+      "combined": 81,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 25,
+      "K": 4,
+      "combined": 81,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 26,
+      "K": 4,
+      "combined": 27,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 27,
+      "K": 4,
+      "combined": 81,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 28,
+      "K": 5,
+      "combined": 243,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 29,
+      "K": 4,
+      "combined": 729,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 30,
+      "K": 4,
+      "combined": 243,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 31,
+      "K": 4,
+      "combined": 729,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 32,
+      "K": 4,
+      "combined": 729,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 33,
+      "K": 3,
+      "combined": 243,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 34,
+      "K": 4,
+      "combined": 81,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 35,
+      "K": 4,
+      "combined": 243,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 36,
+      "K": 4,
+      "combined": 729,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 37,
+      "K": 4,
+      "combined": 729,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 38,
+      "K": 4,
+      "combined": 6561,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 39,
+      "K": 4,
+      "combined": 6561,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 40,
+      "K": 4,
+      "combined": 243,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 41,
+      "K": 4,
+      "combined": 2187,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 42,
+      "K": 4,
+      "combined": 19683,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 43,
+      "K": 3,
+      "combined": 2187,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 44,
+      "K": 4,
+      "combined": 6561,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 45,
+      "K": 4,
+      "combined": 59049,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 46,
+      "K": 5,
+      "combined": 19683,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 47,
+      "K": 5,
+      "combined": 6561,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 48,
+      "K": 5,
+      "combined": 6561,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 49,
+      "K": 5,
+      "combined": 6561,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 50,
+      "K": 5,
+      "combined": 59049,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 51,
+      "K": 5,
+      "combined": 59049,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 52,
+      "K": 5,
+      "combined": 59049,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 53,
+      "K": 5,
+      "combined": 177147,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 54,
+      "K": 5,
+      "combined": 531441,
+      "overshoot": null,
+      "excluded": true
+    },
+    {
+      "n": 55,
+      "K": 5,
+      "combined": 531441,
+      "overshoot": null,
+      "excluded": true
+    }
+  ]
+}

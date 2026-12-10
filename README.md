@@ -62,6 +62,21 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Pell plateau exploration closeout (A6.40–63).** The final handoff
+  consolidates the independently counted real and imaginary class-number
+  families, exact valuation obstructions and general ramified towers.
+  The last round proposes a $p$-adic $L$-value/normalized valuation
+  bridge and independently computes residues through $n=55$; the combined
+  arithmetic flags 49 of 52 indices, leaving only 4, 5 and 7. Both full
+  producer and verifier reports reproduce byte for byte. The bridge,
+  higher-precision sufficient conditions and CRT proof remain
+  unreviewed written deductions (heuristic), distinct from the computed
+  census and published inputs. All three auxiliary Lean sources are
+  unbuilt. No unconditional finiteness, infinite-family membership or
+  extended Brocard search range is claimed.
+  [Final handoff, evidence and reproduction](docs/research/A6-plateau-final-handoff.md)
+  · [Latest p-adic research](branches/A-pell-padic-plateaus.md).
+
 - **Expanded Pell plateaus and exact valuations (A6.45–56).** An imaginary
   mirror-field class number now supplies an independent sufficient condition:
   if $n!=Ds^2$, $D\not\equiv6\pmod9$, and
