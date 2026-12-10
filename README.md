@@ -66,6 +66,20 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Unconditional polylogarithmic counting (C5.40–49).** Independently
+  AI-reviewed written proofs give $B(X)=O((1+\log X)^3)$ and, more precisely,
+  $B(X)\le 8\log^3X/[3(\log2+\tfrac12\log3)^2]+O(\log^2X)$.
+  A separate multiplicity-weighted Vandermonde argument gives the same
+  counting order for every fixed $P\in\mathbb Z[x]$ of degree at least two
+  and fixed nonzero integer $s$ in $P(x)=s n!$. No abc or GRH hypothesis is
+  used. These are `derived` results, with separate exact finite checks and
+  Lean verification of the auxiliary signed-divisibility algebra. They do
+  not prove unconditional finiteness or extend a Brown search interval.
+  [Brown proof](branches/C-brown-index-count.md) ·
+  [Fixed-polynomial proof](branches/C-polynomial-factorial-count.md) ·
+  [Refinements](branches/C-brown-packing-refinements.md) ·
+  [Evidence, provenance and reproduction](docs/research/brown-packing-2026-12-10/verification.md).
+
 - **Pell plateau exploration closeout (A6.40–63).** The final handoff
   consolidates the independently counted real and imaginary class-number
   families, exact valuation obstructions and general ramified towers.
@@ -149,7 +163,7 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 - **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).
 
-- **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified; the published bound remains the accepted benchmark. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
+- **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified. C5.1 retains the published benchmark; the separate C5.43/C5.46 global polylogarithmic bounds above are AI-reviewed written deductions. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
 
 - **Padé determinants and local zero bounds (D3).** For the square-root
   factorial products in the counting argument, a maximal-order Padé triple

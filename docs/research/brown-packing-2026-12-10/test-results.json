@@ -1,0 +1,31 @@
+{
+  "record_type": "Observed execution summaries; retained exact computation JSON and Lean logs are separate.",
+  "repository_check": {
+    "command": "python3 -I scripts/check.py",
+    "exit_code": 0,
+    "stdout": "0 error(s), 0 warning(s)\n"
+  },
+  "pytest": {
+    "python": "CPython 3.14.10",
+    "pytest": "9.2.0",
+    "command": "PYTHONPATH=/workspace/scratch/ab24ff1f659c/test-dependencies:src /workspace/scratch/ab24ff1f659c/python-runtime/cpython-3.14.10-linux-x86_64-gnu/bin/python3.14 -m pytest -q",
+    "exit_code": 0,
+    "observed_summary": "483 passed, 1 deselected in 61.08s",
+    "selection": "Project default: not integration and not network and not gui"
+  },
+  "primary_replay": {
+    "command": "python3.14 scripts/analytic/check_sign_packing.py",
+    "exit_code": 0,
+    "retained_output": "packing-check-results.json",
+    "sha256": "e2e5f62780ee0a8c45aa28dc1ee8e56dd8ddbcdea646dc9ad58433b957c682e7"
+  },
+  "independent_replay": {
+    "command": "python3.14 scripts/analytic/verify_brown_packing.py --compare scripts/analytic/check_sign_packing.py --output /workspace/scratch/ab24ff1f659c/independent-replay-final.json",
+    "exit_code": 0,
+    "retained_output": "independent-replay.json",
+    "sha256": "0ca9aecc5bf6147e1be5676bf6361cecbe11228ed65edb4254ad852f6d07a4e2"
+  },
+  "lean": "verification-evidence.json",
+  "owner_workspace_checker": "Unavailable: owner full workspace and its referenced rules/checker were not present.",
+  "unrelated_sparse_omissions": "Ten U3 binary certificate payloads were unavailable with correct object hashes; not replayed, preserved unchanged in remote tree; see provenance.json."
+}

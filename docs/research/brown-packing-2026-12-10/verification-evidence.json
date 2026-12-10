@@ -1,0 +1,138 @@
+{
+  "result": "passed",
+  "inputs": {
+    "source_files_checked": 385,
+    "all_source_files_match_shared_checkout": true,
+    "final_file_sha256": {
+      "Brocard/Analytic/FactorialPairGcd.lean": "b8e3c0c01a0c8080c6582c29ad845f297fafe8f29fe7a34c4cd9019ef6515955",
+      "Brocard.lean": "6d30edd9ddbe692dd13920ab6f5bdd01e1d03f9f0bab6e2b98bedf27fbae4b79",
+      "Audit.lean": "5bf26760733026cb682463f0e739a56bedf7324661e805d97174bbfc9b12364a",
+      "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+      "lake-manifest.json": "ca37bd5180cf1ef94bc77ab54c24ca7e7c16c3d12678df0173f53484047fe772",
+      "lakefile.toml": "5dc1e18b5acd0dd4f28b29ddc6e936cd8b7eefe3434291734dbadb22158f80e5"
+    },
+    "all_lean_source_hashes_file": "/workspace/scratch/ab24ff1f659c/lean-runtime/final-source-sha256.json",
+    "all_lean_source_hashes_sha256": "9d9f479bb8aa9e238116a0405ec05b9af40172c560b7a263a6773362a09099f2",
+    "lean_version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "lake_version": "Lake version 5.0.0-src+797c613 (Lean version 4.24.0)",
+    "dependency_revisions": [
+      {
+        "name": "mathlib",
+        "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+      },
+      {
+        "name": "plausible",
+        "revision": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805"
+      },
+      {
+        "name": "LeanSearchClient",
+        "revision": "99657ad92e23804e279f77ea6dbdeebaa1317b98"
+      },
+      {
+        "name": "importGraph",
+        "revision": "d768126816be17600904726ca7976b185786e6b9"
+      },
+      {
+        "name": "proofwidgets",
+        "revision": "556caed0eadb7901e068131d1be208dd907d07a2"
+      },
+      {
+        "name": "aesop",
+        "revision": "725ac8cd67acd70a7beaf47c3725e23484c1ef50"
+      },
+      {
+        "name": "Qq",
+        "revision": "dea6a3361fa36d5a13f87333dc506ada582e025c"
+      },
+      {
+        "name": "batteries",
+        "revision": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee"
+      },
+      {
+        "name": "Cli",
+        "revision": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+      }
+    ],
+    "header_only_change_confirmed": true
+  },
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/ab24ff1f659c/lean-runtime/lean-4.24.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 13.78,
+      "log": "/workspace/scratch/ab24ff1f659c/lean-runtime/final-full-build.log",
+      "lean_num_threads": 4
+    },
+    {
+      "command": [
+        "/workspace/scratch/ab24ff1f659c/lean-runtime/lean-4.24.0-linux/bin/lake",
+        "env",
+        "lean",
+        "FactorialPairAudit.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 5.08,
+      "log": "/workspace/scratch/ab24ff1f659c/lean-runtime/final-factorial-pair-axioms.log",
+      "lean_num_threads": 4
+    },
+    {
+      "command": [
+        "/workspace/scratch/ab24ff1f659c/lean-runtime/lean-4.24.0-linux/bin/lake",
+        "env",
+        "lean",
+        "Audit.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 83.77,
+      "log": "/workspace/scratch/ab24ff1f659c/lean-runtime/final-full-axioms.log",
+      "lean_num_threads": 4
+    }
+  ],
+  "comprehensive_audit": {
+    "expected_declaration_count": 337,
+    "reported_declaration_count": 337,
+    "registered_lean_claim_count": 337,
+    "missing_declarations": [],
+    "unexpected_declarations": [],
+    "rejected_declarations": {},
+    "registered_claims_missing_from_audit": {},
+    "axiom_set_counts": {
+      "propext | Classical.choice | Quot.sound": 285,
+      "propext | Quot.sound": 28,
+      "(none)": 3,
+      "propext": 20,
+      "propext | Classical.choice": 1
+    }
+  },
+  "targeted_audit": {
+    "Brocard.Analytic.factorial_pair_gcd_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Brocard.Analytic.factorial_pair_linear_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Brocard.Analytic.factorial_pair_gcd_core_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "final_source_recheck": {
+    "file_count": 385,
+    "changed_files": []
+  },
+  "claim_registry_mutated": false,
+  "proof_source_fixes_required": false,
+  "log_sha256": {
+    "final-full-build.log": "0715fbc8f5d4748cdae536d99733c8c88414549dedec42f78e6ac10067b010c5",
+    "final-factorial-pair-axioms.log": "c26ae62b525c991d7497b23a3315575288a7e102b6487595c1ad9dc818f32174",
+    "final-full-axioms.log": "c593437c513a6d82495109092b1f9228a193183f1d2f9eae8d6feb30c865191b"
+  }
+}

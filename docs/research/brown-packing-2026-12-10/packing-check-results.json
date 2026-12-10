@@ -1,0 +1,384 @@
+{
+  "arithmetic": "exact Fraction for packing; Decimal(70) for block diagnostics",
+  "block_diagnostics": [
+    {
+      "blocks": 1,
+      "endpoint": 64,
+      "last_block": {
+        "actual_H": 0,
+        "end": 64,
+        "full_window_H": 1,
+        "is_truncated": true,
+        "start": 64
+      },
+      "minimum_floor_boundary_distance": "0.319035465955623686729073994058872811361504872368444282638125172051300",
+      "proved_real_bound_above_63": "15.63553233343868742601357091499623763381200322464612609889632022784145",
+      "sum_of_integer_local_caps_including_cardinality_cap": 1
+    },
+    {
+      "blocks": 1,
+      "endpoint": 65,
+      "last_block": {
+        "actual_H": 1,
+        "end": 65,
+        "full_window_H": 1,
+        "is_truncated": false,
+        "start": 64
+      },
+      "minimum_floor_boundary_distance": "0.319035465955623686729073994058872811361504872368444282638125172051300",
+      "proved_real_bound_above_63": "30.34435694722448260128232610430037621160011838206154883103115162686124",
+      "sum_of_integer_local_caps_including_cardinality_cap": 2
+    },
+    {
+      "blocks": 2,
+      "endpoint": 66,
+      "last_block": {
+        "actual_H": 0,
+        "end": 66,
+        "full_window_H": 1,
+        "is_truncated": true,
+        "start": 66
+      },
+      "minimum_floor_boundary_distance": "0.319035465955623686729073994058872811361504872368444282638125172051300",
+      "proved_real_bound_above_63": "44.92008084533882728837481758366382124047003964759504105462091440135518",
+      "sum_of_integer_local_caps_including_cardinality_cap": 3
+    },
+    {
+      "blocks": 29,
+      "endpoint": 127,
+      "last_block": {
+        "actual_H": 1,
+        "end": 127,
+        "full_window_H": 2,
+        "is_truncated": true,
+        "start": 126
+      },
+      "minimum_floor_boundary_distance": "0.009198255584490113382652376557423733594821690228224878227626487182131",
+      "proved_real_bound_above_63": "759.1591433011915423818922785772985817710916031052212258917305197932405",
+      "sum_of_integer_local_caps_including_cardinality_cap": 64
+    },
+    {
+      "blocks": 29,
+      "endpoint": 128,
+      "last_block": {
+        "actual_H": 2,
+        "end": 128,
+        "full_window_H": 2,
+        "is_truncated": false,
+        "start": 126
+      },
+      "minimum_floor_boundary_distance": "0.009198255584490113382652376557423733594821690228224878227626487182131",
+      "proved_real_bound_above_63": "768.8236702040662296301659055525951034045856840809474705035763932128961",
+      "sum_of_integer_local_caps_including_cardinality_cap": 65
+    },
+    {
+      "blocks": 153,
+      "endpoint": 1000,
+      "last_block": {
+        "actual_H": 12,
+        "end": 1000,
+        "full_window_H": 13,
+        "is_truncated": true,
+        "start": 988
+      },
+      "minimum_floor_boundary_distance": "0.004718417358488616627437274888946753332072849248974515441099401009818",
+      "proved_real_bound_above_63": "4358.696902810085151742441093480212338787093902111229504165647210122873",
+      "sum_of_integer_local_caps_including_cardinality_cap": 937
+    },
+    {
+      "blocks": 916,
+      "endpoint": 1000000,
+      "last_block": {
+        "actual_H": 6519,
+        "end": 1000000,
+        "full_window_H": 6850,
+        "is_truncated": true,
+        "start": 993481
+      },
+      "minimum_floor_boundary_distance": "0.000865620666520397472659872017936385412634489869080813050869678409",
+      "proved_real_bound_above_63": "39252.41769817696640906690417902833914768362358513162341688519738014386",
+      "sum_of_integer_local_caps_including_cardinality_cap": 31664
+    },
+    {
+      "blocks": 3882,
+      "endpoint": 1000000000000,
+      "last_block": {
+        "actual_H": 1038128550,
+        "end": 1000000000000,
+        "full_window_H": 3527017969,
+        "is_truncated": true,
+        "start": 998961871450
+      },
+      "minimum_floor_boundary_distance": "0.000061238739796142322981864085393306408189462546392388726772",
+      "proved_real_bound_above_63": "301563.8919518663680016265626946438002194454725469358652116521997292913",
+      "sum_of_integer_local_caps_including_cardinality_cap": 280380
+    }
+  ],
+  "cap_attainment": {
+    "every_universal_integer_cap_attained": true,
+    "includes_zero_tail_and_zero_aligned_weight": true,
+    "parameter_triples": 171
+  },
+  "dyadic_block_diagnostics": [
+    {
+      "blocks": 1,
+      "covered_integer_indices": 1,
+      "endpoint": 64,
+      "last_block": {
+        "actual_H": 0,
+        "end": 64,
+        "full_window_H": 1,
+        "is_truncated": true,
+        "shell_base": 64,
+        "shell_end": 64,
+        "shell_exponent": 6,
+        "start": 64
+      },
+      "sum_of_integer_local_caps_including_cardinality_cap": 1
+    },
+    {
+      "blocks": 1,
+      "covered_integer_indices": 2,
+      "endpoint": 65,
+      "last_block": {
+        "actual_H": 1,
+        "end": 65,
+        "full_window_H": 1,
+        "is_truncated": false,
+        "shell_base": 64,
+        "shell_end": 65,
+        "shell_exponent": 6,
+        "start": 64
+      },
+      "sum_of_integer_local_caps_including_cardinality_cap": 2
+    },
+    {
+      "blocks": 2,
+      "covered_integer_indices": 3,
+      "endpoint": 66,
+      "last_block": {
+        "actual_H": 0,
+        "end": 66,
+        "full_window_H": 1,
+        "is_truncated": true,
+        "shell_base": 64,
+        "shell_end": 66,
+        "shell_exponent": 6,
+        "start": 66
+      },
+      "sum_of_integer_local_caps_including_cardinality_cap": 3
+    },
+    {
+      "blocks": 32,
+      "covered_integer_indices": 64,
+      "endpoint": 127,
+      "last_block": {
+        "actual_H": 1,
+        "end": 127,
+        "full_window_H": 1,
+        "is_truncated": false,
+        "shell_base": 64,
+        "shell_end": 127,
+        "shell_exponent": 6,
+        "start": 126
+      },
+      "sum_of_integer_local_caps_including_cardinality_cap": 64
+    },
+    {
+      "blocks": 33,
+      "covered_integer_indices": 65,
+      "endpoint": 128,
+      "last_block": {
+        "actual_H": 0,
+        "end": 128,
+        "full_window_H": 2,
+        "is_truncated": true,
+        "shell_base": 128,
+        "shell_end": 128,
+        "shell_exponent": 7,
+        "start": 128
+      },
+      "sum_of_integer_local_caps_including_cardinality_cap": 65
+    },
+    {
+      "blocks": 189,
+      "covered_integer_indices": 937,
+      "endpoint": 1000,
+      "last_block": {
+        "actual_H": 0,
+        "end": 1000,
+        "full_window_H": 7,
+        "is_truncated": true,
+        "shell_base": 512,
+        "shell_end": 1000,
+        "shell_exponent": 9,
+        "start": 1000
+      },
+      "sum_of_integer_local_caps_including_cardinality_cap": 937
+    },
+    {
+      "blocks": 1250,
+      "covered_integer_indices": 999937,
+      "endpoint": 1000000,
+      "last_block": {
+        "actual_H": 2962,
+        "end": 1000000,
+        "full_window_H": 3781,
+        "is_truncated": true,
+        "shell_base": 524288,
+        "shell_end": 1000000,
+        "shell_exponent": 19,
+        "start": 997038
+      },
+      "sum_of_integer_local_caps_including_cardinality_cap": 43054
+    },
+    {
+      "blocks": 5452,
+      "covered_integer_indices": 999999999937,
+      "endpoint": 1000000000000,
+      "last_block": {
+        "actual_H": 142918830,
+        "end": 1000000000000,
+        "full_window_H": 1982824965,
+        "is_truncated": true,
+        "shell_base": 549755813888,
+        "shell_end": 1000000000000,
+        "shell_exponent": 39,
+        "start": 999857081170
+      },
+      "sum_of_integer_local_caps_including_cardinality_cap": 395868
+    }
+  ],
+  "edge_cases": {
+    "E_equals_w_unbounded_family_demonstrations": [
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "empty_singleton_checks": 5
+  },
+  "equality": {
+    "additional_even_equalities": [
+      {
+        "E": "1/2",
+        "K": 4,
+        "M": "5/2",
+        "w": "1"
+      },
+      {
+        "E": "-1",
+        "K": 4,
+        "M": "7",
+        "w": "1"
+      }
+    ],
+    "balanced_cut_equalities": [
+      {
+        "E": "0",
+        "M": "2",
+        "coordinates": 3,
+        "ordinary_gram_bound_equality": true,
+        "rows": 2,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      },
+      {
+        "E": "0",
+        "M": "4",
+        "coordinates": 4,
+        "ordinary_gram_bound_equality": false,
+        "rows": 3,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      },
+      {
+        "E": "0",
+        "M": "4",
+        "coordinates": 7,
+        "ordinary_gram_bound_equality": true,
+        "rows": 4,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      },
+      {
+        "E": "0",
+        "M": "6",
+        "coordinates": 11,
+        "ordinary_gram_bound_equality": false,
+        "rows": 5,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      },
+      {
+        "E": "0",
+        "M": "6",
+        "coordinates": 21,
+        "ordinary_gram_bound_equality": true,
+        "rows": 6,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      },
+      {
+        "E": "0",
+        "M": "8",
+        "coordinates": 36,
+        "ordinary_gram_bound_equality": false,
+        "rows": 7,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      },
+      {
+        "E": "0",
+        "M": "8",
+        "coordinates": 71,
+        "ordinary_gram_bound_equality": true,
+        "rows": 8,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      },
+      {
+        "E": "0",
+        "M": "10",
+        "coordinates": 127,
+        "ordinary_gram_bound_equality": false,
+        "rows": 9,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      },
+      {
+        "E": "0",
+        "M": "10",
+        "coordinates": 253,
+        "ordinary_gram_bound_equality": true,
+        "rows": 10,
+        "sharp_inequality_equality": true,
+        "w": "1"
+      }
+    ],
+    "strict_parity_example": {
+      "E": 0,
+      "M": 5,
+      "ordinary_cap": 5,
+      "sharp_cap": 4,
+      "w": 1
+    }
+  },
+  "exhaustive": {
+    "admissible_families": 2634,
+    "exact_inequality_checks": 5268,
+    "positive_integer_weights": [
+      1,
+      2,
+      3
+    ],
+    "residual_dimensions": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "factorial_or_Brocard_solution_data_used": false
+}

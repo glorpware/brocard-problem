@@ -1,0 +1,1606 @@
+{
+  "Brocard.Analytic.factorial_pair_dyadic_signs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Analytic.factorial_pair_gcd_core_nonzero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Analytic.fixed_gap_log_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Analytic.short_interval_packing": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Carries.block_transfer": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Carries.carry_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Carries.cubic_norm": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.Carries.double_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Carries.half_factorial_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Carries.shift_obstruction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CharacterCoreCRT.small_side": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CharacterDyadic.size_interval_necessary": [],
+  "Brocard.CharacterLifting.lift_parity_iff": [
+    "propext"
+  ],
+  "Brocard.Characters.assignment_row": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Chebotarev.quadratic_gap_cutoff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ChebotarevWindow.cutoff_polynomial_certificate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.binary_positive_pairs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.coprime_divisor_lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.difference_identity": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.difference_valuation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.factorial_pair_span": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.index_of_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.positive_shift_exponent_multiplier_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.power_difference_bracket": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.primary_factor_le_two_pow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.prime_in_multiplier": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.prime_power_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.recover_power_from_support": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.shared_shift_iff_unitary": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.smooth_base_pair_cutoff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.smooth_base_pair_square_cutoff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.squarefree_valuation_obstruction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.three_smooth_positive_pairs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CommonBase.weighted_valuation_obstruction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Conjecture": [
+    "propext"
+  ],
+  "Brocard.CubeMinimum.bracket_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CubeMinimum.factorial_seven_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CubeMinimum.factorial_seven_equality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.CubeMinimum.strict_linear_slope_lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Descent.consecutive_root_character": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Descent.odd_row_mod": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Descent.root_class_row": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Descent.trace_odd_power": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.Dilation.cell_recovers_hit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dilation.scaled_cell_separation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dilation.sqrt_cell_width": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Distribution.exact_valuation_interval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Distribution.factorial_digit_bracket": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Distribution.large_prime_residue": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Distribution.uniform_from_fixed_and_tail": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.DivisorGap.explicit_offset_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.DivisorGap.isolated_lift": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.DivisorGap.offset_iff_factors": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.all_32_profiles": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.all_profiles_of_prime_cells": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.binary_profile_iff_residue": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.dyadic_digit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.factorial_profile_iff_residue": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.pair_odd_iff_quotient_cells": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.pair_odd_iff_residue_three": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.quotient_cell_iff_rational_interval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Dyadic.quotient_cell_power_margin": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.DyadicRoot.small_root_of_product": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.ElementaryGap.brown_lower_oddpart": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.EqualPowers.barfield_example": [
+    "propext"
+  ],
+  "Brocard.EqualPowers.cubic_mass_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.EqualPowers.homogeneous_order_support": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.EqualPowers.quartic_mass_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.EqualPowers.ramified_prime_once": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.EqualPowers.signed_cube_gap": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExactMultiplier.exact_square_gap": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExactMultiplier.exact_square_sub": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExactMultiplier.factorial_impostor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExactMultiplier.gap": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExactMultiplier.sharp_at_six": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExceptionalPrime.companion_prime_power": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExceptionalPrime.exceptional_displacement_valuation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExceptionalPrime.exceptional_factorial_expansion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExceptionalPrime.exceptional_nonsingular_lifts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.ExceptionalPrime.lower_square_third_digit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.FactorAssignmentObstruction.small_congruent_one": [
+    "propext"
+  ],
+  "Brocard.FactorialFrey.squarefree_twist_invariants": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.FactorialPhase.reciprocal_log_resonance": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.FactorialPhase.relative_power_window_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.FactorialWindow.kernel_square_mod_multiple": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.FactorialWindow.normalize_quadratic_window": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.FactorialWindow.offset_square_mod": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.FactorialWindow.reduced_box_injective": [
+    "propext"
+  ],
+  "Brocard.FactorialWindow.six_local_table": [
+    "propext"
+  ],
+  "Brocard.FreeMass.small_factor_of_large_other": [
+    "propext"
+  ],
+  "Brocard.GammaLog.factorial_power_certificate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GammaLog.gamma_cell_existsUnique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GammaLog.gamma_inverse_cell_bounds": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GammaLog.gamma_three_ratios": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GammaLog.integer_log_isolation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GammaLog.residual_bounds": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GcdDyadic.target_le_square": [
+    "propext"
+  ],
+  "Brocard.GcdGapFrontier.eventually_factorial_power_gap_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GcdGapFrontier.factorial_power_gap_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GcdJoint.weight_loss": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GcdSpectrum.band_growth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GeneralPower.exponent_cover": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GeneralPower.factorial_ne_power": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GeneralPower.inverse_power_unit": [
+    "propext",
+    "Classical.choice"
+  ],
+  "Brocard.GeneralPower.quartic_window_certificate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.GeneralPower.small_square_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.HalfWilson.reflected_square_classes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.HalfWilson.shifted_prime_excludes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.HalfWilson.signed_half_factorial": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.HalfWilson.square_norm_shifts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.HalfWilson.third_right_all_prime_powers": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.InertKernel.kernel_square_classes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.KnownBounds.moving_square_error": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.KnownBounds.normalized_prime_support": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LargeExponent.cubic_capacity_core": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LargeExponent.forced_linear_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LargeExponent.large_exponent_budget": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LargeExponent.large_exponent_dichotomy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LargeExponent.pow_eq_one_of_totient_coprime": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LocalProbability.one_of_three_neighbors": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LocalProbability.same_neighbor_sign": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LocalProbability.wilson_square_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LocalSquares.nonsquare_mod_prime_cube_of_nonsquare_unit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LogRun.no_three_from_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LogRun.ratio_classification": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LowerGap.lower_square_full_index_of_witnesses": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LowerGap.lower_square_linear": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.LowerGap.lower_square_window": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.NormRay.bracket_iff_conic": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.NormRay.conic_iff_quadratic_norm": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.NormRay.rational_midpoint_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.NormRay.weighted_identity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.block_capacity_factorization": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.cubic_band_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.cubic_lift_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.cubic_unit_cube": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.cubic_wilson_obstruction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.cyclotomic_capacity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.cyclotomic_log_mass": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.dyadic_sum_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.explicit_cubic_mass_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.explicit_exponent_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.explicit_odd_prime_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.factorial_dyadic_lower": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.low_prime_rational_certificate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.narrow_band_cubic_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.normalized_factorial_log_lower": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.odd_linear_capacity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.odd_power_capacity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.progression_capacity_upper": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.third_derivative_cubic_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.uniform_odd_exponent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.weighted_prefix_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddCapacity.weighted_tail_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddPowers.brown_exclusion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddPowers.cyclotomic_prime_support": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddPowers.mass_contradiction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.OddPowers.remaining_exponents": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Packing.binary_fourier_certificate": [
+    "propext"
+  ],
+  "Brocard.Packing.coordinate_dvd_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Packing.factorial_cofactor_classification": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Packing.factorial_cofactor_divisor_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Packing.factorial_cofactor_pell_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Packing.mixed_degree_six_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Packing.pell_cofactor_index_trichotomy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Packing.regulator_relation_margins": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Packing.square_cofactor_abc_integer_contradiction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PellBlockSigns.fundamental_detected": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PellBlockSigns.scalar_alternatives": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PellIndex.adaptive_pell_index_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PellIndex.effective_odd_mass_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PellIndex.large_prime_capacity_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PellReturns.valuation_returns": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PowerShift.factorial_index_cap": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PowerShift.normalize_perfect_shift": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.PowerShift.valuation_lock": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeJets.complementary_factorial_defect": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeJets.prime_square_singular_obstruction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeJets.reflected_double_lift": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeJets.reflected_factorial_product": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeJets.unit_square_transport": [
+    "propext"
+  ],
+  "Brocard.PrimeMatrix.endpoint_sign": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeMatrix.omitted_cofactor_div_mod": [
+    "propext"
+  ],
+  "Brocard.PrimeMatrix.omitted_cofactor_exceptions": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeMatrix.quartic_diagonal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeMatrix.signed_modulus_margin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeMatrix.subset_rank_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeMatrix.terminal_exponent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeMatrix.unique_positive_residue": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeMatrix.weighted_budget_exclusion": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.PrimePartition.persistent_exclusion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimePartition.rough_plateau": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimePartition.sign_fourth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeShift.exponent_prime_power": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeShift.index_lt_twice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeShift.middle_wilson": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeShift.rough_base": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.PrimeShift.upper_wilson": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Quartet.distant_signs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Quartet.four_consecutive": [
+    "propext"
+  ],
+  "Brocard.Quartet.modular_impostor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Quartet.probe_difference": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.Quartet.probe_second_difference": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.Quartet.root_iff_square": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticDepth.band_mass_lower_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticDepth.brown_neighbor_valuation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticDepth.brown_square_neighbor_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticDepth.factorial_neighbors_not_squares": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticDepth.odd_block_on_neighbor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticDepth.three_valuations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticDepth.two_mod_four_middle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticMinimum.even_bracket": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticMinimum.factorial_seven_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.QuarticMinimum.factorial_seven_equality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.common_shift_cutoff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.factorial_pair_cutoff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.gap_of_lt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.least_shared_shifts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.least_witnesses": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.no_seventh_cube_difference": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.offset_dichotomy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.separated_powers": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.square_factorization": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.RatioGap.square_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.factorial_simple_branch": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.inert_neighbor_parity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.large_prime_cubic": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.lower_gap_from_norm": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.neg_two_legendre_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.no_small_square_below": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.prime_excludes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.ramified_valuation_budget": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.shift_three_not_sixth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.signed_shift_budget": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.signed_shift_norm": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.signed_square_excluded_of_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.upper_prime_from_odd_part": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootShift.wilson_tail_quotient": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.anchor_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.anchor_survivor_certificate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.brown_iff_height_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.composite_lift_digit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.composite_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.digit_identity": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.distinct_prime_digits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.exceptional_eight_lift_digit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.exclude_multiples": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.first_mono": [
+    "propext"
+  ],
+  "Brocard.RootTransport.four_step_counterexample_at_138": [
+    "propext"
+  ],
+  "Brocard.RootTransport.hit_iff_first_window": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.hit_iff_height_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.new_prime_digits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.nonzero_lift_delay": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.old_digit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.plateau_height": [
+    "propext"
+  ],
+  "Brocard.RootTransport.plateau_iff": [
+    "propext"
+  ],
+  "Brocard.RootTransport.root_height_bound_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.RootTransport.survival_iff": [
+    "propext"
+  ],
+  "Brocard.RootTransport.wilson_relation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Sampling.dyadic_root_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Sampling.known_tel_masses": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Sampling.weight_transport": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.SharpBoundary.box_contradiction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.SharpBoundary.coefficient_ceiling": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.SharpBoundary.index_cap": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.SharpBoundary.six_upper": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.SharpBoundary.ten_actual_bracket": [
+    "propext"
+  ],
+  "Brocard.ShiftNeighborNorm.neighbor_norm": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.Stability.block_dvd": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Stability.eliminate_cofactor": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.Stability.normalize_shift": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.Stability.normalized_ten": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Stability.triple_cofactor_threshold": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Stability.triple_coordinates": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.ThetaDepth.brown_square_neighbor_of_theta": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.WilsonEdges.brown_edges": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.WilsonEdges.sixteen_mul_dvd": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.adjacent_square_multiplier": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.eight_no_solution": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.four_identity": [
+    "propext"
+  ],
+  "Brocard.Windows.four_slice": [],
+  "Brocard.Windows.lag_four": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.linear_block_product": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.not_square_of_scaled_bracket": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.seven_fourteen": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.six_classification": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.sixteen_no_solution": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.square_multiplier_lower": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.ten_no_solution": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.triple_slice": [],
+  "Brocard.Windows.twelve_no_solution": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.Windows.two_bracket": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.adjacent_radical_excess": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.binaryIntervalMultiple_eq_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.binary_bad_mass_budget": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.binary_centered_square_ge_nine": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.binary_character_linearization": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.composite_dvd_factorial": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.composite_offset_window": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.conjecture_of_abc_half_137979": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.conjecture_of_abc_half_163347": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.double_coefficient_cube_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.eventual_local_square": [
+    "propext"
+  ],
+  "Brocard.eventually_factorial_power_gap_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.eventually_square_bracket_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.exists_pell_solution": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.explicit_factorial_abc_threshold_shift": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.factorial_lt_of_abc_unit_primorial": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.factorial_plus_quartic_of_breusch": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.factorial_power_gap_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.factorial_primorial_block_growth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.factorial_valuation_one_upper_half": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.finite_factorial_add_one_square_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.full_modulus_exact": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.generalLinearTwo_square_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.index_le_two": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.known_solutions": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.modular_negative_square_excludes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.mordell_prescribed_coordinate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.n8_matrix_trivial": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.negative_pell_of_prime_dvd": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.pairs_up_to_1000": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.pairs_up_to_100000": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.pell_double_upper": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.pell_y_growth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.power_gap_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.prime_power_partition": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.quartic_iff": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.residual_digits": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Brocard.shared_divisor_divides_index": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.sharp_primorial_window": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.solution_iff_consecutive": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.solution_mul_lt_of_announced_rational_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.tendsto_log_nearestPowerGap_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.tendsto_log_simplePrimeProduct_factorial_add_one_of_abc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.wilson_offset_square_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Brocard.window_counterexample_462915": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

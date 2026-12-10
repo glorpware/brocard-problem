@@ -1,0 +1,170 @@
+{
+  "repository": "glorpware/brocard-problem",
+  "investigation_date": "2026-12-10",
+  "default_branch": "main",
+  "base_sha": "1b9187c444631a7887f18b80a284ffe490832830",
+  "research_branch": "research/chatgpt-brown-packing-20261210-r3",
+  "checkpoint_sha": "9ff7d030f19f49ae6f45a0e32c4eeac1e6b4a495",
+  "checkpoint_github_commit": "404 from GitHub Git commit endpoint",
+  "checkpoint_github_compare": "404 from compare checkpoint...base",
+  "checkpoint_local_check": "git cat-file -e failed in all 12 authorized local project snapshots inspected",
+  "ancestry": "Not established to the absent checkpoint; default-branch fallback explicitly selected.",
+  "base_evidence": "GitHub repository metadata plus complete 12-head branch listing; dedicated remote ref read back at this SHA.",
+  "observed_remote_heads": [
+    {
+      "branch": "main",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "branch": "research/chatgpt-brown-packing-20261210-r2",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "branch": "research/chatgpt-brown-packing-20261210-review2",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "branch": "research/chatgpt-brown-packing-20261210",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "branch": "research/side-effective-signed-witness-exception",
+      "sha": "7d5d36ab889cff7386bb6451ead51a7611a04158"
+    },
+    {
+      "branch": "research/side-exponent-capacity-sharpness",
+      "sha": "1d5beeae6d1997384b3891d29290c8f5ff70f387"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "sha": "464b25442c56b6e78362c63ea80946c6b0db29aa"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "sha": "614ff8436c2ed95ea9628db3b985e451a74e4844"
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "sha": "eae13d8d1bb3704c8b19f3f2a6dfb0df89e3e9ef"
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "sha": "fc56701abc695a8014424282b025f48a627b82dd"
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e"
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "sha": "0d7cd208be72679fe414c09480f531a65b20905f"
+    }
+  ],
+  "open_pull_requests": 0,
+  "supplied_material": "The user message contains the full reconstructible research brief; current project attachment list is empty. No missing attachment is represented as read.",
+  "missing_at_base": [
+    "docs/fable/PACK.md",
+    "branches/C-brown-index-count.md",
+    "branches/C-polynomial-factorial-count.md",
+    "branches/C-adjacent-factorial-squares.md",
+    "lean/Brocard/Analytic/FactorialPairGcd.lean",
+    "lean/Brocard/Analytic/WeightedSignPacking.lean",
+    "lean/Brocard/Analytic/BrownWindowData.lean",
+    "lean/Brocard/Analytic/DivisorPacking.lean"
+  ],
+  "missing_claim_ids": [
+    "C5.10",
+    "C5.11",
+    "P2.2",
+    "B8.32",
+    "B8.33",
+    "N4.67",
+    "N4.68",
+    "N4.69",
+    "I3.9",
+    "I3.10",
+    "I3.11",
+    "R4.19",
+    "R4.20",
+    "R4.21",
+    "R4.22",
+    "R4.23",
+    "R4.24",
+    "R4.25",
+    "R4.26",
+    "R4.27",
+    "R4.28"
+  ],
+  "baseline_claims": 1296,
+  "baseline_dependency_edges": 1533,
+  "baseline_check": {
+    "command": "python3 -I scripts/check.py",
+    "exit_code": 0,
+    "output": "0 error(s), 0 warning(s)"
+  },
+  "checkout": "Fresh isolated git worktree at exact base; available and restored blob bytes verified against tracked Git SHA-1 hashes.",
+  "sparse_omissions": [
+    {
+      "path": "docs/data/u3-certificates/part-01.bin",
+      "expected_sha": "45cce8a464b8a90c13c43372e6214b9772445f28",
+      "payload_sha": "86b23073611b4b6ba8d199b59508b4df20e6b60c",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-02.bin",
+      "expected_sha": "40a4679c8023fbb00102800d5855a337b862f604",
+      "payload_sha": "d39685a7727049239f0c5b2565b722d7cbbc9a2e",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-03.bin",
+      "expected_sha": "8ab5dfb6c911bdbc2ce878d392edd61aeca1d03f",
+      "payload_sha": "e8350ef592677c039c5de31ed195730c0ae1bdd6",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-04.bin",
+      "expected_sha": "8d2c3ed5fbb6fa5ee2782f0523f26986a4176cf2",
+      "payload_sha": "416af152477a885d0d24a406a9367ae6080ce727",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-05.bin",
+      "expected_sha": "b7d67f0449822c060704324bbfe41d7c8629ff7c",
+      "payload_sha": "b45b803271b9d34696e1dc22f4d43959e4d45dde",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-06.bin",
+      "expected_sha": "d365a6eaf8ff37e0a083cdce983aa438052f3dd9",
+      "payload_sha": "1d13e17d4373247671f26e097aee66f2a430f6cc",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-07.bin",
+      "expected_sha": "307cf8e850b0ecb425d27522d15d75b70467a93f",
+      "payload_sha": "8aa092b2a1fd8ba73e255848ab09898e45e7a9ea",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-08.bin",
+      "expected_sha": "0701943e4597adebe06e40ddb472cb221079febc",
+      "payload_sha": "a95fb4707fb55b3a2fc5612bef897eb950707ebc",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-09.bin",
+      "expected_sha": "8baf970d02153a193dbe3047aa2c337bce1fd6d8",
+      "payload_sha": "e27a0ac3afb28f703849c40f075c2922ff3d74fc",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    },
+    {
+      "path": "docs/data/u3-certificates/part-10.bin",
+      "expected_sha": "154a6b702fd76b0ba42faa6b44c8294e555d616a",
+      "payload_sha": "61070b5b0935a2d522319863dad455f9f895fb3c",
+      "reason": "GitHub connector base64 payload did not match tracked blob hash; excluded from worktree, preserved unchanged in Git index and remote tree."
+    }
+  ],
+  "upstream_workspace_rules": "/home/agent/workspace/AGENTS.md and /home/agent/workspace/rules/mathematics.md absent; /workspace equivalents absent.",
+  "publication_path": "GitHub Git data API authorized and writable. Ordinary git HTTPS/gh authentication unavailable; final delivery must use reviewed tree, commit, expected-head ref update, and ref read-back."
+}

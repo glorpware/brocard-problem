@@ -7,6 +7,13 @@ modulo primes (C3); prime gaps (C4).
 
 ## C5 Counting solutions
 
+The separate research manuscripts give independently AI-reviewed written
+polylogarithmic bounds: [Brown indices, C5.40–43](C-brown-index-count.md),
+[fixed polynomials, C5.44–46](C-polynomial-factorial-count.md), and
+[refinements, C5.48–49](C-brown-packing-refinements.md).
+Their [finite checks, C5.47](C-brown-packing-checks.md) support the separate
+all-range proofs. C5.1 below remains the published literature benchmark.
+
 ### C5.1 Power-saving bound (published)
 
 Plain statement: Fix $P\in\mathbb Z[x]$ with degree at least two and a nonzero

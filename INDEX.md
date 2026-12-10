@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
-| computed | 151 |
+| derived | 261 |
+| computed | 152 |
 | heuristic | 530 |
 | conjecture | 13 |
 | refuted | 6 |
@@ -458,6 +458,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.6**](branches/C-analytic.md) Classification of solution pairs at index gaps two and four (`derived`)
     - [**C5.7**](branches/C-analytic.md) Dyadic signs of two factorial-square roots (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_dyadic_signs` (built)
     - [**C5.8**](branches/C-analytic.md) Uniform real logarithmic inequality from one billion (`formalized`) — Lean: `Brocard.Analytic.fixed_gap_log_margin` (built)
+    - [**C5.40**](branches/C-brown-index-count.md) Signed factorial-pair common-divisor square (`derived`) — Lean: `Brocard.Analytic.factorial_pair_gcd_core_nonzero` (built)
+    - [**C5.41**](branches/C-brown-index-count.md) Sharp weighted sign packing with an aligned coordinate (`derived`)
+    - [**C5.42**](branches/C-brown-index-count.md) Uniform logarithmic Brown count in factorial windows (`derived`)
+    - [**C5.43**](branches/C-brown-index-count.md) Unconditional polylogarithmic Brown-index count (`derived`)
+    - [**C5.44**](branches/C-polynomial-factorial-count.md) Multiplicity-weighted local roots with bounded bad-prime loss (`derived`)
+    - [**C5.45**](branches/C-polynomial-factorial-count.md) Eventual exclusion of fixed perfect-power polynomials (`derived`)
+    - [**C5.46**](branches/C-polynomial-factorial-count.md) Polylogarithmic indices for fixed polynomial-factorial equations (`derived`)
+    - [**C5.47**](branches/C-brown-packing-checks.md) Independent exact synthetic packing replay (`computed`)
+    - [**C5.48**](branches/C-brown-packing-refinements.md) Two-prime leading constant for Brown counting (`derived`)
+    - [**C5.49**](branches/C-brown-packing-refinements.md) Eventual exclusion when every polynomial root is multiple (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)
