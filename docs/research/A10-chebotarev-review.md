@@ -95,8 +95,9 @@ arithmetic and witness implication only. They do not imply GRH or Chebotarev.
 
 The pinned Lean 4.24.0 binary and Mathlib revision
 `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` were obtained in this environment.
-The initial parallel build stalled while loading Mathlib under the available
-resources. The source targets remain drafts until a successful full build and
+The initial parallel target build stalled while loading Mathlib under the available
+resources. The serial check below succeeded; the full project build and
+repository-wide audit were not completed in this run. The source targets remain drafts until a successful full build and
 axiom audit are recorded. A scoped Lean check is documented below. Reproduce the project gate with `uv run claims
 lean-verify`, and from `lean/` run `lake env lean AuditAll.lean` for all
 declarations, including private helpers. The parent workspace files named in
@@ -117,6 +118,16 @@ and `Quot.sound`:
 - `Brocard.LowerGap.lower_offset_excluded_of_prime`
 - `Brocard.LowerGap.no_close_lower_square_of_witnesses`
 - `Brocard.LowerGap.lower_square_full_index_of_witnesses`
+
+A second check then compiled **all 14 separate modules successfully**, using
+their original imports, a fresh temporary output directory, the pinned
+Mathlib cache, and Lean 4.24.0 with `-j1 -DautoImplicit=false -o`. The order
+is the one in the reproduction commands below. In a separate Lean process
+importing the two resulting target modules, all four axiom queries again
+reported exactly `[propext, Classical.choice, Quot.sound]`. Neither target
+needed a `sorry` or a new project axiom. The source files were checked at
+commit `0db04385a9b987826fb8b66e0fca26804d349274` (the final documentation
+update changes no Lean source).
 
 This scoped check does not establish that the full repository builds.
 The A10.45 argument assumes a simultaneous-prime witness property: it does

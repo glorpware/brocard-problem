@@ -77,7 +77,9 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
   prime witnesses; the other uses local prime powers and the existing P4
   classification. A fresh AI referee checked both proofs and reproduced the
   complete new certificate. These are conditional written deductions, not a
-  classification of all Brocard solutions. Neither proof uses abc.
+  classification of all Brocard solutions. Neither proof uses abc. Both auxiliary
+  Lean modules compiled with their 12 dependencies and passed scoped axiom
+  checks; their registry status remains draft pending the full project gate.
   [Prime-witness proof and evidence](branches/A-chebotarev-window.md)
   · [All-offset bound and second proof](docs/research/A10-grh-offset-bound.md)
   · [Evidence and hostile review](docs/research/A10-chebotarev-review.md)

@@ -401,7 +401,8 @@ GRH, Chebotarev, or the logarithmic estimates used in A10.41.
 
 Lean: `Brocard.ChebotarevWindow.cutoff_polynomial_certificate` in
 [ChebotarevCutoff.lean](../lean/Brocard/Arithmetic/ChebotarevCutoff.lean).
-The scoped Lean check passed; the full project build and audit are pending.
+The module compiled separately with the pinned toolchain and passed its
+scoped axiom audit. The full project build and audit remain pending.
 Proof-source status is `draft`, and claim status is `heuristic`.
 
 ### A10.45 The algebraic bridge with an explicit witness hypothesis
@@ -418,7 +419,8 @@ truth and does not formalize its deduction from GRH.
 
 Lean: `Brocard.LowerGap.lower_square_full_index_of_witnesses` in
 [LowerSquareChebotarev.lean](../lean/Brocard/Arithmetic/LowerSquareChebotarev.lean).
-The scoped Lean check passed; the full project build and audit are pending.
+The module compiled separately with the pinned toolchain and passed its
+scoped axiom audit. The full project build and audit remain pending.
 Proof-source status is `draft`, and claim status is `heuristic`.
 
 ### A10.46 An explicit GRH bound for every lower-square offset
