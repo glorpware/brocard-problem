@@ -434,3 +434,11 @@ N4.5–N4.7 (sums of two squares) remain outside this series.
 The research series is concluded here at the user's request; the
 [closing record](../docs/research-N4-final-2026-12-10.md) collects
 its deliverables and outstanding verification obligations.
+
+## Subsequent analytic supplement
+
+[N4.42–N4.44](N4-terminal-signature-supplement.md) record stronger
+uniform terminal character signatures, conductor separation across signs
+and at later lifts, and the fixed-depth prefix threshold. The closing
+record above is retained as a snapshot of the earlier research state.
+The supplement is independently unreviewed and adds no new scan.

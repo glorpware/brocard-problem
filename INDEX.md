@@ -9,7 +9,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | published | 6 |
 | derived | 36 |
 | computed | 31 |
-| heuristic | 346 |
+| heuristic | 349 |
 | conjecture | 7 |
 | refuted | 1 |
 | blocked | 21 |
@@ -652,6 +652,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.39**](branches/N4-structural-character-crt.md) Eventual fixed-block modulus dominance and first-level core complexity (`heuristic`)
     - [**N4.40**](branches/N4-structural-character-crt.md) Exact reciprocity, core CRT and terminal code scan through 3000 (`computed`)
     - [**N4.41**](branches/N4-structural-character-crt.md) Small-side inequality for two-way CRT (Lean draft) (`heuristic`) — Lean: `Brocard.CharacterCoreCRT.small_side` (draft)
+    - [**N4.42**](branches/N4-terminal-signature-supplement.md) Uniform terminal character signatures in moving power-of-two progressions (`heuristic`)
+    - [**N4.43**](branches/N4-terminal-signature-supplement.md) Signed core separation and later-level kernel conductor bounds (`heuristic`)
+    - [**N4.44**](branches/N4-terminal-signature-supplement.md) Fixed-depth modulus prefix threshold for two-way CRT (`heuristic`)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

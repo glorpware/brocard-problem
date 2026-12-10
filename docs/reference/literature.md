@@ -356,3 +356,15 @@ For task 14 (E1.6):
 - P. X. Gallagher (1970), *A large sieve density estimate near sigma=1*, Invent. Math. 11, 329–339, [DOI](https://doi.org/10.1007/BF01403187). Original bibliographic record located; original full text not read.
 - B8.23: previously derived fixed-modulus valuation mass, inherited in N4.39 with fixed parameters. N4.38 is elementary two-way CRT; related B8.19–B8.28 inspected, no novelty asserted.
 - Online [Lean Nat multiplication-order declarations](https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html): auxiliary N4.41 remains an unbuilt draft.
+
+### Inputs for N4 terminal-signature supplement (2026-12-10)
+
+- H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory III*,
+  author-hosted draft, Theorem 28.19 (Gallagher), printed pp. 229–230.
+  [PDF](https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf#page=237).
+  The full theorem including its continued exceptional-zero bound was inspected
+  in text and page images. N4.42 derives the simultaneous signature result
+  using character orthogonality and the aggregate error bound.
+- Ma Yicen, [arXiv:2609.37460](https://arxiv.org/abs/2609.37460),
+  Theorem 1.1 and full HTML proof inspected again; PDF inaccessible. N4.44
+  uses the existing independently AI-reviewed B8.23 fixed-parameter mass deduction.

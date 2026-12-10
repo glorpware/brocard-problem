@@ -48,6 +48,15 @@ for verification scope and reproduction commands.
 
 ## State
 
+- **Uniform terminal signatures (N4.42–N4.44).** Gallagher's aggregate
+  prime-character estimate yields simultaneous signatures in a moving
+  power-of-two progression, including control of a possible exceptional
+  zero. Signed core differences and nonzero later-stage kernel words
+  obey conductor separation; fixed-depth free-block CRT completion
+  uses a prefix cutoff exponent above 1/(2(2^k-1)).
+  These written deductions await independent review.
+  [Supplement](branches/N4-terminal-signature-supplement.md)
+
 - **Final N4 structural/CRT continuation (N4.36–N4.41).** Reciprocity gives
   a deterministic projected rank bound; terminal quadratic characters give a
   small-conductor kernel obstruction. For any signed first-level core, a fixed

@@ -234,6 +234,11 @@ Lean: `Brocard.NormRay.rational_midpoint_iff`.
   only the trivial congruence candidate survives at every n=8..3000.
   N4.41 is an unbuilt Lean draft. [Structural continuation](N4-structural-character-crt.md).
   [Final research record](../docs/research-N4-final-2026-12-10.md).
+- N4.42–N4.44 (heuristic; written proofs awaiting independent review):
+  uniform terminal-prime signatures in moving power-of-two progressions,
+  conductor separation across both signs and at subsequent lifts, refined
+  self-orthogonal code constraints, and fixed-depth prefix modulus dominance.
+  [Structural supplement](N4-terminal-signature-supplement.md).
 - N4.5 (unreviewed): which powers of n! are hypotenuses squared.
 - N4.6 (heuristic, scripts removed 2026-12-07), N4.7: for a random point on x² + y² =
   (n!)², the direction and the size of the reduced triangle become independent.

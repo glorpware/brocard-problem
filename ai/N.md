@@ -13,5 +13,6 @@ h N4.19-.20,.22 signed dyadic depth and gcd-adaptive small-gap certificates; C .
 h N4.25-.28 sign-preserving character/dyadic MITM and size filters; C .29 dual scan4..1200 leaves4,5,7; .30 Lean draft. ai/N4.md
 h N4.31-.33 multilevel signed character lifting; C .34 complete dyadic survivors4,5,7 through2000, maxcores2; .35 Lean draft; ai/N4.md
 h N4.36-.39 reciprocity rank, small conductor bound, two-way residual CRT, eventual O*(2^q); C .40 dual4..3000,3378 cores, only trivial for8..3000; .41 Lean draft. Final record docs/research-N4-final-2026-12-10.md
+h N4.42-.44 uniform Gallagher terminal signatures with moving 2^k modulus, cross-sign and lifted kernel conductor separation, fixed-depth CRT threshold; ai/N4.md
 blocked: G19 norm field forgets integrality
 todo: referee N1.9-.11 (rest on H1.11,H1.12,M3.4,M1.9)

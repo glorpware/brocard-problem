@@ -714,6 +714,9 @@ INSERT INTO "claims" VALUES('N4.38',38,'Two-way residual CRT reconstructs at mos
 INSERT INTO "claims" VALUES('N4.39',39,'Eventual fixed-block modulus dominance and first-level core complexity','heuristic','Using B8.23 fixed-band valuation mass, log(V_even)=(1/2+o(1))*log H and V<=V_even. Thus (H/V)²>V eventually. For every fixed 1/2<alpha<=1 the fixed-block prefix through n^alpha also has m²>V eventually. N4.38 then gives a complete Brocard decision algorithm with time O*(2^q) for first-level projected nullity q, independent of the free-subset dimension; no uniform subexponential rank theorem or unrestricted exclusion follows.','N4-structural-character-crt.md',NULL,NULL,NULL,'Written proof; independent hostile-referee review unavailable.');
 INSERT INTO "claims" VALUES('N4.40',40,'Exact reciprocity, core CRT and terminal code scan through 3000','computed','Every n=4..3000: two exact core constructions and CRT residue reconstructions agree for 3378 signed cores, 462913 odd-exponent column occurrences. Fixed envelope V_even³<H² for all; the least fixed prefix modulus m<V at 2766 indices. 3003 unitary congruence candidates including trivial D=1; for 8..3000 only the trivial assignment. Actual gaps give (4,5),(5,11),(7,71). Brute 252 free assignments through 50; 1866 synthetic signed tests, including 1210 with m<=V and 13 two-candidate cases. 221621 nonzero exploratory terminal-code words checked by Walsh transform and XOR. q=0 at 2987 indices, q=1 at 10 (last 474). Five focused tests and byte-identical smoke prefix passed. Finite results only.','N4-structural-character-crt.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.41',41,'Small-side inequality for two-way CRT (Lean draft)','heuristic','For natural u,v,m, u*v<m*m implies u<m or v<m. Auxiliary scalar size implication only.','N4-structural-character-crt.md','Brocard/Side/CharacterCoreCRT.lean','Brocard.CharacterCoreCRT.small_side','draft','Pinned Lean toolchain unavailable; unbuilt and unaudited.');
+INSERT INTO "claims" VALUES('N4.42',42,'Uniform terminal character signatures in moving power-of-two progressions','heuristic','For fixed epsilon in (0,1/4) there is delta>0 with Q=floor(n^delta). Uniformly for m=2^k and odd squarefree d>1 with max(4,m)d<=Q, primes n/2<p<=n, p=1 mod m have nonresidue log mass for (d/p) at least (1-2 epsilon)(theta(n)-theta(n/2))/(2 phi(m)). A possible exceptional real zero strengthens this inequality. Aggregate Fourier inversion gives simultaneous small-prefix signatures, with at most one exceptional direction.','N4-terminal-signature-supplement.md',NULL,NULL,NULL,'Written argument; independent hostile review not run. No effective cutoff asserted.');
+INSERT INTO "claims" VALUES('N4.43',43,'Signed core separation and later-level kernel conductor bounds','heuristic','With Q as in N4.42, distinct signed first-level projected cores differ on a prime support product d with 4d>Q, even across opposite signs. At lifting level k>=2 every nonzero projected kernel word has 2^k d>Q. Small-prime column sets inside the conductor budget are independent; combining with reciprocity bounds the first nullity by |O_1|-|S|+floor(|O_3|/2) for independent S subset O_1 with the mod-4 row. The self-orthogonal projection also admits two disjoint information sets.','N4-terminal-signature-supplement.md',NULL,NULL,NULL,'Written argument; independent hostile review not run. No effective cutoff asserted.');
+INSERT INTO "claims" VALUES('N4.44',44,'Fixed-depth modulus prefix threshold for two-way CRT','heuristic','Using B8.23, after fixed k>=1 lifting stages the free product V has log V <= (2^-k+o(1))log H. The product M_alpha of fixed blocks at p<=n^alpha has log M_alpha >= (alpha(1-2^-k)+o(1))log H. Thus M_alpha^2>V eventually for fixed alpha>1/(2(2^k-1)); N4.38 then gives at most two completions per reached core. No uniformity for growing k is asserted.','N4-terminal-signature-supplement.md',NULL,NULL,NULL,'Written argument; independent hostile review not run. No effective cutoff asserted.');
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1324,6 +1327,14 @@ INSERT INTO "dependencies" VALUES('N4.39','N4.38');
 INSERT INTO "dependencies" VALUES('N4.39','B8.23');
 INSERT INTO "dependencies" VALUES('N4.40','N4.36');
 INSERT INTO "dependencies" VALUES('N4.40','N4.38');
+INSERT INTO "dependencies" VALUES('N4.42','N4.37');
+INSERT INTO "dependencies" VALUES('N4.43','N4.42');
+INSERT INTO "dependencies" VALUES('N4.43','N4.36');
+INSERT INTO "dependencies" VALUES('N4.43','N4.32');
+INSERT INTO "dependencies" VALUES('N4.44','N4.32');
+INSERT INTO "dependencies" VALUES('N4.44','N4.38');
+INSERT INTO "dependencies" VALUES('N4.44','N4.39');
+INSERT INTO "dependencies" VALUES('N4.44','B8.23');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1775,4 +1786,6 @@ INSERT INTO "sources" VALUES(987,'N4.40','script','scripts/side/character_core_c
 INSERT INTO "sources" VALUES(988,'N4.40','script','tests/test_character_core_crt.py','Five passing tests; standalone source hash matches committed blob',1);
 INSERT INTO "sources" VALUES(989,'N4.41','script','lean/Brocard/Side/CharacterCoreCRT.lean','Auxiliary draft only, unbuilt and unaudited',1);
 INSERT INTO "sources" VALUES(990,'N4.41','web','Lean Nat.mul_le_mul https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html','Multiplication monotonicity declaration; pinned toolchain not run',1);
+INSERT INTO "sources" VALUES(991,'N4.42','paper','H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory III, author-hosted draft https://personal.science.psu.edu/rcv4/571s25/Vol3.pdf#page=237','Theorem 28.19 (Gallagher), printed pp.229-230; entire theorem and continued exceptional-case bound inspected in text and page images',1);
+INSERT INTO "sources" VALUES(992,'N4.44','paper','Ma Yicen, arXiv:2609.37460 https://arxiv.org/abs/2609.37460','Theorem 1.1 and full HTML proof inspected; PDF inaccessible; fixed-parameter mass deduction uses existing reviewed B8.23',1);
 COMMIT;
