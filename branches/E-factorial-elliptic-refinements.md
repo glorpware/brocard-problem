@@ -1,5 +1,10 @@
 # E6 continuation — Effective heights, persistent deficits, and complex multiplication
 
+**Final handoff:** [E6 closure](../docs/research/E6-finalization.md) links the
+registered results, subsequent unreviewed drafts, replayed finite certificates,
+and remaining verification obligations. No draft status is promoted by that
+handoff.
+
 This continues [E6.1–E6.6](E-factorial-elliptic-denominators.md) from commit
 8725131. All conclusions below are unconditional: neither abc nor GRH is
 assumed. The full parametrization still uses the recorded Mordell–Weil group

@@ -1,0 +1,174 @@
+"""Independent bounded arithmetic replay of E6 depth and torsion certificates."""
+import hashlib, json, math
+from fractions import Fraction as F
+from functools import cache
+from sympy import primerange
+
+# Method A: projective differential addition; x(mQ)=X/Z.
+def xmul(m, M):
+    def dbl(P):
+        X,Z=P; A=X*X%M; B=36*Z*Z%M
+        return (pow(A+B,2,M), 4*X*Z*(A-B)%M)
+    def plus(P,Q):
+        X,Z=P; Y,W=Q
+        return (4*pow(X*Y+36*Z*W,2,M)%M,25*pow(X*W-Y*Z,2,M)%M)
+    A=(1,0); B=(25%M,4%M)
+    for j in range(m.bit_length()-1,-1,-1):
+        C=plus(A,B)
+        if (m>>j)&1: A,B=C,dbl(B)
+        else: A,B=dbl(A),C
+    return A
+
+# Method B: normalized division polynomials at x=25/4, 2y=-35/4.
+def psi(m,M):
+    x=25*pow(4,-1,M)%M; y=-35*pow(4,-1,M)%M; c=pow(y,4,M)
+    v={0:0,1:1,2:1,3:(3*x**4-216*x*x-1296)%M,4:2*(x**6-180*x**4-6480*x*x+46656)%M}
+    @cache
+    def f(n):
+        if n<5:return v[n]
+        j=n//2
+        a,b,d,e=f(j-1),f(j),f(j+1),f(j+2)
+        if n%2:
+            t=e*b**3; z=a*d**3
+            return ((t*c-z) if j%2==0 else (t-z*c))%M
+        return b*(e*a*a-f(j-2)*d*d)%M
+    return f(m)*(y if m%2==0 else 1)%M
+
+def vp(x,p):
+    if x==0: raise ValueError('zero valuation')
+    e=0
+    while x%p==0:x//=p;e+=1
+    return e
+
+def candidate_orders(p):
+    if p%4==3:return [(p+1)//4]
+    # Only called for split primes. Cornacchia: choose sqrt(-1) via Euler criterion.
+    a=2
+    while pow(a,(p-1)//2,p)!=p-1:a+=1
+    u=pow(a,(p-1)//4,p)
+    x,y=p,u
+    while y*y>p:x,y=y,x%y
+    z=math.isqrt(p-y*y)
+    assert y*y+z*z==p
+    odd=y if y%2 else z
+    return [(p+1-2*odd)//4,(p+1+2*odd)//4]
+
+def depth(p):
+    if p in (2,3,5,7):return (1,{2:1,3:3,5:2,7:2}[p])
+    for m in candidate_orders(p):
+        assert 0<m<p
+        a,z=xmul(m,p**3); w=psi(m,p**2)
+        assert (z%p==0)==(w%p==0)
+        if w%p:continue
+        t=2
+        while not w:
+            assert z==0;t+=1;a,z=xmul(m,p**(2*t-1));w=psi(m,p**t)
+        d=vp(w,p);assert d>=1 and vp(z,p)==2*d and a%p!=0
+        return d,m
+    raise ValueError(p)
+
+def rank(p,m):
+    factors=[]; z=m;q=2
+    while q*q<=z:
+        if z%q==0:
+            factors.append(q)
+            while z%q==0:z//=q
+        q+=1
+    if z>1:factors.append(z)
+    for q in factors:
+        while m%q==0:
+            a=xmul(m//q,p)[1]==0;b=psi(m//q,p)==0
+            assert a==b
+            if not a:break
+            m//=q
+    return m
+
+def add(P,Q,p=None):
+    if P is None:return Q
+    if Q is None:return P
+    x,y=P;u,v=Q
+    if p is None:
+        if x==u and y==-v:return None
+        t=(3*x*x-36)/(2*y) if P==Q else (v-y)/(u-x)
+        X=t*t-x-u;return X,t*(x-X)-y
+    if x==u and (y+v)%p==0:return None
+    a,b=(3*x*x-36,2*y) if P==Q else (v-y,u-x)
+    t=a*pow(b,-1,p)%p; X=(t*t-x-u)%p
+    return X,(t*(x-X)-y)%p
+
+def mul(P,m,p):
+    T=None
+    for j in range(m.bit_length()-1,-1,-1):
+        T=add(T,T,p)
+        if m>>j&1:T=add(T,P,p)
+    return T
+
+def local_table(ps):
+    rows=[]; norms=[]
+    for p in ps:
+        if p in (2,3):rows.append([p,1 if p==2 else 3,1,None]);continue
+        Q=(25*pow(4,-1,p)%p,-35*pow(8,-1,p)%p)
+        l,m=depth(p); r=rank(p,m) if p>=11 else 2
+        # Entire cyclic subgroup: independent of scalar factor stripping.
+        T=None; orbit={None}; j=0
+        while True:
+            T=add(T,Q,p);j+=1
+            if T is None:break
+            assert T not in orbit;orbit.add(T)
+        assert j==r
+        slot=None
+        if r%2==0:
+            x,y=mul(Q,r//2,p);assert y==0
+            slot={0:'a',6%p:'c',(-6)%p:'d'}[x]
+        assert slot!='a' or p%4==1
+        if p%4==1:
+            a=next(a for a in range(2,p) if pow(a,(p-1)//2,p)==p-1); i=pow(a,(p-1)//4,p)
+            J=(-Q[0]%p,i*Q[1]%p); U=J; g=1
+            while U not in orbit:U=add(U,J,p);g+=1;assert g<=r
+            assert r%g==0 and r*g<p
+            if slot=='a':assert (r//2)%g==0
+            norms.append([p,r,r*g,slot])
+        rows.append([p,r,l,slot])
+    return rows,norms
+
+def jsonhash(obj):return hashlib.sha256(json.dumps(obj,separators=(',',':')).encode()).hexdigest()
+
+def rational_checks(rows):
+    Q=(F(25,4),F(-35,8)); T=None; vals={}; count=trans=doubles=0
+    for r in range(1,65):
+        T=add(T,Q);x,y=T;a,b=math.isqrt(x.numerator),math.isqrt(x.denominator)
+        c=math.isqrt(a*a-6*b*b);d=math.isqrt(a*a+6*b*b)
+        assert x==F(a*a,b*b) and c*c==a*a-6*b*b and d*d==a*a+6*b*b and abs(y)==F(a*c*d,b**3)
+        z=[a,b,c,d]; assert all(math.gcd(x,y)==1 for i,x in enumerate(z) for y in z[i+1:])
+        vals[r]=z
+        for p,rho,lam,slot in rows:
+            if p>1000:break
+            pred=dict.fromkeys('abcd',0)
+            if p==2:pred['b']=1+vp(r,2)
+            elif p==3:pred['b']=vp(r,3)
+            elif r%rho==0:pred['b']=lam+vp(r//rho,p)
+            elif 2*r%rho==0:pred[slot]=lam+vp(2*r//rho,p)
+            assert [pred[f] for f in 'abcd']==[vp(v,p) for v in z];count+=4
+        for e,w in [(0,F(-36*b*b,a*a)),(6,F(6*d*d,c*c)),(-6,F(-6*c*c,d*d))]:
+            assert add(T,(F(e),F(0)))[0]==w;trans+=1
+    for r in range(1,33):
+        assert vals[2*r][1]==2*math.prod(vals[r]);doubles+=1
+    return count,trans,doubles
+
+if __name__=='__main__':
+    ps=list(map(int,primerange(1,1000001))); assert len(ps)==78498
+    digest=hashlib.sha256(); exceptions=[]; counts=[0,0,0]
+    for p in ps:
+        lam,m=depth(p);digest.update(f'{p},{lam}\n'.encode());counts[0 if p<11 else 1 if p%4==1 else 2]+=1
+        if lam>1:exceptions.append([p,rank(p,m),lam,m])
+    assert exceptions==[[211,53,2,53]] and digest.hexdigest()=='e7cb95415dba8395dabf1e48e537266544c39482b9d10fcaaf0ee68cf4e02be4'
+    print('DEPTH',len(ps),counts,exceptions,digest.hexdigest(),flush=True)
+    rows,norms=local_table([p for p in ps if p<=10000]);
+    assert jsonhash(rows)=='9c20d2b51210375336b6a8136b787dd90b01d3abf283923dac10aa8644c7180d'; assert jsonhash(norms)=='8bb6b86b893556fdbe32c116a978451e5ee88dd5d3d2780f71d3a3d8048da6bc'
+    print('TORSION',len(rows)-2,len(norms),jsonhash(rows),jsonhash(norms),flush=True)
+    print('RATIONAL',rational_checks(rows),flush=True)
+    for n in range(4,100001):
+        s=n-n.bit_count()-1;h=n.bit_length()-2;assert s>h
+        e=(s-h)*(s+h+3)//2
+        if n<=1000:assert e==sum(i+1 for i in range(h+1,s+1))
+    print('LAYER ARITHMETIC',100000-4+1,'indices',flush=True)

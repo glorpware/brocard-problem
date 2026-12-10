@@ -1,5 +1,10 @@
 # E6 — Constructive factorial divisibility on the coupled-square curve
 
+**Final handoff:** [E6 closure](../docs/research/E6-finalization.md) links the
+registered results, subsequent unreviewed drafts, replayed finite certificates,
+and remaining verification obligations. No draft status is promoted by that
+handoff.
+
 **Continuation:** [E6.7–E6.11](E-factorial-elliptic-refinements.md) give explicit
 height constants and an onset, identify the least-height tuple at every index,
 prove the permanent correction at 211, extend the finite local data to 100,000,

@@ -62,6 +62,14 @@ for verification scope and reproduction commands.
   [Initial results](branches/E-factorial-elliptic-denominators.md)
   · [Refinements and proofs](branches/E-factorial-elliptic-refinements.md)
   · [Verification scope](docs/research-e6-continuation-audit.md)
+  · [Final E6 handoff](docs/research/E6-finalization.md)
+
+  Two further research drafts extend the local depth scan through one million
+  and propose an exact perfect-power obstruction, torsion-resolved primitive
+  mass estimates, and large-prime consequences. A separate arithmetic replay
+  reproduced their certificates. These drafts are not registered as derived
+  or formalized claims; independent proof review and full project validation
+  remain outstanding. The handoff links the proofs, code, and certificates.
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift
