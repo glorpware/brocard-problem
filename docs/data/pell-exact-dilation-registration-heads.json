@@ -1,0 +1,45 @@
+{
+  "base": "1b9187c444631a7887f18b80a284ffe490832830",
+  "checked_before_registration": true,
+  "proposed_claims": [
+    "A6.64",
+    "A6.65",
+    "A6.66",
+    "A6.67",
+    "A6.68",
+    "A6.69"
+  ],
+  "base_claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a",
+  "branches": [
+    {
+      "branch": "main",
+      "head": "1b9187c444631a7887f18b80a284ffe490832830",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "head": "c550d9e391b166875ad4e4295f4cfa1f9955a0f4",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a"
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "head": "76d4280586a68d0fa9f7f6db9ba477dda162791e",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a"
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "head": "600d7ce39638eaccbcd7298ff8de709f8b3fabd3",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a"
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "head": "9408f127e160900f34eba5c8c2eec0252bc7c07d",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a"
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "head": "a60ebea8e7c1b6d34a16c620b594b56a87add36b",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a"
+    }
+  ]
+}

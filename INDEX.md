@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 308 |
 | published | 15 |
-| derived | 252 |
-| computed | 151 |
+| derived | 257 |
+| computed | 152 |
 | heuristic | 530 |
 | conjecture | 13 |
 | refuted | 6 |
@@ -107,6 +107,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.61**](branches/A-pell-padic-plateaus.md) CRT compression of Bernoulli polynomial and measure sums (`heuristic`)
     - [**A6.62**](branches/A-pell-padic-plateaus.md) Independent finite p-adic residue census through factorial index fifty-five (`computed`)
     - [**A6.63**](branches/A-pell-padic-plateaus.md) Joint dyadic-triadic and exact negative valuation certificates (`heuristic`)
+    - [**A6.64**](branches/A-pell-exact-dilation-spectrum.md) Exact gcd spectrum and complete coprime Pell dilation criterion (`derived`)
+    - [**A6.65**](branches/A-pell-exact-dilation-spectrum.md) Full factorial-prime valuation law and the sharp triadic exception (`derived`)
+    - [**A6.66**](branches/A-pell-exact-dilation-spectrum.md) Terminal-prime completion of the exact Pell and adjacent class tests (`derived`)
+    - [**A6.67**](branches/A-pell-exact-dilation-spectrum.md) Complete factorial-smooth conductor profile and redundancy of deeper tests (`derived`)
+    - [**A6.68**](branches/A-pell-exact-dilation-spectrum.md) Unique factorial block assignment and exact dilation counts (`derived`)
+    - [**A6.69**](branches/A-pell-exact-dilation-spectrum.md) Independent exact Pell dilation census through 55 (`computed`)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)

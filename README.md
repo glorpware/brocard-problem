@@ -66,6 +66,20 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Exact Pell dilation spectrum and conductor limits (A6.64–A6.69).**
+  A complete criterion decides whether a factorial admits any square dilation
+  preserving all internal prime valuations. For `n>=5`, the narrow class-number
+  ratio at every further conductor using primes at most `n` is exactly
+  `H(sd)/H(s)=gcd(d,B)`, where `B` is the fundamental coefficient in
+  `Z[sqrt(n!)]`. Once the immediate ratios are one, all deeper ratios are one;
+  this closes that proposed deepening route. The exception at `n=4` is explicit.
+  Independent AI review checked the proofs, and two computations agree through
+  55, including five terminal-prime obstructions missed by positive depths.
+  The compatible case still requires `B=1` for Brocard; the Lean auxiliary
+  source is an unbuilt draft.
+  [Statements, proofs and reproduction](branches/A-pell-exact-dilation-spectrum.md)
+
+
 - **Pell plateau exploration closeout (A6.40–63).** The final handoff
   consolidates the independently counted real and imaginary class-number
   families, exact valuation obstructions and general ramified towers.
