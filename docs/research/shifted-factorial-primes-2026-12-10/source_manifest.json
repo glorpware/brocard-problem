@@ -1,0 +1,57 @@
+{
+  "repository": "https://github.com/glorpware/brocard-problem",
+  "date": "2026-12-10",
+  "note": "Blob hashes of retrieved source files; not a full repository audit.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "d73a1e4f33f55a822b59a9b8d3edeb8c2e216ccd",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/AGENTS.md"
+    },
+    {
+      "path": "docs/conditional-synthesis.md",
+      "blob_sha": "fc21607cee1451a0c1f98a3a2f10479b18126294",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/docs/conditional-synthesis.md"
+    },
+    {
+      "path": "docs/prescribed-smooth-neighbours.md",
+      "blob_sha": "ca5f4e8f7970e01920276da617be46e877cc0064",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/docs/prescribed-smooth-neighbours.md"
+    },
+    {
+      "path": "branches/E-two-prime-obstruction.md",
+      "blob_sha": "cf8c2a0ee939980b74ca54fb95374e1f8dbccb34",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/branches/E-two-prime-obstruction.md"
+    },
+    {
+      "path": "branches/A-arithmetic.md",
+      "blob_sha": "0cb51d82832f501e68fd5c2992409491e20ed841",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/branches/A-arithmetic.md"
+    },
+    {
+      "path": "branches/T-depth-allocation.md",
+      "blob_sha": "8e3681042fea045f857f8d9553ab867d465a662d",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/branches/T-depth-allocation.md"
+    },
+    {
+      "path": "branches/R-prime-prefix-roots.md",
+      "blob_sha": "9289ce5d9f8de0b2daf3d7269b2795d76456bb9b",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/branches/R-prime-prefix-roots.md"
+    },
+    {
+      "path": "branches/A-pell-order-witnesses.md",
+      "blob_sha": "473005287a4162d6828648db348443f83d49473e",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/branches/A-pell-order-witnesses.md"
+    },
+    {
+      "path": "branches/E-factorial-conductors.md",
+      "blob_sha": "5e05089c004c70b0bd9abf96f6e2c242b1ed964e",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/branches/E-factorial-conductors.md"
+    },
+    {
+      "path": "branches/E-conditional-abc.md",
+      "blob_sha": "a7904ad6016fb1f0b4ea4185b7937c73a70d0446",
+      "url": "https://github.com/glorpware/brocard-problem/blob/main/branches/E-conditional-abc.md"
+    }
+  ]
+}

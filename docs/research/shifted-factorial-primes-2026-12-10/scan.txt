@@ -1,0 +1,13 @@
+p<= 50000 n<= 10000 compared 121008174 entries
+all incidences 11504 repeated 7 odd distinct reflected pairs 1252 both simple 1250 one repeated 2 both repeated 0
+Wilson primes 3 non-Wilson odd primes 5129
+target incidences 4564 repeated 7
+offset 16 any 1238 simple 1234
+offset 64 any 1269 simple 1264
+offset 256 any 1366 simple 1361
+offset 1024 any 1615 simple 1609
+ratio 2 any 1892 simple 1889
+ratio 3 any 2727 simple 2721
+ratio 5 any 3111 simple 3106
+full range any 3700 simple 3695
+repeated pairs (n,p): (4,5) (5,11) (12,13) (23,47) (7,71) (562,563) (229,613)

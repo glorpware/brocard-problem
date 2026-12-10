@@ -1,0 +1,9 @@
+n,number_of_available_primes,minimum_blocks_per_neighbor_by_size,first_prime_prefix_reaching_size,largest_prime_among_largest_blocks_used,factorial_bits
+4,2,1,2,3,5
+5,3,1,3,5,7
+7,4,2,3,7,13
+10,4,2,3,3,22
+100,25,4,7,7,525
+1000,168,10,29,29,8530
+10000,1229,26,101,101,118459
+100000,9592,66,317,317,1516705

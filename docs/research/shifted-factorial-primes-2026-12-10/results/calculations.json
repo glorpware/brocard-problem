@@ -1,0 +1,312 @@
+{
+  "scope": "Finite exact arithmetic; no global exclusion and no novelty claim.",
+  "support_capacity": [
+    {
+      "n": 4,
+      "number_of_available_primes": 2,
+      "minimum_blocks_per_neighbor_by_size": 1,
+      "first_prime_prefix_reaching_size": 2,
+      "largest_prime_among_largest_blocks_used": 3,
+      "factorial_bits": 5
+    },
+    {
+      "n": 5,
+      "number_of_available_primes": 3,
+      "minimum_blocks_per_neighbor_by_size": 1,
+      "first_prime_prefix_reaching_size": 3,
+      "largest_prime_among_largest_blocks_used": 5,
+      "factorial_bits": 7
+    },
+    {
+      "n": 7,
+      "number_of_available_primes": 4,
+      "minimum_blocks_per_neighbor_by_size": 2,
+      "first_prime_prefix_reaching_size": 3,
+      "largest_prime_among_largest_blocks_used": 7,
+      "factorial_bits": 13
+    },
+    {
+      "n": 10,
+      "number_of_available_primes": 4,
+      "minimum_blocks_per_neighbor_by_size": 2,
+      "first_prime_prefix_reaching_size": 3,
+      "largest_prime_among_largest_blocks_used": 3,
+      "factorial_bits": 22
+    },
+    {
+      "n": 100,
+      "number_of_available_primes": 25,
+      "minimum_blocks_per_neighbor_by_size": 4,
+      "first_prime_prefix_reaching_size": 7,
+      "largest_prime_among_largest_blocks_used": 7,
+      "factorial_bits": 525
+    },
+    {
+      "n": 1000,
+      "number_of_available_primes": 168,
+      "minimum_blocks_per_neighbor_by_size": 10,
+      "first_prime_prefix_reaching_size": 29,
+      "largest_prime_among_largest_blocks_used": 29,
+      "factorial_bits": 8530
+    },
+    {
+      "n": 10000,
+      "number_of_available_primes": 1229,
+      "minimum_blocks_per_neighbor_by_size": 26,
+      "first_prime_prefix_reaching_size": 101,
+      "largest_prime_among_largest_blocks_used": 101,
+      "factorial_bits": 118459
+    },
+    {
+      "n": 100000,
+      "number_of_available_primes": 9592,
+      "minimum_blocks_per_neighbor_by_size": 66,
+      "first_prime_prefix_reaching_size": 317,
+      "largest_prime_among_largest_blocks_used": 317,
+      "factorial_bits": 1516705
+    }
+  ],
+  "modular_witness_replays": [
+    {
+      "n": 99888,
+      "first_prime": 99901,
+      "first_witness": 100103,
+      "offset": 215,
+      "earlier_positive_tests": 14,
+      "tests": [
+        {
+          "prime": 99901,
+          "offset": 13,
+          "residue": 96293,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 99907,
+          "offset": 19,
+          "residue": 80446,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 99923,
+          "offset": 35,
+          "residue": 33831,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 99929,
+          "offset": 41,
+          "residue": 16365,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 99961,
+          "offset": 73,
+          "residue": 26413,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 99971,
+          "offset": 83,
+          "residue": 23110,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 99989,
+          "offset": 101,
+          "residue": 49591,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 99991,
+          "offset": 103,
+          "residue": 64412,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 100003,
+          "offset": 115,
+          "residue": 91910,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 100019,
+          "offset": 131,
+          "residue": 43358,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 100043,
+          "offset": 155,
+          "residue": 77969,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 100049,
+          "offset": 161,
+          "residue": 16177,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 100057,
+          "offset": 169,
+          "residue": 2714,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 100069,
+          "offset": 181,
+          "residue": 9254,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 100103,
+          "offset": 215,
+          "residue": 5713,
+          "legendre_symbol": -1
+        }
+      ]
+    },
+    {
+      "n": 462915,
+      "first_prime": 462937,
+      "first_witness": 463181,
+      "offset": 266,
+      "earlier_positive_tests": 10,
+      "tests": [
+        {
+          "prime": 462937,
+          "offset": 22,
+          "residue": 438286,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 462947,
+          "offset": 32,
+          "residue": 75359,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 462953,
+          "offset": 38,
+          "residue": 200708,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 462983,
+          "offset": 68,
+          "residue": 331058,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 463003,
+          "offset": 88,
+          "residue": 434332,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 463031,
+          "offset": 116,
+          "residue": 316705,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 463033,
+          "offset": 118,
+          "residue": 461560,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 463093,
+          "offset": 178,
+          "residue": 347611,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 463103,
+          "offset": 188,
+          "residue": 356812,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 463157,
+          "offset": 242,
+          "residue": 111251,
+          "legendre_symbol": 1
+        },
+        {
+          "prime": 463181,
+          "offset": 266,
+          "residue": 17390,
+          "legendre_symbol": -1
+        }
+      ]
+    }
+  ],
+  "local_squares": {
+    "n_range": [
+      4,
+      40
+    ],
+    "power": 8,
+    "successful_prime_power_checks": 292,
+    "n9_examples": [
+      {
+        "prime": 2,
+        "modulus": 256,
+        "root": 63
+      },
+      {
+        "prime": 3,
+        "modulus": 6561,
+        "root": 4294
+      },
+      {
+        "prime": 5,
+        "modulus": 390625,
+        "root": 280391
+      },
+      {
+        "prime": 7,
+        "modulus": 5764801,
+        "root": 1624246
+      }
+    ],
+    "n9_external_witness": {
+      "prime": 11,
+      "residue": 2
+    }
+  },
+  "arithmetic_examples": {
+    "n7_factorization": "7!/4 = 2^2 * 3^2 * 5 * 7 = 35 * 36",
+    "n12_factorization": {
+      "13": 2,
+      "2834329": 1
+    },
+    "n8_relaxed_pair": [
+      224,
+      225
+    ],
+    "n10_pell_certificate": {
+      "D": 7,
+      "unit": [
+        8,
+        3
+      ],
+      "height_index_bound": 4,
+      "orders_mod16_mod9": [
+        2,
+        3
+      ],
+      "joint_order": 6
+    }
+  },
+  "conditional_depth_frontier": {
+    "weight_two": 0.6931471805599453,
+    "weight_three": 0.5493061443340549,
+    "full_weight": 1.2424533248940002,
+    "beta_threshold_when_alpha_one": 0.5586189461107599,
+    "alpha_threshold_when_beta_one": 0.6502137905283852,
+    "equal_depth_threshold": 0.8048592087636893,
+    "logical_status": "Under abc; strict inequality excludes only for sufficiently large n."
+  }
+}
