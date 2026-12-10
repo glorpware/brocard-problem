@@ -1,0 +1,68 @@
+{
+  "checks": {
+    "decay_above_35_over_12": true,
+    "first_exponent_equals_minus_31_over_20000": true,
+    "height_below_6_over_25": true,
+    "initial_conservative_budget_fails": true,
+    "prefactor_below_29_over_20": true,
+    "rank_log_below_1_over_1000": true,
+    "root_lower_above_499_over_1000": true,
+    "second_exponent_equals_minus_3_over_5000": true
+  },
+  "schema": "pade-triple-budget-v1",
+  "scope": "Finite rational arithmetic in the exponent-64 written proof. No factorial enumeration or Lean build. The positive initial budget only rejects that conservative parameter envelope, not the theorem or a potentially sharper analysis of the original degree choice.",
+  "values": {
+    "decay": [
+      2101,
+      720
+    ],
+    "decay_slack": [
+      1,
+      720
+    ],
+    "first_exponent": [
+      -31,
+      20000
+    ],
+    "height": [
+      12398599,
+      51840000
+    ],
+    "height_slack": [
+      43001,
+      51840000
+    ],
+    "initial_degree_second_exponent": [
+      19,
+      5000
+    ],
+    "prefactor": [
+      1443,
+      1000
+    ],
+    "prefactor_slack": [
+      7,
+      1000
+    ],
+    "rank_log_bound": [
+      67,
+      288000
+    ],
+    "rank_log_slack": [
+      221,
+      288000
+    ],
+    "root_lower": [
+      575,
+      1152
+    ],
+    "root_lower_slack": [
+      19,
+      144000
+    ],
+    "second_exponent": [
+      -3,
+      5000
+    ]
+  }
+}
