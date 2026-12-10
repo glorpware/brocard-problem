@@ -1,4 +1,4 @@
-# T4 — Simultaneous binary and ternary depth on a two-prime neighbour
+# T4 — Five-prime classification and bounds on smooth neighbours
 
 Research date: 10 December 2026. This branch addresses the five-prime same-side
 arrangement left open by T1.21. Its mathematical inputs, finite computation and
@@ -39,13 +39,19 @@ excluded all five-prime cases only through index 401.
 | No pair with at most five supporting primes for `9<=n<=100000` | T4.1–T4.3 and the explicitly listed prior classifications, T4.4 |
 | The displayed three-versus-two same-side arrangement requires `n<1000000` | Published simultaneous `m`-adic logarithm theorem, with exponent normalization, T4.5 |
 | Smaller index bounds when one member has two prime factors and the other has arbitrary support | Conditional on the announced hypothesis E1.43 at `j=0`, using Chim (2025), T4.6 |
+| Binary certificate for all 3,080,771,760 pairs of primes through one million | Independent exact sweeps, T4.7 |
+| Mixed case at every index from 9 | Two proofs, T4.8 |
+| Individual prime-power bound for a neighbour of $2^i3^j$ | Local determinant, T4.9 |
+| **At most five supporting primes, either allocation, arbitrary height** | **Exactly the indices 4 through 8**, T4.10 |
+| Growing prime count on the opposite member | Weighted determinant, T4.11 |
+| Two-prime opposite member for $n\ge304$ | At least seven primes in the union, T4.12 |
+| Height of $2^i3^j$ when its neighbour is smooth | Unrestricted opposite support, T4.13 |
 
-The new unconditional finite range therefore closes the specified mixed
-arrangement through `100000`; its residual interval is
-`100000<n<1000000`. The separate same-side arrangement `2^i3^j` opposite
-three other primes is covered by T1.21 only through `10^8`. Arbitrary prime
-support remains open. An exact factorial pair already has all primes through
-`n`, so this five-prime classification does not extend the Brocard search range.
+The finite and analytic results now cover both outstanding five-prime
+arrangements. All new results T4.7–T4.13 are unconditional. Only T4.6
+uses the announced assumption. The full factorial product already contains
+every prime through $n$. This classification of the relaxed problem
+does not extend the numerical exclusion range for Brocard's equation.
 
 ### T4.1 Exact simultaneous local criterion and lattice index
 
@@ -238,22 +244,172 @@ an unconditional theorem nor a finite classification.
 · [Chim (2025), Theorem 2.1](https://doi.org/10.1016/j.jnt.2024.07.012)
 · [E1.43](E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality).
 
+### T4.7 Binary certificate through prime one million
+
+**Plain statement:** For distinct primes $5\le p,q\le10^6$, no nonzero
+signed vector in the **closed** box $[-2^{78},2^{78}]^2$ satisfies
+$p^xq^y\equiv\pm1\pmod{2^{296}}$.
+
+**Proof idea:** At much larger indices the binary depth alone makes the
+problem computationally tractable. The first program uses explicit binary
+logarithms and looks for two small multipliers whose residues have opposite
+signs. Every successful certificate implies that two independent integer
+linear forms vanish. The second program maps principal units into an
+additive group, then repeatedly changes the lattice basis using verified
+seven-bit tables. A bound on the inverse matrix proves that the final
+integral coordinates must vanish. Its 628-bit arithmetic needs only
+296 bits of input congruence because the intervening squarings increase
+the depth. Both methods covered 78,496 primes and 3,080,771,760 pairs.
+Neither left any pair unresolved.
+
+[Proofs, precision accounting and commands](../docs/research/T4-binary-certificates.md)
+· [Second method](../docs/research/T4-transducer.md)
+· [Primary code](../scripts/arithmetic/mixed_depth.cpp)
+· [Audit code](../scripts/arithmetic/audit_mixed_depth.cpp).
+
+### T4.8 The mixed arrangement is excluded at every index from nine
+
+**Plain statement:** With the smoothness and depth conditions above,
+$X=2^i3^jt^k$ and $Y=p^rq^s=X\pm1$ on five distinct primes
+are impossible for every $n\ge9$.
+
+**Proof idea:** The first route uses the binary computation. T1.21 excludes these cases through 401. At $n\ge304$
+the binary depth is at least 299. T4.5 forces $n<10^6$, so T4.2
+bounds the exponents by $2^{68}$, strictly inside the T4.7 box.
+These ranges overlap.
+
+**Second proof.** T4.4 covers the indices through 100000. For all larger
+indices an interpolation determinant yields a contradiction at 2, 3
+and infinity. After ruling out an even gcd of the exponents, a choice
+of two rational bases modulo 24 reduces the height cost. Binomial rows
+make the local expansion integral. Error rows cost a quadratic penalty
+instead of forcing a hard cutoff on the matrix size. The smallest gap
+between the lower and upper bounds on the normalized logarithm is 1,136.
+This route uses the real logarithm estimate and the initial height
+argument, independently of the million-prime-ceiling scan and of the
+composite-logarithm cutoff.
+
+[Full mixed determinant proof](../docs/research/T4-mixed-determinant.md)
+· [Exact constants](../scripts/arithmetic/mixed_determinant.py)
+· [Height and transfer checks](../scripts/arithmetic/depth_transfer.py).
+
+### T4.9 A uniform bound on individual prime powers for the pure member
+
+**Plain statement:** Let $n\ge10^8$, $X=2^i3^j$ with nonnegative
+integer exponents and $h=\log X\ge1.24n$. Then for each prime
+$5\le p\le n$, both signs satisfy
+$$
+ v_p(X\pm1)\log p<(h-1)/3.
+$$
+The local bound has no upper height or smoothness hypothesis.
+For the prescribed depths, Legendre's formula supplies the height
+condition. A smooth neighbour coprime to 6 needs at least four prime
+factors, since its logarithm exceeds $h-1$. T1.21 handles the
+complementary indices down to nine.
+
+**Proof idea:** Work modulo the largest power of each individual
+prime below or equal to $n$. Its logarithm exceeds half of
+$\log n$. A further lattice congruence keeps the abscissae of an
+interpolation determinant small even when the exponents grow without
+bound. Two families of binomial rows give an integral lower valuation
+bound. Translating the point set by a short lattice vector proves the
+existence of a nonzero minor. Bounding the same minor over the reals
+contradicts the assumed large prime-power contribution.
+
+[Local transfer lemma and proof](../docs/research/T4-pure-determinant.md).
+
+### T4.10 Complete classification of the indices for at most five primes
+
+**Plain statement:** For $n\ge4$, consecutive positive $n$-smooth
+integers whose product carries both prescribed factorial depths and
+has at most five distinct prime factors exist exactly at
+$n=4,5,6,7,8$. This is a classification of indices. It does not
+enumerate every pair at each surviving index.
+
+**Proof idea:** The small table of T1.15 supplies witnesses, for instance
+the lower members 2, 5, 8, 35, 63 respectively. For $n\ge9$,
+the allocation of primes is exhaustive as follows.
+
+| Allocation | Exclusion |
+| --- | --- |
+| At most four primes | T1.15 |
+| Five primes, split depths | T1.20 |
+| Five primes, common depths, prime-power opposite member | T1.6 |
+| Five primes, common depths, three on the deep member | T4.8 |
+| Five primes, common depths, two on the deep member | T1.21 and T4.9 |
+
+The two integers are coprime. The common deep member contains at least
+2 and 3, so the last three rows exhaust the same-side allocations.
+For example $63\cdot64=4032=2^6 3^2 7$ meets both prescribed
+depths at 8. The relaxation allows its exponents to differ from the
+ones in the exact factorial product. No abc or announcement hypothesis
+enters this classification.
+
+### T4.11 Growing support for the neighbour of a 2,3-product
+
+**Plain statement:** Under T4.9's assumptions the individual contribution is in fact below
+$4(h-1)/\log n$. For an $n$-smooth neighbour $Y$ coprime to
+6 this implies $\omega(Y)>(\log n)/4$. In particular at least
+five primes are required on that member from $10^8$ onward.
+
+The asymptotic result is stronger. Along any unbounded sequence with
+the prescribed factorial depths,
+$$
+  \liminf\frac{\omega(Y)}{\log n}
+  \ge\frac1{\log 3}+\frac1{2\log 2}>1.631 .
+$$
+
+**Proof idea:** Choose a lattice coset by the **sum** of the differences
+between the permitted column height and each actual height. Then
+adapt the determinant dimension to the number of usable points.
+The same estimates give a lower bound proportional to $(\log n)^2$
+when $h\ge n\log n$, and to $n^\theta\log n$ when
+$h\ge n^{1+\theta}$ for fixed $0<\theta<1/2$.
+These are asymptotic implications with no asserted starting index.
+[Proof and precise constants](../docs/research/T4-growing-support.md).
+
+### T4.12 A six-prime allocation
+
+**Plain statement:** For $n\ge304$, if the prescribed depths are together and the
+opposite member has exactly two distinct prime factors, the product
+has at least seven distinct prime factors.
+
+**Proof idea:** At prime ceiling $10^6$ the six-prime real height bound
+fits the $2^{78}$ binary certificate. Above it, squared bases in
+the mixed determinant absorb either parity of the common exponent
+divisor. This result leaves other six-prime allocations open.
+[Six-prime proof](../docs/research/T4-six-mixed.md)
+· [Exact numerical checks](../scripts/arithmetic/six_mixed.py).
+
+### T4.13 A height bound for unrestricted opposite support
+
+**Plain statement:** For positive $i,j$, if $X=2^i3^j$ and $Y=X\pm1$ is
+$n$-smooth, then along any sequence with $n\to\infty$
+$$
+          \limsup\frac{(\log X)(\log n)^2}{n^2}\le40\log 2.
+$$
+No factorial depths are required.
+
+**Proof idea:** Six families of binomial rows, refined to three for large primes, allow
+the determinant to absorb the larger coordinate range at high heights.
+Summing the local estimates and bounding the number of available primes
+gives the upper bound. This leaves a gap above heights of order $n$.
+[Proof with six and three families of rows](../docs/research/T4-pure-height.md).
+
 ## Verification and remaining work
 
-Evidence statuses are recorded claim by claim in `claims.sql`. The written
-proofs and verifier source received a fresh hostile AI referee pass. The
-finite assertion has two independently implemented exact computations.
-No human verification is claimed. The standalone file
-[`lean/SimultaneousSmoothDepth.lean`](../lean/SimultaneousSmoothDepth.lean)
-compiled directly under the pinned Lean 4.24.0. Its four axiom queries
-reported only standard axioms. It verifies auxiliary determinant steps
-and remains outside the full project build and audit. No new claim has
-status `formalized`.
+The revised proofs and finite certificates received separate hostile
+AI reviews. A fresh reviewer reran both new full sweeps. Prior T1 results
+retain their recorded evidence. No human review is claimed.
+[Review record](../docs/research/T4-extension-review.md).
 
-The next bounded task is to close the mixed-arrangement residual interval
-`100000<n<1000000`. The exponent bound there is `2^68`, but a naive prime-pair
-sweep grows quadratically and was not executed here. A failed larger-domain
-certificate would require inspecting its explicit short vectors; it would
-not establish a smooth-neighbour solution. The separate pure two-prime
-deep member beyond the T1.21 range and unbounded support remain distinct
-obligations.
+The standalone files [SimultaneousSmoothDepth.lean](../lean/SimultaneousSmoothDepth.lean)
+and [DepthTransfer.lean](../lean/DepthTransfer.lean) check auxiliary
+integer implications under Lean 4.24.0. The nine axiom queries reported
+only standard axioms. The determinant constructions, external inputs,
+software and classification remain outside the project Lean build and
+audit. No new claim has status `formalized`.
+
+For six supporting primes, the three-versus-three arrangement introduces
+a third exponent on both members. The binary two-variable certificate
+does not cover this case. The unrestricted support problem remains open.

@@ -23,3 +23,5 @@ in [`assets.json`](../../assets.json).
 | `T4-same-side-audit-100000.json` | T4.3, T4.4 | `scripts/arithmetic/audit_same_side_support.cpp` | [Polynomial maps and determinant certificate](../research/T4-computation-audit.md) |
 | `T4-height-comparisons.json` | T4.2, T4.5, T4.6 | `scripts/arithmetic/smooth_height_certificates.py` | [Exact rational comparisons](../research/T4-logarithm-bounds.md) |
 | `T4-reproduction.json` | T4.1–T4.6 | `scripts/arithmetic/check_same_side_results.py` | [Output comparison, extremal witness and source hashes](../research/T4-computation-audit.md) |
+| `T4-mixed-primary-1000000.json` | T4.7, T4.8, T4.12 | `scripts/arithmetic/mixed_depth.cpp` | [Binary logs and opposite residues](../research/T4-binary-certificates.md) |
+| `T4-mixed-audit-1000000.json` | T4.7, T4.8, T4.12 | `scripts/arithmetic/audit_mixed_depth.cpp` | [Principal-unit maps and matrix transitions](../research/T4-transducer.md) |

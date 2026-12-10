@@ -124,4 +124,4 @@ T [heuristic] ai/T.md
 T1 [heuristic] smooth twins; D to 4 primes
 T2 [heuristic] Mordell
 T3 [heuristic] GL orders
-T4 [heuristic] 2+3 lattices; ai/T4.md
+T4 [heuristic] ≤5 primes closed; ai/T4.md

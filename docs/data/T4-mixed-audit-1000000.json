@@ -1,0 +1,14 @@
+{
+  "method": "binary-principal-unit-kernel-transducer",
+  "prime_limit": 1000000,
+  "prime_count": 78496,
+  "pair_count": 3080771760,
+  "depth_2": 628,
+  "coefficient_bits": 314,
+  "kernel_bits": 294,
+  "exponent_bound": "302231454903657293676544",
+  "block_bits": 14,
+  "blocks": 21,
+  "full_matrix_checks": 4336,
+  "failed_certificates": 0
+}

@@ -232,10 +232,9 @@ At `n=1000000`, using `L<13.816`, the right side is below 933713.
 Monotonicity proves (3).
 
 The same real estimate gives an exponent box `2^68` throughout this
-remaining prime range (see the table in Section 1). Completing a
-simultaneous lattice scan up to this prime cutoff would close this
-particular arrangement. The existence of a finite cutoff alone does not
-do so.
+prime range (see the table in Section 1). The subsequent
+[binary certificates](T4-binary-certificates.md) and the separate
+[interpolation proof](T4-mixed-determinant.md) close this arrangement.
 
 **Source.** Y. Bugeaud, *Linear forms in two m-adic logarithms and applications
 to Diophantine problems*, Compositio Mathematica 132 (2002), 137--158:
@@ -369,7 +368,7 @@ The following rational upper coefficients were used:
 | Conditional split bound | rational `176000*(694/1000)*2^90*(786/10)` | ratio < 0.916 |
 
 None of these comparisons replaces the finite lattice certificate. Section 1
-supplies the exponent box for that certificate; Section 2 bounds a larger
-but still uncomputed region; Section 3 is conditional and allows much wider
+supplies the exponent box for that certificate. Section 2 bounds the larger
+region now covered by T4.7. Section 3 is conditional and allows much wider
 support. The composite-modulus proof uses the explicit basis change in Section 2.2.
 These results make no claim to settle Brocard's equation.

@@ -1,0 +1,11 @@
+{
+  "prime_limit": 1000000,
+  "prime_count": 78496,
+  "pairs": 3080771760,
+  "max_defect": 17,
+  "log_bits": 212,
+  "slope_bits": 192,
+  "box_bits": 78,
+  "fallback": 40497,
+  "failed": 0
+}

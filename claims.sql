@@ -830,6 +830,13 @@ INSERT INTO "claims" VALUES('T4.3',3,'Joint binary and ternary exponent-lattice 
 INSERT INTO "claims" VALUES('T4.4',4,'Complete exclusion for at most five supporting primes through index 100000','derived','Consecutive n-smooth positive integers carrying v2(n!)-2 and v3(n!) in their product and supported on at most five primes do not exist for 9<=n<=100000. At any n>=9 such a pair must have an actual prime above 100000. Uses T1.6, T1.15, T1.20, T1.21 and T4.1-T4.3.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('T4.5',5,'Unconditional upper bound for the three-versus-two same-side arrangement','derived','If X=2^i*3^j*t^k and Y=p^r*q^s=X±1 with five distinct primes <=n, positive exponents and i>=v2(n!)-2,j>=v3(n!), then n<1000000. Uses the simultaneous m-adic estimate with m=24 after primitive-exponent normalization.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('T4.6',6,'Conditional two-prime neighbour cutoffs via Chim','derived','Assuming E1.43 at j=0 (announced, no published proof), an n-smooth two-prime member opposite a prescribed factorial depth at p=2,3 or 5 forces n<1.2e36. With split prescribed 2,3 depths on the two neighbours the bound is n<1.3e34. The other support is unrestricted.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T4.7',7,'Binary short-relation exclusion for every prime pair through one million','computed','For distinct primes p,q in [5,10^6] no nonzero integer vector (r,s) in the closed square of radius 2^78 satisfies p^r q^s congruent to either sign modulo 2^296. Negative powers denote inverses.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T4.8',8,'Unconditional mixed three-versus-two exclusion for every index from nine','derived','For n>=9 no n-smooth consecutive pair has one member 2^i 3^j t^k at the two prescribed factorial depths and the other p^r q^s with five distinct primes and positive exponents. Two proof routes are supplied.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T4.9',9,'A uniform local prime-power bound opposite a product of powers of two and three','derived','If n>=10^8, i,j>=0, h=log(2^i 3^j)>=1.24n and 5<=p<=n is prime, then v_p(2^i 3^j ±1) log p < (h-1)/3. No upper bound on h or smoothness assumption is needed.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T4.10',10,'Complete classification of indices with at most five supporting primes','derived','For n>=4, consecutive positive n-smooth integers whose product is divisible by 2^(v2(n!)-2) 3^v3(n!) and has at most five distinct prime factors exist exactly for n=4,5,6,7,8. This classifies indices only.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T4.11',11,'Growing lower bounds for support opposite a pure two-base member','derived','For n>=10^8 and X=2^i 3^j of log height h>=1.24n, each p in [5,n] contributes <4(h-1)/log n to log(X±1). If Y=X±1 is n-smooth and coprime to 6, omega(Y)>log n/4. Along unbounded factorial-depth sequences liminf omega(Y)/log n >= 1/log 3 + 1/(2 log 2). See the proof for the height-dependent subpower and polynomial refinements.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T4.12',12,'At least seven supporting primes opposite a two-prime member from index 304','derived','For n>=304, if consecutive positive n-smooth X,Y have 2^(v2(n!)-2) 3^v3(n!) dividing X and Y has exactly two distinct prime divisors, then omega(XY)>=7.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T4.13',13,'Height bound for a 2,3-product with a smooth neighbour of arbitrary support','derived','For positive i,j, X=2^i 3^j and n-smooth Y=X±1, along every sequence with n tending to infinity, limsup log(X)(log n)^2/n^2 <= 40 log 2. No factorial depths required.','T-simultaneous-smooth-depth.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -909,6 +916,7 @@ INSERT INTO "computations" VALUES(129,'K4.17','All starting indices 1<=n<=100000
 INSERT INTO "computations" VALUES(130,'A10.29','32≤n≤100000; p prime, p≡5 or 7 mod 8, p+2≤n<2p','Forward Wilson factorials; sieve primes; p-free products at adaptive p-power precision; Euler criterion and trial factorization','Reflected Wilson factorials; trial primes; paired Wilson block and polynomial coefficients; Jacobi reciprocity, valuation sieve and exact factorial for singulars','4326 Wilson, 1517 after norm, 797 after complete lifting; unique singular (42565,31357), v=1; every candidate has A10.1 witness≤107. Historical counts 981→357→188. Full-row SHA-256 72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913.','2026-12-09');
 INSERT INTO "computations" VALUES(131,'A10.30','32≤n≤100000; p prime, p≡5 or 7 mod 8, p+2≤n<2p','Forward Wilson factorials; sieve primes; p-free products at adaptive p-power precision; Euler criterion and trial factorization','Reflected Wilson factorials; trial primes; paired Wilson block and polynomial coefficients; Jacobi reciprocity, valuation sieve and exact factorial for singulars','4326 Wilson, 1517 after norm, 797 after complete lifting; unique singular (42565,31357), v=1; every candidate has A10.1 witness≤107. Historical counts 981→357→188. Full-row SHA-256 72a4394941aaeb47bf0831edd2b0f0ae1b3bb8287ae9f761f47f781fed8b0913.','2026-12-09');
 INSERT INTO "computations" VALUES(132,'T4.3','Every 5<=p<q<=100000 prime; 9590 primes and 45979255 pairs; signed exponent square [-2^67,2^67]^2; depths A=95,B=48','Sieve, digit-lifted discrete logarithms checked by exponentiation, CRT full kernel and exact Gauss shortest norm','Trial division, quadratic principal-unit maps, successive local-kernel intersections and determinant box exclusion','Both zero failures; common minimum squared norm 3219696046921479608431278176991964199487376 at (55457,80513), >73.92 times threshold; minimum audit margin >8.84. See docs/data/T4-reproduction.json.','2026-12-10');
+INSERT INTO "computations" VALUES(133,'T4.7','Distinct primes 5..1000000, all 3080771760 unordered pairs, closed signed exponent square of radius 2^78. Input congruence to either sign modulo 2^296.','Sieve, base-25 binary square logs, odd modular inverses, two short multipliers with opposed residues and exact fallback.','Trial division, powered principal units, verified seven-bit matrix transitions and full product fallback. Input lifted by 312 squarings.','Both cover 78496 primes and all pairs. Zero unresolved. Primary 40497 fallbacks, audit 4336. Fresh full reruns matched both JSON outputs.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1658,6 +1666,26 @@ INSERT INTO "dependencies" VALUES('T4.4','T4.2');
 INSERT INTO "dependencies" VALUES('T4.4','T4.3');
 INSERT INTO "dependencies" VALUES('T4.5','T1.13');
 INSERT INTO "dependencies" VALUES('T4.6','E1.43');
+INSERT INTO "dependencies" VALUES('T4.7','T4.1');
+INSERT INTO "dependencies" VALUES('T4.8','T1.13');
+INSERT INTO "dependencies" VALUES('T4.8','T1.21');
+INSERT INTO "dependencies" VALUES('T4.8','T4.2');
+INSERT INTO "dependencies" VALUES('T4.8','T4.4');
+INSERT INTO "dependencies" VALUES('T4.8','T4.5');
+INSERT INTO "dependencies" VALUES('T4.8','T4.7');
+INSERT INTO "dependencies" VALUES('T4.10','T1.6');
+INSERT INTO "dependencies" VALUES('T4.10','T1.15');
+INSERT INTO "dependencies" VALUES('T4.10','T1.20');
+INSERT INTO "dependencies" VALUES('T4.10','T1.21');
+INSERT INTO "dependencies" VALUES('T4.10','T4.8');
+INSERT INTO "dependencies" VALUES('T4.10','T4.9');
+INSERT INTO "dependencies" VALUES('T4.11','T4.9');
+INSERT INTO "dependencies" VALUES('T4.12','T1.13');
+INSERT INTO "dependencies" VALUES('T4.12','T4.7');
+INSERT INTO "dependencies" VALUES('T4.12','T4.8');
+INSERT INTO "dependencies" VALUES('T4.13','T4.8');
+INSERT INTO "dependencies" VALUES('T4.13','T4.9');
+INSERT INTO "dependencies" VALUES('T4.13','T4.11');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -1882,6 +1910,13 @@ INSERT INTO "reviews" VALUES(289,'T4.5','hostile-referee','passed','ChatGPT, fre
 INSERT INTO "reviews" VALUES(290,'T4.6','hostile-referee','passed','ChatGPT, fresh independent hostile referee, T4 research','2026-12-10','Read Chim 2025 pp.297–299. Verified rational specialization, reciprocal base, p=5 coefficient, fixed floors, E1.43 j=0 height regimes and both conditional cutoffs. See docs/research/T4-referee-review.md; no human or Lean verification.');
 INSERT INTO "reviews" VALUES(291,'T4.3','hostile-referee','passed','ChatGPT, fresh independent hostile referee, T4 completed-run follow-up','2026-12-10','Inspected both completed full outputs and seven hashes. Independent 9590-prime list, 60 valuation classes, nonunit count and minimum index; both extremal rows, M/72 determinant, minimum norm and audit margin agree. Not a third exhaustive sweep.');
 INSERT INTO "reviews" VALUES(292,'T4.4','hostile-referee','passed','ChatGPT, fresh independent hostile referee, T4 completed-run follow-up','2026-12-10','Full sweeps completed with zero failures. Checked all arrangements, prior dependencies including T1.6 for four-versus-one, overlap with T1.21 through 401, and the actual-prime corollary by truncation. No human or formal verification.');
+INSERT INTO "reviews" VALUES(293,'T4.7','hostile-referee','passed','ChatGPT, fresh AI referee review of binary computations','2026-12-10','Checked arithmetic, input-depth reduction, opposite residues, full kernel transitions, SIMD lane math and pair coverage. Rebuilt and reran both complete programs byte for byte. Additional independent planted-relation and sanitizer tests passed.');
+INSERT INTO "reviews" VALUES(294,'T4.8','hostile-referee','passed','ChatGPT, fresh AI referee review of mixed interpolation and finite proofs','2026-12-10','Passed both finite plus composite-logarithm route and separate mixed determinant. Checked source hypotheses, normalization, grid rank, local expansion, denominator cancellation, centered Cauchy bounds and all four gaps. Dependencies are the union of both routes.');
+INSERT INTO "reviews" VALUES(295,'T4.9','hostile-referee','passed','ChatGPT, fresh AI referee review of pure local determinant','2026-12-10','Verified signed group index, variable modulus, local exponential, translated rank, integral binomial expansion, determinant comparisons and endpoint inequalities.');
+INSERT INTO "reviews" VALUES(296,'T4.10','hostile-referee','passed','ChatGPT, fresh AI referee review of global support classification','2026-12-10','Checked the allocation partition, prime-power case, mixed and pure overlaps and the pure large-index proof. Small witnesses verified directly. Uses the inherited T1 evidence.');
+INSERT INTO "reviews" VALUES(297,'T4.11','hostile-referee','passed','ChatGPT, fresh AI referee review of weighted and finite growth estimates','2026-12-10','Passed finite inequality, weighted coset choice, cap, primitive line count, adaptive rank, uniform error bounds and limiting constants. Polynomial extension reviewed separately.');
+INSERT INTO "reviews" VALUES(298,'T4.12','hostile-referee','passed','ChatGPT, fresh AI referee review of six-prime extension','2026-12-10','Verified six-prime height bounds, depth 296 at 304, squared bases allowing either gcd parity, rank, local and real estimates and exact margins. Uses interpolation lemmas of T4.8.');
+INSERT INTO "reviews" VALUES(299,'T4.13','hostile-referee','passed','ChatGPT, fresh AI referee review of unrestricted opposite support height','2026-12-10','Six-family rank, precision, uniformity and elementary prime count passed. Final three-family refinement above n/(log n)^2 passed with margin 7/1500. Uses only determinant constructions from the cited claims.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2529,4 +2564,18 @@ INSERT INTO "sources" VALUES(1388,'T4.3','script','scripts/arithmetic/audit_same
 INSERT INTO "sources" VALUES(1389,'T4.3','dataset','docs/data/T4-same-side-primary-100000.json','Full 45979255-pair domain; exact JSON and SHA-256 manifest',1);
 INSERT INTO "sources" VALUES(1390,'T4.3','dataset','docs/data/T4-same-side-audit-100000.json','Full 45979255-pair domain; exact JSON and SHA-256 manifest',1);
 INSERT INTO "sources" VALUES(1391,'T4.3','dataset','docs/data/T4-reproduction.json','Full 45979255-pair domain; exact JSON and SHA-256 manifest',1);
+INSERT INTO "sources" VALUES(1392,'T4.7','script','scripts/arithmetic/mixed_depth.cpp','See docs/research/T4-extension-review.md and linked proof notes',1);
+INSERT INTO "sources" VALUES(1393,'T4.7','script','scripts/arithmetic/audit_mixed_depth.cpp','See docs/research/T4-extension-review.md and linked proof notes',1);
+INSERT INTO "sources" VALUES(1394,'T4.7','dataset','docs/data/T4-mixed-primary-1000000.json','All 3080771760 unordered pairs, zero unresolved, reproduced by a fresh reviewer',1);
+INSERT INTO "sources" VALUES(1395,'T4.7','dataset','docs/data/T4-mixed-audit-1000000.json','All 3080771760 unordered pairs, zero unresolved, reproduced by a fresh reviewer',1);
+INSERT INTO "sources" VALUES(1396,'T4.8','script','scripts/arithmetic/smooth_height_certificates.py','See docs/research/T4-extension-review.md and linked proof notes',1);
+INSERT INTO "sources" VALUES(1397,'T4.8','script','scripts/arithmetic/depth_transfer.py','See docs/research/T4-extension-review.md and linked proof notes',1);
+INSERT INTO "sources" VALUES(1398,'T4.8','script','scripts/arithmetic/mixed_determinant.py','See docs/research/T4-extension-review.md and linked proof notes',1);
+INSERT INTO "sources" VALUES(1399,'T4.8','paper','L174 Bugeaud–Mignotte–Siksek (2006), doi:10.4007/annals.2006.163.969','Real-field Theorem 9.4, definitions and estimate, pp. 988–989',1);
+INSERT INTO "sources" VALUES(1400,'T4.8','paper','Bugeaud and Laurent, https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf','Lemmes 6 and 7, pp. 8–10, interpolation rank argument, reproduced in the proof',1);
+INSERT INTO "sources" VALUES(1401,'T4.9','script','scripts/arithmetic/depth_transfer.py','See docs/research/T4-extension-review.md and linked proof notes',1);
+INSERT INTO "sources" VALUES(1402,'T4.11','script','scripts/arithmetic/depth_transfer.py','See docs/research/T4-extension-review.md and linked proof notes',1);
+INSERT INTO "sources" VALUES(1403,'T4.12','script','scripts/arithmetic/six_mixed.py','See docs/research/T4-extension-review.md and linked proof notes',1);
+INSERT INTO "sources" VALUES(1404,'T4.12','paper','L174 Bugeaud–Mignotte–Siksek (2006), doi:10.4007/annals.2006.163.969','Real-field Theorem 9.4, definitions and estimate, pp. 988–989',1);
+INSERT INTO "sources" VALUES(1405,'T4.13','script','scripts/arithmetic/depth_transfer.py','See docs/research/T4-extension-review.md and linked proof notes',1);
 COMMIT;

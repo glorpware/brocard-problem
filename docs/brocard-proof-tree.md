@@ -91,7 +91,7 @@ Write $L=dr^2$ with $d$ squarefree and $P_n=\prod_{p\le n}p$. For the prescribed
 
 ## Consecutive smooth neighbours with two prescribed powers
 
-Under the two-depth relaxation, at most four supporting primes are now classified for all heights and all indices. The split allocation is also classified with five primes. A separate exact test excludes every squarefree kernel in an explicit growing range. The full factorial product has all primes through $n$, so the remaining support sizes matter for Brocard. [Results, dependencies and next cases](prescribed-smooth-neighbours.md)
+Under the two-depth relaxation, at most five supporting primes are now classified for both allocations, all heights and all indices (T4.10). The first unresolved support size is six. A separate exact test excludes every squarefree kernel in an explicit growing range. The full factorial product has all primes through $n$, so the remaining support sizes matter for Brocard. [Results, dependencies and next cases](prescribed-smooth-neighbours.md)
 
 ## Which leaf to work on first?
 

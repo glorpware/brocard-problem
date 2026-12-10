@@ -58,11 +58,11 @@ modules, private helpers included; it finds no project axiom, and every dependen
 `propext`, `Classical.choice` or `Quot.sound`. All 279 Python tests pass.
 [Reproduce the full axiom audit](lean/AuditAll.lean)
 
-Eight Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
+Nine Lean files at the top of `lean/` are standalone: `FactorialPencilIdentities`,
 `ShiftValuationBands`, `DependencyArithmetic`, `HeightCutoffBoundary`,
-`QuadraticLiftBudgets`, `SmoothDepthLattice`, `SmoothPellDepths` and
-`SimultaneousSmoothDepth`. Each compiles on its
-own with `lake env lean`. They check auxiliary algebra and valuation lemmas, not the
+`QuadraticLiftBudgets`, `SmoothDepthLattice`, `SmoothPellDepths`,
+`SimultaneousSmoothDepth` and `DepthTransfer`. The last two were compiled
+directly with the pinned Lean 4.24.0 on December 10. They check auxiliary algebra and valuation lemmas, not the
 complete arguments of the claims they accompany, and they are outside the build, the audit
 and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status on the
 [December 8 review](docs/research-merge-2026-12-08.md).
@@ -335,12 +335,14 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 The highest-priority target is a practical bound for consecutive $n$-smooth integers
 carrying just the powers of 2 and 3 in $n!/4$. Under ordinary abc these two valuations
 already force a prime above $n$ for all large $n$ (E1.25, derived), with no numerical
-onset. Without any hypothesis, such pairs with at most four distinct primes, and with at
-most five when 2 and 3 divide opposite neighbours, occur only for $n\le8$ (T1.15, T1.20,
-derived). The simultaneous binary/ternary lattice certificate T4 extends the
-five-prime exclusion, with either allocation and arbitrary height, through 100000.
-For the same-side arrangement $2^i3^j q^k$ opposite $r^u t^v$, a written
-unconditional bound gives $n<1000000$, leaving $100000<n<1000000$.
+onset. Unconditionally, at most five distinct prime divisors in the product
+are possible exactly for the indices 4 through 8 (T4.10), for either
+allocation and with no upper height restriction. For $n\ge304$, if
+both powers lie on one member and its neighbour has exactly two distinct
+prime divisors, at least seven primes are required in the union (T4.12).
+When one member is $X=2^i3^j$, the new determinant estimates give
+$\log X=O(n^2/(\log n)^2)$ even with unrestricted opposite support
+(T4.13). The general case with at least six primes is still open.
 [Proofs, independent computations and remaining cases](branches/T-simultaneous-smooth-depth.md).
 The 100-smooth catalogue gives the false-positive indices 6 and 8 for testing
 stronger criteria (T1.2, computed). A second route extends the lattice certificate R3.23

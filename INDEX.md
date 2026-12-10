@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 284 |
 | published | 6 |
-| derived | 117 |
-| computed | 49 |
+| derived | 123 |
+| computed | 50 |
 | heuristic | 331 |
 | conjecture | 10 |
 | refuted | 1 |
@@ -835,3 +835,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T4.4**](branches/T-simultaneous-smooth-depth.md) Complete exclusion for at most five supporting primes through index 100000 (`derived`)
     - [**T4.5**](branches/T-simultaneous-smooth-depth.md) Unconditional upper bound for the three-versus-two same-side arrangement (`derived`)
     - [**T4.6**](branches/T-simultaneous-smooth-depth.md) Conditional two-prime neighbour cutoffs via Chim (`derived`)
+    - [**T4.7**](branches/T-simultaneous-smooth-depth.md) Binary short-relation exclusion for every prime pair through one million (`computed`)
+    - [**T4.8**](branches/T-simultaneous-smooth-depth.md) Unconditional mixed three-versus-two exclusion for every index from nine (`derived`)
+    - [**T4.9**](branches/T-simultaneous-smooth-depth.md) A uniform local prime-power bound opposite a product of powers of two and three (`derived`)
+    - [**T4.10**](branches/T-simultaneous-smooth-depth.md) Complete classification of indices with at most five supporting primes (`derived`)
+    - [**T4.11**](branches/T-simultaneous-smooth-depth.md) Growing lower bounds for support opposite a pure two-base member (`derived`)
+    - [**T4.12**](branches/T-simultaneous-smooth-depth.md) At least seven supporting primes opposite a two-prime member from index 304 (`derived`)
+    - [**T4.13**](branches/T-simultaneous-smooth-depth.md) Height bound for a 2,3-product with a smooth neighbour of arbitrary support (`derived`)
