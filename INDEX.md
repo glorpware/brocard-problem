@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 298 |
 | published | 11 |
 | derived | 224 |
-| computed | 129 |
-| heuristic | 513 |
+| computed | 131 |
+| heuristic | 520 |
 | conjecture | 12 |
 | refuted | 2 |
 | blocked | 21 |
@@ -959,6 +959,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.55**](branches/N4-free-block-mass.md) Cesaro cardinality of free prime blocks (`heuristic`)
     - [**N4.56**](branches/N4-free-block-mass.md) Dual finite free-mass and canonical-core audit through 8000 (`computed`)
     - [**N4.57**](branches/N4-free-block-mass.md) Auxiliary small factor from large complementary factor Lean source (`heuristic`) — Lean: `Brocard.FreeMass.small_factor_of_large_other` (draft)
+    - [**N4.58**](branches/N4-dyadic-root-and-core-syndromes.md) Two residue classes of dyadic power roots (`heuristic`)
+    - [**N4.59**](branches/N4-dyadic-root-and-core-syndromes.md) Sharp four-candidate dyadic reconstruction of unitary power cofactors (`heuristic`)
+    - [**N4.60**](branches/N4-dyadic-root-and-core-syndromes.md) Uniform dyadic closure at a growing log-log lifting depth (`heuristic`)
+    - [**N4.61**](branches/N4-dyadic-root-and-core-syndromes.md) Growing-depth valuation envelope and density-one half-log-log closure (`heuristic`)
+    - [**N4.62**](branches/N4-dyadic-root-and-core-syndromes.md) Root CRT prefix tradeoff with smaller modulus and additional branching (`heuristic`)
+    - [**N4.63**](branches/N4-dyadic-root-and-core-syndromes.md) Exact character-only kernel and dyadic syndrome of signed cores (`heuristic`)
+    - [**N4.64**](branches/N4-dyadic-root-and-core-syndromes.md) Dual full signed-core and dyadic-root scan through 8000 (`computed`)
+    - [**N4.65**](branches/N4-dyadic-root-and-core-syndromes.md) Dual finite character-only rank and dyadic syndrome audit (`computed`)
+    - [**N4.66**](branches/N4-dyadic-root-and-core-syndromes.md) Auxiliary small-root product Lean source (`heuristic`) — Lean: `Brocard.DyadicRoot.small_root_of_product` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

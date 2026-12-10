@@ -372,6 +372,24 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   · [Research and verification record](docs/research-I4-2026-12-09.md)
 
 
+- **Dyadic root reconstruction and signed-core syndromes (N4.58–N4.66).**
+  After depth k every free block is a 2^k-th power; the dyadic root
+  classes compress to two classes modulo 2^(e-k). If the root product W
+  is below 2^(2(e-k)), at most four complete assignments survive the
+  dyadic congruence, with a sharp abstract example. This holds uniformly
+  at depth floor(log2 log2 n) for n≥256; an averaged valuation envelope
+  gives sufficient depth (1/2+ε) log2 log2 n in density. Written
+  deductions await independent review. The complete dual signed-core
+  scan now covers 4–8000 (9022 cores); 43 exceptional indices above 7
+  receive full quartic lifting, and every index 8–8000 is excluded
+  using character lifting and dyadic roots alone. An independent
+  syndrome audit separates character-only rank from the affine
+  2-character right-hand side: last rank defect 474, last odd-e
+  consistent affine system 186. These are finite observations, not
+  eventual rank results. Auxiliary Lean source remains a draft.
+  [Proof candidates and full finite results](branches/N4-dyadic-root-and-core-syndromes.md)
+  · [Verification and handoff](docs/research/N4-dyadic-root-verification.md).
+
 - **Free-block mass in density and exact CRT continuation (N4.50–N4.57).**
   Written proof candidates give the limiting logarithmic free mass
   `c_k=(1+2*4^(-k))/(3*2^k)` at fixed depth k in natural density, using

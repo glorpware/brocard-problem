@@ -61,6 +61,7 @@ import Brocard
 #print axioms Brocard.Dyadic.pair_odd_iff_residue_three
 #print axioms Brocard.Dyadic.quotient_cell_iff_rational_interval
 #print axioms Brocard.Dyadic.quotient_cell_power_margin
+#print axioms Brocard.DyadicRoot.small_root_of_product
 #print axioms Brocard.ElementaryGap.brown_lower_oddpart
 #print axioms Brocard.EqualPowers.barfield_example
 #print axioms Brocard.EqualPowers.cubic_mass_bound

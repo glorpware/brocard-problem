@@ -619,3 +619,7 @@ is not replaced by the full modulus in statements about the old scan.
 Source and evidence are retained in claims.sql, this chapter, the finite
 script/report, and the continuation handoff. No new claim is marked
 formalized; no independent hostile-referee interface was available.
+
+## Continuation
+
+See [N4.58–N4.66](N4-dyadic-root-and-core-syndromes.md) for a uniform growing-depth dyadic root reconstruction, signed-core syndrome decomposition and the full signed-core audit through 8000. The earlier finite N4.56 audit covers only the canonical cores at its expanded range; N4.64 now audits all signed cores there.
