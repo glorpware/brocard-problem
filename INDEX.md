@@ -6,10 +6,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 298 |
-| published | 12 |
+| published | 14 |
 | derived | 229 |
-| computed | 130 |
-| heuristic | 506 |
+| computed | 131 |
+| heuristic | 510 |
 | conjecture | 12 |
 | refuted | 6 |
 | blocked | 21 |
@@ -100,6 +100,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.54**](branches/A-pell-structural-plateaus.md) Maximal-order mirror depths and ranks transfer unchanged through conductor two (`refuted`)
     - [**A6.55**](branches/A-pell-structural-plateaus.md) A three-free mirror class number forces triadic depth at most two without a residue exception (`refuted`)
     - [**A6.56**](branches/A-pell-structural-plateaus.md) Genus-minimal base narrow class number forces an initial dyadic plateau (`refuted`)
+    - [**A6.57**](branches/A-pell-padic-plateaus.md) Published quadratic p-adic class number formula (`published`)
+    - [**A6.58**](branches/A-pell-padic-plateaus.md) Published p-adic interpolation and regularized Bernoulli measure (`published`)
+    - [**A6.59**](branches/A-pell-padic-plateaus.md) Exact Pell exponent valuations from p-adic L-values (`heuristic`)
+    - [**A6.60**](branches/A-pell-padic-plateaus.md) Higher precision character-sum sufficient families without computing the real regulator (`heuristic`)
+    - [**A6.61**](branches/A-pell-padic-plateaus.md) CRT compression of Bernoulli polynomial and measure sums (`heuristic`)
+    - [**A6.62**](branches/A-pell-padic-plateaus.md) Independent finite p-adic residue census through factorial index fifty-five (`computed`)
+    - [**A6.63**](branches/A-pell-padic-plateaus.md) Joint dyadic-triadic and exact negative valuation certificates (`heuristic`)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)
