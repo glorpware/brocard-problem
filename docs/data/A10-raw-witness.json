@@ -1,0 +1,23 @@
+{
+  "categories": {
+    "dyadic": 333325,
+    "pure_minkowski": 165245,
+    "small_singular_only": 16
+  },
+  "disagreements": 0,
+  "max_ratio_p_bound_c": [
+    2,
+    2,
+    7
+  ],
+  "nonspecial": 498586,
+  "prime_cap": 512,
+  "pure_max": 263,
+  "pure_max_first_c": 112412,
+  "raw_max": 167,
+  "raw_max_first_c": 431832,
+  "row_sha256": "13fe762f3ba8efcf4fe976c7d297e5cedc94e88412182a7d88a77e88d30e7b7c",
+  "special": 1413,
+  "strictly_earlier_raw": 448799,
+  "through": 500000
+}

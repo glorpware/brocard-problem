@@ -631,6 +631,12 @@ special-shift radius, and a GRH-conditional quadratic window. The two finite
 comparisons are computed; the written proofs and unbuilt Lean bridge await
 independent review and build verification.
 
+**Class-field and mass continuation.** [A10.73–86](A-class-field-shift-obstructions.md) gives a written
+unconditional positive linear classification via the ordinary ideal class group,
+a signed infinite-place distinction, second-order Wilson frontiers, and forced
+factorial-block capacities. Four two-method computations are recorded as
+computed; the written proofs and draft Lean norm identity await review/build.
+
 ### A10.1 Prime test for a shift
 
 Plain statement: if n! + 1 = m², w² = m + c and p ≤ n is prime, then w² ≡ c − 1 or c + 1 (mod p). So if

@@ -85,6 +85,7 @@ import Brocard.Arithmetic.RamifiedBudget
 import Brocard.Arithmetic.RemainingExponents
 import Brocard.Arithmetic.ResidualDigits
 import Brocard.Arithmetic.SharedDivisor
+import Brocard.Arithmetic.ShiftNeighborNorm
 import Brocard.Arithmetic.ShiftPrimeTest
 import Brocard.Arithmetic.ShiftThreeSixth
 import Brocard.Arithmetic.SignedShiftBudget

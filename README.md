@@ -68,6 +68,18 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 
 ## State
 
+- **Class-field obstructions and global special-shift mass (A10.73–A10.86).**
+  Written unconditional argument for positive shifts $2\le c<n$ (also odd
+  $c<2n$ for $n\ge16$); negative exceptional shifts remain open. Coupled Wilson
+  identities give simultaneous sharp subsequences of the two frontiers. Four
+  exact comparisons include 498,586 nonspecial raw witnesses, cubic frontiers
+  through 100,000, 314,559 block-capacity configurations and 57 positive
+  mass classes with a negative control. The explicit $n\ge2^{38}$ tail for
+  $u\le32$ assumes Dirichlet GRH. Written deductions await independent hostile
+  review; the Lean norm identity is an unbuilt draft.
+  [Continuation](branches/A-class-field-shift-obstructions.md) ·
+  [Verification record](docs/research/A10-class-field-continuation-verification.md).
+
 - **Arbitrary-depth signed shifts and the quadratic frontier (A10.60–A10.72)**
   — an exact proposed local depth calculus, asymptotic densities, the unconditional
   special-shift radius $u\le n/3$, a GRH-conditional quadratic window, and the

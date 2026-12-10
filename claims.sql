@@ -845,6 +845,20 @@ INSERT INTO "claims" VALUES('A10.69',69,'Quadratic-window local classification u
 INSERT INTO "claims" VALUES('A10.70',70,'Unconditional radical bound and large-sieve count of admissible shifts','heuristic','An effective absolute constant C from Linnik gives a simultaneous nonresidue prime q<C(8R)^5 for every nonspecial |c|≥2, R=rad_odd(c²−1). For any interval of N shifts the number passing primes through n is at most (Q²+2πN)/(1+sum_{p≤Q}w_p/(p−w_p)) for 11≤Q≤n, where w_p counts forbidden residues. This gives O(sqrt(N)log N) when floor(sqrt N)≤n.','A-signed-shift-depth.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
 INSERT INTO "claims" VALUES('A10.71',71,'Separate factorial-factor radical constraints for special shifts under abc','heuristic','Assume ordinary integer abc with constant K_δ. For an actual solution with W²=m+u²+ε, put A=m+ε=(W−u)(W+u), B=m−ε, D=u²+2ε, g=gcd(W−u,W+u), h=gcd(B,D). Then rad(A)>((W+u)/(gK_δ))^(1/(1+δ))/rad(2u) and rad(B)>(W²/(hK_δ))^(1/(1+δ))/(rad(D)rad(W)). These are separate necessary constraints, not a numerical cutoff.','A-signed-shift-depth.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
 INSERT INTO "claims" VALUES('A10.72',72,'Algebraic norm bridge for signed shifts','heuristic','If r²=T, then (w²−c)²−T=(w²−c−r)(w²−c+r) and (c−r)(c+r)=c²−T. Lean source supplied as unbuilt draft; the p-adic and analytic arguments are separate.','A-signed-shift-depth.md','Brocard/Arithmetic/SignedShiftNorm.lean','Brocard.RootShift.signed_shift_norm','draft','Lean source has not been built in the pinned environment.');
+INSERT INTO "claims" VALUES('A10.73',73,'Local stability of neighboring radicands','heuristic','For n≥8 and 2≤|c|<n, passage at p≤n implies c−1 or c+1 is a square in Q_p, except possibly odd p>n/2 with |c−1|=p or |c+1|=p. For n≥16 and 2≤|c|<2n this implication holds at 2 and odd p≤√(|c|+1).','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.74',74,'Unconditional positive raw witness and small singular alternative','heuristic','For positive nonspecial c≥2, put Δ=disc Q(√(c²−1)), B=√Δ/2. There is p<c−1, p≤max(2,B), at which neither c±1 is a square in Q_p. Either 2 is such a witness, or an odd divisor p of c²−1 with p≤√(c+1) is one, or an ordinary simultaneous nonresidue q≤B exists.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.75',75,'Unconditional positive linear classification and discriminant extensions','heuristic','For n≥8 and 2≤c<n, full factorial-supported local passage iff c=u²±1, u≥1. For n≥16 and 2≤c<2n, the same equivalence holds if Δ≤4n², including every odd c. For n≥4096 and 2≤c≤n²+1, nonspecials with Δ≤4n²/9 fail.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.76',76,'Negative raw witnesses from infinite-place reciprocity','heuristic','For s≥2 some prime dividing 2(s−1) makes both −s±1 nonsquares in Q_p. If n≥8, 2≤s<n and c=−s passes fully, s−1 is a prime above n/2 congruent to 5 or 7 mod 8. This does not exclude the exceptional negative window.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.77',77,'Exact positive raw witness comparison through 500000','computed','Over 2≤c≤500000, both methods agree on least raw and least ordinary nonzero-symbol witnesses for all 498586 nonspecial positive shifts. Maxima 167 and 263; raw strictly earlier in 448799. Prioritized alternatives: 333325 dyadic, 165245 ordinary within Minkowski bound, 16 small singular.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A10.78',78,'Second-order Wilson identities and simultaneous sharp frontiers','heuristic','For n=2p+r, u=jp, j=1,2, χ_p(2ε)=−1, singular j²−εr!≡0 mod p, a nonzero K=(j²−εr!)/p−2εr!(H_r−W_p) mod p gives first failure p⁴. For every p≥13 prime, p≡5 mod 8, both frontiers equal p at at least one of n=3p−1,3p−2; hence liminf max(b_−,b_+)/n=1/3.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.79',79,'Cubic frontier comparison and Wilson edge checks','computed','For 16≤n≤100000, t=3p−n≤512, both methods agree on the least eligible cubic-witness prime for each sign. Found for 99422 minus, 99429 plus, and 98891 both. Direct factorial check of 2494 eligible singular edge rows through prime 10000.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A10.80',80,'Forced factorial block capacity for actual special shifts','heuristic','If n≥8, m²=n!+1 and w²=m+u²+ε (ε=±1, c≥2), put A=m+ε, B=m−ε, D=u²+2ε. Then M=2^(E₂−1) times every odd factorial block p^E_p for which D is nonsquare mod p^E_p divides A; B divides N=n!/M. Thus (M−ε)²≤n!+1≤(N+ε)².','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.81',81,'Exact special-shift block-capacity comparison','computed','For 8≤n≤5000, 1≤u≤32 and ε=±1 with c≥2, both methods agree: 314148 of 314559 configurations excluded, 411 unresolved; last unresolved n=614, u=21, ε=−1.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A10.82',82,'Fixed-squareclass forced-mass asymptotic','heuristic','Let d=sf(u²+2ε), Δ=4d, χ primitive quadratic, M_d=∏_{p≤n,χ(p)≠1}p^v_p(n!). Actual special configurations require M_d|2DA. For fixed d, (2log M_d−log(n!))/n→Λ_d=L′(1,χ)/L(1,χ)+2∑_{χ(p)=−1}log p/(p²−1)+∑_{p|Δ}log p/(p−1). If Λ_d>0, log D≤(Λ_d/2−δ)n is eventually excluded for fixed d, δ>0.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.83',83,'Rigorous mass-sign intervals for 57 classes and a negative control','computed','Two interval methods enclose Λ_d for the 57 distinct classes from u≤32, both eligible signs; all have lower bound ≥0.203. Minimum lower endpoint d=439, [0.203,0.231]. Negative control d=2599 (u=51, ε=−1), [−0.350,−0.324].','A-class-field-shift-obstructions.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A10.84',84,'Explicit conditional small-special-parameter mass tail','heuristic','Assume Dirichlet GRH B3.15. For n≥2^38, no actual special configuration w²=m+u²+ε, m²=n!+1 with 1≤u≤32 and c≥2 exists. Effective character error and certified mass signs; finite gap after capacity scan is not covered.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.85',85,'Full large-sieve denominator improves survivor count','heuristic','For N consecutive shifts, prime survivors through n number O(√N(log(2N))^(2/3)) when floor √N≤n. For intervals of length O(n²), O(n(log n)^(2/3)). Use the full squarefree multiplicative denominator and Wirsing; unconditional, not individual exclusion.','A-class-field-shift-obstructions.md',NULL,NULL,NULL,'Written mathematical argument; no independent hostile referee has been run in this continuation.');
+INSERT INTO "claims" VALUES('A10.86',86,'Algebraic norm identities for neighboring shifts','heuristic','For c∈ℤ, (c−1)²−(c²−1)=−2(c−1) and (c+1)²−(c²−1)=2(c+1). Lean source is unbuilt draft; Artin reciprocity not formalized.','A-class-field-shift-obstructions.md','Brocard/Arithmetic/ShiftNeighborNorm.lean','Brocard.ShiftNeighborNorm.neighbor_norm','draft','Lean source has not been built in the pinned environment.');
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -929,6 +943,10 @@ INSERT INTO "computations" VALUES(135,'A10.57','Signed 8≤n≤72, positive 8≤
 INSERT INTO "computations" VALUES(136,'A10.63','n=8..40; p≤n; k=1..8; p^k≤4096','Exact valuation and finite square-density formulas','Independent residue sets; literal quartic enumeration for moduli≤128','1146 modulus cases; 508428 residue rows agree, including 25675 literal quartic rows; digest 610574ef4aec88c871cc960bc989fdb24b38fd6090887ea435fcb17e0be085ca','2026-12-10');
 INSERT INTO "computations" VALUES(137,'A10.66','16≤n≤5000; 1≤u≤n; ε=±1; all prime-specific failures in the two bands of A10.64','Wilson block factorial unit and norm valuations','Incremental modular factorial and lifted square roots; explicit residue square tests','1103668 agreeing rows; depth histogram 2:807225, 3:295123, 4:1315, 5:5; frontier digest a6c148bfb16b531e6f5bcde15068316deb5bbf92befa1bb0bfea070564d8ef70','2026-12-10');
 INSERT INTO "computations" VALUES(138,'A10.66','16≤n≤160; 1≤u≤n; ε=±1; all p≤n','All-prime exact norm-valuation replay','Two-band Wilson-block failure enumeration','690864 prime-specific checks; 2027 failures; exact agreement; digest 023d344ad2da2f8fc4ef288ce045c40af563ee49a5a169c4ccd24736a0ef422a','2026-12-10');
+INSERT INTO "computations" VALUES(139,'A10.77','2≤c≤500000, prime cap 512','Trial primes, valuations and Euler powers','Sieved primes, explicit square-residue progressions','498586 nonspecial, 1413 special; raw max 167, ordinary max 263; 448799 strictly earlier; exact full-list equality; SHA256 13fe762f3ba8efcf4fe976c7d297e5cedc94e88412182a7d88a77e88d30e7b7c','2026-12-10');
+INSERT INTO "computations" VALUES(140,'A10.79','16≤n≤100000, 1≤3p−n≤512; edge primes≤10000','Reflected factorials and Euler symbols','Descending factorials and Jacobi; direct factorial modulo p⁴ at singular edges','99422 minus, 99429 plus, 98891 both; exact cubic witness arrays agree. 2494 singular edge checks. SHA256 520fe6440bc62dd6e1daa42961eb8ed253846402bc4dd047a6fc6314e2474ec8','2026-12-10');
+INSERT INTO "computations" VALUES(141,'A10.81','8≤n≤5000, u≤32, eligible signs','Sieve factorizations, Euler tests, forced divisor','Trial factorizations, Jacobi tests, complementary multiple','314148 excluded / 314559; 411 unresolved, last 614; exact equality; SHA256 47ff29395a13882c0364638c3013fe788b0a29f46abbe9f814526fcf651f3b39','2026-12-10');
+INSERT INTO "computations" VALUES(142,'A10.83','u≤32 both eligible signs, u=51 minus control; 32 periods, inert cutoff 4096','Exact fixed-point atanh logarithm intervals, Jacobi character','Correctly rounded Decimal logarithms with rational padding, explicit reciprocity/residue character','57 positive classes, all lower≥203/1000; d=2599 negative; rigorous interval overlap and outward rounding','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -1702,6 +1720,27 @@ INSERT INTO "dependencies" VALUES('A10.69','A10.65');
 INSERT INTO "dependencies" VALUES('A10.69','B3.15');
 INSERT INTO "dependencies" VALUES('A10.70','A10.61');
 INSERT INTO "dependencies" VALUES('A10.71','E1.1');
+INSERT INTO "dependencies" VALUES('A10.73','A10.60');
+INSERT INTO "dependencies" VALUES('A10.74','A10.86');
+INSERT INTO "dependencies" VALUES('A10.75','A10.73');
+INSERT INTO "dependencies" VALUES('A10.75','A10.74');
+INSERT INTO "dependencies" VALUES('A10.75','A10.55');
+INSERT INTO "dependencies" VALUES('A10.75','A10.64');
+INSERT INTO "dependencies" VALUES('A10.76','A10.73');
+INSERT INTO "dependencies" VALUES('A10.76','A10.74');
+INSERT INTO "dependencies" VALUES('A10.77','A10.74');
+INSERT INTO "dependencies" VALUES('A10.78','A10.60');
+INSERT INTO "dependencies" VALUES('A10.78','A10.64');
+INSERT INTO "dependencies" VALUES('A10.78','A10.65');
+INSERT INTO "dependencies" VALUES('A10.79','A10.78');
+INSERT INTO "dependencies" VALUES('A10.81','A10.80');
+INSERT INTO "dependencies" VALUES('A10.82','A10.80');
+INSERT INTO "dependencies" VALUES('A10.83','A10.82');
+INSERT INTO "dependencies" VALUES('A10.84','A10.82');
+INSERT INTO "dependencies" VALUES('A10.84','A10.83');
+INSERT INTO "dependencies" VALUES('A10.84','B3.15');
+INSERT INTO "dependencies" VALUES('A10.85','A10.61');
+INSERT INTO "dependencies" VALUES('A10.85','A10.70');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -2572,4 +2611,19 @@ INSERT INTO "sources" VALUES(1392,'A10.66','dataset','docs/data/A10-special-fron
 INSERT INTO "sources" VALUES(1393,'A10.62','web','Harper, Cambridge Part III Lecture Notes 2 (2015)','Section 7: fixed-modulus Siegel–Walfisz theorem',1);
 INSERT INTO "sources" VALUES(1394,'A10.70','paper','T. Xylouris, Linniks Konstante ist kleiner als 5, Chebyshevskii Sbornik 19(3), 2018, 80–94, DOI 10.22405/2226-8383-2018-19-3-80-94','Theorem 1 (effective exponent 5)',1);
 INSERT INTO "sources" VALUES(1395,'A10.70','web','Harper, Cambridge Part III Lecture Notes 2 (2015)','Theorem 6.11, arithmetic large sieve',1);
+INSERT INTO "sources" VALUES(1396,'A10.77','script','scripts/arithmetic/a10_raw_witness.py','Exact two-method computation',1);
+INSERT INTO "sources" VALUES(1397,'A10.77','dataset','docs/data/A10-raw-witness.json','Full output, verified Git blob ID in continuation verification record',1);
+INSERT INTO "sources" VALUES(1398,'A10.79','script','scripts/arithmetic/a10_frontier_cubic.py','Exact two-method computation',1);
+INSERT INTO "sources" VALUES(1399,'A10.79','dataset','docs/data/A10-frontier-cubic.json','Full output, verified Git blob ID in continuation verification record',1);
+INSERT INTO "sources" VALUES(1400,'A10.81','script','scripts/arithmetic/a10_mass.py','Exact two-method computation',1);
+INSERT INTO "sources" VALUES(1401,'A10.81','dataset','docs/data/A10-mass.json','Full output, verified Git blob ID in continuation verification record',1);
+INSERT INTO "sources" VALUES(1402,'A10.83','script','scripts/arithmetic/a10_mass_constants.py','Exact two-method computation',1);
+INSERT INTO "sources" VALUES(1403,'A10.83','dataset','docs/data/A10-mass-constants.json','Full output, verified Git blob ID in continuation verification record',1);
+INSERT INTO "sources" VALUES(1404,'A10.74','web','J.S. Milne, Class Field Theory v4.03 (2020), https://www.jmilne.org/math/CourseNotes/CFT.pdf','Theorem 0.4, Hilbert class field',1);
+INSERT INTO "sources" VALUES(1405,'A10.74','web','A. Sutherland, MIT 18.785 Lecture Notes 14 (2016), https://math.mit.edu/classes/18.785/2016fa/LectureNotes14.pdf','Theorems 14.13 and 14.15, Minkowski bound',1);
+INSERT INTO "sources" VALUES(1406,'A10.76','web','J.S. Milne, Class Field Theory v4.03 (2020), https://www.jmilne.org/math/CourseNotes/CFT.pdf','Theorem V.5.3, global reciprocity',1);
+INSERT INTO "sources" VALUES(1407,'A10.82','web','Harper, Cambridge Part III Lecture Notes 2 (2015)','Fixed-modulus Siegel–Walfisz as used in A10.62',1);
+INSERT INTO "sources" VALUES(1408,'A10.84','paper','L. Grenié and G. Molteni, An explicit Chebotarev density theorem under GRH','Theorem 1.1, equation (1.5); https://sites.unimi.it/molteni/research/papers-pdf/44-molteni-An_explicit_Chebotarev_density_theorem_under_GRH.pdf',1);
+INSERT INTO "sources" VALUES(1409,'A10.85','web','Harper, Cambridge Part III Lecture Notes 2 (2015)','Theorem 6.11, arithmetic large sieve',1);
+INSERT INTO "sources" VALUES(1410,'A10.85','web','Wirsing theorems, Encyclopedia of Mathematics, https://encyclopediaofmath.org/wiki/Wirsing_theorems','Nonnegative multiplicative mean-value theorem; search extract consulted',0);
 COMMIT;

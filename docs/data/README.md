@@ -9,6 +9,10 @@ in [`assets.json`](../../assets.json).
 
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
+| `A10-raw-witness.json` | A10.77 | `scripts/arithmetic/a10_raw_witness.py` | [Positive raw and ordinary witnesses](../../branches/A-class-field-shift-obstructions.md) |
+| `A10-frontier-cubic.json` | A10.79 | `scripts/arithmetic/a10_frontier_cubic.py` | [Cubic frontier and singular edges](../../branches/A-class-field-shift-obstructions.md) |
+| `A10-mass.json` | A10.81 | `scripts/arithmetic/a10_mass.py` | [Global block-capacity scan](../../branches/A-class-field-shift-obstructions.md) |
+| `A10-mass-constants.json` | A10.83 | `scripts/arithmetic/a10_mass_constants.py` | [Rigorous fixed-character mass signs](../../branches/A-class-field-shift-obstructions.md) |
 | `A10-local-depth.json` | A10.63 | `scripts/arithmetic/a10_local_depth.py` | [Local depth and finite densities](../../branches/A-signed-shift-depth.md) |
 | `A10-special-frontier.json` | A10.66 | `scripts/arithmetic/a10_special_frontier.py` | [Two-band special-shift frontier](../../branches/A-signed-shift-depth.md) |
 | `a10-exceptional-prime-lifting.json` | A10.29, A10.30 | `scripts/arithmetic/exceptional_prime_lifting.py` | [Local classification](../../branches/A-exceptional-prime-lifting.md) |

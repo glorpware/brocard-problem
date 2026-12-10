@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 7 |
 | derived | 116 |
-| computed | 52 |
-| heuristic | 343 |
+| computed | 56 |
+| heuristic | 353 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -229,6 +229,20 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.70**](branches/A-signed-shift-depth.md) Unconditional radical bound and large-sieve count of admissible shifts (`heuristic`)
     - [**A10.71**](branches/A-signed-shift-depth.md) Separate factorial-factor radical constraints for special shifts under abc (`heuristic`)
     - [**A10.72**](branches/A-signed-shift-depth.md) Algebraic norm bridge for signed shifts (`heuristic`) — Lean: `Brocard.RootShift.signed_shift_norm` (draft)
+    - [**A10.73**](branches/A-class-field-shift-obstructions.md) Local stability of neighboring radicands (`heuristic`)
+    - [**A10.74**](branches/A-class-field-shift-obstructions.md) Unconditional positive raw witness and small singular alternative (`heuristic`)
+    - [**A10.75**](branches/A-class-field-shift-obstructions.md) Unconditional positive linear classification and discriminant extensions (`heuristic`)
+    - [**A10.76**](branches/A-class-field-shift-obstructions.md) Negative raw witnesses from infinite-place reciprocity (`heuristic`)
+    - [**A10.77**](branches/A-class-field-shift-obstructions.md) Exact positive raw witness comparison through 500000 (`computed`)
+    - [**A10.78**](branches/A-class-field-shift-obstructions.md) Second-order Wilson identities and simultaneous sharp frontiers (`heuristic`)
+    - [**A10.79**](branches/A-class-field-shift-obstructions.md) Cubic frontier comparison and Wilson edge checks (`computed`)
+    - [**A10.80**](branches/A-class-field-shift-obstructions.md) Forced factorial block capacity for actual special shifts (`heuristic`)
+    - [**A10.81**](branches/A-class-field-shift-obstructions.md) Exact special-shift block-capacity comparison (`computed`)
+    - [**A10.82**](branches/A-class-field-shift-obstructions.md) Fixed-squareclass forced-mass asymptotic (`heuristic`)
+    - [**A10.83**](branches/A-class-field-shift-obstructions.md) Rigorous mass-sign intervals for 57 classes and a negative control (`computed`)
+    - [**A10.84**](branches/A-class-field-shift-obstructions.md) Explicit conditional small-special-parameter mass tail (`heuristic`)
+    - [**A10.85**](branches/A-class-field-shift-obstructions.md) Full large-sieve denominator improves survivor count (`heuristic`)
+    - [**A10.86**](branches/A-class-field-shift-obstructions.md) Algebraic norm identities for neighboring shifts (`heuristic`) — Lean: `Brocard.ShiftNeighborNorm.neighbor_norm` (draft)
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)
