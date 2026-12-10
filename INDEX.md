@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 298 |
 | published | 11 |
-| derived | 220 |
-| computed | 127 |
+| derived | 224 |
+| computed | 128 |
 | heuristic | 506 |
 | conjecture | 12 |
 | refuted | 2 |
@@ -939,13 +939,18 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.35**](branches/N4-character-lifting.md) Modular multiplier cancellation for a lifting bit (Lean draft) (`heuristic`) — Lean: `Brocard.CharacterLifting.lift_parity_iff` (draft)
     - [**N4.36**](branches/N4-structural-character-crt.md) Reciprocity rank bound and self-orthogonal projected kernel (`heuristic`)
     - [**N4.37**](branches/N4-structural-character-crt.md) Unconditional small-conductor obstruction at terminal character rows (`heuristic`)
-    - [**N4.38**](branches/N4-structural-character-crt.md) Two-way residual CRT reconstructs at most two assignments per signed core (`heuristic`)
+    - [**N4.38**](branches/N4-structural-character-crt.md) Two-way residual CRT reconstructs at most two assignments per signed core (`derived`)
     - [**N4.39**](branches/N4-structural-character-crt.md) Eventual fixed-block modulus dominance and first-level core complexity (`heuristic`)
     - [**N4.40**](branches/N4-structural-character-crt.md) Exact reciprocity, core CRT and terminal code scan through 3000 (`computed`)
     - [**N4.41**](branches/N4-structural-character-crt.md) Small-side inequality for two-way CRT (Lean draft) (`heuristic`) — Lean: `Brocard.CharacterCoreCRT.small_side` (draft)
     - [**N4.42**](branches/N4-terminal-signature-supplement.md) Uniform terminal character signatures in moving power-of-two progressions (`heuristic`)
     - [**N4.43**](branches/N4-terminal-signature-supplement.md) Signed core separation and later-level kernel conductor bounds (`heuristic`)
     - [**N4.44**](branches/N4-terminal-signature-supplement.md) Fixed-depth modulus prefix threshold for two-way CRT (`heuristic`)
+    - [**N4.45**](branches/N4-factor-assignment-obstruction.md) Ordered CRT rejection audit through 3000 (`computed`)
+    - [**N4.46**](branches/N4-factor-assignment-obstruction.md) Square free-block cofactors and sharp dyadic unitary obstruction (`derived`)
+    - [**N4.47**](branches/N4-factor-assignment-obstruction.md) Explicit infinite family with a free 3-block and rejected restricted completion (`derived`)
+    - [**N4.48**](branches/N4-factor-assignment-obstruction.md) Uniform exclusion of the free 3,5,7 refinement from index 256 (`derived`)
+    - [**N4.49**](branches/N4-factor-assignment-obstruction.md) Auxiliary small congruent cofactor Lean source (`heuristic`) — Lean: `Brocard.FactorAssignmentObstruction.small_congruent_one` (draft)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

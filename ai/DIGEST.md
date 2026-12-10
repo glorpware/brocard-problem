@@ -1,4 +1,4 @@
-# Brocard: n!+1=m². See INDEX.md.
+# Brocard: n!+1=m². INDEX.md.
 A [heuristic]
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic] unitary divisor
@@ -108,7 +108,7 @@ N [heuristic]
 N1 [heuristic] even powers; F 7!
 N2 [heuristic] shared shift; F least -10044
 N3 [heuristic] square brackets; F conic
-N4 [heuristic]
+N4 [heuristic] ai/N4.md
 P [conjecture]
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] 1e15 reported; P2.1 published 1e9

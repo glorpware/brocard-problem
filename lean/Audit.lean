@@ -78,6 +78,7 @@ import Brocard
 #print axioms Brocard.ExceptionalPrime.exceptional_factorial_expansion
 #print axioms Brocard.ExceptionalPrime.exceptional_nonsingular_lifts
 #print axioms Brocard.ExceptionalPrime.lower_square_third_digit
+#print axioms Brocard.FactorAssignmentObstruction.small_congruent_one
 #print axioms Brocard.FactorialFrey.squarefree_twist_invariants
 #print axioms Brocard.FactorialPhase.reciprocal_log_resonance
 #print axioms Brocard.FactorialPhase.relative_power_window_iff

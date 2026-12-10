@@ -5,8 +5,10 @@ assignment space through successive binary systems. This final continuation
 develops two structural constraints on the first matrix, then removes the
 residual free-block subset search by a two-way Chinese remainder
 reconstruction. All results below are unconditional (ordinary abc is not
-used). N4.36–N4.39 have written proofs but await an independent hostile
-referee. N4.40 is reproducible finite evidence; N4.41 is an unbuilt Lean
+used). N4.38's elementary CRT lemma passed an independent AI hostile review
+on 2026-12-10; N4.36, N4.37 and N4.39 still await that review. The review
+does not certify their analytic inputs or N4.25's full character construction.
+N4.40 is reproducible finite evidence; N4.41 is an unbuilt Lean
 draft. No novelty or resolution of the Brocard conjecture is asserted.
 
 ## N4.36 Reciprocity rank and self-orthogonal kernel projection
@@ -181,7 +183,14 @@ PNT alone would not justify the moving-conductor conclusion.
 The exceptional zero cannot be dropped by assuming it does not exist;
 its term has the favorable sign in this one-sided argument.
 
-## N4.38 Exact two-way CRT from a first-level core
+### N4.38 Exact two-way CRT from a first-level core
+
+Plain statement: Under the pairwise coprimality and strict modulus-size
+hypotheses below, both canonical residues together reconstruct exactly the
+unitary free-block assignments satisfying the signed gap congruence, with
+at most two distinct completions. The exact gap remains a separate test.
+
+Independent review: [CRT and factor-assignment referee report](../docs/reviews/N4-factor-assignment-referee.md).
 
 Let $F$ be the independently free even-exponent odd prime blocks
 of N4.25. The extra mod-4/mod-8 sign rows depend only on odd-exponent
@@ -198,6 +207,10 @@ of $AB$, coprime to $V$). Write $m_A=\gcd(A,m)$,
 $m_B=m/m_A$, so $m_A\mid A$, $m_B\mid B$, and they are coprime.
 Assume
 $$m^2>V. \tag{4}$$
+Proof idea: A signed gap congruence determines both cofactor residues.
+The strict threshold makes at least one actual cofactor its canonical
+residue; the unitary-divisor test proves the converse as well.
+
 For a candidate $D-E=s$, or merely $D-E\equiv s\pmod m$, the
 following two residues are uniquely determined:
 $$
@@ -237,6 +250,15 @@ complete: $A=2,B=7,V=15,m=2,s=1$ admits $u=1,3,5,15$ modulo
 The script deliberately falls back to subset enumeration when
 the fixed-block product cannot satisfy (4). In the factorial
 scan below that fallback is never needed.
+
+The strict threshold also forces the total modulus to exceed one. Under
+coprimality, equality $m^2=V$ can occur only at $m=V=1$, where the canonical
+residues are zero and the positive-residue filter loses the sole assignment.
+There is an actual factorial two-completion control: at $n=6$ the positive
+empty core has $A=1,B=20,V=9,m=4$, and both residues are 1. Their oriented
+completions are $u=1$ and $u=9$, giving $(D,E)=(1,180),(9,20)$; neither has
+gap one. Deduplication must therefore apply to the completed assignments,
+not to the two raw residues before their orientations are applied.
 
 This extends the signed modulus ideas of B8.19–B8.28, which
 concern a square larger factor and particular reconstructed
@@ -356,6 +378,17 @@ These observations about the $n^2$ cutoff are not a proof at
 all larger $n$. No comparison improves the existing ordinary
 square-search limit in P4.
 
+The [subsequent predicate audit, N4.45](N4-factor-assignment-obstruction.md)
+reproduces this scan and separates the terminal tests: of 6756 canonical
+residues, 3732 fail size, eight fail ordinary divisibility, none fail the
+unitary gcd test, and 3016 pass before 13 duplicate completions are removed.
+Of the 378 nontrivial cores at indices at least 8, 377 fail both size
+cutoffs; only the negative core at 1440 reaches and fails both divisibility
+tests. Six other nondivisor residues are second-completion attempts in the
+trivial positive core. Thus ordinary divisibility is not the common reason
+all nontrivial cores disappear. The later uniform results concern explicitly
+restricted assignment classes, not the full original cores.
+
 Data: [character-core-crt.csv](../docs/computations/character-core-crt.csv),
 SHA-256 ab80dc17eb6a02e87b969d6d604b3ac6792901460f2d92e62d00c31aed17cd7e.
 The data contain one header and 2997 consecutive rows. The complete scan
@@ -415,8 +448,10 @@ both orientations of the smaller residual cofactor, unitary divisor
 condition and deduplication. For asymptotics checked the mass versus
 count distinction and the fixed-band hypotheses. The bound (2)
 alone does not establish a better asymptotic exponent than generic
-MITM. All new written arguments retain heuristic status pending
-an independent referee. The finite evidence is separately computed.
+MITM. At this original closeout all new written arguments retained heuristic
+status pending an independent referee. The later review promotes only the
+elementary N4.38 lemma to derived; the other mathematical and Lean statuses
+are unchanged. The finite evidence is separately computed.
 
 No independent subagent interface, previous full local checkout,
 workspace-level AGENTS/rules, or pinned Lean toolchain was available

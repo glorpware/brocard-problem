@@ -372,6 +372,20 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   · [Research and verification record](docs/research-I4-2026-12-09.md)
 
 
+- **Factor-assignment rejection audit and restricted uniform exclusions (N4.45–N4.49).**
+  The complete N4 scan through 3000 rejects 3732 canonical residues by size
+  and only eight by ordinary divisibility; no residue fails the unitary gcd
+  test. Of 378 nontrivial cores at indices at least 8, only the negative core
+  at 1440 reaches the divisibility test. Independently reviewed proofs exclude
+  the refined positive empty core retaining only the 3-block at every
+  `n=9^k+2`, and only free blocks at 3,5,7 at every `n>=256`.
+  These are restricted assignment classes, not exclusions of every assignment
+  at those indices. A counterexample shows why ordinary divisibility cannot
+  replace the unitary condition. N4.38's elementary CRT lemma now has an
+  independent AI review; the auxiliary Lean source remains a draft.
+  [Statements, proofs and exact scope](branches/N4-factor-assignment-obstruction.md)
+  · [Verification and handoff](docs/research/N4-factor-assignment-verification.md).
+
 - **Uniform terminal signatures (N4.42–N4.44).** Gallagher's aggregate
   prime-character estimate yields simultaneous signatures in a moving
   power-of-two progression, including control of a possible exceptional
@@ -388,7 +402,8 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   assignments; eventual dominance follows from B8.23. Dual exact methods
   agree through n=3000 on 3378 signed cores; only the trivial D=1 survives
   at every n=8..3000. No full-rank asymptotic or unrestricted Brocard proof
-  is claimed. New written proofs await independent review; Lean is draft.
+  is claimed. The elementary N4.38 lemma has since passed independent review;
+  the other written proofs in that continuation still await review. Lean is draft.
   [Mathematics and computation](branches/N4-structural-character-crt.md) ·
   [Final research record](docs/research-N4-final-2026-12-10.md)
 

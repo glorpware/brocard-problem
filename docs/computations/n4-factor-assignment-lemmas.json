@@ -1,0 +1,109 @@
+{
+  "boundaries": {
+    "dyadic_endpoint_candidates": [
+      1,
+      49
+    ],
+    "factorial_n6_candidates": [
+      1,
+      9
+    ],
+    "nonunitary_divisor": {
+      "V": 29241,
+      "gcd": 57,
+      "m": 256,
+      "quotient": 513,
+      "residue": 57
+    },
+    "strict_endpoint": {
+      "V": 1,
+      "canonical_candidates": [],
+      "m": 1
+    },
+    "without_dominance_true_candidates": [
+      1,
+      9,
+      25,
+      225
+    ]
+  },
+  "crt_exhaustive": {
+    "modulus_le_V": 12320,
+    "signed_cases": 32156,
+    "two_completions": 1260
+  },
+  "dyadic": {
+    "congruent_cases": 4122,
+    "exponents_from": 3,
+    "exponents_through": 12,
+    "least_square_through": 13,
+    "unitary_square_factor_cases": 16352
+  },
+  "family": [
+    {
+      "V_less_than_m": false,
+      "a3": 4,
+      "e": 6,
+      "free_3": true,
+      "k": 1,
+      "n": 11,
+      "secondary_rejected_by_size": true
+    },
+    {
+      "V_less_than_m": true,
+      "a3": 40,
+      "e": 77,
+      "free_3": true,
+      "k": 2,
+      "n": 83,
+      "secondary_rejected_by_size": true
+    },
+    {
+      "V_less_than_m": true,
+      "a3": 364,
+      "e": 722,
+      "free_3": true,
+      "k": 3,
+      "n": 731,
+      "secondary_rejected_by_size": true
+    },
+    {
+      "V_less_than_m": true,
+      "a3": 3280,
+      "e": 6554,
+      "free_3": true,
+      "k": 4,
+      "n": 6563,
+      "secondary_rejected_by_size": true
+    },
+    {
+      "V_less_than_m": true,
+      "a3": 29524,
+      "e": 59039,
+      "free_3": true,
+      "k": 5,
+      "n": 59051,
+      "secondary_rejected_by_size": true
+    },
+    {
+      "V_less_than_m": true,
+      "a3": 265720,
+      "e": 531430,
+      "free_3": true,
+      "k": 6,
+      "n": 531443,
+      "secondary_rejected_by_size": true
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Finite controls only; uniform conclusions use the written proofs.",
+  "small_primes": {
+    "binary_bound_checked_through": 100000,
+    "exact_capacity_checks": 2745,
+    "from": 256,
+    "indices": 2745,
+    "mass_constant": 19937341265625,
+    "refined_subsets": 5523,
+    "through": 3000
+  }
+}

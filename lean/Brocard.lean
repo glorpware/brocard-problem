@@ -269,6 +269,7 @@ import Brocard.Side.CharacterLifting
 import Brocard.Side.CommonShiftCutoff
 import Brocard.Side.ConicNorm
 import Brocard.Side.EvenBracket
+import Brocard.Side.FactorAssignmentObstruction
 import Brocard.Side.FactorialPairCutoff
 import Brocard.Side.GcdBandGrowth
 import Brocard.Side.GcdDyadicTarget
