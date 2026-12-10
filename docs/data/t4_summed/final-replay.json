@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-10",
+  "base_commit": "7e6ec6454449c810afbb19e9ffb2f36b023677ff",
+  "scope": "final replay of summed-height/rank-three draft only",
+  "toolchain": {
+    "python": "3.13.5",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "gmp": "6.3.0",
+    "flags": "-O3 -std=c++17 -fopenmp -Wall -Wextra -Werror"
+  },
+  "original_manifest": {
+    "files": 10,
+    "sha256_matches": 10,
+    "git_blob_matches": 10
+  },
+  "replays": [
+    {
+      "file": "scalar-results.txt",
+      "endpoint_checks": 38,
+      "exit": 0,
+      "cmp": 0
+    },
+    {
+      "file": "split-results.txt",
+      "primes_per_orientation": 48,
+      "orientations": 2,
+      "exit": 0,
+      "cmp": 0
+    },
+    {
+      "file": "pure-primary.json",
+      "sign_cases": 637320,
+      "eligible": 0,
+      "exit": 0,
+      "cmp": 0
+    },
+    {
+      "file": "pure-audit.json",
+      "sign_cases": 637320,
+      "eligible": 0,
+      "exit": 0,
+      "cmp": 0
+    },
+    {
+      "file": "triple-binary-primary-1000.json",
+      "triples": 762355,
+      "triples_with_3": 13695,
+      "failed": 0,
+      "exit": 0,
+      "cmp": 0
+    },
+    {
+      "file": "triple-binary-dual-1000.json",
+      "triples": 762355,
+      "triples_with_3": 13695,
+      "failed": 0,
+      "exit": 0,
+      "cmp": 0
+    }
+  ],
+  "controls": {
+    "each_route": {
+      "positive_triples": 2024,
+      "positive_failed": 0,
+      "negative_triples": 4,
+      "negative_failed": 4,
+      "negative_exit": 1
+    }
+  },
+  "quick_wrapper": {
+    "exit": 0,
+    "git_blob": "70fe42504966c3e107b166bcd0362ee0d0f24102",
+    "sha256": "b2fed776152225fd054c7a7adf8b88002ebfb28c711f639c47d5325ec43a7f08",
+    "log_blob": "ebcb2deba0d9f8897457a45320b5fe2ed437da9a"
+  },
+  "full_wrapper_replayed": false,
+  "full_commands_replayed": true,
+  "independent_referee": false,
+  "project_build": false,
+  "lean_build": false,
+  "claim_promotions": 0
+}

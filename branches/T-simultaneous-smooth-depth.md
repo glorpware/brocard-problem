@@ -429,3 +429,14 @@ review and are not registered or promoted. The finite computations and
 38 scalar checks were run, with source blobs and outputs preserved.
 The standalone rank-three Lean draft was not built; neither the full
 project build nor the axiom audit was available.
+
+## Final handoff (2026-12-10)
+
+[Final research handoff and evidence inventory](../docs/research/T4-final-handoff.md).
+The complete latest finite sweeps, numerical checks, split orientations and
+positive/negative controls were replayed successfully; all six output files
+matched byte for byte. [Replay script](../scripts/arithmetic/t4_summed/replay.sh)
+· [Replay record](../docs/data/t4_summed/final-replay.json).
+The summed-height mathematical deductions remain unregistered drafts pending
+independent review. Earlier statuses are unchanged. No full project build or
+new Lean audit was available at finalization.

@@ -25,3 +25,5 @@ in [`assets.json`](../../assets.json).
 | `T4-reproduction.json` | T4.1–T4.6 | `scripts/arithmetic/check_same_side_results.py` | [Output comparison, extremal witness and source hashes](../research/T4-computation-audit.md) |
 | `T4-mixed-primary-1000000.json` | T4.7, T4.8, T4.12 | `scripts/arithmetic/mixed_depth.cpp` | [Binary logs and opposite residues](../research/T4-binary-certificates.md) |
 | `T4-mixed-audit-1000000.json` | T4.7, T4.8, T4.12 | `scripts/arithmetic/audit_mixed_depth.cpp` | [Principal-unit maps and matrix transitions](../research/T4-transducer.md) |
+| `t4_summed/` original manifest and six result files | Unregistered summed-height/rank-three drafts | `scripts/arithmetic/t4_summed/` (four original programs) | [Proof draft and exact commands](../research/T4-summed-height-rank-three.md) |
+| `t4_summed/quick-replay.txt`, `t4_summed/final-replay.json` | Final replay evidence, no claim promotion | `scripts/arithmetic/t4_summed/replay.sh` and separately replayed full commands | [Final handoff and replay scope](../research/T4-final-handoff.md) |

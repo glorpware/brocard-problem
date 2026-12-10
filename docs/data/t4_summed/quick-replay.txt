@@ -1,0 +1,15 @@
+scripts/arithmetic/t4_summed/check_split.py: OK
+scripts/arithmetic/t4_summed/pure_six.py: OK
+scripts/arithmetic/t4_summed/summed_height_bounds.py: OK
+scripts/arithmetic/t4_summed/triple_binary.cpp: OK
+docs/data/t4_summed/pure-audit.json: OK
+docs/data/t4_summed/pure-primary.json: OK
+docs/data/t4_summed/triple-binary-dual-1000.json: OK
+docs/data/t4_summed/triple-binary-primary-1000.json: OK
+docs/data/t4_summed/scalar-results.txt: OK
+docs/data/t4_summed/split-results.txt: OK
+scalar-results.txt: byte-identical
+split-results.txt: byte-identical
+primary: positive and negative controls passed
+dual: positive and negative controls passed
+T4 summed-height --quick replay passed.

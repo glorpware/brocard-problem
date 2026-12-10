@@ -221,3 +221,11 @@ Run the following at the repository root (Python 3 without -O; GMP and OpenMP fo
 Both full triple runs and both pure-member runs returned status 0. The expected negative-control runs returned status 1. The split check and scalar checks also returned status 0. Results and source hashes are in [data](../data/t4_summed/). Exact tested source blobs are retained. The mathematical implications depend on the displayed arguments and inherited T1.2, T1.6, T1.20, T1.21, T4.3, T4.7, T4.10 and T4.11; these older results were not independently rerun. No claim has been added to the generated database/index pending review. [Lean draft](../../lean/DepthTransferRankThree.lean) isolates the elementary independent-row implication; no compilation or axiom audit was performed.
 
 Priorities: (i) independent hostile review of (1)–(6), including the exact primary Yu specialization; (ii) complete the 101–303 balanced interval with combined local constraints or a complete smooth-neighbour search; (iii) make rank-three exclusion scalable by a certified filter using progressively increasing depth, rather than a cubic all-prime sweep to an astronomically large ceiling; (iv) reduce the three-prime analytic cutoff by applying sharper three-logarithm estimates or deriving a simultaneous local interpolation determinant. The present results do not improve the direct computational search range for \(n!+1=m^2\), since a genuine factorial pair uses the entire prime support through n.
+
+## 8. Finalization replay (2026-12-10)
+
+All six recorded outputs were reproduced byte for byte, including both
+complete pure-member scans and both complete rank-three scans. All ten
+original checksums matched. See the [final handoff](T4-final-handoff.md)
+for the source self-check, tested replay wrapper, evidence inventory, and
+remaining verification obligations. No draft claim has been promoted.
