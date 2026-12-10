@@ -201,6 +201,8 @@ import Brocard.Models.ExactSquareGap
 import Brocard.Models.ExactSquareSmallCofactor
 import Brocard.Models.ExceptionalEightLiftDigit
 import Brocard.Models.ExcludeMultiples
+import Brocard.Models.FactorialFiber
+import Brocard.Models.FirstScalarCoefficient
 import Brocard.Models.FourConsecutive
 import Brocard.Models.FourStepCounterexample
 import Brocard.Models.GapAttainedAtSix
@@ -219,6 +221,9 @@ import Brocard.Models.PlateauQuotient
 import Brocard.Models.ProbeDifference
 import Brocard.Models.ProbeSecondDifference
 import Brocard.Models.QuartetRootTest
+import Brocard.Models.RamifiedOrderTransfer
+import Brocard.Models.SimultaneousScalarReturn
+import Brocard.Models.SixFactorQuotient
 import Brocard.Models.SurvivalRule
 import Brocard.Models.WilsonRelation
 import Brocard.Modular.CharacterLinearization

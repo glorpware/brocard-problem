@@ -66,6 +66,14 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **Four and six factorial factors (R4.19–28).** The four-factor polynomial
+  Pell equation has a unit of minimal degree two. For six factors, the marked
+  elliptic point has infinite order, ruling out nonconstant polynomial units
+  on every twist. A factorial fiber still requires an exact coefficient.
+  At $n=10$ the first full-conductor return overshoots by a factor of 4301.
+  [Proofs and exact certificates](branches/R-factorial-pell-surfaces.md) ·
+  [Compact research pack](docs/fable/PACK.md)
+
 - **Pell plateau exploration closeout (A6.40–63).** The final handoff
   consolidates the independently counted real and imaginary class-number
   families, exact valuation obstructions and general ramified towers.

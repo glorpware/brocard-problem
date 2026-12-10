@@ -81,6 +81,11 @@ import Brocard
 #print axioms Brocard.ExceptionalPrime.lower_square_third_digit
 #print axioms Brocard.FactorAssignmentObstruction.small_congruent_one
 #print axioms Brocard.FactorialFrey.squarefree_twist_invariants
+#print axioms Brocard.FactorialPell.factorial_fiber
+#print axioms Brocard.FactorialPell.first_coefficient
+#print axioms Brocard.FactorialPell.quotient_cubic
+#print axioms Brocard.FactorialPell.ramified_order_transfer
+#print axioms Brocard.FactorialPell.simultaneous_return
 #print axioms Brocard.FactorialPhase.reciprocal_log_resonance
 #print axioms Brocard.FactorialPhase.relative_power_window_iff
 #print axioms Brocard.FactorialWindow.kernel_square_mod_multiple

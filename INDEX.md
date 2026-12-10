@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 308 |
+| formalized | 313 |
 | published | 15 |
-| derived | 252 |
+| derived | 257 |
 | computed | 151 |
 | heuristic | 530 |
 | conjecture | 13 |
@@ -1142,6 +1142,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R4.16**](branches/R-pell-block-families.md) An oversized side in each pair around a power of four (`derived`)
     - [**R4.17**](branches/R-pell-block-families.md) Compact certificates and the regulator required for integer coordinates (`derived`)
     - [**R4.18**](branches/R-pell-block-families.md) Exhaustive partial Pell certificates through index eighteen (`computed`)
+    - [**R4.19**](branches/R-factorial-pell-surfaces.md) Minimal four-factor unit and rational descent (`derived`)
+    - [**R4.20**](branches/R-factorial-pell-surfaces.md) Infinite order of the six-factor infinity difference (`derived`)
+    - [**R4.21**](branches/R-factorial-pell-surfaces.md) Kernel of gluing two narrow ring class groups (`derived`)
+    - [**R4.22**](branches/R-factorial-pell-surfaces.md) Ambient quadratic characters kill the conductor kernel (`derived`)
+    - [**R4.23**](branches/R-factorial-pell-surfaces.md) First full-conductor return detects the factorial coefficient (`derived`)
+    - [**R4.24**](branches/R-factorial-pell-surfaces.md) Factorial specialization with the prescribed coefficient (`formalized`) — Lean: `Brocard.FactorialPell.factorial_fiber` (built)
+    - [**R4.25**](branches/R-factorial-pell-surfaces.md) Reciprocal cubic chart of the six-factor quotient (`formalized`) — Lean: `Brocard.FactorialPell.quotient_cubic` (built)
+    - [**R4.26**](branches/R-factorial-pell-surfaces.md) Order transfer for pushforward and doubled pullback (`formalized`) — Lean: `Brocard.FactorialPell.ramified_order_transfer` (built)
+    - [**R4.27**](branches/R-factorial-pell-surfaces.md) Return indices for two scalar classes (`formalized`) — Lean: `Brocard.FactorialPell.simultaneous_return` (built)
+    - [**R4.28**](branches/R-factorial-pell-surfaces.md) Exact coefficient at the first return (`formalized`) — Lean: `Brocard.FactorialPell.first_coefficient` (built)
 - [**S**](branches/S-external.md) Related work in other repositories (`heuristic`)
   - [**S1**](branches/S-external.md) The problem as a halting question (`heuristic`)
     - [**S1.1**](branches/S-external.md) A 27-state machine for the conjecture (`published`)

@@ -172,6 +172,8 @@ Details of unread entries may contain errors.
 | L174 | N. Abe (2000), On the Diophantine equation x(x+1)...(x+n)+1=y², Proc. Japan Acad. Ser. A Math. Sci. 76(2), 16–17. https://doi.org/10.3792/pjaa.76.16 |
 | L175 | H. Wada (2003), On the Diophantine equation x(x+1)...(x+n)+1=y² (17≤n=odd≤27), Proc. Japan Acad. Ser. A Math. Sci. 79(5), 99–100. https://doi.org/10.3792/pjaa.79.99 |
 | L176 | Yu. F. Bilu, M. Kulkarni, B. Sury (2004), The Diophantine equation x(x+1)...(x+(m−1))+r=yⁿ, Acta Arith. 113(4), 303–308. https://doi.org/10.4064/aa113-4-1 |
+| L180 | J. Kollár (2020), Pell surfaces, Acta Math. Hungar. 160, 478–518. §4, ¶¶23–28, on the marked divisor and polynomial Pell solutions. https://arxiv.org/abs/1906.08818 |
+| L181 | G. S. Kopp and J. C. Lagarias (2025), Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4, 1–65. §6.2, Theorem 6.5, on change of order with prescribed infinite places. https://doi.org/10.2140/ent.2025.4.1 |
 
 L150–L160 have no row in this table; they are described in the sections that follow.
 
@@ -823,3 +825,8 @@ This records a source check, not a re-verification of each published proof.
 
 - Paul Pollack (2014), Prime splitting in abelian number fields and linear combinations of Dirichlet characters, Int. J. Number Theory 10(4), 885–903, https://doi.org/10.1142/S1793042114500055; https://www.pollack-math.net/generalsplit6.pdf. Definition 1.3, Theorem 1.4, Proposition 3.3, Lemma 3.4, and Section 4 consulted. The theorem and final proof comparison were inspected in PDF page images at closeout. The length and exponent, not group order, control the constant. The proof depends on a Siegel lower bound; no numerical onset is claimed.
 - Tikao Tatuzawa (1951), On a Theorem of Siegel, Japanese Journal of Mathematics 21, 163–178, https://doi.org/10.4099/jjm1924.21.0_163. Theorem 2, p. 164, inspected as original indexed theorem-page text. The original PDF endpoint failed during closeout; the formula is also confirmed by Hoffstein (1980), [On the Siegel–Tatuzawa theorem](https://matwbn.icm.edu.pl/ksiazki/aa/aa38/aa3829.pdf#page=1). The effectivity argument remains a written proposal, with no numerical constant calculated.
+
+### Sources read for factorial Pell surfaces and narrow conductors
+
+- **L180.** Kollár, §4, ¶¶23–28 of the arXiv text. The marked points at infinity relate polynomial Pell units to torsion, and ¶28.4 describes ramification under pullback. R4.19–20 work out the two specific curves and the marked elliptic point. [Paper](https://arxiv.org/pdf/1906.08818)
+- **L181.** Kopp and Lagarias, §6.2, Theorem 6.5. R4.21 uses both real places at both levels in the change-of-order sequence. [Authors’ manuscript](https://gskopp.com/wp-content/uploads/2024/12/rayclassgroupsrayclassfields_kopplagarias.pdf)
