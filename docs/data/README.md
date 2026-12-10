@@ -9,6 +9,7 @@ in [`assets.json`](../../assets.json).
 
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
+| [D3-minor-arithmetic.json](D3-minor-arithmetic.json) | D3.16 | Binomial convolution and ODE; Bareiss minors and rational RREF | [135 maximal-order triples and prime-support tests](../research/D3-multicolumn-minors.md#4-exact-finite-experiment-and-smoothness-obstruction-d316) |
 | [D3-pade-certificates.json](D3-pade-certificates.json) | D3.6–D3.8, D3.10 | Python exact Taylor recurrence; independently verified by binomial convolution | [70 triples and all reciprocal tails](../research/D3-computation.md) |
 | [D3-degree-one-certificates.json](D3-degree-one-certificates.json) | D3.5–D3.6 | Two exact derivative and Taylor methods | [Nine sharp degree-one thresholds](../research/D3-computation.md) |
 | [D3-lean-audit.txt](D3-lean-audit.txt) | Auxiliary arithmetic for D3.5 | Lean 4.24.0 core | [Standalone build and scope](../research/D3-computation.md) |

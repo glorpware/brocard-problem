@@ -233,3 +233,39 @@ construction removes the dependence on $d$ from the exception count, but
 the generic height estimate is too large for the published application.
 Neither a better solution-count exponent nor an additional Brown-pair
 exclusion follows from this research.
+
+## Follow-up research — 2026-12-10 (D3.11–D3.16)
+
+**Evidence boundary:** the analytic statements below have complete written proof candidates and author self-checks only. They are `heuristic` pending independent hostile-referee review; D3.1 remains a conjecture in the registry. The exact finite matrix experiment is `computed`. No abc input and no new full Lean build or repository test replay.
+
+### D3.11 Weighted integer box (heuristic)
+
+For five functions with degree at most d and m=3d Taylor constraints, put T=2r²B and C=5(d+1)2^B+1. Counting degree-weighted input boxes and individual integer row ranges gives a nonzero integral vector of order ≥3d with all component and remainder Taylor coefficients bounded by H T^v, H=r^(2d) C³ T^d. The input/output ratio is at least C^(d+10) T^(9d)>1.
+[Proof or computation](../docs/research/D3-weighted-five-function-count.md#2-integrality-and-a-degree-weighted-box-d311).
+
+### D3.12 Uniform Brocard interval count (proof candidate) (heuristic)
+
+The written proof gives O(H^(5/6)) Brocard indices in any interval (Y,Y+H], uniformly in Y. Five even-offset solutions with a fixed pattern have at most 1000B occurrences per N/100 window, B=β_4−1≤N^(1/6). The height and derivative-denominator inequalities have strict slack even at the endpoint. Disjoint blocks of nine indices give cost O(H/M+M^5), M=floor(H^(1/6)). This is not yet a reviewed improvement to the published bound.
+[Proof or computation](../docs/research/D3-weighted-five-function-count.md).
+
+### D3.13 General polynomial-factorial interval count (proof candidate) (heuristic)
+
+For fixed P∈Z[x] of degree r≥2 and nonzero integer s, the same written argument targets O_{P,s}(H^(5/6)) in all intervals. The normalized polynomial has no x^(r−1) term; integrality uses scaling by r², grouping uses 4r+1 indices. The proof retains KB+K in its evaluation budget.
+[Proof or computation](../docs/research/D3-weighted-five-function-count.md#4-prescribed-five-index-patterns-d312-and-d313).
+
+### D3.14 Multicolumn Wronskian reduction (heuristic)
+
+At a branch point with a and b columns in the two residue classes, the normalized pole order is at most ab. The reduced polynomial degree is bounded by the sum of component degrees plus ℓ−S, ℓ=Σ_{i<j}(J_j−J_i), S=s(s−1)/2. Subtract the imposed Taylor order minus s−1. For five maximal-order nonzero blocks the residual bound is 6B−10. For equal exact degrees, a Vandermonde calculation gives the leading coefficient and prime-support restriction on reciprocal zeros.
+[Proof or computation](../docs/research/D3-multicolumn-minors.md).
+
+### D3.15 Cofactor arithmetic (heuristic)
+
+Full-row-rank scaled Taylor matrices have primitive kernel given by signed maximal minors divided by their gcd. Modular rank drops detect primes in that gcd, but higher valuations are needed for primitive coordinates. Odd-prime valuations survive rescaling; Frobenius gives a finite-polynomial shortcut to truncated series for p≥m.
+[Proof or computation](../docs/research/D3-multicolumn-minors.md#3-scaled-taylor-minors-d315).
+
+### D3.16 Exact leading-prime experiment (computed) (computed)
+
+Across 135 odd-index triples (B≤11,d≤8), two exact Taylor and kernel methods agree. 130 have a leading prime >B, 126 have one >3d+2+B; 1485 modular rank checks agree with gcd divisibility. A=1,B=3,d=2 gives a primitive leading coefficient 58761=9·6529, so universal B-smoothness is false. These are finite observations, not asymptotic statements.
+[Proof or computation](../docs/research/D3-multicolumn-minors.md#4-exact-finite-experiment-and-smoothness-obstruction-d316).
+
+The prior run's conclusion that the maximal-order degree reduction alone does not improve the counting exponent remains correct. The new route uses relaxed order with a different height construction. The standalone [draft Lean scalar lemmas](../lean/PadeWeightedBudgetDraft.lean) are uncompiled, and do not verify the analytic argument. The next step is an independent hostile referee for the full weighted proof, then formalization and a sharper pattern/rank mechanism beyond the 5/6 budget.

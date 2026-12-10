@@ -73,6 +73,8 @@ The D3 run passed 284 Python tests. Its analytic theorems are written proofs.
 
 ## State
 
+- **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified; the published bound remains the accepted benchmark. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
+
 - **Padé determinants and local zero bounds (D3).** For the square-root
   factorial products in the counting argument, a maximal-order Padé triple
   of degree at most $d\ge B-1$ has at most $2B-3$ exceptional nonzero

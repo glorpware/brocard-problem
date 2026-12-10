@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 6 |
 | derived | 119 |
-| computed | 49 |
-| heuristic | 329 |
+| computed | 50 |
+| heuristic | 334 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -338,6 +338,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**D3.8**](branches/D-approximation.md) Maximal-order exception and rank bounds independent of degree (`derived`)
     - [**D3.9**](branches/D-approximation.md) Arbitrarily placed high-order zeros without the origin condition (`derived`)
     - [**D3.10**](branches/D-approximation.md) Leading coefficient and divisibility of exceptional denominators (`derived`)
+    - [**D3.11**](branches/D-approximation.md) Degree-weighted integer box construction (`heuristic`)
+    - [**D3.12**](branches/D-approximation.md) Candidate uniform 5/6 Brocard interval counting bound (`heuristic`)
+    - [**D3.13**](branches/D-approximation.md) Candidate uniform 5/6 polynomial-factorial interval bound (`heuristic`)
+    - [**D3.14**](branches/D-approximation.md) Multicolumn pole reduction and reciprocal divisibility (`heuristic`)
+    - [**D3.15**](branches/D-approximation.md) Primitive cofactor valuations and Frobenius Taylor relation (`heuristic`)
+    - [**D3.16**](branches/D-approximation.md) Exact maximal-minor experiment and leading-prime obstruction (`computed`)
   - [**D4**](branches/D-approximation.md) Linear forms in logarithms (`heuristic`)
   - [**D5**](branches/D-approximation.md) Subspace theorem (`heuristic`)
 - [**E**](branches/E-geometry.md) Algebraic and arithmetic geometry (`heuristic`)
