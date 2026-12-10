@@ -195,6 +195,7 @@ import Brocard.Models.SurvivalRule
 import Brocard.Models.WilsonRelation
 import Brocard.Modular.CharacterLinearization
 import Brocard.Modular.CharacterRows
+import Brocard.Modular.ComplementaryFactorialDefect
 import Brocard.Modular.CompositeDividesFactorial
 import Brocard.Modular.CompositeOffsetWindow
 import Brocard.Modular.EightCertificate
@@ -204,7 +205,10 @@ import Brocard.Modular.FourthPowerUnit
 import Brocard.Modular.HalfFactorial
 import Brocard.Modular.OmittedCofactor
 import Brocard.Modular.OmittedCofactorExceptions
+import Brocard.Modular.PrimeSquareSingularObstruction
 import Brocard.Modular.ReflectedClasses
+import Brocard.Modular.ReflectedDoubleLift
+import Brocard.Modular.ReflectedFactorialProduct
 import Brocard.Modular.RightShiftBlind
 import Brocard.Modular.RootCharacterRow
 import Brocard.Modular.RootClassRow
@@ -214,6 +218,7 @@ import Brocard.Modular.SignedModulusMargin
 import Brocard.Modular.SquareNormShifts
 import Brocard.Modular.TerminalExponent
 import Brocard.Modular.UniquePositiveResidue
+import Brocard.Modular.UnitSquareTransport
 import Brocard.Modular.UpperBlockResidue
 import Brocard.Modular.WeightedBudget
 import Brocard.Modular.WilsonOffset

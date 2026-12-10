@@ -143,6 +143,11 @@ import Brocard
 #print axioms Brocard.PowerShift.factorial_index_cap
 #print axioms Brocard.PowerShift.normalize_perfect_shift
 #print axioms Brocard.PowerShift.valuation_lock
+#print axioms Brocard.PrimeJets.complementary_factorial_defect
+#print axioms Brocard.PrimeJets.prime_square_singular_obstruction
+#print axioms Brocard.PrimeJets.reflected_double_lift
+#print axioms Brocard.PrimeJets.reflected_factorial_product
+#print axioms Brocard.PrimeJets.unit_square_transport
 #print axioms Brocard.PrimeMatrix.endpoint_sign
 #print axioms Brocard.PrimeMatrix.omitted_cofactor_div_mod
 #print axioms Brocard.PrimeMatrix.omitted_cofactor_exceptions

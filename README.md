@@ -68,6 +68,20 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 
 ## State
 
+- **Reflected prime divisors (U1).** For odd indices $a<b$ with $a+b=p-1$
+  and $p$ prime, $p$ divides $a!+1$ exactly when it divides $b!+1$.
+  The next digit depends on a harmonic sum and a product of odd numbers.
+  For gaps through 52 a two-method certificate excludes simultaneous
+  divisibility by $p^2$ for every such prime. For each fixed odd radius
+  $r=(b-a)/2\ge3$, a separate character test excludes simultaneous squares
+  for half the primes $p\equiv1\pmod4$ in the limit. The deductions concern
+  pairs, not single indices. The written arguments received AI review;
+  five new Lean declarations passed individual checks but remain drafts
+  pending the full project gate.
+  [Results and limits](branches/U-external-prime-depth.md) ·
+  [Radius certificate](branches/U-external-prime-depth.md#u117-a-bounded-gap-with-no-prime-cutoff-computed-certificate) ·
+  [Prime scans](docs/research/U-prime-power-jets.md)
+
 - **Frontier interval above $10^{15}$ (I5.1, computed).** Two independent computations
   exclude all 10,000 indices $10^{15}<n\le10^{15}+10000$: each has a prime $p>n$ modulo
   which $n!+1$ is a nonsquare. Twelve of the fourteen original witness primes suffice.

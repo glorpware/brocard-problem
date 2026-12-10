@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 284 |
 | published | 6 |
-| derived | 112 |
-| computed | 48 |
-| heuristic | 330 |
+| derived | 121 |
+| computed | 52 |
+| heuristic | 337 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -828,3 +828,23 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T2.3**](branches/T-cross-field-connections.md) A Brocard solution gives a rational sum of two cubes (`formalized`) — Lean: `Brocard.double_coefficient_cube_sum` (built)
   - [**T3**](branches/T-cross-field-connections.md) Generalized factorials and orders of finite linear groups (`heuristic`)
     - [**T3.1**](branches/T-cross-field-connections.md) The rank-two order polynomial plus one is a square exactly at three (`formalized`) — Lean: `Brocard.generalLinearTwo_square_iff` (built)
+- [**U**](branches/U-external-prime-depth.md) Reflected prime divisors of factorial successors (`heuristic`)
+  - [**U1**](branches/U-external-prime-depth.md) Factorial and harmonic residues at reflected indices (`heuristic`)
+    - [**U1.1**](branches/U-external-prime-depth.md) Exact complementary factorial defect (`heuristic`) — Lean: `Brocard.PrimeJets.complementary_factorial_defect` (draft)
+    - [**U1.2**](branches/U-external-prime-depth.md) Transport squarehood by a unit (`heuristic`) — Lean: `Brocard.PrimeJets.unit_square_transport` (draft)
+    - [**U1.3**](branches/U-external-prime-depth.md) Square tests on the transported value (`derived`)
+    - [**U1.4**](branches/U-external-prime-depth.md) Wilson digits and reflection (`derived`)
+    - [**U1.5**](branches/U-external-prime-depth.md) Minimum tail for a new obstruction (`derived`)
+    - [**U1.6**](branches/U-external-prime-depth.md) Dyadic sparsity at every precision (`derived`)
+    - [**U1.7**](branches/U-external-prime-depth.md) Fixed-window gain and Wilson exceptions (`derived`)
+    - [**U1.8**](branches/U-external-prime-depth.md) Prime-base offsets through 100000 (`computed`)
+    - [**U1.9**](branches/U-external-prime-depth.md) Singular first digit excludes an integer square (`heuristic`) — Lean: `Brocard.PrimeJets.prime_square_singular_obstruction` (draft)
+    - [**U1.10**](branches/U-external-prime-depth.md) Pair the factors between reflected endpoints (`heuristic`) — Lean: `Brocard.PrimeJets.reflected_factorial_product` (draft)
+    - [**U1.11**](branches/U-external-prime-depth.md) Two reflected digits from a harmonic sum and a central product (`derived`)
+    - [**U1.12**](branches/U-external-prime-depth.md) Spacing of joint factorial and harmonic residues (`derived`)
+    - [**U1.13**](branches/U-external-prime-depth.md) The midpoint prime through depth three (`derived`)
+    - [**U1.14**](branches/U-external-prime-depth.md) All reflected indices at odd primes through 100000 (`computed`)
+    - [**U1.15**](branches/U-external-prime-depth.md) Midpoint prime test through one million (`computed`)
+    - [**U1.16**](branches/U-external-prime-depth.md) Sum and quotient criterion for two vanishing values (`heuristic`) — Lean: `Brocard.PrimeJets.reflected_double_lift` (draft)
+    - [**U1.17**](branches/U-external-prime-depth.md) Reflected singular pairs at gaps through 52, with no prime cutoff (`computed`)
+    - [**U1.18**](branches/U-external-prime-depth.md) Quadratic characters exclude simultaneous squares at fixed radii (`derived`)

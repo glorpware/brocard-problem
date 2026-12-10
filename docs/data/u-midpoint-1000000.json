@@ -1,0 +1,12 @@
+{
+  "minimum_p":11,
+  "maximum_p":1000000,
+  "p_mod_4":3,
+  "combined_quotient_rows":[
+    {"p":11,"n":5,"W_mod_p":1,"q2_mod_p":5,"half_factorial_mod_p2":120,"factorial_plus_one_div_p2_mod_p":1,"rejects_at_depth_three":false},
+    {"p":31,"n":15,"W_mod_p":19,"q2_mod_p":6,"half_factorial_mod_p2":1},
+    {"p":47,"n":23,"W_mod_p":6,"q2_mod_p":44,"half_factorial_mod_p2":2208,"factorial_plus_one_div_p2_mod_p":19,"rejects_at_depth_three":true}
+  ],
+  "p_mod_8_3":{"tested":19652,"minus_one":9866,"plus_one":9786,"unit_reject":9786,"valuation_one":9865,"quotient_hits":1,"minus_one_mod_p_squared":1,"plus_one_mod_p_squared":0,"additional_depth_three_reject":0},
+  "p_mod_8_7":{"tested":19668,"minus_one":9751,"plus_one":9917,"unit_reject":0,"valuation_one":9750,"quotient_hits":2,"minus_one_mod_p_squared":1,"plus_one_mod_p_squared":1,"additional_depth_three_reject":1}
+}
