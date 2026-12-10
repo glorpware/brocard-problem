@@ -1,10 +1,10 @@
 # Brocard–Ramanujan | LLM research context
 
-Corpus: brocard-problem-exploration (claims.sql blob 15d02517ab36), 2026-12-10. Scope: project knowledge. Read §§1–3 for proof planning. The register gives stable IDs, evidence and recorded dependency edges for every claim. Literature and unverified side leads follow. Symbols inside register entries can be local to their branch.
+Corpus: brocard-problem-exploration (claims.sql blob 627b7af4791d), 2026-12-10. Scope: project knowledge. Read §§1–3 for proof planning. The register gives stable IDs, evidence and recorded dependency edges for every claim. Literature and unverified side leads follow. Symbols inside register entries can be local to their branch.
 
 ## 1. Target and logical reductions
 
-Brown(n) ≡ ∃m∈ℕ, m²=n!+1. Target ∀n, Brown(n) ⇔ n∈{4,5,7}. Unconditional finiteness open. P1 gives m=5,11,71. P4 Lean through 10⁵; R3.23 one lattice certificate over [100001,110000]; P2.1 published through 10⁹. P2's 10¹⁵ is reported. An effective upper endpoint plus a certified overlapping prefix suffices. Density zero, pair repulsion, an infinite excluded family and ineffective finiteness each leave room for an isolated fourth solution.
+Brown(n) ≡ ∃m∈ℕ, m²=n!+1. Target ∀n, Brown(n) ⇔ n∈{4,5,7}. Unconditional finiteness open. P1 gives m=5,11,71. P4 Lean through 10⁵; R3.23 one lattice certificate over [100001,110000]; P2.1 published through 10⁹. Epstein and Glickman report a search to 10¹⁵ [P2]. At n=562942503673650 an archived reducer fed the true predecessor gives a false first-prime rejection. A different prime, n+23, independently excludes this index [P2.2]. An effective upper endpoint plus a certified overlapping prefix suffices. Density zero, pair repulsion, an infinite excluded family and ineffective finiteness each leave room for an isolated fourth solution.
 
 Throughout this map n≥4, F=n!, N=F/4, L=F+1, F=DY² (D squarefree), b_p=p^v_p(N), H=max{h:h(h+1)≤N}, P_n=∏_{p≤n}p. All reductions refer to the same factorial index n.
 
@@ -20,11 +20,13 @@ Throughout this map n≥4, F=n!, N=F/4, L=F+1, F=DY² (D squarefree), b_p=p^v_p(
 1. **Global unit → local signs → capacity.** For nonempty S⊆supp N take ℓ₂=4, ℓ_p=p otherwise; c=2^[2∈S]∏_{odd p∈S,p∤D}p. c|Y and ∏ℓ_p|Dc². All prescribed local signs lift independently. A positive global unit with a nonidentity scalar residue in ℤ[c√D] leaves only all-plus and its own vector: one common exponent parity. Plus assigns b_p to a, minus to a+1. For each vector, plus product U and minus product V need U(U+1)≤N, V(V−1)≤N. If both vectors fail, n is excluded. Descent guarantees a minus sign for the generator when S=supp N. [R4.10–11,R4.14]
 2. **Partial certificates ↔ missing height theorem.** Every sufficiently large nonsolution has a certifying S of mass T=∏_{p∈S}b_p satisfying √N<T≤2^(2n)√N. Conditional premise ¬Brown(n) matters. Independently, for q=4^k, k≥2, a common unit selects q−1 or q: at q−1 let E be the product on the dyadic side and O the other; at q these are qE,O. Select q−1 iff O≥√q·E. Large side ≥q^(1/4)√N, with T≤N^(3/4) for k≥10. A preassigned infinite family is n=p−2≥2^19, p prime ≡3,5 mod 8: Wilson gives L≡2 mod p, hence nonsquareness and a partial certificate by R4.15. In a certifying suborder the coordinate bit lengths are controlled by h_S log η, h_S the first exponent with c|y(η^j). A polynomial-size power-product encoding proves short verification, while a bound polynomial in log F on the expanded coordinate bit lengths on an explicit infinite family is open. [R4.15–17]
 3. **Lift obstruction.** For each fixed modulus M and height bound B, a seed a(a+1)=Nt₀², gcd(t₀,N)=1, yields r>B with r≡a mod M,N and r(r+1)=Nt², t>1 coprime to N. Both sides preserve every exact p-valuation at p|N. This happens at the nonsolution n=10. A criterion invariant under these dilations needs another condition forcing t=1. The witnesses depend on M. [R4.12 F,G13,G21]
-4. **Support and power subclasses.** Sorting complete blocks bounds factor capacity; at any large solution both factors need ≳2 exp(γ−1/2)√n/log n distinct primes [R4.6–7]. For a doubled Pell solution small odd-exponent prefixes can recover the omitted cofactor [B8.28]. The normalized cubic-neighbor tail log n≥13500 is excluded [A8.61]. Neither handles arbitrary index-one units. V1.7 gives fundamentality in the binomial order for a finite range and eventually, leaving the coefficient condition. A bound for units in one order must be transported before use in another.
+4. **Support and power subclasses.** Sorting complete blocks bounds factor capacity; at any large solution both factors need ≳2 exp(γ−1/2)√n/log n distinct primes [R4.6–7]. For doubled Pell solutions, small odd-exponent prefixes can recover the omitted cofactor [B8.28]. A second moment over two primes bounds their number through X by O_ε(X^(11/12+ε)) [B8.32]. It gives the same exponent on [X,3X/2] when either neighbor has squarefree part ≤Q and log Q=o((log X)²/loglog X) [B8.33]. The normalized cubic-neighbor tail log n≥13500 is excluded [A8.61]. Neither handles arbitrary index-one units. V1.7 gives fundamentality in the binomial order for a finite range and eventually, leaving the coefficient condition. A bound for units in one order must be transported before use in another.
 5. **Smooth neighbors ↔ loss of factorial mass.** Require v_p(a(a+1))≥v_p(N) for p=2,3 and n-smoothness; drop the other block depths. With ≤5 distinct supporting primes the n-smooth relaxation permits exactly n=4,…,8 [T4.10]; arbitrary support remains. Under ordinary abc the two depths alone eventually force a prime >n [E1.25]. For H(B) the largest lower member of a consecutive positive B-smooth pair, an unconditional bound limsup log H(B)/(B log B)<1/2 would yield finiteness [T1.1]; fixed-prime-set S-unit finiteness gives no uniform rate as B grows.
-6. **Counting versus coverage.** For fixed nonzero s and fixed integer polynomial P of degree≥2 the number of n≤X with s n!=P(x) is O_{P,s}(X^(33/34)) [C5.1 P]. C5.4–6 constrain clusters: two positive Brown indices separated by 2 or 4 must be 5 and 7. Padé models [D2–3] seek sharper counts via simultaneous approximation; a uniform coefficient-height bound and control of exceptional configurations are separate obligations. Fixed-shift densities as p varies concern many different n. To exclude every n one needs a witness for each fixed n. Under Dirichlet GRH, B3.11 bounds witness size conditional on nonsquareness. B3.18 gives nonsquares passing every modulus supported through 2n. U1–3 refine outside-prime tests using reflected complementary factorials and precision at singular residues. W1.1–2 record a gcd identity and a provisional short-window multiplicative independence argument (h); even multiplicative independence permits individual squares.
+6. **Counting versus coverage.** For fixed nonzero s and fixed integer polynomial P of degree≥2 the number of n≤X with s n!=P(x) is O_{P,s}(X^(33/34)) [C5.1 P]. By C5.4–6, two positive Brown indices separated by 2 or 4 must be 5 and 7. C5.9 excludes consecutive Brown indices starting at n≥10¹⁸. C5.10 lowers the cutoff unconditionally to 10¹⁵ with a seven-adic estimate. C5.11 formalizes its real logarithmic inequality. P2.1 leaves starts 10⁹<n<10¹⁵ to check. If the reported search [P2] is correct, 4,5 are the only consecutive pair. Padé models [D2–3] seek sharper counts via simultaneous approximation; a uniform coefficient-height bound and control of exceptional configurations are separate obligations. I3.9 gives simultaneous Wilson witnesses for blocks of every prime length. I3.10 gives full squareclass rank to almost every growing block at its stated scale. In any divergent offset window a density-one set of primes witnesses a run of any fixed length [I3.11]. A proof for every n still needs a witness for each prescribed index. Under Dirichlet GRH, B3.11 bounds witness size conditional on nonsquareness. B3.18 gives nonsquares passing every modulus supported through 2n. U1–3 refine outside-prime tests using reflected complementary factorials and precision at singular residues. W1.1–2 record a gcd identity and a provisional short-window multiplicative independence argument (h); even multiplicative independence permits individual squares.
 
 7. **Factorial Pell surfaces.** With x=n−h and x!=ds², Brown(n) requires V=s. The marked infinity difference has order two for h=4 and infinite order for h=6. Thus six factors give no nonconstant polynomial unit on any twist. On an integer fiber, write dP₆(x)=Da². In the maximal integral basis the target coefficient is C=δas. For disjoint odd unramified conductor blocks the cyclic gluing kernel has order gcd(rᵤ,rᵥ), and every ambient quadratic character kills it. The return exponent is lcm(rᵤ,rᵥ). At full conductor the first coefficient must equal C. At n=10 its quotient by C is 4301, despite exact internal valuations. [R4.12,R4.19–28,A6.37,A6.48–49]
+
+8. **Factorial norms of the two neighbors.** Write a=Au², a+1=Bv² for squarefree A,B>0. N4.69 checks the explicit integral norm identities. They exhibit n! as an ideal norm in ℚ(√−A) and, for B>1, ℚ(√B). Across X≤n≤3X/2, only O_t((log X)^ceil(2t)) such field discriminants can have |Δ|≤X^t for fixed t>0 [N4.67]. This limits the twists in B8.33. Under Dirichlet GRH, every quadratic field admitting n! as an ideal norm has log|Δ|>0.17√n for sufficiently large n [N4.68]. Both results allow large discriminants.
 
 ## 3. Proof obligations and reuse
 
@@ -42,21 +44,22 @@ Reasoning workflow: state the desired conclusion and quantifiers → choose the 
 
 ## 4. Claim register
 
-Branch line ranges: P 53–63 · A 65–405 · B 407–494 · C 496–513 · D 515–551 · E 553–625 · F 627–637 · G 639–665 · H 667–758 · I 760–799 · J 801–886 · K 888–937 · M 939–1009 · N 1011–1121 · R 1123–1262 · S 1264–1275 · T 1277–1325 · U 1327–1376 · V 1378–1436 · W 1438–1457. Load one branch by heading, then follow ←IDs across branches. Each row is ID STATUS and the registry statement. Use an ID as a lookup key; read the row and its direct dependencies together. ← lists all direct registry links, including contextual links to the problem; an empty list means no edge recorded. A dependency on P alone does not assume the conjecture. Symbols reset at branch boundaries. “scope” gives recorded computation ranges; “reason” gives a blocker or counterexample. Compare older provisional formulations with later, more specific entries (e.g. A5.2 → A11.5).
+Branch line ranges: P 55–66 · A 68–408 · B 410–499 · C 501–521 · D 523–559 · E 561–633 · F 635–645 · G 647–673 · H 675–766 · I 768–810 · J 812–897 · K 899–948 · M 950–1020 · N 1022–1135 · R 1137–1276 · S 1278–1289 · T 1291–1339 · U 1341–1390 · V 1392–1450 · W 1452–1471. Load one branch by heading, then follow ←IDs across branches. Each row is ID STATUS and the registry statement. Use an ID as a lookup key; read the row and its direct dependencies together. ← lists all direct registry links, including contextual links to the problem; an empty list means no edge recorded. A dependency on P alone does not assume the conjecture. Symbols reset at branch boundaries. “scope” gives recorded computation ranges; “reason” gives a blocker or counterexample. Compare older provisional formulations with later, more specific entries (e.g. A5.2 → A11.5).
 
 F = Lean-checked claim, including implications with hypotheses. D = AI-refereed written deduction. P = published or external result with source inspected. C = finite computation with two recorded methods. h = heuristic, research direction or provisional deduction. ? = conjecture or standing hypothesis. X = refuted assertion. B = blocked approach. Evidence codes describe individual rows. The project credits AI for the research text, code and Lean proofs; Lean checks F declarations, and P identifies an inspected external statement.
 
-1306 rows; 1544 dependency edges. F 313 · D 257 · P 15 · C 151 · h 530 · ? 13 · X 6 · B 21.
+1318 rows; 1562 dependency edges. F 315 · D 266 · P 15 · C 152 · h 530 · ? 13 · X 6 · B 21.
 
 Branch lookup: P The Brocard–Ramanujan conjecture · A Arithmetic reformulations · B Modular methods · C Analytic number theory · D Diophantine approximation · E Algebraic and arithmetic geometry · F Alternative models · G Obstacles and negative results · H Variants, bounds and simpler equations · I Probability models and sampling · J The generalized equation n! + A = m^k · K Gamma, exponential and logarithm · M Distances from factorials to powers · N Side problems around factorials · R What is special about the shift 1 · S Related work in other repositories · T Connections to smooth numbers, elliptic curves and generalized factorials · U Reflected prime divisors of factorial successors · V Diophantine equations and combinatorial factorials · W Prime overlap and independence of factorial successors.
 
-### P | The Brocard–Ramanujan conjecture (7)
+### P | The Brocard–Ramanujan conjecture (8)
 
 ```text
 P ? n! + 1 is a square only for n = 4, 5, 7.
 P1 F The three known solutions — (4,5), (5,11), (7,71) solve n! + 1 = m². ←P
 P2 h Reported search: no other solution up to n = 10^15 — External computations report no further solution up to 10^15; not replicated.
 P2.1 P Berndt and Galway found exactly the indices 4, 5 and 7 for n!+1=m² through n=10^9 by testing square residues modulo forty primes above the search range. ⦿src Berndt and Galway, Ramanujan J. 4 (2000), 41–42 p. 41, paragraph 2, congruence (2) and the reported exhaustive search
+P2.2 C At n=562942503673650 and first prime p=562942504864393 of partition 36892 in the May 2, 2020 revision, exact factorial input gives a passing Legendre symbol +1, while the archived update gives −1. A separate prime n+23 excludes this particular n. ⦿scope One index n=562942503673650, first modulus p=562942504864393 and independent modulus q=n+23
 P3 F No other solution up to n = 1000 (Lean) — For n ≤ 1000 the solutions are exactly (4,5), (5,11), (7,71). ←P1
 P4 F No other solution up to n = 100000 — For all natural n,m with n≤100000, n!+1=m² holds exactly for (4,5), (5,11) and (7,71). ←P3,P4.1
 P4.1 F If f=n! mod M, p divides M, p is prime and 3 mod 4, and w is nonzero mod p with f+1+w²=0 mod p, then n!+1 cannot be a square.
@@ -404,7 +407,7 @@ A11.22 C For every 4<=n<=60000 and every s>=1 with 2^78*(2^s)^40<=n^19 (266955 p
 A12 h Arithmetic derivations on adjacent factorial factors — For N=n!/4=a(a+1) and m=2a+1, an integer-valued Leibniz derivative with D(a)=D(a+1) satisfies D(N)=mD(a) and N/rad(N) divides D(a). The proposed short-vector obstruction remains open. ←A1.1
 ```
 
-### B | Modular methods (84)
+### B | Modular methods (86)
 
 ```text
 B h Exclude n by showing n!+1 is not a square modulo something.
@@ -491,9 +494,11 @@ B8.28 D For N=n!/4=AW², A the full odd-exponent blocks, any doubled solution ha
 B8.29 F If b>0, E=br, EO+b=b², D|O and E<OD²+D in the naturals, then E=Or²+r, E mod D=r and E/D=(O/D)r².
 B8.30 C For 4≤n≤10000, 4135 indices pass capacity. Single square, folded and prefix choices cover 2369, 3229 and 4129; each leaves (n,z)=(6,1),(7,1) among covered indices. Six prefix cases remain uncovered. ⦿scope 4≤n≤4000 inclusive; exhaustive unitary-divisor cross-check on covered/capacity cases through 128 / 4≤n≤10000 inclusive; exhaustive unitary-divisor cross-check on covered/capacity cases through 128 ←B8.28
 B8.31 F At each n in {6,10,48,49,54,78,79} the integer n!+1 is not a square. The modular certificate uses modulus 457.
+B8.32 D For every ε>0 there are O_ε(X^(11/12+ε)) indices n≤X with n!=4t²(t²−1). In particular the bound applies to Brown indices with even integer-coordinate Pell exponent. ←A6.8,A6.9,B8.23,B8.25
+B8.33 D If log Q=o((log X)²/loglog X), for every ε>0 at most O_(ε,Q)(X^(11/12+ε)) Brown indices X≤n≤3X/2 have min(sf(a),sf(a+1))≤Q, a(a+1)=n!/4. For log Q≤c(log X)²/loglog X with fixed c>0 the exponent is at most 11/12+4c+ε. Unconditional. ←B8.23,B8.32,N4.67
 ```
 
-### C | Analytic number theory (14)
+### C | Analytic number theory (17)
 
 ```text
 C h Size, smoothness and distribution arguments.
@@ -510,6 +515,9 @@ C5.5 F For finite S in [u,u+H), if each pair of even offsets 0<a<b<h occurs toge
 C5.6 D If n!+1 and (n+d)!+1 are squares with positive n and d in {2,4}, then (n,d)=(5,2). The roots at indices 5 and 7 are 11 and 71. ←C5.7,C5.8,P2.1
 C5.7 F For any Brocard solutions at indices n and n+d, if 2^(k+1) divides n! then each root independently is congruent to +1 or −1 modulo 2^k.
 C5.8 F For real n≥10^9 and ℓ=log(n+4), 10000 ℓ(ℓ+0.35)(ℓ−5.7)² < 0.99 n.
+C5.9 D For every n≥10^18 at least one of n!+1 and (n+1)!+1 is nonsquare, unconditionally. The argument leaves a finite gap above the published search. ←C5.7
+C5.10 D For every integer n≥10^15 at least one of n!+1 and (n+1)!+1 is nonsquare, unconditionally. Together with the reported Epstein–Glickman search this would leave only the consecutive indices 4,5; the analytic bound is independent of the reported computation. ←C5.9,C5.11
+C5.11 F For every real n≥10^15, writing L=log n, one has 87.04 L² (L/2−log L+log(6/0.272))² < 0.93√n.
 ```
 
 ### D | Diophantine approximation (33)
@@ -757,7 +765,7 @@ H6.1 h n^{4√e−ε} < J(n) ≤ L_n ≤ 4^{(1+o(1))π(n)}, L_n the least n-pseu
 H6.2 h For 6 ≤ n ≤ 25, the least size of a nonsquare integer that is a square mod n!, also among positive integers and for units.
 ```
 
-### I | Probability models and sampling (36)
+### I | Probability models and sampling (39)
 
 ```text
 I h What 'the probability that n is a solution' can mean, with exact laws for each chosen experiment.
@@ -784,6 +792,9 @@ I3.5 h Neighbor tests follow independent fair signs on a basis of squareclasses;
 I3.6 D For any finite set of odd primes ℓ, the Legendre signs of W_{ℓ−1}W_ℓ at a varying prime are jointly uniform. The number of sign changes has the binomial limiting distribution. ←I3.2
 I3.7 h Under ordinary abc the Wilson squareclasses in any block of length h≤c√J starting at J are independent for large J and fixed c<2. For c<√2 each entire-block row has a private simple prime. ←E1.24,I3.2
 I3.8 C W_8,…,W_507 are independent over Q*/Q*². A prime witnesses all 500 corresponding consecutive indices with relative prime density 2^−500. ⦿scope 8≤j≤507 (plus two control intervals) ←I3.2
+I3.9 D For every prime q, prime witnesses for all indices p−2q through p−q−1 have relative prime density 2^(−r), where r is the squareclass rank of W_q,…,W_(2q−1). ←I3.2,I3.6
+I3.10 D For fixed 0<c<1/√2, H=floor exp(c√(log N loglog N)), all but o(N) starts J∈[N,2N] have full squareclass rank H on W_J,…,W_(J+H−1). Every fixed such block realizes every sign pattern with relative prime density 2^(−H). ←I3.6
+I3.11 D For fixed h≥1 and any integer D(p)→∞ with D(p)<p−1, relative density one of primes have a length-h consecutive negative Wilson run at offsets j∈[1,D(p)]. ←I3.2,I3.10
 I4 h Random coprime splits of n!/4 — Assign each whole prime power to a side by a fair coin.
 I4.1 F Difference ≤ n forces difference 1. ←H5.1
 I4.2 F Small unequal multipliers break consecutiveness.
@@ -1008,7 +1019,7 @@ M6.1 h For n ≥ 7 the distance of (n!)^(1/3) to the nearest integer exceeds 100
 M6.2 h With |p| ≤ ⌊100n/49⌋ and X ≥ 6, exactly four pairs (n ≤ X, p) give cubes, so the three uniform experiments have different exact probabilities. ←M1.6,M1.9
 ```
 
-### N | Side problems around factorials (107)
+### N | Side problems around factorials (110)
 
 ```text
 N h Even powers near n!, shared shifts, square brackets, and the distribution of the solutions of n! = m² − t².
@@ -1118,6 +1129,9 @@ N4.63 h Let P be N4.25 projected character-only matrix on odd-exponent odd colum
 N4.64 C All 7997 n=4..8000: two full signed-core methods agree on 9022 cores, 22 noncanonical (20 above7), last474. 8964 first-depth eligible cores, 5385 despite old dyadic threshold failing; 1014 fail root size, 7950 yield only trivial assignment. For 43 first-depth ineligible indices n>=8, dual quartic lift of 51 parents gives 44 children and 43 trivial, zero nontrivial dyadic survivors. Thus all n=8..8000 rejected using character rows and dyadic roots alone. Ordinary prefix CRT and integer square root agree; exact known pairs retained. 2997 prior full-core and 7997 prior free-mass rows compared; 8340 eligible synthetic cases checked by enumeration. No asymptotic inference. ⦿scope n=4..8000; complete first-level core sets; k1..4 threshold tests; 43 quartic rescues; 10436 synthetic cases (8340 eligible) ←N4.32,N4.40,N4.56,N4.59,N4.60
 N4.65 C All 7997 n=4..8000: third character-only kernel/affine ell solver reconstructs same signed nullities and canonical/noncanonical counts as N4.64. Maximum character-only nullity2; 24 deficient indices last474; 15 nonzero dyadic image. Odd-e ell consistent 13 indices last186, 7 pass dyadic signature last148. For all 475..8000 P full column rank and odd-e ell outside image, hence only canonical cores; negative in even-e odd-part-7 state 944 times. Finite, not eventual rank theorem. ⦿scope All n=4..8000 ←N4.63,N4.64
 N4.66 F For natural x,y,W,M, if xy=W and W<M² then x<M or y<M. ←N4.59
+N4.67 D Fix A>0. Across X≤n≤3X/2, at most O_A((log X)^ceil(2A)) fundamental discriminants of absolute value ≤X^A can admit n! as an integral ideal norm. Applies to each nontrivial signed squarefree neighbor field. ←N4.69
+N4.68 D Assume Dirichlet GRH including RH. For sufficiently large n, each quadratic field with n! an integral ideal norm has log|Δ|>0.17√n. Applies to Q(√−A) and Q(√B) for a=A u², a+1=Bv², a(a+1)=n!/4, B>1 for the real field. ←B3.15,N4.69
+N4.69 F For integers with Au²=a and Bv²=a+1, both 2u√(−A)(1+u√(−A)) and 2v√B(1+v√B) have norm 4a(a+1) in their integral quadratic rings.
 ```
 
 ### R | What is special about the shift 1 (136)

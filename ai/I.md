@@ -9,3 +9,4 @@ computed I5.1: no solution 10^15<n<=10^15+10^4
 I4.4 analytic split law; f(0)=.32086 remains uncertified. I4.5 counts through 64. See ai/I4.md.
 todo: referee I2.4, I3.5
 I3.6–8: independent Wilson transitions; consecutive blocks under abc (.7 h, awaits referee); 500 squareclasses (.8 computed).
+I3.9–11 derived, unconditional: prime-length Wilson runs of positive prime density. Full rank for almost all length exp(c√(log N loglog N)) blocks, 0<c<1/√2. Fixed run length in any diverging offset window for density one of primes. See ai/I3.9.md to ai/I3.11.md.

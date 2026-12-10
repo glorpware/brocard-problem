@@ -5,10 +5,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 313 |
+| formalized | 315 |
 | published | 15 |
-| derived | 257 |
-| computed | 151 |
+| derived | 266 |
+| computed | 152 |
 | heuristic | 530 |
 | conjecture | 13 |
 | refuted | 6 |
@@ -20,6 +20,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**P1**](branches/P-problem.md) The three known solutions (`formalized`) — Lean: `Brocard.known_solutions` (built)
   - [**P2**](branches/P-problem.md) Reported search: no other solution up to n = 10^15 (`heuristic`)
     - [**P2.1**](branches/P-problem.md) Published search through one billion (`published`)
+    - [**P2.2**](branches/P-problem.md) An archived first-prime reduction disagrees with the factorial residue (`computed`)
   - [**P3**](branches/P-problem.md) No other solution up to n = 1000 (Lean) (`formalized`) — Lean: `Brocard.pairs_up_to_1000` (built)
   - [**P4**](branches/P-problem.md) No other solution up to n = 100000 (`formalized`) — Lean: `Brocard.pairs_up_to_100000` (built)
     - [**P4.1**](branches/P-problem.md) A negative-square certificate modulo a prime (`formalized`) — Lean: `Brocard.modular_negative_square_excludes` (built)
@@ -444,6 +445,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.29**](branches/B-modular.md) Integer quotient and remainder for the omitted cofactor (`formalized`) — Lean: `Brocard.PrimeMatrix.omitted_cofactor_div_mod` (built)
     - [**B8.30**](branches/B-modular.md) Finite comparison of omitted-cofactor filters (`computed`)
     - [**B8.31**](branches/B-modular.md) One modulus excludes seven residual indices (`formalized`) — Lean: `Brocard.PrimeMatrix.omitted_cofactor_exceptions` (built)
+    - [**B8.32**](branches/B-factorial-unit-second-moment.md) A power-saving count for doubled Pell indices (`derived`)
+    - [**B8.33**](branches/B-factorial-unit-second-moment.md) Counting Brown indices with a small squarefree neighbor (`derived`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
@@ -458,6 +461,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.6**](branches/C-analytic.md) Classification of solution pairs at index gaps two and four (`derived`)
     - [**C5.7**](branches/C-analytic.md) Dyadic signs of two factorial-square roots (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_dyadic_signs` (built)
     - [**C5.8**](branches/C-analytic.md) Uniform real logarithmic inequality from one billion (`formalized`) — Lean: `Brocard.Analytic.fixed_gap_log_margin` (built)
+    - [**C5.9**](branches/C-adjacent-factorial-squares.md) An effective cutoff for consecutive Brown indices (`derived`)
+    - [**C5.10**](branches/C-adjacent-factorial-squares.md) A seven-adic cutoff for consecutive Brown solutions (`derived`)
+    - [**C5.11**](branches/C-adjacent-factorial-squares.md) Real logarithmic margin at the seven-adic cutoff (`formalized`) — Lean: `Brocard.Analytic.adjacent_seven_log_margin` (built)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)
@@ -702,6 +708,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I3.6**](branches/I-wilson-blocks.md) Independent Wilson transitions at odd prime rows (`derived`)
     - [**I3.7**](branches/I-wilson-blocks.md) Independent consecutive Wilson rows under abc (`heuristic`)
     - [**I3.8**](branches/I-wilson-blocks.md) Five hundred consecutive independent Wilson rows (`computed`)
+    - [**I3.9**](branches/I-wilson-runs.md) Unconditional Wilson certificates of any prescribed length (`derived`)
+    - [**I3.10**](branches/I-wilson-runs.md) Full Wilson rank on almost all growing blocks (`derived`)
+    - [**I3.11**](branches/I-wilson-runs.md) Consecutive Wilson witnesses in every divergent window (`derived`)
   - [**I4**](branches/I-probability.md) Random coprime splits of n!/4 (`heuristic`)
     - [**I4.1**](branches/I-probability.md) A plateau: small differences are 1 (`formalized`) — Lean: `Brocard.PrimePartition.rough_plateau` (built)
     - [**I4.2**](branches/I-probability.md) A split cannot persist (`formalized`) — Lean: `Brocard.PrimePartition.persistent_exclusion` (built)
@@ -1016,6 +1025,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.64**](branches/N4-dyadic-root-and-core-syndromes.md) Dual full signed-core and dyadic-root scan through 8000 (`computed`)
     - [**N4.65**](branches/N4-dyadic-root-and-core-syndromes.md) Dual finite character-only rank and dyadic syndrome audit (`computed`)
     - [**N4.66**](branches/N4-dyadic-root-and-core-syndromes.md) One factor is small below a square threshold (`formalized`) — Lean: `Brocard.DyadicRoot.small_root_of_product` (built)
+    - [**N4.67**](branches/N-factorial-norm-sieve.md) A common shortlist of quadratic fields for a factorial interval (`derived`)
+    - [**N4.68**](branches/N-factorial-norm-sieve.md) An explicit GRH lower bound for both factorial norm discriminants (`derived`)
+    - [**N4.69**](branches/N-factorial-norm-sieve.md) Two integral quadratic norms for a Brown split (`formalized`) — Lean: `Brocard.FactorialCores.paired_norms` (built)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

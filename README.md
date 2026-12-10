@@ -66,6 +66,12 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- For $n\ge10^{15}$, at least one of $n!+1$ and $(n+1)!+1$ is nonsquare, unconditionally (C5.10). The argument compares the power of 7 dividing $n!$ with a bound from two logarithms in a real quadratic field. The reported Epstein–Glickman search would leave $4,5$ as the only consecutive solution indices. At one checked index, a May 2020 code revision gives the wrong sign at the first test prime when supplied the exact preceding factorial residue. A second prime excludes that index. The published Berndt–Galway search covers $n\le10^9$. [Adjacent-index proofs](branches/C-adjacent-factorial-squares.md) · [Finite search evidence](branches/P-problem.md#p2-reported-computations)
+
+- For every $\varepsilon>0$, there are $O_\varepsilon(X^{11/12+\varepsilon})$ indices $n\le X$ for which $n!=4t^2(t^2-1)$ (B8.32). The same exponent bounds solutions in $[X,3X/2]$ for which either neighbor in $n!/4=a(a+1)$ has polynomially bounded squarefree part (B8.33). Lean checks the two norm identities used to restrict those squarefree parts. Under Dirichlet GRH, each associated quadratic field has $\log|\Delta|>0.17\sqrt n$ for large $n$. [Counting proofs](branches/B-factorial-unit-second-moment.md) · [Field bounds and norm identities](branches/N-factorial-norm-sieve.md)
+
+- One prime can certify a run of any prescribed length. For any fixed length, almost every prime certifies such a run among its first $D(p)$ offsets whenever $D(p)\to\infty$ and $D(p)<p-1$ (I3.9–11). The proof also gives an explicit prime certifying eleven consecutive nonsolutions. [Wilson proofs and certificate](branches/I-wilson-runs.md)
+
 - **Four and six factorial factors (R4.19–28).** The four-factor polynomial
   Pell equation has a unit of minimal degree two. For six factors, the marked
   elliptic point has infinite order, ruling out nonconstant polynomial units

@@ -1317,6 +1317,18 @@ INSERT INTO "claims" VALUES('R4.25',25,'Reciprocal cubic chart of the six-factor
 INSERT INTO "claims" VALUES('R4.26',26,'Order transfer for pushforward and doubled pullback','formalized','For homomorphisms of additive commutative groups with push(d)=t and pull(t)=2d, ord(t) divides ord(d), and ord(d) divides 2 ord(t), using order zero for infinite order.','R-factorial-pell-surfaces.md','Brocard/Models/RamifiedOrderTransfer.lean','Brocard.FactorialPell.ramified_order_transfer','built',NULL);
 INSERT INTO "claims" VALUES('R4.27',27,'Return indices for two scalar classes','formalized','For a pair of monoid elements the j-th power is the identity iff lcm(ord(u),ord(v)) divides j.','R-factorial-pell-surfaces.md','Brocard/Models/SimultaneousScalarReturn.lean','Brocard.FactorialPell.simultaneous_return','built',NULL);
 INSERT INTO "claims" VALUES('R4.28',28,'Exact coefficient at the first return','formalized','For a strictly increasing natural coefficient sequence B, r>0, and C dividing B_j iff r divides j for all j, some positive index attains C iff B_r=C.','R-factorial-pell-surfaces.md','Brocard/Models/FirstScalarCoefficient.lean','Brocard.FactorialPell.first_coefficient','built',NULL);
+INSERT INTO "claims" VALUES('C5.9',9,'An effective cutoff for consecutive Brown indices','derived','For every n≥10^18 at least one of n!+1 and (n+1)!+1 is nonsquare, unconditionally. The argument leaves a finite gap above the published search.','C-adjacent-factorial-squares.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I3.9',9,'Unconditional Wilson certificates of any prescribed length','derived','For every prime q, prime witnesses for all indices p−2q through p−q−1 have relative prime density 2^(−r), where r is the squareclass rank of W_q,…,W_(2q−1).','I-wilson-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I3.10',10,'Full Wilson rank on almost all growing blocks','derived','For fixed 0<c<1/√2, H=floor exp(c√(log N loglog N)), all but o(N) starts J∈[N,2N] have full squareclass rank H on W_J,…,W_(J+H−1). Every fixed such block realizes every sign pattern with relative prime density 2^(−H).','I-wilson-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I3.11',11,'Consecutive Wilson witnesses in every divergent window','derived','For fixed h≥1 and any integer D(p)→∞ with D(p)<p−1, relative density one of primes have a length-h consecutive negative Wilson run at offsets j∈[1,D(p)].','I-wilson-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.67',67,'A common shortlist of quadratic fields for a factorial interval','derived','Fix A>0. Across X≤n≤3X/2, at most O_A((log X)^ceil(2A)) fundamental discriminants of absolute value ≤X^A can admit n! as an integral ideal norm. Applies to each nontrivial signed squarefree neighbor field.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.68',68,'An explicit GRH lower bound for both factorial norm discriminants','derived','Assume Dirichlet GRH including RH. For sufficiently large n, each quadratic field with n! an integral ideal norm has log|Δ|>0.17√n. Applies to Q(√−A) and Q(√B) for a=A u², a+1=Bv², a(a+1)=n!/4, B>1 for the real field.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.32',32,'A power-saving count for doubled Pell indices','derived','For every ε>0 there are O_ε(X^(11/12+ε)) indices n≤X with n!=4t²(t²−1). In particular the bound applies to Brown indices with even integer-coordinate Pell exponent.','B-factorial-unit-second-moment.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.33',33,'Counting Brown indices with a small squarefree neighbor','derived','If log Q=o((log X)²/loglog X), for every ε>0 at most O_(ε,Q)(X^(11/12+ε)) Brown indices X≤n≤3X/2 have min(sf(a),sf(a+1))≤Q, a(a+1)=n!/4. For log Q≤c(log X)²/loglog X with fixed c>0 the exponent is at most 11/12+4c+ε. Unconditional.','B-factorial-unit-second-moment.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.69',69,'Two integral quadratic norms for a Brown split','formalized','For integers with Au²=a and Bv²=a+1, both 2u√(−A)(1+u√(−A)) and 2v√B(1+v√B) have norm 4a(a+1) in their integral quadratic rings.','N-factorial-norm-sieve.md','Brocard/Side/FactorialCoreNorms.lean','Brocard.FactorialCores.paired_norms','built',NULL);
+INSERT INTO "claims" VALUES('C5.10',10,'A seven-adic cutoff for consecutive Brown solutions','derived','For every integer n≥10^15 at least one of n!+1 and (n+1)!+1 is nonsquare, unconditionally. Together with the reported Epstein–Glickman search this would leave only the consecutive indices 4,5; the analytic bound is independent of the reported computation.','C-adjacent-factorial-squares.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C5.11',11,'Real logarithmic margin at the seven-adic cutoff','formalized','For every real n≥10^15, writing L=log n, one has 87.04 L² (L/2−log L+log(6/0.272))² < 0.93√n.','C-adjacent-factorial-squares.md','Brocard/Analytic/AdjacentSevenMargin.lean','Brocard.Analytic.adjacent_seven_log_margin','built',NULL);
+INSERT INTO "claims" VALUES('P2.2',2,'An archived first-prime reduction disagrees with the factorial residue','computed','At n=562942503673650 and first prime p=562942504864393 of partition 36892 in the May 2, 2020 revision, exact factorial input gives a passing Legendre symbol +1, while the archived update gives −1. A separate prime n+23 excludes this particular n.','P-problem.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1520,6 +1532,7 @@ INSERT INTO "computations" VALUES(253,'R3.53','M(50,17) H66; M(24,23) H36; every
 INSERT INTO "computations" VALUES(254,'R3.55','M(100001,599), interval 100001..110142, successor 110143','New balanced-rounding exact contraction verifier, 109 to 1 in one step','R3.45 exact integer-residue and independent rational-fraction verifiers, maximal height and factorial comparisons','1287-bit positive multiplier; all three accept the interval and reject the successor; old two methods agree on 842945-bit maximal height. docs/data/r3-contraction-large-validation.json','2026-12-10');
 INSERT INTO "computations" VALUES(255,'R3.59','Exactly the eleven archived no-first-exchange cases of R3.53; cap<=3000, at most eleven blocks','Exhaustive anchor-based form enumeration and direct bit-mask filtering with integral modular multiple','Sorted optimal full forms and exact rational RREF with free-bit enumeration','Both methods agree on every complete form set and every binary survivor; one equations-only exclusion at M(45,29) through 66; remaining ten rejected by exact height reconstruction. docs/data/r3-contraction-stalls.json','2026-12-10');
 INSERT INTO "computations" VALUES(256,'R3.41','M(50,17), indices 50–64, scale 2^15','Regenerate discover(50,64,17,15) and use prefix_binary_certificate.verify in box mode.','prefix_binary_independent.verify on the regenerated basis; direct squared length of the displayed row.','Both verifiers accept. Maximum box support 32144 < 32768. The nonbinary row (0,0,-1,0,-1,3,-2) has squared norm 15.','2026-12-10');
+INSERT INTO "computations" VALUES(257,'P2.2','One index n=562942503673650, first modulus p=562942504864393 and independent modulus q=n+23','Wilson complements, trial division, exact modular arithmetic and integer word model in scripts/check_p2_reducer.py','Compiled original C++ reducer from revision 1a420d3c on the true predecessor; independent referee verified FLINT 2.6.3 reciprocal, Wilson values and Pocklington certificates','Exact residue 8844959300; archived output 1396402381. Symbols after adding one are +1 and −1. At q the actual residue is 484399450319371 and symbol is −1.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -3069,6 +3082,24 @@ INSERT INTO "dependencies" VALUES('R4.23','R4.12');
 INSERT INTO "dependencies" VALUES('R4.23','R4.24');
 INSERT INTO "dependencies" VALUES('R4.23','R4.28');
 INSERT INTO "dependencies" VALUES('R4.23','E3.4');
+INSERT INTO "dependencies" VALUES('C5.9','C5.7');
+INSERT INTO "dependencies" VALUES('I3.9','I3.2');
+INSERT INTO "dependencies" VALUES('I3.9','I3.6');
+INSERT INTO "dependencies" VALUES('I3.10','I3.6');
+INSERT INTO "dependencies" VALUES('I3.11','I3.10');
+INSERT INTO "dependencies" VALUES('I3.11','I3.2');
+INSERT INTO "dependencies" VALUES('N4.67','N4.69');
+INSERT INTO "dependencies" VALUES('N4.68','B3.15');
+INSERT INTO "dependencies" VALUES('N4.68','N4.69');
+INSERT INTO "dependencies" VALUES('B8.32','B8.23');
+INSERT INTO "dependencies" VALUES('B8.32','B8.25');
+INSERT INTO "dependencies" VALUES('B8.32','A6.8');
+INSERT INTO "dependencies" VALUES('B8.32','A6.9');
+INSERT INTO "dependencies" VALUES('B8.33','B8.32');
+INSERT INTO "dependencies" VALUES('B8.33','B8.23');
+INSERT INTO "dependencies" VALUES('B8.33','N4.67');
+INSERT INTO "dependencies" VALUES('C5.10','C5.9');
+INSERT INTO "dependencies" VALUES('C5.10','C5.11');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -3525,6 +3556,16 @@ INSERT INTO "reviews" VALUES(521,'R4.20','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(522,'R4.21','hostile-referee','passed','Independent Codex hostile referee','2026-12-10','The same-sign change-of-order sequence and diagonal quotient cover trivial conductors as well.');
 INSERT INTO "reviews" VALUES(523,'R4.22','hostile-referee','passed','Independent Codex hostile referee','2026-12-10','Odd local lifting makes the kernel generator an ambient square; a faithful complex character extends.');
 INSERT INTO "reviews" VALUES(524,'R4.23','hostile-referee','passed','Independent Codex hostile referee','2026-12-10','Full return monotonicity, the maximal-order basis and the sixth power at n=10 were independently verified.');
+INSERT INTO "reviews" VALUES(525,'C5.9','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','A fresh referee checked the regulator normalization, lattice height bounds, crossed Bugeaud–Laurent exponents, dependent and zero-exponent cases, and the numerical cutoff.');
+INSERT INTO "reviews" VALUES(526,'I3.9','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','The common odd valuation defines a compatible negative sign on every row.');
+INSERT INTO "reviews" VALUES(527,'I3.10','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','The referee verified the smooth-kernel count, the secondary factorial-plus-one exceptional set and the private-prime transition matrix.');
+INSERT INTO "reviews" VALUES(528,'I3.11','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','Disjoint detection primes give independent fixed blocks. The prime limit precedes the limit in block count.');
+INSERT INTO "reviews" VALUES(529,'N4.67','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','The referee checked the common terminal primes, distinct prime products and primitive-character large sieve.');
+INSERT INTO "reviews" VALUES(530,'N4.68','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','The referee checked the signed norms, ramification error, sum of odd bands, primary smoothed estimate and 0.1719309 lower-limit coefficient.');
+INSERT INTO "reviews" VALUES(531,'B8.32','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','A fresh referee checked the factorial unit congruence, complete mixed sums, parity masks, lag errors, weights and fixed-band second moment.');
+INSERT INTO "reviews" VALUES(532,'B8.33','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','An independent referee checked uniform saturation, both character signs, the growing sieve moment and the 4c boundary cost.');
+INSERT INTO "reviews" VALUES(533,'C5.10','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','Verified the two primary source statements, including parameter table and conductor parity, lattice heights, split, ramified and inert places, local sign, dependent and zero-exponent cases. Rational interval endpoint upper bound below 0.929112 versus lower bound 0.99; differentiated bound decreases.');
+INSERT INTO "reviews" VALUES(534,'P2.2','hostile-referee','passed','Independent Codex mathematical referee','2026-12-10','Confirmed both primes by trial division and Pocklington, the partition, both signs, and FLINT reciprocal from source. No claim about a missed Brown solution or evidence of which binary ran.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4944,4 +4985,13 @@ INSERT INTO "sources" VALUES(2164,'A8.85','web','Mathlib at f897ebcf72cd16f89ab4
 INSERT INTO "sources" VALUES(2165,'R3.41','conversation','Investigate Binary Lattice Certificates 4, export 2026-12-10 21:18, SHA-256 6142f43036a057a1cb5b50588ac38166daeab1cbc494efa388f7c1380125f7b9','Preliminary norm-15 observation at scale 2^15, reconciled in docs/research/evening-integration-2026-12-10.md',1);
 INSERT INTO "sources" VALUES(2167,'R4.21','paper','G. S. Kopp and J. C. Lagarias, Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4 (2025), 1–65. https://doi.org/10.2140/ent.2025.4.1','§6.2, Theorem 6.5',1);
 INSERT INTO "sources" VALUES(2168,'R4.19','paper','L180. J. Kollár, Pell surfaces, Acta Mathematica Hungarica 160 (2020), 478–518. https://arxiv.org/abs/1906.08818','§4, ¶¶23–28, especially ¶28.4',1);
+INSERT INTO "sources" VALUES(2169,'C5.9','paper','Y. Bugeaud and M. Laurent, J. Number Theory 61 (1996), 311–342. https://doi.org/10.1006/jnth.1996.0152','§2, Théorème 4, (15,10)',1);
+INSERT INTO "sources" VALUES(2170,'C5.9','paper','Y. Zhao, Graph Theory and Additive Combinatorics, MIT 18.225, lectures 22–25.','Theorem 7.9.4, Minkowski II',1);
+INSERT INTO "sources" VALUES(2171,'C5.9','paper','R. Bernardini, Upper bounds on class numbers of real quadratic fields, Monatshefte Math. (2026). https://doi.org/10.1007/s00605-026-02202-5','Eq. (1), ordinary class number formula',1);
+INSERT INTO "sources" VALUES(2172,'N4.67','web','K. Kedlaya, Notes on analytic number theory. https://kskedlaya.org/ant/chap-largesieve2.html','Theorem 16.2',1);
+INSERT INTO "sources" VALUES(2173,'N4.68','paper','L. Grenié and G. Molteni, Explicit smoothed prime ideals theorems under GRH. https://arxiv.org/abs/1312.4465','Theorem 1.1, first integrated Chebyshev function',1);
+INSERT INTO "sources" VALUES(2174,'B8.32','paper','L112. M. Z. Garaev, F. Luca and I. E. Shparlinski, Character sums and congruences with n!. https://arxiv.org/abs/math/0403422','§2, proof of Theorem 1, complete mixed sums',1);
+INSERT INTO "sources" VALUES(2175,'C5.10','paper','Y. Bugeaud and M. Laurent (1996), Minoration effective de la distance p-adique entre puissances de nombres algébriques, Journal of Number Theory 61, 311–342. https://doi.org/10.1006/jnth.1996.0152','§2, Théorème 4, row ν=10 and column μ=8',1);
+INSERT INTO "sources" VALUES(2176,'C5.10','paper','O. Ramaré (2001), Approximate formulae for L(1,χ), Acta Arithmetica 100, 245–266. https://www.impan.pl/shop/publication/transaction/download/product/83550','Corollaries 1 and 3, positive field discriminant',1);
+INSERT INTO "sources" VALUES(2177,'P2.2','web','A. Epstein and J. Glickman, Brocard.cpp (May 2, 2020), revision 1a420d3c2e22904a91e328652d89e83a59c65563. https://github.com/jhg023/brocard/blob/1a420d3c2e22904a91e328652d89e83a59c65563/Brocard.cpp','Lines 45–63, 194–215, 301–319.',1);
 COMMIT;

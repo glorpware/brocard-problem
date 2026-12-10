@@ -830,3 +830,8 @@ This records a source check, not a re-verification of each published proof.
 
 - **L180.** Kollár, §4, ¶¶23–28 of the arXiv text. The marked points at infinity relate polynomial Pell units to torsion, and ¶28.4 describes ramification under pullback. R4.19–20 work out the two specific curves and the marked elliptic point. [Paper](https://arxiv.org/pdf/1906.08818)
 - **L181.** Kopp and Lagarias, §6.2, Theorem 6.5. R4.21 uses both real places at both levels in the change-of-order sequence. [Authors’ manuscript](https://gskopp.com/wp-content/uploads/2024/12/rayclassgroupsrayclassfields_kopplagarias.pdf)
+
+### Sources for consecutive indices, factorial units and quadratic norm fields
+
+- C5.9–10 use the parameter table in Bugeaud and Laurent’s Théorème 4 at 2 and 7. C5.10 also uses Ramaré’s uniform bounds for even primitive characters, including the sharper bound when the conductor is even. [Bugeaud–Laurent, §2](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=5) · [Ramaré, Corollaries 1 and 3](https://www.impan.pl/shop/publication/transaction/download/product/83550#page=4)
+- B8.32 uses the complete mixed character sum in the proof of Theorem 1 of Garaev, Luca and Shparlinski. N4.67 uses the primitive-character large sieve. The discriminant coefficient in N4.68 comes from the first smoothed prime ideal estimate of Grenié and Molteni under GRH. [Garaev–Luca–Shparlinski, §2](https://arxiv.org/pdf/math/0403422#page=5) · [Kedlaya, Theorem 16.2](https://kskedlaya.org/ant/chap-largesieve2.html) · [Grenié–Molteni, Theorem 1.1](https://arxiv.org/pdf/1312.4465#page=3)
