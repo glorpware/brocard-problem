@@ -413,3 +413,19 @@ audit. No new claim has status `formalized`.
 For six supporting primes, the three-versus-three arrangement introduces
 a third exponent on both members. The binary two-variable certificate
 does not cover this case. The unrestricted support problem remains open.
+
+## Follow-up research (draft, 2026-12-10)
+
+[Summed local heights, unrestricted allocations and rank three](../docs/research/T4-summed-height-rank-three.md)
+develops an alternative height estimate by summing local logarithmic
+inequalities over every prime of the opposite member. It proposes global
+two-prime allocation exclusions without a total-support cap, excludes
+four opposite primes for a pure deep member, and supplies two exact
+rank-three certificates for all 762,355 odd prime triples through 1000.
+With the recorded historical certificates it would exclude all six-prime
+allocations for indices 304–1000 and give growing sidewise support via
+Yu's quoted bound. These follow-up deductions await independent hostile
+review and are not registered or promoted. The finite computations and
+38 scalar checks were run, with source blobs and outputs preserved.
+The standalone rank-three Lean draft was not built; neither the full
+project build nor the axiom audit was available.
