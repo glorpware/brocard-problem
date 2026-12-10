@@ -1,0 +1,102 @@
+{
+  "assignments": {
+    "CRT_residue_instances": 476,
+    "count_vector_sha256": "4a374e62785e747a05a6fe4e71037c4eee1706d16cf2e53132f0fa98b1fd036f",
+    "failures": [],
+    "moduli": 127,
+    "pair_sha256": "149c8e0706522fba74e4f4816d2d1e4a66e0378a9b03019a6dfaedc2ff26e140",
+    "pairs": 26786,
+    "range": [
+      -64,
+      64
+    ],
+    "root_instances": 1464
+  },
+  "margins": {
+    "cases": 99937,
+    "failures": [],
+    "first_integer_margin_min": 47,
+    "first_min_at": [
+      67,
+      71
+    ],
+    "range": [
+      64,
+      100000
+    ],
+    "second_cleared_margin_min": 112
+  },
+  "method": "independent CRT and discriminant construction; exact integer arithmetic",
+  "polynomial": {
+    "dyadic_unit_cases": 10,
+    "failures": [],
+    "high_cases": {
+      "2": 8,
+      "3": 12,
+      "5": 8,
+      "7": 286
+    },
+    "hit_samples": {
+      "2": [
+        -427,
+        -299,
+        -171,
+        -43,
+        85,
+        213,
+        341,
+        469
+      ],
+      "3": [
+        -445,
+        -364,
+        -283,
+        -202,
+        -121,
+        -40,
+        41,
+        122,
+        203,
+        284,
+        365,
+        446
+      ],
+      "5": [
+        -437,
+        -312,
+        -187,
+        -62,
+        63,
+        188,
+        313,
+        438
+      ],
+      "7": [
+        -500,
+        499
+      ]
+    },
+    "primes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "pure_square_congruences": 24,
+    "x_range": [
+      -500,
+      500
+    ]
+  },
+  "scope": "finite diagnostics only; no Brown search extension",
+  "square_gcd": {
+    "failures": [],
+    "positive_root_range": [
+      1,
+      200
+    ],
+    "ratio_sha256": "960e2783deab43c9a8a07ed28bc7d1b24320db3b707c5b16025bdcf3b43dd214",
+    "ratios": 651,
+    "signed_pairs": 2604
+  }
+}

@@ -24,6 +24,15 @@ printed dyadic bound appears in Theorem 1.1 and the sharper exponent in
 Remark 1.4. Both apply unconditionally and allow an unbounded solution count.
 [Bui, Pratt and Zaharescu, *Advances in Mathematics* 422 (2023), 109021, pp. 2–3](https://doi.org/10.1016/j.aim.2023.109021)
 
+**Separate reviewed continuation.** [C6.3](C-brown-index-count.md) proves the
+unconditional Brown bound $B(X)=O((1+\log X)^3)$ by complete prime-power
+assignments and an aligned dyadic coordinate. [C7.2–3](C-polynomial-factorial-count.md)
+gives the same order for every fixed polynomial-factorial equation in the
+domain above, with a further reduction for fixed rational data. These are
+independently AI-reviewed written deductions (`derived`), not published
+theorems or Lean-verified counting claims. C5.1 remains the record of what
+the cited paper itself proves. Neither counting result implies finiteness.
+
 ### C5.2 A neighbor equation (heuristic)
 
 n! = x^r(x + 1) has finitely many solutions for each fixed r ≥ 2: the factor x^r needs a

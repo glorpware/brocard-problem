@@ -5,6 +5,19 @@ are the only positive integer pairs $(n,m)$ satisfying $n!+1=m^2$. This reposito
 records reformulations, computations, related problems and Lean proofs. Each claim
 has an evidence status.
 
+**Unconditional counting result (C6–C7, independently AI-reviewed written proofs).**
+The [signed prime-power argument](branches/C-brown-index-count.md) proves
+$B(X)=O((1+\log X)^3)$: every integer window $[N,N+H]$ with $N\ge64$ and
+$0\le H\le N/(10\log(2N))$ contains at most $4\log N$ Brown indices.
+A [separate polynomial argument](branches/C-polynomial-factorial-count.md)
+extends the cubic logarithmic count to every fixed $P\in\mathbb Z[x]$ of degree
+at least two and fixed nonzero integer $s$ in $P(x)=s n!$, including repeated
+roots and nonmonic polynomials; a fixed-denominator reduction also covers
+rational $P,s,x$. These claims are `derived`, with explicit independent AI
+reviews. The auxiliary Lean kernel remains unbuilt and `draft`.
+The bound permits an infinite set and does not prove the classification.
+[Evidence, provenance, checks and remaining obstruction](docs/research/C6-brown-packing-handoff.md).
+
 The [December 10 evening review](docs/research/evening-integration-2026-12-10.md) identifies the five published research tips, reconciles the four conversation exports, and gives the scope of the combined checks.
 
 [Consecutive smooth integers with prescribed powers](docs/prescribed-smooth-neighbours.md) · [Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md) · [U1–U3 prime-support closeout and reproducibility](docs/research/U-closeout.md)
@@ -149,7 +162,7 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 - **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).
 
-- **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified; the published bound remains the accepted benchmark. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
+- **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified. C5.1 records its published comparison; the separate C6–C7 arguments above now give independently AI-reviewed cubic logarithmic global counts. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
 
 - **Padé determinants and local zero bounds (D3).** For the square-root
   factorial products in the counting argument, a maximal-order Padé triple

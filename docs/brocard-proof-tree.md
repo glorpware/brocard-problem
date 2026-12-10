@@ -6,6 +6,17 @@ Write $F=n!$, $L=F+1$, $N=F/4$, $H=\lfloor(\sqrt{4N+1}-1)/2\rfloor$. Use these l
 
 ## The root and its alternatives
 
+The unconditional [C6.3 counting theorem](../branches/C-brown-index-count.md)
+now gives $B(X)=O((1+\log X)^3)$, and C7 treats fixed polynomial-factorial
+equations. This restricts how many indices can occur without discharging
+the pointwise tail obligation below. C6.4 constructs an infinite set with
+cubic logarithmic growth satisfying every scalar window bound used in
+C6.3; for a single row, the packing inequality is only $w_2\le M$.
+An eventual exclusion of every remaining index, or another argument
+forcing only finitely many occupied windows, is still required.
+[Counting proof and obstruction](../branches/C-brown-index-count.md) ·
+[Independent review and verification scope](research/C6-brown-packing-handoff.md).
+
 ```mermaid
 flowchart TD
   Root["Only 4, 5 and 7"] --> Both{"Both ranges"}
