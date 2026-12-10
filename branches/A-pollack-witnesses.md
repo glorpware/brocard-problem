@@ -5,8 +5,11 @@ novelty claim is made. The concurrent branch research/unclaimed-direction-2026-1
 at ecdaaf2ea73c279bf9c26c02dc36221e978f4535 reserves A10.51–86, including the
 positive-shift class-field method, local frontiers, and forced factorial mass.
 We do not duplicate or merge that branch. The new claims begin at 87.
-The written deductions below await fresh independent hostile review;
-the finite scans are exact computations. No new conjectural analytic
+The written deductions below originally awaited fresh independent hostile review.
+A10.92 now has a reviewed replacement proof in
+[A10.97–102](A-effective-signed-witnesses.md), and A10.95 has separately passed
+independent AI hostile review. The other unreviewed deductions retain their
+existing status; the finite scans are exact computations. No new conjectural analytic
 hypothesis, GRH or abc enters A10.88–90 or A10.95.
 
 Write $w^2=m+c$, $m^2=n!+1$, with signed integer $c$, $|c|\ge2$.
@@ -160,40 +163,29 @@ For bounded conductors finite evaluation and nonvanishing give an
 effective positive lower constant. No exceptional character is asserted
 to exist.
 
-### A10.92 Proposed effective tail with at most one exceptional prime
+### A10.92 Effective tail with at most one exceptional prime
 
 Plain statement: the proof of A10.88 can be made effective outside at
 most one possible positive fundamental discriminant for $c^2-1$,
-for each fixed $0<\epsilon<1/3$. For $c=-p-1$, $p$ odd prime,
+for each fixed rational $0<\epsilon<1/3$. For $c=-p-1$, $p$ odd prime,
 this leaves at most one exceptional $p$ beyond an effective threshold.
-This is a proposed effectivity analysis; the constants are not evaluated.
+The reviewed replacement proof is A10.98–100. Constants are effectively
+computable, independently of identifying the exception, but have not been
+numerically evaluated.
 
-Proof idea: Pollack's nonprincipal positive part is solely $\chi_{ab}$.
-Use Tatuzawa in the two places where the proof needs its lower bound.
-
-In Pollack Section 4, set $L=4$, $\eta=\epsilon/L$,
-$\theta=\epsilon^2/(640L^2)$ and $y=W^{1/4}f^\epsilon$.
-The lower bound of Proposition 3.3 is used in Lemma 3.4 only
-for the positive-character residue in Lemma 4.2 and at the end of
-Section 4. For our form there is just one nonprincipal positive
-character, $\chi_{ab}$. Outside the possible Tatuzawa exception,
-A10.91 gives an effective bound with exponent $\theta$, stronger
-than $\eta^2/8$ as needed in Lemma 3.4. The Burgess estimate for
-order two and the divisor estimates in the remaining lemmas are
-effective in principle. If there is no witness through $y$,
-the comparison in Lemmas 4.2–4.3 yields
-\[
- L(1,\chi_{ab})\ll_\epsilon \tau(f)y^{-\epsilon^2/(80L^2)}.
-\]
-Since $f_{ab}\le W\le y^4$, the Tatuzawa lower bound gives
-$\tau(f)\gg_\epsilon y^{\epsilon^2/(160L^2)}$.
-But $y\ge f^\epsilon$, and the elementary divisor bound gives
-$\tau(f)\ll_\epsilon y^{\epsilon^2/(320L^2)}$. These are incompatible
-for sufficiently large $y$. Tracking the Burgess, contour and
-divisor-function constants is still required to produce a usable
-number. Finite small-conductor cases can be handled by direct
-enumeration and Dirichlet's theorem. This does not exclude an
-exceptional character, or bound its conductor.
+Proof idea: keep the absolute Burgess tail in the single positive-character
+residue, avoiding an $L$-value lower bound at that intermediate step.
+The conductor budget $W\le8f$ allows $\eta=\epsilon$, and the specialized
+Euler quotient is supported only at primes dividing $f$ if there is no
+raw witness. A10.98 gives the effective upper bound with
+$\kappa=\epsilon^2/80$. Use the all-conductor Tatuzawa Theorem 1 (A10.97)
+only in the final comparison, with $\theta=\kappa/8$. The explicit divisor
+budget and terminating bounded-conductor search in A10.99 give
+$q\le C_\epsilon S^{1/4}R^\epsilon$ outside at most one positive
+fundamental discriminant. The full constant ledger and exceptional-set
+definition are recorded there. This replacement supersedes the original
+unreviewed parameter sketch; it does not exclude an exceptional character
+or give an upper bound for its conductor.
 
 The map from odd primes $p$ to the positive squarefree kernel of
 $p(p+2)$ is injective. If $p<r$ had the same kernel, $r$ would
@@ -348,12 +340,21 @@ classification is open. The special upper family is a genuine local
 blind spot, not evidence of actual Brown configurations. The concurrent
 A10.51–86 branch develops global mass tests and is not modified here.
 
-No independent subagent or fresh referee was available in the
+At the original closeout, no independent subagent or fresh referee was available in the
 expansion/closeout environment. Direct private Git checkout and parent
 workspace rules were unavailable; the authenticated GitHub integration
 was used for source access and publication. Python 3.13.5 replayed the
 original scripts and reports; the full pinned Python test, Ruff, mypy
 and Lean gates were not run. The two exact large scans have two distinct
-methods and are computed; the other new deductions are heuristic
-pending independent hostile review, except the two published inputs.
+methods and were recorded as computed; the other new deductions were then
+heuristic pending independent hostile review, except the two published inputs.
+The subsequent A10.92/A10.95 review updates are stated below.
 No novelty claim, new human review or new formalized claim is made.
+
+Subsequent review, 2026-12-10: the side branch
+`research/side-effective-signed-witness-exception` supplies a complete reviewed
+replacement for A10.92 and an independent hostile review of the universal
+A10.95 proof. Those two claims are now `derived`; the historical environment
+record above describes their earlier closeout. The new review, exact finite
+replays and current limitations are recorded in
+[the verification note](../docs/research/A10-effective-witness-verification.md).

@@ -6,10 +6,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | Status | Claims |
 | --- | --- |
 | formalized | 308 |
-| published | 15 |
-| derived | 252 |
-| computed | 151 |
-| heuristic | 530 |
+| published | 16 |
+| derived | 259 |
+| computed | 152 |
+| heuristic | 529 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -295,10 +295,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.89**](branches/A-pollack-witnesses.md) Eventual unconditional signed subquadratic window (`heuristic`)
     - [**A10.90**](branches/A-pollack-witnesses.md) Squarefree-kernel constraint for polynomial offsets (`heuristic`)
     - [**A10.91**](branches/A-pollack-witnesses.md) Published Tatuzawa almost-effective lower bound (`published`)
-    - [**A10.92**](branches/A-pollack-witnesses.md) Proposed effectivization outside one possible exceptional discriminant (`heuristic`)
+    - [**A10.92**](branches/A-pollack-witnesses.md) Effective signed tail outside one possible exceptional discriminant (`derived`)
     - [**A10.93**](branches/A-pollack-witnesses.md) Two-method prime witnesses through one hundred million (`computed`)
     - [**A10.94**](branches/A-pollack-witnesses.md) Two-method signed witnesses through ten million (`computed`)
-    - [**A10.95**](branches/A-pollack-witnesses.md) Nonsquarefree companions in the exceptional lower window are impossible (`heuristic`)
+    - [**A10.95**](branches/A-pollack-witnesses.md) Nonsquarefree companions in the exceptional lower window are impossible (`derived`)
     - [**A10.96**](branches/A-pollack-witnesses.md) Signed square exclusion from an explicit witness (`heuristic`) — Lean: `Brocard.RootShift.signed_square_excluded_of_witness` (draft)
     - [**A10.51**](branches/A-signed-square-windows.md) Explicit abelian Chebotarev bound under Dirichlet GRH (`published`)
     - [**A10.52**](branches/A-signed-square-windows.md) A signed witness bound under Dirichlet GRH (`derived`)
@@ -336,6 +336,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A10.84**](branches/A-class-field-shift-obstructions.md) Explicit conditional small-special-parameter mass tail (`heuristic`)
     - [**A10.85**](branches/A-class-field-shift-obstructions.md) Full large-sieve denominator improves survivor count (`heuristic`)
     - [**A10.86**](branches/A-class-field-shift-obstructions.md) Algebraic norm identities for neighboring shifts (`heuristic`) — Lean: `Brocard.ShiftNeighborNorm.neighbor_norm` (draft)
+    - [**A10.97**](branches/A-effective-signed-witnesses.md) Published all-conductor Tatuzawa bound with at most one exception (`published`)
+    - [**A10.98**](branches/A-effective-signed-witnesses.md) Effective residue bound under absence of a raw signed witness (`derived`)
+    - [**A10.99**](branches/A-effective-signed-witnesses.md) Effective signed witnesses outside one possible discriminant (`derived`)
+    - [**A10.100**](branches/A-effective-signed-witnesses.md) Exact exceptional Pell counts and injective fundamental prime parameters (`derived`)
+    - [**A10.101**](branches/A-effective-signed-witnesses.md) Lower size and count restrictions on an actual weak Tatuzawa exception (`derived`)
+    - [**A10.102**](branches/A-effective-signed-witnesses.md) Effective signed windows and at most one remaining lower prime parameter (`derived`)
+    - [**A10.103**](branches/A-effective-signed-witnesses.md) Exact signed-witness, conductor and Pell-fibre audit (`computed`)
+    - [**A10.104**](branches/A-effective-signed-witnesses.md) Euler numerator identity for signed witnesses, unbuilt Lean draft (`heuristic`) — Lean: `Brocard.SignedWitness.euler_numerator_identity` (draft)
   - [**A11**](branches/A-arithmetic.md) Factorials at n, 2n, 4n, … (`heuristic`)
     - [**A11.1**](branches/A-arithmetic.md) Parities are binary digits of T/p (`formalized`) — Lean: `Brocard.Dyadic.dyadic_digit` (built)
     - [**A11.2**](branches/A-arithmetic.md) All 32 parity patterns at five scales (`formalized`) — Lean: `Brocard.Dyadic.all_32_profiles` (built)

@@ -267,6 +267,7 @@ import Brocard
 #print axioms Brocard.SharpBoundary.six_upper
 #print axioms Brocard.SharpBoundary.ten_actual_bracket
 #print axioms Brocard.ShiftNeighborNorm.neighbor_norm
+#print axioms Brocard.SignedWitness.euler_numerator_identity
 #print axioms Brocard.Stability.block_dvd
 #print axioms Brocard.Stability.eliminate_cofactor
 #print axioms Brocard.Stability.normalize_shift

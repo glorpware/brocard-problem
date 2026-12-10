@@ -1,0 +1,20 @@
+{
+  "coordinate_range": [
+    2,
+    100000
+  ],
+  "d15_count": 10,
+  "d3_count": 13,
+  "fundamental_prime_checks": 9591,
+  "maximum_signed_nonspecial_count": 13,
+  "method": "all real coordinates; SPF kernels; integer-square special test",
+  "nonempty_fibres": 99746,
+  "per_fibre_count_formula_checks": 99999,
+  "prime_parameter_range": [
+    3,
+    99999
+  ],
+  "result": "PASS",
+  "universal_maximum_checks": 99999,
+  "weak_exception_numerical_square": 135895449600
+}

@@ -100,6 +100,7 @@ import Brocard.Arithmetic.ShiftThreeSixth
 import Brocard.Arithmetic.SignedPollackBridge
 import Brocard.Arithmetic.SignedShiftBudget
 import Brocard.Arithmetic.SignedShiftNorm
+import Brocard.Arithmetic.SignedWitnessEuler
 import Brocard.Arithmetic.SimpleBranchLifts
 import Brocard.Arithmetic.SpareTwoPower
 import Brocard.Arithmetic.SquareCofactorAbcCertificate

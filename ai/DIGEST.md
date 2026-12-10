@@ -9,7 +9,7 @@ A6 [heuristic] Pell .40–63; ai/A6.md
 A7 [heuristic]
 A8 [heuristic] ai/A8.md
 A9 [heuristic]
-A10 [heuristic]
+A10 [heuristic] ai/A10.99.md
 A11 [heuristic]
 A12 [heuristic]
 B [heuristic]
