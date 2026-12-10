@@ -81,6 +81,7 @@ import Brocard
 #print axioms Brocard.FactorialFrey.squarefree_twist_invariants
 #print axioms Brocard.FactorialPhase.reciprocal_log_resonance
 #print axioms Brocard.FactorialPhase.relative_power_window_iff
+#print axioms Brocard.FactorialSuccessor.five_term_overlap
 #print axioms Brocard.FactorialSuccessor.gap_two_overlap
 #print axioms Brocard.FactorialSuccessor.gcd_overlap
 #print axioms Brocard.FactorialWindow.kernel_square_mod_multiple

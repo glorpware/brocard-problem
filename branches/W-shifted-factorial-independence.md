@@ -81,6 +81,36 @@ including for composite $d$. At $i=0$, the even divisor 2 of $A_0$ satisfies
 the congruence and fails to divide $A_2=3$.
 **Lean:** [`Brocard.FactorialSuccessor.gap_two_overlap`](../lean/Brocard/Side/FactorialSuccessorGapTwo.lean)
 
+### W1.4 No prime occupies three of five consecutive successors
+
+**Plain statement:** For every $0\le i<j<k\le i+4$, the three successors have gcd one. Two occurrences are possible even at positive indices. For example $7!\equiv-1\pmod{71}$ and $8\cdot9\equiv1\pmod{71}$, so 71 divides both $A_7$ and $A_9$.
+
+**Proof idea:** Every common divisor of $A_n,A_{n+2},A_{n+4}$ divides both $Q(n)$ and $Q(n+2)$ for $Q(x)=x^2+3x+1$, by W1.3. The identity
+\[
+(4n+2)Q(n+2)-(4n+18)Q(n)=4
+\]
+forces it to divide 4. Every nontrivial divisor of $A_{n+4}$ exceeds $n+4$, a contradiction. Three positive indices of span at most four either contain adjacent indices (W1.1) or have gaps two and two. If the first index is zero, a common divisor divides 2 and the last successor is odd.
+
+**Lean:** [`Brocard.FactorialSuccessor.five_term_overlap`](../lean/Brocard/Side/FactorialSuccessorTriple.lean) covers arbitrary triples in the window. The same module proves `gcd_gap_two_triple` explicitly.
+
+### W1.5 Uniform multiplicity two at every fixed width
+
+**Plain statement:** Fix an integer $H\ge2$ and let $B=(H+1)^{\lfloor H^2/4\rfloor}$. For every prime $p>B$ and every $n\ge0$, each nonzero residue modulo $p$ occurs at most twice among $n!,\ldots,(n+H)!$. For $n\ge B$ every prime divides at most two of $A_n,\ldots,A_{n+H}$. Consequently $\prod_{j=n}^{n+H}A_j$ divides $\operatorname{lcm}(A_n,\ldots,A_{n+H})^2$.
+
+**Proof idea:** Suppose three factorials share a nonzero residue at indices $x,x+a,x+a+b$, where $a,b\ge1$ and $a+b\le H$. Divide successive congruences to obtain $F(x)\equiv G(x)\equiv0\pmod p$, where
+\[
+ F(X)=\prod_{r=1}^a(X+r)-1,\qquad G(X)=\prod_{t=1}^b(X+a+t)-1 .
+\]
+Each polynomial is irreducible over $\mathbb Q$. In any nontrivial monic integral factorization $UV$, the two factors take opposite unit values at every integer node of the product. Thus $U+V$ vanishes at all those nodes, although its degree is smaller than the number of nodes and its leading coefficient is positive. Gauss's lemma rules out a rational factorization as well. If the degrees agree, the two monic polynomials still differ: at $X=-a$, $F=-1$ while $G=b!-1$. Hence $R=\operatorname{Res}(F,G)$ is a nonzero integer. The common root modulo $p$ forces $p\mid R$ by reduction of the Sylvester determinant.
+
+For each complex root $\alpha$ of $F$, some $r$ satisfies $|\alpha+r|\le1$, because the product of those distances is one. For every $1\le t\le b$ the triangle inequality gives $|\alpha+a+t|\le1+a+t-r\le H$. Thus $|G(\alpha)|\le H^b+1\le(H+1)^b$. Multiplying over all $a$ roots with multiplicity gives
+\[
+ 0<|R|\le(H+1)^{ab}\le B.
+\]
+This contradicts $p>B$. For the successor statement, a prime dividing any $A_j$ exceeds $j$, so a triple occurrence in the window starting at $n\ge B$ would give three factorials equal to $-1$ modulo a prime greater than $B$. Each prime then contributes at most two nonzero valuations to the product. Their sum is at most twice the maximum, which proves the lcm divisibility. The case $H=4$ in W1.4 has the stronger unconditional starting index zero. [Resultant product and determinant formulas](https://mathworld.wolfram.com/Resultant.html)
+
+**Verification:** Independently reviewed written proof. The Lean results in W1.1, W1.3 and W1.4 cover the elementary special cases.
+
 ## W2 — Independence modulo powers and quadratic-field separation
 
 ### W2.1 Private simple primes under ordinary abc
@@ -330,7 +360,7 @@ prove that the character is nonprincipal. A usable uniform
 parity-sensitive overlap or prime-mass bound, together with a certified
 finite range, would be a meaningful advance.
 
-Lean checks the gcd and gap-two results W1.1 and W1.3. The asymptotic
+Lean checks the gcd, gap-two and five-term results W1.1, W1.3 and W1.4. W1.5 gives a reviewed bound at arbitrary fixed width. The asymptotic
 deduction W1.2 retains its heuristic status. The registry records the
 finite scan separately from the written results.
 See the [original closeout and reproduction record](../docs/research/shifted-factorial-primes-2026-12-10/README.md).

@@ -1218,6 +1218,8 @@ INSERT INTO "claims" VALUES('R4.16',16,'An oversized side in each pair around a 
 INSERT INTO "claims" VALUES('R4.17',17,'Compact certificates and the regulator required for integer coordinates','derived','A certifying prime set has a polynomially verifiable power-product witness of length O((log n!)^2). Its smallest explicit witness has maximum coordinate bit length comparable to 1+log(epsilon_S), bounded above by exp(O(n)). A polynomial bound for explicit coordinates on an infinite family remains open.','R-pell-block-families.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R4.18',18,'Exhaustive partial Pell certificates through index eighteen','computed','For n=4..18 with T^4<=N^3, the numbers of certifying subsets are 0,0,0,0,2,3,2,0,0,0,3,0,4,19,4. At 16 the three blocks at 2,7,13 suffice; no admissible subset certifies 15.','R-pell-block-families.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('W1.3',3,'Exact quadratic test for a common divisor two indices apart','formalized','For every i≥0, gcd(i!+1,(i+2)!+1)=gcd(i!+1,i²+3i+1). For each odd d dividing i!+1, d divides (i+2)!+1 iff (2i+3)²≡5 mod d.','W-shifted-factorial-independence.md','Brocard/Side/FactorialSuccessorGapTwo.lean','Brocard.FactorialSuccessor.gap_two_overlap','built',NULL);
+INSERT INTO "claims" VALUES('W1.4',4,'At most two common-prime occurrences in five consecutive successors','formalized','For all 0≤i<j<k≤i+4 the factorial successors at i,j,k have gcd one. In particular gcd(n!+1,(n+2)!+1,(n+4)!+1)=1 for every n≥0.','W-shifted-factorial-independence.md','Brocard/Side/FactorialSuccessorTriple.lean','Brocard.FactorialSuccessor.five_term_overlap','built',NULL);
+INSERT INTO "claims" VALUES('W1.5',5,'Uniform multiplicity two for nonzero factorial residues in a window','derived','Fix integer H≥2 and B=(H+1)^floor(H²/4). At every prime p>B, any nonzero factorial residue occurs at most twice among the H+1 factorials in any interval [n,n+H], n≥0. For n≥B every prime divides at most two of the successors j!+1 in that interval, so their product divides the square of their lcm.','W-shifted-factorial-independence.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2750,6 +2752,9 @@ INSERT INTO "dependencies" VALUES('R4.17','R4.10');
 INSERT INTO "dependencies" VALUES('R4.18','R4.11');
 INSERT INTO "dependencies" VALUES('R4.18','R4.15');
 INSERT INTO "dependencies" VALUES('W1.3','W1.1');
+INSERT INTO "dependencies" VALUES('W1.4','W1.3');
+INSERT INTO "dependencies" VALUES('W1.4','W1.1');
+INSERT INTO "dependencies" VALUES('W1.5','W1.1');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -3169,6 +3174,8 @@ INSERT INTO "reviews" VALUES(484,'R4.17','hostile-referee','passed','Same indepe
 INSERT INTO "reviews" VALUES(485,'R4.12','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Checked quantifiers, both sides at every p dividing N, and the ten_counterexample specialization. Independently imported both compiled declarations and checked their three standard axioms.');
 INSERT INTO "reviews" VALUES(486,'W1.1','hostile-referee','passed','Independent OpenAI gpt-6.2-astra referee','2026-12-10','Matched the gcd identity, squared height and adjacency at all positive indices to gcd_overlap. Checked equal-index and zero-index boundaries and the stronger common-divisor bounds.');
 INSERT INTO "reviews" VALUES(487,'W1.3','hostile-referee','passed','Independent OpenAI gpt-6.2-astra referee','2026-12-10','Checked the factorial ratio, both implications after square completion, odd composite moduli, modulus one, and indices zero and one. Modulus two at index zero prevents removing oddness.');
+INSERT INTO "reviews" VALUES(488,'W1.4','hostile-referee','passed','Independent OpenAI gpt-6.2-astra referee','2026-12-10','Verified the integer identity, the gap-two triple and all triples of span four including index zero, and the sharpness example at 71. Independently elaborated and audited the two Lean conclusions.');
+INSERT INTO "reviews" VALUES(489,'W1.5','hostile-referee','passed','Independent OpenAI gpt-6.2-astra referee','2026-12-10','Verified monic irreducibility at the integer nodes, distinct translated polynomials, resultant divisibility and archimedean root bound, both threshold quantifiers, and the valuation proof of the lcm corollary.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4383,4 +4390,5 @@ INSERT INTO "sources" VALUES(1963,'R4.17','paper','H. W. Lenstra Jr. (2008), Sol
 INSERT INTO "sources" VALUES(1964,'R4.16','web','NIST Digital Library of Mathematical Functions, quadratic characters. https://dlmf.nist.gov/27.9','Section 27.9, supplementary law at 2 and Jacobi characters',1);
 INSERT INTO "sources" VALUES(1965,'R4.18','script','scripts/arithmetic/pell_partial_families.py','partial_certificates and certificates_by_base_powers. Run PYTHONPATH=src python3 scripts/arithmetic/pell_partial_families.py',1);
 INSERT INTO "sources" VALUES(1966,'R4.12','script','lean/Brocard/Models/PellCongruenceReturns.lean','valuation_returns and ten_counterexample',1);
+INSERT INTO "sources" VALUES(1967,'W1.5','web','Eric W. Weisstein, Resultant, MathWorld','https://mathworld.wolfram.com/Resultant.html, formula (3), common-factor criterion and Sylvester determinant following it; standard identities only',1);
 COMMIT;

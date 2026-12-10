@@ -138,7 +138,7 @@ V2 [heuristic] Powerful signed factorial sums
 V3 [heuristic] Powers near multinomial coefficients
 V4 [heuristic] Factorials as signed sums of cubes
 W [heuristic]
-W1 [heuristic] F .1 gcd, .3 gap two; .2 h
+W1 [heuristic] F .1,.3–4; D .5 window overlap
 W2 [heuristic]
 W3 [heuristic]
 W4 [heuristic] Sparse prime factorizations

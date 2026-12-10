@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 303 |
+| formalized | 304 |
 | published | 11 |
-| derived | 224 |
+| derived | 225 |
 | computed | 129 |
 | heuristic | 505 |
 | conjecture | 12 |
@@ -1211,6 +1211,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**W1.1**](branches/W-shifted-factorial-independence.md) Exact gcd identity and global height bound (`formalized`) — Lean: `Brocard.FactorialSuccessor.gcd_overlap` (built)
     - [**W1.2**](branches/W-shifted-factorial-independence.md) Local multiplicative independence (`heuristic`)
     - [**W1.3**](branches/W-shifted-factorial-independence.md) Exact quadratic test for a common divisor two indices apart (`formalized`) — Lean: `Brocard.FactorialSuccessor.gap_two_overlap` (built)
+    - [**W1.4**](branches/W-shifted-factorial-independence.md) At most two common-prime occurrences in five consecutive successors (`formalized`) — Lean: `Brocard.FactorialSuccessor.five_term_overlap` (built)
+    - [**W1.5**](branches/W-shifted-factorial-independence.md) Uniform multiplicity two for nonzero factorial residues in a window (`derived`)
   - [**W2**](branches/W-shifted-factorial-independence.md) Square-class independence and kernel separation (`heuristic`)
     - [**W2.1**](branches/W-shifted-factorial-independence.md) Private simple primes under ordinary abc (`heuristic`)
     - [**W2.2**](branches/W-shifted-factorial-independence.md) Median argument extends the abc window to c<2 (`heuristic`)

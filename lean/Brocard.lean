@@ -275,6 +275,7 @@ import Brocard.Side.EvenBracket
 import Brocard.Side.FactorialPairCutoff
 import Brocard.Side.FactorialSuccessorGapTwo
 import Brocard.Side.FactorialSuccessorGcd
+import Brocard.Side.FactorialSuccessorTriple
 import Brocard.Side.GcdBandGrowth
 import Brocard.Side.GcdDyadicTarget
 import Brocard.Side.GcdJointWeightLoss
