@@ -1,13 +1,13 @@
 # Rank-one complement: one prescribed factorial valuation
 
-**Evidence:** T5.1 and T5.3 are independently AI-reviewed written deductions;
-T5.2 is a finite computation with two distinct exact methods. See the
+**Evidence:** T1.24 and T1.26 are independently AI-reviewed written deductions;
+T1.25 is a finite computation with two distinct exact methods. See the
 [scoped hostile review](../docs/research/side-rank-one-hostile-review.md).
 The statement deliberately concerns a single prescribed prime, complementing
 T1.6 (which prescribes both 2 and 3). No moving-prime or general-support theorem
 is claimed here.
 
-### T5.1 An elementary exponent ceiling and local prime-power bound
+### T1.24 An elementary exponent ceiling and local prime-power bound
 
 Plain statement: an n-smooth neighbour of u^r with 2<=u<=n and n>=4
 requires r<n^2; each prime-power part p^v_p(X) is less than n^(2p).
@@ -96,7 +96,7 @@ The hypothesis p | X is automatic here for n>=N_p. If p>n or the prescribed
 valuation is zero at a small n, the finite enumeration below does not invoke
 (2) and handles it directly.
 
-### T5.2 Complete finite classification for a prime-power member
+### T1.25 Complete finite classification for a prime-power member
 
 Plain statement: the finite domains below have exactly 27,16,43
 accepted tuples respectively.
@@ -155,15 +155,15 @@ Reproduce it with:
 python3 scripts/arithmetic/sparse_support_rank_one.py --method both
 ```
 
-### T5.3 Sharp global one-depth classification
+### T1.26 Sharp global one-depth classification
 
 Plain statement: for n>=4 and p in {2,3,5}, positive consecutive
 n-smooth X,Y with Y a prime power and v_p(X)>=v_p(n!/4) exist
 exactly for n=4,...,9 when p=2; n=4,...,8 when p=3; and
 n=4,...,14 when p=5.
 
-Proof idea: T5.1 and the exact endpoint blocks exclude every index
-above the finite domains of T5.2. The complete tuple lists prove
+Proof idea: T1.24 and the exact endpoint blocks exclude every index
+above the finite domains of T1.25. The complete tuple lists prove
 existence or nonexistence at every remaining index. Thus the infinite
 claim uses both a written tail proof and a finite exact census. The
 three endpoint witnesses show that each upper endpoint is sharp.

@@ -9,7 +9,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | published | 16 |
 | derived | 257 |
 | computed | 152 |
-| heuristic | 531 |
+| heuristic | 530 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -1175,6 +1175,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T1.21**](branches/T-depth-sparse.md) Two same-side bases against three other primes through a hundred million (`derived`)
     - [**T1.22**](branches/T-depth-sparse.md) A fixed set of primes on the side opposite one deep power (`heuristic`)
     - [**T1.23**](branches/T-depth-sparse.md) Support under split allocation of the 2- and 3-powers (`heuristic`)
+    - [**T1.24**](branches/T-prime-power-single-depth.md) Elementary exponent ceiling for a smooth neighbour of a small base power (`derived`)
+    - [**T1.25**](branches/T-prime-power-single-depth.md) Complete dual enumeration of one-depth prime-power neighbours (`computed`)
+    - [**T1.26**](branches/T-prime-power-single-depth.md) Sharp global one-depth prime-power-neighbour classification (`derived`)
   - [**T2**](branches/T-cross-field-connections.md) Mordell curves and rational sums of cubes (`heuristic`)
     - [**T2.1**](branches/T-cross-field-connections.md) An integral Mordell point at the prescribed first coordinate (`formalized`) — Lean: `Brocard.mordell_prescribed_coordinate` (built)
     - [**T2.2**](branches/T-cross-field-connections.md) A Brocard solution forces positive rational rank (`derived`)
@@ -1195,10 +1198,6 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T4.11**](branches/T-simultaneous-smooth-depth.md) Growing lower bounds for support opposite a pure two-base member (`derived`)
     - [**T4.12**](branches/T-simultaneous-smooth-depth.md) At least seven supporting primes opposite a two-prime member from index 304 (`derived`)
     - [**T4.13**](branches/T-simultaneous-smooth-depth.md) Height bound for a 2,3-product with a smooth neighbour of arbitrary support (`derived`)
-  - [**T5**](branches/T-prime-power-single-depth.md) Single-depth prime-power smooth neighbours (`heuristic`)
-    - [**T5.1**](branches/T-prime-power-single-depth.md) Elementary exponent ceiling for a smooth neighbour of a small base power (`derived`)
-    - [**T5.2**](branches/T-prime-power-single-depth.md) Complete dual enumeration of one-depth prime-power neighbours (`computed`)
-    - [**T5.3**](branches/T-prime-power-single-depth.md) Sharp global one-depth prime-power-neighbour classification (`derived`)
 - [**V**](branches/V-connections.md) Diophantine equations and combinatorial factorials (`heuristic`)
   - [**V1**](branches/V-carry-orders.md) Carries and Pell units (`heuristic`)
     - [**V1.1**](branches/V-carry-orders.md) Binomial Pell coordinate (`formalized`) — Lean: `Brocard.Carries.half_factorial_iff` (built)

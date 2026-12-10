@@ -44,3 +44,11 @@ The refreshed list revealed research/side-moving-prime-smooth-support at 76d4280
 This branch therefore narrows its main deliverable to W4: explicit, uniform bounds relating the number and sizes of the prime divisors of n!+1, including an exact product-of-logarithms inequality, a transparent finite-parameter support bound, and a fully treated prime-power case. Its target numbers are n-rough, whereas the other branch concerns n-smooth consecutive members with an arbitrary opposite support. The general smooth-neighbour support-growth theorem and moving-prime extension are left to that branch.
 
 A short elementary rank-one smooth-neighbour lemma may be recorded as complementary evidence for the exceptional case, with no claim to the other branch's main theorem. The accessible primary paper by Berczes, Evertse and Gyory (2013), Proposition 3.10 proof, supplies an explicit rational specialization of Yu with a smaller constant than the older draft. Its statement and hypotheses will be checked directly. This adjustment introduces no conjectural assumption and preserves a distinct deliverable.
+
+## Final identifier coordination
+
+The last live audit detected a concurrent T5 namespace collision with the
+moving-prime branch. The final rank-one records on this branch are T1.24,
+T1.25, T1.26 under the existing T1 group; provisional T5 registrations were
+withdrawn. W4.2--W4.5 are unchanged. The migration preserves the proofs and
+all pre-existing main records and is documented in the final handoff.

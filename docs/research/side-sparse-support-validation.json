@@ -1,10 +1,9 @@
 {
-  "claim_count": 1304,
+  "claim_count": 1303,
   "new_claim_ids": [
-    "T5",
-    "T5.1",
-    "T5.2",
-    "T5.3",
+    "T1.24",
+    "T1.25",
+    "T1.26",
     "W4.2",
     "W4.3",
     "W4.4",
@@ -16,6 +15,8 @@
   "database_dump_roundtrip": "passed",
   "generated_index": "passed",
   "all_preexisting_database_rows": "unchanged",
+  "identifier_migration": "provisional T5 withdrawn after live collision; final rank-one IDs T1.24-T1.26 verified unused before registration",
+  "computation_bytes": "unchanged from independently replayed source and data",
   "full_project_check": "not run: isolated sparse checkout omits inherited files",
   "lean": "not built: Lean/Lake/elan absent"
 }

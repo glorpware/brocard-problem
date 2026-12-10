@@ -207,3 +207,18 @@ The parent researcher identified publication commit
 This confirmation concerns the file contents above; it is not a separate
 remote-push verification. The review remains an informal AI proof
 review with exact finite computation, not a Lean proof or a human review.
+
+### Claim-label migration confirmation
+
+The provisional labels were subsequently migrated to avoid a concurrent
+registration conflict: `T5.1` became **T1.24**, `T5.2` became **T1.25**,
+and `T5.3` became **T1.26**. The reviewer verified mechanically that
+reversing exactly these three replacements in the current branch note
+reproduces the previously reviewed SHA-256
+`a10e0718a6ac2803060eac10326e1ff1c82c835e6ca6a390127fc713e1963688`.
+The current note has SHA-256
+`a82ed2448554d9d617aa296a4aeaa2c963275076ce4a9dee6cfa75b337a4ee70`.
+The program and committed data hashes remain unchanged. Therefore this
+review applies to T1.24–T1.26 with precisely the same scope; no mathematical
+change or new computation is involved. Earlier T5 labels in this review
+are retained only as the historical identifiers of the reviewed versions.

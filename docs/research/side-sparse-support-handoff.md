@@ -5,7 +5,8 @@ Date: 2026-12-10. Branch:
 Base main: `1b9187c444631a7887f18b80a284ffe490832830`.
 Research milestone:
 [`9b89926fdbd1f2defc42c94fe94d586e651d3b1e`](https://github.com/glorpware/brocard-problem/commit/9b89926fdbd1f2defc42c94fe94d586e651d3b1e).
-The final branch head adds this handoff and final integration confirmations.
+Later branch commits add this handoff, final integration confirmations,
+and a documented collision-free claim-ID migration.
 No merge is performed or requested by this deliverable.
 
 ## Result and exact scope
@@ -69,15 +70,14 @@ when both factorial depths are available.
 | W4.3 | derived | Exact product-log, largest-prime and radical bounds; independent hostile AI review |
 | W4.4 | derived | Uniform explicit support bound, including rank one and varying support; independent hostile AI review |
 | W4.5 | derived | Elementary prime-power bounds and exponent cutoff n>=128; independent hostile AI review |
-| T5 | heuristic | Organizing record only |
-| T5.1 | derived | Elementary exponent ceiling and local prime-power bound; independent hostile AI review |
-| T5.2 | computed | Two exact finite methods agree on every accepted tuple in the stated domains |
-| T5.3 | derived | Complete one-depth classification from the reviewed tail and finite census |
+| T1.24 | derived | Elementary exponent ceiling and local prime-power bound; independent hostile AI review |
+| T1.25 | computed | Two exact finite methods agree on every accepted tuple in the stated domains |
+| T1.26 | derived | Complete one-depth classification from the reviewed tail and finite census |
 
 The older W4.1 remains an unchanged historical heuristic; the new precise
 records resolve its constant question without promoting unrelated older
 claims. All 1,296 pre-existing database records and their evidence rows
-are preserved. The new total is 1,304 claims. `INDEX.md` was regenerated
+are preserved. The new total is 1,303 claims. `INDEX.md` was regenerated
 from the database, and the digests identify the added groups.
 
 These are AI-written proofs and AI reviews. No human review is claimed.
@@ -116,7 +116,7 @@ basic valuation helper. Their pruning, prime generation, target
 construction, and smoothness tests differ. No independence of hardware
 or interpreter is claimed.
 
-Registry verification checked all 1,304 evidence requirements, the new
+Registry verification checked all 1,303 evidence requirements, the new
 branch translations, available digests, SQL roundtrip equality, generated
 index equality, and preservation of all original rows. `git diff --check`
 and Python compilation of the new script passed. The machine-readable
@@ -155,7 +155,7 @@ classification; the general moving-prime theorem is left to that branch.
 Immediately before registering IDs, every then-current branch's
 `claims.sql` had the same blob as main:
 `f234a5193ba0be2a768d0b179d78a7f129c86f0a`.
-W4.2--W4.5 and T5/T5.1--T5.3 were unused. The Pell, Padé, moving-prime
+The provisional W4.2--W4.5 and T5/T5.1--T5.3 IDs were unused at that check. The Pell, Padé, moving-prime
 and Frey-isogeny plans were read; their targets are distinct from this
 deliverable. Initial issue and PR searches returned no open items.
 
@@ -182,3 +182,14 @@ Brown index be forced to have a prime occurring to odd exponent in
 by information not already encoded in these size bounds? The present
 results supply necessary restrictions and sharp one-depth exclusions;
 they leave those alternatives open.
+
+## Final claim-ID collision resolution
+
+A final live check found that the moving-prime branch independently registered
+T5 through T5.8 at commit `06ce31102971eb1f444c62e9e85d6c02010baf94` after
+the earlier checks. This branch withdrew its provisional T5 group and
+registered the same three mathematical records as T1.24, T1.25, T1.26,
+which were verified unused across all current branches immediately before
+registration. T1 is the existing smooth-neighbour group. No other branch
+was changed, no pre-existing main ID was reused, and no mathematical statement
+or computation changed. See [the migration record](side-sparse-support-id-migration.md).
