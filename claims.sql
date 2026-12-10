@@ -1212,6 +1212,11 @@ INSERT INTO "claims" VALUES('R4.10',10,'Two scalar residues of positive Pell uni
 INSERT INTO "claims" VALUES('R4.11',11,'A global unit restricts the allocation of factorial blocks','derived','For n≥4, write n!=DY² with D squarefree. On a nonempty selected set S of primes of N=n!/4, use moduli p for odd p and 4 for p=2. Put c=2^[2 selected] times the selected odd primes outside D. Every sign tuple is locally soluble with second coordinate Y/c. A positive norm-one unit in Z[c√D] with a nonidentity residue determines the two possible global sign tuples. A Brown split can realize a tuple only if its plus and minus block products U,V satisfy U(U+1)≤N and V(V−1)≤N. If neither candidate fits, the index is excluded. At full support the nonidentity tuple gives a solution exactly if V=U+1.','R-pell-block-signs.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R4.12',12,'Exact local factorial valuations recur at unbounded Pell height','derived','At any fixed solution n≥4 with a(a+1)=N=n!/4, for each fixed M≥1 there are infinitely many r>a with r≡a modulo M and N, and r(r+1)=Nt² with t>1 and gcd(t,N)=1. Every factorial block keeps its side and exact valuation in N. The converse fails at n=10: the dilated pair with r=4096575 and t=4301 recurs to arbitrary fixed precision, while 10!+1 is nonsquare.','R-pell-block-signs.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R4.13',13,'Bounded Pell witnesses for block capacity','computed','For 4≤n≤50 and n!=DY², test 2 and the odd primes dividing D. At 1≤z≤1000, 2z≠Y, a positive unit x+z√(4D) with nonidentity first-coordinate residue exists at 17 indices. The two block-capacity tests exclude exactly n=8,12,22 in this experiment.','R-pell-block-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R4.14',14,'Fundamental Pell units detected by a prime sign','formalized','For positive nonsquare d=4h with 4 not dividing h, the first coordinate of the fundamental positive norm-one unit is nonidentity modulo four or is minus one at some odd prime of h.','R-pell-block-families.md','Brocard/Models/PellBlockDescent.lean','Brocard.PellBlockSigns.fundamental_detected','built',NULL);
+INSERT INTO "claims" VALUES('R4.15',15,'Partial Pell certificates at every sufficiently large nonsolution','derived','For every fixed 1/2<theta<1, all sufficiently large factorial nonsolutions admit a nonidentity, off-target unit whose two assignments fail on a set of block mass at most N^theta. One can take sqrt(N)<T<=2^(2n)sqrt(N); n>=2^19 suffices for theta=3/4. No certificate of this kind can have T<=sqrt(N).','R-pell-block-families.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R4.16',16,'An oversized side in each pair around a power of four','derived','For q=4^k, k>=2, the shared Pell sign assignment selects q-1 or q with one side at least q^(1/4) sqrt(N); k>=10 gives a partial certificate of mass at most N^(3/4). Also n=p-2, p=3 or 5 mod 8, n>=2^19, is an infinite preassigned family.','R-pell-block-families.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R4.17',17,'Compact certificates and the regulator required for integer coordinates','derived','A certifying prime set has a polynomially verifiable power-product witness of length O((log n!)^2). Its smallest explicit witness has maximum coordinate bit length comparable to 1+log(epsilon_S), bounded above by exp(O(n)). A polynomial bound for explicit coordinates on an infinite family remains open.','R-pell-block-families.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R4.18',18,'Exhaustive partial Pell certificates through index eighteen','computed','For n=4..18 with T^4<=N^3, the numbers of certifying subsets are 0,0,0,0,2,3,2,0,0,0,3,0,4,19,4. At 16 the three blocks at 2,7,13 suffice; no admissible subset certifies 15.','R-pell-block-families.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1391,6 +1396,7 @@ INSERT INTO "computations" VALUES(229,'A10.81','8≤n≤5000, u≤32, eligible s
 INSERT INTO "computations" VALUES(230,'A10.83','u≤32 both eligible signs, u=51 minus control; 32 periods, inert cutoff 4096','Exact fixed-point atanh logarithm intervals, Jacobi character','Correctly rounded Decimal logarithms with rational padding, explicit reciprocity/residue character','57 positive classes, all lower≥203/1000; d=2599 negative; rigorous interval overlap and outward rounding','2026-12-10');
 INSERT INTO "computations" VALUES(231,'H3.38','k=8,16,...,1024 (128 lengths)','python3 scripts/variants/fixed_divisor_check.py --stop 1024','In scripts/variants: python3 -c "from fixed_divisor_uncentered import check; assert all(check(k) for k in range(8,1025,8))"','Both centered and uncentered implementations passed all 128 lengths.','2026-12-10');
 INSERT INTO "computations" VALUES(232,'R4.13','4≤n≤50 inclusive, 1≤z≤1000 and 2z≠Y, S={2} union the odd primes of D','Legendre exponents, direct auxiliary-coefficient scan, individual signs and adjacent block-product inequalities','Factorial division, continued fractions and Pell powers, gcd block saturation and integer height comparison','PYTHONPATH=src python3 scripts/arithmetic/pell_block_signs.py: every witness tuple agreed, 17 witnessed indices, 8, 12 and 22 excluded','2026-12-10');
+INSERT INTO "computations" VALUES(233,'R4.18','4<=n<=18, every nonempty proper prime subset with T^4<=N^3, no coordinate cutoff','Legendre valuations, combinations, direct continued fractions in each selected order, sign products and quadratic capacity inequalities','Trial division of N, bit masks, least base scalar by direct enumeration and first return of its powers, gcd of an odd lift and integer capacity thresholds','Identical certifying sets, conductors, positive generator coordinates and both block products. Counts by index: 0,0,0,0,2,3,2,0,0,0,3,0,4,19,4.','2026-12-10');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -2733,6 +2739,15 @@ INSERT INTO "dependencies" VALUES('R4.11','A6.1');
 INSERT INTO "dependencies" VALUES('R4.12','A1.1');
 INSERT INTO "dependencies" VALUES('R4.13','R4.11');
 INSERT INTO "dependencies" VALUES('R4.11','B1.2');
+INSERT INTO "dependencies" VALUES('R4.15','R4.14');
+INSERT INTO "dependencies" VALUES('R4.15','R4.11');
+INSERT INTO "dependencies" VALUES('R4.16','R4.15');
+INSERT INTO "dependencies" VALUES('R4.16','H4.3');
+INSERT INTO "dependencies" VALUES('R4.16','B3');
+INSERT INTO "dependencies" VALUES('R4.17','R4.15');
+INSERT INTO "dependencies" VALUES('R4.17','R4.10');
+INSERT INTO "dependencies" VALUES('R4.18','R4.11');
+INSERT INTO "dependencies" VALUES('R4.18','R4.15');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -3143,6 +3158,12 @@ INSERT INTO "reviews" VALUES(475,'R4.10','hostile-referee','passed','Fresh indep
 INSERT INTO "reviews" VALUES(476,'R4.11','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Passed the corrected order inclusion, norm-one domain, common parity, dyadic sign, whole blocks of N, fixed-coefficient local realizability and the requirement that at least one candidate survive. Independently checked n=7,8,9,12.');
 INSERT INTO "reviews" VALUES(477,'R4.12','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Passed finite-ring return for each preselected modulus, strict coordinate growth and preservation of sides and valuations. Independently verified the factorial n=10 converse counterexample and square bracket.');
 INSERT INTO "reviews" VALUES(478,'R4.13','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Passed inclusive coefficient and index ranges, the excluded target coefficient and agreement of both searches. Verified 17 of 47 witnessed and exactly 8,12,22 excluded; six focused tests passed.');
+INSERT INTO "reviews" VALUES(479,'R4.14','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Coprime adjacent factors, 2-adic boundary, descent in the same integer order, and transfer to the full factorial support.');
+INSERT INTO "reviews" VALUES(480,'R4.15','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Both signs of an oversized side, the additional minus prime, order inclusion, independent partial search, the explicit cutoff and off-target coefficient.');
+INSERT INTO "reviews" VALUES(481,'R4.16','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Pair selector and disjointness, factor exceeding upper capacity, family specified by Wilson and Jacobi, and the distinction between prior nonsquareness and independent verification.');
+INSERT INTO "reviews" VALUES(482,'R4.17','hostile-referee','passed','Fresh independent Codex hostile referee (gpt-6.2-astra)','2026-12-10','Lenstra §§4–6, representation and verification versus generator discovery, and the distinction from a bound on the actual coordinates.');
+INSERT INTO "reviews" VALUES(483,'R4.15','hostile-referee','passed','Same independent referee, final implementation review','2026-12-10','Verified the sharp sqrt(N)<T<=B_n^2 sqrt(N) via the neighboring-factor exception, and that lazy early stopping preserves the independent exhaustive finite check.');
+INSERT INTO "reviews" VALUES(484,'R4.17','hostile-referee','passed','Same independent referee, final implementation review','2026-12-10','Checked the first-return regulator identity, exp(O(n))-bit bound via a dyadic primorial estimate, conversion to exp(O(log F/log log F)), and polynomial power-product verification.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4352,4 +4373,8 @@ INSERT INTO "sources" VALUES(1954,'R4.10','script','lean/Brocard/Models/PellBloc
 INSERT INTO "sources" VALUES(1955,'R4.11','script','branches/R-pell-block-signs.md','R4.11 proof and the examples at 7, 8, 9 and 12',1);
 INSERT INTO "sources" VALUES(1957,'R4.13','script','scripts/arithmetic/pell_block_signs.py','scan_coefficients and scan_unit_powers',1);
 INSERT INTO "sources" VALUES(1958,'R4.12','script','branches/R-pell-block-signs.md','R4.12 finite-ring proof and factorial n=10 converse counterexample',1);
+INSERT INTO "sources" VALUES(1959,'R4.14','script','lean/Brocard/Models/PellBlockDescent.lean','fundamental_detected and the coprime-factor descent',1);
+INSERT INTO "sources" VALUES(1963,'R4.17','paper','H. W. Lenstra Jr. (2008), Solving the Pell equation, Algorithmic Number Theory, MSRI Publications 44. https://doi.org/10.1017/9781139049801.002','Sections 4 and 5, and section 6 theorem (a)–(c). Statements and verification discussion read at https://library.slmath.org/books/Book44/files/01lenstra.pdf',1);
+INSERT INTO "sources" VALUES(1964,'R4.16','web','NIST Digital Library of Mathematical Functions, quadratic characters. https://dlmf.nist.gov/27.9','Section 27.9, supplementary law at 2 and Jacobi characters',1);
+INSERT INTO "sources" VALUES(1965,'R4.18','script','scripts/arithmetic/pell_partial_families.py','partial_certificates and certificates_by_base_powers. Run PYTHONPATH=src python3 scripts/arithmetic/pell_partial_families.py',1);
 COMMIT;
