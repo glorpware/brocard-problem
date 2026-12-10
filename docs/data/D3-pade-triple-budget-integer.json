@@ -1,0 +1,107 @@
+{
+  "arithmetic": "integer pairs, gcd and exact cross multiplication",
+  "internal_checks": {
+    "A_upper_difference_low_to_high": [
+      2,
+      3,
+      0
+    ],
+    "degree_endpoint_after_B_equals_u_plus_3": [
+      3131031128784,
+      6262062317568,
+      5218385264640,
+      2319282339840,
+      579820584960,
+      77309411328,
+      4294967296
+    ],
+    "endpoint_translated_coefficients_strictly_positive": true,
+    "gap_endpoint_after_B_equals_u_plus_3": [
+      28179280389056,
+      75144747800816,
+      87668872445952,
+      58445914963968,
+      24352464568320,
+      6493990551552,
+      1082331758592,
+      103079215104,
+      4294967296
+    ],
+    "height_after_B_equals_u_plus_3": [
+      0,
+      300,
+      98
+    ],
+    "height_factorization_low_to_high": [
+      -18,
+      -288,
+      98
+    ],
+    "initial_degree_scope": "The positive value diagnoses only the retained conservative budgets with d>=339n/1000; it does not refute the old theorem or the parameter choice with sharper estimates.",
+    "rational_identities_and_strict_margins": "passed",
+    "twice_A_lower_low_to_high": [
+      2,
+      3,
+      1
+    ]
+  },
+  "producer_certificate_sha256": "f2ba38e2ce950bc937f0f5a1aabdd874fd42840bde604d3222b4ff1bdcd06388",
+  "result": "passed",
+  "schema": "pade-triple-budget-integer-verifier-v1",
+  "scope": "Exact scalar and polynomial certificates only. No factorial enumeration, floating-point approximation, Lean build or verification of the general analytic theorem.",
+  "values": {
+    "decay": [
+      2101,
+      720
+    ],
+    "decay_slack": [
+      1,
+      720
+    ],
+    "first_exponent": [
+      -31,
+      20000
+    ],
+    "height": [
+      12398599,
+      51840000
+    ],
+    "height_slack": [
+      43001,
+      51840000
+    ],
+    "initial_degree_second_exponent": [
+      19,
+      5000
+    ],
+    "prefactor": [
+      1443,
+      1000
+    ],
+    "prefactor_slack": [
+      7,
+      1000
+    ],
+    "rank_log_bound": [
+      67,
+      288000
+    ],
+    "rank_log_slack": [
+      221,
+      288000
+    ],
+    "root_lower": [
+      575,
+      1152
+    ],
+    "root_lower_slack": [
+      19,
+      144000
+    ],
+    "second_exponent": [
+      -3,
+      5000
+    ]
+  },
+  "verified_value_count": 13
+}

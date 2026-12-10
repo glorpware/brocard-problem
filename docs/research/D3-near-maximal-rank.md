@@ -5,6 +5,13 @@ Status: heuristic (complete written proofs; author self-audit only).
 All deductions here are unconditional, without abc or announced conjectures.
 No independent AI referee or Lean build is available in this environment.
 
+Subsequent review on `research/side-pade-triple-cutoff`: the finite lemma
+in Section 1 is now recorded separately as reviewed claim D3.26; the
+explicit triple cutoff D3.20 follows from the stronger reviewed exponent-64
+theorem D3.27. The asymptotic claims D3.17–D3.19 remain `heuristic`.
+See [the proof](D3-explicit-triple-cutoff.md) and
+[the independent review scopes](D3-triple-cutoff-reviews.md).
+
 The earlier D3.11–13 weighted five-function argument was rechecked:
 the integer box exponent, depressed-polynomial normalization, Taylor
 integrality, nonzero active columns, Hasse denominator, Cauchy disk,

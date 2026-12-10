@@ -2,8 +2,10 @@
 
 Date: 2026-12-10. Research branch: `research/side-pade-triple-cutoff`.
 Base: `1b9187c444631a7887f18b80a284ffe490832830`.
-Status at this draft: analytic core independently reviewed; the strengthened
-numerical endpoint is submitted for a separate hostile review.
+Status: written proof passed two independent AI hostile-referee reviews.
+The exact authored review snapshot is preserved at commit
+`88cfaa21785673e87fd16213036c268ace0ad530`;
+[review scope and evidence](D3-triple-cutoff-reviews.md).
 No abc, announcement, GRH, or other conjectural hypothesis is used.
 
 ## 1. Statement and comparison
@@ -395,7 +397,7 @@ rounding. For n>=10000 both positive exponents 31n/20000 and
 
 ## 5. Verification scope and remaining question
 
-The general argument is a written proof. Independent coefficient
+The general argument is an independently AI-reviewed written proof. Independent coefficient
 computations test the two Hasse constructions, exact denominator and
 degree boundaries, and selected active-column ranks. The retained
 controls demonstrate that omitting r-scaling, replacing r^(2k) by

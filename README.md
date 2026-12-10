@@ -147,6 +147,18 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 - **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
 
+- **Explicit Padé triple cutoff (D3.26–D3.28).** For positive even gaps
+  beta1<beta2, put B=beta2-1. If n>=(16B)^(64B), then n,n-beta1,n-beta2
+  cannot all satisfy j!+1=m². This strengthens the earlier exponent-96
+  proposal. Two independent AI referees passed the finite approximation
+  lemma and complete endpoint proof; 5,292 exact coefficient identities
+  and 13 scalar values have independent arithmetic checks. D3.11 and
+  the weaker D3.20 are now derived; the 5/6 counting candidate remains
+  unreviewed. No isolated-index exclusion, finiteness theorem, extended
+  factorial search, or new Lean verification follows.
+  [Proof](docs/research/D3-explicit-triple-cutoff.md)
+  · [Reviews and reproduction](docs/research/D3-triple-cutoff-handoff.md).
+
 - **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).
 
 - **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified; the published bound remains the accepted benchmark. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).

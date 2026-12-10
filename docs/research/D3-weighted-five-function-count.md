@@ -6,6 +6,12 @@ no independent AI/human referee available in this follow-up environment).
 Unconditional: no abc, announcement, or other conjectural input.
 The existing D3.1 conjecture is not promoted before independent review.
 
+Subsequent review on `research/side-pade-triple-cutoff`: D3.11's integer
+construction and exact five-function specialization passed an independent
+hostile referee and are now `derived`. This does not cover the asymptotic
+q-optimization discussion or D3.12–D3.13, which remain `heuristic`.
+See [the scoped review](D3-triple-cutoff-reviews.md).
+
 ## 1. Main statements and provenance
 
 D3.11: degree-weighted integer box lemma and its five-function specialization.
