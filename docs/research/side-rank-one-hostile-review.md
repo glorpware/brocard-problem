@@ -177,3 +177,33 @@ was performed as part of this review. The words “expected” and
 “to be confirmed” in the reviewed draft's finite-classification table
 can now be replaced by the verified replay result, with the source
 and range retained.
+
+## Final integration confirmation
+
+On 10 December 2026 the same reviewer read the complete integrated
+[`branches/T-prime-power-single-depth.md`](../../branches/T-prime-power-single-depth.md)
+and compared it with the reviewed proof. The integration adds the
+T5.1–T5.3 claim headings, plain statements and proof summaries, evidence
+and review links, the recorded replay counts and hashes, a durable data
+link, and the reproduction command. T5.3 explicitly states the global
+one-depth classification already accepted in item 3 of this review.
+The LTE argument, exponent ceiling, endpoint blocks, propagation proof,
+finite domains, witnesses, and allocation limitations are unchanged.
+
+The reviewer confirms that the integrated statements fall within the
+accepted scope. The final program and committed data have exactly the
+same hashes as the program and complete output personally replayed
+above, so no additional computation replay was needed. The final
+reviewed file hashes are:
+
+| File | SHA-256 |
+|---|---|
+| `branches/T-prime-power-single-depth.md` | `a10e0718a6ac2803060eac10326e1ff1c82c835e6ca6a390127fc713e1963688` |
+| `scripts/arithmetic/sparse_support_rank_one.py` | `c72074b401351c90eb05d8556fc290f6af5a7c748028bb3c1f938969bd1a0a52` |
+| `docs/data/sparse-support-rank-one.json` | `316b993729a9cd482fbb80738790997ed33410659c051712010091f2bc4a3908` |
+
+The parent researcher identified publication commit
+`9b89926fdbd1f2defc42c94fe94d586e651d3b1e` as the integration context.
+This confirmation concerns the file contents above; it is not a separate
+remote-push verification. The review remains an informal AI proof
+review with exact finite computation, not a Lean proof or a human review.

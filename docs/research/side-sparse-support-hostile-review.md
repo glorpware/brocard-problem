@@ -202,3 +202,32 @@ The main note's opening evidence paragraph may be updated to cite
 this scoped pass. These editorial changes do not require a renewed
 mathematical review. Any change to the mathematical statements or
 proofs requires checking the new content against the scope above.
+
+## Final integration confirmation
+
+On 2026-12-10 I read the integrated main note and source audit again.
+The final reviewed SHA-256 hashes are:
+
+- `branches/W-uniform-sparse-support.md`:
+  `2f493330ea6c48e4060c5b6e655a116aa2604180fc16312823e48c21bdfe316c`.
+- `docs/research/side-sparse-support-source-audit.md`:
+  `5e3d9f0c4c72ff02e2c79e0e53480143eeab5910e772a6b6df9ab64dc607ad8c`.
+
+I checked that the changes since the initially reviewed bytes consist
+only of registered W4.2--W4.5 heading labels, the approved wording
+corrections, review-status prose, and links to the review and
+complementary rank-one note. Reversing exactly those editorial
+replacements reproduced both originally recorded SHA-256 hashes.
+There were no changes to mathematical statements, constants,
+hypotheses, or proof arguments. The mathematical **PASS remains in
+force** for these final bytes.
+
+I also fetched both complete files independently from GitHub at commit
+`9b89926fdbd1f2defc42c94fe94d586e651d3b1e` and verified exact equality
+with the local reviewed contents. Their Git blob IDs at that commit
+are respectively `af25d05e1c4d6ecacf2ce9587aff882898bf46ad` and
+`b69b15788477f260427a42d8d37fd494c1083844`.
+
+This integration check adds no Lean compilation, axiom audit, or
+unrelated computation claim. The scope exclusions above remain in
+effect.
