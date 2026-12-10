@@ -73,6 +73,8 @@ The D3 run passed 284 Python tests. Its analytic theorems are written proofs.
 
 ## State
 
+- **D3.17–25 continuation (unreviewed proofs; finite exact experiments):** near-maximal weighted Padé forms give candidate logarithmic same-parity cluster exclusion and an explicit fixed-even-gap triple cutoff. Scale-dependent and near-power error counts refine the (5/6) candidate without reducing its general global exponent. Full approximant modules have a balanced monomial-determinant basis; 50/50 small saturated weighted-lattice cases yield short generating families, while 0/100 canonical bases meet the same all-row height test. The uniform short-module height estimate remains unproved. See [D3 research](branches/D-approximation.md#d31725--near-maximal-pointwise-bounds-and-full-approximant-modules).
+
 - **Weighted Padé follow-up (D3.11–D3.16).** A new author-checked written proof candidate targets the unconditional uniform interval bound O(H^(5/6)) for Brocard and fixed polynomial-factorial equations. It uses weighted integer boxes and five functions. It is `heuristic`, not independently refereed or Lean-verified; the published bound remains the accepted benchmark. An exact two-method matrix experiment covers 135 triples and rules out universal B-smoothness of primitive leading coefficients. [Proof candidate and budgets](docs/research/D3-weighted-five-function-count.md) · [Multicolumn theorem and arithmetic](docs/research/D3-multicolumn-minors.md).
 
 - **Padé determinants and local zero bounds (D3).** For the square-root

@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 284 |
 | published | 6 |
 | derived | 119 |
-| computed | 50 |
-| heuristic | 334 |
+| computed | 51 |
+| heuristic | 342 |
 | conjecture | 10 |
 | refuted | 1 |
 | blocked | 21 |
@@ -344,6 +344,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**D3.14**](branches/D-approximation.md) Multicolumn pole reduction and reciprocal divisibility (`heuristic`)
     - [**D3.15**](branches/D-approximation.md) Primitive cofactor valuations and Frobenius Taylor relation (`heuristic`)
     - [**D3.16**](branches/D-approximation.md) Exact maximal-minor experiment and leading-prime obstruction (`computed`)
+    - [**D3.17**](branches/D-approximation.md) Near-maximal pointwise Padé approximation bound (`heuristic`)
+    - [**D3.18**](branches/D-approximation.md) Refined subpower fixed-pattern occurrence bound (`heuristic`)
+    - [**D3.19**](branches/D-approximation.md) Logarithmic cluster exclusion for Brown indices (`heuristic`)
+    - [**D3.20**](branches/D-approximation.md) Explicit cutoff for fixed even-gap Brocard triples (`heuristic`)
+    - [**D3.21**](branches/D-approximation.md) Scale-dependent interval-count envelope (`heuristic`)
+    - [**D3.22**](branches/D-approximation.md) Quantitative counting for near-power errors (`heuristic`)
+    - [**D3.23**](branches/D-approximation.md) Balanced full Padé module basis with monomial determinant (`heuristic`)
+    - [**D3.24**](branches/D-approximation.md) Exact canonical module and saturated weighted-lattice experiments (`computed`)
+    - [**D3.25**](branches/D-approximation.md) Conditional derivative-free counting from a short module height hypothesis (`heuristic`)
   - [**D4**](branches/D-approximation.md) Linear forms in logarithms (`heuristic`)
   - [**D5**](branches/D-approximation.md) Subspace theorem (`heuristic`)
 - [**E**](branches/E-geometry.md) Algebraic and arithmetic geometry (`heuristic`)
