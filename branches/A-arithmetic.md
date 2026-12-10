@@ -637,6 +637,8 @@ a signed infinite-place distinction, second-order Wilson frontiers, and forced
 factorial-block capacities. Four two-method computations are recorded as
 computed; the written proofs and draft Lean norm identity await review/build.
 
+[Final A10 handoff and verification inventory](../docs/research/A10-closeout.md).
+
 ### A10.1 Prime test for a shift
 
 Plain statement: if n! + 1 = m², w² = m + c and p ≤ n is prime, then w² ≡ c − 1 or c + 1 (mod p). So if

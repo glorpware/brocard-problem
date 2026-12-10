@@ -68,6 +68,8 @@ and the project check. E1.18–E1.21 and J2.4/J7.1–J7.6 keep `derived` status 
 
 ## State
 
+- **A10 research closeout (A10.51–A10.86).** [Final handoff, evidence inventory and reproduction commands](docs/research/A10-closeout.md). All eight computation pairs are retained; the last four were replayed byte for byte at closeout. The later mathematical deductions and four auxiliary Lean files retain their provisional statuses. The December 9 baseline build/test results above are not a build of the final A10 branch.
+
 - **Class-field obstructions and global special-shift mass (A10.73–A10.86).**
   Written unconditional argument for positive shifts $2\le c<n$ (also odd
   $c<2n$ for $n\ge16$); negative exceptional shifts remain open. Coupled Wilson
