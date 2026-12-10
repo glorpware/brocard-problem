@@ -48,7 +48,7 @@ for verification scope and reproduction commands.
 
 ## State
 
-- **Common divisors and radicals of factorial gaps (J8, lower bounds formalized; remaining proofs reviewed).**
+- **Common divisors and radicals of factorial gaps (J8.1–2 formalized; J8.3–6 independently AI-reviewed; continuations provisional).**
   For each fixed $k\ge2$, the limiting pairs
   $\gamma=\log\gcd(n!,m^k)/\log(n!)$ and
   $\delta=\log|m^k-n!|/\log(n!)$, with $m^k/n!\to1$, are exactly
@@ -61,6 +61,11 @@ for verification scope and reproduction commands.
   gaps. [Statements, proofs and evidence](branches/J-gcd-gap-frontier.md)
   · [Verification scope](docs/research/gcd-gap-verification.md)
   · [Continuation: exact counts, gcd moment transition and Dickman law](branches/J-gcd-gap-counting.md) (written proofs awaiting review; finite checks complete).
+  · [Smooth-part mass and radical projections](branches/J-gcd-gap-smooth-mass.md)
+  · [Rough-squarefree gaps and joint spectrum](branches/J-gcd-gap-rough-squarefree.md)
+  · [Final closeout and replay audit](docs/research/gcd-gap-final-2026-12-10.md). J8.25 explicitly requires
+  an additional bounded-degree Vojta counting hypothesis; the other
+  hypotheses and review statuses are distinguished in the closeout.
 
 - **Arbitrary integer shifts in $n!+p=m^k$.** Under ordinary abc each fixed positive $p$
   has finitely many solutions across all $k\ge2$. The least positive composite shift

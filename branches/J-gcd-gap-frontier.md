@@ -407,3 +407,11 @@ spectrum follows under the explicitly additional bounded-degree Vojta
 counting conjecture. This stronger hypothesis is not part of
 `Brocard.AbcBound`. Written proofs await independent review; exact dual
 arithmetic checks are recorded in J8.26.
+
+## Research closeout
+
+[Final closeout and complete finite replay](../docs/research/gcd-gap-final-2026-12-10.md)
+consolidates J8.1–J8.26, the original verified results and the provisional
+continuations. All four computation suites reproduced their committed
+output blobs. The critical gap-square tail remains open under ordinary
+abc alone. No further verification status is promoted.

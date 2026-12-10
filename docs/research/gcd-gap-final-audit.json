@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-10",
+  "scope": "J8 research closeout; remote static checks and finite replay, not full project build or independent mathematical referee",
+  "repository": "glorpware/brocard-problem",
+  "branch": "research/abc-radical-gap-profile",
+  "audited_head": "d2020e4c85791339c1fba977168dcb0270e7bf45",
+  "audited_tree": "8350f4839be054621fcfe1525fa8b4bd3dc376bc",
+  "main_at_audit": "560e24a4f789da5a76ce2b73696b039e8d1effcf",
+  "original_base": "0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d",
+  "audited_commits_ahead_of_original_base": 5,
+  "changed_files_before_closeout": 44,
+  "python": "3.13.5",
+  "replay": [
+    {
+      "claim": "J8.7",
+      "scripts": {
+        "scripts/generalized/gcd_gap_frontier.py": "56fbe5517f6f8f694bc86504b28ce21343aac9a2",
+        "scripts/generalized/gcd_gap_reference.py": "f5e011c02786e829cec769e853ea60b23b1342a2"
+      },
+      "outputs": {
+        "docs/computations/gcd-gap-frontier/summary.json": "71187e12143862ef68e6cafea5032b514b678cb4",
+        "docs/computations/gcd-gap-frontier/profiles.csv": "43dad3f159794890d3616bd3249c24ccb3797167"
+      },
+      "counts": {
+        "constructions": 7550,
+        "signed_gaps": 15100,
+        "root_cases": 45056
+      },
+      "exact_stream_sha256": "ff80abc885662d1e427abffa1e230af44289f09eba68a41629644c50ef9b6f2b",
+      "result": "passed; output Git blobs identical"
+    },
+    {
+      "claim": "J8.14",
+      "scripts": {
+        "scripts/generalized/gcd_interval_counts.py": "f152785d26bec60efc6e6801cae2092bbb94f542"
+      },
+      "outputs": {
+        "docs/computations/gcd-interval-counts/summary.json": "7eb5274b6b31289e956812b97f5db392a612ab45"
+      },
+      "counts": {
+        "factorial_degree_pairs": 115,
+        "intervals": 623,
+        "full_period_intervals": 48,
+        "stratum_interval_comparisons": 659624,
+        "bases_enumerated": 135815,
+        "model_moments": 230
+      },
+      "exact_stream_sha256": "c3f397b8ee836c6ef9f3206b35cadb3feb217b7d3b4d1c5f9c901834cc0f0fcc",
+      "result": "passed; output Git blob identical"
+    },
+    {
+      "claim": "J8.18",
+      "scripts": {
+        "scripts/generalized/gcd_gap_smooth.py": "1ffe082482d3738439e9ecb7ea04dd7a576561cb"
+      },
+      "outputs": {
+        "docs/computations/gcd-gap-smooth/summary.json": "94f436148b1017121d328672e5b56aff7b5d14c6"
+      },
+      "counts": {
+        "local_states": 140007,
+        "suffix_completions": 1792,
+        "parameter_combinations": 6384,
+        "eligible_constructions": 392,
+        "signed_gaps": 784,
+        "local_skips": 4984,
+        "scale_skips": 1008
+      },
+      "exact_stream_sha256": "ea00f18da794128fde72174cc662586c73f576751f27a8386b36707832de9f3a",
+      "result": "passed; output Git blob identical"
+    },
+    {
+      "claim": "J8.26",
+      "scripts": {
+        "scripts/generalized/gcd_gap_rough.py": "8be7e5c8b564b3f10f20eb7aa3e24d278e89a26c"
+      },
+      "outputs": {
+        "docs/computations/gcd-gap-rough/summary.json": "1cbb2362dfa3405bec2ba95d834b738262295977"
+      },
+      "counts": {
+        "norm_cells": 192000,
+        "norm_solutions": 17217,
+        "intervals": 607,
+        "candidates": 14229,
+        "cofactor_cells": 34222,
+        "large_gap_prime_hits": 135
+      },
+      "norm_stream_sha256": "aacae0224d8950f1c142c0f166323da61295890c3bd8d16d2e608b161372d25e",
+      "progression_stream_sha256": "a1e5abdd80e6e3f09da72b51c0d4eb9ee39a0b71cff2e8208f9eec42729af197",
+      "result": "passed; output Git blob identical"
+    }
+  ],
+  "static_checks": {
+    "project_claims": 696,
+    "claim_status_counts": {
+      "formalized": 257,
+      "published": 6,
+      "derived": 33,
+      "computed": 28,
+      "heuristic": 343,
+      "conjecture": 7,
+      "refuted": 1,
+      "blocked": 21
+    },
+    "J8_child_claims": {
+      "formalized": 2,
+      "derived": 4,
+      "computed": 4,
+      "heuristic": 16
+    },
+    "generated_index_equal": true,
+    "generated_lean_root_equal": true,
+    "generated_axiom_audit_equal": true,
+    "registered_lean_files": 259,
+    "registered_lean_declarations": 259,
+    "complete_remote_tree_entries": 624,
+    "claim_parent_and_evidence_requirements": true,
+    "dependency_references_resolve": true,
+    "branch_and_lean_paths_exist": true,
+    "lean_library_ownership": true,
+    "digest_size_limits": true,
+    "J_and_J8_digest_headers": true,
+    "all_26_claim_sections_present": true,
+    "J8_formalized_sources_and_standalone_drafts_no_sorry_or_axiom_tokens_outside_comments": true,
+    "errors": []
+  },
+  "prior_verification_preserved": {
+    "commit": "30e4c708f9626645060c563d4f5edddd142f25fe",
+    "registered_declaration_audit": 259,
+    "full_audit_declarations": 1561,
+    "standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pytest_passed": 77,
+    "reexecuted_in_closeout": false
+  },
+  "limitations": [
+    "No direct Git access: github.com DNS failed.",
+    "No previous full checkout accessible; no claim about unrelated or inaccessible working trees.",
+    "No Lean/Lake installed in this environment; no new pinned build or full project checker, lint, mypy or full pytest run.",
+    "No independent subagents in the closeout; no new derived/formalized promotions.",
+    "Only source statements were rechecked for the external multi-prime preprint; its proof is unaudited and not required for core results.",
+    "No GitHub push workflow run returned for the audited head."
+  ],
+  "main_policy": "Preserve main; no merge or pull request initiated.",
+  "closeout_changes": "Documentation only; no changes to claim statuses, evidence scripts, datasets, or verified Lean modules."
+}
