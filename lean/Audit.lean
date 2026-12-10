@@ -167,6 +167,7 @@ import Brocard
 #print axioms Brocard.PellIndex.adaptive_pell_index_margin
 #print axioms Brocard.PellIndex.effective_odd_mass_margin
 #print axioms Brocard.PellIndex.large_prime_capacity_margin
+#print axioms Brocard.PellReturns.valuation_returns
 #print axioms Brocard.PowerShift.factorial_index_cap
 #print axioms Brocard.PowerShift.normalize_perfect_shift
 #print axioms Brocard.PowerShift.valuation_lock

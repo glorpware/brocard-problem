@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 300 |
+| formalized | 301 |
 | published | 11 |
-| derived | 225 |
+| derived | 224 |
 | computed | 129 |
 | heuristic | 506 |
 | conjecture | 12 |
@@ -1045,7 +1045,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R4.9**](branches/R-factor-support.md) Independent finite support-capacity table (`computed`)
     - [**R4.10**](branches/R-pell-block-signs.md) Two scalar residues of positive Pell units (`formalized`) — Lean: `Brocard.PellBlockSigns.scalar_alternatives` (built)
     - [**R4.11**](branches/R-pell-block-signs.md) A global unit restricts the allocation of factorial blocks (`derived`)
-    - [**R4.12**](branches/R-pell-block-signs.md) Exact local factorial valuations recur at unbounded Pell height (`derived`)
+    - [**R4.12**](branches/R-pell-block-signs.md) Exact local factorial valuations recur at unbounded Pell height (`formalized`) — Lean: `Brocard.PellReturns.valuation_returns` (built)
     - [**R4.13**](branches/R-pell-block-signs.md) Bounded Pell witnesses for block capacity (`computed`)
     - [**R4.14**](branches/R-pell-block-families.md) Fundamental Pell units detected by a prime sign (`formalized`) — Lean: `Brocard.PellBlockSigns.fundamental_detected` (built)
     - [**R4.15**](branches/R-pell-block-families.md) Partial Pell certificates at every sufficiently large nonsolution (`derived`)
