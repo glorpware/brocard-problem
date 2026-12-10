@@ -21,7 +21,7 @@ bound, GRH, a stronger conjecture, or a numerical constant.
 | aa8f1ebffc861415e0d2dc15ffeb6822cee06be1 | Principal-ideal regulator packing, class relations, valuation absorption and regulator threshold scan |
 
 The remote comparison with the original base returned five commits, all
-ahead of that base, and 49 changed files before the closing commit.
+ahead of that base, and 50 changed files before the closing commit.
 The closeout adds no mathematical claim and does not change any verification
 status. The pre-closeout registry contains 694 claims repository-wide.
 A9.13–A9.37 are the 25 new claims, A9.12 is a completed and reviewed
