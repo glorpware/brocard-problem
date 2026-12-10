@@ -9,6 +9,8 @@ has an evidence status.
 
 [Local square tests and factor-capacity integration](docs/research/B3-R4-H5-integration-2026-12-10.md)
 
+[Exponent-layer capacity extension (research draft)](docs/research/H-exponent-capacity-extension.md)
+
 ## Working hypothesis
 
 Research in this repository assumes the ordinary integer abc conjecture. For every
