@@ -36,3 +36,11 @@ Read AGENTS.md, README.md, ai/DIGEST.md, the proof tree, conditional synthesis, 
 The initial live list contained only main, with no open PRs/issues. A refreshed list found research/side-pell-exact-dilation-spectrum at 9408f127e160900f34eba5c8c2eec0252bc7c07d; its exact seed-existence and zero-depth Pell criterion is mathematically separate from this topic. Its plan was read.
 
 An isolated sparse checkout was reconstructed from the exact main commit and all 194 tree objects, checking their hashes. Direct Git authentication is unavailable; the authorized GitHub connector permits publication and branch-head verification. Lean and Lake are absent, so no successful Lean build is assumed. This reservation is the user-requested first commit and contains no established theorem.
+
+## Scope adjustment after the mandatory post-reservation refresh
+
+The refreshed list revealed research/side-moving-prime-smooth-support at 76d4280586a68d0fa9f7f6db9ba477dda162791e. Its plan claims the general summed-height method with a growing prescribed prime, including the fixed-prime case and the same T4 section 6 audit. That mathematical overlap was identified before substantive work here.
+
+This branch therefore narrows its main deliverable to W4: explicit, uniform bounds relating the number and sizes of the prime divisors of n!+1, including an exact product-of-logarithms inequality, a transparent finite-parameter support bound, and a fully treated prime-power case. Its target numbers are n-rough, whereas the other branch concerns n-smooth consecutive members with an arbitrary opposite support. The general smooth-neighbour support-growth theorem and moving-prime extension are left to that branch.
+
+A short elementary rank-one smooth-neighbour lemma may be recorded as complementary evidence for the exceptional case, with no claim to the other branch's main theorem. The accessible primary paper by Berczes, Evertse and Gyory (2013), Proposition 3.10 proof, supplies an explicit rational specialization of Yu with a smaller constant than the older draft. Its statement and hypotheses will be checked directly. This adjustment introduces no conjectural assumption and preserves a distinct deliverable.
