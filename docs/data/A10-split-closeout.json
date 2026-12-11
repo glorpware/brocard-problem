@@ -1,0 +1,82 @@
+{
+  "cap": 1000,
+  "certificate_counts": {
+    "odd": 5270,
+    "raw": 2585,
+    "size": 38
+  },
+  "eligible": 7893,
+  "first_split_failures": [
+    [
+      397517,
+      [
+        397519
+      ],
+      0,
+      37,
+      "none",
+      41,
+      "raw"
+    ],
+    [
+      515621,
+      [
+        31,
+        16633
+      ],
+      1,
+      37,
+      "none",
+      59,
+      "raw"
+    ],
+    [
+      631061,
+      [
+        127,
+        4969
+      ],
+      0,
+      37,
+      "none",
+      43,
+      "raw"
+    ],
+    [
+      868487,
+      [
+        868489
+      ],
+      0,
+      31,
+      "none",
+      59,
+      "raw"
+    ]
+  ],
+  "limit": 1000000,
+  "margins": {
+    "class_upper_coefficient": 9,
+    "high_range_coefficient_floor": "125/9",
+    "high_range_product_floor": "1/72",
+    "integer_p_cutoff": "2^721",
+    "k_ge_4_sufficient_B": 4096,
+    "log_discriminant_cutoff": 1000
+  },
+  "max_certificate": [
+    67,
+    74381
+  ],
+  "max_least_split": [
+    67,
+    74381
+  ],
+  "max_residual_least_split": [
+    41,
+    269141
+  ],
+  "no_certificate_in_cap": [],
+  "no_split_in_cap": [],
+  "residual_semiprime_count": 810,
+  "row_sha256": "1ce79edc5ce736fe0755c421a9afe58d6a776927f1dbe497783b52d6626f9992"
+}
