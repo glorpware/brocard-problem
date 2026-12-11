@@ -75,3 +75,16 @@ a logarithmic count for non-split fixed polynomials, and a growing terminal
 nonresidue obstruction for isolated Brown solutions. The proof candidates
 and finite diagnostics await the project review and verification gates;
 the C5.40–49 register and statuses above are unchanged.
+
+## Final closeout candidates (2026-12-11; independent review pending)
+
+[Closeout and verification](../research/brown-packing-closeout-2026-12-11.md):
+terminal character constraints leave exponentially many locally admissible
+large-squareclass assignments; an external-prime signature system gives an
+exact fixed-index criterion and accepting-only contradiction certificates.
+The ordinary separating basis spans all squareclasses; its quadratic prime
+bound assumes Dirichlet GRH. A one-cofactor CRT recovery gives termination
+without a Pell computation. Exact finite replay checks all 294 nonsolutions
+through 300; neither the prime cutoff nor search coverage is extended.
+The new written candidates and unbuilt auxiliary Lean draft await review.
+Existing C5.40–49 registry and verification statuses remain unchanged.

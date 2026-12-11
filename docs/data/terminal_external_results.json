@@ -1,0 +1,233 @@
+{
+  "cofactor": {
+    "adjacent_need_supplement": 28,
+    "adjacent_recovered": 4972,
+    "exhaustive_fixed_core_cases": 2028
+  },
+  "external": {
+    "mode_0_basis_rows": 6768,
+    "mode_0_nonresidue": 291,
+    "mode_0_pair": 3,
+    "mode_0_supplement_nonresidue": 3,
+    "mode_0_supplement_primes": 0,
+    "mode_1_basis_rows": 6768,
+    "mode_1_crt_rejection": 294,
+    "mode_1_pair": 3,
+    "mode_1_supplement_primes": 226
+  },
+  "external_examples_n_mode_status_q_supplements_rows": [
+    [
+      4,
+      0,
+      "pair",
+      7,
+      0,
+      2
+    ],
+    [
+      4,
+      1,
+      "pair",
+      7,
+      0,
+      2
+    ],
+    [
+      5,
+      0,
+      "pair",
+      17,
+      0,
+      3
+    ],
+    [
+      5,
+      1,
+      "pair",
+      17,
+      0,
+      3
+    ],
+    [
+      6,
+      0,
+      "supplement_nonresidue",
+      11,
+      0,
+      1
+    ],
+    [
+      6,
+      1,
+      "crt_rejection",
+      31,
+      1,
+      1
+    ],
+    [
+      7,
+      0,
+      "pair",
+      13,
+      0,
+      2
+    ],
+    [
+      7,
+      1,
+      "pair",
+      13,
+      0,
+      2
+    ],
+    [
+      8,
+      0,
+      "nonresidue",
+      37,
+      0,
+      3
+    ],
+    [
+      8,
+      1,
+      "crt_rejection",
+      61,
+      0,
+      3
+    ],
+    [
+      10,
+      0,
+      "supplement_nonresidue",
+      13,
+      0,
+      1
+    ],
+    [
+      10,
+      1,
+      "crt_rejection",
+      47,
+      2,
+      1
+    ],
+    [
+      12,
+      0,
+      "nonresidue",
+      29,
+      0,
+      3
+    ],
+    [
+      12,
+      1,
+      "crt_rejection",
+      59,
+      0,
+      3
+    ],
+    [
+      100,
+      0,
+      "nonresidue",
+      311,
+      0,
+      17
+    ],
+    [
+      100,
+      1,
+      "crt_rejection",
+      439,
+      0,
+      17
+    ],
+    [
+      300,
+      0,
+      "nonresidue",
+      983,
+      0,
+      38
+    ],
+    [
+      300,
+      1,
+      "crt_rejection",
+      1373,
+      6,
+      38
+    ]
+  ],
+  "prime_maxima_by_mode": [
+    1009,
+    1697
+  ],
+  "rank_examples_n_prefix_columns_tested_primes_nullity": [
+    [
+      100,
+      0,
+      16,
+      10,
+      4
+    ],
+    [
+      100,
+      10,
+      16,
+      13,
+      3
+    ],
+    [
+      250,
+      0,
+      32,
+      23,
+      7
+    ],
+    [
+      250,
+      25,
+      32,
+      31,
+      3
+    ],
+    [
+      500,
+      0,
+      62,
+      42,
+      18
+    ],
+    [
+      500,
+      50,
+      62,
+      56,
+      7
+    ],
+    [
+      1000,
+      0,
+      113,
+      73,
+      38
+    ],
+    [
+      1000,
+      100,
+      113,
+      97,
+      19
+    ]
+  ],
+  "scope": "Author diagnostics; modes 0 ordinary and 1 accepting-only. No new search range.",
+  "terminal": {
+    "exact_local_survivors": 302,
+    "exhaustive_assignments": 90076,
+    "prime_power_lifts": 2120,
+    "rank_cases": 1986
+  }
+}
