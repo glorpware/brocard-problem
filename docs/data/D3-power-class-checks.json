@@ -1,0 +1,84 @@
+{
+  "coefficients": {
+    "by_r": {
+      "2": {
+        "coefficient_cases": 297,
+        "leading_power_cases_at_cutoff": 72
+      },
+      "3": {
+        "coefficient_cases": 1770,
+        "leading_power_cases_at_cutoff": 226
+      },
+      "4": {
+        "coefficient_cases": 5691,
+        "leading_power_cases_at_cutoff": 406
+      }
+    },
+    "coefficient_cases": 7758,
+    "controls": {
+      "distinctness_failure": "A=(1,1), e=(1,1), r=2 works for every F",
+      "size_failure": {
+        "A": [
+          1,
+          36
+        ],
+        "F": 8,
+        "shifted": 2601,
+        "unshifted": 2304
+      }
+    },
+    "cutoff_cases": 704,
+    "largest_cutoff_product_bits": 1664
+  },
+  "ranks": {
+    "family_checks": 54,
+    "windows": [
+      {
+        "H": 8,
+        "H_smooth_increments": 2,
+        "N": 100,
+        "cutoff_bit_length": 521,
+        "factorial_bit_length": 525,
+        "increment_rank": 8,
+        "pi_H": 4,
+        "shifted_rank_lower_bound": 0,
+        "smooth_count_lower_bound": 0
+      },
+      {
+        "H": 25,
+        "H_smooth_increments": 6,
+        "N": 1000,
+        "cutoff_bit_length": 6596,
+        "factorial_bit_length": 8530,
+        "increment_rank": 24,
+        "pi_H": 9,
+        "shifted_rank_lower_bound": 1,
+        "smooth_count_lower_bound": 0
+      },
+      {
+        "H": 80,
+        "H_smooth_increments": 19,
+        "N": 10000,
+        "cutoff_bit_length": 86469,
+        "factorial_bit_length": 118459,
+        "increment_rank": 78,
+        "pi_H": 22,
+        "shifted_rank_lower_bound": 2,
+        "smooth_count_lower_bound": 0
+      },
+      {
+        "H": 250,
+        "H_smooth_increments": 55,
+        "N": 100000,
+        "cutoff_bit_length": 1043375,
+        "factorial_bit_length": 1516705,
+        "increment_rank": 243,
+        "pi_H": 53,
+        "shifted_rank_lower_bound": 7,
+        "smooth_count_lower_bound": 2
+      }
+    ]
+  },
+  "schema": "D3-simultaneous-power-classes-v1",
+  "scope": "Finite exact arithmetic only; general results require the written proof."
+}
