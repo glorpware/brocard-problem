@@ -15,6 +15,8 @@ One global Pell unit can restrict which factorial prime powers lie on the same s
 
 [Exponent-layer capacity extension (research draft)](docs/research/H-exponent-capacity-extension.md) · [Final research closeout and reproducibility evidence](docs/research/local-square-capacity-closeout-2026-12-10.md)
 
+[Pell conductor research closeout (A6.64–79)](docs/research/A6-conductor-final-closeout.md): exact internal and external conductor profiles, rank saturation, local sharpness, and reproducible finite audit. No uniform h=1 exclusion or new search bound.
+
 ## Working hypothesis
 
 Research in this repository assumes the ordinary integer abc conjecture. For every

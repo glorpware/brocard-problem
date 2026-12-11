@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 257 |
-| computed | 153 |
-| heuristic | 534 |
+| computed | 154 |
+| heuristic | 538 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -118,6 +118,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.72**](branches/A-pell-external-conductors.md) Separating external class-number characters and conditional quadratic prime window (`heuristic`)
     - [**A6.73**](branches/A-pell-external-conductors.md) Odd factorial-block recovery from the external parity fingerprint (`heuristic`)
     - [**A6.74**](branches/A-pell-external-conductors.md) Dual exact external Pell conductor census through 55 (`computed`)
+    - [**A6.75**](branches/A-pell-conductor-closure.md) Exact external conductor towers and first positive plateau (`heuristic`)
+    - [**A6.76**](branches/A-pell-conductor-closure.md) Complete mixed-conductor profile and truncated coefficient factorization (`heuristic`)
+    - [**A6.77**](branches/A-pell-conductor-closure.md) Rank saturation forces external divisors without computing external ranks (`heuristic`)
+    - [**A6.78**](branches/A-pell-conductor-closure.md) Sharpness of local rank saturation and the h=1 obstruction boundary (`heuristic`)
+    - [**A6.79**](branches/A-pell-conductor-closure.md) Exact conductor closure replay and independent external tower controls (`computed`)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)
