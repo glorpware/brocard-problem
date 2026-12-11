@@ -65,3 +65,13 @@ in the provenance file and were not imported as verified statements.
 The verification note records exact commands, manuscript hashes, reviewer
 scopes, pinned toolchain and axiom results. It distinguishes finite tests
 from all-range written deductions and from the narrower Lean statements.
+
+## Continuation candidates (2026-12-11; not independently reviewed)
+
+[Gap-weighted packing, Chebotarev gain, squarefree-neighbor exclusion and
+Pell coefficient detection](../research/brown-packing-continuation-2026-12-11.md)
+proposes a Brown coefficient 0.5327927838355... at cubic-logarithmic order,
+a logarithmic count for non-split fixed polynomials, and a growing terminal
+nonresidue obstruction for isolated Brown solutions. The proof candidates
+and finite diagnostics await the project review and verification gates;
+the C5.40–49 register and statuses above are unchanged.
