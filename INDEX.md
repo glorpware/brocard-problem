@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 256 |
-| computed | 152 |
-| heuristic | 528 |
+| computed | 153 |
+| heuristic | 532 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -492,6 +492,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**D3.26**](branches/D-pade-triple-cutoff.md) Finite Pade inequality with exact Hasse denominator (`derived`)
     - [**D3.27**](branches/D-pade-triple-cutoff.md) Explicit exponent-64 exclusion of even-gap Brocard triples (`derived`)
     - [**D3.28**](branches/D-pade-triple-cutoff.md) Independent finite Hasse and explicit triple budget certificates (`computed`)
+    - [**D3.29**](branches/D-power-class-runge.md) Uniform simultaneous power-class obstruction at infinity (`heuristic`)
+    - [**D3.30**](branches/D-power-class-runge.md) Joint factorial and shifted factorial power-class rank (`heuristic`)
+    - [**D3.31**](branches/D-power-class-runge.md) Mean shifted power-class rank on square-root windows (`heuristic`)
+    - [**D3.32**](branches/D-power-class-runge.md) Four-index square-product exclusion with equal increment classes (`heuristic`)
+    - [**D3.33**](branches/D-power-class-runge.md) Exact simultaneous power-class regression certificates (`computed`)
   - [**D4**](branches/D-approximation.md) Linear forms in logarithms (`heuristic`)
   - [**D5**](branches/D-approximation.md) Subspace theorem (`heuristic`)
 - [**E**](branches/E-geometry.md) Algebraic and arithmetic geometry (`heuristic`)

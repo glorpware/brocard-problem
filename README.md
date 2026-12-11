@@ -147,6 +147,8 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 - **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
 
+- **Simultaneous factorial power classes (D3.29–D3.33; new proofs pending independent review).** An explicit Runge-type bound prohibits simultaneous power relations among unshifted and shifted factorial products. For square-root-scale windows it gives joint augmented rank and a mean shifted-powerclass rank lower bound; a uniform four-index family is excluded. The 7,758 coefficient configurations and finite endpoint/rank checks were executed exactly. No isolated-index exclusion, complete shifted-factorial factorization, or new Lean verification is claimed. [Proof and evidence](docs/research/D3-power-class-runge.md).
+
 - **Explicit Padé triple cutoff (D3.26–D3.28).** For positive even gaps
   beta1<beta2, put B=beta2-1. If n>=(16B)^(64B), then n,n-beta1,n-beta2
   cannot all satisfy j!+1=m². This strengthens the earlier exponent-96
