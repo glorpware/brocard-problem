@@ -1,0 +1,11 @@
+# Final audit of W4.6–W4.11
+
+2026-12-11. Author self-audit; not independent hostile review.
+
+Replayed scripts/arithmetic/higher_power_multiplier.py reconstructed exactly from the remote source at 8f6a037b40b1e319ceb0c0adefa0d81c9fca5bf6. Its git hash-object was 95e8e9ab975d118be4aeed2ab998bcc5a9a138ad, matching the remote file. Python exit 0, output git hash-object b7c611dcba477b7201195f7a8f08451ab95bcffd, matching the remote JSON. SHA256 source 9f7b63470c1aff67cf2aff2ba9d437fb152e2268979083c74985d8479773e83b, output a769fd3ad20a3856628c4ab6411a38c1e996027d16b2e977ae4ad5f7ee680ebf.
+
+Reviewed the odd-prime, quartic and eighth-power forced blocks, the signed-mass limit (including floor sum tail), sign of the chi_3 derivative, interval bounds and moving odd-prime Siegel–Walfisz argument. No error located in those written deductions; independent proof review still required, no numerical onset. The quartic no-higher-power literature report is confirmed by the accessible introduction to Berend–Harmse, DOI 10.1090/S0002-9947-05-03780-3, and Koymans' 2017 function-field note; the original Pollack–Shapiro proof remains uninspected.
+
+Density denominator clarification for W4.11: per sign vector the density 2/F is RELATIVE TO ALL PRIMES. Among primes satisfying all the exact valuations, the fraction with any particular sign vector is 2^(-pi(n)); total exact-root density relative to all primes is 2^(pi(n)+1)/F. The old pending registry statement could be read as a conditional density; it is corrected in the pending file. The main mathematical note already gave the correct formula. The earlier conversation's illustrative base-ten logarithm chart included three erroneous rounded values. Correct values of log10(2^(pi(n)+1)/n!) at n=15,30,40 are -10.009289641475531, -29.112330122621927, -43.998255124524114 respectively. These chart errors did not enter any proof or code.
+
+Clarify the distinction between exact local passage, existence of roots of unrestricted height, and the one Brown height. None of the local-density statements constructs a new Brown solution. Earlier registered W4.2–W4.5/T1.24–T1.26 retain their original evidence status. All new analytic/deductive candidates stay heuristic pending independent hostile review.
