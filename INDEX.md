@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 255 |
-| computed | 152 |
-| heuristic | 531 |
+| computed | 153 |
+| heuristic | 535 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -551,6 +551,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E3.22**](branches/E-frey-two-isogeny-optimality.md) Numerical Szpiro benchmarks for square upper factors (`derived`)
     - [**E3.23**](branches/E-frey-two-isogeny-optimality.md) Two-method finite Frey isogeny catalogue (`computed`)
     - [**E3.24**](branches/E-frey-two-isogeny-optimality.md) Raw discriminant identities for the extra isogeny quotients (`heuristic`) — Lean: `Brocard.FactorialFrey.twoIsogenyExtraDiscriminants` (draft)
+    - [**E3.25**](branches/E-frey-isogeny-towers.md) Nonbacktracking isogeny towers amplify normalized discriminants (`heuristic`)
+    - [**E3.26**](branches/E-frey-isogeny-towers.md) Tame conductor and field-discriminant cancellation in quadratic towers (`heuristic`)
+    - [**E3.27**](branches/E-frey-isogeny-towers.md) Forced tower degrees and exact bounded-degree Frey envelope for nonsquare factors (`heuristic`)
+    - [**E3.28**](branches/E-frey-isogeny-towers.md) Conditional number-field Szpiro constants excluding all large Brown indices (`heuristic`)
+    - [**E3.29**](branches/E-frey-isogeny-towers.md) Two exact arithmetic checks of Frey tower histograms and discriminant norms (`computed`)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
   - [**E5**](branches/E-geometry.md) Norm forms (`heuristic`)
   - [**E6**](branches/E-factorial-elliptic-denominators.md) Constructive factorial divisibility on the coupled-square curve (`heuristic`)
