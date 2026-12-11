@@ -5,6 +5,7 @@ import argparse
 import sqlite3
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from brocard_tools import database
 from brocard_tools.check import run_checks
@@ -19,7 +20,13 @@ from brocard_tools.model import (
     SOURCE_KINDS,
     STATUSES,
 )
-from brocard_tools.render import render_index, render_lean_audit, render_lean_root
+from brocard_tools.render import (
+    is_generated_digest,
+    render_index,
+    render_lean_audit,
+    render_lean_root,
+    render_node_digest,
+)
 
 # --- Configuration --- #
 INDEX_NAME = "INDEX.md"
@@ -126,6 +133,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("index", help="write INDEX.md from the database")
     commands.add_parser(
+        "digests", help="generate missing claim digests and refresh generated ones"
+    )
+    commands.add_parser(
         "lean-files", help="write lean/Brocard.lean and lean/Audit.lean"
     )
 
@@ -168,15 +178,15 @@ def _print_claim(connection: sqlite3.Connection, claim_id: str) -> None:
         "SELECT * FROM reviews WHERE claim_id = ?", (claim_id,)
     ):
         print(
-            f"review: {row['kind']} {row['outcome']} by {row['reviewer']}"
-            f" on {row['reviewed_on']}"
+            f"review {row['id']}: {row['kind']} {row['outcome']} by {row['reviewer']}"
+            f" on {row['reviewed_on']}: {row['note']}"
         )
     for row in connection.execute(
         "SELECT * FROM computations WHERE claim_id = ?", (claim_id,)
     ):
         print(
-            f"computation: {row['range_checked']}: "
-            f"{row['method_a']} = {row['method_b']}"
+            f"computation {row['id']} on {row['computed_on']}: {row['range_checked']}: "
+            f"{row['method_a']} = {row['method_b']}: {row['results']}"
         )
 
 
@@ -189,12 +199,38 @@ def _write_text(path: Path, text: str) -> None:
 
 
 ################################################################
+def _write_node_digests(connection: sqlite3.Connection, repo: Path) -> None:
+    """Create missing nodes and atomically refresh only marked, changed nodes."""
+    ai = repo / "ai"
+    ai.mkdir(exist_ok=True)
+    written = 0
+    with TemporaryDirectory(dir=ai) as temporary:
+        staged = Path(temporary) / "digest"
+        for claim in database.list_claims(connection):
+            database.validate_claim_id(claim.claim_id)
+            path = ai / f"{claim.claim_id}.md"
+            previous = path.read_text(encoding="utf-8") if path.exists() else None
+            if previous is not None and not is_generated_digest(previous):
+                continue
+            content = render_node_digest(connection, claim)
+            if content != previous:
+                staged.write_text(content, encoding="utf-8")
+                staged.replace(path)
+                written += 1
+    print(f"wrote {written} claim digest(s)")
+
+
+################################################################
 def _run_lean_verify(connection: sqlite3.Connection, repo: Path, lake: str) -> int:
     """Run the Lean verification and print what it found."""
     report = verify(connection, repo / LEAN_DIR_NAME, lake)
     if not report.build_ok:
         print(report.build_output)
         print("lake build failed; no claim's Lean state was changed")
+        return 1
+    if report.audit_error is not None:
+        print(report.audit_error)
+        print("Lean axiom audit failed before claim states were updated")
         return 1
     print(f"built: {len(report.built)} claim(s)")
     for claim_id, why in sorted(report.not_built.items(), key=lambda item: item[0]):
@@ -213,6 +249,14 @@ def dispatch(arguments: argparse.Namespace) -> int:
         return 0
     if command == "check":
         return run_checks(repo)
+
+    if command == "digests":
+        connection = database.load_dump(repo)
+        try:
+            _write_node_digests(connection, repo)
+        finally:
+            connection.close()
+        return 0
 
     connection = database.connect(repo)
     try:

@@ -6,13 +6,23 @@ logarithms. Direct factor pairs and primitive quotient block allocations are
 compared as exact rational ratios, including the odd-quotient parity case.
 """
 
+# --- Imports --- #
 import argparse
 from fractions import Fraction as Q
 from hashlib import sha256
 from math import factorial, gcd, prod
 from typing import Protocol
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+
+# --- Helpers --- #
+
+
+################################################################
 def factor(value: int) -> dict[int, int]:
     """Trial-factor a positive integer."""
     out: dict[int, int] = {}
@@ -27,6 +37,7 @@ def factor(value: int) -> dict[int, int]:
     return out
 
 
+################################################################
 def divisors(exponents: dict[int, int]) -> list[int]:
     """Enumerate all divisors once."""
     ds = [1]
@@ -35,6 +46,7 @@ def divisors(exponents: dict[int, int]) -> list[int]:
     return ds
 
 
+################################################################
 def local(a: int, special: bool) -> tuple[Q, Q, Q, Q]:
     """Closed E[A²], E[B], Var(B), Cov(A²,B); A=a-2J, B=local gcd exponent."""
     r = a // 2
@@ -45,7 +57,7 @@ def local(a: int, special: bool) -> tuple[Q, Q, Q, Q]:
         mixed = -Q((r + 1) * r * (r + 2), 3)
     else:
         absolute = Q(2 * r * (r + 1), a + 1)
-        mixed = -Q(2 * r**2 * (r + 1)**2, 3 * (a + 1))
+        mixed = -Q(2 * r**2 * (r + 1) ** 2, 3 * (a + 1))
     mean = (a - absolute) / 2
     second = (a * a - 2 * a * absolute + aa) / 4
     if central:
@@ -55,6 +67,7 @@ def local(a: int, special: bool) -> tuple[Q, Q, Q, Q]:
     return aa, mean, second - mean**2, mixed
 
 
+################################################################
 def check_local(through: int) -> int:
     """Compare closed moments with direct finite sums, both parity modes."""
     for a in range(1, through + 1):
@@ -72,6 +85,7 @@ def check_local(through: int) -> int:
     return 2 * through
 
 
+################################################################
 def weight(value: int, primes: tuple[int, ...], power: int) -> int:
     """Replace each log p by p**power in the prime-log expression for value."""
     w = 0
@@ -85,34 +99,43 @@ def weight(value: int, primes: tuple[int, ...], power: int) -> int:
     return w
 
 
+################################################################
 def quotient_ratios(f: int) -> set[tuple[int, Q]]:
     """Independently enumerate primitive quotients and their unordered block splits."""
     fs = factor(f)
     out: set[tuple[int, Q]] = set()
     for g in divisors({p: e // 2 for p, e in fs.items()}):
         assert f % (g * g) == 0
-        l = f // (g * g)
-        if l % 2 == 0:
-            if l % 8:
+        quotient = f // (g * g)
+        if quotient % 2 == 0:
+            if quotient % 8:
                 continue
-            l //= 4
-        blocks = [p**e for p, e in factor(l).items()]
+            quotient //= 4
+        blocks = [p**e for p, e in factor(quotient).items()]
         products = [1]
         for b in blocks:
             products += [d * b for d in products]
         for a in products:
-            c = l // a
+            c = quotient // a
             if a < c:
                 out.add((g, Q(c, a)))
     return out
 
 
+# --- Types --- #
+
+
+################################################################
 class Digest(Protocol):
     """Hash-like sink for canonical records."""
 
-    def update(self, data: bytes) -> None: ...
+    ################################################################
+    def update(self, data: bytes) -> None:
+        """Feed the next encoded row into the running digest."""
+        ...
 
 
+################################################################
 def check_pairs(n: int, digest: Digest) -> tuple[int, int]:
     """Use actual gcds and exact ratios; compare weighted moments to local formulas."""
     f = factorial(n)
@@ -152,18 +175,26 @@ def check_pairs(n: int, digest: Digest) -> tuple[int, int]:
         assert [xx, yy, y2 - yy**2, xxy - xx * yy] == expected, (n, power)
     # Check the exact coefficient loss for the common-sign conditional coupling.
     for g in {g for g, _ in raw}:
-        l = f // (g * g)
-        k = l if l % 2 else l // 4
+        quotient = f // (g * g)
+        k = quotient if quotient % 2 else quotient // 4
         ks = factor(k)
         assert all(0 <= e <= es[p] for p, e in ks.items())
         loss = prod(p ** (e - ks.get(p, 0)) for p, e in es.items())
-        assert loss == h // k and h % k == 0 and loss <= g * g
+        assert loss == h // k
+        assert h % k == 0
+        assert loss <= g * g
     # Canonical ASCII records, independent of hash/set iteration order.
     for g, ratio in sorted(raw):
-        digest.update(f"{n},{g},{ratio.numerator},{ratio.denominator}\n".encode("ascii"))
+        digest.update(
+            f"{n},{g},{ratio.numerator},{ratio.denominator}\n".encode("ascii")
+        )
     return count, len({g for g, _ in raw})
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Reproduce the bounded certificate and its canonical SHA-256."""
     parser = argparse.ArgumentParser(description=__doc__)

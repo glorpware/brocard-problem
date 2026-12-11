@@ -58,7 +58,7 @@
     "137": 1
   },
   "method_a": "Eratosthenes primality and Euler quadratic characters",
-  "method_a_source_sha256": "3511b98dde87a6b3857505ff53341e1f80b94ecca75505c05187e70fbcf4b90f",
+  "method_a_source_sha256": "9a2d1443836d5885fa4167314dea42336bb97cce18db5e85d8dbbb1e5f84950d",
   "method_b": "trial-division primality and explicit square-residue sets",
   "method_b_source_sha256": "d8cc9fec2ffca2f567cc394da09a101ed50613185b78044e32540047d4ec0bc2",
   "prime_count": 3292,

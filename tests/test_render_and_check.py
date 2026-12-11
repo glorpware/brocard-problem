@@ -10,6 +10,7 @@ from brocard_tools.check import run_checks
 from brocard_tools.database import (
     add_claim,
     edit_claim,
+    list_claims,
     set_lean_state,
     set_status,
     write_dump,
@@ -19,6 +20,7 @@ from brocard_tools.render import (
     render_index,
     render_lean_audit,
     render_lean_root,
+    render_node_digest,
 )
 
 # --- Helpers --- #
@@ -36,6 +38,8 @@ def write(repo: Path, relative: str, text: str) -> None:
 def write_consistent_files(repo: Path, connection: sqlite3.Connection) -> None:
     """Write the generated files and digests that a clean repository has."""
     write(repo, "INDEX.md", render_index(connection))
+    for claim in list_claims(connection):
+        write(repo, f"ai/{claim.claim_id}.md", render_node_digest(connection, claim))
     write(repo, "branches/A-arithmetic.md", "# A\n")
     write(
         repo,

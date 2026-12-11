@@ -53,21 +53,29 @@ def main() -> None:
         "--tsv", type=Path, default=root / "docs/data/A8-cubic-gap-primes.tsv"
     )
     parser.add_argument(
-        "--output", type=Path,
+        "--output",
+        type=Path,
         default=root / "docs/data/A8-cubic-gap-rejection-checks.json",
     )
     args = parser.parse_args()
     checks = []
     for label, payload in mutations(args.tsv.read_text()).items():
         result = subprocess.run(
-            [str(args.verifier.resolve())], input=payload, text=True,
-            capture_output=True, check=False, timeout=60,
+            [str(args.verifier.resolve())],
+            input=payload,
+            text=True,
+            capture_output=True,
+            check=False,
+            timeout=60,
         )
         assert result.returncode != 0, f"invalid certificate accepted: {label}"
         assert result.stderr.startswith("certificate verification failed:"), label
         checks.append(
-            {"case": label, "exit_code": result.returncode,
-             "stderr": result.stderr.strip()}
+            {
+                "case": label,
+                "exit_code": result.returncode,
+                "stderr": result.stderr.strip(),
+            }
         )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(checks, indent=2) + "\n")

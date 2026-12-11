@@ -53,16 +53,16 @@ import a10_special_frontier as b
 import a10_local_depth as a
 from math import factorial
 from hashlib import sha256
+
 N = 160
-band = {row for p in b.trial_primes(N) if 3*p > 16
-        for row in b.wilson_rows(p, N)}
+band = {row for p in b.trial_primes(N) if 3 * p > 16 for row in b.wilson_rows(p, N)}
 rows = set()
 checks = 0
-for n in range(16, N+1):
-    t = factorial(n)+1
-    for u in range(1, n+1):
+for n in range(16, N + 1):
+    t = factorial(n) + 1
+    for u in range(1, n + 1):
         for s in (-1, 1):
-            c = u*u+s
+            c = u * u + s
             for p in a.primes(n):
                 d = a.first_failure(t, c, p)
                 checks += 1
@@ -70,9 +70,12 @@ for n in range(16, N+1):
                     rows.add((n, u, s, p, d))
 assert rows == band
 assert checks == 690864 and len(rows) == 2027
-assert sha256(''.join(','.join(map(str,row))+'\n'
-                      for row in sorted(rows)).encode()).hexdigest() == \
-       '023d344ad2da2f8fc4ef288ce045c40af563ee49a5a169c4ccd24736a0ef422a'
+assert (
+    sha256(
+        "".join(",".join(map(str, row)) + "\n" for row in sorted(rows)).encode()
+    ).hexdigest()
+    == "023d344ad2da2f8fc4ef288ce045c40af563ee49a5a169c4ccd24736a0ef422a"
+)
 ~~~
 
 The band reduction is also proved independently in A10.64 in prose.

@@ -1,0 +1,181 @@
+{
+  "all_claim_evidence_requirements": "passed",
+  "base_main": "1b9187c444631a7887f18b80a284ffe490832830",
+  "changed_claim_translations": "passed",
+  "claims_total": 1299,
+  "commands": [
+    {
+      "command": "python scripts/analysis/verify_pade_hasse.py --check docs/data/D3-pade-hasse-verification.json",
+      "exit_code": 0,
+      "output": {
+        "certificate": "docs/data/D3-pade-hasse-verification.json",
+        "counts": {
+          "composite_r_cases": 2646,
+          "degree_bound_equalities": 3643,
+          "derivative_exceeds_input_degree": 2376,
+          "j_zero_cases": 1176,
+          "monomial_cases": 3780,
+          "signed_cases": 756,
+          "zero_cases": 756
+        },
+        "profile": "full",
+        "rank_case_count": 29,
+        "result": "passed"
+      }
+    },
+    {
+      "command": "python scripts/analysis/pade_triple_budget.py --check docs/data/D3-pade-triple-budget.json",
+      "exit_code": 0,
+      "output": {
+        "certificate": "docs/data/D3-pade-triple-budget.json",
+        "checks": 8,
+        "result": "passed"
+      }
+    },
+    {
+      "command": "python scripts/analysis/verify_pade_triple_budget.py --check docs/data/D3-pade-triple-budget.json",
+      "exit_code": 0,
+      "output": {
+        "arithmetic": "integer pairs, gcd and exact cross multiplication",
+        "internal_checks": {
+          "A_upper_difference_low_to_high": [
+            2,
+            3,
+            0
+          ],
+          "degree_endpoint_after_B_equals_u_plus_3": [
+            3131031128784,
+            6262062317568,
+            5218385264640,
+            2319282339840,
+            579820584960,
+            77309411328,
+            4294967296
+          ],
+          "endpoint_translated_coefficients_strictly_positive": true,
+          "gap_endpoint_after_B_equals_u_plus_3": [
+            28179280389056,
+            75144747800816,
+            87668872445952,
+            58445914963968,
+            24352464568320,
+            6493990551552,
+            1082331758592,
+            103079215104,
+            4294967296
+          ],
+          "height_after_B_equals_u_plus_3": [
+            0,
+            300,
+            98
+          ],
+          "height_factorization_low_to_high": [
+            -18,
+            -288,
+            98
+          ],
+          "initial_degree_scope": "The positive value diagnoses only the retained conservative budgets with d>=339n/1000; it does not refute the old theorem or the parameter choice with sharper estimates.",
+          "rational_identities_and_strict_margins": "passed",
+          "twice_A_lower_low_to_high": [
+            2,
+            3,
+            1
+          ]
+        },
+        "producer_certificate_sha256": "f2ba38e2ce950bc937f0f5a1aabdd874fd42840bde604d3222b4ff1bdcd06388",
+        "result": "passed",
+        "schema": "pade-triple-budget-integer-verifier-v1",
+        "scope": "Exact scalar and polynomial certificates only. No factorial enumeration, floating-point approximation, Lean build or verification of the general analytic theorem.",
+        "values": {
+          "decay": [
+            2101,
+            720
+          ],
+          "decay_slack": [
+            1,
+            720
+          ],
+          "first_exponent": [
+            -31,
+            20000
+          ],
+          "height": [
+            12398599,
+            51840000
+          ],
+          "height_slack": [
+            43001,
+            51840000
+          ],
+          "initial_degree_second_exponent": [
+            19,
+            5000
+          ],
+          "prefactor": [
+            1443,
+            1000
+          ],
+          "prefactor_slack": [
+            7,
+            1000
+          ],
+          "rank_log_bound": [
+            67,
+            288000
+          ],
+          "rank_log_slack": [
+            221,
+            288000
+          ],
+          "root_lower": [
+            575,
+            1152
+          ],
+          "root_lower_slack": [
+            19,
+            144000
+          ],
+          "second_exponent": [
+            -3,
+            5000
+          ]
+        },
+        "verified_value_count": 13
+      }
+    }
+  ],
+  "corrupted_budget_rejected": true,
+  "file_sha256": {
+    "docs/data/D3-pade-hasse-verification.json": "27e3f133cb2cee20dd1adfd10306f67ec455cd137dccdb89d1c856c99bc5bc10",
+    "docs/data/D3-pade-triple-budget-integer.json": "98d064abb9c2d64fbe422c357b219af391ea5f6e1120e576e6b2a5741d1daefd",
+    "docs/data/D3-pade-triple-budget.json": "f2ba38e2ce950bc937f0f5a1aabdd874fd42840bde604d3222b4ff1bdcd06388",
+    "docs/research/D3-explicit-triple-cutoff.md": "fadfd03fe164c18f405d3f7e9d5c649205145259fd257e10b5ff45dba9d0504a",
+    "docs/research/D3-triple-cutoff-reviews.md": "e2c52ce0e3f29322c8dc137d6ddd9f7c5f9cf215cb8aff15709f4d0647651305",
+    "lean/Brocard/Approximation/PadeTripleBudget.lean": "9658df86c429531b6aaaf20a0bd1fda14249004fa3ac4ee675b8bb6542964cdd",
+    "scripts/analysis/pade_triple_budget.py": "b336bf6af89cbb0271406ba855b9bb3974ebc7cd40cb2e4d10e5e49309ec4366",
+    "scripts/analysis/verify_pade_hasse.py": "611aeed4ff18bf1098bf8d9098bf029b3ab11121a31565eb630680a9de2953b7",
+    "scripts/analysis/verify_pade_triple_budget.py": "37a94d8104e9a138926de50da13e87501e321934e83465e1e94a73a0621a751c"
+  },
+  "foreign_keys": "passed",
+  "full_project_check": {
+    "reason": "Sparse checkout omits unrelated tracked files; targeted checks are not represented as a full project gate.",
+    "status": "not run"
+  },
+  "index_matches_generated": "passed",
+  "lean": {
+    "reason": "Lean/Lake/elan and pinned Lean4.24.0 executable are unavailable; auxiliary source is an uncompiled draft.",
+    "status": "not run"
+  },
+  "materialized_digests": "passed",
+  "preserved_unreviewed_statuses": [
+    "D3.12",
+    "D3.13",
+    "D3.17",
+    "D3.19",
+    "D3.25"
+  ],
+  "proof_snapshot_commit": "88cfaa21785673e87fd16213036c268ace0ad530",
+  "python": "3.12.16",
+  "reviewed_proof_sha256": "bccac140674eb262f4816dd90fb03a88f4b1136b4fb9da5b2daf1d0f80f71b17",
+  "schema": "D3-triple-validation-v1"
+}

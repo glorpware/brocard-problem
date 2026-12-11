@@ -1,0 +1,30 @@
+{
+  "blocks": {
+    "blocks_checked": 39330,
+    "empty_cases": 110,
+    "endpoint_cases": 440,
+    "largest_dyadic_exponent": 60,
+    "singleton_final_blocks": 116
+  },
+  "controls": {
+    "empty_or_singleton_controls": 3,
+    "even_parity_control": 1,
+    "invalid_hypotheses_rejected": 3
+  },
+  "exhaustive": {
+    "admissible_systems_checked": 2514,
+    "nonempty_row_subsets_examined": 21090,
+    "positive_integer_weight_profiles": 120,
+    "singleton_systems_checked": 777
+  },
+  "failures": 0,
+  "parameters": {
+    "integer_parameter_values_checked": 999937,
+    "maximum_parameter": 1000000
+  },
+  "scope": "Exact synthetic packing and integer block checks; no factorial or Brown-solution computation",
+  "sharpness": {
+    "balanced_residual_columns": 1910,
+    "equality_examples": 11
+  }
+}

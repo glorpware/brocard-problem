@@ -1,0 +1,9 @@
+{
+  "max_valuation": 4,
+  "naive_padding_control": true,
+  "positive_valuations": 5800,
+  "rows_each_method": 55584,
+  "scalar_anchor_checks": 9,
+  "sha256_rows": "d6672ac6630aea77b3d0f7b0c74f9f9ddd9d1d4fd9ffe211124748e42fadfe2a",
+  "structures": 1476
+}

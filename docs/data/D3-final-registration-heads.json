@@ -1,0 +1,71 @@
+{
+  "checked_on": "2026-12-11",
+  "base": "c930347548d689afc3a0051440d3efe3524e8a11",
+  "proposed_ids": [
+    "D3.34",
+    "D3.35",
+    "D3.36",
+    "D3.37",
+    "D3.38"
+  ],
+  "all_live_heads": [
+    {
+      "branch": "main",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "branch": "research/chatgpt-brown-packing-20261210-r2",
+      "sha": "94423c22c909fab56910c655f87fab5919992a97"
+    },
+    {
+      "branch": "research/chatgpt-brown-packing-20261210-r3",
+      "sha": "4e4b8d920ebc69671c33008bf418aad49f874723"
+    },
+    {
+      "branch": "research/chatgpt-brown-packing-20261210-r4",
+      "sha": "059e22bc2425b3e0a7e0e3942df4ca973af9d8e1"
+    },
+    {
+      "branch": "research/chatgpt-brown-packing-20261210-review2",
+      "sha": "5c6bbe13bd2a76f18595ad8d374b1b3c29bcd778"
+    },
+    {
+      "branch": "research/chatgpt-brown-packing-20261210",
+      "sha": "408dfb8ada30cfa5c0bcdb6e115362159ab75e12"
+    },
+    {
+      "branch": "research/side-effective-signed-witness-exception",
+      "sha": "1700bdc90b4e52ae161a7698ce3f7fb41ad279fb"
+    },
+    {
+      "branch": "research/side-exponent-capacity-sharpness",
+      "sha": "e38100f72a20f336b561b87b6127c6e54a06dfd8"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "sha": "fc2a2984f933e53389f52c4c098ffaa2cc1e5e9f"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "sha": "5217f3b8e43cb1eb2a25d3ed95280c0777bb46db"
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "sha": "6230ddb99c0460939e39de381811a6ff504516d2"
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "sha": "c930347548d689afc3a0051440d3efe3524e8a11"
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "sha": "9bb66d2abdf7efccccdabe74ffc4e4f6a35cdc68"
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "sha": "877f7f34cb8e97536353ffba06607125796996ee"
+    }
+  ],
+  "registry_collision": false,
+  "scope": "Exact claim IDs checked in current claims.sql at every other remote head; changed heads rechecked; no claim of concurrent numeric row ID uniqueness."
+}

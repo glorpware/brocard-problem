@@ -1,0 +1,210 @@
+{
+  "all_database_evidence_requirements_passed": true,
+  "artifacts": {
+    "docs/data/pell-exact-dilation-independent.json": {
+      "bytes": 508622,
+      "sha256": "f255f589e92aab65866f3b1ea60819b78220bfd1e84fe11473b9fdfee7edcc5c"
+    },
+    "docs/data/pell-exact-dilation-primary.json": {
+      "bytes": 358160,
+      "sha256": "9e891b49097be03743bc1ffdfb89169ff09a691b5209164582364a7de929bf98"
+    },
+    "docs/research/A6-exact-dilation-proof.md": {
+      "bytes": 23404,
+      "sha256": "cae2b28aad330c4d3618c74282606c8fce07dd30dbe167e8c27305ae3f9e8e74"
+    },
+    "docs/research/A6-exact-dilation-referee.md": {
+      "bytes": 17156,
+      "sha256": "77ca0586e62642a55974ea9f2cf28939d904a19c37aa8cd0c7d222e6805523cf"
+    },
+    "lean/PellExactDilationDraft.lean": {
+      "bytes": 1410,
+      "sha256": "8e5ce26e82d22c318ba93943cd74ec8aee587b0ffcdb33006e8147c1b91695ed"
+    },
+    "scripts/arithmetic/pell_exact_dilation_spectrum.py": {
+      "bytes": 9517,
+      "sha256": "06cd58a9b8d30933494274a400f1296e4656d82bce89558dd38dda89616be2ae"
+    },
+    "scripts/arithmetic/verify_pell_exact_dilation_spectrum.py": {
+      "bytes": 11990,
+      "sha256": "b6e00a0bbf36fe855725eb4ad553270ba6a2dd093844c4395e6a9630be62fda1"
+    }
+  },
+  "base_commit": "1b9187c444631a7887f18b80a284ffe490832830",
+  "corrupted_local_index_rejected": true,
+  "foreign_key_violations": 0,
+  "generated_index_matches": true,
+  "generated_lean_root_and_audit_unchanged": true,
+  "git_diff_check_passed": true,
+  "independent_replay_byte_identical": true,
+  "independent_summary": {
+    "compatible_indices": [
+      4,
+      5,
+      7,
+      10,
+      12,
+      13,
+      14,
+      17,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      30,
+      31,
+      32,
+      35,
+      36,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      45,
+      46,
+      47,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "direct_uncapped_valuation_checks": 61440,
+    "first_valuation_exception": {
+      "a": 3,
+      "actual": 2,
+      "expected": 1,
+      "n": 4,
+      "p": 3
+    },
+    "initial_cf_steps": 54645,
+    "method": "CF-modular-unit and certified scalar-order stripping",
+    "range": [
+      4,
+      55
+    ],
+    "terminal_obstruction_indices": [
+      8,
+      9,
+      15,
+      16,
+      19,
+      34,
+      44,
+      48,
+      49,
+      55
+    ],
+    "total_cf_steps": 883466,
+    "total_local_checks": 512,
+    "valuation_exception_count": 40,
+    "valuation_law_checks_n_at_least_5": 61200
+  },
+  "lean_status": "unbuilt standalone draft; no Lean or Lake runtime available; no axiom audit",
+  "materialized_digests_passed": true,
+  "new_claim_translations_passed": true,
+  "new_claims": [
+    "A6.64",
+    "A6.65",
+    "A6.66",
+    "A6.67",
+    "A6.68",
+    "A6.69"
+  ],
+  "old_records_preserved": {
+    "claims": 1296,
+    "computations": 194,
+    "dependencies": 1533,
+    "meta": 1,
+    "reviews": 437,
+    "sources": 1409
+  },
+  "primary_replay_byte_identical": true,
+  "primary_summary": {
+    "capped_gcd_controls": 6240,
+    "compatible_indices": [
+      4,
+      5,
+      7,
+      10,
+      12,
+      13,
+      14,
+      17,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      30,
+      31,
+      32,
+      35,
+      36,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      45,
+      46,
+      47,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "incompatible_indices": [
+      6,
+      8,
+      9,
+      11,
+      15,
+      16,
+      18,
+      19,
+      20,
+      27,
+      29,
+      33,
+      34,
+      37,
+      44,
+      48,
+      49,
+      55
+    ],
+    "independent_comparison": {
+      "all_matched": true,
+      "indices": 52,
+      "local_profiles": 512,
+      "uncapped_valuation_comparisons": 61440
+    },
+    "local_profiles": 512,
+    "method": "integer convergents, direct ranks, exact lifting depths",
+    "range": [
+      4,
+      55
+    ],
+    "terminal_only_obstructions": [
+      8,
+      9,
+      19,
+      44,
+      55
+    ]
+  },
+  "python_syntax_passed": true,
+  "reviewed_proof_sha256_matches": true,
+  "scope": "targeted branch and complete database validation; not a full sparse-checkout project gate",
+  "total_claims": 1302
+}

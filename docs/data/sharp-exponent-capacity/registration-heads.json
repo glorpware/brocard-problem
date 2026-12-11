@@ -1,0 +1,159 @@
+{
+  "base": "1b9187c444631a7887f18b80a284ffe490832830",
+  "reservation": "1d5beeae6d1997384b3891d29290c8f5ff70f387",
+  "target_ids": [
+    "H5.8",
+    "H5.9",
+    "H5.10",
+    "H5.11",
+    "H5.12",
+    "H5.13"
+  ],
+  "collisions": [],
+  "branches": [
+    {
+      "branch": "main",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a",
+      "claim_count": 1296,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    },
+    {
+      "branch": "research/side-effective-signed-witness-exception",
+      "sha": "7d5d36ab889cff7386bb6451ead51a7611a04158",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a",
+      "claim_count": 1296,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    },
+    {
+      "branch": "research/side-exponent-capacity-sharpness",
+      "sha": "1d5beeae6d1997384b3891d29290c8f5ff70f387",
+      "claims_blob": "f234a5193ba0be2a768d0b179d78a7f129c86f0a",
+      "claim_count": 1296,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "sha": "464b25442c56b6e78362c63ea80946c6b0db29aa",
+      "claims_blob": "5a4c9465dd2bdfb1d569370a1a97234ababf9002",
+      "claim_count": 1301,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "sha": "614ff8436c2ed95ea9628db3b985e451a74e4844",
+      "claims_blob": "4f51bc86e6f5c94c7feee758d2beaf120f03d7ad",
+      "claim_count": 1301,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "sha": "eae13d8d1bb3704c8b19f3f2a6dfb0df89e3e9ef",
+      "claims_blob": "6330f3e8b32cff5895ead52c96bcba5ef159e181",
+      "claim_count": 1305,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "sha": "fc56701abc695a8014424282b025f48a627b82dd",
+      "claims_blob": "9379433e1fc3c892996ec61a4afbcdcfc5d0f67a",
+      "claim_count": 1299,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e",
+      "claims_blob": "e0a526a7fb2ffd6454a0690846bbcf8903038308",
+      "claim_count": 1302,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "sha": "0d7cd208be72679fe414c09480f531a65b20905f",
+      "claims_blob": "44afab6e7af28c5050c64818c1a74af2a1f4756c",
+      "claim_count": 1303,
+      "H5": [
+        "H5",
+        "H5.1",
+        "H5.2",
+        "H5.3",
+        "H5.4",
+        "H5.5",
+        "H5.6",
+        "H5.7"
+      ]
+    }
+  ]
+}

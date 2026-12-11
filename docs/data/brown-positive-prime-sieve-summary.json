@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-11",
+  "base": "171605174f104ee1765bc6abac8d7850756c720a",
+  "commands": [
+    "python3 scripts/analysis/positive_prime_sieve.py --mode a",
+    "python3 scripts/analysis/positive_prime_sieve.py --mode b"
+  ],
+  "range": {
+    "n": [
+      4,
+      1000
+    ],
+    "prime_cap": 10000
+  },
+  "indices": 997,
+  "square_controls": [
+    4,
+    5,
+    7
+  ],
+  "positive_only_conflicts": 994,
+  "first_ordinary_negative_strictly_earlier": 994,
+  "max_prime": {
+    "n": 987,
+    "q": 5479
+  },
+  "max_prime_gap": 4492,
+  "one_prime_certificates": 3,
+  "max_certificate_size": 69,
+  "max_rank": 115,
+  "certificate_lists_agree": true,
+  "semantic_sha256": "e9d39d74917081255dc2a97dfddc00381de4f82f05d7a7383b2448e2adac9b47",
+  "script_sha256": "8a00b76ad76a859f2993a7245acc9ce7912e2a10bf83780ce50a25dac1739f27",
+  "stdout_sha256": {
+    "a": "f179d2d417b53cdfbea9f5dadee6b8d8347dc81dd1e4bc9e6a91bf219b2c3602",
+    "b": "13680ee20a83c3fa040df96804e00def09669ddfcf4d383ccb45b20178f6c618"
+  },
+  "examples": [
+    {
+      "n": 6,
+      "ordinary": 11,
+      "positive_only": 29,
+      "certificate": [
+        29
+      ]
+    },
+    {
+      "n": 10,
+      "ordinary": 13,
+      "positive_only": 37,
+      "certificate": [
+        37
+      ]
+    },
+    {
+      "n": 12,
+      "ordinary": 29,
+      "positive_only": 197,
+      "certificate": [
+        19,
+        59,
+        197
+      ]
+    },
+    {
+      "n": 15,
+      "ordinary": 37,
+      "positive_only": 61,
+      "certificate": [
+        29,
+        61
+      ]
+    },
+    {
+      "n": 23,
+      "ordinary": 59,
+      "positive_only": 293,
+      "certificate": [
+        83,
+        127,
+        293
+      ]
+    }
+  ],
+  "scope": "Two arithmetic paths in one script; no independent agent review; no search coverage beyond existing bounds. Exact finite results only. Project checker and pinned Lean audit not run."
+}

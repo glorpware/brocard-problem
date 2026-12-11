@@ -17,7 +17,6 @@ from math import comb, factorial, gcd, isqrt, lcm, prod
 from pathlib import Path
 from typing import Any
 
-
 BASE_CERTIFICATE_SHA256 = (
     "37eb3c108a52ae81387a8c8f025eaa9a6cd95abb34213ee0ff10009f6c5d38c4"
 )
@@ -64,8 +63,7 @@ def minimum_signature(profiles: list[dict[str, int]]) -> dict[str, Any]:
     minimum = None
     if not failures:
         minimum = rank_lcm * prod(
-            prime ** (locks[prime] - valuation(rank_lcm, prime))
-            for prime in primes
+            prime ** (locks[prime] - valuation(rank_lcm, prime)) for prime in primes
         )
     return {
         "rank_lcm": rank_lcm,

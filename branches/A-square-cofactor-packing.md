@@ -31,6 +31,9 @@ The positive cofactor representations correspond to
 $S(F)=\{k\ge1:y_k\mid Y\}$; write $M(n)=|S(n!)|$.
 The condition is divisibility, not merely $y_k\le Y$.
 
+The four registered Lean declarations for A9.13–A9.15 and A9.19 passed the
+pinned project build and axiom audit.
+
 ### A9.13 Exact squarefree normalization
 
 **Plain statement:** If $n!=D Y^2$, $D\ne0$ is squarefree,

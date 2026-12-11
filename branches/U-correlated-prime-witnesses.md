@@ -444,7 +444,7 @@ Reproduce from repository root:
     /tmp/u3scan 100000 64
     /tmp/u3scan 1000000 256 /tmp/u3-certificates.csv
     python scripts/modular/u3_verify.py /tmp/u3-certificates.csv
-    python scripts/modular/u3_correlations.py 16
+    uv run --frozen --extra research python scripts/modular/u3_correlations.py 16
 
 The generated CSV has SHA-256
 ca5e9b1e229c3e735961cde1f39db4e39436fb04e7f60fbebad84cc017b4a5c1.

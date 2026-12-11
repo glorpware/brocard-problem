@@ -368,7 +368,7 @@ branch advanced from 162ac4e81b5cfda908a844864237a7c14edf1338
 to 60ea73c885df6b5c82a121b2ed01092b4be13f59, which already contains
 the same script and CSV (matching their Git blob hashes) and a
 closing record. Their existing claim IDs, data, tests and Lean
-draft are preserved. This supplement does not replace or
+source are preserved. This supplement does not replace or
 re-number them. It records only the additional written deductions.
 
 Self-audit: the common conductor budget must bound the inducing
@@ -389,4 +389,4 @@ No independent subagent interface or pinned Lean toolchain was
 available. The new analytic and code-structure arguments have
 not undergone independent hostile-referee review or formalization;
 the full project test suite and Lean audit were not run.
-The existing N4.41 auxiliary draft remains unbuilt.
+The N4.41 small-side inequality subsequently passed the pinned project build and axiom audit.

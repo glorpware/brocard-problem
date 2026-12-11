@@ -1,0 +1,90 @@
+{
+  "abstract_moduli": 256,
+  "abstract_ordered_root_pairs": 5545,
+  "Brown_search_limit": 1000,
+  "Brown_indices": [
+    [
+      4,
+      5,
+      2
+    ],
+    [
+      5,
+      11,
+      5
+    ],
+    [
+      7,
+      71,
+      35
+    ]
+  ],
+  "factorial_checks": [
+    {
+      "N": 4,
+      "M": 6,
+      "row_pairs": 15,
+      "assignment_collisions": [
+        [
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        [
+          [
+            5,
+            -1
+          ],
+          [
+            7,
+            -1
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 5,
+      "M": 30,
+      "row_pairs": 6,
+      "assignment_collisions": [
+        [
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        [
+          [
+            5,
+            -1
+          ],
+          [
+            7,
+            -1
+          ]
+        ]
+      ]
+    },
+    {
+      "N": 6,
+      "M": 180,
+      "row_pairs": 1,
+      "assignment_collisions": []
+    },
+    {
+      "N": 7,
+      "M": 1260,
+      "row_pairs": 1,
+      "assignment_collisions": []
+    }
+  ]
+}

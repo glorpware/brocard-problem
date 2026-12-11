@@ -1,0 +1,1180 @@
+{
+  "class_counts": {
+    "1430:1": [
+      8,
+      40
+    ],
+    "1430:17": [
+      64,
+      560
+    ],
+    "1430:29": [
+      112,
+      958
+    ],
+    "1430:41": [
+      16,
+      1392
+    ],
+    "1430:47": [
+      16,
+      1644
+    ],
+    "231:1": [
+      8,
+      16
+    ],
+    "231:13": [
+      16,
+      196
+    ],
+    "231:19": [
+      80,
+      356
+    ],
+    "231:29": [
+      32,
+      468
+    ],
+    "231:37": [
+      16,
+      592
+    ],
+    "3003:1": [
+      16,
+      48
+    ],
+    "3003:29": [
+      64,
+      1232
+    ],
+    "3003:31": [
+      32,
+      1400
+    ],
+    "3003:41": [
+      32,
+      1744
+    ],
+    "3003:61": [
+      320,
+      2596
+    ],
+    "3003:97": [
+      128,
+      4048
+    ],
+    "30:1": [
+      4,
+      6
+    ],
+    "30:11": [
+      24,
+      52
+    ],
+    "30:13": [
+      8,
+      60
+    ],
+    "30:17": [
+      8,
+      84
+    ],
+    "35:1": [
+      4,
+      4
+    ],
+    "35:11": [
+      16,
+      44
+    ],
+    "35:13": [
+      16,
+      48
+    ],
+    "35:17": [
+      8,
+      72
+    ],
+    "5:1": [
+      1,
+      1
+    ],
+    "5:29": [
+      4,
+      32
+    ],
+    "5:7": [
+      2,
+      10
+    ],
+    "6:1": [
+      2,
+      2
+    ],
+    "6:5": [
+      4,
+      4
+    ],
+    "6:7": [
+      4,
+      16
+    ],
+    "70:1": [
+      4,
+      10
+    ],
+    "70:17": [
+      8,
+      148
+    ],
+    "70:19": [
+      8,
+      204
+    ],
+    "70:251": [
+      504,
+      2592
+    ],
+    "70:37": [
+      8,
+      372
+    ],
+    "70:47": [
+      16,
+      492
+    ],
+    "77:1": [
+      2,
+      6
+    ],
+    "77:13": [
+      12,
+      64
+    ],
+    "77:17": [
+      4,
+      88
+    ],
+    "77:31": [
+      4,
+      176
+    ],
+    "7:1": [
+      2,
+      4
+    ],
+    "7:11": [
+      4,
+      24
+    ],
+    "7:23": [
+      8,
+      60
+    ],
+    "858:1": [
+      8,
+      24
+    ],
+    "858:17": [
+      16,
+      410
+    ],
+    "858:19": [
+      80,
+      490
+    ],
+    "858:23": [
+      16,
+      602
+    ],
+    "858:31": [
+      16,
+      820
+    ]
+  },
+  "counts": {
+    "base_minus": 6,
+    "base_plus": 7,
+    "external_profiles": 8224,
+    "informative": 4173,
+    "target_minus": 26,
+    "target_plus": 1290,
+    "uninformative": 4051
+  },
+  "prime_cap": 1000,
+  "range": [
+    4,
+    55
+  ],
+  "rows": [
+    {
+      "D": 6,
+      "base_class": 3,
+      "basis": [
+        5,
+        7
+      ],
+      "compatible": true,
+      "external_witness": null,
+      "h": 1,
+      "n": 4,
+      "odd_block_overflow": false,
+      "target_class": 3
+    },
+    {
+      "D": 30,
+      "base_class": 6,
+      "basis": [
+        11,
+        13,
+        17
+      ],
+      "compatible": true,
+      "external_witness": null,
+      "h": 1,
+      "n": 5,
+      "odd_block_overflow": false,
+      "target_class": 6
+    },
+    {
+      "D": 5,
+      "base_class": 5,
+      "basis": [
+        7,
+        29
+      ],
+      "compatible": false,
+      "external_witness": null,
+      "h": 2,
+      "n": 6,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 35,
+      "base_class": 14,
+      "basis": [
+        11,
+        13,
+        17
+      ],
+      "compatible": true,
+      "external_witness": null,
+      "h": 2,
+      "n": 7,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 70,
+      "base_class": 14,
+      "basis": [
+        17,
+        19,
+        37
+      ],
+      "compatible": false,
+      "external_witness": 251,
+      "h": 4,
+      "n": 8,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 70,
+      "base_class": 14,
+      "basis": [
+        17,
+        19,
+        37
+      ],
+      "compatible": false,
+      "external_witness": 47,
+      "h": 12,
+      "n": 9,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 7,
+      "base_class": 2,
+      "basis": [
+        11,
+        23
+      ],
+      "compatible": true,
+      "external_witness": 11,
+      "h": 6,
+      "n": 10,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 77,
+      "base_class": 11,
+      "basis": [
+        13,
+        17,
+        31
+      ],
+      "compatible": false,
+      "external_witness": 13,
+      "h": 2,
+      "n": 11,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 231,
+      "base_class": 154,
+      "basis": [
+        13,
+        19,
+        29,
+        37
+      ],
+      "compatible": true,
+      "external_witness": 13,
+      "h": 24,
+      "n": 12,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 3003,
+      "base_class": 22,
+      "basis": [
+        29,
+        31,
+        41,
+        61,
+        97
+      ],
+      "compatible": true,
+      "external_witness": 31,
+      "h": 48,
+      "n": 13,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 858,
+      "base_class": 22,
+      "basis": [
+        17,
+        19,
+        23,
+        31
+      ],
+      "compatible": true,
+      "external_witness": 19,
+      "h": 12,
+      "n": 14,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 1430,
+      "base_class": 26,
+      "basis": [
+        17,
+        29,
+        41,
+        47
+      ],
+      "compatible": false,
+      "external_witness": 17,
+      "h": 30,
+      "n": 15,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 1430,
+      "base_class": 26,
+      "basis": [
+        17,
+        29,
+        41,
+        47
+      ],
+      "compatible": false,
+      "external_witness": 17,
+      "h": 60,
+      "n": 16,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 24310,
+      "base_class": 26,
+      "basis": [
+        23,
+        31,
+        37,
+        47,
+        73
+      ],
+      "compatible": true,
+      "external_witness": 19,
+      "h": 1440,
+      "n": 17,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 12155,
+      "base_class": 221,
+      "basis": [
+        19,
+        23,
+        29,
+        47,
+        67
+      ],
+      "compatible": false,
+      "external_witness": 19,
+      "h": 2880,
+      "n": 18,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 230945,
+      "base_class": 55,
+      "basis": [
+        31,
+        37,
+        41,
+        53,
+        61,
+        67
+      ],
+      "compatible": false,
+      "external_witness": 29,
+      "h": 1080,
+      "n": 19,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 46189,
+      "base_class": 3553,
+      "basis": [
+        23,
+        31,
+        41,
+        43,
+        47
+      ],
+      "compatible": false,
+      "external_witness": 23,
+      "h": 144,
+      "n": 20,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 969969,
+      "base_class": 627,
+      "basis": [
+        29,
+        41,
+        43,
+        47,
+        53,
+        73,
+        109
+      ],
+      "compatible": true,
+      "external_witness": 23,
+      "h": 362880,
+      "n": 21,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 176358,
+      "base_class": 42,
+      "basis": [
+        23,
+        29,
+        31,
+        37,
+        71,
+        97
+      ],
+      "compatible": true,
+      "external_witness": 23,
+      "h": 362880,
+      "n": 22,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 4056234,
+      "base_class": 106743,
+      "basis": [
+        29,
+        47,
+        53,
+        59,
+        61,
+        79,
+        83
+      ],
+      "compatible": true,
+      "external_witness": 29,
+      "h": 241920,
+      "n": 23,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 676039,
+      "base_class": 71162,
+      "basis": [
+        29,
+        31,
+        37,
+        41,
+        47,
+        53
+      ],
+      "compatible": true,
+      "external_witness": 29,
+      "h": 290304,
+      "n": 24,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 676039,
+      "base_class": 71162,
+      "basis": [
+        29,
+        31,
+        37,
+        41,
+        47,
+        53
+      ],
+      "compatible": true,
+      "external_witness": 29,
+      "h": 1451520,
+      "n": 25,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 104006,
+      "base_class": 323,
+      "basis": [
+        37,
+        43,
+        61,
+        73,
+        97
+      ],
+      "compatible": true,
+      "external_witness": 29,
+      "h": 14515200,
+      "n": 26,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 312018,
+      "base_class": 399,
+      "basis": [
+        29,
+        31,
+        37,
+        41,
+        53,
+        71
+      ],
+      "compatible": false,
+      "external_witness": 29,
+      "h": 43545600,
+      "n": 27,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 44574,
+      "base_class": 646,
+      "basis": [
+        29,
+        31,
+        37,
+        53,
+        101
+      ],
+      "compatible": true,
+      "external_witness": 29,
+      "h": 87091200,
+      "n": 28,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 1292646,
+      "base_class": 34017,
+      "basis": [
+        41,
+        47,
+        53,
+        73,
+        79,
+        97
+      ],
+      "compatible": false,
+      "external_witness": 31,
+      "h": 2332800,
+      "n": 29,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 1077205,
+      "base_class": 7429,
+      "basis": [
+        31,
+        43,
+        59,
+        67,
+        103,
+        127
+      ],
+      "compatible": true,
+      "external_witness": 31,
+      "h": 435456000,
+      "n": 30,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 33393355,
+      "base_class": 3928630,
+      "basis": [
+        37,
+        43,
+        47,
+        53,
+        73,
+        89,
+        139
+      ],
+      "compatible": true,
+      "external_witness": 37,
+      "h": 2612736000,
+      "n": 31,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 66786710,
+      "base_class": 1964315,
+      "basis": [
+        47,
+        59,
+        67,
+        71,
+        73,
+        89,
+        101
+      ],
+      "compatible": true,
+      "external_witness": 47,
+      "h": 1492992000,
+      "n": 32,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 2203961430,
+      "base_class": 22011,
+      "basis": [
+        43,
+        53,
+        61,
+        67,
+        79,
+        83,
+        113,
+        139,
+        149
+      ],
+      "compatible": false,
+      "external_witness": 41,
+      "h": 114960384000,
+      "n": 33,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 64822395,
+      "base_class": 85405,
+      "basis": [
+        41,
+        59,
+        61,
+        71,
+        73,
+        97,
+        139,
+        173
+      ],
+      "compatible": false,
+      "external_witness": 41,
+      "h": 3483648000,
+      "n": 34,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 90751353,
+      "base_class": 93,
+      "basis": [
+        37,
+        47,
+        53,
+        59,
+        73,
+        79,
+        83,
+        89
+      ],
+      "compatible": true,
+      "external_witness": 37,
+      "h": 53648179200,
+      "n": 35,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 90751353,
+      "base_class": 93,
+      "basis": [
+        37,
+        47,
+        53,
+        59,
+        73,
+        79,
+        83,
+        89
+      ],
+      "compatible": true,
+      "external_witness": 37,
+      "h": 321889075200,
+      "n": 36,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 3357800061,
+      "base_class": 4123,
+      "basis": [
+        43,
+        47,
+        53,
+        61,
+        73,
+        83,
+        101,
+        137,
+        139
+      ],
+      "compatible": false,
+      "external_witness": 41,
+      "h": 31352832000,
+      "n": 37,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 353452638,
+      "base_class": 2139,
+      "basis": [
+        41,
+        43,
+        53,
+        59,
+        67,
+        73,
+        83,
+        107
+      ],
+      "compatible": true,
+      "external_witness": 41,
+      "h": 28970016768000,
+      "n": 38,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 1531628098,
+      "base_class": 2002,
+      "basis": [
+        41,
+        47,
+        67,
+        71,
+        79,
+        89,
+        101,
+        103
+      ],
+      "compatible": true,
+      "external_witness": 41,
+      "h": 28970016768000,
+      "n": 39,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 3829070245,
+      "base_class": 7511,
+      "basis": [
+        41,
+        59,
+        61,
+        67,
+        71,
+        73,
+        89,
+        107,
+        109
+      ],
+      "compatible": true,
+      "external_witness": 41,
+      "h": 418455797760000,
+      "n": 40,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 156991880045,
+      "base_class": 14245,
+      "basis": [
+        47,
+        53,
+        59,
+        61,
+        73,
+        101,
+        113,
+        139,
+        149,
+        179
+      ],
+      "compatible": true,
+      "external_witness": 43,
+      "h": 753220435968000,
+      "n": 41,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 134564468610,
+      "base_class": 997890,
+      "basis": [
+        43,
+        47,
+        53,
+        61,
+        67,
+        71,
+        83,
+        97,
+        103,
+        109
+      ],
+      "compatible": true,
+      "external_witness": 43,
+      "h": 3228087582720000,
+      "n": 42,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 5786272150230,
+      "base_class": 148074,
+      "basis": [
+        53,
+        59,
+        71,
+        73,
+        79,
+        89,
+        97,
+        109,
+        113,
+        127,
+        131
+      ],
+      "compatible": true,
+      "external_witness": 53,
+      "h": 2824576634880000,
+      "n": 43,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 526024740930,
+      "base_class": 3208270,
+      "basis": [
+        47,
+        53,
+        61,
+        67,
+        79,
+        89,
+        97,
+        101,
+        131,
+        149
+      ],
+      "compatible": false,
+      "external_witness": 47,
+      "h": 3766102179840000,
+      "n": 44,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 105204948186,
+      "base_class": 1702,
+      "basis": [
+        61,
+        73,
+        79,
+        83,
+        89,
+        101,
+        107,
+        131,
+        163
+      ],
+      "compatible": true,
+      "external_witness": 53,
+      "h": 9684262748160000,
+      "n": 45,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 2287064091,
+      "base_class": 78,
+      "basis": [
+        47,
+        61,
+        67,
+        71,
+        73,
+        79,
+        97,
+        131
+      ],
+      "compatible": true,
+      "external_witness": 47,
+      "h": 90386452316160000,
+      "n": 46,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 107492012277,
+      "base_class": 70858281,
+      "basis": [
+        59,
+        61,
+        67,
+        83,
+        97,
+        103,
+        127,
+        149,
+        151
+      ],
+      "compatible": true,
+      "external_witness": 53,
+      "h": 7532204359680000,
+      "n": 47,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 35830670759,
+      "base_class": 18941,
+      "basis": [
+        53,
+        59,
+        61,
+        79,
+        83,
+        89,
+        97,
+        109
+      ],
+      "compatible": false,
+      "external_witness": 53,
+      "h": 60257634877440000,
+      "n": 48,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 35830670759,
+      "base_class": 18941,
+      "basis": [
+        53,
+        59,
+        61,
+        79,
+        83,
+        89,
+        97,
+        109
+      ],
+      "compatible": false,
+      "external_witness": 53,
+      "h": 421803444142080000,
+      "n": 49,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 71661341518,
+      "base_class": 43993,
+      "basis": [
+        67,
+        79,
+        89,
+        97,
+        107,
+        113,
+        137,
+        149
+      ],
+      "compatible": true,
+      "external_witness": 53,
+      "h": 759246199455744000,
+      "n": 50,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 3654728417418,
+      "base_class": 446952234,
+      "basis": [
+        53,
+        61,
+        71,
+        73,
+        79,
+        101,
+        103,
+        113,
+        127,
+        151
+      ],
+      "compatible": true,
+      "external_witness": 53,
+      "h": 645359269537382400000,
+      "n": 51,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 281132955186,
+      "base_class": 50431,
+      "basis": [
+        53,
+        59,
+        61,
+        67,
+        79,
+        83,
+        89,
+        97,
+        113
+      ],
+      "compatible": true,
+      "external_witness": 53,
+      "h": 184388362724966400000,
+      "n": 52,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 14900046624858,
+      "base_class": 50431,
+      "basis": [
+        59,
+        71,
+        73,
+        89,
+        97,
+        109,
+        113,
+        139,
+        149,
+        167
+      ],
+      "compatible": true,
+      "external_witness": 59,
+      "h": 2382864995214950400,
+      "n": 53,
+      "odd_block_overflow": true,
+      "target_class": 1
+    },
+    {
+      "D": 2483341104143,
+      "base_class": 126034,
+      "basis": [
+        61,
+        71,
+        73,
+        79,
+        83,
+        97,
+        103,
+        127,
+        139
+      ],
+      "compatible": true,
+      "external_witness": 61,
+      "h": 63826740943257600000,
+      "n": 54,
+      "odd_block_overflow": false,
+      "target_class": 1
+    },
+    {
+      "D": 136583760727865,
+      "base_class": 535872665,
+      "basis": [
+        59,
+        73,
+        79,
+        101,
+        103,
+        109,
+        113,
+        131,
+        139,
+        173,
+        191
+      ],
+      "compatible": false,
+      "external_witness": 59,
+      "h": 319452838421004288000000,
+      "n": 55,
+      "odd_block_overflow": false,
+      "target_class": 1
+    }
+  ]
+}

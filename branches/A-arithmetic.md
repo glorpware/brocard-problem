@@ -661,14 +661,15 @@ the smallest fixed admissible supplements. Special shifts lift unconditionally.
 **Arbitrary-depth continuation.** [A10.60–72](A-signed-shift-depth.md)
 propose an exact local failure-depth calculus, local densities, a sharp asymptotic
 special-shift radius, and a GRH-conditional quadratic window. The two finite
-comparisons are computed; the written proofs and unbuilt Lean bridge await
-independent review and build verification.
+comparisons are computed. The written proofs await independent review. Lean
+checks the algebraic norm bridge in A10.72.
 
 **Class-field and mass continuation.** [A10.73–86](A-class-field-shift-obstructions.md) gives a written
 unconditional positive linear classification via the ordinary ideal class group,
 a signed infinite-place distinction, second-order Wilson frontiers, and forced
 factorial-block capacities. Four two-method computations are recorded as
-computed; the written proofs and draft Lean norm identity await review/build.
+computed. The written proofs await independent review. Lean checks the norm
+identities in A10.86.
 
 [Final A10 handoff and verification inventory](../docs/research/A10-closeout.md).
 

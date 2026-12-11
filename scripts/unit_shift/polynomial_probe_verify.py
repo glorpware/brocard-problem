@@ -8,6 +8,7 @@ the affine ball criterion used by the generating implementation.
 Run: python3 scripts/unit_shift/polynomial_probe_verify.py REPORT.json
 """
 
+# --- Imports --- #
 import argparse
 import hashlib
 import itertools
@@ -18,13 +19,23 @@ from math import comb, factorial, gcd, isqrt
 from pathlib import Path
 from typing import Any
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+
+# --- Helpers --- #
+
+
+################################################################
 def coefficients_without_trailing_zeros(values: tuple[int, ...]) -> tuple[int, ...]:
     """Normalize the fixed-length coefficient-grid representation."""
     nonzero_positions = [position for position, value in enumerate(values) if value]
     return values[: max(nonzero_positions) + 1] if nonzero_positions else (0,)
 
 
+################################################################
 def power_sum(coefficients: tuple[int, ...], value: int) -> int:
     """Evaluate with explicit powers, independently of Horner evaluation."""
     return sum(
@@ -32,6 +43,7 @@ def power_sum(coefficients: tuple[int, ...], value: int) -> int:
     )
 
 
+################################################################
 def taylor_endpoint(coefficients: tuple[int, ...], sign: int) -> tuple[int, int]:
     """Read the first nonzero coefficient of F(sign+Y) by the binomial theorem."""
     for order in range(len(coefficients)):
@@ -44,6 +56,7 @@ def taylor_endpoint(coefficients: tuple[int, ...], sign: int) -> tuple[int, int]
     raise ValueError("zero polynomial")
 
 
+################################################################
 def exponent_and_unit(value: int, prime: int) -> tuple[int, int]:
     """Divide an actual integer, retaining the sign of its unit."""
     if value == 0:
@@ -57,11 +70,13 @@ def exponent_and_unit(value: int, prime: int) -> tuple[int, int]:
         value = quotient
 
 
+################################################################
 def positive_square(value: int) -> bool:
     """Check a positive integral square without a floating-point approximation."""
     return value > 0 and isqrt(value) ** 2 == value
 
 
+################################################################
 def primes(through: int) -> list[int]:
     """Build a small sieve independently of the generator's trial factorization."""
     flags = [True] * (through + 1)
@@ -76,6 +91,7 @@ def primes(through: int) -> list[int]:
     return [index for index, flag in enumerate(flags) if flag]
 
 
+################################################################
 def sufficient_bound(endpoints: tuple[tuple[int, int], ...]) -> int:
     """Replay the sufficient bound using full factorials and direct division."""
     roots = [isqrt(value) for _, value in endpoints]
@@ -94,12 +110,14 @@ def sufficient_bound(endpoints: tuple[tuple[int, int], ...]) -> int:
     raise AssertionError("unreachable")
 
 
+################################################################
 @cache
 def square_residues(modulus: int) -> frozenset[int]:
     """Enumerate the image of squaring, with no quadratic-character formula."""
     return frozenset(value * value % modulus for value in range(modulus))
 
 
+################################################################
 @cache
 def admissible_classes(n: int, prime: int, precision: int) -> tuple[int, ...]:
     """Enumerate m^2=1 modulo gcd(n!,p^precision)."""
@@ -108,11 +126,13 @@ def admissible_classes(n: int, prime: int, precision: int) -> tuple[int, ...]:
     return tuple(value for value in range(modulus) if (value * value - 1) % needed == 0)
 
 
+################################################################
 def record(digest: Any, value: Any) -> None:
     """Use the documented canonical JSON-lines digest format."""
     digest.update(json.dumps(value, separators=(",", ":")).encode() + b"\n")
 
 
+################################################################
 def converse_record(coefficients: tuple[int, ...]) -> list[Any]:
     """Rebuild and independently check a rejected polynomial's integer witness."""
     for sign in (-1, 1):
@@ -147,6 +167,7 @@ def converse_record(coefficients: tuple[int, ...]) -> list[Any]:
     return [list(coefficients), sign, order, value, prime, n, k, m, output, precision]
 
 
+################################################################
 def verify_affines(expected: dict[str, Any]) -> None:
     """Rebuild every affine failure list by literal modular enumeration."""
     digest = hashlib.sha256()
@@ -196,6 +217,10 @@ def verify_affines(expected: dict[str, Any]) -> None:
     }
 
 
+# --- Verification --- #
+
+
+################################################################
 def verify(report: dict[str, Any]) -> dict[str, Any]:
     """Replay all documented finite domains, comparing exact record hashes."""
     assert report["schema"] == "R1-polynomial-local-blindness-v1"
@@ -296,6 +321,10 @@ def verify(report: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Read a certificate and print only the independently verified counts."""
     parser = argparse.ArgumentParser(description=__doc__)

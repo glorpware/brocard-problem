@@ -1,0 +1,6 @@
+$ LEAN_NUM_THREADS=4 /workspace/scratch/ab24ff1f659c/lean-runtime/lean-4.24.0-linux/bin/lake build
+✔ [7687/7689] Built Brocard.Analytic.FactorialPairGcd (4.4s)
+✔ [7688/7689] Built Brocard (3.9s)
+Build completed successfully (7689 jobs).
+
+Exit status: 0

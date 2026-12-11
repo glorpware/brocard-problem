@@ -1,0 +1,116 @@
+{
+  "numerical_leading_coefficient": 0.5327927838355025,
+  "pell": {
+    "actual_factorials_4_through_12": [
+      {
+        "base_return": 1,
+        "brown": true,
+        "coefficient": "1",
+        "coefficient_bits": 1,
+        "external_divisors_through_31": [],
+        "internal_compatible": true,
+        "n": 4
+      },
+      {
+        "base_return": 1,
+        "brown": true,
+        "coefficient": "1",
+        "coefficient_bits": 1,
+        "external_divisors_through_31": [],
+        "internal_compatible": true,
+        "n": 5
+      },
+      {
+        "base_return": 2,
+        "brown": false,
+        "coefficient": "6",
+        "coefficient_bits": 3,
+        "external_divisors_through_31": [],
+        "internal_compatible": false,
+        "n": 6
+      },
+      {
+        "base_return": 2,
+        "brown": true,
+        "coefficient": "1",
+        "coefficient_bits": 1,
+        "external_divisors_through_31": [],
+        "internal_compatible": true,
+        "n": 7
+      },
+      {
+        "base_return": 4,
+        "brown": false,
+        "coefficient": "158131255",
+        "coefficient_bits": 28,
+        "external_divisors_through_31": [],
+        "internal_compatible": false,
+        "n": 8
+      },
+      {
+        "base_return": 12,
+        "brown": false,
+        "coefficient": null,
+        "coefficient_bits": 98,
+        "external_divisors_through_31": [],
+        "internal_compatible": false,
+        "n": 9
+      },
+      {
+        "base_return": 6,
+        "brown": false,
+        "coefficient": "4301",
+        "coefficient_bits": 13,
+        "external_divisors_through_31": [
+          11,
+          17,
+          23
+        ],
+        "internal_compatible": true,
+        "n": 10
+      },
+      {
+        "base_return": 2,
+        "brown": false,
+        "coefficient": "39",
+        "coefficient_bits": 6,
+        "external_divisors_through_31": [
+          13
+        ],
+        "internal_compatible": false,
+        "n": 11
+      },
+      {
+        "base_return": 24,
+        "brown": false,
+        "coefficient": null,
+        "coefficient_bits": 159,
+        "external_divisors_through_31": [
+          13,
+          17,
+          19
+        ],
+        "internal_compatible": true,
+        "n": 12
+      }
+    ],
+    "engineered_exact_cases": 90
+  },
+  "polynomial": {
+    "exact_local_vandermonde_cases": 48,
+    "polynomials": [
+      "split-linear plus quadratic",
+      "repeated-linear plus quadratic"
+    ]
+  },
+  "rank": {
+    "exhaustive_exact_rank_cases": 6075,
+    "numerical_sine_identity_k_range": [
+      2,
+      512
+    ],
+    "positive_denominator_layered_cases": 966,
+    "random_exact_rank_cases": 1000
+  },
+  "scope": "Finite author diagnostics; not a new Brown search or independent referee pass."
+}

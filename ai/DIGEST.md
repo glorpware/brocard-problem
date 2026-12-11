@@ -1,145 +1,151 @@
-# n!+1=m²; INDEX.md.
-A [heuristic]
+# n!+1=m² | INDEX.md | F Lean, D reviewed, C finite, h heuristic
+A [heuristic] Arithmetic reformulations
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
-A2 [heuristic] unitary divisor
-A3 [heuristic] A3.1,.4 F blocks
-A4 [heuristic] CRT; A4.1 F
-A5 [heuristic] D_n; ai/A.md
-A6 [heuristic] Pell .40–63; ai/A6.md
+A2 [heuristic]
+A3 [heuristic]
+A4 [heuristic]
+A5 [heuristic]
+A6 [heuristic] Pell class numbers and conductors
 A7 [heuristic]
-A8 [heuristic] ai/A8.md
+A8 [heuristic] .75 C 1e15+(10001..40000)
 A9 [heuristic]
-A10 [heuristic]
+A10 [heuristic] signed offsets .97–117
 A11 [heuristic]
 A12 [heuristic]
-B [heuristic]
+B [heuristic] Modular methods
 B1 [heuristic] B1.1 F fixed mod
-B2 [heuristic] moving primes
+B2 [heuristic]
 B3 [formalized] Wilson; width 215 to 1e5 (B3.3)
-B4 [heuristic] reciprocity
-B5 [heuristic] char matrix
-B6 [heuristic] higher order
-B7 [heuristic] primes ~2n; ai/B7.md
+B4 [heuristic]
+B5 [heuristic]
+B6 [heuristic]
+B7 [heuristic]
 B8 [heuristic]
-C [heuristic] analytic
-C1 [heuristic] Stirling
-C2 [heuristic] smooth
-C3 [heuristic] n! mod q
-C4 [heuristic] prime gaps
-C5 [heuristic] Counting solutions
-D [heuristic] approximation
-D1 [heuristic] cont frac
-D2 [heuristic] two solutions
-D3 [heuristic] Padé approximants
-D4 [heuristic] log forms
-D5 [heuristic] subspace
-E [heuristic] geometry
+C [heuristic] Analytic number theory
+C1 [heuristic]
+C2 [heuristic]
+C3 [heuristic]
+C4 [heuristic]
+C5 [heuristic] C5.17 F ≤10000(log₂ X+2)³
+C6 [heuristic] Fourier packing
+C7 [heuristic] polynomials
+C8 [heuristic] projective; .4 scalar barrier
+C9 [heuristic] local vs global
+D [heuristic] Diophantine approximation
+D1 [heuristic]
+D2 [heuristic]
+D3 [heuristic] .1 D via C5.17; .27 triple cutoff
+D4 [heuristic]
+D5 [heuristic]
+E [heuristic] Algebraic and arithmetic geometry
 E1 [heuristic] abc and Szpiro
-E2 [heuristic] S-unit
-E3 [heuristic] conductor
-E4 [heuristic] hyperell
-E5 [heuristic] norm forms
+E2 [heuristic]
+E3 [heuristic]
+E4 [heuristic]
+E5 [heuristic]
 E6 [heuristic]
-F [heuristic] models
-F1 [heuristic] subset sum
-F2 [heuristic] lattice/SAT
-F3 [heuristic] code
-F4 [heuristic] Carlitz
-F5 [heuristic] Bhargava
-G [heuristic] obstacles
-G1 [blocked] fixed mod
-G2 [blocked] randomness
-G3 [blocked] fixed primes
-G4 [blocked] finite search
-G5 [heuristic] Q01 too strong?
-G6 [blocked] fixed order
-G7 [blocked] shift 3
-G8 [blocked] rank alone
-G9 [blocked] per-length
-G10 [blocked] pseudosquare
-G11 [blocked] rel. gaps
-G12 [blocked] split density->gap 1
-G13 [blocked] dilated Pell
-G14 [blocked] prime moduli only
-G15 [blocked] quartic density
-G16 [blocked] log precision 1/n!
-G17 [blocked] inert primes fail at d=+1
-G18 [blocked] one-prime sums stop at n^2/4
-G19 [blocked] norm field forgets integrality
-G20 [blocked] local tests miss 4m+5
-G21 [blocked] exact exponents
-G22 [blocked] split laws too coarse
-H [heuristic] variants; ai/H.md
-H1 [heuristic] n!-x^2>=11n^2/9; nonsq x^2-n!>=5n^2 h
-H2 [heuristic] n!+t^2 factor pairs
+E7 [heuristic] odd isogenies
+F [heuristic] Alternative models
+F1 [heuristic]
+F2 [heuristic]
+F3 [heuristic]
+F4 [heuristic]
+F5 [heuristic]
+G [heuristic] Obstacles and negative results
+G1 [blocked]
+G2 [blocked]
+G3 [blocked]
+G4 [blocked]
+G5 [heuristic]
+G6 [blocked]
+G7 [blocked]
+G8 [blocked]
+G9 [blocked]
+G10 [blocked]
+G11 [blocked]
+G12 [blocked]
+G13 [blocked]
+G14 [blocked]
+G15 [blocked]
+G16 [blocked]
+G17 [blocked]
+G18 [blocked]
+G19 [blocked]
+G20 [blocked]
+G21 [blocked]
+G22 [blocked]
+H [heuristic] Variants, bounds and simpler equations
+H1 [heuristic]
+H2 [heuristic]
 H3 [heuristic]
-H4 [heuristic] nearby solutions
-H5 [heuristic] further-solution bounds
-H6 [heuristic] pseudosquares
-I [heuristic] probability; ai/I.md
-I1 [heuristic] sampling n or m
-I2 [heuristic] dilation models
-I3 [heuristic] local/prime sampling
+H4 [heuristic]
+H5 [heuristic]
+H6 [heuristic]
+I [heuristic] Probability models and sampling
+I1 [heuristic]
+I2 [heuristic]
+I3 [heuristic]
 I4 [heuristic]
-I5 [heuristic] I5.1 C 1e15<n<=1e15+1e4
-J [heuristic] n!+A=m^k; ai/J.md
-J1 [heuristic] domain
-J2 [heuristic] valuation locks
-J3 [heuristic] J3.4 2|m^k-n!|>n unproven here
-J4 [heuristic] prime shift n<2p (J4.1 F)
-J5 [heuristic] equal powers, gcd growth
-J6 [heuristic] shift counts
+I5 [heuristic] .1 C 1e15+(1..1e4)
+J [heuristic] The generalized equation n! + A = m^k
+J1 [heuristic]
+J2 [heuristic]
+J3 [heuristic]
+J4 [heuristic]
+J5 [heuristic]
+J6 [heuristic]
 J7 [heuristic]
 J8 [heuristic]
-K [heuristic]
-K1 [heuristic] log certificates (F)
-K2 [heuristic] inverse factorial
-K3 [heuristic] small/smooth shifts
-K4 [heuristic] near powers of b
-K5 [heuristic] consecutive n; K5.2 F
-M [heuristic]
-M1 [heuristic] cube gap; M1.1-.4 F (7!)
-M2 [heuristic] shifts d*t^2
-M3 [heuristic] index bounds; M3.1-.3 F
+K [heuristic] Gamma, exponential and logarithm
+K1 [heuristic]
+K2 [heuristic]
+K3 [heuristic]
+K4 [heuristic]
+K5 [heuristic]
+M [heuristic] Distances from factorials to powers
+M1 [heuristic]
+M2 [heuristic]
+M3 [heuristic]
 M4 [heuristic]
-M5 [heuristic] near squares; M5.1 computed
-M6 [heuristic] cube-root phase
-N [heuristic]
-N1 [heuristic] even powers; F 7!
-N2 [heuristic] shared shift; F least -10044
-N3 [heuristic] square brackets; F conic
-N4 [heuristic] ai/N4.md
-P [conjecture]
+M5 [heuristic]
+M6 [heuristic]
+N [heuristic] Side problems around factorials
+N1 [heuristic]
+N2 [heuristic]
+N3 [heuristic]
+N4 [heuristic]
+P [conjecture] open. abc ⇒ finite E1.1; E1.43 ⇒ E1.22
 P1 [formalized] (4,5),(5,11),(7,71)
-P2 [heuristic] 1e15 reported; P2.1 published 1e9
+P2 [heuristic] 1e15 unverified (.2 reducer); .1 published 1e9
 P3 [formalized] n<=1000 only P1
 P4 [formalized] exact pairs to 100000
-R [heuristic]
-R1 [heuristic] four factors; F identity
-R2 [heuristic] least multiplier; F gap
-R3 [heuristic] ai/R3.md
-R4 [heuristic] Pell .10-18 F10,12,14
-S [heuristic] external; ai/S.md
-S1 [heuristic] TM halting
-S2 [heuristic] PaperLib
-S3 [heuristic] n! mod p
-T [heuristic]
-T1 [heuristic] smooth twins; D to 4 primes
-T2 [heuristic] Mordell
-T3 [heuristic] GL orders
+R [heuristic] What is special about the shift 1
+R1 [heuristic]
+R2 [heuristic]
+R3 [heuristic] binary interval certificates
+R4 [heuristic]
+S [heuristic] Related work in other repositories
+S1 [heuristic]
+S2 [heuristic]
+S3 [heuristic]
+T [heuristic] Connections to smooth numbers, elliptic curves and generalized factorials
+T1 [heuristic]
+T2 [heuristic]
+T3 [heuristic]
 T4 [heuristic]
-U [heuristic]
+T6 [heuristic] moving primes
+U [heuristic] Reflected prime divisors of factorial successors
 U1 [heuristic]
 U2 [heuristic]
-U3 [heuristic]
-V [heuristic]
-V1 [heuristic] Carries, Pell
-V2 [heuristic] Powerful sums
-V3 [heuristic] Powers near multinomial coefficients
-V4 [heuristic] Factorials as signed sums of cubes
-W [heuristic]
-W1 [heuristic] GCD and overlap
+U3 [heuristic] .9 C 4..1e6 except P1
+V [heuristic] Diophantine equations and combinatorial factorials
+V1 [heuristic]
+V2 [heuristic]
+V3 [heuristic]
+V4 [heuristic]
+W [heuristic] Prime overlap and independence of factorial successors
+W1 [heuristic]
 W2 [heuristic]
 W3 [heuristic]
-W4 [heuristic] Sparse prime factorizations
+W4 [heuristic] sparse support / multipliers
 W5 [heuristic]

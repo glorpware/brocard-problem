@@ -29,8 +29,7 @@ Lean: `Brocard.known_solutions`.
 
 The published search through n = 10⁹ is recorded in P2.1. In 2020, Epstein and
 Glickman reported finding no further solutions among the first 10¹⁵ inputs. Their
-larger range retains heuristic status here. The full searches have not been rerun
-in this repository. [Epstein–Glickman, Findings](https://github.com/jhg023/brocard#findings)
+larger range retains heuristic status here. P2.2 documents a wrong quadratic-residue test in an archived revision. The full searches have not been rerun in this repository. [Epstein–Glickman, Findings](https://github.com/jhg023/brocard#findings)
 
 ### P2.1 Published search through n = 10⁹
 
@@ -42,6 +41,22 @@ have Legendre symbol 0 or 1 at every one of those primes. Only 4, 5 and 7 passed
 all forty tests, and P1 supplies their square roots. C5.6 uses this finite range
 after excluding larger starting indices for gaps two and four.
 [Berndt–Galway (L05)](https://doi.org/10.1023/A:1009873805276)
+
+### P2.2 A wrong first-prime test in an archived search revision
+
+**Plain statement:** At $n=562942503673650$, in the default partition of the May 2, 2020 revision of the Epstein–Glickman search, the first prime is $p=562942504864393$. Given the correct preceding factorial residue, the archived modular multiplication produces a value for which the first test rejects. The exact first test passes. A different prime proves that this particular $n$ is a nonsolution. [May 2 reduction code](https://github.com/jhg023/brocard/blob/1a420d3c2e22904a91e328652d89e83a59c65563/Brocard.cpp#L45-L63) · [Search loop](https://github.com/jhg023/brocard/blob/1a420d3c2e22904a91e328652d89e83a59c65563/Brocard.cpp#L194-L215)
+
+**Finite check:** Partition 36892, numbered from zero, ends at 562942504864366. Wilson’s theorem evaluates the factorial via its short complement modulo $p$. Independent checks using the archived C++ function and exact integer arithmetic give the following values.
+
+| Quantity | Exact arithmetic | Archived reduction from the exact input |
+| --- | ---: | ---: |
+| $(n-1)!$ modulo $p$ (input) | 385396746557896 | 385396746557896 |
+| Residue after multiplication by $n$ | 8844959300 | 1396402381 |
+| Legendre symbol after adding one | $+1$ | $-1$ |
+
+The preinverse quotient estimate is one below the exact normalized quotient. The subsequent 64-bit subtraction wraps, giving the recorded wrong residue. At $q=n+23=562942503673673$ the short Wilson complement gives $n!\equiv484399450319371\pmod q$ and the Legendre symbol of $n!+1$ is $-1$. Run `python3 scripts/check_p2_reducer.py` for the exact integer check. Supplying `--source /path/to/Brocard.cpp` also verifies the archived file’s hash, compiles the historical routines and checks both decisions. [Standalone check](../scripts/check_p2_reducer.py) · [FLINT preinverse convention](https://flintlib.org/doc/ulong_extras/preinv.html)
+
+The archived loop updates the first-prime residue at every index. With that revision and partition, its first-prime residues at $n-1$ and $n$ cannot both be correct. The production accumulator, compiler binary and coverage of the January–May run were not reconstructed. The example neither exhibits a Brown solution nor determines the truth of the claimed classification through $10^{15}$. Novaković’s 2025 account attributes the range to the same computation. [Novaković, §1, p. 22](https://hrcak.srce.hr/file/480955#page=2)
 
 ### P3 No other solution up to n = 1000
 

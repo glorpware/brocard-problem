@@ -4,6 +4,7 @@ Approximation is used only for discovery; every certificate is verified exactly.
 Failure to find a witness is not evidence of absence. Run without -O.
 """
 
+# --- Imports --- #
 from __future__ import annotations
 
 import argparse
@@ -16,10 +17,20 @@ from pathlib import Path
 from random import Random
 from typing import Any
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
+
 Q = 1 << 128
+# --- Types --- #
 Rows = list[tuple[int, int]]
 
 
+# --- Helpers --- #
+
+
+################################################################
 def prime_blocks(n: int) -> Rows:
     """Return (prime, full prime-power block) for n!/4."""
     blocks = []
@@ -34,6 +45,7 @@ def prime_blocks(n: int) -> Rows:
     return blocks
 
 
+################################################################
 def half_list(weights: list[int], start: int) -> Rows:
     """All masked subset sums of a block of fixed-point weights."""
     rows = [(0, 0)]
@@ -43,6 +55,7 @@ def half_list(weights: list[int], start: int) -> Rows:
     return rows
 
 
+################################################################
 def circular_pairs(a: Rows, b: Rows, width: int, cap: int) -> Rows:
     """Keep sums within width of zero on the fixed-point circle."""
     b.sort()
@@ -66,6 +79,7 @@ def circular_pairs(a: Rows, b: Rows, width: int, cap: int) -> Rows:
     return out
 
 
+################################################################
 def linear_pairs(a: Rows, b: Rows, width: int, cap: int) -> Rows:
     """Keep sums in a symmetric interval about zero."""
     b.sort()
@@ -80,6 +94,7 @@ def linear_pairs(a: Rows, b: Rows, width: int, cap: int) -> Rows:
     return out
 
 
+################################################################
 def final_candidates(a: Rows, b: Rows, count: int = 16) -> Rows:
     """Return closest approximate sums, without claiming a global minimum."""
     b.sort()
@@ -100,6 +115,10 @@ def final_candidates(a: Rows, b: Rows, count: int = 16) -> Rows:
     return sorted(heap, reverse=True)
 
 
+# --- Verification --- #
+
+
+################################################################
 def verify(n: int, chosen: list[int]) -> dict[str, Any]:
     """Reconstruct the root twice, then check exact target and death."""
     blocks = prime_blocks(n)
@@ -110,10 +129,13 @@ def verify(n: int, chosen: list[int]) -> dict[str, Any]:
     selected = [b for p, b in blocks if p in chosen]
     u = prod(selected)
     v = m // u
-    assert 1 < u < m and u * v == m
+    assert 1 < u < m
+    assert u * v == m
     x = v * ((-pow(v, -1, u)) % u)
     other = sum(-(m // b) * pow(m // b, -1, b) for b in selected) % m
-    assert x == other and x % v == 0 and (x + 1) % u == 0
+    assert x == other
+    assert x % v == 0
+    assert (x + 1) % u == 0
     x = min(x, m - 1 - x)
     assert 0 < x < m
     z = x * (x + 1)
@@ -127,7 +149,9 @@ def verify(n: int, chosen: list[int]) -> dict[str, Any]:
         h += 1
         anchor *= h
     assert (factorial(h - 1) // 4) ** 2 < target <= anchor**2
-    assert h <= n and x < anchor and z < target
+    assert h <= n
+    assert x < anchor
+    assert z < target
     s, quotient = n, z // m
     while quotient % (s + 1) == 0:
         s += 1
@@ -151,6 +175,10 @@ def verify(n: int, chosen: list[int]) -> dict[str, Any]:
     }
 
 
+# --- Computation --- #
+
+
+################################################################
 def search(n: int, b: int, seed: int) -> dict[str, Any]:
     """Use eight b-bit lists and two levels of near-zero joins."""
     if not (4 <= n <= 1200 and 1 <= b <= 20):
@@ -175,12 +203,14 @@ def search(n: int, b: int, seed: int) -> dict[str, Any]:
         del a, c
         level1.append(d)
         if len(level1) == 2:
-            d = linear_pairs(*level1, Q // (2 * (1 << (2 * b))), 1 << (b + 4))
+            left, right = level1
+            d = linear_pairs(left, right, Q // (2 * (1 << (2 * b))), 1 << (b + 4))
             level1 = []
             level2.append(d)
             counts.append(len(d))
             print("second", len(d), flush=True)
-    finalists = final_candidates(*level2)
+    left, right = level2
+    finalists = final_candidates(left, right)
     best: dict[str, Any] | None = None
     for _, mask in finalists:
         chosen = sorted(p for i, (p, _) in enumerate(selected) if mask >> i & 1)
@@ -188,7 +218,8 @@ def search(n: int, b: int, seed: int) -> dict[str, Any]:
             continue
         row = verify(n, chosen)
         if best is None or (row["delay"], row["deficit_bits_floor"]) > (
-            best["delay"], best["deficit_bits_floor"]
+            best["delay"],
+            best["deficit_bits_floor"],
         ):
             best = row
     if best is None:
@@ -197,6 +228,10 @@ def search(n: int, b: int, seed: int) -> dict[str, Any]:
     return best
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Run a restricted discovery search and save the exact certificate."""
     ap = argparse.ArgumentParser(description=__doc__)

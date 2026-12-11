@@ -23,8 +23,9 @@ theorem was read. A10.41 and A10.43 are `derived`: their written proofs passed
 an exploratory cross-check followed by a hostile-referee review in a fresh context. A10.42 is
 `computed`: two independent exact methods agree on every row in the finite
 range. No person has checked this research. The [scoped Lean check and review](../docs/research/A10-chebotarev-review.md)
-record the precise verification boundary. The new Lean sources remain drafts
-pending a successful full project build and axiom audit; no new result in this note is currently described as `formalized`.
+describe the scalar and witness arguments. Both registered declarations passed
+the pinned project build and axiom audit. A10.44 and A10.45 retain their
+`heuristic` registry status.
 
 ## The precise hypothesis and existing reduction
 
@@ -333,10 +334,13 @@ dividing either radicand never supplies a witness.
 Run the complete comparison from the repository root:
 
 ```sh
+work=$(mktemp -d)
 uv run python scripts/arithmetic/chebotarev_window.py \
   --compare-independent \
-  --rows docs/data/a10-chebotarev-witnesses.csv \
-  --output docs/data/a10-chebotarev-window.json
+  --rows "$work/witnesses.csv" \
+  --output "$work/report.json"
+cmp docs/data/a10-chebotarev-witnesses.csv "$work/witnesses.csv"
+cmp docs/data/a10-chebotarev-window.json "$work/report.json"
 ```
 
 The [complete rows](../docs/data/a10-chebotarev-witnesses.csv) use canonical
@@ -401,9 +405,8 @@ GRH, Chebotarev, or the logarithmic estimates used in A10.41.
 
 Lean: `Brocard.ChebotarevWindow.cutoff_polynomial_certificate` in
 [ChebotarevCutoff.lean](../lean/Brocard/Arithmetic/ChebotarevCutoff.lean).
-The module compiled separately with the pinned toolchain and passed its
-scoped axiom audit. The full project build and audit remain pending.
-Proof-source status is `draft`, and claim status is `heuristic`.
+The module passed the pinned project build and axiom audit. The claim retains
+its `heuristic` status.
 
 ### A10.45 The algebraic bridge with an explicit witness hypothesis
 
@@ -419,9 +422,8 @@ truth and does not formalize its deduction from GRH.
 
 Lean: `Brocard.LowerGap.lower_square_full_index_of_witnesses` in
 [LowerSquareChebotarev.lean](../lean/Brocard/Arithmetic/LowerSquareChebotarev.lean).
-The module compiled separately with the pinned toolchain and passed its
-scoped axiom audit. The full project build and audit remain pending.
-Proof-source status is `draft`, and claim status is `heuristic`.
+The module passed the pinned project build and axiom audit. The claim retains
+its `heuristic` status.
 
 ### A10.46 An explicit GRH bound for every lower-square offset
 

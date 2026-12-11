@@ -1,0 +1,157 @@
+{
+  "schema": "sharp-capacity-publication-readback-v1",
+  "date": "2026-12-10",
+  "commit": "25c3d15125b4d7913026701ccb5c97427c9005ae",
+  "tree": "1a6e12c4c486c4c3b7b225924d6e38df330990f8",
+  "parent": "1d5beeae6d1997384b3891d29290c8f5ff70f387",
+  "branch": "research/side-exponent-capacity-sharpness",
+  "verified_file_count": 26,
+  "tree_entries": 1797,
+  "main": "1b9187c444631a7887f18b80a284ffe490832830",
+  "readback_verified": true,
+  "unchanged_main_blob_entries": 1576,
+  "reservation": "1d5beeae6d1997384b3891d29290c8f5ff70f387",
+  "publication_method": "Authenticated GitHub Git-data API, non-forced update with expected-head lease",
+  "changed_files": [
+    {
+      "path": "INDEX.md",
+      "bytes": 158277,
+      "git_blob": "e1e421d22f96ced04143802bb758b5baa63f0ca6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 67190,
+      "git_blob": "ae30c99eae8d57681e66bd88f12b3678574f264c"
+    },
+    {
+      "path": "ai/DIGEST.md",
+      "bytes": 4051,
+      "git_blob": "1adbeb5904d9bf51df879ab2daa41ed755a60755"
+    },
+    {
+      "path": "ai/H5.md",
+      "bytes": 2316,
+      "git_blob": "ad07bb19295550b6374d675552a2fc54348f5234"
+    },
+    {
+      "path": "branches/H-sharp-exponent-capacity.md",
+      "bytes": 8112,
+      "git_blob": "d44a37a337412eca86f82e82b9ec2cbae7de6244"
+    },
+    {
+      "path": "claims.sql",
+      "bytes": 1083861,
+      "git_blob": "894d50cd00dbb9107848a23e7aab76ef1af97d67"
+    },
+    {
+      "path": "docs/data/sharp-exponent-capacity/balanced-splits.json",
+      "bytes": 49628,
+      "git_blob": "b3411bce623c6cb82e14eef34bc6e4cba362750b"
+    },
+    {
+      "path": "docs/data/sharp-exponent-capacity/balanced-verifier.json",
+      "bytes": 8264,
+      "git_blob": "2b6166ae8054f20e80f87004b6aeeed92ede7158"
+    },
+    {
+      "path": "docs/data/sharp-exponent-capacity/prime-sum-producer.json",
+      "bytes": 632,
+      "git_blob": "463322638dbf61bb96768f9a2f6db8d74361f3ff"
+    },
+    {
+      "path": "docs/data/sharp-exponent-capacity/prime-sum-verifier.json",
+      "bytes": 2456,
+      "git_blob": "bdd904e97f1ab8a60a2fa1d127cff661b5991a17"
+    },
+    {
+      "path": "docs/data/sharp-exponent-capacity/registration-heads.json",
+      "bytes": 3541,
+      "git_blob": "ba3b10fe46b617fbf899e57ac2cf038f743861e1"
+    },
+    {
+      "path": "docs/data/sharp-exponent-capacity/scalar-margins.json",
+      "bytes": 877,
+      "git_blob": "18e49764ae9acd7c37e0998f1ec488e2c7d2c4d9"
+    },
+    {
+      "path": "docs/data/sharp-exponent-capacity/verification.json",
+      "bytes": 10742,
+      "git_blob": "0646063446d636f6773d282cefc6105baedea231"
+    },
+    {
+      "path": "docs/research/H5-prime-sum-certificate-notes.md",
+      "bytes": 4317,
+      "git_blob": "ff02fb54faee364de8285950d56a79fbc400443f"
+    },
+    {
+      "path": "docs/research/H5-sharp-capacity-converse-referee.md",
+      "bytes": 9041,
+      "git_blob": "e07056798c9b23c10fe931504afb6c011e58d404"
+    },
+    {
+      "path": "docs/research/H5-sharp-capacity-handoff.md",
+      "bytes": 10388,
+      "git_blob": "b672be83431289919a4212b9aaabab40f0874481"
+    },
+    {
+      "path": "docs/research/H5-sharp-capacity-hostile-review.md",
+      "bytes": 11785,
+      "git_blob": "fbd1a91847b1a19a63f8e12ba43b8bdf25568941"
+    },
+    {
+      "path": "docs/research/H5-sharp-capacity-proof.md",
+      "bytes": 23414,
+      "git_blob": "5f2fa9593032754be95f67e6e5d9304b02ba0d36"
+    },
+    {
+      "path": "docs/research/H5-sharp-capacity-registration-audit.md",
+      "bytes": 4527,
+      "git_blob": "9e61a97e9d8bb44c00278fcb4e93c14395c24f3e"
+    },
+    {
+      "path": "docs/research/H5-sharp-capacity-source-audit.md",
+      "bytes": 5299,
+      "git_blob": "2b5d71fc2a06a6cac26530f50fadbbc48f12a5bc"
+    },
+    {
+      "path": "lean/SharpExponentCapacityDraft.lean",
+      "bytes": 1764,
+      "git_blob": "967bb8a9250f19e5a9cc256f980ff8da0ec523bf"
+    },
+    {
+      "path": "scripts/arithmetic/sharp_capacity_balanced.py",
+      "bytes": 6615,
+      "git_blob": "adbdd04d23a61059d552f934903abd32d2b1d689"
+    },
+    {
+      "path": "scripts/arithmetic/sharp_capacity_prime_sum.cpp",
+      "bytes": 4186,
+      "git_blob": "b95aab57144af23809ffc2854e5435860e3cf5cb"
+    },
+    {
+      "path": "scripts/arithmetic/sharp_capacity_scalars.py",
+      "bytes": 3217,
+      "git_blob": "05743ccaae0516e2d53270b626b36fe87c5423e3"
+    },
+    {
+      "path": "scripts/arithmetic/verify_balanced_capacity_splits.py",
+      "bytes": 15159,
+      "git_blob": "bc63c17020529043582bc30bc1193a3e77715b04"
+    },
+    {
+      "path": "scripts/arithmetic/verify_sharp_capacity.py",
+      "bytes": 9294,
+      "git_blob": "dcbd56104bf6e2645f7d9b94a06797b540482e67"
+    }
+  ],
+  "claim_statuses": {
+    "H5.8": "derived",
+    "H5.9": "computed",
+    "H5.10": "derived",
+    "H5.11": "derived",
+    "H5.12": "derived",
+    "H5.13": "computed"
+  },
+  "verification": "63 targeted checks passed; proof/review hash and independent replay agreement recorded in verification.json",
+  "scope": "This record verifies research commit 25c3d15125b4d7913026701ccb5c97427c9005ae. A later documentation commit may contain this record. No full-project test suite, Lean build, axiom audit, merge, or historical search replay is claimed."
+}

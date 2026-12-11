@@ -1,0 +1,60 @@
+{
+  "repository": "glorpware/brocard-problem",
+  "default_branch": "main",
+  "selected_base_sha": "1b9187c444631a7887f18b80a284ffe490832830",
+  "verified_base_tree_sha": "28983856e8e79864e2f0d87906ee303d082375ba",
+  "checkpoint_sha": "9ff7d030f19f49ae6f45a0e32c4eeac1e6b4a495",
+  "checkpoint_github_result": {
+    "status": 422,
+    "message": "No commit found for SHA"
+  },
+  "checkpoint_present_in_accessible_git_stores": false,
+  "checkpoint_ancestry": "not established; authorized default-branch fallback",
+  "observed_remote_branches": [
+    {
+      "name": "main",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/chatgpt-brown-packing-20261210",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/side-effective-signed-witness-exception",
+      "sha": "7d5d36ab889cff7386bb6451ead51a7611a04158"
+    },
+    {
+      "name": "research/side-exponent-capacity-sharpness",
+      "sha": "1d5beeae6d1997384b3891d29290c8f5ff70f387"
+    },
+    {
+      "name": "research/side-frey-two-isogeny-envelope",
+      "sha": "464b25442c56b6e78362c63ea80946c6b0db29aa"
+    },
+    {
+      "name": "research/side-frey-two-isogeny-optimality",
+      "sha": "614ff8436c2ed95ea9628db3b985e451a74e4844"
+    },
+    {
+      "name": "research/side-moving-prime-smooth-support",
+      "sha": "eae13d8d1bb3704c8b19f3f2a6dfb0df89e3e9ef"
+    },
+    {
+      "name": "research/side-pade-triple-cutoff",
+      "sha": "fc56701abc695a8014424282b025f48a627b82dd"
+    },
+    {
+      "name": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e"
+    },
+    {
+      "name": "research/side-uniform-sparse-support",
+      "sha": "0d7cd208be72679fe414c09480f531a65b20905f"
+    }
+  ],
+  "new_branch": "research/chatgpt-brown-packing-20261210-review2",
+  "new_branch_creation": "GitHub integration confirmed creation at selected base",
+  "delivery_transport": "GitHub Git-data API; expected-head ref update and readback required",
+  "selected_base_claim_count": 1296,
+  "selected_base_dependency_count": 1533
+}

@@ -20,8 +20,23 @@ from pathlib import Path
 from typing import TypedDict
 
 EXPONENTS = (
-    30, 36, 41, 66, 189, 201, 209, 276, 353, 408, 438, 534,
-    2208, 2816, 3168, 3189, 3912,
+    30,
+    36,
+    41,
+    66,
+    189,
+    201,
+    209,
+    276,
+    353,
+    408,
+    438,
+    534,
+    2208,
+    2816,
+    3168,
+    3189,
+    3912,
 )
 PASSING_CONTROLS = (41, 209)
 TSV_HEADER = (
@@ -53,9 +68,7 @@ def build() -> list[Certificate]:
         p = n + 1
         two_part = 1 << m
         assert two_part * two_part > p
-        proth_base = next(
-            a for a in range(2, 100) if pow(a, n // 2, p) == p - 1
-        )
+        proth_base = next(a for a in range(2, 100) if pow(a, n // 2, p) == p - 1)
         # This equality proves primality; no probable-prime routine is used.
         assert pow(proth_base, n // 2, p) == p - 1
         lucas_base = next(
@@ -75,7 +88,9 @@ def build() -> list[Certificate]:
         assert m + 2 < 13500
 
         # s_2(n)=2, hence e_2(n!/4)=n-4 and e_2 is 2 modulo 3.
-        assert m >= 6 and n.bit_count() == 2 and (n - 4) % 3 == 2
+        assert m >= 6
+        assert n.bit_count() == 2
+        assert (n - 4) % 3 == 2
         depth = m + 1
         assert n >= 24 * depth
         # AM-GM and 7**6 < 2**17 imply n! < 2**(n*(m+5/6)).

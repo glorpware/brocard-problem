@@ -1,0 +1,34 @@
+{
+  "capacity_gap_lower": {
+    "lower_scaled": 843207340452,
+    "scale": 1000000000000000,
+    "upper_scaled": 843207340453
+  },
+  "contradiction_margin_lower": {
+    "lower_scaled": 226680703623,
+    "scale": 1000000000000000,
+    "upper_scaled": 226680703624
+  },
+  "floor_error_upper": {
+    "lower_scaled": 548017232889,
+    "scale": 1000000000000000,
+    "upper_scaled": 548017232890
+  },
+  "gamma_upper": {
+    "lower_scaled": 577218165908286,
+    "scale": 1000000000000000,
+    "upper_scaled": 577218165908287
+  },
+  "passed": true,
+  "round_error_upper": {
+    "lower_scaled": 68496903939,
+    "scale": 1000000000000000,
+    "upper_scaled": 68496903940
+  },
+  "scope": "exact scalar margins only; finite prime prefix is a separate check",
+  "tail_error_upper": {
+    "lower_scaled": 936499903935,
+    "scale": 1000000000000000,
+    "upper_scaled": 936499903936
+  }
+}

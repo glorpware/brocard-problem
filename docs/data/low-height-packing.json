@@ -1,0 +1,304 @@
+{
+  "caps": [
+    "unit",
+    "polynomial4",
+    "binary1",
+    "binary2",
+    "binary4",
+    "dense"
+  ],
+  "n_max": 48,
+  "n_min": 4,
+  "root_sequence_sha256": "aa9e775a025770dc83c9008e965d6b0a966cce40036108aa32d239f3258dfaf4",
+  "scope": "Caps clamped at M-1; literal roots checked only through n=9. All integer comparisons exact.",
+  "selected_counts": {
+    "12": {
+      "binary1": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary2": {
+        "all": 10,
+        "exact": 1
+      },
+      "binary4": {
+        "all": 31,
+        "exact": 6
+      },
+      "dense": {
+        "all": 4,
+        "exact": 0
+      },
+      "polynomial4": {
+        "all": 0,
+        "exact": 0
+      },
+      "unit": {
+        "all": 0,
+        "exact": 0
+      }
+    },
+    "20": {
+      "binary1": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary2": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary4": {
+        "all": 255,
+        "exact": 35
+      },
+      "dense": {
+        "all": 19,
+        "exact": 1
+      },
+      "polynomial4": {
+        "all": 0,
+        "exact": 0
+      },
+      "unit": {
+        "all": 0,
+        "exact": 0
+      }
+    },
+    "30": {
+      "binary1": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary2": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary4": {
+        "all": 1023,
+        "exact": 170
+      },
+      "dense": {
+        "all": 33,
+        "exact": 4
+      },
+      "polynomial4": {
+        "all": 0,
+        "exact": 0
+      },
+      "unit": {
+        "all": 0,
+        "exact": 0
+      }
+    },
+    "4": {
+      "binary1": {
+        "all": 3,
+        "exact": 2
+      },
+      "binary2": {
+        "all": 3,
+        "exact": 2
+      },
+      "binary4": {
+        "all": 3,
+        "exact": 2
+      },
+      "dense": {
+        "all": 1,
+        "exact": 1
+      },
+      "polynomial4": {
+        "all": 3,
+        "exact": 2
+      },
+      "unit": {
+        "all": 1,
+        "exact": 1
+      }
+    },
+    "40": {
+      "binary1": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary2": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary4": {
+        "all": 4095,
+        "exact": 576
+      },
+      "dense": {
+        "all": 59,
+        "exact": 4
+      },
+      "polynomial4": {
+        "all": 0,
+        "exact": 0
+      },
+      "unit": {
+        "all": 0,
+        "exact": 0
+      }
+    },
+    "48": {
+      "binary1": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary2": {
+        "all": 0,
+        "exact": 0
+      },
+      "binary4": {
+        "all": 1422,
+        "exact": 191
+      },
+      "dense": {
+        "all": 187,
+        "exact": 26
+      },
+      "polynomial4": {
+        "all": 0,
+        "exact": 0
+      },
+      "unit": {
+        "all": 0,
+        "exact": 0
+      }
+    },
+    "5": {
+      "binary1": {
+        "all": 7,
+        "exact": 3
+      },
+      "binary2": {
+        "all": 7,
+        "exact": 3
+      },
+      "binary4": {
+        "all": 7,
+        "exact": 3
+      },
+      "dense": {
+        "all": 2,
+        "exact": 1
+      },
+      "polynomial4": {
+        "all": 7,
+        "exact": 3
+      },
+      "unit": {
+        "all": 1,
+        "exact": 1
+      }
+    },
+    "6": {
+      "binary1": {
+        "all": 4,
+        "exact": 2
+      },
+      "binary2": {
+        "all": 7,
+        "exact": 3
+      },
+      "binary4": {
+        "all": 7,
+        "exact": 3
+      },
+      "dense": {
+        "all": 2,
+        "exact": 2
+      },
+      "polynomial4": {
+        "all": 7,
+        "exact": 3
+      },
+      "unit": {
+        "all": 0,
+        "exact": 0
+      }
+    },
+    "7": {
+      "binary1": {
+        "all": 4,
+        "exact": 2
+      },
+      "binary2": {
+        "all": 15,
+        "exact": 5
+      },
+      "binary4": {
+        "all": 15,
+        "exact": 5
+      },
+      "dense": {
+        "all": 3,
+        "exact": 1
+      },
+      "polynomial4": {
+        "all": 15,
+        "exact": 5
+      },
+      "unit": {
+        "all": 1,
+        "exact": 1
+      }
+    },
+    "8": {
+      "binary1": {
+        "all": 1,
+        "exact": 0
+      },
+      "binary2": {
+        "all": 15,
+        "exact": 4
+      },
+      "binary4": {
+        "all": 15,
+        "exact": 4
+      },
+      "dense": {
+        "all": 4,
+        "exact": 1
+      },
+      "polynomial4": {
+        "all": 10,
+        "exact": 3
+      },
+      "unit": {
+        "all": 0,
+        "exact": 0
+      }
+    }
+  },
+  "stats": {
+    "canonical_roots": 182932,
+    "cap_cases": 270,
+    "distinct_exact_roots": 11221,
+    "eligible_prefixes": 4771,
+    "literal_moduli": 6,
+    "max_exact_multiplicity": 2,
+    "max_poly4_multiplicity": 2,
+    "maximum_group_size": 2,
+    "moduli": 45,
+    "multiroot_groups": 31,
+    "nonempty_groups": 24416,
+    "pair_product_groups": 31,
+    "repeated_exact_roots": 132,
+    "valuation_tests": 80382,
+    "window_cases": 1038
+  },
+  "synthetic_odd_group": {
+    "A": 128,
+    "M": 13440,
+    "diameter_squared": 1638400,
+    "gram_only_false_positive_diameter": 512,
+    "roots": [
+      0,
+      384,
+      1280
+    ]
+  }
+}

@@ -7,6 +7,11 @@ review on 2026-12-09. No person has checked them. Each file name starts with its
 group. The exact command is in the linked page; larger inputs are outside Git and listed
 in [`assets.json`](../../assets.json).
 
+OpenAI Codex (`gpt-6.2-astra`) reproduced the A10 Chebotarev report with the
+[documented command](../../branches/A-chebotarev-window.md). The source hash identifies
+the maintained verifier. All 3,292 witness rows and the exact scalar results agree
+with the integration snapshot at `8e143ce`.
+
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
 | [D3-minor-arithmetic.json](D3-minor-arithmetic.json) | D3.16 | Binomial convolution and ODE; Bareiss minors and rational RREF | [135 maximal-order triples and prime-support tests](../research/D3-multicolumn-minors.md#4-exact-finite-experiment-and-smoothness-obstruction-d316) |

@@ -96,7 +96,7 @@ def evidence() -> dict[str, Any]:
             exponent = 3 + 2 ** (depth - 2 if sign > 0 else 2 * depth - 2)
             coefficient = 26 if sign > 0 else 28
             value = coefficient * 3**exponent
-            blocks = small_factorization(coefficient) + [(3, exponent)]
+            blocks = [*small_factorization(coefficient), (3, exponent)]
             assert prod(p**e for p, e in blocks) == value
             assert all(e % 3 != 0 for _, e in blocks)
             divisor = divisor_from_blocks(blocks)
@@ -104,7 +104,8 @@ def evidence() -> dict[str, Any]:
             residue = lift(value, divisor, depth)
             assert residue == (sign * 3) % modulus
             distance = min(residue, modulus - residue)
-            assert distance == 3 and 7 * distance**6 <= 8 * value
+            assert distance == 3
+            assert 7 * distance**6 <= 8 * value
             families.append(
                 {
                     "sign": sign,
@@ -126,13 +127,17 @@ def evidence() -> dict[str, Any]:
         value = cubic_product(sign * 3) + modulus
         blocks = small_factorization(value)
         assert divisor_from_blocks(blocks) == divisor
-        assert len(blocks) == 2 and blocks[0][0] == 2
+        assert len(blocks) == 2
+        assert blocks[0][0] == 2
         assert all(e % 3 != 0 for _, e in blocks)
         prime, exponent = blocks[1]
-        assert prime % 3 == 1 and exponent == 1 and value // divisor == prime
+        assert prime % 3 == 1
+        assert exponent == 1
+        assert value // divisor == prime
         residue = lift(value, divisor, depth)
         distance = min(residue, modulus - residue)
-        assert distance == 3 and residue == (sign * 3) % modulus
+        assert distance == 3
+        assert residue == (sign * 3) % modulus
         assert 7 * distance**6 <= 8 * value
         assert 7 * modulus**6 > 512 * value
         assert cubic_product(sign * distance) != value
@@ -154,7 +159,8 @@ def evidence() -> dict[str, Any]:
     modulus = divisor**depth
     residue = lift(value, divisor, depth)
     distance = min(residue, modulus - residue)
-    assert modulus > value and 7 * distance**6 > 8 * value
+    assert modulus > value
+    assert 7 * distance**6 > 8 * value
     assert divisor**12 == value - cubic_product(-3)
     output["near_threshold_transition"] = {
         "N": value,

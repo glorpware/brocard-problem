@@ -8,8 +8,7 @@ reconstruction. All results below are unconditional (ordinary abc is not
 used). N4.38's elementary CRT lemma passed an independent AI hostile review
 on 2026-12-10; N4.36, N4.37 and N4.39 still await that review. The review
 does not certify their analytic inputs or N4.25's full character construction.
-N4.40 is reproducible finite evidence; N4.41 is an unbuilt Lean
-draft. No novelty or resolution of the Brocard conjecture is asserted.
+N4.40 is reproducible finite evidence. Lean checks the small-side inequality in N4.41.
 
 ## N4.36 Reciprocity rank and self-orthogonal kernel projection
 
@@ -410,7 +409,7 @@ cmp /tmp/character-core-crt.csv docs/computations/character-core-crt.csv
 python3 -m pytest -q tests/test_character_core_crt.py
 ~~~
 
-### N4.41 Auxiliary Lean draft
+### N4.41 Small-side inequality in Lean
 
 Plain statement: [CharacterCoreCRT.lean](../lean/Brocard/Side/CharacterCoreCRT.lean)
 states the natural-number inequality used in (4):
@@ -418,8 +417,8 @@ $uv<m^2$ implies $u<m$ or $v<m$.
 If both factors were at least $m$, their product would be at least
 $m^2$. The relevant multiplication monotonicity is documented in
 [Init.Data.Nat.Basic](https://leanprover-community.github.io/mathlib4_docs/Init/Data/Nat/Basic.html).
-The source has not been built or axiom-audited, and does not formalize
-the CRT, the character matrices, or the analytic theorems.
+The declaration passed the pinned project build and axiom audit.
+The CRT, character matrices and analytic theorems have separate arguments.
 
 Proof idea: If both factors were at least m, their product would be at least m² by monotonicity.
 

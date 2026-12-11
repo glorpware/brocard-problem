@@ -7,6 +7,7 @@ computes gcds with the Euclidean algorithm. It imports no research implementatio
 and does not use a prime sieve, Legendre's formula, Newton iteration, or math.gcd.
 """
 
+# --- Imports --- #
 from __future__ import annotations
 
 import argparse
@@ -14,13 +15,17 @@ import json
 import sys
 from functools import cache
 
+# --- Helpers --- #
 
+
+################################################################
 def _euclidean_gcd(left: int, right: int) -> int:
     while right:
         left, right = right, left % right
     return left
 
 
+################################################################
 @cache
 def _factorial_profile(n: int) -> tuple[int, tuple[tuple[int, int], ...]]:
     factorial = 1
@@ -39,6 +44,7 @@ def _factorial_profile(n: int) -> tuple[int, tuple[tuple[int, int], ...]]:
     return factorial, tuple(sorted(valuations.items()))
 
 
+################################################################
 def _integer_root(integer: int, degree: int) -> int:
     lower = 0
     upper = 1 << ((integer.bit_length() + degree - 1) // degree)
@@ -51,9 +57,8 @@ def _integer_root(integer: int, degree: int) -> int:
     return lower
 
 
-def construction(
-    n: int, k: int, gamma_num: int, gamma_den: int
-) -> dict[str, int]:
+################################################################
+def construction(n: int, k: int, gamma_num: int, gamma_den: int) -> dict[str, int]:
     """Return both exact rounded constructions for 0 <= gamma_num/gamma_den <= 1.
 
     The returned rational parameter is in lowest terms. The factorial index and
@@ -103,6 +108,10 @@ def construction(
     }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Print one construction as an exact integer JSON object."""
     parser = argparse.ArgumentParser(description=__doc__)

@@ -1,0 +1,47 @@
+{
+  "assignments": {
+    "distinct_product_pairs": 26786,
+    "moduli": 127,
+    "signed_root_range_max": 64,
+    "signed_root_range_min": -64
+  },
+  "factorial_boundaries": {
+    "collision_core": 5,
+    "collision_indices": [
+      5,
+      7
+    ],
+    "known_indices": [
+      4,
+      5,
+      7
+    ],
+    "margin_cases": 99937,
+    "margin_range": [
+      64,
+      100000
+    ]
+  },
+  "polynomial_traps": {
+    "four_dyadic_unit_root_cases": 10,
+    "high_valuation_cases_by_prime": {
+      "2": 8,
+      "3": 12,
+      "5": 8,
+      "7": 286
+    },
+    "local_integer_range": [
+      -500,
+      500
+    ],
+    "local_polynomial": "(2x-1)^2(3x+1)",
+    "pure_square_congruences": 24
+  },
+  "scope": "finite diagnostics; no extension of the Brown search range",
+  "square_gcd": {
+    "integral_ratios": 651,
+    "positive_root_max": 200,
+    "positive_root_min": 1,
+    "signed_pairs": 2604
+  }
+}

@@ -593,7 +593,7 @@ the nonnegative multiplicative mean-value formula. This
 estimate concerns prime survivors, hence also bounds full
 local survivors, not individual least witnesses.
 
-### A10.86 Algebraic norm identities (Lean draft)
+### A10.86 Algebraic norm identities
 
 Plain statement: for every integer $c$,
 $(c-1)^2-(c^2-1)=-2(c-1)$ and
@@ -604,7 +604,7 @@ norm computations used to remove large ramified primes in
 A10.74; the Artin-map argument is not formalized by the lemma.
 Lean: lean/Brocard/Arithmetic/ShiftNeighborNorm.lean,
 declaration Brocard.ShiftNeighborNorm.neighbor_norm.
-The source is an unbuilt draft.
+The declaration passed the pinned project build and axiom audit.
 
 ## Open directions after this continuation
 

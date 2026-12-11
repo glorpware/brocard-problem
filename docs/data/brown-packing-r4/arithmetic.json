@@ -1,0 +1,64 @@
+{
+  "factorial": {
+    "encoded_row_collisions": [
+      {
+        "N": 4,
+        "i": 5,
+        "j": 7,
+        "u": 5,
+        "v": 35
+      },
+      {
+        "N": 4,
+        "i": 5,
+        "j": 7,
+        "u": -6,
+        "v": -36
+      },
+      {
+        "N": 5,
+        "i": 5,
+        "j": 7,
+        "u": 5,
+        "v": 35
+      },
+      {
+        "N": 5,
+        "i": 5,
+        "j": 7,
+        "u": -6,
+        "v": -36
+      }
+    ],
+    "given_examples": [
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        7,
+        71
+      ]
+    ],
+    "same_index_complement_cases": 7,
+    "signed_pair_baseline_cases": 16,
+    "signed_pair_sha256": "7a024ea63d794ff0d055679b889a143973ea3d7a56e5e9339504f0135a527a19"
+  },
+  "polynomial_cases": 4215,
+  "polynomial_root_box": [
+    -200,
+    200
+  ],
+  "polynomial_sha256": "7bc5a9ef092a1781be3d61e8ea536481bbfbc2f6e3bd6062e4a04d82566cf21a",
+  "purpose": "Identity regression only; no Brown-number search coverage claimed.",
+  "schema": "brown-arithmetic-finite-replay-v1",
+  "status": "all assertions passed",
+  "zero_product_ratios": [
+    -3,
+    3
+  ]
+}

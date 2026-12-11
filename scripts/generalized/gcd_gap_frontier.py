@@ -10,6 +10,7 @@ are descriptive floating-point values, not numerical tests of the abc conjecture
 The reference module independently computes factorials, valuations, roots and gcds.
 """
 
+# --- Imports --- #
 from __future__ import annotations
 
 import argparse
@@ -22,6 +23,11 @@ from functools import cache
 from pathlib import Path
 
 from gcd_gap_reference import construction as reference_construction
+
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
 GAMMAS = ((0, 1), (1, 4), (1, 2), (3, 4), (1, 1))
 EXPONENTS = (2, 3, 4, 5, 8)
@@ -43,6 +49,10 @@ FIELDS = (
 )
 
 
+# --- Helpers --- #
+
+
+################################################################
 @cache
 def factorial_data(n: int) -> tuple[int, tuple[tuple[int, int], ...]]:
     """Return n! and its prime valuations by a sieve and Legendre's formula."""
@@ -62,6 +72,7 @@ def factorial_data(n: int) -> tuple[int, tuple[tuple[int, int], ...]]:
     return math.factorial(n), tuple(valuations)
 
 
+################################################################
 def integer_root(value: int, exponent: int) -> int:
     """Return the floor of the positive kth root by descending integer Newton."""
     if value < 1 or exponent < 2:
@@ -76,6 +87,7 @@ def integer_root(value: int, exponent: int) -> int:
         root = next_root
 
 
+################################################################
 def construction(n: int, k: int, gamma_num: int, gamma_den: int) -> dict[str, int]:
     """Construct the first powers on either side on the h-multiple lattice."""
     if any(type(value) is not int for value in (n, k, gamma_num, gamma_den)):
@@ -110,6 +122,10 @@ def construction(n: int, k: int, gamma_num: int, gamma_den: int) -> dict[str, in
     }
 
 
+# --- Verification --- #
+
+
+################################################################
 def certify(row: dict[str, int]) -> None:
     """Check divisibility, strict brackets and both integer rounding bounds."""
     factorial, h, k = row["factorial"], row["h"], row["k"]
@@ -130,6 +146,7 @@ def certify(row: dict[str, int]) -> None:
         assert gap**k <= constant**k * h**k * factorial ** (k - 1)
 
 
+################################################################
 def canonical_row(row: dict[str, int]) -> bytes:
     """Serialize all exact integers in a fixed order, without decimal-size limits."""
     return ("|".join(format(row[field], "x") for field in FIELDS) + "\n").encode(
@@ -137,6 +154,7 @@ def canonical_row(row: dict[str, int]) -> bytes:
     )
 
 
+################################################################
 def descriptive_row(row: dict[str, int], digest: str) -> dict[str, int | float | str]:
     """Return readable logarithmic diagnostics after exact verification."""
     scale = math.log(row["factorial"])
@@ -162,6 +180,7 @@ def descriptive_row(row: dict[str, int], digest: str) -> dict[str, int | float |
     return result
 
 
+################################################################
 def exhaustive_root_check() -> int:
     """Compare Newton against direct enumeration on a small, complete domain."""
     checked = 0
@@ -175,6 +194,10 @@ def exhaustive_root_check() -> int:
     return checked
 
 
+# --- Computation --- #
+
+
+################################################################
 def run(indices: list[int], output: Path) -> dict[str, object]:
     """Compare independent methods, certify exact identities, and write evidence."""
     output.mkdir(parents=True, exist_ok=True)
@@ -243,6 +266,10 @@ def run(indices: list[int], output: Path) -> dict[str, object]:
     return summary
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> int:
     """Parse a reproducible finite range and print the compact exact result."""
     parser = argparse.ArgumentParser(description=__doc__)

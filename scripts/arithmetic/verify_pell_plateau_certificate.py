@@ -55,9 +55,7 @@ def reduced_forms(discriminant: int) -> dict[tuple[int, int], tuple[int, int]]:
                 continue
             digit = (middle + root) // (2 * leading)
             next_middle = 2 * leading * digit - middle
-            next_leading = (discriminant - next_middle * next_middle) // (
-                4 * leading
-            )
+            next_leading = (discriminant - next_middle * next_middle) // (4 * leading)
             successor[leading, middle] = next_leading, next_middle
     require(bool(successor), "no reduced forms found")
     require(
@@ -248,8 +246,7 @@ def verify_index(record: dict[str, Any], classes: dict[str, int]) -> dict[str, A
         scalar_orders[prime] = order
     divisor = lcm(*scalar_orders.values())
     exact_joint = all(
-        prime in scalar_orders or exponent == 0
-        for prime, exponent in ((2, u), (3, v))
+        prime in scalar_orders or exponent == 0 for prime, exponent in ((2, u), (3, v))
     )
     require(
         integer(record["certified_divisor"], "divisor") == divisor,
@@ -323,8 +320,7 @@ def corruption_checks(payload: dict[str, Any]) -> list[str]:
             break
     require("reordered_cycle" in rejected, "missing nontrivial cycle for regression")
     classes = {
-        key: record["narrow_class_number"]
-        for key, record in payload["orders"].items()
+        key: record["narrow_class_number"] for key, record in payload["orders"].items()
     }
     for name, n in (("wrong_height_bound", 13), ("invalid_ramified_shortcut", 12)):
         altered = deepcopy(next(row for row in payload["indices"] if row["n"] == n))

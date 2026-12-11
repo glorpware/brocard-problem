@@ -17,34 +17,47 @@ For an interval of length $N$ and block size $b$, the stride is
 $b\lceil N/(8b)\rceil$. Every interior split is therefore a block
 boundary. Each worker starts with the absolute phase of the interval.
 The first and last endpoints and adjacency are asserted explicitly.
-The process pool returns lists in interval order.
+Keep the eight logical shards for reproducing the report. The pool runs at most four workers and returns lists in interval order.
 
 ```python
 """Run the unmodified verifier on contiguous shards, retaining its report format."""
+
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path.cwd()/'scripts/variants'))
+
+sys.path.insert(0, str(Path.cwd() / "scripts/variants"))
 import verify_multistep_even_products as audit
-scan=audit.interval_survivors
+
+scan = audit.interval_survivors
+
 
 def work(args):
     return scan(*args)
 
+
 def split(start, stop, tables, block_size):
-    if stop-start<1000000000:
+    if stop - start < 1000000000:
         return scan(start, stop, tables, block_size)
-    stride=((stop-start+8*block_size-1)//(8*block_size))*block_size
-    shards=[(a,min(stop,a+stride),tables,block_size) for a in range(start,stop,stride)]
-    assert shards[0][0]==start and shards[-1][1]==stop
-    assert all(x[1]==y[0] for x,y in zip(shards,shards[1:]))
-    answer=[x for part in pool.map(work,shards) for x in part]
-    print(f"Verified [{start},{stop}) over {len(shards)} disjoint partitions",flush=True)
+    stride = ((stop - start + 8 * block_size - 1) // (8 * block_size)) * block_size
+    shards = [
+        (a, min(stop, a + stride), tables, block_size)
+        for a in range(start, stop, stride)
+    ]
+    assert shards[0][0] == start and shards[-1][1] == stop
+    assert all(x[1] == y[0] for x, y in zip(shards, shards[1:]))
+    answer = [x for part in pool.map(work, shards) for x in part]
+    print(
+        f"Verified [{start},{stop}) over {len(shards)} disjoint partitions", flush=True
+    )
     return answer
 
-if __name__=='__main__':
-    with ProcessPoolExecutor(max_workers=8,mp_context=__import__("multiprocessing").get_context("spawn")) as pool:
-        audit.interval_survivors=split
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor(
+        max_workers=4, mp_context=__import__("multiprocessing").get_context("spawn")
+    ) as pool:
+        audit.interval_survivors = split
         sys.exit(audit.main())
 ```
 

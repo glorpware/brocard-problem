@@ -76,9 +76,12 @@ not change. Its SHA-256 is
 ```sh
 python3 scripts/restore_db.py
 uv sync
+work=$(mktemp -d)
 uv run python scripts/arithmetic/chebotarev_window.py --compare-independent \
-  --rows docs/data/a10-chebotarev-witnesses.csv \
-  --output docs/data/a10-chebotarev-window.json
+  --rows "$work/witnesses.csv" \
+  --output "$work/report.json"
+cmp docs/data/a10-chebotarev-witnesses.csv "$work/witnesses.csv"
+cmp docs/data/a10-chebotarev-window.json "$work/report.json"
 uv run pytest
 uv run ruff check
 uv run mypy

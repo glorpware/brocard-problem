@@ -41,14 +41,16 @@ def gram_schmidt(
     for i, row in enumerate(rows):
         vector = [Fraction(value) for value in row]
         for j in range(i):
-            projection = sum(
-                (x * y for x, y in zip(row, orthogonal[j], strict=True)),
-                Fraction(0),
-            ) / lengths[j]
+            projection = (
+                sum(
+                    (x * y for x, y in zip(row, orthogonal[j], strict=True)),
+                    Fraction(0),
+                )
+                / lengths[j]
+            )
             coefficients[i][j] = projection
             vector = [
-                x - projection * y
-                for x, y in zip(vector, orthogonal[j], strict=True)
+                x - projection * y for x, y in zip(vector, orthogonal[j], strict=True)
             ]
         norm = sum((x * x for x in vector), Fraction(0))
         if norm <= 0:
@@ -58,9 +60,7 @@ def gram_schmidt(
     return coefficients, lengths
 
 
-def reduce_basis(
-    original: list[list[int]], max_steps: int = 100000
-) -> list[list[int]]:
+def reduce_basis(original: list[list[int]], max_steps: int = 100000) -> list[list[int]]:
     """Run deterministic exact LLL with delta=3/4 and ties toward +infinity."""
     rows = [list(row) for row in original]
     coefficients, lengths = gram_schmidt(rows)
@@ -77,13 +77,13 @@ def reduce_basis(
             )
             if nearest:
                 rows[k] = [
-                    x - nearest * y
-                    for x, y in zip(rows[k], rows[j], strict=True)
+                    x - nearest * y for x, y in zip(rows[k], rows[j], strict=True)
                 ]
                 coefficients, lengths = gram_schmidt(rows)
-        if lengths[k] >= (
-            Fraction(3, 4) - coefficients[k][k - 1] ** 2
-        ) * lengths[k - 1]:
+        if (
+            lengths[k]
+            >= (Fraction(3, 4) - coefficients[k][k - 1] ** 2) * lengths[k - 1]
+        ):
             k += 1
         else:
             rows[k], rows[k - 1] = rows[k - 1], rows[k]

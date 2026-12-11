@@ -1,0 +1,137 @@
+{
+  "checked_utc": "2026-12-10 22:51:25 UTC",
+  "branches": [
+    {
+      "name": "main",
+      "head": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/chatgpt-brown-packing-20261210-r2",
+      "head": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/chatgpt-brown-packing-20261210-r3",
+      "head": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/chatgpt-brown-packing-20261210-r4",
+      "head": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/chatgpt-brown-packing-20261210-review2",
+      "head": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/chatgpt-brown-packing-20261210",
+      "head": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "name": "research/side-effective-signed-witness-exception",
+      "head": "7d5d36ab889cff7386bb6451ead51a7611a04158"
+    },
+    {
+      "name": "research/side-exponent-capacity-sharpness",
+      "head": "70ec5f776891ada854228489660efbba706191c8"
+    },
+    {
+      "name": "research/side-frey-two-isogeny-envelope",
+      "head": "464b25442c56b6e78362c63ea80946c6b0db29aa"
+    },
+    {
+      "name": "research/side-frey-two-isogeny-optimality",
+      "head": "614ff8436c2ed95ea9628db3b985e451a74e4844"
+    },
+    {
+      "name": "research/side-moving-prime-smooth-support",
+      "head": "eae13d8d1bb3704c8b19f3f2a6dfb0df89e3e9ef"
+    },
+    {
+      "name": "research/side-pade-triple-cutoff",
+      "head": "fc56701abc695a8014424282b025f48a627b82dd"
+    },
+    {
+      "name": "research/side-pell-exact-dilation-spectrum",
+      "head": "efdefa4ed31b2f65324732505956802675615c9e"
+    },
+    {
+      "name": "research/side-uniform-sparse-support",
+      "head": "0d7cd208be72679fe414c09480f531a65b20905f"
+    }
+  ],
+  "claim_checks": [
+    {
+      "branch": "research/chatgpt-brown-packing-20261210",
+      "head": "1b9187c444631a7887f18b80a284ffe490832830",
+      "claim_count": 1296,
+      "A10_max": 96,
+      "collision": []
+    },
+    {
+      "branch": "research/side-effective-signed-witness-exception",
+      "head": "7d5d36ab889cff7386bb6451ead51a7611a04158",
+      "claim_count": 1296,
+      "A10_max": 96,
+      "collision": []
+    },
+    {
+      "branch": "research/side-exponent-capacity-sharpness",
+      "head": "70ec5f776891ada854228489660efbba706191c8",
+      "claim_count": 1302,
+      "A10_max": 96,
+      "collision": []
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "head": "464b25442c56b6e78362c63ea80946c6b0db29aa",
+      "claim_count": 1301,
+      "A10_max": 96,
+      "collision": []
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "head": "614ff8436c2ed95ea9628db3b985e451a74e4844",
+      "claim_count": 1301,
+      "A10_max": 96,
+      "collision": []
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "head": "eae13d8d1bb3704c8b19f3f2a6dfb0df89e3e9ef",
+      "claim_count": 1305,
+      "A10_max": 96,
+      "collision": []
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "head": "fc56701abc695a8014424282b025f48a627b82dd",
+      "claim_count": 1299,
+      "A10_max": 96,
+      "collision": []
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "head": "efdefa4ed31b2f65324732505956802675615c9e",
+      "claim_count": 1302,
+      "A10_max": 96,
+      "collision": []
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "head": "0d7cd208be72679fe414c09480f531a65b20905f",
+      "claim_count": 1303,
+      "A10_max": 96,
+      "collision": []
+    }
+  ],
+  "proposed_ids": [
+    "A10.97",
+    "A10.98",
+    "A10.99",
+    "A10.100",
+    "A10.101",
+    "A10.102",
+    "A10.103",
+    "A10.104"
+  ],
+  "result": "all IDs free on all current unique heads"
+}

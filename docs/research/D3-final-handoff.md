@@ -1,5 +1,7 @@
 # D3 research closeout and handoff
 
+This handoff records the status at the close of the Padé investigation. C5.17 subsequently settled D3.1’s numerical counting target with a cubic-logarithmic bound. The Padé-specific estimates retain the evidence status recorded below. [Current counting proof](../../branches/C-brown-index-count.md)
+
 Date: 2026-12-10. Dedicated branch:
 research/D3-pade-local-nonvanishing.
 Scope: finish and preserve the D3 exploration, not merge into main.

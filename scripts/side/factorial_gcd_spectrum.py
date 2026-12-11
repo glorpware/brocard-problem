@@ -19,6 +19,7 @@ Run from any directory, for example::
         docs/computations/N4-factorial-gcd-spectrum.json
 """
 
+# --- Imports --- #
 import argparse
 import hashlib
 import json
@@ -29,7 +30,16 @@ from math import factorial, gcd, isqrt, prod
 from pathlib import Path
 from typing import Any
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+
+# --- Helpers --- #
+
+
+################################################################
 def prime_sieve(limit: int) -> list[int]:
     """Return the primes at most limit by the sieve of Eratosthenes."""
     flags = bytearray(b"\1") * (limit + 1)
@@ -43,6 +53,7 @@ def prime_sieve(limit: int) -> list[int]:
     return [p for p in range(2, limit + 1) if flags[p]]
 
 
+################################################################
 def trial_factor(value: int) -> dict[int, int]:
     """Factor a positive integer by trial division, with no prime-table input."""
     if value < 1:
@@ -59,6 +70,7 @@ def trial_factor(value: int) -> dict[int, int]:
     return factors
 
 
+################################################################
 def factorial_exponents(n: int) -> dict[int, int]:
     """Compute the prime exponents of n! using Legendre's floor sum."""
     result: dict[int, int] = {}
@@ -71,10 +83,12 @@ def factorial_exponents(n: int) -> dict[int, int]:
     return result
 
 
+################################################################
 def divisors(factors: dict[int, int]) -> Iterator[int]:
     """Generate all positive divisors once, with no sortedness guarantee."""
     items = list(factors.items())
 
+    ################################################################
     def visit(index: int, value: int) -> Iterator[int]:
         if index == len(items):
             yield value
@@ -87,6 +101,7 @@ def divisors(factors: dict[int, int]) -> Iterator[int]:
     yield from visit(0, 1)
 
 
+################################################################
 def spectrum_by_factor_pairs(n: int) -> dict[int, int]:
     """Enumerate every u < v with uv=n!/4 and compute gcd(u+v,v-u)."""
     if n < 4:
@@ -102,6 +117,7 @@ def spectrum_by_factor_pairs(n: int) -> dict[int, int]:
     return dict(counts)
 
 
+################################################################
 def spectrum_by_valuation_dp(n: int) -> dict[int, int]:
     """Count ordered divisor allocations prime by prime, then forget order.
 
@@ -130,6 +146,7 @@ def spectrum_by_valuation_dp(n: int) -> dict[int, int]:
     return {g: count // 2 for g, count in result.items()}
 
 
+################################################################
 def quotient_count_exponent(
     exponents: dict[int, int], gcd_factors: dict[int, int]
 ) -> int:
@@ -153,6 +170,7 @@ def quotient_count_exponent(
     return remaining_primes - 1
 
 
+################################################################
 def spectrum_by_quotient_formula(n: int) -> dict[int, int]:
     """Apply the primitive-quotient formula to every possible square divisor."""
     exponents = factorial_exponents(n)
@@ -164,6 +182,7 @@ def spectrum_by_quotient_formula(n: int) -> dict[int, int]:
     return result
 
 
+################################################################
 def spectrum_by_squares(n: int) -> dict[int, int]:
     """Check m²-n! directly for every possible m, for very small n only.
 
@@ -180,6 +199,7 @@ def spectrum_by_squares(n: int) -> dict[int, int]:
     return dict(counts)
 
 
+################################################################
 def small_gcd_table(n: int, primes: list[int]) -> list[int]:
     """Return the N4.2 predicted count exponents for g=1,...,n.
 
@@ -196,6 +216,7 @@ def small_gcd_table(n: int, primes: list[int]) -> list[int]:
     return table
 
 
+################################################################
 def canonical_digest(spectra: list[tuple[int, dict[int, int]]]) -> str:
     """Hash canonical ASCII n,g,count records, sorted by n then g."""
     digest = hashlib.sha256()
@@ -205,6 +226,7 @@ def canonical_digest(spectra: list[tuple[int, dict[int, int]]]) -> str:
     return digest.hexdigest()
 
 
+################################################################
 def verify_full_spectra(through: int) -> dict[str, Any]:
     """Compare complete distributions from three exact algorithms."""
     spectra: list[tuple[int, dict[int, int]]] = []
@@ -246,6 +268,7 @@ def verify_full_spectra(through: int) -> dict[str, Any]:
     }
 
 
+################################################################
 def verify_small_gcds(through: int) -> dict[str, Any]:
     """Check all g<=n, including boundary failures and exponent agreement."""
     if through < 12:
@@ -325,6 +348,7 @@ def verify_small_gcds(through: int) -> dict[str, Any]:
     }
 
 
+################################################################
 def verify_quadratic_gcds(through: int) -> dict[str, Any]:
     """Compare quotient counts and an independent sieve up to n²/25.
 
@@ -399,6 +423,7 @@ def verify_quadratic_gcds(through: int) -> dict[str, Any]:
     }
 
 
+################################################################
 def verify_sharpness(prime_through: int) -> dict[str, Any]:
     """Check prime-square counterexamples to extending the quadratic constant.
 
@@ -446,6 +471,10 @@ def verify_sharpness(prime_through: int) -> dict[str, Any]:
     }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Run both exact comparisons and write a reproducible JSON report."""
     parser = argparse.ArgumentParser(description=__doc__)

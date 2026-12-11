@@ -1,0 +1,238 @@
+{
+  "conductor_budget": {
+    "A": "trial factorization of each radicand; combine exponents for the product",
+    "A_sha256": "32516bf5abbaae71aac95ecc2478d63ec1ad4c68d6477b17a4161c367223e1f9",
+    "B": "direct square-divisor removal on both radicands and their full product; SPF support for R",
+    "B_sha256": "32516bf5abbaae71aac95ecc2478d63ec1ad4c68d6477b17a4161c367223e1f9",
+    "D_le_W_le_64S_le_8f": true,
+    "W_equals_D_at_every_even_offset": true,
+    "even_offsets": 10000,
+    "first_max_weight_row": [
+      -7,
+      -8,
+      -24,
+      12,
+      192,
+      3,
+      3,
+      24
+    ],
+    "includes_positive_specials": true,
+    "magnitude_max": 10000,
+    "magnitude_min": 2,
+    "max_W_over_64S": "1",
+    "max_W_over_D": "64",
+    "nonspecial_signed_offsets": 19800,
+    "row_columns": [
+      "c",
+      "D_a",
+      "D_b",
+      "D",
+      "W",
+      "R",
+      "S",
+      "f"
+    ],
+    "signed_offsets": 19998
+  },
+  "epsilon_one_eighth_budgets": {
+    "4theta": "1/10240",
+    "Y0_base_factor_10_over_theta": "409600",
+    "Y0_outer_exponent_4_over_kappa": "20480",
+    "delta": "1/163840",
+    "delta_over_epsilon": "1/20480",
+    "divisor_bound_inner_exponent_1_over_delta": "163840",
+    "epsilon": "1/8",
+    "kappa": "1/5120",
+    "minimal_possible_integer_exception_offset": 184321,
+    "not_evaluated": [
+      "analytic A_epsilon",
+      "B_delta",
+      "Y0",
+      "Q_epsilon",
+      "final witness constant"
+    ],
+    "r": 8,
+    "remaining_positive_exponent": "1/20480",
+    "scope": "Rational budgets only; the exception restrictions assume the stated L-value inequalities.",
+    "sigma": "8/9",
+    "small_euler_factor_checks": {
+      "dyadic_cubed_comparison": [
+        27,
+        32
+      ],
+      "large_prime_factor_upper": "49/25 < 2",
+      "prime17_power_comparison": [
+        289,
+        216
+      ],
+      "six_small_prime_product_bound": 244140625
+    },
+    "strict_2_log_phi_lower_used": "12/13 > 9/10",
+    "strict_weak_exception_D_lower": 135895449600,
+    "theta": "1/40960",
+    "universal_prefactor_square_comparison": [
+      128,
+      144
+    ],
+    "weak_exception_B_9_over_theta": 368640
+  },
+  "false_primitive_witness_controls": {
+    "control_count": 43,
+    "minimal_absolute_radius": [
+      -8,
+      3,
+      -9,
+      -7,
+      -1,
+      -7,
+      -4,
+      -7,
+      0,
+      -1,
+      168
+    ],
+    "minimal_positive_c": [
+      19,
+      3,
+      18,
+      20,
+      2,
+      5,
+      8,
+      5,
+      0,
+      -1,
+      120
+    ],
+    "nonspecial_offsets_examined": 469,
+    "row_columns": [
+      "c",
+      "q",
+      "a",
+      "b",
+      "sf_a",
+      "sf_b",
+      "D_a",
+      "D_b",
+      "raw_a",
+      "raw_b",
+      "enlarged_f"
+    ],
+    "row_sha256": "4d4eb2000e78d2b5ccbee8bbdb664e732207a583a29882c5af24a0f845aead0b"
+  },
+  "fundamental_prime_units": {
+    "agreement": true,
+    "delta_over_four_plus_one_square_iff_companion_squarefree": true,
+    "methods": [
+      "continued fractions",
+      "exhaustive smaller positive y with integer square test"
+    ],
+    "row_sha256": "81d89c3d5c630aeec4daeb54bd8e8de528a339c2d090e83b06c39321fa4a739e",
+    "squarefree_companion_count": 7192
+  },
+  "local_companion_audit": {
+    "eligible_prime_count": 1214,
+    "max_modulus": 44123,
+    "raw_witnesses": 866,
+    "root_lifting_all_excluded": true,
+    "row_sha256": "215c73e897ed745b57065b434c3ff7671f5c4be7a225b68c98e37025927cf5dc",
+    "squarefactor_witnesses": 348,
+    "stronger_n_at_least_p_margin_and_p7_control": true
+  },
+  "pell_methods": {
+    "A": "continued-fraction fundamental units and exact integer unit recurrence",
+    "A_sha256": "f58fba5116cfa11fad99220e0e94898f3ac4e06b2d711b527468a57ee0b29c67",
+    "B": "every integer c in range; test c*c-1=d*y*y with isqrt",
+    "B_sha256": "f58fba5116cfa11fad99220e0e94898f3ac4e06b2d711b527468a57ee0b29c67",
+    "count_sha256": "786d780ea026b3eae543b6edc9e932b322f91171f38b28fe25ba7dec52c4a835",
+    "d3_sharp_all_signed_control": {
+      "nonspecial_signed_count": 10,
+      "positive_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          26,
+          15
+        ],
+        [
+          97,
+          56
+        ],
+        [
+          362,
+          209
+        ],
+        [
+          1351,
+          780
+        ],
+        [
+          5042,
+          2911
+        ]
+      ],
+      "signed_count": 14
+    },
+    "exact_nonspecial_count_agreement": true,
+    "fundamental_special_types": {
+      "d2": 1,
+      "no_positive_special": 35,
+      "odd_special": 24
+    },
+    "positive_pair_count": 93,
+    "row_columns": [
+      "d",
+      "c",
+      "y"
+    ],
+    "squarefree_d_count": 60
+  },
+  "prime_methods": {
+    "A": "SPF sieve; factor p+2 with SPF and multiply its kernel by p",
+    "A_sha256": "d08dd2e56c387441e421ad346d9a1a55e124b63aa762a1336ed96784f710cadc",
+    "B": "trial division primality; trial division of the full p(p+2)",
+    "B_sha256": "d08dd2e56c387441e421ad346d9a1a55e124b63aa762a1336ed96784f710cadc",
+    "injectivity_both": true,
+    "list_agreement": true,
+    "odd_prime_count": 9591,
+    "row_columns": [
+      "p",
+      "squarefree_kernel",
+      "fundamental_discriminant"
+    ]
+  },
+  "ranges": {
+    "c_limit": 10000,
+    "conductor_radius": 10000,
+    "d_limit": 100,
+    "false_witness_radius": 250,
+    "prime_limit": 100000
+  },
+  "row_hash_encoding": "ASCII decimal fields separated by commas; actual LF byte 0x0a after every row including the last; no header",
+  "scope": "Finite proof-audit controls. No analytic effectivity, exception existence, Brown-root census, or Lean build is certified.",
+  "source_sha256": "9d170744d1e132adc5d9beb9acaaf764d46ec4fa73ce945c0518de40bca0c419",
+  "universal_nonspecial_maximum": {
+    "X_max": 10000,
+    "X_min": 2,
+    "all_finite_comparisons_agree": true,
+    "formula": "max(K_3 + floor(K_3/2), 2*K_15)",
+    "largest_tested_d": 97,
+    "row_columns": [
+      "X",
+      "observed_max",
+      "d3_count",
+      "d15_count"
+    ],
+    "row_sha256": "0c44da8a3ad196d70beb57d16fb777c8300ad8a2c982d0759219acfd50f9011b",
+    "scope": "Exact exhaustive finite grid; the universal theorem is established separately by proof.",
+    "squarefree_d_count": 60,
+    "squarefree_d_upper_bound": 100
+  }
+}

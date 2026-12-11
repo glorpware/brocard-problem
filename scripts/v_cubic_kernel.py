@@ -1,9 +1,13 @@
 """Two independent kernel and minimum-linear-factor tests for V4.1/V4.5."""
 
+# --- Imports --- #
 import argparse
 from math import factorial, isqrt, prod
 
+# --- Helpers --- #
 
+
+################################################################
 def primes_sieve(limit: int) -> list[int]:
     """Eratosthenes."""
     sieve = bytearray(b"\x01") * (limit + 1)
@@ -14,6 +18,7 @@ def primes_sieve(limit: int) -> list[int]:
     return [p for p in range(2, limit + 1) if sieve[p]]
 
 
+################################################################
 def primes_trial(limit: int) -> list[int]:
     """Trial division, independent of the sieve."""
     primes: list[int] = []
@@ -23,6 +28,7 @@ def primes_trial(limit: int) -> list[int]:
     return primes
 
 
+################################################################
 def legendre(n: int, p: int) -> int:
     """Factorial valuation via floor sums."""
     e = 0
@@ -32,6 +38,7 @@ def legendre(n: int, p: int) -> int:
     return e
 
 
+################################################################
 def row_kernel(rows: list[int], columns: list[int]) -> set[int]:
     """Return all kernel vectors, by high-pivot row reduction."""
     pivots: dict[int, int] = {}
@@ -52,6 +59,7 @@ def row_kernel(rows: list[int], columns: list[int]) -> set[int]:
     return set(solutions)
 
 
+################################################################
 def col_kernel(columns: list[tuple[int, int]]) -> set[int]:
     """Return all column dependencies, by low-pivot elimination."""
     basis: dict[int, tuple[int, int]] = {}
@@ -70,6 +78,7 @@ def col_kernel(columns: list[tuple[int, int]]) -> set[int]:
     return set(solutions)
 
 
+################################################################
 def min_by_gcd(p: int, e: int, bit: bool, second: bool, bad: bool) -> int | None:
     """Enumerate t=v_p(gcd(x,y)) and residual primitive allocations."""
     opts = []
@@ -92,6 +101,7 @@ def min_by_gcd(p: int, e: int, bit: bool, second: bool, bad: bool) -> int | None
     return min(opts) if opts else None
 
 
+################################################################
 def min_by_linear(p: int, e: int, bit: bool, second: bool, bad: bool) -> int | None:
     """Enumerate i=v_p(x+y) directly, independently of gcd choices."""
     for i in range(e + 1):
@@ -114,6 +124,10 @@ def min_by_linear(p: int, e: int, bit: bool, second: bool, bad: bool) -> int | N
     return None
 
 
+# --- Computation --- #
+
+
+################################################################
 def survey(first: int, last: int) -> dict[str, int | list[int]]:
     """Verify all kernel supports and lower bounds by two methods."""
     primes = primes_sieve(last)
@@ -124,8 +138,7 @@ def survey(first: int, last: int) -> dict[str, int | list[int]]:
     cb = {p: 1 << j for j, p in enumerate(columns)}
     rb = {p: 1 << j for j, p in enumerate(rows)}
     row_bits = {
-        p: sum(cb[q] for q in columns if pow(q, (p - 1) // 2, p) == p - 1)
-        for p in rows
+        p: sum(cb[q] for q in columns if pow(q, (p - 1) // 2, p) == p - 1) for p in rows
     }
     col_bits = dict.fromkeys(columns, 0)
     for p in rows:
@@ -134,6 +147,7 @@ def survey(first: int, last: int) -> dict[str, int | list[int]]:
             if q != p and q % p not in squares:
                 col_bits[q] |= rb[p]
 
+    ################################################################
     def kernels(cs: list[int], rs: list[int]) -> set[int]:
         cm = sum(cb[q] for q in cs)
         rm = sum(rb[p] for p in rs)
@@ -166,13 +180,15 @@ def survey(first: int, last: int) -> dict[str, int | list[int]]:
         if any(es[p] != e for p, e in direct.items()):
             raise ArithmeticError(f"valuation mismatch at {n}")
         c1 = [
-            q for q in columns
+            q
+            for q in columns
             if q <= n and ((q == 3 and es[q] % 3 == 0) or (q != 3 and es[q] != 2))
         ]
         r1 = [p for p in rows if p <= n and p % 3 == 2 and es[p] % 3]
         c2 = [q for q in columns if q != 3 and es[q] >= 2]
         r2 = [
-            p for p in rows
+            p
+            for p in rows
             if p <= n and ((p % 12 == 11 and es[p] % 3) or (p % 12 == 1 and es[p] == 1))
         ]
         k1 = kernels(c1, r1)
@@ -192,11 +208,11 @@ def survey(first: int, last: int) -> dict[str, int | list[int]]:
                     # If p divides the primitive linear factor, 3B is a square
                     # modulo odd p != 3. This applies only to the first system.
                     bad = (
-                        not second and p > 3 and bool((support & row_bits[p]).bit_count() % 2)
+                        not second
+                        and p > 3
+                        and bool((support & row_bits[p]).bit_count() % 2)
                     )
-                    bad2 = (
-                        not second and p > 3 and pow(d, (p - 1) // 2, p) == p - 1
-                    )
+                    bad2 = not second and p > 3 and pow(d, (p - 1) // 2, p) == p - 1
                     a = min_by_gcd(p, e, bit, second, bad)
                     b = min_by_linear(p, es[p], bit, second, bad2)
                     if a != b:
@@ -210,7 +226,7 @@ def survey(first: int, last: int) -> dict[str, int | list[int]]:
                 if not feasible:
                     continue
                 counts["feasible_second" if second else "feasible_first"] += 1
-                a3 = prod(mins)**3
+                a3 = prod(mins) ** 3
                 cap = 4 * f
                 bits = a3.bit_length() - cap.bit_length()
                 if bits >= 0:
@@ -231,6 +247,7 @@ def survey(first: int, last: int) -> dict[str, int | list[int]]:
     }
 
 
+# --- Entry point --- #
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--first", type=int, default=2001)

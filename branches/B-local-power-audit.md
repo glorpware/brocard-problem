@@ -4,7 +4,7 @@
 repair the first-interval proposal in the July conversation and extend the existing
 Wilson sieve. They do not establish a new solution bound. The mathematical claims
 have no abc dependency. The companion Lean source covers a specified cubic core;
-its build and axiom audit are separate verification obligations.
+its registered declaration passed the pinned project build and axiom audit.
 
 ## Every old prime remains locally soluble
 
@@ -101,10 +101,10 @@ The second example is also a Wilson-prime case: $p=n+1=563$.
 **Lean:** `Brocard.LocalSquares.nonsquare_mod_prime_cube_of_nonsquare_unit`
 states the general cubic implication. Companion declarations supply the two exact
 factorial certificates. The source is written for Lean 4.24.0 and Mathlib v4.24.0.
-The module compiled separately; the five public declarations passed individual
-axiom checks. The full project build stalled before its audit, so B3.20 remains
-`heuristic` with Lean state `draft`. The module does not formalize all of B3.17
-or B1.2. [Verification details](../docs/research/B3-R4-H5-integration-2026-12-10.md#integration-validation).
+The five public declarations passed individual axiom checks. The registered
+cubic implication also passed the full project build and axiom audit. B3.20
+retains its `heuristic` status. The remaining arguments for B3.17 and B1.2
+are separate. [Original verification record](../docs/research/B3-R4-H5-integration-2026-12-10.md#integration-validation).
 [Proof source](../lean/Brocard/Modular/PrimeCubicUnit.lean).
 
 ## Three indices survive all first-interval prime powers

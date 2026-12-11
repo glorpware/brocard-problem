@@ -86,7 +86,8 @@ def analyze(path: Path, mode: str = "either") -> dict[str, Any]:
         "modulus_bits": modulus.bit_length(),
         "height_bits": height.bit_length(),
         "candidate_budget": budget,
-        "old_dual_lower": scale * scale
+        "old_dual_lower": scale
+        * scale
         // max(sum(c * c for c in column) for column in columns),
     }
     passes: list[str] = []
@@ -111,12 +112,9 @@ def analyze(path: Path, mode: str = "either") -> dict[str, Any]:
         )
     if mode in ("signed", "either"):
         # rho_i = M*w_i - T*e_i is the exact signed rounding numerator.
-        residues = [
-            (modulus // q) * pow(modulus // q, -1, q) for q in blocks[1:]
-        ]
+        residues = [(modulus // q) * pow(modulus // q, -1, q) for q in blocks[1:]]
         errors = [
-            modulus * w - scale * e
-            for w, e in zip(weights, residues, strict=True)
+            modulus * w - scale * e for w, e in zip(weights, residues, strict=True)
         ]
         largest = 0
         for column in columns:
@@ -176,8 +174,7 @@ def main() -> None:
         f"passing tests {','.join(result['passing_modes'])}"
     )
     print(
-        f"assignment masks visited: 0; "
-        f"elapsed {result['elapsed_seconds']:.6f} seconds"
+        f"assignment masks visited: 0; elapsed {result['elapsed_seconds']:.6f} seconds"
     )
 
 

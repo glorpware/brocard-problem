@@ -167,10 +167,12 @@ The exact [executed replay source](../computations/e6-final-replay.py.txt)
 is retained as a text research attachment, not a linted project module,
 because it uses optional SymPy and was not formatted/typechecked against
 the repository's development environment. To reproduce (Python 3.13.5,
-SymPy 1.14.0 were used), from the repository root with those installed:
+SymPy 1.14.0 were used), run from the repository root. The attachment uses
+assertions to compare both methods, so the command enables them even when
+the shell sets PYTHONOPTIMIZE:
 
 ~~~sh
-python docs/computations/e6-final-replay.py.txt
+env -u PYTHONOPTIMIZE python docs/computations/e6-final-replay.py.txt
 ~~~
 
 The file has SHA-256

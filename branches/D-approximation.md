@@ -17,9 +17,13 @@ the norm identity also gives a 2-adic proof classifying all such pairs.
 
 ## D3 Padé approximants
 
-### D3.1 Q02 (conjecture)
+### D3.1 Q02 A smaller exponent for the Brown-index count
 
-Can specialization to $x^2-1$ improve the best exponent from the published
+**Plain statement:** The number of Brown indices through $X$ is $O(X^{1/2})$, an exponent strictly below $12\sqrt2-16$.
+
+**Proof idea:** C5.17 bounds the entire solution count by a constant times $(1+\log X)^3$. Since $(1+\log X)^3=o(X^{1/2})$ and $(33/2)^2<288=(12\sqrt2)^2$, the exponent $1/2$ satisfies the original numerical target. The Padé height problem below remains a separate question about that method. [Cubic-logarithmic count](C-brown-index-count.md)
+
+**Original question.** Can specialization to $x^2-1$ improve the best exponent from the published
 Padé argument? Bui, Pratt and Zaharescu's Theorem 1.1 gives $33/34$ for
 general polynomials; Remark 1.4 already gives $12\sqrt2-16+\varepsilon$
 for sufficiently small fixed $\varepsilon>0$. The meaningful target
@@ -32,8 +36,7 @@ directions. [Source inspected](https://arxiv.org/html/2204.08423v1#S8)
 bound, sharp degree-one interval thresholds, and a reduction of the
 three-column determinant used in the counting argument. The remaining
 obstacle for maximal-order forms is control of their coefficient heights.
-These results are unconditional. They do not settle D3.1 or the Brocard
-classification. No unproved December announcement or abc assumption is used.
+These Padé results are unconditional. C5.17 subsequently settled D3.1 by the factorial divisibility argument. The Brocard classification remains open.
 
 ### D2.2 Divisibility between two solutions (heuristic)
 
@@ -236,12 +239,15 @@ exclusion follows from this research.
 
 ## Follow-up research — 2026-12-10 (D3.11–D3.16)
 
-**Evidence boundary:** the analytic statements below have complete written proof candidates and author self-checks only. They are `heuristic` pending independent hostile-referee review; D3.1 remains a conjecture in the registry. The exact finite matrix experiment is `computed`. No abc input and no new full Lean build or repository test replay.
+**Evidence boundary:** D3.11's construction and five-function specialization have now passed an independent AI hostile-referee review and are `derived`. The downstream analytic statements remain written proof candidates; D3.1 remains a conjecture in the registry. The exact finite matrix experiment is `computed`. No abc input and no new full Lean build or repository test replay.
 
-### D3.11 Weighted integer box (heuristic)
+### D3.11 Weighted integer box (derived)
 
-For five functions with degree at most d and m=3d Taylor constraints, put T=2r²B and C=5(d+1)2^B+1. Counting degree-weighted input boxes and individual integer row ranges gives a nonzero integral vector of order ≥3d with all component and remainder Taylor coefficients bounded by H T^v, H=r^(2d) C³ T^d. The input/output ratio is at least C^(d+10) T^(9d)>1.
+Plain statement: For five functions with degree at most d and m=3d Taylor constraints, put T=2r²B and C=5(d+1)2^B+1. There is a nonzero integral vector of order ≥3d with all component and remainder Taylor coefficients bounded by H T^v, H=r^(2d) C³ T^d. More generally, the stated weighted-box inequality gives the corresponding construction for every 1≤m<t(d+1).
+
+Proof idea: Count degree-weighted integer input boxes against the integer row ranges. The five-function input/output surplus is C^(d+10) T^(9d)>1. Rescaling preserves integral coefficients. The construction and specialization passed an independent AI review; the separate asymptotic optimization discussion and counting deductions were not included.
 [Proof or computation](../docs/research/D3-weighted-five-function-count.md#2-integrality-and-a-degree-weighted-box-d311).
+· [Review scope](../docs/research/D3-triple-cutoff-reviews.md).
 
 ### D3.12 Uniform Brocard interval count (proof candidate; heuristic)
 
@@ -274,8 +280,9 @@ The prior run's conclusion that the maximal-order degree reduction alone does no
 ## D3.17–25 — near-maximal pointwise bounds and full approximant modules
 
 Continuation of D3.11–16 (2026-12-10). The earlier $5/6$ proof candidate was
-rechecked but not independently refereed. The new analytic arguments are
-also **heuristic** pending independent review; D3.24 is a bounded exact
+rechecked but not independently refereed. The new analytic arguments other
+than the subsequently reviewed D3.20 are **heuristic** pending independent
+review; D3.24 is a bounded exact
 computation. No standing conjectural input is used.
 
 ### D3.17–18 Near-maximal evaluation and occurrence bounds (heuristic)
@@ -288,13 +295,17 @@ the occurrence bound improves from $O(B)$ to $O(B\log B/\log N)$,
 without an additive one.
 [Proof candidates](../docs/research/D3-near-maximal-rank.md).
 
-### D3.19–20 Logarithmic clusters and fixed-gap triple cutoff (heuristic)
+### D3.19–20 Logarithmic clusters and fixed-gap triple cutoff (mixed status)
 
 For fixed $t\ge3$, exclude same-parity clusters of $t$ Brown indices
 within $c\log n/\log\log n$ for $c<(t-2)^2/(8t(t-1))$, at sufficiently
 large $n$. The conservative explicit triple cutoff is $n\ge(16B)^{96B}$,
 where the largest even backward gap is $B+1$.
 [Proof candidates](../docs/research/D3-near-maximal-rank.md#4-logarithmic-clusters-and-an-explicit-three-index-cutoff-d31920).
+
+D3.19 remains `heuristic`. D3.20 is now `derived` as a consequence of
+the stronger independently reviewed exponent-64 theorem D3.27.
+See [the finite theorem, explicit proof and evidence](D-pade-triple-cutoff.md).
 
 ### D3.21–22 Interval envelopes and near-power error savings (heuristic)
 

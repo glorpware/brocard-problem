@@ -4,14 +4,31 @@
 No analytic asymptotic or independence theorem is inferred from this run.
 Uses exact integers and the standard library only.
 """
+
+# --- Imports --- #
 from math import factorial, gcd, isqrt, prod
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
-def prime(p):
+
+# --- Helpers --- #
+
+
+################################################################
+def prime(p: int) -> bool:
+    """Test primality by trial division up to the integer square root."""
     return p >= 2 and all(p % q for q in range(2, isqrt(p) + 1))
 
 
-def main():
+# --- Entry point --- #
+
+
+################################################################
+def main() -> None:
+    """Run the verify independence calculations and report their results."""
     A = [factorial(n) + 1 for n in range(251)]
     pair_count = 0
     for i in range(1, 250):
@@ -73,9 +90,14 @@ def main():
     repeated = [(4, 5), (5, 11), (12, 13), (23, 47), (7, 71), (562, 563), (229, 613)]
     for n, p in repeated:
         a = factorial(n) + 1
-        assert prime(p) and a % p**2 == 0 and a % p**3 != 0
+        assert prime(p)
+        assert a % p**2 == 0
+        assert a % p**3 != 0
     print(f"gcd pairs: {pair_count}")
-    print(f"overlap checks: {windows} windows, {members} members, {dominant} strict certificates")
+    print(
+        f"overlap checks: {windows} windows, {members} members, "
+        f"{dominant} strict certificates"
+    )
     print(f"higher Wilson digit: {wilson_count} incidences for odd primes < 1000")
     print(f"reflected digit: {reflection_count} distinct reflected pairs")
     print(f"exact valuation two: {len(repeated)} recorded events")

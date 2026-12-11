@@ -2,8 +2,8 @@
 
 Research line: `research/N4-factorial-gcd-spectrum`.
 
-Disposition: exploration concluded at the user's request. Preserve the research
-branch for review; do not merge into main. This is a research record, not a
+The exploration concluded at the user's request. The branch was retained for
+review and later merged into `main` in the [December 10 integration](research/branch-integration-2026-12-10.md). This is a research record, not a
 claim that the Brocard–Ramanujan conjecture is solved.
 
 ## Deliverables and evidence
@@ -95,8 +95,7 @@ The last pre-finalization branch head was
 162ac4e81b5cfda908a844864237a7c14edf1338.
 All earlier research commits are preserved by appending a new commit
 to that parent. The final update is guarded by the expected branch
-head and is non-force. The remote main ref is not changed by this
-research series. The branch is intentionally not merged or deleted.
+head and is non-force. The research series left the branch tip available for the integration review.
 
 The remaining mathematical work, should a future research run be
 requested, is independent review of the written proofs, actual Lean

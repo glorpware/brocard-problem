@@ -5,14 +5,20 @@ among odd unitary divisors D>2**(k-1) of H. If that set is empty,
 return 2**(k-1)+1. Compare full integer products against modular
 products with capped sizes. All inequalities use exact integers.
 """
+
+# --- Imports --- #
 from __future__ import annotations
 
 import argparse
 import csv
 from collections.abc import Callable
 from math import factorial, isqrt
+from pathlib import Path
+
+# --- Helpers --- #
 
 
+################################################################
 def prime_blocks(n: int) -> tuple[int, list[int]]:
     """Legendre floor sums with trial primality."""
     blocks = []
@@ -31,18 +37,24 @@ def prime_blocks(n: int) -> tuple[int, list[int]]:
     return e, blocks
 
 
+################################################################
 def exact_products(blocks: list[int]) -> list[int]:
+    """Enumerate exact subset products of the input blocks."""
     values = [1]
     for b in blocks:
         values += [x * b for x in values]
     return values
 
 
+################################################################
 def exact_oracle(n: int) -> tuple[int, Callable[[int], int]]:
+    """Build a reference gap search using exact products."""
     e, blocks = prime_blocks(n)
     ds = exact_products(blocks)
 
+    ################################################################
     def r(k: int) -> int:
+        """Return the least signed residue at the requested modulus."""
         m = 1 << k
         half = m // 2
         best = half + 1
@@ -58,6 +70,7 @@ def exact_oracle(n: int) -> tuple[int, Callable[[int], int]]:
     return e, r
 
 
+################################################################
 def modular_oracle(n: int) -> tuple[int, Callable[[int], int]]:
     """Trial factor H directly; store residues and saturating sizes, not D."""
     h = factorial(n) // 4
@@ -85,7 +98,9 @@ def modular_oracle(n: int) -> tuple[int, Callable[[int], int]]:
         sizes += [min(ceiling, b * s) for s in sizes]
         residues += [(b * x) % modulus for x in residues]
 
+    ################################################################
     def r(k: int) -> int:
+        """Return the least signed residue at the requested modulus."""
         m = 1 << k
         half = m // 2
         best = half + 1
@@ -100,12 +115,14 @@ def modular_oracle(n: int) -> tuple[int, Callable[[int], int]]:
     return e, r
 
 
+################################################################
 def odd_ceil_sqrt(x: int) -> int:
     """Least positive odd integer s with s*s >= x (x>=1)."""
     s = isqrt(x - 1) + 1
     return s if s % 2 else s + 1
 
 
+################################################################
 def all_window(e: int, h: int, r: Callable[[int], int]) -> tuple[int, int, int]:
     """Largest T certified by the gcd-adaptive residue bound.
 
@@ -119,13 +136,14 @@ def all_window(e: int, h: int, r: Callable[[int], int]) -> tuple[int, int, int]:
     if cap == 0:
         return 0, -1, 0
     best, limiting = min(
-        ((1 << v) * odd_ceil_sqrt(r(e - 2 * v)), v)
-        for v in range(cap.bit_length())
+        ((1 << v) * odd_ceil_sqrt(r(e - 2 * v)), v) for v in range(cap.bit_length())
     )
     return min(cap, best - 1), limiting, best
 
 
+################################################################
 def row(n: int) -> tuple[int, ...]:
+    """Cross-check the gap searches and assemble one factorial index row."""
     e, a = exact_oracle(n)
     e2, b = modular_oracle(n)
     if e != e2:
@@ -134,7 +152,9 @@ def row(n: int) -> tuple[int, ...]:
     # Compare every query used by either bound, not just final thresholds.
     cache: dict[int, int] = {}
 
+    ################################################################
     def checked(k: int) -> int:
+        """Compare both residue searches and cache the verified answer."""
         if k not in cache:
             x, y = a(k), b(k)
             if x != y:
@@ -148,16 +168,32 @@ def row(n: int) -> tuple[int, ...]:
     return n, e, ra, primitive, all_t, limiting, threshold, len(cache)
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
+    """Write the checked gap windows to CSV."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", type=int, default=70)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     if not 4 <= args.through <= 80:
         parser.error("require 4 <= through <= 80")
-    with open(args.output, "w", newline="", encoding="ascii") as f:
+    with Path(args.output).open("w", newline="", encoding="ascii") as f:
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(("n", "e", "r_full", "primitive_T", "all_T", "limiting_v2", "least_threshold", "queries"))
+        writer.writerow(
+            (
+                "n",
+                "e",
+                "r_full",
+                "primitive_T",
+                "all_T",
+                "limiting_v2",
+                "least_threshold",
+                "queries",
+            )
+        )
         for n in range(4, args.through + 1):
             writer.writerow(row(n))
 

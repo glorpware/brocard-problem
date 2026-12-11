@@ -20,8 +20,7 @@ from typing import Any
 
 SURVIVORS = (15, 26, 40, 41, 160, 282, 283, 346, 347)
 DEFAULT_OUTPUT = (
-    Path(__file__).resolve().parents[2]
-    / "docs/data/A8-forced-residue-independent.json"
+    Path(__file__).resolve().parents[2] / "docs/data/A8-forced-residue-independent.json"
 )
 
 
@@ -126,7 +125,7 @@ def evidence() -> dict[str, Any]:
             assert full_forced_divisor(blocks) == divisor
             assert all(e % 3 for _, e in blocks)
             assert newton_root(value, divisor, depth) == (sign * 3) % modulus
-            assert 7 * 3**6 <= 8 * value
+            assert 8 * value >= 7 * 3**6
             family_cases.append(
                 {
                     "sign": sign,

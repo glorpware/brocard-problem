@@ -55,8 +55,8 @@ A reviewer compared all 79 new or revised computed statements with the SQL snaps
 
 For H3.33–35 the archived target domains total 12,780,344,996,786 positions per engine. The integration review checked their recorded coverage. For A9.18 it replayed indices through 35 and checked all 16 archived solutions. For N4.29 it matched rows through 1,150 and confirmed all 1,197 rows through 1,200 were present. The R3 boundary discovery was replayed at 135–138. The T4.3 review checked the source and output manifest, determinant and extremal vector.
 
-## Software checks
+## Software checks at integration commit `8e143ce`
 
-From the staged tree, a fresh working database restored successfully, the project checker reported zero findings and Python 3.14.6 passed all 459 default tests with one integration test deselected. The full Lean verification was run separately. The workspace checker reported two unrelated inbox-age warnings and zero errors.
+From that staged tree, a fresh working database restored successfully, the project checker reported zero findings and Python 3.14.6 passed all 459 default tests with one integration test deselected. The full Lean verification was run separately. The workspace checker reported two unrelated inbox-age warnings and zero errors.
 
-The imported Python sources carry existing static-check findings. Ruff reports 1,070 diagnostics in 68 files, and strict mypy reports 507 diagnostics in 34 files. All affected files are byte-identical to source blobs present before integration. The changed axiom parser and its merged regression tests pass their targeted Ruff checks.
+At integration, Ruff reported 1,070 diagnostics in 68 imported files, and strict mypy reported 507 diagnostics in 34 files. Those files matched source blobs present before integration. The axiom parser and its merged regression tests passed their targeted Ruff checks. The [project README](../../README.md) gives the checks to run against the current tree.

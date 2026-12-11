@@ -20,7 +20,7 @@ referee record or a basis for a status promotion.
 
 - [Current mathematical synthesis and evidence statuses](../../../branches/W-shifted-factorial-independence.md).
 - [Original research note](brocard_prime_research.md), unchanged historical text.
-- [Original Python reproduction](reproduce.py), with [JSON](results/calculations.json),
+- [Python reproduction](reproduce.py), with [JSON](results/calculations.json),
   [CSV](results/support_capacity.csv), and [source manifest](source_manifest.json).
 - [Original C++ triangular scan](prime_valuation_scan.cpp) and [output](scan.txt).
 - [New exact regression checks](verify_independence.py) and [output](verification.txt).
@@ -30,6 +30,10 @@ referee record or a basis for a status promotion.
   results heuristic; finite scan computed; no novelty claim).
 
 The [two-prime depth frontier](results/two_prime_depth_frontier.png) is the original figure supplied with the report. The optional plotting command below reproduces it from the accompanying data. The research branch called its claims V1–V5. In the integrated index they are W1–W5.
+
+The original attachment and verification sources are preserved in [the integration snapshot](https://github.com/glorpware/brocard-problem/tree/8e143cef8fa66c24ce07905392ea7a71094ac636/docs/research/shifted-factorial-primes-2026-12-10). The adjacent scripts are the maintained copies.
+
+The archived report rounds the sufficient threshold for β = 1 down to 0.650213790528. The strict condition is α > (1 − log(3)/2)/log(2). A conservative decimal bound is α > 0.650213790529. The bound assumes abc and applies for sufficiently large n.
 
 ## Reproduction (from this directory)
 

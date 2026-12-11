@@ -1,0 +1,18 @@
+{
+  "determinant_cases": 1857,
+  "determinant_cases_including_a_zero_polynomial_value": 552,
+  "determinant_cases_sharing_a_prime_with_leading_coefficient": 1041,
+  "floor_sum_cases": 7905,
+  "four_sign_squared_gcd_pairs": 12,
+  "full_block_signed_crt_pairs": 41419,
+  "malformed_equation_regressions": {
+    "P1_lhs": 6.238324625039508,
+    "P1_rhs": 6.833109531281086,
+    "P2_lhs": 0.34657359027997264,
+    "P2_rhs": -0.31430432971118716
+  },
+  "strengthened_local_cases": 2150,
+  "two_prime_cubic_coefficient_approximation": 1.7274622558178987,
+  "weighted_sign_subsets_examined": 65535,
+  "weighted_sign_subsets_satisfying_E_less_than_W": 140
+}

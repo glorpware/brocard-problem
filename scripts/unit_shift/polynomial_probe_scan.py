@@ -8,6 +8,7 @@ No finite check in this script proves an assertion for unbounded n or m.
 Run: python3 scripts/unit_shift/polynomial_probe_scan.py --output REPORT.json
 """
 
+# --- Imports --- #
 import argparse
 import hashlib
 import itertools
@@ -18,9 +19,19 @@ from math import factorial, gcd, isqrt
 from pathlib import Path
 from typing import Any
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
+
+# --- Types --- #
 Coefficients = tuple[int, ...]
 
 
+# --- Helpers --- #
+
+
+################################################################
 def normalize(coefficients: Coefficients) -> Coefficients:
     """Remove trailing zero coefficients, retaining (0,) for zero."""
     end = len(coefficients)
@@ -29,6 +40,7 @@ def normalize(coefficients: Coefficients) -> Coefficients:
     return coefficients[:end]
 
 
+################################################################
 def evaluate(coefficients: Coefficients, value: int) -> int:
     """Evaluate by Horner's rule with integer arithmetic."""
     result = 0
@@ -37,6 +49,7 @@ def evaluate(coefficients: Coefficients, value: int) -> int:
     return result
 
 
+################################################################
 def endpoint(coefficients: Coefficients, sign: int) -> tuple[int, int]:
     """Return the order at sign and the value after stripping its factors."""
     current = normalize(coefficients)
@@ -54,6 +67,7 @@ def endpoint(coefficients: Coefficients, sign: int) -> tuple[int, int]:
     return order, evaluate(current, sign)
 
 
+################################################################
 def square_root(value: int) -> int | None:
     """Return a positive integer square root, or None."""
     if value <= 0:
@@ -62,6 +76,7 @@ def square_root(value: int) -> int | None:
     return root if root * root == value else None
 
 
+################################################################
 def factor(value: int) -> dict[int, int]:
     """Factor a positive integer by trial division."""
     if value < 1:
@@ -78,6 +93,7 @@ def factor(value: int) -> dict[int, int]:
     return result
 
 
+################################################################
 def valuation(value: int, prime: int) -> int:
     """Return the valuation of a nonzero integer."""
     if value == 0:
@@ -89,6 +105,7 @@ def valuation(value: int, prime: int) -> int:
     return exponent
 
 
+################################################################
 def factorial_valuation(n: int, prime: int) -> int:
     """Use Legendre's formula, independently of factorial construction."""
     result = 0
@@ -98,6 +115,7 @@ def factorial_valuation(n: int, prime: int) -> int:
     return result
 
 
+################################################################
 def sufficient_cutoff(endpoints: tuple[tuple[int, int], ...]) -> int:
     """Find the first n satisfying the stated sufficient valuation bounds."""
     roots = [square_root(value) for _, value in endpoints]
@@ -115,6 +133,7 @@ def sufficient_cutoff(endpoints: tuple[tuple[int, int], ...]) -> int:
     return n
 
 
+################################################################
 def square_modulo(value: int, prime: int, precision: int) -> bool:
     """Decide squareness modulo p^precision by valuation and unit class."""
     residue = value % (prime**precision)
@@ -129,6 +148,7 @@ def square_modulo(value: int, prime: int, precision: int) -> bool:
     return bool(pow(unit, (prime - 1) // 2, prime) == 1)
 
 
+################################################################
 @cache
 def admissible_residues(n: int, prime: int, precision: int) -> tuple[int, ...]:
     """List residues whose m^2-1 has the required visible valuation."""
@@ -137,6 +157,7 @@ def admissible_residues(n: int, prime: int, precision: int) -> tuple[int, ...]:
     return tuple(m for m in range(modulus) if (m * m - 1) % condition == 0)
 
 
+################################################################
 def rejected_witness(coefficients: Coefficients) -> list[Any]:
     """Construct one actual factorial-admissible integer with a local failure."""
     for sign in (-1, 1):
@@ -168,17 +189,20 @@ def rejected_witness(coefficients: Coefficients) -> list[Any]:
     return [list(coefficients), sign, order, value, prime, n, k, m, output, precision]
 
 
+################################################################
 def append_record(digest: Any, record: Any) -> None:
     """Hash canonical compact JSON records with newline separators."""
     digest.update((json.dumps(record, separators=(",", ":")) + "\n").encode())
 
 
+################################################################
 @cache
 def prime_list(through: int) -> list[int]:
     """Enumerate primes by trial division for the small experiment range."""
     return [n for n in range(2, through + 1) if factor(n) == {n: 1}]
 
 
+################################################################
 def affine_local(a: int, b: int, n: int, prime: int) -> bool:
     """Check the exact affine ball criterion for endpoints a^2,b^2."""
     slope = (a * a - b * b) // 2
@@ -194,6 +218,7 @@ def affine_local(a: int, b: int, n: int, prime: int) -> bool:
     return all(slope_exponent + exponent > 2 * valuation(x, prime) for x in (a, b))
 
 
+################################################################
 def affine_report(max_root: int) -> dict[str, Any]:
     """Find sharp eventual cutoffs in a finite family, with exact local checks."""
     rows: list[dict[str, Any]] = []
@@ -246,6 +271,10 @@ def affine_report(max_root: int) -> dict[str, Any]:
     }
 
 
+# --- Computation --- #
+
+
+################################################################
 def build_report(
     radius: int = 3, degree: int = 4, max_root: int = 21
 ) -> dict[str, Any]:
@@ -341,6 +370,10 @@ def build_report(
     }
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Write or display the reproducible finite-check certificate."""
     parser = argparse.ArgumentParser(description=__doc__)

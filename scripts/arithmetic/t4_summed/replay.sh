@@ -16,7 +16,7 @@ export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
 # The Python programs use assert for verification. Override any inherited
 # optimization setting, and do not invoke them with -O.
 unset PYTHONOPTIMIZE
-sha256sum -c "$data/SHA256SUMS"
+sha256sum -c "$data/current-SHA256SUMS"
 replay() {
     local output=$1
     shift

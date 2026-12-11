@@ -5,7 +5,7 @@ research/prime-support-frameworks-2026-12-10.
 
 This closes the U1–U3 research iteration, not the Brocard–Ramanujan
 problem. All results, including the negative results and provisional
-proofs, are retained. The branch is not merged into main.
+proofs, are retained. The [December 10 integration](branch-integration-2026-12-10.md) subsequently brought the reviewed branch into `main`.
 
 ## Research record
 
@@ -16,14 +16,13 @@ proofs, are retained. The branch is not merged into main.
 - [U3: Gaussian squareclasses and correlated witnesses](../../branches/U-correlated-prime-witnesses.md):
   continuation 792dcdb9512f682e1d2914789b5049acc5ee2c39.
 
-There are 42 leaf claims: 9 derived (reviewed U1 deductions), 10
-computed, 22 heuristic (written arguments, auxiliary Lean drafts or
-other work awaiting the project's evidence gates), and 1 conjecture
-(U3.6). No U claim is registered as formalized. The five Lean-backed
-U1 claims remain drafts: the original individual modules built and
-passed their separate axiom checks but the full project build gate
-did not complete. The two standalone U2/U3 Lean drafts have not
-been built. These statuses are deliberately not promoted at closeout.
+At closeout the 42 leaf claims comprised 9 derived, 10 computed, 22
+heuristic and 1 conjecture (U3.6). No U claim was registered as formalized.
+The original U1 checks compiled the five modules individually. In the
+integrated checkout, the pinned project build and axiom audit verified the
+registered declarations U1.1, U1.2, U1.9, U1.10 and U1.16. All five retain
+their heuristic claim status. The standalone U2 and U3 drafts were outside
+that registry audit.
 
 ## Main conclusions and their scope
 
@@ -184,7 +183,7 @@ archive avoids rerunning expensive calculations just to inspect
 the certificates. It is not a substitute for checking the
 mathematical proof of the witness rule, or for Lean verification.
 
-## Proof status and release recommendation
+## Proof status and open questions
 
 This is an AI-generated research branch. No human referee or new
 independent hostile-referee agent was available at closeout.
@@ -197,11 +196,11 @@ project checks, pytest, Ruff and mypy were not rerun here, and
 the U2/U3 drafts remain provisional. The full theoretical proof
 audit is not complete. No new literature priority is claimed.
 
-Before merging, independently referee U2.11–U2.12 and U3.1–U3.7
-in particular; check the stated hypotheses and uniformities, run
-the pinned project checker and build, and promote only claims
-that satisfy the repository's evidence gates. Related B7,
-B3 and concurrent local-square-capacity results remain credited.
+The branch closeout called for independent review of U2.11–U2.12 and
+U3.1–U3.7, especially their hypotheses and uniformity. The integrated
+index records U3.4 as computed and U3.6 as a conjecture. The other seven
+claims remain heuristic. The related B7, B3 and local-square-capacity
+results are credited in the branch narratives.
 
 The most relevant unsolved analytic target is U3.6 at k=2, with
 growing radius windows and character conductors; the most

@@ -24,7 +24,7 @@ canonical-root recurrence, including the exceptional transition to index eight.
 They also specify exactly what the finite candidate-path experiment tests.
 
 The separate
-[`research/conditional-brocard-synthesis` branch](https://github.com/glorpware/brocard-problem/tree/ca43da34fe7b078b2551b5497f142c7e048567dc)
+[prime-prefix study](../../branches/R-prime-prefix-roots.md)
 already contains `branches/R-prime-prefix-roots.md` and reserves R3.19–R3.24
 for prime-prefix least-root certificates, abc root inequalities, prefix cutoffs,
 and an interval limitation. Those topics are not claimed here as a separate

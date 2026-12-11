@@ -17,12 +17,12 @@ The branch was reserved at main commit
 | 7e6ec6454449c810afbb19e9ffb2f36b023677ff | Summed-height and rank-three draft, original sources, data and unbuilt Lean auxiliary file |
 | This handoff commit | Replay wrapper, final replay evidence, links and scope/evidence inventory |
 
-Main is preserved. No merge or pull request was requested. The GitHub
+This handoff preceded the [December 10 integration](branch-integration-2026-12-10.md), which merged the T4 branch. The GitHub
 tree at the parent of this handoff was compared against the local
 summed-height experiment directory: all four original sources and all
 six saved result files match the Git blob hashes as well as the ten
 SHA-256 hashes in the [original manifest](../data/t4_summed/SHA256SUMS).
-The previous research commits and their claim statuses are preserved.
+The [working manifest](../data/t4_summed/current-SHA256SUMS) pins the maintained programs and the six retained evidence outputs for the current replay. The original manifest identifies the earlier research snapshot.
 
 ## 2. Registered mathematical results
 

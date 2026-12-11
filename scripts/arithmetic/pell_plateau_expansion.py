@@ -25,10 +25,24 @@ from typing import Any
 BASE_COMMIT = "8aad62000781e96b00bcda2db56108b18659f599"
 FACTORIAL_INDICES = tuple(range(4, 51))
 RAMIFIED_PAIRS = (
-    (15, 5), (16, 5), (18, 5), (24, 7), (25, 7), (26, 7),
-    (30, 5), (31, 5), (32, 5), (34, 5), (34, 11),
-    (35, 7), (35, 11), (38, 7), (38, 11),
-    (39, 7), (39, 11), (39, 13),
+    (15, 5),
+    (16, 5),
+    (18, 5),
+    (24, 7),
+    (25, 7),
+    (26, 7),
+    (30, 5),
+    (31, 5),
+    (32, 5),
+    (34, 5),
+    (34, 11),
+    (35, 7),
+    (35, 11),
+    (38, 7),
+    (38, 11),
+    (39, 7),
+    (39, 11),
+    (39, 13),
 )
 MIRROR_CONTROLS = (5, 21, 42)
 
@@ -105,27 +119,19 @@ def root_engine(number: int, limit: int) -> Callable[[int], list[int]]:
             for _ in range(1, k):
                 candidates = roots + [r + current_modulus for r in roots]
                 current_modulus *= 2
-                roots = [
-                    r for r in candidates if (r * r - unit) % current_modulus == 0
-                ]
+                roots = [r for r in candidates if (r * r - unit) % current_modulus == 0]
         else:
             r = tonelli(unit, p)
             if r is None:
                 return ()
             current_modulus = p
             for _ in range(1, k):
-                digit = (
-                    ((unit - r * r) // current_modulus) * pow(2 * r, -1, p) % p
-                )
+                digit = ((unit - r * r) // current_modulus) * pow(2 * r, -1, p) % p
                 r += digit * current_modulus
                 current_modulus *= p
             roots = sorted({r, (-r) % unit_modulus})
         return tuple(
-            sorted(
-                scale * (r + j * unit_modulus)
-                for r in roots
-                for j in range(scale)
-            )
+            sorted(scale * (r + j * unit_modulus) for r in roots for j in range(scale))
         )
 
     def roots_modulus(modulus: int) -> list[int]:
@@ -145,9 +151,7 @@ def root_engine(number: int, limit: int) -> Callable[[int], list[int]]:
         for factor, partial in pieces:
             inverse = pow(total, -1, factor)
             roots = [
-                r + total * ((s - r) * inverse % factor)
-                for r in roots
-                for s in partial
+                r + total * ((s - r) * inverse % factor) for r in roots for s in partial
             ]
             total *= factor
         return roots
@@ -306,7 +310,8 @@ def genus_lower_bound(d: int) -> int:
         exponent = odd_primes + 1
     else:
         exponent = odd_primes
-    return 2**exponent
+    divisor: int = 2**exponent
+    return divisor
 
 
 def make_real_order(d: int, f: int) -> dict[str, Any]:
@@ -322,8 +327,7 @@ def make_real_order(d: int, f: int) -> dict[str, Any]:
         "reduced_state_count": len(states),
         "states_sha256": canonical_hash(rows),
         "ordinary_cycles": [[a, b, length] for ((a, b), length) in cycles],
-        "narrow_class_number": sum(1 if length % 2 else 2
-                                   for _, length in cycles),
+        "narrow_class_number": sum(1 if length % 2 else 2 for _, length in cycles),
     }
 
 
@@ -365,21 +369,27 @@ def make_manifest() -> dict[str, Any]:
         v = valuation(s, 3)
         admissible = loss is not None and mirror_h % 3 != 0
         bound = (
-            3 ** max(v - loss, 0)
-            if loss is not None and mirror_h % 3 != 0
-            else None
+            3 ** max(v - loss, 0) if loss is not None and mirror_h % 3 != 0 else None
         )
         bracket = height(n, d)
-        indices.append({
-            "n": n, "D": d, "factorial": str(factorial(n)), "s": str(s),
-            "u": valuation(s, 2), "v": v, **bracket,
-            "mirror_key": key, "mirror_class_number": mirror_h,
-            "residue_admissible": loss is not None,
-            "mirror_class_condition": admissible,
-            "three_adic_loss": loss,
-            "certified_order_divisor": None if bound is None else str(bound),
-            "mirror_excludes": bound is not None and bound > bracket["K"],
-        })
+        indices.append(
+            {
+                "n": n,
+                "D": d,
+                "factorial": str(factorial(n)),
+                "s": str(s),
+                "u": valuation(s, 2),
+                "v": v,
+                **bracket,
+                "mirror_key": key,
+                "mirror_class_number": mirror_h,
+                "residue_admissible": loss is not None,
+                "mirror_class_condition": admissible,
+                "three_adic_loss": loss,
+                "certified_order_divisor": None if bound is None else str(bound),
+                "mirror_excludes": bound is not None and bound > bracket["K"],
+            }
+        )
 
     ramified = []
     for n, prime in RAMIFIED_PAIRS:
@@ -394,16 +404,23 @@ def make_manifest() -> dict[str, Any]:
         require(h0 % genus == 0, "genus lower bound")
         equal = hp == h0
         order = prime**w if equal else None
-        ramified.append({
-            "n": n, "D": d, "prime": prime, "w": w, **bracket,
-            "order_keys": [key0, key1], "class_numbers": [h0, hp],
-            "genus_lower_bound": genus,
-            "genus_upper_test": hp < prime * genus,
-            "class_prime_to_p_test": hp % prime != 0,
-            "first_class_equality": equal,
-            "certified_order_divisor": None if order is None else str(order),
-            "excludes": order is not None and order > bracket["K"],
-        })
+        ramified.append(
+            {
+                "n": n,
+                "D": d,
+                "prime": prime,
+                "w": w,
+                **bracket,
+                "order_keys": [key0, key1],
+                "class_numbers": [h0, hp],
+                "genus_lower_bound": genus,
+                "genus_upper_test": hp < prime * genus,
+                "class_prime_to_p_test": hp % prime != 0,
+                "first_class_equality": equal,
+                "certified_order_divisor": None if order is None else str(order),
+                "excludes": order is not None and order > bracket["K"],
+            }
+        )
 
     controls = []
     for d in MIRROR_CONTROLS:
@@ -412,21 +429,27 @@ def make_manifest() -> dict[str, Any]:
         values = [orders[key]["narrow_class_number"] for key in tower_keys]
         chi = 0 if d % 3 == 0 else (1 if d % 3 == 1 else -1)
         rank = (3 - chi) * values[0] // values[1]
-        plateaus = [j for j in range(1, len(values) - 1)
-                    if values[j + 1] == values[j]]
+        plateaus = [j for j in range(1, len(values) - 1) if values[j + 1] == values[j]]
         require(bool(plateaus), "control plateau not reached")
-        controls.append({
-            "D": d, "mirror_key": key,
-            "mirror_class_number": mirrors[key]["class_number"],
-            "residue_admissible": d % 9 != 6,
-            "order_keys": tower_keys,
-            "class_numbers": values, "r3": rank, "b3": min(plateaus),
-        })
+        controls.append(
+            {
+                "D": d,
+                "mirror_key": key,
+                "mirror_class_number": mirrors[key]["class_number"],
+                "residue_admissible": d % 9 != 6,
+                "order_keys": tower_keys,
+                "class_numbers": values,
+                "r3": rank,
+                "b3": min(plateaus),
+            }
+        )
     return {
         "schema": "a6-pell-expansion-v1",
         "base_commit": BASE_COMMIT,
-        "mirror_fields": mirrors, "real_orders": orders,
-        "factorial_indices": indices, "ramified_cases": ramified,
+        "mirror_fields": mirrors,
+        "real_orders": orders,
+        "factorial_indices": indices,
+        "ramified_cases": ramified,
         "mirror_controls": controls,
     }
 
@@ -437,26 +460,40 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     manifest = make_manifest()
-    encoded = (json.dumps(manifest, sort_keys=True, separators=(",", ":"))
-               + "\n").encode("utf-8")
+    encoded = (
+        json.dumps(manifest, sort_keys=True, separators=(",", ":")) + "\n"
+    ).encode("utf-8")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(encoded)
-    print(json.dumps({
-        "mirror_fields": len(manifest["mirror_fields"]),
-        "positive_definite_forms": sum(
-            row["class_number"] for row in manifest["mirror_fields"].values()
-        ),
-        "real_orders": len(manifest["real_orders"]),
-        "real_reduced_states": sum(
-            row["reduced_state_count"] for row in manifest["real_orders"].values()
-        ),
-        "mirror_exclusions": [row["n"] for row in manifest["factorial_indices"]
-                              if row["mirror_excludes"]],
-        "ramified_exclusions": [[row["n"], row["prime"]]
-                                for row in manifest["ramified_cases"]
-                                if row["excludes"]],
-        "bytes": len(encoded), "sha256": hashlib.sha256(encoded).hexdigest(),
-    }, indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "mirror_fields": len(manifest["mirror_fields"]),
+                "positive_definite_forms": sum(
+                    row["class_number"] for row in manifest["mirror_fields"].values()
+                ),
+                "real_orders": len(manifest["real_orders"]),
+                "real_reduced_states": sum(
+                    row["reduced_state_count"]
+                    for row in manifest["real_orders"].values()
+                ),
+                "mirror_exclusions": [
+                    row["n"]
+                    for row in manifest["factorial_indices"]
+                    if row["mirror_excludes"]
+                ],
+                "ramified_exclusions": [
+                    [row["n"], row["prime"]]
+                    for row in manifest["ramified_cases"]
+                    if row["excludes"]
+                ],
+                "bytes": len(encoded),
+                "sha256": hashlib.sha256(encoded).hexdigest(),
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

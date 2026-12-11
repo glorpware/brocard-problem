@@ -1,0 +1,6 @@
+$ LEAN_NUM_THREADS=4 /workspace/scratch/ab24ff1f659c/lean-runtime/lean-4.24.0-linux/bin/lake env lean FactorialPairAudit.lean
+'Brocard.Analytic.factorial_pair_gcd_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.Analytic.factorial_pair_linear_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brocard.Analytic.factorial_pair_gcd_core_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exit status: 0

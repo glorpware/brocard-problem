@@ -1,0 +1,72 @@
+{
+  "layer_identity_certificate": {
+    "matching_profiles": 19615,
+    "method_a": "trial factor every successive integer; accumulate exact factorial valuations; multiply eligible odd blocks",
+    "method_b": "integer primorial quotient products",
+    "out_of_domain_counterexamples": [
+      {
+        "direct": "35",
+        "k": 3,
+        "n": 9,
+        "tail": "945"
+      },
+      {
+        "direct": "4008235231",
+        "k": 5,
+        "n": 25,
+        "tail": "12525735096875"
+      },
+      {
+        "direct": "4892976165968296476364151",
+        "k": 7,
+        "n": 49,
+        "tail": "4029576270650028785034362006993"
+      },
+      {
+        "direct": "1552143402360298880047990457812642556798161680368059706174928154477399079945085293453380633",
+        "k": 11,
+        "n": 121,
+        "tail": "442844627155258434007764453371911764716677964159494116133362544356845811141286631214071209846902676763"
+      }
+    ],
+    "profile_sha256": "201a86037ba34bf098aca6a1fc1d5b43b62a00b751184f38f3ea1432fc7af6d9",
+    "range": {
+      "k": "1<=k<isqrt(n)",
+      "n_max": 1000,
+      "n_min": 4
+    }
+  },
+  "schema": "independent-exponent-capacity-check-v1",
+  "weighted_prime_certificate": {
+    "endpoint_interval_sha256": "10897ac4f41c2649ce78e74b0076daead57f6a27395e3587c16895af6779af7c",
+    "final_weighted_sum_interval_numerators": [
+      1451953907817246759778,
+      1451953907817247017075
+    ],
+    "interval": [
+      34000,
+      3600000
+    ],
+    "interval_denominator": 100000000000000000000,
+    "last_prime": 3599969,
+    "log_method": "24 atanh terms, each exact rational term rounded independently on a 10^20 grid; universal geometric tail",
+    "minimum_certified_margin": {
+      "denominator": 100000000000000000000,
+      "endpoint": 3593311,
+      "lower_decimal": "0.00022116997597517398",
+      "lower_numerator": 22116997597517398,
+      "side": "left-limit",
+      "upper_decimal": "0.00022116997597774782",
+      "upper_numerator": 22116997597774782
+    },
+    "prime_count_through_upper": 256726,
+    "prime_list_sha256": "0fe030e6249bf9595023fb57cb95f33c44bf3f90ca8cfd24676138fc715df621",
+    "prime_method": "segmented Eratosthenes; trial-divided base primes",
+    "start_margin_numerators": [
+      721587583169353090,
+      721587583169357513
+    ],
+    "statement": "sum_{p<=x} log(p)/(p-1) > log(x)-57721/100000 for every real x in the stated closed interval",
+    "tested_right_endpoints": 253089
+  }
+}

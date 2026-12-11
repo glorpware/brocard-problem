@@ -7,6 +7,15 @@ modulo primes (C3); prime gaps (C4).
 
 ## C5 Counting solutions
 
+[The Lean theorem C5.17](C-brown-index-count.md) bounds all Brown indices through X by a cubic polynomial in the integer logarithm. The [source guide](../docs/research/consolidation.md) distinguishes the five parallel arguments and their claim IDs.
+
+The separate research manuscripts give independently AI-reviewed written
+polylogarithmic bounds: [Brown indices, C5.40–43](C-brown-index-count-r3.md),
+[fixed polynomials, C5.44–46](C-polynomial-factorial-count-r3.md), and
+[refinements, C5.48–49](C-brown-packing-refinements.md).
+Their [finite checks, C5.47](C-brown-packing-checks.md) support the separate
+all-range proofs. C5.1 below remains the published literature benchmark.
+
 ### C5.1 Power-saving bound (published)
 
 Plain statement: Fix $P\in\mathbb Z[x]$ with degree at least two and a nonzero
@@ -23,6 +32,15 @@ Counting the remaining widely separated solutions gives a power saving. The
 printed dyadic bound appears in Theorem 1.1 and the sharper exponent in
 Remark 1.4. Both apply unconditionally and allow an unbounded solution count.
 [Bui, Pratt and Zaharescu, *Advances in Mathematics* 422 (2023), 109021, pp. 2–3](https://doi.org/10.1016/j.aim.2023.109021)
+
+**Separate reviewed continuation.** [C8.3](C-brown-index-count-r2.md) proves the
+unconditional Brown bound $B(X)=O((1+\log X)^3)$ by complete prime-power
+assignments and an aligned dyadic coordinate. [C7.2–3](C-polynomial-factorial-count-r2.md)
+gives the same order for every fixed polynomial-factorial equation in the
+domain above, with a further reduction for fixed rational data. These are
+independently AI-reviewed written deductions (`derived`), not published
+theorems or Lean-verified counting claims. C5.1 remains the record of what
+the cited paper itself proves. Neither counting result implies finiteness.
 
 ### C5.2 A neighbor equation (heuristic)
 

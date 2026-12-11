@@ -1,0 +1,30 @@
+{
+  "crt_moduli": [
+    1,
+    256
+  ],
+  "crt_ordered_root_pairs": 5545,
+  "integer_cover": {
+    "dyadic_exponents": [
+      6,
+      60
+    ],
+    "singleton_last_blocks": 1,
+    "windows": 12936
+  },
+  "multiplicity_cases": 20,
+  "packing": {
+    "eligible_subsets": 1947,
+    "exact_ceiling_checks": 3165
+  },
+  "ratio_range": [
+    2,
+    1000
+  ],
+  "signed_square_gcd_cases": 3720,
+  "signed_u_range": [
+    -100,
+    100
+  ],
+  "status": "all checks passed"
+}

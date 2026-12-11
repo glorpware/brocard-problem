@@ -181,7 +181,8 @@ def make_certificate() -> dict[str, Any]:
                     if value == values[-2]:
                         depth = level - 1
                         break
-            require(depth is not None, "no plateau found within the stated level limit")
+            if depth is None:
+                raise ArithmeticError("no plateau found within the stated level limit")
             numerator = (prime - character_at_prime(d, prime)) * h0
             require(numerator % values[1] == 0, "nonintegral scalar rank")
             rank = numerator // values[1]

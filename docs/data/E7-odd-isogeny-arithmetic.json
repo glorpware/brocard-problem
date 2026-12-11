@@ -1,0 +1,131 @@
+{
+  "arithmetic": "Exact integers and fractions; Python standard library only.",
+  "finite_integral_scan": {
+    "counterexamples": {},
+    "excluded_singular_parameters": [
+      -1,
+      0
+    ],
+    "maximum_candidates_for_one_parameter": 216,
+    "negative_parameters": 255,
+    "parameters_checked": 511,
+    "positive_parameters": 256,
+    "range": [
+      -256,
+      256
+    ],
+    "rational_root_candidates_evaluated": 26124,
+    "scope": "All rational roots for each parameter, by rational-root theorem."
+  },
+  "formal_verification": "No Lean source was compiled or claimed verified.",
+  "nonsingular_nonintegral_positive_controls": [
+    {
+      "A": "5/27",
+      "all_rational_roots": [
+        "1/3"
+      ],
+      "purpose": "Rational cyclic 3 kernel without rational generator.",
+      "rational_root_candidates_evaluated": 48,
+      "rational_y": null,
+      "x": "1/3",
+      "y_squared": "16/243"
+    },
+    {
+      "A": "-32/27",
+      "all_rational_roots": [
+        "-4/3"
+      ],
+      "purpose": "Rational cyclic 3 kernel without rational generator.",
+      "rational_root_candidates_evaluated": 176,
+      "rational_y": null,
+      "x": "-4/3",
+      "y_squared": "-16/243"
+    },
+    {
+      "A": "-128/3",
+      "all_rational_roots": [
+        "16/9"
+      ],
+      "purpose": "Nonsingular rational point of exact order 3.",
+      "rational_root_candidates_evaluated": 120,
+      "rational_y": "400/27",
+      "twice_P_equals_minus_P": true,
+      "x": "16/9",
+      "y_squared": "160000/729"
+    },
+    {
+      "A": "351/1024",
+      "all_rational_roots": [
+        "9/16"
+      ],
+      "purpose": "Nonsingular rational point of exact order 3.",
+      "rational_root_candidates_evaluated": 1008,
+      "rational_y": "225/512",
+      "twice_P_equals_minus_P": true,
+      "x": "9/16",
+      "y_squared": "50625/262144"
+    }
+  ],
+  "rational_parameter_controls": {
+    "integral_nonsingular_A_cases": 0,
+    "negative_A_cases": 91,
+    "nonsingular_cases_checked": 162,
+    "parameter_denominator_range": [
+      1,
+      8
+    ],
+    "positive_A_cases": 71,
+    "reduced_parameter_numerator_range": [
+      -16,
+      16
+    ],
+    "scope": "Finite positive controls only; not an exhaustive rational-A scan.",
+    "t_formula": "x=1/(t^2-1), A=(2t+1)/((t-1)(t+1)^3)"
+  },
+  "singular_parameter_controls": {
+    "-1": [
+      "-1",
+      "1/3"
+    ],
+    "0": [
+      "-4/3",
+      "0"
+    ]
+  },
+  "status": "passed",
+  "symbolic_identities": {
+    "completed_square_identity_in_Z[A,x]": true,
+    "discriminant_in_A_identity_in_Z[x]": true,
+    "duplication_identity_in_Z[A,x]": true
+  },
+  "universal_arithmetic_certificate": {
+    "all_A_values_at_the_four_possible_x_values": {
+      "-1": [
+        "-1"
+      ],
+      "-4/3": [
+        "-32/27",
+        "0"
+      ],
+      "0": [
+        "0"
+      ],
+      "1/3": [
+        "-1",
+        "5/27"
+      ]
+    },
+    "integral_parameters_with_rational_root": [
+      "-1",
+      "0"
+    ],
+    "reduced_numerators_when_q_is_1": [
+      -1,
+      0
+    ],
+    "reduced_numerators_when_q_is_3": [
+      -4,
+      1
+    ]
+  }
+}

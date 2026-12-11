@@ -1,0 +1,112 @@
+{
+  "main": "1b9187c444631a7887f18b80a284ffe490832830",
+  "proposed_ids": [
+    "D3.26",
+    "D3.27",
+    "D3.28"
+  ],
+  "branches": [
+    {
+      "branch": "research/side-effective-signed-witness-exception",
+      "sha": "7d5d36ab889cff7386bb6451ead51a7611a04158",
+      "claim_patch_complete": true,
+      "changed_claim_ids": [],
+      "d3_changes": [],
+      "collisions": [],
+      "new_plans": [
+        "docs/research/side-effective-signed-witness-exception-plan.md"
+      ]
+    },
+    {
+      "branch": "research/side-exponent-capacity-sharpness",
+      "sha": "1d5beeae6d1997384b3891d29290c8f5ff70f387",
+      "claim_patch_complete": true,
+      "changed_claim_ids": [],
+      "d3_changes": [],
+      "collisions": [],
+      "new_plans": [
+        "docs/research/side-exponent-capacity-sharpness-plan.md"
+      ]
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "sha": "892c96be5198cd9b472c526a811a43d39dd46caf",
+      "claim_patch_complete": true,
+      "changed_claim_ids": [],
+      "d3_changes": [],
+      "collisions": [],
+      "new_plans": [
+        "docs/research/side-frey-two-isogeny-envelope-plan.md"
+      ]
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "sha": "7d1c94341ed43252529b4490b47670893ec55bd4",
+      "claim_patch_complete": true,
+      "changed_claim_ids": [],
+      "d3_changes": [],
+      "collisions": [],
+      "new_plans": [
+        "docs/research/side-frey-two-isogeny-plan.md"
+      ]
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "sha": "eae13d8d1bb3704c8b19f3f2a6dfb0df89e3e9ef",
+      "claim_patch_complete": true,
+      "changed_claim_ids": [
+        "T6",
+        "T6.1",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T6.6",
+        "T6.7",
+        "T6.8"
+      ],
+      "d3_changes": [],
+      "collisions": [],
+      "new_plans": [
+        "docs/research/T-moving-prime-smooth-support-plan.md"
+      ]
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e",
+      "claim_patch_complete": true,
+      "changed_claim_ids": [
+        "A6.64",
+        "A6.65",
+        "A6.66",
+        "A6.67",
+        "A6.68",
+        "A6.69"
+      ],
+      "d3_changes": [],
+      "collisions": [],
+      "new_plans": [
+        "docs/research/side-pell-exact-dilation-plan.md"
+      ]
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "sha": "0d7cd208be72679fe414c09480f531a65b20905f",
+      "claim_patch_complete": true,
+      "changed_claim_ids": [
+        "W4.2",
+        "W4.3",
+        "W4.4",
+        "W4.5",
+        "T1.24",
+        "T1.25",
+        "T1.26"
+      ],
+      "d3_changes": [],
+      "collisions": [],
+      "new_plans": [
+        "docs/research/side-uniform-sparse-support-plan.md"
+      ]
+    }
+  ]
+}

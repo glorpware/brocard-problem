@@ -1,0 +1,82 @@
+{
+  "abstract_antipodal_pairs": 2310,
+  "abstract_crt_residues": 620,
+  "abstract_pairs": 193420,
+  "assignment_collisions": [
+    {
+      "baseline": 4,
+      "first": [
+        5,
+        -1,
+        -6
+      ],
+      "second": [
+        7,
+        -1,
+        -36
+      ]
+    },
+    {
+      "baseline": 4,
+      "first": [
+        5,
+        1,
+        5
+      ],
+      "second": [
+        7,
+        1,
+        35
+      ]
+    },
+    {
+      "baseline": 5,
+      "first": [
+        5,
+        -1,
+        -6
+      ],
+      "second": [
+        7,
+        -1,
+        -36
+      ]
+    },
+    {
+      "baseline": 5,
+      "first": [
+        5,
+        1,
+        5
+      ],
+      "second": [
+        7,
+        1,
+        35
+      ]
+    }
+  ],
+  "brown_antipodal_pairs": 7,
+  "brown_pairs": 23,
+  "brown_solutions": [
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      7,
+      71
+    ]
+  ],
+  "case_sha256": "bf318c2589f296a4ec0e9c568241acf0f39310092a051c61e8b6e2bfde747af4",
+  "inputs": {
+    "brown_limit": 1000,
+    "max_modulus": 160,
+    "root_radius": 160
+  },
+  "status": "all exact assertions passed"
+}

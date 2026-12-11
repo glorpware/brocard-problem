@@ -1,0 +1,1136 @@
+{
+  "baseline": "1b9187c444631a7887f18b80a284ffe490832830",
+  "epistemic_status": "Finite diagnostics do not establish any all-range theorem, asymptotic estimate, or finiteness result. Those require the manuscript proofs.",
+  "independence": "Implementation completed and first run before inspection of packing-check.py or its results.",
+  "known_brown_pairs": {
+    "four_intersections": [
+      {
+        "gcds": [
+          1,
+          2,
+          1,
+          3
+        ],
+        "indices": [
+          4,
+          5
+        ],
+        "positive_targets": [
+          5,
+          16,
+          20,
+          9
+        ]
+      },
+      {
+        "gcds": [
+          1,
+          2,
+          1,
+          3
+        ],
+        "indices": [
+          4,
+          7
+        ],
+        "positive_targets": [
+          385,
+          456,
+          665,
+          594
+        ]
+      },
+      {
+        "gcds": [
+          5,
+          1,
+          1,
+          6
+        ],
+        "indices": [
+          5,
+          7
+        ],
+        "positive_targets": [
+          175,
+          246,
+          287,
+          216
+        ]
+      }
+    ],
+    "known_indices_only": [
+      4,
+      5,
+      7
+    ],
+    "positive_row_collision_at_base_5": {
+      "primes": [
+        2,
+        3,
+        5
+      ],
+      "representatives": [
+        5,
+        35
+      ],
+      "row": [
+        -1,
+        -1,
+        1
+      ]
+    },
+    "scope": "Only the three supplied Brown indices; no Brown search performed.",
+    "signed_difference_divisibility_cases": 16,
+    "signed_valuation_split_cases": 28,
+    "windows": [
+      {
+        "base": 4,
+        "blocks": {
+          "2": 2,
+          "3": 3
+        },
+        "oriented_representatives": {
+          "4": 2,
+          "5": -6,
+          "7": -36
+        }
+      },
+      {
+        "base": 5,
+        "blocks": {
+          "2": 2,
+          "3": 3,
+          "5": 5
+        },
+        "oriented_representatives": {
+          "5": -6,
+          "7": -36
+        }
+      },
+      {
+        "base": 6,
+        "blocks": {
+          "2": 4,
+          "3": 9,
+          "5": 5
+        },
+        "oriented_representatives": {
+          "7": -36
+        }
+      },
+      {
+        "base": 7,
+        "blocks": {
+          "2": 4,
+          "3": 9,
+          "5": 5,
+          "7": 7
+        },
+        "oriented_representatives": {
+          "7": -36
+        }
+      }
+    ]
+  },
+  "polynomial_diagnostics": {
+    "local_vandermonde_samples": [
+      {
+        "C_p": 0,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "30",
+        "e": 1,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "33",
+        "p": 2,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "60",
+        "e": 2,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "66",
+        "p": 2,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 178,
+        "degree_lower_bound": "90",
+        "e": 3,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "99",
+        "p": 2,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 178,
+        "degree_lower_bound": "120",
+        "e": 4,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "132",
+        "p": 2,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 244,
+        "degree_lower_bound": "150",
+        "e": 5,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "165",
+        "p": 2,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 87,
+        "degree_lower_bound": "30",
+        "e": 1,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "33",
+        "p": 3,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 87,
+        "degree_lower_bound": "60",
+        "e": 2,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "66",
+        "p": 3,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 153,
+        "degree_lower_bound": "90",
+        "e": 3,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "99",
+        "p": 3,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 153,
+        "degree_lower_bound": "120",
+        "e": 4,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "132",
+        "p": 3,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 219,
+        "degree_lower_bound": "150",
+        "e": 5,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "165",
+        "p": 3,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 75,
+        "degree_lower_bound": "30",
+        "e": 1,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "33",
+        "p": 5,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 75,
+        "degree_lower_bound": "60",
+        "e": 2,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "66",
+        "p": 5,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 141,
+        "degree_lower_bound": "90",
+        "e": 3,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "99",
+        "p": 5,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 141,
+        "degree_lower_bound": "120",
+        "e": 4,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "132",
+        "p": 5,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 207,
+        "degree_lower_bound": "150",
+        "e": 5,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "165",
+        "p": 5,
+        "polynomial": "X^2"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 46,
+        "degree_lower_bound": "18",
+        "e": 1,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "45/2",
+        "p": 2,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 58,
+        "degree_lower_bound": "36",
+        "e": 2,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "40",
+        "p": 2,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 92,
+        "degree_lower_bound": "54",
+        "e": 3,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "60",
+        "p": 2,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 108,
+        "degree_lower_bound": "72",
+        "e": 4,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "84",
+        "p": 2,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 147,
+        "degree_lower_bound": "90",
+        "e": 5,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "105",
+        "p": 2,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 36,
+        "degree_lower_bound": "18",
+        "e": 1,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "45/2",
+        "p": 3,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 51,
+        "degree_lower_bound": "36",
+        "e": 2,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "42",
+        "p": 3,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 90,
+        "degree_lower_bound": "54",
+        "e": 3,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "63",
+        "p": 3,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 107,
+        "degree_lower_bound": "72",
+        "e": 4,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "94",
+        "p": 3,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 153,
+        "degree_lower_bound": "90",
+        "e": 5,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "235/2",
+        "p": 3,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 32,
+        "degree_lower_bound": "18",
+        "e": 1,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "45/2",
+        "p": 5,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 52,
+        "degree_lower_bound": "36",
+        "e": 2,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "47",
+        "p": 5,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 98,
+        "degree_lower_bound": "54",
+        "e": 3,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "141/2",
+        "p": 5,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 141,
+        "degree_lower_bound": "72",
+        "e": 4,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "132",
+        "p": 5,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 207,
+        "degree_lower_bound": "90",
+        "e": 5,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "165",
+        "p": 5,
+        "polynomial": "X^2(X-1)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "0",
+        "e": 1,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "0",
+        "p": 2,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "30",
+        "e": 2,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "30",
+        "p": 2,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "60",
+        "e": 3,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "60",
+        "p": 2,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 142,
+        "degree_lower_bound": "90",
+        "e": 4,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "90",
+        "p": 2,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 172,
+        "degree_lower_bound": "120",
+        "e": 5,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "120",
+        "p": 2,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 36,
+        "degree_lower_bound": "30",
+        "e": 1,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "30",
+        "p": 3,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 66,
+        "degree_lower_bound": "60",
+        "e": 2,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "60",
+        "p": 3,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 96,
+        "degree_lower_bound": "90",
+        "e": 3,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "90",
+        "p": 3,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 126,
+        "degree_lower_bound": "120",
+        "e": 4,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "120",
+        "p": 3,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 156,
+        "degree_lower_bound": "150",
+        "e": 5,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "150",
+        "p": 3,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 32,
+        "degree_lower_bound": "30",
+        "e": 1,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "30",
+        "p": 5,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 62,
+        "degree_lower_bound": "60",
+        "e": 2,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "60",
+        "p": 5,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 92,
+        "degree_lower_bound": "90",
+        "e": 3,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "90",
+        "p": 5,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 122,
+        "degree_lower_bound": "120",
+        "e": 4,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "120",
+        "p": 5,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 152,
+        "degree_lower_bound": "150",
+        "e": 5,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "150",
+        "p": 5,
+        "polynomial": "X(X-2)"
+      },
+      {
+        "C_p": 2,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "0",
+        "e": 1,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "0",
+        "p": 2,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 2,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "0",
+        "e": 2,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "0",
+        "p": 2,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 2,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "18",
+        "e": 3,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "45/2",
+        "p": 2,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 2,
+        "actual_vp_V": 112,
+        "degree_lower_bound": "36",
+        "e": 4,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "45",
+        "p": 2,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 2,
+        "actual_vp_V": 124,
+        "degree_lower_bound": "54",
+        "e": 5,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "60",
+        "p": 2,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 21,
+        "degree_lower_bound": "0",
+        "e": 1,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "0",
+        "p": 3,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 36,
+        "degree_lower_bound": "18",
+        "e": 2,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "45/2",
+        "p": 3,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 51,
+        "degree_lower_bound": "36",
+        "e": 3,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "42",
+        "p": 3,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 90,
+        "degree_lower_bound": "54",
+        "e": 4,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "63",
+        "p": 3,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 1,
+        "actual_vp_V": 174,
+        "degree_lower_bound": "72",
+        "e": 5,
+        "good_prime_gain_tested": false,
+        "multiplicity_lower_bound": "132",
+        "p": 3,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 32,
+        "degree_lower_bound": "18",
+        "e": 1,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "45/2",
+        "p": 5,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 52,
+        "degree_lower_bound": "36",
+        "e": 2,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "47",
+        "p": 5,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 98,
+        "degree_lower_bound": "54",
+        "e": 3,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "141/2",
+        "p": 5,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 141,
+        "degree_lower_bound": "72",
+        "e": 4,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "132",
+        "p": 5,
+        "polynomial": "3X^2(X-2)"
+      },
+      {
+        "C_p": 0,
+        "actual_vp_V": 207,
+        "degree_lower_bound": "90",
+        "e": 5,
+        "good_prime_gain_tested": true,
+        "multiplicity_lower_bound": "165",
+        "p": 5,
+        "polynomial": "3X^2(X-2)"
+      }
+    ],
+    "log_weighted_exact_samples": [
+      {
+        "bounds_b_p": {
+          "2": "210",
+          "3": "120",
+          "5": "90"
+        },
+        "common_modulus": 1296000,
+        "denominator_L": 1,
+        "exact_log_weighted_comparison": "V^L >= product(p^(L*b_p))",
+        "fixed_losses": {},
+        "polynomial": "X^2",
+        "prime_exponents": {
+          "2": 7,
+          "3": 4,
+          "5": 3
+        },
+        "vandermonde_decimal_digits": 439,
+        "witness_count": 12
+      },
+      {
+        "bounds_b_p": {
+          "2": "126",
+          "3": "72",
+          "5": "54"
+        },
+        "common_modulus": 1296000,
+        "denominator_L": 1,
+        "exact_log_weighted_comparison": "V^L >= product(p^(L*b_p))",
+        "fixed_losses": {},
+        "polynomial": "X^2(X-1)",
+        "prime_exponents": {
+          "2": 7,
+          "3": 4,
+          "5": 3
+        },
+        "vandermonde_decimal_digits": 439,
+        "witness_count": 12
+      },
+      {
+        "bounds_b_p": {
+          "2": "180",
+          "3": "120",
+          "5": "90"
+        },
+        "common_modulus": 1296000,
+        "denominator_L": 1,
+        "exact_log_weighted_comparison": "V^L >= product(p^(L*b_p))",
+        "fixed_losses": {
+          "2": 1
+        },
+        "polynomial": "X(X-2)",
+        "prime_exponents": {
+          "2": 7,
+          "3": 4,
+          "5": 3
+        },
+        "vandermonde_decimal_digits": 439,
+        "witness_count": 12
+      },
+      {
+        "bounds_b_p": {
+          "2": "90",
+          "3": "54",
+          "5": "54"
+        },
+        "common_modulus": 1296000,
+        "denominator_L": 1,
+        "exact_log_weighted_comparison": "V^L >= product(p^(L*b_p))",
+        "fixed_losses": {
+          "2": 2,
+          "3": 1
+        },
+        "polynomial": "3X^2(X-2)",
+        "prime_exponents": {
+          "2": 7,
+          "3": 4,
+          "5": 3
+        },
+        "vandermonde_decimal_digits": 439,
+        "witness_count": 12
+      }
+    ],
+    "repeated_root_modulus_counts": [
+      {
+        "e": 1,
+        "exceeds_degree": false,
+        "p": 2,
+        "root_classes": 1
+      },
+      {
+        "e": 2,
+        "exceeds_degree": false,
+        "p": 2,
+        "root_classes": 2
+      },
+      {
+        "e": 3,
+        "exceeds_degree": false,
+        "p": 2,
+        "root_classes": 2
+      },
+      {
+        "e": 4,
+        "exceeds_degree": true,
+        "p": 2,
+        "root_classes": 4
+      },
+      {
+        "e": 5,
+        "exceeds_degree": true,
+        "p": 2,
+        "root_classes": 4
+      },
+      {
+        "e": 6,
+        "exceeds_degree": true,
+        "p": 2,
+        "root_classes": 8
+      },
+      {
+        "e": 1,
+        "exceeds_degree": false,
+        "p": 3,
+        "root_classes": 1
+      },
+      {
+        "e": 2,
+        "exceeds_degree": true,
+        "p": 3,
+        "root_classes": 3
+      },
+      {
+        "e": 3,
+        "exceeds_degree": true,
+        "p": 3,
+        "root_classes": 3
+      },
+      {
+        "e": 4,
+        "exceeds_degree": true,
+        "p": 3,
+        "root_classes": 9
+      },
+      {
+        "e": 5,
+        "exceeds_degree": true,
+        "p": 3,
+        "root_classes": 9
+      },
+      {
+        "e": 6,
+        "exceeds_degree": true,
+        "p": 3,
+        "root_classes": 27
+      },
+      {
+        "e": 1,
+        "exceeds_degree": false,
+        "p": 5,
+        "root_classes": 1
+      },
+      {
+        "e": 2,
+        "exceeds_degree": true,
+        "p": 5,
+        "root_classes": 5
+      },
+      {
+        "e": 3,
+        "exceeds_degree": true,
+        "p": 5,
+        "root_classes": 5
+      },
+      {
+        "e": 4,
+        "exceeds_degree": true,
+        "p": 5,
+        "root_classes": 25
+      },
+      {
+        "e": 5,
+        "exceeds_degree": true,
+        "p": 5,
+        "root_classes": 25
+      },
+      {
+        "e": 6,
+        "exceeds_degree": true,
+        "p": 5,
+        "root_classes": 125
+      }
+    ],
+    "scope": "Exact finite valuations and integer-powered comparisons; local constants are supplied only for these factored example polynomials."
+  },
+  "script_sha256": "ea154b75e15be2ee1c98b707823860ca54754e8839774bec37e29a2ef75331fe",
+  "shared_scope_comparison": {
+    "admissible_families": 2634,
+    "all_comparisons_match": true,
+    "balanced_equality_examples_matched": 9,
+    "comparison_kind": "shared synthetic scope; comparison adapter written after inspecting supplied source",
+    "direct_disagreement_vs_shared_inner_product_checks": 5268,
+    "equality_matches": 2271,
+    "independent_initial_run_completed_before_source_inspection": true,
+    "not_replayed": "Decimal block diagnostics and full stdout were not replayed. Arithmetic and polynomial checks have no counterpart in supplied checker.",
+    "shared_cap_grid_cases": 171,
+    "source": "scripts/analytic/check_sign_packing.py",
+    "source_sha256": "7e999bd2b46a4d31a4dbd2e28a8fc93ce28005f79a87785af61d164de70c58f6"
+  },
+  "signed_arithmetic": {
+    "bounds": {
+      "u": [
+        -150,
+        150
+      ],
+      "v": [
+        -600,
+        600
+      ]
+    },
+    "degenerate_quadratic_cases": 76,
+    "examples": [
+      {
+        "R": 6,
+        "Ru_minus_v": -512,
+        "gcd": 16,
+        "u": -144,
+        "v": -352
+      },
+      {
+        "R": 6,
+        "Ru_minus_v": -1215,
+        "gcd": 9,
+        "u": -144,
+        "v": 351
+      },
+      {
+        "R": 11,
+        "Ru_minus_v": -1000,
+        "gcd": 10,
+        "u": -130,
+        "v": -430
+      },
+      {
+        "R": 11,
+        "Ru_minus_v": -1859,
+        "gcd": 13,
+        "u": -130,
+        "v": 429
+      },
+      {
+        "R": 22,
+        "Ru_minus_v": -2079,
+        "gcd": 3,
+        "u": -120,
+        "v": -561
+      },
+      {
+        "R": 22,
+        "Ru_minus_v": -3200,
+        "gcd": 40,
+        "u": -120,
+        "v": 560
+      },
+      {
+        "R": 5,
+        "Ru_minus_v": -324,
+        "gcd": 9,
+        "u": -117,
+        "v": -261
+      },
+      {
+        "R": 5,
+        "Ru_minus_v": -845,
+        "gcd": 13,
+        "u": -117,
+        "v": 260
+      }
+    ],
+    "nondegenerate_integer_ratio_pairs": 8472,
+    "scope": "Exact gcd-square and nonvanishing tests; g=0 treated by divisibility convention, u=0 excluded from the nonvanishing assertion.",
+    "sign_quadrants": {
+      "negative/negative": 2115,
+      "negative/positive": 2121,
+      "positive/negative": 2115,
+      "positive/positive": 2121
+    }
+  },
+  "status": "all finite assertions passed",
+  "weighted_signs": {
+    "E_below_w_by_K": {
+      "0": 15,
+      "1": 120,
+      "2": 156,
+      "3": 48,
+      "4": 12,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "balanced_equality_examples": [
+      {
+        "K": 2,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 2,
+        "residual_mass": 1,
+        "universal_integer_cap": 2
+      },
+      {
+        "K": 3,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 3,
+        "residual_mass": 3,
+        "universal_integer_cap": 4
+      },
+      {
+        "K": 4,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 6,
+        "residual_mass": 3,
+        "universal_integer_cap": 4
+      },
+      {
+        "K": 5,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 10,
+        "residual_mass": 5,
+        "universal_integer_cap": 6
+      },
+      {
+        "K": 6,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 20,
+        "residual_mass": 5,
+        "universal_integer_cap": 6
+      },
+      {
+        "K": 7,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 35,
+        "residual_mass": 7,
+        "universal_integer_cap": 8
+      },
+      {
+        "K": 8,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 70,
+        "residual_mass": 7,
+        "universal_integer_cap": 8
+      },
+      {
+        "K": 9,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 126,
+        "residual_mass": 9,
+        "universal_integer_cap": 10
+      },
+      {
+        "K": 10,
+        "pair_bound": "0",
+        "parity_bound_equality": true,
+        "residual_coordinates": 252,
+        "residual_mass": 9,
+        "universal_integer_cap": 10
+      }
+    ],
+    "disagreement_bound_equalities_by_K": {
+      "0": 15,
+      "1": 120,
+      "2": 60,
+      "3": 24,
+      "4": 6,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "families_by_K": {
+      "0": 15,
+      "1": 120,
+      "2": 540,
+      "3": 1800,
+      "4": 4950,
+      "5": 11880,
+      "6": 25740,
+      "7": 51480
+    },
+    "scope": "All multisets of K <= 7 rows of three residual signs, five nonnegative residual weight profiles, three positive aligned weights; duplicates included.",
+    "sharp_cap_rational_grid_cases": 30
+  }
+}

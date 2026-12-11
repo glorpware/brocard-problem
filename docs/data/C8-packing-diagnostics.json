@@ -1,0 +1,385 @@
+{
+  "arithmetic": "Exact integers and fractions; rational logarithm bounds",
+  "dyadic_endpoint_checks": {
+    "cases": [
+      {
+        "exponent": 6,
+        "full_range_blocks": 32,
+        "h": 1,
+        "last_block_cardinality": 2,
+        "truncated_spans_checked": [
+          1,
+          2,
+          3,
+          63
+        ]
+      },
+      {
+        "exponent": 7,
+        "full_range_blocks": 43,
+        "h": 2,
+        "last_block_cardinality": 2,
+        "truncated_spans_checked": [
+          1,
+          2,
+          3,
+          4,
+          127
+        ]
+      },
+      {
+        "exponent": 8,
+        "full_range_blocks": 52,
+        "h": 4,
+        "last_block_cardinality": 1,
+        "truncated_spans_checked": [
+          1,
+          4,
+          5,
+          6,
+          255
+        ]
+      },
+      {
+        "exponent": 9,
+        "full_range_blocks": 64,
+        "h": 7,
+        "last_block_cardinality": 8,
+        "truncated_spans_checked": [
+          1,
+          7,
+          8,
+          9,
+          511
+        ]
+      },
+      {
+        "exponent": 10,
+        "full_range_blocks": 74,
+        "h": 13,
+        "last_block_cardinality": 2,
+        "truncated_spans_checked": [
+          1,
+          13,
+          14,
+          15,
+          1023
+        ]
+      },
+      {
+        "exponent": 11,
+        "full_range_blocks": 82,
+        "h": 24,
+        "last_block_cardinality": 23,
+        "truncated_spans_checked": [
+          1,
+          24,
+          25,
+          26,
+          2047
+        ]
+      },
+      {
+        "exponent": 12,
+        "full_range_blocks": 90,
+        "h": 45,
+        "last_block_cardinality": 2,
+        "truncated_spans_checked": [
+          1,
+          45,
+          46,
+          47,
+          4095
+        ]
+      },
+      {
+        "exponent": 13,
+        "full_range_blocks": 97,
+        "h": 84,
+        "last_block_cardinality": 32,
+        "truncated_spans_checked": [
+          1,
+          84,
+          85,
+          86,
+          8191
+        ]
+      },
+      {
+        "exponent": 14,
+        "full_range_blocks": 104,
+        "h": 157,
+        "last_block_cardinality": 110,
+        "truncated_spans_checked": [
+          1,
+          157,
+          158,
+          159,
+          16383
+        ]
+      },
+      {
+        "exponent": 15,
+        "full_range_blocks": 111,
+        "h": 295,
+        "last_block_cardinality": 208,
+        "truncated_spans_checked": [
+          1,
+          295,
+          296,
+          297,
+          32767
+        ]
+      },
+      {
+        "exponent": 16,
+        "full_range_blocks": 118,
+        "h": 556,
+        "last_block_cardinality": 367,
+        "truncated_spans_checked": [
+          1,
+          556,
+          557,
+          558,
+          65535
+        ]
+      },
+      {
+        "exponent": 17,
+        "full_range_blocks": 125,
+        "h": 1050,
+        "last_block_cardinality": 748,
+        "truncated_spans_checked": [
+          1,
+          1050,
+          1051,
+          1052,
+          131071
+        ]
+      },
+      {
+        "exponent": 18,
+        "full_range_blocks": 132,
+        "h": 1990,
+        "last_block_cardinality": 1323,
+        "truncated_spans_checked": [
+          1,
+          1990,
+          1991,
+          1992,
+          262143
+        ]
+      },
+      {
+        "exponent": 19,
+        "full_range_blocks": 139,
+        "h": 3781,
+        "last_block_cardinality": 2372,
+        "truncated_spans_checked": [
+          1,
+          3781,
+          3782,
+          3783,
+          524287
+        ]
+      },
+      {
+        "exponent": 20,
+        "full_range_blocks": 146,
+        "h": 7203,
+        "last_block_cardinality": 3996,
+        "truncated_spans_checked": [
+          1,
+          7203,
+          7204,
+          7205,
+          1048575
+        ]
+      },
+      {
+        "exponent": 21,
+        "full_range_blocks": 153,
+        "h": 13752,
+        "last_block_cardinality": 6696,
+        "truncated_spans_checked": [
+          1,
+          13752,
+          13753,
+          13754,
+          2097151
+        ]
+      },
+      {
+        "exponent": 22,
+        "full_range_blocks": 160,
+        "h": 26309,
+        "last_block_cardinality": 11014,
+        "truncated_spans_checked": [
+          1,
+          26309,
+          26310,
+          26311,
+          4194303
+        ]
+      },
+      {
+        "exponent": 23,
+        "full_range_blocks": 167,
+        "h": 50425,
+        "last_block_cardinality": 17892,
+        "truncated_spans_checked": [
+          1,
+          50425,
+          50426,
+          50427,
+          8388607
+        ]
+      },
+      {
+        "exponent": 24,
+        "full_range_blocks": 174,
+        "h": 96817,
+        "last_block_cardinality": 27702,
+        "truncated_spans_checked": [
+          1,
+          96817,
+          96818,
+          96819,
+          16777215
+        ]
+      }
+    ],
+    "covered_points_enumerated": 0,
+    "first_exponent": 6,
+    "full_dyadic_ranges": 19,
+    "full_range_blocks_inspected": 2063,
+    "last_exponent": 24,
+    "log_two_series_terms": 24,
+    "truncated_blocks_inspected": 2156,
+    "truncated_covers": 94
+  },
+  "empty_and_singleton_cases": 2,
+  "exhaustive_sign_subsets": {
+    "admissible_subsets": 66,
+    "aligned_weight": 3,
+    "cases": [
+      {
+        "free_sign_patterns": 4,
+        "free_weights": [
+          1,
+          1
+        ],
+        "subsets_with_at_least_two_rows": 11,
+        "subsets_with_pair_bound_below_aligned_weight": 2
+      },
+      {
+        "free_sign_patterns": 8,
+        "free_weights": [
+          1,
+          2,
+          3
+        ],
+        "subsets_with_at_least_two_rows": 247,
+        "subsets_with_pair_bound_below_aligned_weight": 12
+      },
+      {
+        "free_sign_patterns": 8,
+        "free_weights": [
+          2,
+          3,
+          5
+        ],
+        "subsets_with_at_least_two_rows": 247,
+        "subsets_with_pair_bound_below_aligned_weight": 12
+      },
+      {
+        "free_sign_patterns": 16,
+        "free_weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "subsets_with_at_least_two_rows": 65519,
+        "subsets_with_pair_bound_below_aligned_weight": 40
+      }
+    ],
+    "subsets_with_at_least_two_rows": 66024
+  },
+  "factorial_or_brocard_data_used": false,
+  "parity_equality_examples": [
+    {
+      "aligned_weight": "1",
+      "free_columns": 2,
+      "packing_ratio": "2",
+      "pair_inner_product": "0",
+      "rows": 2,
+      "total_weight": "2"
+    },
+    {
+      "aligned_weight": "1",
+      "free_columns": 3,
+      "packing_ratio": "4",
+      "pair_inner_product": "0",
+      "rows": 3,
+      "total_weight": "4"
+    },
+    {
+      "aligned_weight": "1",
+      "free_columns": 6,
+      "packing_ratio": "4",
+      "pair_inner_product": "0",
+      "rows": 4,
+      "total_weight": "4"
+    },
+    {
+      "aligned_weight": "1",
+      "free_columns": 10,
+      "packing_ratio": "6",
+      "pair_inner_product": "0",
+      "rows": 5,
+      "total_weight": "6"
+    },
+    {
+      "aligned_weight": "1",
+      "free_columns": 20,
+      "packing_ratio": "6",
+      "pair_inner_product": "0",
+      "rows": 6,
+      "total_weight": "6"
+    },
+    {
+      "aligned_weight": "1",
+      "free_columns": 35,
+      "packing_ratio": "8",
+      "pair_inner_product": "0",
+      "rows": 7,
+      "total_weight": "8"
+    },
+    {
+      "aligned_weight": "1",
+      "free_columns": 70,
+      "packing_ratio": "8",
+      "pair_inner_product": "0",
+      "rows": 8,
+      "total_weight": "8"
+    },
+    {
+      "aligned_weight": "1",
+      "free_columns": 126,
+      "packing_ratio": "10",
+      "pair_inner_product": "0",
+      "rows": 9,
+      "total_weight": "10"
+    },
+    {
+      "aligned_weight": "1",
+      "free_columns": 252,
+      "packing_ratio": "10",
+      "pair_inner_product": "0",
+      "rows": 10,
+      "total_weight": "10"
+    }
+  ],
+  "scope": "Finite synthetic sign-system and integer-block checks only"
+}

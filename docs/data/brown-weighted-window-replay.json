@@ -1,0 +1,152 @@
+{
+  "multiplicity": {
+    "omitted_label_cases": 39,
+    "primes": [
+      3,
+      5,
+      7
+    ],
+    "shapes": [
+      [
+        [
+          0,
+          2
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "trials": 900,
+    "valuation_range": [
+      1,
+      4
+    ]
+  },
+  "periods": [
+    {
+      "mean_gain": "1/8",
+      "multiplicities": [
+        2,
+        1,
+        1
+      ],
+      "period": 2
+    },
+    {
+      "mean_gain": "1/2",
+      "multiplicities": [
+        3,
+        1
+      ],
+      "period": 3
+    },
+    {
+      "mean_gain": "25/72",
+      "multiplicities": [
+        2,
+        3,
+        1
+      ],
+      "period": 6
+    },
+    {
+      "mean_gain": "0",
+      "multiplicities": [
+        1,
+        1
+      ],
+      "period": 1
+    },
+    {
+      "mean_gain": "949/2520",
+      "multiplicities": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "period": 12
+    }
+  ],
+  "sliding": {
+    "cases": 540,
+    "exact_primitive_ratios": [
+      "1/3",
+      "23/60",
+      "257/672",
+      "11/96"
+    ],
+    "step_shapes": [
+      [
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  "stable_bands": {
+    "anchor_range": [
+      32,
+      512
+    ],
+    "endpoint_pairs": 26856,
+    "prime_limit": 1024,
+    "selected_prime_occurrences": 113009,
+    "windows": 3351
+  },
+  "status": "all exact finite checks passed"
+}

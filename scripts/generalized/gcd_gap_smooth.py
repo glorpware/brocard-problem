@@ -3,6 +3,7 @@
 Python 3.12+; no dependencies. Run from any directory. Prints JSON evidence.
 """
 
+# --- Imports --- #
 import hashlib
 import json
 import math
@@ -10,10 +11,16 @@ from fractions import Fraction
 from functools import cache
 from typing import NamedTuple
 
+# --- Configuration --- #
+# Fix: optimized Python drops the assertions that establish the reported result.
+if not __debug__:
+    raise RuntimeError("Verification requires assertions; run Python without -O.")
 
+# --- Types --- #
 type Values = tuple[tuple[int, int], ...]
 
 
+################################################################
 class Construction(NamedTuple):
     """Exact parameters of one two-sided construction."""
 
@@ -33,6 +40,10 @@ class Construction(NamedTuple):
     gcd: int
 
 
+# --- Helpers --- #
+
+
+################################################################
 def digit_state(n: int, p: int, k: int) -> tuple[int, int]:
     """Compute the valuation and unsigned digit-product state."""
     e, w, z = 0, 0, 1
@@ -44,6 +55,7 @@ def digit_state(n: int, p: int, k: int) -> tuple[int, int]:
     return e, z
 
 
+################################################################
 def quotient_state(n: int, p: int, k: int) -> tuple[int, int]:
     """Compute the valuation and unit via successive Wilson blocks."""
     e, u = 0, 1
@@ -54,12 +66,14 @@ def quotient_state(n: int, p: int, k: int) -> tuple[int, int]:
     return e % (2 * k), u
 
 
+################################################################
 def unit_state(n: int, p: int, k: int) -> tuple[int, int]:
     """Convert the unsigned digit product to the factorial unit."""
     e, z = digit_state(n, p, k)
     return e, (-1 if e % 2 else 1) * z % p
 
 
+################################################################
 def completion(
     prefix: int, p: int, k: int, target_e: int, target_z: int
 ) -> tuple[int, int]:
@@ -76,20 +90,20 @@ def completion(
     e, z = digit_state(n, p, k)
     assert z == target_z
     r = (target_e - e) % mod
-    positions = [
-        j for j in range(p - 1, length) if j % period == 1 % period
-    ]
+    positions = [j for j in range(p - 1, length) if j % period == 1 % period]
     assert len(positions) >= mod - 1
     n += sum(p**j for j in positions[:r])
     assert prefix * p**length <= n < (prefix + 1) * p**length
     return n, length
 
 
+################################################################
 @cache
 def data(n: int, ref: bool) -> tuple[int, Values]:
     """Compute factorial and valuations by trial factors or sieve/Legendre."""
     if ref:
-        f, values = 1, {}
+        f = 1
+        values: dict[int, int] = {}
         for i in range(2, n + 1):
             f *= i
             j, p = i, 2
@@ -117,6 +131,7 @@ def data(n: int, ref: bool) -> tuple[int, Values]:
     return math.factorial(n), tuple(pairs)
 
 
+################################################################
 def root(x: int, k: int, ref: bool) -> int:
     """Compute the floor of a positive integer root by two methods."""
     if k == 1:
@@ -138,6 +153,7 @@ def root(x: int, k: int, ref: bool) -> int:
         r = s
 
 
+################################################################
 def prime_power(T: int, p: int, fraction: Fraction, ref: bool) -> int:
     """Return p times the largest p-power at most T**fraction."""
     bound = root(T**fraction.numerator, fraction.denominator, ref)
@@ -147,6 +163,7 @@ def prime_power(T: int, p: int, fraction: Fraction, ref: bool) -> int:
     return p * value
 
 
+################################################################
 def lift(Y: int, k: int, p: int, P: int, ref: bool) -> int:
     """Lift the smallest root modulo p to a root of Y+P modulo p*P."""
     x = next(a for a in range(1, p) if pow(a, k, p) == Y % p)
@@ -168,6 +185,7 @@ def lift(Y: int, k: int, p: int, P: int, ref: bool) -> int:
     return x
 
 
+################################################################
 def crt(pairs: list[tuple[int, int]], ref: bool) -> tuple[int, int]:
     """Compute the canonical residue by a direct or incremental CRT."""
     if ref:
@@ -181,6 +199,7 @@ def crt(pairs: list[tuple[int, int]], ref: bool) -> tuple[int, int]:
     return r, S
 
 
+################################################################
 def construct(
     n: int,
     k: int,
@@ -199,8 +218,7 @@ def construct(
     if e % k or not any(pow(a, k, p) == (F // p**e) % p for a in range(1, p)):
         return None, "local"
     h = math.prod(
-        r ** (s // k if r in (p, q) else math.floor(gamma * s / k))
-        for r, s in values
+        r ** (s // k if r in (p, q) else math.floor(gamma * s / k)) for r, s in values
     )
     Y = F // h**k
     t0 = root(Y, k, ref)
@@ -220,6 +238,7 @@ def construct(
     return Construction(F, h, Y, R, T, Q, P, J, a, r, S, lo, hi, g), "ok"
 
 
+################################################################
 def smooth_part(z: int, values: Values) -> int:
     """Extract the full part supported on the listed primes."""
     part = 1
@@ -230,10 +249,15 @@ def smooth_part(z: int, values: Values) -> int:
     return part
 
 
+# --- Verification --- #
+
+
+################################################################
 def certify(row: Construction, n: int, k: int, p: int) -> None:
     """Check exact arithmetic conclusions and two-sided gap bounds."""
     F, h, Y, R, _, Q, P, J, a, r, S, lo, hi, g = row
-    assert h**k * Y == F and S == R * Q * P
+    assert h**k * Y == F
+    assert S == R * Q * P
     assert S * J * 4 * n <= root(Y, k, False)
     assert pow(a, k, p * P) == (Y + P) % (p * P)
     _, values = data(n, False)
@@ -242,7 +266,9 @@ def certify(row: Construction, n: int, k: int, p: int) -> None:
     for t, sign in ((lo, -1), (hi, 1)):
         m = h * t
         D = sign * (m**k - F)
-        assert t > 0 and t % S == r and D > 0
+        assert t > 0
+        assert t % S == r
+        assert D > 0
         if sign == 1:
             assert t0 + S * J + 1 <= t <= t0 + S * (J + 1)
         else:
@@ -251,12 +277,15 @@ def certify(row: Construction, n: int, k: int, p: int) -> None:
         assert smooth_part(m, values) == h * Q
         assert smooth_part(D, values) == g * P
         assert D**k * 2 ** (k * (k - 1)) >= (k * h * S * J) ** k * F ** (k - 1)
-        assert (
-            D**k * 2 ** (k * (k - 1))
-            <= (2 * k * 3 ** (k - 1) * h * S * J) ** k * F ** (k - 1)
-        )
+        assert D**k * 2 ** (k * (k - 1)) <= (
+            2 * k * 3 ** (k - 1) * h * S * J
+        ) ** k * F ** (k - 1)
 
 
+# --- Entry point --- #
+
+
+################################################################
 def main() -> None:
     """Run finite checks with two arithmetic paths and print their shared digest."""
     states = 0
@@ -283,8 +312,13 @@ def main() -> None:
     allocations = [
         (Fraction(a), Fraction(b), Fraction(c))
         for a, b, c in (
-            (0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1),
-            ("1/2", "1/2", 0), ("1/4", "1/4", "1/2"), ("1/3", "1/3", 0),
+            (0, 0, 0),
+            (1, 0, 0),
+            (0, 1, 0),
+            (0, 0, 1),
+            ("1/2", "1/2", 0),
+            ("1/4", "1/4", "1/2"),
+            ("1/3", "1/3", 0),
         )
     ]
     gammas = list(map(Fraction, ("0", "1/4", "1/2", "3/4")))
@@ -298,7 +332,8 @@ def main() -> None:
                 for u, v, w in allocations:
                     primary, status = construct(n, k, p, gamma, u, v, w, False)
                     reference, other = construct(n, k, p, gamma, u, v, w, True)
-                    assert status == other and primary == reference
+                    assert status == other
+                    assert primary == reference
                     counts[status] += 1
                     if primary is not None:
                         certify(primary, n, k, p)

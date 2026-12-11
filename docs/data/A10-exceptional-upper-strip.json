@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "companion_pairs": 9,
+    "companion_prime_pairs": 0,
+    "eligible_primes": 36,
+    "global_survivors": 1,
+    "norm2_fields": 16,
+    "norm2_representations": 40,
+    "norm_witness_divisor_rows": 34415,
+    "norms": 30984,
+    "paired_split_quotients": 7,
+    "prime_quotients": 191,
+    "split_roots": 2394
+  },
+  "examples": {
+    "global_survivors": [
+      5
+    ],
+    "paired_split": [
+      797,
+      31,
+      [
+        22,
+        24
+      ],
+      [
+        1117,
+        1217
+      ]
+    ]
+  },
+  "limit": 2000
+}

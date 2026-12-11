@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-10",
+  "base": "1b9187c444631a7887f18b80a284ffe490832830",
+  "reserved_claim_ids": [
+    "E7",
+    "E7.1",
+    "E7.2",
+    "E7.3",
+    "E7.4"
+  ],
+  "result": "No E7 registrations in any active branch immediately before registration.",
+  "heads": [
+    {
+      "branch": "main",
+      "sha": "1b9187c444631a7887f18b80a284ffe490832830"
+    },
+    {
+      "branch": "research/side-effective-signed-witness-exception",
+      "sha": "7d5d36ab889cff7386bb6451ead51a7611a04158"
+    },
+    {
+      "branch": "research/side-exponent-capacity-sharpness",
+      "sha": "1d5beeae6d1997384b3891d29290c8f5ff70f387"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-envelope",
+      "sha": "892c96be5198cd9b472c526a811a43d39dd46caf"
+    },
+    {
+      "branch": "research/side-frey-two-isogeny-optimality",
+      "sha": "7d1c94341ed43252529b4490b47670893ec55bd4"
+    },
+    {
+      "branch": "research/side-moving-prime-smooth-support",
+      "sha": "06ce31102971eb1f444c62e9e85d6c02010baf94"
+    },
+    {
+      "branch": "research/side-pade-triple-cutoff",
+      "sha": "88cfaa21785673e87fd16213036c268ace0ad530"
+    },
+    {
+      "branch": "research/side-pell-exact-dilation-spectrum",
+      "sha": "efdefa4ed31b2f65324732505956802675615c9e"
+    },
+    {
+      "branch": "research/side-uniform-sparse-support",
+      "sha": "0d7cd208be72679fe414c09480f531a65b20905f"
+    }
+  ]
+}

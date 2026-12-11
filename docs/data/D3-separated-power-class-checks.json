@@ -1,0 +1,102 @@
+{
+  "barrier": {
+    "allowed_square_sets": 44,
+    "minimum_shifted_rank": 2,
+    "rejected_square_sets": 20,
+    "subset_cases": 64,
+    "synthetic_value_bit_lengths": [
+      [
+        2,
+        12,
+        36
+      ],
+      [
+        3,
+        160,
+        640
+      ],
+      [
+        5,
+        4265,
+        25587
+      ]
+    ]
+  },
+  "coefficients": {
+    "by_r": {
+      "2": {
+        "coefficient_cases": 17,
+        "endpoint_cases": 4,
+        "nontrivial_cancellations": 4
+      },
+      "3": {
+        "coefficient_cases": 88,
+        "endpoint_cases": 18,
+        "nontrivial_cancellations": 18
+      },
+      "4": {
+        "coefficient_cases": 267,
+        "endpoint_cases": 45,
+        "nontrivial_cancellations": 45
+      },
+      "5": {
+        "coefficient_cases": 608,
+        "endpoint_cases": 92,
+        "nontrivial_cancellations": 92
+      },
+      "6": {
+        "coefficient_cases": 1165,
+        "endpoint_cases": 199,
+        "nontrivial_cancellations": 199
+      }
+    },
+    "coefficient_identities": 16860,
+    "endpoint_cases": 358,
+    "nontrivial_cancellations": 358,
+    "zero_first_omitted_control": [
+      "0",
+      "-25/663552"
+    ]
+  },
+  "family": {
+    "a6_cutoff_D1_D2_D3": [
+      false,
+      false,
+      true
+    ],
+    "new_family_cases": 84,
+    "prior_family_cases": 54
+  },
+  "schema": "D3-separated-power-classes-v1",
+  "scope": "Finite exact tests only; general proof and sharpness argument are written.",
+  "windows": [
+    {
+      "H": 12,
+      "N": 100,
+      "increment_rank": 12,
+      "old_condition": false,
+      "shifted_rank_lower_bound": 0
+    },
+    {
+      "H": 40,
+      "N": 1000,
+      "increment_rank": 38,
+      "old_condition": false,
+      "shifted_rank_lower_bound": 2
+    },
+    {
+      "H": 130,
+      "N": 10000,
+      "increment_rank": 119,
+      "old_condition": false,
+      "shifted_rank_lower_bound": 11
+    },
+    {
+      "H": 420,
+      "N": 100000,
+      "increment_rank": 375,
+      "old_condition": false,
+      "shifted_rank_lower_bound": 45
+    }
+  ]
+}

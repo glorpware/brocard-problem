@@ -8,7 +8,12 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from brocard_tools.database import ClaimsError, list_claims, set_lean_state
+from brocard_tools.database import (
+    ClaimsError,
+    list_claims,
+    record_failed_lean_audit,
+    set_lean_state,
+)
 from brocard_tools.model import STANDARD_AXIOMS
 
 # --- Configuration --- #
@@ -41,6 +46,7 @@ class VerifyReport:
     build_output: str = ""
     built: list[str] = field(default_factory=list)
     not_built: dict[str, str] = field(default_factory=dict)
+    audit_error: str | None = None
 
 
 # --- Parsing --- #
@@ -105,17 +111,23 @@ def verify(
     if build.returncode != 0:
         return VerifyReport(build_ok=False, build_output=tail)
     audit = _run([lake, "env", "lean", AUDIT_FILE], lean_dir)
-    report = parse_axiom_report(audit.stdout + audit.stderr)
+    audit_text = audit.stdout + audit.stderr
+    if audit.returncode != 0:
+        tail = "\n".join(audit_text.splitlines()[-OUTPUT_TAIL_LINES:])
+        return VerifyReport(build_ok=True, audit_error=tail)
+    report = parse_axiom_report(audit_text)
     result = VerifyReport(build_ok=True, build_output=tail)
     for claim in list_claims(connection):
         if claim.lean_decl is None:
             continue
         axioms = report.get(claim.lean_decl)
-        if axioms is None:
-            result.not_built[claim.claim_id] = "declaration missing from the audit"
-            continue
-        why_not = judge_axioms(axioms)
+        why_not = (
+            "declaration missing from the audit"
+            if axioms is None
+            else judge_axioms(axioms)
+        )
         if why_not is not None:
+            record_failed_lean_audit(connection, claim.claim_id, why_not)
             result.not_built[claim.claim_id] = why_not
             continue
         try:

@@ -17,11 +17,11 @@ from time import perf_counter
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generate_binary_prefix import discover, generate, gram_schmidt
 import prefix_binary_certificate as primary
 import prefix_binary_independent as independent
 import prefix_lattice_certificate as old_gram
 import prefix_lattice_dual as old_dual
+from generate_binary_prefix import Certificate, discover, generate, gram_schmidt
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "docs/data"
@@ -64,7 +64,7 @@ def least_root(first: int, cutoff: int) -> dict[str, int]:
     return {"least_positive_root": best, "splits_checked": 1 << len(blocks)}
 
 
-def assignment(data: dict[str, Any], a: int) -> dict[str, Any]:
+def assignment(data: Certificate, a: int) -> dict[str, Any]:
     """Exhibit the exact anchor, binary bits, modular multiple and residual."""
     blocks = direct_blocks(data["first"], data["prime"])
     modulus = prod(blocks)
@@ -164,7 +164,8 @@ def run(include_baseline: bool, regenerate: bool) -> dict[str, Any]:
     report["admissible_prefix_root"]["rejections"] = {
         name + "_" + mode: rejection(verifier, survivor_path, mode)
         for name, verifier in (
-            ("primary", primary.verify), ("independent", independent.verify)
+            ("primary", primary.verify),
+            ("independent", independent.verify),
         )
         for mode in ("box", "signed", "either")
     }
@@ -179,7 +180,8 @@ def run(include_baseline: bool, regenerate: bool) -> dict[str, Any]:
         payload = json.loads(path.read_text())
         next_start = (11 * next_first + 9) // 10
         primes = [
-            p for p in range(2, next_first + 1)
+            p
+            for p in range(2, next_first + 1)
             if all(p % q for q in range(2, isqrt(p) + 1))
         ]
         cutoff = next(p for p in primes if p**5 >= next_first**3)
@@ -208,7 +210,8 @@ def run(include_baseline: bool, regenerate: bool) -> dict[str, Any]:
             witness["n"] = n
             witness["rejections"] = {}
             for name, verifier in (
-                ("primary", primary.verify), ("independent", independent.verify)
+                ("primary", primary.verify),
+                ("independent", independent.verify),
             ):
                 for mode in ("box", "signed", "either"):
                     reason = rejection(verifier, path, mode)
