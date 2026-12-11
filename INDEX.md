@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 338 |
 | published | 17 |
-| derived | 365 |
-| computed | 180 |
-| heuristic | 595 |
+| derived | 377 |
+| computed | 182 |
+| heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
 | blocked | 21 |
@@ -552,6 +552,21 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C7.1**](branches/C-polynomial-factorial-count-r2.md) Polynomial root labels with fixed bad-prime losses (`derived`)
     - [**C7.2**](branches/C-polynomial-factorial-count-r2.md) Cubic logarithmic count for every fixed integral polynomial (`derived`)
     - [**C7.3**](branches/C-polynomial-factorial-count-r2.md) Fixed rational polynomial equations reduce to the integral count (`derived`)
+  - [**C10**](branches/C-signs-and-approximation.md) Simultaneous sign tests, restrictions and controls (`heuristic`)
+    - [**C10.1**](branches/C-signs-and-approximation.md) Pair conditions allow cubic growth in the logarithm (`derived`)
+    - [**C10.2**](branches/C-signs-and-approximation.md) A signed autocorrelation estimate in rank order (`derived`)
+    - [**C10.3**](branches/C-signs-and-approximation.md) A coefficient below 0.532706 (`derived`)
+    - [**C10.4**](branches/C-signs-and-approximation.md) Fourier positivity survives a small signed perturbation (`derived`)
+    - [**C10.5**](branches/C-signs-and-approximation.md) Integer bounds on all higher sign correlations (`derived`)
+    - [**C10.6**](branches/C-signs-and-approximation.md) Few solutions on shorter intervals (`derived`)
+    - [**C10.7**](branches/C-signs-and-approximation.md) A regular model passing the joint tests (`derived`)
+    - [**C10.8**](branches/C-signs-and-approximation.md) Stable bands for small squarefree parts (`derived`)
+    - [**C10.9**](branches/C-signs-and-approximation.md) A biased assignment in any fixed set of exponent bands (`derived`)
+    - [**C10.10**](branches/C-signs-and-approximation.md) Exact check of the signed profile (`computed`)
+    - [**C10.11**](branches/C-signs-and-approximation.md) A height obstruction on an elliptic quotient (`derived`)
+    - [**C10.12**](branches/C-signs-and-approximation.md) A restriction on polynomial coefficients of a universal approximation (`derived`)
+    - [**C10.13**](branches/C-signs-and-approximation.md) Exact dyadic pivots of nested square-root products (`derived`)
+    - [**C10.14**](branches/C-signs-and-approximation.md) Exact replay of the dyadic pivots (`computed`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

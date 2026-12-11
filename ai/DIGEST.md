@@ -31,6 +31,7 @@ C6 [heuristic] Fourier packing
 C7 [heuristic] polynomials
 C8 [heuristic] projective; .4 scalar barrier
 C9 [heuristic] local vs global
+C10 [heuristic] .3 .532706 log³, .5–7 joint tests
 D [heuristic] Diophantine approximation
 D1 [heuristic]
 D2 [heuristic]
