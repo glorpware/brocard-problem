@@ -352,3 +352,7 @@ priority claim is made; the new contribution is the proved repository
 reduction and its precise application to the factorial Frey family. The finite controls test
 formulas, signs and exceptional parameters; the infinite theorem rests
 on the written proof, not extrapolation from a scan.
+
+## Continuation (2026-12-11)
+
+[E7.5–E7.10: pure cubic S-class obstruction and full mod-3 image](E7-pure-cubic-sclass.md) gives the next written deductions and finite parity certificates. These new proofs await independent review; the earlier E7.1–E7.3 review status is unchanged.

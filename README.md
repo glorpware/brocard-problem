@@ -28,6 +28,24 @@ numerical bound. The standalone Lean source remains unbuilt.
 [Proof and exact scope](branches/E-frey-odd-isogenies.md) ·
 [Evidence and reproduction](docs/research/E7-odd-isogeny-handoff.md).
 
+## Pure cubic S-class continuation (E7.5–E7.10)
+
+For n>=8, K=Q(cuberoot(n!)) and L=K(sqrt(1+cuberoot(n!))) form a
+nontrivial quadratic extension, split at every prime above p<=n.
+Its relative discriminant is precisely the product of degree-one
+prime ideals above primes occurring to odd exponent in n!+1. A Brown
+index thus forces even S-class number of K. The same sextic normal
+closure is the Frey projective 3-division field at Brown indices;
+the residual image is full GL2(F3). New written proofs await an
+independent hostile review (heuristic). Exact finite relation
+certificates and a separate arithmetic replay give mod-2 dimension
+upper bounds 0,1,0,0,0 at n=8..12; the explicit element
+169-24*cuberoot(210) supplies the nontrivial extension at n=9, so
+parity alone is not sufficient. No new search range or Lean build.
+[Proofs and scope](branches/E7-pure-cubic-sclass.md) ·
+[Evidence and reproduction](docs/research/E7-pure-cubic-handoff.md).
+
+
 ## Working hypothesis
 
 Research in this repository assumes the ordinary integer abc conjecture. For every

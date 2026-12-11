@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 255 |
-| computed | 152 |
-| heuristic | 531 |
+| computed | 153 |
+| heuristic | 536 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -565,6 +565,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E7.2**](branches/E-frey-odd-isogenies.md) Integral Frey curves have no odd-prime cyclic isogenies (`derived`)
     - [**E7.3**](branches/E-frey-odd-isogenies.md) The entire Frey isogeny class is its two-primary component (`derived`)
     - [**E7.4**](branches/E-frey-odd-isogenies.md) Dual exact rational-root checks for integral Frey parameters (`computed`)
+    - [**E7.5**](branches/E7-pure-cubic-sclass.md) Nontrivial sextic extension of every positive pure cubic field (`heuristic`)
+    - [**E7.6**](branches/E7-pure-cubic-sclass.md) Exact relative discriminant and factorial S-class parity obstruction (`heuristic`)
+    - [**E7.7**](branches/E7-pure-cubic-sclass.md) Exact projective 3-division field and full residual Frey image (`heuristic`)
+    - [**E7.8**](branches/E7-pure-cubic-sclass.md) Exact one-sided pure cubic S-class parity presentation (`heuristic`)
+    - [**E7.9**](branches/E7-pure-cubic-sclass.md) Exact producer and replay of five pure cubic parity certificates (`computed`)
+    - [**E7.10**](branches/E7-pure-cubic-sclass.md) A genuine S-class parity false positive at factorial index nine (`heuristic`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)

@@ -18,3 +18,5 @@ E1.29–41: sharp cutoff, quadratic lifts, partial valuations (.29,.33,.34,.39,.
 E6: all primitive fixed-curve coupled tuples and exact R_n. Continuation .7–11: explicit heights, exact minima, effective 2/3 onset, permanent 211 deficit, data to100000, and CM height exponent5/6. ai/E6.md. No abc or GRH; complete elliptic proofs remain derived.
 
 E7: integral Frey no odd cyclic isogenies; full class=2-component. ai/E7.md.
+
+E7.5–10: pure cubic S-class obstruction and Frey full mod3 image (written, h); finite exact relation certificates n8..12 (computed); n9 genuine false positive. ai/E7.md.
