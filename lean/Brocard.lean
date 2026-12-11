@@ -324,10 +324,13 @@ import Brocard.T.GeneralLinearTwo
 import Brocard.T.MordellCoordinate
 import Brocard.T.RationalCubeSum
 import Brocard.V.AlternatingExclusion
+import Brocard.V.AlternatingGlobal
+import Brocard.V.AlternatingLocal
 import Brocard.V.AlternatingMixedOrder
 import Brocard.V.AlternatingMixedTrace
 import Brocard.V.AlternatingObstruction
 import Brocard.V.AlternatingParseval
+import Brocard.V.AlternatingPositive
 import Brocard.V.AlternatingSigns
 import Brocard.V.AlternatingSmallPrime
 import Brocard.V.BlockTransfer
@@ -335,6 +338,7 @@ import Brocard.V.CarryCount
 import Brocard.V.CubicNorm
 import Brocard.V.DoubleBound
 import Brocard.V.HalfFactorial
+import Brocard.V.PermutationSignLift
 import Brocard.V.PowerGap
 import Brocard.V.ShiftObstruction
 import Brocard.Variants.AdjacentIndices

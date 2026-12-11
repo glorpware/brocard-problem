@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 338 |
+| formalized | 342 |
 | published | 17 |
-| derived | 389 |
+| derived | 388 |
 | computed | 186 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -1483,10 +1483,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V4.15**](branches/V-recursive-descent.md) Affine orientation lift for nonzero cubic supports (`heuristic`)
     - [**V4.16**](branches/V-recursive-descent.md) Recursive cubic sieve through ten thousand (`computed`)
   - [**V5**](branches/V-alternating-characters.md) Character lifts on alternating groups (`heuristic`)
-    - [**V5.1**](branches/V-alternating-characters.md) The three known roots as graph cycle spaces (`derived`)
-    - [**V5.2**](branches/V-alternating-characters.md) The exact local extension criterion (`derived`)
+    - [**V5.1**](branches/V-alternating-characters.md) The three known roots as graph cycle spaces (`formalized`) — Lean: `Brocard.Alternating.alternating_square_classification` (built)
+    - [**V5.2**](branches/V-alternating-characters.md) The exact local extension criterion (`formalized`) — Lean: `Brocard.Alternating.alternating_local_extension` (built)
     - [**V5.3**](branches/V-alternating-characters.md) Exponential size of a mixed trace (`derived`)
-    - [**V5.4**](branches/V-alternating-characters.md) Classification of global lifts for all modular roots (`derived`)
+    - [**V5.4**](branches/V-alternating-characters.md) Classification of global lifts for all modular roots (`formalized`) — Lean: `Brocard.Alternating.global_lift_classification` (built)
     - [**V5.5**](branches/V-alternating-characters.md) Exact first failure by support size (`derived`)
     - [**V5.6**](branches/V-alternating-characters.md) A small modulus with incompatible signs (`formalized`) — Lean: `Brocard.Alternating.exists_mixed_order_obstruction` (built)
     - [**V5.7**](branches/V-alternating-characters.md) An explicit small prime opposite three (`formalized`) — Lean: `Brocard.Alternating.exists_small_opposite_prime` (built)
@@ -1500,6 +1500,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V5.15**](branches/V-character-disk.md) The exact exponential rate on a subgroup (`derived`)
     - [**V5.16**](branches/V-character-disk.md) A polynomial certificate for a uniform rate (`derived`)
     - [**V5.17**](branches/V-character-disk.md) Large traces at many mixed orders (`derived`)
+    - [**V5.18**](branches/V-permutation-marks.md) Subgroup marks from sign congruences (`formalized`) — Lean: `Brocard.Alternating.exists_permutation_sign_lift` (built)
+    - [**V5.19**](branches/V-permutation-marks.md) Simultaneous bounds on mixed traces (`derived`)
+    - [**V5.20**](branches/V-permutation-marks.md) Positivity on all sufficiently small supports (`derived`)
 - [**U**](branches/U-external-prime-depth.md) Reflected prime divisors of factorial successors (`heuristic`)
   - [**U1**](branches/U-external-prime-depth.md) Factorial and harmonic residues at reflected indices (`heuristic`)
     - [**U1.1**](branches/U-external-prime-depth.md) Exact complementary factorial defect (`heuristic`) — Lean: `Brocard.PrimeJets.complementary_factorial_defect` (built)

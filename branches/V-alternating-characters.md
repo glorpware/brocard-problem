@@ -2,7 +2,7 @@
 
 The connection is **precise**. For $n\ge4$ write $G=A_n$ for the even permutations. A virtual character is a difference of two complex representation traces. Its degree is its value at the identity. Write $\rho_G$ for the regular character, equal to $n!/2$ there and zero elsewhere. A solution means positive integers with $m^2=n!+1$. The numerical equation supplies local characters. The challenge is to control the trace on permutations whose order has several different prime divisors.
 
-See the [full proofs and trace table](../docs/research/2026-12-11-alternating-graphs.md). The Lean theorems use Mathlib's finite dimensional complex representations. V5.6–12 have corresponding Lean declarations. In particular existence statements in the first five sections have written proofs.
+See the [full proofs and trace table](../docs/research/2026-12-11-alternating-graphs.md). The Lean theorems use Mathlib's finite dimensional complex representations. V5.1–2, V5.4 and V5.6–12 have corresponding Lean declarations. The graph action is the kernel of an equivariant incidence operator.
 
 ### V5 Character lifts on alternating groups
 
@@ -10,15 +10,19 @@ See the [full proofs and trace table](../docs/research/2026-12-11-alternating-gr
 
 ### V5.1 The three known roots as graph cycle spaces
 
-**Plain statement:** There exists a virtual character $\chi$ of positive degree on $A_n$ with $\chi\overline\chi=1+2\rho_G$ exactly at $n=4,5,7$. At these indices honest representations of degrees $5,11,71$ come from graphs.
+**Plain statement:** For n ≥ 4, a virtual character χ of positive degree on the alternating group satisfies χ times its conjugate equal to one plus twice the regular character exactly at n = 4, 5, 7. At these indices honest representations of degrees 5, 11, 71 come from graphs.
 
 **Proof idea:** Take two copies of the family of $r$-subsets, with $r=1,2,3$ respectively, joining disjoint subsets across the copies. The graph is connected, and an even permutation has cycle-space trace one plus the number of fixed edges minus the number of fixed vertices. Counting unions of permutation cycles gives absolute trace one off the identity. Conversely the degree must solve the numerical equation. At $n\ge9$ restriction to a small abelian subgroup forces some absolute trace to exceed one, as in V5.11. The two remaining small indices fail by direct squaring.
 
+**Lean:** `Brocard.Alternating.alternating_square_classification`. The same file proves the exact pair characterization in `Brocard.Alternating.virtual_root_iff`.
+
 ### V5.2 The exact local extension criterion
 
-**Plain statement:** A virtual character of degree $m$ with sign $\epsilon_p$ on all nonidentity elements of prime-power order $p^j$ exists exactly when $m\equiv\epsilon_p$ modulo the full $p$-part of $n!/2$ for every $p$. In the range $1<m<\sqrt{2n!+1}$, existence for some signs is equivalent to the numerical equation.
+**Plain statement:** A virtual character of degree m with sign εₚ on every nonidentity p-element exists exactly when m is congruent to εₚ modulo the full p-part of the group order for each prime p dividing that order. On the alternating group for n ≥ 4, in the range 1 < m < √(2n! + 1), existence for some signs is equivalent to n! + 1 = m².
 
-**Proof idea:** Averaging on a largest subgroup of prime-power order gives the necessary congruences. For each prime separately, raise permutations to the full corresponding prime power dividing the group order. Coefficients of the resulting permutation characteristic polynomials separate the remaining cycle types modulo that prime and are virtual characters. Interpolate the signs with denominators prime to the chosen prime, then add a regular multiple to set the degree. Clear the denominators and combine by Bézout. The factorization of $m^2-1$ gives the final equivalence.
+**Proof idea:** Averaging on a Sylow subgroup gives the necessary congruences. Conversely the [construction by fixed-point counts](V-permutation-marks.md) gives a difference of two permutation characters. For the alternating group the allowed signs are equivalent to divisibility of $m^2-1$ by $n!$. The degree interval leaves exactly one possible positive multiple.
+
+**Lean:** `Brocard.Alternating.alternating_local_extension`. The finite-group equivalence, the realization on Sylow subgroups for $m>1$ and the signed modular equivalence are `local_sign_lift_iff`, `honest_on_sylow` and `signed_lift_iff_modular_root` in the same namespace.
 
 ### V5.3 Exponential size of a mixed trace
 
@@ -28,9 +32,11 @@ See the [full proofs and trace table](../docs/research/2026-12-11-alternating-gr
 
 ### V5.4 Classification of global lifts for all modular roots
 
-**Plain statement:** If $n\ge9$ and $n!\mid m^2-1$, a virtual character of degree $m$ with modulus one off the identity exists exactly when $m$ has a common sign modulo $(n!/2)/\prod_{n-3<p\le n}p$, with the product over primes. In that case a real-valued lift exists.
+**Plain statement:** If n ≥ 9 and n! divides m² − 1, a virtual character of degree m on the alternating group with absolute trace one off the identity exists exactly when m has one common sign modulo (n!/2) divided by the product of the primes in (n − 3, n]. In that case a real-valued lift exists, and it can be taken to be a difference of permutation characters.
 
-**Proof idea:** The order-12 and order-$3p$ subgroups used in V5.1 force a common sign on all primes through $n-3$. The omitted primes each use so many letters that a permutation involving one of them must be just that cycle. Assign every nonidentity element the common sign of its prime divisors. This prescription survives powering whenever the powered element is nonidentity. The interpolation in V5.2 therefore gives all required values.
+**Proof idea:** The order-12 and order-$3p$ subgroups force a common sign on all primes through $n-3$. The omitted primes each use so many letters that a permutation involving one of them must be just that cycle. Every nontrivial cyclic subgroup therefore has a common sign. Apply V5.18 to obtain a difference of permutation characters with those traces.
+
+**Lean:** `Brocard.Alternating.global_lift_classification`.
 
 ### V5.5 Exact first failure by support size
 
