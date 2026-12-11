@@ -354,9 +354,9 @@ unbuilt and not included in the audited project. No full-project
 test or Lean verification claimed. Registry is updated without
 promoting written deductions to derived or formalized.
 
-Next research question: determine and compare the actual
-number-field Szpiro hypothesis and numerical constant from its
-precise source. Also investigate the square-factor cases of
-the finite-degree envelope, and whether a further improvement
-is possible using odd-degree isogenies over extension fields.
-E7's exclusion is only over Q. No merge requested or performed.
+Final continuation: [E3.30–E3.36](E-frey-odd-neutrality.md) proves odd-degree
+neutrality, the square-but-not-fourth-power upper-factor envelope, and an
+all-degree numerical obstruction using the secondary description of the
+announced Szpiro constants. The original archive could not be opened.
+The remaining exceptional square cases are not claimed solved.
+No merge requested or performed.

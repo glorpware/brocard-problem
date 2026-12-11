@@ -10,7 +10,7 @@ theorem odd_prime_weight_identity (p m : ℚ) :
 
 theorem odd_prime_average (p : ℚ) (hp : p ≠ 0) :
     p + p * (1 / p) = p + 1 := by
-  field_simp
+  field_simp [hp] <;> ring
 
 theorem square_tower_log_interpolation (u v z w : ℚ) :
     (3 / 2 - w / 2) * (8 * u) + w * (2 * v + z) =

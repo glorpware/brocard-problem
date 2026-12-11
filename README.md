@@ -79,6 +79,16 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   [Consequences, evidence and reproduction](docs/research/E3-two-isogeny-verification.md).
   The complementary `side-frey-two-isogeny-envelope` branch owns the
   odd-isogeny obstruction and transfer to the full rational isogeny class.
+- **Final Frey isogeny handoff (E3.25–E3.36).** Quadratic towers give
+  discriminant exponents tending to three with controlled conductor and field
+  discriminant. Odd-order cyclic kernels preserve the normalized finite
+  discriminant and cannot reduce that cost. The full class has exponent-three
+  ceiling at sufficiently large hypothetical Brown indices, using B8.23.
+  The described announced number-field Szpiro constants cannot shrink E1.22's
+  residual interval by this finite-discriminant route. Written deductions await
+  independent review; exact finite checks passed; scalar Lean drafts unbuilt.
+  [Towers](branches/E-frey-isogeny-towers.md) ·
+  [Final proof and handoff](branches/E-frey-odd-neutrality.md).
 
 - **Pell plateau exploration closeout (A6.40–63).** The final handoff
   consolidates the independently counted real and imaginary class-number

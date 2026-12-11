@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 255 |
-| computed | 153 |
-| heuristic | 535 |
+| computed | 154 |
+| heuristic | 541 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -556,6 +556,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E3.27**](branches/E-frey-isogeny-towers.md) Forced tower degrees and exact bounded-degree Frey envelope for nonsquare factors (`heuristic`)
     - [**E3.28**](branches/E-frey-isogeny-towers.md) Conditional number-field Szpiro constants excluding all large Brown indices (`heuristic`)
     - [**E3.29**](branches/E-frey-isogeny-towers.md) Two exact arithmetic checks of Frey tower histograms and discriminant norms (`computed`)
+    - [**E3.30**](branches/E-frey-odd-neutrality.md) Full odd-primary Galois actions independent of the two-primary torsion (`heuristic`)
+    - [**E3.31**](branches/E-frey-odd-neutrality.md) Odd cyclic isogenies preserve normalized finite discriminant and cannot save conductor cost (`heuristic`)
+    - [**E3.32**](branches/E-frey-odd-neutrality.md) Exact bounded-degree envelope for the square but not fourth-power upper factor (`heuristic`)
+    - [**E3.33**](branches/E-frey-odd-neutrality.md) Asymptotically sharp exponent three for the full factorial Frey isogeny class (`heuristic`)
+    - [**E3.34**](branches/E-frey-odd-neutrality.md) All-degree finite-discriminant ceiling and the described Szpiro numerical barrier (`heuristic`)
+    - [**E3.35**](branches/E-frey-odd-neutrality.md) Exact finite odd-kernel, square-quotient and benchmark checks (`computed`)
+    - [**E3.36**](branches/E-frey-odd-neutrality.md) Scalar identities accompanying the final isogeny envelope (`heuristic`) — Lean: `Brocard.FactorialFrey.odd_prime_weight_identity` (draft)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
   - [**E5**](branches/E-geometry.md) Norm forms (`heuristic`)
   - [**E6**](branches/E-factorial-elliptic-denominators.md) Constructive factorial divisibility on the coupled-square curve (`heuristic`)

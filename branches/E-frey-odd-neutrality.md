@@ -10,7 +10,7 @@ effective cutoff from the announced Szpiro statements is claimed.
 
 ## Setup and cross-branch dependency
 
-Suppose n>=8 and F=n!+1-1=n!=4ab, with a,b positive consecutive,
+Suppose n>=8 and F=n!=4ab, with a,b positive consecutive,
 b=a+1, 32|ab. Put E for the even factor, O for the odd factor,
 X=O, Y=E/16, P=P_n=rad(ab). Choose the signed even parameter
 A in {a,-b}. The curve E0: y²=x(x-A)(x+1) is semistable by E3.2,
@@ -486,6 +486,12 @@ Finite checks:
   all pass. The inequality for the dyadic loss is independently
   bounded by 2^(10+7r)<10^(10+7r)<=10^(n0/100). No re-run of the
   earlier 66 nested-field polynomial rows is asserted.
+
+## E3.36: standalone scalar Lean draft
+
+The file lean/FreyOddNeutralityDraft.lean contains the elementary weight
+sum, prime mean, square-tower log interpolation and cost scalar.
+This is draft source only, not a proof of the geometric theorems.
 
 ## Self-audit, sources and limitations
 
