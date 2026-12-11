@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 256 |
-| computed | 153 |
-| heuristic | 532 |
+| computed | 154 |
+| heuristic | 536 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -497,6 +497,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**D3.31**](branches/D-power-class-runge.md) Mean shifted power-class rank on square-root windows (`heuristic`)
     - [**D3.32**](branches/D-power-class-runge.md) Four-index square-product exclusion with equal increment classes (`heuristic`)
     - [**D3.33**](branches/D-power-class-runge.md) Exact simultaneous power-class regression certificates (`computed`)
+    - [**D3.34**](branches/D-power-class-runge.md) Separated power-product cutoff with leading-root denominator cancellation (`heuristic`)
+    - [**D3.35**](branches/D-power-class-runge.md) Improved factorial-window joint power-class independence (`heuristic`)
+    - [**D3.36**](branches/D-power-class-runge.md) Uniform four-index square-product exclusion from a equals seven (`heuristic`)
+    - [**D3.37**](branches/D-power-class-runge.md) Sharp synthetic barrier for joint power-class rank (`heuristic`)
+    - [**D3.38**](branches/D-power-class-runge.md) Exact separated-coefficient, cutoff, rank and prior replay checks (`computed`)
   - [**D4**](branches/D-approximation.md) Linear forms in logarithms (`heuristic`)
   - [**D5**](branches/D-approximation.md) Subspace theorem (`heuristic`)
 - [**E**](branches/E-geometry.md) Algebraic and arithmetic geometry (`heuristic`)

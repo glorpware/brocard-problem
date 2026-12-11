@@ -30,7 +30,7 @@ C5 [heuristic] Counting solutions
 D [heuristic] approximation
 D1 [heuristic] cont frac
 D2 [heuristic] two solutions
-D3 [heuristic] Padé; .26–28 finite triple cutoff; .29–33 power-class obstruction; ai/D3.md
+D3 [heuristic] Padé; .26–28 reviewed finite triple cutoff; .29–38 power classes/stronger separated cutoff; ai/D3.md
 D4 [heuristic] log forms
 D5 [heuristic] subspace
 E [heuristic] geometry

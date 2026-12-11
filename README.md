@@ -147,6 +147,8 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 - **D3 exploration closeout:** [final handoff and evidence inventory](docs/research/D3-final-handoff.md). The strongest counting and cluster bounds remain proof candidates. Full retained module and scalar outputs are committed.
 
+- **Final separated factorial-ratio cutoff (D3.34–D3.38; written proofs pending review).** The previous simultaneous power-product bound improves to 6F >= (r^2 L)^(k/r) for separated ratios, by dominance of the first factor and cancellation of the leading integer root from the denominator. The squareclass-rank window now allows any fixed c<sqrt(2) times sqrt(N); the four-index family holds from a=7 rather than 32. The synthetic rank barrier precisely explains why these facts alone cannot exclude an isolated solution. Exact checks and a prior replay are retained. [Proof](docs/research/D3-separated-power-classes.md) · [Final branch handoff](docs/research/D3-final-branch-handoff.md).
+
 - **Simultaneous factorial power classes (D3.29–D3.33; new proofs pending independent review).** An explicit Runge-type bound prohibits simultaneous power relations among unshifted and shifted factorial products. For square-root-scale windows it gives joint augmented rank and a mean shifted-powerclass rank lower bound; a uniform four-index family is excluded. The 7,758 coefficient configurations and finite endpoint/rank checks were executed exactly. No isolated-index exclusion, complete shifted-factorial factorization, or new Lean verification is claimed. [Proof and evidence](docs/research/D3-power-class-runge.md).
 
 - **Explicit Padé triple cutoff (D3.26–D3.28).** For positive even gaps
