@@ -1,0 +1,11 @@
+{
+  "actual_aligned_groups": 582,
+  "actual_generic_groups": 168,
+  "actual_pair_checks": 215342,
+  "local_residue_cases": 19637,
+  "masked_witness_cases": 7535,
+  "scope": "finite split-form, synthetic rational-loss and modular-square tests only",
+  "seed": 20261211,
+  "synthetic_aligned_groups": 17780,
+  "synthetic_groups": 5000
+}
