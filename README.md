@@ -66,6 +66,8 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
 
 ## State
 
+- **External Pell conductor fingerprints (A6.70–74).** Written, unreviewed deductions recover outside-prime coefficient divisibility and odd-block squareclasses from small conductor class-number ratios; GRH supplies an explicit quadratic separating-prime window, not a bound for divisors of the coefficient. Two methods agree on 8,224 external profiles through n=55, with all 31 compatible nonsolutions witnessed by primes <=61; 48 small orders independently counted. No search extension or Lean build. [Proofs, checks and limitations](branches/A-pell-external-conductors.md).
+
 - **Exact Pell dilation spectrum and conductor limits (A6.64–A6.69).**
   A complete criterion decides whether a factorial admits any square dilation
   preserving all internal prime valuations. For `n>=5`, the narrow class-number

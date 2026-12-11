@@ -5,7 +5,7 @@ A2 [heuristic] unitary divisor
 A3 [heuristic] A3.1,.4 F blocks
 A4 [heuristic] CRT; A4.1 F
 A5 [heuristic] D_n; ai/A.md
-A6 [heuristic] Pell .40–69; ai/A6.md
+A6 [heuristic] Pell .40–74; ai/A6.md
 A7 [heuristic]
 A8 [heuristic] ai/A8.md
 A9 [heuristic]

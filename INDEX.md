@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 257 |
-| computed | 152 |
-| heuristic | 530 |
+| computed | 153 |
+| heuristic | 534 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -113,6 +113,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.67**](branches/A-pell-exact-dilation-spectrum.md) Complete factorial-smooth conductor profile and redundancy of deeper tests (`derived`)
     - [**A6.68**](branches/A-pell-exact-dilation-spectrum.md) Unique factorial block assignment and exact dilation counts (`derived`)
     - [**A6.69**](branches/A-pell-exact-dilation-spectrum.md) Independent exact Pell dilation census through 55 (`computed`)
+    - [**A6.70**](branches/A-pell-external-conductors.md) External prime divisors via small conductor class-number ratios (`heuristic`)
+    - [**A6.71**](branches/A-pell-external-conductors.md) External conductor parity recovers a unit squareclass character (`heuristic`)
+    - [**A6.72**](branches/A-pell-external-conductors.md) Separating external class-number characters and conditional quadratic prime window (`heuristic`)
+    - [**A6.73**](branches/A-pell-external-conductors.md) Odd factorial-block recovery from the external parity fingerprint (`heuristic`)
+    - [**A6.74**](branches/A-pell-external-conductors.md) Dual exact external Pell conductor census through 55 (`computed`)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)
