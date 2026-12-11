@@ -79,6 +79,20 @@ The [discussion evidence](docs/research/discussion-evidence-2026-12-10.md) ident
   [Polynomial proof](branches/C-polynomial-factorial-count.md) ·
   [Evidence, provenance and reproducibility](docs/research/brown-packing-handoff.md).
 
+- **Counting-method closeout (written drafts, not yet independently reviewed).**
+  The variable-modulus layer embedding and optimal nonnegative cosine window
+  yield the candidate unconditional estimate
+  $B(X)\le\pi^2(\log X)^3/[12(\log 2+(\log 3)/2)^2]+O((1+\log X)^2)$
+  (coefficient approximately 0.532793). A separate abstract sign construction
+  with actual factorial weights shows why the pairwise packing inequalities
+  alone cannot improve the cubic logarithmic exponent by any fixed positive
+  amount. These abstract rows are not Brown solutions. Neither draft is
+  promoted to a new registered claim, and the pinned Lean and full
+  repository gates remain unavailable.
+  [Final manuscript and handoff](docs/research/brown-optimal-packing-closeout.md) ·
+  [Variable-modulus draft](docs/research/brown-variable-modulus-packing.md) ·
+  [Exact diagnostics](docs/data/brown-optimal-packing-validation.json).
+
 - **Pell plateau exploration closeout (A6.40–63).** The final handoff
   consolidates the independently counted real and imaginary class-number
   families, exact valuation obstructions and general ramified towers.
