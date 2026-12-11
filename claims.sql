@@ -1316,6 +1316,13 @@ INSERT INTO "claims" VALUES('T6.5',5,'Sharp binary-depth prime-power exclusion f
 INSERT INTO "claims" VALUES('T6.6',6,'Complete finite binary prime-power census and bounded-height diagnostic','computed','Two separately written exact programs exhaust 17558 signed cases for n=4..23, odd q<=n prime and 1<=r<2D(n), and agree on all 27 qualifying binary-depth tuples. None has n>=10; only (2400,2401) occurs at each n=8,9. A separate two-method diagnostic agrees on 8270 oriented eligible-prime records for n=4..40, max(X,Y)<=20000; this diagnostic has no unbounded-height implication.','T-moving-prime-smooth-support.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('T6.7',7,'Infinite rank-one counterfamily for unrestricted prescribed primes','derived','For every j>=2, let F_j=2^(2^j)+1, p_j its largest prime divisor, and n=p_j. Then X=F_j,Y=F_j-1 are n-smooth neighbours with omega(Y)=1 and v_pj(X)>=v_pj(n!/4)=1. The p_j are distinct and unbounded. The same pair works for n in [p_j,2p_j-1]. This refutes removing all moving-prime restrictions but does not establish sharpness near sqrt(n).','T-moving-prime-smooth-support.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('T6.8',8,'Auxiliary positive-depth multiplication','derived','For real N,p,d,B with p>0, N<=2*p*d and d<B, one has N<2*p*B. This scalar lemma is only the multiplication step in the height-free argument, not a formalization of Yu or the support-growth proof.','T-moving-prime-smooth-support.md','Brocard/Smooth/MovingPrimeDepthTransfer.lean','Brocard.movingPrimeDepthTransfer','draft',NULL);
+INSERT INTO "claims" VALUES('T6.9',9,'Sign-adjusted prime-power length and local order cap','heuristic','For n>=7, smooth X=q^r+/-1 and prime q<=n give effective length r or 2r <= n-1. For odd p|X, E=v_p(n!/4), d=ord_p(q), w=v_p(q^(p-1)-1), ord_(p^E)(q)=d*p^max(0,E-w)<=n-1. Converse only for local congruence with length cap, not smoothness.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.10',10,'Stewart super-polylogarithmic moving-prime barrier','heuristic','Unconditionally, for every fixed c<1/208 and sufficiently large eligible rank-one n, p>sqrt(n)*exp(c log n/loglog n). Uniform effective onset not evaluated. Uses Stewart 2013 valuation theorem and T6.4; no abc or GRH.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.11',11,'Uniform exponent decay and no prescribed-prime lifting','heuristic','For n-smooth q^r+/-1 with q prime<=n, effective length m=r or 2r is <n exp(-c log n/loglog n) eventually for each c<1/104. At every sufficiently large eligible rank-one configuration p does not divide r and v_p(q^(p-1)-1)>=v_p(n!/4). Uses Stewart cyclotomic theorem and T6.10.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.12',12,'Packing of high-depth prime bases','heuristic','For t primes q<=n, q!=p, q^(p-1)=1 mod p^e, binom(t+s,t)<=p-1 if n^s<p^e. For fixed 1/2<alpha<1 and sufficiently large n, each prescribed p<=n^alpha permits at most floor(alpha/(1-alpha)) distinct eligible rank-one prime bases, using T6.10–T6.11.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.13',13,'Complete moving-prime local-order census through 100000','computed','For 100<=n<=100000, odd prime p<=n/3 and prime q<=n distinct from p, the only ord_(p^E_n(p))(q)<=n-1 configurations are p=181,q=313,E=3,order=543,544<=n<=723. This census concerns local order and not smoothness.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.14',14,'Exact small one-depth rank-one census','computed','For 10<=n<=99, odd prime p<=n/3 and both signs, the complete smooth rank-one tuples within the sign-adjusted length cap are (n,7,19,3,+1), n=21..27.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.15',15,'Finite one-third moving-prime smooth-neighbour exclusion','heuristic','For 10<=n<=100000 and prime p<=n/3, the only eligible smooth rank-one configurations are the seven from T6.14. Transfers the order cap and census by primitive-divisor rejection of the lone interval; uses T6.5 for p=2. No new Brown search interval.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1520,6 +1527,8 @@ INSERT INTO "computations" VALUES(254,'R3.55','M(100001,599), interval 100001..1
 INSERT INTO "computations" VALUES(255,'R3.59','Exactly the eleven archived no-first-exchange cases of R3.53; cap<=3000, at most eleven blocks','Exhaustive anchor-based form enumeration and direct bit-mask filtering with integral modular multiple','Sorted optimal full forms and exact rational RREF with free-bit enumeration','Both methods agree on every complete form set and every binary survivor; one equations-only exclusion at M(45,29) through 66; remaining ten rejected by exact height reconstruction. docs/data/r3-contraction-stalls.json','2026-12-10');
 INSERT INTO "computations" VALUES(256,'R3.41','M(50,17), indices 50–64, scale 2^15','Regenerate discover(50,64,17,15) and use prefix_binary_certificate.verify in box mode.','prefix_binary_independent.verify on the regenerated basis; direct squared length of the displayed row.','Both verifiers accept. Maximum box support 32144 < 32768. The nonbinary row (0,0,-1,0,-1,3,-2) has squared norm 15.','2026-12-10');
 INSERT INTO "computations" VALUES(257,'T6.6','n=4..23, all odd prime bases q<=n, 1<=r<2D(n), both signs; diagnostic n=4..40 and max(X,Y)<=20000','separate producer: sieve primes, Legendre depth, iterative q powers, repeated prime division; diagnostic SPF enumeration','independent verifier: trial primes, exact factorial depth, descending exponents, modular filter, gcd saturation; diagnostic multiplicative smooth generation','All 27 tuples agree; 17558 signed cases, verifier234 binary passes; sorted CSV SHA256 ad704dc4e4ce540463224118ef5316ccab0a0bd18b3884adf1fe279ed064deb1. Diagnostic8270 rows, SHA256873129290bb5fd6dc62553314c8efaa7126a18555e81d7330a3381974f938603.','2026-12-10');
+INSERT INTO "computations" VALUES(258,'T6.13','100<=n<=100000, odd prime p<=n/3, prime q<=n and q!=p, all depth blocks','LTE valuation and order modulo p, trial primes, floor Legendre','direct exact order modulo p^E by stripping bounded exponent; sieve primes, digit-sum depth','34,220,688 (p,q) pairs per path; interval lists agree: [181,313,3,543,544,723]. Shared factor/order helper, no independent referee.','2026-12-11');
+INSERT INTO "computations" VALUES(259,'T6.14','10<=n<=99, odd p<=n/3, both signs, sign-adjusted length cap','forward exact factorial valuation, modular power filter, prime stripping','reverse q,r,sign factorization at ceiling 99, enumerate admissible n and Legendre depth','654679 forward powers, 38 signed congruence passes; 3675 reverse powers, 156 ceiling-smooth. Same seven rows n=21..27,p=7,q=19,r=3,sign=+1.','2026-12-11');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -3064,6 +3073,17 @@ INSERT INTO "dependencies" VALUES('T6.3','T6.2');
 INSERT INTO "dependencies" VALUES('T6.5','T6.4');
 INSERT INTO "dependencies" VALUES('T6.5','T6.6');
 INSERT INTO "dependencies" VALUES('T6.6','T6.4');
+INSERT INTO "dependencies" VALUES('T6.10','T6.4');
+INSERT INTO "dependencies" VALUES('T6.11','T6.10');
+INSERT INTO "dependencies" VALUES('T6.11','T6.9');
+INSERT INTO "dependencies" VALUES('T6.12','T6.10');
+INSERT INTO "dependencies" VALUES('T6.12','T6.11');
+INSERT INTO "dependencies" VALUES('T6.13','T6.9');
+INSERT INTO "dependencies" VALUES('T6.14','T6.9');
+INSERT INTO "dependencies" VALUES('T6.15','T6.9');
+INSERT INTO "dependencies" VALUES('T6.15','T6.13');
+INSERT INTO "dependencies" VALUES('T6.15','T6.14');
+INSERT INTO "dependencies" VALUES('T6.15','T6.5');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4954,4 +4974,19 @@ INSERT INTO "sources" VALUES(2173,'T6.8','conversation','branches/T-moving-prime
 INSERT INTO "sources" VALUES(2174,'T6.1','paper','Kunrui Yu, p-adic logarithmic forms and a problem of Erdos, Acta Mathematica 211 (2013), 315-382, doi:10.1007/s11511-013-0106-x; inspected journal PDF SHA256 b61c0c55abe88b0717f7dccd2ff791f68480aa85e73fa856718c16e68b9ec2df','Theorem 2 (1.27), p.323; constants (1.10), (1.26), (1.29)-(1.30), pp.320,323-324; specialization in docs/research/T6-yu-source-audit.md',1);
 INSERT INTO "sources" VALUES(2175,'T6.6','script','scripts/arithmetic/moving_prime_support.py and scripts/arithmetic/verify_moving_prime_support.py','standalone producer and independent verifier',1);
 INSERT INTO "sources" VALUES(2176,'T6.6','dataset','docs/data/moving-prime-support/producer.json; verifier.json; census.json','full binary tuples and bounded diagnostic with explicit ranges',1);
+INSERT INTO "sources" VALUES(2177,'T6.9','conversation','branches/T-moving-prime-stewart-order.md','T6.9',1);
+INSERT INTO "sources" VALUES(2178,'T6.10','conversation','branches/T-moving-prime-stewart-order.md','T6.10',1);
+INSERT INTO "sources" VALUES(2179,'T6.11','conversation','branches/T-moving-prime-stewart-order.md','T6.11',1);
+INSERT INTO "sources" VALUES(2180,'T6.12','conversation','branches/T-moving-prime-stewart-order.md','T6.12',1);
+INSERT INTO "sources" VALUES(2181,'T6.13','conversation','branches/T-moving-prime-stewart-order.md','T6.13',1);
+INSERT INTO "sources" VALUES(2182,'T6.14','conversation','branches/T-moving-prime-stewart-order.md','T6.14',1);
+INSERT INTO "sources" VALUES(2183,'T6.15','conversation','branches/T-moving-prime-stewart-order.md','T6.15',1);
+INSERT INTO "sources" VALUES(2184,'T6.9','paper','K. Gyory and C. Smyth, The divisibility of a^n-b^n by powers of n, Integers 10 (2010), 319-334. https://www.pure.ed.ac.uk/ws/portalfiles/portal/530468/Gyory_Smyth_Integers.pdf','Theorem 13, p.325; rendered page read',1);
+INSERT INTO "sources" VALUES(2185,'T6.15','paper','K. Gyory and C. Smyth, The divisibility of a^n-b^n by powers of n, Integers 10 (2010), 319-334. https://www.pure.ed.ac.uk/ws/portalfiles/portal/530468/Gyory_Smyth_Integers.pdf','Theorem 13, p.325; rendered page read',1);
+INSERT INTO "sources" VALUES(2186,'T6.10','paper','C. L. Stewart, On divisors of Lucas and Lehmer numbers, Acta Mathematica 211 (2013), 291-314, doi:10.1007/s11511-013-0105-y; arXiv:1008.1274v1','Author manuscript Theorem 2 (9), p.4; rendered page read',1);
+INSERT INTO "sources" VALUES(2187,'T6.11','paper','C. L. Stewart, On divisors of Lucas and Lehmer numbers, Acta Mathematica 211 (2013), 291-314, doi:10.1007/s11511-013-0105-y; arXiv:1008.1274v1','Author manuscript Theorem 1 (7), p.3; rendered page read',1);
+INSERT INTO "sources" VALUES(2188,'T6.13','script','scripts/arithmetic/moving_prime_order_census.py','executed two-path exact computation',1);
+INSERT INTO "sources" VALUES(2189,'T6.13','dataset','docs/data/moving-prime-support/order_lte.json; order_direct.json','complete interval or row list',1);
+INSERT INTO "sources" VALUES(2190,'T6.14','script','scripts/arithmetic/moving_prime_order_small.py','executed two-path exact computation',1);
+INSERT INTO "sources" VALUES(2191,'T6.14','dataset','docs/data/moving-prime-support/order_small.json','complete interval or row list',1);
 COMMIT;

@@ -400,3 +400,11 @@ support. Can configurations of fixed rank occur near that scale, or can the
 necessary bound be strengthened substantially? Turning these necessary
 conditions into a complete obstruction for all factorial allocations is a
 separate open problem.
+
+## Continuation (2026-12-11)
+
+[The T6.9–T6.15 continuation](T-moving-prime-stewart-order.md) gives a stronger rank-one
+barrier beyond every fixed polylogarithmic enlargement of sqrt(n),
+transfer to full Fermat-quotient depth, and a finite order-cap census.
+Its new written arguments await independent hostile review; the finite
+results are computed. The original reviewed statements above are unchanged.
