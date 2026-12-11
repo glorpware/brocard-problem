@@ -408,3 +408,5 @@ barrier beyond every fixed polylogarithmic enlargement of sqrt(n),
 transfer to full Fermat-quotient depth, and a finite order-cap census.
 Its new written arguments await independent hostile review; the finite
 results are computed. The original reviewed statements above are unchanged.
+
+[Final continuation T6.16–T6.21](T-moving-prime-rank-padding.md): arbitrary fixed support and positive support growth at the square-root scale. See the [final handoff](../docs/research/T6-final-handoff.md). The new written deductions are unreviewed; T6.21 is computed.

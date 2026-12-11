@@ -1323,6 +1323,12 @@ INSERT INTO "claims" VALUES('T6.12',12,'Packing of high-depth prime bases','heur
 INSERT INTO "claims" VALUES('T6.13',13,'Complete moving-prime local-order census through 100000','computed','For 100<=n<=100000, odd prime p<=n/3 and prime q<=n distinct from p, the only ord_(p^E_n(p))(q)<=n-1 configurations are p=181,q=313,E=3,order=543,544<=n<=723. This census concerns local order and not smoothness.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('T6.14',14,'Exact small one-depth rank-one census','computed','For 10<=n<=99, odd prime p<=n/3 and both signs, the complete smooth rank-one tuples within the sign-adjusted length cap are (n,7,19,3,+1), n=21..27.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('T6.15',15,'Finite one-third moving-prime smooth-neighbour exclusion','heuristic','For 10<=n<=100000 and prime p<=n/3, the only eligible smooth rank-one configurations are the seven from T6.14. Transfers the order cap and census by primitive-divisor rejection of the lone interval; uses T6.5 for p=2. No new Brown search interval.','T-moving-prime-stewart-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.16',16,'Finite rational rank-padding valuation inequality','heuristic','For distinct primes q_i != p>=5, nonzero integer exponent vector b, any R>=k, the rational shear q_1/prod t_j with auxiliary coefficients b_1 gives the explicit Stewart Lemma 5 bound A*H*J*F in the proof note, retaining original height product, with M=log P_(R+1).','T-moving-prime-rank-padding.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.17',17,'Explicit subexponential p-adic saving at growing rank','heuristic','lambda=1/(7e^2), s=log p, ell=log s>=10, R=floor(lambda s/ell), 1<=k<=R. Then v_p(prod q_i^b_i-1)<40000 s^5 p exp(-lambda s/ell) prod(log q_i) log B. Polynomial prefactor absorbable for every fixed c<lambda, effective threshold. Uses Stewart Lemma 5 and Rosser-Schoenfeld (3.13).','T-moving-prime-rank-padding.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.18',18,'Height-free moving-rank obstruction after inflation','heuristic','For eligible one-depth smooth neighbours n>=8, loglog p>=10, k<=floor(lambda log p/loglog p), L=log n and s=log p, n<400000 p^2 L^(k+6) exp(-lambda s/log s); k log L>L-2s+lambda s/log s-6log L-13.','T-moving-prime-rank-padding.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.19',19,'Positive support growth at the square-root transition','heuristic','For fixed beta<lambda/4 and unbounded eligible one-depth sequences with p<=sqrt(n) exp(beta log n/loglog n), liminf k(loglog n)^2/log n>=lambda/2-2beta. In particular for fixed K and c<lambda/4 eventually k<=K forces p>sqrt(n) exp(c log n/loglog n).','T-moving-prime-rank-padding.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.20',20,'Explicit support bound below the square-root scale','heuristic','For loglog n>=14 and p<=sqrt(n), every eligible one-depth smooth pair has k>(lambda/4) log n/(loglog n)^2, lambda=1/(7e^2). Explicit but impractical onset.','T-moving-prime-rank-padding.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('T6.21',21,'Exact rational padding and scalar anchor diagnostics','computed','Two exact paths agree on 55584 valuation records over 1476 structures with p=5..31 prime, original k=1..3 subsets of first six allowed primes <=19, 0..3 auxiliary primes, exponents in {-3,-1,1,3}; 5800 positive valuations, maximum 4, nine grouped rational scalar anchors. Diagnostic only, not proof of analytical bounds.','T-moving-prime-rank-padding.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1529,6 +1535,7 @@ INSERT INTO "computations" VALUES(256,'R3.41','M(50,17), indices 50–64, scale 
 INSERT INTO "computations" VALUES(257,'T6.6','n=4..23, all odd prime bases q<=n, 1<=r<2D(n), both signs; diagnostic n=4..40 and max(X,Y)<=20000','separate producer: sieve primes, Legendre depth, iterative q powers, repeated prime division; diagnostic SPF enumeration','independent verifier: trial primes, exact factorial depth, descending exponents, modular filter, gcd saturation; diagnostic multiplicative smooth generation','All 27 tuples agree; 17558 signed cases, verifier234 binary passes; sorted CSV SHA256 ad704dc4e4ce540463224118ef5316ccab0a0bd18b3884adf1fe279ed064deb1. Diagnostic8270 rows, SHA256873129290bb5fd6dc62553314c8efaa7126a18555e81d7330a3381974f938603.','2026-12-10');
 INSERT INTO "computations" VALUES(258,'T6.13','100<=n<=100000, odd prime p<=n/3, prime q<=n and q!=p, all depth blocks','LTE valuation and order modulo p, trial primes, floor Legendre','direct exact order modulo p^E by stripping bounded exponent; sieve primes, digit-sum depth','34,220,688 (p,q) pairs per path; interval lists agree: [181,313,3,543,544,723]. Shared factor/order helper, no independent referee.','2026-12-11');
 INSERT INTO "computations" VALUES(259,'T6.14','10<=n<=99, odd p<=n/3, both signs, sign-adjusted length cap','forward exact factorial valuation, modular power filter, prime stripping','reverse q,r,sign factorization at ceiling 99, enumerate admissible n and Legendre depth','654679 forward powers, 38 signed congruence passes; 3675 reverse powers, 156 ceiling-smooth. Same seven rows n=21..27,p=7,q=19,r=3,sign=+1.','2026-12-11');
+INSERT INTO "computations" VALUES(260,'T6.21','p=5..31 prime; k=1..3, subsets of first six allowed primes <=19; 0..3 auxiliary primes; all exponents in {-3,-1,1,3}','exact Fraction products, valuation determinant, numerator valuation, sieve','trial division primes, modular inverses and progressive modular valuation','55584 rows per path; 1476 structures; 5800 positive valuations; max=4; nine grouped scalar anchors; digest d6672ac6630aea77b3d0f7b0c74f9f9ddd9d1d4fd9ffe211124748e42fadfe2a; two byte-identical runs; both paths in same script','2026-12-11');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -3084,6 +3091,13 @@ INSERT INTO "dependencies" VALUES('T6.15','T6.9');
 INSERT INTO "dependencies" VALUES('T6.15','T6.13');
 INSERT INTO "dependencies" VALUES('T6.15','T6.14');
 INSERT INTO "dependencies" VALUES('T6.15','T6.5');
+INSERT INTO "dependencies" VALUES('T6.17','T6.16');
+INSERT INTO "dependencies" VALUES('T6.18','T6.17');
+INSERT INTO "dependencies" VALUES('T6.18','T6.2');
+INSERT INTO "dependencies" VALUES('T6.19','T6.18');
+INSERT INTO "dependencies" VALUES('T6.19','T6.3');
+INSERT INTO "dependencies" VALUES('T6.20','T6.18');
+INSERT INTO "dependencies" VALUES('T6.20','T6.3');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4989,4 +5003,14 @@ INSERT INTO "sources" VALUES(2188,'T6.13','script','scripts/arithmetic/moving_pr
 INSERT INTO "sources" VALUES(2189,'T6.13','dataset','docs/data/moving-prime-support/order_lte.json; order_direct.json','complete interval or row list',1);
 INSERT INTO "sources" VALUES(2190,'T6.14','script','scripts/arithmetic/moving_prime_order_small.py','executed two-path exact computation',1);
 INSERT INTO "sources" VALUES(2191,'T6.14','dataset','docs/data/moving-prime-support/order_small.json','complete interval or row list',1);
+INSERT INTO "sources" VALUES(2192,'T6.16','conversation','branches/T-moving-prime-rank-padding.md','T6.16',1);
+INSERT INTO "sources" VALUES(2193,'T6.17','conversation','branches/T-moving-prime-rank-padding.md','T6.17',1);
+INSERT INTO "sources" VALUES(2194,'T6.18','conversation','branches/T-moving-prime-rank-padding.md','T6.18',1);
+INSERT INTO "sources" VALUES(2195,'T6.19','conversation','branches/T-moving-prime-rank-padding.md','T6.19',1);
+INSERT INTO "sources" VALUES(2196,'T6.20','conversation','branches/T-moving-prime-rank-padding.md','T6.20',1);
+INSERT INTO "sources" VALUES(2197,'T6.21','conversation','branches/T-moving-prime-rank-padding.md','T6.21',1);
+INSERT INTO "sources" VALUES(2198,'T6.16','paper','C. L. Stewart, On divisors of Lucas and Lehmer numbers, Acta Math. 211 (2013), 291–314; doi:10.1007/s11511-013-0105-y; https://arxiv.org/pdf/1008.1274','Author manuscript Lemma 5, pp.8–9, rank inflation pp.11–12; rendered pages inspected',1);
+INSERT INTO "sources" VALUES(2199,'T6.17','paper','J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64–94; doi:10.1215/ijm/1255631807','Printed p.69, (3.13); original scan rendered and read',1);
+INSERT INTO "sources" VALUES(2200,'T6.21','script','scripts/arithmetic/rank_padding_audit.py','executed exact fraction and modular paths; replayed twice',1);
+INSERT INTO "sources" VALUES(2201,'T6.21','dataset','docs/data/moving-prime-support/rank_padding_audit.json','complete summary and row digest',1);
 COMMIT;

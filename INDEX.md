@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 259 |
-| computed | 154 |
-| heuristic | 536 |
+| computed | 155 |
+| heuristic | 541 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -1211,6 +1211,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**T6.13**](branches/T-moving-prime-stewart-order.md) Complete moving-prime local-order census through 100000 (`computed`)
     - [**T6.14**](branches/T-moving-prime-stewart-order.md) Exact small one-depth rank-one census (`computed`)
     - [**T6.15**](branches/T-moving-prime-stewart-order.md) Finite one-third moving-prime smooth-neighbour exclusion (`heuristic`)
+    - [**T6.16**](branches/T-moving-prime-rank-padding.md) Finite rational rank-padding valuation inequality (`heuristic`)
+    - [**T6.17**](branches/T-moving-prime-rank-padding.md) Explicit subexponential p-adic saving at growing rank (`heuristic`)
+    - [**T6.18**](branches/T-moving-prime-rank-padding.md) Height-free moving-rank obstruction after inflation (`heuristic`)
+    - [**T6.19**](branches/T-moving-prime-rank-padding.md) Positive support growth at the square-root transition (`heuristic`)
+    - [**T6.20**](branches/T-moving-prime-rank-padding.md) Explicit support bound below the square-root scale (`heuristic`)
+    - [**T6.21**](branches/T-moving-prime-rank-padding.md) Exact rational padding and scalar anchor diagnostics (`computed`)
 - [**V**](branches/V-connections.md) Diophantine equations and combinatorial factorials (`heuristic`)
   - [**V1**](branches/V-carry-orders.md) Carries and Pell units (`heuristic`)
     - [**V1.1**](branches/V-carry-orders.md) Binomial Pell coordinate (`formalized`) — Lean: `Brocard.Carries.half_factorial_iff` (built)

@@ -339,3 +339,7 @@ The artificial-rank-inflation technique in Stewart's proof is a
 literature lead for that next step, not an asserted general theorem.
 These results do not improve the full-product R4.7 restriction
 and do not resolve any additional Brown index outright.
+
+## Final continuation
+
+The next step described above is addressed in [T6.16–T6.21](T-moving-prime-rank-padding.md), with an explicit rational rank-padding bound and support growth at the square-root transition. These are written unreviewed deductions and a separate exact diagnostic; no prior proof is promoted.
