@@ -14,6 +14,16 @@ review (`derived`); neither counting theorem is formally verified or claimed
 published. They do not imply finiteness or bound the largest solution index.
 [Proofs, source provenance and checks](docs/research/brown-packing-handoff-2026-12-10.md).
 
+**Final counting continuation (written proofs, independent review pending).**
+With $a=\log 2+\frac12\log 3$, symmetric gap packing gives the candidate
+$B(X)\le \pi^2(\log X)^3/(12a^2)+O((1+\log X)^2)$.
+For the doubled-Pell quartic the candidate bound is
+$(\pi^2/3+o(1))(\log X)^3/(\log\log X)^2$.
+These refinements are unconditional in their hypotheses but remain
+unregistered pending independent review; neither excludes an isolated
+large Brown solution.
+[Final handoff, proofs, limitations and replay](docs/research/brown-packing-final-handoff-2026-12-11.md).
+
 The [December 10 evening review](docs/research/evening-integration-2026-12-10.md) identifies the five published research tips, reconciles the four conversation exports, and gives the scope of the combined checks.
 
 [Consecutive smooth integers with prescribed powers](docs/prescribed-smooth-neighbours.md) · [Reducing the upper bound](docs/reducing-the-upper-bound.md) · [Proof dependency tree and current research priorities](docs/brocard-proof-tree.md) · [Conditional synthesis](docs/conditional-synthesis.md) · [U1–U3 prime-support closeout and reproducibility](docs/research/U-closeout.md)
