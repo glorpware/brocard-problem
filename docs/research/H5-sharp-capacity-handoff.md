@@ -192,3 +192,7 @@ satisfy? Any improvement beyond the leading capacity constants must use
 information stronger than complete-block availability and relative size.
 The explicit numerical constants can still be improved toward their
 asymptotic limits, but that alone will not settle the unrestricted equation.
+
+## Final continuation pointer
+
+The 2026-12-11 [consolidated final handoff](H5-final-handoff.md) adds the two continuation phases, their evidence, limitations and the final open problem. The original evidence and its statuses above are unchanged.

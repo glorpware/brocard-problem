@@ -155,3 +155,7 @@ estimates, but that numerical task does not resolve the unit-gap obstruction.
 ## Continuation (2026-12-11)
 
 [Signed-gap reconstruction and restricted logarithmic counting](../docs/research/H5-unit-gap-continuation.md): new candidate proofs and two-method finite certificates, pending independent review and registration. The results retain the exact unit gap and apply the concurrent C6 agreement argument to forced prime prefixes. The previous H5.8–13 claims and statuses are unchanged.
+
+## Final continuation and handoff (2026-12-11)
+
+[Variable-gap determinant packing](../docs/research/H5-gap-packing-final.md) extends the candidate counting argument to all primitive factorial splits and reaches the moving-prefix endpoint at half n log log n. The cap separation also extends to factorial-power gap tolerances. The arbitrary-depth nonfactorial false survivors delimit the signed-residue method. See the [consolidated final handoff](../docs/research/H5-final-handoff.md) for all evidence and review gates. The UGC and GP statements are unregistered written proof candidates, not independently reviewed or formalized; H5.8–13 are unchanged. This closes the branch's research delivery without a merge or a proof of the conjecture.
