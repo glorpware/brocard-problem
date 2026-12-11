@@ -1,0 +1,41 @@
+{
+  "base_sha": "1fced8440d0086a4ac2ab8e83257d02f9815b3c3",
+  "base_tree": "fe9e8e5581f1d6eb9d7bd316cf06265dde10fa1e",
+  "status": "draft; sequential review only",
+  "python": "3.13.5",
+  "script": "scripts/analysis/check_variable_modulus.py",
+  "sha256": "bff1c79e7ac59c34959b39361ed3e66943c3dff2c89d844b1760bdf7bd807902",
+  "runs": [
+    {
+      "command": "python3 -I scripts/analysis/check_variable_modulus.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 -OI scripts/analysis/check_variable_modulus.py",
+      "exit": 0
+    }
+  ],
+  "execution_scope": "Executed identical standalone source in this session's local artifact directory, not in an authenticated checkout. No whole-project check or pinned Lean build.",
+  "ranges": {
+    "crt_pairs": "all CRT roots for each pair 4 <= i < j <= 12",
+    "actual_signed_pairs": "all signed roots at distinct square factorial-successor indices found by isqrt over 4 <= n <= 100",
+    "kernel": "all subsets of size 1..4 of {0, 1/2, ..., 11/2}, w=1,2,5/2, h=3w/2",
+    "continuous": "all size-3 subsets of {0,1/2,...,3} with atomic weights 1/2,1,3/2; all 27 signed density coefficient triples on intervals [-1,1],[0,5/2],[2,4]; w=1,2,5/2, h=3w/2"
+  },
+  "results": {
+    "crt_pairs": 9344,
+    "actual_signed_pairs": 12,
+    "kernel_configurations": 2379,
+    "negative_lobe_configurations": 833,
+    "atom_minus_density_energies": 2835,
+    "failure_controls": "passed"
+  },
+  "blockers": [
+    "No independent worker available in this continuation",
+    "No authenticated local checkout or complete source materialization",
+    "No Lean/Lake or owner workspace",
+    "Project checker and full tests not run",
+    "Claim registration deferred pending independent review"
+  ],
+  "evidence_scope": "Finite exact diagnostic checks, not a proof of (1). Written proof is recorded separately."
+}
