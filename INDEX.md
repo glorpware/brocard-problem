@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 338 |
 | published | 17 |
-| derived | 377 |
-| computed | 182 |
+| derived | 389 |
+| computed | 186 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -1226,6 +1226,22 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R1.39**](branches/R-conjugate-height-test.md) Signed absolute canonical heights detect the degree of the factorial root (`derived`)
     - [**R1.40**](branches/R-conjugate-height-test.md) The positive-offset determinant attains the same limit on nonsolutions (`derived`)
     - [**R1.41**](branches/R-conjugate-height-test.md) Signed finite height losses isolate the prime powers assigned to each neighbor (`derived`)
+    - [**R1.42**](branches/R-shifted-factorial-rank.md) A basis read from the odd prime exponents (`derived`)
+    - [**R1.43**](branches/R-shifted-factorial-rank.md) Simultaneous signs at one shifted root (`derived`)
+    - [**R1.44**](branches/R-shifted-factorial-rank.md) A short list of small products (`derived`)
+    - [**R1.45**](branches/R-shifted-factorial-rank.md) Near independence at Brown height (`derived`)
+    - [**R1.46**](branches/R-shifted-factorial-rank.md) Nearby factor pairs (`derived`)
+    - [**R1.47**](branches/R-shifted-factorial-rank.md) A square test at infinity (`derived`)
+    - [**R1.48**](branches/R-shifted-factorial-rank.md) Smooth offsets at any height (`derived`)
+    - [**R1.49**](branches/R-shifted-factorial-rank.md) An even cover with auxiliary binary labels (`derived`)
+    - [**R1.50**](branches/R-shifted-factorial-rank.md) A second argument at arbitrary height (`derived`)
+    - [**R1.51**](branches/R-shifted-factorial-rank.md) A repeated squareclass forces spacing (`derived`)
+    - [**R1.52**](branches/R-shifted-factorial-rank.md) A sparse family of quadratic characters (`derived`)
+    - [**R1.53**](branches/R-shifted-factorial-rank.md) Almost full rank regardless of the multiplier (`derived`)
+    - [**R1.54**](branches/R-shifted-factorial-rank.md) Exact relation spaces in a complete interval of residues (`computed`)
+    - [**R1.55**](branches/R-shifted-factorial-rank.md) Evaluation at the height bound and component recovery (`computed`)
+    - [**R1.56**](branches/R-shifted-factorial-rank.md) Formal residues and repeated classes (`computed`)
+    - [**R1.57**](branches/R-shifted-factorial-rank.md) Differencing and common divisors (`computed`)
   - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
     - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
     - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)

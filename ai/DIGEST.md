@@ -121,7 +121,7 @@ P2 [heuristic] 1e15 unverified (.2 reducer); .1 published 1e9
 P3 [formalized] n<=1000 only P1
 P4 [formalized] exact pairs to 100000
 R [heuristic] What is special about the shift 1
-R1 [heuristic]
+R1 [heuristic] .45 D defect O(√n log n/loglog n), .53 D all heights
 R2 [heuristic]
 R3 [heuristic] binary interval certificates
 R4 [heuristic]
