@@ -151,3 +151,7 @@ Can the exact unit gap force an additional exponent or allocation restriction
 that the constructed near-balanced nonconsecutive factors cannot satisfy?
 The explicit constants can also be tightened by better prime-count/floor
 estimates, but that numerical task does not resolve the unit-gap obstruction.
+
+## Continuation (2026-12-11)
+
+[Signed-gap reconstruction and restricted logarithmic counting](../docs/research/H5-unit-gap-continuation.md): new candidate proofs and two-method finite certificates, pending independent review and registration. The results retain the exact unit gap and apply the concurrent C6 agreement argument to forced prime prefixes. The previous H5.8–13 claims and statuses are unchanged.
