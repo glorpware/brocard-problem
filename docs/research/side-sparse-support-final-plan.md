@@ -1,0 +1,8 @@
+# Final continuation reservation: low-height factorial roots
+2026-12-11. Existing branch only; parent 877f7f34cb8e97536353ffba06607125796996ee.
+
+The main least-root question is already covered extensively by R2/R3, including the conditional abc asymptotic and binary CRT certificates. Do not duplicate those claims. Investigate instead how many individual roots of m^2-1=Q n! can occur at one index or across short index windows when Q is allowed to grow. Distinguish exact profiles gcd(Q,n!)=1 from divisibility alone and count pairs separately from distinct roots; a repeated root can invalidate naive window packing. In particular seek O_C(log^3 X) for exact-profile pairs with Q<=exp(Cn) and for unrestricted Q<=n^C, and a moving-prefix bound for larger Q.
+
+Live branch list and changed paths refreshed. The review2 counting branch C5.20-22 and its sliding-window notes already use weighted sign packing on Brown indices; credit this common method, also Gallagher's larger sieve. H5 final gap packing counts coprime splits of the exact factorial, not arbitrary multipliers. R2.10 addresses fixed multiplier caps. The new target is the multiplier-variable family, not an improved Brown-only count, and not a claim of literature priority. No independent review or Lean build is available in this session; record a written candidate, exact dual computations and a scalar Lean draft.
+
+Audit earlier W4.6-11, clarify unconditional versus conditional statements and density denominators. Preserve previous reviewed claims, do not modify main. Publish a final handoff with explicit limits and the actual verified remote tip.
