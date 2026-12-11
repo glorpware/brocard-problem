@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-11",
+  "base": "032e399e208e48affb2fa2dcf7a24856374ce21d",
+  "sibling_r3": "4e4b8d920ebc69671c33008bf418aad49f874723",
+  "runtime": "Python 3.13.5",
+  "commands": [
+    "python3 scripts/analysis/internal_external_sieve.py --mode a > a.json",
+    "python3 scripts/analysis/internal_external_sieve.py --mode b > b.json",
+    "python3 scripts/analysis/check_continuation.py > checks.json"
+  ],
+  "range": {
+    "n": [
+      4,
+      1000
+    ],
+    "prime_cap": 10000
+  },
+  "indices": 997,
+  "nonsolutions": 994,
+  "conflicts": 994,
+  "square_controls": [
+    4,
+    5,
+    7
+  ],
+  "internal_dimension_histogram": {
+    "0": 975,
+    "1": 22
+  },
+  "nonzero_internal_dimensions": [
+    4,
+    5,
+    14,
+    19,
+    22,
+    40,
+    47,
+    50,
+    56,
+    57,
+    58,
+    59,
+    62,
+    65,
+    70,
+    72,
+    73,
+    94,
+    103,
+    123,
+    148,
+    474
+  ],
+  "earlier_than_first_negative": 201,
+  "later_than_first_negative": 793,
+  "earlier_than_pure_external": 993,
+  "same_as_pure_external": 1,
+  "external_rows_one": 985,
+  "external_rows_two": 9,
+  "max_total_certificate_rows": 65,
+  "maximum_prime": {
+    "n": 804,
+    "q": 1289
+  },
+  "maximum_gap": {
+    "n": 687,
+    "q": 1187,
+    "gap": 500
+  },
+  "average_gap": {
+    "combined": 50.59758551307847,
+    "ordinary_negative": 11.195171026156942
+  },
+  "semantic_sha256": "e3f8ea30f40d5d19c45b884bde3b4a65c2ea5f7b4cc429dba1b84d616bdd503d",
+  "same_certificate_lists": true,
+  "source_sha256": {
+    "sieve": "af8e7267aa3ceab1532bb25dcd35e280a40883087019037153f973df30f7fcb9",
+    "diagnostic": "265b88715ddaff14cead21188168fc980984712497b879a38364758bde89f956"
+  },
+  "stdout_sha256": {
+    "a": "3650ecd4ef077adf7fda6214e19a3859e7f1e91f8a40344e1ae43081aa0bb40c",
+    "b": "e513e4fb9eb440eb22d92401ed5977ba9d651d748045e331b3d5e5a6dfb48acc",
+    "diagnostic": "68faa547152b3c39aa757fd5ab34a29c253af3bdd8b3150edb887f54564562d8"
+  },
+  "diagnostic": {
+    "allocation_checks": 47536,
+    "allocation_indices": [
+      4,
+      60
+    ],
+    "band_windows": 24,
+    "collision_checks": 3360,
+    "stable_prime_checks": 5568,
+    "status": "PASS"
+  },
+  "example": {
+    "n": 15,
+    "external": [
+      17
+    ],
+    "internal": [
+      "p=5",
+      "p=13"
+    ],
+    "ordinary": 37
+  },
+  "scope": "Two arithmetic paths and exhaustive finite direct-side checks. Not independent AI review. No extension of known Brown search. New manuscript proofs unregistered, checker and Lean build/audit not run."
+}
