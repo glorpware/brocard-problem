@@ -143,6 +143,7 @@ V1 [heuristic]
 V2 [heuristic]
 V3 [heuristic]
 V4 [heuristic]
+V5 [heuristic] graph lifts .1–5, mixed traces .6–17
 W [heuristic] Prime overlap and independence of factorial successors
 W1 [heuristic]
 W2 [heuristic]

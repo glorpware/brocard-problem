@@ -33,6 +33,14 @@ out a fourth one or prove unconditionally that there are only finitely many.
   solutions at prescribed even gaps beyond an explicit threshold.
   [Pairs](branches/C-analytic.md) · [Adjacent indices](branches/C-adjacent-factorial-squares.md) ·
   [Triples](branches/D-pade-triple-cutoff.md)
+- **A stronger character identity.** At the three known indices a graph on
+  subsets gives a representation of the alternating group of dimension
+  $5,11,71$, respectively, with absolute trace one off the identity. Lean
+  checks that for $n\ge9$ no virtual character of a solution's degree could
+  have that property. The numerical equation itself gives a weaker local
+  condition, with freedom at mixed orders.
+  [Graph and formal statements](branches/V-alternating-characters.md) ·
+  [Quantitative obstruction](branches/V-character-disk.md)
 
 ## How far has the search reached?
 

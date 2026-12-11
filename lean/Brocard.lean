@@ -323,6 +323,13 @@ import Brocard.Smooth.MovingPrimeDepthTransfer
 import Brocard.T.GeneralLinearTwo
 import Brocard.T.MordellCoordinate
 import Brocard.T.RationalCubeSum
+import Brocard.V.AlternatingExclusion
+import Brocard.V.AlternatingMixedOrder
+import Brocard.V.AlternatingMixedTrace
+import Brocard.V.AlternatingObstruction
+import Brocard.V.AlternatingParseval
+import Brocard.V.AlternatingSigns
+import Brocard.V.AlternatingSmallPrime
 import Brocard.V.BlockTransfer
 import Brocard.V.CarryCount
 import Brocard.V.CubicNorm

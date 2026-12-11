@@ -1527,6 +1527,24 @@ INSERT INTO "claims" VALUES('A10.114',113,'Necessary split residue classes','heu
 INSERT INTO "claims" VALUES('A10.115',114,'Split-prime census','computed','Each of the 7893 eligible primes through 10^6 has a certificate through 67, including 810 residual semiprime cases.','A-exceptional-split-closeout.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A10.116',115,'Residue set census','computed','The allowed sets agree for 75958 nonzero residues over 167 odd primes through 1000.','A-exceptional-split-closeout.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A10.117',116,'Residue identity','heuristic','Standalone draft ExceptionalResidueCloseout.lean gives 2t(−p)=(t+1)² from tu=1 and 2(p+1)=−(t+u).','A-exceptional-split-closeout.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5',5,'Character lifts on alternating groups','heuristic','Ask whether the local traces forced by the factorial equation can be extended with small values at mixed orders. A uniform bound of one would exclude every further solution. The equation alone has not supplied that bound.','V-alternating-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.1',1,'The three known roots as graph cycle spaces','derived','There exists a virtual character $\chi$ of positive degree on $A_n$ with $\chi\overline\chi=1+2\rho_G$ exactly at $n=4,5,7$. At these indices honest representations of degrees $5,11,71$ come from graphs.','V-alternating-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.2',2,'The exact local extension criterion','derived','A virtual character of degree $m$ with sign $\epsilon_p$ on all nonidentity elements of prime-power order $p^j$ exists exactly when $m\equiv\epsilon_p$ modulo the full $p$-part of $n!/2$ for every $p$. In the range $1<m<\sqrt{2n!+1}$, existence for some signs is equivalent to the numerical equation.','V-alternating-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.3',3,'Exponential size of a mixed trace','derived','At a sufficiently large solution, every lift in V5.2 has absolute trace at least $3^{n/6-o(n)}$ at some element of order $3q$ with $q$ an odd prime different from three.','V-alternating-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.4',4,'Classification of global lifts for all modular roots','derived','If $n\ge9$ and $n!\mid m^2-1$, a virtual character of degree $m$ with modulus one off the identity exists exactly when $m$ has a common sign modulo $(n!/2)/\prod_{n-3<p\le n}p$, with the product over primes. In that case a real-valued lift exists.','V-alternating-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.5',5,'Exact first failure by support size','derived','For the modular roots of V5.4, write $s=7$ if the signs at two and three differ. Otherwise let $s=q+3$ for the first prime $q$ of different sign, when it exists. If $s\le n-2$, traces of modulus one can be attained below $s$ moved letters, but the least maximum through $s$ is 5 in the first case, or $q+1$ for $q\equiv1$ modulo three and $q-1$ otherwise.','V-alternating-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.6',6,'A small modulus with incompatible signs','formalized','If n ≥ 9 and n! + 1 = m², then either m is neither 1 nor −1 modulo 12, or there is a prime 5 ≤ p ≤ ⌈n/2⌉ for which m is neither 1 nor −1 modulo 3p. In particular p ≤ n − 3 whenever the second alternative holds.','V-alternating-characters.md','Brocard/V/AlternatingSigns.lean','Brocard.Alternating.exists_mixed_order_obstruction','built',NULL);
+INSERT INTO "claims" VALUES('V5.7',7,'An explicit small prime opposite three','formalized','For n ≥ 396 and n! + 1 = m², some prime 5 ≤ p ≤ 4⌊√n⌋ divides the one of m − 1 and m + 1 that is not divisible by 3. More generally, for positive integers b and k with 11b² ≤ n ≤ bk, each of (m − 1)/2 and (m + 1)/2 has an odd prime divisor at most k.','V-alternating-characters.md','Brocard/V/AlternatingSmallPrime.lean','Brocard.Alternating.exists_small_opposite_prime','built',NULL);
+INSERT INTO "claims" VALUES('V5.8',8,'An integral Parseval bound','formalized','For d integers with sum m, let r be the remainder of m modulo d. Then d times the sum of their squares minus m² is at least r(d − r). The integers may be negative, as happens for multiplicities of a virtual character.','V-alternating-characters.md','Brocard/V/AlternatingParseval.lean','Brocard.Alternating.residue_mul_complement_le','built',NULL);
+INSERT INTO "claims" VALUES('V5.9',9,'A strict gap in abelian character energy','formalized','If n ≥ 9 and n! + 1 = m², there is an order d equal to 12 or to 3p for a prime 5 ≤ p ≤ ⌈n/2⌉ such that every list of d integers of sum m has d times its sum of squares minus m² at least 2(d − 2), strictly above d − 1. This excludes the integral multiplicities needed for the abelian restriction in V5.1.','V-alternating-characters.md','Brocard/V/AlternatingObstruction.lean','Brocard.Alternating.exists_parseval_gap','built',NULL);
+INSERT INTO "claims" VALUES('V5.10',10,'A mixed trace on an abelian product','formalized','A solution n! + 1 = m² with n ≥ 396 gives a prime 5 ≤ q ≤ 4⌊√n⌋. Set P = 3^⌊(n − q)/3⌋. On any product of finite abelian groups of orders P and q, consider a difference of two complex characters of degree difference m and absolute value one on both punctured axes. Some element with both coordinates nonzero has squared absolute trace at least P − 1/(P − 1).','V-alternating-characters.md','Brocard/V/AlternatingMixedTrace.lean','Brocard.Alternating.exists_large_mixed_trace','built',NULL);
+INSERT INTO "claims" VALUES('V5.11',11,'Excluding a globally bounded character on the alternating group','formalized','If n ≥ 9 and n! + 1 = m², every virtual character of degree m on the alternating group on n letters has absolute value greater than one at some nonidentity element. This rules out the global character identity in V5.1. It does not assert that a solution produces such an identity.','V-alternating-characters.md','Brocard/V/AlternatingExclusion.lean','Brocard.Alternating.exists_large_alternating_trace','built',NULL);
+INSERT INTO "claims" VALUES('V5.12',12,'A large trace of exact order three times a prime','formalized','A solution n! + 1 = m² with n ≥ 396 gives a prime 5 ≤ q ≤ 4⌊√n⌋. Set P = 3^⌊(n − q)/3⌋. Every virtual character of degree m on the alternating group on n letters with absolute value one at all elements of orders 3 and q has squared absolute value at least P − 1/(P − 1) at some element of order exactly 3q.','V-alternating-characters.md','Brocard/V/AlternatingMixedOrder.lean','Brocard.Alternating.exists_large_trace_order_three_mul','built',NULL);
+INSERT INTO "claims" VALUES('V5.13',13,'Exact cycle traces and two nonsolution controls','computed','Direct action on the cycle basis and fixed-set counts agree on all even permutations for $(n,r)=(4,1),(5,2),(6,2),(7,3),(8,3)$. The degrees are $5,11,61,71,449$. Only the three known solutions have absolute character one off the identity in this list.','V-alternating-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.14',14,'Mixed traces on blocks of four letters','derived','On $r$ disjoint Klein four-groups and a cyclic group of odd prime order $q$, prescribe constant opposite signs $\alpha,\beta$ on the two nonidentity axes and a degree congruent to these signs modulo $4^r,q$ respectively. Mixed traces $h_j$ depending only on the number $j$ of nonidentity four-group blocks come from a virtual character exactly when they are integers congruent to $\alpha$ modulo $q$ and their order-$k$ differences at zero are divisible by $4^k$ for $1\le k\le r$, with $h_0=\beta$.','V-character-disk.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.15',15,'The exact exponential rate on a subgroup','derived','In V5.14 let $B_r(q)$ be the minimum possible largest absolute mixed trace. Let $T_r(q)$ minimize the maximum of $|F((1-x)/4)|$ on $|x|=1$ over integer polynomials of degree at most $r$ with $F(0)=0$ and $4^rF(1/4)$ prime to $q$. For fixed $q$ the limit of $(1+B_r(q))^{1/r}$ equals $1/\inf_{k\ge1} T_k(q)^{1/k}$.','V-character-disk.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.16',16,'A polynomial certificate for a uniform rate','derived','For $q\ne5$ in V5.15 and $r\ge60$, $1+B_r(q)\ge (7740\cdot10^{18})^{\lfloor r/60\rfloor}/\sqrt r$.','V-character-disk.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.17',17,'Large traces at many mixed orders','derived','For every sufficiently large Brown index $n$, at least a constant times $\sqrt n/(\log n)^2$ odd primes $q\le n/\log n$ have the following property. Every virtual character of V5.2 with the solution''s degree and signs has absolute trace at least $\exp(0.21n)$ on some element of exact order $2q$.','V-character-disk.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1768,6 +1786,7 @@ INSERT INTO "computations" VALUES(291,'W4.17','n=4..48; six caps 1,n^4,2^n,2^(2n
 INSERT INTO "computations" VALUES(292,'A10.110','p≤2000','Trial primes, Jacobi symbols and constructive norm products','Sieve, factored Euler signs and bounded square search','Through p=2000 the two methods agree on 30984 norms and 2394 split roots among 36 eligible primes. Only p=5 survives the abstract H test.','2026-12-11');
 INSERT INTO "computations" VALUES(293,'A10.115','p≤1000000, cap 1000','Smallest prime factors, Euler criterion and h enumeration','Trial division, byte sieve and x residue tables','Each of the 7893 eligible primes through 10^6 has a certificate through 67, including 810 residual semiprime cases.','2026-12-11');
 INSERT INTO "computations" VALUES(294,'A10.116','Odd prime q≤1000','Reciprocal pairs','Direct quadratic root enumeration','The allowed sets agree for 75958 nonzero residues over 167 odd primes through 1000.','2026-12-11');
+INSERT INTO "computations" VALUES(295,'V5.13','Even permutations for (n,r)=(4,1),(5,2),(6,2),(7,3),(8,3)','Signed fundamental cycles on a spanning tree','Generating polynomial for cycle unions','Trace matches on all 23,112 elements. Degrees 5, 11, 61, 71 and 449.','2026-12-11');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -3604,6 +3623,29 @@ INSERT INTO "dependencies" VALUES('A10.115','A10.105');
 INSERT INTO "dependencies" VALUES('A10.115','A10.106');
 INSERT INTO "dependencies" VALUES('A10.116','A10.114');
 INSERT INTO "dependencies" VALUES('A10.117','A10.114');
+INSERT INTO "dependencies" VALUES('V5.1','A1.1');
+INSERT INTO "dependencies" VALUES('V5.3','V5.2');
+INSERT INTO "dependencies" VALUES('V5.3','V5.7');
+INSERT INTO "dependencies" VALUES('V5.3','V5.8');
+INSERT INTO "dependencies" VALUES('V5.4','V5.1');
+INSERT INTO "dependencies" VALUES('V5.4','V5.2');
+INSERT INTO "dependencies" VALUES('V5.5','V5.2');
+INSERT INTO "dependencies" VALUES('V5.6','A1.1');
+INSERT INTO "dependencies" VALUES('V5.7','A1.1');
+INSERT INTO "dependencies" VALUES('V5.9','V5.6');
+INSERT INTO "dependencies" VALUES('V5.9','V5.8');
+INSERT INTO "dependencies" VALUES('V5.10','V5.7');
+INSERT INTO "dependencies" VALUES('V5.10','V5.8');
+INSERT INTO "dependencies" VALUES('V5.11','V5.9');
+INSERT INTO "dependencies" VALUES('V5.11','V5.10');
+INSERT INTO "dependencies" VALUES('V5.12','V5.10');
+INSERT INTO "dependencies" VALUES('V5.12','V5.11');
+INSERT INTO "dependencies" VALUES('V5.14','V5.2');
+INSERT INTO "dependencies" VALUES('V5.15','V5.14');
+INSERT INTO "dependencies" VALUES('V5.16','V5.15');
+INSERT INTO "dependencies" VALUES('V5.17','V5.16');
+INSERT INTO "dependencies" VALUES('V5.17','V5.2');
+INSERT INTO "dependencies" VALUES('V5.17','A1.1');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4190,6 +4232,15 @@ INSERT INTO "reviews" VALUES(651,'W4.4','hostile-referee','passed','ChatGPT inde
 INSERT INTO "reviews" VALUES(652,'W4.5','hostile-referee','passed','ChatGPT independent AI subagent /root/identify_pell_question','2026-12-10','Scoped hostile review: docs/research/side-sparse-support-hostile-review.md. Reviewed mathematical note SHA2569ffb7ddd1803955461f85f9549f809bc0a4b64a0e1799ea6a851dd305648c7ce; subsequent claim headings and two approved wording corrections are editorial. Primary source independently opened. No Lean build/axiom audit; no human review.');
 INSERT INTO "reviews" VALUES(653,'T1.24','hostile-referee','passed','ChatGPT independent AI subagent /root/sparse_prime_support','2026-12-10','Scoped hostile proof review and full dual replay: docs/research/side-rank-one-hostile-review.md. Reviewed proof SHA256ea3826bedc94893c07799dca69d5c0e82fc6c8dc6403322f75e4c196c4239e49; program SHA256c72074b401351c90eb05d8556fc290f6af5a7c748028bb3c1f938969bd1a0a52. Editorial claim registration only. No Lean or human verification.');
 INSERT INTO "reviews" VALUES(654,'T1.26','hostile-referee','passed','ChatGPT independent AI subagent /root/sparse_prime_support','2026-12-10','Scoped hostile proof review and full dual replay: docs/research/side-rank-one-hostile-review.md. Reviewed proof SHA256ea3826bedc94893c07799dca69d5c0e82fc6c8dc6403322f75e4c196c4239e49; program SHA256c72074b401351c90eb05d8556fc290f6af5a7c748028bb3c1f938969bd1a0a52. Editorial claim registration only. No Lean or human verification.');
+INSERT INTO "reviews" VALUES(655,'V5.1','hostile-referee','passed','Independent referee_graph (GPT-6, fresh context)','2026-12-11','Verified the cycle table on all 2,592 even permutations, abelian restriction and exclusions.');
+INSERT INTO "reviews" VALUES(656,'V5.2','hostile-referee','passed','Independent referee_graph (GPT-6, fresh context)','2026-12-11','Checked Sylow necessity, coefficient separation, the degree correction and integral Bézout descent.');
+INSERT INTO "reviews" VALUES(657,'V5.3','hostile-referee','passed','Independent referee_graph (GPT-6, fresh context)','2026-12-11','Checked the mass, mixed-order restriction and exponential growth, conditional only on a numerical solution.');
+INSERT INTO "reviews" VALUES(658,'V5.4','hostile-referee','passed','Independent referee_graph (GPT-6, fresh context)','2026-12-11','Checked endpoint primes, necessity of a common sign and interpolation on all element orders.');
+INSERT INTO "reviews" VALUES(659,'V5.5','hostile-referee','passed','Independent referee_graph (GPT-6, fresh context)','2026-12-11','Verified rationality, the two residue minima and the local character correction. Higher supports are outside the objective.');
+INSERT INTO "reviews" VALUES(660,'V5.14','hostile-referee','passed','Independent referee_disk (GPT-6, fresh context)','2026-12-11','Checked integral Fourier characterization, arbitrary block characters and the two congruences including q = 3.');
+INSERT INTO "reviews" VALUES(661,'V5.15','hostile-referee','passed','Independent referee_disk (GPT-6, fresh context)','2026-12-11','Verified the active dual coset, Gaussian inequalities, polynomial factors in dimension and both root limits.');
+INSERT INTO "reviews" VALUES(662,'V5.16','hostile-referee','passed','Independent referee_disk (GPT-6, fresh context)','2026-12-11','Verified the two rational derivative-root brackets, exact squared-norm bounds and 72nd power exponential comparison.');
+INSERT INTO "reviews" VALUES(663,'V5.17','hostile-referee','passed','Independent referee_disk (GPT-6, fresh context)','2026-12-11','Checked both weighted signs and the prime count, the even conjugation correction and uniform trace exponent.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -5928,4 +5979,23 @@ INSERT INTO "sources" VALUES(2491,'A10.116','conversation','Signed witness conti
 INSERT INTO "sources" VALUES(2492,'A10.116','script','scripts/arithmetic/exceptional_residue_closeout.py','Odd prime q≤1000',1);
 INSERT INTO "sources" VALUES(2493,'A10.116','dataset','docs/data/A10-residue-closeout.json','Odd prime q≤1000',1);
 INSERT INTO "sources" VALUES(2494,'A10.117','conversation','Signed witness continuation, 2026-12-11','branches/A-exceptional-split-closeout.md A10.117',0);
+INSERT INTO "sources" VALUES(2495,'V5','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5',1);
+INSERT INTO "sources" VALUES(2496,'V5.1','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.1',1);
+INSERT INTO "sources" VALUES(2497,'V5.2','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.2',1);
+INSERT INTO "sources" VALUES(2498,'V5.3','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.3',1);
+INSERT INTO "sources" VALUES(2499,'V5.4','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.4',1);
+INSERT INTO "sources" VALUES(2500,'V5.5','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.5',1);
+INSERT INTO "sources" VALUES(2501,'V5.6','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.6',1);
+INSERT INTO "sources" VALUES(2502,'V5.7','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.7',1);
+INSERT INTO "sources" VALUES(2503,'V5.8','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.8',1);
+INSERT INTO "sources" VALUES(2504,'V5.9','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.9',1);
+INSERT INTO "sources" VALUES(2505,'V5.10','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.10',1);
+INSERT INTO "sources" VALUES(2506,'V5.11','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.11',1);
+INSERT INTO "sources" VALUES(2507,'V5.12','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.12',1);
+INSERT INTO "sources" VALUES(2508,'V5.13','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-alternating-graphs.md','V-alternating-characters.md §V5.13',1);
+INSERT INTO "sources" VALUES(2509,'V5.13','script','.venv/bin/python -O -I scripts/models/disjoint_traces.py','Even permutations for (n,r)=(4,1),(5,2),(6,2),(7,3),(8,3)',1);
+INSERT INTO "sources" VALUES(2510,'V5.14','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-character-disk.md','V-character-disk.md §V5.14',1);
+INSERT INTO "sources" VALUES(2511,'V5.15','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-character-disk.md','V-character-disk.md §V5.15',1);
+INSERT INTO "sources" VALUES(2512,'V5.16','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-character-disk.md','V-character-disk.md §V5.16',1);
+INSERT INTO "sources" VALUES(2513,'V5.17','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-character-disk.md','V-character-disk.md §V5.17',1);
 COMMIT;
