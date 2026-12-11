@@ -1,0 +1,246 @@
+{
+  "equal_direction": [
+    [
+      8,
+      202,
+      22,
+      "101/11"
+    ],
+    [
+      9,
+      606,
+      66,
+      "101/11"
+    ]
+  ],
+  "forms": [
+    {
+      "content": 1,
+      "degree": 2,
+      "factors": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rows": [
+        {
+          "B": 1,
+          "group_checks": 18,
+          "p": 2,
+          "pair_checks": 28684,
+          "point_checks": 276
+        },
+        {
+          "B": 0,
+          "group_checks": 12,
+          "p": 3,
+          "pair_checks": 24460,
+          "point_checks": 276
+        },
+        {
+          "B": 0,
+          "group_checks": 6,
+          "p": 5,
+          "pair_checks": 28288,
+          "point_checks": 276
+        },
+        {
+          "B": 0,
+          "group_checks": 6,
+          "p": 7,
+          "pair_checks": 30348,
+          "point_checks": 276
+        },
+        {
+          "B": 0,
+          "group_checks": 6,
+          "p": 11,
+          "pair_checks": 34060,
+          "point_checks": 276
+        }
+      ]
+    },
+    {
+      "content": 6,
+      "degree": 3,
+      "factors": [
+        [
+          2,
+          -1,
+          2
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ],
+      "rows": [
+        {
+          "B": 0,
+          "group_checks": 18,
+          "p": 2,
+          "pair_checks": 22948,
+          "point_checks": 290
+        },
+        {
+          "B": 0,
+          "group_checks": 18,
+          "p": 3,
+          "pair_checks": 26788,
+          "point_checks": 290
+        },
+        {
+          "B": 1,
+          "group_checks": 17,
+          "p": 5,
+          "pair_checks": 39868,
+          "point_checks": 290
+        },
+        {
+          "B": 0,
+          "group_checks": 8,
+          "p": 7,
+          "pair_checks": 32428,
+          "point_checks": 290
+        },
+        {
+          "B": 0,
+          "group_checks": 8,
+          "p": 11,
+          "pair_checks": 36172,
+          "point_checks": 290
+        }
+      ]
+    },
+    {
+      "content": -10,
+      "degree": 4,
+      "factors": [
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          5,
+          -1,
+          1
+        ]
+      ],
+      "rows": [
+        {
+          "B": 0,
+          "group_checks": 24,
+          "p": 2,
+          "pair_checks": 13568,
+          "point_checks": 290
+        },
+        {
+          "B": 0,
+          "group_checks": 24,
+          "p": 3,
+          "pair_checks": 15836,
+          "point_checks": 290
+        },
+        {
+          "B": 1,
+          "group_checks": 22,
+          "p": 5,
+          "pair_checks": 30512,
+          "point_checks": 290
+        },
+        {
+          "B": 0,
+          "group_checks": 16,
+          "p": 7,
+          "pair_checks": 24212,
+          "point_checks": 290
+        },
+        {
+          "B": 0,
+          "group_checks": 10,
+          "p": 11,
+          "pair_checks": 30708,
+          "point_checks": 290
+        }
+      ]
+    },
+    {
+      "content": 1,
+      "degree": 4,
+      "factors": [
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rows": [
+        {
+          "B": 0,
+          "group_checks": 18,
+          "p": 2,
+          "pair_checks": 22276,
+          "point_checks": 282
+        },
+        {
+          "B": 0,
+          "group_checks": 18,
+          "p": 3,
+          "pair_checks": 24796,
+          "point_checks": 282
+        },
+        {
+          "B": 0,
+          "group_checks": 11,
+          "p": 5,
+          "pair_checks": 28492,
+          "point_checks": 282
+        },
+        {
+          "B": 0,
+          "group_checks": 10,
+          "p": 7,
+          "pair_checks": 30916,
+          "point_checks": 282
+        },
+        {
+          "B": 0,
+          "group_checks": 10,
+          "p": 11,
+          "pair_checks": 34596,
+          "point_checks": 282
+        }
+      ]
+    }
+  ],
+  "pair_stream_sha256": "e7e0e0eba5e381eaddcd9c323db749b817e77aa9aeddd8f8b7123f2385950ba7",
+  "ratio_controls": {
+    "pairs": 1711,
+    "range": [
+      2,
+      60
+    ],
+    "square_ratios": 6
+  },
+  "scope": "split-form finite diagnostics only; not independent mathematical review",
+  "valuation_implementations_agree": true
+}
