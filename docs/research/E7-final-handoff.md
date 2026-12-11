@@ -102,3 +102,15 @@ alternative full isogeny-class discriminant maximum still
 requires a justified numerical inequality. Do not equate any
 ordinary or announced abc hypothesis with an unprovided small
 Szpiro constant. No further work is scheduled.
+
+## Registry and digest checks
+
+The final registry adds four claims (E7.11–14), eight dependencies,
+one computation record and seven source records. All inherited rows
+remain identical under exact parsing; the previous index was reproduced
+exactly from those rows before rendering the new one. The prior E7
+continuation left the top and E-node digests oversized (4120 and 3202
+UTF-8 bytes). This final registration compresses their E7 entries while
+preserving the substantive detail in ai/E7.md. Final sizes: 4090 bytes
+(top), 3032 (E), 2937 (E7), within the repository limits.
+These are scoped registry and digest checks, not a full checkout audit.

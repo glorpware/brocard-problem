@@ -45,6 +45,24 @@ parity alone is not sufficient. No new search range or Lean build.
 [Proofs and scope](branches/E7-pure-cubic-sclass.md) ·
 [Evidence and reproduction](docs/research/E7-pure-cubic-handoff.md).
 
+## Final E7 quartic-resolvent characterization (E7.11–E7.14)
+
+For every n>=8, write F=n!, F+1=d*r^2 with d positive squarefree.
+The explicit S4 quartic X^4-6dX^2-8d^2rX-3d^2 has cubic resolvent
+K=Q(cuberoot(F)), exact signed field discriminant d^2*D(K), and
+local algebra Q_p times (K tensor Q_p) at all p<=n. Its normal
+closure is the projective 3-division field of every curve in the
+prescribed factorial j-fibre, with full GL2(F3) residual image.
+The S-class parity criterion counts exactly 2^r_S-1 admissible
+same-discriminant quartics; n=9 remains a genuine false positive.
+These written deductions await independent hostile review; exact
+polynomial computation at n=4..32 is computed, and supplemental
+maximal-order controls are explicitly single-method. No new
+search frontier, numerical Szpiro bound or Lean build is claimed.
+[Proofs and scope](branches/E7-quartic-resolvent.md) ·
+[Final research handoff](docs/research/E7-final-handoff.md).
+
+
 
 ## Working hypothesis
 

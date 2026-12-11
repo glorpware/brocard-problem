@@ -307,3 +307,7 @@ are computed only over the explicitly stated range. The standalone
 Lean file checks auxiliary polynomial algebra if it builds; neither
 Lean nor Lake was available, so no successful build or axiom audit is
 claimed.
+
+## Final continuation (2026-12-11)
+
+[E7.11–E7.14](E7-quartic-resolvent.md) identifies the explicit quartic field for every factorial index n>=8, its exact field discriminant, the full mod-3 image of the prescribed j-fibre, and the exact S-class field count. See the [final handoff](../docs/research/E7-final-handoff.md). These written deductions await independent review. The previous evidence scope and false-positive control remain unchanged.

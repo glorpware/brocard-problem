@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 308 |
 | published | 15 |
 | derived | 255 |
-| computed | 153 |
-| heuristic | 536 |
+| computed | 154 |
+| heuristic | 539 |
 | conjecture | 13 |
 | refuted | 6 |
 | blocked | 21 |
@@ -571,6 +571,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E7.8**](branches/E7-pure-cubic-sclass.md) Exact one-sided pure cubic S-class parity presentation (`heuristic`)
     - [**E7.9**](branches/E7-pure-cubic-sclass.md) Exact producer and replay of five pure cubic parity certificates (`computed`)
     - [**E7.10**](branches/E7-pure-cubic-sclass.md) A genuine S-class parity false positive at factorial index nine (`heuristic`)
+    - [**E7.11**](branches/E7-quartic-resolvent.md) Explicit factorial S4 quartic and exact field discriminant (`heuristic`)
+    - [**E7.12**](branches/E7-quartic-resolvent.md) Full residual mod-3 image for every factorial j-fibre (`heuristic`)
+    - [**E7.13**](branches/E7-quartic-resolvent.md) Exact same-discriminant quartic count for the factorial S-class quotient (`heuristic`)
+    - [**E7.14**](branches/E7-quartic-resolvent.md) Dual exact factorial quartic polynomial checks and scoped field controls (`computed`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)
