@@ -1,0 +1,5 @@
+old coefficient counts: {2: [297, 72], 3: [1770, 226], 4: [5691, 406]} max bits: 1664
+old rank 100 8 8 smooth 2 bits 525 521 cutoff passes True
+old rank 1000 25 24 smooth 6 bits 8530 6596 cutoff passes True
+old rank 10000 80 78 smooth 19 bits 118459 86469 cutoff passes True
+old rank 100000 250 243 smooth 55 bits 1516705 1043375 cutoff passes True
