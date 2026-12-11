@@ -1,0 +1,57 @@
+{
+  "positive_control": {
+    "beta": [
+      169,
+      -24
+    ],
+    "factorial_square_bracket": [
+      602,
+      603
+    ],
+    "lower_bound_mod2_dimension": 1,
+    "n": 9,
+    "nonsquare_residue": [
+      11,
+      1,
+      2
+    ],
+    "norm": 1923769,
+    "norm_factors": [
+      19,
+      73
+    ]
+  },
+  "result": "passed",
+  "rows": [
+    {
+      "columns": 82,
+      "n": 8,
+      "rank": 82,
+      "upper_bound_mod2_dimension": 0
+    },
+    {
+      "columns": 88,
+      "n": 9,
+      "rank": 87,
+      "upper_bound_mod2_dimension": 1
+    },
+    {
+      "columns": 70,
+      "n": 10,
+      "rank": 70,
+      "upper_bound_mod2_dimension": 0
+    },
+    {
+      "columns": 624,
+      "n": 11,
+      "rank": 624,
+      "upper_bound_mod2_dimension": 0
+    },
+    {
+      "columns": 597,
+      "n": 12,
+      "rank": 597,
+      "upper_bound_mod2_dimension": 0
+    }
+  ]
+}
