@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-11",
+  "base": "059e22bc2425b3e0a7e0e3942df4ca973af9d8e1",
+  "runtime": {
+    "python": "3.13.5",
+    "compiler": "g++ Debian 14.2.0-19"
+  },
+  "rank": {
+    "range": [
+      4,
+      10000
+    ],
+    "rows": 9997,
+    "zero": 9975,
+    "one": 22,
+    "max_nullity": 1,
+    "max_r": 834,
+    "last_nonzero": 474,
+    "nonzero": [
+      4,
+      5,
+      14,
+      19,
+      22,
+      40,
+      47,
+      50,
+      56,
+      57,
+      58,
+      59,
+      62,
+      65,
+      70,
+      72,
+      73,
+      94,
+      103,
+      123,
+      148,
+      474
+    ],
+    "commands": [
+      "g++ -std=c++17 -O3 -Wall -Wextra -Werror scripts/analysis/brown_internal_rank_census.cpp -o /tmp/brown-rank",
+      "/tmp/brown-rank 10000 a > /tmp/brown-rank-a.csv",
+      "/tmp/brown-rank 10000 b > /tmp/brown-rank-b.csv",
+      "cmp /tmp/brown-rank-a.csv /tmp/brown-rank-b.csv"
+    ],
+    "csv_sha256_both": "4aead743d7fbc1c8548a3d1e16c15bbd98fdb541f5aaff9ca32149ccbe09bee3",
+    "source_sha256": "6ba7b8650c4a3c9c458fe8d410c8eb97ff612710f9e4d5396232e3ef0988067d",
+    "git_blob": "218d867f57c63d0c27630e5cb627cd3572483c6a"
+  },
+  "local": {
+    "command": "python3 scripts/analysis/check_brown_local_realizability.py > /tmp/brown-local.json",
+    "source_sha256": "9251b84e0d01a2d6e5e7231889a8b42ffa66fc25716865449173800c6959d059",
+    "git_blob": "36d2bc3454e4319ade0bee7daf260a0b1c1f12de",
+    "stdout_sha256": "e194e1f1f320db75a69bdff327b8f65f1bf4ec50bab25b739f7b3183261d5ff9",
+    "allocation_sha256": "dbe4fb50698acf1acd202d2bd1695ab7cd0268c1b3254f87352469d8c651b3e5",
+    "indices": [
+      8,
+      50
+    ],
+    "external_cap": 100,
+    "allocations": 8862,
+    "internal_checks": 113812,
+    "external_checks": 52908,
+    "internal_survivors": 49,
+    "nontrivial_survivors": [
+      [
+        14,
+        22
+      ],
+      [
+        19,
+        55
+      ],
+      [
+        22,
+        42
+      ],
+      [
+        40,
+        4756609
+      ],
+      [
+        47,
+        70858281
+      ],
+      [
+        50,
+        26273
+      ]
+    ],
+    "eligible_external_rows": 167,
+    "ineligible_positive_rows": 155,
+    "status": "PASS"
+  },
+  "rational_example": {
+    "n": 8,
+    "F": 40320,
+    "D": 70,
+    "s": 12,
+    "d": 1,
+    "t_num": "10816134130131289446",
+    "t_den": "100000000000000000001",
+    "q0": 9261000,
+    "h": 3,
+    "epsilon": "1/1000000",
+    "denominator": "3278949463508232350673738652031431824816348181252522360181439621099391298006161",
+    "exact_checks_pass": true
+  },
+  "scope": "Final author-run diagnostics; two arithmetic paths share matrix formula; not independent referee or full project validation. No new Brocard finite search coverage. Pinned Lean build, axiom audit, workspace checker and project tests unavailable/not run."
+}
