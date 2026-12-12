@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 349 |
 | published | 17 |
-| derived | 457 |
+| derived | 471 |
 | computed | 192 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -174,6 +174,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A7.12**](branches/A-budgeted-digits.md) Testing the digits together (`derived`)
     - [**A7.13**](branches/A-budgeted-digits.md) Parity patterns and block proportions (`derived`)
     - [**A7.14**](branches/A-budgeted-digits.md) Two shorter recovery thresholds (`derived`)
+    - [**A7.15**](branches/A-factorial-signs.md) A constant bias at the upper primes (`derived`)
+    - [**A7.16**](branches/A-factorial-signs.md) A second moment for intermediate primes (`derived`)
+    - [**A7.17**](branches/A-factorial-signs.md) Independent digits at a growing list of primes (`derived`)
+    - [**A7.18**](branches/A-factorial-signs.md) The distribution of excess even mass at actual indices (`derived`)
+    - [**A7.19**](branches/A-factorial-signs.md) Controlling the omitted local data (`derived`)
+    - [**A7.20**](branches/A-factorial-signs.md) The two large tails and local conditioning (`derived`)
   - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
     - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
     - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
@@ -562,6 +568,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.31**](branches/B-modular.md) One modulus excludes seven residual indices (`formalized`) — Lean: `Brocard.PrimeMatrix.omitted_cofactor_exceptions` (built)
     - [**B8.32**](branches/B-factorial-unit-second-moment.md) A power-saving count for doubled Pell indices (`derived`)
     - [**B8.33**](branches/B-factorial-unit-second-moment.md) Counting Brown indices with a small squarefree neighbor (`derived`)
+    - [**B8.34**](branches/B-actual-cutoffs.md) The exact two local branches (`derived`)
+    - [**B8.35**](branches/B-actual-cutoffs.md) A finite recovery cutoff in the limiting distribution (`derived`)
+    - [**B8.36**](branches/B-actual-cutoffs.md) Exact survival frequency after fixed eligibility checks (`derived`)
+    - [**B8.37**](branches/B-actual-cutoffs.md) The two decay rates as the tests grow (`derived`)
+    - [**B8.38**](branches/B-actual-cutoffs.md) A second cutoff given the ramified relation (`derived`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
@@ -1265,6 +1276,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.71**](branches/N-factorial-norm-sieve.md) Factorial fields and the cost of a small discriminant (`derived`)
     - [**N4.72**](branches/N-factorial-norm-sieve.md) A finite signed test for the central line (`computed`)
     - [**N4.73**](branches/N-factorial-norm-sieve.md) The initial prime interval (`derived`)
+    - [**N4.74**](branches/N-factorial-units.md) Quadratic characters through and beyond the index (`derived`)
+    - [**N4.75**](branches/N-factorial-units.md) The middle prime estimate (`derived`)
+    - [**N4.76**](branches/N-factorial-units.md) The first recovery modulus fluctuates on scale n (`derived`)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

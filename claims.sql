@@ -1661,6 +1661,20 @@ INSERT INTO "claims" VALUES('B6.9',9,'An estimate close to the threshold','deriv
 INSERT INTO "claims" VALUES('B6.10',10,'Oscillation at exactly half the logarithm','derived','For $c=1/2$, the set of indices admitting even one of the false assignments counted by $\mathcal B_{H_n}(n)$ has lower natural density zero and upper natural density one.','B-growing-characters.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B6.11',11,'A conditional obstruction for each prime-power order','derived','Assume the generalized Riemann hypothesis for Dedekind zeta functions (A8.84) and $n\ge e^{40}$. For a prime power $2\le m\le(\log n)^2$, if $b$ passes the tests of order dividing $m$ at all primes of $a$, either $b=z^m$, or $m$ is a power of two at least 8 and $b=2^{m/2}z^m$, or $\sum_{p\mid b,\ m\nmid e_p}\log p\ge\sqrt n/(50\varphi(m))$. The quadratic tests on $-a$ at primes of $b$ alone force $\log\operatorname{sf}(a)\ge\sqrt n/50$.','B-growing-characters.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B6.12',12,'Many exceptional exponents above the threshold, conditionally','derived','Under A8.84, for fixed $c>1/2$ and almost every $n$, any split with $b>1$ passing all tests through $\lfloor c\log n\rfloor$ needs at least $\sqrt n/(50c\log^2 n)$ primes of $b$ whose exponents are not divisible by $H_n$.','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.15',15,'A constant bias at the upper primes','derived','For every fixed $0<\alpha<1$, $B>0$ and periodic function $F$ of mean zero on integers, there is $D>0$ such that uniformly for $n^\alpha\le y\le n/(\log n)^D$, the sum of $b_{n,p}F(e_p)$ over $p>y$ equals $\sum_{j\ge1}F(j)/(j+1)+O((\log n)^{-B})$. For $F(j)=(-1)^j$ this constant is $c$, so the smaller primes must compensate for this deficit at any large doubled solution.','A-factorial-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.16',16,'A second moment for intermediate primes','derived','For $4\le Y<U\le M/4$ on any $M$ consecutive nonnegative indices, the root mean square of $\sum_{Y<p\le U}\lambda_p(-1)^{v_p(n!)}$ is $O(\log^{5/2}(2Y)/\sqrt Y+\sqrt{U/M}\log^{5/2}(2U))$.','A-factorial-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.17',17,'Independent digits at a growing list of primes','derived','On the ordinary sample, the parity of $e_p$ and the Legendre sign of $-U_p$ for odd $p$, with parity and $U_2\bmod 8$ at two, jointly differ in total variation from independent uniform coordinates by $O(\exp(-c_1 R))$ through $p\le\kappa Y_0$, for suitable $c_1,\kappa>0$. At any fixed finite list of primes one may retain the whole odd unit modulo $p$ in the limiting assertion.','A-factorial-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.18',18,'The distribution of excess even mass at actual indices','derived','In the ordinary sample $Z_n$ tends in law and second moment to $c+\sum_p\lambda_p\sigma_p$ for independent fair signs $\sigma_p$, jointly with any fixed set of the coordinates in A7.17 using the same limiting parities. The distribution is atomless with full support, and the limiting fraction with $Z_n\le0$ is strictly between $1/2$ and one.','A-factorial-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.19',19,'Controlling the omitted local data','derived','Between $\kappa Y_0$ and $\exp R$, take any real function of the two signs at each prime, bounded by three and fixed before sampling. The sum weighted by $\lambda_p$, centered by the independent local means, exceeds any fixed $\delta>0$ in absolute value with probability $O_\delta(\exp(-c_\delta R))$ for some $c_\delta>0$.','A-factorial-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.20',20,'The two large tails and local conditioning','derived','For $z\to\infty$ with $\exp z=o(Y_0)$ the negative logarithm of $\Pr(\pm Z_n>z)$ is asymptotic to $A_\pm e^z/z$, with the explicit constants of [equation (17)](../docs/research/2026-12-11-growing.md). Given any prescribed pattern of A7.17 through $P\to\infty$ with $P=o(Y_0)$, its probability is asymptotic to the independent probability and $Z_n=c+\sum_{p\le P}\lambda_p(-1)^{e_p}+o(1)$ in conditional probability, uniformly over patterns.','A-factorial-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.34',34,'The exact two local branches','derived','For $p\mid N$ the equation $T^2(T^2-1)=N$ has a $p$-adic solution divisible by $p$ exactly when $e_p$ is even and $-U_p$ is square modulo $p$ for odd $p$, or $e_2$ is even and $U_2\equiv2^{e_2}-1\bmod8$ at two. For $n\ge8$ the unit branch at each such prime is always possible.','B-actual-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.35',35,'A finite recovery cutoff in the limiting distribution','derived','Put $G_n(y)=\prod_{p\le y,\,p\mid A}p^{e_p}$ and let $Y_n$ be the first integer $y\ge1$ with $E<AG_n(y)^2+G_n(y)$, or infinity if none. Then $\Pr(Y_n>y)$ tends to $\Pr(c+\sum_p\lambda_p\sigma_p\ge\sum_{p\le y}\lambda_p(1-\sigma_p))$ for each fixed $y$, strictly between zero and one and tending to zero as $y$ grows.','B-actual-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.36',36,'Exact survival frequency after fixed eligibility checks','derived','Let $B_{n,y}$ contain all even-exponent blocks, requiring also the divisible branch of B8.34 at primes through $y$. Every doubled solution needs $Z_{n,y}=\log(B_{n,y}^2/N)/n>0$, and for fixed $y$ the limiting probability is that $c+\sum_p\lambda_p\xi_{p,y}>0$, for independent signs with positive probability $1/8$ at tested two, $1/4$ at tested odd primes and $1/2$ elsewhere.','B-actual-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.37',37,'The two decay rates as the tests grow','derived','As $y\to\infty$, the negative logarithm of $\Pr(Y_n>y)$ is asymptotic to $4A_*\sqrt y/\log y$ if $\sqrt y=o(Y_0)$, and that of $\Pr(Z_{n,y}>0)$ to $(9/2)A_* y^{1/3}/\log y$ if $y^{1/3}=o(Y_0)$. Each constant uses its own law in [equation (9)](../docs/research/2026-12-11-parity.md), and the rates hold also for the limiting probabilities in B8.35–36.','B-actual-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B8.38',38,'A second cutoff given the ramified relation','derived','Let $T_n$ be the first integer $y\ge2$ for which the product of all blocks at $p\le y$ or of odd valuation exceeds $\sqrt N$. For fixed $y$ the tail $\Pr(T_n>y)$ tends to $\Pr(c-\sum_{p\le y}\lambda_p+\sum_{p>y}\lambda_p\sigma_p\ge0)$, and for $y\to\infty$ with $y^2=o(Y_0)$ its negative logarithm is asymptotic to $e^{C-c-J_{\rm fair}} y^2/(2\log y)$ with the [specified constants](../docs/research/2026-12-11-ramified-cutoff.md).','B-actual-cutoffs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.74',74,'Quadratic characters through and beyond the index','derived','For $0<\alpha<B$ fixed and $X^\alpha\le P\le X^B$, the norm of $(\log P)/P$ times $\sum_{P<p\le2P}\gamma_p(e_p)(-U_p/p)$ is $O_{\alpha,B,\theta}(H^{-1/2})$, where the parentheses are Legendre symbols and $|\gamma_p(j)|\le1$ are arbitrary functions fixed before sampling. In particular for almost all sampled indices asymptotically half the primes between $2X$ and $4X$ see $n!$ as a square.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.75',75,'The middle prime estimate','derived','For any interval of $Z$ indices $n\ge4$ and $4\le P\le Z$, the norm in N4.74 is $O(P^{-1/12}+((1/P+P/Z)\log^2(2P))^{1/4})$.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.76',76,'The first recovery modulus fluctuates on scale n','derived','For $\log(X/Z)=o(\sqrt{L/M})$, let $W''$ consist of the full odd-prime blocks where $e_p$ is odd or $(-U_p/p)=-1$. Then $(\log W''-(3/4)\log(n!))/n$ tends in law and second moment to $1/4-\log 2+\sum_{p>2}\lambda_p(B_p-3/4)$ for independent Bernoulli variables of parameter $3/4$, with no atoms and full support.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -3949,6 +3963,36 @@ INSERT INTO "dependencies" VALUES('B6.10','B6.8');
 INSERT INTO "dependencies" VALUES('B6.11','A8.84');
 INSERT INTO "dependencies" VALUES('B6.12','B6.11');
 INSERT INTO "dependencies" VALUES('B6.12','B6.8');
+INSERT INTO "dependencies" VALUES('A7.18','A7.15');
+INSERT INTO "dependencies" VALUES('A7.18','A7.16');
+INSERT INTO "dependencies" VALUES('A7.18','A7.17');
+INSERT INTO "dependencies" VALUES('A7.19','A7.17');
+INSERT INTO "dependencies" VALUES('A7.20','A7.15');
+INSERT INTO "dependencies" VALUES('A7.20','A7.16');
+INSERT INTO "dependencies" VALUES('A7.20','A7.17');
+INSERT INTO "dependencies" VALUES('A7.20','A7.18');
+INSERT INTO "dependencies" VALUES('A7.20','A7.19');
+INSERT INTO "dependencies" VALUES('B8.35','A7.18');
+INSERT INTO "dependencies" VALUES('B8.35','B8.28');
+INSERT INTO "dependencies" VALUES('B8.36','B8.34');
+INSERT INTO "dependencies" VALUES('B8.36','A7.18');
+INSERT INTO "dependencies" VALUES('B8.37','B8.35');
+INSERT INTO "dependencies" VALUES('B8.37','B8.36');
+INSERT INTO "dependencies" VALUES('B8.37','A7.19');
+INSERT INTO "dependencies" VALUES('B8.37','A7.18');
+INSERT INTO "dependencies" VALUES('B8.37','A7.16');
+INSERT INTO "dependencies" VALUES('B8.37','A7.15');
+INSERT INTO "dependencies" VALUES('B8.38','A6.80');
+INSERT INTO "dependencies" VALUES('B8.38','A6.83');
+INSERT INTO "dependencies" VALUES('B8.38','A6.84');
+INSERT INTO "dependencies" VALUES('B8.38','A6.88');
+INSERT INTO "dependencies" VALUES('B8.38','A6.89');
+INSERT INTO "dependencies" VALUES('B8.38','A7.18');
+INSERT INTO "dependencies" VALUES('B8.38','A7.20');
+INSERT INTO "dependencies" VALUES('N4.76','N4.74');
+INSERT INTO "dependencies" VALUES('N4.76','N4.75');
+INSERT INTO "dependencies" VALUES('N4.76','A7.18');
+INSERT INTO "dependencies" VALUES('N4.76','B5.20');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4640,6 +4684,20 @@ INSERT INTO "reviews" VALUES(756,'B6.9','hostile-referee','passed','Independent 
 INSERT INTO "reviews" VALUES(757,'B6.10','hostile-referee','passed','Independent review_endpoint (GPT-6, fresh context)','2026-12-12','Checked order equivalence, both oscillating sequences, ceiling effects and truncation of the dyadic intervals.');
 INSERT INTO "reviews" VALUES(758,'B6.11','hostile-referee','passed','Independent review_local (GPT-6, fresh context)','2026-12-12','Checked field degrees, smoothed count, discriminant averaging, reduction at the field primes, constants and exceptional radicals, explicitly under Dedekind GRH.');
 INSERT INTO "reviews" VALUES(759,'B6.12','hostile-referee','passed','Independent review_local (GPT-6, fresh context)','2026-12-12','Checked the maximal prime powers, Chinese remainder step and first moment with half the least common multiple, under the same hypothesis.');
+INSERT INTO "reviews" VALUES(760,'A7.15','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked the Sander input, all fringe intervals and costs, Fourier truncation and the sign of the constant.');
+INSERT INTO "reviews" VALUES(761,'A7.16','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked the cutoff of the Fourier modes, covariance and dyadic summation on arbitrary translated intervals.');
+INSERT INTO "reviews" VALUES(762,'A7.17','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked the digit contraction including the dyadic windows, carry argument, arbitrary twist and growth of the total variation bound.');
+INSERT INTO "reviews" VALUES(763,'A7.18','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked the shifted sign law, joint finite data, tail norms and support. Used the direct digit proof for the restricted unit coordinates.');
+INSERT INTO "reviews" VALUES(764,'A7.19','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked the centered moment comparison including repeated primes, varying order by band and exponentially small errors.');
+INSERT INTO "reviews" VALUES(765,'A7.20','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked the exponential tilt and upper moment bound for both signs, the fixed tolerance comparison and conditioning range.');
+INSERT INTO "reviews" VALUES(766,'B8.34','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked both branches including dyadic equality at n=7 and the local lifting argument.');
+INSERT INTO "reviews" VALUES(767,'B8.35','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked joint law, divergent limiting threshold, strict recovery and corrected the G=1 qualification including the equality control.');
+INSERT INTO "reviews" VALUES(768,'B8.36','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked the sign probabilities at all primes including two, the strict size implication and the limiting survival event.');
+INSERT INTO "reviews" VALUES(769,'B8.37','hostile-referee','passed','Independent referee_val (GPT-6, fresh context)','2026-12-12','Checked the two distinct saddle constants and transfer to the growing test ranges. Estimates are for logarithms.');
+INSERT INTO "reviews" VALUES(770,'B8.38','hostile-referee','passed','Independent referee_probe (GPT-6, fresh context)','2026-12-12','Checked the two dyadic candidates, failure sign, subtraction of two copies of the early weight, the saddle and comparison error.');
+INSERT INTO "reviews" VALUES(771,'N4.74','hostile-referee','passed','Independent review_unitlaw (GPT-6, fresh context)','2026-12-12','Checked Gram blocking, crossings, exceptional squareclass count, fibers at all lengths, the large sieve and treatment of weights.');
+INSERT INTO "reviews" VALUES(772,'N4.75','hostile-referee','passed','Independent review_unitlaw (GPT-6, fresh context)','2026-12-12','Checked differencing, support, completion, separation, the crossing term and fourth roots.');
+INSERT INTO "reviews" VALUES(773,'N4.76','hostile-referee','passed','Independent review_unitlaw (GPT-6, fresh context)','2026-12-12','Checked bands including the largest primes, parity shift, missing dyadic mass, joint convergence and the support argument.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6591,4 +6649,30 @@ INSERT INTO "sources" VALUES(2704,'B6.11','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2705,'B6.11','paper','L. Grenié and G. Molteni (2016), Explicit smoothed prime ideals theorems under GRH, Math. Comput. 85, 1875–1899. DOI 10.1090/mcom3039. https://arxiv.org/abs/1312.4465','pp. 1 and 3 of the preprint, first integrated count in Theorem 1.1',1);
 INSERT INTO "sources" VALUES(2706,'B6.12','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-local-power-obstruction.md','B-growing-characters.md §B6.12',1);
 INSERT INTO "sources" VALUES(2707,'B6.12','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2708,'A7.15','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-parity.md','A-factorial-signs.md §A7.15',1);
+INSERT INTO "sources" VALUES(2709,'A7.15','paper','J. W. Sander (1992), Prime power divisors of binomial coefficients, J. reine angew. Math. 430, 1–20. DOI 10.1515/crll.1992.430.1','Conventions p. 2 and Theorem 2, p. 13',1);
+INSERT INTO "sources" VALUES(2710,'A7.15','paper','J. Barkley Rosser and Lowell Schoenfeld (1962), Approximate formulas for some functions of prime numbers, Illinois J. Math. 6, 64–94. DOI 10.1215/ijm/1255631807','Theorems 9 and 11, p. 71',1);
+INSERT INTO "sources" VALUES(2711,'A7.16','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-parity.md','A-factorial-signs.md §A7.16',1);
+INSERT INTO "sources" VALUES(2712,'A7.17','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-growing.md','A-factorial-signs.md §A7.17',1);
+INSERT INTO "sources" VALUES(2713,'A7.17','paper','W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer (2026), Joint distribution of factorial units and valuations in translated intervals. Hexagon 2611.00310v1. https://hexagonmath.org/pdf/2611.00310v1','§§2–4, Proposition 4.2 and Theorem 1.1. AI-assisted preprint. Method only, restricted proof supplied.',1);
+INSERT INTO "sources" VALUES(2714,'A7.17','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2715,'A7.18','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-parity.md','A-factorial-signs.md §A7.18',1);
+INSERT INTO "sources" VALUES(2716,'A7.18','paper','D. Berend and G. Kolesnik (2007), Regularity of patterns in the factorization of n!, J. Number Theory 124, 181–192. DOI 10.1016/j.jnt.2006.08.010','Theorem 2.1, p. 183, comparison for the unconditioned valuation-only assertion',1);
+INSERT INTO "sources" VALUES(2717,'A7.19','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-growing.md','A-factorial-signs.md §A7.19',1);
+INSERT INTO "sources" VALUES(2718,'A7.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-growing.md','A-factorial-signs.md §A7.20',1);
+INSERT INTO "sources" VALUES(2719,'A7.20','paper','J. Barkley Rosser and Lowell Schoenfeld (1962), Approximate formulas for some functions of prime numbers, Illinois J. Math. 6, 64–94. DOI 10.1215/ijm/1255631807','Theorems 9 and 11, p. 71',1);
+INSERT INTO "sources" VALUES(2720,'B8.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-parity.md','B-actual-cutoffs.md §B8.34',1);
+INSERT INTO "sources" VALUES(2721,'B8.35','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-parity.md','B-actual-cutoffs.md §B8.35',1);
+INSERT INTO "sources" VALUES(2722,'B8.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-parity.md','B-actual-cutoffs.md §B8.36',1);
+INSERT INTO "sources" VALUES(2723,'B8.37','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-growing.md','B-actual-cutoffs.md §B8.37',1);
+INSERT INTO "sources" VALUES(2724,'B8.37','paper','J. Barkley Rosser and Lowell Schoenfeld (1962), Approximate formulas for some functions of prime numbers, Illinois J. Math. 6, 64–94. DOI 10.1215/ijm/1255631807','Theorems 9 and 11, p. 71',1);
+INSERT INTO "sources" VALUES(2725,'B8.38','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-ramified-cutoff.md','B-actual-cutoffs.md §B8.38',1);
+INSERT INTO "sources" VALUES(2726,'N4.74','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-factorial-unit-law.md','N-factorial-units.md §N4.74',1);
+INSERT INTO "sources" VALUES(2727,'N4.74','paper','H. L. Montgomery and R. C. Vaughan (2006), Multiplicative Number Theory I. Classical Theory, Cambridge University Press. DOI 10.1017/CBO9780511618314','§9.3, Theorem 9.13 and proof, pp. 295–297',1);
+INSERT INTO "sources" VALUES(2728,'N4.74','paper','K. S. Kedlaya, Notes on analytic number theory, online edition accessed December 2026. https://kskedlaya.org/ant/chap-largesieve2.html','§16.2, Theorem 16.2, (16.2.1)',1);
+INSERT INTO "sources" VALUES(2729,'N4.74','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2730,'N4.75','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-factorial-unit-law.md','N-factorial-units.md §N4.75',1);
+INSERT INTO "sources" VALUES(2731,'N4.75','paper','M. Z. Garaev, F. Luca and I. E. Shparlinski (2004), Character sums and congruences with n!, Trans. Amer. Math. Soc. 356, 5089–5102. DOI 10.1090/S0002-9947-04-03612-8. https://arxiv.org/abs/math/0403422','§2, Theorem 1 proof, pp. 4–5 of the preprint',1);
+INSERT INTO "sources" VALUES(2732,'N4.75','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2733,'N4.76','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-factorial-unit-law.md','N-factorial-units.md §N4.76',1);
 COMMIT;
