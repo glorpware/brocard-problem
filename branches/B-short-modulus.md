@@ -7,3 +7,39 @@
 **Plain statement:** For $X$ large, $R=(\log X)^{3/4}$, and $Z$ consecutive integers in $[X,2X)$, at most $O(Z^{3/4}\exp(CR))$ indices have $4W'(W'+1)\le F$. This also bounds the number with $\log W'\le\tfrac12\log F+C_0 nR$ for each fixed $C_0\ge0$, with constants allowed to depend on $C_0$.
 
 **Proof idea:** In a prime band just above $\sqrt Z$, the even-valuation blocks must nearly all have the same prescribed character. Two exceptional indices a short distance apart therefore give a large sum of characters of a product of consecutive integers. The higher factorial floors change parity at most once per prime throughout the interval. Bound the mean square by spacing the unshared Fourier frequencies and splitting the single sign changes into prefixes. Complete character sums bound the two shared frequencies. Finally count nearby pairs. This improves the exceptional set in B5.22 and gives no improvement to the much smaller count of actual solutions in C10.3.
+
+## Nearby exceptions force low zeros
+
+Use the larger exceptional set of B5.38 with fixed $C_0$. Write $L=\log X$, $R=L^{3/4}$, $1/2\le B<1$ fixed and $\tau=1-B$. For exceptional $u<v$ with distinct squareclasses of $u!,v!$ the test at height $T$ asks that every nonreal nontrivial zero of the primitive quadratic Dirichlet $L$-function for $\sqrt{v!/u!}$ up to absolute height $T$ lie in $1-B\le\Re s\le B$. Real zeros are unrestricted.
+
+**Precise link.** The next alternatives concern failure of the size test, whether or not a Brown solution exists. They give conditional scarcity estimates for this much larger set. See [the full argument](../docs/research/2026-12-11-bounded-zeros.md).
+
+### B5.39 Character bias from exceptional triples and pairs
+
+**Plain statement:** Suppose exceptional indices lie in a window of diameter $\sqrt X$ and have distinct factorial squareclasses. On the prime band $L-JR\le\log p\le L-R$ for a sufficiently large fixed $J$, a triple forces the sum of the three quotient characters weighted by $\log p/p$ to total $\gg R$. A pair alone forces this much positive bias for its character after restricting to even $\lfloor u/p\rfloor$.
+
+**Proof idea:** Every exceptional index has only $O(R)$ bad weight on the even rows by B5.38. The primes dividing a term between indices cost $o(1)$ in this band. Elsewhere the quotient character is a product of two signs. On almost all the even rows those signs agree. For three signs the sum of the three products is always at least minus one, so even the other half of the band cannot cancel the gain.
+
+### B5.40 One-sided prime estimate with unrestricted real zeros
+
+**Plain statement:** Let a primitive nonprincipal quadratic character of conductor $q$ pass the zero test at $T$. For $d>D>0$, $M=2+T+D^{-1}$ and $G_D$ the centered Gaussian density of variance $2D$, the sum of $\chi(m)\Lambda(m)G_D(\log m-d)/m$ over positive integers is at most a constant times $M^2[\log(qM)(e^{-\tau d+D\tau^2}+e^{-DT^2})+e^{D-d}]$.
+
+**Proof idea:** Use the explicit formula with two Gaussian centers at $\pm(d-D)$ and complete both squares. The transform is positive at real zeros and those terms enter with a minus sign. For the other zeros bound the transformed test separately inside and outside the height cutoff. Sum by the elementary zero count and estimate the reflected prime term in unit intervals.
+
+### B5.41 A triple forces a violation at bounded height
+
+**Plain statement:** For $\sqrt{\tau(1-\tau)}\le T\le\sqrt L$ put $g=\tau T^2/(T^2+\tau^2)$. Three exceptional indices of distinct classes within diameter $H=X^g e^{-CR}$ force some pair to fail at height $T$, for a sufficiently large fixed $C$. If all such pairs pass, there are at most three exceptional indices per window of diameter $H$ and $O(1+Z/H)$ in $Z$ consecutive integers.
+
+**Proof idea:** The logarithm of each conductor is bounded by $O(HL)$. Choose the variance in B5.40 to balance the costs of low and high zeros. Integrate over the full logarithmic band, losing only $O(1+\sqrt L)$ at its endpoints. This contradicts B5.39. By A11.5 the only possible duplication is an adjacent pair ending at a square, and at most one fits in the window.
+
+### B5.42 A close pair forces a violation at subpolynomial height
+
+**Plain statement:** Two exceptional indices in distinct classes at distance at most $X^\tau e^{-CR}$ must fail the test at height $e^{KR}$ for suitable fixed $C,K>0$.
+
+**Proof idea:** The parity restriction for a single pair costs up to $O(e^{JR})$ boundary points. Use a Gaussian of width comparable to $e^{-2JR}$ in B5.40, with $K=3J$. The total error near the boundaries tends to zero by counting integers, even with endpoint atoms. Integrating over the even rows now contradicts B5.39.
+
+### B5.43 Conditional interval count under Dirichlet GRH
+
+**Plain statement:** Assuming B3.15, two exceptional indices within $\sqrt X e^{-CR}$ of each other must be $r^2-1,r^2$. The exceptional count on $Z$ consecutive integers is $O(1+Z X^{-1/2} e^{CR})$.
+
+**Proof idea:** Take $B=1/2$ in B5.42. The hypothesis supplies every required zero test. A11.5 identifies the duplicate class, and subdividing the interval gives the count.

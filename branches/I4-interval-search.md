@@ -75,3 +75,25 @@ The radius $h=h_n$ tends to zero with $h\ge\exp(-aL^2/M)$. Results hold uniforml
 **Plain statement:** For some $\alpha>0$ depending on $c$, prescribe the sides through any $y\to\infty$ with $y\le n^\alpha$ and let $Z_0$ be their signed contribution. For $s_y^2=\sum_{p>y}(\log p/(p-1))^2$, $Y=(Z-Z_0)/(ns_y)$ satisfies the formula of I4.19 with the standard normal density in place of $f$, uniformly in those prescriptions.
 
 **Proof idea:** The remaining normalized weights have sum of squares tending to one and maximum tending to zero. Taylor expansion of the cosine product gives the Gaussian limit. Use a Gaussian envelope until the first substantial prime angles, then the prime bands above the prescribed portion, and finally I4.17. The remaining character estimates and inversion work at this scale. The statement concerns the residual height, whose zero need not represent a balanced complete split.
+
+## The same laws for large prime powers
+
+Keep the notation for I4.17–20 but allow **any** $B$ supported on primes at most $cLM$ with $\log B\le b_0 L^2/M$, where $b_0>0$ is fixed and $a+b_0<1/4$. We can now keep many more digits at some primes than occur in the least common multiple. See [the proof](../docs/research/2026-12-11-powerful-units.md).
+
+### I4.21 High orders at low frequencies
+
+**Plain statement:** For fixed $2b_0<\rho<1/2$, characters $\psi$ of order $d\ge n^\rho$ modulo $B$ satisfy the bound in I4.17 for all $|\tau|\le1$, with a possibly smaller exponent.
+
+**Proof idea:** In a dyadic interval $(H,2H]$ at most $O(H(\Delta+1/d)+B)$ units have the argument of $\psi(m)m^{2i\tau}$ within $\Delta$ of zero. Count the residue classes mapping to the relevant arc, then estimate the length allowed within each class. Now multiply distinct primes with unusually small arguments, taking three more factors than $\lfloor\log_n B\rfloor$. The integer bound rules out even half of the primes having such small arguments. The rest force exponential decay of the cosine product.
+
+### I4.22 Controlling repeated prime factors of a conductor
+
+**Plain statement:** The primitive conductor $q$ of an order-$d$ character satisfies $q/\operatorname{rad}(q)\mid2d$. With $2b_0<\rho<1/2$ fixed, the prime supply of C10.48 still holds for all orders between some fixed $k=k(c,\rho)$ and $n^\rho$.
+
+**Proof idea:** At each odd prime power test on the last kernel of reduction using powers of $1+p$. Use 5 for the higher powers of two. The entire product of the nonsquarefree prime powers in the primitive conductor is at most $4n^{2\rho}$. It fits into one extra differencing step of C10.48, leaving the final averaging factor squarefree. The sieve loses only a fixed factor in the number of translates.
+
+### I4.23 Arbitrary prime exponents within a common budget
+
+**Plain statement:** Both local laws I4.19 and I4.20 hold uniformly over this larger set of moduli, with $\alpha$ allowed to depend on $c,a,b_0$. This includes the least common multiple in I4.19 augmented by a power of two of exponent $\lfloor b_1 L^2/(M\log2)\rfloor$ for any fixed $0<b_1<b_0$.
+
+**Proof idea:** I4.21 and I4.22 treat growing character orders near zero frequency. The bounded orders factor through the original least common multiple once $n$ is large. At high frequencies count products with the larger residue modulus, using $a'+b_0<1/4$ for a slightly larger exponent $a'>a$. Increase the number of integrations by parts to absorb the character count in the tail. The principal limits are unchanged.

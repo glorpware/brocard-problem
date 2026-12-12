@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 351 |
 | published | 17 |
-| derived | 650 |
+| derived | 658 |
 | computed | 199 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -583,6 +583,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.29**](branches/B-elementary-descent.md) A direct local proof of the third-level tests (`formalized`) — Lean: `Brocard.Descent.square_gap_third_rows` (built)
     - [**B5.30**](branches/B-elementary-descent.md) A sharp exclusion using the third-level tests (`formalized`) — Lean: `Brocard.Descent.third_rows_exclude` (built)
     - [**B5.38**](branches/B-short-modulus.md) A bound on every interval (`derived`)
+    - [**B5.39**](branches/B-short-modulus.md) Character bias from exceptional triples and pairs (`derived`)
+    - [**B5.40**](branches/B-short-modulus.md) One-sided prime estimate with unrestricted real zeros (`derived`)
+    - [**B5.41**](branches/B-short-modulus.md) A triple forces a violation at bounded height (`derived`)
+    - [**B5.42**](branches/B-short-modulus.md) A close pair forces a violation at subpolynomial height (`derived`)
+    - [**B5.43**](branches/B-short-modulus.md) Conditional interval count under Dirichlet GRH (`derived`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
@@ -1085,6 +1090,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I4.18**](branches/I4-interval-search.md) Decay with a nonprincipal character (`derived`)
     - [**I4.19**](branches/I4-interval-search.md) A local law for balance and residue (`derived`)
     - [**I4.20**](branches/I4-interval-search.md) A local Gaussian law after prescribing small primes (`derived`)
+    - [**I4.21**](branches/I4-interval-search.md) High orders at low frequencies (`derived`)
+    - [**I4.22**](branches/I4-interval-search.md) Controlling repeated prime factors of a conductor (`derived`)
+    - [**I4.23**](branches/I4-interval-search.md) Arbitrary prime exponents within a common budget (`derived`)
   - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
     - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`computed`)
 - [**J**](branches/J-generalized.md) The generalized equation n! + A = m^k (`heuristic`)

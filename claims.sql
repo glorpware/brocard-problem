@@ -1863,6 +1863,14 @@ INSERT INTO "claims" VALUES('I4.17',17,'Decay at large frequencies by spacing of
 INSERT INTO "claims" VALUES('I4.18',18,'Decay with a nonprincipal character','derived','For the normalized height $Y$ in either I4.19 or I4.20 there is $\epsilon>0$ with $|\mathbb E[\chi(\mathcal R)e^{itY}]|\le\exp(-n^\epsilon)$ for every nonprincipal character modulo $B$ and $|t|\le\exp(a''L^2/M)$.','I4-interval-search.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('I4.19',19,'A local law for balance and residue','derived','For $Y=Z/n$ the probability of hitting the target with $|Y-z|\le h$ equals $(2h/\varphi(B))(f(z)+o(1))$, for the positive limiting density $f$ of I4.4. With the arithmetic test dropped the factor $1/\varphi(B)$ disappears, even with boundedly many terms of weight $O(L)$ deleted.','I4-interval-search.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('I4.20',20,'A local Gaussian law after prescribing small primes','derived','For some $\alpha>0$ depending on $c$, prescribe the sides through any $y\to\infty$ with $y\le n^\alpha$ and let $Z_0$ be their signed contribution. For $s_y^2=\sum_{p>y}(\log p/(p-1))^2$, $Y=(Z-Z_0)/(ns_y)$ satisfies the formula of I4.19 with the standard normal density in place of $f$, uniformly in those prescriptions.','I4-interval-search.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I4.21',21,'High orders at low frequencies','derived','For fixed $2b_0<\rho<1/2$, characters $\psi$ of order $d\ge n^\rho$ modulo $B$ satisfy the bound in I4.17 for all $|\tau|\le1$, with a possibly smaller exponent.','I4-interval-search.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I4.22',22,'Controlling repeated prime factors of a conductor','derived','The primitive conductor $q$ of an order-$d$ character satisfies $q/\operatorname{rad}(q)\mid2d$. With $2b_0<\rho<1/2$ fixed, the prime supply of C10.48 still holds for all orders between some fixed $k=k(c,\rho)$ and $n^\rho$.','I4-interval-search.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I4.23',23,'Arbitrary prime exponents within a common budget','derived','Both local laws I4.19 and I4.20 hold uniformly over this larger set of moduli, with $\alpha$ allowed to depend on $c,a,b_0$. This includes the least common multiple in I4.19 augmented by a power of two of exponent $\lfloor b_1 L^2/(M\log2)\rfloor$ for any fixed $0<b_1<b_0$.','I4-interval-search.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.39',39,'Character bias from exceptional triples and pairs','derived','Suppose exceptional indices lie in a window of diameter $\sqrt X$ and have distinct factorial squareclasses. On the prime band $L-JR\le\log p\le L-R$ for a sufficiently large fixed $J$, a triple forces the sum of the three quotient characters weighted by $\log p/p$ to total $\gg R$. A pair alone forces this much positive bias for its character after restricting to even $\lfloor u/p\rfloor$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.40',40,'One-sided prime estimate with unrestricted real zeros','derived','Let a primitive nonprincipal quadratic character of conductor $q$ pass the zero test at $T$. For $d>D>0$, $M=2+T+D^{-1}$ and $G_D$ the centered Gaussian density of variance $2D$, the sum of $\chi(m)\Lambda(m)G_D(\log m-d)/m$ over positive integers is at most a constant times $M^2[\log(qM)(e^{-\tau d+D\tau^2}+e^{-DT^2})+e^{D-d}]$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.41',41,'A triple forces a violation at bounded height','derived','For $\sqrt{\tau(1-\tau)}\le T\le\sqrt L$ put $g=\tau T^2/(T^2+\tau^2)$. Three exceptional indices of distinct classes within diameter $H=X^g e^{-CR}$ force some pair to fail at height $T$, for a sufficiently large fixed $C$. If all such pairs pass, there are at most three exceptional indices per window of diameter $H$ and $O(1+Z/H)$ in $Z$ consecutive integers.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.42',42,'A close pair forces a violation at subpolynomial height','derived','Two exceptional indices in distinct classes at distance at most $X^\tau e^{-CR}$ must fail the test at height $e^{KR}$ for suitable fixed $C,K>0$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.43',43,'Conditional interval count under Dirichlet GRH','derived','Assuming B3.15, two exceptional indices within $\sqrt X e^{-CR}$ of each other must be $r^2-1,r^2$. The exceptional count on $Z$ consecutive integers is $O(1+Z X^{-1/2} e^{CR})$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4492,6 +4500,27 @@ INSERT INTO "dependencies" VALUES('I4.19','I4.18');
 INSERT INTO "dependencies" VALUES('I4.20','I4.17');
 INSERT INTO "dependencies" VALUES('I4.20','I4.18');
 INSERT INTO "dependencies" VALUES('I4.20','I4.19');
+INSERT INTO "dependencies" VALUES('I4.21','I4.17');
+INSERT INTO "dependencies" VALUES('I4.22','C10.44');
+INSERT INTO "dependencies" VALUES('I4.22','C10.48');
+INSERT INTO "dependencies" VALUES('I4.23','I4.18');
+INSERT INTO "dependencies" VALUES('I4.23','I4.19');
+INSERT INTO "dependencies" VALUES('I4.23','I4.20');
+INSERT INTO "dependencies" VALUES('I4.23','I4.21');
+INSERT INTO "dependencies" VALUES('I4.23','I4.22');
+INSERT INTO "dependencies" VALUES('I4.23','C10.49');
+INSERT INTO "dependencies" VALUES('I4.23','C10.50');
+INSERT INTO "dependencies" VALUES('B5.39','B5.20');
+INSERT INTO "dependencies" VALUES('B5.39','B5.38');
+INSERT INTO "dependencies" VALUES('B5.39','A7.13');
+INSERT INTO "dependencies" VALUES('B5.41','B5.39');
+INSERT INTO "dependencies" VALUES('B5.41','B5.40');
+INSERT INTO "dependencies" VALUES('B5.41','A11.5');
+INSERT INTO "dependencies" VALUES('B5.42','B5.39');
+INSERT INTO "dependencies" VALUES('B5.42','B5.40');
+INSERT INTO "dependencies" VALUES('B5.43','B5.42');
+INSERT INTO "dependencies" VALUES('B5.43','B3.15');
+INSERT INTO "dependencies" VALUES('B5.43','A11.5');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5381,6 +5410,14 @@ INSERT INTO "reviews" VALUES(954,'I4.17','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(955,'I4.18','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Verified inversion on the proper components, both sides of the height ratio, fixed power separation, middle prime band and all scales.');
 INSERT INTO "reviews" VALUES(956,'I4.19','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Verified tails with and without a character, L1 convergence, large-frequency integrations and uniform centers. Controlled the arithmetic maps and mutations on 2439002 block flips.');
 INSERT INTO "reviews" VALUES(957,'I4.20','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Verified residual scaling, Gaussian expansion, common cutoff, large-prime terms and arbitrary fixed prefix signs.');
+INSERT INTO "reviews" VALUES(958,'I4.21','hostile-referee','passed','Independent review_powerful (GPT-6, fresh context)','2026-12-12','Verified the dyadic arc count and the two entropy inequalities for products. The kernel multiplicities and angular separation both apply to imprimitive characters.');
+INSERT INTO "reviews" VALUES(959,'I4.22','hostile-referee','passed','Independent review_powerful (GPT-6, fresh context)','2026-12-12','Verified the conductor bound at odd primes and 2, the single repeated factor, imprimitive truncation, differencing and sieve parameters. Displayed dependence on rho.');
+INSERT INTO "reviews" VALUES(960,'I4.23','hostile-referee','passed','Independent review_powerful (GPT-6, fresh context)','2026-12-12','Checked every order, both normalized heights, Fourier tail and prime budgets. Additional character and block-move controls checked the lifting.');
+INSERT INTO "reviews" VALUES(961,'B5.39','hostile-referee','passed','Independent review_boundedzeros (GPT-6, fresh context)','2026-12-12','Verified B5.38 mass, A7.13 subinterval parity, crossing costs, primitive quotient sign and the three-sign inequality. Checked quotient controls independently.');
+INSERT INTO "reviews" VALUES(962,'B5.40','hostile-referee','passed','Independent review_boundedzeros (GPT-6, fresh context)','2026-12-12','Checked original explicit formula, both completed squares, real-zero sign, gamma terms, exponent monotonicity and tail summation, including small heights.');
+INSERT INTO "reviews" VALUES(963,'B5.41','hostile-referee','passed','Independent review_boundedzeros (GPT-6, fresh context)','2026-12-12','Checked both endpoint parameters, uniformity at the minimum height and the duplicate-class count.');
+INSERT INTO "reviews" VALUES(964,'B5.42','hostile-referee','passed','Independent review_boundedzeros (GPT-6, fresh context)','2026-12-12','Verified the conductor and Gaussian exponents, parity boundary and isolated point losses.');
+INSERT INTO "reviews" VALUES(965,'B5.43','hostile-referee','passed','Independent review_boundedzeros (GPT-6, fresh context)','2026-12-12','Verified the conditional result, the single duplicated class and the endpoint convention. The zero hypothesis remains unproved here.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7682,4 +7719,22 @@ INSERT INTO "sources" VALUES(3054,'I4.19','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(3055,'I4.19','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
 INSERT INTO "sources" VALUES(3056,'I4.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-joint-local.md','I4-interval-search.md §I4.20',1);
 INSERT INTO "sources" VALUES(3057,'I4.20','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3058,'I4.21','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-powerful-units.md','I4-interval-search.md §I4.21',1);
+INSERT INTO "sources" VALUES(3059,'I4.21','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3060,'I4.22','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-powerful-units.md','I4-interval-search.md §I4.22',1);
+INSERT INTO "sources" VALUES(3061,'I4.22','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3062,'I4.23','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-powerful-units.md','I4-interval-search.md §I4.23',1);
+INSERT INTO "sources" VALUES(3063,'I4.23','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3064,'B5.39','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-bounded-zeros.md','B-short-modulus.md §B5.39',1);
+INSERT INTO "sources" VALUES(3065,'B5.39','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3066,'B5.39','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§9.3, Theorem 9.13 and proof, pp. 295–297',1);
+INSERT INTO "sources" VALUES(3067,'B5.40','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-bounded-zeros.md','B-short-modulus.md §B5.40',1);
+INSERT INTO "sources" VALUES(3068,'B5.40','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3069,'B5.40','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§12.2, Theorem 12.13, (12.20)–(12.22), p. 410',1);
+INSERT INTO "sources" VALUES(3070,'B5.40','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§14.1, Theorem 14.5 and Corollary 14.7, pp. 454–456',1);
+INSERT INTO "sources" VALUES(3071,'B5.41','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-bounded-zeros.md','B-short-modulus.md §B5.41',1);
+INSERT INTO "sources" VALUES(3072,'B5.41','paper','P. Erdős and J. L. Selfridge (1975). The product of consecutive integers is never a power. Illinois J. Math. 19, 292–301. https://doi.org/10.1215/ijm/1256050816','Theorem 1, p. 292',1);
+INSERT INTO "sources" VALUES(3073,'B5.42','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-bounded-zeros.md','B-short-modulus.md §B5.42',1);
+INSERT INTO "sources" VALUES(3074,'B5.43','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-bounded-zeros.md','B-short-modulus.md §B5.43',1);
+INSERT INTO "sources" VALUES(3075,'B5.43','paper','P. Erdős and J. L. Selfridge (1975). The product of consecutive integers is never a power. Illinois J. Math. 19, 292–301. https://doi.org/10.1215/ijm/1256050816','Theorem 1, p. 292',1);
 COMMIT;
