@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 619 |
+| derived | 626 |
 | computed | 199 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -737,6 +737,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C10.34**](branches/C-moving-valuation-signs.md) A common exceptional set and individual sparse errors (`derived`)
     - [**C10.35**](branches/C-moving-valuation-signs.md) Qualitative endpoint of the weight test (`derived`)
     - [**C10.36**](branches/C-moving-valuation-signs.md) Global count including labels of large size (`derived`)
+    - [**C10.37**](branches/C-residue-models.md) Residue coverage by a small set of prime powers (`derived`)
+    - [**C10.38**](branches/C-residue-models.md) Balancing the factors while preserving the tests (`derived`)
+    - [**C10.39**](branches/C-residue-models.md) A regular model passing prescribed character tests (`derived`)
+    - [**C10.40**](branches/C-residue-models.md) Cancellation for a prime-order character on integers (`derived`)
+    - [**C10.41**](branches/C-residue-models.md) Odd orders detect many moving blocks (`derived`)
+    - [**C10.42**](branches/C-residue-models.md) Simultaneous generation by the weighted blocks (`derived`)
+    - [**C10.43**](branches/C-residue-models.md) Prescribed orders on the regular model (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

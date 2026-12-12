@@ -1831,6 +1831,13 @@ INSERT INTO "claims" VALUES('A7.31',31,'Bilinear sums and arbitrary multiplicati
 INSERT INTO "claims" VALUES('C10.34',34,'A common exceptional set and individual sparse errors','derived','Suppose $W(\Omega)\le B L^{1-\gamma}$ and $W(R_i)\le B L^{(1-\gamma)/2}$ for fixed $B>0$, $0<\gamma\le1/4$. The number of such indices on the window is $O_{B,\gamma,\epsilon}(L^{1-\gamma+\epsilon})$ for each $\epsilon>0$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.35',35,'Qualitative endpoint of the weight test','derived','If $W(\Omega)=o(L)$ and $W(R_i)=o(\sqrt L)$ uniformly over the counted family, the number on this window is $o(L)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.36',36,'Global count including labels of large size','derived','For fixed $B,\epsilon>0$, Brown indices $i\le X$ with some $d_i$ such that $\sum_{p\mid d_i,\ p>\exp(B(\log i)^{3/4})}\log p/p\le B(\log i)^{3/8}$ number $O_{B,\epsilon}((\log X)^{11/4+\epsilon})$. A uniform $o(\sqrt{\log i})$ bound on the weight of the whole prime support gives $o((\log X)^3)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.37',37,'Residue coverage by a small set of prime powers','derived','Put $K$ equal to the smallest power of two at least $2L^2$. Outside the original reserves, $S$ and the primes of $P$, one can choose prime blocks of odd valuation with total log weight $O(N/L^{20})$ whose subset products cover the units modulo $P$ together with the units modulo every $p\in S$, $p\nmid P$, taken modulo $K$-th powers.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.38',38,'Balancing the factors while preserving the tests','derived','The row''s entire collection of prescribed unit data can be kept unchanged through logarithmic adjustments of both signs, first of total capacity $\gg N/L^9$, then down to final error $K N^{-J+1/16}$ with $J=\lfloor L/(500M)\rfloor$. The blocks used have total logarithmic weight $O(N/L^6)$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.39',39,'A regular model passing prescribed character tests','derived','The model can satisfy $b_i-a_i\equiv1\bmod P$ and all characters of two-power order at most $(\log i)^2$ modulo each $p\in S$, evaluated on $b_i$ if $p\mid a_i$ and $-a_i$ otherwise, with value one. Both squarefree parts have logarithm $\gg i$, and $\log(b_i/a_i)=(1+o(1))N^{-J+1/8}$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.40',40,'Cancellation for a prime-order character on integers','derived','For a primitive character of odd prime order and conductor dividing $B$, the sum over any interval in $[1,X]$ is $O_A(X L^{-A})$ for $n^{.10}\le X\le n$ and any fixed $A>0$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.41',41,'Odd orders detect many moving blocks','derived','For every character $\chi$ modulo $B$ of order having an odd factor, the primes $n^{.2}<p\le n^{.99}$ with $\chi(p)^{v_p(n!)}\ne1$ have total $\sum(\log p)/p\gg L$, uniformly.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.42',42,'Simultaneous generation by the weighted blocks','derived','Among $\exp(L^{.74})<p\le n$ there are at least $\exp(L^{.73})$ pairwise disjoint sets of prime indices, each with $p^{v_p(n!)}$ generating the whole unit group modulo $B$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.43',43,'Prescribed orders on the regular model','derived','In C10.39 suppose instead that every prime-power divisor of $P$ and each $p\in S$ is at most $(\log i)^2$, $\sum_{p\in S}\log p\le .009(\log i)\log\log i$, and the tested orders are all divisors of an arbitrary integer $2\le K\le4(\log N)^2$. The model retains the same congruence, squarefree sizes, balance and joint bounds.','C-residue-models.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4392,6 +4399,20 @@ INSERT INTO "dependencies" VALUES('C10.35','C10.22');
 INSERT INTO "dependencies" VALUES('C10.35','C10.23');
 INSERT INTO "dependencies" VALUES('C10.36','C10.34');
 INSERT INTO "dependencies" VALUES('C10.36','C10.35');
+INSERT INTO "dependencies" VALUES('C10.37','C10.7');
+INSERT INTO "dependencies" VALUES('C10.37','A5.29');
+INSERT INTO "dependencies" VALUES('C10.38','C10.7');
+INSERT INTO "dependencies" VALUES('C10.38','C10.37');
+INSERT INTO "dependencies" VALUES('C10.39','C10.37');
+INSERT INTO "dependencies" VALUES('C10.39','C10.38');
+INSERT INTO "dependencies" VALUES('C10.40','A5.20');
+INSERT INTO "dependencies" VALUES('C10.41','A7.8');
+INSERT INTO "dependencies" VALUES('C10.41','C10.40');
+INSERT INTO "dependencies" VALUES('C10.42','A5.29');
+INSERT INTO "dependencies" VALUES('C10.42','C10.41');
+INSERT INTO "dependencies" VALUES('C10.43','C10.39');
+INSERT INTO "dependencies" VALUES('C10.43','C10.41');
+INSERT INTO "dependencies" VALUES('C10.43','C10.42');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5249,6 +5270,13 @@ INSERT INTO "reviews" VALUES(922,'A7.31','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(923,'C10.34','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Checked the orientation error, gap, high moment inputs, exact measure and logarithmic costs. The dyadic atom leaves positive margin. Specified integral N.');
 INSERT INTO "reviews" VALUES(924,'C10.35','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Verified bounded truncation and the order of small-parameter then large-N limits. Clarified uniform little-oh.');
 INSERT INTO "reviews" VALUES(925,'C10.36','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Verified exceptional allowance on each window, family quantification, summation and the size limitation.');
+INSERT INTO "reviews" VALUES(926,'C10.37','hostile-referee','passed','Independent review_arithmetic_model (GPT-6, fresh context)','2026-12-12','Checked the sieve normalization, prime surplus, conductor endpoints, the two stages and the Fourier bound. Exact toy tests detected lost coverage just from taking generators modulo squares.');
+INSERT INTO "reviews" VALUES(927,'C10.38','hostile-referee','passed','Independent review_arithmetic_model (GPT-6, fresh context)','2026-12-12','Verified the separation bound, balancing capacity, uniform product count, the residue partition and final error. Negative controls checked when exponents or prime residues differ.');
+INSERT INTO "reviews" VALUES(928,'C10.39','hostile-referee','passed','Independent review_arithmetic_model (GPT-6, fresh context)','2026-12-12','Verified the CRT signs and inverses, overlap at P, changes at all anchors, squarefree supply and strict inequality. Clarified dependence on fixed c.');
+INSERT INTO "reviews" VALUES(929,'C10.40','hostile-referee','passed','Independent review_oddorders (GPT-6, fresh context)','2026-12-12','Checked the exceptional prime, group sizes, local bounds, shift distribution and geometric iteration with distinct roots.');
+INSERT INTO "reviews" VALUES(930,'C10.41','hostile-referee','passed','Independent review_oddorders (GPT-6, fresh context)','2026-12-12','Verified the upper sieve constant, imaginary parts at order three, integral lower margin exceeding 2/5625, floor argument and uniform frequencies.');
+INSERT INTO "reviews" VALUES(931,'C10.42','hostile-referee','passed','Independent review_oddorders (GPT-6, fresh context)','2026-12-12','Verified the lower count from A5.29, greedy proof, and disjointness by indices.');
+INSERT INTO "reviews" VALUES(932,'C10.43','hostile-referee','passed','Independent review_oddorders (GPT-6, fresh context)','2026-12-12','Verified the modified first-stage prime indices, especially odd K, both reserve locations and capacity, character bound and order range. Clarified the test family and even valuation allowance.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7504,4 +7532,15 @@ INSERT INTO "sources" VALUES(3008,'A7.31','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(3009,'C10.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-diffuse-labels.md','C-moving-valuation-signs.md §C10.34',1);
 INSERT INTO "sources" VALUES(3010,'C10.35','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-diffuse-labels.md','C-moving-valuation-signs.md §C10.35',1);
 INSERT INTO "sources" VALUES(3011,'C10.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-diffuse-labels.md','C-moving-valuation-signs.md §C10.36',1);
+INSERT INTO "sources" VALUES(3012,'C10.37','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-arithmetic-model.md','C-residue-models.md §C10.37',1);
+INSERT INTO "sources" VALUES(3013,'C10.37','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(3014,'C10.38','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-arithmetic-model.md','C-residue-models.md §C10.38',1);
+INSERT INTO "sources" VALUES(3015,'C10.38','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(3016,'C10.39','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-arithmetic-model.md','C-residue-models.md §C10.39',1);
+INSERT INTO "sources" VALUES(3017,'C10.40','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-odd-orders.md','C-residue-models.md §C10.40',1);
+INSERT INTO "sources" VALUES(3018,'C10.40','paper','S. Kim, C. H. Yip and S. Yoo (2024), Explicit constructions of Diophantine tuples over finite fields, Ramanujan J. 65, 163–172. https://doi.org/10.1007/s11139-024-00888-5','§2.1, Lemma 2.1, number of distinct roots',1);
+INSERT INTO "sources" VALUES(3019,'C10.41','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-odd-orders.md','C-residue-models.md §C10.41',1);
+INSERT INTO "sources" VALUES(3020,'C10.42','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-odd-orders.md','C-residue-models.md §C10.42',1);
+INSERT INTO "sources" VALUES(3021,'C10.43','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-odd-orders.md','C-residue-models.md §C10.43',1);
+INSERT INTO "sources" VALUES(3022,'C10.43','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
 COMMIT;
