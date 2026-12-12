@@ -81,3 +81,25 @@
 **Plain statement:** At every sufficiently large Brown index, for at least a constant times $\sqrt n/(\log n)^2$ odd primes $n^{1/3}\le q\le n/\log n$, the degrees of V5.29 and the dimensions or graph counts in V5.30 when applicable are at least $\exp((\kappa-o(1))n)$.
 
 **Proof idea:** Use the primes with sign opposite two in the proof of V5.17. Discarding primes below $n^{1/3}$ has negligible cost. Choose $L$ a multiple of ten near $n^{1/4}$ and maximize $r$. This uses all but $o(n)$ letters while keeping $q>L$. The result leaves room below Brown degree.
+
+[Twenty-four-letter refinement and a construction at the opposite end](../docs/research/2026-12-11-centralizer-improvement.md). A binomial moment for a list of requested cycle counts is the signed count of ways to select that many cycles of each length. Its weighted degree counts the letters selected.
+
+### V5.32 A signed test on twenty-four letters
+
+**Plain statement:** The 43 weighted cycle types on 24 letters are even, use only powers of two as cycle lengths and have total identity coefficient one. Every binomial moment of weighted degree below ten vanishes, and the moment counting pairs of a two-cycle and an eight-cycle is 65536.
+
+**Proof idea:** List the counts of cycles of length two, four, eight and sixteen. The unused letters are fixed. Check the parity and the identity contribution, then enumerate the possible choices of cycles with total length below ten. The Lean kernel uses falling factorials for the binomial coefficients. Selecting one cycle each of lengths two and eight checks the first excluded degree.
+
+**Lean:** `Brocard.Alternating.cycle_test_certificate`.
+
+### V5.33 A stronger lower bound on both degrees
+
+**Plain statement:** For $24\mid L$ the conclusions of V5.29–31 hold with $\kappa$ replaced by $-(5/12)\log(5/12)-(7/12)\log(7/12)$.
+
+**Proof idea:** Use the test in V5.32 in place of the ten-letter table. Expanding the power sums in one variable bounds its degree by fourteen on each block of 24. The contributing diagrams now have both first row and first column at most $7L/12$. The same dimension estimate stops after $5L/12$ letters have been removed. The coefficient at the identity remains one for every odd modulus.
+
+### V5.34 A ceiling under two sign conditions
+
+**Plain statement:** With just the signs at two and on the powers of $\tau$ as in V5.29, $q>L$ and degree unrestricted, an honest character can have sum of positive and negative degrees of $h$ at most $1+2(q-1)2^{n-q}$. Thus no uniform exponential lower rate above $\log 2$ is possible for these degrees or the restricted lattice minima when $q=o(n)$ and $rL\sim n$.
+
+**Proof idea:** Use the sum of exterior powers of the standard permutation complement. Its trace vanishes whenever an even cycle occurs. An induced alternating sum of exterior powers counts $q$ times the number of $q$-cycles and adjusts the other sign. Add regular copies to achieve positivity without changing the translated character. This construction prescribes neither Brown degree nor a graph.

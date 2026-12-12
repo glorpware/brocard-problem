@@ -2,6 +2,7 @@
 import Brocard
 #print axioms Brocard.Alternating.alternating_local_extension
 #print axioms Brocard.Alternating.alternating_square_classification
+#print axioms Brocard.Alternating.cycle_test_certificate
 #print axioms Brocard.Alternating.exists_large_alternating_trace
 #print axioms Brocard.Alternating.exists_large_mixed_trace
 #print axioms Brocard.Alternating.exists_large_trace_order_three_mul

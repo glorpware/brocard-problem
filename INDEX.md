@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 349 |
+| formalized | 350 |
 | published | 17 |
-| derived | 506 |
+| derived | 508 |
 | computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -1636,6 +1636,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V5.29**](branches/V-positive.md) Large opposite contributions on commuting permutations (`derived`)
     - [**V5.30**](branches/V-positive.md) Optimal lattice defects and fixed subgraphs (`derived`)
     - [**V5.31**](branches/V-positive.md) Many primes with exponentially large defects (`derived`)
+    - [**V5.32**](branches/V-positive.md) A signed test on twenty-four letters (`formalized`) — Lean: `Brocard.Alternating.cycle_test_certificate` (built)
+    - [**V5.33**](branches/V-positive.md) A stronger lower bound on both degrees (`derived`)
+    - [**V5.34**](branches/V-positive.md) A ceiling under two sign conditions (`derived`)
 - [**U**](branches/U-external-prime-depth.md) Reflected prime divisors of factorial successors (`heuristic`)
   - [**U1**](branches/U-external-prime-depth.md) Factorial and harmonic residues at reflected indices (`heuristic`)
     - [**U1.1**](branches/U-external-prime-depth.md) Exact complementary factorial defect (`heuristic`) — Lean: `Brocard.PrimeJets.complementary_factorial_defect` (built)

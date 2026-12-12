@@ -1712,6 +1712,9 @@ INSERT INTO "claims" VALUES('V5.28',28,'Most dimension and the long-cycle trace'
 INSERT INTO "claims" VALUES('V5.29',29,'Large opposite contributions on commuting permutations','derived','For $10\mid L$ the function $h(g)=\chi(g\tau)$ on $H$ is a virtual character. Its positive and negative degrees separately are at least $D-1$, where $D=\exp(r(\kappa L-C\log(L+1)))$ and $\kappa=-(2/5)\log(2/5)-(3/5)\log(3/5)$.','V-positive.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.30',30,'Optimal lattice defects and fixed subgraphs','derived','For an honest character as in V5.29 with $q>L$, each of the two cyclic Tate cohomology dimensions of any invariant lattice over the integers localized at $q$ is at least the corresponding positive or negative degree, with simultaneous equality achievable on the restricted product group. For a connected graph realizing the character on its cycle space, the fixed graph has at least $D-1$ components and $D-2$ independent cycles, even without $q>L$.','V-positive.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.31',31,'Many primes with exponentially large defects','derived','At every sufficiently large Brown index, for at least a constant times $\sqrt n/(\log n)^2$ odd primes $n^{1/3}\le q\le n/\log n$, the degrees of V5.29 and the dimensions or graph counts in V5.30 when applicable are at least $\exp((\kappa-o(1))n)$.','V-positive.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.32',32,'A signed test on twenty-four letters','formalized','The 43 weighted cycle types on 24 letters are even, use only powers of two as cycle lengths and have total identity coefficient one. Every binomial moment of weighted degree below ten vanishes, and the moment counting pairs of a two-cycle and an eight-cycle is 65536.','V-positive.md','Brocard/V/CycleCertificate.lean','Brocard.Alternating.cycle_test_certificate','built',NULL);
+INSERT INTO "claims" VALUES('V5.33',33,'A stronger lower bound on both degrees','derived','For $24\mid L$ the conclusions of V5.29–31 hold with $\kappa$ replaced by $-(5/12)\log(5/12)-(7/12)\log(7/12)$.','V-positive.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.34',34,'A ceiling under two sign conditions','derived','With just the signs at two and on the powers of $\tau$ as in V5.29, $q>L$ and degree unrestricted, an honest character can have sum of positive and negative degrees of $h$ at most $1+2(q-1)2^{n-q}$. Thus no uniform exponential lower rate above $\log 2$ is possible for these degrees or the restricted lattice minima when $q=o(n)$ and $rL\sim n$.','V-positive.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4094,6 +4097,11 @@ INSERT INTO "dependencies" VALUES('V5.30','V5.29');
 INSERT INTO "dependencies" VALUES('V5.31','V5.17');
 INSERT INTO "dependencies" VALUES('V5.31','V5.29');
 INSERT INTO "dependencies" VALUES('V5.31','V5.30');
+INSERT INTO "dependencies" VALUES('V5.33','V5.29');
+INSERT INTO "dependencies" VALUES('V5.33','V5.30');
+INSERT INTO "dependencies" VALUES('V5.33','V5.31');
+INSERT INTO "dependencies" VALUES('V5.33','V5.32');
+INSERT INTO "dependencies" VALUES('V5.34','V5.30');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4834,6 +4842,8 @@ INSERT INTO "reviews" VALUES(805,'V5.28','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(806,'V5.29','hostile-referee','passed','Independent referee_bundles (GPT-6, fresh context)','2026-12-12','Checked the integral cycle test, entropy bound and reduction in the centralizer modulo q.');
 INSERT INTO "reviews" VALUES(807,'V5.30','hostile-referee','passed','Independent referee_bundles (GPT-6, fresh context)','2026-12-12','Verified the cyclic index calculation, rational lattice construction and Euler characteristic argument on the signed support.');
 INSERT INTO "reviews" VALUES(808,'V5.31','hostile-referee','passed','Independent referee_bundles (GPT-6, fresh context)','2026-12-12','Verified the range of opposite primes, disjoint letters and asymptotic spacing.');
+INSERT INTO "reviews" VALUES(809,'V5.33','hostile-referee','passed','Independent review_upper_traces (GPT-6, fresh context)','2026-12-12','Checked all 46 moment sums by direct evaluation and polynomial multiplication, the determinant and entropy bounds, and the prime supply.');
+INSERT INTO "reviews" VALUES(810,'V5.34','hostile-referee','passed','Independent review_upper_traces (GPT-6, fresh context)','2026-12-12','Verified the character formula, freedom in the degree and both lattice minima on the restricted group.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6877,4 +6887,7 @@ INSERT INTO "sources" VALUES(2796,'V5.28','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2797,'V5.29','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-defect.md','V-positive.md §V5.29',1);
 INSERT INTO "sources" VALUES(2798,'V5.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-defect.md','V-positive.md §V5.30',1);
 INSERT INTO "sources" VALUES(2799,'V5.31','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-defect.md','V-positive.md §V5.31',1);
+INSERT INTO "sources" VALUES(2800,'V5.32','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/V/CycleCertificate.lean','V-positive.md §V5.32',1);
+INSERT INTO "sources" VALUES(2801,'V5.33','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-centralizer-improvement.md','V-positive.md §V5.33',1);
+INSERT INTO "sources" VALUES(2802,'V5.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-centralizer-improvement.md','V-positive.md §V5.34',1);
 COMMIT;
