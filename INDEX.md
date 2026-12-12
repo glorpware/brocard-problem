@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 549 |
-| computed | 194 |
+| derived | 562 |
+| computed | 195 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -461,6 +461,19 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A11.21**](branches/A-dyadic-squarefree.md) Independent exact dyadic profile tables (`computed`)
     - [**A11.22**](branches/A-dyadic-squarefree.md) All dyadic profiles occur in the lower prime band for n up to 60000 (`computed`)
   - [**A12**](branches/A-arithmetic.md) Arithmetic derivations on adjacent factorial factors (`heuristic`)
+    - [**A12.1**](branches/A-prime-deformations.md) The last minimum of the derivative equation (`derived`)
+    - [**A12.2**](branches/A-prime-deformations.md) What short derivatives forget (`derived`)
+    - [**A12.3**](branches/A-prime-deformations.md) An exact semigroup test for the last minimum (`derived`)
+    - [**A12.4**](branches/A-prime-deformations.md) Divisibility at the first common change (`derived`)
+    - [**A12.5**](branches/A-prime-deformations.md) Height and order of movement of both products (`derived`)
+    - [**A12.6**](branches/A-prime-deformations.md) When finite polynomial contact gives an exact identity (`derived`)
+    - [**A12.7**](branches/A-prime-deformations.md) Linear substitutions through order two (`derived`)
+    - [**A12.8**](branches/A-prime-deformations.md) Exceptional primes in the second derivative (`derived`)
+    - [**A12.9**](branches/A-prime-deformations.md) A small motion at every index (`derived`)
+    - [**A12.10**](branches/A-prime-deformations.md) Controlling one exact value of a valuation sum (`derived`)
+    - [**A12.11**](branches/A-prime-deformations.md) A matching order of magnitude at typical indices (`derived`)
+    - [**A12.12**](branches/A-prime-deformations.md) Delay forced at a prime above the height bound (`derived`)
+    - [**A12.13**](branches/A-prime-deformations.md) A much longer delay for bounded coefficients (`derived`)
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
@@ -588,6 +601,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.36**](branches/B-actual-cutoffs.md) Exact survival frequency after fixed eligibility checks (`derived`)
     - [**B8.37**](branches/B-actual-cutoffs.md) The two decay rates as the tests grow (`derived`)
     - [**B8.38**](branches/B-actual-cutoffs.md) A second cutoff given the ramified relation (`derived`)
+    - [**B8.39**](branches/B-actual-cutoffs.md) Finite controls for both local branches and the cutoff (`computed`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)

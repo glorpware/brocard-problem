@@ -31,3 +31,10 @@
 **Plain statement:** Let $T_n$ be the first integer $y\ge2$ for which the product of all blocks at $p\le y$ or of odd valuation exceeds $\sqrt N$. For fixed $y$ the tail $\Pr(T_n>y)$ tends to $\Pr(c-\sum_{p\le y}\lambda_p+\sum_{p>y}\lambda_p\sigma_p\ge0)$, and for $y\to\infty$ with $y^2=o(Y_0)$ its negative logarithm is asymptotic to $e^{C-c-J_{\rm fair}} y^2/(2\log y)$ with the [specified constants](../docs/research/2026-12-11-ramified-cutoff.md).
 
 **Proof idea:** In the undoubled branch the ramified relation of A6.84 together with individual order levels at tested odd primes determines the block labels there. Trying the two dyadic signs gives at most two candidates once the size threshold holds. The failure event replaces the initial signs by $-1$ in A7.18. Removing these signs from the fair series subtracts a second copy of their total weight in the tilted derivative. The same moment calculation as in A7.20 then uses $T$ proportional to $y^2$. The size law requires no knowledge of the actual order levels.
+
+
+### B8.39 Finite controls for both local branches and the cutoff
+
+**Plain statement:** For $4\le n\le300$, $Y_n$ of B8.35 is infinite precisely at $10,48,49,54,78,79$. The B8.34 criteria agree with direct residue searches for all 3,148 blocks at primes through 31, with the unit-branch check restricted to the 3,136 blocks at $n\ge8$.
+
+**Replay.** Run `python3 -I scripts/arithmetic/jet_controls.py`. Direct factorial division agrees with floor sums on all 10,384 blocks. The strict test uses the actual prefix and the preceding prefix, checking the final inequality at $G=A$ in the infinite cases. The script also compares all 80,000 binary characters in the A7.17 calculation for $1\le n\le20000$ against a running product of odd parts modulo eight, and checks the numerical inequalities used in A12.1 and A12.7. Unit searches use $p^2$ for odd primes and 256 at two, so this finite control does not by itself establish the local lifting statement.

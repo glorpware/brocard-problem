@@ -4702,7 +4702,7 @@ run `lake build` and `lake env lean Audit.lean` in `lean/`.
 
 ### A12 Arithmetic derivations on adjacent factors
 
-For N=n!/4=a(a+1), the Leibniz rule and D(a)=D(a+1) give D(N)=(2a+1)D(a). In prime coordinates this imposes one necessary congruence on the integer weights. The existence of a useful short, nonzero derivative remains open. [Derivation, source and limitations](../docs/research/discussion-evidence-2026-12-10.md#leads-from-the-1231-literature-survey)
+For N=n!/4=a(a+1), the Leibniz rule and D(a)=D(a+1) give D(N)=(2a+1)D(a). In prime coordinates this imposes one necessary congruence on the integer weights. [A12.1–13](A-prime-deformations.md) bound the required size of a nonzero common derivative, distinguish the two short kernels and extend the obstruction to higher orders. They leave the classification open. [Derivation, source and limitations](../docs/research/discussion-evidence-2026-12-10.md#leads-from-the-1231-literature-survey)
 
 ## A8.63–70: a family inside the cubic forced-residue gap
 
