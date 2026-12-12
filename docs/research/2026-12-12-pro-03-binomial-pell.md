@@ -1,8 +1,33 @@
 # PRO-03 — What the binomial Pell hierarchy records, and what it does not
 
-## Strongest result and status
+## Strongest results and status
 
-**Unconditional negative result, with a precise scope.** Fix any integer
+**Unconditional fixed-field refinement (PRO-03-L9).** Fix \(n\ge4\),
+write \(F=n!\), \(k=\lfloor n/2\rfloor\), and let
+\(\beta=A+B\sqrt F\) generate the totally positive units of
+\(\mathbb Z[\sqrt F]\). Then \(\gcd(B,F)=1\) if and only if
+the following fixed-field realization property holds: for every positive
+integer \(M\) supported on primes at most \(n\), infinitely many
+integer squares \(S>1\), supported only on primes above \(n\), satisfy
+\(S\equiv1\pmod M\), and the modified factorial chain
+\(\widetilde C_j=S n!/(j!)^2\) has a common fundamental totally
+positive unit with second coordinate exactly \(j!\) in every row.
+The quadratic field remains \(\mathbb Q(\sqrt{n!})\), and the first
+coordinate can retain \(A\pmod{n!}\). All radicand valuations at
+factorial primes are unchanged. The proof, exceptional small-prime
+controls, and a sharp sufficient fundamentality bound appear in
+Section 13.1. This result uses no baseline analytic or primitivity premise.
+
+This strengthens the initial negative result: retaining the original
+field does not remove the finite-local-information obstruction in the
+compatible regime. Exact prime support and central-binomial height remain
+unpreserved and therefore remain possible sources of a genuine exclusion.
+At \(n=10\), the compatible seed is
+\(8193151+4301\sqrt{10!}\); its square multiplier already gives a
+modified top radicand \(4661647452\), with fundamental coordinate
+\(5!=120\), in the original field \(\mathbb Q(\sqrt7)\).
+
+**Original all-index negative result, with a precise scope.** Fix any integer
 \(n\ge4\), put \(F=n!\), \(k=\lfloor n/2\rfloor\),
 \(L=k!\), and \(C_j=F/(j!)^2\). For every positive integer \(M\)
 whose prime divisors are at most \(n\), there are infinitely many integers
@@ -60,8 +85,10 @@ Brown criterion, not assuming primitivity at the largest order, is
 
 **What this changes for Brocard.** It identifies a specific loss of
 information in the hierarchy and supplies controls against attempts to
-recover equality from divisibility. It also isolates the unusually deep
-first return required at a controlled enlargement of the largest order.
+recover equality from divisibility. It also isolates exact first-return depth, gives finite support
+certificates, and records the uniform enlargement consequence already
+implicit in V1.8. The latter covers every integral factorial row, including
+permissible rows beyond the prescribed half-factorial endpoint.
 It proves neither finiteness of Brown indices nor the classification
 \(\{4,5,7\}\), and it supplies no new Brown index or enlarged numerical
 exclusion range.
@@ -83,9 +110,11 @@ phase was followed by explicit authorization to commit and push this
 report, continue the research, and open a pull request.
 Branch: `research/pro-03-binomial-pell`.
 Only tracked path: `docs/research/2026-12-12-pro-03-binomial-pell.md`.
-The checkpoint is prepared against the pinned base; verified delivery
-receipts are recorded in the continuation handoff. Detailed access and
-check records appear in Section 12.
+The initial checkpoint was published and its branch ref was read back
+at `9b333ca651cf9ac48946a8fe5a225866dbf78c5b`. This revision adds the
+continued research. The owner explicitly approved the integration
+author name `glorpware`; the base author was named `glorpy`, with the
+same email. Detailed access and check records appear in Section 12.
 
 ## 1. Definitions and elementary structure
 
@@ -181,17 +210,20 @@ manuscript. The corresponding proofs were read where indicated.
 | V1.1 and V1.9, [B1] | `formalized`: binomial-coordinate identity and odd Legendre quotients | The starting identities and carry data are already present. They are rederived below for self-containment. |
 | V1.5, [B1] | `derived`: for \(n\ge100\), \(W_C^2>4n!\) forces a Brown unit to be fundamental in \(\mathbb Z[\sqrt C]\) | Dividing the radicand by a square while preserving its prime support does not change this support test. Such an operation is not claimed as additional eventual progress. |
 | V1.6–V1.7, [B1] | V1.6 `computed`; V1.7 `derived`: the exact fundamental-coordinate criterion holds for \(4\le n\le10^7\), and separately for all sufficiently large \(n\) | There is no explicit onset for the asymptotic range. The two ranges must not be joined into a claim covering every \(n\ge4\). The ten-million experiment was not rerun here. |
+| V1.8, [B1] | `derived`: almost every intermediate conductor forces primitivity; its proof identifies many primes obstructing membership of a square root | L11 extracts the stronger uniform support-deletion conclusion already implicit in that proof. It is not presented as an independent improvement. |
 | V1.13–V1.15, [B2] | V1.13–14 `heuristic`, V1.15 `computed`: another explicit support conductor and finite greedy-conductor checks | These are different orders; the effective cutoff there is not an effective cutoff for V1.7. |
 | R4.21 and R4.23, [B3] | `derived`: conductor gluing and exact coefficient at the first return | The return-index versus excess-coefficient distinction is already present. Our index formula specializes it to the entire factorial chain and makes the precise divisibility criterion explicit. |
 | A6.48–A6.49, [B4] | `derived`: local ranks, exact depths, and late conductor growth | Prime-power lifting and an exact-depth obstruction are established baseline methods, not a new general theory here. |
 | A6.67, [B5] | `derived`: for \(n\ge5\), the complete factorial-smooth conductor profile is determined by the internal valuations of one fundamental coefficient | A stronger existing obstruction to treating deeper internal tests as independent. Its \(n=4\), \(p=3\) exception is essential. |
 | A6.75–A6.76, [B6] | `heuristic`: external prime-power and mixed-conductor profiles | The database does not permit treating these unreviewed written arguments as already established project theorems. They are not needed for our main result. |
-| R4.12, [B7] | `formalized`: arbitrarily high Pell returns preserve fixed finite congruences and internal valuations, with a nonsolution at \(n=10\) | That construction keeps a field fixed and changes the coordinate. PRO-03-L1 changes the radicand while keeping the exact factorial coordinate and simultaneous fundamentality. The distinction is material. |
+| R4.12, [B7] | `formalized`: arbitrarily high Pell returns preserve fixed finite congruences and internal valuations, with a nonsolution at \(n=10\) | Its periodic construction returns to the seed coefficient 4301. PRO-03-L9 instead normalizes that coefficient to one at arbitrary factorial-prime precision, absorbs it into the radicands, and proves common fundamentality with exact factorial coordinates in the same field. |
 
 In V1.5, \(W_C=\prod_{p\mid C}p^{v_p(n!)}\). V1.4 gives
 \(\log W_C/\log(n!)\to\log2\) for the binomial radicand; the
 baseline uses this to obtain eventual primitivity. That analytic premise
-is **not needed** in PRO-03-L1, L2, L3, L4, L5, or L6. Whenever a
+is **not needed** in PRO-03-L1, L2, L3, L4, L5, L6, L9, or L10.
+The later asymptotic consequences in L11 explicitly identify their
+baseline dependence; no effective onset is inferred. Whenever a
 consequence below assumes that a Brown unit is fundamental at the top,
 the assumption is explicit. V1.7 supplies it only in its stated ranges.
 
@@ -941,8 +973,10 @@ the larger order has the larger unit group. Conductor ratios can be
 composite and can share primes with the initial conductor. The odd
 factor \(2k+1\) is included in (1.2) and (5.1). The finite-precision
 quantifiers do not become an infinite-precision statement about one
-integer. The artificial construction retains a common field within
-each chain, not the original field across different constructions.
+integer. PRO-03-L1 retains a common field within each artificial chain and may
+change the original field. PRO-03-L9 preserves the original field exactly
+when its stated coprime-seed condition holds. Neither theorem preserves
+exact prime support or central-binomial height.
 No numerical onset has been extracted from V1.7's asymptotic premise.
 
 Independent AI reviews checked the proofs of the exact lifting formula,
@@ -954,7 +988,7 @@ source was produced, and no part of it is described as formally verified.
 
 ## 10. Experiments, exact arithmetic, and reproducibility
 
-All five programs in Appendix A are complete, standard-library Python
+All eight programs in Appendix A are complete, standard-library Python
 programs. Every arithmetic decision uses integers, `isqrt`, exact
 recurrences, or modular arithmetic. No floating-point tolerance is used.
 Each block names the file to save and gives its exact command and output.
@@ -966,58 +1000,70 @@ Each block names the file to save and gives its exact command and output.
 | B: conductor-ratio formula | Every nonsquare \(C=2,\ldots,50\), every \(q=1,\ldots,36\). Formula from prime-power ranks and depths, direct modular recurrence, and independently computed CF unit for \(q^2C\). | All 1,548 triples agree. Additional ramified-three, dyadic, LCM, and \(n=11\) controls pass. |
 | C: finite-precision construction | \(n=4,\ldots,14\), \(h=1,2,3\), \(M=\operatorname{rad}(n!)^h\). CF versus exhaustive coordinate enumeration in every row. Root construction versus exhaustive polynomial-root enumeration for \(n=4,\ldots,7\), \(h=1,2\). | 33 constructions, 141 independently checked Pell rows, 648 valuation checks; eight root comparisons across 46,212 residues. |
 | D: deep-return controls | \(k=3,\ldots,7\) and every odd prime \(p\le k\); the \(n=16,p=3\) and \(n=26,p=5\) illustrations. CF, coordinate enumeration, and direct modular returns. | Nine artificial deep-return examples and both concrete central-binomial illustrations agree. |
-| E: exploratory larger endpoint screen | \(n=31,\ldots,60\), at most 100,000 CF steps per radicand, modular coordinates and saturated size tracking. Eight small controls independently checked by enumeration. | 28 endpoints resolved; none has \(L\mid B_1\). Cases 53 and 60 reach the cap. The full range has **not** been independently cross-checked. |
+| E: exploratory larger endpoint screen | \(n=31,\ldots,60\), at most 100,000 CF steps per radicand, modular coordinates and saturated size tracking. Eight small controls independently checked by enumeration. | 28 endpoints resolved; none has \(L\mid B_1\). Cases 53 and 60 reached that run's cap. Experiment F later resolves both and cross-checks the complete range; this original output remains historical evidence. |
+| F: complete endpoint census | Every index 4 through 60: direct modular CF versus full-integer balanced-matrix CF in the squarefree part and exact conductor transfer. Equal-radicand cases also have coordinate enumeration. | All 57 cases agree; 53 and 60 are resolved. Flat endpoints are exactly 4, 5, 7, 11, with excesses 1, 1, 1, 39. |
+| G: fixed-field construction | Eight seeds; 85 local lifts by binary powering and independent linear recurrence; 20 mixed CRT cases at three progression points; two n=10 examples in every row by CF and coordinate enumeration. | All pass, including nine equality controls and the nonunique n=4,p=3 lift. Higher precision uses M=243. |
+| H: finite support certificates | All 834 controlled-extension pairs through n=500: divisibility versus carries, prime products versus gcd saturation, Euler criterion versus finite-ring enumeration. Selected units use CF and coordinate enumeration. | 57 automatic index-one bounds; 773 further sufficient certificates; four unresolved pairs. These are hypothetical-Brown implications, not an actual-index census. |
 
-The set of endpoints with \(L\mid B_1\) reported by Experiment A
-on \(4\le n\le30\) is \(4,5,7,11\). Only the explicitly
-enumerated endpoints have an independent fundamental-coordinate check;
-the full divisibility-set scan uses the CF implementation once and is
-not promoted to a two-method finite theorem. Its Brown verdicts have
-the separate direct-square comparison described above.
 
-The larger screen was motivated by a concrete remaining question: can
-an actual central-binomial chain have all indices one while its excess
-\(B_1/L>1\) is coprime to \(n!\)? Such an example would survive
-both the prescribed chain and all exact internal valuations. None was
-found in the resolved screen. The caps are unresolved observations,
-not evidence that those indices are Brown or non-Brown. This experiment
-does not alter any existing global or finite classification.
+Experiment F upgrades the original endpoint scan to a two-route finite
+statement on every \(4\le n\le60\), including both formerly capped
+cases. Its independent implementation transfers the full-integer seed
+from the squarefree order and verifies exact norms. The flat endpoints
+are exactly \((n,B_1/k!)=(4,1),(5,1),(7,1),(11,39)\).
+There is no nontrivial coprime excess among these flat top-order chains.
+This does not preclude compatible seeds in \(\mathbb Z[\sqrt{n!}]\),
+as the \(n=10\) example of PRO-03-L9 shows. The two questions concern
+different orders. No experiment enlarges the known Brocard exclusion range.
 
 ## 11. Next lemma to test
 
-A specific local target is suggested by PRO-03-L7:
+The continuation changes the original priority. Under the precisely
+identified eventual baseline premises, L11 already forces index one
+in every single-prime enlarged integer order. A nontrivial return in
+such an order is then enough to exclude a Brown unit; a separate
+shallow-depth inequality is unnecessary in that eventual domain.
+The finite depth test remains useful when the support criterion is
+unresolved, as \(n=26,p=5\) illustrates. Existence of a useful
+nontrivial return is not automatic: if the top generator is already
+fundamental in the integer-basis squarefree order, all intervening
+integer-order indices are one. The baseline's residual index-one case
+therefore remains an obstacle.
 
-> **Unproved proposed test, not used above.** For the actual
-> \(C=C_k\), and an odd \(p\) with \(p^2\parallel C\), suppose
-> the larger order \(\mathbb Z[\sqrt{C/p^2}]\) has nontrivial first
-> scalar return \(r\) modulo \(p\). Can one prove, after an explicit
-> onset and with stated exceptions, that its seed coefficient satisfies
-> \(v_p(B_r)<1+v_p(k!)\)?
+A concrete next lemma is an **effective version of the uniform
+single-prime support bound**:
 
-Here \(B_r\) means the coefficient of \(\sqrt{C/p^2}\) in the
-\(r\)-th power of that larger order's fundamental generator; it is
-not the top-order coefficient notation used in Section 3.
+> Find an explicit integer \(N\) and a proof that, for every
+> \(n\ge N\) and every odd prime \(p\) with
+> \(p^2\parallel C_k\),
+> \[
+> \left(\frac{W_{C_k}}{p^{v_p(n!)}}\right)^2>4n!.
+> \]
 
-> The control at sixteen shows that an assertion with onset eight and
-> no further exceptions would already be false.
+This is not asserted here. The aggregate carry-mass limit implies
+an unspecified eventual range because a single deleted prime block
+has logarithmic weight at most \(n\log2=o(\log(n!))\).
+An explicit onset requires effective analytic estimates or a different
+uniform proof. The 834 finite certificates in Experiment H cannot
+supply that onset, and their four unresolved pairs are not a list of
+possible Brown indices.
 
-A proof would exclude a fundamental Brown unit whenever such a prime
-and nontrivial return are certified. It would still need an argument
-that a useful prime exists, and the top-order primitivity premise would
-still need its proper domain. This is therefore a restriction problem,
-not an asserted route to a completed classification. The general family
-(7.4) rules out proving it from local unit theory alone. Any valid proof
-has to retain the actual central-binomial radicand, its support, or its
-height. No uniform assertion of this form was proved or systematically
-tested in this session.
+Even an effective proof would provide a restriction, not a classification.
+The remaining global problem is to exploit the exact \(n\)-smooth
+central-binomial radicand and its prescribed height to rule out the
+fundamental coefficient \(k!\). L9 shows that retaining the original
+field, internal valuations, finite radicand precision, and factorial
+trace signs still does not do this in the compatible regime if support
+and height are relaxed. An eventual regulator inequality must specify
+which smaller-unit alternative it permits and why its quantifiers apply
+to the actual binomial family.
 
-For a narrower computational continuation, resolve the capped cases
-53 and 60 in Experiment E with an independent algorithm, then test
-whether any actual chain with all indices one has an excess supported
-only above \(n\). The baseline already shows the corresponding deeper
-internal tests can miss \(n=10\), but that index has a nontrivial
-index in the prescribed top-to-bottom chain. Keeping these two
-questions separate prevents an overstatement of the negative result.
+The initial computational next step has been completed: Experiment F
+resolves both capped cases and establishes the flat-chain census through
+sixty by two exact arithmetic routes. The broader question of an actual
+flat top chain with excess supported only above \(n\) remains open
+beyond that finite census. No infinite-family assertion is inferred.
+
 
 ## 12. Access, attribution, and check record
 
@@ -1057,8 +1103,15 @@ questions separate prevents an overstatement of the negative result.
   integration workflow, creating a one-file commit on the pinned base
   before exposing it as the new branch. Parent, changed-path, identity,
   and ref readbacks are delivery gates. No local Git identity is changed.
-  This checkpoint contains the previously completed mathematics; further
-  findings and verified commit receipts belong to the continuation.
+  The initial checkpoint preserves the previously completed mathematics.
+  The owner explicitly approved using the integration's author name
+  `glorpware` in place of the base's `glorpy`; the author email matches.
+  After that approval, the new branch was created and read back at
+  `9b333ca651cf9ac48946a8fe5a225866dbf78c5b`. Its sole parent is the
+  pinned base, and the changed-file comparison contains only this report.
+  This continuation is prepared as a second commit whose parent is that
+  checkpoint. Final tip and pull-request receipts are external to this
+  file, so the file does not require a self-referential commit hash.
 
 ### Selected source identities returned by GitHub
 
@@ -1080,7 +1133,13 @@ questions separate prevents an overstatement of the negative result.
 The experiments were executed with Python **3.12.16**, on Linux x86-64,
 using only the standard library. The programs embedded in Appendix A
 were extracted from the manuscript and rerun; the recorded successful
-outputs were compared with the embedded expected outputs. No package
+outputs were compared with the embedded expected outputs. The continuation
+adds three complete programs, independent arithmetic cross-checks, and
+separate AI proof reviews of L9–L11. All eight complete programs were
+then extracted from this final manuscript and rerun: every process exited
+zero, wrote no stderr, and matched its complete embedded expected stdout.
+Python compilation, paired mathematical delimiters, and code-fence
+balance also passed. These checks do not constitute a Lean build. No package
 installation or remote computation service was required.
 
 The repository consistency command `python3 -I scripts/check.py` was
@@ -1098,6 +1157,670 @@ continuation. The exposed model name remains GPT-6 Astra Pro, and the
 runtime deployment identifier is independently unavailable. No Git
 identity setting is changed. All new labels in this file are temporary
 PRO-03 labels for integration review.
+
+## 13. Continuation: the original field, enlarged orders, and exact finite checks
+
+### 13.1. PRO-03-L9 — Fixed-field finite-precision realization
+
+Status: unconditional written deduction, AI candidate pending independent
+human review. No formal verification or priority claim. All notation refers
+to integer-basis orders and totally positive units.
+
+#### The theorem
+
+Fix \(n\ge4\), and write \(F=n!\), \(k=\lfloor n/2\rfloor\),
+\(L=k!\), \(C_j=F/(j!)^2\), and \(C=C_k\). Let
+\(\beta=A+B\sqrt F>1\) be fundamental in
+\(E^+(\mathbb Z[\sqrt F])\). The following are equivalent:
+
+1. \(\gcd(B,F)=1\).
+2. There is an integer \(S>1\) such that the integral chain
+   \(\widetilde C_j=S C_j\) has the original quadratic field,
+   preserves every radicand valuation at primes \(p\le n\), and
+   has a common fundamental totally positive unit with exact second
+   coordinates \(j!\).
+3. For every positive \(n\)-smooth integer \(M\), there are
+   infinitely many such \(S\), additionally satisfying
+   \(S\equiv1\pmod M\). The common first coordinate can be chosen
+   congruent to \(A\pmod F\).
+
+The quantifiers in (3) allow a different infinite family for each finite
+modulus. Every constructed \(S\) is a square with all prime factors
+greater than \(n\). **Exact prime support and central-binomial height
+are not preserved.** Thus this is no Brocard classification or finiteness
+theorem. The seed criterion is already baseline A6.64; the PRO-03
+conclusion combines it with arbitrary finite coefficient precision and
+simultaneous fundamentality after absorbing the coefficient into the
+radicand. No new general coprime-dilation theorem is claimed.
+
+#### PRO-03-L9a — A sharp sufficient height condition
+
+For nonsquare integer \(D>1\), any positive norm-one unit
+\(m+L\sqrt D\) is fundamental in \(\mathbb Z[\sqrt D]\) if
+\[
+4D>L^2-4.
+\tag{H}
+\]
+Indeed, a proper power is at least the square of a smaller positive unit
+\(x+y\sqrt D\). Its second coefficient is consequently at least
+\(2xy\ge2\sqrt{D+1}>L\), since \(y\ge1\) and
+\(x^2=1+Dy^2\). This is a contradiction. Equality cannot be included:
+for every integer \(x\ge2\), set \(D=x^2-1\), \(L=2x\).
+Then \(4D=L^2-4\), whereas
+\((2x^2-1)+L\sqrt D=(x+\sqrt D)^2\) is not fundamental.
+
+#### Coefficient digit-lifting, including parity
+
+Write \(\beta^h=A_h+B_h\sqrt F\). Suppose first that \(n\ge6\)
+and \(\gcd(B,F)=1\). We prove that, for every positive
+\(n\)-smooth \(N\), one odd exponent progression satisfies
+\(B_h\equiv1\pmod N\).
+
+For an odd \(p\le n\), the norm gives \(A\equiv\pm1\pmod p\).
+For odd \(h\), expansion gives
+\(B_h\equiv hA^{h-1}B\equiv hB\pmod p\). There is therefore
+exactly one odd class modulo \(2p\) giving coefficient one modulo
+\(p\).
+
+Suppose the odd exponent is chosen to precision \(p^e\), \(e\ge1\),
+and set \(\delta=2p^e\). Then
+\[
+v_p(B_\delta)=e,
+\qquad A_\delta\equiv1\pmod{p^{e+1}}.
+\tag{L1}
+\]
+For the first assertion start at \(\beta^2\), whose coefficient
+\(2AB\) is a \(p\)-adic unit. In its \(p\)-th power the linear
+term has valuation one and every other term has valuation at least two.
+For \(p\ge5\), the interior terms contain both the binomial factor
+\(p\) and \(F\), and the last term contains
+\(F^{(p-1)/2}\). For \(p=3\), use \(9\mid F\), valid for
+\(n\ge6\). Each further \(p\)-th power raises the coefficient
+valuation exactly by one, by the already proved elementary lifting
+step PRO-03-L4. This proves \(v_p(B_\delta)=e\).
+As \(\delta\) is even, \(A_\delta\equiv1\pmod p\).
+The norm equation and invertibility of \(A_\delta+1\) modulo
+\(p\) give
+\(v_p(A_\delta-1)=v_p(F)+2e\ge e+1\), proving (L1).
+
+For \(d\in\{0,\ldots,p-1\}\), the scalar coordinate of
+\(\beta^{d\delta}\) is one modulo \(p^{e+1}\), while its
+second coordinate is \(dB_\delta\pmod{p^{e+1}}\). Multiplication
+therefore gives
+\[
+B_{h+d\delta}\equiv B_h+dA_hB_\delta\pmod{p^{e+1}}.
+\tag{L2}
+\]
+Both \(A_h\) and \(B_\delta/p^e\) are invertible modulo \(p\),
+so precisely one digit \(d\) lifts the coefficient condition to the
+next precision. The resulting odd class modulo \(2p^{e+1}\) has
+the desired residue throughout.
+
+At two, \(A,B\) are odd and \(8\mid F\). Every odd exponent
+starts with odd coefficient. For \(\delta=2^e\), \(e\ge1\),
+doubling gives \(v_2(B_\delta)=e\). Moreover
+\(A_2=1+2FB^2\equiv1\pmod{16}\), and further doublings keep
+\(A_\delta\equiv1\pmod4\). Thus
+\[
+v_2(A_\delta-1)=v_2(F)+2e-1\ge e+1.
+\]
+Equation (L2), now with \(d\in\{0,1\}\), again has a unit
+coefficient after division by \(2^e\). It uniquely lifts the odd
+exponent class from modulus \(2^e\) to \(2^{e+1}\).
+
+For each odd prime-power factor \(p^e\parallel N\), retain the
+lifted class modulo \(p^e\), and impose one common odd parity. For
+the two-part retain the class modulo \(2^{\max(1,v_2(N))}\).
+These moduli are pairwise coprime, so CRT gives one exponent class
+modulo
+\[
+T=2^{\max(1,v_2(N))}
+  \prod_{\substack{p^e\parallel N\\p\text{ odd}}}p^e.
+\]
+All its members are odd and satisfy \(B_h\equiv1\pmod N\).
+Infinitely many members are positive.
+
+At \(n=4,p=3\) the preceding odd-prime uniqueness argument is false;
+its exceptional depth was already retained in PRO-03-L4. The needed
+existence still follows directly. At \(n=4,5\), the fundamental units
+are \(5+\sqrt{24}\) and \(11+\sqrt{120}\), so \(B=1\).
+Choose a positive period \(t\) of \(\beta\) in the finite group
+of units of \((\mathbb Z/N\mathbb Z)[T]/(T^2-F)\). Every exponent
+\(h=1+2tu\) is odd and has coefficient one modulo \(N\).
+This handles both small indices without a false uniqueness statement.
+
+#### Proof of the equivalence
+
+For (1) implies (3), take
+\(N=\operatorname{lcm}(M,\operatorname{rad}(F))\), and choose
+arbitrarily large positive odd \(h\) in the progression just proved.
+Put \(R=B_h\), \(S=R^2\), and \(\widetilde C_j=R^2C_j\).
+Then \(R\equiv1\pmod N\), so \(\gcd(R,F)=1\),
+\(S\equiv1\pmod M\), and all factorial-prime radicand valuations
+are unchanged. For sufficiently large \(h\), \(R>1\), and every
+prime divisor of \(S\) exceeds \(n\). The field is unchanged, and
+\[
+\beta^h=A_h+R\sqrt F=A_h+j!\sqrt{\widetilde C_j}.
+\]
+This has the exact coordinate in every row. At the top row it is
+fundamental once \(4CR^2>L^2-4\), by L9a. Every smaller order
+contains this top fundamental unit, so the positive-unit groups all
+have that same generator.
+
+There is an explicit sufficient exponent bound. Positive unit
+multiplication gives \(B_h\ge hB\) by induction. With
+\(a_0=\lfloor\sqrt C\rfloor\), every exponent
+\[
+h\ge H=\max\left(3,1+\left\lfloor\frac{L}{2Ba_0}\right\rfloor\right)
+\]
+has \(R>1\) and \(4CR^2>L^2-4\). Choose members of the CRT
+progression above this bound. The coefficients strictly increase, so
+the square multipliers are distinct. Finally odd \(h\) gives
+\(A_h\equiv A^h\equiv A\pmod F\). This retains the original
+factorial trace signs. No arbitrary higher trace precision is claimed;
+it would need separate compatibility with the norm equation.
+
+The implication (3) implies (2) is immediate. For (2) implies (1),
+same-field equality forces \(S\) to be an integer square. Write
+\(\sqrt{SC}=a+b\sqrt C\), with rational \(a,b\), and square.
+Irrationality gives \(ab=0\); equality of nontrivial quadratic fields
+excludes \(b=0\). Thus \(S=b^2\). An integer that is a rational
+square is an integer square, so \(S=R^2\). Valuation preservation
+gives \(\gcd(R,F)=1\). The exact-coordinate unit has
+\(m^2-FR^2=1\), hence \(m+R\sqrt F=\beta^h\). Every
+coefficient of a power is divisible by \(B\); therefore
+\(\gcd(B,F)=1\), as claimed.
+
+#### Exact examples
+
+At \(n=10\), the fundamental target-order unit is
+\(8193151+4301\sqrt{3628800}\). Here \(C=252\), \(L=120\),
+and \(\gcd(4301,10!)=1\). Already the seed gives
+\[
+S=4301^2=18498601,\qquad \widetilde C=4661647452,
+\]
+with fundamental solution \((8193151,120)\). Both fields are
+\(\mathbb Q(\sqrt7)\); the altered radicand is much larger and
+contains prime divisors above ten.
+
+For deeper precision choose \(M=3^5=243\). The implemented
+digit-lifting algorithm returns \(h=233\pmod{486}\), and
+\(\gcd(233,10!)=1\). Its coefficient \(R=B_{233}\) has 5,573
+bits, and \(CR^2\) has 11,153 bits. The coefficient is one modulo
+243, beyond the depth \(v_3(10!)=4\), while the altered top
+fundamental coordinate remains exactly 120. Direct continued fractions
+and complete coordinate enumeration agree in all five rows. Both
+examples retain first-coordinate residue \(935551\pmod{10!}\).
+
+#### Comparison and limitations
+
+Baseline A6.64 gives the coprime seed criterion, A6.65 the factorial-prime
+valuation law with its exception at four, and A6.68 the fixed factorial
+block assignment and coefficient residues modulo \(F\). The earlier
+finite-precision Pell-dilation route R4.12 also keeps the field while
+changing the coefficient. At its nonsolution seed \(n=10\), however,
+periodicity returns to coefficient \(4301\), rather than to coefficient
+one, at arbitrary precision. The digit-lifting argument above normalizes
+a coprime coefficient to one at arbitrary \(n\)-smooth precision;
+this is not obtained merely by returning to the seed. The additional
+PRO-03 conclusion is that the coefficient
+can be absorbed into the radicands while obtaining exact factorial
+coordinates and common fundamentality, including arbitrary finite
+internal radicand precision. No priority claim is made.
+
+The unchanged field does not mean unchanged orders or conductors.
+The artificial chains introduce factors above \(n\); both their prime
+support and height differ from the true binomial chain. The result
+only applies to compatible seeds: \(n=6,8,11\) fail the criterion,
+whereas the earlier field-changing theorem still covers those indices.
+CRT uses one shared exponent and parity condition, not unrelated local
+exponents. Fundamentality follows from the explicit height inequality,
+not from a claim that arbitrary powers remain fundamental. The trace
+assertion is only modulo \(F\). None of these conclusions proves a
+new Brown exclusion range, finiteness, or classification.
+
+#### Verification
+
+Run `python3 check_fixed_field.py`. The adjacent complete script uses
+only Python's standard library and exact arithmetic. Eight specified
+seed cases are computed, and the \(n=10\) seed is independently
+enumerated through coordinate 4301. There are 85 local lifting cases
+checked by binary pair powering and a separately implemented linear
+recurrence; 20 mixed-modulus CRT cases are checked at three progression
+members each. Both explicit fixed-field \(n=10\) examples are checked
+in every row by continued fractions and exhaustive coordinate enumeration.
+Nine equality controls check the sharpness boundary. Full actual stdout
+is retained in `check_fixed_field.out`.
+
+### 13.2. Complete finite census through sixty
+
+**Finite result, unconditional, pending independent human review.** For every
+integer \(4\le n\le60\), let \(B_n\) be the second coordinate of the
+fundamental totally positive unit in \(\mathbb Z[\sqrt{C_k}]\), where
+\(C_k=n!/(k!)^2\) and \(k=\lfloor n/2\rfloor\). The exact computation gives
+
+\[
+\{(n,B_n/k!):4\le n\le60,\ k!\mid B_n\}
+=\{(4,1),(5,1),(7,1),(11,39)\}.
+\]
+
+This range contains no flat factorial chain with a nontrivial excess
+\(R=B_n/k!>1\) coprime to \(n!\). This is a finite statement about
+hierarchy diagnostics, not a new exclusion range for Brocard. It upgrades
+Experiment E's single-method evidence and resolves its two capped cases;
+the original output remains the accurate historical record of that run.
+
+Factor \(C_k=D f^2\), with \(D>1\) squarefree. Let
+\(\epsilon=u+v\sqrt D\) generate the totally positive units of
+\(\mathbb Z[\sqrt D]\), and write
+\(\epsilon^r=X_r+Y_r\sqrt D\). Then
+
+\[
+r_f=\min\{r\ge1:f\mid Y_r\},\qquad
+\eta_k=X_{r_f}+(Y_{r_f}/f)\sqrt{C_k}.
+\]
+
+The powers belonging to \(\mathbb Z[f\sqrt D]\) have exponents divisible
+by \(r_f\), so the first return generates its positive unit group. All
+orders here use the integer basis; no maximal-order or half-integral
+identification is implicit.
+
+Route A streams the CF convergents of \(\sqrt{C_k}\) modulo
+\(k!\operatorname{rad}(n!)\), keeping a saturated coordinate to compare
+with \(k!\). Route B computes the **full integer** Pell seed of \(\sqrt D\)
+using a separate period generator and a balanced matrix product. It checks
+the norm exactly, finds the first return modulo \(f\) by a finite
+residue-pair orbit, raises the full seed to that exponent, and divides
+the second coordinate by \(f\). It checks the resulting norm exactly and
+compares the coefficients and saturated size with Route A.
+
+Both routes use classical CF theory [E1–E2]; they are separate exact
+arithmetic implementations, not separate foundational proofs. In 54 of
+57 cases \(f>1\), so Route B additionally uses a different radicand and
+an exact order transfer. The remaining cases \(n=4,5,8\) have independent
+exhaustive coordinate enumeration. Eleven small controls include
+norm-minus-one seeds, integer-basis orders in the half-integral situation,
+and the genuine \(n=11\) flat nonsolution.
+
+| \(n\) | \(C_k\) | Squarefree \(D\) | \(f\) | Return \(r_f\) | CF period of \(\sqrt{C_k}\) | CF period of \(\sqrt D\) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 53 | 26283682246249512 | 14900046624858 | 42 | 12 | 106600 | 9044 |
+| 60 | 118264581564861424 | 7391536347803839 | 4 | 1 | 153646 | 154718 |
+
+For \(n=53\), the fundamental second coordinate has 185461 binary digits
+and
+\[
+\gcd(B_{53},26!)=27500,
+\qquad v_2(B_{53})=2<23=v_2(26!).
+\]
+For \(n=60\), it has 266276 binary digits and
+\[
+\gcd(B_{60},30!)=18750,
+\qquad v_2(B_{60})=1<26=v_2(30!).
+\]
+A single small-prime coordinate valuation therefore disproves flatness
+in each case. The large coordinates are computed exactly, with no
+floating-point decision.
+
+**Actual run:** Python 3.12.16; input \(n=4,\ldots,60\); cap 250000
+convergents for each routine; 57 completed cases and no caps. Largest
+observed periods: 153646 and 154718, respectively. All 57 exact norm,
+coefficient, and size comparisons pass. There are 54 nontrivial conductors
+and 28 nontrivial first returns. No package installation was used.
+
+
+### 13.3. PRO-03-L10 — Exact prime-index inequalities and a finite support test
+
+This elementary lemma refines the use of the support criterion V1.5
+when the primes dividing a possible relative index are already restricted.
+It does not assert a new general theorem about Pell groups.
+
+Let \(n\ge4\), \(F=n!\), \(F=dt^2\), and suppose
+\(U=m+t\sqrt d\) is a Brown unit. Put
+
+\[
+e_q=v_q(F),\qquad \lambda_q=e_q\mathbf1_{q\mid d},\qquad W_d=\prod_{\ell\mid d,\ \ell\ {\rm prime}}
+\ell^{e_\ell}.
+\]
+
+For every prime \(q\), if \(U\) is a \(q\)-th power of a
+totally positive unit of \(\mathbb Z[\sqrt d]\), then
+
+\[
+q=2\Longrightarrow W_d^2<4F,
+\qquad
+q\ge3\Longrightarrow W_d^q<Fq^{q \lambda_q}.
+\tag{L10.1}
+\]
+
+Consequently either reversed strict inequality rules out that prime
+factor of the unit index. These are exact integer comparisons, with
+no asymptotic premise or cutoff.
+
+**Proof.** Write the proposed root as \(x+y\sqrt d\), with
+positive integral coordinates and norm one, and put
+\(A=dy^2=x^2-1>0\). For an integer \(V_q\), binomial expansion
+gives
+
+\[
+(x+\sqrt A)^q=m+V_q\sqrt A,\quad
+F=AV_q^2,\quad
+V_q\equiv qx^{q-1}\pmod A.
+\]
+
+Since \(\gcd(x,A)=1\), every common divisor of \(A,V_q\)
+divides \(q\). If \(q\) is odd, every full factorial block
+\(\ell^{e_\ell}\) for \(\ell\mid d\), \(\ell\ne q\),
+therefore divides \(A\). Thus \(W_d\le A q^{\lambda_q}\). In particular, when
+\(q\nmid d\), no exceptional supported block is lost.
+The positive binomial expansion gives
+\(V_q\ge qx^{q-1}>A^{(q-1)/2}\), so \(F>A^q\), proving
+the second inequality.
+
+For \(q=2\), \(F=4A(A+1)\). Each odd prime supported on
+\(d\) belongs to \(A\), and its entire factorial power belongs
+to \(A\), since \(\gcd(A,A+1)=1\). If \(2\mid d\), then
+\(A\) is even and its entire factorial two-power divides \(4A\).
+Hence \(W_d\mid4A\) in either case. It follows that
+\(W_d^2\le16A^2<16A(A+1)=4F\). \(\square\)
+
+**Application to a controlled prime extension.** Suppose \(p\) is
+odd, \(p^2\parallel C_k\), \(d=C_k/p^2\), and the Brown unit
+is fundamental in \(\mathbb Z[\sqrt{C_k}]\). The relative
+index in \(\mathbb Z[\sqrt d]\) divides
+
+\[
+M_p=\frac{p-(d/p)}2.
+\]
+
+For every prime \(q\mid M_p\), test
+
+\[
+W_d^2>4F\quad(q=2),\qquad
+W_d^q>Fq^{q \lambda_q}\quad(q\ge3).
+\tag{L10.2}
+\]
+
+If all applicable tests pass, the relative index is one. When
+\(M_p=1\), that conclusion is automatic. **This application retains
+the top-order primitivity premise.** The inequalities (L10.1) themselves
+do not require it: they exclude a specified prime power in the larger
+order regardless of the index in the original order.
+
+For \(n\ge100\), the single inequality \(W_d^2>4F\) excludes
+every prime index and hence proves primitivity in the larger order.
+Indeed \(q^{e_q}\le3^{n/2}\) for odd primes \(q\), by
+Legendre's bound and the decrease of \(\log u/(u-1)\). Also
+\(F>27^n\): the integral bound
+\(\log(n!)\ge n\log n-n+1\), together with \(e<3\), is
+sufficient for \(n\ge100\). A proper odd prime power would give
+\(W_d<F^{1/3}3^{n/2}<F^{1/2}\), a contradiction. This recovers
+V1.5 with its recorded cutoff; no improved cutoff is claimed.
+
+**Finite audit and complementary controls.** Experiment H below
+examines all 834 pairs \((n,p)\) with \(4\le n\le500\), odd
+\(p\), and \(p^2\parallel C_k\). The local bound equals one
+in 57 pairs. In a further 773 pairs, (L10.2) excludes every prime
+divisor of the possible relative index. Four pairs are unresolved by
+this sufficient test:
+
+\[
+(26,5),(113,3),(240,5),(241,5).
+\]
+
+These are implications about a hypothetical fundamental Brown unit,
+not an assertion that all the actual relative indices equal one.
+At \(n=16,p=3\), the actual relative index is two. The depth test
+in PRO-03-L7 passes, but (L10.2) rejects that hypothetical Brown
+configuration. At \(n=26,p=5\), the support inequality is unresolved
+and the depth test rejects it. The two tests are therefore not identical
+at these small inputs. This is not a new Brown exclusion range.
+
+### 13.4. PRO-03-L11 — A uniform consequence already implicit in V1.8
+
+**Status and closest-work correction.** The following uniform
+small-support-deletion result is already implicit in the proof of
+pinned baseline V1.8. It is an application of that proof, not an
+independent improvement. Its analytic input comes from V1.4, recorded
+as a derived claim. The carry-equidistribution input has not been newly
+formally verified here; Sander's input was not reconstructed from a
+fully accessible primary text in this continuation. No abc, GRH, or
+announced-result hypothesis is used, and no numerical onset is supplied.
+
+Write \(F=Ds^2\), \(C_k=Df^2\), with \(D>1\) squarefree,
+so \(s=fk!\). For every fixed \(0<\varepsilon<1/2\), there
+is an unspecified \(N_\varepsilon\) such that, for every
+\(n\ge N_\varepsilon\) and every \(h\) with \(h^2\mid C_k\),
+the following implication holds. Define
+
+\[
+T_h=\{p:p\mid C_k,\ p\nmid C_k/h^2\}.
+\]
+
+If \(|T_h|\le n^{1/2-\varepsilon}\), then every Brown unit
+is fundamental in
+
+\[
+\mathbb Z[\sqrt{C_k/h^2}]
+=\mathbb Z[(f/h)\sqrt D].
+\tag{L11.1}
+\]
+
+Here \(h\mid f\), because \(D\) is squarefree. The quantifier
+over \(h\) is uniform, and only primes disappearing from the
+radicand support are counted. The orders use the integer basis; no
+automatic transfer to a half-integral maximal-order basis is made.
+
+**Analytic premises used by the baseline argument.** Put
+\(e_p=v_p(F)\) and \(c_p=v_p(C_k)\). The required parts of
+V1.4 are precisely
+
+\[
+\frac{\log W_D}{\log F}\longrightarrow\frac12,
+\qquad
+W_D=\prod_{p\mid D}p^{e_p},
+\tag{L11.2}
+\]
+
+and, for every fixed \(1/3<a<b<1/2\),
+
+\[
+\frac{1}{\log F}
+\sum_{\substack{n^a<p\le n^b\\c_p=2}}e_p\log p
+\longrightarrow\frac{b-a}{4}.
+\tag{L11.3}
+\]
+
+These are carried-forward analytic premises from the derived baseline.
+The elementary deduction from them is given in full below; it does
+not replace their analytic proof.
+
+**Proof.** Let \(U\) be a Brown unit and let its index in the
+positive unit group of \(\mathbb Z[\sqrt D]\) be \(r\).
+If an odd prime \(q\) divides \(r\), PRO-03-L10 gives
+
+\[
+W_D<F^{1/q}q^{e_q}
+\le F^{1/3}3^{n/2}=F^{1/3+o(1)},
+\]
+
+contradicting (L11.2) for sufficiently large \(n\). Thus \(r\)
+is a power of two. If \(r=1\), \(U\) is fundamental in
+every intervening order containing it, and there is nothing to prove.
+
+Otherwise its unique positive norm-one square root belongs to the
+integer-basis squarefree order. Write that root as
+\(x+y\sqrt D\), and set \(A=Dy^2=x^2-1\). Then
+
+\[
+F=4x^2Dy^2=4A(A+1),\qquad s=2xy.
+\]
+
+The dyadic part of PRO-03-L10's proof gives \(W_D\mid4A\).
+It follows from (L11.2) and \(A<\sqrt F\) that
+
+\[
+\sum_{p\nmid D}v_p(A)\log p
+\le \log A-\log W_D+\log4=o(\log F).
+\tag{L11.4}
+\]
+
+Set \(\eta=\varepsilon/2\), and choose fixed
+\(\max(1/3,1/2-\eta)<a<b<1/2\). The primes in (L11.3)
+have \(p\parallel f\) and \(p\nmid D\), because
+\(c_p=2\). If such a prime divides \(y\), then it cannot
+divide \(x\), and its entire factorial block
+\(e_p\log p\) appears in the left side of (L11.4). Those
+primes therefore have only \(o(\log F)\) total weight.
+
+By (L11.3), the remaining primes have positive constant times
+\(\log F\) total weight. They satisfy
+
+\[
+p\parallel f,\qquad p\mid x,\qquad p\nmid y.
+\tag{L11.5}
+\]
+
+Each block has weight at most \(O(n^{1-a}\log n)\), by
+Legendre's bound. Since \(\log F\sim n\log n\), there are
+\(\gg n^a\), and hence at least \(n^{1/2-\eta}\), distinct
+primes satisfying (L11.5), once \(n\) is sufficiently large.
+Call these primes the blocking set \(B_U\). The constants and
+the onset can be chosen uniformly over a hypothetical Brown unit:
+the omitted-weight estimate is bounded by the fixed quantities
+\(F,W_D\), and the band mass depends only on \(n\).
+
+Suppose \(U\) were nonfundamental in
+\(\mathbb Z[(f/h)\sqrt D]\). Its index there divides \(r\),
+so it is an even power. Its unique positive square root must then
+belong to this order, meaning \(f/h\mid y\). For each
+\(p\in B_U\), this requires \(p\nmid f/h\). Since
+\(p\parallel f\) and \(p\nmid D\), it follows that
+\(p\in T_h\). Therefore
+
+\[
+|T_h|\ge|B_U|\ge n^{1/2-\eta}
+>n^{1/2-\varepsilon},
+\]
+
+contrary to the hypothesis. This proves (L11.1). \(\square\)
+
+**A weaker derivation requiring only one scalar carry limit.** The
+aggregate input \(\log W_{C_k}/\log F\to\log2\) alone
+also gives a support-deletion bound, but it is weaker than the
+corollary above. Set \(\delta=\log2-1/2\). For any fixed
+\(0<\xi<\delta\), deletion at at most
+\(n^{\delta-\xi}\) support primes preserves
+\(W_{C_k/h^2}^2>4F\) eventually. Indeed, for any set \(T\)
+of \(t\) primes,
+
+\[
+\sum_{p\in T}e_p\log p
+\le n\sum_{i\le t}\frac{\log p_i}{p_i-1}
+\le n\log t+O(n\log\log(3t)),
+\]
+
+where \(p_i\) is the \(i\)-th prime. The first inequality
+uses the decrease of \(\log u/(u-1)\). The second follows
+from \(p_t=O(t\log(2t))\) and
+\(\sum_{p\le x}\log p/p=\log x+O(1)\), since changing
+\(p\) to \(p-1\) in the denominator changes the sum by
+a bounded amount. Rosser–Schoenfeld (1962), Theorem 3 and its
+corollary, p. 69, and Theorem 6, p. 70, supply stronger versions.
+Thus \(\log W_{C_k/h^2}\ge(1/2+\xi+o(1))n\log n\),
+and PRO-03-L10 applies. For \(t=0,1\), treat the sum as
+\(O(n)\). This scalar argument is retained to make the weaker
+input requirement explicit, not as a claimed improvement over V1.8.
+
+Even without these additional prime estimates, each prime block
+has weight at most \(n\log2\). Hence, for each prescribed
+function \(g(n)=o(\log n)\), the aggregate carry limit gives
+primitivity uniformly over all \(|T_h|\le g(n)\), with onset
+possibly depending on \(g\).
+
+**Effect on the proposed depth route.** For an eventual Brown index,
+every single-prime enlarged integer order is primitive. A computed
+nontrivial return itself then excludes a Brown solution; its seed
+depth need not be compared with \(1+v_p(k!)\). This does not
+prove the existence of a nontrivial return. It changes the next
+question to whether a useful nontrivial extension can always be found,
+with separately controlled finite and eventual ranges. The finite
+depth criterion remains useful where a support inequality or the
+eventual primitivity result has not been established.
+
+**Comparison with V1.8.** Its displayed statement is a density claim
+about divisors of the square-part conductor. Its proof supplies the
+blocking set (L11.5), which already proves the stronger uniform
+support-deletion conclusion stated here. The density statement alone
+would not imply that conclusion; the actual blocking-set proof does.
+Neither conclusion asserts primitivity in the maximal order. No
+priority claim is made.
+
+#### Corollary: every integral factorial row, including those past \(k\)
+
+For all sufficiently large \(n\), a Brown unit is fundamental in
+every order
+
+\[
+\mathbb Z\!\left[\sqrt{n!/(j!)^2}\right]
+\quad\text{for every }j\ge1\text{ with }(j!)^2\mid n!.
+\tag{L11.6}
+\]
+
+For \(j\le k\), this follows from primitivity at \(k\) and
+membership in the smaller order. For \(j>k\), the two-adic
+valuation formula \(v_2(j!)=j-s_2(j)\) implies
+
+\[
+2j-2s_2(j)\le n-s_2(n),\qquad
+j-k\le s_2(j)\le\lfloor\log_2 n\rfloor+1.
+\]
+
+Here \(j\le n\) follows immediately from divisibility. Put
+\(h=j!/k!\). Then \(h^2\mid C_k\), and \(h\) is a product
+of at most \(\lfloor\log_2 n\rfloor+1\) integers at most
+\(n\). Therefore
+
+\[
+|T_h|\le\omega(h)\le\log_2 h
+\le(\lfloor\log_2 n\rfloor+1)\log_2 n
+=O((\log n)^2),
+\]
+
+which falls within (L11.1), for example with \(\varepsilon=1/4\).
+This proves (L11.6), with the same unquantified analytic onset.
+
+The extension is nonempty at actual small inputs: \(n=10\) and
+\(n=11\) both permit \(j=6>k=5\), with radicands seven and
+77 respectively. At \(n=11\), the generator
+\(351+40\sqrt{77}\) in the extra row squares to the generator
+of row five. Thus the original prescribed chain is flat, but its
+extension to the final integral factorial row has relative index two.
+This is a direct finite calculation, not an application of an eventual
+theorem at eleven. Experiment H checks these two maximum rows by
+divisibility and by independent prime-valuation capacity tests; their
+generators are checked by continued fractions and exhaustive smaller-
+coordinate enumeration. This is a controlled extension adding
+information outside the prescribed chain, not a contradiction to
+PRO-03-L2's characterization inside that chain.
+
+
+#### Hostile review of the continuation
+
+The central analytic dependencies are precisely (L11.2) and
+(L11.3), carried forward from derived baseline V1.4 as used in
+V1.8, not freshly proved from an accessible copy of Sander's theorem. The elementary finite
+lemma and its experiment do not depend on it. None of the asymptotic
+corollaries has a numerical onset, and the 834 finite cases do not
+fill that gap. The tests are sufficient, not necessary: the four
+unresolved pairs are not Brown candidates certified to survive all
+other tests. The local-index application uses top-order primitivity;
+removing that premise would invalidate the use of \(M_p\) as a
+bound for the Brown unit's full index in the larger order. All orders
+in the new statements use the integer basis, so half-integral maximal
+units have not been silently included. The new conclusions remain
+AI deductions pending independent mathematical review.
+
 
 ## References and source limits
 
@@ -1172,6 +1895,28 @@ All links in this list use the observed base, not a moving branch.
   [author's electronic introduction](https://dms.umontreal.ca/~andrew/Binomial/intro.html),
   paragraph on Kummer's carry formula. Formula (5.1) is independently
   proved here from factorial valuations.
+
+- **[E6]** J. Barkley Rosser and Lowell Schoenfeld (1962), *Approximate
+  formulas for some functions of prime numbers*, Illinois Journal of
+  Mathematics **6**(1), 64–94. DOI:
+  <https://doi.org/10.1215/ijm/1255631807>. Theorem 3 and its corollary,
+  p. 69; Theorem 6, p. 70; equation (2.31), p. 68. The primary article
+  was inspected in the scanned copy at
+  <https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf>.
+
+### Analytic input carried forward, not fully reverified here
+
+- **[E7]** J. W. Sander (1992), *Prime power divisors of binomial
+  coefficients*, Journal für die reine und angewandte Mathematik
+  **430**, 1–20. DOI: <https://doi.org/10.1515/crll.1992.430.1>.
+  The pinned baseline identifies the conventions on p. 2 and Theorem 2
+  on p. 13 as inputs to V1.4. Publisher metadata and the primary first
+  page were accessible; direct attempts to retrieve the complete cited
+  PDF at <https://d-nb.info/1211032906/34> and the DigiZeitschriften
+  copy failed in this continuation. No secondary AI summary is treated
+  as verification. L11 states its carried-forward analytic premises
+  explicitly and proves the downstream implications; L1–L10 do not
+  depend on this analytic input.
 
 ### Inaccessible or unverified leads; no dependency
 
@@ -1978,7 +2723,7 @@ top fundamental=(832049,258), target 13!=6227020800; depth rejects
 
 ### Experiment E — Exploratory bounded modular continued-fraction screen
 
-This full n=31,...,60 screen is not independently cross-checked. The 100000-step cap leaves n=53 and n=60 unresolved. Eight small controls are independently enumerated; no capped result is treated as an exclusion.
+Historical run: this screen alone was not independently cross-checked and its 100000-step cap left n=53 and n=60 unresolved. Experiment F later resolves both and cross-checks the entire range. The original code and output below are retained unchanged; no capped result was treated as an exclusion.
 
 **Save as:** `search31_60.py`. **Exact command:**
 
@@ -2149,4 +2894,803 @@ CAPPED_UNRESOLVED [53, 60]
 DIVISIBLE_ENDPOINTS []
 CANDIDATES []
 This modular screen has not been independently cross-checked.
+```
+
+### Experiment F — Complete standalone squarefree-transfer cross-check
+
+**Save as:** `pro03_squarefree_transfer.py`. **Exact command:**
+
+```bash
+python3 pro03_squarefree_transfer.py
+```
+
+<!-- runnable: pro03_squarefree_transfer.py -->
+```python
+#!/usr/bin/env python3
+"""PRO-03: exact squarefree-order transfer versus direct modular CF.
+
+Run: python3 pro03_squarefree_transfer.py
+Input: every n=4,...,60; both CF routines cap at 250000 convergents.
+Only Python's standard library is used. Do not run with -O.
+"""
+from math import factorial, gcd, isqrt, prod
+
+CAP = 250_000
+
+
+def primes(n):
+    return [p for p in range(2, n + 1)
+            if all(p % q for q in range(2, isqrt(p) + 1))]
+
+
+def vp(x, p):
+    assert x > 0
+    e = 0
+    while x % p == 0:
+        x //= p
+        e += 1
+    return e
+
+
+def factorial_vp(n, p):
+    e = 0
+    while n:
+        n //= p
+        e += n
+    return e
+
+
+def direct_modular_cf(C, modulus, coordinate_limit):
+    """Route A: streamed convergents of sqrt(C), modulo a specified modulus."""
+    a0 = isqrt(C)
+    assert a0 * a0 < C
+    m, denominator, a = 0, 1, a0
+    h0, h1, k0, k1 = 0, 1, 1, 0
+    hs0, hs1, ks0, ks1 = 0, 1, 1, 0
+    for period in range(1, CAP + 1):
+        h0, h1 = h1, (a * h1 + h0) % modulus
+        k0, k1 = k1, (a * k1 + k0) % modulus
+        hs0, hs1 = hs1, min(coordinate_limit, a * hs1 + hs0)
+        ks0, ks1 = ks1, min(coordinate_limit, a * ks1 + ks0)
+        m = denominator * a - m
+        numerator = C - m * m
+        assert numerator % denominator == 0
+        denominator = numerator // denominator
+        a = (a0 + m) // denominator
+        if (m, denominator, a) == (a0, 1, 2 * a0):
+            if period % 2:
+                h1, k1 = ((h1 * h1 + C * k1 * k1) % modulus,
+                          2 * h1 * k1 % modulus)
+                ks1 = min(coordinate_limit, 2 * hs1 * ks1)
+            assert (h1 * h1 - C * k1 * k1 - 1) % modulus == 0
+            return period, h1, k1, ks1
+    raise RuntimeError(f"Route A capped: C={C}, cap={CAP}")
+
+
+def matrix_mul(A, B):
+    a, b, c, d = A
+    e, f, g, h = B
+    return a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h
+
+
+def matrix_product(partials, start, stop):
+    if stop - start == 1:
+        return partials[start], 1, 1, 0
+    middle = (start + stop) // 2
+    return matrix_mul(matrix_product(partials, start, middle),
+                      matrix_product(partials, middle, stop))
+
+
+def squarefree_exact_cf(D):
+    """Route B seed: full integer convergent by balanced matrix product.
+
+    The seed is in Z[sqrt(D)], not implicitly in the maximal order.
+    """
+    root = isqrt(D)
+    assert root * root < D
+    P, Q = 0, 1
+    partials = []
+    for period in range(1, CAP + 1):
+        a = (root + P) // Q
+        partials.append(a)
+        next_P = a * Q - P
+        assert (D - next_P * next_P) % Q == 0
+        Q, P = (D - next_P * next_P) // Q, next_P
+        if Q == 1:
+            assert P == root
+            x, _, y, _ = matrix_product(partials, 0, len(partials))
+            assert x * x - D * y * y == (-1) ** period
+            if period % 2:
+                x, y = x * x + D * y * y, 2 * x * y
+            assert x * x - D * y * y == 1
+            return period, x, y
+    raise RuntimeError(f"Route B capped: D={D}, cap={CAP}")
+
+
+def multiply(U, V, D):
+    x, y = U
+    a, b = V
+    return x * a + D * y * b, x * b + y * a
+
+
+def unit_power(U, exponent, D):
+    out = (1, 0)
+    while exponent:
+        if exponent & 1:
+            out = multiply(out, U, D)
+        exponent //= 2
+        if exponent:
+            U = multiply(U, U, D)
+    return out
+
+
+def first_return(D, x, y, f):
+    if f == 1:
+        return 1
+    a, b, X, Y = x % f, y % f, 1, 0
+    # There are at most f**2 residue pairs; the unit acts invertibly.
+    for r in range(1, f * f + 1):
+        X, Y = (a * X + D * b * Y) % f, (b * X + a * Y) % f
+        if Y == 0:
+            return r
+    raise AssertionError("Finite unit orbit did not return")
+
+
+def check_small_controls():
+    count = 0
+    for D, target in [(2, (3, 2)), (3, (2, 1)), (5, (9, 4)),
+                      (6, (5, 2)), (7, (8, 3)), (15, (4, 1)),
+                      (30, (11, 2)), (70, (251, 30)),
+                      (20, (9, 2)), (140, (71, 6)),
+                      (2772, (246401, 4680))]:
+        _, x, y = squarefree_exact_cf(D)
+        hits = []
+        for b in range(1, target[1] + 1):
+            a = isqrt(D * b * b + 1)
+            if a * a - D * b * b == 1:
+                hits.append((a, b))
+        assert hits == [(x, y)] == [target]
+        _, xm, ym, ys = direct_modular_cf(D, 1000003, target[1] + 1)
+        assert (xm, ym, ys) == (x % 1000003, y % 1000003, y)
+        count += 1
+    return count
+
+
+def main():
+    print("small controls independently enumerated:", check_small_controls())
+    flat = []
+    coprime_excess = []
+    max_direct = max_squarefree = 0
+    nontrivial_conductors = nontrivial_returns = 0
+    print("n C_period D_period f return flat gcd(excess,n!)_if_flat")
+    for n in range(4, 61):
+        k, F, L = n // 2, factorial(n), factorial(n // 2)
+        C = F // (L * L)
+        ps = primes(n)
+        exponents = [(p, factorial_vp(n, p) - 2 * factorial_vp(k, p)) for p in ps]
+        D = prod(p for p, e in exponents if e % 2)
+        f = prod(p ** (e // 2) for p, e in exponents)
+        assert D * f * f == C and D > 1
+        radical = prod(ps)
+        modulus = L * radical
+        pc, xc, yc, ysat = direct_modular_cf(C, modulus, L + 1)
+        pd, u, v = squarefree_exact_cf(D)
+        r = first_return(D, u, v, f)
+        X, Y = unit_power((u, v), r, D)
+        assert Y % f == 0
+        B = Y // f
+        assert X * X - C * B * B == 1
+        assert (X % modulus, B % modulus, min(B, L + 1)) == (xc, yc, ysat)
+        max_direct = max(max_direct, pc)
+        max_squarefree = max(max_squarefree, pd)
+        nontrivial_conductors += f > 1
+        nontrivial_returns += r > 1
+        is_flat = B % L == 0
+        excess_gcd = None
+        if is_flat:
+            R = B // L
+            excess_gcd = gcd(R, F)
+            flat.append((n, R))
+            if R > 1 and excess_gcd == 1:
+                coprime_excess.append(n)
+        print(n, pc, pd, f, r, is_flat, excess_gcd)
+        if n in (53, 60):
+            deficient = [(p, vp(B, p), factorial_vp(k, p)) for p in ps if p <= k
+                         and vp(B, p) < factorial_vp(k, p)]
+            print("RESOLVED", n, "C", C, "D", D, "f", f,
+                  "return", r, "X_bits", X.bit_length(), "B_bits", B.bit_length())
+            print("DEFICIENT_PRIMES", n, deficient)
+            print("B_mod_L", n, B % L)
+            print("gcd_B_L", n, gcd(B, L))
+    print("RANGE 4..60; cases=57; cap_per_CF=250000; unresolved=[]")
+    print("MAX_PERIODS", max_direct, max_squarefree)
+    print("NONTRIVIAL_CONDUCTORS", nontrivial_conductors,
+          "NONTRIVIAL_RETURNS", nontrivial_returns)
+    print("FLAT_ENDPOINTS_n_R", flat)
+    print("FLAT_NONTRIVIAL_COPRIME_EXCESS", coprime_excess)
+    print("All 57 exact norms and both-route coefficient comparisons passed.")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+**Complete recorded output (exit code 0):**
+
+<!-- expected-output: pro03_squarefree_transfer.py -->
+```text
+small controls independently enumerated: 11
+n C_period D_period f return flat gcd(excess,n!)_if_flat
+4 2 2 1 1 True 1
+5 2 2 1 1 True 1
+6 2 1 2 1 False None
+7 4 2 2 2 True 1
+8 6 6 1 1 False None
+9 2 6 3 1 False None
+10 4 4 6 2 False None
+11 12 6 6 2 True 3
+12 8 2 2 2 False None
+13 8 4 2 2 False None
+14 6 4 2 1 False None
+15 12 8 6 2 False None
+16 16 8 3 2 False None
+17 4 4 3 1 False None
+18 2 2 2 1 False None
+19 12 16 2 1 False None
+20 58 62 2 1 False None
+21 38 36 2 1 False None
+22 4 4 2 1 False None
+23 2 2 2 1 False None
+24 188 86 2 2 False None
+25 184 86 10 2 False None
+26 4 2 10 2 False None
+27 16 8 30 3 False None
+28 64 22 30 3 False None
+29 472 70 30 6 False None
+30 102 94 12 1 False None
+31 88 46 12 2 False None
+32 396 206 3 2 False None
+33 38 40 3 1 False None
+34 50 42 6 1 False None
+35 612 216 30 3 False None
+36 660 216 10 3 False None
+37 592 304 10 2 False None
+38 168 184 10 1 False None
+39 596 588 30 1 False None
+40 104 100 6 1 False None
+41 96 72 6 1 False None
+42 970 1002 2 1 False None
+43 364 360 2 1 False None
+44 886 874 2 1 False None
+45 18232 3136 30 6 False None
+46 2068 1008 60 2 False None
+47 3290 3278 60 1 False None
+48 3492 1724 30 2 False None
+49 3432 1724 210 2 False None
+50 8196 2812 42 3 False None
+51 18358 6218 42 3 False None
+52 38280 3228 42 12 False None
+53 106600 9044 42 12 False None
+RESOLVED 53 C 26283682246249512 D 14900046624858 f 42 return 12 X_bits 185488 B_bits 185461
+DEFICIENT_PRIMES 53 [(2, 2, 23), (3, 0, 10), (5, 4, 6), (7, 0, 3), (11, 1, 2), (13, 0, 2), (17, 0, 1), (19, 0, 1), (23, 0, 1)]
+B_mod_L 53 198199604662982886086282500
+gcd_B_L 53 27500
+54 8568 4240 28 2 False None
+55 53196 13434 28 4 False None
+56 64398 64782 2 1 False None
+57 11410 11358 2 1 False None
+58 9322 9186 4 1 False None
+59 15784 15812 4 1 False None
+60 153646 154718 4 1 False None
+RESOLVED 60 C 118264581564861424 D 7391536347803839 f 4 return 1 X_bits 266305 B_bits 266276
+DEFICIENT_PRIMES 60 [(2, 1, 26), (3, 1, 14), (5, 5, 7), (7, 0, 4), (11, 0, 2), (13, 0, 2), (17, 0, 1), (19, 0, 1), (23, 0, 1), (29, 0, 1)]
+B_mod_L 60 167218419010127284395439064193750
+gcd_B_L 60 18750
+RANGE 4..60; cases=57; cap_per_CF=250000; unresolved=[]
+MAX_PERIODS 153646 154718
+NONTRIVIAL_CONDUCTORS 54 NONTRIVIAL_RETURNS 28
+FLAT_ENDPOINTS_n_R [(4, 1), (5, 1), (7, 1), (11, 39)]
+FLAT_NONTRIVIAL_COPRIME_EXCESS []
+All 57 exact norms and both-route coefficient comparisons passed.
+```
+
+### Experiment G — Fixed-field realizations and sharp height controls
+
+**Save as:** `check_fixed_field.py`. **Exact command:**
+
+```bash
+python3 check_fixed_field.py
+```
+
+<!-- runnable: check_fixed_field.py -->
+```python
+#!/usr/bin/env python3
+"""Exact fixed-field controls for PRO-03; standard library only."""
+from math import factorial, gcd, isqrt
+import json
+
+
+def pair_power(a, b, d, exponent, modulus=None):
+    x, y = 1, 0
+    while exponent:
+        if exponent & 1:
+            x, y = x*a + d*y*b, x*b + y*a
+            if modulus:
+                x %= modulus
+                y %= modulus
+        a, b = a*a + d*b*b, 2*a*b
+        if modulus:
+            a %= modulus
+            b %= modulus
+        exponent //= 2
+    return x, y
+
+
+def pell_cf(d):
+    a0 = isqrt(d)
+    assert a0*a0 != d
+    m, den, a = 0, 1, a0
+    p0, p1, q0, q1 = 0, 1, 1, 0
+    for step in range(1, 1000001):
+        p, q = a*p1+p0, a*q1+q0
+        if p*p-d*q*q == 1:
+            return p, q, step
+        p0, p1, q0, q1 = p1, p, q1, q
+        m = den*a-m
+        den = (d-m*m)//den
+        a = (a0+m)//den
+    raise RuntimeError("CF cap reached")
+
+
+def brute_coordinate(d, maximum):
+    hits = []
+    for y in range(1, maximum+1):
+        x = isqrt(d*y*y+1)
+        if x*x-d*y*y == 1:
+            hits.append((x, y))
+    return hits
+
+
+def trial_factors(value):
+    out = {}
+    p = 2
+    while p*p <= value:
+        while value % p == 0:
+            out[p] = out.get(p, 0)+1
+            value //= p
+        p += 1
+    if value > 1:
+        out[value] = out.get(value, 0)+1
+    return out
+
+
+def coefficient(a, b, f, exponent, modulus):
+    return pair_power(a, b, f, exponent, modulus)[1]
+
+
+def local_root(a, b, f, p, e):
+    if p == 2:
+        h = 1
+        assert b % 2 == 1
+        for depth in range(1, e):
+            step = 2**depth
+            roots = [h+digit*step for digit in (0, 1)
+                     if coefficient(a,b,f,h+digit*step,2*step) == 1]
+            assert len(roots) == 1
+            h = roots[0]
+        return h % (2**e), 2**e
+    candidates = [h for h in range(1, 2*p, 2)
+                  if coefficient(a,b,f,h,p) == 1]
+    assert len(candidates) == 1
+    h = candidates[0]
+    for depth in range(1, e):
+        step = 2*p**depth
+        roots = [h+digit*step for digit in range(p)
+                 if coefficient(a,b,f,h+digit*step,p**(depth+1)) == 1]
+        if f == 24 and p == 3:
+            assert roots
+        else:
+            assert len(roots) == 1
+        h = roots[0]
+    return h % (p**e), p**e
+
+
+def crt(residues):
+    x, modulus = 0, 1
+    for a, m in residues:
+        assert gcd(modulus, m) == 1
+        x += modulus*((a-x)*pow(modulus,-1,m) % m)
+        modulus *= m
+        x %= modulus
+    return x, modulus
+
+
+def lift_root(a,b,f,modulus):
+    factors = trial_factors(modulus)
+    factors[2] = max(factors.get(2,0),1)
+    h, period = crt([local_root(a,b,f,p,e)
+                     for p,e in sorted(factors.items())])
+    assert h % 2 == 1
+    assert coefficient(a,b,f,h,modulus) == 1 % modulus
+    assert coefficient(a,b,f,h+period,modulus) == 1 % modulus
+    return h, period
+
+
+def valuation(value,p):
+    e=0
+    while value % p == 0:
+        value//=p
+        e+=1
+    return e
+
+
+def main():
+    seeds = {}
+    for n in (4,5,6,7,8,10,11,12):
+        f = factorial(n)
+        a,b,steps=pell_cf(f)
+        seeds[n]=(a,b)
+        print("seed",n,"coprime",gcd(b,f)==1,"CF_steps",steps)
+    assert seeds[10] == (8193151,4301)
+    assert {n:gcd(b,factorial(n))==1 for n,(a,b) in seeds.items()} == {
+        4:True,5:True,6:False,7:True,8:False,10:True,11:False,12:True}
+    assert brute_coordinate(factorial(10),4301) == [(8193151,4301)]
+    exceptional_roots=[h for h in range(1,18,2)
+                       if coefficient(5,1,24,h,9)==1]
+    assert exceptional_roots==[1,7,13]
+    print("n4_mod9_nonunique_odd_roots",exceptional_roots)
+    # Exhaustive modular recurrence is independent of binary pair powering.
+    lift_cases=0
+    for n in (4,5,7,10,12):
+        f=factorial(n)
+        a,b=seeds[n]
+        for p in (2,3,5,7):
+            if p>n: continue
+            for e in range(1,6):
+                modulus=p**e
+                h,period=lift_root(a,b,f,modulus)
+                x,y=1,0
+                for exponent in range(1,h+1):
+                    x,y=(a*x+f*b*y)%modulus,(b*x+a*y)%modulus
+                assert y==1
+                lift_cases+=1
+    print("local_lift_cases",lift_cases,"binary_vs_linear_recurrence_PASS")
+    # Mixed moduli include precision beyond the 3-adic depth of 10!.
+    mixed=0
+    for n in (4,5,7,10,12):
+        f=factorial(n)
+        a,b=seeds[n]
+        rad=1
+        for p in trial_factors(f):rad*=p
+        for m in (rad,rad*8,rad*9,rad*25 if n>=5 else rad*27):
+            h,period=lift_root(a,b,f,m)
+            assert gcd(h,f)==1
+            for shift in range(3):
+                aa,bb=pair_power(a,b,f,h+shift*period,m*f)
+                assert bb%m==1
+                assert aa%f==a%f
+            mixed+=1
+    print("mixed_CRT_cases",mixed,"three_progression_points_each_PASS")
+    n=10
+    f=factorial(n); l=factorial(n//2); c=f//(l*l)
+    a,b=seeds[n]
+    root,period=lift_root(a,b,f,3**5)
+    while gcd(root,f)!=1: root+=period
+    print("n10_precision_root",root,"period",period,"modulus",3**5)
+    for h,m in ((1,1),(root,3**5)):
+        aa,r=pair_power(a,b,f,h)
+        d=c*r*r
+        assert aa*aa-d*l*l==1
+        assert gcd(r,f)==1
+        assert r*r%m==1%m
+        assert 4*d>l*l-4
+        assert aa%f==a%f
+        got=pell_cf(d)
+        assert got[:2]==(aa,l)
+        assert brute_coordinate(d,l)==[(aa,l)]
+        rows=0
+        for j in range(1,n//2+1):
+            jj=factorial(j)
+            dj=d*(l//jj)**2
+            assert pell_cf(dj)[:2]==(aa,jj)
+            assert brute_coordinate(dj,jj)==[(aa,jj)]
+            rows+=1
+        print("fixed_field",json.dumps({"n":n,"h":h,"M":m,
+              "R_bits":r.bit_length(),"Cstar_bits":d.bit_length(),
+              "rows":rows,"top_CF_steps":got[2],"coordinate":l,
+              "trace_mod_F":aa%f,"checks":"PASS"},sort_keys=True))
+        if h==1: print("n10_small",aa,r,r*r,d)
+    # Sharpness of the sufficient fundamental bound: equality can fail.
+    for x in range(2,11):
+        d=x*x-1; l=2*x
+        assert 4*d==l*l-4
+        assert pair_power(x,1,d,2)==(2*x*x-1,l)
+        assert pell_cf(d)[:2]==(x,1)
+    print("height_bound_equality_controls",9,"PASS")
+    print("ALL CHECKS PASS")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+**Complete recorded output (exit code 0):**
+
+<!-- expected-output: check_fixed_field.py -->
+```text
+seed 4 coprime True CF_steps 2
+seed 5 coprime True CF_steps 2
+seed 6 coprime False CF_steps 4
+seed 7 coprime True CF_steps 2
+seed 8 coprime False CF_steps 16
+seed 10 coprime True CF_steps 8
+seed 11 coprime False CF_steps 4
+seed 12 coprime True CF_steps 56
+n4_mod9_nonunique_odd_roots [1, 7, 13]
+local_lift_cases 85 binary_vs_linear_recurrence_PASS
+mixed_CRT_cases 20 three_progression_points_each_PASS
+n10_precision_root 233 period 486 modulus 243
+fixed_field {"Cstar_bits": 33, "M": 1, "R_bits": 13, "checks": "PASS", "coordinate": 120, "h": 1, "n": 10, "rows": 5, "top_CF_steps": 6, "trace_mod_F": 935551}
+n10_small 8193151 4301 18498601 4661647452
+fixed_field {"Cstar_bits": 11153, "M": 243, "R_bits": 5573, "checks": "PASS", "coordinate": 120, "h": 233, "n": 10, "rows": 5, "top_CF_steps": 6, "trace_mod_F": 935551}
+height_bound_equality_controls 9 PASS
+ALL CHECKS PASS
+```
+
+### Experiment H — Exact controlled-enlargement support certificates
+
+The complete code below runs only exact integer decisions. It checks
+the candidate pairs by direct divisibility and independently by carry
+counts; checks each support product by Legendre prime blocks and
+independently by gcd saturation; and checks every local torus-order
+bound by Euler's criterion and independently by enumerating the finite
+norm-one ring. The selected global generators are checked by CF and
+exhaustive coordinate enumeration, and their transfers by recurrence
+and a separate CF calculation in the smaller order.
+
+Exact command:
+
+```bash
+python3 extension_support.py
+```
+
+Range: all \(4\le n\le500\), all odd \(p\) with
+\(p^2\parallel C_k\); selected Pell controls at \(n=10,16,26\),
+a known Brown proper-square control at \(n=7,d=35\),
+and extra factorial rows at \(n=10,11\).
+
+<!-- runnable: extension_support.py -->
+```python
+#!/usr/bin/env python3
+"""Exact support-loss certificates for integer-order enlargements.
+
+Run: python3 extension_support.py
+No numerical claim about Brown indices is made: the output certifies
+conditional primitivity implications at the printed finite inputs.
+"""
+from math import factorial, gcd, isqrt
+
+
+def primes_to(n):
+    flags = bytearray(b"\x01") * (n + 1)
+    flags[0:2] = b"\x00\x00"
+    for p in range(2, isqrt(n) + 1):
+        if flags[p]:
+            flags[p*p:n+1:p] = b"\x00" * ((n-p*p)//p + 1)
+    return [p for p in range(2, n+1) if flags[p]]
+
+
+def valuation(a, p):
+    e = 0
+    while a % p == 0:
+        a //= p
+        e += 1
+    return e
+
+
+def legendre(n, p):
+    out = 0
+    while n:
+        n //= p
+        out += n
+    return out
+
+
+def support_gcd(F, d):
+    # No prime factorization or valuation formula in this second method.
+    w = gcd(F, d)
+    while True:
+        extra = gcd(F // w, w)
+        if extra == 1:
+            return w
+        w *= extra
+
+
+def support_product(n, d, primes):
+    w = 1
+    for p in primes:
+        if p > n:
+            break
+        if d % p == 0:
+            w *= p ** legendre(n, p)
+    return w
+
+
+def exact_prime_factors(a):
+    out = []
+    for p in range(2, isqrt(a) + 1):
+        if a % p == 0:
+            out.append(p)
+            while a % p == 0:
+                a //= p
+    if a > 1:
+        out.append(a)
+    return out
+
+
+def cf_unit(D):
+    a0 = isqrt(D)
+    assert a0 * a0 != D
+    m, d, a = 0, 1, a0
+    hm2, hm1, km2, km1 = 0, 1, 1, 0
+    for step in range(100000):
+        h, k = a*hm1+hm2, a*km1+km2
+        if h*h-D*k*k == 1:
+            return h, k
+        hm2, hm1, km2, km1 = hm1, h, km1, k
+        m = d*a-m
+        assert (D-m*m) % d == 0
+        d = (D-m*m)//d
+        a = (a0+m)//d
+    raise RuntimeError("CF cap")
+
+
+def enum_unit(D, cap):
+    for y in range(1, cap+1):
+        x = isqrt(1+D*y*y)
+        if x*x-D*y*y == 1:
+            return x, y
+    raise AssertionError("no solution within cap")
+
+
+def coefficient_power(D, x, y, r):
+    a, b = 1, 0
+    for _ in range(r):
+        a, b = a*x+D*b*y, a*y+b*x
+    return a, b
+
+
+def main():
+    limit = 500
+    primes = primes_to(limit)
+    rows = []
+    counts = dict(cases=0, automatic_index_one=0, exact_bound_pass=0,
+                  exact_bound_unresolved=0, coarse_support_pass=0)
+    for n in range(4, limit+1):
+        F, L = factorial(n), factorial(n//2)
+        C = F//(L*L)
+        candidate_direct = [p for p in primes if p <= n and p != 2
+                            and C % (p*p) == 0 and C % (p*p*p) != 0]
+        candidate_carries = []
+        for p in primes:
+            if p > n:
+                break
+            t, carries = n, 0
+            while t:
+                t //= p
+                carries += t % 2
+            if p != 2 and carries == 2:
+                candidate_carries.append(p)
+        assert candidate_direct == candidate_carries
+        for p in primes:
+            if p*p > n:
+                break
+            if p == 2 or C % (p*p) or C % (p*p*p) == 0:
+                continue
+            counts['cases'] += 1
+            assert valuation(C, p) == 2
+            d = C//(p*p)
+            W = support_product(n, d, primes)
+            assert W == support_gcd(F, d)
+            symbol = pow(d % p, (p-1)//2, p)
+            symbol = -1 if symbol == p-1 else symbol
+            assert symbol in (-1, 1)
+            squares = {a*a % p for a in range(1, p)}
+            assert symbol == (1 if d % p in squares else -1)
+            bound = (p-symbol)//2
+            norm_one = sum((a*a-d*b*b-1) % p == 0
+                           for a in range(p) for b in range(p))
+            assert norm_one == 2*bound
+            qs = exact_prime_factors(bound)
+            passed = []
+            for q in qs:
+                if q == 2:
+                    passed.append(W*W > 4*F)
+                else:
+                    e = legendre(n, q)
+                    assert e == valuation(F, q)
+                    # The exceptional q-block matters only if q is in d.
+                    loss = e if d % q == 0 else 0
+                    passed.append(W**q > F*q**(q*loss))
+            coarse = W*W > 4*F
+            counts['coarse_support_pass'] += coarse
+            if not qs:
+                counts['automatic_index_one'] += 1
+            elif all(passed):
+                counts['exact_bound_pass'] += 1
+            else:
+                counts['exact_bound_unresolved'] += 1
+            rows.append((n,p,bound,tuple(qs),all(passed),coarse))
+    print('range: n=4..500; odd p with p^2 exactly dividing C_k')
+    print('counts:', counts)
+    unresolved = [(n,p,b,qs) for n,p,b,qs,ok,_ in rows if not ok]
+    print('unresolved exact finite criteria:', unresolved)
+    print('all support products cross-checked by gcd saturation: PASS')
+    print('candidate pairs: direct valuations vs carries; local bounds: Euler vs finite-ring counts: PASS')
+    print('selected controls: n,p,d,unit,relative_index,top_unit,criterion')
+    for n,p in ((10,3),(16,3),(26,5)):
+        F, L = factorial(n), factorial(n//2)
+        C, d = F//(L*L), F//(L*L*p*p)
+        x,y = cf_unit(d)
+        assert (x,y) == enum_unit(d,y)
+        r = 1
+        while coefficient_power(d,x,y,r)[1] % p:
+            r += 1
+            assert r <= p+1
+        a,b = coefficient_power(d,x,y,r)
+        assert b % p == 0
+        assert (a,b//p) == cf_unit(C)
+        row = next(z for z in rows if z[0:2] == (n,p))
+        print((n,p,d,(x,y),r,(a,b//p),row[4]))
+    assert unresolved
+    F, d = factorial(7), 35
+    W = support_product(7,d,primes)
+    assert W == support_gcd(F,d) == 35
+    assert cf_unit(d) == enum_unit(d,1) == (6,1)
+    assert coefficient_power(d,6,1,2) == (71,12)
+    assert W*W < 4*F
+    print('known Brown proper-square control: n=7,d=35,W=35; square exclusion does not fire: PASS')
+    print('extra factorial rows: n,j_max,C_j,generator,extension_index')
+    for n in (10,11):
+        F, k = factorial(n), n//2
+        j = k
+        while F % (factorial(j+1)**2) == 0:
+            j += 1
+        j_other = max(v for v in range(1,n+1)
+                      if all(2*legendre(v,p) <= legendre(n,p)
+                             for p in primes if p <= n))
+        assert j == j_other == 6
+        d = F//factorial(j)**2
+        x,y = cf_unit(d)
+        assert (x,y) == enum_unit(d,y)
+        h = factorial(j)//factorial(k)
+        r = 1
+        while coefficient_power(d,x,y,r)[1] % h:
+            r += 1
+        a,b = coefficient_power(d,x,y,r)
+        assert (a,b//h) == cf_unit(F//factorial(k)**2)
+        print((n,j,d,(x,y),r))
+    print('finite implications and negative controls: PASS')
+
+
+if __name__ == '__main__':
+    main()
+```
+
+<!-- expected-output: extension_support.py -->
+```text
+range: n=4..500; odd p with p^2 exactly dividing C_k
+counts: {'cases': 834, 'automatic_index_one': 57, 'exact_bound_pass': 773, 'exact_bound_unresolved': 4, 'coarse_support_pass': 826}
+unresolved exact finite criteria: [(26, 5, 2, (2,)), (113, 3, 2, (2,)), (240, 5, 2, (2,)), (241, 5, 2, (2,))]
+all support products cross-checked by gcd saturation: PASS
+candidate pairs: direct valuations vs carries; local bounds: Euler vs finite-ring counts: PASS
+selected controls: n,p,d,unit,relative_index,top_unit,criterion
+(10, 3, 28, (127, 24), 1, (127, 8), True)
+(16, 3, 1430, (13311, 352), 2, (354365441, 3123648), True)
+(26, 5, 416024, (645, 1), 2, (832049, 258), False)
+known Brown proper-square control: n=7,d=35,W=35; square exclusion does not fire: PASS
+extra factorial rows: n,j_max,C_j,generator,extension_index
+(10, 6, 7, (8, 3), 2)
+(11, 6, 77, (351, 40), 2)
+finite implications and negative controls: PASS
 ```
