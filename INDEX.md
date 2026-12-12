@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 351 |
 | published | 17 |
-| derived | 658 |
-| computed | 199 |
+| derived | 661 |
+| computed | 200 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -588,6 +588,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.41**](branches/B-short-modulus.md) A triple forces a violation at bounded height (`derived`)
     - [**B5.42**](branches/B-short-modulus.md) A close pair forces a violation at subpolynomial height (`derived`)
     - [**B5.43**](branches/B-short-modulus.md) Conditional interval count under Dirichlet GRH (`derived`)
+    - [**B5.44**](branches/B-short-modulus.md) A fixed-height gain from an arctangent (`derived`)
+    - [**B5.45**](branches/B-short-modulus.md) A linear term and two arctangents (`derived`)
+    - [**B5.46**](branches/B-short-modulus.md) A barrier for the transform criterion (`derived`)
+    - [**B5.47**](branches/B-order-ranks.md) How many extra tests reject a vector? (`computed`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)

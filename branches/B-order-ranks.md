@@ -53,3 +53,9 @@ For $F=n!=Ds^2$, $n\ge4$, let $f_j$ be the product of the odd $p\le n$ outside $
 **Open problem.** Do the indicated ramified and split primes generate the imaginary order class group modulo squares for $f=f_3$ at every sufficiently large factorial? B5.13–17 would then give finiteness. To turn this into a classification one needs a usable onset or independent control of all exceptional indices.
 
 [The stronger mass and residue tests](B-order-descent.md) address the surviving vectors in B5.18.
+
+### B5.47 How many extra tests reject a vector?
+
+**Plain statement:** At every $737\le n\le8192$, each of the 14,810 nonidentity vectors of $W_1$ across these indices fails at least one ninth of the tests at primes of $f_3$. In this range the first $\min(14,t_3)$ tests in increasing prime order suffice, and so do all tests through 857.
+
+**Proof idea:** Reconstruct the ramified spaces twice, first by square tables and row elimination, then by Euler powers and independent column elimination. Retain the full list of failures for each vector. Compare all of them before taking extrema, including empty lists in the earlier range. Run `.venv/bin/python -O -I scripts/modular/order_margin.py`. See [the boundaries and controls](../docs/research/2026-12-11-order-replay.md#how-many-of-the-additional-tests-are-needed).

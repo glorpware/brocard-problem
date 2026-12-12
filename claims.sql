@@ -1871,6 +1871,10 @@ INSERT INTO "claims" VALUES('B5.40',40,'One-sided prime estimate with unrestrict
 INSERT INTO "claims" VALUES('B5.41',41,'A triple forces a violation at bounded height','derived','For $\sqrt{\tau(1-\tau)}\le T\le\sqrt L$ put $g=\tau T^2/(T^2+\tau^2)$. Three exceptional indices of distinct classes within diameter $H=X^g e^{-CR}$ force some pair to fail at height $T$, for a sufficiently large fixed $C$. If all such pairs pass, there are at most three exceptional indices per window of diameter $H$ and $O(1+Z/H)$ in $Z$ consecutive integers.','B-short-modulus.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.42',42,'A close pair forces a violation at subpolynomial height','derived','Two exceptional indices in distinct classes at distance at most $X^\tau e^{-CR}$ must fail the test at height $e^{KR}$ for suitable fixed $C,K>0$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.43',43,'Conditional interval count under Dirichlet GRH','derived','Assuming B3.15, two exceptional indices within $\sqrt X e^{-CR}$ of each other must be $r^2-1,r^2$. The exceptional count on $Z$ consecutive integers is $O(1+Z X^{-1/2} e^{CR})$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.44',44,'A fixed-height gain from an arctangent','derived','For every fixed $T>0$ the gain $g=T\min(\arctan(\tau/T),\pi/4)$ is valid. In particular with $B=1/2$ and $T=1$ the exponent in the conditional count over $[X,2X)$ drops from $3/5$ to $1-\arctan(1/2)$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.45',45,'A linear term and two arctangents','derived','Both gains (1) and (2) in [the refinement](../docs/research/2026-12-11-arctangent-heights.md) are valid. At $B=1/2$ they give $g>0.2505,0.405,0.484$ at heights $0.256,1/2,1$ respectively.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.46',46,'A barrier for the transform criterion','derived','For a holomorphic map of the right half-plane into itself extending analytically across zero with value zero and derivative one there, a uniform lower bound $g$ on its real part along the three far sides of $0<x\le\tau,\ |t|\le T$ satisfies $g\le T/(1+2\sum_{j\ge1}\operatorname{sech}(j\pi\tau/T))$. This criterion cannot improve the global exponent $3/4$ at $T\le1/4$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.47',47,'How many extra tests reject a vector?','computed','At every $737\le n\le8192$, each of the 14,810 nonidentity vectors of $W_1$ across these indices fails at least one ninth of the tests at primes of $f_3$. In this range the first $\min(14,t_3)$ tests in increasing prime order suffice, and so do all tests through 857.','B-order-ranks.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2132,6 +2136,7 @@ INSERT INTO "computations" VALUES(311,'U3.20','p prime 17–3000, 3≤S≤floor(
 INSERT INTO "computations" VALUES(312,'B3.25','p≤3000, 0≤j≤31, n=p−1−j≥4. Also p≡1 mod 4, |s|≤9, h>|s|, h+s≥4, both signs.','Factorials, direct square and quartic images.','Shifted Wilson residues, half-factorial formula and quadratic discriminants via Euler powers.','430 primes, 13527 rows, longest run 12. Reflected 3972, strict 234, broad 1729, 17 paired strict at 4≤s≤9.','2026-12-12');
 INSERT INTO "computations" VALUES(313,'B3.31','Two 50-offset tuples through diameters 358 and 352, all 192 unit starts mod 840 for diameters 356 and 350 using gaps 2,4,6,8.','Full CRT, Jacobi reciprocity, independent set include-or-omit recurrence.','Local CRT with pairwise gcds, lattice floor sums, Euler at primes, last eight positions automaton.','1225 pairs agree per tuple, modulus bits 205890 and 198337. Compatible counts 55,4,0 and 28,14,6,6,0. Both smaller diameters eliminated.','2026-12-12');
 INSERT INTO "computations" VALUES(314,'A12.20','18 decimal places of the minimum, every shift modulo 2^b for 1≤b≤10, every 16≤n<2^21','Stationary root bracket with the atanh series, binary carry histograms by two-state propagation, direct digit sums.','Convex tangent and positive Mercator tail bounds, direct modular addition, factorial valuations by incremental division.','0.981512763473977611 < sigma < 0.981512763473977612. 2046 shifts and 1398100 input pairs. 244290 indices with digit difference two.','2026-12-12');
+INSERT INTO "computations" VALUES(315,'B5.47','Every 4 ≤ n ≤ 8192. Extrema restricted to 737 ≤ n ≤ 8192.','Floor valuations and tables of squares. Eliminate rows from the high bit and record the parity at each eligible row.','Trial division and Euler-power columns. Eliminate low bits, reconstruct products and test their Euler powers at each level-three prime.','Every failure list agrees. 16253 words total, 14810 after 736. Minimum fraction 1/9 at 876, latest first prime 857 at 4194, latest ordinal 14 at 6508.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -4521,6 +4526,13 @@ INSERT INTO "dependencies" VALUES('B5.42','B5.40');
 INSERT INTO "dependencies" VALUES('B5.43','B5.42');
 INSERT INTO "dependencies" VALUES('B5.43','B3.15');
 INSERT INTO "dependencies" VALUES('B5.43','A11.5');
+INSERT INTO "dependencies" VALUES('B5.44','B5.39');
+INSERT INTO "dependencies" VALUES('B5.44','B5.40');
+INSERT INTO "dependencies" VALUES('B5.44','B5.41');
+INSERT INTO "dependencies" VALUES('B5.44','A11.5');
+INSERT INTO "dependencies" VALUES('B5.45','B5.44');
+INSERT INTO "dependencies" VALUES('B5.46','B5.45');
+INSERT INTO "dependencies" VALUES('B5.47','B5.18');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5418,6 +5430,9 @@ INSERT INTO "reviews" VALUES(962,'B5.40','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(963,'B5.41','hostile-referee','passed','Independent review_boundedzeros (GPT-6, fresh context)','2026-12-12','Checked both endpoint parameters, uniformity at the minimum height and the duplicate-class count.');
 INSERT INTO "reviews" VALUES(964,'B5.42','hostile-referee','passed','Independent review_boundedzeros (GPT-6, fresh context)','2026-12-12','Verified the conductor and Gaussian exponents, parity boundary and isolated point losses.');
 INSERT INTO "reviews" VALUES(965,'B5.43','hostile-referee','passed','Independent review_boundedzeros (GPT-6, fresh context)','2026-12-12','Verified the conditional result, the single duplicated class and the endpoint convention. The zero hypothesis remains unproved here.');
+INSERT INTO "reviews" VALUES(966,'B5.44','hostile-referee','passed','Independent review_arc (GPT-6, fresh context)','2026-12-12','Verified branch cut, shifts, transform signs, zero count, gamma control, uniform Gaussian convergence and absolute tails at every fixed height.');
+INSERT INTO "reviews" VALUES(967,'B5.45','hostile-referee','passed','Independent review_refinements (GPT-6, fresh context)','2026-12-12','Verified both contour substitutions, the two corners, derivative ratio, harmonic estimates and asymptotics. Independently enclosed all three table entries by rational bounds.');
+INSERT INTO "reviews" VALUES(968,'B5.46','hostile-referee','passed','Independent review_refinements (GPT-6, fresh context)','2026-12-12','Verified boundary regularization at all corners, the derivative and symmetric Fourier identity, also the decimal threshold by exact inequalities.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7737,4 +7752,11 @@ INSERT INTO "sources" VALUES(3072,'B5.41','paper','P. Erdős and J. L. Selfridge
 INSERT INTO "sources" VALUES(3073,'B5.42','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-bounded-zeros.md','B-short-modulus.md §B5.42',1);
 INSERT INTO "sources" VALUES(3074,'B5.43','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-bounded-zeros.md','B-short-modulus.md §B5.43',1);
 INSERT INTO "sources" VALUES(3075,'B5.43','paper','P. Erdős and J. L. Selfridge (1975). The product of consecutive integers is never a power. Illinois J. Math. 19, 292–301. https://doi.org/10.1215/ijm/1256050816','Theorem 1, p. 292',1);
+INSERT INTO "sources" VALUES(3076,'B5.44','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-arctangent.md','B-short-modulus.md §B5.44',1);
+INSERT INTO "sources" VALUES(3077,'B5.44','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§12.2, Theorem 12.13, (12.20)–(12.22), p. 410',1);
+INSERT INTO "sources" VALUES(3078,'B5.44','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§14.1, Theorem 14.5 and Corollary 14.7, pp. 454–456',1);
+INSERT INTO "sources" VALUES(3079,'B5.45','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-arctangent-heights.md','B-short-modulus.md §B5.45',1);
+INSERT INTO "sources" VALUES(3080,'B5.46','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-height-barrier.md','B-short-modulus.md §B5.46',1);
+INSERT INTO "sources" VALUES(3081,'B5.47','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-order-replay.md','B-order-ranks.md §B5.47',1);
+INSERT INTO "sources" VALUES(3082,'B5.47','script','.venv/bin/python -O -I scripts/modular/order_margin.py','Every 4 ≤ n ≤ 8192. Extrema restricted to 737 ≤ n ≤ 8192.',1);
 COMMIT;

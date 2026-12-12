@@ -22,3 +22,16 @@ For comparison, [A5.16](../../branches/A-factorial-inert-mass.md) checked the se
 2. Trial-divide successive integers and update the prime exponents and factorial. Compute column masks by Euler powers, with the exact cofactor $-D/p$ for a diagonal at an odd ramified prime $p$. Eliminate columns from the lowest bit, recording the dependencies. For each unramified prime compute $p-(D/p)$ and its 2-part directly. Test each surviving product by modular exponentiation at those primes. Compare $W^3$ to $n!/W$.
 
 In both methods the support includes 2 exactly when it ramifies in the real field. The independent enumeration in `tests/test_order_ranks.py` also checks every subset directly for $4\le n\le17$. The code rejects disagreement even under optimized Python. The finite check does not compute the corresponding class groups separately. The interpretation of the matrix uses the proofs in [the real field](2026-12-11-redei.md) and [the imaginary field](2026-12-11-mirrored.md).
+
+## How many of the additional tests are needed?
+
+Run `.venv/bin/python -O -I scripts/modular/order_margin.py`. This keeps the rejecting subsequence of the increasing list of prime divisors of $f_3$ for each of the 16,253 nonidentity vectors of $W_1$. The row method counts nonsquare parities on each subset. The column method evaluates Euler powers of the squarefree product itself. Both recompute eligibility and the vectors independently using the respective routines above. The comparison tests equality of all the lists including empties. At 736 the seven list lengths sorted are $0,2,2,5,5,7,7$. At 737 and beyond **within this sample** there are no empty lists.
+
+| Range ending at 8,192 | Vectors | Smallest fraction of tests rejecting a vector | First index attaining it | Largest position of first rejection | Largest first rejecting prime |
+|---:|---:|---:|---:|---:|---:|
+| From 737 | 14,810 | 1/9 | 876 | 14 | 857 |
+| From 1,024 | 14,243 | 2/18 | 1,543 | 14 | 857 |
+| From 2,048 | 12,289 | 5/26 | 2,205 | 14 | 857 |
+| From 4,096 | 8,219 | 9/37 | 4,194 | 14 | 857 |
+
+At 6,508 the single nonidentity vector passes the first thirteen tests before failing at 601. At 4,194 one vector needs 857, the eighth eligible prime. Thus both maxima in the table are sharp in this sample. At 876 and 1,543 a requirement of one eighth would already fail. These are tests of a possible *uniform lower bound*, with no extrapolation of a fixed prime cutoff. For any fixed finite set of odd primes, [A7.17](../../branches/A-factorial-signs.md) even permits all of them to divide $D$ simultaneously at arbitrarily large indices. They would then supply no additional tests.

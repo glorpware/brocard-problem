@@ -43,3 +43,25 @@ Use the larger exceptional set of B5.38 with fixed $C_0$. Write $L=\log X$, $R=L
 **Plain statement:** Assuming B3.15, two exceptional indices within $\sqrt X e^{-CR}$ of each other must be $r^2-1,r^2$. The exceptional count on $Z$ consecutive integers is $O(1+Z X^{-1/2} e^{CR})$.
 
 **Proof idea:** Take $B=1/2$ in B5.42. The hypothesis supplies every required zero test. A11.5 identifies the duplicate class, and subdividing the interval gives the count.
+
+## How low a fixed height can work?
+
+Here $B,T$ are fixed with $1/2\le B<1$ and $T>0$. Keep $\tau=1-B$. The gain $g$ means the **unconditional alternative** in B5.41 with diameter $X^g e^{-CR}$ and the **conditional** count there if the relevant pairs pass the test. The next bounds concern this particular way of forcing zeros.
+
+### B5.44 A fixed-height gain from an arctangent
+
+**Plain statement:** For every fixed $T>0$ the gain $g=T\min(\arctan(\tau/T),\pi/4)$ is valid. In particular with $B=1/2$ and $T=1$ the exponent in the conditional count over $[X,2X)$ drops from $3/5$ to $1-\arctan(1/2)$.
+
+**Proof idea:** Use the real part of an arctangent to suppress both zeros near the line and zeros at larger heights. Translate slightly to make the transform analytic past the boundary. The inverse kernel can change sign, so compare its rescaled density in the center and on both tails to a Gaussian. This gives a one-sided estimate strong enough to contradict the three-sign lower bound of B5.39. See [the contour argument](../docs/research/2026-12-11-arctangent.md).
+
+### B5.45 A linear term and two arctangents
+
+**Plain statement:** Both gains (1) and (2) in [the refinement](../docs/research/2026-12-11-arctangent-heights.md) are valid. At $B=1/2$ they give $g>0.2505,0.405,0.484$ at heights $0.256,1/2,1$ respectively.
+
+**Proof idea:** Moving the two singularities of one arctangent inward improves the gain at low heights. A second pair of singularities farther out allows subtraction of a scaled arctangent. Verify the lower bound on each side of the forbidden rectangle by an argument formula and concavity. Apply the harmonic minimum principle outside it. A negative cubic coefficient gives exactly the central Gaussian approximation needed in B5.44.
+
+### B5.46 A barrier for the transform criterion
+
+**Plain statement:** For a holomorphic map of the right half-plane into itself extending analytically across zero with value zero and derivative one there, a uniform lower bound $g$ on its real part along the three far sides of $0<x\le\tau,\ |t|\le T$ satisfies $g\le T/(1+2\sum_{j\ge1}\operatorname{sech}(j\pi\tau/T))$. This criterion cannot improve the global exponent $3/4$ at $T\le1/4$.
+
+**Proof idea:** Compare with the [harmonic function](../docs/research/2026-12-11-height-barrier.md) taking zero on the near side and one on the other three sides. Small logarithmic barriers handle the corners. The derivative at the origin has an explicit Fourier series. Fourier transformation of the hyperbolic secant gives the symmetric expression. This limits the stated criterion only.
