@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 575 |
-| computed | 197 |
+| derived | 583 |
+| computed | 198 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -505,6 +505,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.23**](branches/B-growing-windows.md) Word occurrences near the lower run threshold (`derived`)
     - [**B3.24**](branches/B-growing-windows.md) Tight location of the longest run (`derived`)
     - [**B3.25**](branches/B-growing-windows.md) Replay of Wilson and reflected quartic tests (`computed`)
+    - [**B3.26**](branches/B-first-primes.md) Dense clusters in one chosen progression (`derived`)
+    - [**B3.27**](branches/B-first-primes.md) Every short matrix of signs at the first primes (`derived`)
+    - [**B3.28**](branches/B-first-primes.md) A long run with the same least obstructing modulus (`derived`)
+    - [**B3.29**](branches/B-first-primes.md) Prime indices all testing one another with the same sign (`derived`)
+    - [**B3.30**](branches/B-first-primes.md) Two primes among fifty offsets in a fixed progression (`derived`)
+    - [**B3.31**](branches/B-first-primes.md) Certificates and small-gap obstruction by two integer methods (`computed`)
+    - [**B3.32**](branches/B-first-primes.md) Optimal diameter in the simultaneous construction (`derived`)
+    - [**B3.33**](branches/B-first-primes.md) Nonsolutions at prime indices with an explicit next-prime test (`derived`)
+    - [**B3.34**](branches/B-first-primes.md) Many fixed gaps recur with both signs (`derived`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
