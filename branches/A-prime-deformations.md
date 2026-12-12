@@ -86,3 +86,55 @@ For $k\ge2$ let $\mu_k^*$ be the least maximum absolute coefficient of positive 
 **Plain statement:** Put $b_n=\max\{r:(r+1)!\le2n\}$ and $d_B=\pi(\min(B,n))$. Under A12.4–5 we have $\log(jB)\ge(n\log n-O(n))/(d_B+2b_n)$. For $B=o(\log n)$ this forces $\log j\ge(1/2-o(1))n\log\log n$.
 
 **Proof idea:** In each side's logarithmic derivative numerator a term of total order $j$ can involve moving primes above $B$ of product at most $2n$, by A12.12. This limits their number to $b_n$ on each side. Count compositions on the remaining support and bound the differentiated coefficient by $nj$. Multiply the two estimates and use the cross divisibility from [the support proof, §2](../docs/research/2026-12-11-fast-flat.md). The bound concerns a common change of the two products and is consistent with the cheap motion of individual primes in A12.9.
+
+## Only two primes may move
+
+Keep the definition of $\mu_k^*$ but now allow only the primes 2 and 3 to move, and call the resulting minimum $\nu_k$, equal to infinity for an empty set. Denote the base-$b$ digit sum by $s_b(n)$. Let $\theta=\log3/\log4$. Define
+$$
+ F(t)=\frac{\log(1+e^t)}{\log2}+\frac{\log(1+e^{-t}+e^{-2t})}{\log3}-1,\qquad
+ \sigma=\min_{t\in\mathbb R}F(t).
+$$
+
+### A12.14 A sharp dichotomy at height six
+
+**Plain statement:** Uniformly in the coprime split and $k\ge2$ for all large $n$, if 2 and 3 belong to the same side and $s_3(n)-s_2(n)=2$, then $\nu_k=6$. Otherwise $\nu_k\gg n/\log n$. The cheap motions can leave both full products unchanged through every requested order.
+
+**Proof idea:** Up to twice the first moving degree, small height forces both products constant by a denominator bound. At the first motion, Legendre's formula forces $e_2=2e_3$ and the leading coefficients in ratio $1:-3$. At twice that degree integrality forces the first coefficient even. A truncated geometric series and a quadratic polynomial attain six. See [the calculation](../docs/research/2026-12-11-cheap-jets.md).
+
+### A12.15 Binary carries preserve a point probability under small translations
+
+**Plain statement:** For $m$ uniform on $0,\ldots,M-1$, $T\le\sqrt M$ a positive odd integer, set $D_u=s_3(m)-s_2(Tm+u)$. Given fixed $C,\eta>0$, there is $\rho>0$ such that for all large $M$, $0\le u\le M^C$ and $0\le w\le M^\rho$ integers, every point probability changes by at most $\eta/\sqrt{\log M}$ from $D_u$ to $D_{u+w}$.
+
+**Proof idea:** Difference the Fourier average, truncate both bases and separate the residues by CRT. The two-state binary carry matrices contract on a fixed three-bit pattern. Odd multiplication makes that pattern sufficiently frequent on average, yielding a Gaussian bound. At small frequencies control the change in the low binary digits by their variance, allowing rare longer carries. Fourier inversion gives [the uniform estimate](../docs/research/2026-12-11-exact-carries.md).
+
+### A12.16 An intermediate lower bound using one biased base
+
+**Plain statement:** For each integer shift $h=o(\log X)$ the lower limit of the logarithm of the number of $n\in[X,2X)$ with $s_3(n)-s_2(n)=h$, divided by $\log X$, is at least $H/\log3>0.9703592$. Here $H$ is the largest entropy in nats on digits $0,1,2$ with mean $\theta$.
+
+**Proof idea:** Bias a high ternary block while keeping its binary digit sum typical by irrational rotation and a second moment. A uniform middle block puts a point mass of order at least $1/\sqrt{\log X}$ near the needed shift. Choose a low ternary block to correct the difference, using A12.15 to preserve that mass. Let the proportions of the last two blocks decrease to zero. See [§§3–5](../docs/research/2026-12-11-exact-carries.md).
+
+For A12.17–19 let $U,V\in[0,1]$ have independent binary and ternary fractional digits. The digit probabilities in the two bases are proportional to $z_2^{-i}$ and $z_3^j$, respectively, for fixed $4/5<z_2,z_3<1$. The [joint argument](../docs/research/2026-12-11-sliced-digits.md) uses two independently adjustable parameters.
+
+### A12.17 Strictly positive interior densities at almost every slope
+
+**Plain statement:** For almost every $1\le r<3$ the projection $U-rV$ has a Hölder continuous density strictly positive at every interior point of $[-r,1]$.
+
+**Proof idea:** Bound the integrals of the absolute Fourier transforms through $R$ by powers with exponents summing to less than one. Averaging over slopes gives a continuous density with a positive Hölder exponent. Under changes of digit length the log slope rotates irrationally. Recurrence supplies a subsequence approaching the original slope with bounded Hölder constants. One interior zero would force arbitrarily dense sets of zeros in these rescaled densities, contradicting their integral one.
+
+### A12.18 Uniform thin strips even at exceptional slopes
+
+**Plain statement:** Fix the slope $r$ in a compact subinterval of $(0,\infty)$, let $k$ increase, and put $m=\lfloor\log_3(2^k r)\rfloor$. For integer prefixes $i,j$ of $U,V$ of lengths $k,m$, the probability of $|2^k t-i+(2^kr/3^m)j|\le 4$ is at most $2^{-k+o(k)}$ uniformly in $t,r$. It equals $2^{-k+o(k)}$ when $t$ stays a fixed positive distance inside $[-r,1]$.
+
+**Proof idea:** Use the refinement identity at slopes with bounded densities, a common interior lower bound and a common Hölder constant. Discard the boundary part of a step and reserve a fixed number of digits to return to the center by rounding. At every sufficiently long fixed step length these estimates persist on a finite union of intervals of arbitrarily high logarithmic measure. Uniform rotation averages handle every initial slope. A fixed exponential cost suffices at the small fraction of remaining steps.
+
+### A12.19 Exact power for the exceptional indices
+
+**Plain statement:** For every integer $h=h(X)=o(\log X)$ the number of $n\in[X,2X)$ with $s_3(n)-s_2(n)=h$ is $X^{\sigma+o(1)}$. In particular this counts the possible indices for the cheap two-prime motion of A12.14, taking $h=2$ and allowing all coprime splits.
+
+**Proof idea:** Weight the binary and ternary words with opposite digit biases at the minimizing parameter. A12.18 bounds the mass of simultaneous representations, giving the upper estimate. For the lower estimate perturb each bias separately to obtain concentration on both desired high digit sums in a thin strip. Long carries from bounded rounding errors are exponentially rare by applying the strip bound to shorter prefixes. Adjust the tilt for the free middle block and use A12.15 for the final exact equality. No adjacency of the two factors follows.
+
+### A12.20 Exact controls for the exponent and digit identities
+
+**Plain statement:** Two rational calculations give $0.981512763473977611<\sigma<0.981512763473977612$. Carry histograms agree on every shift through ten bits, and exactly 244,290 indices in $[16,2^{21})$ have $s_3(n)-s_2(n)=2$.
+
+**Replay.** Run `python3 -I scripts/arithmetic/tilted_digits.py`. Bracketing the stationary root and bounding a convex tangent use different logarithm series with rational remainder bounds. Direct modular popcounts agree with the carry matrices on 2,046 shifts and 1,398,100 input pairs. Direct digit differences match factorial valuations accumulated by trial division at each index.

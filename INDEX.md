@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 595 |
-| computed | 198 |
+| derived | 601 |
+| computed | 199 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -474,6 +474,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A12.11**](branches/A-prime-deformations.md) A matching order of magnitude at typical indices (`derived`)
     - [**A12.12**](branches/A-prime-deformations.md) Delay forced at a prime above the height bound (`derived`)
     - [**A12.13**](branches/A-prime-deformations.md) A much longer delay for bounded coefficients (`derived`)
+    - [**A12.14**](branches/A-prime-deformations.md) A sharp dichotomy at height six (`derived`)
+    - [**A12.15**](branches/A-prime-deformations.md) Binary carries preserve a point probability under small translations (`derived`)
+    - [**A12.16**](branches/A-prime-deformations.md) An intermediate lower bound using one biased base (`derived`)
+    - [**A12.17**](branches/A-prime-deformations.md) Strictly positive interior densities at almost every slope (`derived`)
+    - [**A12.18**](branches/A-prime-deformations.md) Uniform thin strips even at exceptional slopes (`derived`)
+    - [**A12.19**](branches/A-prime-deformations.md) Exact power for the exceptional indices (`derived`)
+    - [**A12.20**](branches/A-prime-deformations.md) Exact controls for the exponent and digit identities (`computed`)
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
