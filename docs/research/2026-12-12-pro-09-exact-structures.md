@@ -2,6 +2,24 @@
 
 ## Main result and status
 
+**Strongest statements.** Two unconditional classifications now delimit the proposed structures.
+
+**PRO-09-L11 (all integral factorial moment lifts).** For every integer \(n\geq1\) and every integer \(t\geq0\), define
+\[
+B_n(t)=\bigl((i+j)!\bigr)_{0\leq i,j<n}+t e_0e_0^T.
+\]
+Then
+\[
+B_n(t)=YY^T\text{ for some }Y\in M_n(\mathbb Z)
+\quad\Longleftrightarrow\quad
+1+nt\text{ is a square in }\mathbb Z.
+\]
+The constructive proof in §13 clears denominators by a recursive rational orthogonal transformation and the factorial divisibility of successive rows. At the exact Brocard mass \(t=(n-1)!\), **even the full integral Gram condition is automatic**. It cannot provide an additional obstruction to a Brown solution. The proof covers a stated larger class of triangular integer matrices; it is not merely an example-by-example observation.
+
+**PRO-09-L12 (all virtual factorizations of the shifted regular object).** For every \(n\geq1\), in each of the Burnside ring \(A(S_n)\) and the complex representation ring \(R_{\mathbb C}(S_n)\), the element one plus the regular object has a factorization into two nonunits if and only if \(n\in\{4,5\}\). Moreover, in any such factorization the two factors are equal. Here “irreducible element” means a nonzero nonunit with no factorization into two nonunits; it does not mean an irreducible representation or a prime ideal. The proof in §12 reduces all factorizations to the square-root classification below.
+
+The known solution \(7!+1=71^2\) therefore refutes even the weaker proposed lift to two possibly different virtual tensor factors. In the other direction, the integral factorial moment construction always lifts a numerical square and hence cannot distinguish a hypothetical new Brown solution. These are complementary failure theorems for precisely defined classes of models.
+
 **PRO-09-L1 (classification of two structural lifts).** For every integer \(n\geq1\), let \(S_n\) act on itself by left translation, let \(A(S_n)\) be its Burnside ring, and let \(R_{\mathbb C}(S_n)\) be its complex representation ring. Then
 
 \[
@@ -30,7 +48,7 @@ is false, even allowing virtual representations. Thus the failure of this struct
 The other constructions give complementary outcomes:
 
 - The proposed cyclic matrix has Smith form \(\operatorname{diag}(1,\ldots,1,P+1)\), for every positive product \(P=b_1\cdots b_r\). Its cokernel forgets the factors completely.
-- A shifted factorial moment matrix retains a substantial lattice, but its rational Gram obstruction and its bilinear metabolizer obstruction vanish whenever \(n!+1\) is a square. Its Smith form is determined explicitly.
+- A shifted factorial moment matrix retains a substantial lattice, but its rational and integral Gram obstructions and its bilinear metabolizer obstruction vanish whenever \(n!+1\) is a square. Its Smith form is determined explicitly. The smaller core lattice still has a separate residue obstruction, which does not transfer back from the full Hankel matrix.
 - Polynomial deformation retains the individual factors. Its polynomial-square classification is classical and is reconstructed here: for \(Q_n(X)=\prod_{j=1}^n(X+j)+1\), the polynomial is a square exactly at \(n=4\), although its value at zero is also a square at \(n=5,7\).
 - A monogenic algebra retains an additional derivative invariant. At a square specialization \(Q(0)=m^2\), a canonical ideal \(I=(m,x)\) satisfies
   \[
@@ -42,7 +60,7 @@ The other constructions give complementary outcomes:
 
 ---
 
-## 1. Definitions and the strongest construction
+## 1. Definitions and the character construction
 
 A **Brown index** is a positive integer \(n\) for which \(n!+1=m^2\) for a positive integer \(m\).
 
@@ -422,9 +440,9 @@ m=1+n!,\quad P=m^2-1=n!(n!+2),\quad t=P/n
 \]
 gives square hits for every \(n\), with all the asserted structural consequences. These controls show exactly which part is specific to factorial moments and which part cannot distinguish the target product.
 
-### 4.5 Integral Gram factorization is a different question
+### 4.5 The integral core has a different obstruction
 
-Equation (9) is rational. It does not assert an integral square Gram factorization or that the unimodular overlattice is the standard integer lattice.
+Equation (9) alone is rational. Integral factorization requires a further argument. The continuation in §13 supplies that argument for the full Hankel matrix. The core considered in this subsection behaves differently, and the full Hankel condition does not imply the core condition.
 
 A concrete control is \(G=I_{12}+2J\), where \(J\) is the all-one matrix. Its determinant is \(25\), and \(T=I+J/3\) satisfies \(T^2=G\). Yet \(G\) has no factorization \(XX^T\) with integral \(12\times12\) \(X\).
 
@@ -644,7 +662,7 @@ The constructions were selected against the same criteria: an exact occurrence o
 | Construction | Exact shift | What a square actually forces | Additional available structure | First possible failure |
 |---|---|---|---|---|
 | Cyclic matrix \(A(b)\) | The extra determinant permutation contributes \(1\) | Cyclic group of square order; any nonsingular bilinear self-pairing is metabolic | Smith form, dual pairing | These properties hold for every generic product \(m^2-1\); no factorial information remains |
-| Shifted factorial moments \(B_n\) | A point mass gives determinant factor \(1+nt=n!+1\) | Rational Gram factorization and bilinear metabolizer | Smith form and integral lattices | Rational and bilinear tests are automatic; an integral core factorization requires an unproved extra residue condition |
+| Shifted factorial moments \(B_n\) | A point mass gives determinant factor \(1+nt=n!+1\) | Integral square Gram factorization, hence also the rational and bilinear consequences | Smith form and integral lattices | The full Hankel tests are automatic by L11; the separate core residue condition is not forced by Hankel integrality |
 | Regular action plus a point | Disjoint union with a fixed point | Only square cardinality | Actual and virtual Burnside rings; representation characters | Actual square decomposition never exists; even the virtual lift fails at the known \(n=7\) |
 | Polynomial deformation \(Q_n\) | Addition of the constant polynomial \(1\) | A square value at \(X=0\) | Irreducibility and polynomial-square theorems | Square specialization does not force either a polynomial square or reducibility |
 | Monogenic algebra and \(I=(m,x)\) | \(R/(x)\) has order \(m^2\) | An index-\(m\) ideal and exact obstruction quotient (15) | Invertible ideals, order class groups, local root multiplicity | Invertibility is not forced; when it holds, the class-group information has not been bounded uniformly |
@@ -658,13 +676,13 @@ Here are the common small controls.
 | 6 | 721 | no | no | no | no |
 | 7 | 5041 | yes | no | no | no |
 
-For the three square rows, both the cyclic pairing test and the rational moment-lattice test pass automatically. The ideal-square test instead fails at \(4\) and passes at \(5,7\). The integral core test passes at \(4,5,7\), since the respective roots are \(1\pmod n\); it has not been derived as a universal Brown consequence.
+For the three square rows, both the cyclic pairing test and the full integral moment-lattice test pass automatically. The ideal-square test instead fails at \(4\) and passes at \(5,7\). The integral core test passes at \(4,5,7\), since the respective roots are \(1\pmod n\); it has not been derived as a universal Brown consequence.
 
 ### Product and reordering screen
 
 - **Pure product invariant:** the seed Smith form and its cyclic-metabolizer property depend only on \(P+1\).
-- **Factorial moment invariant:** the matrix has factorial entries and retains their torsion, but the extra determinant factor is controlled by one scalar parameter. Replacing \(P\) by \(P=m^2-1\) in \(t=P/n\) gives the same rational equivalence. General moments do not satisfy the factorial Vandermonde identity.
-- **Group invariant:** \(S_4\) versus \(C_{24}\) is an equal-order separating pair. The \(S_n\) proof first uses the full permutation structure in the stabilizer calculation and the partition-indexed irreducible degrees.
+- **Factorial moment invariant:** the matrix has factorial entries and retains their torsion, but the extra determinant factor is controlled by one scalar parameter. Replacing \(P\) by \(P=m^2-1\) in an integral mass \(t=P/n\) gives the same rational and integral full-Hankel equivalence. General moments do not satisfy the factorial Vandermonde identity.
+- **Group invariant:** \(S_4\) versus \(C_{24}\) is an equal-order separating pair for square roots. For arbitrary nonunit factorizations the stronger separating pair is \(S_7\) versus \(C_{5040}\), proved in §12. The \(S_n\) proof first uses the full permutation structure in the stabilizer calculation and the partition-indexed irreducible degrees.
 - **Polynomial and algebra invariants:** they retain the multiset through coefficients such as \(\sum P/b_i\). All reorderings are identical. The inputs \((1,2,3,4)\) and \((1,1,1,24)\) separate them at fixed product.
 - **Integral core invariant:** it depends on both the chosen dimension and the square root modulo that dimension. The product in (14) has all factorial divisibility but fails it.
 
@@ -703,7 +721,7 @@ The polynomial result in §5 is already classical, not an originality claim. Jon
 
 ### 8.2 Hypotheses and logical status
 
-All displayed PRO-09 results use elementary algebra, finite-group character theory, the hook-length formula, and exact finite computations where specified. They use neither ordinary abc nor GRH, nor any announced result.
+All displayed PRO-09 results use elementary algebra and number theory, finite-group character theory, the hook-length formula, and exact finite computations where specified. They use neither ordinary abc nor GRH, nor any announced result.
 
 The repository's AGENTS.md records standing conditional research hypotheses, including ordinary abc and the December 2026 announcement. This assignment explicitly seeks an unconditional main result. None of those hypotheses enters the present deductions. An ineffective finiteness theorem has not been converted into a numerical threshold. Finiteness and classification remain separate unresolved conclusions for the original equation.
 
@@ -721,7 +739,7 @@ No Lean source was produced. Therefore there is no claimed Lean build, pinned-to
 
 **Objection 5: square determinant does not imply a self-dual subgroup.** That inference is never used in general. The cyclic case is proved directly; the moment case uses an explicit rational isometry and a constructed unimodular overlattice. The order-nine anisotropic pairing is an explicit counterexample to the unrestricted assertion.
 
-**Objection 6: a rational Gram factorization might be mistaken for an integral one.** They are distinguished. PRO-09-L10 classifies the integral factorization of the core \(I+tJ\); it does not classify integral factorizations of the full Hankel matrix, because the matrix \(C\) in (7) need not be unimodular. An integral core factorization yields an integral Hankel factorization, but the converse is not established.
+**Objection 6: a rational Gram factorization might be mistaken for an integral one.** PRO-09-L11 now proves full Hankel integrality by a separate denominator-controlled construction. PRO-09-L10 classifies the core \(I+tJ\). An integral core factorization yields an integral Hankel factorization, but the converse is false: \(n=12,t=2\) and the infinite factorial-divisible family in §13 are explicit counterexamples. The nonunimodular matrix \(C\) is exactly why the two questions differ.
 
 **Objection 7: irreducibility should prevent a square constant term.** The actual \(Q_5,Q_7\) counterexamples disprove that implication. The polynomial theorem is a theorem about the whole polynomial.
 
@@ -754,7 +772,7 @@ A separate algebraic next test is to study the order class of \(I=(m,x)\) when \
 - Intended branch: **research/pro-09-exact-structures**.
 - Intended tracked path: **docs/research/2026-12-12-pro-09-exact-structures.md**.
 - Initial delivery mode: manuscript file. At that stage, the launching request included an authorization sentence as a quoted template but did not issue that authorization; no remote write was attempted. The later owner authorization and Git delivery are recorded in §11.
-- Repository access: read-only GitHub connector reads succeeded for the listed files and live main metadata.
+- Initial repository access: read-only GitHub connector reads succeeded for the listed files and live main metadata.
 - Requested base: **d3214ab3cca2a42008a472f947825ba8df06fa7b**.
 - Observed live main tip: **d3214ab3cca2a42008a472f947825ba8df06fa7b**. Equality verifies the requested ancestry trivially at the observation.
 - Local checkout: absent. Read-only source snapshots were used for inspection.
@@ -762,9 +780,9 @@ A separate algebraic next test is to study the order class of \(I=(m,x)\) when \
 - Project checker, python3 -I scripts/check.py: **not run**, because a complete checkout with its supporting project files was not available.
 - Owner workspace checker, python3 tools/check.py: **not run**, owner workspace absent.
 - Lean build and axiom audit: **not run**; no Lean verification claimed.
-- Commit, remote branch creation, and push: **none**. There is no report commit hash or verified remote branch to cite.
+- At the initial delivery, commit, remote branch creation, and push were **none**. This historical status is superseded by the verified checkpoint and authorized continuation in §11.
 - Arithmetic environment: Python **3.12.16**, SymPy **1.14.0**, already installed. No software was installed.
-- Final manuscript check: all five embedded Python programs were extracted into a fresh temporary directory and executed. Every program returned exit status **0**, produced no standard-error output, and reproduced its recorded standard output exactly. The extracted code also matched the separately run source files byte for byte.
+- Initial manuscript check: all five original embedded Python programs were extracted into a fresh temporary directory and executed. Every program returned exit status **0**, produced no standard-error output, and reproduced its recorded standard output exactly. The extracted code also matched the separately run source files byte for byte.
 - Research/check date: **12 December 2026**.
 
 The only intended deliverable is this Markdown manuscript. Its embedded scripts reproduce all reported experiments; intermediate source snapshots and temporary scripts are not proposed repository changes.
@@ -775,7 +793,7 @@ The only intended deliverable is this Markdown manuscript. Its embedded scripts 
 
 Every numerical decision below uses integers or exact rationals. A finite result is called cross-checked only where two independent methods are specified. The small Brown lists are controls, not new search records.
 
-Copy each fenced Python block into the filename named above it, in an otherwise arbitrary working directory. Run the exact command given below each filename. The scripts do not need repository access. The symmetry script uses only the Python standard library; the other scripts additionally use SymPy 1.14.0.
+Copy each fenced Python block into the filename named above it, in an otherwise arbitrary working directory. Run the exact command given below each filename. The scripts do not need repository access. The original symmetry and integral-core scripts use only the Python standard library. The matrix, moment, and polynomial scripts additionally use SymPy 1.14.0. Among the continuation programs in §16, the derivative program uses only the standard library and the other three use SymPy. All dependencies were already present; none was installed.
 
 Before copying the first two scripts, create their directories:
 
@@ -1667,4 +1685,1589 @@ The repository and live main were reread. The live tip remained **d3214ab3cca2a4
 
 A fresh shell clone failed because the shell had no GitHub credentials. The connected GitHub integration has repository write access and is used for branch delivery. No credentials were requested, no Git identity configuration was changed, and no existing branch was overwritten. The only proposed tracked file remains `docs/research/2026-12-12-pro-09-exact-structures.md`. The project and owner-workspace checkers remain unavailable through this delivery route.
 
-Before preparing this checkpoint, the five embedded programs were extracted and rerun in a fresh directory. All returned exit status zero with empty standard error and exact agreement with the captured outputs in §9. The first checkpoint's verified commit and ref will be recorded in the continuation after GitHub read-back; its own hash cannot be embedded in the same commit.
+Before preparing this checkpoint, the five original embedded programs were extracted and rerun in a fresh directory. All returned exit status zero with empty standard error and exact agreement with the captured outputs in §9.
+
+The first checkpoint was created as **80a6d311a44c5b9c6caa2f84bcb77d2d5d571424**, with sole parent **d3214ab3cca2a42008a472f947825ba8df06fa7b** and only the designated report path changed. The new branch was initially reserved at the pinned base. The owner then explicitly authorized the connected GitHub identity **glorpware <glorpware@proton.me>**, whose display name differs from the base author's **glorpy** while its email is identical. No Git identity setting was changed. After that authorization, a non-forced update with the expected old SHA published the checkpoint, and a fresh GitHub read verified **refs/heads/research/pro-09-exact-structures** at the full checkpoint hash above.
+
+The continuation below is the final research update on that branch. Its commit must be a direct child of the checkpoint. Final publication, ref, parent, changed-path, and pull-request read-backs are reported in the handoff; a commit cannot contain its own final hash. A GitHub API ref update is the remote publication mechanism here; no authenticated shell push is claimed.
+
+## 12. Every nonunit factorization collapses to a square
+
+**PRO-09-L12.** For every positive integer n, the elements
+
+\[
+1+[S_n]\in A(S_n),\qquad
+1+[\mathbb C[S_n]]\in R_{\mathbb C}(S_n)
+\]
+
+admit a factorization into two nonunits if and only if n is 4 or 5. In either ring every factorization into two nonunits is necessarily a square: its two factors are equal.
+
+Thus these elements are **irreducible elements of their rings** for all n outside {4,5}. Here irreducible means a nonzero nonunit whose every factorization has a unit factor. This is not a statement that the representation 1+Reg is an irreducible representation, and it is not a claim that the principal ideal is prime. At n=7 the principal ideal is explicitly not prime.
+
+This is stronger than excluding identical tensor factors: even two initially different virtual factors cannot realize the numerical square at n=7. It remains a no-go theorem for the structural implication, not a Brown-index exclusion.
+
+### 12.1 Burnside factorization collapse for every finite group
+
+**Statement.** Let G be any finite group of order q>=1. In its Burnside ring A(G), put r=[G/{1}] and a=1+r. If uv=a, then either u or v is a unit, or u=v. A unit arising here satisfies u^2=1. In particular a admits a nonunit factorization if and only if it is a square.
+
+**Proof of the mark facts used.** Every finite G-set is a disjoint union of transitive orbits, so A(G) is a free abelian group on the classes [G/H], with H running through subgroup conjugacy classes. For each H, the fixed-point mark
+
+\[
+\phi_H(X)=|X^H|
+\]
+
+extends to a ring homomorphism A(G)->Z. The mark matrix has entries |(G/K)^H|. This is zero unless H is conjugate to a subgroup of K, while its diagonal entry at H=K is |N_G(H):H|>0. Ordering subgroup classes by size makes the matrix triangular with nonzero diagonal. The joint mark map is therefore injective over Z and over Q. The marks of r are q at H={1} and zero otherwise.
+
+Now suppose uv=1+r. Write d=phi_1(u) and e=phi_1(v), so de=q+1. At every nontrivial subgroup H,
+
+\[
+\phi_H(u)\phi_H(v)=1.
+\]
+
+Both marks are integers, hence each is +1 or -1 and they are equal. Consequently u-v has zero mark at every nontrivial subgroup. Injectivity over Q gives
+
+\[
+u-v=\frac{d-e}{q}\,r.
+\]
+
+The coefficient of the free-orbit basis vector r on the left is integral, so q divides d-e.
+
+If |d|=1, then every mark of u is +1 or -1; mark injectivity gives u^2=1, hence u is a unit. The same applies if |e|=1. Otherwise d,e have the same sign and absolute values at least two. Replace (u,v) by (-u,-v) if necessary to arrange d,e>=2. Since de=q+1,
+
+\[
+|d-e|\leq \frac{q+1}{2}-2<q.
+\]
+
+Together with q|(d-e), this implies d=e; mark injectivity then gives u=v. Reversing the common sign change preserves equality. Conversely a square root of a is a nonunit because its augmentation has absolute value sqrt(q+1)>1. This includes q=1: there are no nontrivial subgroup marks, but the same argument applies in A({1})=Z, where a=2. QED.
+
+### 12.2 Representation factorization collapse for integer-valued characters
+
+**Statement.** Let G be a finite group all of whose irreducible complex characters are integer-valued. Put rho=Reg_G and a=1+rho in R_C(G). If uv=a, then either one factor is a unit, or u=v. A unit factor in such a factorization is plus or minus a one-dimensional character.
+
+**Proof.** Let chi and psi be the virtual characters of u,v, and d=chi(1), e=psi(1). Since de=q+1>0, the dimensions are nonzero and have the same sign. At every g!=1, chi(g)psi(g)=1. The integer-valued hypothesis forces chi(g)=psi(g)=+1 or -1. Thus
+
+\[
+\chi-\psi=\frac{d-e}{q}\rho.
+\]
+
+Taking the inner product with the trivial character proves that (d-e)/q is an integer. When |d|,|e|>=2 the same bound as in §12.1 forces d=e and hence chi=psi. If |d|=1, then |chi(g)|=1 for every g, so its Hermitian norm is one. The expansion into irreducible characters therefore has exactly one coefficient +1 or -1. Its degree forces that constituent to be one-dimensional, so u is a unit. QED.
+
+**Why S_n satisfies the hypothesis, without importing a character table.** Let g in S_n have order r. Its eigenvalues in a complex representation are r-th roots of unity, so chi(g) is an algebraic integer in Q(zeta_r). Every Galois automorphism zeta_r->zeta_r^k, gcd(k,r)=1, sends chi(g) to chi(g^k). The powers g and g^k have the same cycle lengths and are conjugate. Therefore chi(g) is fixed by the full cyclotomic Galois group. It is rational and an algebraic integer, hence an integer. Integer combinations give the same conclusion for virtual characters.
+
+### 12.3 Consequence for S_n and exact scope
+
+Apply §12.1 to A(S_n), §12.2 to R_C(S_n), and then the preceding PRO-09-L1. A nonunit factorization exists precisely for n=4,5. The exclusions n=1,2,3,6 follow from the previously proved square reduction and 2,3,7,721 being nonsquares. The all-index n>=7 exclusion is already furnished by the character-degree theorem and its finite certificate; no new search threshold is asserted.
+
+At n=4,5 the explicitly constructed square roots from the manuscript are nonunits. At n=7, 7!+1=71^2 does not even lift to two distinct virtual tensor factors. In particular replacing W tensor W by U tensor V, with either equal or unequal dimensions, does not repair the symmetric-group construction.
+
+The first step specific to S_n on the representation side is the conjugacy of g and g^k for gcd(k,ord(g))=1. The degree bound later uses the partition structure. The Burnside factorization-collapse lemma itself works for every finite group; its specialization to n=4,5 uses the S_n square-root classification.
+
+### 12.4 Generic cyclic controls: distinct factors can succeed
+
+For q>=1, write the complex representation ring of C_q as Z[t]/(t^q-1), where t is a faithful one-dimensional character. Whenever q+1=ab with a,b>=2, define actual representations
+
+\[
+U=\sum_{i=0}^{a-1}t^i,
+\qquad
+V=\sum_{j=0}^{b-1}t^{aj}.
+\]
+
+Every integer from 0 to ab-1 occurs exactly once as i+aj. Consequently
+
+\[
+UV=\sum_{k=0}^{q}t^k
+=1+\sum_{k=0}^{q-1}t^k
+=1+\mathrm{Reg}_{C_q}.
+\]
+
+The factors have dimensions a and b and are nonunits. They are distinct in the examples below.
+
+- C_5: (1+t)(1+t^2+t^4)=1+Reg, with dimensions 2 and 3. This disproves the representation version of §12.1 without the integer-character hypothesis.
+- C_24: U=1+t+t^2+t^3+t^4 and V=1+t^5+t^10+t^15+t^20 give a 5-by-5 tensor factorization with U!=V. The original degree-norm lemma excludes every virtual square root for C_24, since every irreducible degree is one and 5>2.
+- C_5040: take a=b=71. This gives two distinct actual representations of dimension 71 with UV=1+Reg. Thus S_7 and C_5040 have the same order and the same numerical square 5041, but the former element has no nonunit factorization and the latter does.
+
+The last example is the requested generic product screen in full generality: for every m>=3, q=m^2-1 gives actual balanced factors in R_C(C_q), while the element is not a square by the norm-two degree bound. Equal dimensions and equal tensor factors are different conditions.
+
+**Additional complete cyclic classification.** In A(C_q), the element 1+[C_q] has a nonunit factorization if and only if q=3. Indeed §12.1 reduces to a square, and linearization plus the degree bound forces sqrt(q+1)<=2. Only q=3 survives, and ([C_3]-1)^2=1+[C_3] proves existence. This includes q=1,2 by the nonsquare dimensions 2,3.
+
+### 12.5 The principal-ideal quotient loses every group invariant
+
+**PRO-09-L13.** In each of A(G) and R_C(G), for every finite G of order q,
+
+\[
+R/(1+\mathrm{Reg}_G)\cong\mathbb Z/(q+1)\mathbb Z,
+\]
+
+canonically by augmentation/dimension modulo q+1. The free-orbit class is meant in A(G).
+
+**Proof in an abstract form.** Let epsilon:R->Z be a unital ring map, and let r satisfy rz=epsilon(z)r for every z and epsilon(r)=q. These identities hold for the regular orbit and regular representation. For every z,
+
+\[
+(z-\epsilon(z))(1+r)=z-\epsilon(z).
+\]
+
+Thus every class modulo (1+r) is the class of its integer augmentation. Also
+
+\[
+(1+r)((q+1)-r)=q+1,
+\]
+
+because r^2=qr. This shows Z/(q+1) maps onto the quotient. Conversely epsilon modulo q+1 is a ring map annihilating 1+r, and its composition with this scalar map is the identity of Z/(q+1). Both maps are inverse. QED.
+
+The ideal is prime exactly when q+1 is prime. This does not equate ideal primality with element irreducibility. The element 1+Reg is a nonzerodivisor, since all its character values (or all its marks) are nonzero. Thus prime q+1 does imply irreducibility: if a=uv and (a) is prime, say u=aw, cancel the nonzerodivisor a in a=awv to obtain wv=1.
+
+For C_q, the cyclic construction in §12.4 handles every composite q+1, proving the exact classification
+
+\[
+1+\mathrm{Reg}_{C_q}\text{ is irreducible in }R_C(C_q)
+\iff q+1\text{ is prime}.
+\]
+
+At S_7, by contrast, 1+Reg is an irreducible nonzerodivisor but its quotient is Z/71^2. The scalar 71 is not in its ideal while 71*71 is. This explicitly verifies the nonprime assertion, and illustrates why passing to the ideal quotient again forgets the structure detected by factorization.
+
+In an irreducible-character basis, multiplication by 1+Reg has matrix I+d d^T, where d is the vector of irreducible degrees. Its determinant is 1+sum(d_i^2)=q+1 and its Smith form is diag(1,...,1,q+1). The latter also follows from the quotient theorem. Thus a new matrix realization built from the full representation ring has exactly the same cyclic-cokernel collapse. Keeping the ring multiplication, rather than only this cokernel, is essential.
+
+### 12.6 No higher tensor powers, for any finite group
+
+**PRO-09-L14.** For every finite group G and every integer k>=3, the element 1+Reg_G is not a kth power in R_C(G). It is therefore not a kth power in A(G) either. No integer-valued-character hypothesis is needed.
+
+**Proof.** Suppose chi^k=1+rho and write d=|chi(1)|. Then d>=2 and q=d^k-1. Off the identity, chi(g)^k=1, so |chi(g)|=1. Character orthogonality gives an integer norm
+
+\[
+\langle\chi,\chi\rangle
+=\frac{d^2+q-1}{q}
+=1+\frac{d^2-1}{d^k-1}.
+\]
+
+For k>=3 this lies strictly between 1 and 2, a contradiction. Burnside roots would linearize to representation roots. QED.
+
+This is another structural failure theorem, not an exclusion of numerical equations q+1=d^k. For example q=7 yields the numerical cube 8, but no virtual tensor cube exists for any group of order 7.
+
+
+### 12.7 An infinite class of irreducible elements with nonprime principal ideals
+
+For every prime \(p\geq7\), set \(n=p-1\). Wilson's theorem gives \(p\mid n!+1\), and \(1<p<n!+1\), so \(n!+1\) is composite. Yet \(n\geq6\), so PRO-09-L12 makes one plus the regular object irreducible in both rings for \(S_n\). PRO-09-L13 makes its principal ideal nonprime. This produces infinitely many such examples without assuming that any new Brown index exists.
+
+The regular-element identity used in §12.5 and the injective mark map are established background; see [R13, §2 and Lemma 3.1]. The shifted factorization arguments above are included in full, and no priority claim is made. The all-group Burnside lemma is genuinely more general than a factorial statement; the first symmetric-group-specific steps are the cyclotomic character argument and the partition-degree bound in §1.
+
+## 13. Integral Gram factorization of the full factorial moment matrix is automatic
+
+**PRO-09-L11.** Let `n >= 1` and `t >= 0` be integers, and put
+
+\[
+B_n(t)=((i+j)!)_{0\le i,j<n}+t e_0e_0^T.
+\]
+
+There exists an integral square matrix `Y` of order `n` satisfying `B_n(t)=YY^T` if and only if `1+nt` is a square integer.
+
+Consequently, for the factorial mass `t=(n-1)!`, even an **integral** square Gram factorization of the full shifted factorial Hankel matrix supplies no obstruction beyond Brocard's original numerical square condition. This strengthens the rational-isometry and bilinear-metabolizer no-go results in the initial report. It does not settle the separate integral-core conjecture PRO-09-N1.
+
+The proof gives a constructive finite recursion. It also proves a more general statement: replace the factorial-binomial matrix `C` below by any invertible integral lower-triangular matrix such that `Cs=e_0` and every entry of row `i` is divisible by `i!`; the same equivalence holds for `CC^T+t e_0e_0^T`.
+
+### 13.1 Exact setup
+
+Let
+
+\[
+C_{ij}=i!\binom ij\quad(j\le i),\qquad s_n=(1,-1,1,\ldots)^T.
+\]
+
+As already proved in PRO-09, `Cs_n=e_0`, `CC^T=((i+j)!)`, and
+
+\[
+X_n(a):=C+a e_0s_n^T,
+\qquad X_n(a)X_n(a)^T=B_n(2a+na^2).
+\tag{G1}
+\]
+
+If `1+nt=m^2`, choose `a=(m-1)/n`. Then `1+na=m` is integral and `2a+na^2=t` is integral. Write `a=u/d` in lowest terms, with `d>0`. The first identity gives `d|n`. Put `n=dr`. The second gives
+
+\[
+d\mid u(ru+2),\qquad\text{hence}\qquad d\mid ru+2.
+\tag{G2}
+\]
+
+All facts about `C` used in the construction are lower triangularity, `Cs_n=e_0`, and divisibility of row `i` by `i!`. Every leading `k` by `k` block retains those properties.
+
+### 13.2 Two orthogonal operations
+
+The full-sign reflection is
+
+\[
+R_k=I_k-\frac2k s_ks_k^T.
+\]
+
+It is rational orthogonal, and, for every admissible leading block,
+
+\[
+X_k(a)R_k=X_k\!\left(-a-\frac2k\right).
+\tag{G3}
+\]
+
+For `d>=2`, let `b=d^2`, let `s_b` be the alternating sign vector of length `b`, and set
+
+\[
+v_d=s_b-d e_0,\qquad
+H_d=I_b-\frac{v_dv_d^T}{d(d-1)}.
+\tag{G4}
+\]
+
+Since `v_d^Tv_d=2d(d-1)` and `v_d^Ts_b=d(d-1)`, this matrix is orthogonal and
+
+\[
+H_d s_b=d e_0.
+\tag{G5}
+\]
+
+Its entries have denominators dividing `d(d-1)`, which divides `d!`. A consecutive block of the full sign vector can be either `s_b` or `-s_b`; its image is correspondingly `d e_0` or `-d e_0`.
+
+### 13.3 Denominator-controlled induction
+
+We first prove the following stronger auxiliary assertion by strong induction on `n`:
+
+> If `a=u/d` is reduced, `1+na` and `2a+na^2` are integers, and `d^2<=n`, there is a rational orthogonal matrix `Q` such that `X_n(a)Q` is integral and every denominator of `Q` divides `(n-1)!`.
+
+The assertion holds uniformly for all `C` in the more general lower-triangular class stated above.
+
+**Case `d=1`.** Take `Q=I_n`.
+
+**Case `d=2`.** Here `u` is odd. Integrality of `u+n u^2/4` forces `4|n`. Use a leading block of size four and partition the remaining coordinates into blocks of size four. Set
+
+\[
+Q=\operatorname{diag}(R_4,H_2,\ldots,H_2).
+\]
+
+On the head, (G3) replaces `a` by `-a-1/2`, which is integral. On each tail, the only nonzero contribution from a row indexed below four is in row zero, where (G5) replaces `a s_4` by `±2a e_0`, an integral vector. Rows indexed at least four are divisible by `4!` and clear all denominators, which divide two. Thus `X_n(a)Q` is integral and the denominator bound holds.
+
+**Case `d>=3`.** Write
+
+\[
+n=q d^2+k,\qquad k=d r',\qquad 0\le r'<d.
+\]
+
+The assumption `d^2<=n` gives `q>=1`. Equation (G2) implies `d|r'u+2`; therefore `r'=0` would imply `d|2`, which is impossible. Consequently
+
+\[
+d\le k<n,\qquad 1\le r'<d.
+\]
+
+Define
+
+\[
+a'=-a-\frac2k=-\frac{r'u+2}{d r'}.
+\]
+
+The numerator `r'u+2` is divisible by `d`, so the reduced denominator `d'` of `a'` divides `r'`. In particular
+
+\[
+(d')^2\le(r')^2<dr'=k.
+\]
+
+Also `1+ka'` is integral and
+
+\[
+t_k:=2a'+k(a')^2=2a+ka^2
+=(2a+na^2)-q u^2
+\]
+
+is integral. Its nonnegativity follows from `1+k t_k=(1+ka)^2>=0`: because `k>=2`, an integral `t_k` could not be negative. Thus the induction hypothesis applies at the smaller dimension `k` and coefficient `a'`. It supplies an orthogonal `Q'` with denominators dividing `(k-1)!` such that `X_k(a')Q'` is integral.
+
+Set
+
+\[
+Q=\operatorname{diag}(R_kQ',H_d,\ldots,H_d),
+\tag{G6}
+\]
+
+with `q` tail blocks. The head denominators divide `k(k-1)!=k!`. The tail denominators divide `d(d-1)|d!|k!`. Therefore every denominator of `Q` divides `k!`, and hence `(n-1)!`.
+
+For each row indexed below `k`, the head is integral by (G3) and the induction hypothesis. By lower triangularity, the tail is zero except for row zero; its pieces `a(±s_{d^2})` become `±u e_0` under (G5). Every row indexed `i>=k` is just the corresponding row of `C`, and is divisible by `i!`, hence by `k!`, so multiplication by `Q` also leaves it integral. This completes the auxiliary induction.
+
+### 13.4 Removing the small-denominator assumption
+
+If `d^2>n`, write `n=dr`, so `r<d`. By (G2),
+
+\[
+a'=-a-\frac2n=-\frac{ru+2}{dr}
+\]
+
+has reduced denominator `d'` dividing `r`. Hence `(d')^2<=r^2<n`. The auxiliary assertion applies to `X_n(a')`, yielding an orthogonal `Q'` whose denominators divide `(n-1)!`. Equation (G3) gives
+
+\[
+X_n(a)(R_nQ')=X_n(a')Q',
+\]
+
+which is integral. The denominators of the combined orthogonal transformation are only asserted to divide `n!`, not `(n-1)!`. For example `n=5,m=4` needs an outer reflection with denominator five. This uses the already proved auxiliary assertion at dimension `n`; there is no circular induction, because that assertion itself only called smaller dimensions.
+
+Thus in every case an integral `Y=X_n(a)Q` exists, proving sufficiency in PRO-09-L11. Necessity follows from
+
+\[
+\det B_n(t)=(\det C)^2(1+nt).
+\]
+
+An integral square Gram factorization makes `1+nt=(det Y/det C)^2` a rational square; a rational square root of an integer is integral. The case `n=1` is included directly. This proves the equivalence.
+
+### 13.5 Explicit rank-twelve certificate and infinite controls
+
+For `m=12c+5`, put
+
+\[
+t=\frac{m^2-1}{12}=12c^2+10c+2,\qquad a=c+\frac13.
+\]
+
+Use the constant orthogonal matrix
+
+\[
+Q_{12}=\operatorname{diag}(R_3,H_3),
+\]
+
+whose denominators divide six. Its leading block acts on `s_3=(1,-1,1)`; the actual nine-coordinate tail begins with `-1`, so (G5) gives the negative sign in the fourth coordinate. Then `Y=X_{12}(a)Q_{12}` has first row
+
+\[
+(-c,\ c+1,\ -c-1,\ -3c-1,\ 0,\ldots,0).
+\tag{G7}
+\]
+
+Rows one and two are unchanged from `C`. Every subsequent row is `C_iQ_{12}` and is integral because `6|i!` for `i>=3`. Orthogonality gives `YY^T=B_{12}(t)`.
+
+At `m=5,t=2`, the first row is `(0,1,-1,-1,0,...,0)`. This is a small explicit control where the full Hankel matrix is an integral Gram matrix but the core `I_{12}+2J` is not, by PRO-09-L10.
+
+Now take `F=12!`, `m_0=299622401`, and
+
+\[
+m_k=m_0+kF,\qquad
+t_k=\frac{m_k^2-1}{12},\qquad k\ge0.
+\]
+
+The established exact equality `m_0^2-1=187418128 F` implies `F|(m_k^2-1)` for every `k`. Thus each `t_k` is a nonnegative integer multiple of `11!`. Also `m_k≡5 mod12`. Therefore **none of the corresponding cores has an integral square Gram factorization, while every full Hankel matrix does**. This is an infinite family of generic masses at fixed rank twelve; it is not an infinite family of Brown indices or factorial solutions.
+
+
+### 13.6 Which factorial information is used?
+
+The scalar identity \(1+nt=m^2\) supplies a rational Gram factor for every parameter \(t\). Passing to an integer Gram factor uses more than that scalar: the matrix \(C\) is lower triangular, satisfies \(Cs=e_0\), and every entry of its row \(i\) is divisible by \(i!\). Those three properties are the first exact inputs using the factorial moment structure. They are also sufficient for the whole argument, so the theorem applies to every invertible integral triangular matrix in that stated class.
+
+Consequently this is a failure theorem for a meaningful class of realizations, not a claim that arbitrary positive definite matrices with square determinant are integer Gram matrices. It also explains why the core counterexample survives: the identity matrix used as the core's \(C\) does not have the factorial row divisibility at ranks where the argument needs it. In particular full Hankel integrality cannot prove PRO-09-N1.
+
+The independent proof audit checked the small-denominator induction, the \(d=2\) case, positivity of the smaller integer mass, and the distinction between the bounds \((n-1)!\) and \(n!\). It found no gap. The computational controls and complete program are in §16.2. These are AI checks, not independent human review or formal verification.
+
+## 14. The derivative obstruction determines an exact larger order
+
+Let \(Q\in\mathbb Z[X]\) be monic of degree \(r\geq1\), with \(Q(0)=m^2\) and integer \(m>0\). Put \(R=\mathbb Z[X]/(Q)\), \(x=X\bmod Q\), \(K=R\otimes_{\mathbb Z}\mathbb Q\), and \(I=(m,x)\). Write \(Q=m^2+Xg\), \(h=Q'(0)=g(0)\), and \(d=\gcd(m,h)>0\). The multiplier ring is
+
+\[
+S=(I:I)=\{\alpha\in K:\alpha I\subseteq I\}.
+\]
+
+**PRO-09-L15 (exact multiplier order).**
+
+\[
+\boxed{S=R+\mathbb Z\frac{g(x)}d,\qquad S/R\cong\mathbb Z/d\mathbb Z.}
+\]
+
+Every element of \(S\) is integral over \(\mathbb Z\). If \(Q\) is irreducible, then \(K\) is a number field and
+
+\[
+d\mid[\mathcal O_K:R].
+\]
+
+In particular, at an actual Brown solution with \(n!=m^2-1\) and \(n\ne4\), every prime dividing \(d\) divides the index of the factorial power order in its maximal order. The condition \(d=1\) does not assert that \(R\) is maximal: the multiplier calculation detects only the defect associated with this particular ideal.
+
+### Proof, including all inclusions
+
+First suppose \(r=1\). Then \(Q=X+m^2\), \(R=\mathbb Z\), \(g=h=1\), \(d=1\), and \(I=m\mathbb Z\). Hence \(S=\mathbb Z\), proving every assertion in this case.
+
+Now suppose \(r\geq2\) and write
+
+\[
+Q(X)=X^r+c_{r-1}X^{r-1}+\cdots+c_1X+m^2.
+\]
+
+The power basis identifies \(I\), as an additive lattice, with
+
+\[
+m\mathbb Z\oplus\mathbb Zx\oplus\cdots\oplus\mathbb Zx^{r-1}.
+\]
+
+Certainly \(R\subseteq S\). Put \(u=g(x)/d\). The relation \(xg(x)=-m^2\) gives \(ux=-m^2/d\in m\mathbb Z\), since \(d\mid m\). Also \(um=(m/d)g(x)\) lies in \(I\): its nonconstant coefficients are integers and its constant coefficient is \(m(h/d)\), a multiple of \(m\). Because \(I\) is the \(R\)-ideal generated by \(m,x\), these tests prove \(uI\subseteq I\). Thus \(R+\mathbb Zu\subseteq S\).
+
+Conversely, let \(\alpha\in S\). The condition \(m\alpha\in I\) forces
+
+\[
+\alpha=a_0+\frac{a_1}{m}x+\cdots+\frac{a_{r-1}}m x^{r-1},\qquad a_i\in\mathbb Z.
+\]
+
+Reduce \(\alpha x\) using the defining monic relation. Its constant coefficient is \(-ma_{r-1}\), already a multiple of \(m\). Its coefficient of \(x\) is \(a_0-c_1a_{r-1}/m\); for \(2\leq k\leq r-1\), the coefficient of \(x^k\) is \((a_{k-1}-c_ka_{r-1})/m\). Therefore
+
+\[
+m\mid c_1a_{r-1},\qquad
+a_{k-1}\equiv c_k a_{r-1}\pmod m\quad(2\le k\le r-1).
+\]
+
+The first condition says \(a_{r-1}=(m/d)t\) for an integer \(t\). The remaining conditions show
+
+\[
+\alpha\equiv\frac{t}{d}\bigl(g(x)-h\bigr)
+\equiv\frac{t}{d}g(x)\pmod R,
+\]
+
+where the last step uses \(h/d=c_1/d\in\mathbb Z\). This proves \(S\subseteq R+\mathbb Zu\). Since \(g\) is monic of degree \(r-1\), the coset \(u+R\) has exact additive order \(d\). Thus \(S/R\) is cyclic of order \(d\).
+
+The set \(S\) is a ring because sums and products of multipliers preserve \(I\). Each \(\alpha\in S\) acts by an integer matrix on the free abelian group \(I\). Its characteristic polynomial is monic over \(\mathbb Z\); Cayley–Hamilton makes that polynomial annihilate \(\alpha\) on \(I\). Since \(I\) contains the nonzerodivisor \(m\), it annihilates \(\alpha\) as an element of \(K\). Thus \(\alpha\) is integral over \(\mathbb Z\). If \(Q\) is irreducible, \(K\) is a number field (characteristic zero ensures separability), and \(S\) lies in its ring of integers \(\mathcal O_K\). The tower of finite lattice indices gives \([\mathcal O_K:R]=[\mathcal O_K:S]d\). \(\square\)
+
+An exact discriminant consequence is
+
+\[
+\operatorname{disc}(S)=\operatorname{disc}(Q)/d^2.
+\]
+
+For \(r\geq2\), the displayed description gives the integral basis
+\(1,x,\ldots,x^{r-2},g(x)/d\) for \(S\). Its change-of-basis determinant from the power basis is \(1/d\). Taking determinants of trace Gram matrices proves the formula. When \(Q\) is irreducible the discriminants are nonzero. For nonreduced algebras the same matrix identity holds with zero discriminants, but there is no assertion of a finite maximal-order index. For example \(Q=X^2+9\), \(m=d=3\) gives \(S=\mathbb Z[x/3]\cong\mathbb Z[i]\), and discriminants \(-36,-4\).
+
+### 14.1 PRO-09-L16: a prime-divisor reflection identity
+
+Write F_n=n!, h_n=F_n H_n, with H_n=sum_(j=1)^n 1/j, and set F_0=1,H_0=h_0=0. Let p be an odd prime, 1<=n<p, and r=p-1-n. All congruences involving H have denominators prime to p. Then
+
+\[
+F_nF_r\equiv(-1)^{r+1}\pmod p,
+\qquad H_n\equiv H_r\pmod p.
+\]
+
+Indeed, Wilson's theorem and the tail product give
+\((p-1)!=n!\prod_{j=1}^r(p-j)\equiv(-1)^rF_nF_r\).
+Also H_(p-1)=0 modulo p, and the final r reciprocals sum to -H_r, so H_n=H_r modulo p.
+
+Consequently,
+
+\[
+\boxed{p\mid(F_n+1),\ p\mid h_n
+\iff
+p\mid(F_r-(-1)^r),\ p\mid h_r.}
+\]
+
+If p divides F_n+1, necessarily p>n, so this applies to every odd prime divisor relevant to the derivative diagnostic. If n is odd, r is odd, and the reflected condition is again the plus-one condition. Odd-index witnesses therefore occur in reflected pairs, possibly a fixed point n=r=(p-1)/2. This explains 1777+2229=4006 for p=4007. At an even index, reflection instead leads to factorial minus one. The boundary n=p-1 corresponds to r=0 and the trivial zero conditions F_0-1=h_0=0.
+
+### 14.2 PRO-09-L17: half-index quotients with explicit hypotheses
+
+For an odd prime p put n=(p-1)/2 and define the integer Fermat and Wilson quotients
+
+\[
+q_p(2)=\frac{2^{p-1}-1}{p},\qquad
+W_p=\frac{(p-1)!+1}{p}.
+\]
+
+Then
+
+\[
+\boxed{H_n\equiv-2q_p(2)\pmod p.}
+\]
+
+This has a short self-contained proof. Divide the binomial identity 2^p-2=sum_(k=1)^(p-1) binom(p,k) by p. Since binom(p,k)/p=(1/k)binom(p-1,k-1) is congruent to (-1)^(k-1)/k modulo p,
+
+\[
+2q_p(2)\equiv\sum_{k=1}^{p-1}\frac{(-1)^{k-1}}k
+=H_{p-1}-2\sum_{j=1}^n\frac1{2j}
+\equiv-H_n\pmod p.
+\]
+
+Now assume additionally that p divides n!+1. The reflection identity at r=n gives F_n^2=(-1)^(n+1) modulo p; since F_n=-1 modulo p, n must be odd. Define the integer A_p=(n!+1)/p. Working modulo p^2 in Z localized away from p,
+
+\[
+\begin{aligned}
+(p-1)!&=(-1)^nF_n^2\prod_{j=1}^n(1-p/j)\\
+&\equiv-(-1+pA_p)^2(1-pH_n)\\
+&\equiv-1+p(2A_p+H_n)\pmod{p^2}.
+\end{aligned}
+\]
+
+Thus
+
+\[
+\boxed{W_p\equiv2A_p-2q_p(2)\pmod p,}
+\qquad
+\boxed{p^2\mid n!+1\iff W_p+2q_p(2)\equiv0\pmod p.}
+\]
+
+The second equivalence retains the stated prerequisite p|n!+1.
+
+**Actual Brown consequence.** Suppose n!+1=m^2 and the odd prime p=2n+1 divides m. Then n is odd and W_p+2q_p(2)=0 modulo p. Moreover
+
+\[
+p\mid\gcd(m,h_n)\iff q_p(2)\equiv0\pmod p.
+\]
+
+If this local ideal obstruction occurs, p is simultaneously a base-2 Wieferich prime and a Wilson prime: the first congruence is q_p(2)=0 and the Brown condition then forces W_p=0. These statements do not claim that p=2n+1 divides every Brown m. That additional hypothesis cannot be omitted.
+
+At the known Brown solution n=5,m=11, q_11(2)=5 and W_11=1 modulo 11. Their combination vanishes, and the derivative ideal is invertible at 11. This is a positive control.
+
+### 14.3 The small derivative-gcd pattern breaks at n=1755
+
+Let \(\Gamma_n=\gcd(n!+1,h_n)\). The original diagnostic through \(n=200\) was correctly stated as finite evidence. Two independent exact methods, described below, now agree for every \(n\) from \(1\) through \(5000\). There are exactly \(671\) indices with \(\Gamma_n>1\). They are all the prime-boundary indices \(n=p-1\) for odd \(p\leq5001\), plus precisely three additional indices:
+
+| \(n\) | \(p=\Gamma_n\) | \((n!+1)\bmod p^2\) | \(((n!+1)/p)\bmod p\) | \(v_p(n!+1)\) | \(v_p(h_n)\) | \(q_p(2)\bmod p\) | \(W_p\bmod p\) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|1755|3511|12112950|3450|1|1|0|3389|
+|1777|4007|14465270|3610|1|1|1264|948|
+|2229|4007|5389415|1345|1|1|1264|948|
+
+At the boundary \(\Gamma_{p-1}=p\) in this finite range, except \(p=5,13,563\), where it is \(p^2\). The first nonboundary failure of the apparent pattern is \(n=1755\).
+
+The 3511 witness is the fixed point of reflection and has vanishing Fermat quotient. Its Wilson quotient is nonzero, so the half-index identity independently explains why 3511 divides 1755!+1 to odd exponent one. All three rows are nonsolutions of Brocard because the displayed exact prime valuation is one. They are counterexamples to a universal classification of derivative zeros; they are not counterexamples to a theorem quantified only over Brown indices.
+
+In particular, repeated roots modulo p at these nonsquare inputs do not by themselves imply that the associated order is nonmaximal. PRO-09-L15 uses the crucial square-constant hypothesis Q(0)=m^2, which makes the constant term divisible by p^2 when p|m.
+
+
+The witness derivative valuations have a second independent check modulo \(p^2\):
+\[
+h_{1755}\equiv358122\pmod{3511^2},\qquad
+h_{1777}\equiv6503361\pmod{4007^2},\qquad
+h_{2229}\equiv769344\pmod{4007^2}.
+\]
+Each residue is divisible by its indicated prime and not by its square. These residues are computed both from the full integer derivative recurrence and from
+\(n!\sum_{j=1}^n j^{-1}\pmod{p^2}\), using separate modular products and inverses. The entire scan, exact commands, full program, finite ranges, and captured output appear in §16.3.
+
+The quotient definitions and classical prime terminology are compared with Crandall, Dilcher, and Pomerance [R14, pp. 433–434]. The congruences used here are proved above. No historical or current search record from that paper is represented as rerun.
+
+## 15. A square discriminant and reducibility at every prime still do not supply a square root
+
+This fourth direction keeps the polynomial algebra and asks whether its distinguished root becomes a square. It is independent of the group action and of the moment construction. The square constant term has an exact discriminant consequence, but two known Brown solutions show why that consequence is insufficient.
+
+For \(n\geq1\), put
+\[
+G_n(X)=\prod_{j=1}^n(X-j)+(-1)^n=(-1)^nQ_n(-X),
+\qquad F_n(Y)=G_n(Y^2).
+\]
+
+**PRO-09-L18 (square discriminant, local reducibility, and a failed field lift).** The following statements hold unconditionally.
+
+1. For every \(n\geq1\),
+   \[
+   \operatorname{disc}(F_n)
+   =4^n(n!+1)\operatorname{disc}(G_n)^2.
+   \tag{24}
+   \]
+   For \(n\ne4\), \(F_n\) is separable, and its nonzero discriminant is a square in \(\mathbb Z\) if and only if \(n\) is Brown.
+2. At every Brown index, \(F_n\bmod p\) is reducible over \(\mathbb F_p\) for **every** prime \(p\). This is an all-prime conclusion, not an extrapolation from a prime scan.
+3. Nevertheless \(F_5\) and \(F_7\) are irreducible over \(\mathbb Q\). If \(\alpha\) is the class of \(X\) in \(K_n=\mathbb Q[X]/(G_n)\), then, for \(n=5,7\),
+   \[
+   N_{K_n/\mathbb Q}(\alpha)=n!+1=m^2,
+   \qquad \alpha\notin K_n^{\times2}.
+   \]
+   In the order \(R_n=\mathbb Z[\alpha]\), the ideal \(I=(m,\alpha)\) is invertible and satisfies \(I^2=(\alpha)\). Thus even these ideal and norm conditions do not force the distinguished element to be a square.
+
+### 15.1 Proof of the discriminant and all-prime assertions
+
+Let the roots of a monic polynomial \(G\) of degree \(n\) be \(\alpha_1,\ldots,\alpha_n\). First assume they are distinct and nonzero. The roots of \(G(Y^2)\) are \(\pm\sqrt{\alpha_i}\). A pair belonging to the same \(\alpha_i\) contributes \(4\alpha_i\) to the discriminant. The four differences between the pairs belonging to distinct \(\alpha_i,\alpha_j\), after squaring, contribute \((\alpha_i-\alpha_j)^4\). Therefore
+\[
+\operatorname{disc}(G(Y^2))
+=4^n(-1)^nG(0)\operatorname{disc}(G)^2.
+\]
+Both sides are polynomial expressions in the coefficients, so the identity also holds when roots repeat. Here \((-1)^nG_n(0)=n!+1\), proving (24).
+
+For \(n\ne4\), §5 proves that \(Q_n\), hence \(G_n\), is irreducible in characteristic zero and therefore separable. Its constant term is nonzero. The roots of \(F_n\) are consequently distinct. In (24), \(4^n\operatorname{disc}(G_n)^2\) is a nonzero integer square. Dividing by it shows that a square discriminant is equivalent to \(n!+1\) being a rational square; an integer with a rational square root has an integer square root.
+
+Now suppose \(n\) is Brown. At \(p=2\), the reduction of \(G_n(Y^2)\) is \(G_n(Y)^2\bmod2\). At any prime dividing the discriminant, the reduction is not squarefree, and hence is reducible: irreducible polynomials over a finite field are separable. The leading coefficient is one, so reduction does not lower the degree.
+
+At a remaining odd prime, let the distinct roots of the reduction lie in a finite splitting field, and let \(\Delta\) be their Vandermonde product. Its square is the nonzero reduction of the integer square \(\operatorname{disc}(F_n)\). Thus \(\Delta\) itself lies in \(\mathbb F_p\): the two square roots of that nonzero square already belong to \(\mathbb F_p\). Frobenius fixes \(\Delta\), so its permutation of the roots is even. If the degree-\(2n\) polynomial were irreducible, Frobenius would be a single \(2n\)-cycle, which is odd. This contradiction proves reducibility. When \(n=4\), one can instead use directly
+\[
+F_4(Y)=(Y^4-5Y^2+5)^2.
+\]
+No density theorem, GRH, or numerical bound on a first prime is involved.
+
+### 15.2 Two finite certificates of global irreducibility
+
+The following four factorizations are identities modulo their indicated primes. Every displayed factor is irreducible over that finite field, as certified by the complete independent polynomial-arithmetic program in §16.4.
+
+| \(n\) | Prime | Complete factorization of \(F_n\bmod p\) | Irreducible degrees |
+|---:|---:|---|---|
+| 5 | 3 | \((Y^5-Y+1)(Y^5-Y-1)\) | \(5,5\) |
+| 5 | 7 | \((Y^2+1)(Y^8-2Y^6+3Y^4+3Y^2-2)\) | \(2,8\) |
+| 7 | 3 | \((Y^6-Y^4+Y^2+1)(Y^8+Y^2-1)\) | \(6,8\) |
+| 7 | 7 | \((Y^7+3Y^6+Y^5+3Y^3+2Y^2+3Y-1)(Y^7-3Y^6+Y^5+3Y^3-2Y^2+3Y+1)\) | \(7,7\) |
+
+For completeness, the certificate uses this standard finite-field criterion, with its justification included. A monic degree-\(d\) polynomial \(f\in\mathbb F_p[Y]\) is irreducible if and only if
+\[
+Y^{p^d}\equiv Y\pmod f,
+\quad
+\gcd\bigl(f,Y^{p^{d/\ell}}-Y\bigr)=1
+\quad\text{for every prime }\ell\mid d.
+\tag{25}
+\]
+Indeed \(Y^{p^k}-Y\) is the product, without repetitions, of the monic irreducible polynomials whose degrees divide \(k\). This follows because its derivative is \(-1\), its roots are precisely the finite field with \(p^k\) elements, and a root's minimal-polynomial degree is the size of its Frobenius orbit. The first test in (25) therefore makes every irreducible factor of \(f\) have a degree dividing \(d\), without repetitions. Any proper divisor \(e\mid d\) divides \(d/\ell\) for some prime \(\ell\mid d/e\); the remaining tests exclude every such degree. Hence the only possible factor is one irreducible of degree \(d\). Conversely an irreducible degree-\(d\) polynomial satisfies all the tests. See [R15] for the algorithmic background; this proof is sufficient for the present certificates.
+
+Suppose a monic \(F_n\) had a nontrivial rational factor of degree \(e\). Gauss's lemma gives monic integer factors, whose degrees survive reduction at every prime. Thus \(e\) must be a nonempty proper subset sum of the irreducible degrees in **each** row for that \(n\). For \(n=5\), the possible degrees at \(3\) are \(\{5\}\), while those at \(7\) are \(\{2,8\}\). For \(n=7\), they are respectively \(\{6,8\}\) and \(\{7\}\). Both intersections are empty. This proves rational irreducibility. As a second independent finite method, direct exact factorization over \(\mathbb Q\) with SymPy gives the same conclusion for each polynomial.
+
+This argument deliberately uses two reducible reductions with incompatible factor degrees. No irreducible reduction can exist here, by §15.1.
+
+### 15.3 Why the ideal square does not become an element square
+
+For \(n=5,7\), let \(\alpha\) be a root of \(G_n\). Since \(\prod\alpha_i=(-1)^nG_n(0)=m^2\), its norm is a square. If \(\alpha=\beta^2\) in \(K_n\), then \(\beta\) would be a root of \(F_n\) whose degree over \(\mathbb Q\) is at most \(n\). That contradicts the proved irreducibility of \(F_n\), of degree \(2n\).
+
+To apply PRO-09-L9 without a sign ambiguity, use the isomorphism from \(\mathbb Z[x]/(Q_n)\) to \(\mathbb Z[\alpha]\) sending \(x\) to \(-\alpha\). The ideals \((x)\) and \((\alpha)\), and \((m,x)\) and \((m,\alpha)\), agree under this map. The original exact values are
+\[
+\gcd(11,274)=1,
+\qquad \gcd(71,13068)=1.
+\]
+PRO-09-L9 therefore makes \(I\) invertible and gives \(I^2=(\alpha)\) in both cases. This is compatible with a nontrivial order class of order dividing two, or with a residual nonsquare unit if the ideal class vanishes. No class-number or unit-square conclusion has been established here.
+
+The discriminant identity works for any monic \(G\); it alone does not use consecutive factors. The factorial input first enters through the exact specialization \(G_n(0)=(-1)^n(n!+1)\), the irreducibility theorem in §5, and the explicit \(n=5,7\) certificates. The known solutions themselves refute the proposed implication from square norm and principal ideal square to a square element. The stronger conjecture that every square discriminant \(F_n\) must be reducible over \(\mathbb Q\) is therefore also false.
+
+
+## 16. Complete runnable continuation experiments
+
+The four programs below complement the five original programs in §9, making nine complete runnable programs in the single deliverable. All arithmetic decisions use integers or exact rationals. A hash printed by the Gram program identifies a fully reconstructed integer matrix; it is not substituted for the exact matrix-identity checks performed in that program.
+
+Save each block under the named filename in any directory and run the indicated command with Python 3.12.16; SymPy 1.14.0 is needed except for §16.3. No repository files, network access, package installation, or hidden data are needed. The captured outputs below are actual outputs. The final assembly check extracts all nine blocks from this manuscript and compares fresh runs with every captured output.
+
+
+### 16.1 All factorizations and quotient controls
+
+**Input and independent methods.** Positive unordered scalar dimension pairs are checked for \(1\leq n\leq12\), by exhaustive trial divisors and by SymPy divisors. These are necessary scalar conditions only: the surviving pair \((71,71)\) at \(n=7\) is excluded as a representation lift by the proof, not by this scalar test.
+
+For \(1\leq q\leq64\), all 81 constructed cyclic factorizations are checked by integer cyclic convolution and independently by polynomial multiplication followed by reduction modulo \(T^q-1\). The separate \(C_5,C_{24},C_{5040}\) controls distinguish the integer-character hypothesis, square roots, and unequal tensor factors.
+
+For \(1\leq q\leq32\), a complete positive-augmentation factorization enumeration in \(A(C_q)\) uses divisors and signs in the triangular mark table. Every accepted result is independently verified by the transitive-orbit product formula. There are 97 ordered factorizations, and only \(q=3\) has nonunit factors. Negative-augmentation pairs are the common negatives of these and were not separately enumerated.
+
+For \(1\leq q\leq16\), one Burnside and one representation multiplication matrix are checked, giving 32 cases. SymPy's Smith algorithm agrees with explicit integral elementary row and column reductions. These are structural checks, not a search for Brown indices.
+
+**Filename:** `pro09_factorization_checks.py`
+
+**Exact command:**
+
+```bash
+python3 pro09_factorization_checks.py
+```
+
+**Complete code:**
+
+```python
+#!/usr/bin/env python3
+"""Exact controls for PRO-09 shifted-regular factorization lemmas.
+
+Python 3.12 and SymPy 1.14. No repository files or external data needed.
+"""
+from fractions import Fraction
+from itertools import product
+from math import factorial, gcd, isqrt, lcm
+
+from sympy import Matrix, Poly, Symbol, ZZ, divisors, eye
+from sympy.matrices.normalforms import smith_normal_form
+
+
+def trial_divisors(n):
+    small = [d for d in range(1, isqrt(n) + 1) if n % d == 0]
+    return sorted(set(small + [n // d for d in small]))
+
+
+def cyclic_convolution(a, b):
+    q = len(a)
+    c = [0] * q
+    for i, ai in enumerate(a):
+        if not ai:
+            continue
+        for j, bj in enumerate(b):
+            if bj:
+                c[(i + j) % q] += ai * bj
+    return c
+
+
+def polynomial_product(a, b):
+    q = len(a)
+    x = Symbol('x')
+    pa = Poly.from_dict({(i,): ai for i, ai in enumerate(a) if ai}, x, domain=ZZ)
+    pb = Poly.from_dict({(i,): bi for i, bi in enumerate(b) if bi}, x, domain=ZZ)
+    r = (pa * pb).rem(Poly(x**q - 1, x, domain=ZZ))
+    return [int(r.nth(i)) for i in range(q)]
+
+
+def geometric_factors(q, a, b):
+    assert a * b == q + 1
+    u = [0] * q
+    v = [0] * q
+    for i in range(a):
+        u[i % q] += 1
+    for j in range(b):
+        v[(a * j) % q] += 1
+    return u, v
+
+
+def marks_matrix(q, ds):
+    return [[q // d if d % h == 0 else 0 for d in ds] for h in ds]
+
+
+def solve_marks(table, marks):
+    """Independent rational back substitution in the triangular mark table."""
+    r = len(marks)
+    x = [Fraction(0)] * r
+    for i in range(r - 1, -1, -1):
+        x[i] = (Fraction(marks[i]) -
+                sum(table[i][j] * x[j] for j in range(i + 1, r))) / table[i][i]
+    if any(v.denominator != 1 for v in x):
+        return None
+    return tuple(int(v) for v in x)
+
+
+def burnside_product(q, ds, a, b):
+    """Orbit decomposition: [G/H_d][G/H_e]=(q/lcm(d,e))[G/H_gcd(d,e)]."""
+    positions = {d: i for i, d in enumerate(ds)}
+    out = [0] * len(ds)
+    for i, d in enumerate(ds):
+        for j, e in enumerate(ds):
+            out[positions[gcd(d, e)]] += a[i] * b[j] * (q // lcm(d, e))
+    return tuple(out)
+
+
+def burnside_factorizations(q):
+    ds = trial_divisors(q)
+    table = marks_matrix(q, ds)
+    target = [0] * len(ds)
+    target[0] += 1             # regular orbit G/{1}
+    target[-1] += 1            # one fixed point G/G
+    target = tuple(target)
+    answers = []
+    for d in trial_divisors(q + 1):
+        e = (q + 1) // d
+        for signs in product((-1, 1), repeat=len(ds) - 1):
+            a = solve_marks(table, (d,) + signs)
+            b = solve_marks(table, (e,) + signs)
+            if a is None or b is None:
+                continue
+            assert burnside_product(q, ds, a, b) == target
+            answers.append((d, e, a, b))
+    return answers
+
+
+def diagonalize_representation_matrix(d):
+    """Explicit integer row/column operations; d[0]=1 is required."""
+    assert d[0] == 1
+    r = len(d)
+    m = eye(r) + Matrix(d) * Matrix(d).T
+    a = m.copy()
+    for j in range(1, r):
+        a[:, j] = a[:, j] - d[j] * a[:, 0]
+    for i in range(1, r):
+        a[0, :] = a[0, :] + d[i] * a[i, :]
+    for i in range(1, r):
+        a[:, 0] = a[:, 0] - d[i] * a[:, i]
+    expected = eye(r)
+    expected[0, 0] = 1 + sum(v*v for v in d)
+    assert a == expected
+    return m, int(expected[0, 0])
+
+
+for n in range(1, 13):
+    q, N = factorial(n), factorial(n) + 1
+    dd = trial_divisors(N)
+    assert dd == [int(d) for d in divisors(N)]
+    nonunit = [(d, N // d) for d in dd if 1 < d <= N // d]
+    survivors = [(d, e) for d, e in nonunit if (d - e) % q == 0]
+    expected = [(isqrt(N), isqrt(N))] if isqrt(N)**2 == N else []
+    assert survivors == expected
+    print(f'S_{n}: positive unordered nonunit dimension pairs={len(nonunit)}; '
+          f'congruence survivors={survivors}')
+
+cyclic_cases = 0
+for q in range(1, 65):
+    for a in trial_divisors(q + 1):
+        b = (q + 1) // a
+        if not (2 <= a <= b):
+            continue
+        u, v = geometric_factors(q, a, b)
+        expected = [2] + [1] * (q - 1)
+        assert cyclic_convolution(u, v) == expected
+        assert polynomial_product(u, v) == expected
+        assert sum(u) == a and sum(v) == b
+        cyclic_cases += 1
+print(f'cyclic actual factors: {cyclic_cases} cases for 1<=q<=64; '
+      'convolution=polynomial remainder')
+for q, a, b in ((5, 2, 3), (24, 5, 5), (5040, 71, 71)):
+    u, v = geometric_factors(q, a, b)
+    assert u != v
+    expected = [2] + [1] * (q - 1)
+    assert cyclic_convolution(u, v) == expected
+    assert polynomial_product(u, v) == expected
+    if q <= 24:
+        print(f'C_{q}: dims=({a},{b}), U_exponents={[i for i,x in enumerate(u) if x]}, '
+              f'V_exponents={[i for i,x in enumerate(v) if x]}; U!=V')
+    else:
+        print(f'C_{q}: dims=({a},{b}), U!=V; '
+              'both exact products equal 1+regular')
+
+total = 0
+nonunit_groups = []
+for q in range(1, 33):
+    answers = burnside_factorizations(q)
+    nonunit = [(d,e,a,b) for d,e,a,b in answers if d > 1 and e > 1]
+    assert all(a == b for d,e,a,b in nonunit)
+    assert len(nonunit) == (1 if q == 3 else 0)
+    # Positive-augmentation units are 1, and also the quotient sign if q is even.
+    assert len(answers) == (4 if q % 2 == 0 else 2) + (1 if q == 3 else 0)
+    total += len(answers)
+    if nonunit:
+        nonunit_groups.append(q)
+print(f'cyclic Burnside factors: complete positive-augmentation enumeration '
+      f'1<=q<=32; {total} ordered factorizations; '
+      f'nonunit groups={nonunit_groups}; all verified by orbit multiplication')
+
+snf_cases = 0
+for q in range(1, 17):
+    # Representation ring of C_q, all irreducible degrees equal one.
+    rep, N = diagonalize_representation_matrix([1] * q)
+    actual = [abs(int(x)) for x in smith_normal_form(rep, domain=ZZ).diagonal()]
+    assert actual == [1] * (q - 1) + [N]
+    # Burnside ring of C_q, in the transitive-orbit basis.
+    ds = trial_divisors(q)
+    dim = [q // d for d in ds]
+    burn = eye(len(ds))
+    for j, d in enumerate(dim):
+        burn[0, j] += d
+    reduced = burn.copy()
+    for i in range(1, len(ds)):
+        reduced[0, :] = reduced[0, :] - dim[i] * reduced[i, :]
+    expected = eye(len(ds))
+    expected[0, 0] = N
+    assert reduced == expected
+    actual = [abs(int(x)) for x in smith_normal_form(burn, domain=ZZ).diagonal()]
+    assert actual == [1] * (len(ds) - 1) + [N]
+    snf_cases += 2
+print(f'principal-ideal quotient matrices: {snf_cases} cases, 1<=q<=16; '
+      'Smith algorithm=explicit integer row/column reduction')
+print('PASS: all computations exact; these are structural controls, not a Brown-index search')
+```
+
+**Observed output (exit status 0, empty standard error):**
+
+```text
+S_1: positive unordered nonunit dimension pairs=0; congruence survivors=[]
+S_2: positive unordered nonunit dimension pairs=0; congruence survivors=[]
+S_3: positive unordered nonunit dimension pairs=0; congruence survivors=[]
+S_4: positive unordered nonunit dimension pairs=1; congruence survivors=[(5, 5)]
+S_5: positive unordered nonunit dimension pairs=1; congruence survivors=[(11, 11)]
+S_6: positive unordered nonunit dimension pairs=1; congruence survivors=[]
+S_7: positive unordered nonunit dimension pairs=1; congruence survivors=[(71, 71)]
+S_8: positive unordered nonunit dimension pairs=1; congruence survivors=[]
+S_9: positive unordered nonunit dimension pairs=3; congruence survivors=[]
+S_10: positive unordered nonunit dimension pairs=1; congruence survivors=[]
+S_11: positive unordered nonunit dimension pairs=0; congruence survivors=[]
+S_12: positive unordered nonunit dimension pairs=2; congruence survivors=[]
+cyclic actual factors: 81 cases for 1<=q<=64; convolution=polynomial remainder
+C_5: dims=(2,3), U_exponents=[0, 1], V_exponents=[0, 2, 4]; U!=V
+C_24: dims=(5,5), U_exponents=[0, 1, 2, 3, 4], V_exponents=[0, 5, 10, 15, 20]; U!=V
+C_5040: dims=(71,71), U!=V; both exact products equal 1+regular
+cyclic Burnside factors: complete positive-augmentation enumeration 1<=q<=32; 97 ordered factorizations; nonunit groups=[3]; all verified by orbit multiplication
+principal-ideal quotient matrices: 32 cases, 1<=q<=16; Smith algorithm=explicit integer row/column reduction
+PASS: all computations exact; these are structural controls, not a Brown-index search
+```
+
+
+### 16.2 Universal integral Hankel certificates
+
+**Input and independent methods.** The constructor covers all 80 pairs satisfying \(1\leq n\leq30\), \(1\leq m\leq n\), and \(m^2\equiv1\pmod n\), with \(t=(m^2-1)/n\). This finite range is one complete set of positive residue representatives; it is not a computational assertion about every unbounded \(m\). The all-parameter theorem is proved in §13.
+
+Each constructed matrix is verified twice. First, plain Python integer row dot products are compared entry by entry with the factorial moment formula. Second, independently generated monic Laguerre coefficients give an integral triangular matrix \(U\); the transformed rows are checked with SymPy against \(D(I+tss^T)D\), where \(D=\operatorname{diag}(i!)\), and \(UC=D\) is checked separately. Orthogonality, denominator bounds, and integrality are also checked directly.
+
+Integer square-root decisions are compared with an independently coded binary search. For \(1\leq n\leq30\) and \(0\leq t\leq10\), the program records 69 square and 261 nonsquare determinant factors. Those 261 negative decisions use the proved determinant obstruction; no exhaustive Gram search is claimed.
+
+The eight separately constructed controls are \((n,t)=(4,6),(5,24),(7,720),(8,1),(12,2),(15,1),(65,3),(77,15)\). They include the known Brown cases, full-Hankel/core separations, and two nested recursions. The nonsolution \((6,120)\) is rejected. Only \(k=0,\ldots,4\) of the infinite rank-twelve family in §13.5 were numerically checked; its all-\(k\) conclusion is algebraic. The proof and program were independently reviewed and rerun by a second AI agent.
+
+**Filename:** `pro09_full_hankel_gram.py`
+
+**Exact command:**
+
+```bash
+python3 pro09_full_hankel_gram.py
+```
+
+**Complete code:**
+
+```python
+#!/usr/bin/env python3
+"""Exact integral Gram certificates for shifted factorial Hankel matrices."""
+
+from functools import lru_cache
+from math import comb, factorial, isqrt, lcm
+import hashlib
+import json
+
+from sympy import Matrix, Rational, diag, eye, zeros
+
+
+def signs(n):
+    return Matrix([(-1) ** i for i in range(n)])
+
+
+def reflection(n):
+    s = signs(n)
+    return eye(n) - Rational(2, n) * s * s.T
+
+
+@lru_cache(None)
+def tail_householder(d):
+    """Orthogonal d^2 block; sends alternating signs to d*e_0."""
+    assert d >= 2
+    b = d * d
+    s = signs(b)
+    v = s.copy()
+    v[0] -= d
+    return eye(b) - Rational(1, d * (d - 1)) * v * v.T
+
+
+def small_denominator_q(n, a):
+    """Requires denom(a)^2 <= n; result denominator divides (n-1)!."""
+    a = Rational(a)
+    d = int(a.q)
+    assert d * d <= n
+    assert n % d == 0
+    assert (2 * a + n * a * a).q == 1
+    if d == 1:
+        return eye(n)
+    if d == 2:
+        assert n % 4 == 0
+        return diag(reflection(4), *[tail_householder(2)] * ((n - 4) // 4))
+    q, k = divmod(n, d * d)
+    assert q >= 1 and k >= d and k % d == 0
+    r = k // d
+    assert 1 <= r < d
+    aprime = -a - Rational(2, k)
+    assert int(aprime.q) <= r
+    assert int(aprime.q) ** 2 < k
+    head = reflection(k) * small_denominator_q(k, aprime)
+    return diag(head, *[tail_householder(d)] * q)
+
+
+def orthogonal_q(n, a):
+    a = Rational(a)
+    d = int(a.q)
+    assert n % d == 0
+    assert (2 * a + n * a * a).q == 1
+    if d * d <= n:
+        q = small_denominator_q(n, a)
+        bound = factorial(n - 1)
+    else:
+        aprime = -a - Rational(2, n)
+        assert int(aprime.q) <= n // d
+        assert int(aprime.q) ** 2 < n
+        q = reflection(n) * small_denominator_q(n, aprime)
+        bound = factorial(n)
+    den = lcm(*(int(x.q) for x in q))
+    assert bound % den == 0
+    assert q * q.T == eye(n)
+    return q, den
+
+
+def binary_sqrt(v):
+    lo, hi = 0, v + 1
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if mid * mid <= v:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def certificate(n, t):
+    assert n >= 1 and t >= 0
+    N = 1 + n * t
+    m = isqrt(N)
+    assert m == binary_sqrt(N)
+    if m * m != N:
+        return None
+    a = Rational(m - 1, n)
+    q, den = orthogonal_q(n, a)
+    c = Matrix(n, n, lambda i, j: factorial(i) * comb(i, j) if j <= i else 0)
+    s = signs(n)
+    e = zeros(n, 1)
+    e[0] = 1
+    y = (c + a * e * s.T) * q
+    assert all(v.q == 1 for v in y)
+    y = [[int(y[i, j]) for j in range(n)] for i in range(n)]
+
+    # First certificate validation: plain Python integer row dot products.
+    for i in range(n):
+        for j in range(n):
+            want = factorial(i + j) + (t if i == j == 0 else 0)
+            assert sum(y[i][k] * y[j][k] for k in range(n)) == want
+
+    # Second validation: independently generated monic Laguerre coefficients.
+    u = [[((-1) ** (i + j) * factorial(i) // factorial(j) * comb(i, j))
+          if j <= i else 0 for j in range(n)] for i in range(n)]
+    z = [[sum(u[i][k] * y[k][j] for k in range(n))
+          for j in range(n)] for i in range(n)]
+    zmat = Matrix(z)
+    dd = diag(*[factorial(i) for i in range(n)])
+    assert zmat * zmat.T == dd * (eye(n) + t * s * s.T) * dd
+    assert Matrix(u) * c == dd
+    return m, den, y
+
+
+def main():
+    complete_residue_cases = 0
+    max_den = 1
+    for n in range(1, 31):
+        for m in range(1, n + 1):
+            if (m * m - 1) % n:
+                continue
+            t = (m * m - 1) // n
+            got, den, _ = certificate(n, t)
+            assert got == m
+            max_den = max(max_den, den)
+            complete_residue_cases += 1
+    print(f'PASS complete residues: n=1..30, 1<=m<=n, m^2=1 mod n; '
+          f'cases={complete_residue_cases}; max_Q_denominator={max_den}')
+
+    positive = negative = 0
+    for n in range(1, 31):
+        for t in range(11):
+            m = isqrt(1 + n * t)
+            assert m == binary_sqrt(1 + n * t)
+            if m * m == 1 + n * t:
+                positive += 1
+            else:
+                negative += 1
+    print(f'PASS square-decision controls: n=1..30, t=0..10; '
+          f'positive={positive}; negative={negative}')
+
+    for n, t in [(4, 6), (5, 24), (7, 720), (8, 1), (12, 2),
+                 (15, 1), (65, 3), (77, 15)]:
+        m, den, y = certificate(n, t)
+        core = m % n in {1 % n, (-1) % n}
+        print(f'PASS n={n} t={t} m={m}: integral_Hankel=True; '
+              f'integral_core={core}; Q_denominator={den}')
+        if n == 12 and t == 2:
+            print('rank12_small_first_row=' + str(y[0]))
+    assert certificate(6, 120) is None
+    print('PASS n=6 t=120: nonsquare determinant factor 721, no integral Gram')
+
+    f = factorial(12)
+    m0 = 299622401
+    for k in range(5):
+        m = m0 + k * f
+        assert (m * m - 1) % f == 0
+        t = (m * m - 1) // 12
+        assert t % factorial(11) == 0 and m % 12 == 5
+        got, den, y = certificate(12, t)
+        assert got == m
+        raw = json.dumps(y, separators=(',', ':')).encode()
+        digest = hashlib.sha256(raw).hexdigest()
+        print(f'PASS factorial-divisible control k={k}: m={m}; '
+              f'Q_denominator={den}; Gram_factor_sha256={digest}')
+
+
+if __name__ == '__main__':
+    main()
+```
+
+**Observed output (exit status 0, empty standard error):**
+
+```text
+PASS complete residues: n=1..30, 1<=m<=n, m^2=1 mod n; cases=80; max_Q_denominator=42
+PASS square-decision controls: n=1..30, t=0..10; positive=69; negative=261
+PASS n=4 t=6 m=5: integral_Hankel=True; integral_core=True; Q_denominator=1
+PASS n=5 t=24 m=11: integral_Hankel=True; integral_core=True; Q_denominator=1
+PASS n=7 t=720 m=71: integral_Hankel=True; integral_core=True; Q_denominator=1
+PASS n=8 t=1 m=3: integral_Hankel=True; integral_core=False; Q_denominator=4
+PASS n=12 t=2 m=5: integral_Hankel=True; integral_core=False; Q_denominator=6
+rank12_small_first_row=[0, 1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0]
+PASS n=15 t=1 m=4: integral_Hankel=True; integral_core=False; Q_denominator=30
+PASS n=65 t=3 m=14: integral_Hankel=True; integral_core=False; Q_denominator=60
+PASS n=77 t=15 m=34: integral_Hankel=True; integral_core=False; Q_denominator=42
+PASS n=6 t=120: nonsquare determinant factor 721, no integral Gram
+PASS factorial-divisible control k=0: m=299622401; Q_denominator=6; Gram_factor_sha256=289afd5d528c25100d3059de3f7957b4fdab77849e23295af972230c4ccc2d4e
+PASS factorial-divisible control k=1: m=778624001; Q_denominator=6; Gram_factor_sha256=da4fb01f335827615accb68fc907c56f63c97d7f1e8fc7eeed3cd80d7fc0b13a
+PASS factorial-divisible control k=2: m=1257625601; Q_denominator=6; Gram_factor_sha256=fc60de1508c81562b6daf4222ad38f5083ad3cc4cea22fe201d26ba3c541775e
+PASS factorial-divisible control k=3: m=1736627201; Q_denominator=6; Gram_factor_sha256=3b6fa04902d9631c7ed23624aa65691a2c2b13f91bb62e8197713548e4e4ef57
+PASS factorial-divisible control k=4: m=2215628801; Q_denominator=6; Gram_factor_sha256=056f120792611b22e30824ff0e353eb76e59bb7edc347b282ee8a06558b7173e
+```
+
+
+### 16.3 Derivative gcds, valuations, reflection, and multiplier orders
+
+**Input and independent methods.** For every \(1\leq n\leq5000\), method A uses the integer factorial/derivative recurrence and `math.gcd`. Method B forms reduced harmonic fractions, independently rebuilds each factorial with `math.factorial`, and uses a separately coded Euclidean algorithm. If \(H_n=A/B\) is reduced, then \(B\mid n!\) and \(\gcd(n!+1,n!H_n)=\gcd(n!+1,A)\). The methods agree at all 5000 indices. A sieve and exhaustive trial division independently enumerate the relevant primes.
+
+The three exceptional witnesses are checked with full integers and separate modular products. Both \(v_p(n!+1)=1\) and \(v_p(h_n)=1\) are confirmed by nonzero residues divisible by \(p\) modulo \(p^2\). The second derivative-residue method uses a sum of modular inverses, independently of the integer derivative recurrence. Fermat quotient residues use full exponentiation versus repeated modular doubling; Wilson quotient residues use full factorials versus modular products.
+
+Reflection is checked at all 4180 pairs \((p,n)\) with odd prime \(p\leq199\), \(1\leq n<p\). The lifted half-index identity is checked at all 14 cases in that prime range satisfying its prerequisite \(p\mid n!+1\), with \(n=(p-1)/2\).
+
+For the multiplier-order formula, generic polynomial multiplication independently tests every basis vector of \(I\) for 21321 candidate residue classes, arising from 396 monic polynomials. The complete input range is degree \(r=1,\ldots,4\), \(m=1,\ldots,6\); for \(r\geq2\), the linear coefficient ranges from \(-2\) to \(2\) and every higher nonleading coefficient from \(-1\) to \(1\). Degree one uses \(Q=X+m^2\). The resulting multiplier cosets agree exactly with \(R+\mathbb Zg/d\). This finite comparison supports, but does not replace, the all-degree proof.
+
+**Filename:** `pro09_derivative_checks.py`
+
+**Exact command:**
+
+```bash
+python3 pro09_derivative_checks.py
+```
+
+**Complete code:**
+
+```python
+#!/usr/bin/env python3
+"""Exact PRO-09 derivative continuation; Python standard library only."""
+from fractions import Fraction
+from itertools import product
+from math import factorial, gcd, isqrt
+
+LIMIT = 5000
+
+
+def euclid(a, b):
+    while b:
+        a, b = b, a % b
+    return abs(a)
+
+
+def prime_trial(p):
+    return p >= 2 and all(p % j for j in range(2, isqrt(p) + 1))
+
+
+def primes_sieve(bound):
+    a = bytearray(b'\x01') * (bound + 1)
+    a[0:2] = b'\x00\x00'
+    for p in range(2, isqrt(bound) + 1):
+        if a[p]:
+            a[p*p:bound+1:p] = b'\x00' * ((bound-p*p)//p + 1)
+    return [p for p in range(2, bound + 1) if a[p]]
+
+
+# Method A: integer derivative recurrence; math.gcd.
+F, h = 1, 0
+values_a = []
+for n in range(1, LIMIT + 1):
+    h, F = n*h + F, n*F
+    values_a.append(gcd(F + 1, h))
+
+# Method B: reduced harmonic fractions; independently rebuilt factorials;
+# a separate Euclidean gcd.  If H=A/B in lowest terms, B divides n!,
+# and gcd(n!+1,n!H)=gcd(n!+1,A).
+H = Fraction(0)
+values_b = []
+for n in range(1, LIMIT + 1):
+    H += Fraction(1, n)
+    F = factorial(n)
+    assert F % H.denominator == 0
+    values_b.append(euclid(F + 1, H.numerator))
+assert values_a == values_b
+
+ps = primes_sieve(LIMIT + 1)
+assert ps == [p for p in range(2, LIMIT + 2) if prime_trial(p)]
+expected = {p-1: p*p if p in (5, 13, 563) else p
+            for p in ps if p > 2 and p-1 <= LIMIT}
+extras = [(1755, 3511), (1777, 4007), (2229, 4007)]
+expected.update(extras)
+hits = {n: g for n, g in enumerate(values_a, 1) if g > 1}
+assert hits == expected
+print('gcd_scan n=1..5000: two exact methods agree at all 5000 indices')
+print('nontrivial_gcd_count', len(hits))
+print('boundary n=p-1: gcd=p, except p=5,13,563 where gcd=p^2')
+print('nonboundary_extras', extras)
+print('first_nonboundary_index', min(n for n, _ in extras))
+
+
+def modular_factorial(n, modulus):
+    out = 1
+    for j in range(1, n + 1):
+        out = out*j % modulus
+    return out
+
+
+def valuation(a, p):
+    assert a != 0
+    v = 0
+    while a % p == 0:
+        a //= p
+        v += 1
+    return v
+
+
+# Check every reflection identity at every nonzero index for odd p<=199.
+reflection_checks = 0
+half_checks = 0
+for p in primes_sieve(199)[1:]:
+    fac, harm = [1], [0]
+    for n in range(1, p):
+        fac.append(fac[-1]*n % p)
+        harm.append((harm[-1] + pow(n, -1, p)) % p)
+    for n in range(1, p):
+        r = p-1-n
+        assert fac[n]*fac[r] % p == (-1)**(r+1) % p
+        assert harm[n] == harm[r]
+        a = (fac[n] + 1) % p == 0 and harm[n] == 0
+        b = (fac[r] - (-1)**r) % p == 0 and harm[r] == 0
+        assert a == b
+        reflection_checks += 1
+    n = (p-1)//2
+    q = (pow(2, p-1, p*p)-1)//p
+    assert harm[n] == -2*q % p
+    if fac[n] == p-1:
+        A = (factorial(n)+1)//p
+        W = (factorial(p-1)+1)//p
+        assert n % 2 == 1
+        assert (W - 2*A + 2*q) % p == 0
+        assert (A % p == 0) == ((W + 2*q) % p == 0)
+        half_checks += 1
+print('reflection_identities p<=199:', reflection_checks, 'pairs checked')
+print('half_index_quotient_identity p<=199:', half_checks,
+      'cases with p dividing n!+1 checked')
+
+# Witnesses: full integers versus independent modular products/inverse sums.
+print('n p N_mod_p2 N_over_p_mod_p h_mod_p2 v_p_N v_p_h q2_mod_p W_mod_p')
+for n, p in extras:
+    assert prime_trial(p)
+    F, h = 1, 0
+    for j in range(1, n + 1):
+        h, F = j*h + F, j*F
+    assert F == factorial(n)
+    N = F+1
+    residue = (modular_factorial(n, p*p)+1) % (p*p)
+    assert residue == N % (p*p)
+    harm = sum(pow(j, -1, p) for j in range(1, n+1)) % p
+    assert harm == h*pow(F, -1, p) % p == 0
+    harm_p2 = sum(pow(j, -1, p*p) for j in range(1, n+1)) % (p*p)
+    h_mod_p2 = modular_factorial(n, p*p)*harm_p2 % (p*p)
+    assert h_mod_p2 == h % (p*p)
+    assert h_mod_p2 % p == 0 and h_mod_p2 != 0
+    vN, vh = valuation(N, p), valuation(h, p)
+    assert vN == vh == 1
+    q = ((2**(p-1)-1)//p) % p
+    twopower = 1
+    for _ in range(p-1):
+        twopower = 2*twopower % (p*p)
+    assert q == (twopower-1)//p
+    W = ((factorial(p-1)+1)//p) % p
+    assert W == ((modular_factorial(p-1, p*p)+1) % (p*p))//p
+    print(n, p, residue, (N//p) % p, h_mod_p2, vN, vh, q, W)
+assert factorial(5)+1 == 11**2
+q11 = ((2**10-1)//11) % 11
+W11 = ((factorial(10)+1)//11) % 11
+assert (W11 + 2*q11) % 11 == 0
+print('known_solution n=5,p=11: q2_mod_p=', q11, 'W_mod_p=', W11)
+
+
+# Generic multiplication in Z[X]/Q, using coefficient arrays, ascending.
+def multiply_mod(a, b, q):
+    r = len(q)-1
+    c = [0]*(2*r-1)
+    for i, ai in enumerate(a):
+        for j, bj in enumerate(b):
+            c[i+j] += ai*bj
+    for k in range(2*r-2, r-1, -1):
+        for j in range(r):
+            c[k-r+j] -= c[k]*q[j]
+    return c[:r]
+
+
+def brute_multiplier_classes(m, q):
+    # alpha*m in I makes alpha mod R represented by
+    # alpha=(a1*x+...+a_(r-1)*x^(r-1))/m, 0<=ai<m.
+    # Test multiplication by every Z-basis vector of I directly.
+    r = len(q)-1
+    basis = [[m]+[0]*(r-1)]
+    basis += [[int(i == j) for i in range(r)] for j in range(1, r)]
+    accepted = set()
+    tested = 0
+    for a in product(range(m), repeat=r-1):
+        tested += 1
+        numerator = [0]+list(a)
+        ok = True
+        for b in basis:
+            c = multiply_mod(numerator, b, q)
+            if c[0] % (m*m) or any(t % m for t in c[1:]):
+                ok = False
+                break
+        if ok:
+            accepted.add(a)
+    return accepted, tested
+
+
+cases = residues = 0
+for r in range(1, 5):
+    for m in range(1, 7):
+        coefficient_choices = [()] if r == 1 else (
+            (h,)+tail for h in range(-2, 3)
+            for tail in product(range(-1, 2), repeat=r-2))
+        for coeffs in coefficient_choices:
+            q = [m*m]+list(coeffs)+[1]
+            h = q[1]
+            d = gcd(m, h)
+            actual, checked = brute_multiplier_classes(m, q)
+            # g_i=q_(i+1), and g/d has integer constant coefficient h/d.
+            predicted = {tuple(((m//d)*t*q[i+1]) % m
+                               for i in range(1, r)) for t in range(d)}
+            assert actual == predicted
+            assert len(actual) == d
+            cases += 1
+            residues += checked
+print('multiplier_ring:', cases, 'monic polynomials;', residues,
+      'residue classes exhaustively checked; all agree with R+Z*g/d')
+print('ALL CHECKS PASSED')
+```
+
+**Observed output (exit status 0, empty standard error):**
+
+```text
+gcd_scan n=1..5000: two exact methods agree at all 5000 indices
+nontrivial_gcd_count 671
+boundary n=p-1: gcd=p, except p=5,13,563 where gcd=p^2
+nonboundary_extras [(1755, 3511), (1777, 4007), (2229, 4007)]
+first_nonboundary_index 1755
+reflection_identities p<=199: 4180 pairs checked
+half_index_quotient_identity p<=199: 14 cases with p dividing n!+1 checked
+n p N_mod_p2 N_over_p_mod_p h_mod_p2 v_p_N v_p_h q2_mod_p W_mod_p
+1755 3511 12112950 3450 358122 1 1 0 3389
+1777 4007 14465270 3610 6503361 1 1 1264 948
+2229 4007 5389415 1345 769344 1 1 1264 948
+known_solution n=5,p=11: q2_mod_p= 5 W_mod_p= 1
+multiplier_ring: 396 monic polynomials; 21321 residue classes exhaustively checked; all agree with R+Z*g/d
+ALL CHECKS PASSED
+```
+
+
+### 16.4 Globally irreducible square-root lifts with reducible reductions
+
+**Input and independent methods.** The only factorial indices are \(n=5,7\). Direct exact factorization over \(\mathbb Q\) is compared with the independently implemented finite-field certificate in §15.2. The latter uses four fixed factorizations at \(p=3,7\), verifies their products by integer coefficient multiplication modulo \(p\), proves all eight factors irreducible by (25), and intersects the possible degrees of rational factors. Its polynomial Euclidean algorithm, modular powering, and prime-divisor calculation are written explicitly and do not call SymPy's finite-field factorization.
+
+The discriminant identity is additionally checked by exact symbolic discriminants against the proved root-pair formula. The finite-field routine is challenged with a repeated factor, a product of distinct linear factors, and \(Y^2+1\), which is irreducible at \(3\) but reducible at \(5\). No bounded prime scan is used to infer all-prime reducibility; that part follows from the proof in §15.1.
+
+**Filename:** `pro09_field_extension.py`
+
+**Exact command:**
+
+```bash
+python3 pro09_field_extension.py
+```
+
+**Complete code:**
+
+```python
+#!/usr/bin/env python3
+"""Exact certificates for two globally irreducible Brocard square-root lifts."""
+from math import factorial, isqrt
+import sympy as sp
+
+
+def trim(a):
+    a = list(a)
+    while a and a[-1] == 0:
+        a.pop()
+    return a
+
+
+def add(a, b, p):
+    c = [0] * max(len(a), len(b))
+    for i, v in enumerate(a):
+        c[i] += v
+    for i, v in enumerate(b):
+        c[i] += v
+    return trim([v % p for v in c])
+
+
+def mul_int(a, b):
+    c = [0] * (len(a) + len(b) - 1)
+    for i, u in enumerate(a):
+        for j, v in enumerate(b):
+            c[i + j] += u * v
+    return trim(c)
+
+
+def rem(a, b, p):
+    a = trim([v % p for v in a])
+    b = trim([v % p for v in b])
+    assert b
+    inv = pow(b[-1], -1, p)
+    while len(a) >= len(b):
+        c = a[-1] * inv % p
+        k = len(a) - len(b)
+        for j, v in enumerate(b):
+            a[j + k] = (a[j + k] - c * v) % p
+        a = trim(a)
+    return a
+
+
+def gcd_poly(a, b, p):
+    a, b = trim(a), trim(b)
+    while b:
+        a, b = b, rem(a, b, p)
+    if not a:
+        return []
+    c = pow(a[-1], -1, p)
+    return [(v * c) % p for v in a]
+
+
+def pow_poly(a, k, f, p):
+    b = [1]
+    a = rem(a, f, p)
+    while k:
+        if k & 1:
+            b = rem(mul_int(b, a), f, p)
+        a = rem(mul_int(a, a), f, p)
+        k //= 2
+    return b
+
+
+def prime_divisors(n):
+    ans = []
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            ans.append(d)
+            while n % d == 0:
+                n //= d
+        d += 1
+    if n > 1:
+        ans.append(n)
+    return ans
+
+
+def rabin(f, p):
+    f = trim([v % p for v in f])
+    d = len(f) - 1
+    assert d >= 1 and f[-1] == 1
+    x = rem([0, 1], f, p)
+    if pow_poly([0, 1], p**d, f, p) != x:
+        return False
+    for ell in prime_divisors(d):
+        h = add(pow_poly([0, 1], p**(d // ell), f, p),
+                [0, -1], p)
+        if gcd_poly(f, h, p) != [1]:
+            return False
+    return True
+
+
+def subset_sums(degrees):
+    sums = {0}
+    for d in degrees:
+        sums |= {s + d for s in list(sums)}
+    return sums
+
+
+# Each coefficient list is in increasing degree. These four factorizations
+# are fixed certificates, not outputs trusted from SymPy's finite-field code.
+certificates = {
+    (5, 3): [[1, -1, 0, 0, 0, 1], [-1, -1, 0, 0, 0, 1]],
+    (5, 7): [[1, 0, 1], [-2, 0, 3, 0, 3, 0, -2, 0, 1]],
+    (7, 3): [[1, 0, 1, 0, -1, 0, 1],
+             [-1, 0, 1, 0, 0, 0, 0, 0, 1]],
+    (7, 7): [[-1, 3, 2, 3, 0, 1, 3, 1],
+             [1, 3, -2, 3, 0, 1, -3, 1]],
+}
+
+y = sp.symbols('y')
+for n in (5, 7):
+    f = [1]
+    for j in range(1, n + 1):
+        f = mul_int(f, [-j, 0, 1])
+    f[0] += (-1)**n
+    expr = sum(c * y**i for i, c in enumerate(f))
+    qq = sp.factor_list(expr)[1]
+    assert len(qq) == 1 and qq[0][1] == 1
+    assert sp.degree(qq[0][0], y) == 2 * n
+    possible = set(range(1, 2 * n))
+    for p in (3, 7):
+        factors = certificates[n, p]
+        product = [1]
+        for factor in factors:
+            assert rabin(factor, p)
+            product = mul_int(product, factor)
+        assert trim([v % p for v in product]) == trim([v % p for v in f])
+        degrees = [len(factor) - 1 for factor in factors]
+        possible &= subset_sums(degrees)
+        print(f'n={n} p={p}: certified_irreducible_degrees={degrees}; '
+              f'possible_Q_factor_degrees={sorted(possible)}')
+    assert not possible
+    g = sp.prod(y - j for j in range(1, n + 1)) + (-1)**n
+    disc_g = int(sp.discriminant(g, y))
+    disc_f = int(sp.discriminant(expr, y))
+    assert disc_f == 4**n * (factorial(n) + 1) * disc_g**2
+    assert isqrt(disc_f)**2 == disc_f
+    print(f'n={n}: QQ_factorization and independent modular certificate agree; '
+          'discriminant_formula=PASS; discriminant_square=True')
+
+# Controls for the standalone finite-field test: repeated and reducible inputs.
+assert not rabin([1, 2, 1], 3)  # (y+1)^2
+assert not rabin([-1, 0, 1], 7)  # (y-1)(y+1)
+assert rabin([1, 0, 1], 3)       # y^2+1
+assert not rabin([1, 0, 1], 5)   # (y-2)(y+2)
+print('PASS: 4 fixed modular factorizations, 8 factor certificates, '
+      '2 rational irreducibility proofs, 4 finite-field negative/positive controls')
+```
+
+**Observed output (exit status 0, empty standard error):**
+
+```text
+n=5 p=3: certified_irreducible_degrees=[5, 5]; possible_Q_factor_degrees=[5]
+n=5 p=7: certified_irreducible_degrees=[2, 8]; possible_Q_factor_degrees=[]
+n=5: QQ_factorization and independent modular certificate agree; discriminant_formula=PASS; discriminant_square=True
+n=7 p=3: certified_irreducible_degrees=[6, 8]; possible_Q_factor_degrees=[6, 8]
+n=7 p=7: certified_irreducible_degrees=[7, 7]; possible_Q_factor_degrees=[]
+n=7: QQ_factorization and independent modular certificate agree; discriminant_formula=PASS; discriminant_square=True
+PASS: 4 fixed modular factorizations, 8 factor certificates, 2 rational irreducibility proofs, 4 finite-field negative/positive controls
+```
+
+
+## 17. Final assessment, new references, and verification limits
+
+### 17.1 What the continuation changes
+
+The initial square-lift classification is strengthened to a classification of **all** nonunit factorizations in both symmetric-group rings. Allowing different virtual factors cannot repair the failure at \(n=7\). The quotient-ring theorem gives a precise warning about a further loss of structure: despite detecting different factorization behavior, every such principal-ideal quotient is the same scalar ring \(\mathbb Z/(|G|+1)\).
+
+The moment construction has now been pursued through the integral level. The all-parameter theorem proves that the full factorial Hankel lattice always has an integral square Gram realization when its shifted determinant is square. The proof retains the factorial rows and explicitly clears every rational denominator. It closes the full-Hankel route as an extra obstruction and supplies infinitely many controls showing why its conclusion does not descend to the core.
+
+The polynomial algebra retains information that the cyclic cokernel discards. PRO-09-L15 identifies the entire multiplier ring attached to the canonical ideal, rather than only the size of its obstruction quotient. PRO-09-L17 gives an unconditional implication about a single Brown solution: if \(p=2n+1\) is prime and divides its square root, then its Wilson and Fermat quotients satisfy the stated congruence, and a derivative obstruction at \(p\) forces both classical prime conditions. The hypothesis \(p\mid m\) is essential.
+
+The derivative scan's first nonboundary witness and the globally irreducible \(F_5,F_7\) are counterexamples to plausible auxiliary implications. They do not refute Brocard's proposed classification, and they do not justify assuming a property only at hypothetical new Brown indices.
+
+### 17.2 Hostile review of the continued proofs
+
+**Factorization is not cardinality.** The \(S_7/C_{5040}\) pair has identical order and identical numerical square, yet opposite answers for nonunit factorization. The integer-valued-character hypothesis is proved for \(S_n\) and explicitly fails in the cyclic controls. Augmentation \(\pm1\) is shown to imply a unit only under the factorization equation; no general assertion that augmentation detects units is made.
+
+**Irreducible is not prime.** The principal-ideal quotient is computed explicitly. At \(S_7\), the irreducible element has quotient \(\mathbb Z/71^2\); the scalar \(71\) is a direct witness of nonprimality. Infinite examples at \(n=p-1\), \(p\geq7\), do not assume further Brown solutions.
+
+**Rational orthogonality does not ordinarily give integrality.** The full-Hankel proof supplies the missing denominators. In the induction the head factor is \(R_kQ'\), with \(Q'\) bounded by \((k-1)!\); the resulting bound is \(k!\), which divides all later row factorials. Replacing the auxiliary bound by \(k!\) would create a genuine gap. The outside reflection is separately bounded by \(n!\). Parameters of either sign are allowed.
+
+**The larger order needs the square constant term.** The nonreduced \(n=4\) case is covered by the multiplier identity but excluded from assertions about a number field's maximal order. Repeated roots at the three derivative witnesses do not by themselves imply nonmaximality. When \(d=1\), the computed multiplier ring is \(R\); that does not prove \(R\) is the maximal order.
+
+**A square norm and a principal ideal square do not give an element square.** The \(n=5,7\) examples satisfy both conditions and have a square discriminant. Their square-root polynomials are globally irreducible, even though reducible at every prime. The report proves the global irreducibility by two exact methods and the all-prime assertion algebraically.
+
+**Finite checks do not prove an unbounded classification.** The 5000-index derivative scan, the 80 Gram residue representatives, and the two field examples have their exact ranges stated. The all-index statements use written proofs. There is no inferred cutoff, no hidden floating-point decision, and no new Brocard search record.
+
+**Review is limited.** Independent AI subtasks reviewed the main proof branches and cross-reviewed the critical extensions; the Gram proof and field certificate received a second audit and rerun. These are candidates pending independent mathematical review. No human referee or formal proof checker is claimed.
+
+### 17.3 Strongest objection left and the next lemma
+
+The strongest remaining objection is unchanged: no construction here supplies a property that is forced at every Brown solution and then excludes all sufficiently large factorial indices. The integral-Hankel theorem proves that one substantial candidate cannot do so, while \(n=7\) disproves the strongest symmetry lift. The field examples also prevent treating a square norm as a square element.
+
+The next precise lemma remains **PRO-09-N1** from §8.4:
+\[
+\forall n\geq8\ \forall m\geq1,\qquad
+m^2=n!+1\ \Longrightarrow\ m\equiv\pm1\pmod n.
+\]
+It is **unproved**. It is automatic for the prime-power classes explained there; the unresolved part is the compatibility of signs across different prime-power components. The new full-Hankel result cannot establish it, since full integrality is automatic while core integrality can fail even in an infinite family whose masses are multiples of \((n-1)!\). Any next proof must use the exact multiplier one in \(m^2-1=n!\), not only the inclusion \(n!\mid m^2-1\). A proof would be a restriction on one possible solution, still not a classification of Brown indices.
+
+For the algebraic branch, the next concrete computation would be the order class of \(I\) and the residual unit squareclass, with the multiplier order fixed explicitly by L15. That computation has **not** been run here. The \(n=5,7\) controls must remain in any such test; a proposed principle that incorrectly turns them into square elements is already disproved.
+
+### 17.4 Additional primary-source comparison
+
+**[R13]** Dylan Johnston, Diego Martín Duro, and Dmitriy Rumynin (2025), “Global representation ring and Knutson Index,” *Communications in Algebra* **53**(11), 4793–4804. DOI: [10.1080/00927872.2025.2498055](https://doi.org/10.1080/00927872.2025.2498055); [arXiv:2403.18498](https://arxiv.org/abs/2403.18498); [primary published PDF](https://wrap.warwick.ac.uk/id/eprint/191039/2/Global%20representation%20ring%20and%20Knutson%20Index.pdf). **Consulted:** opening of §2 on the PDF's printed article p. 2, for the regular-element identity, and Lemma 3.1 on printed p. 4, for the triangular and injective mark map. These are background for §§12.1 and 12.5. No shifted factorization classification is attributed to the paper.
+
+**[R14]** Richard Crandall, Karl Dilcher, and Carl Pomerance (1997), “A search for Wieferich and Wilson primes,” *Mathematics of Computation* **66**(217), 433–449. DOI: [10.1090/S0025-5718-97-00791-6](https://doi.org/10.1090/S0025-5718-97-00791-6); [author-hosted full text](https://math.dartmouth.edu/~carlp/PDF/paper111.pdf). **Consulted:** pp. 433–434, definitions and background. The historical large search in that paper was not rerun. The factorial reflection and half-index application in §14 are proved directly, without claiming priority or a current prime-search record.
+
+**[R15]** Michael O. Rabin (1980), “Probabilistic Algorithms in Finite Fields,” *SIAM Journal on Computing* **9**(2), 273–280. DOI: [10.1137/0209024](https://doi.org/10.1137/0209024). **Consulted:** publisher metadata and abstract; an institution-hosted scan of the earlier report was accessible, but no original theorem/page is claimed as verified from that scan. The criterion actually read is Theorem 1 (“Rabin's test”) in the [official FLINT algorithm documentation](https://flintlib.org/doc/algorithms/polynomials/irreducibility.html), observed on 12 December 2026. Equation (25) and its proof are supplied here; the certificate code implements polynomial arithmetic directly and does not require FLINT.
+
+The older sharp-character classification lead [R8] remains unverified and is still not a dependency. No priority claim is made for any reconstructed or AI-derived statement.
+
+### 17.5 Final check record and project scope
+
+- The only tracked deliverable is `docs/research/2026-12-12-pro-09-exact-structures.md`.
+- The pinned base is **d3214ab3cca2a42008a472f947825ba8df06fa7b**. The first published checkpoint is **80a6d311a44c5b9c6caa2f84bcb77d2d5d571424**, verified on **research/pro-09-exact-structures**.
+- The final prepublication read again found live main at **d3214ab3cca2a42008a472f947825ba8df06fa7b** and the research branch at the checkpoint above. The requested base ancestry is therefore verified by equality. The final update uses the checkpoint as its sole parent and expected old ref.
+- The final assembly check uses a fresh directory, extracts all nine complete Python programs from this manuscript, executes them, and requires exit status zero, empty standard error, and exact agreement with every recorded output. Its actual outcome is recorded below after the run.
+- Python 3.12.16 and SymPy 1.14.0 were already available. No software was installed.
+- The repository consistency checker `python3 -I scripts/check.py` and the owner-workspace checker `python3 tools/check.py` were **not run**: the authenticated integration provided GitHub operations, while a complete shell checkout and the owner workspace were unavailable.
+- No Lean source was produced. There was **no** pinned Lean build or axiom audit, and the manuscript is **not formally verified**.
+- No official claim IDs, database rows, digests, shared indexes, Lean registrations, other tracked files, or main-branch commits were changed. Those tasks remain with the integrator.
+- No ordinary abc, GRH, announced theorem, ineffective-to-effective conversion, or conjectural classification was used.
+- The original Brocard classification and unconditional finiteness remain unresolved by this work.
+
+**Final extraction outcome:** all nine extracted programs returned exit status **0**, produced **empty standard error**, and reproduced the captured standard output **exactly**. All five original code blocks matched the initial manuscript byte for byte; the four new blocks matched their separately executed source files. Python syntax checks, code-fence balance, and trailing-whitespace checks passed. The proofs received the independent AI reviews described above. These checks do not substitute for the unavailable project checker, independent human review, or formal verification.
+
+The separate Git whitespace command produced no diagnostics. Its no-index comparison exit status was 1 because the file differs from an empty input; that exit status is not reported as zero.
