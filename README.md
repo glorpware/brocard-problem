@@ -5,7 +5,8 @@ positive integer pairs satisfying $n!+1=m^2$? Call such an $n$ a **Brown
 index**. We can bound how often these indices occur. We still cannot rule
 out a fourth one or prove unconditionally that there are only finitely many.
 
-[12 December research report](docs/research/2026-12-12-overnight.md) ·
+[Pairs, consecutive products and prime witnesses](docs/research/2026-12-12-complementary.md) ·
+[Overnight research report](docs/research/2026-12-12-overnight.md) ·
 [Claim index](INDEX.md) · [Results by topic](docs/research-results.md) ·
 [Proof tree](docs/brocard-proof-tree.md) ·
 [Source and branch guide](docs/research/consolidation.md) · [Tools](#tools)
@@ -36,9 +37,12 @@ out a fourth one or prove unconditionally that there are only finitely many.
   [Counting argument](docs/research/2026-12-11-diffuse-labels.md)
 - **Some pairs and triples.** The only pair at distance two or four is
   $5,7$ (C5.6, reviewed proof using the published search). No adjacent pair
-  starts at $n\ge10^{15}$ (C5.10, reviewed proof). D3.27 excludes three
+  starts at $n\ge250{,}000{,}000{,}000{,}000$ (C5.77). A pair $n,n+3$
+  with a perfect square anywhere from $n$ through $n+4$ must be $4,7$
+  (C5.51). The unrestricted distance-three case is open. D3.27 excludes three
   solutions at prescribed even gaps beyond an explicit threshold.
-  [Pairs](branches/C-analytic.md) · [Adjacent indices](branches/C-adjacent-factorial-squares.md) ·
+  [Pairs](branches/C-analytic.md) · [Adjacent indices](docs/research/2026-12-12-adjacent-quotients.md) ·
+  [Distance three](docs/research/2026-12-12-regulator-gap.md) ·
   [Triples](branches/D-pade-triple-cutoff.md)
 - **A stronger character identity.** At the three known indices a graph on
   subsets gives a representation of the alternating group of dimension
@@ -68,6 +72,15 @@ at most two, and one is always the empty assignment.
 [Proofs, checks and limitations](docs/research/2026-12-12-evidence.md) ·
 [Next experiments](docs/research/2026-12-12-overnight.md#6-next-session-in-priority-order)
 
+The [complementary investigations](docs/research/2026-12-12-complementary.md)
+settle the odd-part valuation formula H3.37 for every length divisible by
+eight. For even $k\ge6$ the number of positive starts $a$ with
+$1+a(a+1)\cdots(a+k-1)$ square is at most $(9/8+o(1))k$ as $k$ grows.
+The factorial asks about the specific start $a=1$. The [Wilson run
+law](branches/B-wilson-run-law.md) describes how a prime chosen at random
+excludes groups of nearby indices. It gives no guarantee for a prescribed
+index.
+
 ## How far has the search reached?
 
 | Range in $n$ | Evidence and limits |
@@ -77,7 +90,7 @@ at most two, and one is always the empty assignment.
 | 4–1,000,000 | [U3.9](branches/U-correlated-prime-witnesses.md) supplies 999,994 exclusions. Two verifiers agree. Only 4, 5 and 7 remain. |
 | Through $10^9$ | [P2.1](branches/P-problem.md) records Berndt and Galway’s published search. The project has not rerun it. |
 | Through $10^{15}$ | [P2](branches/P-problem.md) is a reported search. P2.2 reproduces a wrong rejection by one modular test in an archived revision. Another prime rules out that specific index. The full range remains unverified here. |
-| $10^{15}+1$ through $10^{15}+40{,}000$ | [I5.1](ai/I5.1.md) checks the first 10,000 indices. [A8.75](branches/A8-cubic-gap-deepening.md) supplies ordinary nonsquare witnesses for the next 30,000. This separate interval leaves the preceding gap open. |
+| $10^{15}+1$ through $10^{15}+100{,}000{,}000$ | [P2.3](ai/P2.3.md) excludes every index. Two methods agree on each first rejecting prime above its block. This separate interval includes the first 40,000 checks of [I5.1](ai/I5.1.md) and [A8.75](branches/A8-cubic-gap-deepening.md). It leaves the preceding gap open. |
 
 ## What remains open
 
@@ -100,9 +113,7 @@ explains four equivalent ways to exclude an individual index.
 Research in this repository assumes the ordinary integer abc conjecture. For every
 $\varepsilon>0$ it supplies a constant $K_\varepsilon>0$ such that for positive
 integers $a,b,c$ with $a+b=c$ and $\gcd(a,b)=1$, one has $c<K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$,
-where the radical is the product of the distinct prime divisors. Results proved
-from this hypothesis may be used directly within that scope, with their other
-hypotheses and recorded verification status. The Lean proofs take
+where the radical is the product of the distinct prime divisors. The Lean proofs take
 `Brocard.AbcBound` as an explicit argument.
 
 Under this assumption there are finitely many Brocard indices (E1.1), and the
@@ -128,22 +139,25 @@ stays open. Each result that uses an announced statement says so and names it.
 
 The sharper reviewed [E1.29 cutoff](branches/E-abc-cutoffs.md) also assumes E1.43. Neither cutoff is close to the verified finite range.
 
+Two different sets of **unproved zeta hypotheses** give explicit spacing.
+The [quartic-field argument](docs/research/2026-12-12-cubic-exception.md)
+requires GRH only for quartic fields containing $\sqrt2$ and classifies
+pairs through distance 43. The [three-exponent argument](docs/research/2026-12-12-three-exponents.md)
+uses C5.69 to reach distance 89. Both use P2.1 below $10^9$ and leave an
+isolated fourth index possible. Neither argument uses abc.
+
 ## Evidence and authorship
 
-The mathematics, the text, the code and the Lean proofs here were written by AI models.
-OpenAI ChatGPT generated most of the mathematics, scripts and Lean proofs, and supplied AI
-referee reviews of its own work. Anthropic Claude reworked and checked parts of that
-material, refereed E1.6–E1.10 again and made the A8 Lean proofs build. On December 9, 2026
-fresh Claude agents refereed the A10, A11, H3, K4, M4 and conditional-synthesis research
-before it was merged. OpenAI Codex and independent AI referees produced the work of December 11–12. **No person has checked any of it.** What a machine has checked:
-claims marked `formalized` build in Lean with only the standard axioms (this checks the Lean
-statement, not that the English translation matches it). Claims marked `computed` agree
-between two methods over a stated range, and `published` ones cite a source an AI read.
-Claims marked `derived` have a written proof that passed an independent hostile-referee
-review by an AI; the claims database records who reviewed each one and what the pass covered.
+AI models wrote the mathematics, text, code and Lean proofs. OpenAI
+ChatGPT supplied most of the original work. Anthropic Claude checked,
+revised and refereed parts of it, including the December 9 reviews of
+A10, A11, H3, K4, M4 and the conditional synthesis. OpenAI Codex and
+independent AI referees produced the work of December 11–12.
+**No human review is recorded.** Lean checks the formal statements.
+Whether each English translation captures its theorem requires a separate
+check. See [claim statuses](#claim-statuses) for the other evidence standards.
 
-
-The current registry contains **1,902 claims**, including 353 formalized claims and 202 finite computations. The pinned Lean build and axiom audit cover 383 registered declarations. Some of these check only a helper lemma or state a problem.
+The current registry contains **1,956 claims**, including 354 formalized claims and 206 finite computations. The pinned Lean build and axiom audit cover 384 registered declarations. Some of these check only a helper lemma or state a problem.
 
 The [source guide](docs/research/consolidation.md) identifies overlapping manuscripts, evidence limits and reproduction commands. The [claim index](INDEX.md) is generated from `claims.sql`. Standalone Lean drafts outside the registered import tree have separate verification records.
 
@@ -151,25 +165,25 @@ The [source guide](docs/research/consolidation.md) identifies overlapping manusc
 
 | Path | What it holds |
 | --- | --- |
-| `claims.sql` | The source of truth: every claim, its status, sources, dependencies, reviews and computations, as a text dump of the claims database. `claims.sqlite3` is the working copy, built from it with `python3 scripts/restore_db.py` and never committed |
-| `INDEX.md` | The claim tree, generated from the database (`claims index`); never edited by hand |
-| `branches/` | Handwritten research notes keyed by claim ID with definitions, proofs, failed approaches, related problems, and for each Lean-backed claim a plain-language translation |
-| `lean/` | Lean 4 library with registered declarations, generated imports and axiom checks, plus standalone proof drafts |
-| `ai/` | Dense digests for AI sessions: `DIGEST.md` for the whole project, `<ID>.md` per claim |
-| `parking-lot.md` | Side findings and dropped ideas |
-| `scripts/` | `check.py` (the workspace's project check), `restore_db.py` (builds `claims.sqlite3` from `claims.sql`), `run_dataset.py`, `latex_to_md.py` (a paper's LaTeX source to bare-bones Markdown for AI sessions), `digest_progress.py` (progress of the paper digests in `docs/reference/papers/`, made by its `PROTOCOL.md`), and the scripts that reproduce the computations |
-| `src/brocard_tools/` | The `claims` command and the project check |
-| `docs/` | [Results by topic](docs/research-results.md), [proof tree](docs/brocard-proof-tree.md), [compact context pack](docs/fable/PACK.md), `research/` (proof and computation notes, one per topic, `<GROUP>-<topic>.md`, with the K4 figures and the two Matplotlib scripts that draw them); `data/` (small committed data and certificates, file names starting with the claim group); `guides/research-prompts.md` (how to work here); `reference/literature.md` (the literature index) |
-| `assets.json` | Large input files kept outside Git (path, size, SHA-256); working copies go to the ignored `assets/fetched/` |
-| `tests/` | Tests of the tooling |
+| `claims.sql` | Authoritative dump of claims, statuses, sources, dependencies, reviews and computations. Restore the untracked working database `claims.sqlite3` from it. |
+| `INDEX.md` | Claim tree generated by `claims index` |
+| `branches/` | Definitions, proofs, failures and plain-language translations keyed by claim ID |
+| `lean/` | Lean library, imports, axiom checks and standalone drafts |
+| `ai/` | Project digest and one note per claim |
+| `parking-lot.md` | Side findings and discarded ideas |
+| `scripts/` | Checks, database restoration, dataset runners, paper conversion, digest tools and reproducible computations |
+| `src/brocard_tools/` | The `claims` command and project checker |
+| `docs/` | [Results](docs/research-results.md), [proof tree](docs/brocard-proof-tree.md), [context pack](docs/fable/PACK.md), [research guides](docs/guides/research-prompts.md), [literature](docs/reference/literature.md), proofs, small datasets and certificates |
+| `assets.json` | Paths, sizes and checksums for external inputs cached in `assets/fetched/` |
+| `tests/` | Tooling and research tests |
 
-Large results live outside the repository, in `../results/`: one SQLite database per
-computation, each with a README giving the command, commit and inputs.
+Large results live outside Git in `../results/`. Each computation has a
+SQLite database and a README recording its command, commit and inputs.
 
 ### Claim statuses
 
 formalized (Lean-checked) · published (source read, theorem cited) · derived (informal
-proof, passed a hostile-referee review) · computed (finite check, two independent
+proof reviewed by an independent AI referee) · computed (finite check, two independent
 methods, range stated) · heuristic · conjecture · refuted or blocked. The database refuses
 a status its evidence doesn't support. A finite computation is never a proof.
 

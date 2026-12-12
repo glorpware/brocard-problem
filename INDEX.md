@@ -5,12 +5,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 353 |
+| formalized | 354 |
 | published | 17 |
-| derived | 695 |
-| computed | 202 |
-| heuristic | 596 |
-| conjecture | 12 |
+| derived | 742 |
+| computed | 206 |
+| heuristic | 595 |
+| conjecture | 15 |
 | refuted | 6 |
 | blocked | 21 |
 
@@ -21,6 +21,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**P2**](branches/P-problem.md) Reported search: no other solution up to n = 10^15 (`heuristic`)
     - [**P2.1**](branches/P-problem.md) Published search through one billion (`published`)
     - [**P2.2**](branches/P-problem.md) An archived first-prime reduction disagrees with the factorial residue (`computed`)
+    - [**P2.3**](branches/P-problem.md) One hundred million consecutive modular exclusions above 10¹⁵ (`computed`)
   - [**P3**](branches/P-problem.md) No other solution up to n = 1000 (Lean) (`formalized`) — Lean: `Brocard.pairs_up_to_1000` (built)
   - [**P4**](branches/P-problem.md) No other solution up to n = 100000 (`formalized`) — Lean: `Brocard.pairs_up_to_100000` (built)
     - [**P4.1**](branches/P-problem.md) A negative-square certificate modulo a prime (`formalized`) — Lean: `Brocard.modular_negative_square_excludes` (built)
@@ -575,6 +576,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.32**](branches/B-first-primes.md) Optimal diameter in the simultaneous construction (`derived`)
     - [**B3.33**](branches/B-first-primes.md) Nonsolutions at prime indices with an explicit next-prime test (`derived`)
     - [**B3.34**](branches/B-first-primes.md) Many fixed gaps recur with both signs (`derived`)
+    - [**B3.35**](branches/B-wilson-run-law.md) An unconditional prime estimate for short products of Wilson rows (`derived`)
+    - [**B3.36**](branches/B-wilson-run-law.md) Rank and exceptional-class control for disjoint Wilson blocks (`derived`)
+    - [**B3.37**](branches/B-wilson-run-law.md) A marked Poisson law for the positions and lengths of Wilson runs (`derived`)
+    - [**B3.38**](branches/B-wilson-run-law.md) An oscillating law for the longest Wilson run (`derived`)
+    - [**B3.39**](branches/B-wilson-run-law.md) Finite Wilson run and binary word counts (`computed`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
@@ -729,6 +735,38 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.18**](branches/C-polynomial-factorial-count.md) A cubic-logarithmic count for fixed polynomial-factorial equations (`derived`)
     - [**C5.49**](branches/C-brown-packing-refinements.md) Eventual exclusion when every polynomial root is multiple (`derived`)
     - [**C5.19**](branches/C-brown-index-count.md) Dyadic summation of local logarithmic counts (`formalized`) — Lean: `Brocard.Analytic.dyadic_polylog_count` (built)
+    - [**C5.50**](branches/C-multiplier-regulator.md) An unconditional regulator bound for a variable factorial multiplier (`derived`)
+    - [**C5.51**](branches/C-multiplier-regulator.md) Square-near starts excluded at distances three and five (`derived`)
+    - [**C5.52**](branches/C-multiplier-regulator.md) A simultaneous four-cell factorization (`derived`)
+    - [**C5.53**](branches/C-multiplier-regulator.md) Inert primes of odd factorial valuation in a prescribed class (`derived`)
+    - [**C5.54**](branches/C-multiplier-regulator.md) Large squarefree parts for the half-sum and half-difference (`derived`)
+    - [**C5.55**](branches/C-multiplier-regulator.md) A Gaussian refinement forces a large prime congruent to three modulo four (`derived`)
+    - [**C5.56**](branches/C-small-field-tests.md) An explicit quarter deficit in the factorial (`derived`)
+    - [**C5.57**](branches/C-small-field-tests.md) A pair forces splitting in one of two radical extensions (`derived`)
+    - [**C5.58**](branches/C-small-field-tests.md) GRH for the two-radical fields (`conjecture`)
+    - [**C5.59**](branches/C-small-field-tests.md) Conditional gap from two radical extensions (`derived`)
+    - [**C5.60**](branches/C-small-field-tests.md) An unconditional eighth-power obstruction and quadratic splitting test (`derived`)
+    - [**C5.61**](branches/C-small-field-tests.md) GRH for Galois fields of degree a power of two through 32 (`conjecture`)
+    - [**C5.62**](branches/C-small-field-tests.md) Conditional separation via fields of degree at most 32 (`derived`)
+    - [**C5.63**](branches/C-small-field-tests.md) A missing quadratic character over the single field Q(√2) (`derived`)
+    - [**C5.64**](branches/C-small-field-tests.md) GRH for quartic fields containing the square root of two (`conjecture`)
+    - [**C5.65**](branches/C-small-field-tests.md) Conditional gap via quartics over Q(√2) (`derived`)
+    - [**C5.66**](branches/C-exponent-tests.md) Odd exponents are only one, three or five (`derived`)
+    - [**C5.67**](branches/C-exponent-tests.md) All exponents divide twelve or ten (`derived`)
+    - [**C5.68**](branches/C-exponent-tests.md) An unconditional splitting obstruction at exponents three, five or seven (`derived`)
+    - [**C5.69**](branches/C-exponent-tests.md) Dedekind GRH for specific small cyclic-by-cyclic fields (`conjecture`)
+    - [**C5.70**](branches/C-exponent-tests.md) Conditional separation through distance 89 (`derived`)
+    - [**C5.71**](branches/C-exponent-tests.md) An exceptional fourth power forced by Dirichlet GRH (`derived`)
+    - [**C5.72**](branches/C-exponent-tests.md) Many exact first valuations in growing consecutive blocks (`derived`)
+    - [**C5.73**](branches/C-exponent-tests.md) A gap interval excluded by Dirichlet GRH alone (`derived`)
+    - [**C5.74**](branches/C-exponent-tests.md) Exponents and dyadic restrictions on the exceptional square root (`derived`)
+    - [**C5.75**](branches/C-exponent-tests.md) An explicit conditional bound excluding fifth powers (`derived`)
+    - [**C5.76**](branches/C-exponent-tests.md) Finite counts for the gap-three valuation test (`computed`)
+    - [**C5.77**](branches/C-exponent-tests.md) Adjacent analytic cutoff at 250 trillion (`derived`)
+    - [**C5.78**](branches/C-exponent-tests.md) The multiplier minus one must split into two substantial coprime factors (`derived`)
+    - [**C5.79**](branches/C-small-field-tests.md) An unconditional zero rectangle for the cubic gap (`derived`)
+    - [**C5.80**](branches/C-small-field-tests.md) A height restriction on the zero needed for a growing gap (`derived`)
+    - [**C5.81**](branches/C-small-field-tests.md) A concentration of distinct mixed-signature zeros under Dirichlet GRH (`derived`)
   - [**C6**](branches/C-brown-index-count-fourier.md) Factorial divisibility and cubic logarithmic counting (`heuristic`)
     - [**C6.1**](branches/C-brown-index-count-fourier.md) Signed factorial blocks and common assignments (`derived`)
     - [**C6.2**](branches/C-brown-index-count-fourier.md) Weighted sign packing with aligned coordinates (`derived`)
@@ -1046,14 +1084,27 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H3.33**](branches/H-centered-gap-extension.md) Complete exclusions at lengths 34, 38 and 42 (`computed`)
     - [**H3.34**](branches/H-centered-gap-extension.md) Complete exclusions at lengths 52, 56 and 64 (`computed`)
     - [**H3.35**](branches/H-centered-gap-extension.md) Independent centered-gap and fixed-divisor computations (`computed`)
-    - [**H3.36**](branches/H-higher-order-laurent.md) Exact dyadic fixed divisor at powers of two (`heuristic`)
-    - [**H3.37**](branches/H-higher-order-laurent.md) Odd-part fixed-divisor conjecture (`conjecture`)
+    - [**H3.36**](branches/H-higher-order-laurent.md) Exact dyadic fixed divisor at powers of two (`derived`)
+    - [**H3.37**](branches/H-higher-order-laurent.md) The exact odd-part fixed-divisor formula (`derived`)
     - [**H3.38**](branches/H-higher-order-laurent.md) Exact finite-difference verification of the odd-part formula (`computed`)
     - [**H3.39**](branches/H-higher-order-laurent.md) Higher-order rational finite certificate (`derived`)
     - [**H3.40**](branches/H-higher-order-laurent.md) Quadratic prefix and bounded-degree tail-root reduction (`derived`)
     - [**H3.41**](branches/H-higher-order-laurent.md) Complete exclusions through length 128 and at 144, 160, 192 (`computed`)
     - [**H3.42**](branches/H-higher-order-laurent.md) Length 46 with 32377 starts and an empty tail (`computed`)
     - [**H3.43**](branches/H-higher-order-laurent.md) Exact dual replay of higher-order Laurent certificates (`computed`)
+    - [**H3.44**](branches/H-dyadic-coefficients.md) Scaled three-term congruence for every complete list of shifts (`derived`)
+    - [**H3.45**](branches/H-dyadic-coefficients.md) Weighted Laurent tails and failure of a constant tail bound (`derived`)
+    - [**H3.46**](branches/H-dyadic-coefficients.md) The local integer gap determines one start bit per additional bit (`derived`)
+    - [**H3.47**](branches/H-dyadic-coefficients.md) A uniform modulus and exact local image for higher multipliers (`derived`)
+    - [**H3.48**](branches/H-dyadic-coefficients.md) A shorter certificate for length 48 (`computed`)
+    - [**H3.49**](branches/H-counting-starts.md) An integer-valued multiplier lattice with a factorial index gain (`derived`)
+    - [**H3.50**](branches/H-counting-starts.md) A polynomial-time enumeration for every even length with one tail polynomial (`derived`)
+    - [**H3.51**](branches/H-counting-starts.md) Nearly linear candidate lists on short bands (`derived`)
+    - [**H3.52**](branches/H-counting-starts.md) A moving common product bounds short ranges for both parities (`derived`)
+    - [**H3.53**](branches/H-counting-starts.md) At most linearly many actual starts per even length (`derived`)
+    - [**H3.54**](branches/H-counting-starts.md) An asymptotic upper constant for the count of positive starts (`derived`)
+    - [**H3.55**](branches/H-counting-starts.md) A bound for the product of all successful starts (`derived`)
+    - [**H3.56**](branches/H-counting-starts.md) The largest few starts share one height budget (`derived`)
   - [**H4**](branches/H-variants.md) Several solutions near each other (`heuristic`)
     - [**H4.1**](branches/H-variants.md) Identity at lag four (`formalized`) — Lean: `Brocard.Windows.lag_four` (built)
     - [**H4.2**](branches/H-variants.md) Square multipliers are large (`formalized`) — Lean: `Brocard.Windows.square_multiplier_lower` (built)
@@ -1638,6 +1689,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R4.26**](branches/R-factorial-pell-surfaces.md) Order transfer for pushforward and doubled pullback (`formalized`) — Lean: `Brocard.FactorialPell.ramified_order_transfer` (built)
     - [**R4.27**](branches/R-factorial-pell-surfaces.md) Return indices for two scalar classes (`formalized`) — Lean: `Brocard.FactorialPell.simultaneous_return` (built)
     - [**R4.28**](branches/R-factorial-pell-surfaces.md) Exact coefficient at the first return (`formalized`) — Lean: `Brocard.FactorialPell.first_coefficient` (built)
+    - [**R4.29**](branches/R-polynomial-unit-criterion.md) One prime and adjacent pairs force a constant coloring (`formalized`) — Lean: `Brocard.FactorialPell.coloring_constant` (built)
+    - [**R4.30**](branches/R-polynomial-unit-criterion.md) Polynomial Pell units for consecutive roots occur only at lengths two and four (`derived`)
+    - [**R4.31**](branches/R-polynomial-unit-criterion.md) The five rational vertices for a three-factor quadratic substitution (`derived`)
 - [**S**](branches/S-external.md) Related work in other repositories (`heuristic`)
   - [**S1**](branches/S-external.md) The problem as a halting question (`heuristic`)
     - [**S1.1**](branches/S-external.md) A 27-state machine for the conjecture (`published`)

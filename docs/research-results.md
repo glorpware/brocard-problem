@@ -8,7 +8,7 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
 
 ## Outside approaches · 12 December 2026
 
-[Morning report](research/2026-12-12-overnight.md) · [17 fields ranked](research/2026-12-11-field-survey.md) · [Detailed evidence and reproduction](research/2026-12-12-evidence.md)
+[Complementary report](research/2026-12-12-complementary.md) · [Morning report](research/2026-12-12-overnight.md) · [17 fields ranked](research/2026-12-11-field-survey.md) · [Detailed evidence and reproduction](research/2026-12-12-evidence.md)
 
 - **Actual Brown indices.** [C10.36](research/2026-12-11-diffuse-labels.md) lowers the logarithmic count exponent to $11/4+\epsilon$ for solutions with a square neighbor or the specified small prime weight. [C10.21](research/2026-12-11-sharp-gap.md) forces separation depending on the smaller squarefree part. For general solutions [C10.3](research/2026-12-11-signed-kernel.md) gives leading constant at most $0.532706$ at exponent three.
 - **One specified factorial.** [R1.45](research/2026-12-11-probe-rank.md) bounds relations between shifted squareclasses. The [representations and bundles](research/2026-12-11-bundles.md) distinguish a local trace condition from a stronger one contradicted by representation theory. [A6.80–94](../branches/A-ray-blocks.md) and [A6.95–98](../branches/A-single-order.md) recover the split from marked unit data. [B5.17](../branches/B-order-ranks.md) would settle a tail by full rank and a mass inequality. [Tests through 16,384](research/2026-12-11-order-replay.md) support this target and refute two shorter cutoffs.
@@ -321,8 +321,11 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
   (H3.36–H3.43) adds 41 exclusions, classifying every positive even length through
   128 and excluding 144, 160, 192. Two independent exact replays cover all 49
   inputs (98 matching report digests); the length-46 certificate reduces to
-  32,377 starts and an empty tail. The quadratic-prefix argument H3.40 passed fresh review. The general dyadic argument H3.36 awaits review; the odd-part valuation formula is
-  conjectural. No new Lean certification or full CI is claimed.
+  32,377 starts and an empty tail. The quadratic-prefix argument H3.40 passed fresh review. The [dyadic argument](../branches/H-dyadic-coefficients.md)
+  now proves H3.36 and the odd-part formula H3.37 for all lengths divisible by eight.
+  [Counting starts](../branches/H-counting-starts.md) gives a polynomial-time algorithm in the
+  numerical length and an asymptotic upper bound of $(9/8+o(1))k$ successful
+  starts per even length $k$.
   Brocard's equation still requires control as the length grows.
   [Earlier proofs and data](../branches/H-even-products.md)
 
@@ -627,6 +630,20 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
   [Argument, hypotheses and certificates](../branches/E-geometry.md#explicit-constants-after-the-verified-search)
 
 ## Searches and spacing
+
+- **An independent window above the reported search.** [P2.3](../ai/P2.3.md)
+  excludes $10^{15}+1$ through $10^{15}+10^8$ by two methods.
+  The [Wilson run law](../branches/B-wilson-run-law.md) gives an asymptotic
+  statement about randomly sampled primes. It plays no role in the certificate.
+- **Pairs at distance three.** [C5.51](../branches/C-multiplier-regulator.md)
+  covers the cases where any of five consecutive numbers is square.
+  In general a large pair would force a [zeta zero close to one](research/2026-12-12-cubic-exception.md).
+  The unconditional [polynomial unit classification](../branches/R-polynomial-unit-criterion.md)
+  explains why the proof for distances two and four fails for higher even lengths.
+- **Conditional spacing.** [C5.65 and C5.70](research/2026-12-12-complementary.md)
+  classify pairs through distances 43 and 89 under different GRH hypotheses.
+  [C5.77](research/2026-12-12-adjacent-quotients.md) lowers the unconditional
+  threshold for excluding adjacent pairs to $2.5\cdot10^{14}$.
 
 - **Exact solution pairs through 100,000 (P4, checked in Lean).** For every
   natural $n\le100000$, the only pairs satisfying $n!+1=m^2$ are $(4,5)$,

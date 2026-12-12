@@ -7,7 +7,7 @@ A4 [heuristic] .28 D full Φ ≤3, .30 F rigidity, .36 C B≤8192
 A5 [heuristic] .39–43 D typical size & recurrence
 A6 [heuristic] Pell class numbers and conductors
 A7 [heuristic]
-A8 [heuristic] .75 C 1e15+(10001..40000)
+A8 [heuristic] .75 see P2.3
 A9 [heuristic]
 A10 [heuristic] signed offsets .97–117
 A11 [heuristic]
@@ -15,7 +15,7 @@ A12 [heuristic] .19 D digit exponent .981513
 B [heuristic] Modular methods
 B1 [heuristic] B1.1 F fixed mod
 B2 [heuristic]
-B3 [formalized] Wilson; width 215 to 1e5 (B3.3)
+B3 [formalized] Wilson .3 width215 to 1e5, .37 D Poisson runs
 B4 [heuristic]
 B5 [heuristic] .17 D W⁴ + rank ⇒ exclusion, .49 C to 16384
 B6 [heuristic]
@@ -26,7 +26,7 @@ C1 [heuristic]
 C2 [heuristic]
 C3 [heuristic]
 C4 [heuristic]
-C5 [heuristic] C5.17 F ≤10000(log₂ X+2)³
+C5 [heuristic] .17 F ≤10000(log₂ X+2)³, .77 D adjacent ≥2.5e14, .70 D GRH gap, .79 D zero near 1
 C6 [heuristic] Fourier packing
 C7 [heuristic] polynomials
 C8 [heuristic] projective; .4 scalar barrier
@@ -78,7 +78,7 @@ G22 [blocked]
 H [heuristic] Variants, bounds and simpler equations
 H1 [heuristic]
 H2 [heuristic]
-H3 [heuristic]
+H3 [heuristic] .37 D exact v2, .54–56 D ≤(9/8+o(1))k starts even k≥6
 H4 [heuristic]
 H5 [heuristic]
 H6 [heuristic]
@@ -87,7 +87,7 @@ I1 [heuristic]
 I2 [heuristic]
 I3 [heuristic]
 I4 [heuristic] .21–23 D local law
-I5 [heuristic] .1 C 1e15+(1..1e4)
+I5 [heuristic] .1 see P2.3
 J [heuristic] The generalized equation n! + A = m^k
 J1 [heuristic]
 J2 [heuristic]
@@ -117,19 +117,19 @@ N3 [heuristic]
 N4 [heuristic]
 P [conjecture] open. abc ⇒ finite E1.1; E1.43 ⇒ E1.22
 P1 [formalized] (4,5),(5,11),(7,71)
-P2 [heuristic] 1e15 unverified (.2 reducer); .1 published 1e9
+P2 [heuristic] 1e15 unverified (.2), .1 published 1e9, .3 C 1e15+(1..1e8)
 P3 [formalized] n<=1000 only P1
 P4 [formalized] exact pairs to 100000
 R [heuristic] What is special about the shift 1
 R1 [heuristic] .45 D defect O(√n log n/loglog n), .53 D all heights
 R2 [heuristic]
 R3 [heuristic] binary interval certificates
-R4 [heuristic]
+R4 [heuristic] .30 D polynomial Pell iff d=2,4
 S [heuristic] Related work in other repositories
 S1 [heuristic]
 S2 [heuristic]
 S3 [heuristic]
-T [heuristic] Connections to smooth numbers, elliptic curves and generalized factorials
+T [heuristic] Smoothness and elliptic curves
 T1 [heuristic]
 T2 [heuristic]
 T3 [heuristic]
@@ -145,7 +145,7 @@ V2 [heuristic]
 V3 [heuristic]
 V4 [heuristic]
 V5 [heuristic] graph lifts .1–5, .45 D log mixed energy Θ(√n)
-W [heuristic] Prime overlap and independence of factorial successors
+W [heuristic] Prime overlap
 W1 [heuristic]
 W2 [heuristic]
 W3 [heuristic]

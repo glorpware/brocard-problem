@@ -10,6 +10,20 @@ Write $F=n!$, $L=F+1$, $N=F/4$, $H=\lfloor(\sqrt{4N+1}-1)/2\rfloor$. Use these l
 
 The [restricted count](research/2026-12-11-diffuse-labels.md) improves the exponent to $11/4+\epsilon$ when one neighbor is square and for the wider family specified there. The [simultaneous countermodels](../branches/C-residue-models.md) satisfy many sign and small-modulus restrictions on $\gg(\log X)^3$ indices through $X$. Neither result prevents a single exceptional solution.
 
+## What spacing and prime witnesses still leave open
+
+A pair $n,n+3$ beyond the published range forces a [quartic zeta zero
+close to one](research/2026-12-12-cubic-exception.md) with an explicit
+bound on its height. An exclusion of these zeros would settle that gap.
+Every spacing result still allows one isolated solution. The [even-length
+bounds](../branches/H-counting-starts.md) concern how many starts yield a
+square at each length. They leave the first start undecided.
+
+[P2.3](../ai/P2.3.md) supplies pointwise exclusions for the separate window
+$10^{15}+1\le n\le10^{15}+10^8$. The [Wilson run law](../branches/B-wilson-run-law.md)
+gives statistics across primes. Neither supplies a covering argument for
+all outstanding indices.
+
 ## A sufficient condition for the Pell branch
 
 Write $n!=Ds^2$ with $D$ squarefree. Let $W$ be the product of the full factorial powers of odd primes dividing $D$. Form the [ramified matrix](../branches/B-order-ranks.md), retaining the extra choice at two when $D\equiv3\bmod4$. Add the rows for odd $p\le n$ with $p\nmid D$ and $8\mid p-(\tfrac Dp)$.

@@ -58,6 +58,33 @@ The preinverse quotient estimate is one below the exact normalized quotient. The
 
 The archived loop updates the first-prime residue at every index. With that revision and partition, its first-prime residues at $n-1$ and $n$ cannot both be correct. The production accumulator, compiler binary and coverage of the January–May run were not reconstructed. The example neither exhibits a Brown solution nor determines the truth of the claimed classification through $10^{15}$. Novaković’s 2025 account attributes the range to the same computation. [Novaković, §1, p. 22](https://hrcak.srce.hr/file/480955#page=2)
 
+### P2.3 One hundred million indices above the reported search
+
+For every integer $10^{15}<n\le10^{15}+10^8$ a prime greater than $n$
+witnesses that $n!+1$ is a quadratic nonresidue. The two exact computations
+agree on the first rejecting prime above the block's right endpoint for
+**each** index in ten consecutive blocks of ten million. This finite result extends the separate checks in
+[I5.1](../ai/I5.1.md) and [A8.75](../ai/A8.75.md). It leaves the prefix
+issue in P2.2 unresolved.
+
+The first method sieves primes and walks backwards along the Wilson
+complements. It clears a square denominator before Euler's criterion.
+The second proves each used prime by a full-order witness, inverts the
+ordinary Wilson complement at the first index, then walks forwards
+with the Jacobi symbol. They share the ordered list of candidate moduli.
+Every ordinal must be positive and the arrays must agree byte for byte.
+Exactly 49,998,440 indices failed at the first prime of their block.
+The largest first-rejecting ordinal was 31.
+
+```bash
+python3 -I scripts/distances/wilson_frontier.py --blocks 1 2 3 4 5 6 7 8 9 10
+```
+
+[Script](../scripts/distances/wilson_frontier.py) · [Block counts, offsets and checksums](../docs/data/wilson-frontier-1212.json).
+The checksums are for the uncompressed ordinal bytes in increasing order
+of $n$ within each block. Replaying a block is independent of its neighbors.
+No formal verification of this interval is claimed.
+
 ### P3 No other solution up to n = 1000
 
 Plain statement: for n ≤ 1000, n! + 1 = m² holds exactly for the pairs (4, 5), (5, 11)

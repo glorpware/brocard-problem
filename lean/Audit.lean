@@ -114,6 +114,7 @@ import Brocard
 #print axioms Brocard.FactorialFrey.odd_prime_weight_identity
 #print axioms Brocard.FactorialFrey.squarefree_twist_invariants
 #print axioms Brocard.FactorialFrey.twoIsogenyExtraDiscriminants
+#print axioms Brocard.FactorialPell.coloring_constant
 #print axioms Brocard.FactorialPell.factorial_fiber
 #print axioms Brocard.FactorialPell.first_coefficient
 #print axioms Brocard.FactorialPell.quotient_cubic

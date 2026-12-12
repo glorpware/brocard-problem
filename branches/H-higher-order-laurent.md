@@ -1,6 +1,7 @@
 # H3 — Higher-order Laurent certificates and dyadic fixed divisors
 
-Finalized 2026-12-10 on research/H3-multistep-even-products. Continuation of
+Original branch finalized 2026-12-10 on research/H3-multistep-even-products.
+Proof status updated on 2026-12-12. Continuation of
 [H3.28–H3.35](H-centered-gap-extension.md). All conclusions here are
 unconditional (no abc or announced theorem is assumed).
 
@@ -9,15 +10,14 @@ unconditional (no abc or announced theorem is assumed).
 excluded lengths relative to H3.35. The finite work is replayable by
 two distinct exact arithmetic paths using disjoint prime sets.
 The strongest length-46 certificate checks only 32,377 starts and has no
-tail candidates. The power-of-two fixed-divisor conjecture has a written
-proof for arbitrary complete residue systems. The generalized odd-part
-formula remains conjectural; the final review did not recover a complete
-proof even for odd multiples of eight, so no theorem is registered for
-that subclass. H3.39 and H3.40 passed fresh independent proof review at integration. H3.36 remains a written proof awaiting review.
+tail candidates. The [coefficient proof](H-dyadic-coefficients.md) now gives H3.36
+and H3.37 for all the stated lengths. The independent AI review covers
+that proof. H3.39 and H3.40 passed independent proof review at integration.
+See also the [count of starts and polynomial-time enumeration](H-counting-starts.md).
 
-## H3.36 — Exact dyadic fixed divisor at powers of two
+### H3.36 — Exact dyadic fixed divisor at powers of two
 
-Plain statement. For L=2^r, r>=3, let b_0,...,b_(L-1) be any complete
+**Plain statement:** For L=2^r, r>=3, let b_0,...,b_(L-1) be any complete
 residue system modulo L. Define the formal series with constant term one
 $$S_L(u)=\sqrt{\prod_{i=0}^{L-1}(1+b_i u)}=\sum_{j\ge0}s_j u^j.$$
 With m=L/2, every coefficient is in Z_2, v_2(s_m)=m-2, and
@@ -25,7 +25,12 @@ v_2(s_j)>=m-1 for j>m (v_2(0)=infinity). In particular for the consecutive
 product polynomial square-root part Q_L,
 $$v_2(Q_L(a))=L/2-2\qquad(a\in\mathbb Z).$$
 
-Proof. Pairing shifts congruent modulo four gives integral normalized
+**Proof idea:** The reviewed proof takes $h=1$ in [H3.44–45](H-dyadic-coefficients.md).
+Reflection pairs the factors and reduces the number of residues by half.
+Changes of representative preserve the scaled congruence. The weighted
+tail estimate gives the extra bit because its minimum is positive at $h=1$.
+
+Original proof for comparison. Pairing shifts congruent modulo four gives integral normalized
 square-root unit series, as in H3.28, so the entire formal series is
 integral. For the canonical residues 0,...,7, put
 $$R(u)=1+6u+7u^2+2u^3+4u^4.$$
@@ -75,16 +80,19 @@ exclude all such lengths uniformly.
 
 Lean: written induction, no formalized claim.
 
-## H3.37 — General fixed-divisor conjecture
+### H3.37 — General fixed-divisor formula
 
-For a positive multiple k of eight, write k=2^r h with h odd and let
-s_2(h) be its binary digit sum. The stronger conjecture is
+**Plain statement:** For a positive multiple k of eight, write k=2^r h with h odd and let
+s_2(h) be its binary digit sum. For every integer start the valuation is
 $$v_2(Q_k(a))=k/2-3h+s_2(h)\quad\text{for all integers }a.$$
-For h=1 this is H3.36. For r=3 it predicts h+s_2(h). Neither the general
-conjecture nor the r=3 subclass is used to prove an exclusion. The prior
-exploratory announcement of a proof for odd multiples of eight is not
-retained as a proved result: a complete argument was not recovered in
-the final audit. A separate proof would be required.
+**Proof idea:** Take the consecutive shifts in [H3.44](H-dyadic-coefficients.md).
+Their residues occur exactly h times each. The scaled polynomial at
+zero is odd by the coefficientwise congruence, giving the equality.
+At r=3 this gives h+s_2(h), and at h=1 it recovers the midpoint in
+H3.36. The proof does not assume that later coefficients all have
+larger valuation. At k=56 one of them has smaller valuation.
+
+[Reviewed written proof](../docs/research/2026-12-12-dyadic.md), no Lean declaration.
 
 ## H3.38 — Exact finite-difference verification of H3.37
 
@@ -331,22 +339,21 @@ reconstructs and verifies all full report fields through these digests.
 Full raw reports are reproducible; scratch search logs, binaries,
 intermediate trial multipliers and cache files are not tracked.
 
-Evidence boundaries: proof writeups have not been independently reviewed
-in this session, and no new Lean theorem is claimed built. A standalone
+The following account records the original 10 December session. Its proof
+writeups had no independent review then, and no new Lean theorem was built. A standalone
 scalar Lean proof draft is included outside the generated project.
 The Python/GCC runs used Python 3.13.5 and GCC 14.2.0. Pinned Lean,
 parent workspace files, full checkout, Ruff and mypy were unavailable;
 full repository CI was not executed. Exact sources and inputs are
-preserved by verified Git blob identities. New proof claims stay
-heuristic in the claims database until the required hostile review;
-the generalized formula is conjecture; arithmetic work is computed.
+preserved by verified Git blob identities. At that point H3.37 was still conjectural. The reviewed general proof
+and status change are dated 12 December. The arithmetic work remains finite.
 No world-priority claim is made. Literature attribution is inherited
 from H3.22–H3.35 (Abe, Wada, Tengely–Ulas and related Runge methods).
 No PR or merge to main is requested.
 
 ## Remaining research questions
 
-* Prove or disprove the odd-part formula H3.37; H3.36 settles h=1 only.
+* Use the exact gap image in H3.46–47 to reduce the remaining prefix.
 * Obtain a practical uniformly small multiplier and exact tail-root
   isolation algorithm from H3.40, or prove a stronger no-root criterion.
 * Formalize the rational certificates, dyadic induction and coverage

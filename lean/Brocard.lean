@@ -233,6 +233,7 @@ import Brocard.Models.OffQuartetRoot
 import Brocard.Models.OldPrimeDigit
 import Brocard.Models.PellBlockDescent
 import Brocard.Models.PellBlockSigns
+import Brocard.Models.PellColoring
 import Brocard.Models.PellCongruenceReturns
 import Brocard.Models.PlateauCriterion
 import Brocard.Models.PlateauQuotient
