@@ -134,3 +134,25 @@ Now choose one factor $A$ at $n-h$ and one $B$ at $n$, both Brown indices, $h\ge
 **Plain statement:** Fix $0<c_0<1/(2\log2)$. If $4\mid h$ and $h\le c_0\log\log n$, eventually the four neighboring squareclasses at the two indices are linearly independent after deleting square singletons. At most one singleton is square.
 
 **Proof idea:** C10.32 eliminates every two-label relation across the indices. A four-label relation would make the factorial ratio square, impossible from the difference of the two square equations at such a small gap. A triple relation forces one remaining label to equal the squarefree part of the factorial ratio. A5.27 requires more primes above $\sqrt n$ in this label than there are positions of the necessary parity in the gap. A pair within one index has product in the nonsquare factorial class.
+
+## Small reciprocal weight after common exceptions
+
+For the next three entries, take $L=\log N$ and a Brown index $i\in[N,N+N/(100L)]$. Write $d_i$ for the squarefree part of either neighbor of $i!/4$, chosen separately at each index, and $W(S)=\sum_{p\in S}\log p/p$. Allow a common exceptional set $\Omega$ of primes through $N$, and write $R_i=\{p\le N:p\mid d_i\}\setminus\Omega$. See [the proof](../docs/research/2026-12-11-diffuse-labels.md).
+
+### C10.34 A common exceptional set and individual sparse errors
+
+**Plain statement:** Suppose $W(\Omega)\le B L^{1-\gamma}$ and $W(R_i)\le B L^{(1-\gamma)/2}$ for fixed $B>0$, $0<\gamma\le1/4$. The number of such indices on the window is $O_{B,\gamma,\epsilon}(L^{1-\gamma+\epsilon})$ for each $\epsilon>0$.
+
+**Proof idea:** Align the dyadic block by retaining one of two orientations. Outside the exceptional set only one direction of sign error requires a prime in the label. This still gives a gap and enough fixed-order joint bounds to run the high-moment argument. Restore the exact factorial measure and retain half the energy on the complement, including the dyadic atom. Its contribution beats the pair-error constant. Taking the moment order large enough gives the power saving.
+
+### C10.35 Qualitative endpoint of the weight test
+
+**Plain statement:** If $W(\Omega)=o(L)$ and $W(R_i)=o(\sqrt L)$ uniformly over the counted family, the number on this window is $o(L)$.
+
+**Proof idea:** First bound the exceptional mass by a small fixed fraction. Use a finite Fourier approximation of the moving signs, with the truncation depending on this fraction, so no growing logarithm is lost in the fourth moment. The same dyadic comparison then costs a vanishing fraction as the chosen mass fraction decreases. Take the large-index limit first.
+
+### C10.36 Global count including labels of large size
+
+**Plain statement:** For fixed $B,\epsilon>0$, Brown indices $i\le X$ with some $d_i$ such that $\sum_{p\mid d_i,\ p>\exp(B(\log i)^{3/4})}\log p/p\le B(\log i)^{3/8}$ number $O_{B,\epsilon}((\log X)^{11/4+\epsilon})$. A uniform $o(\sqrt{\log i})$ bound on the weight of the whole prime support gives $o((\log X)^3)$.
+
+**Proof idea:** Include all primes through the largest small-prime cutoff on the window in the common exceptional set. This spends $O_B(L^{3/4})$ weight, leaving C10.34 applicable. Use $O(j)$ windows between $e^j$ and $e^{j+1}$ and sum. Apply C10.35 with empty exceptional set for the second count. The hypothesis on the tail permits including even all primes between $i/2$ and $i$.

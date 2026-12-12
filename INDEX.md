@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 613 |
+| derived | 619 |
 | computed | 199 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -201,6 +201,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A7.26**](branches/A-residue-extremes.md) A simultaneous dyadic estimate (`derived`)
     - [**A7.27**](branches/A-residue-extremes.md) Only the two ends matter in the limit (`derived`)
     - [**A7.28**](branches/A-residue-extremes.md) The sharp sampled discrepancy and its law (`derived`)
+    - [**A7.29**](branches/A-residue-extremes.md) Shifted sample positions and the cost of periods (`derived`)
+    - [**A7.30**](branches/A-residue-extremes.md) Main term for a pair of small dilations (`derived`)
+    - [**A7.31**](branches/A-residue-extremes.md) Bilinear sums and arbitrary multiplicative weights (`derived`)
   - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
     - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
     - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
@@ -731,6 +734,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C10.31**](branches/C-moving-valuation-signs.md) Rank and gaps for three solutions (`derived`)
     - [**C10.32**](branches/C-moving-valuation-signs.md) An obstruction for a moving rational center (`derived`)
     - [**C10.33**](branches/C-moving-valuation-signs.md) Independence across a short gap divisible by four (`derived`)
+    - [**C10.34**](branches/C-moving-valuation-signs.md) A common exceptional set and individual sparse errors (`derived`)
+    - [**C10.35**](branches/C-moving-valuation-signs.md) Qualitative endpoint of the weight test (`derived`)
+    - [**C10.36**](branches/C-moving-valuation-signs.md) Global count including labels of large size (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

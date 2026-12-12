@@ -1825,6 +1825,12 @@ INSERT INTO "claims" VALUES('A7.25',25,'Small primes and moving Fourier paramete
 INSERT INTO "claims" VALUES('A7.26',26,'A simultaneous dyadic estimate','derived','For $4\le P\le\exp(C_0L^{3/4})$ with $C_0$ the cutoff constant in the proof, the root mean square of the supremum of $|\sum_{p\in I}\lambda_p(\mathbf1_{E_p\equiv u\bmod h}-1/h)|$ over all $h,u$ and intervals $I\subseteq(P,2P]$ is $O(P^{-1/200})$.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A7.27',27,'Only the two ends matter in the limit','derived','For each fixed $r\ge2$ the $L^r$ norm of the supremum of $|\sum_{p\in I} b_p(\mathbf1_{E_p\equiv u\bmod h}-1/h)|$ over all $h,u$ and $I\subseteq(B,n/B]$ goes to zero as $X\to\infty$ followed by $B\to\infty$. The full discrepancy $C_n\mathcal D_n$ has $L^r$ norm $O(r)$, with an absolute constant.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A7.28',28,'The sharp sampled discrepancy and its law','derived','Uniformly in the allowed sampling intervals, $(\log n)\mathcal D_n$ converges in law and in all positive moments to an unbounded random variable almost surely at least $\log2+(\log3)/2$, with a uniformly bounded positive exponential moment. Thus the root mean square of $\mathcal D_n$ is asymptotic to a positive constant divided by $\log X$. Replacing $n!/4$ by $n!$ gives the same limiting law.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.29',29,'Shifted sample positions and the cost of periods','derived','The integer estimates A7.21–22 hold with error $O(P/Z)$. In the abstract estimate (8) of the trajectory proof, $l\ge C_0 J^2 M V$ suffices for $V\ge M$, and the even periods may have $\sum_{s\le d}\log q_s\le cl/8$ in place of the old individual upper bounds, with $c$ as in (7).','A-residue-extremes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.30',30,'Main term for a pair of small dilations','derived','For $v,w\le Q$ positive integers with reduced ratio $a/b$, let $B_r=(ab)^{-r(r+1)/2}$ for odd $ab$, zero otherwise. On any interval with $vx,wx\in(P,2P]$, summing $\mathrm e(\theta x) f(vx)f(wx)$ over integers gives $B_{J-1}$ times the sum with both $f$ replaced by $g_J$, up to $O(P/(vZ))$ uniformly for real $\theta$. When $n/P^J>P^{9/10}$ the main term can be replaced by $B_J$ times the plain exponential sum.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.31',31,'Bilinear sums and arbitrary multiplicative weights','derived','For $I\subseteq(P,2P]$ an interval, $1\le D\le Q/2$ and arbitrary coefficients bounded by one, the bilinear sum of $c_v d_x\mathrm e(\theta vx) f(vx)$ over $D<v\le2D$, $vx\in I$ is $O(P(D^{-1/2}+Z^{-1/2}))$. For any multiplicative $h$ bounded by one, the sum of $h(m)\mathrm e(\theta m)f(m)$ on $I$ is $O(P/\log Q)$.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.34',34,'A common exceptional set and individual sparse errors','derived','Suppose $W(\Omega)\le B L^{1-\gamma}$ and $W(R_i)\le B L^{(1-\gamma)/2}$ for fixed $B>0$, $0<\gamma\le1/4$. The number of such indices on the window is $O_{B,\gamma,\epsilon}(L^{1-\gamma+\epsilon})$ for each $\epsilon>0$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.35',35,'Qualitative endpoint of the weight test','derived','If $W(\Omega)=o(L)$ and $W(R_i)=o(\sqrt L)$ uniformly over the counted family, the number on this window is $o(L)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.36',36,'Global count including labels of large size','derived','For fixed $B,\epsilon>0$, Brown indices $i\le X$ with some $d_i$ such that $\sum_{p\mid d_i,\ p>\exp(B(\log i)^{3/4})}\log p/p\le B(\log i)^{3/8}$ number $O_{B,\epsilon}((\log X)^{11/4+\epsilon})$. A uniform $o(\sqrt{\log i})$ bound on the weight of the whole prime support gives $o((\log X)^3)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4371,6 +4377,21 @@ INSERT INTO "dependencies" VALUES('A7.27','A7.13');
 INSERT INTO "dependencies" VALUES('A7.28','A7.25');
 INSERT INTO "dependencies" VALUES('A7.28','A7.26');
 INSERT INTO "dependencies" VALUES('A7.28','A7.27');
+INSERT INTO "dependencies" VALUES('A7.29','A7.21');
+INSERT INTO "dependencies" VALUES('A7.29','A7.22');
+INSERT INTO "dependencies" VALUES('A7.30','A7.29');
+INSERT INTO "dependencies" VALUES('A7.31','A7.30');
+INSERT INTO "dependencies" VALUES('C10.34','C10.5');
+INSERT INTO "dependencies" VALUES('C10.34','C10.19');
+INSERT INTO "dependencies" VALUES('C10.34','C10.20');
+INSERT INTO "dependencies" VALUES('C10.34','C10.25');
+INSERT INTO "dependencies" VALUES('C10.34','C10.26');
+INSERT INTO "dependencies" VALUES('C10.34','C10.27');
+INSERT INTO "dependencies" VALUES('C10.35','C10.34');
+INSERT INTO "dependencies" VALUES('C10.35','C10.22');
+INSERT INTO "dependencies" VALUES('C10.35','C10.23');
+INSERT INTO "dependencies" VALUES('C10.36','C10.34');
+INSERT INTO "dependencies" VALUES('C10.36','C10.35');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5222,6 +5243,12 @@ INSERT INTO "reviews" VALUES(916,'A12.15','hostile-referee','passed','Independen
 INSERT INTO "reviews" VALUES(917,'A12.17','hostile-referee','passed','Independent review_collision (GPT-6, fresh context)','2026-12-12','Second hostile review of sliced-digits and exact-carries §§1–2. Verified all slope and carry quantifiers, exponent, parameter order and arithmetic controls. Corrected the derivative guard in the finite tangent check and reran both implementations.');
 INSERT INTO "reviews" VALUES(918,'A12.18','hostile-referee','passed','Independent review_collision (GPT-6, fresh context)','2026-12-12','Second hostile review of sliced-digits and exact-carries §§1–2. Verified all slope and carry quantifiers, exponent, parameter order and arithmetic controls. Corrected the derivative guard in the finite tangent check and reran both implementations.');
 INSERT INTO "reviews" VALUES(919,'A12.19','hostile-referee','passed','Independent review_collision (GPT-6, fresh context)','2026-12-12','Second hostile review of sliced-digits and exact-carries §§1–2. Verified all slope and carry quantifiers, exponent, parameter order and arithmetic controls. Corrected the derivative guard in the finite tangent check and reran both implementations.');
+INSERT INTO "reviews" VALUES(920,'A7.29','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Checked the mesh, good-point losses, averaged grid, initial periods and entropy budget. Specified d log d in the last step.');
+INSERT INTO "reviews" VALUES(921,'A7.30','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Verified the period reduction, zero frequency constant, harmonic truncations and final range. Reiterated integer leading frequencies.');
+INSERT INTO "reviews" VALUES(922,'A7.31','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Verified the diagonal bound, repeated primes, common dilation preserving the ratio, sieve cost and prime-scale limitation. Clarified support on the summation interval.');
+INSERT INTO "reviews" VALUES(923,'C10.34','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Checked the orientation error, gap, high moment inputs, exact measure and logarithmic costs. The dyadic atom leaves positive margin. Specified integral N.');
+INSERT INTO "reviews" VALUES(924,'C10.35','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Verified bounded truncation and the order of small-parameter then large-N limits. Clarified uniform little-oh.');
+INSERT INTO "reviews" VALUES(925,'C10.36','hostile-referee','passed','Independent review_offsets (GPT-6, fresh context)','2026-12-12','Verified exceptional allowance on each window, family quantification, summation and the size limitation.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7471,4 +7498,10 @@ INSERT INTO "sources" VALUES(3002,'A7.26','paper','D. R. Johnston and A. Yang (2
 INSERT INTO "sources" VALUES(3003,'A7.27','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-uniform-law.md','A-residue-extremes.md §A7.27',1);
 INSERT INTO "sources" VALUES(3004,'A7.27','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
 INSERT INTO "sources" VALUES(3005,'A7.28','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-uniform-law.md','A-residue-extremes.md §A7.28',1);
+INSERT INTO "sources" VALUES(3006,'A7.29','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-trajectory-offsets.md','A-residue-extremes.md §A7.29',1);
+INSERT INTO "sources" VALUES(3007,'A7.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-small-dilations.md','A-residue-extremes.md §A7.30',1);
+INSERT INTO "sources" VALUES(3008,'A7.31','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-small-dilations.md','A-residue-extremes.md §A7.31',1);
+INSERT INTO "sources" VALUES(3009,'C10.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-diffuse-labels.md','C-moving-valuation-signs.md §C10.34',1);
+INSERT INTO "sources" VALUES(3010,'C10.35','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-diffuse-labels.md','C-moving-valuation-signs.md §C10.35',1);
+INSERT INTO "sources" VALUES(3011,'C10.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-diffuse-labels.md','C-moving-valuation-signs.md §C10.36',1);
 COMMIT;

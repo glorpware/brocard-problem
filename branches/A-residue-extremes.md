@@ -51,3 +51,25 @@ The integer modulus, residue and band may depend on $n$. [Complete proof and des
 **Plain statement:** Uniformly in the allowed sampling intervals, $(\log n)\mathcal D_n$ converges in law and in all positive moments to an unbounded random variable almost surely at least $\log2+(\log3)/2$, with a uniformly bounded positive exponential moment. Thus the root mean square of $\mathcal D_n$ is asymptotic to a positive constant divided by $\log X$. Replacing $n!/4$ by $n!$ gives the same limiting law.
 
 **Proof idea:** For bounded moduli the finite small-prime residues converge by A7.25 and the largest prime bands have a deterministic limit. To let the modulus escape, rule out three simultaneous matches using a determinant of digit sums and a divisor count. Two matching primes can still contribute the combined weights at two and three. Couple the finite endpoint laws with independent uniform profinite residues and use A7.27 to pass to the limit. The event that every small exponent is even gives unbounded support. The law leaves individual exceptional indices uncontrolled.
+
+## Integer parity with small dilations
+
+Use $L=\log n$, $M=\log L$, $C(LM)^{2/3}\le l=\log P\le L/M$, $J=\lfloor L/l\rfloor$ as in A7.21. Define $g_i(m)=(-1)^{\lfloor n/m^i\rfloor}$ and $f=\prod_{i=1}^J g_i$. For sufficiently small fixed $\eta,\kappa>0$ and sufficiently large $C$, put $Q=\exp(\eta l/J^2)$ and $Z=\exp(\kappa l/(J^2 M))$. See [the improved entropy argument](../docs/research/2026-12-11-trajectory-offsets.md) and [the dilation formulas](../docs/research/2026-12-11-small-dilations.md).
+
+### A7.29 Shifted sample positions and the cost of periods
+
+**Plain statement:** The integer estimates A7.21–22 hold with error $O(P/Z)$. In the abstract estimate (8) of the trajectory proof, $l\ge C_0 J^2 M V$ suffices for $V\ge M$, and the even periods may have $\sum_{s\le d}\log q_s\le cl/8$ in place of the old individual upper bounds, with $c$ as in (7).
+
+**Proof idea:** Pick an admissible position within a small distance of each nominal sampling point, separately for each argument. This concentrates the branching entropy being charged at each update within logarithmic width $O(M)$. Average the update grid over translations to pay only a small fraction of the full entropy. The initial partition pays for each period just once. The refined cells then contradict the lower information bound from one late coefficient exactly as in the trajectory proof.
+
+### A7.30 Main term for a pair of small dilations
+
+**Plain statement:** For $v,w\le Q$ positive integers with reduced ratio $a/b$, let $B_r=(ab)^{-r(r+1)/2}$ for odd $ab$, zero otherwise. On any interval with $vx,wx\in(P,2P]$, summing $\mathrm e(\theta x) f(vx)f(wx)$ over integers gives $B_{J-1}$ times the sum with both $f$ replaced by $g_J$, up to $O(P/(vZ))$ uniformly for real $\theta$. When $n/P^J>P^{9/10}$ the main term can be replaced by $B_J$ times the plain exponential sum.
+
+**Proof idea:** Expand the earliest pair of signs after smoothing. A nonzero combined frequency controls the later phases by a common polynomial with suitable even periods, using A7.29. If the reduced ratio would require too large a period, the earlier constant frequencies needed to get there are absent. A second derivative bound handles the final moving terms. A zero combined frequency contributes an explicit mean for the two dilations, whose product gives the stated factor.
+
+### A7.31 Bilinear sums and arbitrary multiplicative weights
+
+**Plain statement:** For $I\subseteq(P,2P]$ an interval, $1\le D\le Q/2$ and arbitrary coefficients bounded by one, the bilinear sum of $c_v d_x\mathrm e(\theta vx) f(vx)$ over $D<v\le2D$, $vx\in I$ is $O(P(D^{-1/2}+Z^{-1/2}))$. For any multiplicative $h$ bounded by one, the sum of $h(m)\mathrm e(\theta m)f(m)$ on $I$ is $O(P/\log Q)$.
+
+**Proof idea:** Apply Cauchy–Schwarz in the longer variable. The pair main terms sum to $O(D)$ in coefficient size by grouping ratios. For multiplicative weights, split at a largest small prime, bound repeat factors separately and insert a square sieve weight for forbidden primes. Common dilation by the resulting divisors preserves the reduced pair and allows exact reassembly of the main term. The bound still exceeds prime scale by order $J^2$.
