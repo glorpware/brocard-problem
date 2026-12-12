@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 351 |
 | published | 17 |
-| derived | 643 |
+| derived | 650 |
 | computed | 199 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -42,6 +42,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A4.6**](branches/A-assignment-lists.md) A large squarefree part on the common blocks (`derived`)
     - [**A4.7**](branches/A-assignment-lists.md) The half-modulus threshold (`derived`)
     - [**A4.8**](branches/A-assignment-lists.md) Lists for small primes below the half threshold (`derived`)
+    - [**A4.9**](branches/A-assignment-lists.md) A cubic bound for incomparable pairs (`derived`)
+    - [**A4.10**](branches/A-assignment-lists.md) Nested coincidences are isolated pairs (`derived`)
+    - [**A4.11**](branches/A-assignment-lists.md) At most four for the full multiplicative map (`derived`)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)
@@ -1078,6 +1081,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I4.14**](branches/I4-interval-search.md) A spectral obstruction to local thermal sampling (`derived`)
     - [**I4.15**](branches/I4-interval-search.md) A partition sum that distinguishes solutions (`derived`)
     - [**I4.16**](branches/I4-interval-search.md) What the polynomial analogue loses under specialization (`derived`)
+    - [**I4.17**](branches/I4-interval-search.md) Decay at large frequencies by spacing of products (`derived`)
+    - [**I4.18**](branches/I4-interval-search.md) Decay with a nonprincipal character (`derived`)
+    - [**I4.19**](branches/I4-interval-search.md) A local law for balance and residue (`derived`)
+    - [**I4.20**](branches/I4-interval-search.md) A local Gaussian law after prescribing small primes (`derived`)
   - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
     - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`computed`)
 - [**J**](branches/J-generalized.md) The generalized equation n! + A = m^k (`heuristic`)

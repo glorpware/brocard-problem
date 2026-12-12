@@ -45,3 +45,33 @@ At an internal node query any unassigned sign. A leaf must either have no free s
 **Plain statement:** Over characteristic zero put $P(t)=\prod_{p\le n}(t+p)^{v_p(T)}$. Then $1+4P(t)$ cannot be a polynomial square for $n\ge8$, but at a hypothetical Brown index $n\ge63$ its square root at zero does not divide $P'(0)$.
 
 **Proof idea:** A polynomial square root would divide $P'$ while being coprime to $P$. The number of distinct factors bounds the degree still available in $P'$, and the exponent at two alone violates that bound. The short-derivative test A12.2 with weights one rules out the specialized divisibility. At five the value is square although the polynomial has odd degree.
+
+## Joint distribution with residue conditions
+
+Take $T=n!/4$, $L=\log n$, $M=\log L$, $0<c<1/(2\log 2)$ and $0<a<1/4$. Put $B=\operatorname{lcm}(1,\ldots,\lfloor cLM\rfloor)$. For a uniform ordered coprime split $uv=T$, put $Z=\log(v/u)$. Fix any one unit target modulo $B$ for the residue map $\mathcal R=v-u$ or for the [multiplicative map $\Phi$](A-assignment-lists.md). Both conditions are on the actual assignment of whole blocks.
+
+The radius $h=h_n$ tends to zero with $h\ge\exp(-aL^2/M)$. Results hold uniformly in the target and the real center $z$, with open or closed intervals. See [the full proof](../docs/research/2026-12-11-joint-local.md).
+
+### I4.17 Decay at large frequencies by spacing of products
+
+**Plain statement:** Fix $a<a'<1/4$. For some $\delta>0$ the product over $.6n<p\le.9n$ of $|(1+\chi(p)\exp(2i\tau\log p))/2|$ is at most $\exp(-n^\delta)$ for any one character modulo $B$ and $n^{-\delta}\le|\tau|\le\exp(a'L^2/M)$, even after deleting $o(n/L)$ terms.
+
+**Proof idea:** Sort products of distinct primes by residue and by logarithmic bins of width adapted to $\tau$. The two extremes in a sufficiently populated bin have equal character, while their logarithms must differ because the integer spacing is at least $B$. Thus the signed sum of the corresponding angles is separated from zero modulo $2\pi$. Repeat in disjoint groups and apply Cauchy–Schwarz to bound the sum of squares. A cosine inequality gives the exponential decay.
+
+### I4.18 Decay with a nonprincipal character
+
+**Plain statement:** For the normalized height $Y$ in either I4.19 or I4.20 there is $\epsilon>0$ with $|\mathbb E[\chi(\mathcal R)e^{itY}]|\le\exp(-n^\epsilon)$ for every nonprincipal character modulo $B$ and $|t|\le\exp(a'L^2/M)$.
+
+**Proof idea:** Condition on all the primes of the modulus. For the difference map the character is inverted at some of these components, preserving its order. Use I4.17 at large frequencies and C10.48 for the high orders near zero. For bounded orders C10.49–50 provide many separated phases away from the prefix. At intermediate frequencies choose a prime band where the angle is small but uniformly separated from every possible cancellation with a bounded-order root of unity.
+
+### I4.19 A local law for balance and residue
+
+**Plain statement:** For $Y=Z/n$ the probability of hitting the target with $|Y-z|\le h$ equals $(2h/\varphi(B))(f(z)+o(1))$, for the positive limiting density $f$ of I4.4. With the arithmetic test dropped the factor $1/\varphi(B)$ disappears, even with boundedly many terms of weight $O(L)$ deleted.
+
+**Proof idea:** At low frequencies the principal characteristic function converges by I4.4 and has an integrable tail bound by using primes near $|t|\log |t|$. I4.17 bounds the rest up to a slightly larger frequency cutoff. Apply finite character orthogonality and I4.18. Smooth upper and lower approximations to the interval and a fixed number of integrations by parts then give the uniform asymptotic. For the target one near zero the number of assignments tends to infinity, with at most one adjacent split on the positive side.
+
+### I4.20 A local Gaussian law after prescribing small primes
+
+**Plain statement:** For some $\alpha>0$ depending on $c$, prescribe the sides through any $y\to\infty$ with $y\le n^\alpha$ and let $Z_0$ be their signed contribution. For $s_y^2=\sum_{p>y}(\log p/(p-1))^2$, $Y=(Z-Z_0)/(ns_y)$ satisfies the formula of I4.19 with the standard normal density in place of $f$, uniformly in those prescriptions.
+
+**Proof idea:** The remaining normalized weights have sum of squares tending to one and maximum tending to zero. Taylor expansion of the cosine product gives the Gaussian limit. Use a Gaussian envelope until the first substantial prime angles, then the prime bands above the prescribed portion, and finally I4.17. The remaining character estimates and inversion work at this scale. The statement concerns the residual height, whose zero need not represent a balanced complete split.

@@ -1856,6 +1856,13 @@ INSERT INTO "claims" VALUES('C10.48',48,'A variable sieve depth','derived','Ther
 INSERT INTO "claims" VALUES('C10.49',49,'The order-three obstruction and semiprimes','derived','For every character of order three modulo $B$, more than $n^{.2}$ primes $p$ in $[n^{.25},n^{.8}]\cup(.6n,.9n]$ satisfy $\chi(p)^{v_p(n!)}\ne1$, even after discarding $O(n/L^3)$ primes above $n/2$.','C-residue-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.50',50,'Corrections outside a fixed positive power','derived','For some $\alpha>0$ depending on $c$, the covering blocks of C10.45 can be taken above $n^\alpha$ for this larger $B$, again using $O_c(L^5)$ primes and allowing $O(n/L^3)$ deletions above $n/2$. Consequently C10.47 holds all the way through $cLM$.','C-residue-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.51',51,'Many false splits with arbitrary prescribed small sides','derived','At every sufficiently large $n$, any assignment of all blocks through $n^\alpha$ and any unit target modulo $B$ for either $b-a$ or $\Phi$ admit at least $2^{\pi(n)-O_c(n/L^2)}$ coprime splits. They have $b-a>1$, $0<\log(b/a)\le\exp(-L^2/(1000M))$ and both squarefree parts of logarithm $\gg n$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.9',9,'A cubic bound for incomparable pairs','derived','For two assignments with equal full $\Phi$ and $B>1$ one has $G<B^3$. For the full difference map the sharp list bound is two.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.10',10,'Nested coincidences are isolated pairs','derived','If two assignments in one full $\Phi$ list have nested sets of blocks assigned to $b$, that list has size exactly two.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.11',11,'At most four for the full multiplicative map','derived','Any fixed full $\Phi$ target admits at most four assignments, including for blocks that are themselves composite.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I4.17',17,'Decay at large frequencies by spacing of products','derived','Fix $a<a''<1/4$. For some $\delta>0$ the product over $.6n<p\le.9n$ of $|(1+\chi(p)\exp(2i\tau\log p))/2|$ is at most $\exp(-n^\delta)$ for any one character modulo $B$ and $n^{-\delta}\le|\tau|\le\exp(a''L^2/M)$, even after deleting $o(n/L)$ terms.','I4-interval-search.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I4.18',18,'Decay with a nonprincipal character','derived','For the normalized height $Y$ in either I4.19 or I4.20 there is $\epsilon>0$ with $|\mathbb E[\chi(\mathcal R)e^{itY}]|\le\exp(-n^\epsilon)$ for every nonprincipal character modulo $B$ and $|t|\le\exp(a''L^2/M)$.','I4-interval-search.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I4.19',19,'A local law for balance and residue','derived','For $Y=Z/n$ the probability of hitting the target with $|Y-z|\le h$ equals $(2h/\varphi(B))(f(z)+o(1))$, for the positive limiting density $f$ of I4.4. With the arithmetic test dropped the factor $1/\varphi(B)$ disappears, even with boundedly many terms of weight $O(L)$ deleted.','I4-interval-search.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('I4.20',20,'A local Gaussian law after prescribing small primes','derived','For some $\alpha>0$ depending on $c$, prescribe the sides through any $y\to\infty$ with $y\le n^\alpha$ and let $Z_0$ be their signed contribution. For $s_y^2=\sum_{p>y}(\log p/(p-1))^2$, $Y=(Z-Z_0)/(ns_y)$ satisfies the formula of I4.19 with the standard normal density in place of $f$, uniformly in those prescriptions.','I4-interval-search.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4469,6 +4476,22 @@ INSERT INTO "dependencies" VALUES('C10.50','C10.47');
 INSERT INTO "dependencies" VALUES('C10.51','C10.46');
 INSERT INTO "dependencies" VALUES('C10.51','C10.50');
 INSERT INTO "dependencies" VALUES('C10.51','A4.3');
+INSERT INTO "dependencies" VALUES('A4.9','A4.3');
+INSERT INTO "dependencies" VALUES('A4.10','A4.9');
+INSERT INTO "dependencies" VALUES('A4.11','A4.9');
+INSERT INTO "dependencies" VALUES('A4.11','A4.10');
+INSERT INTO "dependencies" VALUES('I4.17','C10.46');
+INSERT INTO "dependencies" VALUES('I4.18','A4.3');
+INSERT INTO "dependencies" VALUES('I4.18','I4.17');
+INSERT INTO "dependencies" VALUES('I4.18','C10.48');
+INSERT INTO "dependencies" VALUES('I4.18','C10.49');
+INSERT INTO "dependencies" VALUES('I4.18','C10.50');
+INSERT INTO "dependencies" VALUES('I4.19','I4.4');
+INSERT INTO "dependencies" VALUES('I4.19','I4.17');
+INSERT INTO "dependencies" VALUES('I4.19','I4.18');
+INSERT INTO "dependencies" VALUES('I4.20','I4.17');
+INSERT INTO "dependencies" VALUES('I4.20','I4.18');
+INSERT INTO "dependencies" VALUES('I4.20','I4.19');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5351,6 +5374,13 @@ INSERT INTO "reviews" VALUES(947,'C10.48','hostile-referee','passed','Independen
 INSERT INTO "reviews" VALUES(948,'C10.49','hostile-referee','passed','Independent review_longer (GPT-6, fresh context)','2026-12-12','Checked the uniform A7.8 substitution, two separate partial summations, disjoint ordered pairs and strict lower margin. Negative control with a shorter interval loses the contradiction.');
 INSERT INTO "reviews" VALUES(949,'C10.50','hostile-referee','passed','Independent review_longer (GPT-6, fresh context)','2026-12-12','Checked the fixed beta range in (L1), choice of alpha, forbidden sets, ranks, common sample and the changed log budget in all rows. Clarified onset for deletions.');
 INSERT INTO "reviews" VALUES(950,'C10.51','hostile-referee','passed','Independent review_longer (GPT-6, fresh context)','2026-12-12','Verified cardinality and both greedy bands, all prescriptions, including two, correct CRT inversions, and strict target. Diagnostics included all 32 prefixes and 576 units at n=101 and B=2520.');
+INSERT INTO "reviews" VALUES(951,'A4.9','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Checked gains, signs, coprimality, h congruence, strict monotonicity and two-point control at N=6.');
+INSERT INTO "reviews" VALUES(952,'A4.10','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Verified the complement swap, extreme order cases, both integer identities, the cubic step, all residual pairs and congruences, and the D=1 inequality.');
+INSERT INTO "reviews" VALUES(953,'A4.11','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Checked the entire 32-column certificate. Suppressing the endpoint term or perturbing its coefficients loses the sign.');
+INSERT INTO "reviews" VALUES(954,'I4.17','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Checked product count, uniform spacing in bins, deletion budget, loss 2a-prime and the exponent of the angle cost. Clarified scope of derivative comparison.');
+INSERT INTO "reviews" VALUES(955,'I4.18','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Verified inversion on the proper components, both sides of the height ratio, fixed power separation, middle prime band and all scales.');
+INSERT INTO "reviews" VALUES(956,'I4.19','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Verified tails with and without a character, L1 convergence, large-frequency integrations and uniform centers. Controlled the arithmetic maps and mutations on 2439002 block flips.');
+INSERT INTO "reviews" VALUES(957,'I4.20','hostile-referee','passed','Independent review_jointlocal (GPT-6, fresh context)','2026-12-12','Verified residual scaling, Gaussian expansion, common cutoff, large-prime terms and arbitrary fixed prefix signs.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7641,4 +7671,15 @@ INSERT INTO "sources" VALUES(3043,'C10.48','conversation','Brocard overnight inv
 INSERT INTO "sources" VALUES(3044,'C10.49','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-longer-modulus.md','C-residue-models.md §C10.49',1);
 INSERT INTO "sources" VALUES(3045,'C10.50','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-longer-modulus.md','C-residue-models.md §C10.50',1);
 INSERT INTO "sources" VALUES(3046,'C10.51','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-longer-modulus.md','C-residue-models.md §C10.51',1);
+INSERT INTO "sources" VALUES(3047,'A4.9','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-full-fibers.md','A-assignment-lists.md §A4.9',1);
+INSERT INTO "sources" VALUES(3048,'A4.10','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-full-fibers.md','A-assignment-lists.md §A4.10',1);
+INSERT INTO "sources" VALUES(3049,'A4.11','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-full-fibers.md','A-assignment-lists.md §A4.11',1);
+INSERT INTO "sources" VALUES(3050,'I4.17','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-joint-local.md','I4-interval-search.md §I4.17',1);
+INSERT INTO "sources" VALUES(3051,'I4.17','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3052,'I4.18','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-joint-local.md','I4-interval-search.md §I4.18',1);
+INSERT INTO "sources" VALUES(3053,'I4.18','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3054,'I4.19','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-joint-local.md','I4-interval-search.md §I4.19',1);
+INSERT INTO "sources" VALUES(3055,'I4.19','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3056,'I4.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-joint-local.md','I4-interval-search.md §I4.20',1);
+INSERT INTO "sources" VALUES(3057,'I4.20','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
 COMMIT;

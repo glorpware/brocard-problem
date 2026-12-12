@@ -45,3 +45,25 @@ Lean: [`Brocard.assignment_card_le_five`](../lean/Brocard/Arithmetic/AssignmentB
 **Plain statement:** For $N=n!/4$ check all full prime power blocks through $n^\alpha$ with fixed $0<\alpha<1/2$. For the maximum list size $H$ one has $\limsup (\log H)(\log n)/n^\rho\le .612 e^{(5\gamma-1)/m}/\rho$, with $\gamma$ Euler's constant and $(\rho,m)=(1-4\alpha,1)$ for $\alpha\le1/5$, $((1-2\alpha)/3,3)$ otherwise.
 
 **Proof idea:** Group the logarithms of $b$ into short intervals and use the weighted inner-product bound of A4.7. Apply the projection and adjacency method W4.19–20. Depending on the cutoff, the checked set lies entirely inside the fixed prefix or contains all the spectral bands, with tripled weight in the latter case. This gives the two exponents and the stated constants. A short list by itself gives no method to find its members.
+
+## Using the cubic condition as well
+
+The [following proof](../docs/research/2026-12-11-full-fibers.md) uses the full modulus. To avoid a conflict with the product of a nested change, write $G$ for the gain product from A4.3.
+
+### A4.9 A cubic bound for incomparable pairs
+
+**Plain statement:** For two assignments with equal full $\Phi$ and $B>1$ one has $G<B^3$. For the full difference map the sharp list bound is two.
+
+**Proof idea:** Write $h=(G-B)/C$. Multiplying $1+CB^2$ by $h$ gives $G\mid h-B^3$. Since $0<h<G$, a larger gain would force $h=B^3$, impossible by coprimality. For the other map use strict increase of $b-N/b$ and its range from $1-N$ to $N-1$. The two choices $b=1,3$ at $N=6$ attain the bound.
+
+### A4.10 Nested coincidences are isolated pairs
+
+**Plain statement:** If two assignments in one full $\Phi$ list have nested sets of blocks assigned to $b$, that list has size exactly two.
+
+**Proof idea:** The larger word of the pair must gain $A=C+1$ without losses. A third word outside the pair's height interval contradicts a changed-row divisibility. Inside that interval, split $A$ into the third word's two parts and track its two types of changes on $C$. Two integer identities and the cubic bound limit these changed products to five pairs. The congruence at the unchanged blocks and a final inequality rule them all out.
+
+### A4.11 At most four for the full multiplicative map
+
+**Plain statement:** Any fixed full $\Phi$ target admits at most four assignments, including for blocks that are themselves composite.
+
+**Proof idea:** If five existed, every pair would be incomparable by A4.10. Weight the gain-over-agreement margins as in the final section of the proof and add three times the log margin from A4.9 for the two extreme rows. This gives a positive sum, but each possible binary column contributes at most zero. The argument leaves lists of size three and four undecided.
