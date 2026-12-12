@@ -1905,6 +1905,7 @@ INSERT INTO "claims" VALUES('A4.29',29,'Deciding a triple extension with fixed e
 INSERT INTO "claims" VALUES('A5.41',41,'Cancellation for arbitrary subsets of increments','derived','For every nonempty subset of $x+1,\ldots,x+H$ let $R$ be the squarefree part of its product. Then each sum of $w(p)(R/p)$ over odd primes up to $X$ or over odd primes dividing $D_x$ has modulus at most $\varepsilon L$, simultaneously for all these subsets.','A-counting-labels.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A5.42',42,'Separation of arbitrary ramified vectors','derived','For any two choices, even at the same index, either the positive labels agree, the negative labels agree, or the product of primes in the symmetric difference of their profiles exceeds $X^{CM}$. This holds without a size restriction on either label.','A-counting-labels.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A5.43',43,'Recurrence of a profile and the additional rows','derived','Each represented profile has one common signed label and at most one pair per index. A signed label $a$ recurring at $k$ distinct indices has $\sum_{p\mid a}w(p)\le(2^{-k}+\varepsilon)L$. For $k$ occurrences in $W_{f_3}$ the union of its prime divisors up to $X$ above two and all primes $2<p\le X$ with $p\equiv\pm1\bmod8$ and $(a/p)=-1$ has weight at most $(2^{1-k}+\varepsilon)L$.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.30',30,'Uniqueness from a single scalar congruence','formalized','Fix positive integers $B,h,r$ with $B$ and $h$ coprime. Among positive coprime pairs $D,s$ satisfying $s\le DB$, $hD^3<B^2$, $rD^3<B^2$ and $hs\equiv Dr^2\bmod B^2$, there is at most one pair, and it has $D^2<B$.','A-assignment-lists.md','Brocard/Arithmetic/MiddleCertificate.lean','Brocard.middle_certificate_unique','built',NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -5565,6 +5566,7 @@ INSERT INTO "reviews" VALUES(995,'A4.29','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(996,'A5.41','hostile-referee','passed','Independent review_movingrank (GPT-6, fresh context)','2026-12-12','Checked exponents, uniformity in sets, CRT, offset count, list regimes and moving endpoints. Made the set-aside of large hits explicit.');
 INSERT INTO "reviews" VALUES(997,'A5.42','hostile-referee','passed','Independent review_movingrank (GPT-6, fresh context)','2026-12-12','Checked tilted band, broad set, equal indices and support including two. No exception for large changes dividing the increments.');
 INSERT INTO "reviews" VALUES(998,'A5.43','hostile-referee','passed','Independent review_movingrank (GPT-6, fresh context)','2026-12-12','Checked per-profile uniqueness, both signs and extra-row cases, and all subset products uniformly up to the window size.');
+INSERT INTO "reviews" VALUES(999,'A4.30','hostile-referee','passed','Independent review_threerows (GPT-6, fresh context)','2026-12-12','Checked the reduced scalar form separately, including the two product bounds, determinant cancellation and reduced denominators. No input from assignment geometry is required.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7931,4 +7933,5 @@ INSERT INTO "sources" VALUES(3119,'A5.41','paper','NIST Digital Library of Mathe
 INSERT INTO "sources" VALUES(3120,'A5.41','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9, equations 27.9.1–3 and Jacobi extension',1);
 INSERT INTO "sources" VALUES(3121,'A5.42','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rigidity.md','A-counting-labels.md §A5.42',1);
 INSERT INTO "sources" VALUES(3122,'A5.43','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rigidity.md','A-counting-labels.md §A5.43',1);
+INSERT INTO "sources" VALUES(3123,'A4.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Arithmetic/MiddleCertificate.lean','A-assignment-lists.md §A4.30',1);
 COMMIT;

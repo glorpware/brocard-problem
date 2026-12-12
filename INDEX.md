@@ -5,7 +5,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 352 |
+| formalized | 353 |
 | published | 17 |
 | derived | 690 |
 | computed | 200 |
@@ -63,6 +63,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A4.27**](branches/A-assignment-lists.md) Extreme products determine the middle ratios (`derived`)
     - [**A4.28**](branches/A-assignment-lists.md) Three is an unconditional upper bound (`derived`)
     - [**A4.29**](branches/A-assignment-lists.md) Deciding a triple extension with fixed extremes (`derived`)
+    - [**A4.30**](branches/A-assignment-lists.md) Uniqueness from a single scalar congruence (`formalized`) — Lean: `Brocard.middle_certificate_unique` (built)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)

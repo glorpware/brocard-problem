@@ -193,3 +193,11 @@ The [triple restrictions](../docs/research/2026-12-11-triple-restrictions.md) an
 **Plain statement:** Given the blocks and the extreme gain, loss and agreement products, one can decide existence of a triple in polynomial time in $\log N$, either with specified extreme words or with the target free. Up to reversing and complementing, the nonconstant columns are forced.
 
 **Proof idea:** Check the necessary extreme conditions first. With $A=r^2/h\bmod B^2$ the reduced fraction $(AD-s)/(B^2D)$ is within $1/B$ on the left of $A/B^2$. Its denominator is less than $\sqrt B$, so there is at most one candidate. Find it by accelerated mediants, solve a rational quadratic and read the changed blocks off the two ratios. Test both orders directly. This algorithm still needs the extreme data.
+
+### A4.30 Uniqueness from a single scalar congruence
+
+**Plain statement:** Fix positive integers $B,h,r$ with $B$ and $h$ coprime. Among positive coprime pairs $D,s$ satisfying $s\le DB$, $hD^3<B^2$, $rD^3<B^2$ and $hs\equiv Dr^2\bmod B^2$, there is at most one pair, and it has $D^2<B$.
+
+**Proof idea:** If $D^2\ge B$ then $hD,rD<B$, hence both sides of the congruence are below the modulus. Equality forces $D\mid h$, contradicting $hD<B$. For two candidates cancel $h$ after cross multiplication. Both cross products are smaller than the modulus, and the fractions are reduced. In A4.27 the hypotheses follow from $D^3B<C<G$, $hC<G<B^3$, $rG<B^3$ and A4.24. Those hypotheses about assignments are separate written results.
+
+Lean: [`Brocard.middle_certificate_unique`](../lean/Brocard/Arithmetic/MiddleCertificate.lean).

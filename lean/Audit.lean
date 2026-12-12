@@ -361,6 +361,7 @@ import Brocard
 #print axioms Brocard.generalLinearTwo_square_iff
 #print axioms Brocard.index_le_two
 #print axioms Brocard.known_solutions
+#print axioms Brocard.middle_certificate_unique
 #print axioms Brocard.modular_negative_square_excludes
 #print axioms Brocard.mordell_prescribed_coordinate
 #print axioms Brocard.movingPrimeDepthTransfer

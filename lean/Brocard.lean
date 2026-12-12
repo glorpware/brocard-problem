@@ -77,6 +77,7 @@ import Brocard.Arithmetic.LowerSquareLinear
 import Brocard.Arithmetic.LowerSquareWindow
 import Brocard.Arithmetic.MassContradiction
 import Brocard.Arithmetic.MiddleBlockParity
+import Brocard.Arithmetic.MiddleCertificate
 import Brocard.Arithmetic.MinusTwoWitness
 import Brocard.Arithmetic.MixedDegreeSixMargin
 import Brocard.Arithmetic.NarrowBandCubicMargin
