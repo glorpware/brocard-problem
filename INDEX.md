@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 342 |
 | published | 17 |
-| derived | 400 |
-| computed | 187 |
+| derived | 417 |
+| computed | 188 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -53,6 +53,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.14**](branches/A-factorial-inert-mass.md) A pointwise squarefree restriction on both neighbors (`derived`)
     - [**A5.15**](branches/A-factorial-inert-mass.md) Distance between compatible squarefree parts (`derived`)
     - [**A5.16**](branches/A-factorial-inert-mass.md) Exact support spaces through index 2048 (`computed`)
+    - [**A5.17**](branches/A-two-stage-cores.md) Expanding the prime weights in the middle (`derived`)
+    - [**A5.18**](branches/A-two-stage-cores.md) Inert mass after two rounds of differences (`derived`)
+    - [**A5.19**](branches/A-two-stage-cores.md) Large squarefree parts on both sides (`derived`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
@@ -133,6 +136,21 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.77**](branches/A-pell-conductor-closure.md) Rank saturation forces external divisors without computing external ranks (`heuristic`)
     - [**A6.78**](branches/A-pell-conductor-closure.md) Sharpness of local rank saturation and the h=1 obstruction boundary (`heuristic`)
     - [**A6.79**](branches/A-pell-conductor-closure.md) Exact conductor closure replay and independent external tower controls (`computed`)
+    - [**A6.80**](branches/A-ray-blocks.md) Reading every odd block from ray class numbers (`derived`)
+    - [**A6.81**](branches/A-ray-blocks.md) One trace factor per order level (`derived`)
+    - [**A6.82**](branches/A-ray-blocks.md) A lower bound from the spread of the scores (`derived`)
+    - [**A6.83**](branches/A-ray-blocks.md) Exactly two possible profiles for a large solution (`derived`)
+    - [**A6.84**](branches/A-ray-blocks.md) The distinguished ramified product (`derived`)
+    - [**A6.85**](branches/A-ray-blocks.md) Both ramified sets at an upper square (`derived`)
+    - [**A6.86**](branches/A-ray-blocks.md) Recovering levels by lifting a closed geodesic (`derived`)
+    - [**A6.87**](branches/A-ray-blocks.md) Continued fractions with a vector mark (`derived`)
+    - [**A6.88**](branches/A-ray-blocks.md) Half the mass suffices with the scores (`derived`)
+    - [**A6.89**](branches/A-ray-blocks.md) Small ray moduli given one global relation (`derived`)
+    - [**A6.90**](branches/A-ray-blocks.md) Identical internal images with different first coefficients (`derived`)
+    - [**A6.91**](branches/A-ray-blocks.md) Marked reduction and norm searches agree (`computed`)
+    - [**A6.92**](branches/A-ray-blocks.md) Large ramified products at every factorial field (`derived`)
+    - [**A6.93**](branches/A-ray-blocks.md) An obstruction to extending the distinguished split (`derived`)
+    - [**A6.94**](branches/A-ray-blocks.md) Full powers of a maximal-order unit (`derived`)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)
