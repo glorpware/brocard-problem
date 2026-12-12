@@ -1730,6 +1730,14 @@ INSERT INTO "claims" VALUES('A5.29',29,'A band of failing primes at the conducto
 INSERT INTO "claims" VALUES('A5.30',30,'Comparing two arbitrary squarefree labels','derived','Put $D_F=\operatorname{sf}(n!)$ and let $k,l$ be distinct positive divisors. At odd $p\mid D_F$ the output for $k$ is $(k/p)$ if $p\nmid k$ and $(-(D_F/k)/p)$ otherwise. On any prime interval, the total $(\log p)/p$ weight of differing outputs is exactly the sum of the two inert masses restricted to that interval for the signed classes $h=\operatorname{sf}(kl)$ and $-D_F/h$.','A-prime-profile.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R1.75',75,'Products of a low-difference relation','derived','For $T\ge n$ and a positive integer $h$ with $hT\le c n^{2-B_0}/L$, a nonempty square product of distinct $t^2-F$, $1\le t\le T$, at any positive multiple $F$ of $n!$ forces at least $\binom{\lfloor b n\rfloor}{h}$ distinct exceptional conductors for some $b=b(B_0,c)>0$. They satisfy $q\equiv(-1)^h\bmod8$, $\log q<\kappa n^{1-B_0}$ and have all prime factors in $(n/3,2T]$. For $T=\lfloor n^{1+\alpha}\rfloor$, $0<\alpha<1-B_0$, the bound reaches $\exp(\Omega(n^{1-B_0-\alpha}))$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('R1.76',76,'Products of vertices from unmarked components','derived','Take $s$ distinct nonsquare vertices as in R1.74, omitting at least one vertex of every unmarked component. If their degree sum is at most $(\kappa-\epsilon)n^{1-B_0}/(2L)$ for fixed $0<\epsilon<\kappa$, there are at least $2^s-1$ distinct exceptional conductors $q\equiv1\bmod8$ with $\log q<\kappa n^{1-B_0}$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.31',31,'Near orthogonality at both heights','derived','For distinct odd parts $d,e$ of the absolute values, the correlation sum of the two Jacobi symbols $(x/d),(x/e)$ on intervals of at most $Z$ integers is $O_A(ZL^{-A})$ in I for $Z\ge n^b$ and some fixed $b=b(C,K)$. In II it is $O_A(Zn^{-A})$ for $\log Z\ge b L^2/M$ with any fixed $b>c$, for each fixed $A>0$.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.32',32,'Lists for arbitrary requested signs','derived','For any fixed $\epsilon>0$, all but $O_\epsilon(L)$ of the labels in I have $|W(u)-L/4|\le\epsilon L$. In II at most $n^{c/a+o(1)}$ fail for each fixed $0<a<\min(1,2\epsilon)$. Both estimates are uniform over all requested signs, with the height constants fixed.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.33',33,'Shorter lists for near agreement','derived','At every sufficiently large index the number of labels in I with $W(u)\le A L^{3/4}$, for fixed $A\ge0$, is $O_A(L^{7/8})$. For exact agreement it is at most $L^{1/2+o(1)}$ on a density-one set of indices independent of the requested signs. These upper bounds also hold for disagreements of the actual row outputs in A5.30.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.34',34,'Counting candidates over a whole dyadic interval','derived','Fix the target signs across indices, for example all plus. The union of zero-error lists over $X\le n\le2X$ has size $O((\log X)^s)$ for some fixed $s=s(C,K)$ under I and at most $X^{c+o(1)}$ under II, with the height checked at the witnessing index.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.35',35,'A sharp cost threshold for one dilation','derived','Use the nonnegative dilation weights, shifts and costs in [(1)–(4) of the proof](../docs/research/2026-12-11-cube-sharp.md). With $D=2^k\to\infty$ terminal positions, dilators in $(B,2B]$, range $Y$, $\log B\ge(\log Y)^{2/3}$ and $D\le\log Y$, the largest normalized cost is at least $10^{-3}$ whenever $D\log B\ge(1+5\eta)\log Y$ for fixed $0<\eta<1/20$. Below $D\log(2B)\le\log Y$, with sufficiently long shifts, these costs can all tend to zero.','A-method-limits.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.36',36,'Why this dilation alone cannot raise the leading coefficient','derived','For a hypothetical conductor with $k+1$ primes all in $(n/2,n]$, $k\sim cM$, $1/(4\log 2)<c<1/(2\log 2)$, the A5.20 strategy of retaining one factor and paying the unsigned costs of A5.35 cannot certify relative $o(1)$ cancellation on intervals of length $X=n^{1-\gamma}$ with $\gamma\asymp L^{-1/4}$.','A-method-limits.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.21',21,'Cancellation over integer arguments by entropy','derived','For $C(LM)^{2/3}\le l=\log P\le L/M$, $P$ integral and $J=\lfloor L/l\rfloor$, choose any subset of the first $J$ floors $\lfloor n/m^j\rfloor$ that includes at least one with $j<J$. The sign given by the parity of their sum, multiplied by $\exp(2\pi i\theta m)$ for any real $\theta$, has sum $O(P\exp(-c\sqrt l/J))$ over integers in any subinterval of $(P,2P]$, for absolute $c,C>0$.','A-method-limits.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.22',22,'Progressions, squarefree arguments and the prime obstruction','derived','The absolute estimate of A7.21 survives restriction to any one progression, or to squarefree integers after reducing $c$. Counts of prescribed patterns on early digits also have the same absolute error, even with both counts restricted to one last parity.','A-method-limits.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4148,6 +4156,18 @@ INSERT INTO "dependencies" VALUES('R1.75','R1.73');
 INSERT INTO "dependencies" VALUES('R1.76','R1.42');
 INSERT INTO "dependencies" VALUES('R1.76','R1.74');
 INSERT INTO "dependencies" VALUES('R1.76','R1.75');
+INSERT INTO "dependencies" VALUES('A5.31','R1.52');
+INSERT INTO "dependencies" VALUES('A5.32','A5.31');
+INSERT INTO "dependencies" VALUES('A5.32','A7.9');
+INSERT INTO "dependencies" VALUES('A5.32','A7.13');
+INSERT INTO "dependencies" VALUES('A5.33','A5.30');
+INSERT INTO "dependencies" VALUES('A5.33','A5.32');
+INSERT INTO "dependencies" VALUES('A5.33','A7.13');
+INSERT INTO "dependencies" VALUES('A5.34','A5.32');
+INSERT INTO "dependencies" VALUES('A5.34','A7.13');
+INSERT INTO "dependencies" VALUES('A5.36','A5.20');
+INSERT INTO "dependencies" VALUES('A5.36','A5.35');
+INSERT INTO "dependencies" VALUES('A7.22','A7.21');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4905,6 +4925,14 @@ INSERT INTO "reviews" VALUES(822,'A5.29','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(823,'A5.30','hostile-referee','passed','Independent review_localized (GPT-6, fresh context)','2026-12-12','Checked both signed squareclasses, the conductor at two and both endpoint cases. Also tested 3,590,916 pairs of labels on 4 through 44, including negative controls.');
 INSERT INTO "reviews" VALUES(824,'R1.75','hostile-referee','passed','Independent review_localized (GPT-6, fresh context)','2026-12-12','Verified the fixed-test normalization, incidence slack, parity and injectivity via the minimum relation length. Kept the asymptotic range.');
 INSERT INTO "reviews" VALUES(825,'R1.76','hostile-referee','passed','Independent review_localized (GPT-6, fresh context)','2026-12-12','Checked the omitted vertex requirement, degree sum and small-prime losses under subset products.');
+INSERT INTO "reviews" VALUES(826,'A5.31','hostile-referee','passed','Independent review_sparse (GPT-6, fresh context)','2026-12-12','Checked both scales of differencing, the selection of prime factors, collision errors, and the inclusion-exclusion for shared factors.');
+INSERT INTO "reviews" VALUES(827,'A5.32','hostile-referee','passed','Independent review_sparse (GPT-6, fresh context)','2026-12-12','Verified the Gram bound, product lengths, reciprocity, weighted prime ranges and errors at common divisors.');
+INSERT INTO "reviews" VALUES(828,'A5.33','hostile-referee','passed','Independent review_sparse (GPT-6, fresh context)','2026-12-12','Verified the Euler product norm, the reciprocal weights and typical variance. Zeros at ramified primes can only remove assignments for the upper estimate.');
+INSERT INTO "reviews" VALUES(829,'A5.34','hostile-referee','passed','Independent review_sparse (GPT-6, fresh context)','2026-12-12','Checked the common bands, their subdivision, the union over dyadic indices and both height normalizations.');
+INSERT INTO "reviews" VALUES(830,'A5.35','hostile-referee','passed','Independent review_sparse (GPT-6, fresh context)','2026-12-12','Checked both directions, including the heavy positions, divisibility count and second moment estimate.');
+INSERT INTO "reviews" VALUES(831,'A5.36','hostile-referee','passed','Independent review_sparse (GPT-6, fresh context)','2026-12-12','Verified the applicability to one retained factor in this specific model and the endpoint when Y is smaller than n.');
+INSERT INTO "reviews" VALUES(832,'A7.21','hostile-referee','passed','Independent review_trajectory (GPT-6, fresh context)','2026-12-12','Checked both relative entropy bounds, the angular interpolation, polynomial exceptions, common samples, the order of the constants and all endpoint frequency losses.');
+INSERT INTO "reviews" VALUES(833,'A7.22','hostile-referee','passed','Independent review_trajectory (GPT-6, fresh context)','2026-12-12','Checked indicator expansions, large square divisors, last digit truncation and the limitation concerning dilation. No prime estimate invoked.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6971,4 +6999,16 @@ INSERT INTO "sources" VALUES(2819,'A5.29','paper','NIST Digital Library of Mathe
 INSERT INTO "sources" VALUES(2820,'A5.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-noisy-rows.md','A-prime-profile.md §A5.30',1);
 INSERT INTO "sources" VALUES(2821,'R1.75','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-more-exceptions.md','R-companion-probes.md §R1.75',1);
 INSERT INTO "sources" VALUES(2822,'R1.76','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-more-exceptions.md','R-companion-probes.md §R1.76',1);
+INSERT INTO "sources" VALUES(2823,'A5.31','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sparse-signs.md','A-counting-labels.md §A5.31',1);
+INSERT INTO "sources" VALUES(2824,'A5.31','paper','M.-C. Chang (2014), Short character sums for composite moduli, J. Anal. Math. 123. DOI 10.1007/s11854-014-0012-y. https://arxiv.org/abs/1201.0299','§1, pp. 6–7, Weil bound with a simple root',1);
+INSERT INTO "sources" VALUES(2825,'A5.31','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2826,'A5.32','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sparse-signs.md','A-counting-labels.md §A5.32',1);
+INSERT INTO "sources" VALUES(2827,'A5.32','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9, equations 27.9.1–3 and Jacobi extension',1);
+INSERT INTO "sources" VALUES(2828,'A5.32','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2829,'A5.33','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sparse-signs.md','A-counting-labels.md §A5.33',1);
+INSERT INTO "sources" VALUES(2830,'A5.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sparse-signs.md','A-counting-labels.md §A5.34',1);
+INSERT INTO "sources" VALUES(2831,'A5.35','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-cube-sharp.md','A-method-limits.md §A5.35',1);
+INSERT INTO "sources" VALUES(2832,'A5.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-cube-sharp.md','A-method-limits.md §A5.36',1);
+INSERT INTO "sources" VALUES(2833,'A7.21','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-trajectory.md','A-method-limits.md §A7.21',1);
+INSERT INTO "sources" VALUES(2834,'A7.22','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-trajectory.md','A-method-limits.md §A7.22',1);
 COMMIT;

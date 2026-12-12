@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 523 |
+| derived | 531 |
 | computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -67,6 +67,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.28**](branches/A-prime-profile.md) Distances and the two factors of a fundamental trace (`derived`)
     - [**A5.29**](branches/A-prime-profile.md) A band of failing primes at the conductor scale (`derived`)
     - [**A5.30**](branches/A-prime-profile.md) Comparing two arbitrary squarefree labels (`derived`)
+    - [**A5.31**](branches/A-counting-labels.md) Near orthogonality at both heights (`derived`)
+    - [**A5.32**](branches/A-counting-labels.md) Lists for arbitrary requested signs (`derived`)
+    - [**A5.33**](branches/A-counting-labels.md) Shorter lists for near agreement (`derived`)
+    - [**A5.34**](branches/A-counting-labels.md) Counting candidates over a whole dyadic interval (`derived`)
+    - [**A5.35**](branches/A-method-limits.md) A sharp cost threshold for one dilation (`derived`)
+    - [**A5.36**](branches/A-method-limits.md) Why this dilation alone cannot raise the leading coefficient (`derived`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
@@ -187,6 +193,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A7.18**](branches/A-factorial-signs.md) The distribution of excess even mass at actual indices (`derived`)
     - [**A7.19**](branches/A-factorial-signs.md) Controlling the omitted local data (`derived`)
     - [**A7.20**](branches/A-factorial-signs.md) The two large tails and local conditioning (`derived`)
+    - [**A7.21**](branches/A-method-limits.md) Cancellation over integer arguments by entropy (`derived`)
+    - [**A7.22**](branches/A-method-limits.md) Progressions, squarefree arguments and the prime obstruction (`derived`)
   - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
     - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
     - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
