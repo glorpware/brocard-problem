@@ -88,3 +88,49 @@ Use any $k\le L$ of them in $[N,N+N/L]$, and put $\alpha=C L^{-\gamma}$ for a su
 **Plain statement:** For every fixed integer $s\ge2$ the count of qualifying indices through $X$ is $O_{B,\gamma,s}((\log X)^{3-\gamma+\gamma/s}(\log\log X)^{1+1/s})$. In particular for every fixed $\epsilon>0$ the count where either neighbor is a square is $O_\epsilon((\log X)^{11/4+\epsilon})$.
 
 **Proof idea:** With $\Delta$ as in C10.26 use the primes from $\exp(10\alpha LM)$ to $N^{1-2\Delta}$. C10.26 bounds the $2s$-th moment of $U$ there by $O_s(k^sM^{2s+1})$. When replacing $U$ by $V$, divide at a threshold for $|U|$ and pay for the tail with this moment. The small-prime squared norm of $V$ absorbs the remaining error, retaining all but a small fraction of the diagonal. The disjoint highest odd bands now force $k\ll_s L\Delta M^{1+1/s}$, and summing windows proves the count. The proof takes $s$ fixed before the limit and says nothing about the complementary family with larger $S_i$.
+
+## Relations between the labels of neighboring solutions
+
+For the next four statements take distinct Brown indices $i_1,\ldots,i_k$ in $[N,N+H]$ with $1\le H\le N/L^2$, $L=\log N$, $M=\log L$. At each choose either one of the two consecutive factors, and write $d_j$ for its squarefree part. Here the chosen factor always gets the negative sign. Put $D=\operatorname{sf}(N!)$. [Proofs for gaps and ranks](../docs/research/2026-12-11-motion-gap.md).
+
+### C10.28 Odd products on the full parity range
+
+**Plain statement:** For fixed $k$ and $\exp(C_k L^{3/4})\le y\le N$ with $C_k$ sufficiently large, every product of an odd number of distinct valuation signs $Y_{i_j}$ has weighted sum $O_k(1)$ over $y<p\le N$. The pair sums are $\log(N/\max(y,|i_j-i_l|))+O(1)$ for $j\ne l$. These estimates hold without assuming the indices are solutions.
+
+**Proof idea:** Approximate each square wave on the reciprocal powers by a bounded polynomial. The first harmonics in an odd product cannot cancel because the indices are close and the first frequencies odd. C10.19 gives uniform control even when several reciprocal powers have comparable coefficients. For pairs use the frequency cap of C10.20, permitted by the window length.
+
+### C10.29 A weighted product of all pairwise gaps
+
+**Plain statement:** Under C10.28 let each $\log d_j\le y$, or more generally let the total $w_p$ mass above $y$ on each label be at most a fixed $B$. For $c_j\ge0$, $\lambda=\min_{\epsilon_j=\pm1}|\sum_j c_j\epsilon_j|$, we have $2\sum_{j<l}c_jc_l\log(N/\max(y,|i_j-i_l|))\le(\sum_jc_j^2-\lambda^2)\log y+O_{k,B}((\max c_j)^2)$. In particular $\prod_{j<l}(N/\max(y,|i_j-i_l|))\ll_{k,B} y^{\lfloor k/2\rfloor}$.
+
+**Proof idea:** On the attainable sums $t$ of the weighted signs, $(t^2-\lambda^2)\mathbf1_{t>0}$ is nondecreasing. Compare this function on the valuation signs above $y$ to its value on the actual signs over all primes, paying only bounded error after normalization. C10.28 removes the odd part on the first range and C10.5 removes the nonconstant terms for actual signs. The even part on the first range supplies all pairwise gaps.
+
+Take $r\ge2$ independent vectors $(b_v,a_{v1},\ldots,a_{vk})$ over the two-element field. Write $q_v=\operatorname{sf}(D^{b_v}\prod_j d_j^{a_{vj}})$, $S=\log\operatorname{rad}(\prod_v q_v)$.
+
+### C10.30 Rank required in a short cluster
+
+**Plain statement:** For fixed $k$, $\max(H,S)\gg_k N^{1-2^{1-r}}$. For $H\le N/(L^2M)$ the implied constant can be absolute and $k,r$ may grow. In particular for fixed $a<1/2$ and $H\le N^a$, at most one nonzero vector has $\log q_v\le N^a$, so the squareclass rank of $D,d_1,\ldots,d_k$ is at least $k$.
+
+**Proof idea:** Above the window length simultaneous odd valuation at the two endpoints forces it throughout the window. Away from the product support the sign word there must solve $r$ affine equations. An expansion of the indicator and C10.5 bound the mass by $2^{-r}L$ up to an error controlled by C10.6. Compare to the endpoint mass from C10.28, which here requires only two indices. Exponentiating gives the power of $N$.
+
+### C10.31 Rank and gaps for three solutions
+
+**Plain statement:** Let $k=3$, $N=\min i_j$, $2\le r\le4$ and $y=\max(S,\exp(C_3 L^{3/4}))\le N$. Then $y\prod_{j<l}\max(y,|i_j-i_l|)\gg N^{4-2^{3-r}}$. Three equal chosen squarefree parts would require $H\ge N^{2/3-o(1)}$, regardless of their common size.
+
+**Proof idea:** Use the same affine equations on primes of odd valuation at all three indices. Expand the product of the three indicator functions and apply C10.28. This retains information on each gap even below the full interval length. For three equal labels take the two independent products comparing the first to each other one.
+
+## A fourth-root approximation at a pair
+
+Now choose one factor $A$ at $n-h$ and one $B$ at $n$, both Brown indices, $h\ge2$. Let $u=\operatorname{sf}(AB)$. [Proofs and small control](../docs/research/2026-12-11-quartic-pair.md).
+
+### C10.32 An obstruction for a moving rational center
+
+**Plain statement:** Let $a,b$ be positive integers, $E=\max_{0\le j<h}|a-b(n-j)|$ and fix $0<c<1/16$. For all sufficiently large $n$, if $(h+2)\log(32E)\le c\log a$ then $(a/b)^h u^2$ cannot be a rational fourth power. Thus when $4\mid h$ and $(h+2)\log(32(h-1))\le c\log n$, the two labels differ.
+
+**Proof idea:** The gcd of the chosen factors has logarithm one quarter of $\log((n-h)!)$ up to an error $O(h\log n)$. Dividing it out and taking square roots of the remaining square parts gives a much smaller denominator. The fourth-power assumption would yield an exceptionally accurate rational approximation to a fourth root of a product at $1/a$. A Padé construction following D3.26 gives two independent rows after sufficiently few differentiations. The resulting integer inequality contradicts the approximation at the stated margin.
+
+### C10.33 Independence across a short gap divisible by four
+
+**Plain statement:** Fix $0<c_0<1/(2\log2)$. If $4\mid h$ and $h\le c_0\log\log n$, eventually the four neighboring squareclasses at the two indices are linearly independent after deleting square singletons. At most one singleton is square.
+
+**Proof idea:** C10.32 eliminates every two-label relation across the indices. A four-label relation would make the factorial ratio square, impossible from the difference of the two square equations at such a small gap. A triple relation forces one remaining label to equal the squarefree part of the factorial ratio. A5.27 requires more primes above $\sqrt n$ in this label than there are positions of the necessary parity in the gap. A pair within one index has product in the nonsquare factorial class.

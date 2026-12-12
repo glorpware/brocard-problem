@@ -1813,6 +1813,12 @@ INSERT INTO "claims" VALUES('A12.17',17,'Strictly positive interior densities at
 INSERT INTO "claims" VALUES('A12.18',18,'Uniform thin strips even at exceptional slopes','derived','Fix the slope $r$ in a compact subinterval of $(0,\infty)$, let $k$ increase, and put $m=\lfloor\log_3(2^k r)\rfloor$. For integer prefixes $i,j$ of $U,V$ of lengths $k,m$, the probability of $|2^k t-i+(2^kr/3^m)j|\le 4$ is at most $2^{-k+o(k)}$ uniformly in $t,r$. It equals $2^{-k+o(k)}$ when $t$ stays a fixed positive distance inside $[-r,1]$.','A-prime-deformations.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A12.19',19,'Exact power for the exceptional indices','derived','For every integer $h=h(X)=o(\log X)$ the number of $n\in[X,2X)$ with $s_3(n)-s_2(n)=h$ is $X^{\sigma+o(1)}$. In particular this counts the possible indices for the cheap two-prime motion of A12.14, taking $h=2$ and allowing all coprime splits.','A-prime-deformations.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A12.20',20,'Exact controls for the exponent and digit identities','computed','Two rational calculations give $0.981512763473977611<\sigma<0.981512763473977612$. Carry histograms agree on every shift through ten bits, and exactly 244,290 indices in $[16,2^{21})$ have $s_3(n)-s_2(n)=2$.','A-prime-deformations.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.28',28,'Odd products on the full parity range','derived','For fixed $k$ and $\exp(C_k L^{3/4})\le y\le N$ with $C_k$ sufficiently large, every product of an odd number of distinct valuation signs $Y_{i_j}$ has weighted sum $O_k(1)$ over $y<p\le N$. The pair sums are $\log(N/\max(y,|i_j-i_l|))+O(1)$ for $j\ne l$. These estimates hold without assuming the indices are solutions.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.29',29,'A weighted product of all pairwise gaps','derived','Under C10.28 let each $\log d_j\le y$, or more generally let the total $w_p$ mass above $y$ on each label be at most a fixed $B$. For $c_j\ge0$, $\lambda=\min_{\epsilon_j=\pm1}|\sum_j c_j\epsilon_j|$, we have $2\sum_{j<l}c_jc_l\log(N/\max(y,|i_j-i_l|))\le(\sum_jc_j^2-\lambda^2)\log y+O_{k,B}((\max c_j)^2)$. In particular $\prod_{j<l}(N/\max(y,|i_j-i_l|))\ll_{k,B} y^{\lfloor k/2\rfloor}$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.30',30,'Rank required in a short cluster','derived','For fixed $k$, $\max(H,S)\gg_k N^{1-2^{1-r}}$. For $H\le N/(L^2M)$ the implied constant can be absolute and $k,r$ may grow. In particular for fixed $a<1/2$ and $H\le N^a$, at most one nonzero vector has $\log q_v\le N^a$, so the squareclass rank of $D,d_1,\ldots,d_k$ is at least $k$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.31',31,'Rank and gaps for three solutions','derived','Let $k=3$, $N=\min i_j$, $2\le r\le4$ and $y=\max(S,\exp(C_3 L^{3/4}))\le N$. Then $y\prod_{j<l}\max(y,|i_j-i_l|)\gg N^{4-2^{3-r}}$. Three equal chosen squarefree parts would require $H\ge N^{2/3-o(1)}$, regardless of their common size.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.32',32,'An obstruction for a moving rational center','derived','Let $a,b$ be positive integers, $E=\max_{0\le j<h}|a-b(n-j)|$ and fix $0<c<1/16$. For all sufficiently large $n$, if $(h+2)\log(32E)\le c\log a$ then $(a/b)^h u^2$ cannot be a rational fourth power. Thus when $4\mid h$ and $(h+2)\log(32(h-1))\le c\log n$, the two labels differ.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.33',33,'Independence across a short gap divisible by four','derived','Fix $0<c_0<1/(2\log2)$. If $4\mid h$ and $h\le c_0\log\log n$, eventually the four neighboring squareclasses at the two indices are linearly independent after deleting square singletons. At most one singleton is square.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4337,6 +4343,19 @@ INSERT INTO "dependencies" VALUES('A12.18','A12.17');
 INSERT INTO "dependencies" VALUES('A12.19','A12.14');
 INSERT INTO "dependencies" VALUES('A12.19','A12.15');
 INSERT INTO "dependencies" VALUES('A12.19','A12.18');
+INSERT INTO "dependencies" VALUES('C10.28','A7.12');
+INSERT INTO "dependencies" VALUES('C10.28','C10.19');
+INSERT INTO "dependencies" VALUES('C10.28','C10.20');
+INSERT INTO "dependencies" VALUES('C10.29','C10.5');
+INSERT INTO "dependencies" VALUES('C10.29','C10.28');
+INSERT INTO "dependencies" VALUES('C10.30','C10.5');
+INSERT INTO "dependencies" VALUES('C10.30','C10.6');
+INSERT INTO "dependencies" VALUES('C10.30','C10.28');
+INSERT INTO "dependencies" VALUES('C10.31','C10.28');
+INSERT INTO "dependencies" VALUES('C10.31','C10.30');
+INSERT INTO "dependencies" VALUES('C10.32','D3.26');
+INSERT INTO "dependencies" VALUES('C10.33','A5.27');
+INSERT INTO "dependencies" VALUES('C10.33','C10.32');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5172,6 +5191,12 @@ INSERT INTO "reviews" VALUES(900,'A12.16','hostile-referee','passed','Independen
 INSERT INTO "reviews" VALUES(901,'A12.17','hostile-referee','passed','Independent review_slice (GPT-6, fresh context)','2026-12-12','Checked both Fourier transfer estimates and the recurrence argument giving simultaneous positivity at all interior translations.');
 INSERT INTO "reviews" VALUES(902,'A12.18','hostile-referee','passed','Independent review_slice (GPT-6, fresh context)','2026-12-12','Verified both semicontinuity arguments, the inner rounding margin, finite interval cover, and uniform rotation averages at varying initial slopes.');
 INSERT INTO "reviews" VALUES(903,'A12.19','hostile-referee','passed','Independent review_slice (GPT-6, fresh context)','2026-12-12','Verified the independent tilts, suffix bound including ternary floor error, transfer of point probability and limits. Also checked numerical powers with rational bounds.');
+INSERT INTO "reviews" VALUES(904,'C10.28','hostile-referee','passed','Independent review_motionlaws (GPT-6, fresh context)','2026-12-12','Checked the smoothing budget, frequency separation for odd products, bounded total loss, sharp-gap (6) and pair ranges.');
+INSERT INTO "reviews" VALUES(905,'C10.29','hostile-referee','passed','Independent review_motionlaws (GPT-6, fresh context)','2026-12-12','Verified monotonicity on all attainable sums, including zero and unbalanced coefficients, uniform normalization and the common cutoff comparison.');
+INSERT INTO "reviews" VALUES(906,'C10.30','hostile-referee','passed','Independent review_motionlaws (GPT-6, fresh context)','2026-12-12','Verified the affine indicator coefficients, endpoint odd-prime lower bound and uniformity for growing ranks by C10.6. Clarified the r=1 limitation.');
+INSERT INTO "reviews" VALUES(907,'C10.31','hostile-referee','passed','Independent review_motionlaws (GPT-6, fresh context)','2026-12-12','Checked the minimum-index anchor, three-sign expansion and endpoint product powers.');
+INSERT INTO "reviews" VALUES(908,'C10.32','hostile-referee','passed','Independent review_motionlaws (GPT-6, fresh context)','2026-12-12','Verified the gcd size, rational scaling, 16-adic integrality, nonzero Wronskian, centered derivative rows and both strict exponent inequalities.');
+INSERT INTO "reviews" VALUES(909,'C10.33','hostile-referee','passed','Independent review_motionlaws (GPT-6, fresh context)','2026-12-12','Checked the four-label and triple arguments including A5.27 with fixed admissible parameters. Retained the small-gap condition.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7407,4 +7432,10 @@ INSERT INTO "sources" VALUES(2988,'A12.18','conversation','Brocard overnight inv
 INSERT INTO "sources" VALUES(2989,'A12.19','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sliced-digits.md','A-prime-deformations.md §A12.19',1);
 INSERT INTO "sources" VALUES(2990,'A12.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sliced-digits.md','A-prime-deformations.md §A12.20',1);
 INSERT INTO "sources" VALUES(2991,'A12.20','script','python3 -I scripts/arithmetic/tilted_digits.py','18 decimal places of the minimum, every shift modulo 2^b for 1≤b≤10, every 16≤n<2^21',1);
+INSERT INTO "sources" VALUES(2992,'C10.28','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-motion-gap.md','C-moving-valuation-signs.md §C10.28',1);
+INSERT INTO "sources" VALUES(2993,'C10.29','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-motion-gap.md','C-moving-valuation-signs.md §C10.29',1);
+INSERT INTO "sources" VALUES(2994,'C10.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-motion-gap.md','C-moving-valuation-signs.md §C10.30',1);
+INSERT INTO "sources" VALUES(2995,'C10.31','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-motion-gap.md','C-moving-valuation-signs.md §C10.31',1);
+INSERT INTO "sources" VALUES(2996,'C10.32','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-quartic-pair.md','C-moving-valuation-signs.md §C10.32',1);
+INSERT INTO "sources" VALUES(2997,'C10.33','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-quartic-pair.md','C-moving-valuation-signs.md §C10.33',1);
 COMMIT;
