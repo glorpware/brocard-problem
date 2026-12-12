@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 342 |
 | published | 17 |
-| derived | 388 |
-| computed | 186 |
+| derived | 400 |
+| computed | 187 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -44,6 +44,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.5**](branches/A-arithmetic.md) Square classes forced by a prime occurring once (`formalized`) — Lean: `Brocard.InertKernel.kernel_square_classes` (built)
     - [**A5.7**](branches/A-arithmetic.md) Inert primes for small kernels up to 16·10^9 (`heuristic`)
     - [**A5.6**](branches/A-arithmetic.md) Squarefree parts of the factors exceed 600 (`heuristic`)
+    - [**A5.8**](branches/A-factorial-inert-mass.md) A support restriction from signed Euler products (`derived`)
+    - [**A5.9**](branches/A-factorial-inert-mass.md) A uniform inert-prime obstruction at the Burgess scale (`derived`)
+    - [**A5.10**](branches/A-factorial-inert-mass.md) Dilation before differencing a smooth character (`derived`)
+    - [**A5.11**](branches/A-factorial-inert-mass.md) A positive inert mass at every fixed power for smooth conductors (`derived`)
+    - [**A5.12**](branches/A-factorial-inert-mass.md) Character cancellation under a changing phase (`derived`)
+    - [**A5.13**](branches/A-factorial-inert-mass.md) Inert mass at a growing power of the index (`derived`)
+    - [**A5.14**](branches/A-factorial-inert-mass.md) A pointwise squarefree restriction on both neighbors (`derived`)
+    - [**A5.15**](branches/A-factorial-inert-mass.md) Distance between compatible squarefree parts (`derived`)
+    - [**A5.16**](branches/A-factorial-inert-mass.md) Exact support spaces through index 2048 (`computed`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
@@ -132,6 +141,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A7.5**](branches/A-arithmetic.md) Uniform distribution of exponent mass (`heuristic`)
     - [**A7.6**](branches/A-arithmetic.md) The three heaviest exponents (`heuristic`)
     - [**A7.7**](branches/A-arithmetic.md) Uniform large-modulus valuation tail via a fixed torus grid (`heuristic`)
+    - [**A7.8**](branches/A-growing-digits.md) Fourier cancellation with a growing number of factorial digits (`derived`)
+    - [**A7.9**](branches/A-growing-digits.md) Factorial valuation mass in arbitrary residue classes (`derived`)
+    - [**A7.10**](branches/A-growing-digits.md) A single asymptotic exclusion for higher powers on either side (`derived`)
+    - [**A7.11**](branches/A-growing-digits.md) A uniform small-prime cutoff for square recovery (`derived`)
   - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
     - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
     - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
