@@ -1846,6 +1846,16 @@ INSERT INTO "claims" VALUES('C10.44',44,'A trigonometric sieve for characters of
 INSERT INTO "claims" VALUES('C10.45',45,'Unit coverage using a negligible part of the height','derived','One can choose $O(L^5)$ distinct primes above $\exp(L^{.74})$ through $n$ whose full factorial blocks cover every unit modulo $B$ by subset products. This allows an arbitrary forbidden set of $O(n/L^3)$ primes in $(n/2,n]$.','C-residue-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.46',46,'Preserving a modulus larger than any fixed power','derived','For every sufficiently large $n$ and every unit $t\bmod B$, there is a coprime split $ab=n!/4$ with $a$ even, $b-a>1$, $b-a\equiv t\bmod B$, both squarefree parts of logarithm $\gg n$ and $\log(b/a)\le\exp(-L^2/(1000M))$.','C-residue-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.47',47,'Simultaneous congruences at cubic-logarithmic density','derived','On the C10.7 regular selection of $\gg(\log X)^3$ indices through $X$, C10.46 holds with arbitrary independently prescribed unit targets while retaining all joint bounds of C10.7.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.3',3,'The equations for two assignments','derived','For two assignments in order of increasing $b$, let $A,B,C$ be the products on gains, losses and agreements. Either collision requires $\gcd(C,Q)\mid A-B$ with $A>B$, and for $\Phi$ the one additional necessary and sufficient condition is $\gcd(AB,Q)\mid 1+C(A-B)^2$. The all-one target for $\Phi$ agrees with the difference target one for every $Q$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.4',4,'A bound for ordered rows from strict product inequalities','formalized','Give each column of a finite binary matrix an integer factor greater than one. If for every pair of rows in order the product on columns changing from zero to one exceeds the product on columns where they agree, there are at most five rows.','A-assignment-lists.md','Brocard/Arithmetic/AssignmentBound.lean','Brocard.assignment_card_le_five','built','Lake imports start at the Brocard namespace under the Lean project root.');
+INSERT INTO "claims" VALUES('A4.5',5,'Five candidates for an arbitrary full residue target','derived','At $Q=N$ a list for either map has at most five assignments, without any restriction on the target. The pairwise gain-over-agreement inequalities and ordering alone allow five rows.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.6',6,'A large squarefree part on the common blocks','derived','For $N=n!/4$ in full prime power blocks and a full $\Phi$ collision, the odd part $d$ of $\operatorname{sf}(C)$ satisfies $\log_n d\ge P_*(n)-O(1)$ as $n\to\infty$, with $P_*$ as in A5.29.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.7',7,'The half-modulus threshold','derived','If $Q\ge N^{1/2+\epsilon}$ for $\epsilon>0$, any list has size $O(\epsilon^{-3/2})$. For $N=n!/4$ in full prime powers, $\log Q\ge(\log N)/2-cn$ with fixed $c\ge0$ gives size $O_c((\log n)^{3/2})$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.8',8,'Lists for small primes below the half threshold','derived','For $N=n!/4$ check all full prime power blocks through $n^\alpha$ with fixed $0<\alpha<1/2$. For the maximum list size $H$ one has $\limsup (\log H)(\log n)/n^\rho\le .612 e^{(5\gamma-1)/m}/\rho$, with $\gamma$ Euler''s constant and $(\rho,m)=(1-4\alpha,1)$ for $\alpha\le1/5$, $((1-2\alpha)/3,3)$ otherwise.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.48',48,'A variable sieve depth','derived','There are fixed $k,\epsilon>0$ depending only on $c$ such that every character modulo $B$ of order at least $k$ or prime order $\ell\ge5$ has $|1-\chi(p)|\ge\epsilon$ at $\gg_c n/L$ primes $.6n<p\le.9n$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.49',49,'The order-three obstruction and semiprimes','derived','For every character of order three modulo $B$, more than $n^{.2}$ primes $p$ in $[n^{.25},n^{.8}]\cup(.6n,.9n]$ satisfy $\chi(p)^{v_p(n!)}\ne1$, even after discarding $O(n/L^3)$ primes above $n/2$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.50',50,'Corrections outside a fixed positive power','derived','For some $\alpha>0$ depending on $c$, the covering blocks of C10.45 can be taken above $n^\alpha$ for this larger $B$, again using $O_c(L^5)$ primes and allowing $O(n/L^3)$ deletions above $n/2$. Consequently C10.47 holds all the way through $cLM$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.51',51,'Many false splits with arbitrary prescribed small sides','derived','At every sufficiently large $n$, any assignment of all blocks through $n^\alpha$ and any unit target modulo $B$ for either $b-a$ or $\Phi$ admit at least $2^{\pi(n)-O_c(n/L^2)}$ coprime splits. They have $b-a>1$, $0<\log(b/a)\le\exp(-L^2/(1000M))$ and both squarefree parts of logarithm $\gg n$.','C-residue-models.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4438,6 +4448,27 @@ INSERT INTO "dependencies" VALUES('C10.46','C10.45');
 INSERT INTO "dependencies" VALUES('C10.47','C10.7');
 INSERT INTO "dependencies" VALUES('C10.47','C10.39');
 INSERT INTO "dependencies" VALUES('C10.47','C10.46');
+INSERT INTO "dependencies" VALUES('A4.3','A4.1');
+INSERT INTO "dependencies" VALUES('A4.5','A4.3');
+INSERT INTO "dependencies" VALUES('A4.5','A4.4');
+INSERT INTO "dependencies" VALUES('A4.6','A4.3');
+INSERT INTO "dependencies" VALUES('A4.6','A5.26');
+INSERT INTO "dependencies" VALUES('A4.6','A5.29');
+INSERT INTO "dependencies" VALUES('A4.7','A4.3');
+INSERT INTO "dependencies" VALUES('A4.8','A4.7');
+INSERT INTO "dependencies" VALUES('A4.8','W4.19');
+INSERT INTO "dependencies" VALUES('A4.8','W4.20');
+INSERT INTO "dependencies" VALUES('C10.48','C10.44');
+INSERT INTO "dependencies" VALUES('C10.49','C10.48');
+INSERT INTO "dependencies" VALUES('C10.49','A7.8');
+INSERT INTO "dependencies" VALUES('C10.50','A5.29');
+INSERT INTO "dependencies" VALUES('C10.50','C10.48');
+INSERT INTO "dependencies" VALUES('C10.50','C10.49');
+INSERT INTO "dependencies" VALUES('C10.50','C10.45');
+INSERT INTO "dependencies" VALUES('C10.50','C10.47');
+INSERT INTO "dependencies" VALUES('C10.51','C10.46');
+INSERT INTO "dependencies" VALUES('C10.51','C10.50');
+INSERT INTO "dependencies" VALUES('C10.51','A4.3');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5310,6 +5341,16 @@ INSERT INTO "reviews" VALUES(937,'C10.44','hostile-referee','passed','Independen
 INSERT INTO "reviews" VALUES(938,'C10.45','hostile-referee','passed','Independent review_longmod (GPT-6, fresh context)','2026-12-12','Checked A5.29 coverage below n/2, common sample and Fourier argument, and explicit weight bound. Specified the same pool for all characters.');
 INSERT INTO "reviews" VALUES(939,'C10.46','hostile-referee','passed','Independent review_longmod (GPT-6, fresh context)','2026-12-12','Checked product spacing, sizes, initial greeds and arbitrary targets. Used the extra first-stage factor from the outset. Toy controls cover inverses and reorientations.');
 INSERT INTO "reviews" VALUES(940,'C10.47','hostile-referee','passed','Independent review_longmod (GPT-6, fresh context)','2026-12-12','Verified all anchors, cumulative costs, joint inequalities and regular count.');
+INSERT INTO "reviews" VALUES(941,'A4.3','hostile-referee','passed','Independent review_assignment_lists (GPT-6, fresh context)','2026-12-12','Verified the gain, loss, orientation, full and partial criteria including composite blocks. Tested negative examples where one of the conditions is insufficient.');
+INSERT INTO "reviews" VALUES(942,'A4.4','hostile-referee','passed','Independent review_assignment_lists (GPT-6, fresh context)','2026-12-12','Verified all 64 column maxima and pair summation. Pooled Lean controls accepted the five-row witness and rejected the altered first coefficient.');
+INSERT INTO "reviews" VALUES(943,'A4.5','hostile-referee','passed','Independent review_assignment_lists (GPT-6, fresh context)','2026-12-12','Verified strict row ordering, certificate sums, positive margins of the five-row witness and that this says nothing about attaining five in arithmetic.');
+INSERT INTO "reviews" VALUES(944,'A4.6','hostile-referee','passed','Independent review_assignment_lists (GPT-6, fresh context)','2026-12-12','Checked the ramified and split primes of the negative class, nonprincipality, conductor and the A5.26 threshold.');
+INSERT INTO "reviews" VALUES(945,'A4.7','hostile-referee','passed','Independent review_assignment_lists (GPT-6, fresh context)','2026-12-12','Checked normalization, projection, k=1, empty tail, dyadic summation and factorial prefix weight. Specified distinct words.');
+INSERT INTO "reviews" VALUES(946,'A4.8','hostile-referee','passed','Independent review_assignment_lists (GPT-6, fresh context)','2026-12-12','Checked both weighted spectral cases, strict margins, breakpoint and constants by independent rational intervals.');
+INSERT INTO "reviews" VALUES(947,'C10.48','hostile-referee','passed','Independent review_longer (GPT-6, fresh context)','2026-12-12','Checked parameter ranges for every fixed c, nonprincipal powers, the odd conductor bound and feasibility of the sieve levels.');
+INSERT INTO "reviews" VALUES(948,'C10.49','hostile-referee','passed','Independent review_longer (GPT-6, fresh context)','2026-12-12','Checked the uniform A7.8 substitution, two separate partial summations, disjoint ordered pairs and strict lower margin. Negative control with a shorter interval loses the contradiction.');
+INSERT INTO "reviews" VALUES(949,'C10.50','hostile-referee','passed','Independent review_longer (GPT-6, fresh context)','2026-12-12','Checked the fixed beta range in (L1), choice of alpha, forbidden sets, ranks, common sample and the changed log budget in all rows. Clarified onset for deletions.');
+INSERT INTO "reviews" VALUES(950,'C10.51','hostile-referee','passed','Independent review_longer (GPT-6, fresh context)','2026-12-12','Verified cardinality and both greedy bands, all prescriptions, including two, correct CRT inversions, and strict target. Diagnostics included all 32 prefixes and 576 units at n=101 and B=2520.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7590,4 +7631,14 @@ INSERT INTO "sources" VALUES(3033,'C10.44','paper','A. Strömbergsson (fall 2008
 INSERT INTO "sources" VALUES(3034,'C10.45','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-long-modulus.md','C-residue-models.md §C10.45',1);
 INSERT INTO "sources" VALUES(3035,'C10.46','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-long-modulus.md','C-residue-models.md §C10.46',1);
 INSERT INTO "sources" VALUES(3036,'C10.47','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-long-modulus.md','C-residue-models.md §C10.47',1);
+INSERT INTO "sources" VALUES(3037,'A4.3','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-assignment-lists.md','A-assignment-lists.md §A4.3',1);
+INSERT INTO "sources" VALUES(3038,'A4.4','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Arithmetic/AssignmentBound.lean','A-assignment-lists.md §A4.4',1);
+INSERT INTO "sources" VALUES(3039,'A4.5','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-assignment-lists.md','A-assignment-lists.md §A4.5',1);
+INSERT INTO "sources" VALUES(3040,'A4.6','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-assignment-lists.md','A-assignment-lists.md §A4.6',1);
+INSERT INTO "sources" VALUES(3041,'A4.7','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-assignment-lists.md','A-assignment-lists.md §A4.7',1);
+INSERT INTO "sources" VALUES(3042,'A4.8','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-assignment-lists.md','A-assignment-lists.md §A4.8',1);
+INSERT INTO "sources" VALUES(3043,'C10.48','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-longer-modulus.md','C-residue-models.md §C10.48',1);
+INSERT INTO "sources" VALUES(3044,'C10.49','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-longer-modulus.md','C-residue-models.md §C10.49',1);
+INSERT INTO "sources" VALUES(3045,'C10.50','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-longer-modulus.md','C-residue-models.md §C10.50',1);
+INSERT INTO "sources" VALUES(3046,'C10.51','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-longer-modulus.md','C-residue-models.md §C10.51',1);
 COMMIT;

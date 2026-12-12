@@ -16,6 +16,7 @@ import Brocard.Analytic.WeightedSignPackingEnergy
 import Brocard.Approximation.PadeTripleBudget
 import Brocard.Arithmetic.AdaptivePellMassMargin
 import Brocard.Arithmetic.AllProfiles
+import Brocard.Arithmetic.AssignmentBound
 import Brocard.Arithmetic.BandMass
 import Brocard.Arithmetic.BinaryCenteredPenalty
 import Brocard.Arithmetic.BinaryIntervalCertificate

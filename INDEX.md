@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 350 |
+| formalized | 351 |
 | published | 17 |
-| derived | 634 |
+| derived | 643 |
 | computed | 199 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -36,6 +36,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**A4**](branches/A-arithmetic.md) Chinese remainder lift (`heuristic`)
     - [**A4.1**](branches/A-arithmetic.md) The full-modulus congruence forces adjacency (`formalized`) — Lean: `Brocard.full_modulus_exact` (built)
     - [**A4.2**](branches/A-arithmetic.md) R02: exact mixed-modulus system with binary unknowns (`heuristic`)
+    - [**A4.3**](branches/A-assignment-lists.md) The equations for two assignments (`derived`)
+    - [**A4.4**](branches/A-assignment-lists.md) A bound for ordered rows from strict product inequalities (`formalized`) — Lean: `Brocard.assignment_card_le_five` (built)
+    - [**A4.5**](branches/A-assignment-lists.md) Five candidates for an arbitrary full residue target (`derived`)
+    - [**A4.6**](branches/A-assignment-lists.md) A large squarefree part on the common blocks (`derived`)
+    - [**A4.7**](branches/A-assignment-lists.md) The half-modulus threshold (`derived`)
+    - [**A4.8**](branches/A-assignment-lists.md) Lists for small primes below the half threshold (`derived`)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)
@@ -752,6 +758,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C10.45**](branches/C-residue-models.md) Unit coverage using a negligible part of the height (`derived`)
     - [**C10.46**](branches/C-residue-models.md) Preserving a modulus larger than any fixed power (`derived`)
     - [**C10.47**](branches/C-residue-models.md) Simultaneous congruences at cubic-logarithmic density (`derived`)
+    - [**C10.48**](branches/C-residue-models.md) A variable sieve depth (`derived`)
+    - [**C10.49**](branches/C-residue-models.md) The order-three obstruction and semiprimes (`derived`)
+    - [**C10.50**](branches/C-residue-models.md) Corrections outside a fixed positive power (`derived`)
+    - [**C10.51**](branches/C-residue-models.md) Many false splits with arbitrary prescribed small sides (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

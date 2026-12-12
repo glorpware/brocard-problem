@@ -79,3 +79,31 @@ Write $L=\log n$, $M=\log L$, $x=(P_*(n)-C)L$ with a sufficiently large absolute
 **Plain statement:** On the C10.7 regular selection of $\gg(\log X)^3$ indices through $X$, C10.46 holds with arbitrary independently prescribed unit targets while retaining all joint bounds of C10.7.
 
 **Proof idea:** Put the extra reserves outside the original ones. Begin with the existing sign rows before their final coarse balancing. The total log weight changed outside the original reserves is negligible even after summing over the shell, so the joint bounds still hold with the allowed spacing constant. Taking $t=1$ gives actual congruences at every modulus through $x$ on each false split.
+
+## A larger cutoff and many compatible assignments
+
+For the rest of this branch take any fixed $0<c<1/(2\log 2)$ and replace $x$ by $cLM$ in the definition of $B$. The threshold for $n$ may depend on $c$. See [the extensions](../docs/research/2026-12-11-longer-modulus.md).
+
+### C10.48 A variable sieve depth
+
+**Plain statement:** There are fixed $k,\epsilon>0$ depending only on $c$ such that every character modulo $B$ of order at least $k$ or prime order $\ell\ge5$ has $|1-\chi(p)|\ge\epsilon$ at $\gg_c n/L$ primes $.6n<p\le.9n$.
+
+**Proof idea:** In C10.44 the allowable sieve exponent $\sigma$ only has to satisfy $2\tau\log 2<1-2\sigma$ when the conductors have logarithm at most $\tau LM$. For large orders choose a short sieve and a longer trigonometric sum of length $k>1/\sigma$. For the finitely many remaining orders $\ell\ge5$, use a length-five test. The progression restriction on conductor primes gives enough saving to take $\sigma=.22$.
+
+### C10.49 The order-three obstruction and semiprimes
+
+**Plain statement:** For every character of order three modulo $B$, more than $n^{.2}$ primes $p$ in $[n^{.25},n^{.8}]\cup(.6n,.9n]$ satisfy $\chi(p)^{v_p(n!)}\ne1$, even after discarding $O(n/L^3)$ primes above $n/2$.
+
+**Proof idea:** The available sieve exponent $.24$ is too small to settle this by primes alone. Under the opposite hypothesis, A7.8 makes at least two thirds of the primes in the interior bands contribute character one, up to a negligible error. Count products of two such primes between $.6n$ and $.9n$. On normalizing by $.3n/L$, they raise the lower bound from 3 to more than $13/3$, whereas the trigonometric sieve gives at most $25/6+o(1)$.
+
+### C10.50 Corrections outside a fixed positive power
+
+**Plain statement:** For some $\alpha>0$ depending on $c$, the covering blocks of C10.45 can be taken above $n^\alpha$ for this larger $B$, again using $O_c(L^5)$ primes and allowing $O(n/L^3)$ deletions above $n/2$. Consequently C10.47 holds all the way through $cLM$.
+
+**Proof idea:** Use the fixed-parameter inert mass of A5.29 since the second conductor prime is small. This gives many order-two witnesses separated from both ends of the prime range. C10.48–49 supply the odd prime orders and all high orders. Repeating the Fourier argument achieves every unit with total log weight $O_c(L^6 n^{1-\alpha})$. This fits the balancing capacity and joint error terms.
+
+### C10.51 Many false splits with arbitrary prescribed small sides
+
+**Plain statement:** At every sufficiently large $n$, any assignment of all blocks through $n^\alpha$ and any unit target modulo $B$ for either $b-a$ or $\Phi$ admit at least $2^{\pi(n)-O_c(n/L^2)}$ coprime splits. They have $b-a>1$, $0<\log(b/a)\le\exp(-L^2/(1000M))$ and both squarefree parts of logarithm $\gg n$.
+
+**Proof idea:** Take the reserves beyond the prescribed primes. Choose the unreserved primes above $n/L$ freely except for splitting the largest band by cardinality. Two intermediate prime ranges absorb even the worst allowed imbalance. The unit correction and residue-preserving groups then apply without touching the free or prescribed signs. At a fixed prefix the targets for $\Phi$ and $b-a$ differ just by inversions at the primes on side $b$.

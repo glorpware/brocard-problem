@@ -335,6 +335,7 @@ import Brocard
 #print axioms Brocard.Windows.twelve_no_solution
 #print axioms Brocard.Windows.two_bracket
 #print axioms Brocard.adjacent_radical_excess
+#print axioms Brocard.assignment_card_le_five
 #print axioms Brocard.binaryIntervalMultiple_eq_zero
 #print axioms Brocard.binary_bad_mass_budget
 #print axioms Brocard.binary_centered_square_ge_nine
