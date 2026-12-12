@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 349 |
 | published | 17 |
-| derived | 436 |
+| derived | 448 |
 | computed | 192 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -56,6 +56,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.17**](branches/A-two-stage-cores.md) Expanding the prime weights in the middle (`derived`)
     - [**A5.18**](branches/A-two-stage-cores.md) Inert mass after two rounds of differences (`derived`)
     - [**A5.19**](branches/A-two-stage-cores.md) Large squarefree parts on both sides (`derived`)
+    - [**A5.20**](branches/A-adaptive-cores.md) Differencing according to the large prime factors (`derived`)
+    - [**A5.21**](branches/A-adaptive-cores.md) A lower bound for the weight of failed rows (`derived`)
+    - [**A5.22**](branches/A-adaptive-cores.md) A profile of the largest primes on each side (`derived`)
+    - [**A5.23**](branches/A-adaptive-cores.md) A quantitative size and support threshold (`derived`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
@@ -151,6 +155,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.92**](branches/A-ray-blocks.md) Large ramified products at every factorial field (`derived`)
     - [**A6.93**](branches/A-ray-blocks.md) An obstruction to extending the distinguished split (`derived`)
     - [**A6.94**](branches/A-ray-blocks.md) Full powers of a maximal-order unit (`derived`)
+    - [**A6.95**](branches/A-single-order.md) A relation reads signs on and off the discriminant (`derived`)
+    - [**A6.96**](branches/A-single-order.md) One candidate for both kinds of upper neighbor (`derived`)
+    - [**A6.97**](branches/A-single-order.md) The size of the chosen order (`derived`)
+    - [**A6.98**](branches/A-single-order.md) Recovering all residue orders in groups (`derived`)
   - [**A7**](branches/A-arithmetic.md) Prime exponents of n! (`heuristic`)
     - [**A7.1**](branches/A-arithmetic.md) Legendre's formula with a digit error (`formalized`) — Lean: `Brocard.Distribution.factorial_digit_bracket` (built)
     - [**A7.2**](branches/A-arithmetic.md) One exponent lives in a short interval (`formalized`) — Lean: `Brocard.Distribution.exact_valuation_interval` (built)
@@ -163,6 +171,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A7.9**](branches/A-growing-digits.md) Factorial valuation mass in arbitrary residue classes (`derived`)
     - [**A7.10**](branches/A-growing-digits.md) A single asymptotic exclusion for higher powers on either side (`derived`)
     - [**A7.11**](branches/A-growing-digits.md) A uniform small-prime cutoff for square recovery (`derived`)
+    - [**A7.12**](branches/A-budgeted-digits.md) Testing the digits together (`derived`)
+    - [**A7.13**](branches/A-budgeted-digits.md) Parity patterns and block proportions (`derived`)
+    - [**A7.14**](branches/A-budgeted-digits.md) Two shorter recovery thresholds (`derived`)
   - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
     - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
     - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
@@ -494,6 +505,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.28**](branches/B-elementary-descent.md) Recovering the upper square root (`formalized`) — Lean: `Brocard.Descent.upper_root_eq_crt` (built)
     - [**B5.29**](branches/B-elementary-descent.md) A direct local proof of the third-level tests (`formalized`) — Lean: `Brocard.Descent.square_gap_third_rows` (built)
     - [**B5.30**](branches/B-elementary-descent.md) A sharp exclusion using the third-level tests (`formalized`) — Lean: `Brocard.Descent.third_rows_exclude` (built)
+    - [**B5.38**](branches/B-short-modulus.md) A bound on every interval (`derived`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)

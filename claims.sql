@@ -1640,6 +1640,18 @@ INSERT INTO "claims" VALUES('B5.27',34,'The exact projected residue test','forma
 INSERT INTO "claims" VALUES('B5.28',35,'Recovering the upper square root','formalized','Suppose F > 0, m² = F+1, m+1 = 2t² and 2(t+1) = d y². Use residues −1 and 1 for t on the full blocks in W′, with −1 selected by the test on d in B5.27. Add residue 0 modulo p^(e/2) for each other odd prime divisor p of F with exponent e where d is a nonsquare. If the combined modulus M satisfies F ≤ M⁴, then t is the least nonnegative Chinese remainder.','B-elementary-descent.md','Brocard/Modular/UpperRootCRT.lean','Brocard.Descent.upper_root_eq_crt','built',NULL);
 INSERT INTO "claims" VALUES('B5.29',36,'A direct local proof of the third-level tests','formalized','Suppose F = a b k² > 0, a = c x², b = d y² and b = a+r². Assume each odd prime p dividing F avoids r and, if it divides k, satisfies b ≡ 2 modulo p. Then −c is square at p dividing d, and d is square at p dividing c or at an unselected p where 2 is square.','B-elementary-descent.md','Brocard/Modular/ThirdPowerRows.lean','Brocard.Descent.square_gap_third_rows','built',NULL);
 INSERT INTO "claims" VALUES('B5.30',37,'A sharp exclusion using the third-level tests','formalized','Let F = D s² be positive and divisible by 4, with D squarefree. Test the divisors d > 1 of D, also allowing a factor 2 when D ≡ 3 modulo 4, against B5.29 with c = D/d if d divides D and c = 4D/d otherwise. If none pass and F < 16W′(W′+1)(2W′+1)², then F+1 is not a square.','B-elementary-descent.md','Brocard/Modular/ThirdRowObstruction.lean','Brocard.Descent.third_rows_exclude','built',NULL);
+INSERT INTO "claims" VALUES('A7.12',12,'Testing the digits together','derived','For an integer $Y/2\le P\le\exp(L/\log L)$ put $J=\lfloor L/\log P\rfloor$ and $Z=(\log P)^3/L^2$. If the first nonintegral real coefficient $\alpha_j$ is before the last index $J$ and $\|\alpha_j\|\ge\exp(-Z)$, then the sum of $(\log p)\mathrm e(\sum_{i=1}^J\alpha_i\lfloor n/p^i\rfloor)$ over primes in any subinterval of $(P,2P]$ is $O(P\exp(-cZ))$ for some absolute $c>0$.','A-budgeted-digits.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.13',13,'Parity patterns and block proportions','derived','Each parity pattern on the first $J-1$ floors gets $2^{1-J}$ of the prime logarithm sum in A7.12 up to absolute error $O(P\exp(-cZ))$, even if both sums are restricted to one last parity. A7.8 holds with this smaller $Y$, and the error in the uniform exponent law A7.9 is $O(L^{-1/4})$.','A-budgeted-digits.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.14',14,'Two shorter recovery thresholds','derived','For $N=n!/4$, the product $Q_Y$ of the full odd-prime blocks at primes through $Y$ or of odd valuation exceeds $\sqrt N$. The recovery statement of A7.11 holds using $Y^3$ with the new $Y$.','A-budgeted-digits.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.20',20,'Differencing according to the large prime factors','derived','Under this condition A5.17''s twisted sum estimate holds with $\delta=\beta/10^5$, on every scale $n^{1-\beta/10}\le X\le4n$.','A-adaptive-cores.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.21',21,'A lower bound for the weight of failed rows','derived','Under the same condition the sum $I_n(\chi)$ of $(\log p)/p$ over odd primes of odd factorial valuation with $\chi(p)=-1$ is $\gg_{c,\eta} L(\beta N/M)^2$.','A-adaptive-cores.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.22',22,'A profile of the largest primes on each side','derived','For any fixed $0<c''<1/(2\log 2)$, put $d=\operatorname{sf}(a)$ or $d=\operatorname{sf}(b)>1$ in a split passing the rows. If $d\le n^{c''M}$, take $c>c''$ as above. Then for every $0\le k\le\lfloor\log_2(\eta/(100\beta_0))\rfloor$, its $(k+2)$nd largest odd prime factor exceeds $n^{1-10\beta_0 2^k}$, for all sufficiently large $n$.','A-adaptive-cores.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.23',23,'A quantitative size and support threshold','derived','For either allowed $d$ in A5.22, with no upper size bound, $\log_n d\ge M/(4\log 2)-\log_2 M+\log_2 N-O(1)$. If $d\le n^{c''M}$ in A5.22, then for any fixed $0<\varepsilon<1/4$ at least $\lfloor(1/4-\varepsilon)\log_2 L\rfloor$ of its primes exceed $n^{1-L^{-\varepsilon/2}}$. The same conclusions hold for both distances of A5.15 and the ramified products of A6.92, including after dropping a possible factor of 2.','A-adaptive-cores.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.38',38,'A bound on every interval','derived','For $X$ large, $R=(\log X)^{3/4}$, and $Z$ consecutive integers in $[X,2X)$, at most $O(Z^{3/4}\exp(CR))$ indices have $4W''(W''+1)\le F$. This also bounds the number with $\log W''\le\tfrac12\log F+C_0 nR$ for each fixed $C_0\ge0$, with constants allowed to depend on $C_0$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.95',95,'A relation reads signs on and off the discriminant','derived','For $p$ odd dividing $M$ the constant coefficient of $\epsilon_f$ has sign $(-1)^{[p\in R_f]}$ modulo $p$. At odd $p\nmid M$ with $r_p=1$, the order of $\epsilon_f$ modulo $p$ is even precisely if $(d_f/p)=-1$.','A-single-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.96',96,'One candidate for both kinds of upper neighbor','derived','Take $F=n!=Ds^2$ for $n\ge4$, with $D$ squarefree. Choose $f$ supported on odd $p\le n$ with $r_p\ge2$ so that the product $Q$ of the full odd-prime blocks at $r_p=1$ or $p\mid f$ satisfies $4Q(Q+1)>F$. The signs in A6.95 give a single candidate $a_0$ by the Chinese remainder theorem in §2, and $F+1$ is a square exactly when $4a_0(a_0+1)=F$.','A-single-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.97',97,'The size of the chosen order','derived','Take the eligible primes in increasing order and stop at the first adequate product, possibly empty. Then $\log f\le\exp(C(\log n)^{3/4})$ eventually for an absolute $C$, and $\log(4M)\sim n\log2$. Outside $O_\delta(X^{3/4+\delta})$ integers $4\le n\le X$ the choice is $f=1$, for every fixed $\delta>0$.','A-single-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A6.98',98,'Recovering all residue orders in groups','derived','For a finite nonempty list of odd unramified primes, let $\lambda_p$ be the exponent of 2 in the order of the maximal-order positive generator modulo $p$. The labeled relation and the size of the strict 2-class group at $f=1$ and at most $\max r_p$ products of the primes suffice to recover all $\lambda_p$.','A-single-order.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -3893,6 +3905,30 @@ INSERT INTO "dependencies" VALUES('B5.30','B5.26');
 INSERT INTO "dependencies" VALUES('B5.30','B5.27');
 INSERT INTO "dependencies" VALUES('B5.30','B5.28');
 INSERT INTO "dependencies" VALUES('B5.30','B5.29');
+INSERT INTO "dependencies" VALUES('A7.13','A7.12');
+INSERT INTO "dependencies" VALUES('A7.13','A7.8');
+INSERT INTO "dependencies" VALUES('A7.13','A7.9');
+INSERT INTO "dependencies" VALUES('A7.14','A7.13');
+INSERT INTO "dependencies" VALUES('A7.14','A7.11');
+INSERT INTO "dependencies" VALUES('A5.20','A5.17');
+INSERT INTO "dependencies" VALUES('A5.21','A5.20');
+INSERT INTO "dependencies" VALUES('A5.21','A7.13');
+INSERT INTO "dependencies" VALUES('A5.21','A5.13');
+INSERT INTO "dependencies" VALUES('A5.22','A5.21');
+INSERT INTO "dependencies" VALUES('A5.23','A5.22');
+INSERT INTO "dependencies" VALUES('A5.23','A5.15');
+INSERT INTO "dependencies" VALUES('A5.23','A6.92');
+INSERT INTO "dependencies" VALUES('B5.38','A7.13');
+INSERT INTO "dependencies" VALUES('B5.38','B5.20');
+INSERT INTO "dependencies" VALUES('A6.95','B5.12');
+INSERT INTO "dependencies" VALUES('A6.96','A6.95');
+INSERT INTO "dependencies" VALUES('A6.96','A6.80');
+INSERT INTO "dependencies" VALUES('A6.97','A6.96');
+INSERT INTO "dependencies" VALUES('A6.97','A7.14');
+INSERT INTO "dependencies" VALUES('A6.97','B5.38');
+INSERT INTO "dependencies" VALUES('A6.98','A6.95');
+INSERT INTO "dependencies" VALUES('A6.98','A6.80');
+INSERT INTO "dependencies" VALUES('A6.98','B5.12');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4563,6 +4599,18 @@ INSERT INTO "reviews" VALUES(735,'B5.33','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(736,'B5.34','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Checked contribution of ramified columns, the torsion allowance and cyclic factors.');
 INSERT INTO "reviews" VALUES(737,'B5.35','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Checked recursion and level shifts, enlargements of the prime set, kernel dimension and strict distinction between candidates and actual bits.');
 INSERT INTO "reviews" VALUES(738,'B5.36','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Checked local signs, maximal-order denominator, projections and pattern count. The independent residue trace identity also passed review_short_order.');
+INSERT INTO "reviews" VALUES(739,'A7.12','hostile-referee','passed','Independent review_digit_budget (GPT-6, fresh context)','2026-12-12','Checked the derivative test parameters, uniform smooth phases, bilinear and convolution estimates, positive remainder and treatment of the final digit.');
+INSERT INTO "reviews" VALUES(740,'A7.13','hostile-referee','passed','Independent review_digit_budget (GPT-6, fresh context)','2026-12-12','Checked conditional parity patterns, dyadic intervals, absolute errors and transfer to the earlier large-prime range.');
+INSERT INTO "reviews" VALUES(741,'A7.14','hostile-referee','passed','Independent review_digit_budget (GPT-6, fresh context)','2026-12-12','Checked the improved small-prime mass and both strict thresholds including the dyadic term.');
+INSERT INTO "reviews" VALUES(742,'A5.20','hostile-referee','passed','Independent review_adaptive (GPT-6, fresh context)','2026-12-12','Checked weighted expansions, charge for collisions before the last differences, both factorization cases and uniform exponential saving.');
+INSERT INTO "reviews" VALUES(743,'A5.21','hostile-referee','passed','Independent review_adaptive (GPT-6, fresh context)','2026-12-12','Checked growing tilt, sieving tail, endpoints of prime ranges, positive interpolation and use of the separately reviewed cutoff.');
+INSERT INTO "reviews" VALUES(744,'A5.22','hostile-referee','passed','Independent review_adaptive (GPT-6, fresh context)','2026-12-12','Checked conductor and vanishing mass in both signs including the principal exception.');
+INSERT INTO "reviews" VALUES(745,'A5.23','hostile-referee','passed','Independent review_adaptive (GPT-6, fresh context)','2026-12-12','Checked prime counts, geometric sums, slack in the leading coefficient, both distances and ramified products starting with the original signed characters.');
+INSERT INTO "reviews" VALUES(746,'B5.38','hostile-referee','passed','Independent review_exception (GPT-6, fresh context)','2026-12-12','Checked both exceptional sets and the transfer of prime weight, changing signs, shared frequencies, spacing, maximal prefixes, short intervals and all endpoint controls.');
+INSERT INTO "reviews" VALUES(747,'A6.95','hostile-referee','passed','Independent review_short_order (GPT-6, fresh context)','2026-12-12','Checked generators at every discriminant type, uniqueness and labeling, local norm sign off the support and odd index.');
+INSERT INTO "reviews" VALUES(748,'A6.96','hostile-referee','passed','Independent review_short_order (GPT-6, fresh context)','2026-12-12','Checked arbitrary selected conductor, odd and even exponents, the sign lift, both neighbors and the three controls.');
+INSERT INTO "reviews" VALUES(749,'A6.97','hostile-referee','passed','Independent review_short_order (GPT-6, fresh context)','2026-12-12','Checked the full prefix, minimal stopping, asymptotic discriminant and implication from a bound on insufficient first moduli. Updated the latter bound using the independent review_exception pass.');
+INSERT INTO "reviews" VALUES(750,'A6.98','hostile-referee','passed','Independent review_short_order (GPT-6, fresh context)','2026-12-12','Checked the relative order exact sequence, odd maximal-order index and adaptive recovery of levels for finite prime sets.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6470,4 +6518,27 @@ INSERT INTO "sources" VALUES(2660,'B5.27','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2661,'B5.28','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/UpperRootCRT.lean','B-elementary-descent.md §B5.28',1);
 INSERT INTO "sources" VALUES(2662,'B5.29','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/ThirdPowerRows.lean','B-elementary-descent.md §B5.29',1);
 INSERT INTO "sources" VALUES(2663,'B5.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/ThirdRowObstruction.lean','B-elementary-descent.md §B5.30',1);
+INSERT INTO "sources" VALUES(2664,'A7.12','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-budgeted-digits.md','A-budgeted-digits.md §A7.12',1);
+INSERT INTO "sources" VALUES(2665,'A7.12','paper','J. W. Sander (1992), Prime power divisors of binomial coefficients, J. reine angew. Math. 430, 1–20. DOI 10.1515/crll.1992.430.1','Lemma 1, pp. 2–3',1);
+INSERT INTO "sources" VALUES(2666,'A7.12','paper','Y.-F. S. Pétermann (1998), On an estimate of Walfisz and Saltykov for an error term related to the Euler function, J. Théor. Nombres Bordeaux 10, 203–236. DOI 10.5802/jtnb.225','Lemma C, p. 209',1);
+INSERT INTO "sources" VALUES(2667,'A7.13','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-budgeted-digits.md','A-budgeted-digits.md §A7.13',1);
+INSERT INTO "sources" VALUES(2668,'A7.14','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-budgeted-digits.md','A-budgeted-digits.md §A7.14',1);
+INSERT INTO "sources" VALUES(2669,'A7.14','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2670,'A5.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-adaptive-cores.md','A-adaptive-cores.md §A5.20',1);
+INSERT INTO "sources" VALUES(2671,'A5.20','paper','H. L. Montgomery and R. C. Vaughan (2006), Multiplicative Number Theory I. Classical Theory, Cambridge University Press. DOI 10.1017/CBO9780511618314','§9.3, Theorem 9.13 and proof, pp. 295–297',1);
+INSERT INTO "sources" VALUES(2672,'A5.20','paper','M.-C. Chang (2014), Short character sums for composite moduli, J. Anal. Math. 123. DOI 10.1007/s11854-014-0012-y. https://arxiv.org/abs/1201.0299','§1, pp. 6–7, Weil bound with a simple root',1);
+INSERT INTO "sources" VALUES(2673,'A5.20','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2674,'A5.21','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-adaptive-cores.md','A-adaptive-cores.md §A5.21',1);
+INSERT INTO "sources" VALUES(2675,'A5.22','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-adaptive-cores.md','A-adaptive-cores.md §A5.22',1);
+INSERT INTO "sources" VALUES(2676,'A5.23','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-adaptive-cores.md','A-adaptive-cores.md §A5.23',1);
+INSERT INTO "sources" VALUES(2677,'B5.38','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-exceptional-pairs.md','B-short-modulus.md §B5.38',1);
+INSERT INTO "sources" VALUES(2678,'B5.38','paper','M. Z. Garaev, F. Luca and I. E. Shparlinski (2004), Character sums and congruences with n!, Trans. Amer. Math. Soc. 356, 5089–5102. DOI 10.1090/S0002-9947-04-03612-8. https://arxiv.org/abs/math/0403422','§2, Theorem 1 proof, pp. 4–5 of the preprint',1);
+INSERT INTO "sources" VALUES(2679,'B5.38','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2680,'A6.95','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-ambiguous-order.md','A-single-order.md §A6.95',1);
+INSERT INTO "sources" VALUES(2681,'A6.95','paper','W. Bosma and P. Stevenhagen (1996), On the computation of quadratic 2-class groups, J. Théor. Nombres Bordeaux 8, 283–313. DOI 10.5802/jtnb.170. Erratum DOI 10.5802/jtnb.200','§3, pp. 292–293 and 296, ambiguous generators and recovery of the single relation',1);
+INSERT INTO "sources" VALUES(2682,'A6.96','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-ambiguous-order.md','A-single-order.md §A6.96',1);
+INSERT INTO "sources" VALUES(2683,'A6.97','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-ambiguous-order.md','A-single-order.md §A6.97',1);
+INSERT INTO "sources" VALUES(2684,'A6.97','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2685,'A6.98','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-ambiguous-order.md','A-single-order.md §A6.98',1);
+INSERT INTO "sources" VALUES(2686,'A6.98','paper','Gene S. Kopp and Jeffrey C. Lagarias (2025), Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4, 1–65. DOI 10.2140/ent.2025.4.1. https://arxiv.org/abs/2212.09177v3','§§6.1–2, Theorem 6.5 (6.1), same real places and unit finite moduli',1);
 COMMIT;
