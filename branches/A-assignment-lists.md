@@ -103,3 +103,49 @@ In [the conditional proof](../docs/research/2026-12-11-conditional-fibers.md), a
 **Plain statement:** For $N=n!/4$ with $n\ge4$, E1.43 at $j=1$ implies $n<(4M_1+2)/(T_1-114)$ for any full $\Phi$ pair. At $j=0$ it implies $n<(17M_0/4+2)/(T_0-107)$ for any full $\Phi$ triple. With full blocks checked through $n^\alpha$ for $0<\alpha\le1$, either collision implies $n((\alpha-3/(j+2))\log_2 n-10)\le 3M_j+3$ under E1.43 at that $j$.
 
 **Proof idea:** Insert the stated slopes into A4.13–15 and use $P\le4^n$ and $n!\ge(n/4)^n$. For the partial test partition $n$ into small summands and use a multinomial bound to lower-bound the product of the checked blocks. For the full estimates separate at $4M_j/T_j$ to bound $\log_2 n$ from below. The constants are too large for practical checking, and the pair cutoff does not improve E1.22 for Brown indices.
+
+### A4.17 A subpolynomial number of checked blocks under explicit abc
+
+**Plain statement:** Assume E1.43 simultaneously for all integers $j\ge0$. For any fixed $\eta>0$ the difference map on factorial blocks is eventually injective when checking all full blocks through $n^{(12+\eta)/\log_2\log_2 n}$, and the same holds for $\Phi$ with 36 in place of 12. The all-ones $\Phi$ target needs only the smaller cutoff to leave just the empty word.
+
+**Proof idea:** In [A4.13](../docs/research/2026-12-11-moving-parameter.md) choose the greatest $j$ with $12j+90\le\log_2\log_2 n$. Then $\log_2 K_j\le n$, and the exponent $\delta$ is asymptotic to $12/\log_2\log_2 n$. The factorial partition estimate of A4.16 gives a larger checked modulus than a collision permits. The target one agrees for both maps. Ordinary abc alone supplies no such rate by this argument.
+
+## Geometry of any larger full list
+
+Use [the triple proof](../docs/research/2026-12-11-structure.md) and [the four-word proof](../docs/research/2026-12-11-four-rows.md). In a list of words with the same full $\Phi$, put them in increasing order of $b$. Write $D$ for the product of blocks on which all agree and $T_i$ for the product where only word $i$ differs. In a pair let $G,B,C$ be the gain, loss and agreement products, $h=(G-B)/C$ and $M=G/C$, $H=C^2/G$, with subscripts for the pair when needed.
+
+### A4.18 Triple spacing and two integral cyclic sums
+
+**Plain statement:** Three distinct words require $D^{21}<N^2$ and $b_3/b_1>\max(4,D^3)$. For $x=b_1/b_2$, $y=b_2/b_3$, the numbers $D(x+y+1/(xy)+1/N)$ and $D(1/x+1/y+xy+1/N)$ are integers differing by $D^4 h_{12}h_{23}h_{13}$.
+
+**Proof idea:** Count gains and agreements separately in each of the eight column types. The adjacent comparisons force $C_{13}>D^3B_{13}$, and A4.9–10 give the bound on $D$. The product of the three differences of ratios forces $x+y<1$. Reduce the two cyclic sums after clearing denominators at each nonconstant block. Exactly one cyclic rise contributes minus one, giving integrality.
+
+### A4.19 The parity split of any even subset
+
+**Plain statement:** From an even number of words take $X$ to be the product on blocks with an odd number of ones, $Y=N/X$. Then $-Y$ is a square modulo $X$ and $X$ is a square modulo $Y$. At factorial inputs this gives a split passing the tests of A5.27.
+
+**Proof idea:** Subtract one half of the words from the other half. The multiplicative extension of $\Phi$ sends the resulting vector to one. In each coordinate drop the even exponents, which are squares of units. Combine the local roots on each side by the Chinese remainder theorem.
+
+### A4.20 Triple restrictions at two
+
+**Plain statement:** If $4\mid N$, every odd $T_i$ for a triple is one modulo four and $D>1$. If the even block varies, $D$ is three modulo four. Thus for prime power blocks of $n!/4$, $n\ge8$, the extreme ratio $b_3/b_1$ exceeds $(n/2)^3$.
+
+**Proof idea:** A4.19 gives square conditions on every pair. Compare any two odd isolated products modulo four, then apply quadratic reciprocity including the supplementary sign at two. They cannot both be three modulo four. Every factorial block exceeds $n/2$, so the bound for $D$ gives the ratio assertion by A4.18.
+
+### A4.21 Four-word cubic identity
+
+**Plain statement:** For four words, let $U_{ij}$ be the product of blocks split two against two with $i,j$ together. Then $U_{13}^3h_{13}h_{24}=U_{12}^3h_{12}h_{34}+U_{14}^3h_{14}h_{23}$. If $4\mid N$ the odd products among the four $T_i$ and three different $U_{ij}$ share a residue modulo four, equal to $-D$ if $D$ is odd.
+
+**Proof idea:** Factor each difference $b_j-b_i$ into its common factor, agreement product and $h_{ij}$. Complementary pairs of differences have a common multiplier apart from the displayed cubic and two quotients. Substitute into the elementary four-point identity for the differences. Apply A4.20 to each of the four triples to compare residues.
+
+### A4.22 Two exact product bounds for four words
+
+**Plain statement:** Four words force $N>D^{84}(256/27)^7$, $\min M_{ij}<(N/D^{84})^{1/62}$ and $(\max H_{ij})^{168}>N^{61}D^{660}$. At factorial inputs $8\le n\le2^{84}$ they cannot all agree at two.
+
+**Proof idea:** Complement and reverse if needed to ensure $b_1b_4>b_2b_3$, with equality excluded by disjoint changes. Subtract the middle two words from the extremes to get a new kernel vector. At its zero coordinates the positive and negative products must be congruent. Two identities checked on the 16 column types combine this inequality with A4.9–10. Minimizing $v^4/(v-1)$ for $v=b_2/b_1$ gives the constant. Compare the result with the full dyadic factorial valuation.
+
+### A4.23 A conditional obstruction to a fourth word
+
+**Plain statement:** Under $\mathcal A(2,K)$ four words in a full $\Phi$ fiber require $N^{61}D^{660}<(K P^2)^{168}$. This applies conditionally to E1.43 at $j=0$.
+
+**Proof idea:** The addition $B+Ch=G$ has radical at most $Ph$. The stated hypothesis and $h<G/C$ imply $H<KP^2$ for every pair. Use the maximum bound in A4.22.

@@ -1880,6 +1880,18 @@ INSERT INTO "claims" VALUES('A4.13',13,'Eventual injectivity on any fixed positi
 INSERT INTO "claims" VALUES('A4.14',14,'A stronger full pair estimate','derived','Under $\mathcal A(s,K)$ a full $\Phi$ collision implies $N^{2-s}<(K P^s)^2$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A4.15',15,'Three words at slope two','derived','Under $\mathcal A(2,K)$ put $R=KP^2$. A $\Phi$ collision of three distinct words forces $N^8D^{45}<R^{34}$ for $Q=N$ with $D$ the all-equal block product, and $N^8<2^5 R^{34}(N/Q)^{28}$ in general.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A4.16',16,'Numerical specializations for factorial assignments','derived','For $N=n!/4$ with $n\ge4$, E1.43 at $j=1$ implies $n<(4M_1+2)/(T_1-114)$ for any full $\Phi$ pair. At $j=0$ it implies $n<(17M_0/4+2)/(T_0-107)$ for any full $\Phi$ triple. With full blocks checked through $n^\alpha$ for $0<\alpha\le1$, either collision implies $n((\alpha-3/(j+2))\log_2 n-10)\le 3M_j+3$ under E1.43 at that $j$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.17',17,'A subpolynomial number of checked blocks under explicit abc','derived','Assume E1.43 simultaneously for all integers $j\ge0$. For any fixed $\eta>0$ the difference map on factorial blocks is eventually injective when checking all full blocks through $n^{(12+\eta)/\log_2\log_2 n}$, and the same holds for $\Phi$ with 36 in place of 12. The all-ones $\Phi$ target needs only the smaller cutoff to leave just the empty word.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.18',18,'Triple spacing and two integral cyclic sums','derived','Three distinct words require $D^{21}<N^2$ and $b_3/b_1>\max(4,D^3)$. For $x=b_1/b_2$, $y=b_2/b_3$, the numbers $D(x+y+1/(xy)+1/N)$ and $D(1/x+1/y+xy+1/N)$ are integers differing by $D^4 h_{12}h_{23}h_{13}$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.19',19,'The parity split of any even subset','derived','From an even number of words take $X$ to be the product on blocks with an odd number of ones, $Y=N/X$. Then $-Y$ is a square modulo $X$ and $X$ is a square modulo $Y$. At factorial inputs this gives a split passing the tests of A5.27.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.20',20,'Triple restrictions at two','derived','If $4\mid N$, every odd $T_i$ for a triple is one modulo four and $D>1$. If the even block varies, $D$ is three modulo four. Thus for prime power blocks of $n!/4$, $n\ge8$, the extreme ratio $b_3/b_1$ exceeds $(n/2)^3$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.21',21,'Four-word cubic identity','derived','For four words, let $U_{ij}$ be the product of blocks split two against two with $i,j$ together. Then $U_{13}^3h_{13}h_{24}=U_{12}^3h_{12}h_{34}+U_{14}^3h_{14}h_{23}$. If $4\mid N$ the odd products among the four $T_i$ and three different $U_{ij}$ share a residue modulo four, equal to $-D$ if $D$ is odd.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.22',22,'Two exact product bounds for four words','derived','Four words force $N>D^{84}(256/27)^7$, $\min M_{ij}<(N/D^{84})^{1/62}$ and $(\max H_{ij})^{168}>N^{61}D^{660}$. At factorial inputs $8\le n\le2^{84}$ they cannot all agree at two.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.23',23,'A conditional obstruction to a fourth word','derived','Under $\mathcal A(2,K)$ four words in a full $\Phi$ fiber require $N^{61}D^{660}<(K P^2)^{168}$. This applies conditionally to E1.43 at $j=0$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.37',37,'Cancellation before the least-nonresidue argument','derived','Suppose $\chi$ has conductor $q\le X^{C''M}$ with prime factors at most $2X$. For fixed $b_1>\max(1,2C''\log2)$ and $A>0$, its sum through any $R\ge X^{b_1}$ is $O_A(RL^{-A})$.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.38',38,'Inert primes above a power cutoff','derived','For $C<C''<\theta\sqrt e/(2\log2)$ and the conductors of A5.37, there are fixed $0<\delta<r<\theta$ such that $\sum_{X^\delta<p\le X^r,\,\chi(p)=-1}1/p$ is bounded below by a positive constant.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.39',39,'Simultaneously many failed rows','derived','For some constants $\mu,\kappa>0$, outside $O(Z X^{-\kappa})$ indices in **every** interval of $Z\ge X^\theta$ consecutive integers in $[X,2X)$, every signed squarefree $u\ne0,1$ of size at most $n^{C\log\log n}$ with prime factors at most $n$ has $I_n(\chi)>\mu\log n$.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.40',40,'Consequences for all ramified vectors','derived','At the same good indices as in A5.39, after adjusting constants, every nonidentity $d\in W_1$ has both $d$ and $\operatorname{sf}(Dd)$ larger than $n^{C\log\log n}$ even after removing a factor of two, where $D=\operatorname{sf}(n!)$. Each contains more than $C\log\log n$ odd primes. The size and count statements also hold for both squarefree parts of an odd-row passing split except for the square upper case on that side.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.48',48,'A strip test approaching the square-root exponent','derived','At $B=1/2$ and $1/2\le T\le\log L$, B5.41 holds with $g=1/K(e^{-\pi T})$ for the [rational function $K$](../docs/research/2026-12-11-strip-bound.md). At heights $1/2,1,2$ this gives respectively $g>0.41349,0.49532,0.49999$. Taking $T=(\log L)/(8\pi)$ suffices for the conditional count $O(1+ZX^{-1/2}e^{C''R})$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4545,6 +4557,39 @@ INSERT INTO "dependencies" VALUES('A4.16','A4.13');
 INSERT INTO "dependencies" VALUES('A4.16','A4.14');
 INSERT INTO "dependencies" VALUES('A4.16','A4.15');
 INSERT INTO "dependencies" VALUES('A4.16','E1.43');
+INSERT INTO "dependencies" VALUES('A4.17','A4.3');
+INSERT INTO "dependencies" VALUES('A4.17','A4.13');
+INSERT INTO "dependencies" VALUES('A4.17','A4.16');
+INSERT INTO "dependencies" VALUES('A4.17','E1.43');
+INSERT INTO "dependencies" VALUES('A4.18','A4.3');
+INSERT INTO "dependencies" VALUES('A4.18','A4.9');
+INSERT INTO "dependencies" VALUES('A4.18','A4.10');
+INSERT INTO "dependencies" VALUES('A4.19','A4.3');
+INSERT INTO "dependencies" VALUES('A4.19','A5.27');
+INSERT INTO "dependencies" VALUES('A4.20','A4.18');
+INSERT INTO "dependencies" VALUES('A4.20','A4.19');
+INSERT INTO "dependencies" VALUES('A4.21','A4.18');
+INSERT INTO "dependencies" VALUES('A4.21','A4.20');
+INSERT INTO "dependencies" VALUES('A4.22','A4.3');
+INSERT INTO "dependencies" VALUES('A4.22','A4.9');
+INSERT INTO "dependencies" VALUES('A4.22','A4.10');
+INSERT INTO "dependencies" VALUES('A4.23','A4.22');
+INSERT INTO "dependencies" VALUES('A4.23','E1.43');
+INSERT INTO "dependencies" VALUES('A5.37','R1.52');
+INSERT INTO "dependencies" VALUES('A5.37','A5.31');
+INSERT INTO "dependencies" VALUES('A5.38','A5.37');
+INSERT INTO "dependencies" VALUES('A5.39','A5.38');
+INSERT INTO "dependencies" VALUES('A5.39','A5.32');
+INSERT INTO "dependencies" VALUES('A5.39','A5.34');
+INSERT INTO "dependencies" VALUES('A5.39','A7.13');
+INSERT INTO "dependencies" VALUES('A5.39','A7.16');
+INSERT INTO "dependencies" VALUES('A5.40','A5.39');
+INSERT INTO "dependencies" VALUES('A5.40','B5.12');
+INSERT INTO "dependencies" VALUES('A5.40','A5.27');
+INSERT INTO "dependencies" VALUES('B5.48','B5.39');
+INSERT INTO "dependencies" VALUES('B5.48','B5.40');
+INSERT INTO "dependencies" VALUES('B5.48','B5.41');
+INSERT INTO "dependencies" VALUES('B5.48','A11.5');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5450,6 +5495,18 @@ INSERT INTO "reviews" VALUES(970,'A4.13','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(971,'A4.14','hostile-referee','passed','Independent review_condfibers (GPT-6, fresh context)','2026-12-12','Checked both abc applications with separate quotients, the strict Z estimate and exponent elimination at both endpoints.');
 INSERT INTO "reviews" VALUES(972,'A4.15','hostile-referee','passed','Independent review_condfibers (GPT-6, fresh context)','2026-12-12','Independently verified all eight binary columns, strict inequality, omitted factors and endpoint absorption.');
 INSERT INTO "reviews" VALUES(973,'A4.16','hostile-referee','passed','Independent review_condfibers (GPT-6, fresh context)','2026-12-12','Verified the numerical specialization, the constants 114 and 107, both ranges for n and the case of no checked primes. E1.43 remains a conjecture.');
+INSERT INTO "reviews" VALUES(974,'A4.17','hostile-referee','passed','Independent review_fourrows (GPT-6, fresh context)','2026-12-12','Checked floors of the growing parameter, both constants, factorial partition, and the empty-word qualification. Requires the complete unproved family E1.43.');
+INSERT INTO "reviews" VALUES(975,'A4.18','hostile-referee','passed','Independent review_fourrows (GPT-6, fresh context)','2026-12-12','Checked cyclic integrality in both directions, spacing, cubic exclusion and all eight columns.');
+INSERT INTO "reviews" VALUES(976,'A4.19','hostile-referee','passed','Independent review_fourrows (GPT-6, fresh context)','2026-12-12','Verified parity removal for integer coordinates, both local square conditions and application of A5.27 with its size hypotheses.');
+INSERT INTO "reviews" VALUES(977,'A4.20','hostile-referee','passed','Independent review_fourrows (GPT-6, fresh context)','2026-12-12','Verified supplements and reciprocity, the constant even block, and the factorial lower bound. Clarified coprimality for the supplementary proof.');
+INSERT INTO "reviews" VALUES(978,'A4.21','hostile-referee','passed','Independent review_fourrows (GPT-6, fresh context)','2026-12-12','Verified complementary differences, common factors in the four-point identity and parity by omitting one word at a time.');
+INSERT INTO "reviews" VALUES(979,'A4.22','hostile-referee','passed','Independent review_fourrows (GPT-6, fresh context)','2026-12-12','Checked the sign orientation, the nonbinary vector, both exponents on all 16 columns, the minimum and the dyadic range.');
+INSERT INTO "reviews" VALUES(980,'A4.23','hostile-referee','passed','Independent review_fourrows (GPT-6, fresh context)','2026-12-12','Checked the single conditional application to each pair and specialization at j=0. E1.43 is unproved.');
+INSERT INTO "reviews" VALUES(981,'A5.37','hostile-referee','passed','Independent review_denseinert (GPT-6, fresh context)','2026-12-12','Checked both packing schemes, bounds on the shift count, conductor at 2, collisions and uniform savings.');
+INSERT INTO "reviews" VALUES(982,'A5.38','hostile-referee','passed','Independent review_denseinert (GPT-6, fresh context)','2026-12-12','Checked sieve support, binomial errors, twisted and untwisted harmonic sums, translated rough estimate and nonresidue loss.');
+INSERT INTO "reviews" VALUES(983,'A5.39','hostile-referee','passed','Independent review_denseinert (GPT-6, fresh context)','2026-12-12','Checked common-prime subintervals, moment parameter, arbitrary-subset variance, normalized mass and order of choices, including the power-saving exception.');
+INSERT INTO "reviews" VALUES(984,'A5.40','hostile-referee','passed','Independent review_denseinert (GPT-6, fresh context)','2026-12-12','Verified the signed complementary symbol including the extra 2 and the case where the complementary character is minus one in squareclasses.');
+INSERT INTO "reviews" VALUES(985,'B5.48','hostile-referee','passed','Independent review_stripbound (GPT-6, fresh context)','2026-12-12','Checked the strip argument, both boundaries, uniform inversion, gamma and zero terms, and the rational margins. Changed the counting statement to a one-way consequence.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7781,4 +7838,22 @@ INSERT INTO "sources" VALUES(3084,'A4.13','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(3085,'A4.14','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conditional-fibers.md','A-assignment-lists.md §A4.14',1);
 INSERT INTO "sources" VALUES(3086,'A4.15','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conditional-fibers.md','A-assignment-lists.md §A4.15',1);
 INSERT INTO "sources" VALUES(3087,'A4.16','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conditional-fibers.md','A-assignment-lists.md §A4.16',1);
+INSERT INTO "sources" VALUES(3088,'A4.17','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-moving-parameter.md','A-assignment-lists.md §A4.17',1);
+INSERT INTO "sources" VALUES(3089,'A4.18','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-structure.md','A-assignment-lists.md §A4.18',1);
+INSERT INTO "sources" VALUES(3090,'A4.19','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-structure.md','A-assignment-lists.md §A4.19',1);
+INSERT INTO "sources" VALUES(3091,'A4.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-structure.md','A-assignment-lists.md §A4.20',1);
+INSERT INTO "sources" VALUES(3092,'A4.21','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-structure.md','A-assignment-lists.md §A4.21',1);
+INSERT INTO "sources" VALUES(3093,'A4.22','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-four-rows.md','A-assignment-lists.md §A4.22',1);
+INSERT INTO "sources" VALUES(3094,'A4.23','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-four-rows.md','A-assignment-lists.md §A4.23',1);
+INSERT INTO "sources" VALUES(3095,'A5.37','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-dense-inert.md','A-counting-labels.md §A5.37',1);
+INSERT INTO "sources" VALUES(3096,'A5.37','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§9.3, Theorem 9.13',1);
+INSERT INTO "sources" VALUES(3097,'A5.37','paper','M.-C. Chang (2014), Short character sums for composite moduli, J. Anal. Math. 123. DOI 10.1007/s11854-014-0012-y. https://arxiv.org/abs/1201.0299','§1, pp. 6–7, Weil bound with a simple root',1);
+INSERT INTO "sources" VALUES(3098,'A5.37','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3099,'A5.38','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-dense-inert.md','A-counting-labels.md §A5.38',1);
+INSERT INTO "sources" VALUES(3100,'A5.38','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3101,'A5.39','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-dense-inert.md','A-counting-labels.md §A5.39',1);
+INSERT INTO "sources" VALUES(3102,'A5.40','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-dense-inert.md','A-counting-labels.md §A5.40',1);
+INSERT INTO "sources" VALUES(3103,'B5.48','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-strip-bound.md','B-short-modulus.md §B5.48',1);
+INSERT INTO "sources" VALUES(3104,'B5.48','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§12.2, Theorem 12.13, (12.20)–(12.22), p. 410',1);
+INSERT INTO "sources" VALUES(3105,'B5.48','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§14.1, Theorem 14.5 and Corollary 14.7, pp. 454–456',1);
 COMMIT;

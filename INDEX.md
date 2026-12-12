@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 352 |
 | published | 17 |
-| derived | 665 |
+| derived | 677 |
 | computed | 200 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -50,6 +50,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A4.14**](branches/A-assignment-lists.md) A stronger full pair estimate (`derived`)
     - [**A4.15**](branches/A-assignment-lists.md) Three words at slope two (`derived`)
     - [**A4.16**](branches/A-assignment-lists.md) Numerical specializations for factorial assignments (`derived`)
+    - [**A4.17**](branches/A-assignment-lists.md) A subpolynomial number of checked blocks under explicit abc (`derived`)
+    - [**A4.18**](branches/A-assignment-lists.md) Triple spacing and two integral cyclic sums (`derived`)
+    - [**A4.19**](branches/A-assignment-lists.md) The parity split of any even subset (`derived`)
+    - [**A4.20**](branches/A-assignment-lists.md) Triple restrictions at two (`derived`)
+    - [**A4.21**](branches/A-assignment-lists.md) Four-word cubic identity (`derived`)
+    - [**A4.22**](branches/A-assignment-lists.md) Two exact product bounds for four words (`derived`)
+    - [**A4.23**](branches/A-assignment-lists.md) A conditional obstruction to a fourth word (`derived`)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)
@@ -87,6 +94,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.34**](branches/A-counting-labels.md) Counting candidates over a whole dyadic interval (`derived`)
     - [**A5.35**](branches/A-method-limits.md) A sharp cost threshold for one dilation (`derived`)
     - [**A5.36**](branches/A-method-limits.md) Why this dilation alone cannot raise the leading coefficient (`derived`)
+    - [**A5.37**](branches/A-counting-labels.md) Cancellation before the least-nonresidue argument (`derived`)
+    - [**A5.38**](branches/A-counting-labels.md) Inert primes above a power cutoff (`derived`)
+    - [**A5.39**](branches/A-counting-labels.md) Simultaneously many failed rows (`derived`)
+    - [**A5.40**](branches/A-counting-labels.md) Consequences for all ramified vectors (`derived`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
@@ -597,6 +608,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.45**](branches/B-short-modulus.md) A linear term and two arctangents (`derived`)
     - [**B5.46**](branches/B-short-modulus.md) A barrier for the transform criterion (`derived`)
     - [**B5.47**](branches/B-order-ranks.md) How many extra tests reject a vector? (`computed`)
+    - [**B5.48**](branches/B-short-modulus.md) A strip test approaching the square-root exponent (`derived`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
