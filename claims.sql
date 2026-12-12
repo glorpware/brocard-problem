@@ -1750,6 +1750,12 @@ INSERT INTO "claims" VALUES('V5.47',47,'Character degrees at the binary exponent
 INSERT INTO "claims" VALUES('V5.48',48,'Matching the exponential ceiling','derived','In V5.29–31 use arbitrary sufficiently large $L$ and $D=(2^L/(L+1)^C)^r$. This gives $\exp((\log 2-o(1))n)$ as the simultaneous lower bound at the primes of V5.31, including both lattice dimensions and both graph counts under the respective hypotheses.','V-positive.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.49',49,'A family of tests isolates central hooks','derived','For sufficiently large odd $L=2d+1$ one may take $N=d-r$ for every $r_0\le r\le\lfloor\sqrt L\rfloor$ with $r_0=O(\log L)$ as in the hook family proof. Each contributing non-hook has degree $\gg \sqrt L\,2^L$, and the tested traces on the hooks $(L-j,1^j)$ have generating polynomial $4^{d-r}t^{d-r}(1+t)^{2r}$ in the index $j$.','V-positive.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.50',50,'Both degrees without the polynomial loss','derived','For one odd block of size $L$ as in V5.49, let $\alpha$ be the sign at two, $\beta=-\alpha$ that at $\tau$, and $u=(\beta-\alpha)2^{1-L}\bmod q$. Each signed degree is $\gg 2^L\min(|4u|_q,\sqrt L/\log L)$ where $|x|_q$ is the least absolute residue. Taking the largest allowed odd block gives $\gg2^{n-q}$ for both degrees and both fixed graph counts when $n-q$ is sufficiently large, and for the Tate dimensions if $q>L$.','V-positive.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.22',22,'Higher products of the moving signs','derived','For each fixed $r\ge1$ the $\mu$-integral of a product of $r$ distinct chosen valuation signs is $O_r(\alpha)$. Each valuation sign differs from its actual sign in mass $O(\alpha)$, and distinct indices have distance at least $N\exp(-\alpha L)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.23',23,'A rational relation forced by nearly equal pair sums','derived','Let $L^{-\gamma/2}\le\delta\le1/2$. Suppose two disjoint pairs of chosen indices have sums within $N^{1-\delta}$ of one another and positive within-pair differences $d,e$. There exist coprime positive integers $a,b$ with $ab\ll1/\delta$ and $|bd-ae|\le4N\exp(-3\alpha L)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.24',24,'A fourth moment and a smaller exponent','derived','The number of qualifying indices through $X$ is $O_{B,\gamma}((\log X)^{3-\gamma/2}(\log\log X)^2)$. In particular the power is $23/8$ when $\gamma=1/4$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.25',25,'Common tests for tuples without a short relation','derived','Fix an integer $s\ge2$ and let $C_s\alpha\le\delta\le1/2$ with $C_s$ sufficiently large. Among ordered $s$-tuples of chosen indices with sums in an interval of length $N^{1-\delta}$, at most $O_s(1/\delta)$ have every nonzero integer linear combination with coefficients of absolute value at most a suitable fixed $Q_s$ larger in absolute value than $N^{1-\delta/4}$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.26',26,'Near equal sums of arbitrary fixed length','derived','Fix $s\ge2$ integral and $\Delta=L^{-\gamma(1-1/s)}$. For every $\Delta\le\delta\le1/2$ the number of pairs of ordered $s$-tuples with sums within $N^{1-\delta}$ is $O_s(k^s/\delta)$, including repetitions.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.27',27,'A count with exponent approaching eleven quarters','derived','For every fixed integer $s\ge2$ the count of qualifying indices through $X$ is $O_{B,\gamma,s}((\log X)^{3-\gamma+\gamma/s}(\log\log X)^{1+1/s})$. In particular for every fixed $\epsilon>0$ the count where either neighbor is a square is $O_\epsilon((\log X)^{11/4+\epsilon})$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4202,6 +4208,24 @@ INSERT INTO "dependencies" VALUES('V5.49','V5.47');
 INSERT INTO "dependencies" VALUES('V5.50','V5.29');
 INSERT INTO "dependencies" VALUES('V5.50','V5.30');
 INSERT INTO "dependencies" VALUES('V5.50','V5.49');
+INSERT INTO "dependencies" VALUES('C10.22','C10.5');
+INSERT INTO "dependencies" VALUES('C10.22','C10.20');
+INSERT INTO "dependencies" VALUES('C10.22','C10.21');
+INSERT INTO "dependencies" VALUES('C10.23','C10.19');
+INSERT INTO "dependencies" VALUES('C10.23','C10.20');
+INSERT INTO "dependencies" VALUES('C10.23','C10.22');
+INSERT INTO "dependencies" VALUES('C10.24','C10.23');
+INSERT INTO "dependencies" VALUES('C10.24','C10.22');
+INSERT INTO "dependencies" VALUES('C10.24','C10.8');
+INSERT INTO "dependencies" VALUES('C10.25','C10.20');
+INSERT INTO "dependencies" VALUES('C10.25','C10.22');
+INSERT INTO "dependencies" VALUES('C10.26','C10.25');
+INSERT INTO "dependencies" VALUES('C10.26','C10.21');
+INSERT INTO "dependencies" VALUES('C10.27','C10.19');
+INSERT INTO "dependencies" VALUES('C10.27','C10.20');
+INSERT INTO "dependencies" VALUES('C10.27','C10.22');
+INSERT INTO "dependencies" VALUES('C10.27','C10.24');
+INSERT INTO "dependencies" VALUES('C10.27','C10.26');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4979,6 +5003,12 @@ INSERT INTO "reviews" VALUES(842,'V5.47','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(843,'V5.48','hostile-referee','passed','Independent review_hook (GPT-6, fresh context)','2026-12-12','Verified the odd prime congruences, restricted lattice hypothesis and graph consequences. The upper construction requires unrestricted ambient degree.');
 INSERT INTO "reviews" VALUES(844,'V5.49','hostile-referee','passed','Independent review_many_hooks (GPT-6, fresh context)','2026-12-12','Checked the whole range of hook restrictions, the dimension ratios for the two removals, the non-hook margin and the normalization of all hook traces.');
 INSERT INTO "reviews" VALUES(845,'V5.50','hostile-referee','passed','Independent review_many_hooks (GPT-6, fresh context)','2026-12-12','Verified the convolution system over the prime field, finite interval elimination, both prime sizes and the distinctions between graphs and lattices.');
+INSERT INTO "reviews" VALUES(846,'C10.22','hostile-referee','passed','Independent review_high_motion (GPT-6, fresh context)','2026-12-12','Checked the uniform layer and gap estimates, the orientation and the mixed products for all fixed sizes. Also reviewed through four signs by review_four_motion.');
+INSERT INTO "reviews" VALUES(847,'C10.23','hostile-referee','passed','Independent review_four_motion (GPT-6, fresh context)','2026-12-12','Checked both lower bound cases, two active digit comparisons, ratio uniqueness, frequency mass and repetitions. Also tested 5,454 separated synthetic quadruples by two enumerations.');
+INSERT INTO "reviews" VALUES(848,'C10.24','hostile-referee','passed','Independent review_four_motion (GPT-6, fresh context)','2026-12-12','Verified the dyadic strip fourth moments, full upper correction charge, diagonal retention and stable bands, including the boundary powers of the logarithms.');
+INSERT INTO "reviews" VALUES(849,'C10.25','hostile-referee','passed','Independent review_high_motion (GPT-6, fresh context)','2026-12-12','Verified fixed smoothing, the first frequency, permutations and the full squared norm on products of distinct supports.');
+INSERT INTO "reviews" VALUES(850,'C10.26','hostile-referee','passed','Independent review_high_motion (GPT-6, fresh context)','2026-12-12','Checked the change of variables, signed frequencies, upper bound at translated centers, interpolation power for every support and scale iteration.');
+INSERT INTO "reviews" VALUES(851,'C10.27','hostile-referee','passed','Independent review_high_motion (GPT-6, fresh context)','2026-12-12','Checked the full fixed-order estimate, including the higher frequency cost, second moment and stable projections. Verified the sharper log log exponent by retaining both error terms.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7074,4 +7104,17 @@ INSERT INTO "sources" VALUES(2848,'V5.47','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2849,'V5.48','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hook-test.md','V-positive.md §V5.48',1);
 INSERT INTO "sources" VALUES(2850,'V5.49','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-many-hooks.md','V-positive.md §V5.49',1);
 INSERT INTO "sources" VALUES(2851,'V5.50','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-many-hooks.md','V-positive.md §V5.50',1);
+INSERT INTO "sources" VALUES(2852,'C10.22','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-four-motion.md','C-moving-valuation-signs.md §C10.22',1);
+INSERT INTO "sources" VALUES(2853,'C10.23','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-four-motion.md','C-moving-valuation-signs.md §C10.23',1);
+INSERT INTO "sources" VALUES(2854,'C10.23','paper','J. W. Sander (1992), Prime power divisors of binomial coefficients, J. reine angew. Math. 430, 1–20. DOI 10.1515/crll.1992.430.1','Lemma 1, pp. 2–3',1);
+INSERT INTO "sources" VALUES(2855,'C10.23','paper','Y.-F. S. Pétermann (1998), On an estimate of Walfisz and Saltykov for an error term related to the Euler function, J. Théor. Nombres Bordeaux 10, 203–236. DOI 10.5802/jtnb.225','Lemma C, p. 209',1);
+INSERT INTO "sources" VALUES(2856,'C10.23','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(2857,'C10.24','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-four-motion.md','C-moving-valuation-signs.md §C10.24',1);
+INSERT INTO "sources" VALUES(2858,'C10.24','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(2859,'C10.25','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-high-motion.md','C-moving-valuation-signs.md §C10.25',1);
+INSERT INTO "sources" VALUES(2860,'C10.26','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-high-motion.md','C-moving-valuation-signs.md §C10.26',1);
+INSERT INTO "sources" VALUES(2861,'C10.27','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-high-motion.md','C-moving-valuation-signs.md §C10.27',1);
+INSERT INTO "sources" VALUES(2862,'C10.27','paper','J. W. Sander (1992), Prime power divisors of binomial coefficients, J. reine angew. Math. 430, 1–20. DOI 10.1515/crll.1992.430.1','Lemma 1, pp. 2–3',1);
+INSERT INTO "sources" VALUES(2863,'C10.27','paper','Y.-F. S. Pétermann (1998), On an estimate of Walfisz and Saltykov for an error term related to the Euler function, J. Théor. Nombres Bordeaux 10, 203–236. DOI 10.5802/jtnb.225','Lemma C, p. 209',1);
+INSERT INTO "sources" VALUES(2864,'C10.27','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
 COMMIT;

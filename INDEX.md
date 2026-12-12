@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 543 |
+| derived | 549 |
 | computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -678,6 +678,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C10.19**](branches/C-moving-valuation-signs.md) Prime cancellation for competing reciprocal powers (`derived`)
     - [**C10.20**](branches/C-moving-valuation-signs.md) Correlation with bounded error at every small displacement (`derived`)
     - [**C10.21**](branches/C-moving-valuation-signs.md) A lower bound for gaps between two small-part solutions (`derived`)
+    - [**C10.22**](branches/C-moving-valuation-signs.md) Higher products of the moving signs (`derived`)
+    - [**C10.23**](branches/C-moving-valuation-signs.md) A rational relation forced by nearly equal pair sums (`derived`)
+    - [**C10.24**](branches/C-moving-valuation-signs.md) A fourth moment and a smaller exponent (`derived`)
+    - [**C10.25**](branches/C-moving-valuation-signs.md) Common tests for tuples without a short relation (`derived`)
+    - [**C10.26**](branches/C-moving-valuation-signs.md) Near equal sums of arbitrary fixed length (`derived`)
+    - [**C10.27**](branches/C-moving-valuation-signs.md) A count with exponent approaching eleven quarters (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)
