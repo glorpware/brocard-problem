@@ -73,3 +73,31 @@ Use $L=\log n$, $M=\log L$, $C(LM)^{2/3}\le l=\log P\le L/M$, $J=\lfloor L/l\rfl
 **Plain statement:** For $I\subseteq(P,2P]$ an interval, $1\le D\le Q/2$ and arbitrary coefficients bounded by one, the bilinear sum of $c_v d_x\mathrm e(\theta vx) f(vx)$ over $D<v\le2D$, $vx\in I$ is $O(P(D^{-1/2}+Z^{-1/2}))$. For any multiplicative $h$ bounded by one, the sum of $h(m)\mathrm e(\theta m)f(m)$ on $I$ is $O(P/\log Q)$.
 
 **Proof idea:** Apply Cauchy–Schwarz in the longer variable. The pair main terms sum to $O(D)$ in coefficient size by grouping ratios. For multiplicative weights, split at a largest small prime, bound repeat factors separately and insert a square sieve weight for forbidden primes. Common dilation by the resulting divisors preserves the reduced pair and allows exact reassembly of the main term. The bound still exceeds prime scale by order $J^2$.
+
+## What is missing from a transfer to primes?
+
+**Precise link.** If the same estimates on perturbed arrays of digit arguments allow parity $+1$ at every prime, an argument to reach parity cancellation on primes needs more input. Use integers $P,J$, $n=P^J$, $l=\log P$ with $J\to\infty$ and $J^2(\log J)^2\ll l=o(J^3)$. Set $U=l/J^2$, $M=\log\log n$. All tests below allow subintervals of $(P,2P]$ and real linear twists. See [the real arrays](../docs/research/2026-12-11-prime-transfer-barrier.md) and [the integer numerators](../docs/research/2026-12-11-common-numerator-barrier.md) for precise uniformities.
+
+### A7.32 A signed substitute for prime detection
+
+**Plain statement:** There is a real weight $A$ bounded by one, equal to one at primes and supported on integers with no prime factor through $P^{1/10000}$, with every linear exponential sum $O(P\exp(-c\sqrt l))$. This holds for every sufficiently large integral $P$.
+
+**Proof idea:** Subtract from the primes a weighted model using three prime factors, of which two lie in a fixed range of powers of $P$. On major arcs use the progression formula with the real exceptional term retained. Its two short-factor moments reproduce the required exceptional contribution, since the two negative signs cancel. On minor arcs split the prime weight by the Vaughan identity and use rational separation. Partial summation removes a logarithm.
+
+### A7.33 Real arrays with prime parity fixed
+
+**Plain statement:** There are real arrays at distance at most $2P^{1/4}$ from $n/m^i$, with the last digit argument unchanged, satisfying all five tests of the real-array proof. These include integer parity cancellation even under small dilations, smooth prime and bilinear cancellation, and correlation $O(P/\log P)$ with every bounded multiplicative weight of modulus at most one, yet full parity is $+1$ at every prime.
+
+**Proof idea:** Perturb the digit arguments independently before weighting by one plus $A(m)$ times the full sign. This forces prime parity and leaves every proper marginal unchanged. The coefficient from each sign in a smooth test contracts even close to half-integer frequencies. The support of $A$ makes distinct small dilations orthogonal in expectation. Concentration on finitely many approximating tests and the A7.31 sieve finish the argument.
+
+### A7.34 Smooth estimates on individual progressions
+
+**Plain statement:** For the genuine arguments $n/m^i$ the smooth prime and integer estimates (4) of the integer-numerator proof hold with right sides divided by $q$ on any one residue class modulo $q$ with $\log q\le100\lfloor\sqrt M\rfloor^2 U$. The paired dilations use the same coefficient vector, with first nonzero coefficient at an index below $J$.
+
+**Proof idea:** A derivative of the first frequency dominates the later ones even on progression segments. Its size after scaling to the segment gives the same exponential saving by the Karatsuba derivative test. In the last bilinear term of the Vaughan decomposition, the two outside variables must agree modulo $q$ and the inner variable lies in a single residue class. This pays for the denominator after Cauchy–Schwarz.
+
+### A7.35 Coherent digits at each integer still allow maximal prime bias
+
+**Plain statement:** There are integers $n_m$ with $0\le n-n_m\le2m^{J-1}$, $n_m\equiv n\bmod 2m^{\lfloor\sqrt M\rfloor}$, for which $n_m/m^i$ satisfy all tests (2)–(5) of the integer-numerator proof and have full parity $+1$ at all primes. The numerator may vary between arguments.
+
+**Proof idea:** Vary the numerator by a multiple of the indicated modulus, coupling the later base-$m$ digits to independent continuous digits. Tilt the probability by the full parity as in A7.33. To handle real frequencies, use interpolation to separate sparse near-resonances from intervals with small-denominator rational approximations. On the latter intervals use A7.34 on each residue class and sum by parts. The shared coefficient vector in the two-dilation bound matters, since $Y_1(2x)-3Y_1(3x)/2$ is integral by the prefix congruence. A finite approximation and concentration argument gives simultaneous choices.

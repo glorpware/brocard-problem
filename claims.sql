@@ -1838,6 +1838,14 @@ INSERT INTO "claims" VALUES('C10.40',40,'Cancellation for a prime-order characte
 INSERT INTO "claims" VALUES('C10.41',41,'Odd orders detect many moving blocks','derived','For every character $\chi$ modulo $B$ of order having an odd factor, the primes $n^{.2}<p\le n^{.99}$ with $\chi(p)^{v_p(n!)}\ne1$ have total $\sum(\log p)/p\gg L$, uniformly.','C-residue-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.42',42,'Simultaneous generation by the weighted blocks','derived','Among $\exp(L^{.74})<p\le n$ there are at least $\exp(L^{.73})$ pairwise disjoint sets of prime indices, each with $p^{v_p(n!)}$ generating the whole unit group modulo $B$.','C-residue-models.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.43',43,'Prescribed orders on the regular model','derived','In C10.39 suppose instead that every prime-power divisor of $P$ and each $p\in S$ is at most $(\log i)^2$, $\sum_{p\in S}\log p\le .009(\log i)\log\log i$, and the tested orders are all divisors of an arbitrary integer $2\le K\le4(\log N)^2$. The model retains the same congruence, squarefree sizes, balance and joint bounds.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.32',32,'A signed substitute for prime detection','derived','There is a real weight $A$ bounded by one, equal to one at primes and supported on integers with no prime factor through $P^{1/10000}$, with every linear exponential sum $O(P\exp(-c\sqrt l))$. This holds for every sufficiently large integral $P$.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.33',33,'Real arrays with prime parity fixed','derived','There are real arrays at distance at most $2P^{1/4}$ from $n/m^i$, with the last digit argument unchanged, satisfying all five tests of the real-array proof. These include integer parity cancellation even under small dilations, smooth prime and bilinear cancellation, and correlation $O(P/\log P)$ with every bounded multiplicative weight of modulus at most one, yet full parity is $+1$ at every prime.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.34',34,'Smooth estimates on individual progressions','derived','For the genuine arguments $n/m^i$ the smooth prime and integer estimates (4) of the integer-numerator proof hold with right sides divided by $q$ on any one residue class modulo $q$ with $\log q\le100\lfloor\sqrt M\rfloor^2 U$. The paired dilations use the same coefficient vector, with first nonzero coefficient at an index below $J$.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A7.35',35,'Coherent digits at each integer still allow maximal prime bias','derived','There are integers $n_m$ with $0\le n-n_m\le2m^{J-1}$, $n_m\equiv n\bmod 2m^{\lfloor\sqrt M\rfloor}$, for which $n_m/m^i$ satisfy all tests (2)–(5) of the integer-numerator proof and have full parity $+1$ at all primes. The numerator may vary between arguments.','A-residue-extremes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.44',44,'A trigonometric sieve for characters of large order','derived','Uniformly for characters modulo $B$ of order at least 8 or of order 3, 5 or 7, there are $\gg n/L$ primes $.6n<p\le.9n$ with $|1-\chi(p)|\ge .01$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.45',45,'Unit coverage using a negligible part of the height','derived','One can choose $O(L^5)$ distinct primes above $\exp(L^{.74})$ through $n$ whose full factorial blocks cover every unit modulo $B$ by subset products. This allows an arbitrary forbidden set of $O(n/L^3)$ primes in $(n/2,n]$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.46',46,'Preserving a modulus larger than any fixed power','derived','For every sufficiently large $n$ and every unit $t\bmod B$, there is a coprime split $ab=n!/4$ with $a$ even, $b-a>1$, $b-a\equiv t\bmod B$, both squarefree parts of logarithm $\gg n$ and $\log(b/a)\le\exp(-L^2/(1000M))$.','C-residue-models.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.47',47,'Simultaneous congruences at cubic-logarithmic density','derived','On the C10.7 regular selection of $\gg(\log X)^3$ indices through $X$, C10.46 holds with arbitrary independently prescribed unit targets while retaining all joint bounds of C10.7.','C-residue-models.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4413,6 +4421,23 @@ INSERT INTO "dependencies" VALUES('C10.42','C10.41');
 INSERT INTO "dependencies" VALUES('C10.43','C10.39');
 INSERT INTO "dependencies" VALUES('C10.43','C10.41');
 INSERT INTO "dependencies" VALUES('C10.43','C10.42');
+INSERT INTO "dependencies" VALUES('A7.33','A7.32');
+INSERT INTO "dependencies" VALUES('A7.33','A7.31');
+INSERT INTO "dependencies" VALUES('A7.34','A7.12');
+INSERT INTO "dependencies" VALUES('A7.34','A7.32');
+INSERT INTO "dependencies" VALUES('A7.35','A7.21');
+INSERT INTO "dependencies" VALUES('A7.35','A7.32');
+INSERT INTO "dependencies" VALUES('A7.35','A7.33');
+INSERT INTO "dependencies" VALUES('A7.35','A7.34');
+INSERT INTO "dependencies" VALUES('C10.44','A5.20');
+INSERT INTO "dependencies" VALUES('C10.44','C10.37');
+INSERT INTO "dependencies" VALUES('C10.45','A5.29');
+INSERT INTO "dependencies" VALUES('C10.45','C10.44');
+INSERT INTO "dependencies" VALUES('C10.46','C10.7');
+INSERT INTO "dependencies" VALUES('C10.46','C10.45');
+INSERT INTO "dependencies" VALUES('C10.47','C10.7');
+INSERT INTO "dependencies" VALUES('C10.47','C10.39');
+INSERT INTO "dependencies" VALUES('C10.47','C10.46');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5277,6 +5302,14 @@ INSERT INTO "reviews" VALUES(929,'C10.40','hostile-referee','passed','Independen
 INSERT INTO "reviews" VALUES(930,'C10.41','hostile-referee','passed','Independent review_oddorders (GPT-6, fresh context)','2026-12-12','Verified the upper sieve constant, imaginary parts at order three, integral lower margin exceeding 2/5625, floor argument and uniform frequencies.');
 INSERT INTO "reviews" VALUES(931,'C10.42','hostile-referee','passed','Independent review_oddorders (GPT-6, fresh context)','2026-12-12','Verified the lower count from A5.29, greedy proof, and disjointness by indices.');
 INSERT INTO "reviews" VALUES(932,'C10.43','hostile-referee','passed','Independent review_oddorders (GPT-6, fresh context)','2026-12-12','Verified the modified first-stage prime indices, especially odd K, both reserve locations and capacity, character bound and order range. Clarified the test family and even valuation allowance.');
+INSERT INTO "reviews" VALUES(933,'A7.32','hostile-referee','passed','Independent review_transfers (GPT-6, fresh context)','2026-12-12','Checked the exceptional term, rational separation, both Vaughan types and finite control of the convolution.');
+INSERT INTO "reviews" VALUES(934,'A7.33','hostile-referee','passed','Independent review_transfers (GPT-6, fresh context)','2026-12-12','Checked the three-color concentration, support at small dilations, meshes and extension of the sieve to a fixed power. Clarified integer arguments.');
+INSERT INTO "reviews" VALUES(935,'A7.34','hostile-referee','passed','Independent review_transfers (GPT-6, fresh context)','2026-12-12','Verified the derivative parameters, scale, progression factors and leading difference. Use the same frequency vector at both dilations.');
+INSERT INTO "reviews" VALUES(936,'A7.35','hostile-referee','passed','Independent review_transfers (GPT-6, fresh context)','2026-12-12','Verified normalization, discrete coupling, interpolation error, denominator and variation bounds. Specified the same T at both arguments and clarified the two examples differ in scope.');
+INSERT INTO "reviews" VALUES(937,'C10.44','hostile-referee','passed','Independent review_longmod (GPT-6, fresh context)','2026-12-12','Checked primitive conductor use and reduction of low orders, differencing margins, imprimitive errors, Fejér constants and Selberg identities.');
+INSERT INTO "reviews" VALUES(938,'C10.45','hostile-referee','passed','Independent review_longmod (GPT-6, fresh context)','2026-12-12','Checked A5.29 coverage below n/2, common sample and Fourier argument, and explicit weight bound. Specified the same pool for all characters.');
+INSERT INTO "reviews" VALUES(939,'C10.46','hostile-referee','passed','Independent review_longmod (GPT-6, fresh context)','2026-12-12','Checked product spacing, sizes, initial greeds and arbitrary targets. Used the extra first-stage factor from the outset. Toy controls cover inverses and reorientations.');
+INSERT INTO "reviews" VALUES(940,'C10.47','hostile-referee','passed','Independent review_longmod (GPT-6, fresh context)','2026-12-12','Verified all anchors, cumulative costs, joint inequalities and regular count.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7543,4 +7576,18 @@ INSERT INTO "sources" VALUES(3019,'C10.41','conversation','Brocard overnight inv
 INSERT INTO "sources" VALUES(3020,'C10.42','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-odd-orders.md','C-residue-models.md §C10.42',1);
 INSERT INTO "sources" VALUES(3021,'C10.43','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-odd-orders.md','C-residue-models.md §C10.43',1);
 INSERT INTO "sources" VALUES(3022,'C10.43','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(3023,'A7.32','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-prime-transfer-barrier.md','A-residue-extremes.md §A7.32',1);
+INSERT INTO "sources" VALUES(3024,'A7.32','paper','A. Strömbergsson (fall 2008 edition), Analytic Number Theory — Lecture Notes Based on Davenport’s Book, Uppsala University. https://www2.math.uu.se/~ast10761/analtalt08/www_notes.pdf#page=222','Theorem 15.1, p. 222, and (528), p. 230',1);
+INSERT INTO "sources" VALUES(3025,'A7.33','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-prime-transfer-barrier.md','A-residue-extremes.md §A7.33',1);
+INSERT INTO "sources" VALUES(3026,'A7.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-common-numerator-barrier.md','A-residue-extremes.md §A7.34',1);
+INSERT INTO "sources" VALUES(3027,'A7.34','paper','J. W. Sander (1992), Prime power divisors of binomial coefficients, J. reine angew. Math. 430, 1–20. DOI 10.1515/crll.1992.430.1','Lemma 1, pp. 2–3',1);
+INSERT INTO "sources" VALUES(3028,'A7.34','paper','Y.-F. S. Pétermann (1998), On an estimate of Walfisz and Saltykov for an error term related to the Euler function, J. Théor. Nombres Bordeaux 10, 203–236. DOI 10.5802/jtnb.225','Lemma C, p. 209',1);
+INSERT INTO "sources" VALUES(3029,'A7.35','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-common-numerator-barrier.md','A-residue-extremes.md §A7.35',1);
+INSERT INTO "sources" VALUES(3030,'C10.44','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-long-modulus.md','C-residue-models.md §C10.44',1);
+INSERT INTO "sources" VALUES(3031,'C10.44','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(3032,'C10.44','paper','S. Kim, C. H. Yip and S. Yoo (2024), Explicit constructions of Diophantine tuples over finite fields, Ramanujan J. 65, 163–172. https://doi.org/10.1007/s11139-024-00888-5','§2.1, Lemma 2.1, number of distinct roots',1);
+INSERT INTO "sources" VALUES(3033,'C10.44','paper','A. Strömbergsson (fall 2008 edition), Analytic Number Theory — Lecture Notes Based on Davenport’s Book, Uppsala University. https://www2.math.uu.se/~ast10761/analtalt08/www_notes.pdf#page=222','Theorem 15.1, p. 222, and (528), p. 230',1);
+INSERT INTO "sources" VALUES(3034,'C10.45','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-long-modulus.md','C-residue-models.md §C10.45',1);
+INSERT INTO "sources" VALUES(3035,'C10.46','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-long-modulus.md','C-residue-models.md §C10.46',1);
+INSERT INTO "sources" VALUES(3036,'C10.47','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-long-modulus.md','C-residue-models.md §C10.47',1);
 COMMIT;

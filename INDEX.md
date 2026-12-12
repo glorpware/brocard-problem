@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 626 |
+| derived | 634 |
 | computed | 199 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -204,6 +204,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A7.29**](branches/A-residue-extremes.md) Shifted sample positions and the cost of periods (`derived`)
     - [**A7.30**](branches/A-residue-extremes.md) Main term for a pair of small dilations (`derived`)
     - [**A7.31**](branches/A-residue-extremes.md) Bilinear sums and arbitrary multiplicative weights (`derived`)
+    - [**A7.32**](branches/A-residue-extremes.md) A signed substitute for prime detection (`derived`)
+    - [**A7.33**](branches/A-residue-extremes.md) Real arrays with prime parity fixed (`derived`)
+    - [**A7.34**](branches/A-residue-extremes.md) Smooth estimates on individual progressions (`derived`)
+    - [**A7.35**](branches/A-residue-extremes.md) Coherent digits at each integer still allow maximal prime bias (`derived`)
   - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
     - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
     - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
@@ -744,6 +748,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C10.41**](branches/C-residue-models.md) Odd orders detect many moving blocks (`derived`)
     - [**C10.42**](branches/C-residue-models.md) Simultaneous generation by the weighted blocks (`derived`)
     - [**C10.43**](branches/C-residue-models.md) Prescribed orders on the regular model (`derived`)
+    - [**C10.44**](branches/C-residue-models.md) A trigonometric sieve for characters of large order (`derived`)
+    - [**C10.45**](branches/C-residue-models.md) Unit coverage using a negligible part of the height (`derived`)
+    - [**C10.46**](branches/C-residue-models.md) Preserving a modulus larger than any fixed power (`derived`)
+    - [**C10.47**](branches/C-residue-models.md) Simultaneous congruences at cubic-logarithmic density (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

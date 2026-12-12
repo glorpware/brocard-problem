@@ -51,3 +51,31 @@ See [the character argument](../docs/research/2026-12-11-odd-orders.md). For C10
 **Plain statement:** In C10.39 suppose instead that every prime-power divisor of $P$ and each $p\in S$ is at most $(\log i)^2$, $\sum_{p\in S}\log p\le .009(\log i)\log\log i$, and the tested orders are all divisors of an arbitrary integer $2\le K\le4(\log N)^2$. The model retains the same congruence, squarefree sizes, balance and joint bounds.
 
 **Proof idea:** Replace the quotient modulo squares by the quotient modulo $K$-th powers. C10.41 and A5.29 supply generating sets by prime-order characters, now permitting some primes of even valuation. None can involve a block of valuation $K$, since its image is trivial in that quotient. The second generating stage and both balancing reserves still fit, including for odd $K$. The same product distribution and final adjustment complete the construction.
+
+## Every small modulus on the same split
+
+Write $L=\log n$, $M=\log L$, $x=(P_*(n)-C)L$ with a sufficiently large absolute $C$, and $B=\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)$. See [the full proof](../docs/research/2026-12-11-long-modulus.md).
+
+### C10.44 A trigonometric sieve for characters of large order
+
+**Plain statement:** Uniformly for characters modulo $B$ of order at least 8 or of order 3, 5 or 7, there are $\gg n/L$ primes $.6n<p\le.9n$ with $|1-\chi(p)|\ge .01$.
+
+**Proof idea:** A sieve square multiplied by a nonnegative trigonometric polynomial penalizes concentration near one. All its nonconstant frequencies give cancellation by periodic differencing. For odd orders below eight, the conductor is smaller because its primes lie in a fixed progression up to one exception. Truncated inclusion-exclusion handles imprimitive characters on the inner intervals. The remaining constant term alone cannot pay for every prime in the interval.
+
+### C10.45 Unit coverage using a negligible part of the height
+
+**Plain statement:** One can choose $O(L^5)$ distinct primes above $\exp(L^{.74})$ through $n$ whose full factorial blocks cover every unit modulo $B$ by subset products. This allows an arbitrary forbidden set of $O(n/L^3)$ primes in $(n/2,n]$.
+
+**Proof idea:** Use A5.29 below $n/2$ to generate the quotient modulo squares many times. This separates characters of orders 2, 4 and 6. Sample the other primes from one common interval independent of the character and use C10.44 to control the average Fourier coefficients. The sum of their absolute values over nonprincipal characters is less than one for some choice. Every target then occurs.
+
+### C10.46 Preserving a modulus larger than any fixed power
+
+**Plain statement:** For every sufficiently large $n$ and every unit $t\bmod B$, there is a coprime split $ab=n!/4$ with $a$ even, $b-a>1$, $b-a\equiv t\bmod B$, both squarefree parts of logarithm $\gg n$ and $\log(b/a)\le\exp(-L^2/(1000M))$.
+
+**Proof idea:** Reserve the C10.45 primes and extra groups of large primes. In a log bin, requiring equal residues costs a factor of $B$ in the number of products available. The spacing between distinct such products gains the same factor back. With slightly longer products this gives all required logarithmic steps. Choose the exact residue by moving a subset of the first reserve, then adjust the imbalance to a tiny nonzero target without changing it.
+
+### C10.47 Simultaneous congruences at cubic-logarithmic density
+
+**Plain statement:** On the C10.7 regular selection of $\gg(\log X)^3$ indices through $X$, C10.46 holds with arbitrary independently prescribed unit targets while retaining all joint bounds of C10.7.
+
+**Proof idea:** Put the extra reserves outside the original ones. Begin with the existing sign rows before their final coarse balancing. The total log weight changed outside the original reserves is negligible even after summing over the shell, so the joint bounds still hold with the allowed spacing constant. Taking $t=1$ gives actual congruences at every modulus through $x$ on each false split.
