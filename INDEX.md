@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 583 |
+| derived | 595 |
 | computed | 198 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -1021,6 +1021,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I4.7**](branches/I4-random-coprime-splits.md) A uniform local law at controlled shrinking widths (`derived`)
     - [**I4.8**](branches/I4-random-coprime-splits.md) Certified moments and finite coefficient errors (`computed`)
     - [**I4.9**](branches/I4-random-coprime-splits.md) The atom obstruction at the Brown factor-gap scale (`derived`)
+    - [**I4.10**](branches/I4-interval-search.md) A uniform local law down to a subexponential radius (`derived`)
+    - [**I4.11**](branches/I4-interval-search.md) Largest weight first is exactly optimal (`derived`)
+    - [**I4.12**](branches/I4-interval-search.md) Exact asymptotic price of an interval certificate (`derived`)
+    - [**I4.13**](branches/I4-interval-search.md) Exact spacing and failure of a concentration hypothesis (`derived`)
+    - [**I4.14**](branches/I4-interval-search.md) A spectral obstruction to local thermal sampling (`derived`)
+    - [**I4.15**](branches/I4-interval-search.md) A partition sum that distinguishes solutions (`derived`)
+    - [**I4.16**](branches/I4-interval-search.md) What the polynomial analogue loses under specialization (`derived`)
   - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
     - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`computed`)
 - [**J**](branches/J-generalized.md) The generalized equation n! + A = m^k (`heuristic`)
@@ -1798,4 +1805,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**W4.15**](branches/W-low-height-factorial-packing.md) Cubic-log counts for variable factorial multipliers (`heuristic`)
     - [**W4.16**](branches/W-low-height-factorial-packing.md) Critical moving-prefix count for exact factorial profiles (`heuristic`)
     - [**W4.17**](branches/W-low-height-factorial-packing.md) Dual exact low-height packing census (`computed`)
+    - [**W4.18**](branches/W-spectral-periods.md) The primitive return and its excursion (`derived`)
+    - [**W4.19**](branches/W-spectral-periods.md) Projection and adjacency bound for a weighted code (`derived`)
+    - [**W4.20**](branches/W-spectral-periods.md) A choice of restrictions and spectral bands (`derived`)
+    - [**W4.21**](branches/W-spectral-periods.md) Combined height and gap bound (`derived`)
+    - [**W4.22**](branches/W-spectral-periods.md) Counts of splits, square multipliers and primitive periods (`derived`)
   - [**W5**](branches/W-shifted-factorial-independence.md) Research synthesis and open parity target (`heuristic`)
