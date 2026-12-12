@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 351 |
+| formalized | 352 |
 | published | 17 |
-| derived | 661 |
+| derived | 665 |
 | computed | 200 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -45,6 +45,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A4.9**](branches/A-assignment-lists.md) A cubic bound for incomparable pairs (`derived`)
     - [**A4.10**](branches/A-assignment-lists.md) Nested coincidences are isolated pairs (`derived`)
     - [**A4.11**](branches/A-assignment-lists.md) At most four for the full multiplicative map (`derived`)
+    - [**A4.12**](branches/A-assignment-lists.md) Exact classification of full difference collisions (`formalized`) — Lean: `Brocard.difference_collision_iff` (built)
+    - [**A4.13**](branches/A-assignment-lists.md) Eventual injectivity on any fixed positive power (`derived`)
+    - [**A4.14**](branches/A-assignment-lists.md) A stronger full pair estimate (`derived`)
+    - [**A4.15**](branches/A-assignment-lists.md) Three words at slope two (`derived`)
+    - [**A4.16**](branches/A-assignment-lists.md) Numerical specializations for factorial assignments (`derived`)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)

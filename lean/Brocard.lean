@@ -41,6 +41,7 @@ import Brocard.Arithmetic.CubicWilsonObstruction
 import Brocard.Arithmetic.CyclotomicCapacity
 import Brocard.Arithmetic.CyclotomicLogMass
 import Brocard.Arithmetic.CyclotomicSupport
+import Brocard.Arithmetic.DifferenceCollision
 import Brocard.Arithmetic.DyadicDigits
 import Brocard.Arithmetic.DyadicProfileBits
 import Brocard.Arithmetic.DyadicProfileCells

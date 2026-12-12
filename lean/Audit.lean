@@ -344,6 +344,7 @@ import Brocard
 #print axioms Brocard.composite_offset_window
 #print axioms Brocard.conjecture_of_abc_half_137979
 #print axioms Brocard.conjecture_of_abc_half_163347
+#print axioms Brocard.difference_collision_iff
 #print axioms Brocard.double_coefficient_cube_sum
 #print axioms Brocard.eventual_local_square
 #print axioms Brocard.eventually_factorial_power_gap_of_abc

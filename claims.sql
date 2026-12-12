@@ -1875,6 +1875,11 @@ INSERT INTO "claims" VALUES('B5.44',44,'A fixed-height gain from an arctangent',
 INSERT INTO "claims" VALUES('B5.45',45,'A linear term and two arctangents','derived','Both gains (1) and (2) in [the refinement](../docs/research/2026-12-11-arctangent-heights.md) are valid. At $B=1/2$ they give $g>0.2505,0.405,0.484$ at heights $0.256,1/2,1$ respectively.','B-short-modulus.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.46',46,'A barrier for the transform criterion','derived','For a holomorphic map of the right half-plane into itself extending analytically across zero with value zero and derivative one there, a uniform lower bound $g$ on its real part along the three far sides of $0<x\le\tau,\ |t|\le T$ satisfies $g\le T/(1+2\sum_{j\ge1}\operatorname{sech}(j\pi\tau/T))$. This criterion cannot improve the global exponent $3/4$ at $T\le1/4$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.47',47,'How many extra tests reject a vector?','computed','At every $737\le n\le8192$, each of the 14,810 nonidentity vectors of $W_1$ across these indices fails at least one ninth of the tests at primes of $f_3$. In this range the first $\min(14,t_3)$ tests in increasing prime order suffice, and so do all tests through 857.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.12',12,'Exact classification of full difference collisions','formalized','For positive integer factor pairs of $N$ with $b_1<b_2$, their differences $b-a$ agree modulo $N$ exactly when $b_1=1$ and $b_2=a_2+1$, or $a_2=1$ and $a_1=b_1+1$. No coprimality assumption is needed.','A-assignment-lists.md','Brocard/Arithmetic/DifferenceCollision.lean','Brocard.difference_collision_iff','built',NULL);
+INSERT INTO "claims" VALUES('A4.13',13,'Eventual injectivity on any fixed positive power','derived','Assuming $\mathcal A(s,K)$, any collision forces $Q\le K^{2/s}P P_Q(2N)^\delta$ for the difference and $Q\le K^{3/s}P^2 P_Q(4N^3)^\delta$ for $\Phi$. Under ordinary abc both maps are eventually injective for every divisor $Q\ge N^\epsilon$, for each fixed $\epsilon>0$, whenever $P=N^{o(1)}$ as for $N=n!/4$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.14',14,'A stronger full pair estimate','derived','Under $\mathcal A(s,K)$ a full $\Phi$ collision implies $N^{2-s}<(K P^s)^2$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.15',15,'Three words at slope two','derived','Under $\mathcal A(2,K)$ put $R=KP^2$. A $\Phi$ collision of three distinct words forces $N^8D^{45}<R^{34}$ for $Q=N$ with $D$ the all-equal block product, and $N^8<2^5 R^{34}(N/Q)^{28}$ in general.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.16',16,'Numerical specializations for factorial assignments','derived','For $N=n!/4$ with $n\ge4$, E1.43 at $j=1$ implies $n<(4M_1+2)/(T_1-114)$ for any full $\Phi$ pair. At $j=0$ it implies $n<(17M_0/4+2)/(T_0-107)$ for any full $\Phi$ triple. With full blocks checked through $n^\alpha$ for $0<\alpha\le1$, either collision implies $n((\alpha-3/(j+2))\log_2 n-10)\le 3M_j+3$ under E1.43 at that $j$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4533,6 +4538,13 @@ INSERT INTO "dependencies" VALUES('B5.44','A11.5');
 INSERT INTO "dependencies" VALUES('B5.45','B5.44');
 INSERT INTO "dependencies" VALUES('B5.46','B5.45');
 INSERT INTO "dependencies" VALUES('B5.47','B5.18');
+INSERT INTO "dependencies" VALUES('A4.13','A4.3');
+INSERT INTO "dependencies" VALUES('A4.14','A4.3');
+INSERT INTO "dependencies" VALUES('A4.15','A4.13');
+INSERT INTO "dependencies" VALUES('A4.16','A4.13');
+INSERT INTO "dependencies" VALUES('A4.16','A4.14');
+INSERT INTO "dependencies" VALUES('A4.16','A4.15');
+INSERT INTO "dependencies" VALUES('A4.16','E1.43');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5433,6 +5445,11 @@ INSERT INTO "reviews" VALUES(965,'B5.43','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(966,'B5.44','hostile-referee','passed','Independent review_arc (GPT-6, fresh context)','2026-12-12','Verified branch cut, shifts, transform signs, zero count, gamma control, uniform Gaussian convergence and absolute tails at every fixed height.');
 INSERT INTO "reviews" VALUES(967,'B5.45','hostile-referee','passed','Independent review_refinements (GPT-6, fresh context)','2026-12-12','Verified both contour substitutions, the two corners, derivative ratio, harmonic estimates and asymptotics. Independently enclosed all three table entries by rational bounds.');
 INSERT INTO "reviews" VALUES(968,'B5.46','hostile-referee','passed','Independent review_refinements (GPT-6, fresh context)','2026-12-12','Verified boundary regularization at all corners, the derivative and symmetric Fourier identity, also the decimal threshold by exact inequalities.');
+INSERT INTO "reviews" VALUES(969,'A4.12','hostile-referee','passed','Independent review_fourrows (GPT-6, fresh context)','2026-12-12','Verified both directions for arbitrary positive integer factors with strict order. No coprimality required, and the two cases coincide at N=2.');
+INSERT INTO "reviews" VALUES(970,'A4.13','hostile-referee','passed','Independent review_condfibers (GPT-6, fresh context)','2026-12-12','Checked partial maps, signs, all radical products, uniformity in Q, and the partition estimate. Ordinary abc is an explicit premise with no known effective constant here.');
+INSERT INTO "reviews" VALUES(971,'A4.14','hostile-referee','passed','Independent review_condfibers (GPT-6, fresh context)','2026-12-12','Checked both abc applications with separate quotients, the strict Z estimate and exponent elimination at both endpoints.');
+INSERT INTO "reviews" VALUES(972,'A4.15','hostile-referee','passed','Independent review_condfibers (GPT-6, fresh context)','2026-12-12','Independently verified all eight binary columns, strict inequality, omitted factors and endpoint absorption.');
+INSERT INTO "reviews" VALUES(973,'A4.16','hostile-referee','passed','Independent review_condfibers (GPT-6, fresh context)','2026-12-12','Verified the numerical specialization, the constants 114 and 107, both ranges for n and the case of no checked primes. E1.43 remains a conjecture.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7759,4 +7776,9 @@ INSERT INTO "sources" VALUES(3079,'B5.45','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(3080,'B5.46','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-height-barrier.md','B-short-modulus.md §B5.46',1);
 INSERT INTO "sources" VALUES(3081,'B5.47','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-order-replay.md','B-order-ranks.md §B5.47',1);
 INSERT INTO "sources" VALUES(3082,'B5.47','script','.venv/bin/python -O -I scripts/modular/order_margin.py','Every 4 ≤ n ≤ 8192. Extrema restricted to 737 ≤ n ≤ 8192.',1);
+INSERT INTO "sources" VALUES(3083,'A4.12','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Arithmetic/DifferenceCollision.lean','A-assignment-lists.md §A4.12',1);
+INSERT INTO "sources" VALUES(3084,'A4.13','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conditional-fibers.md','A-assignment-lists.md §A4.13',1);
+INSERT INTO "sources" VALUES(3085,'A4.14','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conditional-fibers.md','A-assignment-lists.md §A4.14',1);
+INSERT INTO "sources" VALUES(3086,'A4.15','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conditional-fibers.md','A-assignment-lists.md §A4.15',1);
+INSERT INTO "sources" VALUES(3087,'A4.16','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conditional-fibers.md','A-assignment-lists.md §A4.16',1);
 COMMIT;

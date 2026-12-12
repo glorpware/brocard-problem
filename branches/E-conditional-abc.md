@@ -22,6 +22,7 @@ This is a hypothesis of the project. It is not proved here or anywhere in print.
 | Claim | Parameter | What it supplies |
 |---|---|---|
 | E1.22 | $j=0$ | the last-index bound $n<2^{T-88}$ |
+| [A4.16](A-assignment-lists.md) | $j=1$, $j=0$ and general $j$ | pair, triple and partial collision bounds |
 | [E1.28](E-two-prime-obstruction.md#e128-explicit-cutoffs-from-two-or-ten-fixed-primes) | $j=8$; $j=0$ | cutoffs from two, or ten, fixed prime valuations |
 | [E1.29](E-abc-cutoffs.md#e129-how-closely-can-the-adjacent-abc-triple-locate-the-last-index) | $j=0$ | the two-sided location of the cutoff |
 | [E1.33, E1.34](E-abc-polynomial-lifts.md) | $j=0$ | cutoffs for roots with small radical and for the three quadratic lifts |

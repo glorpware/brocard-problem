@@ -67,3 +67,39 @@ The [following proof](../docs/research/2026-12-11-full-fibers.md) uses the full 
 **Plain statement:** Any fixed full $\Phi$ target admits at most four assignments, including for blocks that are themselves composite.
 
 **Proof idea:** If five existed, every pair would be incomparable by A4.10. Weight the gain-over-agreement margins as in the final section of the proof and add three times the log margin from A4.9 for the two extreme rows. This gives a positive sum, but each possible binary column contributes at most zero. The argument leaves lists of size three and four undecided.
+
+### A4.12 Exact classification of full difference collisions
+
+**Plain statement:** For positive integer factor pairs of $N$ with $b_1<b_2$, their differences $b-a$ agree modulo $N$ exactly when $b_1=1$ and $b_2=a_2+1$, or $a_2=1$ and $a_1=b_1+1$. No coprimality assumption is needed.
+
+**Proof idea:** As $b$ increases, $a$ decreases. The gap between the differences is positive and less than $2N$, so divisibility makes it $N$. Now $b_2+a_1>N$, and one of these divisors must exceed $N/2$. Such a divisor equals $N$, which leaves exactly the stated possibilities. Each gives a gap of $N$. They coincide at $N=2$.
+
+Lean: [`Brocard.difference_collision_iff`](../lean/Brocard/Arithmetic/DifferenceCollision.lean).
+
+## What abc would add
+
+In [the conditional proof](../docs/research/2026-12-11-conditional-fibers.md), assume $\mathcal A(s,K)$ when stated. This means $w\le K\operatorname{rad}(uvw)^s$ on positive coprime $u+v=w$, with $1<s\le2$, $K\ge1$. Write $P=\operatorname{rad}(N)$, $P_Q=\operatorname{rad}(Q)$, $\delta=(s-1)/s$. The quantitative hypothesis [E1.43](E-conditional-abc.md) is unproved. It provides explicit constants $K_j=2^{M_j}$ with $M_j=2^{T_j}$ and $T_j=2^{12j+90}$ at $s=1+1/(j+1)$.
+
+### A4.13 Eventual injectivity on any fixed positive power
+
+**Plain statement:** Assuming $\mathcal A(s,K)$, any collision forces $Q\le K^{2/s}P P_Q(2N)^\delta$ for the difference and $Q\le K^{3/s}P^2 P_Q(4N^3)^\delta$ for $\Phi$. Under ordinary abc both maps are eventually injective for every divisor $Q\ge N^\epsilon$, for each fixed $\epsilon>0$, whenever $P=N^{o(1)}$ as for $N=n!/4$.
+
+**Proof idea:** Separate the common factors on each side and the gained and lost blocks. The agreement part of the checked modulus divides the gain minus the loss. For the difference map the other part divides the sum of the two common factors. For $\Phi$ the two remaining parts divide one plus the agreement product times the opposite square. Apply abc to each indicated addition, bounding each leftover quotient's radical by the quotient. Multiply and, for eventual injectivity, take $3\delta<\epsilon$.
+
+### A4.14 A stronger full pair estimate
+
+**Plain statement:** Under $\mathcal A(s,K)$ a full $\Phi$ collision implies $N^{2-s}<(K P^s)^2$.
+
+**Proof idea:** Write $G,B,C$ for the gained, lost and common parts with $G>B$. Use $G\mid1+CB^2$ and $GB\mid1+C(G-B)^2$. Apply abc keeping the additional factor $(G-B)/C$ in the second radical. The inequality $(1+CB^2)(G-B)\le CB^2G$ absorbs it on multiplication. At $s=3/2$ this gives $N<K^4P^6$.
+
+### A4.15 Three words at slope two
+
+**Plain statement:** Under $\mathcal A(2,K)$ put $R=KP^2$. A $\Phi$ collision of three distinct words forces $N^8D^{45}<R^{34}$ for $Q=N$ with $D$ the all-equal block product, and $N^8<2^5 R^{34}(N/Q)^{28}$ in general.
+
+**Proof idea:** For each pair bound $C^2/G$ and $G^2/(CB^2)$ using two additions from A4.13. Count the eight column types to eliminate all gains and agreements from an appropriate product of these ratios. For the full modulus a factor from the extreme pair absorbs the error from adding one. For a partial modulus every omitted block costs at most its 28th power after accounting for the all-equal columns.
+
+### A4.16 Numerical specializations for factorial assignments
+
+**Plain statement:** For $N=n!/4$ with $n\ge4$, E1.43 at $j=1$ implies $n<(4M_1+2)/(T_1-114)$ for any full $\Phi$ pair. At $j=0$ it implies $n<(17M_0/4+2)/(T_0-107)$ for any full $\Phi$ triple. With full blocks checked through $n^\alpha$ for $0<\alpha\le1$, either collision implies $n((\alpha-3/(j+2))\log_2 n-10)\le 3M_j+3$ under E1.43 at that $j$.
+
+**Proof idea:** Insert the stated slopes into A4.13–15 and use $P\le4^n$ and $n!\ge(n/4)^n$. For the partial test partition $n$ into small summands and use a multinomial bound to lower-bound the product of the checked blocks. For the full estimates separate at $4M_j/T_j$ to bound $\log_2 n$ from below. The constants are too large for practical checking, and the pair cutoff does not improve E1.22 for Brown indices.
