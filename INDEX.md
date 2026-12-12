@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 353 |
 | published | 17 |
-| derived | 690 |
-| computed | 201 |
+| derived | 695 |
+| computed | 202 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -64,6 +64,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A4.28**](branches/A-assignment-lists.md) Three is an unconditional upper bound (`derived`)
     - [**A4.29**](branches/A-assignment-lists.md) Deciding a triple extension with fixed extremes (`derived`)
     - [**A4.30**](branches/A-assignment-lists.md) Uniqueness from a single scalar congruence (`formalized`) — Lean: `Brocard.middle_certificate_unique` (built)
+    - [**A4.31**](branches/A-assignment-lists.md) A second integral constraint in the exceptional case (`derived`)
+    - [**A4.32**](branches/A-assignment-lists.md) Parity excludes the first termination of the descent (`derived`)
+    - [**A4.33**](branches/A-assignment-lists.md) A uniform lower bound for the extreme loss (`derived`)
+    - [**A4.34**](branches/A-assignment-lists.md) A uniform gap at the opposite end (`derived`)
+    - [**A4.35**](branches/A-assignment-lists.md) A shorter range when no block is constant (`derived`)
+    - [**A4.36**](branches/A-assignment-lists.md) Search for a three-word target (`computed`)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)

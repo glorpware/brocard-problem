@@ -201,3 +201,43 @@ The [triple restrictions](../docs/research/2026-12-11-triple-restrictions.md) an
 **Proof idea:** If $D^2\ge B$ then $hD,rD<B$, hence both sides of the congruence are below the modulus. Equality forces $D\mid h$, contradicting $hD<B$. For two candidates cancel $h$ after cross multiplication. Both cross products are smaller than the modulus, and the fractions are reduced. In A4.27 the hypotheses follow from $D^3B<C<G$, $hC<G<B^3$, $rG<B^3$ and A4.24. Those hypotheses about assignments are separate written results.
 
 Lean: [`Brocard.middle_certificate_unique`](../lean/Brocard/Arithmetic/MiddleCertificate.lean).
+
+## How large would a triple have to be?
+
+Keep the notation of A4.24–25. The case $m<0$ already has $G<B^{11/5}$. In the exceptional case $m=0$ put $q=(r^3-D^2)/B$. See the [second descent](../docs/research/2026-12-11-exceptional.md) and [parity argument](../docs/research/2026-12-11-descent.md).
+
+### A4.31 A second integral constraint in the exceptional case
+
+**Plain statement:** When $m=0$, the number $K=(r^5-q^2-Drq-2D^2r^2)/D^5$ is a positive integer. One has $r>D$, $r^7>D^5B$ and $r\mid q^3+D^5$.
+
+**Proof idea:** Substitute the exceptional values into the difference of the two cyclic integers. After clearing denominators the resulting identity gives $rq^2h_{12}h_{23}=1+(Dr-q)K$. Coprimality at $D$ proves integrality, and $q<Dr$ gives positivity. Reduce modulo $r$ and exclude $q=K=1$ by comparing fifth powers. Cube $qB\equiv-D^2$ modulo $r$ for the last divisibility.
+
+### A4.32 Parity excludes the first termination of the descent
+
+**Plain statement:** With $D=1$ and $m=0$, the integer $f=(q^3+1)/r$ is at least two and $C\equiv1\bmod4$. In all cases with $D=1$ we have $G<B^{55/21}$.
+
+**Proof idea:** The two odd isolated products must each be one modulo four by reciprocity. Since $4\nmid N$, the relation $G=B+C$ then requires $BG$ even. If $f=1$, an even $q$ forces $4\mid B$. For odd $q$, expand $q^3G$ directly to show $G$ is odd while $B$ is odd too. Finally $q\mid f^3-1$ gives $r^3<q^8$ in the exceptional case, which bounds $G$.
+
+### A4.33 A uniform lower bound for the extreme loss
+
+**Plain statement:** Every triple in a full target requires $B>N^{4/25}$.
+
+**Proof idea:** At $m=0$ set $w=(q^3+D^5)/r$. A4.31 supplies a congruence modulo $D^5$ in $q,w$. If $r>D^4q^3$ and $D\ge2$ then $wq^3<D$, and the congruence is too small to hold for $q\ge2$. For $q=1$ a factorization gives a contradiction. At $D=1$ use A4.32 instead. The resulting bound on $r$ gives $Dr^2>B^{3/4}$, and the other case of A4.25 is stronger.
+
+### A4.34 A uniform gap at the opposite end
+
+**Plain statement:** When $m=0$ we have $(Dr-q)^3\ge D^5+rq$.
+
+**Proof idea:** Put $\delta=Dr-q$. The difference $\delta^3-D^5$ is divisible by $rq$, and equality to zero is excluded by coprimality or the parity argument at $D=1$. If it is negative then $q\ge Dr/2$. Apply A4.31 to lower-bound $\delta(D^5-\delta^3)$, contradicting the maximum of $z(1-z^3)$ on $[0,1]$ for $D\ge3$. At $D=2$ only $\delta=1,3$ remain and both fail divisibility.
+
+### A4.35 A shorter range when no block is constant
+
+**Plain statement:** If $D=1$ then $G<2^{7/34}B^{89/34}$.
+
+**Proof idea:** In the exceptional case put $e=q$, $t=f$ and $g=(t^3-1)/e$. If $t\ge4g^2$, approximate the smaller of the integers $Nx,Ny$ by a truncated expansion of a quadratic root. Reduce the surviving positive powers modulo $e^6$ using $t^3=eg+1$ and $g^3\equiv1\bmod t$. The [explicit error bound](../docs/research/2026-12-11-gain-bound.md) places the integer in a gap between consecutive integers. Thus $t<4g^2$, which propagates back to $B,G$.
+
+### A4.36 Search for a three-word target
+
+**Plain statement:** For $2\le B\le8192$ there is no triple in any full target, for arbitrary pairwise coprime blocks.
+
+**Proof idea:** Refine to prime powers. Independently enumerate the extreme data by a quotient and by the residue of the gain. Compare both sets, then test the middle word using the rational quadratic and separately by exhaustive assignment of every prime power after normalizing constant columns. All 25,744 extreme data fail, including 24,046,228 direct middle tests. Run `.venv/bin/python -O -I scripts/arithmetic/triple_search.py`. See [the full calculation](../docs/research/2026-12-11-triple-search.md).

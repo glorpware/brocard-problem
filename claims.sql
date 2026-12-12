@@ -1907,6 +1907,12 @@ INSERT INTO "claims" VALUES('A5.42',42,'Separation of arbitrary ramified vectors
 INSERT INTO "claims" VALUES('A5.43',43,'Recurrence of a profile and the additional rows','derived','Each represented profile has one common signed label and at most one pair per index. A signed label $a$ recurring at $k$ distinct indices has $\sum_{p\mid a}w(p)\le(2^{-k}+\varepsilon)L$. For $k$ occurrences in $W_{f_3}$ the union of its prime divisors up to $X$ above two and all primes $2<p\le X$ with $p\equiv\pm1\bmod8$ and $(a/p)=-1$ has weight at most $(2^{1-k}+\varepsilon)L$.','A-counting-labels.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A4.30',30,'Uniqueness from a single scalar congruence','formalized','Fix positive integers $B,h,r$ with $B$ and $h$ coprime. Among positive coprime pairs $D,s$ satisfying $s\le DB$, $hD^3<B^2$, $rD^3<B^2$ and $hs\equiv Dr^2\bmod B^2$, there is at most one pair, and it has $D^2<B$.','A-assignment-lists.md','Brocard/Arithmetic/MiddleCertificate.lean','Brocard.middle_certificate_unique','built',NULL);
 INSERT INTO "claims" VALUES('B5.49',49,'Disjoint test through 16384','computed','Over $8193\le n\le16384$ the mass inequality in B5.17 always holds and each of the 16,380 nonidentity vectors in the ramified spaces is rejected by at least $25/81$ of the eligible primes. The worst first rejection occurs at position 16, and the largest first rejecting prime is 863.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.31',31,'A second integral constraint in the exceptional case','derived','When $m=0$, the number $K=(r^5-q^2-Drq-2D^2r^2)/D^5$ is a positive integer. One has $r>D$, $r^7>D^5B$ and $r\mid q^3+D^5$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.32',32,'Parity excludes the first termination of the descent','derived','With $D=1$ and $m=0$, the integer $f=(q^3+1)/r$ is at least two and $C\equiv1\bmod4$. In all cases with $D=1$ we have $G<B^{55/21}$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.33',33,'A uniform lower bound for the extreme loss','derived','Every triple in a full target requires $B>N^{4/25}$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.34',34,'A uniform gap at the opposite end','derived','When $m=0$ we have $(Dr-q)^3\ge D^5+rq$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.35',35,'A shorter range when no block is constant','derived','If $D=1$ then $G<2^{7/34}B^{89/34}$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.36',36,'Search for a three-word target','computed','For $2\le B\le8192$ there is no triple in any full target, for arbitrary pairwise coprime blocks.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2170,6 +2176,7 @@ INSERT INTO "computations" VALUES(313,'B3.31','Two 50-offset tuples through diam
 INSERT INTO "computations" VALUES(314,'A12.20','18 decimal places of the minimum, every shift modulo 2^b for 1≤b≤10, every 16≤n<2^21','Stationary root bracket with the atanh series, binary carry histograms by two-state propagation, direct digit sums.','Convex tangent and positive Mercator tail bounds, direct modular addition, factorial valuations by incremental division.','0.981512763473977611 < sigma < 0.981512763473977612. 2046 shifts and 1398100 input pairs. 244290 indices with digit difference two.','2026-12-12');
 INSERT INTO "computations" VALUES(315,'B5.47','Every 4 ≤ n ≤ 8192. Extrema restricted to 737 ≤ n ≤ 8192.','Floor valuations and tables of squares. Eliminate rows from the high bit and record the parity at each eligible row.','Trial division and Euler-power columns. Eliminate low bits, reconstruct products and test their Euler powers at each level-three prime.','Every failure list agrees. 16253 words total, 14810 after 736. Minimum fraction 1/9 at 876, latest first prime 857 at 4194, latest ordinal 14 at 6508.','2026-12-12');
 INSERT INTO "computations" VALUES(316,'B5.49','All 8193 ≤ n ≤ 16384, separate from the B5.47 interval.','Floors, sieve, square tables and row elimination with parity tests for each word. Direct fourth power against factorial.','Trial division, Euler powers, independent column dependency search and Euler criterion on each product. Cube against factorial quotient.','16380 nonidentity vectors. Every eligible list and failure sequence agrees. No exceptions for mass or rank. Minimum fraction 25/81 at 8606, largest first prime 863 at 14248 and largest first ordinal 16 at 12957.','2026-12-12');
+INSERT INTO "computations" VALUES(317,'A4.36','All extreme loss products 2 ≤ B ≤ 8192 for arbitrary coprime blocks and full targets.','Enumerate quotients d via hd³ ≡ -1 mod B. Recover the only possible middle ratios with accelerated Farey brackets and the rational discriminant.','Enumerate gains modulo B and both CRT branches. Refine to prime powers, enumerate every middle word up to simultaneous flips of constant columns and check the full unit target.','25744 agreeing extreme data. 17187 interval exclusions, 8274 negative and 283 nonsquare discriminants. Zero direct matches among 24046228 middle tests.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -4641,6 +4648,23 @@ INSERT INTO "dependencies" VALUES('A5.43','B5.17');
 INSERT INTO "dependencies" VALUES('B5.49','B5.17');
 INSERT INTO "dependencies" VALUES('B5.49','B5.18');
 INSERT INTO "dependencies" VALUES('B5.49','B5.47');
+INSERT INTO "dependencies" VALUES('A4.31','A4.18');
+INSERT INTO "dependencies" VALUES('A4.31','A4.25');
+INSERT INTO "dependencies" VALUES('A4.32','A4.19');
+INSERT INTO "dependencies" VALUES('A4.32','A4.20');
+INSERT INTO "dependencies" VALUES('A4.32','A4.25');
+INSERT INTO "dependencies" VALUES('A4.32','A4.31');
+INSERT INTO "dependencies" VALUES('A4.33','A4.25');
+INSERT INTO "dependencies" VALUES('A4.33','A4.31');
+INSERT INTO "dependencies" VALUES('A4.33','A4.32');
+INSERT INTO "dependencies" VALUES('A4.34','A4.31');
+INSERT INTO "dependencies" VALUES('A4.34','A4.32');
+INSERT INTO "dependencies" VALUES('A4.35','A4.25');
+INSERT INTO "dependencies" VALUES('A4.35','A4.32');
+INSERT INTO "dependencies" VALUES('A4.36','A4.18');
+INSERT INTO "dependencies" VALUES('A4.36','A4.24');
+INSERT INTO "dependencies" VALUES('A4.36','A4.27');
+INSERT INTO "dependencies" VALUES('A4.36','A4.29');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5572,6 +5596,11 @@ INSERT INTO "reviews" VALUES(996,'A5.41','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(997,'A5.42','hostile-referee','passed','Independent review_movingrank (GPT-6, fresh context)','2026-12-12','Checked tilted band, broad set, equal indices and support including two. No exception for large changes dividing the increments.');
 INSERT INTO "reviews" VALUES(998,'A5.43','hostile-referee','passed','Independent review_movingrank (GPT-6, fresh context)','2026-12-12','Checked per-profile uniqueness, both signs and extra-row cases, and all subset products uniformly up to the window size.');
 INSERT INTO "reviews" VALUES(999,'A4.30','hostile-referee','passed','Independent review_threerows (GPT-6, fresh context)','2026-12-12','Checked the reduced scalar form separately, including the two product bounds, determinant cancellation and reduced denominators. No input from assignment geometry is required.');
+INSERT INTO "reviews" VALUES(1000,'A4.31','hostile-referee','passed','Independent review_triplesearch (GPT-6, fresh context)','2026-12-12','Re-expanded the cyclic identity and checked the strict sign estimates, divisibility, exclusion of both unit values and exponent.');
+INSERT INTO "reviews" VALUES(1001,'A4.32','hostile-referee','passed','Independent review_triplesearch (GPT-6, fresh context)','2026-12-12','Found an invalid identity in the draft and verified the corrected direct expansion of q³G, the parity contradiction and the bound without the constant.');
+INSERT INTO "reviews" VALUES(1002,'A4.33','hostile-referee','passed','Independent review_triplesearch (GPT-6, fresh context)','2026-12-12','Checked the congruence modulo D⁵, q=1 factorization, strict product bounds and reduction to the corrected parity argument at D=1.');
+INSERT INTO "reviews" VALUES(1003,'A4.34','hostile-referee','passed','Independent review_delta (GPT-6, fresh context)','2026-12-12','Checked all three cases under the stated triple hypotheses. Confirmed both congruences, strict inequalities and powers, and parity without any rejected identity.');
+INSERT INTO "reviews" VALUES(1004,'A4.35','hostile-referee','passed','Independent review_triplesearch (GPT-6, fresh context)','2026-12-12','Checked the joined proof with corrected first descent. Re-expanded polynomial parts and both residue polynomials, verified each error estimate, the g=1 case and both final exponents.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7941,4 +7970,12 @@ INSERT INTO "sources" VALUES(3122,'A5.43','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(3123,'A4.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Arithmetic/MiddleCertificate.lean','A-assignment-lists.md §A4.30',1);
 INSERT INTO "sources" VALUES(3124,'B5.49','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-order-replay.md','B-order-ranks.md §B5.49',1);
 INSERT INTO "sources" VALUES(3125,'B5.49','script','.venv/bin/python -O -I scripts/modular/order_margin_extension.py','All 8193 ≤ n ≤ 16384, separate from the B5.47 interval.',1);
+INSERT INTO "sources" VALUES(3126,'A4.31','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-exceptional.md','A-assignment-lists.md §A4.31',1);
+INSERT INTO "sources" VALUES(3127,'A4.32','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-descent.md','A-assignment-lists.md §A4.32',1);
+INSERT INTO "sources" VALUES(3128,'A4.32','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9, equations 27.9.1–3 and Jacobi extension',1);
+INSERT INTO "sources" VALUES(3129,'A4.33','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-exceptional.md','A-assignment-lists.md §A4.33',1);
+INSERT INTO "sources" VALUES(3130,'A4.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-exceptional.md','A-assignment-lists.md §A4.34',1);
+INSERT INTO "sources" VALUES(3131,'A4.35','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-gain-bound.md','A-assignment-lists.md §A4.35',1);
+INSERT INTO "sources" VALUES(3132,'A4.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-triple-search.md','A-assignment-lists.md §A4.36',1);
+INSERT INTO "sources" VALUES(3133,'A4.36','script','.venv/bin/python -O -I scripts/arithmetic/triple_search.py','All extreme loss products 2 ≤ B ≤ 8192 for arbitrary coprime blocks and full targets.',1);
 COMMIT;
