@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 349 |
 | published | 17 |
-| derived | 480 |
-| computed | 192 |
+| derived | 495 |
+| computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -1347,6 +1347,23 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R1.55**](branches/R-shifted-factorial-rank.md) Evaluation at the height bound and component recovery (`computed`)
     - [**R1.56**](branches/R-shifted-factorial-rank.md) Formal residues and repeated classes (`computed`)
     - [**R1.57**](branches/R-shifted-factorial-rank.md) Differencing and common divisors (`computed`)
+    - [**R1.58**](branches/R-companion-probes.md) Few nonsquares can participate (`derived`)
+    - [**R1.59**](branches/R-companion-probes.md) Short relations with a common constant square (`derived`)
+    - [**R1.60**](branches/R-companion-probes.md) A row with very small nullity (`derived`)
+    - [**R1.61**](branches/R-companion-probes.md) Few repetitions of a rational squareclass (`derived`)
+    - [**R1.62**](branches/R-companion-probes.md) Private large primes in the whole box (`derived`)
+    - [**R1.63**](branches/R-companion-probes.md) Exact structure on the disk (`derived`)
+    - [**R1.64**](branches/R-companion-probes.md) A minimum length at both roots (`derived`)
+    - [**R1.65**](branches/R-companion-probes.md) Square-root nullity in the quadratic algebra (`derived`)
+    - [**R1.66**](branches/R-companion-probes.md) Paired probe computations (`computed`)
+    - [**R1.67**](branches/R-companion-probes.md) Full initial rank for every multiple (`derived`)
+    - [**R1.68**](branches/R-companion-probes.md) Low-difference computations (`computed`)
+    - [**R1.69**](branches/R-companion-probes.md) Missing coefficients force repeated residues (`derived`)
+    - [**R1.70**](branches/R-companion-probes.md) A Hankel bound for a gap in the expansion (`derived`)
+    - [**R1.71**](branches/R-companion-probes.md) Twice the range at every height (`derived`)
+    - [**R1.72**](branches/R-companion-probes.md) Removing a bounded number of primes (`derived`)
+    - [**R1.73**](branches/R-companion-probes.md) A longer interval or many exceptional conductors (`derived`)
+    - [**R1.74**](branches/R-companion-probes.md) Low-degree vertices at arbitrary multiplier heights (`derived`)
   - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
     - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
     - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)

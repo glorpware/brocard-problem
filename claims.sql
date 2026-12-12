@@ -1684,6 +1684,23 @@ INSERT INTO "claims" VALUES('N4.77',77,'A short list by cyclotomic reciprocity',
 INSERT INTO "claims" VALUES('N4.78',78,'Higher character means','derived','Both N4.74''s norm estimate and N4.75 hold with the Legendre symbols replaced by $\chi_p(-U_p)$ for arbitrary nontrivial multiplicative characters modulo $p$ of order dividing $m$, with constants also allowed to depend on $m$. Arbitrary primes may be omitted.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.79',79,'Concentration of the free prime count','derived','On every sample above, $|\mathcal F_m(n)|/\pi(n)$ tends in mean square to $\bar\rho\sum_{j\ge1}1/(mj(mj+1))$. At $m=2^k$ this applies to the free set defined by the explicit test in N4.50 and strengthens the first-moment assertion of N4.55.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.80',80,'A joint limit for the surviving mass','derived','Under $\log(X/Z)=o(\sqrt{L/M})$, the variable $(\log V^{(m)}-(\bar\rho/m)\log N)/n$ tends in law and second moment to $C_m+\sum_{p\nmid2m}\lambda_p(B_{m,p}-\rho_p/m)$ with $C_m$ given in [§3](../docs/research/2026-12-11-cyclotomic-units.md) and independent Bernoulli variables of parameter $\rho_p/m$. Finitely many such limits hold jointly by using the same uniform valuation and unit data at each prime, with $\bar\rho/m=(1+2\cdot4^{-k})/(3\cdot2^k)$ at $m=2^k$.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.58',58,'Few nonsquares can participate','derived','At any height the union of nonsquare positions in all relations of one column of one row has size $O_C(n/L^2)$. In the two families $1-2t(t+1)(m-1)$ and $1+2t(t+1)(m+1)$ on $1\le t\le\lfloor(n-1)/2\rfloor$, every relation consists only of singleton squares, so the negative family is independent.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.59',59,'Short relations with a common constant square','derived','At bounded height, on each column in row $Z$ there are characters $\chi_p$ of the relation space at primes $p\mid Z$ with $\left|\sum_{p\mid Z}v_p(Z)\log p\,\chi_p(I)\right|\ll\sqrt{k L\log Z}$ for each relation $I$ of size $1\le k\le C_1n/L^2$, with $C_1$ fixed.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.60',60,'A row with very small nullity','derived','At bounded height one row has nullity at most $\log_2 L+O_{C,C_0}(1)$ in each of its two columns separately. Consequently one of the two adjacent families in R1.58 meets this bound for all $1\le t<n$. Selecting the row with even $Z$ instead gives $O_{C_0}(M)$ for each column on $2\le x\le n$ or the odd progression $x=2t+1$, $1\le t<n$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.61',61,'Few repetitions of a rational squareclass','derived','At each sign, a given signed squareclass occurs at most $4N$ times in the box, with no bound on $\log m$ from above.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.62',62,'Private large primes in the whole box','derived','All but $O(N^2\log\log N/L)$ signed probes have a private prime above $2N^2$ occurring to odd exponent. For fixed $K\ge1/2$ and $N\le n^K$ the exception bound improves to $O_K(N^2(1+\log(N^2/n))/L^2)$, giving rank $(6/\pi^2)n^2-O(n^2/L)$ at $N=n$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.63',63,'Exact structure on the disk','derived','On $u^2+v^2\le n$, every negative probe and every positive nonsquare has a private odd-valuation prime above $n$. Thus the nullity equals the number of positive squares, at most $\log_2 L+O_{C_0}(1)$ at bounded height, and at most $\log_2 L-\log_2(2\log2)+o(1)$ at Brown height.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.64',64,'A minimum length at both roots','derived','Uniformly in $F$, every nonempty relation among the norms $Q_a$ has length at least $(1-o(1))\sqrt n$, and so does every relation among the $H_a$ in $K$. With $\log F\ge C nL$ for fixed $C>0$ the lower bound is $(\sqrt C-o(1))\sqrt n$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.65',65,'Square-root nullity in the quadratic algebra','derived','The nullity in $K^\times/K^{\times2}$ is at most $(1+o(1))\sqrt n$, or $(1/\sqrt C+o(1))\sqrt n$ under the extra height assumption in R1.64. For rational norm probes the same bound holds on $a\le n/2$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.66',66,'Paired probe computations','computed','At $F=Qn!$, $4\le n\le13$, $1\le Q\le12$, all 120 norm kernels are trivial. For $14\le n\le100$, $Q=1,2$ every one of the 9,570 offsets has a private odd-valuation witness.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.67',67,'Full initial rank for every multiple','derived','For every fixed $0<c<1/(16\log2)$ and all sufficiently large $n$, the numbers $t^2-F$ for $1\le t\le T=\lfloor c nL^2/M\rfloor$ are independent modulo rational squares, uniformly in positive multiples $F$ of $n!$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.68',68,'Low-difference computations','computed','At $4\le n\le12$, $1\le Q\le12$, $F=Qn!$, $T=\min(14,\lfloor\sqrt{F-1}\rfloor)$, 12 of 108 inputs have nonempty relations, with maximum nullity three. At $13\le n\le100$, $Q=1,2$, $T=4n$, all 39,776 positions have a private prime of odd valuation.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.69',69,'Missing coefficients force repeated residues','derived','For $k=2u\ge2$ distinct positive integers $t\le T$, put $P(X)=\prod_t(X-t^2)$ and let $S$ be the polynomial part of its monic square root at infinity. If the first term after $S$ is of order $X^{-r}$, then $1\le r\le u$, and at most $2k/p$ residues among the $t^2$ have odd multiplicity modulo each odd prime $p\le r$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.70',70,'A Hankel bound for a gap in the expansion','derived','With the notation of R1.69, one has $r\ll(kT\log(2k))^{1/3}$ uniformly over the sets.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.71',71,'Twice the range at every height','derived','R1.67 holds for every fixed $0<c<1/(8\log2)$. More generally if $n\le T\le n^{3/2}$ every nonempty relation of length $k$ satisfies $k\log T\ge\log F-O(k+(kT\log(2k))^{1/3}\log(2T))$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.72',72,'Removing a bounded number of primes','derived','For a nonexceptional character of conductor $q$ with at most a fixed number of primes $p\le n$ giving value $-1$, one has $\log q\ge(\kappa-o(1)) n^{1-B_0}$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.73',73,'A longer interval or many exceptional conductors','derived','For any fixed $0<c<\kappa/(2(1-B_0)(2-B_0))$ put $T=\lfloor c n^{2-B_0}/L\rfloor$. A nonempty low-difference relation through $T$ at any positive multiple of $n!$ forces $\gg_{B_0,c}n^{B_0}\log n$ distinct exceptional conductors $q\equiv7\bmod8$ with $\log q<\kappa n^{1-B_0}$ and every prime divisor in $(n/3,2T]$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.74',74,'Low-degree vertices at arbitrary multiplier heights','derived','For any fixed $0<\epsilon<\kappa/2$ and any single graph of R1.42 at sufficiently large $n$, each $D$ distinct nonsquare vertices in unmarked components of vertex degree below $(\kappa/2-\epsilon)n^{1-B_0}/L$ yield at least $D/2$ distinct exceptional conductors. If no character of a nonsquare vertex in an unmarked component is exceptional, the nullity on nonsquares is at most $(2/\kappa+o(1))$ times the number of offsets times $L/n^{1-B_0}$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1938,6 +1955,8 @@ INSERT INTO "computations" VALUES(304,'B5.18','All n from 4 through 8192 inclusi
 INSERT INTO "computations" VALUES(305,'N4.72','170 integer weights, 340 segments and 1024 cells per segment on [−6,4/5].','Convolution and integer stepwise exponential enclosures with lower chords.','Direct node overlaps, integer Taylor enclosures with degree 26 and lower endpoint minima.','Both conservative lower estimates exceed 39/100. Floors after multiplying by 10^7 are 3902423 and 3903078.','2026-12-12');
 INSERT INTO "computations" VALUES(306,'B5.23','4 through 736 inclusive. Combined with B5.18 for 737 through 8192.','Floor valuations, norm-one group orders, Euler powers, successive CRT for the lower member or upper root, product checks.','Running factorial with stripped units, tables of squares, 2-adic residue classes, idempotent sum for m or upper root, m squared minus one checks.','43 primitive vectors and 195 square-root vectors. 51 indices after mass and rank. Four fit the size test including n=19, only 4,5,7 pass the dyadic test.','2026-12-12');
 INSERT INTO "computations" VALUES(307,'B5.37','4 through 736 inclusive. All nontrivial projected f2 vectors and full f3 vectors, omitting only 1.','Verify exact conic witness, power in the quadratic algebra, table of squares, affine row elimination.','Change rational representative and verify norm, integral-basis denominator, norm of one plus a square root, Euler powers, solve columns and test unramified rows.','u=0 keeps 24/43 vectors, 20 indices, last 123, 27 patterns. u=1 keeps 103/195, 93 indices, last 474, 109 patterns. Two patterns at (22,0,42).','2026-12-12');
+INSERT INTO "computations" VALUES(308,'R1.66','F=Q n!, 4..13 with Q=1..12 and 14..100 with Q=1,2. Even nonempty subsets of 2..13.','Signed parity and separate local roots, removal by other norms, series coefficient recursion.','Subset products, algebra square test, determinant factors removing possible overlaps, scaled Catalan comparison.','120 trivial norm kernels, 49,104 subsets, 13 split inputs. 9,570 private witnesses on 174 inputs. 2,047 expansions and 2,953 large-prime comparisons.','2026-12-12');
+INSERT INTO "computations" VALUES(309,'R1.68','F=Q n!, 4..12 with Q=1..12 through min(14,floor(sqrt(F-1))) and 13..100 with Q=1,2 through 4n. Even nonempty subsets of 1..12.','Signed direct products, strip primes through twice cutoff, coefficient recursion.','Sign and prime row elimination, remove common factors with all differences via factorial quotient, scaled Catalan expansion.','1,639,248 subsets, 12 of 108 inputs dependent, 36 nonempty relations and maximum nullity 3. 39,776 private witnesses on 176 inputs. 2,047 expansions agree.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -4019,6 +4038,37 @@ INSERT INTO "dependencies" VALUES('N4.79','N4.78');
 INSERT INTO "dependencies" VALUES('N4.80','N4.78');
 INSERT INTO "dependencies" VALUES('N4.80','A7.16');
 INSERT INTO "dependencies" VALUES('N4.80','A7.17');
+INSERT INTO "dependencies" VALUES('R1.58','R1.52');
+INSERT INTO "dependencies" VALUES('R1.59','R1.43');
+INSERT INTO "dependencies" VALUES('R1.60','R1.58');
+INSERT INTO "dependencies" VALUES('R1.60','R1.59');
+INSERT INTO "dependencies" VALUES('R1.60','R1.42');
+INSERT INTO "dependencies" VALUES('R1.61','R1.47');
+INSERT INTO "dependencies" VALUES('R1.62','R1.61');
+INSERT INTO "dependencies" VALUES('R1.62','R1.52');
+INSERT INTO "dependencies" VALUES('R1.63','R1.43');
+INSERT INTO "dependencies" VALUES('R1.63','R1.46');
+INSERT INTO "dependencies" VALUES('R1.64','R1.47');
+INSERT INTO "dependencies" VALUES('R1.65','R1.64');
+INSERT INTO "dependencies" VALUES('R1.65','R1.42');
+INSERT INTO "dependencies" VALUES('R1.66','R1.64');
+INSERT INTO "dependencies" VALUES('R1.66','R1.65');
+INSERT INTO "dependencies" VALUES('R1.67','R1.52');
+INSERT INTO "dependencies" VALUES('R1.67','R1.47');
+INSERT INTO "dependencies" VALUES('R1.68','R1.67');
+INSERT INTO "dependencies" VALUES('R1.70','R1.69');
+INSERT INTO "dependencies" VALUES('R1.71','R1.67');
+INSERT INTO "dependencies" VALUES('R1.71','R1.70');
+INSERT INTO "dependencies" VALUES('R1.72','N4.73');
+INSERT INTO "dependencies" VALUES('R1.73','R1.72');
+INSERT INTO "dependencies" VALUES('R1.73','R1.71');
+INSERT INTO "dependencies" VALUES('R1.73','R1.67');
+INSERT INTO "dependencies" VALUES('R1.73','A5.13');
+INSERT INTO "dependencies" VALUES('R1.74','R1.42');
+INSERT INTO "dependencies" VALUES('R1.74','R1.53');
+INSERT INTO "dependencies" VALUES('R1.74','R1.72');
+INSERT INTO "dependencies" VALUES('R1.74','R1.46');
+INSERT INTO "dependencies" VALUES('R1.74','R1.51');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4733,6 +4783,21 @@ INSERT INTO "reviews" VALUES(779,'N4.77','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(780,'N4.78','hostile-referee','passed','Independent review_cyclotomic (GPT-6, fresh context)','2026-12-12','Checked both fiber regimes including crossings, sparse subsets, exact orders and the middle-prime argument for arbitrary nontrivial characters.');
 INSERT INTO "reviews" VALUES(781,'N4.79','hostile-referee','passed','Independent review_cyclotomic (GPT-6, fresh context)','2026-12-12','Checked the count and mean square over every stated interval and the dyadic-power identification with the explicit criterion.');
 INSERT INTO "reviews" VALUES(782,'N4.80','hostile-referee','passed','Independent review_cyclotomic (GPT-6, fresh context)','2026-12-12','Verified all tail bounds including incomplete bands, shared valuation/character data and both constants for m=2.');
+INSERT INTO "reviews" VALUES(783,'R1.58','hostile-referee','passed','Independent referee_fixed (GPT-6, fresh context)','2026-12-12','Verified local unit signs, shared-prime counts, signed reciprocity and the exact short interval.');
+INSERT INTO "reviews" VALUES(784,'R1.59','hostile-referee','passed','Independent referee_fixed (GPT-6, fresh context)','2026-12-12','Checked approximation height and local signs with the required correction on each negative column. Included the odd-overlap counterexample.');
+INSERT INTO "reviews" VALUES(785,'R1.60','hostile-referee','passed','Independent referee_fixed (GPT-6, fresh context)','2026-12-12','Verified the choice of row, small-prime character kernel and disjoint basis ranges for the even row. Columns are separate.');
+INSERT INTO "reviews" VALUES(786,'R1.61','hostile-referee','passed','Independent referee_fixed (GPT-6, fresh context)','2026-12-12','Checked the short cycle exclusion, distinct rational ratios and breadth-first expansion, including the square class.');
+INSERT INTO "reviews" VALUES(787,'R1.62','hostile-referee','passed','Independent referee_fixed (GPT-6, fresh context)','2026-12-12','Checked all-height local symbols, determinant spacing, conductor estimates for fixed and growing exponents and the counts.');
+INSERT INTO "reviews" VALUES(788,'R1.63','hostile-referee','passed','Independent referee_fixed (GPT-6, fresh context)','2026-12-12','Verified disk cutoffs and bounded-height argument. Specified that dimension is the number of singleton squares and clarified the odd primes above the coordinate limit.');
+INSERT INTO "reviews" VALUES(789,'R1.64','hostile-referee','passed','Independent referee_paired (GPT-6, fresh context)','2026-12-12','Verified the square leading coefficient, approximation and valuation of one large prime at a unique offset, and the final height comparison.');
+INSERT INTO "reviews" VALUES(790,'R1.65','hostile-referee','passed','Independent referee_paired (GPT-6, fresh context)','2026-12-12','Checked local splitting, ramified norm constraints, sign at two and graph support. Verified the four-entry norm row at 13.');
+INSERT INTO "reviews" VALUES(791,'R1.67','hostile-referee','passed','Independent referee_low (GPT-6, fresh context)','2026-12-12','Checked both independent size bounds, residue transfer and polynomial nonvanishing after removing the full initial power.');
+INSERT INTO "reviews" VALUES(792,'R1.69','hostile-referee','passed','Independent review_hankel (GPT-6, fresh context)','2026-12-12','Verified the derivative argument even at zero derivative in odd characteristic, root orders and the parity budget.');
+INSERT INTO "reviews" VALUES(793,'R1.70','hostile-referee','passed','Independent review_hankel (GPT-6, fresh context)','2026-12-12','Checked the polynomial rank comparison, leading term, sparse substitutions and multiplicity of each coprime divisor.');
+INSERT INTO "reviews" VALUES(794,'R1.71','hostile-referee','passed','Independent review_hankel (GPT-6, fresh context)','2026-12-12','Checked the first nonzero coefficient estimate, error for k through n, all multiple heights, incidence bound for every fixed c, and double range constant.');
+INSERT INTO "reviews" VALUES(795,'R1.72','hostile-referee','passed','Independent review_hankel (GPT-6, fresh context)','2026-12-12','Verified fixed compact supports, normalization and the test limit, including real zeros and the low-only strip.');
+INSERT INTO "reviews" VALUES(796,'R1.73','hostile-referee','passed','Independent review_hankel (GPT-6, fresh context)','2026-12-12','Checked the gap input, enlarged local cutoff, signed characters, logarithmic weight and distinct conductors.');
+INSERT INTO "reviews" VALUES(797,'R1.74','hostile-referee','passed','Independent review_hankel (GPT-6, fresh context)','2026-12-12','Verified uniform height, possible exceptions, degree and repetition. Required sufficiently large n, nonexceptional on all relevant vertices for the limiting constant.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6728,4 +6793,36 @@ INSERT INTO "sources" VALUES(2748,'N4.79','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2749,'N4.79','paper','N. Andersen (2018), Analytic Number Theory, UCLA Math 205A notes, https://mathdept.byu.edu/~nick/ucla/205a/205a-notes.pdf#page=83','Theorem 19.3, fixed modulus, reduced residue classes',1);
 INSERT INTO "sources" VALUES(2750,'N4.80','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-cyclotomic-units.md','N-factorial-units.md §N4.80',1);
 INSERT INTO "sources" VALUES(2751,'N4.80','paper','N. Andersen (2018), Analytic Number Theory, UCLA Math 205A notes, https://mathdept.byu.edu/~nick/ucla/205a/205a-notes.pdf#page=83','Theorem 19.3, fixed modulus, reduced residue classes',1);
+INSERT INTO "sources" VALUES(2752,'R1.58','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-fixed-coordinate.md','R-companion-probes.md §R1.58',1);
+INSERT INTO "sources" VALUES(2753,'R1.58','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2754,'R1.58','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9, equations 27.9.1–3 and Jacobi extension',1);
+INSERT INTO "sources" VALUES(2755,'R1.59','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-fixed-coordinate.md','R-companion-probes.md §R1.59',1);
+INSERT INTO "sources" VALUES(2756,'R1.60','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-fixed-coordinate.md','R-companion-probes.md §R1.60',1);
+INSERT INTO "sources" VALUES(2757,'R1.60','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2758,'R1.61','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rational-box.md','R-companion-probes.md §R1.61',1);
+INSERT INTO "sources" VALUES(2759,'R1.62','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rational-box.md','R-companion-probes.md §R1.62',1);
+INSERT INTO "sources" VALUES(2760,'R1.62','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2761,'R1.62','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9, equations 27.9.1–3 and Jacobi extension',1);
+INSERT INTO "sources" VALUES(2762,'R1.62','paper','NIST Digital Library of Mathematical Functions, ch. 25. https://dlmf.nist.gov/25.6#E1','§25.2(i), 25.2.1 and §25.6(i), 25.6.1',1);
+INSERT INTO "sources" VALUES(2763,'R1.63','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rational-box.md','R-companion-probes.md §R1.63',1);
+INSERT INTO "sources" VALUES(2764,'R1.63','paper','NIST Digital Library of Mathematical Functions, ch. 25. https://dlmf.nist.gov/25.6#E1','§25.2(i), 25.2.1 and §25.6(i), 25.6.1',1);
+INSERT INTO "sources" VALUES(2765,'R1.64','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-paired.md','R-companion-probes.md §R1.64',1);
+INSERT INTO "sources" VALUES(2766,'R1.64','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2767,'R1.65','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-paired.md','R-companion-probes.md §R1.65',1);
+INSERT INTO "sources" VALUES(2768,'R1.66','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-probe-computations.md','R-companion-probes.md §R1.66',1);
+INSERT INTO "sources" VALUES(2769,'R1.66','script','.venv/bin/python -O -I scripts/arithmetic/paired_probes.py','F=Q n!, 4..13 with Q=1..12 and 14..100 with Q=1,2. Even nonempty subsets of 2..13.',1);
+INSERT INTO "sources" VALUES(2770,'R1.67','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-low-differences.md','R-companion-probes.md §R1.67',1);
+INSERT INTO "sources" VALUES(2771,'R1.67','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2772,'R1.67','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9, equations 27.9.1–3 and Jacobi extension',1);
+INSERT INTO "sources" VALUES(2773,'R1.68','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-probe-computations.md','R-companion-probes.md §R1.68',1);
+INSERT INTO "sources" VALUES(2774,'R1.68','script','.venv/bin/python -O -I scripts/arithmetic/low_differences.py','F=Q n!, 4..12 with Q=1..12 through min(14,floor(sqrt(F-1))) and 13..100 with Q=1,2 through 4n. Even nonempty subsets of 1..12.',1);
+INSERT INTO "sources" VALUES(2775,'R1.69','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hankel-gap.md','R-companion-probes.md §R1.69',1);
+INSERT INTO "sources" VALUES(2776,'R1.70','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hankel-gap.md','R-companion-probes.md §R1.70',1);
+INSERT INTO "sources" VALUES(2777,'R1.70','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2778,'R1.71','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hankel-gap.md','R-companion-probes.md §R1.71',1);
+INSERT INTO "sources" VALUES(2779,'R1.72','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hankel-windows.md','R-companion-probes.md §R1.72',1);
+INSERT INTO "sources" VALUES(2780,'R1.73','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hankel-windows.md','R-companion-probes.md §R1.73',1);
+INSERT INTO "sources" VALUES(2781,'R1.73','paper','H. L. Montgomery and R. C. Vaughan (2006), Multiplicative Number Theory I. Classical Theory, Cambridge University Press. DOI 10.1017/CBO9780511618314','§9.3, Theorem 9.13 and proof, pp. 295–297',1);
+INSERT INTO "sources" VALUES(2782,'R1.73','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2783,'R1.74','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hankel-windows.md','R-companion-probes.md §R1.74',1);
 COMMIT;
