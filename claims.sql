@@ -1626,6 +1626,13 @@ INSERT INTO "claims" VALUES('B5.20',20,'Two sharp size obstructions','derived','
 INSERT INTO "claims" VALUES('B5.21',21,'Two residue reconstructions from ramified vectors','derived','For $u=0$, a nonidentity $d\in W_{f_2}$ dividing $D$ gives $a$ uniquely when $4W''(W''+1)>F$. For $u=1$, a nonidentity $d\in W_{f_3}$ gives $A_1$ uniquely if $W''\prod_{r_p=2,\ b_p=1}p^{e_p/2}\ge F^{1/4}$. Uniqueness means at most one possible value per vector, which can still fail the original equation.','B-order-descent.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.22',22,'Frequency of an insufficient first modulus','derived','For any fixed $\epsilon>0$ the number of $4\le n\le X$ with $4W''(W''+1)\le n!$ is $O_\epsilon(X^{11/12+\epsilon})$, before asking for a Brown pair.','B-order-descent.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.23',23,'The finite effect of the reconstruction','computed','Among the 159 indices left by B5.18 through 8,192, the stronger mass and rank test keeps 51. The representative size tests keep $4,5,7,19$, and the necessary dyadic divisibility removes 19.','B-order-descent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.31',24,'Chains of norm equations recover the unit orders','derived','The depth-$k$ chain output $\mathcal H_k$ of §2 is a subgroup of $E\times U/2^kU$. For $k\ge\max(1,s,R,s+R-1)$ it consists exactly of the identity ramified vector with all even multiples of $v$, and $d_*$ with all odd multiples. A stopping test recovers $d_*$ and the orders of the coordinates without prior knowledge of $s$.','B-conic-tower.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.32',25,'Linear generation using a bounded number of conics','derived','At most $rk(k+1)/2$ rational norm equations suffice to compute generators for $\mathcal H_k$. This counts equations, with no bound here on the cost of solving each one.','B-conic-tower.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.33',26,'Simultaneous order constraints on the same initial vector','derived','At $f=f_{u+2}$ from B5.16, let $E_{u,k}$ retain the initial vectors whose depth-$k$ output is represented by an element of $U[2^{u+1}]$. These are exactly the ramified products whose narrow order class belongs to $2^kG_f+\pi(U[2^{u+1}])$, with $\pi$ the order-change map. At a solution with $v_2(h)=u$ they must retain $d_*$.','B-conic-tower.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.34',27,'Higher ranks as dimensions','derived','For $f$ supported on primes with $r_p\ge k+1$, require the depth-$k$ output to vanish modulo $2^kU$. The dimension of the surviving ramified space is $1-\omega(f)+r_{2^{k+1}}(G_f)$ with the rank convention of B5.13.','B-conic-tower.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.35',28,'The cost of learning residue signs','derived','In §6 let $s_{u,k}$ count binary dimensions when keeping the initial vector and the detected signs for $u+1\le r_p\le u+k$, and $e_{u,k}=\dim E_{u,k}$. Then $s_{u,1}=e_{u,1}$ and $s_{u,k}=e_{u,k}+s_{u+1,k-1}-e_{u,k-1}$ for $k\ge2$. In particular $s_{u,k}\le\dim W_{f_{u+k+1}}$ for the factorial prime sets.','B-conic-tower.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.36',29,'One point gives the second test','derived','For $d\in W_{f_{u+2}}$ a rational point of norm $d$, integral and a unit at the tested primes, gives a translated binary system for depth two. If it is consistent, the number of patterns at $r_p=u+2$ is $|W_{f_{u+3}}|/|W_{f_{u+2}}|$.','B-conic-tower.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.37',30,'Second-level replay','computed','For $4\le n\le736$ the second conic level reduces 43 nonidentity projected vectors at $u=0$ to 24 and 195 full nonidentity vectors at $u=1$ to 103. The last represented indices are 123 and 474 respectively.','B-conic-tower.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1879,6 +1886,7 @@ INSERT INTO "computations" VALUES(303,'A6.91','All n from 4 through 19, odd prim
 INSERT INTO "computations" VALUES(304,'B5.18','All n from 4 through 8192 inclusive. All ramified columns, f2, f3, f4 and projected f2.','Sieve primes, valuation floors, nonzero squares, largest row pivots, dot products and W^4 versus factorial.','Trial division of successive factors, exact diagonal, Euler powers, lowest column dependencies, direct residues and W^3 versus complementary product.','Base, projected, f2, f3, f4 nontrivial at 8189, 35, 40, 155, 346 indices. Last 8192, 474, 474, 736, 2534. 12 failed size checks. 159 combined survivors, last 736.','2026-12-12');
 INSERT INTO "computations" VALUES(305,'N4.72','170 integer weights, 340 segments and 1024 cells per segment on [−6,4/5].','Convolution and integer stepwise exponential enclosures with lower chords.','Direct node overlaps, integer Taylor enclosures with degree 26 and lower endpoint minima.','Both conservative lower estimates exceed 39/100. Floors after multiplying by 10^7 are 3902423 and 3903078.','2026-12-12');
 INSERT INTO "computations" VALUES(306,'B5.23','4 through 736 inclusive. Combined with B5.18 for 737 through 8192.','Floor valuations, norm-one group orders, Euler powers, successive CRT for the lower member or upper root, product checks.','Running factorial with stripped units, tables of squares, 2-adic residue classes, idempotent sum for m or upper root, m squared minus one checks.','43 primitive vectors and 195 square-root vectors. 51 indices after mass and rank. Four fit the size test including n=19, only 4,5,7 pass the dyadic test.','2026-12-12');
+INSERT INTO "computations" VALUES(307,'B5.37','4 through 736 inclusive. All nontrivial projected f2 vectors and full f3 vectors, omitting only 1.','Verify exact conic witness, power in the quadratic algebra, table of squares, affine row elimination.','Change rational representative and verify norm, integral-basis denominator, norm of one plus a square root, Euler powers, solve columns and test unramified rows.','u=0 keeps 24/43 vectors, 20 indices, last 123, 27 patterns. u=1 keeps 103/195, 93 indices, last 474, 109 patterns. Two patterns at (22,0,42).','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -3851,6 +3859,22 @@ INSERT INTO "dependencies" VALUES('B5.22','B8.32');
 INSERT INTO "dependencies" VALUES('B5.23','B5.18');
 INSERT INTO "dependencies" VALUES('B5.23','B5.20');
 INSERT INTO "dependencies" VALUES('B5.23','B5.21');
+INSERT INTO "dependencies" VALUES('B5.31','A6.80');
+INSERT INTO "dependencies" VALUES('B5.31','A6.84');
+INSERT INTO "dependencies" VALUES('B5.31','B5.12');
+INSERT INTO "dependencies" VALUES('B5.32','B5.31');
+INSERT INTO "dependencies" VALUES('B5.33','B5.31');
+INSERT INTO "dependencies" VALUES('B5.33','B5.16');
+INSERT INTO "dependencies" VALUES('B5.33','B5.12');
+INSERT INTO "dependencies" VALUES('B5.34','B5.33');
+INSERT INTO "dependencies" VALUES('B5.34','B5.13');
+INSERT INTO "dependencies" VALUES('B5.35','B5.33');
+INSERT INTO "dependencies" VALUES('B5.35','B5.32');
+INSERT INTO "dependencies" VALUES('B5.36','B5.32');
+INSERT INTO "dependencies" VALUES('B5.36','B5.33');
+INSERT INTO "dependencies" VALUES('B5.36','B5.35');
+INSERT INTO "dependencies" VALUES('B5.37','B5.18');
+INSERT INTO "dependencies" VALUES('B5.37','B5.36');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4515,6 +4539,12 @@ INSERT INTO "reviews" VALUES(729,'B5.19','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(730,'B5.20','hostile-referee','passed','Independent review_ladder (GPT-6, fresh context)','2026-12-12','Verified both strict rejection thresholds and exact equality controls 7! and 97 squared minus one.');
 INSERT INTO "reviews" VALUES(731,'B5.21','hostile-referee','passed','Independent review_ladder (GPT-6, fresh context)','2026-12-12','Checked both size arguments, the odd-power trace identity, extra dyadic column and the need for omitted-prime symbols in reconstruction.');
 INSERT INTO "reviews" VALUES(732,'B5.22','hostile-referee','passed','Independent review_ladder (GPT-6, fresh context)','2026-12-12','Checked the transfer to a fixed band, signed mass, errors in replacing floors, uniform twist bound and dyadic exponent with epsilon slack.');
+INSERT INTO "reviews" VALUES(733,'B5.31','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Verified the fractional ideal group modulo rational ideals, both inclusions, and the termination test. The additional saved level was independently checked by review_short_order.');
+INSERT INTO "reviews" VALUES(734,'B5.32','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Checked the ramified norm test, positive approximation, divisibility, changes of representatives and binary lattice induction.');
+INSERT INTO "reviews" VALUES(735,'B5.33','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Checked both projections of the mixed quotient, correction by even multiples and the actual assignment at a solution.');
+INSERT INTO "reviews" VALUES(736,'B5.34','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Checked contribution of ramified columns, the torsion allowance and cyclic factors.');
+INSERT INTO "reviews" VALUES(737,'B5.35','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Checked recursion and level shifts, enlargements of the prime set, kernel dimension and strict distinction between candidates and actual bits.');
+INSERT INTO "reviews" VALUES(738,'B5.36','hostile-referee','passed','Independent review_conic (GPT-6, fresh context)','2026-12-12','Checked local signs, maximal-order denominator, projections and pattern count. The independent residue trace identity also passed review_short_order.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6403,4 +6433,16 @@ INSERT INTO "sources" VALUES(2641,'B5.21','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2642,'B5.22','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mass-ladder.md','B-order-descent.md §B5.22',1);
 INSERT INTO "sources" VALUES(2643,'B5.23','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mass-ladder.md','B-order-descent.md §B5.23',1);
 INSERT INTO "sources" VALUES(2644,'B5.23','script','.venv/bin/python -O -I scripts/modular/order_descent.py','4 through 736 inclusive. Combined with B5.18 for 737 through 8192.',1);
+INSERT INTO "sources" VALUES(2645,'B5.31','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-tower.md','B-conic-tower.md §B5.31',1);
+INSERT INTO "sources" VALUES(2646,'B5.31','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','§§2–3, Theorems 2.1 and 3.1, (12)–(16)',1);
+INSERT INTO "sources" VALUES(2647,'B5.32','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-tower.md','B-conic-tower.md §B5.32',1);
+INSERT INTO "sources" VALUES(2648,'B5.32','paper','A. V. Sutherland, MIT 18.785 (2018), Dirichlet L-functions, primes in arithmetic progressions. https://math.mit.edu/classes/18.785/2018fa/LectureNotes18.pdf','Lecture 18, Theorem 18.1',1);
+INSERT INTO "sources" VALUES(2649,'B5.32','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9 (27.9.1)–(27.9.3), reciprocity and supplements',1);
+INSERT INTO "sources" VALUES(2650,'B5.33','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-tower.md','B-conic-tower.md §B5.33',1);
+INSERT INTO "sources" VALUES(2651,'B5.33','paper','Gene S. Kopp and Jeffrey C. Lagarias (2025), Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4, 1–65. DOI 10.2140/ent.2025.4.1. https://arxiv.org/abs/2212.09177v3','§§6.1–2, Theorem 6.5 (6.1) with identical real places',1);
+INSERT INTO "sources" VALUES(2652,'B5.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-tower.md','B-conic-tower.md §B5.34',1);
+INSERT INTO "sources" VALUES(2653,'B5.35','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-tower.md','B-conic-tower.md §B5.35',1);
+INSERT INTO "sources" VALUES(2654,'B5.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-tower.md','B-conic-tower.md §B5.36',1);
+INSERT INTO "sources" VALUES(2655,'B5.37','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-replay.md','B-conic-tower.md §B5.37',1);
+INSERT INTO "sources" VALUES(2656,'B5.37','script','.venv/bin/python -O -I scripts/modular/conic_affine.py','4 through 736 inclusive. All nontrivial projected f2 vectors and full f3 vectors, omitting only 1.',1);
 COMMIT;

@@ -31,3 +31,5 @@
 **Plain statement:** Among the 159 indices left by B5.18 through 8,192, the stronger mass and rank test keeps 51. The representative size tests keep $4,5,7,19$, and the necessary dyadic divisibility removes 19.
 
 **Proof idea:** Run `.venv/bin/python -O -I scripts/modular/order_descent.py` on the initial range from 4 to 736. The two calculations use the norm-one group order or stripped factorials, and solve the congruences by different Chinese remainder formulas. They compare 43 primitive and 195 square-root records. [Reproduction and limitations](../docs/research/2026-12-11-mass-ladder.md) include both strict boundary examples.
+
+[Successive rational norm equations](B-conic-tower.md) refine the binary test independently of the size conditions.

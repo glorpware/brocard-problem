@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 342 |
 | published | 17 |
-| derived | 430 |
-| computed | 191 |
+| derived | 436 |
+| computed | 192 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -480,6 +480,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.21**](branches/B-order-descent.md) Two residue reconstructions from ramified vectors (`derived`)
     - [**B5.22**](branches/B-order-descent.md) Frequency of an insufficient first modulus (`derived`)
     - [**B5.23**](branches/B-order-descent.md) The finite effect of the reconstruction (`computed`)
+    - [**B5.31**](branches/B-conic-tower.md) Chains of norm equations recover the unit orders (`derived`)
+    - [**B5.32**](branches/B-conic-tower.md) Linear generation using a bounded number of conics (`derived`)
+    - [**B5.33**](branches/B-conic-tower.md) Simultaneous order constraints on the same initial vector (`derived`)
+    - [**B5.34**](branches/B-conic-tower.md) Higher ranks as dimensions (`derived`)
+    - [**B5.35**](branches/B-conic-tower.md) The cost of learning residue signs (`derived`)
+    - [**B5.36**](branches/B-conic-tower.md) One point gives the second test (`derived`)
+    - [**B5.37**](branches/B-conic-tower.md) Second-level replay (`computed`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
