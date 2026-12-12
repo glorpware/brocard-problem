@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 349 |
 | published | 17 |
-| derived | 495 |
+| derived | 506 |
 | computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -1625,6 +1625,17 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V5.18**](branches/V-permutation-marks.md) Subgroup marks from sign congruences (`formalized`) — Lean: `Brocard.Alternating.exists_permutation_sign_lift` (built)
     - [**V5.19**](branches/V-permutation-marks.md) Simultaneous bounds on mixed traces (`derived`)
     - [**V5.20**](branches/V-permutation-marks.md) Positivity on all sufficiently small supports (`derived`)
+    - [**V5.21**](branches/V-positive.md) Realizing local representations without stabilization (`derived`)
+    - [**V5.22**](branches/V-positive.md) An exact bundle equation at Brown rank (`derived`)
+    - [**V5.23**](branches/V-positive.md) Bundle equality loses mixed traces (`derived`)
+    - [**V5.24**](branches/V-positive.md) A sharp range for monomial positivity (`derived`)
+    - [**V5.25**](branches/V-positive.md) Excluding inductions from dimensions through the fourth root (`derived`)
+    - [**V5.26**](branches/V-positive.md) A split between large and small constituents (`derived`)
+    - [**V5.27**](branches/V-positive.md) Prime power moments and an exponential tail (`derived`)
+    - [**V5.28**](branches/V-positive.md) Most dimension and the long-cycle trace (`derived`)
+    - [**V5.29**](branches/V-positive.md) Large opposite contributions on commuting permutations (`derived`)
+    - [**V5.30**](branches/V-positive.md) Optimal lattice defects and fixed subgraphs (`derived`)
+    - [**V5.31**](branches/V-positive.md) Many primes with exponentially large defects (`derived`)
 - [**U**](branches/U-external-prime-depth.md) Reflected prime divisors of factorial successors (`heuristic`)
   - [**U1**](branches/U-external-prime-depth.md) Factorial and harmonic residues at reflected indices (`heuristic`)
     - [**U1.1**](branches/U-external-prime-depth.md) Exact complementary factorial defect (`heuristic`) — Lean: `Brocard.PrimeJets.complementary_factorial_defect` (built)

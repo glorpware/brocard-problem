@@ -1,0 +1,83 @@
+# V5 · Bundles, honest characters and fixed graphs
+
+**Precise link.** For $n\ge4$, write $G=A_n$ for the alternating group. A Brown root $m>0$ supplies the signs of [V5.2](V-alternating-characters.md) on the nonidentity elements of prime power order. A *lift* is a complex virtual character of that degree with those signs. An *honest* lift has nonnegative multiplicities. Existence of an honest lift at every Brown root is open. The three known roots have one by [V5.1](V-alternating-characters.md).
+
+## Bundles
+
+[Obstruction groups, finite multiplicities and the control at twelve letters](../docs/research/2026-12-11-bundles.md).
+
+### V5.21 Realizing local representations without stabilization
+
+**Plain statement:** Suppose complex representations of a finite group’s prime power subgroups have the same dimension and agree under restriction and conjugation. If every irreducible of every Sylow $p$-subgroup of order $p^e$ occurs there at least $\lceil e/2\rceil$ times, the family determines a unique isomorphism class of vector bundles of that dimension over the group’s classifying space, with the given restrictions.
+
+**Proof idea:** Every smaller subgroup inherits the multiplicity bound. Jackowski, McClure and Oliver bound the degrees where obstructions to existence or uniqueness could occur. In those degrees, adding any representation already induces isomorphisms on the relevant homotopy groups, by the sphere fibers in the inclusions of unitary groups. Thus the vanishing for the stable functor in Jackowski and Oliver applies at the original dimension. Their comparison theorem combines the completed maps at the different primes.
+
+### V5.22 An exact bundle equation at Brown rank
+
+**Plain statement:** A positive Brown root exists precisely when a finite-rank complex vector bundle $E$ on $BA_n$ has endomorphism bundle isomorphic as a vector bundle to one trivial line plus two copies of the regular bundle. One can choose $E$ self-dual with the prescribed local characters, and for $n\ge5$ the solution is unique up to isomorphism.
+
+**Proof idea:** The local characters are a signed trivial character plus enough regular copies to reach the given rank. Factorial growth gives V5.21 for $n\ge20$, and the known small cases meet its bounds directly. Apply uniqueness to duals and again to the endomorphism equation after checking it on each Sylow subgroup. Any other solution differs locally by a linear character by orthogonality. Transfer extends these characters to $A_n$, which has no nontrivial ones for $n\ge5$. Conversely, take ranks.
+
+### V5.23 Bundle equality loses mixed traces
+
+**Plain statement:** At $n=12$ there are arbitrarily large ranks $m$ with an honest representation giving the bundle equation of V5.22 with $t=(m^2-1)/|A_{12}|$ regular copies. No virtual character of that degree has absolute trace one everywhere off the identity.
+
+**Proof idea:** Prescribe a minus at three and plus elsewhere, and add enough regular copies to an integral lift for positivity and V5.21. The bundles then agree by their local restrictions. On an abelian subgroup of order twelve, subtract regular copies to reach degree five. The required squared norm would be three, too small for integer multiplicities summing to five. This example changes $t$ and gives no Brown index.
+
+## The cost of positivity
+
+[General induction bound](../docs/research/2026-12-11-induced.md) and [stronger argument at Brown degree](../docs/research/2026-12-11-quarter.md). Induction here amounts to placing a representation on each coset of a subgroup and letting the group permute these spaces by its action.
+
+### V5.24 A sharp range for monomial positivity
+
+**Plain statement:** Put $a=(|G|/d)^{1/n}$. For sufficiently large $n$, if $a\ge C n^{1/3}$ and a degree-$d$ representation is a sum of inductions from dimensions $k$ with $1+\log k\le c\min(a,a^3/n)$, its trace on two disjoint three-cycles is at least $c'd(a/n)^6$ for absolute positive constants. For representations permuting lines the factorial exponent $2/3$ in the degree range is sharp.
+
+**Proof idea:** Count double three-cycles in each inducing subgroup. Separate those whose two individual cycles belong to it. Large alternating blocks force positive traces by the orbit sizes of weights on many disjoint triples. A small-support bound of Kempe, Pyber and Shalev controls the possible exceptions. Cosets of an alternating group acting diagonally on three blocks give trace zero at degree $(n!)^{2/3}\exp(O(n))$.
+
+### V5.25 Excluding inductions from dimensions through the fourth root
+
+**Plain statement:** For sufficiently large $n$, any actual sum of inductions of degree $0<d\le2\sqrt{n!}$ from representations of dimension at most $(n!)^{1/4}$ has trace at least $cd/n^3$ on two disjoint three-cycles. This excludes every such lift at Brown degree even after subtracting an arbitrary actual character of degree $o(m/n^3)$.
+
+**Proof idea:** A large subgroup with few letters supporting single three-cycles must nearly preserve a partition into pairs. Many double three-cycles then act with positive normalized trace. In the other case square the sum of single three-cycles on the alternating blocks. Control intersecting triples by moments of Young diagrams and bound each inducing degree below by a hook product estimate. If the trace is too small, large blocks contain more than half the letters and force an inducing dimension greater than the allowed one. The argument permits induction from different subgroups in different summands.
+
+[First two moments](../docs/research/2026-12-11-moments.md) and [uniform bounds for longer cycles](../docs/research/2026-12-11-profile.md). Sample the irreducibles of an actual representation with probability proportional to dimension times multiplicity. On inducing to $S_n$ these are indexed by Young diagrams. A cell's content is column minus row and its hook length counts itself and the cells directly below or to its right.
+
+### V5.26 A split between large and small constituents
+
+**Plain statement:** At degree $m\asymp\sqrt{n!}$ in an honest lift, all but $O(n^{-1/2})$ of the dimension belongs to irreducibles of dimension at least $\sqrt{n!}\exp(-(1+\log(3/2))n/2-O(n^{3/4}))$. For the largest power $q$ of three with $q\le n-2$, some irreducible has dimension at most $3^n\sqrt{(n-q)!}$.
+
+**Proof idea:** Square the class sums of transpositions and three-cycles after induction. The products have controlled traces, yielding simultaneous second-moment estimates for the first two content averages. Apply the arithmetic-geometric mean inequality to the squared hook lengths. A single $q$-cycle needs a diagram with a long first hook, which forces the opposite size bound by removing its row and column.
+
+### V5.27 Prime power moments and an exponential tail
+
+**Plain statement:** For any actual representation of $G$ of degree at least $\sqrt{n!}/2$ with absolute prime power traces at most one off the identity, the first row and column after induction exceed $t\sqrt n$ in maximum with probability at most $Cn e^{-ct}$. The even moments of content divided by $\sqrt n$, averaged over cells, converge through orders $2,4,6,8,10$ to $1/2,2/3,5/4,14/5,7$ in every fixed finite positive integer mean.
+
+**Proof idea:** Extract a single cycle from the coefficient formula for irreducible characters. For growing cycle lengths the resulting polynomial bounds high moments of the lengths of strings of cells, giving the tail estimate. For fixed lengths bound all mixed class sums by decomposing products according to common supports. Squaring a prime power cycle sum now makes its normalized scalar small in mean square. Insert these restrictions into the content polynomial and solve the first equations.
+
+### V5.28 Most dimension and the long-cycle trace
+
+**Plain statement:** In V5.27 all but $o(1)$ of the dimension belongs to constituents of dimension at least $\sqrt{n!}\exp(-0.36n)$. With the prescribed signs, those contributing at the $q$-cycle of V5.26 are necessary yet occupy in total at most an $\exp(-c\sqrt n)$ fraction of the dimension.
+
+**Proof idea:** Express the first five even hook moments by the content moments. Majorize the logarithm on the squared hook lengths and insert the limiting moments in the dimension formula. Restrict back to $A_n$, losing at most a factor two in each degree. For the long cycle combine the necessary first hook from V5.26 with the tail estimate. Small total weight is consistent with a nonzero trace.
+
+## The centralizer of one cycle
+
+[Ten-letter test, integral and graph consequences](../docs/research/2026-12-11-defect.md). Take an odd prime $q$, a $q$-cycle $\tau$ and a virtual character $\chi$ with one sign at all nonidentity elements of 2-power order and the opposite sign on nonidentity powers of $\tau$. The group $H=(S_L)^r$ acts on disjoint blocks away from the cycle, correcting parity on two spare letters, so $rL+q+2\le n$.
+
+### V5.29 Large opposite contributions on commuting permutations
+
+**Plain statement:** For $10\mid L$ the function $h(g)=\chi(g\tau)$ on $H$ is a virtual character. Its positive and negative degrees separately are at least $D-1$, where $D=\exp(r(\kappa L-C\log(L+1)))$ and $\kappa=-(2/5)\log(2/5)-(3/5)\log(3/5)$.
+
+**Proof idea:** The nontrivial eigenspaces of the cycle have equal characters under $H$. This gives integrality and a congruence with the restriction of $\chi$ modulo $q$. A signed sum on seven types on ten letters annihilates all diagrams with a row or column longer than six. Multiply the tests and use the degree formula to force a large contributor to the sum modulo $q$. Since the two degrees differ by just one, both must be large.
+
+### V5.30 Optimal lattice defects and fixed subgraphs
+
+**Plain statement:** For an honest character as in V5.29 with $q>L$, each of the two cyclic Tate cohomology dimensions of any invariant lattice over the integers localized at $q$ is at least the corresponding positive or negative degree, with simultaneous equality achievable on the restricted product group. For a connected graph realizing the character on its cycle space, the fixed graph has at least $D-1$ components and $D-2$ independent cycles, even without $q>L$.
+
+**Proof idea:** The two quotients measure failure of the norm and difference maps for $\tau$ to have their largest possible images. Integral central idempotents separate the $H$-types, and an index calculation computes the difference of the two dimensions in each. Trivial, regular and augmentation lattices achieve both bounds. On graphs, the signed test only uses orders coprime to $q$. The Euler characteristic of fixed vertices and edges therefore gives the same test for the fixed graph.
+
+### V5.31 Many primes with exponentially large defects
+
+**Plain statement:** At every sufficiently large Brown index, for at least a constant times $\sqrt n/(\log n)^2$ odd primes $n^{1/3}\le q\le n/\log n$, the degrees of V5.29 and the dimensions or graph counts in V5.30 when applicable are at least $\exp((\kappa-o(1))n)$.
+
+**Proof idea:** Use the primes with sign opposite two in the proof of V5.17. Discarding primes below $n^{1/3}$ has negligible cost. Choose $L$ a multiple of ten near $n^{1/4}$ and maximize $r$. This uses all but $o(n)$ letters while keeping $q>L$. The result leaves room below Brown degree.
