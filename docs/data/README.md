@@ -14,6 +14,7 @@ with the integration snapshot at `8e143ce`.
 
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
+| [pro-replays-1212.json](pro-replays-1212.json) | PRO-01 to PRO-10, source and replay evidence | OpenAI Codex (`gpt-6.3-astra`, owner-supplied attribution) | [Source hashes, commands and scope](../research/2026-12-12-pro-sources.md#how-to-reproduce-the-experimental-checks) |
 | [wilson-frontier-1212.json](wilson-frontier-1212.json) | P2.3 | OpenAI Codex (`gpt-6.3-astra`, owner-supplied attribution) | [Two replays and provenance for 100 million indices above 10¹⁵](../research/2026-12-12-complementary-evidence.md) |
 | [D3-minor-arithmetic.json](D3-minor-arithmetic.json) | D3.16 | Binomial convolution and ODE; Bareiss minors and rational RREF | [135 maximal-order triples and prime-support tests](../research/D3-multicolumn-minors.md#4-exact-finite-experiment-and-smoothness-obstruction-d316) |
 | [D3-pade-certificates.json](D3-pade-certificates.json) | D3.6–D3.8, D3.10 | Python exact Taylor recurrence; independently verified by binomial convolution | [70 triples and all reciprocal tails](../research/D3-computation.md) |

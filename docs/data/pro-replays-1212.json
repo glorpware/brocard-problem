@@ -1,0 +1,988 @@
+{
+  "format": 1,
+  "reports": [
+    {
+      "report": "2026-12-12-pro-01-quadratic-rank.md",
+      "early": "de079c85315d249f3df1b482fb8bf1509a98f6c9f116e2ed2c5d93d62351f770",
+      "delivered": "b0697c511ceef3f75b6a3b0b82332adf13120294156dcc3162a87c68f92d3acd",
+      "programs": [
+        {
+          "path": "pro01_table.py",
+          "original": "ba4dfee6b0ce2e2703a46f85a3ad3e5d109ab84c87e0ca172df2f87f86fe2d75",
+          "integrated": "244c8065e2cff74384053aaee2bf42cceff4e7d1af6e661f745923837ae5e463",
+          "runs": [
+            {
+              "arguments": [
+                "--through",
+                "1024",
+                "--records",
+                "check1024.jsonl"
+              ],
+              "output": "log-01-01.txt",
+              "sha256": "213a158a20e8538eb7b2fae48668d73f419e0d474fd8f2859ba6e397a88f2e72"
+            },
+            {
+              "arguments": [
+                "--through",
+                "16448",
+                "--start",
+                "16385",
+                "--records",
+                "check16448.jsonl"
+              ],
+              "output": "log-01-01b.txt",
+              "sha256": "869850f754ba0477e5adfa2e2ca305f37ee87b2fa768c1e03c7d15496ce6e3e0"
+            }
+          ]
+        },
+        {
+          "path": "pro01_independent/column_euler.cpp",
+          "original": "0d0a9153654a36fa6328feac347d33177997a8020c0959ea206f39091b500d3c",
+          "integrated": "0d0a9153654a36fa6328feac347d33177997a8020c0959ea206f39091b500d3c"
+        },
+        {
+          "path": "pro01_compare.py",
+          "original": "d161c88d8d8a5921fbbed4dae26a0957b44480bb32b8146ab73985f4f3b439bf",
+          "integrated": "eed5e5e0be6fe10292e714f43ed8042b76b3aaea25a0edeef66a5bdbb4dd52f9",
+          "runs": [
+            {
+              "arguments": [
+                "rows8192.jsonl",
+                "columns8192.txt",
+                "1",
+                "8192"
+              ],
+              "output": "log-01-03.txt",
+              "sha256": "08275a0bc3a6a6b2a6f9c11df9b669748691e675a130310a7c04dbca24b3098d"
+            }
+          ]
+        },
+        {
+          "path": "pro01_independent/controls.py",
+          "original": "2bff08731a32783c5c7716f02eb146b6995e87bfba82b329eeac7ef17c7104fc",
+          "integrated": "6f4994da57efaa50d0fc18101706540df4cf229f911b5717d3c369979fcacb57",
+          "runs": [
+            {
+              "arguments": [
+                "columns8192.txt"
+              ],
+              "output": "log-01-04.txt",
+              "sha256": "7fee8a20f75d0cb9c2ec844693f2c5821260e285a2fd27d44d091f0546a1dc0c"
+            }
+          ]
+        },
+        {
+          "path": "pro01_theory/chain_check.py",
+          "original": "7b482e9191ed298a29576ea9f82226e84722061e5ee63cd4b38ddd27c1d696e3",
+          "integrated": "5b81b1bdb484fe93750ac9095e287bcfc081bb2431d4e1753a4cc4ed13cb2c8a",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-01-05.txt",
+              "sha256": "b1b20299fd4e96f03bd27e5376de88cafa3d00013488acf4cb46f08d2eb5685e"
+            }
+          ]
+        },
+        {
+          "path": "pro01_first_witness.py",
+          "original": "ffe4144b11de5ca1f53014b687e609ed7b1ea927162bcabdc644660b56a223ef",
+          "integrated": "f772936e213c0bdba37fa33662bc7494c772f885f3a7937eb1eb08a0e8a73706",
+          "runs": [
+            {
+              "arguments": [
+                "rows8192.jsonl"
+              ],
+              "output": "log-01-06.txt",
+              "sha256": "f6f8363d5257b46ee75c9cc41df8e16b5f4d9b83dccee1fe76672d8257f971df"
+            }
+          ]
+        },
+        {
+          "path": "pro01_theory/forms_check.py",
+          "original": "9736619e42cf7f0b03ee508f1bc5020bd48c86f35416657f97e33d2dcfa00322",
+          "integrated": "15801ebff0ffb80aef10b2b86cc9b5f21f1f1e5c5346640f31262244881253cf",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-01-07.txt",
+              "sha256": "018676e097fd0c1db76f51179b0774177bcc7ed625a64618b171f29cdfb88643"
+            }
+          ]
+        },
+        {
+          "path": "pro01_audit/audit_checks.py",
+          "original": "2ff85ef856306b914ab1b0ce259ca88ae6e72bc545910bc102268edcf651e588",
+          "integrated": "9f50d93490c6eea754f8e063172441401a8c3b8f284ab77a0f4ae454413d0c2d",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-01-08.txt",
+              "sha256": "0009d1d5baba931f6a3bbcddbedf5de8261d72988e1dcdefadda4cccbce481de"
+            }
+          ]
+        },
+        {
+          "path": "pro01_audit/size_checks.py",
+          "original": "a6327f50f2fb5af3ad4879791b851b4270cfe674bf04c2ceb91cc841bf450f42",
+          "integrated": "0598735e568ab4163de9cdd5474c575e0115dad37997f98977cba936ab7ac532",
+          "runs": [
+            {
+              "arguments": [
+                "--through",
+                "16384"
+              ],
+              "output": "log-01-09.txt",
+              "sha256": "adf90d6a942b2ecda990ee36ce0411d3b52ee024dbb4f0dd78c81bf9a662b262"
+            }
+          ]
+        },
+        {
+          "path": "pro01_cont_rank/table_rows.cpp",
+          "original": "d7d7d2773e6895b4dda4f87739e3c41a3d72cd0676246bc3b5df618f5679ca1f",
+          "integrated": "d7d7d2773e6895b4dda4f87739e3c41a3d72cd0676246bc3b5df618f5679ca1f"
+        },
+        {
+          "path": "pro01_cont_rank/size_certificate.py",
+          "original": "3904d4b57a74c24ed85ca85faa501b26b2aa985304b68861db5b719c0289ccd8",
+          "integrated": "81fa68f4aafbdfa68815eaa6c7e95b65d6af4beee5e31ac925d6049ff6461274",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-01-11.txt",
+              "sha256": "892cae386d14236d34ce6ab2d4baaf220282f2a2ad8db0ce2177a2824afd1652"
+            }
+          ]
+        },
+        {
+          "path": "pro01_cont_rank/q2_postprocess.py",
+          "original": "f3c83a4b9c4ba8937f0693a38c3fe3bddc522a2e8a752012729d918816044fe6",
+          "integrated": "01bb666f5c888ff9f4d7653fc1961e3304a41bb6dfd0d9e5358ffedec721ec19",
+          "runs": [
+            {
+              "arguments": [
+                "columns8192.txt"
+              ],
+              "output": "log-01-12.txt",
+              "sha256": "a85d8fef24933c17f6907ae9e326e6559ea8202273f06d882bc2c7713cc093b6"
+            }
+          ]
+        },
+        {
+          "path": "pro01_cont_local/local_row_checks.py",
+          "original": "885b67859da8a0c5c213d231b33236e0b02721aeece409b069f82e6a754e0dea",
+          "integrated": "469ee09b777d2eaad178ba13a9dbb48f8cd655d22ea71d849158789ac18531a4",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-01-13.txt",
+              "sha256": "d6ca4d44c57ee718eff416892cc684b343ce9d72d989357ad0dc719b30a13a9a"
+            }
+          ]
+        },
+        {
+          "path": "pro01_cont_local/row_postprocess.py",
+          "original": "864643437d79a5c3fc381aef1082a750226f845c2013bde8bfb38fdafac7f4e2",
+          "integrated": "6cc7b7bd333c8d0629058a617dd1108a3600b2757faa957b372a99b04486a713",
+          "runs": [
+            {
+              "arguments": [
+                "columns8192.txt",
+                "pro01_cont_rank/q2_results.json"
+              ],
+              "output": "log-01-14.txt",
+              "sha256": "ab886255c5e627eb439d67b498ea59b487a167bf21c8ad0b956d890682e1c523"
+            }
+          ]
+        },
+        {
+          "path": "pro01_cont_unit/bounded_cf.py",
+          "original": "f50a0eb66ca2d1747e505e6d6078f7500b1f0e37314d32c2e3673f771bd62644",
+          "integrated": "b4aff15e14206207d2c869353ccead66ee46cbb7b7a77b77299f19f08b4bf308",
+          "runs": [
+            {
+              "arguments": [
+                "--indices",
+                "2",
+                "4",
+                "5",
+                "7",
+                "727",
+                "736",
+                "--certificate",
+                "pro01_cont_unit/certificate.json"
+              ],
+              "output": "log-01-15.txt",
+              "sha256": "a261f822d35d5a267c945712ba0e129ab2af71d95414e2335e8132060fe773c6"
+            }
+          ]
+        },
+        {
+          "path": "pro01_cont_root/size_refinement.py",
+          "original": "0f30f6b5814ed416ef4d8f8a060a4dd367cb7cfc0cfdd6b8506ec98a01cb3e00",
+          "integrated": "0e504032bd176ff71915cb5cf28a0767a98fa5d59e9ab82b13fbdbbaa35bfe9d",
+          "runs": [
+            {
+              "arguments": [
+                "--through",
+                "1024"
+              ],
+              "output": "log-01-16.txt",
+              "sha256": "a63ec5b8bee7dffb486ad149276b034a12d030046a0d20ee7e1f9651c9b74b77"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-02-fundamental-unit.md",
+      "early": "56a0397c26b0c94d2c7cfec4a023bd95f1e6917738d11aa6e3231aad926902d1",
+      "delivered": "aa3ebb9d8d7d0c7978e2266320fcf6c1324a0abae1d35d16e255e3460457207e",
+      "programs": [
+        {
+          "path": "unit_order_checks.py",
+          "original": "14b90a2aea06af9033e3d789ebf86af5605ff91a1d865f8f59dfea4d4d5e1e84",
+          "integrated": "95023d446c20616a4f961aad22872f20276eded8cb7e6022cbde5e13e163dd67",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-02-01.txt",
+              "sha256": "4c88866dfa67107f3485811b2c86bef34998c531f04ab0fc92368438689294d1"
+            }
+          ]
+        },
+        {
+          "path": "wilson_quartic_check.py",
+          "original": "605f6db47b78f78fde72d32aae2db4859f3d5b23c54ec6703f8f4a2615f19487",
+          "integrated": "6ad50cf1db8bb54bc3a92d570d704bba35ece4a27b61fb2a3214fc807a616eb8",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-02-02.txt",
+              "sha256": "abb7b99d1e9e9516ddf4a760b7a048f49271304082a53e181c9da5fbbe1d50b5"
+            }
+          ]
+        },
+        {
+          "path": "odd_block_certificate.py",
+          "original": "347064ff687c9e3972128ec32bf2d4f18b9c9efb0860ac732a28ab4036c9ddc4",
+          "integrated": "42ae5701a1fcd455b228b9b2184df3d483ef44f684d31c49ef13cf49e8e177ba",
+          "runs": [
+            {
+              "arguments": [
+                "--through",
+                "1000"
+              ],
+              "output": "log-02-03.txt",
+              "sha256": "48db4c36dd13b662bcaf8868a9eb7122188864caf1495b11e1c98ce9e7f49a73"
+            }
+          ]
+        },
+        {
+          "path": "period_two_factorial.py",
+          "original": "a5d34cedcb91a195df96e34a7de680a2c92808b2cf688813e574e9d231a7f78a",
+          "integrated": "1053f2cc0a8e50951e3f062065abe451a06895d7eafe9f35d72887cae063b605",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-02-04.txt",
+              "sha256": "08da9d3b735e44b2a4070943f3f6a0a46041284104cec1a2f49f046d0958fc7e"
+            }
+          ]
+        },
+        {
+          "path": "signed_family_checks.py",
+          "original": "e431d5224ec5f678c94db993c5bd76460e992d9752402ec9c9eb1339f9cb54c3",
+          "integrated": "b57c52cb3a7ccaa7985d52e809cff732169f2b547860bc95c569c67932a9bc6e",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-02-05.txt",
+              "sha256": "3e0c45f6fd978a748b59e8b9d1179efeefd0b78e130c1769761c2f09f5e4494b"
+            }
+          ]
+        },
+        {
+          "path": "wilson_all_offsets.py",
+          "original": "2c0103471f9c2d45b89b1dea6b3f1ca1b404597b5828b0f58d287db1a4ab4908",
+          "integrated": "35cdaa7d16e7976e44c38aa2014711ad70098108b2140e986655c749dbe75979",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-02-06.txt",
+              "sha256": "50ef69c586dd22ab4674931cf9074aa703ddad2147210e5f6a557d849c9c7ec4"
+            }
+          ]
+        },
+        {
+          "path": "capacity_digit_check.py",
+          "original": "fb7bb757d37d6eb5dbd189ed214d4123a9927bd4ba5d7a5ba2b582c9af9bff15",
+          "integrated": "4e792114ba52894f95c6135c0cbf72b0bea83971de2eef20f5e8410103d3458d",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-02-07.txt",
+              "sha256": "86e2087f5cdd3f2bbe2a91d4cca6484ed79cb211a86408bce99a9612d8d71a66"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-03-binomial-pell.md",
+      "early": "039d16051b12a466e5ce6e5345add95470ccd1fa9ebd3e1d2a4218600743a692",
+      "delivered": "9eb2baca44f8dc80d177913e25b99bca59586f831fdceb41120d736885961176",
+      "programs": [
+        {
+          "path": "check_pro03.py",
+          "original": "cb306b6d5619c7c0cc96d0880adeb9d4bc5548d845014c405131e98ffe17e5b5",
+          "integrated": "ceb0064fe64570116c464b490350ebdb7d7e0cd7be94e5c778d132d89bd496e8",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-03-01.txt",
+              "sha256": "815c22364ef115d300ab3ec2579b0a8f1872729f5e7c75265acb1ab1fbf96b13"
+            }
+          ]
+        },
+        {
+          "path": "check_indices.py",
+          "original": "2c8a4b705f5714b2231e4e03e8a42aa33e391e1f25bdaf0bb5a91b0b0e55a42e",
+          "integrated": "33aff31e04369111f25166da22ec92404851ee6efc5227fff8bc2d41d93bbf44",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-03-02.txt",
+              "sha256": "f3fc1b5d1adc9ad9e634c6b41fe44fb15a26a6f0fa682da76670ad0f539dc387"
+            }
+          ]
+        },
+        {
+          "path": "pro03_precision_control.py",
+          "original": "af72d64793b05edafa22ee0fa778fbbd456175484539f20e5cfc668f97c0542c",
+          "integrated": "e0f16ccb49af0e8a944391eb43aef737b488ab07839cbc9f99fa905b3739f42e",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-03-03.txt",
+              "sha256": "2f4853419278047edbaa39d81058ed6b378f1e9a5dde07102ca20a3737327009"
+            }
+          ]
+        },
+        {
+          "path": "pro03_extension_controls.py",
+          "original": "c0fe93e2763c9adde423befc22549655ce67452e6019a46f44277724b126c9e2",
+          "integrated": "0741fe82fdc7cce9bcd8967e978ec26085819c46e73e5a6c3974d4f998f083cf",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-03-04.txt",
+              "sha256": "e2145bb41f10bdac5576f4c3f602092d59338a7bcc08726efc56ed27b21b0f8b"
+            }
+          ]
+        },
+        {
+          "path": "search31_60.py",
+          "original": "316336864adfec97543a9118c57ec54cb70d88fc5b06d4dc18053f58cf57fd4f",
+          "integrated": "c9797cb7b50930417d05099330e54be12ffef51c6e58d16c7cb5bc8e97a1fe18",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-03-05.txt",
+              "sha256": "f84816c25257d90d63762ed6a0e3bde371006f4b1bbeacbf74dca79ab4672da4"
+            }
+          ]
+        },
+        {
+          "path": "pro03_squarefree_transfer.py",
+          "original": "83d7a605900f298fe950e783dde96c45a57210e59303facf7ab88d5dcea9edc5",
+          "integrated": "dc665d5ccadd826887a5e36ca69e7aa7b3c15f9b961bbdb773eb80632649c111",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-03-06.txt",
+              "sha256": "b745104e8f1df4cb31aa50ed3c0ddb0ee966b136f62e76eba7edc372c12554d0"
+            }
+          ]
+        },
+        {
+          "path": "check_fixed_field.py",
+          "original": "e18e484d9a862cd5729932c2cb04ab2b44865a2ccd42101bd9efad0d28e1ef46",
+          "integrated": "eadca328a3a72fe797b5b6e0685c0e1077d5fdb6db8d037f7cf1c254081ff33d",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-03-07.txt",
+              "sha256": "a290ab7301cae9a0a2c42d309e94f3e2f44ae40dc7ee2d72d349441d161d43d4"
+            }
+          ]
+        },
+        {
+          "path": "extension_support.py",
+          "original": "98329921586b6586936eb694927f8c3805eddafa33f6af23269e0201a4e72b2b",
+          "integrated": "12d92207e8ed477c777659c5f236aa38e6236d1026f0375f509b9c506045b60f",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-03-08.txt",
+              "sha256": "1736f06ab77955c11f9dcdfd2bec5b5a41ac8d225c2a1e25e69806e6aca312b2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-04-square-neighbor.md",
+      "early": "5d1d8c4a7ef1f4cc57dafc9d1bac4f1bf1c260e8d0fde2268556ec8a15a374a7",
+      "delivered": "d960143f14fe74345b0538e9dd819ee04d35023aace69447e4a34a7f77d4bee6",
+      "programs": [
+        {
+          "path": "pro04_verification.py",
+          "original": "8878c323326bccb5572d6bb2a3ac9989e05aa73633a337c098b2d52b879e8506",
+          "integrated": "2b2c2da4bdfa92201090748e09da5d39b90b7cc83bd09453511ad8fe7140a937",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-04-01.txt",
+              "sha256": "d36fd83abe68d23d50d41ff93bcbd19ac017cb52717eb4fb3ab0eba43e340da2"
+            }
+          ]
+        },
+        {
+          "path": "pro04_local_certificate.py",
+          "original": "1a90ade92435a50d4a33c506eb74834d7b04d68deb11840dcf8bff3e2ef8c64f",
+          "integrated": "169d69ecc0494a8985aa509c35626718c3e109a946591e328859aa96b76478a4",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-04-02.txt",
+              "sha256": "90638987e2718d3cf83725381adcf6318be292409f7d84f1f402158c6425434a"
+            }
+          ]
+        },
+        {
+          "path": "support_certificate.py",
+          "original": "2ac9793e096f624c4936a7d1361332255098cc32afc96c74e5c51267b32f517b",
+          "integrated": "704569a16067dafb3bb838338ea285fa8480caba192b2ca2f20e2d6f92f9590d",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-04-03.txt",
+              "sha256": "a621d84017d296f033b8c799fca71ca663485e35f52d6799feaf917a121958ea"
+            }
+          ]
+        },
+        {
+          "path": "pro04_offset_controls.py",
+          "original": "c88941d5911eef43c57b1c5cdda59ad7fc94396b5673d3248a1a2115a685a2f8",
+          "integrated": "209ab1bd05b06f3fbbf0833046d6b1af65c7c9383f7ea1ee5f9ed9a20fc82005",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-04-04.txt",
+              "sha256": "87116997eb92c3cd7dfc2cab070a5737e7ff8d0bc02a09a9c9a3e6898607920d"
+            }
+          ]
+        },
+        {
+          "path": "single_omission_candidate.py",
+          "original": "59384749c8c338f58e1c6cb22492df14a50d21d57c61d6667685e1b2a1cfda2b",
+          "integrated": "db9a6182a5207e4e7175b28f57868233ec4a2e7c5a40ae03065e9036d3fcfb2f",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-04-05.txt",
+              "sha256": "2d775e57d272eafd122024c7f2f3db93108e3d370ba32449efb3c5014a8622e7"
+            }
+          ]
+        },
+        {
+          "path": "pro04_selected_block_checks.py",
+          "original": "c169288db70bafb1a720b24817db764156202d9aa8b2b85a251e67eb2b19c6d4",
+          "integrated": "22bfa9824eda8a5ae5befc1430fab36b5d7aaefa78e8d0692f8d352f0a6cbeb7",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-04-06.txt",
+              "sha256": "b7ac0fb6499bc9e7fba3b88178af46ab41a0ea0fed36e7a7efe97e75479bd145"
+            }
+          ]
+        },
+        {
+          "path": "pro04_offset_two.py",
+          "original": "670ca657070f86b4fed383fe5300b8d9758f79922b827c55ae5894536232a315",
+          "integrated": "9bc158ccd370bd60dda268532afcfef34ab5c474d463f86d0d861dd35b430fd5",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-04-07.txt",
+              "sha256": "f2d6873929dc1d4b132d88718ddf4151fd71ee0f3731708355da28487cd13b52"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-05-higher-reciprocity.md",
+      "early": "56989a75c954e9bc7a675340cecda55aee52df5feba1a1a37ed99a4d6ae214e5",
+      "delivered": "5afb285fa742f37638d756ce4936b1ef9a9d6e1367d75b88301d78925560e15a",
+      "programs": [
+        {
+          "path": "pro05_sieve.py",
+          "original": "da3763c44d1e4dbcfa434079f78405a4e7ae0030a959257ffcf7d9812d62557e",
+          "integrated": "99457f3ca5ec5afda0fc73e71142b0c96657c4785825ef315ea39fc03985b6dc",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-05-01.txt",
+              "sha256": "89979d65de67b76e028f725e4f32daf259295402d12ca935002abe7e03aa661e"
+            }
+          ]
+        },
+        {
+          "path": "pro05_redei.py",
+          "original": "a7edc0c784ede2a800bd29baab4fa505074b914759e32861ba65ef119523405c",
+          "integrated": "1fcbb2af6c4f8be6f2ef5823f26f59643078d41e43ce4fa223915a4298f3879a",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-05-02.txt",
+              "sha256": "012fb53ddd0902d7dd07159e5e85e16fd84f0484bc664ac4259c6b84a449325f"
+            }
+          ]
+        },
+        {
+          "path": "pro05_integral.py",
+          "original": "58be6d7c134a25b5946e8aab4399c5a4cb643d01d96bd005a390f6a118bdb464",
+          "integrated": "cea2f7e810fe7b652726b43f5624228f14ceff5999e06eb4e285d9df3f72e4a0",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-05-03.txt",
+              "sha256": "21c4078c4a98db69f60020d082a547b29af5e922b7cd81d7223235275d54d9c8"
+            }
+          ]
+        },
+        {
+          "path": "pro05_normalized_redei.py",
+          "original": "b372f9b56ca71c11077cd28d277b5df8765d38931bb7f937e4d9e3dfc60e5dc6",
+          "integrated": "14d1928a0bd0f2e2ff3839f21162c5f9abb9e9c2285bad1c0f5c90e69eeaa2f1",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-05-04.txt",
+              "sha256": "b0e585c1cb31ca692e9a745191c6910d0181811b2428304a4113c4825ac17735"
+            }
+          ]
+        },
+        {
+          "path": "pro05_genus_audit.py",
+          "original": "83d722ad175aef0d31a70ae4aba9a0b9d1f714f5b5eedc1c7523d2b657ce6139",
+          "integrated": "1023d770d5da8b84d8bdf1ad9061a4fe1c7e998c4c486ed1489de00873820d4a",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-05-05.txt",
+              "sha256": "bde5dba323219b910962e4f4d8f616e033ed9053d634c3dbe8d63fad469509e1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-06-automorphic.md",
+      "early": "9eb4d38a40969712c5334e9dd2cb4a7a9f7d2aecc97f53dad45cbbc9051029f5",
+      "delivered": "4463dfd046cc2f8cfa4bff6640e39a412da1b4d9ad4423224b84df1cb439f9df",
+      "programs": [
+        {
+          "path": "pro06_verify.py",
+          "original": "18f65a685971611976ec603065a93c963e0d2ba04851d8e347ad3a69f71980a6",
+          "integrated": "2061e8ee248e6c74097fc731e8512948a6c65dc1d8ebf38ccd06899bb11e214d",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-06-01.txt",
+              "sha256": "b0290b75b73b3d3ddaf52d256f761c82a163a697fd96cd07313d1e013a3bc7ee"
+            }
+          ]
+        },
+        {
+          "path": "pro06_cm_verify.py",
+          "original": "29d116baa9bbd49b1c86e0f5279a7e6d8ab5ab5ee215058f8dfdb780f8b928e5",
+          "integrated": "545f8bb6a55c111a2e847e4c25f9a4e47de4ebea92c4f223e2c92c3dd3fc65f0",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-06-02.txt",
+              "sha256": "9da55e2aeb1fb67a8930af096ea29d18a93af9a60397062fdd3094831bac8bf7"
+            }
+          ]
+        },
+        {
+          "path": "abelian_support_check.py",
+          "original": "3bc043bb87e42750e30e5e0351be34d17c3d9c1dab657c03841c77dfb273e85e",
+          "integrated": "0ad9e009730781daf53fdca19f60a4f6eed930b87409714dec35b968cc1498fa",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-06-03.txt",
+              "sha256": "2737737bdafcdcc5afec3fc8b5975078ea9479475173716115d33df5c17259dd"
+            }
+          ]
+        },
+        {
+          "path": "coupled_verify.py",
+          "original": "facdf6a774128efa8272510e71fc87f184740f90f5fc4f720bcf1643ff8750cc",
+          "integrated": "118e60e8b9e40f256bcd691ea5a0a9be66cc999c9b5eeacdc0c6067aa6f06d7c",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-06-04.txt",
+              "sha256": "f5a27f14f41ccd30372974184dd1f7dea9ba15e69eec2d5a09626a5dc83b8553"
+            }
+          ]
+        },
+        {
+          "path": "trace_descent_verify.py",
+          "original": "e58e58609b1b7e8ecf52693f2d18452d1afe78e09ccbd7cdaf71b7d8f11cfbe9",
+          "integrated": "6ee18d300b365ab0dbabd06a4af29e16d6795e2bd6274254db8bac71a02f069f",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-06-05.txt",
+              "sha256": "3eb7ff71fe82dd85926b8d1e43b3f607da7b4263aeb254c0cd40bc9b61c304ba"
+            }
+          ]
+        },
+        {
+          "path": "modular_level210_verify.py",
+          "original": "84fbf79f6cb4c75d06e1b6bfffc16275e8d9388386f7e9423516b419ef34f905",
+          "integrated": "5d270cc867370ed0012c43471975db8c0bfbf4ecdebc8dc10bd38185f7a87029",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-06-06.txt",
+              "sha256": "13a6ef9e81773f048dbde5a3edb53375552cd8e305b4a9a6d35de862b024d2df"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-07-factoradic.md",
+      "early": "40fe7b998ec4c8c2ea2caced83f24e5d06f5b1f3625bdc04a3bce412337a924b",
+      "delivered": "8d32404c092d8b4ee90a718e266034bda73ffe8607a4ed97101a32e38b361456",
+      "programs": [
+        {
+          "path": "pro07_experiments.py",
+          "original": "02eb11ab28062b35e44490a6b27f67d2790378c1855aaf43fbf3651c99cfa658",
+          "integrated": "ea1140def2869b955ca3266fbb03ec40266155f65cc285b191441b57c1d2feae",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-07-01.txt",
+              "sha256": "62990539849a7b9412bd312d61837457f997dc86e32aff685872eccb78f59f7b"
+            }
+          ]
+        },
+        {
+          "path": "least_roots.py",
+          "original": "a9e0c2f98d3305a92f7d14ac91f2c8ac6993e24b17c47139b65cf762760498e8",
+          "integrated": "d1af5f89e4cad3b5fa8f144d80357b7f1e45e86e48eb754a9d2df5371eca2e5e",
+          "runs": [
+            {
+              "arguments": [
+                "--max-target",
+                "250"
+              ],
+              "output": "log-07-02.txt",
+              "sha256": "ae39c0525062e359e42b4025e2bbc3e90cb457767523605d4cc41b8ddd79abbd"
+            }
+          ]
+        },
+        {
+          "path": "pro07_screen_mitm.py",
+          "original": "1afd5b8977a4dccac1f39e378f7f6da8ea2daa2a75f88d9b76054099c060db55",
+          "integrated": "ede7730d61d1be18ead4239a37ab1fd2c82d0c4dd164d2ece68d5ec66a8ee0a8",
+          "runs": [
+            {
+              "arguments": [
+                "--last",
+                "300"
+              ],
+              "output": "log-07-03.txt",
+              "sha256": "ba2e73fbdf601e83f7813790f4fc9a15de10ce71c08a387320bb1c4544a12348"
+            }
+          ]
+        },
+        {
+          "path": "theory_checks.py",
+          "original": "cb478e5cc8c5b5cc1d6c8ad2c8135ee16af771905a083d6933b94605f31f960f",
+          "integrated": "8183a983d6f87d7daef417eb2d27f1d4751b2262e4a52f33e73413b71af53c7b",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-07-04.txt",
+              "sha256": "75e6bf75fe80a7164ae6e1630b76a7547f76823f8175418e15dce0420e28cab7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-08-integral-points.md",
+      "early": "ac65385eebc24138ab9fa765cb7246dfe22304a8c7a387cc21b10f55a2e36d73",
+      "delivered": "d1bd13a6fb5cadd25133434e3d32e7518c387a8d451cbe9d8e2e9a005f9a2716",
+      "programs": [
+        {
+          "path": "pro08_experiments.py",
+          "original": "f29de6151d87b4d8c403946a6dce2a87975a4f8ec0b46c9c56d6e287aa0427f0",
+          "integrated": "83a7d7032c0b6bbe04c4557fd0318f65c08d0379320490aacb3ffb25725918f2",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-08-01.txt",
+              "sha256": "ae17cf595e473641d2a485dea1788a34e522f7e8f95867ca99f06edd56dee1bf"
+            }
+          ]
+        },
+        {
+          "path": "pro08_field_checks.py",
+          "original": "962ecd34d32c7615bb4880ca2fe08688b0a9c66bbf377a2b411ffb459ede8ff6",
+          "integrated": "9c703012a43a4180e42404cbd4337220e722a9962de7fe463d8f585655c88f02",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-08-02.txt",
+              "sha256": "550ad336e9f8116f4c950482aa93bc5836dd2081f8dd7679ac27b9832dfe89b7"
+            }
+          ]
+        },
+        {
+          "path": "pro08_quartic_checks.py",
+          "original": "c942c102e34b5fcb7e28b47bab41a2c4c4c7842d5bcaeacb4b74ec252930c65b",
+          "integrated": "4806a0b83fe2868a4dc22a56b32f5e5b55ad4d2f6c067e10b8fef66a505257f4",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-08-03.txt",
+              "sha256": "d389c7920a806d7fd97d1143ea6ed4181a7c3cbc46885672ef76de9cc1aceb52"
+            }
+          ]
+        },
+        {
+          "path": "pro08_height_checks.py",
+          "original": "31fcaf67d3c7b930f883ce521699112c42bdf7e0431d30fdff54c6105d2ba57e",
+          "integrated": "53bf6294dee325b7bcc4a5d178686d0bc3c7094de4345101e009b6d1efef1bad",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-08-04.txt",
+              "sha256": "8b77a4e0a1b77a946ec92fbffa79db2eeb87d6521506766bf49ff8907b395174"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-09-exact-structures.md",
+      "early": "31655871df0cae059cfffb5316c7d160a74b7a841716d2285e5c2efab2930889",
+      "delivered": "0a3daebb2cefc6ef55906112d04ba233d8119fed9daca0112108e1aaaa8ebadd",
+      "programs": [
+        {
+          "path": "check_symmetry.py",
+          "original": "cef24fc4ec89ead4ec5acf6675e9f002b17a1fe062f0a9124246b41f847dbbd1",
+          "integrated": "a4670915a0a9302e6a62dcef2076eb4a86efba6bbc3db7521ec2aeb0c00b9b23",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-01.txt",
+              "sha256": "90dc1708af57885d181a673cfbdaad1b1fa6f5d0ac110bfdf5808c168f4313d4"
+            }
+          ]
+        },
+        {
+          "path": "matrix_experiments.py",
+          "original": "1a21f6ae54aa839710a600a38060a8931711aa3a9b3878697d4585ecd9b271e8",
+          "integrated": "0cd41602c05ee905f5aaa3cfa5ab1bec8e9266e0180f2a07f7521e5097f141cf",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-02.txt",
+              "sha256": "0049e36b14dde4df3d732b9b4f263ce290a414d4e5f838c50f731a6831fb9007"
+            }
+          ]
+        },
+        {
+          "path": "pro09_moments.py",
+          "original": "d436c06bbba7d42a244d0ae6713620cea71eb9a18bf83f2c456c67900d0efbfe",
+          "integrated": "a239d0a74cac3618c6613ba676827c9a736f836eced026ddcd6bcf7bfff2a771",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-03.txt",
+              "sha256": "4d8ab1dfd95ebbb0a2bb513ebb88c1555866a6cb2fa07ccc5605f17ec689e3b5"
+            }
+          ]
+        },
+        {
+          "path": "pro09_polynomials.py",
+          "original": "179929d0c3682133bca873c923eb55440c5569d2106b69ac96d19bd4b2038a10",
+          "integrated": "cdc76bd9fc72c6dfef005a92d745f8b5357be30de6450bcb22e5535bcb76f5c8",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-04.txt",
+              "sha256": "1e196e8781a8af716d23756184b29c11357486f6895d355fdd6db23d7abab3fe"
+            }
+          ]
+        },
+        {
+          "path": "pro09_integral_gram.py",
+          "original": "d2251e48970639e1517f19a5171b51a2855da30053acc96881519e112e9b5994",
+          "integrated": "b5500fbc835413032cf2703c6e3e9b7a9232d2ead7430e387d57bd14fd07b49b",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-05.txt",
+              "sha256": "33bea0410b3a57e2fc0b356a5c733b41ca5948a167dc1f58f25e3cb1be74c9f9"
+            }
+          ]
+        },
+        {
+          "path": "pro09_factorization_checks.py",
+          "original": "8bf468805aa67cd3627545d1cd59d5f374f1b04f741cce4dc41d2ec864033875",
+          "integrated": "86d2f3f046353dd00476b518d13b9a0543cdeaac7d0ddae3b5224d2248bccdc6",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-06.txt",
+              "sha256": "ddb1381d90b48450fc50cd120b973e0b96902c2ea3293060eb34178aaee1e5e5"
+            }
+          ]
+        },
+        {
+          "path": "pro09_full_hankel_gram.py",
+          "original": "9ba7ec83ce0736af49fe6ca47e7e2b47a662fbdf9645c84b4766a2b8e4db10c2",
+          "integrated": "e0fe10396e6d36ef62324d8c61eed46d32142ffb2d5eb9c7875de3cc359ccddc",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-07.txt",
+              "sha256": "07488eb24f34fcd6384be1895b0584aa9de6be5a1f301b011b7765f8c7690b88"
+            }
+          ]
+        },
+        {
+          "path": "pro09_derivative_checks.py",
+          "original": "1f7be496c30b998a15c7b66822146982aceb11a55c73c5b10d2b6896bb5a4c40",
+          "integrated": "95b9f246d8f5969d6c0c5059c2e81d2bf5671e5ec133d473fe22cf8f58c6e0d5",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-08.txt",
+              "sha256": "c7356f08a79b393cd6a70aff215efa719e4760c3b3b807d71df85b2ba19f2a4b"
+            }
+          ]
+        },
+        {
+          "path": "pro09_field_extension.py",
+          "original": "f93d0f9cc378bf61e1ae5d8186e795d2b2346bfdea014105753c47db3015c82d",
+          "integrated": "d0a42978fd4a686f2b22455fc984bf54d38c8a803992a379c911404f3096e10c",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-09-09.txt",
+              "sha256": "e93d96f8d8b5a76b7f385166bafcd85d50d84bad1ecb27e0091b6dd4e4a98ce8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "report": "2026-12-12-pro-10-independent.md",
+      "early": "394efea8e9a3f8b0064d7515606de8122a4d7f6738355503cd79894446902165",
+      "delivered": "280193aae217de15af15332ac37c437f81450e7060b8dd511a3416e6d5d73ef7",
+      "programs": [
+        {
+          "path": "pro10_factorization.py",
+          "original": "f49d14a84d18e62aac31c78ef7e8b6efa54dfa173a06ecf41ba07421b531529e",
+          "integrated": "e033d26909e3ff7c2a9c70d11c500bd65b45a8e2d6ec05f71d5196e60c7de982",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-10-01.txt",
+              "sha256": "787d36e5768f3df08e650d16fc5999d8d9b33d173a102a2d8e44a1fdfd2e0eda"
+            }
+          ]
+        },
+        {
+          "path": "pro10_local.py",
+          "original": "f0ef96d7c94a3e1ac770a52584c1fd4946accdbdc5e20539d51ddca21d4a2b3a",
+          "integrated": "44a723fb26e4cd36bb12990d1df734e300a88181c0bc47d8bd3c4d8674295d0a",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-10-02.txt",
+              "sha256": "095aa5a595c926497630a91d5b0a9bfdc4d6b74033e521931dd1a43c00f27a6c"
+            }
+          ]
+        },
+        {
+          "path": "pro10_pell.py",
+          "original": "ddac6046438caa58ac0d6d1f4ad85970f317b38711e1eb33f23a9d6ee597cdef",
+          "integrated": "c0b95088f76149da021198dbcedeae204d7d72628d7630dab338bff134bb9881",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-10-03.txt",
+              "sha256": "b0e6bb50a2596af6d1c138225aaab7b492aefd61a50ae538a1a0d3336f05ee8a"
+            }
+          ]
+        },
+        {
+          "path": "pro10_panel.py",
+          "original": "ea3fb369e181f53229a6d7cceb7c70292c8860381157eceab788431e828d99d3",
+          "integrated": "93267138836e38bd9ca6e187c0ce1a283eec521391730266c9cbe197c9c4a3c4",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-10-04.txt",
+              "sha256": "da611b4d5e8820dfc40be85d5dccafaced741f3e151ddf12cf0675b795cacba8"
+            }
+          ]
+        },
+        {
+          "path": "pro10_square_offsets.py",
+          "original": "b39ba1ccce865f893ff123a829a8fef518df6bbeb20378917aaaf6432000cd72",
+          "integrated": "77ad951d1f64fca11d92c874b37eb1c1cdfd97aa3f785b55dfc682047141e74e",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-10-05.txt",
+              "sha256": "9da8f6647333e86832dd89a6e8f0c69b174796712302029dd4994f9711c91974"
+            }
+          ]
+        },
+        {
+          "path": "pro10_catalan_extension.py",
+          "original": "0c5975c3cd05ba517c53ca02acf8fd5acc2df423c5dba6a8a15a36d72bcaf364",
+          "integrated": "95a709fc39a853ed865e2ff54fb6df94ae6da21b399f732d2ed6c3f07099fcf2",
+          "runs": [
+            {
+              "arguments": [],
+              "output": "log-10-06.txt",
+              "sha256": "feab6aaff8e5e83b802e6ef43c99e753ec3a08f5c8c7fc5875a1d41a807c6249"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "other_outputs": {
+    "pro01_cont_rank/q2_results.json": "1eb5222cc052896905f47a7a6fc2a9c688753e7bb7773caf85212831df4936c5",
+    "pro01_cont_unit/certificate.json": "5d247eaa4be2419793e3b6da4e2cdc7cea9dc551c1077c7ea93b92ccd0582864",
+    "check1024.jsonl": "49aec8d43bfc52b812a2df8464b3ff1d61f4983c8cedded3b0f15fee280a7f88",
+    "check16448.jsonl": "ed9c9429674a254b25ceca479d38c01d8ec2140972048950607ef3328b6661b5",
+    "comparison.txt": "61f4304f8c3451e40e6299998fda5808bde54717d663e3aeefe10f23f10222d5"
+  }
+}
