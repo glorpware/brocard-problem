@@ -47,3 +47,31 @@ Fix an integer $m\ge2$ (a power exponent here, independent of any square root). 
 **Plain statement:** Under $\log(X/Z)=o(\sqrt{L/M})$, the variable $(\log V^{(m)}-(\bar\rho/m)\log N)/n$ tends in law and second moment to $C_m+\sum_{p\nmid2m}\lambda_p(B_{m,p}-\rho_p/m)$ with $C_m$ given in [§3](../docs/research/2026-12-11-cyclotomic-units.md) and independent Bernoulli variables of parameter $\rho_p/m$. Finitely many such limits hold jointly by using the same uniform valuation and unit data at each prime, with $\bar\rho/m=(1+2\cdot4^{-k})/(3\cdot2^k)$ at $m=2^k$.
 
 **Proof idea:** Split the mass into nonprincipal, centered valuation and progression contributions. N4.78 controls the first tail, and the proof of A7.16 with period $mp$ controls the intermediate centered valuations. The largest primes contribute a deterministic bias evaluated by summing over each floor value using the prime number theorem in progressions. A modification of the single-prime digit argument gives simultaneous uniformity of fixed valuation residues and units. Truncate and then let the truncation grow to obtain the limiting mass at ordinary indices.
+
+## Very short intervals and sparse prime sets
+
+Use $L=\log X$, $M=\log L$, $R=\log Z$ on any sample of $Z$ consecutive integers in $[X,2X)$. Except where stated otherwise, $R/M\to\infty$ suffices here. The bounds hold also after restriction to one fixed progression. See [the full proof](../docs/research/2026-12-11-short-fibers.md).
+
+### N4.81 A local bound independent of the product size
+
+**Plain statement:** For $1\le h\le\log Z$, $r\ge2$ an integer and fixed $d>0$, at most $O(Z^{63/64})$ sampled indices have $(n+1)\cdots(n+h)$ equal to $d$ after reducing every prime exponent modulo $r$ to the least nonnegative residue. The constant is absolute.
+
+**Proof idea:** A prime divisor of $d$ above $Z^{1/8}$ alone restricts the index to few residues. If the primes above $h^2$ have large product, take a subproduct of controlled size and count by the Chinese remainder theorem. Otherwise the reduced first factor uses only $O((\log Z)^2)$ possible primes. Count by spacing when this reduced factor is small, and by a reciprocal divisor sum when it is large.
+
+### N4.82 Factorial units averaged over a sparse prime set
+
+**Plain statement:** For $D_0\ge1$ selected primes in $(P,2P]$ with $X^\alpha\le P\le X^B$, the root mean square of their average $\gamma_p(e_p)\chi_p(-U_p)$ is $O_{m,\alpha,B}(\sqrt{(M+\log(P/D_0))/R})$. Here $0<\alpha<B$ and $m\ge2$ are fixed, each character is nontrivial of order dividing $m$, and the functions bounded by one and the primes are chosen before sampling.
+
+**Proof idea:** Normalize the moment argument of N4.74 and N4.77 by the actual set size. The number of exceptional kernels for a distance $h$ grows at most exponentially in $h(M+\log(P/D_0))$. N4.81 controls the multiplicity of each kernel on the interval itself. In short blocks of indices, remove the endpoints of exceptional pairs and apply the Gram matrix argument to the remaining rows.
+
+### N4.83 Counting tests at many levels at once
+
+**Plain statement:** Put $t_j=\omega(f_j)$ as in B5.16. For $J\ge2$ with $J(M+J)=o(R)$, the maximum of $|2^{j-1}t_j/\pi(n)-(1-\log 2)|$ for $2\le j\le J$ tends to zero in mean square.
+
+**Proof idea:** Each test requires a prime in the classes $\pm1\bmod 2^j$ with positive even valuation and positive negative-unit symbol. Count the unsigned primes of each bounded even valuation by the prime number theorem in progressions and bound the tail. For the sign, N4.82 gives a squared error $O((M+j)/R)$ after normalization. Sum those errors and take the deterministic errors directly in the maximum. This counts available tests without deciding which ones reject a given vector.
+
+### N4.84 No fixed prime prefix suffices
+
+**Plain statement:** For $Z\ge X^\theta$ with fixed $\theta>0$ and small enough fixed $c>0$, choose any set of odd primes through $c\sqrt{L M}$. If $h$ of them are $\pm1\bmod8$, the probability none divides $f_3$ is $(1+o(1))(3/4)^h$.
+
+**Proof idea:** At an eligible residue class, one of four parity and unit combinations places the prime in the conductor. Use A7.17 on the entire list. For sufficiently small $c$, the error is negligible compared with the probability that none lies in the conductor. B5.13 guarantees a nonzero ramified vector, so an absolute cutoff of this size cannot guarantee its rejection.

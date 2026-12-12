@@ -1892,6 +1892,10 @@ INSERT INTO "claims" VALUES('A5.38',38,'Inert primes above a power cutoff','deri
 INSERT INTO "claims" VALUES('A5.39',39,'Simultaneously many failed rows','derived','For some constants $\mu,\kappa>0$, outside $O(Z X^{-\kappa})$ indices in **every** interval of $Z\ge X^\theta$ consecutive integers in $[X,2X)$, every signed squarefree $u\ne0,1$ of size at most $n^{C\log\log n}$ with prime factors at most $n$ has $I_n(\chi)>\mu\log n$.','A-counting-labels.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A5.40',40,'Consequences for all ramified vectors','derived','At the same good indices as in A5.39, after adjusting constants, every nonidentity $d\in W_1$ has both $d$ and $\operatorname{sf}(Dd)$ larger than $n^{C\log\log n}$ even after removing a factor of two, where $D=\operatorname{sf}(n!)$. Each contains more than $C\log\log n$ odd primes. The size and count statements also hold for both squarefree parts of an odd-row passing split except for the square upper case on that side.','A-counting-labels.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.48',48,'A strip test approaching the square-root exponent','derived','At $B=1/2$ and $1/2\le T\le\log L$, B5.41 holds with $g=1/K(e^{-\pi T})$ for the [rational function $K$](../docs/research/2026-12-11-strip-bound.md). At heights $1/2,1,2$ this gives respectively $g>0.41349,0.49532,0.49999$. Taking $T=(\log L)/(8\pi)$ suffices for the conditional count $O(1+ZX^{-1/2}e^{C''R})$.','B-short-modulus.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.81',81,'A local bound independent of the product size','derived','For $1\le h\le\log Z$, $r\ge2$ an integer and fixed $d>0$, at most $O(Z^{63/64})$ sampled indices have $(n+1)\cdots(n+h)$ equal to $d$ after reducing every prime exponent modulo $r$ to the least nonnegative residue. The constant is absolute.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.82',82,'Factorial units averaged over a sparse prime set','derived','For $D_0\ge1$ selected primes in $(P,2P]$ with $X^\alpha\le P\le X^B$, the root mean square of their average $\gamma_p(e_p)\chi_p(-U_p)$ is $O_{m,\alpha,B}(\sqrt{(M+\log(P/D_0))/R})$. Here $0<\alpha<B$ and $m\ge2$ are fixed, each character is nontrivial of order dividing $m$, and the functions bounded by one and the primes are chosen before sampling.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.83',83,'Counting tests at many levels at once','derived','Put $t_j=\omega(f_j)$ as in B5.16. For $J\ge2$ with $J(M+J)=o(R)$, the maximum of $|2^{j-1}t_j/\pi(n)-(1-\log 2)|$ for $2\le j\le J$ tends to zero in mean square.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.84',84,'No fixed prime prefix suffices','derived','For $Z\ge X^\theta$ with fixed $\theta>0$ and small enough fixed $c>0$, choose any set of odd primes through $c\sqrt{L M}$. If $h$ of them are $\pm1\bmod8$, the probability none divides $f_3$ is $(1+o(1))(3/4)^h$.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4590,6 +4594,15 @@ INSERT INTO "dependencies" VALUES('B5.48','B5.39');
 INSERT INTO "dependencies" VALUES('B5.48','B5.40');
 INSERT INTO "dependencies" VALUES('B5.48','B5.41');
 INSERT INTO "dependencies" VALUES('B5.48','A11.5');
+INSERT INTO "dependencies" VALUES('N4.82','N4.74');
+INSERT INTO "dependencies" VALUES('N4.82','N4.77');
+INSERT INTO "dependencies" VALUES('N4.82','N4.78');
+INSERT INTO "dependencies" VALUES('N4.82','N4.81');
+INSERT INTO "dependencies" VALUES('N4.83','N4.82');
+INSERT INTO "dependencies" VALUES('N4.83','B5.16');
+INSERT INTO "dependencies" VALUES('N4.84','B5.13');
+INSERT INTO "dependencies" VALUES('N4.84','B5.16');
+INSERT INTO "dependencies" VALUES('N4.84','A7.17');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5507,6 +5520,10 @@ INSERT INTO "reviews" VALUES(982,'A5.38','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(983,'A5.39','hostile-referee','passed','Independent review_denseinert (GPT-6, fresh context)','2026-12-12','Checked common-prime subintervals, moment parameter, arbitrary-subset variance, normalized mass and order of choices, including the power-saving exception.');
 INSERT INTO "reviews" VALUES(984,'A5.40','hostile-referee','passed','Independent review_denseinert (GPT-6, fresh context)','2026-12-12','Verified the signed complementary symbol including the extra 2 and the case where the complementary character is minus one in squareclasses.');
 INSERT INTO "reviews" VALUES(985,'B5.48','hostile-referee','passed','Independent review_stripbound (GPT-6, fresh context)','2026-12-12','Checked the strip argument, both boundaries, uniform inversion, gamma and zero terms, and the rational margins. Changed the counting statement to a one-way consequence.');
+INSERT INTO "reviews" VALUES(986,'N4.81','hostile-referee','passed','Independent review_shortfibers (GPT-6, fresh context)','2026-12-12','Verified every branch of the local counting bound including large divisors, spacing and the Euler product tail uniformly in r.');
+INSERT INTO "reviews" VALUES(987,'N4.82','hostile-referee','passed','Independent review_shortfibers (GPT-6, fresh context)','2026-12-12','Checked both moment estimates, ideal generators, sparse support, constants and exceptional pairs in short blocks.');
+INSERT INTO "reviews" VALUES(988,'N4.83','hostile-referee','passed','Independent review_shortfibers (GPT-6, fresh context)','2026-12-12','Verified both unsigned progressions with no varying exceptional conductor, factor of two in the sign term, uniform band counts and the maximal estimate. Extended the displayed validity range down to X^(1/3) for the final dyadic band.');
+INSERT INTO "reviews" VALUES(989,'N4.84','hostile-referee','passed','Independent review_shortfibers (GPT-6, fresh context)','2026-12-12','Verified the four possible coordinates, prime count and relative error using the left endpoint and half the sample exponent.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7856,4 +7873,10 @@ INSERT INTO "sources" VALUES(3102,'A5.40','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(3103,'B5.48','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-strip-bound.md','B-short-modulus.md §B5.48',1);
 INSERT INTO "sources" VALUES(3104,'B5.48','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§12.2, Theorem 12.13, (12.20)–(12.22), p. 410',1);
 INSERT INTO "sources" VALUES(3105,'B5.48','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','§14.1, Theorem 14.5 and Corollary 14.7, pp. 454–456',1);
+INSERT INTO "sources" VALUES(3106,'N4.81','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-short-fibers.md','N-factorial-units.md §N4.81',1);
+INSERT INTO "sources" VALUES(3107,'N4.82','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-short-fibers.md','N-factorial-units.md §N4.82',1);
+INSERT INTO "sources" VALUES(3108,'N4.83','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-short-fibers.md','N-factorial-units.md §N4.83',1);
+INSERT INTO "sources" VALUES(3109,'N4.83','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','Corollary 11.20, (11.33)–(11.35), prime counts in arithmetic progressions',1);
+INSERT INTO "sources" VALUES(3110,'N4.84','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-short-fibers.md','N-factorial-units.md §N4.84',1);
+INSERT INTO "sources" VALUES(3111,'N4.84','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
 COMMIT;

@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 352 |
 | published | 17 |
-| derived | 677 |
+| derived | 681 |
 | computed | 200 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -1432,6 +1432,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.78**](branches/N-factorial-units.md) Higher character means (`derived`)
     - [**N4.79**](branches/N-factorial-units.md) Concentration of the free prime count (`derived`)
     - [**N4.80**](branches/N-factorial-units.md) A joint limit for the surviving mass (`derived`)
+    - [**N4.81**](branches/N-factorial-units.md) A local bound independent of the product size (`derived`)
+    - [**N4.82**](branches/N-factorial-units.md) Factorial units averaged over a sparse prime set (`derived`)
+    - [**N4.83**](branches/N-factorial-units.md) Counting tests at many levels at once (`derived`)
+    - [**N4.84**](branches/N-factorial-units.md) No fixed prime prefix suffices (`derived`)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)
