@@ -1652,6 +1652,15 @@ INSERT INTO "claims" VALUES('A6.95',95,'A relation reads signs on and off the di
 INSERT INTO "claims" VALUES('A6.96',96,'One candidate for both kinds of upper neighbor','derived','Take $F=n!=Ds^2$ for $n\ge4$, with $D$ squarefree. Choose $f$ supported on odd $p\le n$ with $r_p\ge2$ so that the product $Q$ of the full odd-prime blocks at $r_p=1$ or $p\mid f$ satisfies $4Q(Q+1)>F$. The signs in A6.95 give a single candidate $a_0$ by the Chinese remainder theorem in §2, and $F+1$ is a square exactly when $4a_0(a_0+1)=F$.','A-single-order.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A6.97',97,'The size of the chosen order','derived','Take the eligible primes in increasing order and stop at the first adequate product, possibly empty. Then $\log f\le\exp(C(\log n)^{3/4})$ eventually for an absolute $C$, and $\log(4M)\sim n\log2$. Outside $O_\delta(X^{3/4+\delta})$ integers $4\le n\le X$ the choice is $f=1$, for every fixed $\delta>0$.','A-single-order.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A6.98',98,'Recovering all residue orders in groups','derived','For a finite nonempty list of odd unramified primes, let $\lambda_p$ be the exponent of 2 in the order of the maximal-order positive generator modulo $p$. The labeled relation and the size of the strict 2-class group at $f=1$ and at most $\max r_p$ products of the primes suffice to recover all $\lambda_p$.','A-single-order.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.4',4,'Free choices at larger primes','derived','For $1/2<\alpha<1$ and $0<u<(1-\alpha)/2$, the eligible count is $A(P,H)$ with a power saving. For $0<u<1/11$ one can choose $\alpha$ to have the estimate simultaneously for every such $H$. Every nonempty subset of eligible primes gives a different wrong assignment passing the tests, with $1<b<a$.','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.5',5,'Free choices below the square root','derived','For $1/3<\alpha<1/2$ and $0<u<(1-\alpha)/2$ the same count and wrong assignments hold for each prescribed $H$.','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.6',6,'Divisibility via Mellin separation','derived','For fixed $b_0>0$ there is $\sigma>0$ such that if $\alpha\ge1/2-\sigma$ and $X/(HP)\ge X^{b_0}$, the mean square of $D^{-1}\sum_{P<p\le2P}\gamma_p(H\mathbf1_{H\mid e_p}-1)$ saves a power of $X$ for any fixed coefficients $|\gamma_p|\le1$.','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.7',7,'Comparing nearby primes over many common multiples','derived','For any fixed $0<u<1/2$ and $1/2<\alpha<1-u$, the eligible count is $A(P,H)$ with a power saving. The nonprincipal part satisfies the explicit second-moment bound (2) in the [window proof](../docs/research/2026-12-11-windows.md).','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.8',8,'The half-logarithm threshold away from equality','derived','For $H_n=\operatorname{lcm}(1,\ldots,\lfloor c\log n\rfloor)$, fixed $0<c<1/2$ and $0<\eta<1-2c$, almost every $n$ has at least $2^{n^\eta}$ different assignments with $1<b<a$ and $b$ a global $H_n$th power passing every character test of order at most $c\log n$. For any $\epsilon>0$ the number of such global-power assignments is at most $2^{n^{1-2c+\epsilon}}$ at almost every index. For fixed $c>1/2$ almost every index has no global $H_n$th power $b>1$ in a coprime split.','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.9',9,'An estimate close to the threshold','derived','Let $\mathcal B_H(n)$ count the passing assignments with $1<b<a$ and $b$ a global $H$th power. If $t=\log(\sqrt X/H)$ and $t/\log\log X\to\infty$, then $\log\log_2(1+\mathcal B_H(n))=2t+O(\sqrt{t\log\log X})$ outside $o(X)$ indices.','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.10',10,'Oscillation at exactly half the logarithm','derived','For $c=1/2$, the set of indices admitting even one of the false assignments counted by $\mathcal B_{H_n}(n)$ has lower natural density zero and upper natural density one.','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.11',11,'A conditional obstruction for each prime-power order','derived','Assume the generalized Riemann hypothesis for Dedekind zeta functions (A8.84) and $n\ge e^{40}$. For a prime power $2\le m\le(\log n)^2$, if $b$ passes the tests of order dividing $m$ at all primes of $a$, either $b=z^m$, or $m$ is a power of two at least 8 and $b=2^{m/2}z^m$, or $\sum_{p\mid b,\ m\nmid e_p}\log p\ge\sqrt n/(50\varphi(m))$. The quadratic tests on $-a$ at primes of $b$ alone force $\log\operatorname{sf}(a)\ge\sqrt n/50$.','B-growing-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.12',12,'Many exceptional exponents above the threshold, conditionally','derived','Under A8.84, for fixed $c>1/2$ and almost every $n$, any split with $b>1$ passing all tests through $\lfloor c\log n\rfloor$ needs at least $\sqrt n/(50c\log^2 n)$ primes of $b$ whose exponents are not divisible by $H_n$.','B-growing-characters.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -3929,6 +3938,17 @@ INSERT INTO "dependencies" VALUES('A6.97','B5.38');
 INSERT INTO "dependencies" VALUES('A6.98','A6.95');
 INSERT INTO "dependencies" VALUES('A6.98','A6.80');
 INSERT INTO "dependencies" VALUES('A6.98','B5.12');
+INSERT INTO "dependencies" VALUES('B6.5','B6.4');
+INSERT INTO "dependencies" VALUES('B6.7','B6.6');
+INSERT INTO "dependencies" VALUES('B6.7','B6.4');
+INSERT INTO "dependencies" VALUES('B6.8','B6.7');
+INSERT INTO "dependencies" VALUES('B6.9','B6.7');
+INSERT INTO "dependencies" VALUES('B6.9','B6.8');
+INSERT INTO "dependencies" VALUES('B6.10','B6.9');
+INSERT INTO "dependencies" VALUES('B6.10','B6.8');
+INSERT INTO "dependencies" VALUES('B6.11','A8.84');
+INSERT INTO "dependencies" VALUES('B6.12','B6.11');
+INSERT INTO "dependencies" VALUES('B6.12','B6.8');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4611,6 +4631,15 @@ INSERT INTO "reviews" VALUES(747,'A6.95','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(748,'A6.96','hostile-referee','passed','Independent review_short_order (GPT-6, fresh context)','2026-12-12','Checked arbitrary selected conductor, odd and even exponents, the sign lift, both neighbors and the three controls.');
 INSERT INTO "reviews" VALUES(749,'A6.97','hostile-referee','passed','Independent review_short_order (GPT-6, fresh context)','2026-12-12','Checked the full prefix, minimal stopping, asymptotic discriminant and implication from a bound on insufficient first moduli. Updated the latter bound using the independent review_exception pass.');
 INSERT INTO "reviews" VALUES(750,'A6.98','hostile-referee','passed','Independent review_short_order (GPT-6, fresh context)','2026-12-12','Checked the relative order exact sequence, odd maximal-order index and adaptive recovery of levels for finite prime sets.');
+INSERT INTO "reviews" VALUES(751,'B6.4','hostile-referee','passed','Independent reviewer_orders (GPT-6, fresh context)','2026-12-12','Checked indicator expansion, translated support cost, mixed character sum, uniform errors, lifting, all dyadic characters and simultaneous range. Also checked by referee_lattice.');
+INSERT INTO "reviews" VALUES(752,'B6.5','hostile-referee','passed','Independent referee_lattice (GPT-6, fresh context)','2026-12-12','Checked lattice near-pair proof including collinear translates, smoothing the higher digit, crossing a double jump, exponent losses and applications.');
+INSERT INTO "reviews" VALUES(753,'B6.6','hostile-referee','passed','Independent review_half (GPT-6, fresh context)','2026-12-12','Reconstructed both digit cases, multiplier approximation, frequency integral, the maximal estimate and power savings with fixed positive exponent gap.');
+INSERT INTO "reviews" VALUES(754,'B6.7','hostile-referee','passed','Independent review_half (GPT-6, fresh context)','2026-12-12','Checked all window counts, averaged shifts, diagonals and shared zeros, complete sums and uniformity for a fixed choice of exponents.');
+INSERT INTO "reviews" VALUES(755,'B6.8','hostile-referee','passed','Independent review_half (GPT-6, fresh context)','2026-12-12','Verified lower and upper assignment counts, global powers, the exceptional prime 2, test orders and restrictions of the model.');
+INSERT INTO "reviews" VALUES(756,'B6.9','hostile-referee','passed','Independent review_endpoint (GPT-6, fresh context)','2026-12-12','Checked the upper sieve, semiprime transfer and multiplicities, scale factors, nonprincipal bound without a power gap, size and first moment.');
+INSERT INTO "reviews" VALUES(757,'B6.10','hostile-referee','passed','Independent review_endpoint (GPT-6, fresh context)','2026-12-12','Checked order equivalence, both oscillating sequences, ceiling effects and truncation of the dyadic intervals.');
+INSERT INTO "reviews" VALUES(758,'B6.11','hostile-referee','passed','Independent review_local (GPT-6, fresh context)','2026-12-12','Checked field degrees, smoothed count, discriminant averaging, reduction at the field primes, constants and exceptional radicals, explicitly under Dedekind GRH.');
+INSERT INTO "reviews" VALUES(759,'B6.12','hostile-referee','passed','Independent review_local (GPT-6, fresh context)','2026-12-12','Checked the maximal prime powers, Chinese remainder step and first moment with half the least common multiple, under the same hypothesis.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6541,4 +6570,25 @@ INSERT INTO "sources" VALUES(2683,'A6.97','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2684,'A6.97','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
 INSERT INTO "sources" VALUES(2685,'A6.98','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-ambiguous-order.md','A-single-order.md §A6.98',1);
 INSERT INTO "sources" VALUES(2686,'A6.98','paper','Gene S. Kopp and Jeffrey C. Lagarias (2025), Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4, 1–65. DOI 10.2140/ent.2025.4.1. https://arxiv.org/abs/2212.09177v3','§§6.1–2, Theorem 6.5 (6.1), same real places and unit finite moduli',1);
+INSERT INTO "sources" VALUES(2687,'B6.4','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-growing-orders.md','B-growing-characters.md §B6.4',1);
+INSERT INTO "sources" VALUES(2688,'B6.4','paper','M. Z. Garaev, F. Luca and I. E. Shparlinski (2004), Character sums and congruences with n!, Trans. Amer. Math. Soc. 356, 5089–5102. DOI 10.1090/S0002-9947-04-03612-8. https://arxiv.org/abs/math/0403422','§2, Theorem 1 proof, pp. 4–5 of the preprint',1);
+INSERT INTO "sources" VALUES(2689,'B6.4','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2690,'B6.5','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-subroot-orders.md','B-growing-characters.md §B6.5',1);
+INSERT INTO "sources" VALUES(2691,'B6.6','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-principal.md','B-growing-characters.md §B6.6',1);
+INSERT INTO "sources" VALUES(2692,'B6.6','paper','R. K. Srivastava (2026), Fourier Analysis, MA746, IIT Guwahati. https://fac.iitg.ac.in/rksri/MA746%20Fourier%20Analysis%20Lecture%20notes%202025.pdf','§2.8, Theorem 2.30, p. 62',1);
+INSERT INTO "sources" VALUES(2693,'B6.6','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2694,'B6.7','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-windows.md','B-growing-characters.md §B6.7',1);
+INSERT INTO "sources" VALUES(2695,'B6.7','paper','J. Bourgain, M. Z. Garaev, S. V. Konyagin and I. E. Shparlinski (2012), On the Hidden Shifted Power Problem, SIAM J. Comput. 41, 1524–1557. DOI 10.1137/110850414. https://arxiv.org/abs/1110.0812','Lemma 17, p. 10 of the preprint, including constant and linear twists',1);
+INSERT INTO "sources" VALUES(2696,'B6.8','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-windows.md','B-growing-characters.md §B6.8',1);
+INSERT INTO "sources" VALUES(2697,'B6.8','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2698,'B6.9','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-endpoint-orders.md','B-growing-characters.md §B6.9',1);
+INSERT INTO "sources" VALUES(2699,'B6.9','paper','K. S. Kedlaya, Notes on analytic number theory, online edition accessed December 2026. https://kskedlaya.org/ant/chap-largesieve2.html','§16.1, Theorem 16.1',1);
+INSERT INTO "sources" VALUES(2700,'B6.9','paper','K. Matomäki and J. Teräväinen (2023), Almost primes in almost all short intervals II, Trans. Amer. Math. Soc. 376, 5433–5459. DOI 10.1090/tran/8869. https://arxiv.org/abs/2207.05038','Theorem 1.1, p. 1 of the preprint, counts at integer starting points',1);
+INSERT INTO "sources" VALUES(2701,'B6.9','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2702,'B6.10','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-endpoint-orders.md','B-growing-characters.md §B6.10',1);
+INSERT INTO "sources" VALUES(2703,'B6.10','paper','R. P. Brent, D. J. Platt and T. S. Trudgian (2022), The mean square of the error term in the prime number theorem, J. Number Theory 238, 740–762. DOI 10.1016/j.jnt.2021.09.016','§1, p. 740, statement of Littlewood oscillation',1);
+INSERT INTO "sources" VALUES(2704,'B6.11','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-local-power-obstruction.md','B-growing-characters.md §B6.11',1);
+INSERT INTO "sources" VALUES(2705,'B6.11','paper','L. Grenié and G. Molteni (2016), Explicit smoothed prime ideals theorems under GRH, Math. Comput. 85, 1875–1899. DOI 10.1090/mcom3039. https://arxiv.org/abs/1312.4465','pp. 1 and 3 of the preprint, first integrated count in Theorem 1.1',1);
+INSERT INTO "sources" VALUES(2706,'B6.12','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-local-power-obstruction.md','B-growing-characters.md §B6.12',1);
+INSERT INTO "sources" VALUES(2707,'B6.12','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
 COMMIT;

@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 349 |
 | published | 17 |
-| derived | 448 |
+| derived | 457 |
 | computed | 192 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -510,6 +510,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
     - [**B6.3**](branches/B-modular.md) Conditional density-one extension (`heuristic`)
+    - [**B6.4**](branches/B-growing-characters.md) Free choices at larger primes (`derived`)
+    - [**B6.5**](branches/B-growing-characters.md) Free choices below the square root (`derived`)
+    - [**B6.6**](branches/B-growing-characters.md) Divisibility via Mellin separation (`derived`)
+    - [**B6.7**](branches/B-growing-characters.md) Comparing nearby primes over many common multiples (`derived`)
+    - [**B6.8**](branches/B-growing-characters.md) The half-logarithm threshold away from equality (`derived`)
+    - [**B6.9**](branches/B-growing-characters.md) An estimate close to the threshold (`derived`)
+    - [**B6.10**](branches/B-growing-characters.md) Oscillation at exactly half the logarithm (`derived`)
+    - [**B6.11**](branches/B-growing-characters.md) A conditional obstruction for each prime-power order (`derived`)
+    - [**B6.12**](branches/B-growing-characters.md) Many exceptional exponents above the threshold, conditionally (`derived`)
   - [**B7**](branches/B-modular.md) Primes near 2n (`heuristic`)
     - [**B7.1**](branches/B-modular.md) Half-factorial identity (`formalized`) — Lean: `Brocard.HalfWilson.signed_half_factorial` (built)
     - [**B7.2**](branches/B-modular.md) Two exclusion families from shifted primes (`formalized`) — Lean: `Brocard.HalfWilson.shifted_prime_excludes` (built)
