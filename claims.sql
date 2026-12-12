@@ -2037,6 +2037,25 @@ INSERT INTO "claims" VALUES('B5.62',62,'A necessary equality between dyadic dept
 INSERT INTO "claims" VALUES('B5.63',63,'Exact depth threshold for the dyadic row on the true word','derived','For every squarefree $D>1$ the class of $\delta$ belongs to $H_D$ in B5.52 exactly when $B(D)$ is at least 4 for even $D$ or $D\equiv3\bmod8$, and at least 5 in all other cases.','B-compressed-conics.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.64',64,'The actual ramified relation must pass at two without any size test','derived','At every Brown index $n\ge8$, the actual word $\delta$ passes the row B5.52 whether or not a fourth power has already been excluded.','B-compressed-conics.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.65',65,'Comparing the words, order heights and depths through 736','computed','Over $4\le n\le736$ the measured depths range from 3 to 11. Only $4,5,7,11$ meet the equality obtained by eliminating $v_2(h)$ in B5.62.','B-compressed-conics.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.13',13,'Exact local meaning of a quadratic placement','derived','For $n\ge4$ the test $Q$ is equivalent to independent local solutions of $Bv^2-Au^2=1$ with the same prescribed block valuations, both coordinates units outside the support and positive at infinity. It implies rational solubility.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.14',14,'The elementary quartic rows and a soluble conic at 22','derived','After $Q$, primes $p\mid D$ with $p\equiv1\bmod4$ impose affine fourth power tests using only the free blocks with $e_q\equiv2\bmod4$. They exclude $(A,B)=(4199,42)$ at 22, although this conic has a positive integral point.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.15',15,'Comparison of the selected fourth power rows through fifty','computed','For $4\le n\le50$, $Q$ gives 52 pairs and 246 placements. B6.14 retains 46 pairs and 85 placements, including the three solutions.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.16',16,'Narrow principality and the two possible upper classes','derived','For coprime positive squarefree $A,B$ with $D=AB>1$, the positive integral conic is soluble exactly when $\mathfrak b=(B,\sqrt D)$ is narrow principal in $\mathbb Z[\sqrt D]$. At most one $B>1$ works, and $B=1$ always works.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.17',17,'What all quadratic class characters detect','derived','For the pair in B6.16, $Q_0$ is equivalent to $[\mathfrak b]\in2C$, hence to triviality under every quadratic character of the narrow group $C$. Passage to the maximal order preserves every degree of divisibility by 2.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.18',18,'A quadratic survivor at forty with no positive integral point','derived','At 40 the pair $(805,4756609)$ passes $Q$, yet no positive integers solve its conic. In the narrow order group $0\ne[\mathfrak b]=-2[I]$ with $I=\mathfrak p_3\mathfrak p_{661}$ above roots 1 and 19.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.19',19,'An octic character evaluated without an octic polynomial','derived','At 40 a specified quartic character $\psi''$ in the maximal narrow group has square roots. Every one has order eight and value $-1$ on $[\mathfrak b]$.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.20',20,'Exact depth in the narrow group at forty','derived','At 40 the candidate class lies in $4C\setminus8C$ and $C[2^\infty]\simeq C_8\times C_2^6$. In particular every character of order dividing four misses the obstruction.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.21',21,'Automatic dihedral lifting on the rational baseline','derived','Under $Q_0$, if $B>1$ then $\mathbb Q(\sqrt{-A},\sqrt B)$ embeds in a dihedral extension of degree eight unramified outside $2AB$ and infinity.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.22',22,'Choice of defining system and auxiliary slot','derived','Under $Q_0$, the alternating absolute triple starting with $[-A]$ has both zero and nonzero values over $\mathbb F_2$. Even at the true index 4 the additive Rédei symbols $[-2,3,73]$ and $[-2,3,97]$ are respectively 1 and 0.','B-pro-characters.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.23',23,'Exact product at the support and outside it','derived','For $n\ge4$, imposing $uv=T$ separately at every support prime does not change $Q$. Imposing it everywhere forces the Brown equation and the true upper class, but can leave a false placement.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.24',24,'All locally admissible upper classes in one imaginary group','derived','For $n\ge8$ the classes passing $Q$ are exactly $Y_2$, the quadratic characters of $C$ trivial above primes through $n$. Each gives $2^{|P_2|+[D\equiv7\bmod8]}$ placements, and the canonical Rédei symbol $[-A,B,AB]$ vanishes.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.25',25,'A prescribed square root of the imaginary character','derived','For an actual solution at $n\ge8$ there is a character $\lambda$ on $C$ with $\lambda^2=\chi_B$, trivial above 2 and taking the prescribed signs (1) at all odd ramified or split primes through $n$. The allowed placement vectors form a binary subspace.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.26',26,'Exact lift counts and the extra column at two','derived','Above $B=1$ the lifted triples $(B,x_2,\lambda)$ give exactly $Z_3$. For any $B$ admitting a lift there are $|Z_3|/|Y_2|$ patterns on 2 and $P_2\setminus P_3$, with the $P_3$ bits free.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.27',27,'Translating the imaginary lift into a real norm test','derived','The imaginary character restriction is equivalent to (14) from one adapted rational conic point. Its odd rows are exactly B5.36 at level zero, and it imposes a further dyadic condition on the correcting word.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.28',28,'An ordered allocation passing every local fourth power test','derived','At 48 the ordered placement with upper blocks $2,3,5,19$ has $b-a$ a fourth power locally at every support prime but fails B6.25. At 40 the lift passes while the elementary fourth power rows and real principal test fail.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.29',29,'The correcting word at 2 through 736','computed','At $8\le n\le736$ there are 20 nontrivial $Q$ classes. The odd lift leaves eleven, and the dyadic correction leaves eight at $14,19,40,57,58,59,65,123$.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B6.30',30,'Alternating triple and fourfold products with restricted ramification','derived','Under $Q_0$, the alternating triples on $[-A],[B]$ contain zero on the Galois group unramified outside $2AB$ and infinity. Both alternating fourfold products are defined there.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.66',66,'A smaller conditional height for an eligible rejecting prime','derived','Assume Dirichlet GRH (B3.15). For $D>1$ and $d\in W_1$ other than 1 and 2, there is an eligible rejecting prime at most $(16\log(16D_o)+25)^2$, where $D_o$ is the odd part of $D$.','B-quartic-placements.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2312,6 +2331,8 @@ INSERT INTO "computations" VALUES(325,'B5.57','1 through 8192, adding the row on
 INSERT INTO "computations" VALUES(326,'B5.58','8 through 1024 for the dyadic bound and 371 through 32768 for W^4','Trial valuation updates and the modular inverse, incremental long products','Legendre valuations, bit lifting and the independent prime-power product','F < f(B) using W throughout 8..1024. W^4 > F on 371..32768.','2026-12-12');
 INSERT INTO "computations" VALUES(327,'B5.59','n = 2,4,5,7,727,736, up to floor(sqrt(n!))+1 in the numerator','Integer complete quotients','Rational endpoint enclosures and matrix convergents','1512 convergents within the bound at each of 727 and 736. Neither sign of unit. Controls match.','2026-12-12');
 INSERT INTO "computations" VALUES(328,'B5.65','4 through 736, all odd primes through each index, depth until exact and all ramified sets until the first singleton','Linear obstacles, verified ideal certificates, angular evaluation including ramified Frobenius','Recursive search over all halves, a separate ideal calculation, split component lifting, inert scalar return and ramified word. Third continued-fraction check to 54.','733 exact depths, 51873 odd entries. Equality leaves 4,5,7,11. SHA-256 290623bf11848c62ae95c581cff82fe6e3e956444fee4f53ae825b9b024cee2e.','2026-12-12');
+INSERT INTO "computations" VALUES(329,'B6.15','4..50 inclusive, all squareclasses and admissible placements','Direct factorization, squareclasses, power sets modulo each prime, dyadic enumeration and affine elimination','Legendre valuations, direct whole-block placements, Euler criteria and integer square root control','52 classes and 246 placements become 46 classes and 85 placements. Six class rejections at 14,19,22,40,47,50.','2026-12-12');
+INSERT INTO "computations" VALUES(330,'B6.29','8..736 inclusive, all Q classes and patterns on 2 and the odd boundary','Order-rank rows, an adapted point, real norm-one powers, binary row elimination and dyadic classes','Accumulated valuations, Euler signs, raw primitive radical, shallow 2-adic root and binary column reduction. Both check conic certificates.','729 indices, 749 classes. Nontrivial 20 to 11 to 8, 13 to 8 patterns. SHA-256 49fbf3f48ce00865a6dbdd89593dcdf695c7e5e2b5740e9e5edf54cd80592be3.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -5005,6 +5026,38 @@ INSERT INTO "dependencies" VALUES('B5.65','B5.60');
 INSERT INTO "dependencies" VALUES('B5.65','B5.61');
 INSERT INTO "dependencies" VALUES('B5.65','B5.62');
 INSERT INTO "dependencies" VALUES('B5.65','B5.63');
+INSERT INTO "dependencies" VALUES('B6.14','B6.13');
+INSERT INTO "dependencies" VALUES('B6.15','B6.13');
+INSERT INTO "dependencies" VALUES('B6.15','B6.14');
+INSERT INTO "dependencies" VALUES('B6.17','B6.16');
+INSERT INTO "dependencies" VALUES('B6.18','B6.13');
+INSERT INTO "dependencies" VALUES('B6.18','B6.16');
+INSERT INTO "dependencies" VALUES('B6.18','B6.17');
+INSERT INTO "dependencies" VALUES('B6.19','B6.17');
+INSERT INTO "dependencies" VALUES('B6.19','B6.18');
+INSERT INTO "dependencies" VALUES('B6.20','B6.17');
+INSERT INTO "dependencies" VALUES('B6.20','B6.18');
+INSERT INTO "dependencies" VALUES('B6.20','B6.19');
+INSERT INTO "dependencies" VALUES('B6.23','B6.13');
+INSERT INTO "dependencies" VALUES('B6.24','B6.13');
+INSERT INTO "dependencies" VALUES('B6.24','B6.14');
+INSERT INTO "dependencies" VALUES('B6.24','B5.12');
+INSERT INTO "dependencies" VALUES('B6.25','B6.24');
+INSERT INTO "dependencies" VALUES('B6.26','B6.25');
+INSERT INTO "dependencies" VALUES('B6.26','B5.52');
+INSERT INTO "dependencies" VALUES('B6.27','B6.25');
+INSERT INTO "dependencies" VALUES('B6.27','B5.36');
+INSERT INTO "dependencies" VALUES('B6.28','B6.14');
+INSERT INTO "dependencies" VALUES('B6.28','B6.20');
+INSERT INTO "dependencies" VALUES('B6.28','B6.26');
+INSERT INTO "dependencies" VALUES('B6.28','B6.27');
+INSERT INTO "dependencies" VALUES('B6.29','B6.26');
+INSERT INTO "dependencies" VALUES('B6.29','B6.27');
+INSERT INTO "dependencies" VALUES('B6.30','B6.21');
+INSERT INTO "dependencies" VALUES('B6.30','B6.22');
+INSERT INTO "dependencies" VALUES('B5.66','B3.15');
+INSERT INTO "dependencies" VALUES('B5.66','A10.51');
+INSERT INTO "dependencies" VALUES('B5.66','B5.50');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -6075,6 +6128,23 @@ INSERT INTO "reviews" VALUES(1135,'B5.61','hostile-referee','passed','Independen
 INSERT INTO "reviews" VALUES(1136,'B5.62','hostile-referee','passed','Independent AI referee /root/referee_lifts (GPT-6, fresh context)','2026-12-12','Both valuations calculated at depth at least two. The assignment has a nonempty odd upper part by A6.80.');
 INSERT INTO "reviews" VALUES(1137,'B5.63','hostile-referee','passed','Independent AI referee /root/referee_lifts (GPT-6, fresh context)','2026-12-12','The four cases pass with the direct fourth-power identity. A doubling argument applied at depth one would be invalid.');
 INSERT INTO "reviews" VALUES(1138,'B5.64','hostile-referee','passed','Independent AI referee /root/referee_lifts (GPT-6, fresh context)','2026-12-12','Checked 8–15 separately and the uniform estimate from 16. The known index 7 need not pass.');
+INSERT INTO "reviews" VALUES(1139,'B6.13','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','Checked odd units, the n=4 exception at 5 and all three dyadic cases. Unit parts vary across completions.');
+INSERT INTO "reviews" VALUES(1140,'B6.14','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','Compared with the prime-block rows. The forced opposite choices at 13 and 17 use a genuine free bit. Ordering removes the all-lower control.');
+INSERT INTO "reviews" VALUES(1141,'B6.16','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','Checked norm, index, B=1 and the unit subgroup. Its two possible pairs may coincide.');
+INSERT INTO "reviews" VALUES(1142,'B6.17','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','In the conductor-two case a rational norm witness can be made a local order unit. The extension kernel has odd exponent. No ordinary principality substitute.');
+INSERT INTO "reviews" VALUES(1143,'B6.18','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','Verified the competing integral witness and the primitive fractional ideal identity. Neither a period computation nor a height cutoff is needed.');
+INSERT INTO "reviews" VALUES(1144,'B6.19','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','Verified the dyadic normalization, the two orientations, twist and half-ideal independence. The experiments do not construct an octic defining field.');
+INSERT INTO "reviews" VALUES(1145,'B6.20','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','Verified both the small ideal certificate and the alternative genus descent. The proposed earlier failure at four is false.');
+INSERT INTO "reviews" VALUES(1146,'B6.21','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','The parity adjustment removes additional finite ramification. The assertion at B=1 is only an elementary lift of rank one.');
+INSERT INTO "reviews" VALUES(1147,'B6.22','hostile-referee','passed','Independent AI referee /root/referee_pro05 (GPT-6, fresh context)','2026-12-12','Checked the distinction between absolute and restricted cohomology. The nonvanishing perturbation is in the first alternating triple. Both auxiliary symbols are admissible.');
+INSERT INTO "reviews" VALUES(1148,'B6.23','hostile-referee','passed','Independent AI referee /root/referee_placements (GPT-6, fresh context)','2026-12-12','Reviewed 24db3b0241c1 §1. Verified prescribed local products including dyadic exceptions and the example at seven.');
+INSERT INTO "reviews" VALUES(1149,'B6.24','hostile-referee','passed','Independent AI referee /root/referee_placements (GPT-6, fresh context)','2026-12-12','Reviewed 24db3b0241c1 §2, (3)–(6). Verified both directions, 2-adic columns and the symbol conventions.');
+INSERT INTO "reviews" VALUES(1150,'B6.25','hostile-referee','passed','Independent AI referee /root/referee_placements (GPT-6, fresh context)','2026-12-12','Reviewed 24db3b0241c1 §3 and §4, (7)–(9). Verified cyclicity, dyadic normalization, signs at split and ramified primes, and the prescribed-lift criterion.');
+INSERT INTO "reviews" VALUES(1151,'B6.26','hostile-referee','passed','Independent AI referee /root/referee_placements (GPT-6, fresh context)','2026-12-12','Reviewed 24db3b0241c1 §4, (10)–(11). Verified exact sequence and fibers with both dyadic possibilities.');
+INSERT INTO "reviews" VALUES(1152,'B6.27','hostile-referee','passed','Independent AI referee /root/referee_placements (GPT-6, fresh context)','2026-12-12','Reviewed 24db3b0241c1 §5, (12)–(14). Verified the equivalence on projected patterns for admissible bits. The correcting word can vary with the point. Normality and the initial unramified twist are explicit.');
+INSERT INTO "reviews" VALUES(1153,'B6.28','hostile-referee','passed','Independent AI referee /root/referee_placements (GPT-6, fresh context)','2026-12-12','Reviewed 24db3b0241c1 §6, three separating examples. Checked all signs and roots in the separating examples at 48, 40 and 22.');
+INSERT INTO "reviews" VALUES(1154,'B6.30','hostile-referee','passed','Independent AI referee /root/referee_placements (GPT-6, fresh context)','2026-12-12','Reviewed 24db3b0241c1 §8, first part. Checked the restricted cochains and distinguished definability from vanishing.');
+INSERT INTO "reviews" VALUES(1155,'B5.66','hostile-referee','passed','Independent AI referee /root/referee_placements (GPT-6, fresh context)','2026-12-12','Reviewed 24db3b0241c1 §8, last part. Checked the conditional Bach–Sorenson input and the discriminant including the dyadic bound.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -8661,4 +8731,43 @@ INSERT INTO "sources" VALUES(3339,'B5.63','conversation','PRO integration (OpenA
 INSERT INTO "sources" VALUES(3340,'B5.64','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-compressed-conics.md','§5, factorial consequence',1);
 INSERT INTO "sources" VALUES(3341,'B5.65','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-compressed-conics.md','§§6–7',1);
 INSERT INTO "sources" VALUES(3342,'B5.65','script','python3 -I -B -O scripts/modular/ramified_depth.py','4 through 736 with the third method through 54. See compressed-conics §7',1);
+INSERT INTO "sources" VALUES(3343,'B6.13','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§1, L1',1);
+INSERT INTO "sources" VALUES(3344,'B6.13','paper','A. Sutherland (2013), MIT 18.782 Introduction to Arithmetic Geometry, Lecture 10. https://math.mit.edu/classes/18.782/2013fa/LectureNotes10.pdf','Theorem 10.9, Corollary 10.10, Theorem 10.11, pp. 3–4',1);
+INSERT INTO "sources" VALUES(3345,'B6.13','paper','B. Poonen (2006), Lectures on rational points on curves, MIT draft. https://math.mit.edu/~poonen/papers/curves.pdf','Theorem 2.7.1 and Definition 2.7.2, pp. 35–36',1);
+INSERT INTO "sources" VALUES(3346,'B6.13','paper','J. S. Milne (2020), Class Field Theory v4.03, author notes. https://www.jmilne.org/math/CourseNotes/CFT.pdf','Chapter V §§3 and 5, V.5.3–5.5',1);
+INSERT INTO "sources" VALUES(3347,'B6.14','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§2, L2–4',1);
+INSERT INTO "sources" VALUES(3348,'B6.15','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','Experiment A',1);
+INSERT INTO "sources" VALUES(3349,'B6.15','script','python3 -I scripts/review/pro_sources.py --commands then the PRO-05 replay in docs/research/2026-12-12-pro-sources.md (pro05_sieve.py)','Experiment A, log-05-01',1);
+INSERT INTO "sources" VALUES(3350,'B6.16','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§§3.1–2, L5–6',1);
+INSERT INTO "sources" VALUES(3351,'B6.16','paper','Gene S. Kopp and Jeffrey C. Lagarias (2025), Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4, 1–65. DOI 10.2140/ent.2025.4.1. https://arxiv.org/abs/2212.09177v3','Theorems 1.2–3, §6 Theorem 6.5 (6.1), retaining both real places',1);
+INSERT INTO "sources" VALUES(3352,'B6.17','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§§3.5–6, L13–14',1);
+INSERT INTO "sources" VALUES(3353,'B6.17','paper','B. Poonen (2006), Lectures on rational points on curves, MIT draft. https://math.mit.edu/~poonen/papers/curves.pdf','Theorem 2.7.1 and Definition 2.7.2, pp. 35–36',1);
+INSERT INTO "sources" VALUES(3354,'B6.17','paper','Gene S. Kopp and Jeffrey C. Lagarias (2025), Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4, 1–65. DOI 10.2140/ent.2025.4.1. https://arxiv.org/abs/2212.09177v3','Theorems 1.2–3, §6 Theorem 6.5 (6.1), retaining both real places',1);
+INSERT INTO "sources" VALUES(3355,'B6.18','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§§3.3–4, L7–8, (16)–(18)',1);
+INSERT INTO "sources" VALUES(3356,'B6.19','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§§3.7–8, L15–16 and Experiments D–E',1);
+INSERT INTO "sources" VALUES(3357,'B6.19','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','Theorems 2.1, 3.1, §4 including Lemma 4.2, Corollary 7.4 and Proposition 7.10',1);
+INSERT INTO "sources" VALUES(3358,'B6.19','paper','J. S. Milne (2020), Class Field Theory v4.03, author notes. https://www.jmilne.org/math/CourseNotes/CFT.pdf','Chapter V §§3 and 5, V.5.3–5.5',1);
+INSERT INTO "sources" VALUES(3359,'B6.20','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§3.9 L17 and §3.10',1);
+INSERT INTO "sources" VALUES(3360,'B6.20','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','Theorems 2.1, 3.1, §4 including Lemma 4.2, Corollary 7.4 and Proposition 7.10',1);
+INSERT INTO "sources" VALUES(3361,'B6.21','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§§4.1–2, L9–10',1);
+INSERT INTO "sources" VALUES(3362,'B6.21','paper','B. Poonen (2006), Lectures on rational points on curves, MIT draft. https://math.mit.edu/~poonen/papers/curves.pdf','Theorem 2.7.1 and Definition 2.7.2, pp. 35–36',1);
+INSERT INTO "sources" VALUES(3363,'B6.22','conversation','PRO-05 (ChatGPT, 2026-12-12). docs/research/2026-12-12-pro-05-higher-reciprocity.md','§§4.3–4, L11–12 and Experiment B',1);
+INSERT INTO "sources" VALUES(3364,'B6.22','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','Theorems 2.1, 3.1, §4 including Lemma 4.2, Corollary 7.4 and Proposition 7.10',1);
+INSERT INTO "sources" VALUES(3365,'B6.22','paper','Y. Harpaz and O. Wittenberg (2023), The Massey vanishing conjecture for number fields, Duke Math. J. 172, 1–41. https://arxiv.org/abs/1904.06512','Theorem 1.3, Corollary 2.3 and Remark 2.4',1);
+INSERT INTO "sources" VALUES(3366,'B6.23','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§1',1);
+INSERT INTO "sources" VALUES(3367,'B6.24','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§2, (3)–(6)',1);
+INSERT INTO "sources" VALUES(3368,'B6.24','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','Theorems 2.1, 3.1, §4 including Lemma 4.2, Corollary 7.4 and Proposition 7.10',1);
+INSERT INTO "sources" VALUES(3369,'B6.24','paper','J. S. Milne (2020), Class Field Theory v4.03, author notes. https://www.jmilne.org/math/CourseNotes/CFT.pdf','Chapter V §§3 and 5, V.5.3–5.5',1);
+INSERT INTO "sources" VALUES(3370,'B6.25','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§3 and §4, (7)–(9)',1);
+INSERT INTO "sources" VALUES(3371,'B6.25','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','Theorems 2.1, 3.1, §4 including Lemma 4.2, Corollary 7.4 and Proposition 7.10',1);
+INSERT INTO "sources" VALUES(3372,'B6.25','paper','J. S. Milne (2020), Class Field Theory v4.03, author notes. https://www.jmilne.org/math/CourseNotes/CFT.pdf','Chapter V §§3 and 5, V.5.3–5.5',1);
+INSERT INTO "sources" VALUES(3373,'B6.26','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§4, (10)–(11)',1);
+INSERT INTO "sources" VALUES(3374,'B6.27','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§5, (12)–(14)',1);
+INSERT INTO "sources" VALUES(3375,'B6.27','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','Theorems 2.1, 3.1, §4 including Lemma 4.2, Corollary 7.4 and Proposition 7.10',1);
+INSERT INTO "sources" VALUES(3376,'B6.28','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§6, three separating examples',1);
+INSERT INTO "sources" VALUES(3377,'B6.29','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§7',1);
+INSERT INTO "sources" VALUES(3378,'B6.29','script','python3 -I -B -O scripts/modular/quartic_placements.py','Quartic placements §7. Search through rotations 1 to 32. Exact comparison of placement patterns.',1);
+INSERT INTO "sources" VALUES(3379,'B6.30','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§8, first part',1);
+INSERT INTO "sources" VALUES(3380,'B5.66','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-quartic-placements.md','§8, last part',1);
+INSERT INTO "sources" VALUES(3381,'B5.66','paper','Eric Bach and Jonathan Sorenson, Explicit bounds for primes in residue classes, Mathematics of Computation 65 (1996), 1717–1735. DOI 10.1090/S0025-5718-96-00763-6.','Section 2, p. 1720, equations (2.2)–(2.3); Theorem 5.1, p. 1729 (PDF page 13).',1);
 COMMIT;

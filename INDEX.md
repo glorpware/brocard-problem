@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 355 |
 | published | 17 |
-| derived | 803 |
-| computed | 213 |
+| derived | 820 |
+| computed | 215 |
 | heuristic | 595 |
 | conjecture | 16 |
 | refuted | 6 |
@@ -670,6 +670,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.63**](branches/B-compressed-conics.md) Exact depth threshold for the dyadic row on the true word (`derived`)
     - [**B5.64**](branches/B-compressed-conics.md) The actual ramified relation must pass at two without any size test (`derived`)
     - [**B5.65**](branches/B-compressed-conics.md) Comparing the words, order heights and depths through 736 (`computed`)
+    - [**B5.66**](branches/B-quartic-placements.md) A smaller conditional height for an eligible rejecting prime (`derived`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
@@ -683,6 +684,24 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B6.10**](branches/B-growing-characters.md) Oscillation at exactly half the logarithm (`derived`)
     - [**B6.11**](branches/B-growing-characters.md) A conditional obstruction for each prime-power order (`derived`)
     - [**B6.12**](branches/B-growing-characters.md) Many exceptional exponents above the threshold, conditionally (`derived`)
+    - [**B6.13**](branches/B-pro-characters.md) Exact local meaning of a quadratic placement (`derived`)
+    - [**B6.14**](branches/B-pro-characters.md) The elementary quartic rows and a soluble conic at 22 (`derived`)
+    - [**B6.15**](branches/B-pro-characters.md) Comparison of the selected fourth power rows through fifty (`computed`)
+    - [**B6.16**](branches/B-pro-characters.md) Narrow principality and the two possible upper classes (`derived`)
+    - [**B6.17**](branches/B-pro-characters.md) What all quadratic class characters detect (`derived`)
+    - [**B6.18**](branches/B-pro-characters.md) A quadratic survivor at forty with no positive integral point (`derived`)
+    - [**B6.19**](branches/B-pro-characters.md) An octic character evaluated without an octic polynomial (`derived`)
+    - [**B6.20**](branches/B-pro-characters.md) Exact depth in the narrow group at forty (`derived`)
+    - [**B6.21**](branches/B-pro-characters.md) Automatic dihedral lifting on the rational baseline (`derived`)
+    - [**B6.22**](branches/B-pro-characters.md) Choice of defining system and auxiliary slot (`derived`)
+    - [**B6.23**](branches/B-quartic-placements.md) Exact product at the support and outside it (`derived`)
+    - [**B6.24**](branches/B-quartic-placements.md) All locally admissible upper classes in one imaginary group (`derived`)
+    - [**B6.25**](branches/B-quartic-placements.md) A prescribed square root of the imaginary character (`derived`)
+    - [**B6.26**](branches/B-quartic-placements.md) Exact lift counts and the extra column at two (`derived`)
+    - [**B6.27**](branches/B-quartic-placements.md) Translating the imaginary lift into a real norm test (`derived`)
+    - [**B6.28**](branches/B-quartic-placements.md) An ordered allocation passing every local fourth power test (`derived`)
+    - [**B6.29**](branches/B-quartic-placements.md) The correcting word at 2 through 736 (`computed`)
+    - [**B6.30**](branches/B-quartic-placements.md) Alternating triple and fourfold products with restricted ramification (`derived`)
   - [**B7**](branches/B-modular.md) Primes near 2n (`heuristic`)
     - [**B7.1**](branches/B-modular.md) Half-factorial identity (`formalized`) — Lean: `Brocard.HalfWilson.signed_half_factorial` (built)
     - [**B7.2**](branches/B-modular.md) Two exclusion families from shifted primes (`formalized`) — Lean: `Brocard.HalfWilson.shifted_prime_excludes` (built)
