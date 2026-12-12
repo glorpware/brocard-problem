@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 607 |
+| derived | 613 |
 | computed | 199 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -195,6 +195,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A7.20**](branches/A-factorial-signs.md) The two large tails and local conditioning (`derived`)
     - [**A7.21**](branches/A-method-limits.md) Cancellation over integer arguments by entropy (`derived`)
     - [**A7.22**](branches/A-method-limits.md) Progressions, squarefree arguments and the prime obstruction (`derived`)
+    - [**A7.23**](branches/A-residue-extremes.md) Separation for individual floors (`derived`)
+    - [**A7.24**](branches/A-residue-extremes.md) Separation for groups and an entropy lower bound (`derived`)
+    - [**A7.25**](branches/A-residue-extremes.md) Small primes and moving Fourier parameters (`derived`)
+    - [**A7.26**](branches/A-residue-extremes.md) A simultaneous dyadic estimate (`derived`)
+    - [**A7.27**](branches/A-residue-extremes.md) Only the two ends matter in the limit (`derived`)
+    - [**A7.28**](branches/A-residue-extremes.md) The sharp sampled discrepancy and its law (`derived`)
   - [**A8**](branches/A-arithmetic.md) Powers and square classes next to a solution (`heuristic`)
     - [**A8.1**](branches/A-arithmetic.md) Three successive integers (`formalized`) — Lean: `Brocard.QuarticDepth.three_valuations` (built)
     - [**A8.2**](branches/A-arithmetic.md) Odd exponents go to an endpoint (`formalized`) — Lean: `Brocard.QuarticDepth.odd_block_on_neighbor` (built)
