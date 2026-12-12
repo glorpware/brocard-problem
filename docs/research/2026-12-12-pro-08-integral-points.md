@@ -2,9 +2,38 @@
 
 ## 1. Main result and status
 
-**The Brocard–Ramanujan classification is not proved in this manuscript.** No additional solution is found. The main unconditional result is a quantified obstruction to several specific fixed-object arguments. A single fixed Fermat curve does carry distinct lifts of all hypothetical Brown solutions, but the fields of definition necessarily acquire ramification at new primes. Keeping the ground field fixed instead forces the canonical descent parameters to change. These assertions are proved below, rather than inferred from the absence of an applicable theorem.
+**The Brocard–Ramanujan classification is not proved in this manuscript.** No additional solution is found. The strongest unconditional result identifies the intrinsic arithmetic variation of the canonical Fermat twists: their Jacobian conductors grow at an explicit rate, and for each even exponent at least four, distinct Brown indices give distinct abstract curves over $\mathbf Q$. All of these curves nevertheless have the same geometric moduli point. A separate local normal form shows why this conductor growth alone cannot produce a contradiction.
 
-All statements newly assembled here are **AI candidate deductions pending independent mathematical review**. Independent AI checks are reported in Section 12; they are not human review or formal verification. No priority claim is made. Published theorems and pre-existing repository claims are identified separately.
+All statements newly assembled here are **AI candidate deductions pending independent mathematical review**. Independent AI checks are reported in Sections 12 and 18; they are not human review or formal verification. No priority claim is made. Published theorems and pre-existing repository claims are identified separately.
+
+### Strongest statement after continuation — PRO-08-L7–L9
+
+Fix an integer $r\ge3$. At any positive solution $n!+1=m^2$ with $n\ge4$, put $a=(m-1)/2$ and write $a=Ax^r$, $a+1=By^r$ with positive $r$-th-power-free $A,B$. Let
+\[
+C_{A,B}: BY^r-AX^r=Z^r,\qquad
+\mathcal A_{A,B}=\operatorname{Jac}(C_{A,B}),\qquad e_p=v_p(n!/4).
+\]
+For every prime $p\nmid r$, the exponent of $p$ in its conductor is exactly
+\[
+\boxed{f_p(\mathcal A_{A,B})
+ =(r-2)\bigl(r-\gcd(r,e_p)\bigr).}
+\]
+The exponents at $p\mid r$ admit an explicit bound depending only on $r$. In particular, for $r=4$ and along any unbounded hypothetical sequence of Brown indices,
+\[
+\boxed{\frac{\log\operatorname{cond}(\mathcal A_{A,B})}{n}
+ \longrightarrow5\log2+\frac{\pi}{2}.}
+\]
+If a Brown-associated Jacobian belongs to a supplied fixed finite list of $\mathbf Q$-isogeny classes, then $n<2M$, where $M$ is the largest of $2$, the primes dividing $r$, and the conductor primes of the supplied list.
+
+For even $r\ge4$, the map from Brown indices to abstract $\mathbf Q$-isomorphism classes of $C_{A,B}$ is injective. For odd $r\ge5$ each such class receives at most two Brown indices. However, the map to coarse geometric moduli is constant: all the curves are Fermat forms.
+
+These facts do not exclude an individual large Brown index. For every $n\ge4$ there is a global curve
+\[
+D_{n!/4}:Y^r-\frac{n!}{4}X^r=Z^r
+\]
+with a rational boundary point. Above an explicit threshold depending only on $r$—already $n\ge8$ when $r=4$—its Jacobian has exactly the full conductor that a hypothetical Brown diagonal curve would have. Thus global realizability of that conductor profile is automatic; the required nonboundary point and its factorial origin remain the missing conditions.
+
+Sections 14–16 give complete proofs, an independent quartic decomposition, explicit wild bounds, and the precise scope of this failure. Sections 1–13 establish the underlying point-field, rank, cover, and small-support results. Section 17 identifies the proposed uniform quartic height bound with a power-free-parts question and proves the necessary restriction $C\ge7/6$ on its coefficient. None of these deductions assumes abc, GRH, a rank conjecture, or an announced theorem.
 
 ### PRO-08-L1 — Quantified obstruction for the canonical power descent
 
@@ -41,7 +70,7 @@ with $A,B$ positive $r$-th-power-free integers and $x,y$ positive integers. Then
    \log(AB)=n\log r+o(n).
    \tag{1.2}
    \]
-   Thus any fixed finite list of canonical coefficient pairs gives an explicit finite interval to check. The pairs are parameters for **marked diagonal covers**, not an assertion about all abstract curve isomorphism classes.
+   Thus any fixed finite list of canonical coefficient pairs gives an explicit finite interval to check. This part concerns the parameters of marked diagonal covers. The separate abstract-isomorphism and intrinsic-conductor arguments in Sections 14–15 strengthen it beyond that marked setting.
 
 2. **The same fixed geometric curve is available, with necessarily varying arithmetic.** The point
    \[
@@ -452,7 +481,7 @@ Apart from finitely many slopes, this polynomial has degree $r-1$ and nonzero co
 
 The canonical classes $[a]$, $[a+1]$ in $\mathbf Q^\times/(\mathbf Q^\times)^r$ have representatives $A,B$. Their product contains every terminal prime. These **marked Kummer descent data** cannot lie in a finite list along an infinite Brown sequence. At even $r$, (3.3) makes the product injective on Brown indices.
 
-Unbounded coefficients alone would not prove infinitely many abstract isomorphism classes: all conics with a rational point are rational, and genus-one or higher-genus equations may admit non-obvious changes of variables. The intrinsic ramification statement (1.5) avoids that ambiguity for the explicit fixed-cover lifting construction. Nothing here rules out a different, as yet undiscovered geometric encoding with better arithmetic properties.
+Unbounded coefficients alone would not prove infinitely many abstract isomorphism classes: all conics with a rational point are rational, and genus-one or higher-genus equations may admit non-obvious changes of variables. The intrinsic ramification statement (1.5) avoids that ambiguity for the explicit fixed-cover lifting construction. The continuation now resolves the abstract-curve issue for these canonical descents: PRO-08-L7 proves escape from any finite list of Jacobian isogeny classes for $r\ge3$, and PRO-08-L8 classifies the abstract $\mathbf Q$-forms for $r\ge4$. All their geometric moduli points still coincide. Nothing here rules out a different geometric encoding with better arithmetic properties.
 
 ## 5. Covers, orbifolds, and the precise scope of the obstruction
 
@@ -713,7 +742,7 @@ with a quantified eventual interpretation. The purpose of (8.1) here is an eleme
 | Construction | Fixed geometric data | Point map and distinctness | Arithmetic parameter that still varies | First unsupported step in a finiteness argument |
 |---|---|---|---|---|
 | $U=\mathbf P^1-\{0,1,\infty\}$ | Curve and three boundary points; genus zero | $n\mapsto a/(a+1)$, injective | $S_n$, height, multiplicative rank | Treating an infinite union of fixed-$S$ finite sets as finite |
-| Marked diagonal descent $C_{A,B}$ | Degree $r$, genus $g_r$, geometric signature $(r,r,r)$ | $[x:y:1]$; $u=A x^r/(B y^r)$ | $A,B$, possible bad primes in $rAB$, Jacobian rank not bounded here | Asserting a finite twist list or a uniform height bound |
+| Canonical diagonal descent $C_{A,B}$ | Degree $r$, genus $g_r$, geometric signature $(r,r,r)$; one geometric moduli point | $[x:y:1]$; $u=A x^r/(B y^r)$; abstract $\mathbf Q$-classes injective for even $r\ge4$ | Intrinsic Jacobian conductor grows by (14.4); rank not bounded here | Supplying a uniform height bound or another restriction across infinitely many arithmetic forms |
 | Fixed Fermat curve $C_r$ | Curve over $\mathbf Q$, bad reduction contained in $p\mid r$, map degree $r^2$ | (1.3), distinct because $u$ is distinct | Point fields of degree at most $r^2$, with root discriminant growing exponentially in $n$ | Replacing a fixed number field by a degree bound |
 | Fixed triangle cover or standard hyperbolic orbifold | Branch points and ramification indices or weights | Specialization above $u$ | Forced terminal-prime ramification, or an exceptional prime set that must grow | Assuming the necessary local multiplicities hold outside one fixed set |
 | Fixed elliptic moduli $j$-line | A fixed genus-zero moduli curve | (7.3), strictly increasing | Conductor $\exp(\vartheta(n))$, discriminant of factorial size | Using fixed-good-reduction finiteness with unbounded bad primes |
@@ -861,7 +890,7 @@ The statuses in this table are **observed registry labels**, not verification re
 | [E3.1–E3.2](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/E-factorial-conductors.md) | `derived` | Factorial $j$-invariant and exact conductor/minimal discriminants | Brown specialization reconstructed to display the growing moduli invariant |
 | [R4.6–R4.8](https://github.com/glorpware/brocard-problem/blob/d3214ab3cca2a42008a472f947825ba8df06fa7b/branches/R-factor-support.md) | `derived` | Exact block capacity and asymptotic per-factor support bounds | Related to the simpler effective bound (8.1); the finite two-prime classification is fully reproduced here |
 
-The principal additions assembled for PRO-08 are the marked-cover interpretation, the allocation-independent discriminant formulas, the explicit distinction between bounded degree and a fixed field, and a restricted class of rational-map and orbifold obstructions. Their combination does not establish that every geometric approach must fail.
+The initial PRO-08 additions are the marked-cover interpretation, allocation-independent discriminant formulas, fixed-field distinction, and restricted rational-map and orbifold obstructions. The continuation adds the intrinsic Jacobian conductor, exact abstract twist classification, a globally realizable conductor control, and the height-bound comparison in Sections 14–17. Their combination does not establish that every geometric approach must fail.
 
 ## 11. Reproducible experiments
 
@@ -1193,7 +1222,7 @@ No large Brown search beyond $60$ was run; the $1000$ endpoint is a residual-ker
 ### 12.1 Objections that were tested
 
 1. **“The curve is fixed, so Faltings finishes.”** It does not: the point fields vary. Equations (1.5) and (4.6) prove this quantitatively, and (4.8) gives infinitely many bounded-degree points even without factorials.
-2. **“The exponent and genus are fixed, so only finitely many twists matter.”** The canonical products grow by (1.1)–(1.2); at even exponents they are injective on Brown indices. An abstract curve-isomorphism assertion would need further proof, which is not substituted for the marked-cover statement.
+2. **“The exponent and genus are fixed, so only finitely many twists matter.”** The canonical products grow by (1.1)–(1.2); at even exponents they are injective on Brown indices. The necessary additional abstract-curve argument is now supplied by PRO-08-L8; PRO-08-L7 independently proves escape from finite Jacobian isogeny lists.
 3. **“A uniform bound on points per curve bounds the number of Brown indices.”** It still permits one point per curve. Equation (9.1) is a real uniform theorem, but has the wrong conclusion for that inference.
 4. **“One can compress the units into finite rank.”** The triangular valuation matrix proves rank growth, rather than merely assuming it from the growing ambient group.
 5. **“Every nontrivial cover rejects terminal primes.”** The cover (5.2) is a counterexample to that scope. Both relevant cusps must be ramified, or an equivalent hypothesis must be supplied.
@@ -1212,7 +1241,7 @@ Three independent mathematical subtasks were used: covers and specialization; un
 | Two residual-exponent methods, $n=4..1000,r=2..6$ | Agreed on all 4,985 cases |
 | Boundary permutations and stated negative controls | Passed in exact arithmetic |
 | Supplementary 15 field-discriminant examples | Passed with one SymPy algorithm; not called cross-checked |
-| Source blocks extracted from the finished manuscript | Both replayed with exit status 0; outputs matched the embedded output exactly |
+| Source blocks extracted from the finished manuscript | All four replayed with exit status 0; outputs matched the embedded output exactly; continuation details in Section 18 |
 | Manuscript structure | No unfilled placeholders or invalid control characters; inline/display delimiters and equation labels checked |
 | Referenced repository source and SQL status reads | Completed at the pinned base |
 | `python3 -I scripts/check.py` | Not run: the shell clone lacked authentication, so the connected GitHub integration was used; no full checkout with project tooling was available |
@@ -1225,9 +1254,9 @@ Three independent mathematical subtasks were used: covers and specialization; un
 
 The main objection is substantive: these results eliminate only specified reductions. They do not supply a contradiction at an arbitrary large Brown index, and a different arithmetic construction might evade every restriction stated here. In particular, a one-sided cover, a construction using varying factorial subproducts, or a new exact arithmetic relation is outside the strongest no-go assertions. It would be incorrect to conclude that geometry cannot solve Brocard.
 
-The next concrete mathematical test is (H4), preferably first on the canonical factorial twists and with an explicit proposed height bound. A useful counterexample would refute that proposed bound; a proof would give finiteness, and effective constants would produce a finite residual classification problem. The terminal-prime valuation-one obstruction and the exact discriminant formula should be used to audit any alternative fixed-cover proposal before invoking a finiteness theorem.
+The continuation tests (H4) in Section 17: it identifies the existing power-free-parts question, explains why a verified effective Thue bound is too weak, and constructs a family forcing $C\ge7/6$. The next concrete target is the factorial-product restriction in Section 17.3. A proof with effective constants would leave a finite residual classification problem. The terminal-prime obstruction and intrinsic conductor should audit alternative fixed-object proposals before a finiteness theorem is invoked.
 
-The intended handoff is solely this manuscript at the path and branch listed in Section 10. No official claim identifier, database row, digest, shared index, or Lean registration is proposed as already integrated. The initial authorized commit preserves the research completed before continuation; verified remote hashes are reported in the continuation and final handoff. The integrator should independently review PRO-08-L1–L6 and the proposed scope of (H4), then decide which pieces merit registration.
+The intended handoff is solely this manuscript at the path and branch listed in Section 10. No official claim identifier, database row, digest, shared index, or Lean registration is proposed as already integrated. The initial authorized commit preserves the research completed before continuation; verified remote hashes are reported in the continuation and final handoff. The integrator should independently review PRO-08-L1–L10 and the proposed scope of (H4), then decide which pieces merit registration.
 
 ## 13. References and access status
 
@@ -1249,3 +1278,819 @@ References below give the theorem or section actually used. All web access was o
 - **Faltings source status.** Gerd Faltings (1983), *Endlichkeitssätze für abelsche Varietäten über Zahlkörpern*, **Inventiones Mathematicae 73**, 349–366, [DOI: 10.1007/BF01388432](https://doi.org/10.1007/BF01388432). The publisher metadata was opened; the original full proof was not obtained. The precise fixed-number-field finiteness statement used in the audit was checked in [DG95, p. 513] and [DGH21, Introduction]. No effective bound is attributed to it.
 
 The failed access to Tate's original algorithm article in one subtask is not used as verified evidence. No unverified external lead supplies a premise of PRO-08-L1–L6.
+
+## 14. Continuation: an intrinsic conductor on the diagonal curves
+
+The initial progress commit preserved Sections 1–13. The continuation addresses the strongest unresolved qualification in that version: unbounded coefficients of marked covers do not, by themselves, distinguish abstract curves. The following conductor calculation is intrinsic to their Jacobians. Section 15 separately proves exact arithmetic isomorphism classification of the canonical curves. These are unconditional AI candidate deductions, pending independent mathematical review.
+
+### PRO-08-L7 — Exact tame conductor and effective escape from finite isogeny lists
+
+Fix an integer $r\ge3$. For positive coprime integers $A,B$, let
+\[
+C_{A,B}:\quad BY^r-AX^r=Z^r,\qquad
+\mathcal A_{A,B}=\operatorname{Jac}(C_{A,B}),\qquad
+g_r=\frac{(r-1)(r-2)}2.
+\]
+The coefficient pair in this statement need not be power-free. Let $\mathcal N_{A,B}$ be the conductor of $\mathcal A_{A,B}$ over $\mathbf Q$, and write $f_p(\mathcal A_{A,B})=v_p(\mathcal N_{A,B})$. Then, for every prime $p\nmid r$,
+\[
+\boxed{f_p(\mathcal A_{A,B})
+ =(r-2)\bigl(r-\gcd(r,v_p(AB))\bigr).}
+\tag{14.1}
+\]
+Here $\gcd(r,0)=r$. In particular the conductor exponent is zero at $p\nmid rAB$.
+
+For a Brown index and its canonical coefficients, put $e_p=v_p(n!/4)$ as before. Since $v_p(AB)\equiv e_p\pmod r$, formula (14.1) becomes
+\[
+f_p(\mathcal A_{A,B})
+ =(r-2)\bigl(r-\gcd(r,e_p)\bigr),\qquad p\nmid r.
+\tag{14.2}
+\]
+Thus the tame conductor is independent of which neighbor receives the prime block.
+
+For an explicit error at the remaining primes define
+\[
+d_p(g)=\left\lfloor\frac{2g}{p-1}\right\rfloor,\qquad
+\lambda_p\left(\sum_i c_i p^i\right)=\sum_i i c_i p^i
+\quad(0\le c_i<p),
+\]
+\[
+B_p(g)=2g+p\,d_p(g)+(p-1)\lambda_p(d_p(g)),\qquad
+E_r=\sum_{p\mid r}B_p(g_r)\log p.
+\]
+Then every Brown-associated pair satisfies
+\[
+\boxed{\left|\log\mathcal N_{A,B}-(r-2)\log J_r(n)\right|\le E_r.}
+\tag{14.3}
+\]
+Consequently, along any unbounded hypothetical sequence of Brown indices,
+\[
+\boxed{\frac{\log\mathcal N_{A,B}}n\longrightarrow(r-2)\kappa_r>0.}
+\tag{14.4}
+\]
+The fixed exponent $r$ fixes both the dimension and the leading constant; the arithmetic conductor still grows.
+
+There is an effective finite-list consequence. Given finitely many abelian varieties $\mathcal A_1,\ldots,\mathcal A_t$ over $\mathbf Q$, with conductors $N_1,\ldots,N_t$, set
+\[
+M=\max\bigl(\{2\}\cup\{p\text{ prime}:p\mid rN_1\cdots N_t\}\bigr).
+\]
+If $\mathcal A_{A,B}$ at a Brown index is $\mathbf Q$-isogenous to one of this list, then
+\[
+\boxed{n<2M.}
+\tag{14.5}
+\]
+Thus infinitely many Brown indices would force infinitely many $\mathbf Q$-isogeny classes of the associated Jacobians, and hence infinitely many abstract $\mathbf Q$-isomorphism classes of curves. This statement alone does not assert pairwise distinction for all indices; Section 15 supplies that stronger conclusion for even $r\ge4$.
+
+### 14.1 Proof of the exact tame formula
+
+Fix $p\nmid r$ and an auxiliary prime $\ell\nmid pr$. Work first over the maximal unramified extension of $\mathbf Q_p$. Hensel's lemma gives $r$-th roots of every unit and all $r$-th roots of unity there. Extracting roots of the coefficients identifies the curve with the standard Fermat curve
+\[
+F_r:\quad x^r+y^r=1.
+\]
+This curve has smooth proper reduction in characteristic $p$. If $p\mid A$, coprimality makes $B$ a unit. Write $s=v_p(A)$, $d=\gcd(r,s)$ and $q=r/d$. Under the identification, the image of inertia is the cyclic subgroup $H$ of order $q$ acting by scaling $x$. One may take a generator $x\mapsto\zeta_r^s x$, up to inversion. The case $p\mid B$ is symmetric. If $p\nmid AB$, inertia acts trivially.
+
+This action is tame, since $q\mid r$ and $p\nmid r$. The Swan conductor is zero. The quotient by $H$ has function field
+\[
+w^d=1-y^r,\qquad w=x^q.
+\]
+Its degree-$d$ map to the $y$-line is totally ramified at the $r$ distinct roots of $1-y^r$ and unramified at infinity, since $d\mid r$. For $d=1$ the same assertion means the identity map of a rational curve. Riemann–Hurwitz gives
+\[
+2g(F_r/H)-2=-2d+r(d-1),\qquad
+g(F_r/H)=\frac{(d-1)(r-2)}2.
+\tag{14.6}
+\]
+
+Smooth proper base change and the quotient-cohomology identification give
+\[
+H^1_{\mathrm{\acute et}}(F_r,\mathbf Q_\ell)^H
+ \simeq H^1_{\mathrm{\acute et}}(F_r/H,\mathbf Q_\ell).
+\]
+The identification for arbitrary smooth projective curves is stated in [DD18, Theorem 3.1(2), (4)]; the tame conductor framework is [BK94, equation (6.1)] and [BW17, Theorem 2.4 and Corollary 2.6]. The latter paper's initial genus-at-least-two setup is not used to cover $r=3$: the general Artin-conductor definition and [DD18] suffice in that genus-one case.
+
+The codimension of inertia invariants is therefore
+\[
+\begin{aligned}
+f_p(\mathcal A_{A,B})
+ &=2g_r-2g(F_r/H)\\
+ &=(r-1)(r-2)-(d-1)(r-2)\\
+ &=(r-2)(r-d).
+\end{aligned}
+\]
+This proves (14.1). For canonical coefficients, the exponents of $A,B$ at $p$ are zero except possibly for one, whose value is the residue of $e_p$ modulo $r$. This proves (14.2). □
+
+There is a separate differential check of (14.6). On the Fermat curve a basis of regular differentials is
+\[
+x^i y^j\frac{dx}{r y^{r-1}},
+\qquad i,j\ge0,\quad i+j\le r-3.
+\]
+Invariance under $H$ requires $q\mid i+1$. Counting gives
+\[
+\sum_{k=1}^{d-1}(r-1-qk)=\frac{(d-1)(r-2)}2.
+\]
+For $q=1$ a final zero summand may be included. This checks the same quotient genus without reusing the ramification count.
+
+### 14.2 Wild primes, discriminants, and effectiveness
+
+Brumer–Kramer [BK94, Theorem 6.2, p. 243] proves $f_p(\mathcal A)\le B_p(g)$ for every $g$-dimensional abelian variety over $\mathbf Q_p$. It does not require the potentially good reduction assertion used at tame primes. Since
+\[
+0\le (r-2)\bigl(r-\gcd(r,e_p)\bigr)\le2g_r\le B_p(g_r),
+\]
+the discrepancy at $p\mid r$ has absolute value at most $B_p(g_r)$. Summing proves (14.3). The established limit for $\log J_r(n)/n$ proves (14.4). This is an unconditional asymptotic; it supplies no asserted numerical onset.
+
+There is an elementary independent reason for a bounded wild error. For $h=2v_p(r)+1$, Hensel's lemma implies
+\[
+1+p^h\mathbf Z_p\subset(\mathbf Q_p^\times)^r.
+\]
+The group $\mathbf Q_p^\times/(\mathbf Q_p^\times)^r$ consequently has representatives
+\[
+p^s c,\qquad 0\le s<r,\quad 1\le c<p^h,\quad p\nmid c.
+\]
+There are finitely many local coefficient classes and hence finitely many local diagonal curves for fixed $p,r$. This proves boundedness without a conductor algorithm; [BK94] makes the bound explicit.
+
+To prove (14.5), suppose $n\ge2M$. Bertrand's postulate gives $n/2<p\le n$. Then $p>M$, $p\nmid rN_1\cdots N_t$, and $e_p=1$. Equation (14.2) gives
+\[
+f_p(\mathcal A_{A,B})=(r-1)(r-2)=2g_r>0,
+\]
+contradicting invariance of the conductor under $\mathbf Q$-isogeny. This is an effective restriction on a single possible solution relative to a supplied finite list; no ineffective finiteness theorem has been converted into a numerical threshold.
+
+The existing field-discriminant calculation has an intrinsic counterpart:
+\[
+f_p(\mathcal A_{A,B})=(r-2)v_p(D_{L_n}),\qquad p\nmid r.
+\tag{14.7}
+\]
+At $p\mid r$, both integer exponents have bounds depending only on $r$. It follows that
+\[
+\frac{\mathcal N_{A,B}}{|D_{L_n}|^{r-2}}
+\]
+lies in a fixed finite set of positive rational numbers supported on primes dividing $r$. These are two manifestations of the same tame inertia, for a degree-$r$ point field and for a fixed-dimensional Jacobian.
+
+### 14.3 Independent quartic proof through three elliptic factors
+
+For $r=4$ the Jacobian has dimension three. The following explicit construction independently recovers the tame exponents:
+\[
+\mathcal A_{A,B}\sim_{\mathbf Q}
+E_1\times E_2\times E_3,
+\]
+\[
+\begin{aligned}
+E_1&:\ v^2=u^3+4A^2B\,u,\\
+E_2&:\ v^2=u^3-4AB^2\,u,\\
+E_3&:\ v^2=u^3+4AB\,u.
+\end{aligned}
+\tag{14.8}
+\]
+The symbol $\sim_{\mathbf Q}$ denotes isogeny over $\mathbf Q$.
+
+Here is a direct proof that also fixes the signs. Write $E_c:v^2=u^3+cu$ and work on $By^4-Ax^4=1$. The maps
+\[
+\begin{aligned}
+\psi_1(x,y)&=(AB\,y^2,\ A^2B\,x^2y)\in E_{-A^2B},\\
+\psi_2(x,y)&=(AB\,x^2,\ AB^2\,xy^2)\in E_{AB^2},\\
+\psi_3(x,y)&=(-Ax^2/y^2,\ -Ax/y^3)\in E_{-AB}
+\end{aligned}
+\tag{14.9}
+\]
+satisfy the indicated equations by direct substitution and extend to morphisms of smooth projective curves. Put $\Omega=dx/(By^3)$. The three regular forms $\Omega,x\Omega,y\Omega$ are a basis on the smooth plane quartic. Using $By^3\,dy=Ax^3\,dx$ gives
+\[
+\psi_1^*\frac{du}{2v}=x\Omega,\qquad
+\psi_2^*\frac{du}{2v}=y\Omega,\qquad
+\psi_3^*\frac{du}{2v}=\Omega.
+\]
+The induced homomorphism from the Jacobian to the product of these three elliptic curves is an isogeny: its pullback on regular differentials is an isomorphism. The homomorphism on degree-zero Picard varieties does not require choosing a rational point on $C_{A,B}$.
+
+Finally the explicit $2$-isogeny
+\[
+E_c\longrightarrow E_{-4c},\qquad
+(u,v)\longmapsto
+\left(u+\frac cu,\ v\left(1-\frac c{u^2}\right)\right)
+\tag{14.10}
+\]
+gives precisely (14.8). Thus no general binary-quartic invariant formula is required for this proof.
+
+At any odd prime, $E_c$ has conductor exponent
+\[
+f_p(E_c)=
+\begin{cases}
+0,&4\mid v_p(c),\\
+2,&4\nmid v_p(c).
+\end{cases}
+\tag{14.11}
+\]
+Indeed, after unramified extraction of the unit part, adjoining a fourth root of $c$ identifies $E_c$ with $v^2=u^3+u$, which has good reduction at every odd prime. The inertia order is $4/\gcd(4,v_p(c))$. Its nontrivial actions, of order two or four, have no invariant vectors on the two-dimensional rational Tate module. They are tame, including at $p=3$, proving (14.11).
+
+If $p\mid A$, the coefficient valuations of the three intermediate elliptic curves are $2e,e,e$, where $e=v_p(AB)$; if $p\mid B$, they are $e,2e,e$. Additivity under products and isogeny invariance now give
+\[
+f_p(\mathcal A_{A,B})=
+\begin{cases}
+6,&e\text{ odd},\\
+4,&e\equiv2\pmod4,\\
+0,&e\equiv0\pmod4,
+\end{cases}
+\qquad p\ne2.
+\tag{14.12}
+\]
+This agrees with (14.1).
+
+At $2$, [BK94] gives $B_2(1)=8$ for each elliptic factor, hence $0\le f_2(\mathcal A_{A,B})\le24$. This improves the direct dimension-three bound $B_2(3)=28$. Therefore
+\[
+\boxed{\left|\log\mathcal N_{A,B}-2\log J_4(n)\right|\le24\log2,}
+\]
+\[
+\boxed{\frac{\log\mathcal N_{A,B}}n
+ \longrightarrow5\log2+\frac{\pi}{2}}
+\tag{14.13}
+\]
+along an unbounded Brown sequence. In particular
+\[
+\prod_{n/2<p\le n}p^6\mid\mathcal N_{A,B}.
+\]
+Every such terminal prime is odd for $n\ge4$.
+
+Coprimality is essential to the product-only formula: if a prime divides both coefficients with valuations $1,1$, the three elliptic valuations are $3,3,2$, giving conductor exponent six at an odd prime. Substituting $v_p(AB)=2$ into the coprime formula would incorrectly give four. Section 18 includes this negative control, together with two independent point-count methods. The general proof and the elliptic proof are the mathematical justification; finite point counts alone do not prove an isogeny or compute a conductor.
+
+
+## 15. Canonical arithmetic twists are distinguished as abstract curves
+
+### PRO-08-L8 — Exact $\mathbf Q$-isomorphism classification
+
+Fix $r\ge4$. For positive coprime $r$-th-power-free integers $A,B,A',B'$:
+\[
+\boxed{
+C_{A,B}\simeq_{\mathbf Q}C_{A',B'}
+\iff
+\begin{cases}
+(A,B)=(A',B'),&r\text{ even},\\
+\{A,B\}=\{A',B'\},&r\text{ odd}.
+\end{cases}}
+\tag{15.1}
+\]
+These are isomorphisms of abstract smooth projective curves; preservation of the displayed map to $U$ is not assumed.
+
+**Proof.** Over $\overline{\mathbf Q}$, diagonal coordinate scalings identify both curves with the Fermat curve. Its full automorphism group for $r\ge4$ consists of monomial projectivities, with group $(\mu_r)^2\rtimes S_3$; see [BDR16, generators on p. 135 and Theorem 3.1 on pp. 136–137]. Therefore any abstract isomorphism between the two diagonal curves is itself a monomial projectivity.
+
+If the isomorphism is defined over $\mathbf Q$, that projectivity has a rational matrix up to scalar. To see the descent explicitly, its Galois conjugates restrict to the same map on the curve. A nonidentity projectivity cannot fix a nonlinear irreducible plane curve pointwise: its fixed locus is a union of proper projective eigenspaces. Thus the projectivity is unique. Normalize one nonzero entry to one; all entry ratios are Galois invariant and rational.
+
+The coefficient vectors are $(-A,B,-1)$ and $(-A',B',-1)$. A monomial projectivity permutes the entries, multiplies them by rational $r$-th powers, and permits a common nonzero scalar. For any prime $p\mid AB$, the valuation vector modulo $r$ has exactly one nonzero entry, say $e$. If that entry were moved to the target $Z$-coefficient, normalization of that coefficient to $-1$ would subtract $e$ from every entry. Both remaining entries would then be nonzero modulo $r$. This contradicts $\gcd(A',B')=1$.
+
+Hence a source coefficient moved into the normalized target $Z$-position must have absolute value one. This includes the cases $A=1$, $B=1$, or $A=B=1$; no nonunit hypothesis is hidden.
+
+When $r$ is even, rational $r$-th powers are positive. Each coefficient vector has exactly one positive and two negative entries. The common scalar must be positive, and the unique positive coordinate $Y$ must be preserved. Only $X$ and $Z$ can be exchanged. If $A>1$ the valuation argument forbids the exchange; if $A=1$ it changes no parameter. The remaining positive coefficient ratios are rational $r$-th powers, so uniqueness of positive power-free representatives gives $A'=A$ and $B'=B$.
+
+When $r$ is odd, signs are themselves rational $r$-th powers. The unit coefficient forced into the target $Z$-position leaves the two positive canonical classes $A,B$ in either order. Thus $\{A',B'\}=\{A,B\}$. Conversely the interchange is realized by $[X:Y:Z]\mapsto[Y:X:-Z]$; substituting into the target form multiplies the source form by $-1$. This proves (15.1). □
+
+Combining (15.1) with PRO-08-L2 gives:
+
+- For every even $r\ge4$, the assignment from a Brown index $n\ge4$ to the abstract $\mathbf Q$-isomorphism class of its canonical $C_{A,B}$ is injective.
+- For odd $r\ge5$, any such abstract class can contain points arising from at most two Brown indices, because its product $AB=R_r(n)$ is fixed.
+
+The conductor argument did not require the automorphism classification and works already for $r=3$. The isomorphism argument does not require a conductor calculation. They give complementary checks on the distinction between changing equations and changing arithmetic objects.
+
+### 15.1 The coarse moduli map really does collapse
+
+Every $C_{A,B}$ for this fixed $r$ is isomorphic to the Fermat curve over $\overline{\mathbf Q}$. Consequently its point in the coarse moduli space of genus-$g_r$ curves is the same single geometric point. The associated geometric Jacobians likewise have one fixed geometric isomorphism class.
+
+There is no conflict with (14.4) or (15.1): conductors and $\mathbf Q$-forms record descent arithmetic that coarse geometric moduli forgets. Thus this proposal gives a precise failure of the requested noncollapse condition. Passing to the coarse moduli variety loses all the variation. Retaining arithmetic forms in the moduli stack retains a growing conductor and an unbounded twist set. No theorem bounding the number of geometric moduli points can by itself bound these forms.
+
+This rejects that specific coarse-moduli encoding. It does not reject every possible moduli construction with additional arithmetic marking.
+
+## 16. A local normal form and a limit of conductor-only arguments
+
+### PRO-08-L9 — Allocation disappears locally at all sufficiently deep primes
+
+Let $r\ge2$, $a\ge1$, $b=a+1$, and $N=ab$. The canonical curve $C_{A,B}$ is globally $\mathbf Q$-isomorphic to
+\[
+C_{a,b}:\quad bY^r-aX^r=Z^r
+\]
+via the map $C_{a,b}\to C_{A,B}$ given by $[X:Y:Z]\mapsto[xX:yY:Z]$ when $a=Ax^r$ and $b=By^r$. If a prime $p$ satisfies
+\[
+v_p(N)>2v_p(r),
+\tag{16.1}
+\]
+then
+\[
+\boxed{C_{A,B}/\mathbf Q_p\simeq D_N/\mathbf Q_p,\qquad
+D_N:\ Y^r-NX^r=Z^r.}
+\tag{16.2}
+\]
+
+**Proof.** Exactly one neighbor is divisible by $p$. If $p\mid a$, apply Hensel's lemma at one to $T^r-b$. Its value has valuation $v_p(a)=v_p(N)>2v_p(r)$, so there is $t\in\mathbf Q_p^\times$ with $t^r=b$. The substitution
+\[
+X'=X/t,\qquad Y'=tY
+\]
+changes $bY^r-aX^r$ into $Y'^r-NX'^r$.
+
+If $p\mid b$, Hensel's lemma instead gives $s^r=-a=1-b$. Set
+\[
+X'=Y/s,\qquad Y'=sX.
+\]
+Then $Y'^r-NX'^r=-aX^r+bY^r$ because $s^r=-a$. This proves (16.2), including its sign. □
+
+At every prime $p\nmid r$ dividing $N$, condition (16.1) is automatic. For fixed $r$, define $n_r$ to be the least integer $n\ge4$ such that
+\[
+v_p(n!/4)>2v_p(r)\quad\text{for every }p\mid r.
+\tag{16.3}
+\]
+Legendre's formula proves existence, monotonic persistence, and effective computability of $n_r$. One explicit sufficient bound is
+\[
+n_r\le
+\max\left(\{4\}\cup
+\{\,p(2v_p(r)+1+2\mathbf1_{p=2}):p\mid r\,\}\right),
+\tag{16.4}
+\]
+since already the first summand $\lfloor n/p\rfloor$ of the factorial valuation suffices. For $r=4$, the exact condition holds from $n_4=8$ onward, since $v_2(8!/4)=5>4$.
+
+It follows that, at a Brown index $n\ge n_r$,
+\[
+\boxed{\operatorname{cond}(\mathcal A_{A,B})
+ =\operatorname{cond}(\operatorname{Jac}D_{n!/4}).}
+\tag{16.5}
+\]
+Indeed, at primes dividing $rN$ the required local isomorphisms hold; at the remaining primes both curves have smooth reduction. No local isomorphism at those remaining good primes is asserted. For $r=2$ both Jacobians are zero-dimensional; the substantive conductor consequence is for $r\ge3$.
+
+For the quartic family this proves that the complete conductor, including its $2$-part, is determined by $n$ once $n\ge8$, independently of the block allocation. At $2$, the local Jacobian is isogenous to
+\[
+E_{-N^2}\times E_N\times E_{-N}.
+\]
+An exact table for that $2$-part has not been computed here. The bound $24$ is sufficient for (14.13), and no numerical conductor values are claimed from it.
+
+### 16.1 A globally realizable negative control for every index
+
+For every integer $n\ge4$, whether Brown or not, the smooth global curve
+\[
+D_{n!/4}:\quad Y^r-\frac{n!}{4}X^r=Z^r
+\]
+exists over $\mathbf Q$ and has the rational point $[0:1:1]$. For every $n\ge n_r$, its Jacobian realizes exactly the full conductor profile that (16.5) would require of a hypothetical Brown diagonal curve.
+
+Therefore a contradiction based solely on the nonexistence of a global Jacobian with that conductor profile cannot eliminate any $n\ge n_r$: the displayed curve already supplies one. This is a precise failure statement for a proposed use of the conductor, not a denial that conductor information can help when combined with additional conditions.
+
+The rational point displayed here is a boundary point, since $X=0$. It is not the required positive affine Brown point $[x:y:1]$ with all coordinates nonzero. Moreover (16.5) asserts equality of conductors, not a global $\mathbf Q$-isomorphism $C_{A,B}\simeq D_N$. The nonboundary point and its exact factorial origin are the remaining arithmetic conditions. All the conductor growth in Section 14 is compatible with their being absent.
+
+## 17. The proposed quartic height bound in the existing literature
+
+### PRO-08-L10 — Exact reformulation of (H4) and a necessary exponent
+
+For every integer $h\ge2$, define
+\[
+A(h)=\operatorname{fr}_4(h-1),\qquad
+B(h)=\operatorname{fr}_4(h),\qquad
+D(h)=A(h)B(h),\qquad
+\lambda(h)=\max(A(h),B(h)).
+\]
+The canonical decomposition gives positive integers $x,y$ with
+$B(h)y^4-A(h)x^4=1$. Conversely every positive solution in (H4) is obtained this way with $h=By^4$. Thus (H4) is exactly the assertion that some constants $C,K>0$ satisfy
+\[
+\log h\le C\log(2D(h))+K\qquad(h\ge2).
+\tag{17.1}
+\]
+It is equivalent to the existence of constants $c,\delta>0$ with
+\[
+\lambda(h)\ge c h^\delta\qquad(h\ge2).
+\tag{17.2}
+\]
+
+**Proof of equivalence.** Since $\lambda\le D\le\lambda^2$, (17.1) implies
+$D\ge \tfrac12\exp(-K/C)h^{1/C}$ and therefore
+$\lambda\ge2^{-1/2}\exp(-K/(2C))h^{1/(2C)}$.
+Conversely (17.2) and $D\ge\lambda$ give
+$\log h\le\delta^{-1}\log D-\delta^{-1}\log c$; increasing the constant term puts this in the form (17.1). □
+
+This identifies the proposed uniformity as a power-free-parts question already studied explicitly by de Weger and van de Woestijne [DW99]: their $\lambda_{2,4}(h)$ is exactly $\lambda(h)$. Their Theorem 1.3 gives an effective bound of logarithmic size,
+\[
+\lambda(h)>c_0(\log h)^{1/7}
+\]
+for an effectively computable positive constant. It does not give (17.2). The later survey [ST16, §6] discusses related logarithmic estimates. These inspected sources do not justify (H4); this manuscript makes no claim that the 1999 estimate is the strongest result available as of December 2026.
+
+### 17.1 Why a verified effective Thue bound has the wrong size here
+
+The exact bound reproduced as [DW99, Lemma 3.1, p. 393] from [BG96, Theorem 3] has the following form. If an irreducible integral binary form $F$ of degree $k\ge3$ has coefficient height at most $H_c\ge3$, and $F(x,y)=b$ with $|b|\le B_0$, $B_0\ge3$, then
+\[
+\max(|x|,|y|)
+ <\exp\left(c_4(k)H_c^{\,2k-2}
+       (\log H_c)^{\,2k-1}\log B_0\right),
+\]
+\[
+c_4(k)=3^{3(k+9)}k^{18(k+1)}.
+\tag{17.3}
+\]
+The original [BG96] full text was not obtained; the exact theorem form used here was read in the primary paper [DW99]. No stronger version is silently imported.
+
+At a Brown point the quartic form $BY^4-AX^4$ is irreducible: a terminal prime has valuation $+1$ or $-1$ in $A/B$, so the appropriate binomial or its reciprocal is Eisenstein over $\mathbf Q_p$. Taking $k=4$, $B_0=3$, and $H_c=\max(3,A,B)$ gives the explicit consequence
+\[
+\log(a+1)
+ <\log H_c+
+ 4\cdot3^{39}4^{90}\,H_c^6(\log H_c)^7\log3.
+\tag{17.4}
+\]
+Since $AB\ge3$ and $\sqrt{AB}\le H_c\le AB$, the right side of (17.4) itself is exponentially large in $n$: its logarithm lies between $(3\log4+o(1))n$ and $(6\log4+o(1))n$. In contrast, the logarithmic height to be bounded is only $\frac12n\log n+O(n)$. This verified effective theorem is therefore far too weak to produce a contradiction. It illustrates the quantitative difference between effective solvability of each supplied equation and useful uniformity in its coefficients.
+
+### 17.2 A polynomial family that constrains the constant
+
+For integers $t\ge2$, put
+\[
+A_0(t)=20t^3-70t^2+84t-35,\qquad
+B_0(t)=20t^3+10t^2+4t+1.
+\]
+Direct polynomial multiplication gives
+\[
+\boxed{B_0(t)(t-1)^4-A_0(t)t^4=1.}
+\tag{17.5}
+\]
+Both coefficients are positive: for example
+$A_0(t)=20(t-2)^3+50(t-2)^2+44(t-2)+13$.
+Any common prime divisor would divide the left side of (17.5), so
+$\gcd(A_0(t),B_0(t))=1$.
+
+Set $h=A_0(t)t^4+1=B_0(t)(t-1)^4$. Extracting fourth powers from the two coefficients gives the canonical values $A(h),B(h)$, and
+\[
+D(h)\le A_0(t)B_0(t)\sim400t^6,\qquad
+h\sim20t^7.
+\]
+If (17.1) held with a fixed $C,K$, division by $\log t$ and passage to the limit would give
+\[
+\boxed{C\ge\frac76.}
+\tag{17.6}
+\]
+This argument uses an upper bound on the canonical product, so it remains valid even when a coefficient has a large fourth-power divisor. It neither assumes the coefficients are always fourth-power-free nor infers an asymptotic lower bound for their residual parts.
+
+The identity is an explicit instance of the polynomial Chinese-remainder construction discussed in [DW99, §2]; no priority is claimed. At $t=100$ the exact values are
+\[
+h=1930836500000001,\qquad
+A_0B_0=388105879154365.
+\]
+Thus even $h>2A_0B_0\ge2D(h)$, refuting the particular proposed constants $C=1,K=0$. More generally (17.6) refutes every fixed $C<7/6$, regardless of $K$. It does not refute (H4) with larger constants.
+
+The polynomial identity and its values are checked by two independent exact methods in Section 18. Canonical factorization in that supplementary script uses one trial-division method; no claim of independent factorization verification is needed for either the identity or the inequality $h>2A_0B_0$.
+
+### 17.3 The next targeted lemma after this comparison
+
+The broad (H4) statement would prove Brocard finiteness, but it is a substantial uniform power-free-parts assertion. A weaker sufficient target should impose the factorial residue profile. One precise candidate is:
+
+> There exist constants $C,K>0$ such that, for every integer $n\ge4$, every positive coprime fourth-power-free pair $A,B$ with $AB=\operatorname{fr}_4(n!/4)$, and every positive solution of $By^4-Ax^4=1$, one has $\log(By^4)\le Cn+K$.
+
+This is unproved and may itself be false. It is weaker in the needed direction than proving (H4) for all consecutive integers; at Brown points with sufficiently large $n$ it would contradict (2.4). A still narrower version may additionally require that the complete exponents of $Ax^4$ and $By^4$ are exactly the allocated factorial blocks. That last version is logically equivalent to Brown finiteness: it implies finiteness by (2.4), and a finite Brown set admits such constants. It should not be presented as an independent simplification of the original finiteness problem.
+
+The next finite test should search for solutions on a specified range of canonical products $R_4(n)$, compare their heights with proposed constants, and include the family (17.5) as a control family constructed without imposing that factorial-product restriction. No such exhaustive Thue search has been run here. In particular no guessed constant, numerical search ceiling, or ineffective theorem is promoted into a Brown-index cutoff.
+
+## 18. Continuation experiments, hostile review, and delivery record
+
+### 18.1 Exact quartic and elliptic point counts
+
+The complete program below uses only the Python standard library. The observed runtime was Python 3.12.16. Its full input is all coprime pairs $1\le A,B\le12$, together with $(35,36)$, and all odd primes $3\le p\le97$ not dividing $AB$. Thus there are 92 coefficient pairs. The known Brown quartic pairs $(2,3),(5,6),(35,36)$ and the non-Brown consecutive pair $(8,9)$ are included.
+
+Projective quartic counts are obtained independently by enumerating the affine chart and points at infinity, and by fourth-power residue histograms. Elliptic counts are obtained independently by enumerating affine pairs and by Euler-criterion character sums. Every decision is exact. The tested trace identity is
+\[
+\#C_{A,B}(\mathbf F_p)=
+\sum_{i=1}^3\#E_i(\mathbf F_p)-2(p+1).
+\]
+Changing the sign of the second elliptic coefficient and omitting points at infinity are deliberate negative controls. The valuation comparison checks $0\le e\le1000$ on both allocation sides, and separately demonstrates failure if a prime is shared between $A,B$.
+
+Save the following complete source as `pro08_quartic_checks.py` and run:
+
+```bash
+python3 -I pro08_quartic_checks.py > pro08_quartic_checks.out
+```
+
+```python
+#!/usr/bin/env python3
+"""Exact quartic-Jacobian controls for PRO-08; standard library only.
+
+Run: python3 -I pro08_quartic_checks.py > pro08_quartic_checks.out
+Range: all coprime 1 <= A,B <= 12, plus (35,36);
+all odd primes 3 <= p <= 97 with p not dividing A*B.
+These are finite-field point counts and valuation-weight identities.
+No conductor, rank, isogeny, or Brocard classification is computed.
+"""
+
+from collections import Counter
+from functools import lru_cache
+from math import gcd, isqrt
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def primes_through(n):
+    return [p for p in range(2, n + 1)
+            if all(p % d for d in range(2, isqrt(p) + 1))]
+
+
+@lru_cache(None)
+def curve_direct(p, A, B):
+    # Every projective point lies in Z=1, or Z=0,Y=1.
+    # The remaining coordinate point [1:0:0] is not on the curve.
+    fourths = [(x*x*x*x) % p for x in range(p)]
+    affine = sum((B*fourths[y] - A*fourths[x] - 1) % p == 0
+                 for x in range(p) for y in range(p))
+    infinity = sum((B - A*fourths[x]) % p == 0 for x in range(p))
+    return affine + infinity, affine, infinity
+
+
+@lru_cache(None)
+def curve_histogram(p, A, B):
+    # Independent count by multiplicities of fourth-power residues.
+    multiplicities = Counter(pow(t, 4, p) for t in range(p))
+    inverse_B = pow(B, -1, p)
+    affine = sum(count * multiplicities[
+        ((1 + A*r) * inverse_B) % p]
+        for r, count in multiplicities.items())
+    infinity = multiplicities[(B * pow(A, -1, p)) % p]
+    return affine + infinity
+
+
+@lru_cache(None)
+def elliptic_direct(p, c):
+    # The projective point at infinity contributes one.
+    return 1 + sum((v*v - u*u*u - c*u) % p == 0
+                   for u in range(p) for v in range(p))
+
+
+def quadratic_character(t, p):
+    if t % p == 0:
+        return 0
+    symbol = pow(t % p, (p-1)//2, p)
+    require(symbol in (1, p-1), 'Euler criterion returned a non-sign')
+    return 1 if symbol == 1 else -1
+
+
+@lru_cache(None)
+def elliptic_character(p, c):
+    return p + 1 + sum(quadratic_character(u**3 + c*u, p)
+                       for u in range(p))
+
+
+def main():
+    pairs = [(A, B) for A in range(1, 13) for B in range(1, 13)
+             if gcd(A, B) == 1] + [(35, 36)]
+    primes = [p for p in primes_through(97) if p != 2]
+    checked = 0
+    elliptic_checks = set()
+    wrong_sign_failures = 0
+    wrong_sign_first = None
+    missing_infinity_failures = 0
+    rows = []
+    for A, B in pairs:
+        for p in primes:
+            if A*B % p == 0:
+                continue
+            nc, naff, ninf = curve_direct(p, A % p, B % p)
+            require(nc == curve_histogram(p, A % p, B % p),
+                    f'quartic count disagreement: {A},{B},{p}')
+            c_source = (-A*A*B, A*B*B, -A*B)
+            c_target = (4*A*A*B, -4*A*B*B, 4*A*B)
+            source_counts = []
+            target_counts = []
+            for cs, ct in zip(c_source, c_target):
+                counts = []
+                for c in (cs, ct):
+                    c %= p
+                    ne = elliptic_direct(p, c)
+                    require(ne == elliptic_character(p, c),
+                            f'elliptic count disagreement: {p},{c}')
+                    elliptic_checks.add((p, c))
+                    counts.append(ne)
+                require(counts[0] == counts[1],
+                        f'two-isogeny count disagreement: {A},{B},{p}')
+                source_counts.append(counts[0])
+                target_counts.append(counts[1])
+            predicted = sum(target_counts) - 2*(p+1)
+            require(nc == predicted,
+                    f'Jacobian trace identity failed: {A},{B},{p}')
+            wrong_c = -c_target[1] % p
+            wrong_prediction = (target_counts[0]
+                                + elliptic_character(p, wrong_c)
+                                + target_counts[2] - 2*(p+1))
+            if wrong_prediction != nc:
+                wrong_sign_failures += 1
+                if wrong_sign_first is None:
+                    wrong_sign_first = (A, B, p, nc, wrong_prediction)
+            if naff != predicted:
+                missing_infinity_failures += 1
+            checked += 1
+            if (A, B) in ((2, 3), (5, 6), (35, 36), (8, 9)) and p in (11, 13, 17):
+                rows.append((A, B, p, nc, tuple(target_counts), ninf))
+    require(wrong_sign_failures > 0, 'wrong sign negative control was not detected')
+    require(missing_infinity_failures > 0, 'infinity negative control was not detected')
+    print('Coefficient pairs:', len(pairs), '(coprime A,B=1..12 plus (35,36))')
+    print('Prime range: odd p=3..97, p not dividing A*B')
+    print('Quartic projective counts, two methods:', checked, 'agreements')
+    print('Distinct elliptic counts, two methods:', len(elliptic_checks), 'agreements')
+    print('Product trace comparisons:', checked, 'passed')
+    print('Explicit two-isogeny count comparisons:', 3*checked, 'passed')
+    print('Sample rows (A,B,p,#C,(#E1,#E2,#E3),points_at_infinity):')
+    for row in rows:
+        print(row)
+    print('Wrong-sign negative control mismatches:', wrong_sign_failures)
+    print('First wrong-sign witness (A,B,p,actual,wrong):', wrong_sign_first)
+    print('Omitting infinity negative control mismatches:', missing_infinity_failures)
+
+    weight_checks = 0
+    for e in range(1001):
+        for side in (0, 1):
+            ea, eb = (e, 0) if side == 0 else (0, e)
+            valuations = (2*ea+eb, ea+2*eb, ea+eb)
+            elliptic_sum = sum(2 for v in valuations if v % 4)
+            predicted = 2*(4 - gcd(4, e))
+            require(elliptic_sum == predicted, 'valuation-weight identity')
+            weight_checks += 1
+    print('Valuation-weight identities e=0..1000, both sides:', weight_checks, 'passed')
+    noncoprime_sum = sum(2 for v in (3, 3, 2) if v % 4)
+    noncoprime_wrong = 2*(4-gcd(4, 2))
+    require(noncoprime_sum != noncoprime_wrong, 'coprimality negative control')
+    print('Shared-prime negative control ea=eb=1:', noncoprime_sum, '!=', noncoprime_wrong)
+    print('PASS: all exact point-count controls; no computed conductor claim')
+
+
+if __name__ == '__main__':
+    main()
+```
+
+Exact output, with exit status 0:
+
+```text
+Coefficient pairs: 92 (coprime A,B=1..12 plus (35,36))
+Prime range: odd p=3..97, p not dividing A*B
+Quartic projective counts, two methods: 2083 agreements
+Distinct elliptic counts, two methods: 1030 agreements
+Product trace comparisons: 2083 passed
+Explicit two-isogeny count comparisons: 6249 passed
+Sample rows (A,B,p,#C,(#E1,#E2,#E3),points_at_infinity):
+(2, 3, 11, 12, (12, 12, 12), 0)
+(2, 3, 13, 20, (20, 10, 18), 0)
+(2, 3, 17, 16, (26, 16, 10), 0)
+(5, 6, 11, 12, (12, 12, 12), 0)
+(5, 6, 13, 20, (10, 18, 20), 4)
+(5, 6, 17, 16, (26, 10, 16), 0)
+(8, 9, 11, 12, (12, 12, 12), 0)
+(8, 9, 13, 20, (20, 18, 10), 0)
+(8, 9, 17, 20, (20, 20, 16), 4)
+(35, 36, 11, 12, (12, 12, 12), 0)
+(35, 36, 13, 32, (20, 20, 20), 0)
+(35, 36, 17, 20, (20, 16, 20), 0)
+Wrong-sign negative control mismatches: 521
+First wrong-sign witness (A,B,p,actual,wrong): (1, 1, 5, 8, 12)
+Omitting infinity negative control mismatches: 787
+Valuation-weight identities e=0..1000, both sides: 2002 passed
+Shared-prime negative control ea=eb=1: 6 != 4
+PASS: all exact point-count controls; no computed conductor claim
+```
+
+The point counts and valuation sums are cross-checked as specified. They are not computations of conductors or Jacobian ranks, and agreement over these finite fields is not offered as a proof of the isogeny. That proof is (14.9)–(14.10).
+
+### 18.2 Exact polynomial-family and height controls
+
+The next program uses only the standard library, in Python 3.12.16. Its full range is $t=2,\ldots,100$. The two independent identity methods are coefficient-vector multiplication and direct integer evaluation of the separately written polynomial expressions. Since the difference has degree at most seven, eight distinct exact evaluations already provide an independent polynomial-identity certificate. All 99 values are checked.
+
+The canonical coefficients printed for the four sample values use one trial-division method. They are supplementary one-method calculations. The negative control also checks $h>2A_0B_0$ directly, so it does not depend on trusting that factorization. The asymptotic necessary condition $C\ge7/6$ is proved from polynomial degrees in Section 17, not estimated by floating point or extrapolated from samples.
+
+Save the complete source as `pro08_height_checks.py` and run:
+
+```bash
+python3 -I pro08_height_checks.py > pro08_height_checks.out
+```
+
+```python
+#!/usr/bin/env python3
+"""Exact PRO-08 quartic coefficient-height controls; standard library only."""
+from math import gcd
+
+def require(test, message):
+    if not test:
+        raise RuntimeError(message)
+
+def multiply(p, q):
+    out = [0] * (len(p) + len(q) - 1)
+    for i, a in enumerate(p):
+        for j, b in enumerate(q):
+            out[i+j] += a*b
+    return out
+
+def fourth_free(n):
+    answer, d = 1, 2
+    while d*d <= n:
+        e = 0
+        while n % d == 0:
+            e += 1
+            n //= d
+        answer *= d**(e % 4)
+        d += 1
+    if n > 1:
+        answer *= n
+    return answer
+
+# First exact method: polynomial coefficient multiplication.
+A_coeff = [-35, 84, -70, 20]
+B_coeff = [1, 4, 10, 20]
+u = multiply(B_coeff, [1, -4, 6, -4, 1])
+v = multiply(A_coeff, [0, 0, 0, 0, 1])
+difference = [a-b for a, b in zip(u, v)]
+require(difference == [1, 0, 0, 0, 0, 0, 0, 0], "polynomial identity")
+print("Coefficients of B(t)(t-1)^4-A(t)t^4:", difference)
+
+# Second independent method: direct integer expressions.
+# Degree <=7 plus eight distinct evaluations suffices to establish the identity.
+samples = (2, 3, 10, 100)
+checked = 0
+for t in range(2, 101):
+    A = 20*t**3 - 70*t**2 + 84*t - 35
+    B = 20*t**3 + 10*t**2 + 4*t + 1
+    a = A*t**4
+    require(A > 0 and B > 0, "positivity")
+    require(B*(t-1)**4-a == 1, "integer identity")
+    require(gcd(A, B) == 1, "coefficient coprimality")
+    Ac, Bc = fourth_free(A), fourth_free(B)
+    D = Ac*Bc
+    require(A % Ac == 0 and B % Bc == 0 and D <= A*B, "canonicalization")
+    checked += 1
+    if t in samples:
+        print(f"t={t} A0={A} B0={B} a+1={a+1} canonical_A={Ac} canonical_B={Bc} D={D}")
+    if t == 100:
+        require(a+1 > 2*A*B, "factorization-independent negative control failed")
+        require(a+1 > 2*D, "C=1,K=0 negative control failed")
+print("Integer identity and canonical-coefficient controls passed:", checked)
+print("Negative control: C=1,K=0 fails at t=100.")
+print("The necessary condition C>=7/6 is proved by degrees, not inferred from these samples.")
+```
+
+Exact output, with exit status 0:
+
+```text
+Coefficients of B(t)(t-1)^4-A(t)t^4: [1, 0, 0, 0, 0, 0, 0, 0]
+t=2 A0=13 B0=209 a+1=209 canonical_A=13 canonical_B=209 D=2717
+t=3 A0=127 B0=643 a+1=10288 canonical_A=127 canonical_B=643 D=81661
+t=10 A0=13805 B0=21041 a+1=138050001 canonical_A=13805 canonical_B=21041 D=290471005
+t=100 A0=19308365 B0=20100401 a+1=1930836500000001 canonical_A=19308365 canonical_B=20100401 D=388105879154365
+Integer identity and canonical-coefficient controls passed: 99
+Negative control: C=1,K=0 fails at t=100.
+The necessary condition C>=7/6 is proved by degrees, not inferred from these samples.
+```
+
+### 18.3 Hostile review of the strengthened conclusions
+
+The continuation was independently assigned to three AI subtasks: the general Jacobian conductor, the quartic decomposition and controls, and the height/isomorphism argument. The written proofs were returned for a second read-only audit. The principal author separately checked the coordinate substitutions, coefficient signs, differential pullbacks, and scope of the cited primary theorems. This is independent AI scrutiny, not independent human review.
+
+The main objections and their resolutions are:
+
+1. **Unbounded coefficients might describe one abstract curve.** Section 15 uses the full automorphism group and coprime canonical valuation vectors to classify the abstract $\mathbf Q$-forms. The even-exponent injectivity conclusion also needs PRO-08-L2. The conductor provides a separate, weaker infinite-isogeny-class conclusion.
+2. **The genus-one case might fall outside a cited theorem.** The proof for $r=3$ uses the general Artin conductor and quotient-cohomology identification. It does not import the genus restriction in [BW17].
+3. **Wild ramification might destroy the leading term.** The explicit fixed-dimensional bound [BK94] controls the finite set $p\mid r$. The quartic decomposition improves the error to $24\log2$. No exact wild conductor table is claimed.
+4. **Bad reduction might be an artifact of a plane model.** Equation (14.1) computes the intrinsic conductor of the Jacobian's rational Tate module. Terminal primes have positive intrinsic conductor, independently of the chosen equation.
+5. **A coarse moduli map might retain distinct arithmetic twists.** It does not: Section 15.1 proves that this family's geometric moduli image is a single point. Distinct arithmetic forms are not distinct geometric moduli points.
+6. **A locally specified conductor might be globally impossible.** The explicit $D_{n!/4}$ supplies a global curve with the required full conductor profile for all $n\ge n_r$. The missing property is the required nonboundary point with the exact factorial origin.
+7. **An effective Thue theorem might already imply (H4).** The verified bound (17.4) has quantitatively unsuitable coefficient dependence. The cited power-free-parts theorem is logarithmic, while (H4) is equivalent to a polynomial lower bound.
+8. **The polynomial family might refute every uniform height bound.** It only forces $C\ge7/6$ and refutes specified smaller constants. It gives no contradiction to the existence of some larger $C,K$.
+9. **Finite-field agreement might prove the arithmetic theorem.** It checks signs and formulas only. The conductor and isogeny assertions have separate proofs; the scripts make no such inference.
+
+The strongest objection left is unchanged in substance: none of these results forbids an arbitrary large Brown index. The exact conductor profile is globally realizable, and a single nonboundary rational point on each of infinitely many twists remains compatible with every finiteness theorem used here. The next targeted lemma and the precise unrun experiment are in Section 17.3.
+
+### 18.4 Actual checks and the authorized two-stage delivery
+
+The owner authorized an initial progress commit and push, continued research, then a final commit, push, and pull request, using the attribution identifier `gpt-6-astra-pro`. The integration first verified that the exact new branch was absent and that the observed live main equaled the pinned base. The complete base tree contained 3,577 entries, without truncation; the specified report path was absent.
+
+The initial checkpoint and its remote branch were read back:
+
+| Item | Verified value |
+|---|---|
+| Pinned base and observed live main | `d3214ab3cca2a42008a472f947825ba8df06fa7b` |
+| Initial checkpoint commit | `afe088adf87f925916312bcaa7ce32bf051427cf` |
+| Initial checkpoint's sole parent | `d3214ab3cca2a42008a472f947825ba8df06fa7b` |
+| Initial checkpoint tree | `0e076b44f4fc286d39610ed2dedd5368289fb11b` |
+| Initial report blob | `61627b20ae2c9fe6f209f52c49b1afdda9fbfa7f` |
+| Remote branch | `research/pro-08-integral-points` |
+| Only changed tracked path against the base | `docs/research/2026-12-12-pro-08-integral-points.md` |
+
+The initial commit's parent, tree, complete changed-path scope, and remote reference were checked through the GitHub integration. The local Git blob hash matched the remote blob. The integration recorded the owner as `glorpware <glorpware@proton.me>`; the pinned base records `glorpy <glorpware@proton.me>`. The owner email is the same. No Git identity setting was changed. The required model trailer used the explicitly supplied identifier. No shared claim, digest, index, database, or Lean registration was edited.
+
+The shell clone failed because authenticated shell credentials were unavailable. No local Git checkout, local commit, or shell push is claimed. Remote commit objects and the branch reference were written through the authorized integration. The continuation is prepared for the same branch with the initial checkpoint as parent; the final verified commit and pull-request identifiers are reported in the delivery handoff.
+
+| Check | Actual outcome |
+|---|---|
+| Original factorial/block and field-discriminant programs | Replayed after restoration; exact output agreement; the 15 field examples remain one software method |
+| New quartic program | Exit 0; 2,083 quartic cases and 1,030 distinct elliptic counts agreed between independent methods |
+| New trace and $2$-isogeny count controls | 2,083 and 6,249 passed |
+| New negative controls | Wrong sign detected 521 times; omitted infinity detected 787 times; shared-prime formula deliberately fails |
+| New valuation comparison | All 2,002 identities passed |
+| New polynomial program | Exit 0; coefficient identity and all 99 integer evaluations passed; stated height-bound counterexample passed |
+| Code extraction from the complete revised manuscript | All four Python blocks replayed; outputs matched their embedded outputs exactly |
+| Conductor computation in arithmetic software | Not run; the formulas have proofs, rather than software conductor evidence |
+| Exhaustive Thue search for the new factorial-restricted target | Not run |
+| Full project checker and owner-workspace checker | Unavailable without the full authenticated checkout/owner workspace |
+| Lean source, pinned build, and axiom audit | No Lean source supplied; no build or axiom audit run; no formal-verification claim |
+
+Section 10's reference and registry comparison remains applicable. The continuation reread the pinned SQL dump and compared the already identified conductor and geometric context. No absence of a matching search term is treated as evidence of priority. Repository E3 concerns a Frey elliptic family with varying $j$ and semistable conductor; Sections 14–16 concern Jacobians of geometrically fixed Fermat twists, whose conductor exponents depend on the complete factorial residues modulo $r$.
+
+The deliverable remains one self-contained Markdown manuscript, including every script and observed output. Official claim identifiers, database entries, digests, shared indexes, Lean registration, and independent mathematical approval remain for the integrator.
+
+## 19. Additional primary references for the continuation
+
+All access described here occurred on 2026-12-12. Published results are distinct from the manuscript's new candidate deductions.
+
+- **[BK94]** Armand Brumer and Kenneth Kramer (1994), *The conductor of an abelian variety*, **Compositio Mathematica 92(2)**, 227–248. [Original PDF](https://www.numdam.org/article/CM_1994__92_2_227_0.pdf). **Theorem 6.2 and equation (6.1), p. 243; the digit function on p. 227; additivity in §2.** Opened and the theorem/digit definition visually checked against rendered original pages. The general bound contains the base field's absolute ramification index; here the base is $\mathbf Q_p$, so that index is one.
+- **[DD18]** Tim Dokchitser and Vladimir Dokchitser (2018), *Quotients of hyperelliptic curves and Étale cohomology*, **Quarterly Journal of Mathematics 69(2)**, 747–768. [DOI: 10.1093/qmath/hax053](https://doi.org/10.1093/qmath/hax053). [Author accepted manuscript](https://research-information.bris.ac.uk/ws/portalfiles/portal/135388661/hq3.pdf). **§3, Theorem 3.1(2), (4), author-manuscript printed p. 10**, opened. That section treats arbitrary nonsingular projective curves, despite the title.
+- **[BW17]** Irene I. Bouw and Stefan Wewers (2017), *Computing L-functions and semistable reduction of superelliptic curves*, **Glasgow Mathematical Journal 59**, 77–108. [DOI: 10.1017/S0017089516000057](https://doi.org/10.1017/S0017089516000057). [arXiv:1211.4459](https://arxiv.org/abs/1211.4459). **Theorem 2.4 and Corollary 2.6, published pp. 83–84, author-PDF pp. 7–8**, opened. Its initial genus-at-least-two setup is respected.
+- **[BDR16]** Marby Bolaños Ortiz, Maribel Díaz and Martha Romero Rojas (2016), *The group of automorphisms of the Fermat curve*, **Revista Integración 34(2)**, 133–138. [DOI: 10.18273/revint.v34n2-2016002](https://doi.org/10.18273/revint.v34n2-2016002). [Full PDF](https://dialnet.unirioja.es/descarga/articulo/5752623.pdf). **Monomial generators, p. 135; Theorem 3.1, pp. 136–137**, opened, for every $r\ge4$ in characteristic zero. The earlier original is Pavlos Tzermias (1995), *The group of automorphisms of the Fermat curve*, **Journal of Number Theory 53**, 173–178, [DOI: 10.1006/jnth.1995.1085](https://doi.org/10.1006/jnth.1995.1085). That original full text was inaccessible; the directly inspected independent primary proof [BDR16] supplies the premise.
+- **[DW99]** B. M. M. de Weger and C. E. van de Woestijne (1999), *On the power-free parts of consecutive integers*, **Acta Arithmetica 90(4)**, 387–395. [DOI: 10.4064/aa-90-4-387-395](https://doi.org/10.4064/aa-90-4-387-395). [Author-hosted original PDF](https://deweger.net/papers/%5B31%5DvdWdW-PowFree-ActaArith%5B1999%5D.pdf). **Definition (1), p. 387; Theorem 1.3, p. 388; polynomial construction in §2; Lemma 3.1, p. 393**, opened.
+- **[BG96]** Yann Bugeaud and Kálmán Győry (1996), *Bounds for the solutions of Thue–Mahler equations and norm form equations*, **Acta Arithmetica 74(3)**, 273–292. [DOI: 10.4064/aa-74-3-273-292](https://doi.org/10.4064/aa-74-3-273-292). **Theorem 3**, in the exact form reproduced by [DW99, Lemma 3.1, p. 393]. Publisher metadata was verified; the attempted original PDF was inaccessible. Direct inspection of the original proof is not claimed.
+- **[ST16]** Tarlok N. Shorey and Rob Tijdeman (2016), *Arithmetic properties of blocks of consecutive integers*, [arXiv:1612.05438](https://arxiv.org/abs/1612.05438). **§6, pp. 7–8 of the opened author PDF; §8 for the conditional abc discussion.** Used as a later comparison, not as evidence that no stronger theorem can exist.
+
+No GRH, announced theorem, uniform Vojta statement, ordinary abc, or conjectural height estimate is an input to PRO-08-L7–L10. The uniform bound (H4), its factorial-restricted successor, and the full Brocard classification remain unproved here.
