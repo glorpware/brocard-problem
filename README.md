@@ -5,6 +5,7 @@ positive integer pairs satisfying $n!+1=m^2$? Call such an $n$ a **Brown
 index**. We can bound how often these indices occur. We still cannot rule
 out a fourth one or prove unconditionally that there are only finitely many.
 
+[Review of PRO-01 through PRO-10](docs/research/2026-12-12-pro-integration.md) ·
 [Pairs, consecutive products and prime witnesses](docs/research/2026-12-12-complementary.md) ·
 [Overnight research report](docs/research/2026-12-12-overnight.md) ·
 [Claim index](INDEX.md) · [Results by topic](docs/research-results.md) ·
@@ -59,10 +60,10 @@ out a fourth one or prove unconditionally that there are only finitely many.
 A [comparison of 17 fields](docs/research/2026-12-11-field-survey.md)
 identified three ways to test a single index. [Shifted squareclasses](branches/R-shifted-factorial-rank.md)
 have few independent relations at a Brown root. [Alternating groups](branches/V-character-size.md)
-force large traces at mixed orders. [Quadratic orders](branches/B-order-ranks.md)
-give a sufficient exclusion test using a binary matrix and a size inequality.
-The last test works on every index from 737 to 16,384 by two independent
-computations. A proof covering all larger indices is missing.
+force large traces at mixed orders. [Quadratic orders](branches/B-placement-comparison.md)
+require one specific nontrivial squareclass to pass all the stated quadratic tests.
+This removes the earlier size hypothesis. Two computations find no such
+survivor from 728 through 32,768. A proof for all larger indices is missing.
 
 Balance and many small congruences alone still admit [exponentially many
 false assignments](docs/research/2026-12-11-joint-local.md). Checking
@@ -71,7 +72,7 @@ assignments for any target. The target relevant to Brocard already allows
 at most two, and one is always the empty assignment.
 
 [Proofs, checks and limitations](docs/research/2026-12-12-evidence.md) ·
-[Next experiments](docs/research/2026-12-12-overnight.md#6-next-session-in-priority-order)
+[Current priorities](docs/research/2026-12-12-pro-integration.md#priorities-after-review)
 
 The [complementary investigations](docs/research/2026-12-12-complementary.md)
 settle the odd-part valuation formula H3.37 for every length divisible by
@@ -91,6 +92,7 @@ at a prescribed index.
 | Through 100,000 | [P4](branches/P-problem.md) proves the exact pairs in Lean. |
 | 100,001–110,142 | [R3.55](docs/research/R3-final-closeout.md) gives an independent interval certificate. |
 | 4–1,000,000 | [U3.9](branches/U-correlated-prime-witnesses.md) supplies 999,994 exclusions. Two verifiers agree. Only 4, 5 and 7 remain. |
+| Powers of two, $2^3$ through $2^{128}$ | [V5.80](docs/research/2026-12-12-field-supplement.md) gives a prime nonresidue witness for each of 126 indices. This is a sparse family. |
 | Through $10^9$ | [P2.1](branches/P-problem.md) records Berndt and Galway’s published search. The project has not rerun it. |
 | Through $10^{15}$ | [P2](branches/P-problem.md) is a reported search. P2.2 reproduces a wrong rejection by one modular test in an archived revision. Another prime rules out that specific index. The full range remains unverified here. |
 | $10^{15}+1$ through $10^{15}+100{,}000{,}000$ | [P2.3](ai/P2.3.md) excludes every index. Two methods agree on each first rejecting prime above its block. This separate interval includes the first 40,000 checks of [I5.1](ai/I5.1.md) and [A8.75](branches/A8-cubic-gap-deepening.md). It leaves the preceding gap open. |
@@ -104,10 +106,10 @@ explains four equivalent ways to exclude an individual index.
 
 | Active question | Current progress | Missing step |
 | --- | --- | --- |
-| Can a split of $n!/4$ have gap one? | [T4](branches/T-simultaneous-smooth-depth.md) handles up to five supporting primes in a relaxed problem. [T6](branches/T-moving-prime-smooth-support.md) bounds support when the prescribed prime varies. | Control growing support while retaining both the required powers and the unit gap. |
+| Can a split of $n!/4$ have gap one? | With P2.1, [B8.55–56](branches/B-neighbor-support.md) require at least 3,630 distinct primes on each side. | Control growing support while retaining both the powers and the gap. |
 | Can one certify whole intervals? | [R3](branches/R-binary-contraction.md) bounds the rank needed for certain Chinese remainder certificates. | Find certificates uniformly with a proved bound on their size. |
-| Can every large nonidentity vector be rejected? | [B5.49](branches/B-order-ranks.md) checks all additional tests through 16,384. [A5.42](branches/A-counting-labels.md) constrains vectors in most short windows. | Force a rejecting prime for each surviving vector, including exceptional indices. |
-| Can a Pell equation force a contradiction? | [A6](branches/A-pell-conductor-closure.md) constrains which powers of a unit can realize the factorial coefficient. | Exclude the exact coefficient for every remaining index. |
+| Can the necessary squareclass be rejected? | [B6.32](branches/B-placement-comparison.md) identifies the word. [B5.56–57](branches/B-pro-rank.md) bound the finite survivors. | Find a rejecting row at or below $n$ even at exceptional indices. |
+| Can a Pell equation force a contradiction? | [A6.116–119](branches/A-signed-exponents.md) leave maximal-order exponents $1,2,3,6$, with explicit bounds for $3,6$. | Exclude the exact coefficient, including possible cubic exceptions. |
 | Can external primes detect every nonsquare? | [B3.18](branches/B-local-power-audit.md) shows that even all moduli supported on primes through $2n$ miss $n=12,15,23$. | Prove a witness exists for each outstanding index without assuming nonsquareness. |
 
 
@@ -160,7 +162,7 @@ independent AI referees produced the work of December 11–12.
 Whether each English translation captures its theorem requires a separate
 check. See [claim statuses](#claim-statuses) for the other evidence standards.
 
-The current registry contains **2,000 claims**, including 355 formalized claims and 207 finite computations. The pinned Lean build and axiom audit cover 385 registered declarations. Some of these check only a helper lemma or state a problem.
+The current registry contains **2,261 claims**, including 355 formalized claims and 244 finite computations. The previous pinned Lean build and axiom audit covered 385 registered declarations. Some check only a helper lemma or state a problem. The PRO review added no formalizations and ran no Lean build or axiom audit.
 
 The [source guide](docs/research/consolidation.md) identifies overlapping manuscripts, evidence limits and reproduction commands. The [claim index](INDEX.md) is generated from `claims.sql`. Standalone Lean drafts outside the registered import tree have separate verification records.
 

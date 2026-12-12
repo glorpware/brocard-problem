@@ -42,3 +42,15 @@ def test_research_pack_register() -> None:
     pack = (ROOT / "docs/fable/PACK.md").read_text(encoding="utf-8")
     assert "\n".join(rows) in pack
     assert "](branches/" not in pack
+
+
+################################################################
+def test_research_pack_relative_links() -> None:
+    """Resolve the actual claim and parking lot links from the generated file."""
+    path = ROOT / "docs/fable/PACK.md"
+    links = set(
+        re.findall(r"\]\((\.\.?/[^)#\s]+\.md)(?:#[^)]*)?\)", path.read_text("utf-8"))
+    )
+    assert links
+    assert not {link for link in links if not (path.parent / link).is_file()}
+    assert "../research/2026-12-11-prime-profile.md" in links

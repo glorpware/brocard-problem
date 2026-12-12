@@ -35,12 +35,48 @@ all outstanding indices.
 
 ## A sufficient condition for the Pell branch
 
-Write $n!=Ds^2$ with $D$ squarefree. Let $W$ be the product of the full factorial powers of odd primes dividing $D$. Form the [ramified matrix](../branches/B-order-ranks.md), retaining the extra choice at two when $D\equiv3\bmod4$. Add the rows for odd $p\le n$ with $p\nmid D$ and $8\mid p-(\tfrac Dp)$.
+Write $n!=Ds^2$ with $D$ squarefree. At $n\ge8$ a solution forces
+the unique nonempty relation $\delta_D$ on the ramified prime ideals,
+with a totally positive generator, to pass these tests.
 
-1. Prove $W^4>n!$ on the tail, with an explicit starting point or a check of exceptions. [A7.9](../branches/A-growing-digits.md) gives eventual dominance.
-2. Prove that the resulting matrix has zero kernel at every remaining index. Each nonidentity product passing the ramified rows must fail at some added prime. [A5.42–43](research/2026-12-11-rigidity.md) constrain recurrence, while [the short-sample estimates](research/2026-12-11-short-fibers.md) control the availability of primes. Neither forces a failure at every index.
+1. Form the [ramified matrix](../branches/B-order-ranks.md), keeping the
+   extra column at two for $D\equiv3\bmod4$. Add every row for odd
+   $p\le n$, $p\nmid D$ and $8\mid p-(\tfrac Dp)$.
+2. Apply the [additional row at two](../branches/B-pro-rank.md).
+   A trivial kernel suffices for exclusion. If the kernel is larger,
+   it still suffices to show that it misses $\delta_D$.
 
-Together these two steps exclude a solution by B5.17. This is a sufficient condition. Failure of either step leaves the index to be handled by another argument, for instance [the size test](../branches/B-order-descent.md). [B5.18, B5.47 and B5.49](research/2026-12-11-order-replay.md) check both steps for $737\le n\le16384$.
+The [comparison of the two placement tests](../branches/B-placement-comparison.md)
+(B6.31–32) removes the extra size condition $W^4>n!$ in B5.17.
+The [two-method replay](research/2026-12-12-pro-sources.md) gives
+last survivors 736 before and 727 after the extra row, through 32,768.
+[A5.42–43](research/2026-12-11-rigidity.md) constrain recurrence.
+[Prime availability](research/2026-12-11-short-fibers.md) does not
+yet force a rejecting row below the cutoff.
+
+A second route uses the [maximal-order exponent](../branches/A-signed-exponents.md)
+$h\mid6$. For $h=1,2$ compare the [two exact coefficients](../branches/A-pro-coefficients.md).
+For $3\mid h$ one must still exclude a finite but huge range. A6.118
+gives $\log n<6000$, improved to $550$ at $h=6$. The even cases
+force an [upper square](../branches/B-upper-omission.md). The obstruction
+at eleven in [V1.16–17](../branches/V-binomial-returns.md) explains
+why unchanged generators throughout the order chain are insufficient.
+
+## Tests that lose an essential condition
+
+- [E2.8](../branches/E-diagonal-descent.md) and
+  [E2.21–22](../branches/E-height-and-radicals.md) concern
+  a diagonal quartic. Its control already realizes the required
+  conductor for Brown $n\ge6$. This leaves the separate elliptic
+  conductor route D below intact.
+- [V5.57–59](../branches/V-regular-and-moment.md) show that the full
+  factorial moment matrix always admits an integral Gram factor at a
+  solution. An integral factor of the smaller form would be stronger.
+- [B3.58–60](../branches/B-affine-prime-tests.md) construct nonsquares
+  passing all prime powers through growing cutoffs. The result places
+  limits on how short an exterior-prime search can be.
+- [The combined review](research/2026-12-12-pro-integration.md)
+  records the exact cutoffs, hypotheses and surviving questions.
 
 ## The root and its alternatives
 
@@ -115,7 +151,7 @@ flowchart TD
   J --> E
 ```
 
-1. **Necessary for a counterexample.** If $F=Ds^2$, a solution gives $m+s\sqrt D=\varepsilon^k$ for the least positive norm-one unit $\varepsilon>1$ of $\mathbb Z[\sqrt D]$. Chebyshev polynomials give a computable upper bound $k\le K$ using $F,D$ alone. In particular $K=O(\log n)$ asymptotically.
+1. **Necessary for a counterexample.** If $F=Ds^2$, a solution gives $m+s\sqrt D=\varepsilon^k$ for the least positive norm-one unit $\varepsilon>1$ of $\mathbb Z[\sqrt D]$. Chebyshev polynomials give a computable upper bound $k\le K$ using $F,D$ alone. In particular $K=O(\log n)$ asymptotically. The maximal-order result [A6.116](../branches/A-signed-exponents.md) also forces $k\mid h\mid6$, since this integral unit is a power of the maximal-order generator. Thus the forced orders must divide six as well as obey the height bound.
 2. **Sufficient exclusion.** Exhibit any integral, positive, norm-one unit $\gamma$ and $d\mid s$. Its first power that is scalar modulo $d$ has index dividing $k$. The least common multiple of orders from several moduli or several units also divides $k$. If it exceeds $K$, the index is excluded. At $n=10$ the moduli 16 and 9 force orders 2 and 3 for one nonfundamental unit. Either order fits $K=4$. Together they exclude the index.
 3. **Two prime-power leaves.** A solution forces $b_2\ge n/2-O(\log n)$ and $b_3\ge n/4-O(\log n)$ for **every** global unit, where $b_p$ is the $p$-adic valuation of the coefficient of $\sqrt D$ in its first scalar power modulo $p$. Only powers 1, 2 and 3 need inspection. Finding one unit violating the exact finite inequality suffices. Alternatively, for the fundamental unit $b_p$ is the first level at which two consecutive narrow class numbers in the $p$-power conductor tower agree. This gives an independent way to measure it.
 4. **Open leaves.** Construct suitable global units for the changing $D$, or bound when one of those class-number towers first stops growing. A solution with fundamental Pell index $k=1$ still has to satisfy these tests. An independent local unit chosen only in a residue ring need not satisfy them. [Proofs, worked certificates and class towers](../branches/A-pell-order-witnesses.md)
@@ -148,14 +184,22 @@ Under the two-depth relaxation, at most five supporting primes are now classifie
 
 ## Which leaf to work on first?
 
-For the leading route there is now an inequality that can be attacked directly. For a block starting at $x$, choose a prime cutoff, a height ceiling for the block endpoint, and a rounding scale $T$ as in R3.23. With $d$ non-anchor prime powers, it suffices to find a basis of the exact congruence lattice whose leading Gram determinants satisfy
+For one further index, first try to reject the distinguished relation
+$\delta_D$. Then test the two unbounded coefficient cases and the
+factorial restriction in the quartic height problem. The
+[review and priorities](research/2026-12-12-pro-integration.md#priorities-after-review)
+explain the separating examples and the two bounded exponent cases.
+
+### Interval certificates and alternative tests
+
+For a uniform interval certificate the following inequality suffices. For a block starting at $x$, choose a prime cutoff, a height ceiling for the block endpoint, and a rounding scale $T$ as in R3.23. With $d$ non-anchor prime powers, it suffices to find a basis of the exact congruence lattice whose leading Gram determinants satisfy
 $$
 D_i/D_{i-1}>d+(1+\lfloor d/2\rfloor)^2
 $$
 at every row, including a proof that the rows span the full lattice. A structural bound of this kind, with explicit constants on a sequence of overlapping intervals, could be combined with the small-index results. It is a stronger goal than needed: one exceptionally short vector can spoil the lattice test even when its coordinates cannot encode a prime-power assignment. A second line of attack is to eliminate just the short vectors with binary assignment coordinates. These alternatives pinpoint what to inspect when the next attempted basis fails.
 
 
-| Priority | Question to test | What progress would count |
+| Approach | Question to test | What progress would count |
 |---|---|---|
 | 1. Least roots on intervals | Can the two anchored orientations each be contracted to four groups, or can their remaining assignments be excluded by reconstructed height or a modular inverse? | Prove this for an unbounded family of factorial intervals with specified cutoffs. R3.66 gives an unconditional rank bound: only the inner prefix bits remain free over the reals. Their binary constraints and exact height remain the next test. [Independent signed rows](../branches/R-binary-contraction.md#r366--independent-signed-equations-from-the-outer-primes) |
 | 2. Pell conductor towers | Can one certify an early plateau in the 2- or 3-power class-number tower, or exhibit a global unit with insufficient local depth? | One family covered by a construction independent of the original square test. The ramified case at 3 must be included. |
@@ -166,11 +210,18 @@ At \(t=s\), any valid signed row uses a reduced modulus retaining at least
 even when a multiplier removes some factorial prime powers. [Reduction
 and prime count](../branches/R-binary-contraction.md#r365--which-factorial-prime-powers-a-signed-row-can-use)
 
-Classification requires an argument for the worst surviving index. Finiteness, mean values, the absence of extra solutions in a bounded experiment, and a measure-zero exceptional set allow a single further solution. The first two priorities supply explicit numbers at which an individual certificate succeeds or fails.
+Classification requires an argument for the worst surviving index. Finiteness, mean values, the absence of extra solutions in a bounded experiment, and a measure-zero exceptional set allow a single further solution. The first two interval approaches supply explicit numbers at which an individual certificate succeeds or fails.
 
 
 ## Evidence and reproduction
 
+The [December 12 source record](research/2026-12-12-pro-sources.md)
+covers the ten PRO reports and the exact code replays. In the
+[zero-run supplement](research/2026-12-12-zero-runs.md) only the
+finite comparisons R3.80–81 are cross-checked. The proposed general
+bounds await review. No Lean compilation or axiom audit was run for
+the PRO intake.
+
 The Gram and adjugate lattice verifiers of R3.23 use standard-library integer arithmetic. The claims database records the two-method computations: the 500-row Wilson rank, by binary character elimination and by gcds with integer square tests (I3.8), and the prefix cutoffs at every index through 1000, by two implementations (R3.22). The branch notes report 3,725 local order comparisons and 66 class-number transitions for the Pell checks, and 11,760 comparisons for the quadratic probe experiment.
 
-On 2026-12-09 the merged project built in full with Lean 4.24.0 and the pinned Mathlib (7,638 jobs), with no project axiom among its 2,283 theorem declarations. The standalone file `DependencyArithmetic.lean` checks the signed common-factor implication for the Wilson rows, the partial-modulus exclusion and the Pell-index divisibility bound; it compiles on its own with `lake env lean` and is outside that build and audit. The written arguments were refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database); the claims left `heuristic` there await a completed pass. [Standalone Lean source](../lean/DependencyArithmetic.lean) · [Interval verifier](../scripts/arithmetic/prefix_lattice_certificate.py) · [Independent adjugate verifier](../scripts/arithmetic/prefix_lattice_dual.py) · [Verification state](conditional-synthesis.md#verification) · [Claim registry](../INDEX.md)
+On 2026-12-09 the merged project built in full with Lean 4.24.0 and the pinned Mathlib (7,638 jobs), with no project axiom among its 2,283 theorem declarations. The standalone file `DependencyArithmetic.lean` checks the signed common-factor implication for the Wilson rows, the partial-modulus exclusion and the Pell-index divisibility bound; it compiles on its own with `lake env lean` and is outside that build and audit. The earlier written arguments in that review were refereed on 2026-12-09 by a fresh Claude agent (recorded in the claims database); the claims left `heuristic` there await a completed pass. [Standalone Lean source](../lean/DependencyArithmetic.lean) · [Interval verifier](../scripts/arithmetic/prefix_lattice_certificate.py) · [Independent adjugate verifier](../scripts/arithmetic/prefix_lattice_dual.py) · [Verification state](conditional-synthesis.md#verification) · [Claim registry](../INDEX.md)

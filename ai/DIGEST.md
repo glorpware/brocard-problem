@@ -1,14 +1,14 @@
-# n!+1=m² | INDEX.md | F Lean, D reviewed, C finite, h heuristic
-A [heuristic] Arithmetic reformulations
+# n!+1=m² | P.md → PRO review | F Lean D reviewed C finite h heuristic
+A [heuristic] Arithmetic
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic]
 A3 [heuristic]
 A4 [heuristic] .28 D full Φ ≤3, .30 F rigidity, .36 C B≤8192
 A5 [heuristic] .39–43 D typical size & recurrence
-A6 [heuristic] Pell class numbers and conductors
+A6 [heuristic] .116 D h|6, .118 cubic cutoff
 A7 [heuristic]
 A8 [heuristic] .75 see P2.3
-A9 [heuristic]
+A9 [heuristic] .42–47 prime frequency
 A10 [heuristic] signed offsets .97–117
 A11 [heuristic]
 A12 [heuristic] .19 D digit exponent .981513
@@ -17,10 +17,10 @@ B1 [heuristic] B1.1 F fixed mod
 B2 [heuristic]
 B3 [formalized] Wilson .3 width215 to 1e5, .40 D run moments, .49 D rank, .54 D gaps
 B4 [heuristic]
-B5 [heuristic] .17 D W⁴ + rank ⇒ exclusion, .49 C to 16384
-B6 [heuristic]
+B5 [heuristic] .56–57 C odd to 32768, last 736/727
+B6 [heuristic] .32 D must retain δ_D
 B7 [heuristic]
-B8 [heuristic]
+B8 [heuristic] .55–56 D/C ≥3630 via P2.1
 C [heuristic] Analytic number theory
 C1 [heuristic]
 C2 [heuristic]
@@ -32,15 +32,15 @@ C7 [heuristic] polynomials
 C8 [heuristic] projective; .4 scalar barrier
 C9 [heuristic] local vs global
 C10 [heuristic] .3 D .532706 log³, .36 D square neighbor log^(11/4+ε)
-D [heuristic] Diophantine approximation
+D [heuristic] Approximation
 D1 [heuristic]
 D2 [heuristic]
 D3 [heuristic] .1 D via C5.17; .27 triple cutoff
 D4 [heuristic]
 D5 [heuristic]
-E [heuristic] Algebraic and arithmetic geometry
-E1 [heuristic] abc and Szpiro
-E2 [heuristic]
+E [heuristic] Arithmetic geometry
+E1 [heuristic] ordinary abc ⇒ E1.1. Announced E1.43 unproved ⇒ .22 F, .29 D
+E2 [heuristic] .27 D quartic, .29 odd
 E3 [heuristic]
 E4 [heuristic]
 E5 [heuristic]
@@ -110,12 +110,12 @@ M3 [heuristic]
 M4 [heuristic]
 M5 [heuristic]
 M6 [heuristic]
-N [heuristic] Side problems around factorials
+N [heuristic] Side problems
 N1 [heuristic]
 N2 [heuristic]
 N3 [heuristic]
 N4 [heuristic]
-P [conjecture] open. abc ⇒ finite E1.1; E1.43 ⇒ E1.22
+P [conjecture] open, abc ⇒ finite E1.1
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] 1e15 unverified (.2), .1 published 1e9, .3 C 1e15+(1..1e8)
 P3 [formalized] n<=1000 only P1
@@ -123,7 +123,7 @@ P4 [formalized] exact pairs to 100000
 R [heuristic] What is special about the shift 1
 R1 [heuristic] .45 D defect O(√n log n/loglog n), .53 D all heights
 R2 [heuristic]
-R3 [heuristic] binary interval certificates
+R3 [heuristic] .67 D carry, .78 C intervals, .80–81 C zeros, .82–89 h
 R4 [heuristic] .30 D polynomial Pell iff d=2,4
 S [heuristic] Related work in other repositories
 S1 [heuristic]
@@ -135,16 +135,16 @@ T2 [heuristic]
 T3 [heuristic]
 T4 [heuristic]
 T6 [heuristic] moving primes
-U [heuristic] Reflected prime divisors of factorial successors
+U [heuristic] Reflected primes
 U1 [heuristic]
 U2 [heuristic]
 U3 [heuristic] .9 C 4..1e6 except P1
-V [heuristic] Diophantine equations and combinatorial factorials
+V [heuristic] Combinatorics
 V1 [heuristic]
 V2 [heuristic]
 V3 [heuristic]
 V4 [heuristic]
-V5 [heuristic] graph lifts .1–5, .45 D log mixed energy Θ(√n)
+V5 [heuristic] .58 D Gram, .80 C 2^3..2^128
 W [heuristic] Prime overlap
 W1 [heuristic]
 W2 [heuristic]

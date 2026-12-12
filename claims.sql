@@ -2261,6 +2261,17 @@ INSERT INTO "claims" VALUES('V5.77',77,'The Jacobi test with a derivative defect
 INSERT INTO "claims" VALUES('V5.78',78,'All local factors at two','derived','For $n\ge5$ the tables in §§4–5 give every irreducible factor degree, residue degree and ramification index of $G_n,F_n$ over $\mathbb Q_2$. For even $n$ each polynomial is irreducible there exactly at powers of two. For $n\equiv7\bmod8$ each factor of $G_n$ splits into two after substituting $Y^2$.','V-factorial-field.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.79',79,'The dyadic part of each polynomial order index','derived','For $n\ge5$ the dyadic index of the $G_n$ order is one unless $n=4s$ with $s$ odd, and is always at most $8n+32$. The full table gives both polynomial indices. The bounds in V5.75 still hold after adjoining all integral elements taken into the indicated order by a power of two.','V-factorial-field.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.80',80,'Prime certificates for the first 126 powers of two from eight','computed','None of the 126 indices $n=2^a$ with $3\le a\le128$ is Brown.','V-factorial-field.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.79',79,'Two starting levels for false roots','heuristic','Count the first failure in a delay, with zero for an empty set. For $n\ge5$ the maximum delay of roots $1<r\le H$ with $r^2-1<n!$ from $h$ equals the R3 pronic delay from $b$ plus $b-h\in\{0,1\}$. Both delays vanish at four.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.80',80,'Exact zero-run profile through 290','computed','Over $4\le n\le290$, the maximum number of successful zero digits among false candidates is five. The twelve targets attaining it are $213,256,259,260,267,269,274,276,278,285,286,287$.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.81',81,'Seven zero digits at 1527','computed','The R3.38 witness gives seven zeros from level 843 at target 1527. Its false targets run from 1527 to 1541, and its only valid next digit at level 850 is 332. No maximum is claimed at 1527.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.82',82,'Sharp global-sign exceptions','heuristic','Put $k\ge5$, $t\ge1$, $j=k+t+1$ with $k\ge(5/3)t!$. A root $1<r<(j-1)!$ with $r\equiv\pm1\bmod k!$ requires $(k,t,r)=(10,3,420\cdot10!+1)$ or $(16,3,4860\cdot16!-1)$. Only the first can meet $j=h+1$ and $r\le H$.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.83',83,'Multiplicity above a mixed prefix','heuristic','If $k\ge5$, $t\ge1$, $k>(8/3)t!$ and $j=k+t+1\ge9$, at most two roots $1\le r<(j-1)!$ reduce to a given residue up to sign modulo $k!$. Two occur at $j=31$. The fraction of liftable oriented prefixes represented is $O(j^{-1/2+o(1)})$.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.84',84,'Sign separation per zero digit','heuristic','Take $n\ge5$, $j=h+L\le n$, $L\ge1$, $\max(4,\lceil j/2\rceil)\le k\le h$. Two distinct roots in $[1,H]$ agreeing up to sign modulo $k!$ differ after alignment at at least $L$ primes in $(k,j]$. If $L\ge8$, the prefix up to sign determines the root for $k=j-\min(\lfloor j/2\rfloor,\lfloor(L/2)\log L\rfloor)$.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.85',85,'Both signs on a sublinear prime segment','heuristic','Along $n\to\infty$ with $h\le j=h+L\le n$, a root $1<r\le H$ needs unboundedly many blocks of each sign through some $y=o(h)$ if $L\log h/h\to\infty$. The same conclusion holds at $j=h$ if $v_p(r^2-1)\ge v_p(n!)$ through any growing initial prime cutoff.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.86',86,'Two opposite blocks for the dyadic screen','heuristic','For each fixed $1-\log(2/\sqrt3)<c\le1$ every dyadic screen survivor has at least two opposite blocks below $ch$ for all sufficiently large $n$. Prescribed product sizes alone allow a pair.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.87',87,'Counting distinct sparse representatives','heuristic','Uniformly in integers $m\ge0$, at most $O((\log N)z^{2m})$ distinct dyadic screen survivors for $N\le n\le2N$ have at most $m$ blocks of either sign through $h/2$, where $z>1$ solves $z^3=z^2+1$. This counts a repeated representative once.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.88',88,'Sparse signs with the exact two-adic valuation','heuristic','Restrict the dyadic screen to $v_2(r^2-1)=v_2(n!)$. Outside $O(X/\log^2 X)$ targets through $X$, every such survivor needs at least $(\log n-3\log\log n-O(1))/(2\log z)$ blocks of each sign through $h/2$, where $z^3=z^2+1$ and $z>1$.','R-zero-runs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R3.89',89,'Duration of a sparse assignment','heuristic','For $c=1,199/200,99/100$ the sets of targets where every dyadic screen survivor has at least three opposite blocks through $ch$ have lower densities at least $1/6,1/8,1/16$, respectively. Empty screens count. No exact two-adic equality is required.','R-zero-runs.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2565,6 +2576,8 @@ INSERT INTO "computations" VALUES(355,'E2.11','Coprime pairs in [1,12]² plus (3
 INSERT INTO "computations" VALUES(356,'V5.52','Partitions of every n from 7 to 23','Hook lengths','Tableau branching recurrence','All degrees agree, squared sums equal n!, and every maximum satisfies the strict bound.','2026-12-12');
 INSERT INTO "computations" VALUES(357,'V5.63','1 through 5000','Integer factorial and derivative recurrence, math.gcd','Reduced harmonics and reconstructed factorials with independent gcd','671 nontrivial gcds. Boundary gcd equals p except p² at 5,13,563. Extra hits (1755,3511),(1777,4007),(2229,4007).','2026-12-12');
 INSERT INTO "computations" VALUES(358,'V5.80','n = 2^a, every a in 3..128','Recursive full-order certificates, reflected tail and Euler criterion','Partial factors with separate gcd witnesses, literal tail, Jacobi reciprocity','126 certified nonresidues. SHA-256 ac46441df21e7748df9a0e2b70a486241195f8d6c1c83053fa9375fdf86f0d4d.','2026-12-12');
+INSERT INTO "computations" VALUES(359,'R3.80','Levels 4–170, targets 4–290 inclusive, literal lifting through level 31','R3.33 pronic minima and change of starting level, with the equality case at four handled separately','Direct square minimum by splitting odd-prime signs modulo j!/2 and reflecting, then comparing r²−1 with n!','Square delay counts 1, 8, 33, 71, 72, 90, 12 at delays 0–6. Twelve targets have five zeros. Converted minima digest 09e2646fc4620f049769521377a1738085dd729c1c32aa3f5b5a337b06b8ba4f.','2026-12-12');
+INSERT INTO "computations" VALUES(360,'R3.81','Three fixed roots at final levels 84, 127 and 850, all next digits and all false target intervals','Legendre blocks, a single pronic inverse at 850, bisection and the linear lift','Trial division and successive square CRT at 850, factorial inequalities and literal squaring of each lift','Intervals 138–145, 213–222, 1527–1541. Next digits {17}, {17,81}, {332}. The last root gives seven zeros starting at 843.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -5572,6 +5585,22 @@ INSERT INTO "dependencies" VALUES('V5.77','V5.66');
 INSERT INTO "dependencies" VALUES('V5.79','V5.75');
 INSERT INTO "dependencies" VALUES('V5.79','V5.78');
 INSERT INTO "dependencies" VALUES('V5.53','V5.71');
+INSERT INTO "dependencies" VALUES('R3.79','R3.68');
+INSERT INTO "dependencies" VALUES('R3.79','R3.73');
+INSERT INTO "dependencies" VALUES('R3.80','R3.33');
+INSERT INTO "dependencies" VALUES('R3.80','R3.77');
+INSERT INTO "dependencies" VALUES('R3.81','R3.30');
+INSERT INTO "dependencies" VALUES('R3.81','R3.33');
+INSERT INTO "dependencies" VALUES('R3.81','R3.38');
+INSERT INTO "dependencies" VALUES('R3.81','R3.73');
+INSERT INTO "dependencies" VALUES('R3.82','R3.70');
+INSERT INTO "dependencies" VALUES('R3.83','R3.73');
+INSERT INTO "dependencies" VALUES('R3.84','R3.68');
+INSERT INTO "dependencies" VALUES('R3.85','R3.68');
+INSERT INTO "dependencies" VALUES('R3.86','R3.74');
+INSERT INTO "dependencies" VALUES('R3.87','R3.74');
+INSERT INTO "dependencies" VALUES('R3.88','R3.74');
+INSERT INTO "dependencies" VALUES('R3.89','R3.74');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -9834,4 +9863,24 @@ INSERT INTO "sources" VALUES(3746,'V5.80','conversation','PRO integration (OpenA
 INSERT INTO "sources" VALUES(3747,'V5.80','script','scripts/arithmetic/powers_two.py','nice -n 19 .venv/bin/python -IB scripts/arithmetic/powers_two.py',1);
 INSERT INTO "sources" VALUES(3748,'V5.80','conversation','PRO integration. docs/research/2026-12-12-field-squares.md','§10, offsets for powers of two',1);
 INSERT INTO "sources" VALUES(3749,'V5.53','conversation','PRO integration. docs/research/2026-12-12-field-squares.md','§8, the original single regular copy',1);
+INSERT INTO "sources" VALUES(3750,'R3.79','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§1, (1)',1);
+INSERT INTO "sources" VALUES(3751,'R3.80','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§2, profile and reproduction',1);
+INSERT INTO "sources" VALUES(3752,'R3.80','script','nice -n 19 python3 -I scripts/arithmetic/zero_runs.py --rebuild','Two independent reconstructions in §2. Tests in tests/test_zero_runs.py.',1);
+INSERT INTO "sources" VALUES(3753,'R3.81','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§2, three fixed representatives',1);
+INSERT INTO "sources" VALUES(3754,'R3.81','script','nice -n 19 python3 -I scripts/arithmetic/zero_runs.py --rebuild','Two independent reconstructions in §2. Tests in tests/test_zero_runs.py.',1);
+INSERT INTO "sources" VALUES(3755,'R3.82','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§3, (2)–(4) and (2a)',1);
+INSERT INTO "sources" VALUES(3756,'R3.83','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§4, first three parts and (5)–(7)',1);
+INSERT INTO "sources" VALUES(3757,'R3.83','paper','C. Axler (2024), Effective estimates for some functions defined over primes, Integers 24, A34. https://doi.org/10.5281/zenodo.10943995','pp. 1, 3, 5, equations (1), (8) and the Landau estimate between (18) and (19). https://math.colgate.edu/~integers/y34/y34.pdf',1);
+INSERT INTO "sources" VALUES(3758,'R3.84','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§4, one differing new prime per successful zero',1);
+INSERT INTO "sources" VALUES(3759,'R3.84','paper','H. L. Montgomery and R. C. Vaughan (1973), The large sieve, Mathematika 20, 119–134. https://doi.org/10.1112/S0025579300004708','p. 121, equation (1.12). https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=3',1);
+INSERT INTO "sources" VALUES(3760,'R3.85','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§5, (8)–(12a)',1);
+INSERT INTO "sources" VALUES(3761,'R3.85','paper','C. Axler (2024), Effective estimates for some functions defined over primes, Integers 24, A34. https://doi.org/10.5281/zenodo.10943995','pp. 1, 3, 5, equations (1), (8) and the Landau estimate between (18) and (19). https://math.colgate.edu/~integers/y34/y34.pdf',1);
+INSERT INTO "sources" VALUES(3762,'R3.86','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§6, (13)–(15)',1);
+INSERT INTO "sources" VALUES(3763,'R3.86','paper','C. Axler (2024), Effective estimates for some functions defined over primes, Integers 24, A34. https://doi.org/10.5281/zenodo.10943995','pp. 1, 3, 5, equations (1), (8) and the Landau estimate between (18) and (19). https://math.colgate.edu/~integers/y34/y34.pdf',1);
+INSERT INTO "sources" VALUES(3764,'R3.87','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§7, (16)–(20)',1);
+INSERT INTO "sources" VALUES(3765,'R3.87','paper','C. Axler (2024), Effective estimates for some functions defined over primes, Integers 24, A34. https://doi.org/10.5281/zenodo.10943995','pp. 1, 3, 5, equations (1), (8) and the Landau estimate between (18) and (19). https://math.colgate.edu/~integers/y34/y34.pdf',1);
+INSERT INTO "sources" VALUES(3766,'R3.88','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§7, (18)–(21)',1);
+INSERT INTO "sources" VALUES(3767,'R3.88','paper','C. Axler (2024), Effective estimates for some functions defined over primes, Integers 24, A34. https://doi.org/10.5281/zenodo.10943995','pp. 1, 3, 5, equations (1), (8) and the Landau estimate between (18) and (19). https://math.colgate.edu/~integers/y34/y34.pdf',1);
+INSERT INTO "sources" VALUES(3768,'R3.89','conversation','PRO integration (OpenAI Codex, 2026-12-12). docs/research/2026-12-12-zero-runs.md','§8, (24)–(25)',1);
+INSERT INTO "sources" VALUES(3769,'R3.89','paper','C. Axler (2024), Effective estimates for some functions defined over primes, Integers 24, A34. https://doi.org/10.5281/zenodo.10943995','pp. 1, 3, 5, equations (1), (8) and the Landau estimate between (18) and (19). https://math.colgate.edu/~integers/y34/y34.pdf',1);
 COMMIT;

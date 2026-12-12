@@ -1,8 +1,8 @@
 # PRO-01 to PRO-10 source record and replay
 
 The ten links below point to **edited AI manuscripts**. For the project's
-assessment of individual claims use the [index](../../INDEX.md) and the
-linked branch notes. The papers preserve the reasoning, unsuccessful
+assessment, see the [guide to the ten reports](2026-12-12-pro-integration.md)
+and the [claim index](../../INDEX.md). The papers preserve the reasoning, unsuccessful
 approaches and historical self-assessments of their authors. A statement
 in a paper does not acquire project status by import.
 
@@ -39,9 +39,10 @@ copies.
 | [09](2026-12-12-pro-09-exact-structures.md) | [#7](https://github.com/glorpware/brocard-problem/commit/fe6ed2633bc1d615d390c3946448c468749f6d7f) | `80a6d311a44c5b9c6caa2f84bcb77d2d5d571424` | `fe6ed2633bc1d615d390c3946448c468749f6d7f` |
 | [10](2026-12-12-pro-10-independent.md) | [#6](https://github.com/glorpware/brocard-problem/commit/20060103507436b14841997f5016ba41585faf02) | `2920319fadafd59503cd7160a842c97bd5bc4a33` | `20060103507436b14841997f5016ba41585faf02` |
 
-All eight pull requests were open at intake. Their summaries, limitations
-and checks were compared with the files. There were no discussion or inline
-comments returned for these requests. The older PR #1 was already merged
+All eight pull requests were open at intake and still open with unchanged
+heads at the final comparison on 12 December. Their summaries, limitations
+and checks were compared with the files. The two inspections returned
+no discussion or inline comments on them. The older PR #1 was already merged
 and outside this series. The branch names follow `research/pro-NN-topic`,
 with the same number and topic as the filename. The eight final blobs are
 byte-identical to the corresponding later downloads. The ten early downloads

@@ -113,7 +113,8 @@ def claims_section(db: sqlite3.Connection) -> list[str]:
         if letter != current:
             current = letter
             lines.append(f"\n## {letter} {titles.get(letter, '')}".rstrip())
-        text = squeeze(statement)
+        # Fix: claims link from branches/, but the pack lives under docs/fable/.
+        text = squeeze(statement).replace("](../docs/research/", "](../research/")
         if len(text) < SHORT_STATEMENT and squeeze(title).lower() not in text.lower():
             text = f"{squeeze(title)}: {text}" if text else squeeze(title)
         line = f"{claim_id} {STATUS[status]} {text}"

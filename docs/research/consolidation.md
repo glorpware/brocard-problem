@@ -9,6 +9,19 @@ file hashes. For example, `git show 94423c2:branches/C-brown-index-count.md`
 retrieves the original projective manuscript. Current IDs and evidence levels
 come from `claims.sql`.
 
+## Ten PRO investigations
+
+Read the [assessment by claim](2026-12-12-pro-integration.md) and
+[version comparison](2026-12-12-pro-sources.md) together. The latter
+links all eight PRs, identifies the two continuations delivered without
+branches and explains the corrections and exact replay. The local
+intake commit has identifier
+`808ce3280b6447815dfa521cd52e74b43baebefd`. Its first parent is PRO-13.
+The next ten parents preserve one reviewed tip per investigation,
+including the earlier checkpoints for 04 and 05. The twenty delivered
+manuscripts and ten private exports are distinct from the earlier
+39-file collection below. No private chat was added to the repository.
+
 ## Parallel counting arguments
 
 Start with [C5.17](../../branches/C-brown-index-count.md), the Lean proof

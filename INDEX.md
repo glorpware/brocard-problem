@@ -8,8 +8,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 355 |
 | published | 17 |
 | derived | 997 |
-| computed | 242 |
-| heuristic | 595 |
+| computed | 244 |
+| heuristic | 604 |
 | conjecture | 17 |
 | refuted | 6 |
 | blocked | 21 |
@@ -1896,6 +1896,17 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R3.76**](branches/R-factorial-root-carries.md) Complete trajectories and small horizons (`computed`)
     - [**R3.77**](branches/R-factorial-root-carries.md) Exact zero-run records through 250 (`computed`)
     - [**R3.78**](branches/R-factorial-root-carries.md) Thirty exact intervals for the dyadic screen (`computed`)
+    - [**R3.79**](branches/R-zero-runs.md) Two starting levels for false roots (`heuristic`)
+    - [**R3.80**](branches/R-zero-runs.md) Exact zero-run profile through 290 (`computed`)
+    - [**R3.81**](branches/R-zero-runs.md) Seven zero digits at 1527 (`computed`)
+    - [**R3.82**](branches/R-zero-runs.md) Sharp global-sign exceptions (`heuristic`)
+    - [**R3.83**](branches/R-zero-runs.md) Multiplicity above a mixed prefix (`heuristic`)
+    - [**R3.84**](branches/R-zero-runs.md) Sign separation per zero digit (`heuristic`)
+    - [**R3.85**](branches/R-zero-runs.md) Both signs on a sublinear prime segment (`heuristic`)
+    - [**R3.86**](branches/R-zero-runs.md) Two opposite blocks for the dyadic screen (`heuristic`)
+    - [**R3.87**](branches/R-zero-runs.md) Counting distinct sparse representatives (`heuristic`)
+    - [**R3.88**](branches/R-zero-runs.md) Sparse signs with the exact two-adic valuation (`heuristic`)
+    - [**R3.89**](branches/R-zero-runs.md) Duration of a sparse assignment (`heuristic`)
   - [**R4**](branches/R-unit-shift-models.md) Balanced splits of n!/4 (`heuristic`)
     - [**R4.1**](branches/R-unit-shift-models.md) Exact counts in narrow bands (`heuristic`)
     - [**R4.2**](branches/R-unit-shift-models.md) Prescribing the small primes at n = 150 (`heuristic`)
