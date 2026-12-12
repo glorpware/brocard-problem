@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 349 |
 | published | 17 |
-| derived | 471 |
+| derived | 480 |
 | computed | 192 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -60,6 +60,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.21**](branches/A-adaptive-cores.md) A lower bound for the weight of failed rows (`derived`)
     - [**A5.22**](branches/A-adaptive-cores.md) A profile of the largest primes on each side (`derived`)
     - [**A5.23**](branches/A-adaptive-cores.md) A quantitative size and support threshold (`derived`)
+    - [**A5.24**](branches/A-prime-profile.md) Controlling translations on the digit scale (`derived`)
+    - [**A5.25**](branches/A-prime-profile.md) Moving a long convolution by one (`derived`)
+    - [**A5.26**](branches/A-prime-profile.md) A lower bound for failed tests (`derived`)
+    - [**A5.27**](branches/A-prime-profile.md) Both sides of every passing split (`derived`)
+    - [**A5.28**](branches/A-prime-profile.md) Distances and the two factors of a fundamental trace (`derived`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
@@ -1279,6 +1284,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.74**](branches/N-factorial-units.md) Quadratic characters through and beyond the index (`derived`)
     - [**N4.75**](branches/N-factorial-units.md) The middle prime estimate (`derived`)
     - [**N4.76**](branches/N-factorial-units.md) The first recovery modulus fluctuates on scale n (`derived`)
+    - [**N4.77**](branches/N-factorial-units.md) A short list by cyclotomic reciprocity (`derived`)
+    - [**N4.78**](branches/N-factorial-units.md) Higher character means (`derived`)
+    - [**N4.79**](branches/N-factorial-units.md) Concentration of the free prime count (`derived`)
+    - [**N4.80**](branches/N-factorial-units.md) A joint limit for the surviving mass (`derived`)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

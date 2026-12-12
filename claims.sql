@@ -1675,6 +1675,15 @@ INSERT INTO "claims" VALUES('B8.38',38,'A second cutoff given the ramified relat
 INSERT INTO "claims" VALUES('N4.74',74,'Quadratic characters through and beyond the index','derived','For $0<\alpha<B$ fixed and $X^\alpha\le P\le X^B$, the norm of $(\log P)/P$ times $\sum_{P<p\le2P}\gamma_p(e_p)(-U_p/p)$ is $O_{\alpha,B,\theta}(H^{-1/2})$, where the parentheses are Legendre symbols and $|\gamma_p(j)|\le1$ are arbitrary functions fixed before sampling. In particular for almost all sampled indices asymptotically half the primes between $2X$ and $4X$ see $n!$ as a square.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.75',75,'The middle prime estimate','derived','For any interval of $Z$ indices $n\ge4$ and $4\le P\le Z$, the norm in N4.74 is $O(P^{-1/12}+((1/P+P/Z)\log^2(2P))^{1/4})$.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.76',76,'The first recovery modulus fluctuates on scale n','derived','For $\log(X/Z)=o(\sqrt{L/M})$, let $W''$ consist of the full odd-prime blocks where $e_p$ is odd or $(-U_p/p)=-1$. Then $(\log W''-(3/4)\log(n!))/n$ tends in law and second moment to $1/4-\log 2+\sum_{p>2}\lambda_p(B_p-3/4)$ for independent Bernoulli variables of parameter $3/4$, with no atoms and full support.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.24',24,'Controlling translations on the digit scale','derived','For the positive measure $B$ and interval $J$ of [§§2–3](../docs/research/2026-12-11-prime-profile.md), one has $B(J-v)\le\exp(C\sqrt{M\log(32v/\delta)})(B(J)+\delta)$ for $\delta\le v\le M\delta$, with absolute $C$. For general nonnegative jump densities the exponent cannot be reduced to $o(\sqrt M)$ for $v=16\delta$ at $\beta_*$.','A-prime-profile.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.25',25,'Moving a long convolution by one','derived','Let $F$ be a convolution of $d\ge1$ measurable functions supported on $[0,1]$ with values in $[0,1]$. There is an absolute $C$ and a decomposition $F=G+D$ into nonnegative measures such that shifting $G$ to the right by one gives at most $e^{Cd} F$, and $D$ has mass at most $(C\log(d+1)/d)^d$.','A-prime-profile.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.26',26,'A lower bound for failed tests','derived','If any required prime inequality at $\beta$ fails, then $I_n(\chi)\ge L\delta\exp(-C\sqrt{M\log M})$ for absolute $C$ and all sufficiently large $n$ depending on $c,\eta$. In particular for fixed $0<c''<1/(4\log2)$ and $q\le n^{c''M}$ one has $I_n(\chi)\gg_{c''} L^{1-c''\log 2}\exp(-C\sqrt{M\log M})$.','A-prime-profile.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.27',27,'Both sides of every passing split','derived','For every passing split and all sufficiently large $n$, each of $d=\operatorname{sf}(a)$ and $d=\operatorname{sf}(b)>1$ satisfies $\log_n d\ge P_*(n)-O(1)$, even after removing a factor of two. For fixed $0<c''<c$, if the odd part is at most $n^{c''M}$, its primes satisfy the required inequalities at $\beta_*$, giving at least $2+\lfloor\log_2(t/(10\beta_*))\rfloor$ primes above $n^{1-t}$ for $10\beta_*\le t\le\eta/10$.','A-prime-profile.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.28',28,'Distances and the two factors of a fundamental trace','derived','For two distinct upper squarefree parts $k,l$ from passing splits, both $\operatorname{sf}(kl)$ and $\operatorname{sf}(n!)/\operatorname{sf}(kl)$ satisfy A5.27. For every sufficiently large $n$ the same conclusion holds for both $\operatorname{sf}(T+2)$ and $\operatorname{sf}(T-2)$, where $T$ is the trace of the generator greater than one of the totally positive units in $\mathbb Q(\sqrt{\operatorname{sf}(n!)})$.','A-prime-profile.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.77',77,'A short list by cyclotomic reciprocity','derived','For fixed $r\mid m$, $r>1$, choose characters $\chi_p$ of exact order $r$ on any subset of the primes in a band of N4.74 that support them. For each $1\le h\le H$, at most $\exp(O_{m,\alpha,B}(hM))$ positive $r$th-power-free $d\le(2X)^h$ have $|\sum_p\chi_p(d)|>(\pi(2P)-\pi(P))/H$, summing over the chosen subset.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.78',78,'Higher character means','derived','Both N4.74''s norm estimate and N4.75 hold with the Legendre symbols replaced by $\chi_p(-U_p)$ for arbitrary nontrivial multiplicative characters modulo $p$ of order dividing $m$, with constants also allowed to depend on $m$. Arbitrary primes may be omitted.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.79',79,'Concentration of the free prime count','derived','On every sample above, $|\mathcal F_m(n)|/\pi(n)$ tends in mean square to $\bar\rho\sum_{j\ge1}1/(mj(mj+1))$. At $m=2^k$ this applies to the free set defined by the explicit test in N4.50 and strengthens the first-moment assertion of N4.55.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.80',80,'A joint limit for the surviving mass','derived','Under $\log(X/Z)=o(\sqrt{L/M})$, the variable $(\log V^{(m)}-(\bar\rho/m)\log N)/n$ tends in law and second moment to $C_m+\sum_{p\nmid2m}\lambda_p(B_{m,p}-\rho_p/m)$ with $C_m$ given in [§3](../docs/research/2026-12-11-cyclotomic-units.md) and independent Bernoulli variables of parameter $\rho_p/m$. Finitely many such limits hold jointly by using the same uniform valuation and unit data at each prime, with $\bar\rho/m=(1+2\cdot4^{-k})/(3\cdot2^k)$ at $m=2^k$.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -3993,6 +4002,23 @@ INSERT INTO "dependencies" VALUES('N4.76','N4.74');
 INSERT INTO "dependencies" VALUES('N4.76','N4.75');
 INSERT INTO "dependencies" VALUES('N4.76','A7.18');
 INSERT INTO "dependencies" VALUES('N4.76','B5.20');
+INSERT INTO "dependencies" VALUES('A5.26','A5.13');
+INSERT INTO "dependencies" VALUES('A5.26','A5.20');
+INSERT INTO "dependencies" VALUES('A5.26','A5.24');
+INSERT INTO "dependencies" VALUES('A5.26','A5.25');
+INSERT INTO "dependencies" VALUES('A5.26','A7.13');
+INSERT INTO "dependencies" VALUES('A5.27','A5.26');
+INSERT INTO "dependencies" VALUES('A5.27','A5.19');
+INSERT INTO "dependencies" VALUES('A5.28','A5.27');
+INSERT INTO "dependencies" VALUES('A5.28','A5.15');
+INSERT INTO "dependencies" VALUES('A5.28','A6.92');
+INSERT INTO "dependencies" VALUES('N4.77','N4.74');
+INSERT INTO "dependencies" VALUES('N4.78','N4.77');
+INSERT INTO "dependencies" VALUES('N4.78','N4.75');
+INSERT INTO "dependencies" VALUES('N4.79','N4.78');
+INSERT INTO "dependencies" VALUES('N4.80','N4.78');
+INSERT INTO "dependencies" VALUES('N4.80','A7.16');
+INSERT INTO "dependencies" VALUES('N4.80','A7.17');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4698,6 +4724,15 @@ INSERT INTO "reviews" VALUES(770,'B8.38','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(771,'N4.74','hostile-referee','passed','Independent review_unitlaw (GPT-6, fresh context)','2026-12-12','Checked Gram blocking, crossings, exceptional squareclass count, fibers at all lengths, the large sieve and treatment of weights.');
 INSERT INTO "reviews" VALUES(772,'N4.75','hostile-referee','passed','Independent review_unitlaw (GPT-6, fresh context)','2026-12-12','Checked differencing, support, completion, separation, the crossing term and fourth roots.');
 INSERT INTO "reviews" VALUES(773,'N4.76','hostile-referee','passed','Independent review_unitlaw (GPT-6, fresh context)','2026-12-12','Checked bands including the largest primes, parity shift, missing dyadic mass, joint convergence and the support argument.');
+INSERT INTO "reviews" VALUES(774,'A5.24','hostile-referee','passed','Independent review_integrated (GPT-6, fresh context)','2026-12-12','Checked the quantile bound including inverse convention, error intervals, shrinkage and the periodic obstruction. Also checked by review_quantile.');
+INSERT INTO "reviews" VALUES(775,'A5.25','hostile-referee','passed','Independent review_prefix (GPT-6, fresh context)','2026-12-12','Checked circle covering, path ordering, pointwise densities, simplex integrations and all losses. Specified the covering infimum and bounded-dimension choice.');
+INSERT INTO "reviews" VALUES(776,'A5.26','hostile-referee','passed','Independent review_prefix (GPT-6, fresh context)','2026-12-12','Checked the substitution in §§6–7 including the large shift, marked jumps, grouped errors and absorption. The remaining analytic and arithmetic parts passed review_integrated.');
+INSERT INTO "reviews" VALUES(777,'A5.27','hostile-referee','passed','Independent review_integrated (GPT-6, fresh context)','2026-12-12','Checked the original signed characters, both conductor bounds, the geometric summation and all support quantiles. The strengthened inert estimate also passed review_prefix.');
+INSERT INTO "reviews" VALUES(778,'A5.28','hostile-referee','passed','Independent review_integrated (GPT-6, fresh context)','2026-12-12','Checked the two complementary distances and the trace factors, including the dyadic qualification. The strengthened inert estimate also passed review_prefix.');
+INSERT INTO "reviews" VALUES(779,'N4.77','hostile-referee','passed','Independent review_cyclotomic (GPT-6, fresh context)','2026-12-12','Verified the character orientation and period, local orthogonality, bounded generators, ideal class amplification and the product-grid estimate.');
+INSERT INTO "reviews" VALUES(780,'N4.78','hostile-referee','passed','Independent review_cyclotomic (GPT-6, fresh context)','2026-12-12','Checked both fiber regimes including crossings, sparse subsets, exact orders and the middle-prime argument for arbitrary nontrivial characters.');
+INSERT INTO "reviews" VALUES(781,'N4.79','hostile-referee','passed','Independent review_cyclotomic (GPT-6, fresh context)','2026-12-12','Checked the count and mean square over every stated interval and the dyadic-power identification with the explicit criterion.');
+INSERT INTO "reviews" VALUES(782,'N4.80','hostile-referee','passed','Independent review_cyclotomic (GPT-6, fresh context)','2026-12-12','Verified all tail bounds including incomplete bands, shared valuation/character data and both constants for m=2.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6675,4 +6710,22 @@ INSERT INTO "sources" VALUES(2730,'N4.75','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2731,'N4.75','paper','M. Z. Garaev, F. Luca and I. E. Shparlinski (2004), Character sums and congruences with n!, Trans. Amer. Math. Soc. 356, 5089–5102. DOI 10.1090/S0002-9947-04-03612-8. https://arxiv.org/abs/math/0403422','§2, Theorem 1 proof, pp. 4–5 of the preprint',1);
 INSERT INTO "sources" VALUES(2732,'N4.75','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
 INSERT INTO "sources" VALUES(2733,'N4.76','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-factorial-unit-law.md','N-factorial-units.md §N4.76',1);
+INSERT INTO "sources" VALUES(2734,'A5.24','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-prime-profile.md','A-prime-profile.md §A5.24',1);
+INSERT INTO "sources" VALUES(2735,'A5.25','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-prime-profile.md','A-prime-profile.md §A5.25',1);
+INSERT INTO "sources" VALUES(2736,'A5.26','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-prime-profile.md','A-prime-profile.md §A5.26',1);
+INSERT INTO "sources" VALUES(2737,'A5.26','paper','M.-C. Chang (2014), Short character sums for composite moduli, J. Anal. Math. 123. DOI 10.1007/s11854-014-0012-y. https://arxiv.org/abs/1201.0299','§1, pp. 6–7, Weil bound with a simple root',1);
+INSERT INTO "sources" VALUES(2738,'A5.26','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2739,'A5.26','paper','J. W. Sander (1992), Prime power divisors of binomial coefficients, J. reine angew. Math. 430, 1–20. DOI 10.1515/crll.1992.430.1','Lemma 1, pp. 2–3 and Theorem 2, p. 13',1);
+INSERT INTO "sources" VALUES(2740,'A5.26','paper','Y.-F. S. Pétermann (1998), On an estimate of Walfisz and Saltykov for an error term related to the Euler function, J. Théor. Nombres Bordeaux 10, 203–236. DOI 10.5802/jtnb.225','Lemma C, p. 209',1);
+INSERT INTO "sources" VALUES(2741,'A5.27','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-prime-profile.md','A-prime-profile.md §A5.27',1);
+INSERT INTO "sources" VALUES(2742,'A5.27','paper','H. L. Montgomery and R. C. Vaughan (2006), Multiplicative Number Theory I. Classical Theory, Cambridge University Press. DOI 10.1017/CBO9780511618314','§9.3, Theorem 9.13 and proof, pp. 295–297',1);
+INSERT INTO "sources" VALUES(2743,'A5.28','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-prime-profile.md','A-prime-profile.md §A5.28',1);
+INSERT INTO "sources" VALUES(2744,'N4.77','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-cyclotomic-units.md','N-factorial-units.md §N4.77',1);
+INSERT INTO "sources" VALUES(2745,'N4.77','paper','J. Neukirch (1999), Algebraic Number Theory, translated by N. Schappacher, Grundlehren 322, Springer. DOI 10.1007/978-3-662-03983-0. https://web.math.ucsb.edu/~agboola/teaching/2021/fall/225A/neukirch.pdf','I §10 Propositions 10.2–3, V §3 Propositions 3.2 and 3.4, VI §8 Theorem 8.1 and Definition 8.2',1);
+INSERT INTO "sources" VALUES(2746,'N4.78','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-cyclotomic-units.md','N-factorial-units.md §N4.78',1);
+INSERT INTO "sources" VALUES(2747,'N4.78','paper','M. Z. Garaev, F. Luca and I. E. Shparlinski (2004), Character sums and congruences with n!, Trans. Amer. Math. Soc. 356, 5089–5102. DOI 10.1090/S0002-9947-04-03612-8. https://arxiv.org/abs/math/0403422','§2, Theorem 1 proof, pp. 4–5 of the preprint',1);
+INSERT INTO "sources" VALUES(2748,'N4.79','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-cyclotomic-units.md','N-factorial-units.md §N4.79',1);
+INSERT INTO "sources" VALUES(2749,'N4.79','paper','N. Andersen (2018), Analytic Number Theory, UCLA Math 205A notes, https://mathdept.byu.edu/~nick/ucla/205a/205a-notes.pdf#page=83','Theorem 19.3, fixed modulus, reduced residue classes',1);
+INSERT INTO "sources" VALUES(2750,'N4.80','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-cyclotomic-units.md','N-factorial-units.md §N4.80',1);
+INSERT INTO "sources" VALUES(2751,'N4.80','paper','N. Andersen (2018), Analytic Number Theory, UCLA Math 205A notes, https://mathdept.byu.edu/~nick/ucla/205a/205a-notes.pdf#page=83','Theorem 19.3, fixed modulus, reduced residue classes',1);
 COMMIT;

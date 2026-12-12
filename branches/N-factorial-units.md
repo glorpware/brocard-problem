@@ -19,3 +19,31 @@
 **Plain statement:** For $\log(X/Z)=o(\sqrt{L/M})$, let $W'$ consist of the full odd-prime blocks where $e_p$ is odd or $(-U_p/p)=-1$. Then $(\log W'-(3/4)\log(n!))/n$ tends in law and second moment to $1/4-\log 2+\sum_{p>2}\lambda_p(B_p-3/4)$ for independent Bernoulli variables of parameter $3/4$, with no atoms and full support.
 
 **Proof idea:** Expand the block indicator into a parity term and terms containing the unit sign. N4.74–75 make the distant unit terms negligible in mean square. A7.18 evaluates the parity terms, including the negative shift at large primes. The omitted dyadic block supplies a second shift. A7.17 gives the limiting small-prime choices, and distinct finite sums and small tail variance give the support and continuity. This concerns the modulus of B5.20, whose exceptional tail at doubled solutions lies outside the fixed-scale limit.
+
+## Beyond quadratic signs
+
+Fix an integer $m\ge2$ (a power exponent here, independent of any square root). Let $\mathcal F_m(n)$ consist of primes $p\le n$, $p\nmid2m$ with $m\mid e_p$ and $-U_p$ an $m$th power modulo $p$. Their product with full exponents is $V^{(m)}$. Write $\rho_p=1/\gcd(m,p-1)$ away from $2m$ and zero otherwise. Let $\bar\rho$ be its average over reduced residues modulo $2m$. See [Higher residue symbols and actual free blocks](../docs/research/2026-12-11-cyclotomic-units.md) for all proofs.
+
+### N4.77 A short list by cyclotomic reciprocity
+
+**Plain statement:** For fixed $r\mid m$, $r>1$, choose characters $\chi_p$ of exact order $r$ on any subset of the primes in a band of N4.74 that support them. For each $1\le h\le H$, at most $\exp(O_{m,\alpha,B}(hM))$ positive $r$th-power-free $d\le(2X)^h$ have $|\sum_p\chi_p(d)|>(\pi(2P)-\pi(P))/H$, summing over the chosen subset.
+
+**Proof idea:** For $r>2$ choose a prime ideal in the cyclotomic field above each rational prime so its residue symbol realizes the desired character. Hilbert reciprocity makes the symbol on principal ideals periodic on the integer lattice with rational period $r^3d$. Fixing the exponents above $r$ leaves mutually orthogonal Fourier vectors by varying one residue at an unramified prime. Separate the chosen ideals by ideal class and raise the sum to a multiple of the class number. All products now have generators in a controlled box, so Bessel's inequality and elementary spacing of rational frequencies bound the high moment. The quadratic case is the list estimate in N4.74.
+
+### N4.78 Higher character means
+
+**Plain statement:** Both N4.74's norm estimate and N4.75 hold with the Legendre symbols replaced by $\chi_p(-U_p)$ for arbitrary nontrivial multiplicative characters modulo $p$ of order dividing $m$, with constants also allowed to depend on $m$. Arbitrary primes may be omitted.
+
+**Proof idea:** Group primes by exact order $r$ and use the full band size as normalizer. For two nearby factorials, reduce the valuations of their quotient modulo $r$ and use N4.77. In a fiber with this kernel fixed, the first integer in the quotient has kernel supported on primes of the given kernel and primes through the shift. Counting $r$th powers with that support is sufficient for the row estimate. For smaller primes the argument of N4.75 already applies to these characters.
+
+### N4.79 Concentration of the free prime count
+
+**Plain statement:** On every sample above, $|\mathcal F_m(n)|/\pi(n)$ tends in mean square to $\bar\rho\sum_{j\ge1}1/(mj(mj+1))$. At $m=2^k$ this applies to the free set defined by the explicit test in N4.50 and strengthens the first-moment assertion of N4.55.
+
+**Proof idea:** Expand the power test into characters and omit primes below a small fixed fraction of $X$. The nonprincipal terms on the rest vanish in mean square by N4.78. Count primes of each fixed positive valuation in reduced progression classes for the principal term. Arbitrarily large valuations can be discarded because the resulting primes are a vanishing fraction of the total.
+
+### N4.80 A joint limit for the surviving mass
+
+**Plain statement:** Under $\log(X/Z)=o(\sqrt{L/M})$, the variable $(\log V^{(m)}-(\bar\rho/m)\log N)/n$ tends in law and second moment to $C_m+\sum_{p\nmid2m}\lambda_p(B_{m,p}-\rho_p/m)$ with $C_m$ given in [§3](../docs/research/2026-12-11-cyclotomic-units.md) and independent Bernoulli variables of parameter $\rho_p/m$. Finitely many such limits hold jointly by using the same uniform valuation and unit data at each prime, with $\bar\rho/m=(1+2\cdot4^{-k})/(3\cdot2^k)$ at $m=2^k$.
+
+**Proof idea:** Split the mass into nonprincipal, centered valuation and progression contributions. N4.78 controls the first tail, and the proof of A7.16 with period $mp$ controls the intermediate centered valuations. The largest primes contribute a deterministic bias evaluated by summing over each floor value using the prime number theorem in progressions. A modification of the single-prime digit argument gives simultaneous uniformity of fixed valuation residues and units. Truncate and then let the truncation grow to obtain the limiting mass at ordinary indices.
