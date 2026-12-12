@@ -1,6 +1,6 @@
 # Can three assignments share a full target?
 
-The [three-word theorem](2026-12-11-unique-middle.md) leaves the question of attainment open. The following finite exclusion applies to all pairwise coprime blocks and every full target. It concerns a product $B$ of lost blocks in the extreme pair of a hypothetical triple. It does not impose a search cutoff on factorial indices.
+The [three-word theorem](2026-12-11-unique-middle.md) leaves the question of attainment open. The following finite exclusion applies to all pairwise coprime integer blocks greater than one and every full target. It concerns a product $B$ of lost blocks in the extreme pair of a hypothetical triple. It does not impose a search cutoff on factorial indices.
 
 ## Result and command
 

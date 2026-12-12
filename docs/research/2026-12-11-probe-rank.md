@@ -6,7 +6,7 @@ $$
  \log m\le C_0 nL
  \tag{1}
 $$
-where $C_0$ is any fixed positive constant. The choice $C_0\ge 1/2$ covers every Brown solution and allows multipliers growing as any fixed power of $n!$. Write
+where $C_0$ is any fixed positive constant. The choice $C_0\ge 1/2$ covers every Brown solution. Increasing $C_0$ as needed allows multipliers growing as any specified fixed power of $n!$. Write
 $$
  H_a=a^2+2am+1=(m+a)^2-(m^2-1) .
 $$

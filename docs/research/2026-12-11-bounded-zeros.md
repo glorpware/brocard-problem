@@ -57,7 +57,7 @@ At an odd prime not dividing $v!/u!$, the character is $(\frac{v!/u!}{p})$.
 Write $e_p(n)=v_p(n!)$, $U_p(n)=n!/p^{e_p(n)}$ and $w_p=\log p/p$.
 As in B5.38, equation (2) of the exceptional-pairs note, every exceptional index obeys
 $$
- \sum_{\substack{3\le p\le n,\ 2\mid e_p(n)\$-U_p(n)/p)=-1}}
+ \sum_{\substack{3\le p\le n,\ 2\mid e_p(n)\\(-U_p(n)/p)=-1}}
  w_p\le A R                                                       \tag{1}
 $$
 for a constant $A=A(C_0)$. Indeed A7.13 gives logarithmic mass

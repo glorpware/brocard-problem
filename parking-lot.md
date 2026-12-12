@@ -146,6 +146,13 @@ Side findings and ideas not yet part of a claim. Entries are never deleted.
 | K121 | The default tables folder is `../data/smooth-pair-tables` relative to the checkout that holds the script; from `worktrees/<name>` that is `worktrees/data/…`, which does not exist | Claude merge review of the conditional synthesis (code), 2026-12-09; `scripts/arithmetic/smooth_neighbour_profiles.py` | In a worktree the variable `BROCARD_SMOOTH_PAIR_TABLES` must be set; a project-wide setting for the data folder would remove the trap |
 | K122 | The two C++ verifiers of T1.15 and T1.21 need g++, GMP (gmpxx) and OpenMP; only their header comments say so | Claude merge review of the conditional synthesis (code), 2026-12-09; `scripts/arithmetic/sparse_neighbour_kernel.cpp`, `audit_sparse_neighbour_kernel.cpp` | They cannot be built in this workspace until g++, GMP and OpenMP are approved tools |
 
+| K123 | Binary and ternary digit sums at fixed or sublogarithmic differences | [A12.19](docs/research/2026-12-11-sliced-digits.md), Dec 12 | Sharp growth of the exception to the lower bound on prime deformations |
+| K124 | Recover a middle assignment from extreme changes by a Farey predecessor | [A4.29](docs/research/2026-12-11-unique-middle.md), Dec 12 | Decides a triple extension without enumerating all common blocks |
+| K125 | Ask whether three assignments can attain one full unit target | [A4.31–36](branches/A-assignment-lists.md), Dec 12 | A remaining combinatorial question with two infinite boundary families excluded |
+| K126 | Look for a missing lower bound on mixed-order trace energy from a bundle splitting | [V5.45](branches/V-character-size.md), Dec 12 | A representation-theoretic obstruction could apply to a single factorial |
+| K127 | Use simultaneous short samples to study prime witnesses of a prescribed vector | [A5.42–43](docs/research/2026-12-11-rigidity.md), Dec 12 | Large labels can evade tests at isolated indices even if recurrence is rare |
+| K128 | Try the cubic descent after normalizing the constant product $D$ in a triple | [A4.35](docs/research/2026-12-11-gain-bound.md), Dec 12 | Speculation about extending the $D=1$ gain bound to each fixed $D$ |
+
 ## Discarded
 
 | ID | Entry | Source | Why discarded |

@@ -8,6 +8,17 @@ Write $F=n!$, $L=F+1$, $N=F/4$, $H=\lfloor(\sqrt{4N+1}-1)/2\rfloor$. Use these l
 
 [C5.17](../lean/Brocard/Analytic/BrownPolylogCount.lean) bounds the number of Brown indices through $X$ by $10000(\lfloor\log_2 X\rfloor+2)^3$ without hypotheses. [C5.14](../branches/C-brown-index-count.md) gives a sharper local constant by a written argument. [C8.4](../branches/C-brown-index-count-r2.md) constructs an infinite set satisfying the same scalar window bounds. A single isolated index creates no pairwise contradiction. [Other packing arguments](research/consolidation.md)
 
+The [restricted count](research/2026-12-11-diffuse-labels.md) improves the exponent to $11/4+\epsilon$ when one neighbor is square and for the wider family specified there. The [simultaneous countermodels](../branches/C-residue-models.md) satisfy many sign and small-modulus restrictions on $\gg(\log X)^3$ indices through $X$. Neither result prevents a single exceptional solution.
+
+## A sufficient condition for the Pell branch
+
+Write $n!=Ds^2$ with $D$ squarefree. Let $W$ be the product of the full factorial powers of odd primes dividing $D$. Form the [ramified matrix](../branches/B-order-ranks.md), retaining the extra choice at two when $D\equiv3\bmod4$. Add the rows for odd $p\le n$ with $p\nmid D$ and $8\mid p-(\tfrac Dp)$.
+
+1. Prove $W^4>n!$ on the tail, with an explicit starting point or a check of exceptions. [A7.9](../branches/A-growing-digits.md) gives eventual dominance.
+2. Prove that the resulting matrix has zero kernel at every remaining index. Each nonidentity product passing the ramified rows must fail at some added prime. [A5.42–43](research/2026-12-11-rigidity.md) constrain recurrence, while [the short-sample estimates](research/2026-12-11-short-fibers.md) control the availability of primes. Neither forces a failure at every index.
+
+Together these two steps exclude a solution by B5.17. This is a sufficient condition. Failure of either step leaves the index to be handled by another argument, for instance [the size test](../branches/B-order-descent.md). [B5.18, B5.47 and B5.49](research/2026-12-11-order-replay.md) check both steps for $737\le n\le16384$.
+
 ## The root and its alternatives
 
 ```mermaid

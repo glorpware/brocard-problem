@@ -55,7 +55,7 @@ Write $P=\operatorname{rad}(N)$ and $P_Q=\operatorname{rad}(Q)$.
 Under $\mathcal A(s,K)$, any collision forces the appropriate inequality
 $$
  \begin{array}{ll}
- \text{difference:}& Q\le K^{2/s} P P_Q\,(2N)^\delta,\$$2pt]
+ \text{difference:}& Q\le K^{2/s} P P_Q\,(2N)^\delta,\\[2pt]
  \Phi:& Q\le K^{3/s}P^2 P_Q\,(4N^3)^\delta .
  \end{array}                                                     \tag{1}
 $$

@@ -3,21 +3,21 @@ A [heuristic] Arithmetic reformulations
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic]
 A3 [heuristic]
-A4 [heuristic]
-A5 [heuristic]
+A4 [heuristic] .28 D full Φ ≤3, .30 F rigidity, .36 C B≤8192
+A5 [heuristic] .39–43 D typical size & recurrence
 A6 [heuristic] Pell class numbers and conductors
 A7 [heuristic]
 A8 [heuristic] .75 C 1e15+(10001..40000)
 A9 [heuristic]
 A10 [heuristic] signed offsets .97–117
 A11 [heuristic]
-A12 [heuristic]
+A12 [heuristic] .19 D digit exponent .981513
 B [heuristic] Modular methods
 B1 [heuristic] B1.1 F fixed mod
 B2 [heuristic]
 B3 [formalized] Wilson; width 215 to 1e5 (B3.3)
 B4 [heuristic]
-B5 [heuristic]
+B5 [heuristic] .17 D W⁴ + rank ⇒ exclusion, .49 C to 16384
 B6 [heuristic]
 B7 [heuristic]
 B8 [heuristic]
@@ -31,7 +31,7 @@ C6 [heuristic] Fourier packing
 C7 [heuristic] polynomials
 C8 [heuristic] projective; .4 scalar barrier
 C9 [heuristic] local vs global
-C10 [heuristic] .3 .532706 log³, .5–7 joint tests
+C10 [heuristic] .3 D .532706 log³, .36 D square neighbor log^(11/4+ε)
 D [heuristic] Diophantine approximation
 D1 [heuristic]
 D2 [heuristic]
@@ -86,7 +86,7 @@ I [heuristic] Probability models and sampling
 I1 [heuristic]
 I2 [heuristic]
 I3 [heuristic]
-I4 [heuristic]
+I4 [heuristic] .21–23 D local law
 I5 [heuristic] .1 C 1e15+(1..1e4)
 J [heuristic] The generalized equation n! + A = m^k
 J1 [heuristic]
@@ -144,7 +144,7 @@ V1 [heuristic]
 V2 [heuristic]
 V3 [heuristic]
 V4 [heuristic]
-V5 [heuristic] graph lifts .1–5, mixed traces .6–17
+V5 [heuristic] graph lifts .1–5, .45 D log mixed energy Θ(√n)
 W [heuristic] Prime overlap and independence of factorial successors
 W1 [heuristic]
 W2 [heuristic]
