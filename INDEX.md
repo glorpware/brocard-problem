@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 538 |
+| derived | 543 |
 | computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -1669,6 +1669,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V5.43**](branches/V-character-size.md) The largest degree at fixed size (`derived`)
     - [**V5.44**](branches/V-character-size.md) A two-sided energy inequality (`derived`)
     - [**V5.45**](branches/V-character-size.md) An unavoidable cost at Brown degree (`derived`)
+    - [**V5.46**](branches/V-positive.md) Interpolation near two rows, two columns and a hook (`derived`)
+    - [**V5.47**](branches/V-positive.md) Character degrees at the binary exponential rate (`derived`)
+    - [**V5.48**](branches/V-positive.md) Matching the exponential ceiling (`derived`)
+    - [**V5.49**](branches/V-positive.md) A family of tests isolates central hooks (`derived`)
+    - [**V5.50**](branches/V-positive.md) Both degrees without the polynomial loss (`derived`)
 - [**U**](branches/U-external-prime-depth.md) Reflected prime divisors of factorial successors (`heuristic`)
   - [**U1**](branches/U-external-prime-depth.md) Factorial and harmonic residues at reflected indices (`heuristic`)
     - [**U1.1**](branches/U-external-prime-depth.md) Exact complementary factorial defect (`heuristic`) — Lean: `Brocard.PrimeJets.complementary_factorial_defect` (built)

@@ -103,3 +103,38 @@
 **Plain statement:** With just the signs at two and on the powers of $\tau$ as in V5.29, $q>L$ and degree unrestricted, an honest character can have sum of positive and negative degrees of $h$ at most $1+2(q-1)2^{n-q}$. Thus no uniform exponential lower rate above $\log 2$ is possible for these degrees or the restricted lattice minima when $q=o(n)$ and $rL\sim n$.
 
 **Proof idea:** Use the sum of exterior powers of the standard permutation complement. Its trace vanishes whenever an even cycle occurs. An induced alternating sum of exterior powers counts $q$ times the number of $q$-cycles and adjusts the other sign. Add regular copies to achieve positivity without changing the translated character. This construction prescribes neither Brown degree nor a graph.
+
+
+## Recovering the binary rate
+
+[Power-sum construction](../docs/research/2026-12-11-hook-test.md) and [the family of hook constraints](../docs/research/2026-12-11-many-hooks.md). Retain the setup of V5.29. The dyadic power sums $p_j$ have weight $j=1,2,4,8,\ldots$. A monomial of weight $L$ describes a permutation on $L$ letters with one cycle of size $j$ per factor $p_j$. Write $p_1=x+y+Z_1$ and $p_j=x^j-y^j+Z_j$ for $j>1$ on a row and a column. For two rows or two columns replace the difference by $\pm(x^j+y^j)$. The order of a term in the remaining variables $Z_j$ means its weighted degree there.
+
+### V5.46 Interpolation near two rows, two columns and a hook
+
+**Plain statement:** For every sufficiently large $L$ there is a homogeneous signed test of weight $L$ on even permutations with dyadic cycle lengths, identity coefficient one, total coefficient zero and denominators powers of two. It has the three bounds of §1 of the construction with the arbitrary-length parameters of §8, including $Z$-order at least $M\ge L/64$ for two rows or two columns and both mixed exponents at most $L-N+3e$ at $Z$-order $e<M$, where $N=L/2-O(\log L)$.
+
+**Proof idea:** Normalize the power sums by $p_1$ and put $z=p_2/p_1^2$. Products of three explicit polynomial families fill consecutive degrees of the restriction to one row and one column, preserving the other order bounds. Start with $(1-z^2)^N$ there. Introduce coordinates vanishing on this restriction, with invertible triangular leading terms. Correct the coefficients successively in these coordinates by interpolation at the two endpoints. The required leading coefficients are units over the integers with two inverted, so averaging over the two signs finishes the test.
+
+### V5.47 Character degrees at the binary exponential rate
+
+**Plain statement:** For the test of V5.46 every contributing irreducible of $S_L$ has degree at least $2^L/(L+1)^C$ for some absolute $C$.
+
+**Proof idea:** In the character determinant remove a longest row, then a longest row or column of what remains. Twist the remaining variables by the sign if the second removal is a column. The extra elementary or complete symmetric polynomial from the first determinant cannot increase the remaining weight in the original test. If the residual size $c$ is below $M$, the first length is at most $L-N+3c$. Otherwise the first length and the sum of the first two are capped. The factorial formula and the entropy of the normalized lengths give $\log 2$ as the lower exponential rate in both cases.
+
+### V5.48 Matching the exponential ceiling
+
+**Plain statement:** In V5.29–31 use arbitrary sufficiently large $L$ and $D=(2^L/(L+1)^C)^r$. This gives $\exp((\log 2-o(1))n)$ as the simultaneous lower bound at the primes of V5.31, including both lattice dimensions and both graph counts under the respective hypotheses.
+
+**Proof idea:** Clear the denominators of the test with a power of two and take products over the $r$ blocks. For every odd $q$ its value on the translated character is nonzero modulo $q$, so V5.47 supplies the degree bound on every block. The lattice argument still uses $q>L$, which the block choice of V5.31 ensures. V5.34 matches this rate for the signed degrees and restricted lattice minima under the two trace conditions if the ambient degree is unrestricted. It supplies no graph or representation of the required Brown degree.
+
+### V5.49 A family of tests isolates central hooks
+
+**Plain statement:** For sufficiently large odd $L=2d+1$ one may take $N=d-r$ for every $r_0\le r\le\lfloor\sqrt L\rfloor$ with $r_0=O(\log L)$ as in the hook family proof. Each contributing non-hook has degree $\gg \sqrt L\,2^L$, and the tested traces on the hooks $(L-j,1^j)$ have generating polynomial $4^{d-r}t^{d-r}(1+t)^{2r}$ in the index $j$.
+
+**Proof idea:** Decreasing $N$ leaves the corrections in V5.46 strong enough. For residual size at least $\sqrt L$ there is enough entropy gain to absorb the polynomial factors of the dimension estimate. For smaller positive residual size, retain the two exact row-removal products and bound their losses separately. The resulting binomial coefficient for choosing the residual cells pays at least a factor of order $L$. Expand the determinant for a hook down to its exterior character and substitute the hook restriction of the test.
+
+### V5.50 Both degrees without the polynomial loss
+
+**Plain statement:** For one odd block of size $L$ as in V5.49, let $\alpha$ be the sign at two, $\beta=-\alpha$ that at $\tau$, and $u=(\beta-\alpha)2^{1-L}\bmod q$. Each signed degree is $\gg 2^L\min(|4u|_q,\sqrt L/\log L)$ where $|x|_q$ is the least absolute residue. Taking the largest allowed odd block gives $\gg2^{n-q}$ for both degrees and both fixed graph counts when $n-q$ is sufficiently large, and for the Tate dimensions if $q>L$.
+
+**Proof idea:** A contributing non-hook with multiplicity nonzero modulo $q$ already suffices. Otherwise V5.49 forces all the binomial averages of the central hook multiplicities to equal $u$ modulo $q$. Symmetry gives a finite difference equation of order $O(\log L)$ after removing an alternating sign. For small $q$ a suitable power of $q$ gives a two-term relation with nonzero constant. For large $q$ a polynomial root bound or the adjacent-pair relation forces a large sum of least absolute residues. Multiply by the central hook degrees and use the fixed difference between positive and negative degrees.

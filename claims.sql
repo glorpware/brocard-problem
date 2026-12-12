@@ -1745,6 +1745,11 @@ INSERT INTO "claims" VALUES('C10.18',18,'Counting when either squarefree part is
 INSERT INTO "claims" VALUES('C10.19',19,'Prime cancellation for competing reciprocal powers','derived','Let $Y=\exp(C L^{3/4})$ with $C$ sufficiently large. On any interval within $(P,2P]$, $Y/2\le P\le N$, the sums of $\exp(2\pi\mathrm i\sum_{s=1}^J A_s/x^s)$ on integers and on primes weighted by $\log p$ are $O(P\exp(-b(\log P)^3/L^2))$ for some absolute $b>0$, whenever $J\le2L/\log P$ and $P^{.45}\le\max_s |A_s|P^{-s}\le N^3$ for real $A_s$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.20',20,'Correlation with bounded error at every small displacement','derived','Uniformly for integers $1\le h\le N/Y$ and real $Y\le y\le N$, the sum of $w_pY_N(p)Y_{N+h}(p)$ over $y<p\le N$ equals $\log(N/\max(y,h))+O(1)$. The two corresponding single sums are $O(1)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('C10.21',21,'A lower bound for gaps between two small-part solutions','derived','For any Brown indices $N,N+h$ with $h>0$ and $N$ sufficiently large, $y\max(y,h)\gg N$ for all $y\ge\max(Y,S_N,S_{N+h})$. In particular if both $S$ are at most $N^a$ for fixed $0<a<1/2$, then $h\gg N^{1-a}$, while two square-neighbor solutions have $h\gg N/Y$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.46',46,'Interpolation near two rows, two columns and a hook','derived','For every sufficiently large $L$ there is a homogeneous signed test of weight $L$ on even permutations with dyadic cycle lengths, identity coefficient one, total coefficient zero and denominators powers of two. It has the three bounds of §1 of the construction with the arbitrary-length parameters of §8, including $Z$-order at least $M\ge L/64$ for two rows or two columns and both mixed exponents at most $L-N+3e$ at $Z$-order $e<M$, where $N=L/2-O(\log L)$.','V-positive.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.47',47,'Character degrees at the binary exponential rate','derived','For the test of V5.46 every contributing irreducible of $S_L$ has degree at least $2^L/(L+1)^C$ for some absolute $C$.','V-positive.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.48',48,'Matching the exponential ceiling','derived','In V5.29–31 use arbitrary sufficiently large $L$ and $D=(2^L/(L+1)^C)^r$. This gives $\exp((\log 2-o(1))n)$ as the simultaneous lower bound at the primes of V5.31, including both lattice dimensions and both graph counts under the respective hypotheses.','V-positive.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.49',49,'A family of tests isolates central hooks','derived','For sufficiently large odd $L=2d+1$ one may take $N=d-r$ for every $r_0\le r\le\lfloor\sqrt L\rfloor$ with $r_0=O(\log L)$ as in the hook family proof. Each contributing non-hook has degree $\gg \sqrt L\,2^L$, and the tested traces on the hooks $(L-j,1^j)$ have generating polynomial $4^{d-r}t^{d-r}(1+t)^{2r}$ in the index $j$.','V-positive.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.50',50,'Both degrees without the polynomial loss','derived','For one odd block of size $L$ as in V5.49, let $\alpha$ be the sign at two, $\beta=-\alpha$ that at $\tau$, and $u=(\beta-\alpha)2^{1-L}\bmod q$. Each signed degree is $\gg 2^L\min(|4u|_q,\sqrt L/\log L)$ where $|x|_q$ is the least absolute residue. Taking the largest allowed odd block gives $\gg2^{n-q}$ for both degrees and both fixed graph counts when $n-q$ is sufficiently large, and for the Tate dimensions if $q>L$.','V-positive.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4185,6 +4190,18 @@ INSERT INTO "dependencies" VALUES('C10.20','A7.8');
 INSERT INTO "dependencies" VALUES('C10.20','A7.12');
 INSERT INTO "dependencies" VALUES('C10.20','C10.19');
 INSERT INTO "dependencies" VALUES('C10.21','C10.20');
+INSERT INTO "dependencies" VALUES('V5.47','V5.29');
+INSERT INTO "dependencies" VALUES('V5.47','V5.46');
+INSERT INTO "dependencies" VALUES('V5.48','V5.29');
+INSERT INTO "dependencies" VALUES('V5.48','V5.30');
+INSERT INTO "dependencies" VALUES('V5.48','V5.31');
+INSERT INTO "dependencies" VALUES('V5.48','V5.34');
+INSERT INTO "dependencies" VALUES('V5.48','V5.47');
+INSERT INTO "dependencies" VALUES('V5.49','V5.46');
+INSERT INTO "dependencies" VALUES('V5.49','V5.47');
+INSERT INTO "dependencies" VALUES('V5.50','V5.29');
+INSERT INTO "dependencies" VALUES('V5.50','V5.30');
+INSERT INTO "dependencies" VALUES('V5.50','V5.49');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4957,6 +4974,11 @@ INSERT INTO "reviews" VALUES(837,'C10.18','hostile-referee','passed','Independen
 INSERT INTO "reviews" VALUES(838,'C10.19','hostile-referee','passed','Independent review_sharpgap (GPT-6, fresh context)','2026-12-12','Checked all derivative and excluded-interval estimates in (3), including dependence on growing degree and the convolution ranges.');
 INSERT INTO "reviews" VALUES(839,'C10.20','hostile-referee','passed','Independent review_sharpgap (GPT-6, fresh context)','2026-12-12','Verified the capped budget and second moments in (5), empty prefix, last digit, jump errors, (6), and freezing the displacement.');
 INSERT INTO "reviews" VALUES(840,'C10.21','hostile-referee','passed','Independent review_sharpgap (GPT-6, fresh context)','2026-12-12','Checked the orientation-independent layer count, the conversion to prime weight, the two-part exceptional set and the alternative large endpoint ranges.');
+INSERT INTO "reviews" VALUES(841,'V5.46','hostile-referee','passed','Independent review_hook (GPT-6, fresh context)','2026-12-12','Verified the polynomials, triangular leading forms, order gains, denominator ring and both choices of block size, including all cost margins.');
+INSERT INTO "reviews" VALUES(842,'V5.47','hostile-referee','passed','Independent review_hook (GPT-6, fresh context)','2026-12-12','Checked both determinant extractions, including the twisted alphabet, the exact residual weight, both entropy endpoints and the small diagram estimate.');
+INSERT INTO "reviews" VALUES(843,'V5.48','hostile-referee','passed','Independent review_hook (GPT-6, fresh context)','2026-12-12','Verified the odd prime congruences, restricted lattice hypothesis and graph consequences. The upper construction requires unrestricted ambient degree.');
+INSERT INTO "reviews" VALUES(844,'V5.49','hostile-referee','passed','Independent review_many_hooks (GPT-6, fresh context)','2026-12-12','Checked the whole range of hook restrictions, the dimension ratios for the two removals, the non-hook margin and the normalization of all hook traces.');
+INSERT INTO "reviews" VALUES(845,'V5.50','hostile-referee','passed','Independent review_many_hooks (GPT-6, fresh context)','2026-12-12','Verified the convolution system over the prime field, finite interval elimination, both prime sizes and the distinctions between graphs and lattices.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7047,4 +7069,9 @@ INSERT INTO "sources" VALUES(2843,'C10.19','paper','Y.-F. S. Pétermann (1998), 
 INSERT INTO "sources" VALUES(2844,'C10.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sharp-gap.md','C-moving-valuation-signs.md §C10.20',1);
 INSERT INTO "sources" VALUES(2845,'C10.20','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
 INSERT INTO "sources" VALUES(2846,'C10.21','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sharp-gap.md','C-moving-valuation-signs.md §C10.21',1);
+INSERT INTO "sources" VALUES(2847,'V5.46','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hook-test.md','V-positive.md §V5.46',1);
+INSERT INTO "sources" VALUES(2848,'V5.47','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hook-test.md','V-positive.md §V5.47',1);
+INSERT INTO "sources" VALUES(2849,'V5.48','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-hook-test.md','V-positive.md §V5.48',1);
+INSERT INTO "sources" VALUES(2850,'V5.49','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-many-hooks.md','V-positive.md §V5.49',1);
+INSERT INTO "sources" VALUES(2851,'V5.50','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-many-hooks.md','V-positive.md §V5.50',1);
 COMMIT;
