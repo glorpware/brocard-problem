@@ -1610,6 +1610,13 @@ INSERT INTO "claims" VALUES('A6.91',91,'Marked reduction and norm searches agree
 INSERT INTO "claims" VALUES('A6.92',92,'Large ramified products at every factorial field','derived','For $C_\pm=\operatorname{sf}(T\pm2)$ and fixed $0<c<1/(4\log 2)$, eventually both odd parts exceed $n^{c\log\log n}$ and each has more than $c\log\log n$ prime divisors. No square assumption on $F+1$ is needed.','A-ray-blocks.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A6.93',93,'An obstruction to extending the distinguished split','derived','Whenever $C_+\mid D$, in particular for $D$ even or $D\equiv1\bmod4$, the odd-valuation rows admit the upper part $C_+>1$. It extends to all odd quadratic rows exactly if no odd $p\le n$ with $(-D/p)=1$ has $\lambda_p=v_2(p-\chi_p)$.','A-ray-blocks.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A6.94',94,'Full powers of a maximal-order unit','derived','For any fixed integer $k\ge1$ and all $h\ge k$ in A6.80, $\log B\ge (k/4-1/2)\log F-O_k(n(\log n)^{3/4}(\log\log\log n)^{1/4})$. At sufficiently large Brown solutions $h=1$ or $2$, with the second case exactly when $b$ is square.','A-ray-blocks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.12',12,'A class-group description for the ramified columns','derived','The product of the selected ramified prime ideals, contracted to the order, represents a square in $G_f$ exactly for $d\in W_f$.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.13',13,'The exact dimension in the real order','derived','For $t$ prime divisors of $f$, $\dim W_f=1-t+r_4(G_f)$.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.14',14,'A dual description in an imaginary order','derived','In $\mathbb Q(\sqrt{-D})$ take the order of conductor 1 for $D\equiv1\bmod4$ and 8 otherwise. The dual of $W_f$ is its class group modulo squares and the classes above the odd primes of $D$ and the primes of $f$.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.15',15,'The imaginary maximal-order quotient for odd parts','derived','For $D\equiv3\bmod4$ the vectors of $W_f$ with $d\mid D$ are dual to the maximal imaginary class group modulo squares, all its elements killed by 2, and the classes above primes of $f$.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.16',16,'Order levels forced by a solution','derived','For every $j\ge u+2$, a solution requires $r_{2^{j-u}}(G_{f_j})\ge t_j$ and the nonidentity vector $\operatorname{sf}(\operatorname{Tr}\eta+2)$ in $W_{f_j}$.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.17',17,'A rank test covering upper squares as well','derived','Let $W$ be the product of the full factorial powers at odd primes dividing $D$. If $W^4>F$ and $r_4(G_{f_3})=t_3-1$, then $F+1$ is nonsquare.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.18',18,'Matrix comparison through 8192','computed','The test B5.17 leaves 159 indices from 4 through 8,192 for further checking, the last at 736. Its kernel is nontrivial at 155 indices and has maximum dimension two.','B-order-ranks.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1860,6 +1867,7 @@ INSERT INTO "computations" VALUES(300,'R1.56','0 < h1 < h2 ≤ 6, orders 1..6, s
 INSERT INTO "computations" VALUES(301,'R1.57','Six complete grids in GRIDS. Eligible squarefree conductors 2..4000 at threshold 7 and arguments through 600','Shift recursion and square tables for Jacobi symbols','Signed relations and inclusion-exclusion with modular exponentiation','8188 terminal polynomials, 2443 with collisions, 42 characters, 113 smooth arguments, 861 pairs including 16 sharing a prime.','2026-12-12');
 INSERT INTO "computations" VALUES(302,'A5.16','All n from 4 through 2048 inclusive. Odd rows only, first at odd valuations then all.','Legendre exponents, square tables, upper row pivots and projected even-exponent constraints','Running squarefree product, Euler powers, low column pivots and direct placement disjunction','Nontrivial at 1882 and 35 indices, last 2048 and 474. Nonidentity totals 3486 and 43. Maximal dimensions 3 and 2.','2026-12-12');
 INSERT INTO "computations" VALUES(303,'A6.91','All n from 4 through 19, odd primes through n, dyadic modulus 4 from n=6 and first-return multiples 1,2,3,4,8.','Count reduced-state two-step and fiber-marked cycles, test the direct block gap and trace factors.','Enumerate primitive ideals and balanced norm representatives, count residue orders by multiplication, test integer squares and all ramified supports.','815 reduced states, 1146 primitive ideals, 183 narrow cycles, 567324 marked states, 78 ray counts, 80 trace towers. Both methods agree. Hits 4,5,7.','2026-12-12');
+INSERT INTO "computations" VALUES(304,'B5.18','All n from 4 through 8192 inclusive. All ramified columns, f2, f3, f4 and projected f2.','Sieve primes, valuation floors, nonzero squares, largest row pivots, dot products and W^4 versus factorial.','Trial division of successive factors, exact diagonal, Euler powers, lowest column dependencies, direct residues and W^3 versus complementary product.','Base, projected, f2, f3, f4 nontrivial at 8189, 35, 40, 155, 346 indices. Last 8192, 474, 474, 736, 2534. 12 failed size checks. 159 combined survivors, last 736.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -3801,6 +3809,19 @@ INSERT INTO "dependencies" VALUES('A6.92','A5.15');
 INSERT INTO "dependencies" VALUES('A6.93','A6.84');
 INSERT INTO "dependencies" VALUES('A6.93','A5.15');
 INSERT INTO "dependencies" VALUES('A6.94','A7.9');
+INSERT INTO "dependencies" VALUES('B5.12','R4.21');
+INSERT INTO "dependencies" VALUES('B5.13','B5.12');
+INSERT INTO "dependencies" VALUES('B5.13','A6.84');
+INSERT INTO "dependencies" VALUES('B5.15','B5.14');
+INSERT INTO "dependencies" VALUES('B5.16','B5.12');
+INSERT INTO "dependencies" VALUES('B5.16','A6.80');
+INSERT INTO "dependencies" VALUES('B5.16','A6.84');
+INSERT INTO "dependencies" VALUES('B5.17','A7.9');
+INSERT INTO "dependencies" VALUES('B5.17','B5.16');
+INSERT INTO "dependencies" VALUES('B5.17','B5.13');
+INSERT INTO "dependencies" VALUES('B5.17','A5.15');
+INSERT INTO "dependencies" VALUES('B5.17','A6.94');
+INSERT INTO "dependencies" VALUES('B5.18','B5.17');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4452,6 +4473,12 @@ INSERT INTO "reviews" VALUES(716,'A6.90','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(717,'A6.92','hostile-referee','passed','Independent referee_twostage (GPT-6, fresh context)','2026-12-12','Checked both signed squareclasses, disjoint supports, and odd-part thresholds after removing 2.');
 INSERT INTO "reviews" VALUES(718,'A6.93','hostile-referee','passed','Independent referee_twostage (GPT-6, fresh context)','2026-12-12','Checked all even-exponent placements, order equivalence including minus one, and infinite occurrence of even squarefree part.');
 INSERT INTO "reviews" VALUES(719,'A6.94','hostile-referee','passed','Independent referee_twostage (GPT-6, fresh context)','2026-12-12','Verified the odd prime coefficient identity, trace factors, uniformity in large h and equivalence between even h and an upper square.');
+INSERT INTO "reviews" VALUES(720,'B5.12','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Checked the maximal matrix, including the dyadic column, norm-character descent and local separation in the change-of-order kernel.');
+INSERT INTO "reviews" VALUES(721,'B5.13','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Checked all 2-torsion lifts and the line contributed by the unit relation. A[2] adds no new image beyond the columns, but can have nonzero image.');
+INSERT INTO "reviews" VALUES(722,'B5.14','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Verified the alternate numerator, imaginary conductor cases, independence by split primes and local upper dimension.');
+INSERT INTO "reviews" VALUES(723,'B5.15','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Checked reciprocity forcing the odd conductor, 2-torsion and exact quotient for the projection.');
+INSERT INTO "reviews" VALUES(724,'B5.16','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Verified the 2-adic powers in the norm-one group and the higher primary rank bound for all j at a single solution.');
+INSERT INTO "reviews" VALUES(725,'B5.17','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Checked full block divisibility, placement choice at even exponents, the distinction at 2 and n=7, and the large-index mass condition.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6311,4 +6338,19 @@ INSERT INTO "sources" VALUES(2612,'A6.91','script','.venv/bin/python -O -I scrip
 INSERT INTO "sources" VALUES(2613,'A6.92','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-ramified-growth.md','A-ray-blocks.md §A6.92',1);
 INSERT INTO "sources" VALUES(2614,'A6.93','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-ramified-growth.md','A-ray-blocks.md §A6.93',1);
 INSERT INTO "sources" VALUES(2615,'A6.94','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-unit-power.md','A-ray-blocks.md §A6.94',1);
+INSERT INTO "sources" VALUES(2616,'B5.12','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-redei.md','B-order-ranks.md §B5.12',1);
+INSERT INTO "sources" VALUES(2617,'B5.12','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','§§2–3, Theorems 2.1 and 3.1, (12)–(16) and the row-sum identity',1);
+INSERT INTO "sources" VALUES(2618,'B5.12','paper','Gene S. Kopp and Jeffrey C. Lagarias (2025), Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4, 1–65. DOI 10.2140/ent.2025.4.1. https://arxiv.org/abs/2212.09177v3','§§6.1–2, Theorem 6.5 (6.1) with identical real places',1);
+INSERT INTO "sources" VALUES(2619,'B5.12','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9 (27.9.1)–(27.9.3), reciprocity and supplements',1);
+INSERT INTO "sources" VALUES(2620,'B5.13','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-redei.md','B-order-ranks.md §B5.13',1);
+INSERT INTO "sources" VALUES(2621,'B5.14','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mirrored.md','B-order-ranks.md §B5.14',1);
+INSERT INTO "sources" VALUES(2622,'B5.14','paper','Peter Stevenhagen (2022), Rédei reciprocity, governing fields and negative Pell, Math. Proc. Cambridge Philos. Soc. 172, 627–654. DOI 10.1017/S0305004121000335. https://arxiv.org/abs/1806.06250','§§2–3, Theorems 2.1 and 3.1, (12)–(16) and the row-sum identity',1);
+INSERT INTO "sources" VALUES(2623,'B5.14','paper','Gene S. Kopp and Jeffrey C. Lagarias (2025), Ray class groups and ray class fields for orders of number fields, Essential Number Theory 4, 1–65. DOI 10.2140/ent.2025.4.1. https://arxiv.org/abs/2212.09177v3','§§6.1–2, Theorem 6.5 (6.1) with identical real places',1);
+INSERT INTO "sources" VALUES(2624,'B5.14','paper','A. V. Sutherland, MIT 18.785 (2018), Dirichlet L-functions, primes in arithmetic progressions. https://math.mit.edu/classes/18.785/2018fa/LectureNotes18.pdf','Lecture 18, Theorem 18.1',1);
+INSERT INTO "sources" VALUES(2625,'B5.14','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9 (27.9.1)–(27.9.3), reciprocity and supplements',1);
+INSERT INTO "sources" VALUES(2626,'B5.15','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mirrored.md','B-order-ranks.md §B5.15',1);
+INSERT INTO "sources" VALUES(2627,'B5.16','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-redei.md','B-order-ranks.md §B5.16',1);
+INSERT INTO "sources" VALUES(2628,'B5.17','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-redei.md','B-order-ranks.md §B5.17',1);
+INSERT INTO "sources" VALUES(2629,'B5.18','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-order-replay.md','B-order-ranks.md §B5.18',1);
+INSERT INTO "sources" VALUES(2630,'B5.18','script','.venv/bin/python -O -I scripts/modular/order_ranks.py','All n from 4 through 8192 inclusive. All ramified columns, f2, f3, f4 and projected f2.',1);
 COMMIT;

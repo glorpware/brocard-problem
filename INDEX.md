@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 342 |
 | published | 17 |
-| derived | 417 |
-| computed | 188 |
+| derived | 423 |
+| computed | 189 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -468,6 +468,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.9**](branches/B-modular.md) The projected kernel vanishes from 475 to 4000 (`heuristic`)
     - [**B5.10**](branches/B-modular.md) No universal unramified witness (`heuristic`)
     - [**B5.11**](branches/B-modular.md) Which class-group quotient must be generated (`heuristic`)
+    - [**B5.12**](branches/B-order-ranks.md) A class-group description for the ramified columns (`derived`)
+    - [**B5.13**](branches/B-order-ranks.md) The exact dimension in the real order (`derived`)
+    - [**B5.14**](branches/B-order-ranks.md) A dual description in an imaginary order (`derived`)
+    - [**B5.15**](branches/B-order-ranks.md) The imaginary maximal-order quotient for odd parts (`derived`)
+    - [**B5.16**](branches/B-order-ranks.md) Order levels forced by a solution (`derived`)
+    - [**B5.17**](branches/B-order-ranks.md) A rank test covering upper squares as well (`derived`)
+    - [**B5.18**](branches/B-order-ranks.md) Matrix comparison through 8192 (`computed`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
