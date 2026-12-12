@@ -61,9 +61,16 @@ import Brocard
 #print axioms Brocard.CubeMinimum.factorial_seven_equality
 #print axioms Brocard.CubeMinimum.strict_linear_slope_lt
 #print axioms Brocard.Descent.consecutive_root_character
+#print axioms Brocard.Descent.double_square_bound
+#print axioms Brocard.Descent.firstModulus_dvd_and_bound
+#print axioms Brocard.Descent.firstRow_iff_of_squarefree
 #print axioms Brocard.Descent.odd_row_mod
 #print axioms Brocard.Descent.root_class_row
+#print axioms Brocard.Descent.square_gap_third_rows
+#print axioms Brocard.Descent.square_iff_projected_crt
+#print axioms Brocard.Descent.third_rows_exclude
 #print axioms Brocard.Descent.trace_odd_power
+#print axioms Brocard.Descent.upper_root_eq_crt
 #print axioms Brocard.Dilation.cell_recovers_hit
 #print axioms Brocard.Dilation.scaled_cell_separation
 #print axioms Brocard.Dilation.sqrt_cell_width

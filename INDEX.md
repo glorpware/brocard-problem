@@ -5,7 +5,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 342 |
+| formalized | 349 |
 | published | 17 |
 | derived | 436 |
 | computed | 192 |
@@ -487,6 +487,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.35**](branches/B-conic-tower.md) The cost of learning residue signs (`derived`)
     - [**B5.36**](branches/B-conic-tower.md) One point gives the second test (`derived`)
     - [**B5.37**](branches/B-conic-tower.md) Second-level replay (`computed`)
+    - [**B5.24**](branches/B-elementary-descent.md) Selecting odd blocks without a unit calculation (`formalized`) — Lean: `Brocard.Descent.firstRow_iff_of_squarefree` (built)
+    - [**B5.25**](branches/B-elementary-descent.md) Divisibility and the exact bound at every depth (`formalized`) — Lean: `Brocard.Descent.firstModulus_dvd_and_bound` (built)
+    - [**B5.26**](branches/B-elementary-descent.md) The sharp two-step threshold (`formalized`) — Lean: `Brocard.Descent.double_square_bound` (built)
+    - [**B5.27**](branches/B-elementary-descent.md) The exact projected residue test (`formalized`) — Lean: `Brocard.Descent.square_iff_projected_crt` (built)
+    - [**B5.28**](branches/B-elementary-descent.md) Recovering the upper square root (`formalized`) — Lean: `Brocard.Descent.upper_root_eq_crt` (built)
+    - [**B5.29**](branches/B-elementary-descent.md) A direct local proof of the third-level tests (`formalized`) — Lean: `Brocard.Descent.square_gap_third_rows` (built)
+    - [**B5.30**](branches/B-elementary-descent.md) A sharp exclusion using the third-level tests (`formalized`) — Lean: `Brocard.Descent.third_rows_exclude` (built)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)

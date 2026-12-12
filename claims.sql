@@ -1633,6 +1633,13 @@ INSERT INTO "claims" VALUES('B5.34',27,'Higher ranks as dimensions','derived','F
 INSERT INTO "claims" VALUES('B5.35',28,'The cost of learning residue signs','derived','In §6 let $s_{u,k}$ count binary dimensions when keeping the initial vector and the detected signs for $u+1\le r_p\le u+k$, and $e_{u,k}=\dim E_{u,k}$. Then $s_{u,1}=e_{u,1}$ and $s_{u,k}=e_{u,k}+s_{u+1,k-1}-e_{u,k-1}$ for $k\ge2$. In particular $s_{u,k}\le\dim W_{f_{u+k+1}}$ for the factorial prime sets.','B-conic-tower.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.36',29,'One point gives the second test','derived','For $d\in W_{f_{u+2}}$ a rational point of norm $d$, integral and a unit at the tested primes, gives a translated binary system for depth two. If it is consistent, the number of patterns at $r_p=u+2$ is $|W_{f_{u+3}}|/|W_{f_{u+2}}|$.','B-conic-tower.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.37',30,'Second-level replay','computed','For $4\le n\le736$ the second conic level reduces 43 nonidentity projected vectors at $u=0$ to 24 and 195 full nonidentity vectors at $u=1$ to 103. The last represented indices are 123 and 474 respectively.','B-conic-tower.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.24',31,'Selecting odd blocks without a unit calculation','formalized','Write a positive integer F as D s² with D squarefree. For a prime p, let e be its exponent in F. Then e is odd or −F/p^e is a nonsquare modulo p exactly when p divides D or −D is a nonsquare modulo p.','B-elementary-descent.md','Brocard/Modular/FirstRowSquareClass.lean','Brocard.Descent.firstRow_iff_of_squarefree','built',NULL);
+INSERT INTO "claims" VALUES('B5.25',32,'Divisibility and the exact bound at every depth','formalized','Let f(x) = 4x(x+1) and let W′ be the product of the full odd prime powers selected in B5.24 for F. If F > 0 comes from applying f to a exactly j times and a+1 is a square, then W′ divides a. Applying f to W′ the same number of times gives a lower bound for F, with equality exactly when a = W′.','B-elementary-descent.md','Brocard/Modular/FirstModulusLadder.lean','Brocard.Descent.firstModulus_dvd_and_bound','built',NULL);
+INSERT INTO "claims" VALUES('B5.26',33,'The sharp two-step threshold','formalized','Suppose F > 0, m² = F+1, m+1 = 2t² and t+1 = 2z². Then 2W′ divides t−1 and F ≥ 16W′(W′+1)(2W′+1)², where W′ is the modulus of B5.25. Equality holds exactly when t = 2W′+1.','B-elementary-descent.md','Brocard/Modular/DoubleSquareBound.lean','Brocard.Descent.double_square_bound','built',NULL);
+INSERT INTO "claims" VALUES('B5.27',34,'The exact projected residue test','formalized','Let F = D s² be positive and divisible by 4, with D squarefree and F < 4W′(W′+1). For each divisor d > 1 of D passing the projected square tests, take the least Chinese remainder a modulo W′, using −1 at primes dividing d or where d is a nonsquare, and 0 elsewhere. Then F+1 is a square exactly when some such d gives F = 4a(a+1).','B-elementary-descent.md','Brocard/Modular/LowerFactorCRT.lean','Brocard.Descent.square_iff_projected_crt','built',NULL);
+INSERT INTO "claims" VALUES('B5.28',35,'Recovering the upper square root','formalized','Suppose F > 0, m² = F+1, m+1 = 2t² and 2(t+1) = d y². Use residues −1 and 1 for t on the full blocks in W′, with −1 selected by the test on d in B5.27. Add residue 0 modulo p^(e/2) for each other odd prime divisor p of F with exponent e where d is a nonsquare. If the combined modulus M satisfies F ≤ M⁴, then t is the least nonnegative Chinese remainder.','B-elementary-descent.md','Brocard/Modular/UpperRootCRT.lean','Brocard.Descent.upper_root_eq_crt','built',NULL);
+INSERT INTO "claims" VALUES('B5.29',36,'A direct local proof of the third-level tests','formalized','Suppose F = a b k² > 0, a = c x², b = d y² and b = a+r². Assume each odd prime p dividing F avoids r and, if it divides k, satisfies b ≡ 2 modulo p. Then −c is square at p dividing d, and d is square at p dividing c or at an unselected p where 2 is square.','B-elementary-descent.md','Brocard/Modular/ThirdPowerRows.lean','Brocard.Descent.square_gap_third_rows','built',NULL);
+INSERT INTO "claims" VALUES('B5.30',37,'A sharp exclusion using the third-level tests','formalized','Let F = D s² be positive and divisible by 4, with D squarefree. Test the divisors d > 1 of D, also allowing a factor 2 when D ≡ 3 modulo 4, against B5.29 with c = D/d if d divides D and c = 4D/d otherwise. If none pass and F < 16W′(W′+1)(2W′+1)², then F+1 is not a square.','B-elementary-descent.md','Brocard/Modular/ThirdRowObstruction.lean','Brocard.Descent.third_rows_exclude','built',NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -3875,6 +3882,17 @@ INSERT INTO "dependencies" VALUES('B5.36','B5.33');
 INSERT INTO "dependencies" VALUES('B5.36','B5.35');
 INSERT INTO "dependencies" VALUES('B5.37','B5.18');
 INSERT INTO "dependencies" VALUES('B5.37','B5.36');
+INSERT INTO "dependencies" VALUES('B5.25','B5.24');
+INSERT INTO "dependencies" VALUES('B5.26','B5.25');
+INSERT INTO "dependencies" VALUES('B5.27','B5.24');
+INSERT INTO "dependencies" VALUES('B5.27','B5.25');
+INSERT INTO "dependencies" VALUES('B5.28','B5.26');
+INSERT INTO "dependencies" VALUES('B5.28','B5.27');
+INSERT INTO "dependencies" VALUES('B5.29','B5.28');
+INSERT INTO "dependencies" VALUES('B5.30','B5.26');
+INSERT INTO "dependencies" VALUES('B5.30','B5.27');
+INSERT INTO "dependencies" VALUES('B5.30','B5.28');
+INSERT INTO "dependencies" VALUES('B5.30','B5.29');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -6445,4 +6463,11 @@ INSERT INTO "sources" VALUES(2653,'B5.35','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2654,'B5.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-tower.md','B-conic-tower.md §B5.36',1);
 INSERT INTO "sources" VALUES(2655,'B5.37','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-conic-replay.md','B-conic-tower.md §B5.37',1);
 INSERT INTO "sources" VALUES(2656,'B5.37','script','.venv/bin/python -O -I scripts/modular/conic_affine.py','4 through 736 inclusive. All nontrivial projected f2 vectors and full f3 vectors, omitting only 1.',1);
+INSERT INTO "sources" VALUES(2657,'B5.24','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/FirstRowSquareClass.lean','B-elementary-descent.md §B5.24',1);
+INSERT INTO "sources" VALUES(2658,'B5.25','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/FirstModulusLadder.lean','B-elementary-descent.md §B5.25',1);
+INSERT INTO "sources" VALUES(2659,'B5.26','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/DoubleSquareBound.lean','B-elementary-descent.md §B5.26',1);
+INSERT INTO "sources" VALUES(2660,'B5.27','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/LowerFactorCRT.lean','B-elementary-descent.md §B5.27',1);
+INSERT INTO "sources" VALUES(2661,'B5.28','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/UpperRootCRT.lean','B-elementary-descent.md §B5.28',1);
+INSERT INTO "sources" VALUES(2662,'B5.29','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/ThirdPowerRows.lean','B-elementary-descent.md §B5.29',1);
+INSERT INTO "sources" VALUES(2663,'B5.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Modular/ThirdRowObstruction.lean','B-elementary-descent.md §B5.30',1);
 COMMIT;
