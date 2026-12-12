@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 355 |
 | published | 17 |
-| derived | 783 |
-| computed | 207 |
+| derived | 803 |
+| computed | 213 |
 | heuristic | 595 |
 | conjecture | 16 |
 | refuted | 6 |
@@ -596,6 +596,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.52**](branches/B-wilson-independence.md) Two primes can isolate the last index (`derived`)
     - [**B3.53**](branches/B-wilson-independence.md) An integer left inverse for sparse factorial families (`derived`)
     - [**B3.54**](branches/B-wilson-independence.md) Squareclass independence at every growing spacing through N (`derived`)
+    - [**B3.55**](branches/B-affine-prime-tests.md) Exactly which constant terms allow simultaneous false positives (`derived`)
+    - [**B3.56**](branches/B-affine-prime-tests.md) Limit of the square-divisor tuple (`derived`)
+    - [**B3.57**](branches/B-affine-prime-tests.md) Common endpoints suffice for the progression estimate (`derived`)
+    - [**B3.58**](branches/B-affine-prime-tests.md) Growing boxes of factorial nonsquares in narrow intervals (`derived`)
+    - [**B3.59**](branches/B-affine-prime-tests.md) More prime hits in wider intervals (`derived`)
+    - [**B3.60**](branches/B-affine-prime-tests.md) Exact exponent range for all supported upper-neighbor tests (`derived`)
+    - [**B3.61**](branches/B-affine-prime-tests.md) Three affine forms at the first six exterior primes (`computed`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
@@ -647,6 +654,22 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.47**](branches/B-order-ranks.md) How many extra tests reject a vector? (`computed`)
     - [**B5.48**](branches/B-short-modulus.md) A strip test approaching the square-root exponent (`derived`)
     - [**B5.49**](branches/B-order-ranks.md) Disjoint test through 16384 (`computed`)
+    - [**B5.50**](branches/B-pro-rank.md) Exact span without a prime cutoff (`derived`)
+    - [**B5.51**](branches/B-pro-rank.md) The only factorial indices with a permanently invisible word (`derived`)
+    - [**B5.52**](branches/B-pro-rank.md) A single extra row at two (`derived`)
+    - [**B5.53**](branches/B-pro-rank.md) No smaller dyadic class set from the isolated equation (`derived`)
+    - [**B5.54**](branches/B-pro-rank.md) Higher odd precision leaves every binary power quotient unchanged (`derived`)
+    - [**B5.55**](branches/B-pro-rank.md) A lower bound for the fourth-power parameter using the full dyadic residue (`derived`)
+    - [**B5.56**](branches/B-pro-rank.md) Test distances through 32768 (`computed`)
+    - [**B5.57**](branches/B-pro-rank.md) Effect of the dyadic row on the odd-prime survivors (`computed`)
+    - [**B5.58**](branches/B-pro-rank.md) Finite fourth-power certificate with no small exceptions from eight (`computed`)
+    - [**B5.59**](branches/B-pro-rank.md) Independent short Pell searches at the two last survivors (`computed`)
+    - [**B5.60**](branches/B-compressed-conics.md) One norm equation per independent surviving word at each depth (`derived`)
+    - [**B5.61**](branches/B-compressed-conics.md) Simultaneous local measurements from a single lift (`derived`)
+    - [**B5.62**](branches/B-compressed-conics.md) A necessary equality between dyadic depth and the largest odd order (`derived`)
+    - [**B5.63**](branches/B-compressed-conics.md) Exact depth threshold for the dyadic row on the true word (`derived`)
+    - [**B5.64**](branches/B-compressed-conics.md) The actual ramified relation must pass at two without any size test (`derived`)
+    - [**B5.65**](branches/B-compressed-conics.md) Comparing the words, order heights and depths through 736 (`computed`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)
@@ -837,6 +860,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C7.1**](branches/C-polynomial-factorial-count-r2.md) Polynomial root labels with fixed bad-prime losses (`derived`)
     - [**C7.2**](branches/C-polynomial-factorial-count-r2.md) Cubic logarithmic count for every fixed integral polynomial (`derived`)
     - [**C7.3**](branches/C-polynomial-factorial-count-r2.md) Fixed rational polynomial equations reduce to the integral count (`derived`)
+    - [**C7.4**](branches/B-affine-prime-tests.md) A uniform quadratic factorial count (`derived`)
   - [**C10**](branches/C-signs-and-approximation.md) Simultaneous sign tests, restrictions and controls (`heuristic`)
     - [**C10.1**](branches/C-signs-and-approximation.md) Pair conditions allow cubic growth in the logarithm (`derived`)
     - [**C10.2**](branches/C-signs-and-approximation.md) A signed autocorrelation estimate in rank order (`derived`)
@@ -1158,6 +1182,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H4.6**](branches/H-variants.md) Indicator of one minus among three signs (`formalized`) — Lean: `Brocard.Windows.triple_slice` (built)
     - [**H4.7**](branches/H-variants.md) Indicator of two minuses among four signs (`formalized`) — Lean: `Brocard.Windows.four_slice` (built)
     - [**H4.8**](branches/H-variants.md) Sign patterns of nearby solutions (`heuristic`)
+    - [**H4.9**](branches/R-pro-cofactor-controls.md) A simultaneous Pell control preserving all internal valuations of nine factorial (`derived`)
   - [**H5**](branches/H-variants.md) Bounds on solutions of the original equation (`heuristic`)
     - [**H5.1**](branches/H-variants.md) Same primes after dividing by 4 (`formalized`) — Lean: `Brocard.KnownBounds.normalized_prime_support` (built)
     - [**H5.2**](branches/H-variants.md) Two perturbed square roots (`formalized`) — Lean: `Brocard.KnownBounds.moving_square_error` (built)
@@ -1637,6 +1662,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R2.8**](branches/R-unit-shift-models.md) Excess exponents are geometric (`heuristic`)
     - [**R2.9**](branches/R-unit-shift-models.md) Typical size of the least root (`heuristic`)
     - [**R2.10**](branches/R-unit-shift-models.md) The least multiplier grows for almost all n (`heuristic`)
+    - [**R2.11**](branches/R-pro-cofactor-controls.md) Minimal-degree Catalan controls at all truncation orders (`derived`)
   - [**R3**](branches/R-unit-shift-models.md) Lifting roots from one factorial to the next (`heuristic`)
     - [**R3.1**](branches/R-unit-shift-models.md) The least root detects a hit (`formalized`) — Lean: `Brocard.RootTransport.hit_iff_height_one` (built)
     - [**R3.2**](branches/R-unit-shift-models.md) A window (`formalized`) — Lean: `Brocard.RootTransport.hit_iff_first_window` (built)
