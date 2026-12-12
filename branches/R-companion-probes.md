@@ -132,3 +132,17 @@ Fix $1/2\le B_0<1$ and $C>1/\pi$. Call a primitive nonprincipal quadratic charac
 **Plain statement:** For any fixed $0<\epsilon<\kappa/2$ and any single graph of R1.42 at sufficiently large $n$, each $D$ distinct nonsquare vertices in unmarked components of vertex degree below $(\kappa/2-\epsilon)n^{1-B_0}/L$ yield at least $D/2$ distinct exceptional conductors. If no character of a nonsquare vertex in an unmarked component is exceptional, the nullity on nonsquares is at most $(2/\kappa+o(1))$ times the number of offsets times $L/n^{1-B_0}$.
 
 **Proof idea:** At an offset $a$ the possible small negative symbols occur only at the boundedly many large prime divisors of $a^2-1$. Each prime of the squarefree part of the probe divides $ab-1$ for some neighbor $b$, so its log size is budgeted by twice the degree times $L$. R1.72 forces an exception below the degree threshold. Each conductor occurs at most twice by the shared-prime property. Without exceptions, count disjoint components before letting $\epsilon$ decrease to zero.
+
+[Amplification by taking products](../docs/research/2026-12-11-more-exceptions.md). Keep $B_0,C,\kappa$ as in R1.72 and fix $c$ in the range of R1.73. The alternatives below are unconditional. Exceptional refers only to the nonreal zeros in the stated height and real-part window.
+
+### R1.75 Products of a low-difference relation
+
+**Plain statement:** For $T\ge n$ and a positive integer $h$ with $hT\le c n^{2-B_0}/L$, a nonempty square product of distinct $t^2-F$, $1\le t\le T$, at any positive multiple $F$ of $n!$ forces at least $\binom{\lfloor b n\rfloor}{h}$ distinct exceptional conductors for some $b=b(B_0,c)>0$. They satisfy $q\equiv(-1)^h\bmod8$, $\log q<\kappa n^{1-B_0}$ and have all prime factors in $(n/3,2T]$. For $T=\lfloor n^{1+\alpha}\rfloor$, $0<\alpha<1-B_0$, the bound reaches $\exp(\Omega(n^{1-B_0-\alpha}))$.
+
+**Proof idea:** R1.72 still holds with $o(n/L)$ bad primes by the same normalized error estimate. The incidence argument leaves a positive fraction of $n$ positions with log conductor below the threshold divided by $h$, with fixed slack. Products of $h$ of their characters have at most $h$ possible bad primes through $n$. Two equal conductors would give a nonempty relation of length at most $2h$, contradicting R1.71. The linear bound at $h=1$ strengthens R1.73.
+
+### R1.76 Products of vertices from unmarked components
+
+**Plain statement:** Take $s$ distinct nonsquare vertices as in R1.74, omitting at least one vertex of every unmarked component. If their degree sum is at most $(\kappa-\epsilon)n^{1-B_0}/(2L)$ for fixed $0<\epsilon<\kappa$, there are at least $2^s-1$ distinct exceptional conductors $q\equiv1\bmod8$ with $\log q<\kappa n^{1-B_0}$.
+
+**Proof idea:** The selected vertices are independent because a relation has to be a union of whole components. Their degree sum bounds the logarithm of every product conductor. Each vertex loses only boundedly many prime tests, so R1.75's estimate with the extended allowance applies. Every nonempty subset gives a different conductor. Their exceptional zeros need not be distinct.

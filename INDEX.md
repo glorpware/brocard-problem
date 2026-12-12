@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 519 |
+| derived | 523 |
 | computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -65,6 +65,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.26**](branches/A-prime-profile.md) A lower bound for failed tests (`derived`)
     - [**A5.27**](branches/A-prime-profile.md) Both sides of every passing split (`derived`)
     - [**A5.28**](branches/A-prime-profile.md) Distances and the two factors of a fundamental trace (`derived`)
+    - [**A5.29**](branches/A-prime-profile.md) A band of failing primes at the conductor scale (`derived`)
+    - [**A5.30**](branches/A-prime-profile.md) Comparing two arbitrary squarefree labels (`derived`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
@@ -1364,6 +1366,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**R1.72**](branches/R-companion-probes.md) Removing a bounded number of primes (`derived`)
     - [**R1.73**](branches/R-companion-probes.md) A longer interval or many exceptional conductors (`derived`)
     - [**R1.74**](branches/R-companion-probes.md) Low-degree vertices at arbitrary multiplier heights (`derived`)
+    - [**R1.75**](branches/R-companion-probes.md) Products of a low-difference relation (`derived`)
+    - [**R1.76**](branches/R-companion-probes.md) Products of vertices from unmarked components (`derived`)
   - [**R2**](branches/R-unit-shift-models.md) The least multiplier and exact exponents (`heuristic`)
     - [**R2.1**](branches/R-unit-shift-models.md) The cofactor gap (`formalized`) — Lean: `Brocard.ExactMultiplier.gap` (built)
     - [**R2.2**](branches/R-unit-shift-models.md) Brown or far (`formalized`) — Lean: `Brocard.ExactMultiplier.exact_square_gap` (built)

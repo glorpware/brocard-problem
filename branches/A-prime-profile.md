@@ -45,3 +45,21 @@ Use $\beta_*=C_0 \sqrt M L^{-1/4}/N$ for a sufficiently large absolute $C_0$, $\
 **Plain statement:** For two distinct upper squarefree parts $k,l$ from passing splits, both $\operatorname{sf}(kl)$ and $\operatorname{sf}(n!)/\operatorname{sf}(kl)$ satisfy A5.27. For every sufficiently large $n$ the same conclusion holds for both $\operatorname{sf}(T+2)$ and $\operatorname{sf}(T-2)$, where $T$ is the trace of the generator greater than one of the totally positive units in $\mathbb Q(\sqrt{\operatorname{sf}(n!)})$.
 
 **Proof idea:** Multiplying two admissible assignments of odd-valuation primes modulo squares gives another one by A5.15. The opposite support gives its lower squarefree part. For the trace use A6.92 to obtain two nonprincipal signed characters with no inert mass. Apply A5.26 and the same prime count separately to each. This last assertion needs no Brown solution.
+
+## Locating disagreements
+
+[Local estimates](../docs/research/2026-12-11-localized-cores.md) and [the exact sign calculation](../docs/research/2026-12-11-noisy-rows.md). In this section one may take $\beta\le\beta^\dagger(c,\eta)$ for a sufficiently small fixed upper endpoint.
+
+### A5.29 A band of failing primes at the conductor scale
+
+**Plain statement:** There are absolute positive constants $C_1,C_2,c_2$ such that if $T=\log_n q\le P_*(n)-C_1$ then the contribution to $I_n(\chi)$ from primes in the band
+$$n^{c_2 2^{-T}\log(T+2)/\sqrt{T+1}}\le p\le n^{1-c_2 2^{-T}}$$
+is at least $L\,2^{-T}\exp(-C_2\sqrt{(T+1)\log(T+2)})$ for all sufficiently large $n$. The only conductor condition here apart from the size bound is that all its prime factors are at most $n$.
+
+**Proof idea:** Replace the sieve in A5.26 by a product of truncated inclusion-exclusion sums on disjoint bands. Even truncation gives a majorant whose error retains the product of the local densities. This allows $\log(1/\delta)$ to take the place of $M$ in the translation estimates. Those estimates only need inert mass on the indicated band. Choose $\beta$ a small constant times $2^{-T}$ to guarantee a failed profile inequality.
+
+### A5.30 Comparing two arbitrary squarefree labels
+
+**Plain statement:** Put $D_F=\operatorname{sf}(n!)$ and let $k,l$ be distinct positive divisors. At odd $p\mid D_F$ the output for $k$ is $(k/p)$ if $p\nmid k$ and $(-(D_F/k)/p)$ otherwise. On any prime interval, the total $(\log p)/p$ weight of differing outputs is exactly the sum of the two inert masses restricted to that interval for the signed classes $h=\operatorname{sf}(kl)$ and $-D_F/h$.
+
+**Proof idea:** Cancel the common factor of $k,l$ and keep the sign in the case where just one is divisible by $p$. At every tested prime exactly one character vanishes and the other is the product of the two signs. This also covers $h=2$ and $h=D_F$. Hence disagreement weight below $L(\beta_*/10^5)\exp(-C\sqrt{M\log M})$ for a sufficiently large $C$ forces the size and support conclusions of A5.27 on both $h$ and $D_F/h$. Either small conductor in A5.29 forces disagreements in its indicated band.

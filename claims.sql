@@ -1726,6 +1726,10 @@ INSERT INTO "claims" VALUES('V5.42',42,'The most likely partition at random size
 INSERT INTO "claims" VALUES('V5.43',43,'The largest degree at fixed size','derived','For the largest irreducible degree $D_n$ of $S_n$, $\log(\sqrt{n!}/D_n)=(d_*+o(1))\sqrt n$, with $2/3<d_*<3/4$ and $d_*$ given by V5.42.','V-character-size.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.44',44,'A two-sided energy inequality','derived','Let $B$ be the elements with both signs among the prime divisors of their order, or all mixed-order elements, and let $b$ count their symmetric-group cycle types. Among degree-$m$ virtual characters taking the prescribed traces off $B$ away from identity, the minimum of $N^{-1}\sum_{g\in B}|\chi(g)|^2$ lies between $|m|/D_n-m^2/N-1$ and $n^2b/4$. The upper bound can hold with every absolute multiplicity at most $\sqrt{m^2/N+1}+n\sqrt{\log(8(n+1)^4)}$.','V-character-size.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.45',45,'An unavoidable cost at Brown degree','derived','For either choice of $B$ at sufficiently large Brown indices, the minimum in V5.44 is at least $\exp((d_*-o(1))\sqrt n)$ and at most $\exp((\pi\sqrt{2/3}+o(1))\sqrt n)$.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.29',29,'A band of failing primes at the conductor scale','derived','There are absolute positive constants $C_1,C_2,c_2$ such that if $T=\log_n q\le P_*(n)-C_1$ then the contribution to $I_n(\chi)$ from primes in the band $$n^{c_2 2^{-T}\log(T+2)/\sqrt{T+1}}\le p\le n^{1-c_2 2^{-T}}$$ is at least $L\,2^{-T}\exp(-C_2\sqrt{(T+1)\log(T+2)})$ for all sufficiently large $n$. The only conductor condition here apart from the size bound is that all its prime factors are at most $n$.','A-prime-profile.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.30',30,'Comparing two arbitrary squarefree labels','derived','Put $D_F=\operatorname{sf}(n!)$ and let $k,l$ be distinct positive divisors. At odd $p\mid D_F$ the output for $k$ is $(k/p)$ if $p\nmid k$ and $(-(D_F/k)/p)$ otherwise. On any prime interval, the total $(\log p)/p$ weight of differing outputs is exactly the sum of the two inert masses restricted to that interval for the signed classes $h=\operatorname{sf}(kl)$ and $-D_F/h$.','A-prime-profile.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.75',75,'Products of a low-difference relation','derived','For $T\ge n$ and a positive integer $h$ with $hT\le c n^{2-B_0}/L$, a nonempty square product of distinct $t^2-F$, $1\le t\le T$, at any positive multiple $F$ of $n!$ forces at least $\binom{\lfloor b n\rfloor}{h}$ distinct exceptional conductors for some $b=b(B_0,c)>0$. They satisfy $q\equiv(-1)^h\bmod8$, $\log q<\kappa n^{1-B_0}$ and have all prime factors in $(n/3,2T]$. For $T=\lfloor n^{1+\alpha}\rfloor$, $0<\alpha<1-B_0$, the bound reaches $\exp(\Omega(n^{1-B_0-\alpha}))$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('R1.76',76,'Products of vertices from unmarked components','derived','Take $s$ distinct nonsquare vertices as in R1.74, omitting at least one vertex of every unmarked component. If their degree sum is at most $(\kappa-\epsilon)n^{1-B_0}/(2L)$ for fixed $0<\epsilon<\kappa$, there are at least $2^s-1$ distinct exceptional conductors $q\equiv1\bmod8$ with $\log q<\kappa n^{1-B_0}$.','R-companion-probes.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4131,6 +4135,19 @@ INSERT INTO "dependencies" VALUES('V5.44','V5.18');
 INSERT INTO "dependencies" VALUES('V5.45','V5.2');
 INSERT INTO "dependencies" VALUES('V5.45','V5.43');
 INSERT INTO "dependencies" VALUES('V5.45','V5.44');
+INSERT INTO "dependencies" VALUES('A5.29','A5.20');
+INSERT INTO "dependencies" VALUES('A5.29','A5.26');
+INSERT INTO "dependencies" VALUES('A5.29','A5.27');
+INSERT INTO "dependencies" VALUES('A5.29','A7.13');
+INSERT INTO "dependencies" VALUES('A5.30','A5.27');
+INSERT INTO "dependencies" VALUES('A5.30','A5.29');
+INSERT INTO "dependencies" VALUES('R1.75','R1.67');
+INSERT INTO "dependencies" VALUES('R1.75','R1.71');
+INSERT INTO "dependencies" VALUES('R1.75','R1.72');
+INSERT INTO "dependencies" VALUES('R1.75','R1.73');
+INSERT INTO "dependencies" VALUES('R1.76','R1.42');
+INSERT INTO "dependencies" VALUES('R1.76','R1.74');
+INSERT INTO "dependencies" VALUES('R1.76','R1.75');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4884,6 +4901,10 @@ INSERT INTO "reviews" VALUES(818,'V5.42','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(819,'V5.43','hostile-referee','passed','Independent review_exactlim (GPT-6, fresh context)','2026-12-12','Checked size adjustment by moves, interaction cost and explicit bounds. No dependence on fixed-size limit existence from the preprint.');
 INSERT INTO "reviews" VALUES(820,'V5.44','hostile-referee','passed','Independent referee_plancherel and review_limit (GPT-6, fresh context)','2026-12-12','Both reviews checked marked spanning corrections, coefficient norm estimate, simultaneous rounding and conditional moments.');
 INSERT INTO "reviews" VALUES(821,'V5.45','hostile-referee','passed','Independent review_exactlim (GPT-6, fresh context)','2026-12-12','Verified the sharpened exponents in the last paragraph of the direct limit proof using the separately reviewed energy inequality.');
+INSERT INTO "reviews" VALUES(822,'A5.29','hostile-referee','passed','Independent review_localized (GPT-6, fresh context)','2026-12-12','Verified the sequential choice of the endpoint, the disjoint-band sieve errors and the two translation estimates. Tested all 1024 support patterns on ten primes including odd cutoff faults.');
+INSERT INTO "reviews" VALUES(823,'A5.30','hostile-referee','passed','Independent review_localized (GPT-6, fresh context)','2026-12-12','Checked both signed squareclasses, the conductor at two and both endpoint cases. Also tested 3,590,916 pairs of labels on 4 through 44, including negative controls.');
+INSERT INTO "reviews" VALUES(824,'R1.75','hostile-referee','passed','Independent review_localized (GPT-6, fresh context)','2026-12-12','Verified the fixed-test normalization, incidence slack, parity and injectivity via the minimum relation length. Kept the asymptotic range.');
+INSERT INTO "reviews" VALUES(825,'R1.76','hostile-referee','passed','Independent review_localized (GPT-6, fresh context)','2026-12-12','Checked the omitted vertex requirement, degree sum and small-prime losses under subset products.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6945,4 +6966,9 @@ INSERT INTO "sources" VALUES(2814,'V5.43','paper','Alexei Borodin, Andrei Okounk
 INSERT INTO "sources" VALUES(2815,'V5.43','paper','Amol Aggarwal and Dor Elboim (2026), On the maximal dimension of an irreducible representation of the symmetric group, preprint. https://arxiv.org/abs/2605.25995','§2.1, Eq. (2.2), hook formula. Their Theorem 1 is for comparison only.',1);
 INSERT INTO "sources" VALUES(2816,'V5.44','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-energy.md','V-character-size.md §V5.44',1);
 INSERT INTO "sources" VALUES(2817,'V5.45','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-energy.md','V-character-size.md §V5.45',1);
+INSERT INTO "sources" VALUES(2818,'A5.29','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-localized-cores.md','A-prime-profile.md §A5.29',1);
+INSERT INTO "sources" VALUES(2819,'A5.29','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(2820,'A5.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-noisy-rows.md','A-prime-profile.md §A5.30',1);
+INSERT INTO "sources" VALUES(2821,'R1.75','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-more-exceptions.md','R-companion-probes.md §R1.75',1);
+INSERT INTO "sources" VALUES(2822,'R1.76','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-more-exceptions.md','R-companion-probes.md §R1.76',1);
 COMMIT;
