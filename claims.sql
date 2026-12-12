@@ -1896,6 +1896,15 @@ INSERT INTO "claims" VALUES('N4.81',81,'A local bound independent of the product
 INSERT INTO "claims" VALUES('N4.82',82,'Factorial units averaged over a sparse prime set','derived','For $D_0\ge1$ selected primes in $(P,2P]$ with $X^\alpha\le P\le X^B$, the root mean square of their average $\gamma_p(e_p)\chi_p(-U_p)$ is $O_{m,\alpha,B}(\sqrt{(M+\log(P/D_0))/R})$. Here $0<\alpha<B$ and $m\ge2$ are fixed, each character is nontrivial of order dividing $m$, and the functions bounded by one and the primes are chosen before sampling.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.83',83,'Counting tests at many levels at once','derived','Put $t_j=\omega(f_j)$ as in B5.16. For $J\ge2$ with $J(M+J)=o(R)$, the maximum of $|2^{j-1}t_j/\pi(n)-(1-\log 2)|$ for $2\le j\le J$ tends to zero in mean square.','N-factorial-units.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.84',84,'No fixed prime prefix suffices','derived','For $Z\ge X^\theta$ with fixed $\theta>0$ and small enough fixed $c>0$, choose any set of odd primes through $c\sqrt{L M}$. If $h$ of them are $\pm1\bmod8$, the probability none divides $f_3$ is $(1+o(1))(3/4)^h$.','N-factorial-units.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.24',24,'The congruence for a middle assignment','derived','For every triple, $r$ and $s=DB(x+y+1/N)$ are positive integers with $\gcd(r,h)=\gcd(s,D)=1$, $s\le DB$ and $hs\equiv Dr^2\bmod B^2$. The integer $m=(hs-Dr^2)/B^2$ satisfies $h\mid Dr+m$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.25',25,'The gain of any triple','derived','Always $m\le0$ and $G<B^{8/3}$. If $m<0$ then $G<B^2\sqrt D$ and $D<B^{2/5}$. If $m=0$ then $h=D$, $s=r^2$, $r^3>4h^2$ and $B\mid r^3-h^2$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.26',26,'At least five oriented column types','derived','Every triple has columns of types $011,010,101,001$ and at least one of $100,110$, in increasing order of $b$.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.27',27,'Extreme products determine the middle ratios','derived','Any triple has $D^2<B$. For fixed $G,B,C$ the integer $D$ and the unordered pair $\{x,y\}$ are unique across all triples, even with varying targets and block systems.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.28',28,'Three is an unconditional upper bound','derived','Any prescribed full target of $\Phi$ has at most three preimages for every system of pairwise coprime blocks greater than one.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A4.29',29,'Deciding a triple extension with fixed extremes','derived','Given the blocks and the extreme gain, loss and agreement products, one can decide existence of a triple in polynomial time in $\log N$, either with specified extreme words or with the target free. Up to reversing and complementing, the nonconstant columns are forced.','A-assignment-lists.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.41',41,'Cancellation for arbitrary subsets of increments','derived','For every nonempty subset of $x+1,\ldots,x+H$ let $R$ be the squarefree part of its product. Then each sum of $w(p)(R/p)$ over odd primes up to $X$ or over odd primes dividing $D_x$ has modulus at most $\varepsilon L$, simultaneously for all these subsets.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.42',42,'Separation of arbitrary ramified vectors','derived','For any two choices, even at the same index, either the positive labels agree, the negative labels agree, or the product of primes in the symmetric difference of their profiles exceeds $X^{CM}$. This holds without a size restriction on either label.','A-counting-labels.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('A5.43',43,'Recurrence of a profile and the additional rows','derived','Each represented profile has one common signed label and at most one pair per index. A signed label $a$ recurring at $k$ distinct indices has $\sum_{p\mid a}w(p)\le(2^{-k}+\varepsilon)L$. For $k$ occurrences in $W_{f_3}$ the union of its prime divisors up to $X$ above two and all primes $2<p\le X$ with $p\equiv\pm1\bmod8$ and $(a/p)=-1$ has weight at most $(2^{1-k}+\varepsilon)L$.','A-counting-labels.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4603,6 +4612,29 @@ INSERT INTO "dependencies" VALUES('N4.83','B5.16');
 INSERT INTO "dependencies" VALUES('N4.84','B5.13');
 INSERT INTO "dependencies" VALUES('N4.84','B5.16');
 INSERT INTO "dependencies" VALUES('N4.84','A7.17');
+INSERT INTO "dependencies" VALUES('A4.24','A4.3');
+INSERT INTO "dependencies" VALUES('A4.24','A4.9');
+INSERT INTO "dependencies" VALUES('A4.24','A4.10');
+INSERT INTO "dependencies" VALUES('A4.24','A4.18');
+INSERT INTO "dependencies" VALUES('A4.25','A4.24');
+INSERT INTO "dependencies" VALUES('A4.26','A4.10');
+INSERT INTO "dependencies" VALUES('A4.26','A4.25');
+INSERT INTO "dependencies" VALUES('A4.27','A4.24');
+INSERT INTO "dependencies" VALUES('A4.27','A4.18');
+INSERT INTO "dependencies" VALUES('A4.28','A4.27');
+INSERT INTO "dependencies" VALUES('A4.28','A4.10');
+INSERT INTO "dependencies" VALUES('A4.29','A4.3');
+INSERT INTO "dependencies" VALUES('A4.29','A4.9');
+INSERT INTO "dependencies" VALUES('A4.29','A4.10');
+INSERT INTO "dependencies" VALUES('A4.29','A4.27');
+INSERT INTO "dependencies" VALUES('A5.41','A5.31');
+INSERT INTO "dependencies" VALUES('A5.41','A7.13');
+INSERT INTO "dependencies" VALUES('A5.42','A5.41');
+INSERT INTO "dependencies" VALUES('A5.42','B5.12');
+INSERT INTO "dependencies" VALUES('A5.42','A5.39');
+INSERT INTO "dependencies" VALUES('A5.43','A5.41');
+INSERT INTO "dependencies" VALUES('A5.43','A5.42');
+INSERT INTO "dependencies" VALUES('A5.43','B5.17');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -5524,6 +5556,15 @@ INSERT INTO "reviews" VALUES(986,'N4.81','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(987,'N4.82','hostile-referee','passed','Independent review_shortfibers (GPT-6, fresh context)','2026-12-12','Checked both moment estimates, ideal generators, sparse support, constants and exceptional pairs in short blocks.');
 INSERT INTO "reviews" VALUES(988,'N4.83','hostile-referee','passed','Independent review_shortfibers (GPT-6, fresh context)','2026-12-12','Verified both unsigned progressions with no varying exceptional conductor, factor of two in the sign term, uniform band counts and the maximal estimate. Extended the displayed validity range down to X^(1/3) for the final dyadic band.');
 INSERT INTO "reviews" VALUES(989,'N4.84','hostile-referee','passed','Independent review_shortfibers (GPT-6, fresh context)','2026-12-12','Verified the four possible coordinates, prime count and relative error using the left endpoint and half the sample exponent.');
+INSERT INTO "reviews" VALUES(990,'A4.24','hostile-referee','passed','Independent review_threerows (GPT-6, fresh context)','2026-12-12','Checked both cycle directions, denominator, common divisor and reduction modulo h.');
+INSERT INTO "reviews" VALUES(991,'A4.25','hostile-referee','passed','Independent review_threerows (GPT-6, fresh context)','2026-12-12','Checked strict estimates via 269/540, coprimalities in the zero case and divisibility at B.');
+INSERT INTO "reviews" VALUES(992,'A4.26','hostile-referee','passed','Independent review_threerows (GPT-6, fresh context)','2026-12-12','Checked signed divisibilities, small p1 cases, both orientations and the contradiction with q2 equal to one.');
+INSERT INTO "reviews" VALUES(993,'A4.27','hostile-referee','passed','Independent review_threerows (GPT-6, fresh context)','2026-12-12','Checked the determinant bound, coprimality and independence from the partitions and targets. Only the initial integrality is needed.');
+INSERT INTO "reviews" VALUES(994,'A4.28','hostile-referee','passed','Independent review_threerows (GPT-6, fresh context)','2026-12-12','Re-derived both proofs, the forced swap and disjoint changes. Also audited both 16-column exponent certificates independently.');
+INSERT INTO "reviews" VALUES(995,'A4.29','hostile-referee','passed','Independent review_threerows (GPT-6, fresh context)','2026-12-12','Added the input guard required by review for B=1 and inconsistent data. Checked denominator endpoints, runs of mediants, complexity and reconstruction, with independent enumeration.');
+INSERT INTO "reviews" VALUES(996,'A5.41','hostile-referee','passed','Independent review_movingrank (GPT-6, fresh context)','2026-12-12','Checked exponents, uniformity in sets, CRT, offset count, list regimes and moving endpoints. Made the set-aside of large hits explicit.');
+INSERT INTO "reviews" VALUES(997,'A5.42','hostile-referee','passed','Independent review_movingrank (GPT-6, fresh context)','2026-12-12','Checked tilted band, broad set, equal indices and support including two. No exception for large changes dividing the increments.');
+INSERT INTO "reviews" VALUES(998,'A5.43','hostile-referee','passed','Independent review_movingrank (GPT-6, fresh context)','2026-12-12','Checked per-profile uniqueness, both signs and extra-row cases, and all subset products uniformly up to the window size.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7879,4 +7920,15 @@ INSERT INTO "sources" VALUES(3108,'N4.83','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(3109,'N4.83','paper','H. L. Montgomery and R. C. Vaughan (2006). Multiplicative Number Theory I. Classical Theory. Cambridge University Press. https://doi.org/10.1017/CBO9780511618314','Corollary 11.20, (11.33)–(11.35), prime counts in arithmetic progressions',1);
 INSERT INTO "sources" VALUES(3110,'N4.84','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-short-fibers.md','N-factorial-units.md §N4.84',1);
 INSERT INTO "sources" VALUES(3111,'N4.84','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3112,'A4.24','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-triple-restrictions.md','A-assignment-lists.md §A4.24',1);
+INSERT INTO "sources" VALUES(3113,'A4.25','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-triple-restrictions.md','A-assignment-lists.md §A4.25',1);
+INSERT INTO "sources" VALUES(3114,'A4.26','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-triple-restrictions.md','A-assignment-lists.md §A4.26',1);
+INSERT INTO "sources" VALUES(3115,'A4.27','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-unique-middle.md','A-assignment-lists.md §A4.27',1);
+INSERT INTO "sources" VALUES(3116,'A4.28','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). 2026-12-11-unique-middle.md and docs/research/2026-12-11-three-bound.md','A-assignment-lists.md §A4.28',1);
+INSERT INTO "sources" VALUES(3117,'A4.29','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-unique-middle.md','A-assignment-lists.md §A4.29',1);
+INSERT INTO "sources" VALUES(3118,'A5.41','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rigidity.md','A-counting-labels.md §A5.41',1);
+INSERT INTO "sources" VALUES(3119,'A5.41','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3)',1);
+INSERT INTO "sources" VALUES(3120,'A5.41','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.9#E1','§27.9, equations 27.9.1–3 and Jacobi extension',1);
+INSERT INTO "sources" VALUES(3121,'A5.42','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rigidity.md','A-counting-labels.md §A5.42',1);
+INSERT INTO "sources" VALUES(3122,'A5.43','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rigidity.md','A-counting-labels.md §A5.43',1);
 COMMIT;

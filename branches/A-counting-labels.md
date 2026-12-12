@@ -55,3 +55,27 @@ Take the all-plus target. Put $1/\sqrt e<\theta\le1$ and fix $0<C<\theta\sqrt e/
 **Plain statement:** At the same good indices as in A5.39, after adjusting constants, every nonidentity $d\in W_1$ has both $d$ and $\operatorname{sf}(Dd)$ larger than $n^{C\log\log n}$ even after removing a factor of two, where $D=\operatorname{sf}(n!)$. Each contains more than $C\log\log n$ odd primes. The size and count statements also hold for both squarefree parts of an odd-row passing split except for the square upper case on that side.
 
 **Proof idea:** The ramified rows of B5.12 force the characters of $d$ and $-\operatorname{sf}(Dd)$ each to have zero inert mass. This works also with the extra column at two. Apply A5.39 with a slightly larger $C$ and use the size of the largest allowed prime. For a split use the two signed characters of A5.27.
+
+## Comparing ramified vectors of unrestricted height
+
+Here are consequences of [the moving-window proof](../docs/research/2026-12-11-rigidity.md). Fix $0<C<\sqrt e/(2\log 2)$ and $\varepsilon>0$. Put $L=\log X$, $M=\log L$, $H=\lfloor\rho L\rfloor$. For suitable fixed $\rho,\kappa>0$ the conclusions below hold simultaneously outside $O(X\exp(-\kappa L\log M/M))$ starts $X\le x<2X$. Write $G=\prod_{j=1}^H(x+j)$, $D_N=\operatorname{sf}(N!)$, $E=\{p>2:p\mid D_x,\ p\nmid G\}$ with $p$ prime. Use $w(p)=(\log p)/p$.
+
+At any $N\in[x,x+H]$ take any $d\in W_1(N)$ of [B5.12](B-order-ranks.md) including the identity, with the extra column at two when applicable. Call $d$ and $-\operatorname{sf}(D_Nd)$ the two signed labels. The profile is the subset of $E$ dividing $d$.
+
+### A5.41 Cancellation for arbitrary subsets of increments
+
+**Plain statement:** For every nonempty subset of $x+1,\ldots,x+H$ let $R$ be the squarefree part of its product. Then each sum of $w(p)(R/p)$ over odd primes up to $X$ or over odd primes dividing $D_x$ has modulus at most $\varepsilon L$, simultaneously for all these subsets.
+
+**Proof idea:** In short pieces freeze the large primes, take a high moment and use A5.31 to get short lists for large character sums. Outside a further small set each increment supplies more than $L/2$ log weight of prime divisors unique to that increment and having odd exponent. A listed $R$ would therefore have too many factors dividing the increments. Sample those primes by log weight up to a small product threshold and average the hit conditions by the Chinese remainder theorem. The bound is uniform over the subsets.
+
+### A5.42 Separation of arbitrary ramified vectors
+
+**Plain statement:** For any two choices, even at the same index, either the positive labels agree, the negative labels agree, or the product of primes in the symmetric difference of their profiles exceeds $X^{CM}$. This holds without a size restriction on either label.
+
+**Proof idea:** Apply the estimates behind A5.41 to the squarefree parts of the products of like-signed labels. If the profiles are too close, one product is unbiased both on the odd ramified primes and on a narrower band near $X$, as is the product of the increments between the indices. The two symbols cannot both be negative at a stable ramified prime. The narrow band first forces the other product to be small. The entire ramified set and A5.39 then force it to be one. At equal indices the products coincide, so the narrow and full tests apply directly.
+
+### A5.43 Recurrence of a profile and the additional rows
+
+**Plain statement:** Each represented profile has one common signed label and at most one pair per index. A signed label $a$ recurring at $k$ distinct indices has $\sum_{p\mid a}w(p)\le(2^{-k}+\varepsilon)L$. For $k$ occurrences in $W_{f_3}$ the union of its prime divisors up to $X$ above two and all primes $2<p\le X$ with $p\equiv\pm1\bmod8$ and $(a/p)=-1$ has weight at most $(2^{1-k}+\varepsilon)L$.
+
+**Proof idea:** Pairs sharing a coordinate pairwise must have a common coordinate, so apply A5.42. At an odd prime dividing that label outside $G$, the opposite labels are residues. Their ratios force all factorial increments from the first occurrence to be squares modulo that prime. For the indicated extra primes the level-three tests force the same conclusion. Expanding the simultaneous residue indicators gives A5.41 for each nonconstant term, and the normalized coefficients sum to one.

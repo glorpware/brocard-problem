@@ -1,5 +1,7 @@
 # How many block assignments can pass the same tests?
 
+**Current bound.** For the full unit map, [A4.28](#a428-three-is-an-unconditional-upper-bound) gives at most three assignments. The earlier bounds apply to weaker data or record intermediate steps.
+
 **Precise link.** Factor $N>1$ into pairwise coprime blocks $F_i>1$ and choose a positive divisor $Q\mid N$. A binary row $y$ assigns blocks with bit one to $b$ and the rest to $a$. A list fixes either $b-a\bmod Q$ or the following unit residues, one for each $Q_i=\gcd(Q,F_i)>1$.
 
 $$
@@ -132,6 +134,8 @@ Use [the triple proof](../docs/research/2026-12-11-structure.md) and [the four-w
 
 **Proof idea:** A4.19 gives square conditions on every pair. Compare any two odd isolated products modulo four, then apply quadratic reciprocity including the supplementary sign at two. They cannot both be three modulo four. Every factorial block exceeds $n/2$, so the bound for $D$ gives the ratio assertion by A4.18.
 
+The [three-word theorem](../docs/research/2026-12-11-unique-middle.md) now rules out four words unconditionally. The four-word estimates below describe intermediate steps under an impossible hypothesis.
+
 ### A4.21 Four-word cubic identity
 
 **Plain statement:** For four words, let $U_{ij}$ be the product of blocks split two against two with $i,j$ together. Then $U_{13}^3h_{13}h_{24}=U_{12}^3h_{12}h_{34}+U_{14}^3h_{14}h_{23}$. If $4\mid N$ the odd products among the four $T_i$ and three different $U_{ij}$ share a residue modulo four, equal to $-D$ if $D$ is odd.
@@ -149,3 +153,43 @@ Use [the triple proof](../docs/research/2026-12-11-structure.md) and [the four-w
 **Plain statement:** Under $\mathcal A(2,K)$ four words in a full $\Phi$ fiber require $N^{61}D^{660}<(K P^2)^{168}$. This applies conditionally to E1.43 at $j=0$.
 
 **Proof idea:** The addition $B+Ch=G$ has radical at most $Ph$. The stated hypothesis and $h<G/C$ imply $H<KP^2$ for every pair. Use the maximum bound in A4.22.
+
+## At most three assignments for every full unit target
+
+The [triple restrictions](../docs/research/2026-12-11-triple-restrictions.md) and [uniqueness proof](../docs/research/2026-12-11-unique-middle.md) improve A4.11 unconditionally. These results concern $Q=N$. Keep the notation of A4.18, use $G,B,C,h$ for the extreme pair and put $r=(B^3-h)/G$.
+
+### A4.24 The congruence for a middle assignment
+
+**Plain statement:** For every triple, $r$ and $s=DB(x+y+1/N)$ are positive integers with $\gcd(r,h)=\gcd(s,D)=1$, $s\le DB$ and $hs\equiv Dr^2\bmod B^2$. The integer $m=(hs-Dr^2)/B^2$ satisfies $h\mid Dr+m$.
+
+**Proof idea:** A4.3 gives $G\mid1+CB^2$, so multiplying by $h$ gives the divisibility defining $r$. Use A4.9–10 for strict positivity. The two cyclic integers in A4.18 give $s$ and $(Gs+Dr)/B^2$, so the congruence follows from $rG+h=B^3$. All-equal columns give $sGC/D\equiv1\bmod D$. Finally reduce modulo $h$, where $r\equiv B^2$.
+
+### A4.25 The gain of any triple
+
+**Plain statement:** Always $m\le0$ and $G<B^{8/3}$. If $m<0$ then $G<B^2\sqrt D$ and $D<B^{2/5}$. If $m=0$ then $h=D$, $s=r^2$, $r^3>4h^2$ and $B\mid r^3-h^2$.
+
+**Proof idea:** A positive $m$ would force $D^2<B$, $m/h<1/2$ and $Dr/h<1/2$ by the adjacent margins and the maximum of $t^2(1-t)$ on the unit interval. This contradicts A4.24. If $m<0$ use $Dr^2>B^2$ and $G>D^3B$. Equality forces $h=D$ by coprimality. Compare $x+y$ to the geometric mean and use the remaining changed-block congruence modulo $B$.
+
+### A4.26 At least five oriented column types
+
+**Plain statement:** Every triple has columns of types $011,010,101,001$ and at least one of $100,110$, in increasing order of $b$.
+
+**Proof idea:** The gain bounds on the first two pairs involving the lowest word force a column of type $011$. Reverse and complement for the opposite extreme, and apply A4.10 to the extreme loss. If $101$ is absent, reduce signed sums of the three products modulo the blocks on which just one word is one. The resulting size inequalities put the triple into the $h=D$ case of A4.25. Its extreme gain then contradicts the adjacent margins. Reverse and complement once more.
+
+### A4.27 Extreme products determine the middle ratios
+
+**Plain statement:** Any triple has $D^2<B$. For fixed $G,B,C$ the integer $D$ and the unordered pair $\{x,y\}$ are unique across all triples, even with varying targets and block systems.
+
+**Proof idea:** If $D^2\ge B$ then $G>C>D^3B$ and $G<B^3$ imply $h,r<B/D$. Both terms in the congruence of A4.24 are then smaller than $B^2$ and positive. Equality forces $D\mid h$, impossible. For two triples, eliminate $r^2$ from their congruences. The determinant $sD'-s'D$ has size less than $B^2$, so the reduced fractions $s/D$ agree. This fixes both the sum and the product of $x,y$.
+
+### A4.28 Three is an unconditional upper bound
+
+**Plain statement:** Any prescribed full target of $\Phi$ has at most three preimages for every system of pairwise coprime blocks greater than one.
+
+**Proof idea:** Apply A4.27 to triples $124$ and $134$ in four ordered words. Swapping the two ratios is necessary, giving $b_1b_4=b_2b_3$. Thus the sets of blocks changed from word one to words two and three are disjoint. Each gain must exceed the corresponding agreement, which contains the other gain. A [second proof](../docs/research/2026-12-11-three-bound.md) uses two exact identities on 16 column types to force the same equality.
+
+### A4.29 Deciding a triple extension with fixed extremes
+
+**Plain statement:** Given the blocks and the extreme gain, loss and agreement products, one can decide existence of a triple in polynomial time in $\log N$, either with specified extreme words or with the target free. Up to reversing and complementing, the nonconstant columns are forced.
+
+**Proof idea:** Check the necessary extreme conditions first. With $A=r^2/h\bmod B^2$ the reduced fraction $(AD-s)/(B^2D)$ is within $1/B$ on the left of $A/B^2$. Its denominator is less than $\sqrt B$, so there is at most one candidate. Find it by accelerated mediants, solve a rational quadratic and read the changed blocks off the two ratios. Test both orders directly. This algorithm still needs the extreme data.

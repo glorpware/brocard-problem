@@ -1,5 +1,7 @@
 # Restrictions on triples and quadruples of assignments
 
+The [three-word theorem](2026-12-11-unique-middle.md) now rules out four words unconditionally. The four-word estimates below describe intermediate steps under an impossible hypothesis.
+
 These are necessary conditions for collisions in the [full unit map](2026-12-11-assignment-lists.md). They use no abc hypothesis. Neither the existence nor the impossibility of three distinct preimages follows here.
 
 For pairwise coprime blocks $F_i>1$ of $N$, a word has

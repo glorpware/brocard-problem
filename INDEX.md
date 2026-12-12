@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 352 |
 | published | 17 |
-| derived | 681 |
+| derived | 690 |
 | computed | 200 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -57,6 +57,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A4.21**](branches/A-assignment-lists.md) Four-word cubic identity (`derived`)
     - [**A4.22**](branches/A-assignment-lists.md) Two exact product bounds for four words (`derived`)
     - [**A4.23**](branches/A-assignment-lists.md) A conditional obstruction to a fourth word (`derived`)
+    - [**A4.24**](branches/A-assignment-lists.md) The congruence for a middle assignment (`derived`)
+    - [**A4.25**](branches/A-assignment-lists.md) The gain of any triple (`derived`)
+    - [**A4.26**](branches/A-assignment-lists.md) At least five oriented column types (`derived`)
+    - [**A4.27**](branches/A-assignment-lists.md) Extreme products determine the middle ratios (`derived`)
+    - [**A4.28**](branches/A-assignment-lists.md) Three is an unconditional upper bound (`derived`)
+    - [**A4.29**](branches/A-assignment-lists.md) Deciding a triple extension with fixed extremes (`derived`)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)
@@ -98,6 +104,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.38**](branches/A-counting-labels.md) Inert primes above a power cutoff (`derived`)
     - [**A5.39**](branches/A-counting-labels.md) Simultaneously many failed rows (`derived`)
     - [**A5.40**](branches/A-counting-labels.md) Consequences for all ramified vectors (`derived`)
+    - [**A5.41**](branches/A-counting-labels.md) Cancellation for arbitrary subsets of increments (`derived`)
+    - [**A5.42**](branches/A-counting-labels.md) Separation of arbitrary ramified vectors (`derived`)
+    - [**A5.43**](branches/A-counting-labels.md) Recurrence of a profile and the additional rows (`derived`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
     - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
