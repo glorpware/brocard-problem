@@ -1,11 +1,11 @@
 # Committed data and certificates
 
-Small data files that claims cite, kept in Git so that a rerun can be compared byte for
-byte. AI models wrote the programs and produced every file: OpenAI ChatGPT in the research
-runs of December 2026, and Anthropic Claude (claude-fable-5-2) for the reruns of the merge
-review on 2026-12-09. No person has checked them. Each file name starts with its claim
-group. The exact command is in the linked page; larger inputs are outside Git and listed
-in [`assets.json`](../../assets.json).
+This directory holds small data files cited by claims. The programs and
+outputs come from OpenAI ChatGPT and Codex research runs in December 2026
+and Anthropic Claude (`claude-fable-5-2`) reruns for the merge review on
+2026-12-09. No human review is recorded. Most names start with their claim
+group. Follow the links below for commands. Larger inputs outside Git are
+listed in [`assets.json`](../../assets.json).
 
 OpenAI Codex (`gpt-6.2-astra`) reproduced the A10 Chebotarev report with the
 [documented command](../../branches/A-chebotarev-window.md). The source hash identifies
@@ -14,6 +14,7 @@ with the integration snapshot at `8e143ce`.
 
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
+| [wilson-frontier-1212.json](wilson-frontier-1212.json) | P2.3 | OpenAI Codex (`gpt-6.3-astra`, owner-supplied attribution) | [Two replays and provenance for 100 million indices above 10¹⁵](../research/2026-12-12-complementary-evidence.md) |
 | [D3-minor-arithmetic.json](D3-minor-arithmetic.json) | D3.16 | Binomial convolution and ODE; Bareiss minors and rational RREF | [135 maximal-order triples and prime-support tests](../research/D3-multicolumn-minors.md#4-exact-finite-experiment-and-smoothness-obstruction-d316) |
 | [D3-pade-certificates.json](D3-pade-certificates.json) | D3.6–D3.8, D3.10 | Python exact Taylor recurrence; independently verified by binomial convolution | [70 triples and all reciprocal tails](../research/D3-computation.md) |
 | [D3-degree-one-certificates.json](D3-degree-one-certificates.json) | D3.5–D3.6 | Two exact derivative and Taylor methods | [Nine sharp degree-one thresholds](../research/D3-computation.md) |

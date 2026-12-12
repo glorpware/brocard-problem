@@ -2,28 +2,36 @@
 
 **Complementary research, 12 December 2026** · [Project summary](../../README.md) · [Evidence and reproduction](2026-12-12-complementary-evidence.md) · [Claim index](../../INDEX.md)
 
-**The Brocard–Ramanujan conjecture remains open.** Write *Brown index* for
-a positive integer $n$ such that $n!+1$ is a square. We still know only
-$4,5,7$. The main advance toward classification here concerns **two**
-indices. If $n,n+3$ are both Brown indices and there is a perfect square
-anywhere in $[n,n+4]$, they must be $4,7$. Without that extra condition a
-large pair would force a zero very close to 1 of a specific type of
-quartic Dedekind zeta function. No such exclusion has been proved here.
+**The only consecutive Brown indices are 4 and 5**, by an unconditional
+argument combining [two determinants](2026-12-12-adjacent-determinants.md)
+with the [published search through one billion](../../ai/P2.1.md).
+This is an independently AI-reviewed proof, still awaiting human scrutiny.
+A Brown index is a positive integer $n$ such that $n!+1$ is a square.
+
+**The Brocard–Ramanujan conjecture remains open.** We still know only
+$4,5,7$. A fourth solution could be isolated. At distance three, if
+$n,n+3$ are both Brown indices and there is a perfect square in $[n,n+4]$,
+they must be $4,7$. Without that extra condition a large pair would
+force many distinct zeros near one of the zeta functions of a few
+small-degree number fields. No contradiction has been proved in general.
 
 | Question | Strongest result here | Limit |
 | --- | --- | --- |
-| What if two indices are close? | No adjacent pair starts at $n\ge 2.5\cdot10^{14}$. At distance three a large pair forces the zero described below. | The published prefix ends at $10^9$. Even a complete spacing theorem would allow an isolated fourth index. |
+| What if two indices are close? | Only $4,5$ are adjacent. The earlier [C5.6](../../ai/C5.6.md) gives just $5,7$ at distance two and no pair at distance four. | Distance three is the first open case. Even a complete spacing theorem would allow an isolated fourth index. |
 | Can extra hypotheses classify close pairs? | Two different generalized Riemann hypotheses (GRH) classify pairs through distances **43** and **89**. | Both are unproved. Dirichlet GRH alone leaves a fourth-power case. |
-| What about a product of $k$ consecutive integers? | H3.37 holds for every multiple of eight. For even $k\to\infty$ at most $(9/8+o(1))k$ positive starts work. | The factorial is the particular start 1. |
+| What about a product of $k$ consecutive integers? | H3.37 holds for every multiple of eight. For even $k\to\infty$ at most $(11/10+o(1))k$ positive starts work. | The factorial is the particular start 1. |
 | What do prime witnesses look like? | Long runs of exclusions by a random prime have a Poisson law, with an explicit oscillation for the longest run. | The probability is over primes. It gives no guaranteed witness for a chosen $n$. |
 | What did exact computation exclude? | Every $n$ from **1,000,000,000,000,001 through 1,000,000,100,000,000**, inclusive. Two methods agree at each of the 100 million indices. | This is a separate interval. The preceding reported search to $10^{15}$ still lacks independent verification here. |
 
-These results use neither abc nor the announced December hypotheses.
+Only the optional extension of Wilson independence uses ordinary abc.
+The announced December hypotheses are unused.
 Every use of GRH is indicated. Classifications with a small initial
 range use [Berndt and Galway (2000), p. 41](https://doi.org/10.1023/A:1009873805276),
 as recorded in [P2.1](../../ai/P2.1.md). Their search was not rerun.
 The work and independent reviews are by AI. Lean checks the coloring
-step R4.29. The other proofs in this report are informal.
+step R4.29 and the valuation bound C5.82 for a single determinant term,
+given polynomial and entrywise hypotheses. The full determinant proof
+and the adjacent-pair classification remain informal.
 
 ## 1. Two indices put severe restrictions on one small field
 
@@ -37,6 +45,77 @@ For a pair of Brown indices $n,n+j$, take $R=(n+1)\cdots(n+j)$. The
 equation on the right has the small solution $(x,y)=(1,1)$ for every
 $R$. What distinguishes the factorial solution is the simultaneous depth
 of $x$ and $y$ near signs at every small prime.
+
+### Why the adjacent case closes
+
+For $R=n+1$ and $n\ge10^9$ the quadratic field is real. Form the two ratios
+$$
+          \gamma_\pm=\frac{y+x\sqrt R}{\sqrt R\pm1}.
+$$
+Each has norm one. The two reduced trace denominators together divide
+$n$. At each of the 17 primes through 59, $x$ and $y$ are very close
+to signs because both squares differ from one by multiples of $n!$.
+Depending on whether the signs agree, **one** of the two ratios is
+also very close to a sign. The choice can change from prime to prime.
+
+The [proof, C5.82–86](2026-12-12-adjacent-determinants.md), uses one
+matrix for each ratio that received primes. The columns represent powers
+of that ratio multiplied by powers of a quadratic unit. We choose the
+exponents so the real logarithms nearly cancel. The determinant is
+nonzero by polynomial interpolation. Modulo a high power of an assigned
+prime, the columns fall into a few groups, and within each group the rows
+are approximated by polynomials of controlled degree. Low degrees cannot
+span enough rows. Higher degrees cost more powers of the prime, so the
+determinant has a large valuation.
+
+Adding over primes and over both determinants gives a lower bound that
+exceeds the combined real and denominator costs. The hardest of the nine
+cases in the [numerical comparison](2026-12-12-adjacent-determinants.md#5-the-product-formula-and-the-contradiction)
+still has lower bound $>0.824$ and upper bound $<0.804$. This contradicts
+the product formula for a nonzero algebraic number. The published search
+then covers every smaller start including the possible endpoint $10^9$.
+
+The [multiplier theorem, C5.87–90](2026-12-12-multiplier-determinants.md),
+extends the conclusion. For $n\ge10^9$, if $a,b$ are distinct positive
+integers with $1+a n!$ and $1+b n!$ both square, then **$ab>n+1$**.
+In particular at a Brown index there cannot be a second multiplier
+through $n+1$, even if it shares factors with $n!$. For any fixed
+$\epsilon>0$ the product must exceed $n^{2-\epsilon}$ for all sufficiently
+large $n$. This stronger estimate has no numerical onset. At distance
+three the product is of order $n^3$, which explains why this argument
+alone leaves that case open.
+
+### When a different auxiliary number helps
+
+We tested replacing the unit in the determinant. If the valuations of
+the new element are independent of those of the ratio, two primes
+already impose a cost of order at least $n$ in the area estimate.
+If they are proportional, [C5.103–109](2026-12-12-auxiliary-heights.md)
+give the exact saving. One can take a root of the ratio up to a unit
+and choose the column exponents in a congruence class that keeps the
+denominators under control.
+
+For example, fix a positive odd integer $c$ and any $\epsilon>0$.
+For all sufficiently large Brown indices $n$, there cannot be a
+second square $1+Rn!$ with
+
+$$
+ n+1\le R=1+2^j c^k\le n^2/(\log n)^{2+\epsilon},\qquad j,k\ge0
+$$
+
+for integer $j,k$. This includes $1+b^k$ for every fixed base $b\ge2$.
+The key is to use just the determinant assigned at 2. Its ratio has
+**odd** trace denominator. Every odd prime power in $R-1$ must occur
+in full on one side, allowing the root extraction above. This result
+still has no effective onset and does not reach $R$ of order $n^3$.
+
+The same exclusion holds throughout this range if $R-1$ is a product
+of powers of **any three fixed primes**, with independent exponents.
+In fact the three primes can vary up to $(\log n)^{\min(1,\epsilon/16)}$.
+The two denominators have disjoint prime supports. One uses at most
+one prime, and choosing a prime on the other side forces that simpler
+ratio into the determinant. [The proof of C5.108–109](2026-12-12-auxiliary-heights.md#6-three-distinct-small-primes-and-arbitrary-exponents)
+also treats the case of two unit ratios.
 
 ### Small units give actual exclusions
 
@@ -52,9 +131,10 @@ $$
 
 At the prime 7, divide $y+x\sqrt R$ by the matching signed expression
 $\pm1\pm\sqrt R$. The quotient has norm one and is extremely close to
-one at a place above 7. A small regulator would allow a short multiplicative
-relation with a unit. The proof bounds its valuation using Bugeaud and
-Laurent's estimate and handles multiplicative dependence separately.
+one at a place above 7. Minkowski’s second theorem supplies two combinations of
+the quotient and a unit whose logarithmic heights have bounded product.
+Bugeaud and Laurent’s estimate then bounds the valuation of a nonzero
+difference of powers. The proof handles exact dependence separately.
 
 For $1\le j\le6$ this forces **every** unit greater than one to exceed
 $n^7$. A square multiplier is already impossible by the spacing of
@@ -118,9 +198,9 @@ divides 12 or 10. Consequently if a ratio is a unit, $H>\log(n!)/24$.
 This has a concrete payoff. In the range $n+1\le R\le(n/14)^2$, a unit
 would violate the class number bound, so neither $k$ nor $\ell$ can
 divide four. They are also coprime there. [C5.77–78](2026-12-12-adjacent-quotients.md)
-give the adjacent cutoff and rule out any further adjacent pair beginning
-at a prime power. An arbitrary adjacent start between the published
-prefix and that cutoff is still possible.
+gave an earlier cutoff of $2.5\cdot10^{14}$ for adjacent pairs. The
+two determinants remove the interval left between that cutoff and the
+published search.
 
 ## 2. A hypothetical pair would force zeta zeros near one
 
@@ -163,6 +243,81 @@ pairs force at least $q$ **distinct nonreal** zero positions among these
 fields within $C(q)/\log n$ of 1. This uses a limit and gives no
 numerical $C(q)$ or onset. It does not assert that all these zeros are
 in the displayed rectangle.
+
+### An unconditional count of zeros
+
+[C5.91–96](2026-12-12-zero-counts.md) remove the zero hypothesis from
+a related count. For fixed $A>1$ and $n+1\le R\le n^A$, any sufficiently
+large pair of squares as above gives two alternative lists. One has at
+most fifteen quartic fields containing $\sqrt2$. The other has at most
+four fields of degree at most seven. For **each** list and **every**
+sufficiently large $r\le(\log n)/4$, at least a constant times $r$
+distinct nonreal zero positions must lie within $r/\log n$ of 1.
+For example, the fixed disk of radius $1/8$ must contain at least a
+constant times $\log n$ such zeros. The constants can depend on $A$.
+
+The proof counts poles of a sum of logarithmic derivatives. A multiple
+zero gives just one pole, so repeated or shared zeros cannot inflate
+the count. A single exceptional zero extremely close to one would
+also repel the other required zeros in a suitable common field.
+Consequently such a pair would preclude zeros within $b/\log n$ of
+1 for **every** number field of degree at most $d$ and absolute
+discriminant at most $n^U$, with $b>0$ depending on $A,d,U$ for any
+fixed $d,U$. The key distinction is the scale of these two disks.
+
+### A weaker growth estimate would already suffice
+
+Here is a concrete target for distance three. Write $\Delta_H$ for
+the discriminant of a number field $H$ and $t_+=\max(t,0)$. For some
+fixed $\delta>0$ and all $\epsilon>0$, seek
+$$
+ |(s-1)\zeta_H(s)|
+ \ll_{\delta,\theta,\epsilon}
+ |\Delta_H|^{\,\theta(1-\Re s)_++\epsilon}
+ \qquad (|s-1|\le\delta).
+$$
+The value at 1 is the residue. This bound at the exponents below is
+an **unproved hypothesis**. The [comparison of two products, C5.97–98](2026-12-12-zeta-products.md)
+shows either of the following would exclude all sufficiently large
+distance-three pairs, without assuming GRH.
+
+* $\theta<1/24$ for the cyclic fields of degree $\ell-1$ and the
+  degree $\ell$ fields whose normal closures have the affine group on
+  $\ell$ letters, for $\ell=3,5,7$.
+* $\theta<1/48$ for quartic fields containing $\sqrt2$.
+
+Indeed the splitting conditions equate the first $n$ coefficients of
+two Euler products after deleting specified primes. The pole orders
+differ, so the products cannot be identical. Their difference must be
+small on the right half of a circle centered at one. The mean-value
+inequality forces growth on the other half. We can bound that growth
+by paying for only the larger of the two discriminant totals. For
+comparison, adding both budgets in the first zero-count argument gave
+the stricter targets $2/105$ and $1/96$.
+
+A second test [C5.99–102](2026-12-12-prime-bias.md) uses positive
+bias in counts of prime ideals. Without GRH, a third sufficient target
+is $\theta<1/40$ for the affine root fields of degrees $3,5,7,11$ alone.
+Two exponents cover a fixed progression. For at least one exponent the
+excess from two fields then puts positive mass arbitrarily close to
+the start of the logarithmic prime scale.
+
+With **Dirichlet GRH**, the exceptional fourth power picks out **one**
+quintic $J$. If $b_J(p)$ counts primes of norm $p$ in $J$, every fixed
+$0<a<b\le1$ would satisfy
+
+$$
+ \sum_{n^a<p\le n^b}(b_J(p)-1)\frac{\log p}p
+ \ \ge\ \big((b-a)/16-o(1)\big)\log n.
+$$
+
+This forces $\gg(\log r)^2$ distinct nonreal zeros in the same disk
+of radius $r/\log n$ about 1 for large $r\le(\log n)/4$.
+For this single field, a further growth estimate with $\theta<1/9$
+would suffice at distance three. When the denominator parameter $H$
+of the prime-bias proof equals one, $\theta<1/6$ suffices. None of
+these growth estimates at the required exponents has been established
+here. Even with them the argument gives no numerical cutoff.
 
 ### Which unproved inputs give which bounds?
 
@@ -241,10 +396,16 @@ ranges of starts in either parity. For even lengths, centering the
 product makes its argument a square. Enforcing integer values only on
 these arguments reduces the cost of the lattice constraints. Comparing
 many short polynomials and controlling their common roots gives
-[H3.54–56](2026-12-12-sublinear.md). As $k\to\infty$ through even lengths,
+[H3.54–56](2026-12-12-sublinear.md). One further step,
+[H3.57](2026-12-12-winding.md), uses the winding of the two branches
+of a square root around real intervals. When too many approximants
+share a common ratio, discrepancies from even winding numbers force
+extra roots. These take away at least $k/16$ degrees in the squared
+variable. This reduces the count coefficient from $9/8$ to $11/10$.
+As $k\to\infty$ through even lengths,
 
 $$
- |S_k|\le (9/8+o(1))k,\qquad
+ |S_k|\le (11/10+o(1))k,\qquad
  \sum_{a\in S_k}\log a\le
  \left(\frac{5+3\sqrt3}{4}+o(1)\right)k\log k.
 $$
@@ -285,6 +446,40 @@ and $h=5$ gave **472 runs** and **872 overlapping words**. The longest
 run had length 14, starting at $i=11$ for $p=10709$. The computation tests
 the distinction between the two statistics. It does not prove the law.
 
+[B3.40–42](2026-12-12-wilson-moments.md) control **all fixed moments**,
+including configurations with unusually long runs. Put
+$\lambda=J2^{-h-1}$. The count of runs is asymptotically Poisson with
+mean $\lambda$. Each run contributes a geometrically distributed number
+of overlapping length-$h$ words, with probability $2^{-s}$ for $s\ge1$.
+Thus the word count has mean $2\lambda+o(1)$ and variance
+$6\lambda+o(1)$. The proof handles the end positions and the moving
+binary phase of the longest run.
+
+There is also a result with the limits in a different order.
+[B3.43–47](2026-12-12-wilson-independence.md) and the
+[second-moment refinement B3.48–49](2026-12-12-wilson-spacing.md) give squareclass independence
+for every sufficiently late block $N\le j\le N+\lfloor c\sqrt N\rfloor$
+of $j!(j!\pm1)$ for $0<c<\sqrt{40/17}$, with arbitrary choices of signs.
+For all but a vanishing fraction of starts one may use
+$c<1/\sqrt{1-\log 2}$. Ordinary integer abc would multiply both
+thresholds by $\sqrt2$. An expansion of the signed product bounds the
+size of a possible relation from below. A count of nonconsecutive
+integers with only small prime factors bounds it from above. For each
+fixed independent block the limiting relative prime density of any
+pattern is exactly $2^{-\lfloor c\sqrt N\rfloor-1}$. This gives
+no bound on the first prime that realizes the pattern.
+
+For sparse offsets the interval can be much longer. Suppose $s=s(N)$
+is an integer tending to infinity with $s\le N$. For any fixed
+$0<c<\sqrt3$, all sufficiently large $N$ and **every** subset of
+$[N,N+\lfloor c\sqrt{sN}\rfloor]$ of spacing at least $s$, the same
+independence holds. For example $s=\lceil\sqrt N\rceil$ permits width
+asymptotic to $cN^{3/4}$. The proof [averages over short shifts](2026-12-12-wilson-spacing.md)
+and [uses differences of valuations at two primes](2026-12-12-wilson-jumps.md)
+for larger spacings. In two sparse families those differences even
+detect a relation modulo any power. None of this includes the skipped
+offsets in an assertion of independence.
+
 [The 100-million-index calculation](2026-12-12-complementary-evidence.md)
 uses this same reflection identity but needs no probabilistic assertion.
 Every rejection has a definite prime and a negative symbol. The witness
@@ -300,9 +495,9 @@ result. They do not measure the probability of solving Brocard's problem.
 | --- | ---: | ---: | ---: | ---: |
 | 1. Remove the mixed-signature obstruction by exploiting the squareclasses over $\mathbb Q(\sqrt2)$ before invoking a zero hypothesis. Test whether their missing signs are compatible with the Euler products of the four fields simultaneously. | 4 | 2 | 4 | 2 |
 | 2. At $a=1$, combine the exact dyadic inverse H3.46 with an independent restriction at an odd prime on the **same** Laurent residual. A uniform contradiction here could address a single index. | 5 | 2 | 4 | 4 |
-| 3. Lower the adjacent cutoff by bounding the numerator and denominator of each trace separately. Test the difficult case where both coprime factors of $n$ are large. | 3 | 3 | 4 | 3 |
+| 3. At distance three, look for cancellation between determinant terms before taking absolute values. C5.103–104 limit the saving from changing just the auxiliary number. | 3 | 3 | 4 | 3 |
 | 4. Improve the even-length count by controlling proportional polynomial approximants in the range of polynomial-size starts. | 2 | 3 | 4 | 2 |
-| 5. Establish stronger Wilson statistics without discarding rare configurations. To reach the original problem, the quantifiers would then have to change from a random prime to a prescribed index. | 2 | 3 | 4 | 2 |
+| 5. Test the endpoint $J\asymp\log X/\log\log X$ in the Wilson proof. Identify a uniform bound for the first prime realizing a word, which would address a different quantifier. | 2 | 3 | 4 | 2 |
 
 The main risk in all three projects is a change of quantifier. A theorem
 about a second solution, a count of starts, or a typical prime can be

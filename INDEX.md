@@ -5,12 +5,12 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 354 |
+| formalized | 355 |
 | published | 17 |
-| derived | 742 |
-| computed | 206 |
+| derived | 783 |
+| computed | 207 |
 | heuristic | 595 |
-| conjecture | 15 |
+| conjecture | 16 |
 | refuted | 6 |
 | blocked | 21 |
 
@@ -581,6 +581,21 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.37**](branches/B-wilson-run-law.md) A marked Poisson law for the positions and lengths of Wilson runs (`derived`)
     - [**B3.38**](branches/B-wilson-run-law.md) An oscillating law for the longest Wilson run (`derived`)
     - [**B3.39**](branches/B-wilson-run-law.md) Finite Wilson run and binary word counts (`computed`)
+    - [**B3.40**](branches/B-wilson-run-law.md) Wilson run law with unbounded polynomial weights (`derived`)
+    - [**B3.41**](branches/B-wilson-run-law.md) Joint moments of maximal runs and overlapping words (`derived`)
+    - [**B3.42**](branches/B-wilson-run-law.md) Convergence of centered moments with the lattice phase (`derived`)
+    - [**B3.43**](branches/B-wilson-independence.md) A signed expansion with two matching squarefree parts (`derived`)
+    - [**B3.44**](branches/B-wilson-independence.md) Nonconsecutive smooth integers in short intervals (`derived`)
+    - [**B3.45**](branches/B-wilson-independence.md) Every late block has independent Wilson rows (`derived`)
+    - [**B3.46**](branches/B-wilson-independence.md) Wider independent blocks under ordinary integer abc (`derived`)
+    - [**B3.47**](branches/B-wilson-independence.md) The sign law of an independent fixed block (`derived`)
+    - [**B3.48**](branches/B-wilson-independence.md) A 17/40 bound for separated smooth representatives (`derived`)
+    - [**B3.49**](branches/B-wilson-independence.md) A longer independent block at every large start (`derived`)
+    - [**B3.50**](branches/B-wilson-independence.md) Independence with a fixed minimum spacing (`derived`)
+    - [**B3.51**](branches/B-wilson-independence.md) Averaging for growing spacings (`derived`)
+    - [**B3.52**](branches/B-wilson-independence.md) Two primes can isolate the last index (`derived`)
+    - [**B3.53**](branches/B-wilson-independence.md) An integer left inverse for sparse factorial families (`derived`)
+    - [**B3.54**](branches/B-wilson-independence.md) Squareclass independence at every growing spacing through N (`derived`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
@@ -767,6 +782,34 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.79**](branches/C-small-field-tests.md) An unconditional zero rectangle for the cubic gap (`derived`)
     - [**C5.80**](branches/C-small-field-tests.md) A height restriction on the zero needed for a growing gap (`derived`)
     - [**C5.81**](branches/C-small-field-tests.md) A concentration of distinct mixed-signature zeros under Dirichlet GRH (`derived`)
+    - [**C5.91**](branches/C-zeros-for-pairs.md) Distinct zeros near one on every large enough scale (`derived`)
+    - [**C5.92**](branches/C-zeros-for-pairs.md) A short pair would preclude an exceptionally close zero in any small field (`derived`)
+    - [**C5.93**](branches/C-zeros-for-pairs.md) Unconditional zero counts for small degrees (`derived`)
+    - [**C5.94**](branches/C-zeros-for-pairs.md) A shorter list of mixed quartics under Dirichlet GRH (`derived`)
+    - [**C5.95**](branches/C-zeros-for-pairs.md) Local growth hypothesis at one (`conjecture`)
+    - [**C5.96**](branches/C-zeros-for-pairs.md) Sufficient local growth to rule out short pairs (`derived`)
+    - [**C5.83**](branches/C-adjacent-determinants.md) Finite checks of the simultaneous determinant bounds (`computed`)
+    - [**C5.84**](branches/C-adjacent-determinants.md) A splitting-sensitive bound for the norm-one regulator (`derived`)
+    - [**C5.85**](branches/C-adjacent-determinants.md) Simultaneous determinants exclude adjacent Brown indices from one billion (`derived`)
+    - [**C5.86**](branches/C-adjacent-determinants.md) Classification of adjacent Brown indices (`derived`)
+    - [**C5.87**](branches/C-adjacent-determinants.md) Small multipliers cannot both give squares (`derived`)
+    - [**C5.88**](branches/C-adjacent-determinants.md) A gap between roots of one without coprimality (`derived`)
+    - [**C5.89**](branches/C-adjacent-determinants.md) An asymptotic product threshold of n to the power two minus epsilon (`derived`)
+    - [**C5.90**](branches/C-adjacent-determinants.md) Large multipliers with small difference and small squarefree part (`derived`)
+    - [**C5.82**](branches/C-adjacent-determinants.md) Valuation cost of a determinant with grouped polynomial rows (`formalized`) — Lean: `Brocard.Distances.determinant_term_valuation` (built)
+    - [**C5.97**](branches/C-zeros-for-pairs.md) An unconditional comparison between two Euler products at a pair (`derived`)
+    - [**C5.98**](branches/C-zeros-for-pairs.md) Separate discriminant budgets sharpen the growth tests (`derived`)
+    - [**C5.99**](branches/C-zeros-for-pairs.md) An excess of prime ideals in one quintic (`derived`)
+    - [**C5.100**](branches/C-zeros-for-pairs.md) Zeros forced in the same quintic (`derived`)
+    - [**C5.101**](branches/C-zeros-for-pairs.md) A growth criterion for the exceptional quintic (`derived`)
+    - [**C5.102**](branches/C-zeros-for-pairs.md) An alternative growth criterion using only affine root fields (`derived`)
+    - [**C5.103**](branches/C-adjacent-determinants.md) Exact area saving from powers modulo units (`derived`)
+    - [**C5.104**](branches/C-adjacent-determinants.md) A multiplier bound using powers modulo units (`derived`)
+    - [**C5.105**](branches/C-adjacent-determinants.md) The bases of the reduced trace denominators (`derived`)
+    - [**C5.106**](branches/C-adjacent-determinants.md) One denominator suffices at the dyadic assignment (`derived`)
+    - [**C5.107**](branches/C-adjacent-determinants.md) Multipliers one above a power times a power of two (`derived`)
+    - [**C5.108**](branches/C-adjacent-determinants.md) A uniform estimate at every prime through log n (`derived`)
+    - [**C5.109**](branches/C-adjacent-determinants.md) Exclusion for three small primes with arbitrary powers (`derived`)
   - [**C6**](branches/C-brown-index-count-fourier.md) Factorial divisibility and cubic logarithmic counting (`heuristic`)
     - [**C6.1**](branches/C-brown-index-count-fourier.md) Signed factorial blocks and common assignments (`derived`)
     - [**C6.2**](branches/C-brown-index-count-fourier.md) Weighted sign packing with aligned coordinates (`derived`)
@@ -1105,6 +1148,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**H3.54**](branches/H-counting-starts.md) An asymptotic upper constant for the count of positive starts (`derived`)
     - [**H3.55**](branches/H-counting-starts.md) A bound for the product of all successful starts (`derived`)
     - [**H3.56**](branches/H-counting-starts.md) The largest few starts share one height budget (`derived`)
+    - [**H3.57**](branches/H-counting-starts.md) An improved count from the winding around each real cut (`derived`)
   - [**H4**](branches/H-variants.md) Several solutions near each other (`heuristic`)
     - [**H4.1**](branches/H-variants.md) Identity at lag four (`formalized`) — Lean: `Brocard.Windows.lag_four` (built)
     - [**H4.2**](branches/H-variants.md) Square multipliers are large (`formalized`) — Lean: `Brocard.Windows.square_multiplier_lower` (built)

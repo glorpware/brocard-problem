@@ -15,7 +15,7 @@ A12 [heuristic] .19 D digit exponent .981513
 B [heuristic] Modular methods
 B1 [heuristic] B1.1 F fixed mod
 B2 [heuristic]
-B3 [formalized] Wilson .3 width215 to 1e5, .37 D Poisson runs
+B3 [formalized] Wilson .3 width215 to 1e5, .40 D run moments, .49 D rank, .54 D gaps
 B4 [heuristic]
 B5 [heuristic] .17 D W⁴ + rank ⇒ exclusion, .49 C to 16384
 B6 [heuristic]
@@ -26,7 +26,7 @@ C1 [heuristic]
 C2 [heuristic]
 C3 [heuristic]
 C4 [heuristic]
-C5 [heuristic] .17 F ≤10000(log₂ X+2)³, .77 D adjacent ≥2.5e14, .70 D GRH gap, .79 D zero near 1
+C5 [heuristic] .17 F ≤10000(log₂ X+2)³, .86 D only 4,5 adjacent, .70 D GRH gap, .93 D zeros
 C6 [heuristic] Fourier packing
 C7 [heuristic] polynomials
 C8 [heuristic] projective; .4 scalar barrier
@@ -78,7 +78,7 @@ G22 [blocked]
 H [heuristic] Variants, bounds and simpler equations
 H1 [heuristic]
 H2 [heuristic]
-H3 [heuristic] .37 D exact v2, .54–56 D ≤(9/8+o(1))k starts even k≥6
+H3 [heuristic] .37 D exact v2, .57 D ≤(11/10+o(1))k starts even k≥6
 H4 [heuristic]
 H5 [heuristic]
 H6 [heuristic]

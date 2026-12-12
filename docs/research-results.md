@@ -324,7 +324,7 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
   32,377 starts and an empty tail. The quadratic-prefix argument H3.40 passed fresh review. The [dyadic argument](../branches/H-dyadic-coefficients.md)
   now proves H3.36 and the odd-part formula H3.37 for all lengths divisible by eight.
   [Counting starts](../branches/H-counting-starts.md) gives a polynomial-time algorithm in the
-  numerical length and an asymptotic upper bound of $(9/8+o(1))k$ successful
+  numerical length and an asymptotic upper bound of $(11/10+o(1))k$ successful
   starts per even length $k$.
   Brocard's equation still requires control as the length grows.
   [Earlier proofs and data](../branches/H-even-products.md)
@@ -635,6 +635,21 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
   excludes $10^{15}+1$ through $10^{15}+10^8$ by two methods.
   The [Wilson run law](../branches/B-wilson-run-law.md) gives an asymptotic
   statement about randomly sampled primes. It plays no role in the certificate.
+  [B3.40–47](research/2026-12-12-complementary.md) cover overlapping word
+  counts, moments of the longest run and independent squareclasses on
+  every sufficiently late block of length proportional to the square root
+  of its starting index. [B3.49–51](research/2026-12-12-wilson-spacing.md)
+  give $c<\sqrt{40/17}$ for all starts sufficiently large.
+  [B3.52–54](research/2026-12-12-wilson-jumps.md) treat sparse subsets.
+- **Consecutive indices are classified.** [C5.85–86](research/2026-12-12-adjacent-determinants.md)
+  use two determinants and the published prefix P2.1. Only $4,5$ are
+  adjacent. More generally, [C5.87–90](research/2026-12-12-multiplier-determinants.md)
+  require the product of two distinct positive square-producing multipliers
+  of $n!$ to exceed $n+1$ for $n\ge10^9$.
+  [C5.103–109](research/2026-12-12-auxiliary-heights.md) strengthen the
+  denominator estimate for roots modulo units and treat multipliers
+  $1+2^j c^k$ for a fixed odd base, as well as shifts of products of
+  powers of three small primes.
 - **Pairs at distance three.** [C5.51](../branches/C-multiplier-regulator.md)
   covers the cases where any of five consecutive numbers is square.
   In general a large pair would force a [zeta zero close to one](research/2026-12-12-cubic-exception.md).
@@ -642,8 +657,13 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
   explains why the proof for distances two and four fails for higher even lengths.
 - **Conditional spacing.** [C5.65 and C5.70](research/2026-12-12-complementary.md)
   classify pairs through distances 43 and 89 under different GRH hypotheses.
-  [C5.77](research/2026-12-12-adjacent-quotients.md) lowers the unconditional
-  threshold for excluding adjacent pairs to $2.5\cdot10^{14}$.
+  [C5.91–96](research/2026-12-12-zero-counts.md) give unconditional
+  restrictions on the distribution of zeros at a hypothetical short pair
+  and conditional exclusions under local growth hypotheses.
+  [C5.97–98](research/2026-12-12-zeta-products.md) compare products of zeta
+  functions. Under Dirichlet GRH, [C5.99–101](research/2026-12-12-prime-bias.md)
+  concentrate the required excess of prime ideals in one quintic field.
+  C5.102 gives a separate growth criterion with no GRH input.
 
 - **Exact solution pairs through 100,000 (P4, checked in Lean).** For every
   natural $n\le100000$, the only pairs satisfying $n!+1=m^2$ are $(4,5)$,

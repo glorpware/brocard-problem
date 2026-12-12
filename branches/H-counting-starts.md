@@ -72,3 +72,12 @@ The case $k=4$ is essential. Every start then works. The point $(k,a)=(6,2)$ is 
 **Proof idea:** An estimate of the Laurent moments near the endpoint forces a lower bound for the degree after truncation. This sharpens the product estimate for very large starts. Split an arbitrary small subfamily at a slowly growing power of the length.
 
 [Details](../docs/research/2026-12-12-sublinear.md).
+
+
+### H3.57 · An improved count from the winding around each real cut
+
+**Plain statement:** Let S_k be the positive integer starts a for which 1+∏_{0≤i<k}(a+i) is a square. As k tends to infinity through even integers, |S_k|≤(11/10+o(1))k. This count leaves a=1 open.
+
+**Proof idea:** For many large starts the interpolation pairs would have a common ratio. On the complement of the real cuts, harmonic measures record how much each distant zero contributes to the winding of the two branches. The winding is even on each cut except where an endpoint is a root of the norm polynomial. The resulting discrepancy forces at least $k/16$ further roots in the polynomial in the squared variable, counted with multiplicity. The lost degree makes the upper bound for the number of common multiples smaller than the lattice lower bound.
+
+[Details](../docs/research/2026-12-12-winding.md).

@@ -12,9 +12,18 @@ The [restricted count](research/2026-12-11-diffuse-labels.md) improves the expon
 
 ## What spacing and prime witnesses still leave open
 
+[C5.85–86](research/2026-12-12-adjacent-determinants.md) reach the
+published cutoff and leave just $4,5$ at distance one. At any Brown
+index $n\ge10^9$ there is also [no second multiplier](research/2026-12-12-multiplier-determinants.md)
+$b\le n+1$ with $1+b\,n!$ square and $b>1$. The [refinement by taking roots modulo units](research/2026-12-12-auxiliary-heights.md)
+excludes further families of multipliers. Both arguments require a
+second square to start with.
+
 A pair $n,n+3$ beyond the published range forces a [quartic zeta zero
 close to one](research/2026-12-12-cubic-exception.md) with an explicit
-bound on its height. An exclusion of these zeros would settle that gap.
+bound on its height. The [asymptotic result](research/2026-12-12-zero-counts.md)
+forces many distinct nonreal zeros in a small list of fields.
+An exclusion of the explicit rectangle would settle that gap.
 Every spacing result still allows one isolated solution. The [even-length
 bounds](../branches/H-counting-starts.md) concern how many starts yield a
 square at each length. They leave the first start undecided.

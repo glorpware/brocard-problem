@@ -75,6 +75,7 @@ import Brocard
 #print axioms Brocard.Dilation.cell_recovers_hit
 #print axioms Brocard.Dilation.scaled_cell_separation
 #print axioms Brocard.Dilation.sqrt_cell_width
+#print axioms Brocard.Distances.determinant_term_valuation
 #print axioms Brocard.Distribution.exact_valuation_interval
 #print axioms Brocard.Distribution.factorial_digit_bracket
 #print axioms Brocard.Distribution.large_prime_residue

@@ -41,3 +41,28 @@ Let $J$ grow with $X$ subject to $J=o(\log X/\log\log X)$. Use the [Wilson ident
 On the 1033 primes in [10000,20000), the 33056 symbols at offsets i=1,...,32 include one zero at (14557,29). The unique longest negative run at J=32 has length 14 at (p,i)=(10709,11). For J=32 and h=5 there are 472 maximal runs of length ≥5 and 872 overlapping words of length 5.
 
 Run `python3 -I scripts/analytic/wilson_clumps.py`. A direct factorial recurrence with a square table agrees with Wilson reflection and Euler's test. Grouping by sign and enumerating each starting site agree. The one zero breaks any run passing through it. Two exact counts of all binary words provide a separate fair-sign comparison for each of the nine windows. In particular positions one and two cannot behave independently at fixed size, since $W_1=W_2=2$.
+
+
+### B3.40 · Wilson run law with unbounded polynomial weights
+
+**Plain statement:** In B3.37 let P and Q be the actual and Poisson laws of marked configurations ν. For every fixed positive integer m the sum over all ν of (1+∑_{i,r}(r+1)ν_{i,r})^m |P(ν)−Q(ν)| tends to 0. So do summed absolute differences of fixed order factorial moment measures with fixed polynomial weights in the marks.
+
+**Proof idea:** In a dyadic segment, detect ranks of tuples by primes of the increments. Sampling from preceding blocks bounds the number of ways to add a block of small relative rank. The resulting moments control both the starts removed in the first proof and very long runs, uniformly at every fixed order. Truncating at a fixed weighted configuration size now permits the use of B3.37 and then removal of the truncation.
+
+[Details](../docs/research/2026-12-12-wilson-moments.md).
+
+### B3.41 · Joint moments of maximal runs and overlapping words
+
+**Plain statement:** In B3.37 let N count maximal runs of length ≥h and Z overlapping length-h negative words. With λ=J2^(−h−1), their joint law in total variation and all fixed mixed moments agree up to o(1) with (K,∑_{i=1}^K G_i) where K is Poisson(λ) and the G_i are independent of K and one another with Pr(G_i=j)=2^(−j) for j≥1. E Z=2λ+o(1), Var Z=6λ+o(1).
+
+**Proof idea:** A maximal run with mark $r$ contributes $r+1$ overlapping words. Independent site counts combine to a single Poisson count with independent geometric contributions. All moments transfer by B3.40, and the geometric contributions have first and second moments 2 and 6.
+
+[Details](../docs/research/2026-12-12-wilson-moments.md).
+
+### B3.42 · Convergence of centered moments with the lattice phase
+
+**Plain statement:** In B3.38 every fixed moment of L_p−⌊log₂ J⌋ differs by o(1) from that of the integer variable T_u with Pr(T_u<b)=exp(−u2^(−b−1)) for integers b and u=J2^(−⌊log₂ J⌋).
+
+**Proof idea:** Count occurrences of a shorter prescribed word on a subinterval with long independent blocks. The character mean-square bound and the rank estimates imply an absence probability of order at most $2^l/J+J^{-c}$ for words of length $l$ between half and all of $\log_2 J$, for some $c>0$. This controls the lower tail while B3.40 controls the upper tail. B3.38 handles each fixed finite set of lattice values.
+
+[Details](../docs/research/2026-12-12-wilson-moments.md).

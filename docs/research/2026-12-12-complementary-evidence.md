@@ -62,8 +62,11 @@ import json
 import sys
 from pathlib import Path
 
-rows = [json.loads(line) for path in sys.argv[1:]
-        for line in Path(path).read_text().splitlines()]
+rows = [
+    json.loads(line)
+    for path in sys.argv[1:]
+    for line in Path(path).read_text().splitlines()
+]
 rows.sort(key=lambda row: row["first"])
 assert rows == json.loads(Path("docs/data/wilson-frontier-1212.json").read_text())
 assert len(rows) == 10
@@ -85,11 +88,29 @@ input. P2.3 gives no certification of indices at or below $10^{15}$.
 
 ```bash
 python3 -I scripts/distances/pair_arithmetic.py
+python3 -I scripts/distances/adjacent_determinants.py
 python3 -I scripts/distances/gap_three_norms.py --large
 uv run --no-sync python scripts/variants/dyadic_laurent_check.py
 python3 -I scripts/analytic/wilson_clumps.py
 ```
 
+- [Determinant inequalities, C5.83](../../scripts/distances/adjacent_determinants.py).
+  The program prints “17 primes, 9 determinant rows, 12 regulator cases OK”.
+  The 97 symbolic cases include overlap between allowed sign patterns.
+  The first pass bounds logs by the odd-power series for twice the inverse
+  hyperbolic tangent and roots by scaled integer square roots. The second
+  uses the positive series for $-\log(1-t)$ and rational bisection. The
+  quadratic minimum in (8) is obtained directly and by minimizing in the
+  proportion of error rows. The prime sum is checked directly and by
+  parts. The right side in (9) is checked at $w=1/2,1$ both by intervals
+  and by clearing fourth roots. The regulator bounds also use the uncollected
+  Möbius divisor sum. The two methods check the endpoint estimates for
+  (12) and (16) and the strict leading-coefficient inequality used to
+  prove (14) in the multiplier proof. Analytic monotonicity,
+  the limit argument and the product formula are in the manuscripts.
+  The narrowest separation in (9) exceeds $0.02035$, in row 8. Raising
+  the printed left bound in row 9 to $0.7431$ or reducing the printed
+  right bound in row 8 to $0.8039$ deliberately fails the tests.
 - [Pair arithmetic](../../scripts/distances/pair_arithmetic.py) uses
   two rational series for logarithms with tail enclosures. They agree
   on the bins of four finite character truncations at moduli 16 and 9.
@@ -158,7 +179,11 @@ labels and clarifications edited. The supplement to the quartic argument
 is incorporated as §5. [Claim records](../../INDEX.md) identify sources,
 dependencies, review scopes and any hypotheses. The reviewed arguments
 are AI deductions. A second AI review is fallible. C5.58, C5.61,
-C5.64 and C5.69 remain assumptions.
+C5.64, C5.69 and C5.95 remain assumptions. B3.46 and the wider threshold in
+B3.49 are conditional on ordinary abc. C5.99–101 use Dirichlet GRH.
+The exclusions in C5.96, C5.98 and C5.101–102 require the unproved
+local growth estimates. The product comparison in C5.98 itself is
+unconditional.
 
 | Claims | Subject | AI referees | Reviewed version |
 | --- | --- | --- | --- |
@@ -193,17 +218,62 @@ C5.64 and C5.69 remain assumptions.
 | H3.54–56 | [sublinear](2026-12-12-sublinear.md) | `review_sublinear` | `ce84832a` |
 | B3.35 | [wilson-law](2026-12-12-wilson-law.md) | `referee_wilson_analytic` | `3c5d61d` |
 | B3.36–38 | [wilson-law](2026-12-12-wilson-law.md) | `referee_wilson_analytic`, `referee_wilson_rank` | `3c5d61d` |
+| C5.82 | [adjacent-determinants](2026-12-12-adjacent-determinants.md) | `review_det`, `review_det_alt` | `b2e5436e` |
+| C5.84–86 | [adjacent-determinants](2026-12-12-adjacent-determinants.md) | `review_det`, `review_det_alt` | `b2e5436e` |
+| C5.87–89 | [multiplier-determinants](2026-12-12-multiplier-determinants.md) | `review_multipliers`, `review_multiplier_checks` | `de69b0dc → 71b5b932` |
+| C5.90 | [multiplier-determinants](2026-12-12-multiplier-determinants.md) | `review_multiplier_checks` | `71b5b932` |
+| C5.91 | [zero-counts](2026-12-12-zero-counts.md) | `review_jensen` | `ce37537a` |
+| C5.92–93 | [zero-counts](2026-12-12-zero-counts.md) | `review_jensen` | `ce37537a + 6c06f883` |
+| C5.94 | [zero-counts](2026-12-12-zero-counts.md) | `review_jensen` | `ce37537a` |
+| C5.96 | [zero-counts](2026-12-12-zero-counts.md) | `review_jensen` | `ce37537a + 6c06f883` |
+| C5.97–98 | [zeta-products](2026-12-12-zeta-products.md) | `review_products` | `194e2de9` |
+| H3.57 | [winding](2026-12-12-winding.md) | `review_winding` | `e6088984` |
+| B3.40–42 | [wilson-moments](2026-12-12-wilson-moments.md) | `review_runs2` | `89e44aa0` |
+| B3.43–47 | [wilson-independence](2026-12-12-wilson-independence.md) | `review_window2` | `bb2d96b2` |
+| C5.99–102 | [prime-bias](2026-12-12-prime-bias.md) | `review_cubic_push` | `38ed7e75` |
+| B3.48–49 | [wilson-spacing](2026-12-12-wilson-spacing.md) | `review_wilson_push` | `0f7672a3` |
+| B3.50 | [wilson-spacing](2026-12-12-wilson-spacing.md) | `review_wilson_push` | `185f17a7` |
+| B3.51 | [wilson-spacing](2026-12-12-wilson-spacing.md) | `review_wilson_push` | `f1737904` |
+| B3.52–54 | [wilson-jumps](2026-12-12-wilson-jumps.md) | `review_sparse_1212` | `3caeae60` |
+| C5.103–105 | [auxiliary-heights](2026-12-12-auxiliary-heights.md) | `review_auxiliary_heights`, `review_area_second` | `d7db24f9` |
+| C5.106–107 | [auxiliary-heights](2026-12-12-auxiliary-heights.md) | `review_auxiliary_heights`, `review_area_second` | `9402a0f1` |
+| C5.108–109 | [auxiliary-heights](2026-12-12-auxiliary-heights.md) | `review_auxiliary_heights`, `review_area_second` | `ce859210` |
 
+The independent referee `review_multiplier_checks` also reviewed the
+C5.83 program and its tests (`1cda1619` and `e4bf138d`). The two
+adjacent-pair reviewers checked the original published prefix on p. 41
+and the analytic proof through §6. The bibliography was added afterward.
 The independent referee `review_frontier` also checked the norm filter.
-Computed status rests on exact agreement of the two indicated methods.
+The integration reviewer `review_integration` independently matched the
+archive to the two logs, regenerated the prime lists and checked the ten
+last-round examples. This was an additional spot check. The same reviewer
+identified an error outside the scheduled range of the dyadic checker.
+A truncated tail can stop before its predicted first equality. The
+checker now accepts that case only if no earlier equality occurs. A
+regression at $k=8$ checks both sides of the cutoff $q=4$. The 33
+scheduled lengths give the same results. Computed status rests on
+exact agreement of the two indicated methods.
+A final round of independent AI review covered the two determinant
+arguments and the published prefix (`final_adversary_1212`), the
+product and prime-bias arguments (`final_analytic_1212`) and the
+implementation and corrected dyadic tails (`final_impl_1212`).
+These reviews identified wording changes about the asymptotic test,
+convergence of prime measures and the strict tail criterion. No human
+or complete formal review of these arguments is recorded.
+
 R4.29 is formalized. Its human translation is in
 [the polynomial unit branch](../../branches/R-polynomial-unit-criterion.md).
 The pinned Lean version is 4.24.0 with mathlib revision
 `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. The build and axiom
-audit passed for **384** registered declarations. The coloring lemma
+audit passed for **385** registered declarations. The coloring lemma
 `Brocard.FactorialPell.coloring_constant` uses only the standard axioms.
-This formalizes a step of R4.30. It does not formalize the classification
-of polynomial units or the zero estimates.
+This formalizes a step of R4.30. For C5.82 the theorem
+`Brocard.Distances.determinant_term_valuation` proves the lower bound
+(7) for a determinant term with the [specified polynomial and valuation
+hypotheses](../../branches/C-adjacent-determinants.md). Neither the
+construction and expansion of the determinants nor the adjacent-pair
+classification, polynomial unit classification or zero estimates have
+been formalized here.
 
 ## Local validation
 
@@ -220,23 +290,24 @@ uv run --no-sync ruff check
 uv run --no-sync mypy
 uv run --no-sync pytest -q
 uv run --no-sync pytest -q -m integration tests/test_multistep_even_products.py
-uv run --no-sync pytest -q tests/test_{wilson_frontier,dyadic_laurent_check,gap_three_norms,wilson_clumps,pair_arithmetic}.py --cov=scripts --cov-report=term-missing:skip-covered
-LEAN_NUM_THREADS=3 uv run --no-sync claims lean-verify
+uv run --no-sync pytest -q tests/test_{wilson_frontier,dyadic_laurent_check,gap_three_norms,wilson_clumps,pair_arithmetic,adjacent_determinants}.py --cov=scripts --cov-report=term-missing:skip-covered
+LEAN_NUM_THREADS=1 uv run --no-sync claims lean-verify
 ```
 
 The project checker reported zero errors and zero warnings. The first
 test run caught a stale generated research register. Rebuilding the
 register from the database fixed the mismatch. Formatting, lint and strict
-mypy passed, with 400 source files checked by mypy. All 769 default tests
+mypy passed, with 402 source files checked by mypy. All 793 default tests
 passed. The one integration test excluded by the default command passed
-separately. The 66 tests aimed at the five scripts covered 99% of the
+separately. The 90 tests aimed at the six scripts covered 99% of the
 statements in each. The sole unexecuted line per script under coverage
 was its direct entry point, exercised in the separate command-line runs.
 Deliberate faults include nonbinary mask flags, a false square boundary,
 incorrect character-sum bins, changed run symbols and missing witnesses.
 
-The audit was run under the workspace RAM pool with 12 GiB reserved,
-three Lean threads and low process priority. The two large interval
+The first audit ran under the workspace RAM pool with 12 GiB reserved
+and three Lean threads. The incremental audit including C5.82 used
+6 GiB and one Lean thread. Both ran at low process priority. The two large interval
 processes each used a 1 GiB reservation. The worktree used its own
 source directory for Python imports. The registry check tests project
 consistency and the Lean audit checks the registered declarations.

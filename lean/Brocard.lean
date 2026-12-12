@@ -137,6 +137,7 @@ import Brocard.Arithmetic.WilsonEdges
 import Brocard.Distances.BinaryPairs
 import Brocard.Distances.CoprimeDivisorBound
 import Brocard.Distances.CubeBracket
+import Brocard.Distances.DegreeCost
 import Brocard.Distances.DifferenceIdentity
 import Brocard.Distances.DifferenceValuation
 import Brocard.Distances.IndexSpan

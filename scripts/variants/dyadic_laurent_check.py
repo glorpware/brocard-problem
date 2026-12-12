@@ -102,7 +102,7 @@ def tail_minimum(r: int, h: int, weight: int) -> tuple[int, int]:
 
 ################################################################
 def check_tails(tail: list[Q], r: int, h: int, d: int) -> None:
-    """Check divisibility and the predicted first equality for weights 0 and 1."""
+    """Check divisibility and any predicted first equality in the given prefix."""
     for weight in (1,) if r == 2 else (0, 1):
         delta, u = tail_minimum(r, h, weight)
         limit = (1 if r == 2 else r) + weight
@@ -111,7 +111,13 @@ def check_tails(tail: list[Q], r: int, h: int, d: int) -> None:
         values = laurent.integer_poly(scaled)
         if delta < limit:
             first = next((q for q, c in enumerate(values, 1) if c % 2), None)
-            require(first == u << (r - 1), f"wrong first equality at r={r}, h={h}")
+            # Fix: the first equality can lie beyond the computed prefix.
+            # Requiring it there rejected valid tails, for example at k=2008.
+            expected = u << (r - 1)
+            require(
+                first == (expected if expected <= len(values) else None),
+                f"wrong first equality at r={r}, h={h}",
+            )
 
 
 ################################################################

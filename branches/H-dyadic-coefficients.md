@@ -37,7 +37,7 @@ If the second term is smaller, the first equality occurs at $q=2^{r-1}$ times it
 
 ### H3.47 · The higher multiplier test
 
-**Plain statement:** For $S=(2a+k-1)^2$, take an integral multiplier $M(S)$ and let $H+C$ be the polynomial part of $M(Q_k-\sqrt{1+P_k})$. Its coefficients are divisible by $2^B$ where $B=\min(m-1,d+r+1,d+\Delta_r(1))$.
+**Plain statement:** For $8\mid k$ and $S=(2a+k-1)^2$, take an integral multiplier $M(S)$ and let $H+C$ be the polynomial part of $M(Q_k-\sqrt{1+P_k})$. Its coefficients are divisible by $2^B$ where $B=\min(m-1,d+r+1,d+\Delta_r(1))$.
 
 **Proof idea:** The centered substitution contributes one more bit per negative power, so H3.45 applies with weight one. Adding one under the square root costs only the first entry of the minimum. The residual $M j-H-C$ modulo $2^{\min(B,d+1)}$ therefore ranges exactly over $(2^d-\sigma)M(1+8z)$ for integral $z$, since odd squares give all those arguments locally. At finer precisions split classes until the residual is constant or an odd difference quotient after scaling gives every lift.
 

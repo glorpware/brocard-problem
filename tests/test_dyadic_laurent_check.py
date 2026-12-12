@@ -52,6 +52,19 @@ def test_minimum_away_from_one() -> None:
 
 
 ################################################################
+def test_equality_outside_tail() -> None:
+    """The first equality at q=4 is invisible to a prefix of three terms."""
+    series = check.check_series(tuple(range(8)))
+    params = check.parameters(8)
+    check.check_tails(series[5:8], *params)
+    check.check_tails(series[5:9], *params)
+    with pytest.raises(ValueError, match="first equality"):
+        check.check_tails([Q(0), Q(0), Q(8)], *params)
+    with pytest.raises(ValueError, match="first equality"):
+        check.check_tails([Q(0)] * 4, *params)
+
+
+################################################################
 def test_corrupt_tail() -> None:
     """At k=8 the first valuation three must occur at q=4."""
     with pytest.raises(ValueError, match="first equality"):

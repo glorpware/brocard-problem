@@ -35,13 +35,14 @@ out a fourth one or prove unconditionally that there are only finitely many.
   The same bound holds for a larger class defined by the primes in a
   squarefree part. The general upper bound still has exponent three.
   [Counting argument](docs/research/2026-12-11-diffuse-labels.md)
-- **Some pairs and triples.** The only pair at distance two or four is
-  $5,7$ (C5.6, reviewed proof using the published search). No adjacent pair
-  starts at $n\ge250{,}000{,}000{,}000{,}000$ (C5.77). A pair $n,n+3$
+- **Which gaps are settled?** The only consecutive Brown indices are
+  **4 and 5** (C5.86). Two interpolation determinants exclude starts
+  at or above $10^9$ and a published search covers the rest. The only
+  pair at distance two or four is $5,7$ (C5.6). A pair $n,n+3$
   with a perfect square anywhere from $n$ through $n+4$ must be $4,7$
   (C5.51). The unrestricted distance-three case is open. D3.27 excludes three
   solutions at prescribed even gaps beyond an explicit threshold.
-  [Pairs](branches/C-analytic.md) · [Adjacent indices](docs/research/2026-12-12-adjacent-quotients.md) ·
+  [Pairs](branches/C-analytic.md) · [Adjacent indices](docs/research/2026-12-12-adjacent-determinants.md) ·
   [Distance three](docs/research/2026-12-12-regulator-gap.md) ·
   [Triples](branches/D-pade-triple-cutoff.md)
 - **A stronger character identity.** At the three known indices a graph on
@@ -75,11 +76,13 @@ at most two, and one is always the empty assignment.
 The [complementary investigations](docs/research/2026-12-12-complementary.md)
 settle the odd-part valuation formula H3.37 for every length divisible by
 eight. For even $k\ge6$ the number of positive starts $a$ with
-$1+a(a+1)\cdots(a+k-1)$ square is at most $(9/8+o(1))k$ as $k$ grows.
+$1+a(a+1)\cdots(a+k-1)$ square is at most $(11/10+o(1))k$ as $k$ grows.
 The factorial asks about the specific start $a=1$. The [Wilson run
 law](branches/B-wilson-run-law.md) describes how a prime chosen at random
-excludes groups of nearby indices. It gives no guarantee for a prescribed
-index.
+excludes groups of nearby indices. [Squareclass independence](branches/B-wilson-independence.md)
+also holds in every sufficiently late block $[N,N+\lfloor c\sqrt N\rfloor]$
+for fixed $0<c<\sqrt{40/17}$. Neither statement guarantees an exclusion
+at a prescribed index.
 
 ## How far has the search reached?
 
@@ -157,7 +160,7 @@ independent AI referees produced the work of December 11–12.
 Whether each English translation captures its theorem requires a separate
 check. See [claim statuses](#claim-statuses) for the other evidence standards.
 
-The current registry contains **1,956 claims**, including 354 formalized claims and 206 finite computations. The pinned Lean build and axiom audit cover 384 registered declarations. Some of these check only a helper lemma or state a problem.
+The current registry contains **2,000 claims**, including 355 formalized claims and 207 finite computations. The pinned Lean build and axiom audit cover 385 registered declarations. Some of these check only a helper lemma or state a problem.
 
 The [source guide](docs/research/consolidation.md) identifies overlapping manuscripts, evidence limits and reproduction commands. The [claim index](INDEX.md) is generated from `claims.sql`. Standalone Lean drafts outside the registered import tree have separate verification records.
 
