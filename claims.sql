@@ -1617,6 +1617,10 @@ INSERT INTO "claims" VALUES('B5.15',15,'The imaginary maximal-order quotient for
 INSERT INTO "claims" VALUES('B5.16',16,'Order levels forced by a solution','derived','For every $j\ge u+2$, a solution requires $r_{2^{j-u}}(G_{f_j})\ge t_j$ and the nonidentity vector $\operatorname{sf}(\operatorname{Tr}\eta+2)$ in $W_{f_j}$.','B-order-ranks.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.17',17,'A rank test covering upper squares as well','derived','Let $W$ be the product of the full factorial powers at odd primes dividing $D$. If $W^4>F$ and $r_4(G_{f_3})=t_3-1$, then $F+1$ is nonsquare.','B-order-ranks.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('B5.18',18,'Matrix comparison through 8192','computed','The test B5.17 leaves 159 indices from 4 through 8,192 for further checking, the last at 736. Its kernel is nontrivial at 155 indices and has maximum dimension two.','B-order-ranks.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.70',70,'Testing a set of splitting conditions','derived','Suppose $\chi$ passes the zero test and never takes $-1$ on primes in a fixed set of logarithmic bands relative to $X$, as in (16) of the proof. Then $\liminf\log q/X^{1-B}$ along any such sequence is bounded below by the convolution quotient in (16) for each admissible test function.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.71',71,'Factorial fields and the cost of a small discriminant','derived','Suppose $\chi(p)\ne-1$ at every odd prime with odd valuation in $n!$. For all sufficiently large $n$, if $\chi$ passes the zero test at $n$ then $\log q>0.36\sqrt n$ for $B=1/2$ and $\log q>0.72 n^{1-B}$ for fixed $B>1/2$, with $0.825$ available at $B=7/8$. This applies separately to either nontrivial signed quadratic field of a Brown pair and to every quadratic field admitting an integral ideal of norm $n!$.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.72',72,'A finite signed test for the central line','computed','At $B=1/2$ two integer lower sums for one fixed function in N4.70 exceed $0.39$. The values rounded down in units of $10^{-7}$ are $3902423$ and $3903078$.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('N4.73',73,'The initial prime interval','derived','If $\chi(p)\ne-1$ for every prime $p\le X$ and $\chi$ passes the zero test at $X$, then $\log q\ge(1-o(1))\sqrt X$ for $B=1/2$. For fixed $B>1/2$ the corresponding bound is $(1/(1-B)-o(1))X^{1-B}$.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1868,6 +1872,7 @@ INSERT INTO "computations" VALUES(301,'R1.57','Six complete grids in GRIDS. Elig
 INSERT INTO "computations" VALUES(302,'A5.16','All n from 4 through 2048 inclusive. Odd rows only, first at odd valuations then all.','Legendre exponents, square tables, upper row pivots and projected even-exponent constraints','Running squarefree product, Euler powers, low column pivots and direct placement disjunction','Nontrivial at 1882 and 35 indices, last 2048 and 474. Nonidentity totals 3486 and 43. Maximal dimensions 3 and 2.','2026-12-12');
 INSERT INTO "computations" VALUES(303,'A6.91','All n from 4 through 19, odd primes through n, dyadic modulus 4 from n=6 and first-return multiples 1,2,3,4,8.','Count reduced-state two-step and fiber-marked cycles, test the direct block gap and trace factors.','Enumerate primitive ideals and balanced norm representatives, count residue orders by multiplication, test integer squares and all ramified supports.','815 reduced states, 1146 primitive ideals, 183 narrow cycles, 567324 marked states, 78 ray counts, 80 trace towers. Both methods agree. Hits 4,5,7.','2026-12-12');
 INSERT INTO "computations" VALUES(304,'B5.18','All n from 4 through 8192 inclusive. All ramified columns, f2, f3, f4 and projected f2.','Sieve primes, valuation floors, nonzero squares, largest row pivots, dot products and W^4 versus factorial.','Trial division of successive factors, exact diagonal, Euler powers, lowest column dependencies, direct residues and W^3 versus complementary product.','Base, projected, f2, f3, f4 nontrivial at 8189, 35, 40, 155, 346 indices. Last 8192, 474, 474, 736, 2534. 12 failed size checks. 159 combined survivors, last 736.','2026-12-12');
+INSERT INTO "computations" VALUES(305,'N4.72','170 integer weights, 340 segments and 1024 cells per segment on [−6,4/5].','Convolution and integer stepwise exponential enclosures with lower chords.','Direct node overlaps, integer Taylor enclosures with degree 26 and lower endpoint minima.','Both conservative lower estimates exceed 39/100. Floors after multiplying by 10^7 are 3902423 and 3903078.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -3822,6 +3827,10 @@ INSERT INTO "dependencies" VALUES('B5.17','B5.13');
 INSERT INTO "dependencies" VALUES('B5.17','A5.15');
 INSERT INTO "dependencies" VALUES('B5.17','A6.94');
 INSERT INTO "dependencies" VALUES('B5.18','B5.17');
+INSERT INTO "dependencies" VALUES('N4.71','N4.69');
+INSERT INTO "dependencies" VALUES('N4.71','N4.70');
+INSERT INTO "dependencies" VALUES('N4.72','N4.70');
+INSERT INTO "dependencies" VALUES('N4.73','N4.70');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4479,6 +4488,9 @@ INSERT INTO "reviews" VALUES(722,'B5.14','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(723,'B5.15','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Checked reciprocity forcing the odd conductor, 2-torsion and exact quotient for the projection.');
 INSERT INTO "reviews" VALUES(724,'B5.16','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Verified the 2-adic powers in the norm-one group and the higher primary rank bound for all j at a single solution.');
 INSERT INTO "reviews" VALUES(725,'B5.17','hostile-referee','passed','Independent review_orders (GPT-6, fresh context)','2026-12-12','Checked full block divisibility, placement choice at even exponents, the distinction at 2 and n=7, and the large-index mass condition.');
+INSERT INTO "reviews" VALUES(726,'N4.70','hostile-referee','passed','Independent review_weil (GPT-6, fresh context)','2026-12-12','Checked both strip boundaries, the real-axis square, Fourier inversion, gamma and conductor terms, tails and order of limits.');
+INSERT INTO "reviews" VALUES(727,'N4.71','hostile-referee','passed','Independent review_weil (GPT-6, fresh context)','2026-12-12','Verified the character hypotheses and both exact triangular counts, estimates at both endpoints and the factor two for fixed wider strips.');
+INSERT INTO "reviews" VALUES(728,'N4.73','hostile-referee','passed','Independent review_weil (GPT-6, fresh context)','2026-12-12','Checked the one-sided test and the sequential limit with a finite fixed support at each step.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6353,4 +6365,12 @@ INSERT INTO "sources" VALUES(2627,'B5.16','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2628,'B5.17','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-redei.md','B-order-ranks.md §B5.17',1);
 INSERT INTO "sources" VALUES(2629,'B5.18','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-order-replay.md','B-order-ranks.md §B5.18',1);
 INSERT INTO "sources" VALUES(2630,'B5.18','script','.venv/bin/python -O -I scripts/modular/order_ranks.py','All n from 4 through 8192 inclusive. All ramified columns, f2, f3, f4 and projected f2.',1);
+INSERT INTO "sources" VALUES(2631,'N4.70','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-weil-strip.md','N-factorial-norm-sieve.md §N4.70',1);
+INSERT INTO "sources" VALUES(2632,'N4.70','paper','H. L. Montgomery and R. C. Vaughan (2006), Multiplicative Number Theory I. Classical Theory, Cambridge University Press. DOI 10.1017/CBO9780511618314. https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/16.0_pp_397_418_Explicit_formulae.pdf#page=14','§12.2, Theorem 12.13, (12.20)–(12.22)',1);
+INSERT INTO "sources" VALUES(2633,'N4.70','paper','H. L. Montgomery and R. C. Vaughan (2006), Multiplicative Number Theory I. Classical Theory, Cambridge University Press. DOI 10.1017/CBO9780511618314. https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/18.0_pp_452_462_Zeros.pdf#page=5','§14.1, Theorem 14.5 and Corollary 14.7',1);
+INSERT INTO "sources" VALUES(2634,'N4.70','paper','NIST Digital Library of Mathematical Functions, ch. 27. https://dlmf.nist.gov/27.2#E3','§27.2(i), (27.2.3), prime number theorem',1);
+INSERT INTO "sources" VALUES(2635,'N4.71','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-weil-strip.md','N-factorial-norm-sieve.md §N4.71',1);
+INSERT INTO "sources" VALUES(2636,'N4.72','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-weil-strip.md','N-factorial-norm-sieve.md §N4.72',1);
+INSERT INTO "sources" VALUES(2637,'N4.72','script','.venv/bin/python -O -I scripts/analytic/weil_weights.py','170 integer weights, 340 segments and 1024 cells per segment on [−6,4/5].',1);
+INSERT INTO "sources" VALUES(2638,'N4.73','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-weil-strip.md','N-factorial-norm-sieve.md §N4.73',1);
 COMMIT;

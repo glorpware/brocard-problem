@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 342 |
 | published | 17 |
-| derived | 423 |
-| computed | 189 |
+| derived | 426 |
+| computed | 190 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -1221,6 +1221,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.67**](branches/N-factorial-norm-sieve.md) A common shortlist of quadratic fields for a factorial interval (`derived`)
     - [**N4.68**](branches/N-factorial-norm-sieve.md) An explicit GRH lower bound for both factorial norm discriminants (`derived`)
     - [**N4.69**](branches/N-factorial-norm-sieve.md) Two integral quadratic norms for a Brown split (`formalized`) — Lean: `Brocard.FactorialCores.paired_norms` (built)
+    - [**N4.70**](branches/N-factorial-norm-sieve.md) Testing a set of splitting conditions (`derived`)
+    - [**N4.71**](branches/N-factorial-norm-sieve.md) Factorial fields and the cost of a small discriminant (`derived`)
+    - [**N4.72**](branches/N-factorial-norm-sieve.md) A finite signed test for the central line (`computed`)
+    - [**N4.73**](branches/N-factorial-norm-sieve.md) The initial prime interval (`derived`)
 - [**R**](branches/R-unit-shift-models.md) What is special about the shift 1 (`heuristic`)
   - [**R1**](branches/R-unit-shift-models.md) Four consecutive factors (`heuristic`)
     - [**R1.1**](branches/R-unit-shift-models.md) The identity (`formalized`) — Lean: `Brocard.Quartet.four_consecutive` (built)

@@ -40,3 +40,31 @@ with an absolute implied constant. Combining and dividing gives a uniform lower 
 **Proof idea:** Use multiplicativity of the quadratic norm. In the first ring the two factors have norms $4a$ and $a+1$. In the second they have norms $-4(a+1)$ and $-a$. Multiplication gives the claimed positive product at a Brown pair.
 
 **Lean:** [Brocard.FactorialCores.paired_norms](../lean/Brocard/Side/FactorialCoreNorms.lean).
+
+## A test using only low nonreal zeros
+
+**Precise link to the explicit formula.** Fix $1/2\le B<1$ and $C>1/\pi$. Say a primitive nonprincipal quadratic character $\chi$ of conductor $q$ passes the zero test at $X$ if every nonreal nontrivial zero $\rho$ of $L(s,\chi)$ with $|\Im\rho|\le C\log\log X$ has $1-B\le\Re\rho\le B$. This test leaves real zeros and all higher zeros unrestricted. The estimates below are uniform for fixed $B,C$. Each has an unconditional reading by contraposition. A violation for sufficiently large $X$ forces a nonreal zero outside the strip at that height or lower. No numerical threshold is asserted.
+
+### N4.70 Testing a set of splitting conditions
+
+**Plain statement:** Suppose $\chi$ passes the zero test and never takes $-1$ on primes in a fixed set of logarithmic bands relative to $X$, as in (16) of the proof. Then $\liminf\log q/X^{1-B}$ along any such sequence is bounded below by the convolution quotient in (16) for each admissible test function.
+
+**Proof idea:** A pair of translated convolutions in Weil's explicit formula measures the desired prime bands. Add a central term to pay for zeros inside the strip by making the real part of the transform nonnegative there. On the central line the transform is an exact square. Multiply the translated transform by an analytic function with very fast decay to suppress all high zeros, and bound the unwanted prime bands by the worst possible sign. The [full proof](../docs/research/2026-12-11-weil-strip.md) §§2–4 includes the real-axis argument, order of limits and conductor terms. Only the two sets of bands defined in §4 are used here.
+
+### N4.71 Factorial fields and the cost of a small discriminant
+
+**Plain statement:** Suppose $\chi(p)\ne-1$ at every odd prime with odd valuation in $n!$. For all sufficiently large $n$, if $\chi$ passes the zero test at $n$ then $\log q>0.36\sqrt n$ for $B=1/2$ and $\log q>0.72 n^{1-B}$ for fixed $B>1/2$, with $0.825$ available at $B=7/8$. This applies separately to either nontrivial signed quadratic field of a Brown pair and to every quadratic field admitting an integral ideal of norm $n!$.
+
+**Proof idea:** In each fixed band of primes comparable with $n$, the factorial valuation is $\lfloor n/p\rfloor$ for large $n$. An inert prime cannot have odd valuation in an ideal norm, and N4.69 supplies both integral witnesses when the corresponding field exists. Take a nonnegative function with fourteen steps, count the triangles in its self-convolution and charge every prime outside $(n/2,n]$ negatively. [The resulting inequality](../docs/research/2026-12-11-weil-strip.md) §5 uses only elementary rational bounds. Its zero test is weaker than the global hypothesis of N4.68.
+
+### N4.72 A finite signed test for the central line
+
+**Plain statement:** At $B=1/2$ two integer lower sums for one fixed function in N4.70 exceed $0.39$. The values rounded down in units of $10^{-7}$ are $3902423$ and $3903078$.
+
+**Proof idea:** Use 170 signed coefficients, divide each linear segment into 1,024 cells and certify the parity of the valuation throughout each cell when possible. One implementation advances integer bounds for the exponential and integrates a lower chord. The other computes a Taylor enclosure directly at every endpoint and takes a minimum. The [finite check](../docs/research/2026-12-11-weil-strip.md) §6 supplies the extra input for replacing $0.36$ by $0.39$ in N4.71. The two lower bounds need not coincide. Run `.venv/bin/python -O -I scripts/analytic/weil_weights.py`.
+
+### N4.73 The initial prime interval
+
+**Plain statement:** If $\chi(p)\ne-1$ for every prime $p\le X$ and $\chi$ passes the zero test at $X$, then $\log q\ge(1-o(1))\sqrt X$ for $B=1/2$. For fixed $B>1/2$ the corresponding bound is $(1/(1-B)-o(1))X^{1-B}$.
+
+**Proof idea:** Support the test on $[-R,0]$, so that all sums of two arguments remain nonpositive. There is then no negative contribution from untested primes in the limiting integral. The exponential function with parameter $1-B$ gives a quotient tending to $1/(2(1-B))$ as $R$ grows. Apply [equation (16)](../docs/research/2026-12-11-weil-strip.md) with $R$ fixed first.
