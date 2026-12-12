@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 562 |
-| computed | 195 |
+| derived | 575 |
+| computed | 197 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -500,6 +500,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.18**](branches/B-local-power-audit.md) Three nonsquares soluble modulo every 2n-smooth modulus (`derived`)
     - [**B3.19**](branches/B-local-power-audit.md) Independent local-square audit through 1000 (`computed`)
     - [**B3.20**](branches/B-local-power-audit.md) Cubic prime-power nonsquare obstruction (`heuristic`) — Lean: `Brocard.LocalSquares.nonsquare_mod_prime_cube_of_nonsquare_unit` (built)
+    - [**B3.21**](branches/B-growing-windows.md) A prime average for a short list of squareclasses (`derived`)
+    - [**B3.22**](branches/B-growing-windows.md) Distinct witnesses just beyond the index (`derived`)
+    - [**B3.23**](branches/B-growing-windows.md) Word occurrences near the lower run threshold (`derived`)
+    - [**B3.24**](branches/B-growing-windows.md) Tight location of the longest run (`derived`)
+    - [**B3.25**](branches/B-growing-windows.md) Replay of Wilson and reflected quartic tests (`computed`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)
@@ -1740,6 +1745,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**U3.8**](branches/U-correlated-prime-witnesses.md) Unavoidable prime-gap barrier to universal logarithmic windows (`heuristic`)
     - [**U3.9**](branches/U-correlated-prime-witnesses.md) Finite classification through one million via both prime classes (`computed`)
     - [**U3.10**](branches/U-correlated-prime-witnesses.md) Lifted harmonic moment collisions and discriminant precision (`heuristic`)
+    - [**U3.11**](branches/U-mirror-distribution.md) Densities for fixed shifts (`derived`)
+    - [**U3.12**](branches/U-mirror-distribution.md) Moving quartic tests beyond the ordinary square test (`derived`)
+    - [**U3.13**](branches/U-mirror-distribution.md) Joint cancellation over prime tuples (`derived`)
+    - [**U3.14**](branches/U-mirror-distribution.md) Joint law given the whole prime list (`derived`)
+    - [**U3.15**](branches/U-mirror-distribution.md) Witnessed and unwitnessed fractions (`derived`)
+    - [**U3.16**](branches/U-mirror-distribution.md) Rigidity on a single progression (`derived`)
+    - [**U3.17**](branches/U-mirror-distribution.md) Many witnesses at each sufficiently large prime (`derived`)
+    - [**U3.18**](branches/U-mirror-distribution.md) Exceptions for logarithmic powers (`derived`)
+    - [**U3.19**](branches/U-mirror-distribution.md) Exceptions for subpower radii (`derived`)
+    - [**U3.20**](branches/U-mirror-distribution.md) Replay of reflection and twisted products (`computed`)
 - [**W**](branches/W-shifted-factorial-independence.md) Prime overlap and independence of factorial successors (`heuristic`)
   - [**W1**](branches/W-shifted-factorial-independence.md) Unconditional gcd and overlap bounds (`heuristic`)
     - [**W1.1**](branches/W-shifted-factorial-independence.md) Exact gcd identity and global height bound (`formalized`) — Lean: `Brocard.FactorialSuccessor.gcd_overlap` (built)
