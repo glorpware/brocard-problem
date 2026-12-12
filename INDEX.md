@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 342 |
 | published | 17 |
-| derived | 426 |
-| computed | 190 |
+| derived | 430 |
+| computed | 191 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -475,6 +475,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.16**](branches/B-order-ranks.md) Order levels forced by a solution (`derived`)
     - [**B5.17**](branches/B-order-ranks.md) A rank test covering upper squares as well (`derived`)
     - [**B5.18**](branches/B-order-ranks.md) Matrix comparison through 8192 (`computed`)
+    - [**B5.19**](branches/B-order-descent.md) The first order levels determine higher congruences (`derived`)
+    - [**B5.20**](branches/B-order-descent.md) Two sharp size obstructions (`derived`)
+    - [**B5.21**](branches/B-order-descent.md) Two residue reconstructions from ramified vectors (`derived`)
+    - [**B5.22**](branches/B-order-descent.md) Frequency of an insufficient first modulus (`derived`)
+    - [**B5.23**](branches/B-order-descent.md) The finite effect of the reconstruction (`computed`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)

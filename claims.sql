@@ -1621,6 +1621,11 @@ INSERT INTO "claims" VALUES('N4.70',70,'Testing a set of splitting conditions','
 INSERT INTO "claims" VALUES('N4.71',71,'Factorial fields and the cost of a small discriminant','derived','Suppose $\chi(p)\ne-1$ at every odd prime with odd valuation in $n!$. For all sufficiently large $n$, if $\chi$ passes the zero test at $n$ then $\log q>0.36\sqrt n$ for $B=1/2$ and $\log q>0.72 n^{1-B}$ for fixed $B>1/2$, with $0.825$ available at $B=7/8$. This applies separately to either nontrivial signed quadratic field of a Brown pair and to every quadratic field admitting an integral ideal of norm $n!$.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.72',72,'A finite signed test for the central line','computed','At $B=1/2$ two integer lower sums for one fixed function in N4.70 exceed $0.39$. The values rounded down in units of $10^{-7}$ are $3902423$ and $3903078$.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('N4.73',73,'The initial prime interval','derived','If $\chi(p)\ne-1$ for every prime $p\le X$ and $\chi$ passes the zero test at $X$, then $\log q\ge(1-o(1))\sqrt X$ for $B=1/2$. For fixed $B>1/2$ the corresponding bound is $(1/(1-B)-o(1))X^{1-B}$.','N-factorial-norm-sieve.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.19',19,'The first order levels determine higher congruences','derived','For $0\le j\le u$, the half-trace $A_j$ of $\eta^{h/2^j}$ is integral. Write $b_p=1$ if $p\mid d$ at ramification or $(d/p)=-1$ elsewhere, and zero otherwise. Modulo $p^{e_p}$ the half-trace is 1 for $r_p\le u-j$ and $(-1)^{b_p}$ for $r_p=u-j+1$, while for $r_p=u-j+2$ and $b_p=1$ it is divisible by $p^{e_p/2}$.','B-order-descent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.20',20,'Two sharp size obstructions','derived','If $u\ge1$ then $F\ge4W''(W''+1)$. If $u\ge2$ then $F\ge16W''(W''+1)(2W''+1)^2$. Equality is possible in the first at $7!$ and the second at the nonfactorial $97^2-1$.','B-order-descent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.21',21,'Two residue reconstructions from ramified vectors','derived','For $u=0$, a nonidentity $d\in W_{f_2}$ dividing $D$ gives $a$ uniquely when $4W''(W''+1)>F$. For $u=1$, a nonidentity $d\in W_{f_3}$ gives $A_1$ uniquely if $W''\prod_{r_p=2,\ b_p=1}p^{e_p/2}\ge F^{1/4}$. Uniqueness means at most one possible value per vector, which can still fail the original equation.','B-order-descent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.22',22,'Frequency of an insufficient first modulus','derived','For any fixed $\epsilon>0$ the number of $4\le n\le X$ with $4W''(W''+1)\le n!$ is $O_\epsilon(X^{11/12+\epsilon})$, before asking for a Brown pair.','B-order-descent.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('B5.23',23,'The finite effect of the reconstruction','computed','Among the 159 indices left by B5.18 through 8,192, the stronger mass and rank test keeps 51. The representative size tests keep $4,5,7,19$, and the necessary dyadic divisibility removes 19.','B-order-descent.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -1873,6 +1878,7 @@ INSERT INTO "computations" VALUES(302,'A5.16','All n from 4 through 2048 inclusi
 INSERT INTO "computations" VALUES(303,'A6.91','All n from 4 through 19, odd primes through n, dyadic modulus 4 from n=6 and first-return multiples 1,2,3,4,8.','Count reduced-state two-step and fiber-marked cycles, test the direct block gap and trace factors.','Enumerate primitive ideals and balanced norm representatives, count residue orders by multiplication, test integer squares and all ramified supports.','815 reduced states, 1146 primitive ideals, 183 narrow cycles, 567324 marked states, 78 ray counts, 80 trace towers. Both methods agree. Hits 4,5,7.','2026-12-12');
 INSERT INTO "computations" VALUES(304,'B5.18','All n from 4 through 8192 inclusive. All ramified columns, f2, f3, f4 and projected f2.','Sieve primes, valuation floors, nonzero squares, largest row pivots, dot products and W^4 versus factorial.','Trial division of successive factors, exact diagonal, Euler powers, lowest column dependencies, direct residues and W^3 versus complementary product.','Base, projected, f2, f3, f4 nontrivial at 8189, 35, 40, 155, 346 indices. Last 8192, 474, 474, 736, 2534. 12 failed size checks. 159 combined survivors, last 736.','2026-12-12');
 INSERT INTO "computations" VALUES(305,'N4.72','170 integer weights, 340 segments and 1024 cells per segment on [−6,4/5].','Convolution and integer stepwise exponential enclosures with lower chords.','Direct node overlaps, integer Taylor enclosures with degree 26 and lower endpoint minima.','Both conservative lower estimates exceed 39/100. Floors after multiplying by 10^7 are 3902423 and 3903078.','2026-12-12');
+INSERT INTO "computations" VALUES(306,'B5.23','4 through 736 inclusive. Combined with B5.18 for 737 through 8192.','Floor valuations, norm-one group orders, Euler powers, successive CRT for the lower member or upper root, product checks.','Running factorial with stripped units, tables of squares, 2-adic residue classes, idempotent sum for m or upper root, m squared minus one checks.','43 primitive vectors and 195 square-root vectors. 51 indices after mass and rank. Four fit the size test including n=19, only 4,5,7 pass the dyadic test.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -3831,6 +3837,20 @@ INSERT INTO "dependencies" VALUES('N4.71','N4.69');
 INSERT INTO "dependencies" VALUES('N4.71','N4.70');
 INSERT INTO "dependencies" VALUES('N4.72','N4.70');
 INSERT INTO "dependencies" VALUES('N4.73','N4.70');
+INSERT INTO "dependencies" VALUES('B5.19','A6.80');
+INSERT INTO "dependencies" VALUES('B5.19','A6.81');
+INSERT INTO "dependencies" VALUES('B5.19','A6.84');
+INSERT INTO "dependencies" VALUES('B5.19','B5.12');
+INSERT INTO "dependencies" VALUES('B5.20','B5.19');
+INSERT INTO "dependencies" VALUES('B5.20','B5.16');
+INSERT INTO "dependencies" VALUES('B5.21','B5.19');
+INSERT INTO "dependencies" VALUES('B5.21','B5.16');
+INSERT INTO "dependencies" VALUES('B5.21','B5.20');
+INSERT INTO "dependencies" VALUES('B5.22','A7.9');
+INSERT INTO "dependencies" VALUES('B5.22','B8.32');
+INSERT INTO "dependencies" VALUES('B5.23','B5.18');
+INSERT INTO "dependencies" VALUES('B5.23','B5.20');
+INSERT INTO "dependencies" VALUES('B5.23','B5.21');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4491,6 +4511,10 @@ INSERT INTO "reviews" VALUES(725,'B5.17','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(726,'N4.70','hostile-referee','passed','Independent review_weil (GPT-6, fresh context)','2026-12-12','Checked both strip boundaries, the real-axis square, Fourier inversion, gamma and conductor terms, tails and order of limits.');
 INSERT INTO "reviews" VALUES(727,'N4.71','hostile-referee','passed','Independent review_weil (GPT-6, fresh context)','2026-12-12','Verified the character hypotheses and both exact triangular counts, estimates at both endpoints and the factor two for fixed wider strips.');
 INSERT INTO "reviews" VALUES(728,'N4.73','hostile-referee','passed','Independent review_weil (GPT-6, fresh context)','2026-12-12','Checked the one-sided test and the sequential limit with a finite fixed support at each step.');
+INSERT INTO "reviews" VALUES(729,'B5.19','hostile-referee','passed','Independent review_ladder (GPT-6, fresh context)','2026-12-12','Checked integral half-traces, the order criterion at ramified and unramified primes, all signs, earlier units and the full valuations.');
+INSERT INTO "reviews" VALUES(730,'B5.20','hostile-referee','passed','Independent review_ladder (GPT-6, fresh context)','2026-12-12','Verified both strict rejection thresholds and exact equality controls 7! and 97 squared minus one.');
+INSERT INTO "reviews" VALUES(731,'B5.21','hostile-referee','passed','Independent review_ladder (GPT-6, fresh context)','2026-12-12','Checked both size arguments, the odd-power trace identity, extra dyadic column and the need for omitted-prime symbols in reconstruction.');
+INSERT INTO "reviews" VALUES(732,'B5.22','hostile-referee','passed','Independent review_ladder (GPT-6, fresh context)','2026-12-12','Checked the transfer to a fixed band, signed mass, errors in replacing floors, uniform twist bound and dyadic exponent with epsilon slack.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6373,4 +6397,10 @@ INSERT INTO "sources" VALUES(2635,'N4.71','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2636,'N4.72','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-weil-strip.md','N-factorial-norm-sieve.md §N4.72',1);
 INSERT INTO "sources" VALUES(2637,'N4.72','script','.venv/bin/python -O -I scripts/analytic/weil_weights.py','170 integer weights, 340 segments and 1024 cells per segment on [−6,4/5].',1);
 INSERT INTO "sources" VALUES(2638,'N4.73','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-weil-strip.md','N-factorial-norm-sieve.md §N4.73',1);
+INSERT INTO "sources" VALUES(2639,'B5.19','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mass-ladder.md','B-order-descent.md §B5.19',1);
+INSERT INTO "sources" VALUES(2640,'B5.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mass-ladder.md','B-order-descent.md §B5.20',1);
+INSERT INTO "sources" VALUES(2641,'B5.21','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mass-ladder.md','B-order-descent.md §B5.21',1);
+INSERT INTO "sources" VALUES(2642,'B5.22','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mass-ladder.md','B-order-descent.md §B5.22',1);
+INSERT INTO "sources" VALUES(2643,'B5.23','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-mass-ladder.md','B-order-descent.md §B5.23',1);
+INSERT INTO "sources" VALUES(2644,'B5.23','script','.venv/bin/python -O -I scripts/modular/order_descent.py','4 through 736 inclusive. Combined with B5.18 for 737 through 8192.',1);
 COMMIT;

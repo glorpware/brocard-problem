@@ -51,3 +51,5 @@ For $F=n!=Ds^2$, $n\ge4$, let $f_j$ be the product of the odd $p\le n$ outside $
 **Proof idea:** One implementation uses factorial floors, square tables and row elimination. The other updates by trial division, uses Euler powers and solves column dependencies. Both compare the full spaces and the products of test primes at three levels, as well as the size condition. Run `.venv/bin/python -O -I scripts/modular/order_ranks.py` at the repository root. See [counts and scope](../docs/research/2026-12-11-order-replay.md).
 
 **Open problem.** Do the indicated ramified and split primes generate the imaginary order class group modulo squares for $f=f_3$ at every sufficiently large factorial? B5.13–17 would then give finiteness. To turn this into a classification one needs a usable onset or independent control of all exceptional indices.
+
+[The stronger mass and residue tests](B-order-descent.md) address the surviving vectors in B5.18.
