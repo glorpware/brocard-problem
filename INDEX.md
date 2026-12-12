@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 508 |
+| derived | 519 |
 | computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -1639,6 +1639,17 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V5.32**](branches/V-positive.md) A signed test on twenty-four letters (`formalized`) — Lean: `Brocard.Alternating.cycle_test_certificate` (built)
     - [**V5.33**](branches/V-positive.md) A stronger lower bound on both degrees (`derived`)
     - [**V5.34**](branches/V-positive.md) A ceiling under two sign conditions (`derived`)
+    - [**V5.35**](branches/V-character-size.md) Exact simultaneous extension to the alternating group (`derived`)
+    - [**V5.36**](branches/V-character-size.md) Exact optimization and an exponential rate (`derived`)
+    - [**V5.37**](branches/V-character-size.md) Involutions lose nothing on extension (`derived`)
+    - [**V5.38**](branches/V-character-size.md) A bound on power-sum coefficients (`derived`)
+    - [**V5.39**](branches/V-character-size.md) A smaller uniform upper bound for traces (`derived`)
+    - [**V5.40**](branches/V-character-size.md) Stability of the largest configuration probability (`derived`)
+    - [**V5.41**](branches/V-character-size.md) The local cost of a Fourier projection (`derived`)
+    - [**V5.42**](branches/V-character-size.md) The most likely partition at random size (`derived`)
+    - [**V5.43**](branches/V-character-size.md) The largest degree at fixed size (`derived`)
+    - [**V5.44**](branches/V-character-size.md) A two-sided energy inequality (`derived`)
+    - [**V5.45**](branches/V-character-size.md) An unavoidable cost at Brown degree (`derived`)
 - [**U**](branches/U-external-prime-depth.md) Reflected prime divisors of factorial successors (`heuristic`)
   - [**U1**](branches/U-external-prime-depth.md) Factorial and harmonic residues at reflected indices (`heuristic`)
     - [**U1.1**](branches/U-external-prime-depth.md) Exact complementary factorial defect (`heuristic`) — Lean: `Brocard.PrimeJets.complementary_factorial_defect` (built)

@@ -1715,6 +1715,17 @@ INSERT INTO "claims" VALUES('V5.31',31,'Many primes with exponentially large def
 INSERT INTO "claims" VALUES('V5.32',32,'A signed test on twenty-four letters','formalized','The 43 weighted cycle types on 24 letters are even, use only powers of two as cycle lengths and have total identity coefficient one. Every binomial moment of weighted degree below ten vanishes, and the moment counting pairs of a two-cycle and an eight-cycle is 65536.','V-positive.md','Brocard/V/CycleCertificate.lean','Brocard.Alternating.cycle_test_certificate','built',NULL);
 INSERT INTO "claims" VALUES('V5.33',33,'A stronger lower bound on both degrees','derived','For $24\mid L$ the conclusions of V5.29–31 hold with $\kappa$ replaced by $-(5/12)\log(5/12)-(7/12)\log(7/12)$.','V-positive.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('V5.34',34,'A ceiling under two sign conditions','derived','With just the signs at two and on the powers of $\tau$ as in V5.29, $q>L$ and degree unrestricted, an honest character can have sum of positive and negative degrees of $h$ at most $1+2(q-1)2^{n-q}$. Thus no uniform exponential lower rate above $\log 2$ is possible for these degrees or the restricted lattice minima when $q=o(n)$ and $rL\sim n$.','V-positive.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.35',35,'Exact simultaneous extension to the alternating group','derived','Prescribe traces $h_\lambda$ at the selected types times a disjoint $q$-cycle, with $h_0=\epsilon_q$. They are feasible exactly when the other entries are integers congruent to $\epsilon_2$ modulo $q$ and $\sum c_\lambda h_\lambda$ is integral for every integral symmetric function $\sum c_\lambda p_\lambda$ supported on the selected types. Tables passing separately for each $q$, even with different $k$, extend together by one virtual set preserving every common-sign mark.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.36',36,'Exact optimization and an exponential rate','derived','Let $B_{d,k}(q)$ minimize $\max_{\lambda\ne0}|h_\lambda|$ subject to V5.35 and let $T_{d,k}(q)$ minimize $\sum |c_\lambda|$ over its tests with identity coefficient nonzero modulo $q$. For fixed $k$ and fixed $q$, $\log(1+B_{d,k}(q))/d$ tends to $\sup_b -\log T_{b,k}(q)/b$. For $q\to\infty$ with $\log q=o(d)$ replace the modular condition in the supremum by $c_0\ne0$.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.37',37,'Involutions lose nothing on extension','derived','At $k=1$ the minimum in V5.36 equals exactly the subgroup minimum $B_{\lfloor d/4\rfloor}(q)$ in V5.15. The limiting exponent per letter is at most $\log(1+\sqrt2)/4$ for this problem and at most $\log(3)/4$ even allowing all powers of two.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.38',38,'A bound on power-sum coefficients','derived','In any nonzero homogeneous integral symmetric function of degree $d$, the sum of absolute power-sum coefficients is at least $\rho^{-d}$.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.39',39,'A smaller uniform upper bound for traces','derived','One can achieve every common-sign mark by a virtual $G$-set of cardinality $m$ whose nonidentity traces are bounded in magnitude by $4n^2p(n)^{3/2}\rho^n$. At sufficiently large Brown indices one can simultaneously achieve the rate $\exp((\log\rho+o(1))n)$ and honest characters on all subgroups together moving at most $\lfloor n/2+(\log 2)n/(2\log n)\rfloor$ letters each.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.40',40,'Stability of the largest configuration probability','derived','If $Q$ is an orthogonal projection and the squared Frobenius distance between $K$ and $Q$ is $o(M)$ then $\log a(K)-\log a(Q)=o(M)$.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.41',41,'The local cost of a Fourier projection','derived','On $L$ sites project onto $s$ consecutive Fourier frequencies with $s/L\to r$. Then $-\log a(Q)/L$ tends to $C(r)=-r\log r+2r\sum_{j\ge1}J(j/r)$ for $r>0$, with $C(0)=0$ and $C(r)=C(1-r)$, where $J$ is the logarithm minus its linear interpolant on the positive integers.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.42',42,'The most likely partition at random size','derived','Give partitions of arbitrary size $j$ the probabilities $e^{-n}n^j(f^\lambda/j!)^2$, where $f^\lambda$ is the corresponding irreducible degree. The logarithm of the largest probability is $-(2d_*+o(1))\sqrt n$ with $d_*=\pi\int_0^1 C(r)\sin(\pi r)\,dr$.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.43',43,'The largest degree at fixed size','derived','For the largest irreducible degree $D_n$ of $S_n$, $\log(\sqrt{n!}/D_n)=(d_*+o(1))\sqrt n$, with $2/3<d_*<3/4$ and $d_*$ given by V5.42.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.44',44,'A two-sided energy inequality','derived','Let $B$ be the elements with both signs among the prime divisors of their order, or all mixed-order elements, and let $b$ count their symmetric-group cycle types. Among degree-$m$ virtual characters taking the prescribed traces off $B$ away from identity, the minimum of $N^{-1}\sum_{g\in B}|\chi(g)|^2$ lies between $|m|/D_n-m^2/N-1$ and $n^2b/4$. The upper bound can hold with every absolute multiplicity at most $\sqrt{m^2/N+1}+n\sqrt{\log(8(n+1)^4)}$.','V-character-size.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('V5.45',45,'An unavoidable cost at Brown degree','derived','For either choice of $B$ at sufficiently large Brown indices, the minimum in V5.44 is at least $\exp((d_*-o(1))\sqrt n)$ and at most $\exp((\pi\sqrt{2/3}+o(1))\sqrt n)$.','V-character-size.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4102,6 +4113,24 @@ INSERT INTO "dependencies" VALUES('V5.33','V5.30');
 INSERT INTO "dependencies" VALUES('V5.33','V5.31');
 INSERT INTO "dependencies" VALUES('V5.33','V5.32');
 INSERT INTO "dependencies" VALUES('V5.34','V5.30');
+INSERT INTO "dependencies" VALUES('V5.35','V5.2');
+INSERT INTO "dependencies" VALUES('V5.35','V5.18');
+INSERT INTO "dependencies" VALUES('V5.36','V5.15');
+INSERT INTO "dependencies" VALUES('V5.36','V5.35');
+INSERT INTO "dependencies" VALUES('V5.37','V5.14');
+INSERT INTO "dependencies" VALUES('V5.37','V5.15');
+INSERT INTO "dependencies" VALUES('V5.37','V5.36');
+INSERT INTO "dependencies" VALUES('V5.39','V5.2');
+INSERT INTO "dependencies" VALUES('V5.39','V5.15');
+INSERT INTO "dependencies" VALUES('V5.39','V5.18');
+INSERT INTO "dependencies" VALUES('V5.39','V5.38');
+INSERT INTO "dependencies" VALUES('V5.42','V5.40');
+INSERT INTO "dependencies" VALUES('V5.42','V5.41');
+INSERT INTO "dependencies" VALUES('V5.43','V5.42');
+INSERT INTO "dependencies" VALUES('V5.44','V5.18');
+INSERT INTO "dependencies" VALUES('V5.45','V5.2');
+INSERT INTO "dependencies" VALUES('V5.45','V5.43');
+INSERT INTO "dependencies" VALUES('V5.45','V5.44');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4844,6 +4873,17 @@ INSERT INTO "reviews" VALUES(807,'V5.30','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(808,'V5.31','hostile-referee','passed','Independent referee_bundles (GPT-6, fresh context)','2026-12-12','Verified the range of opposite primes, disjoint letters and asymptotic spacing.');
 INSERT INTO "reviews" VALUES(809,'V5.33','hostile-referee','passed','Independent review_upper_traces (GPT-6, fresh context)','2026-12-12','Checked all 46 moment sums by direct evaluation and polynomial multiplication, the determinant and entropy bounds, and the prime supply.');
 INSERT INTO "reviews" VALUES(810,'V5.34','hostile-referee','passed','Independent review_upper_traces (GPT-6, fresh context)','2026-12-12','Verified the character formula, freedom in the degree and both lattice minima on the restricted group.');
+INSERT INTO "reviews" VALUES(811,'V5.35','hostile-referee','passed','Independent referee_extension (GPT-6, fresh context)','2026-12-12','Checked even restriction divided by two and integrality for every joint prescription. Noncyclic marks are properties of the virtual set.');
+INSERT INTO "reviews" VALUES(812,'V5.36','hostile-referee','passed','Independent referee_extension (GPT-6, fresh context)','2026-12-12','Verified the dyadic lattice, dual condition and products for a fixed or growing odd prime.');
+INSERT INTO "reviews" VALUES(813,'V5.37','hostile-referee','passed','Independent referee_extension (GPT-6, fresh context)','2026-12-12','Checked the invariant ring, discrete orthogonal polynomial and endpoint constants with the coefficient bound after elimination.');
+INSERT INTO "reviews" VALUES(814,'V5.38','hostile-referee','passed','Independent review_upper (GPT-6, fresh context)','2026-12-12','Checked the discrete orthogonality identity and rational inequalities for the changes of weights.');
+INSERT INTO "reviews" VALUES(815,'V5.39','hostile-referee','passed','Independent review_upper (GPT-6, fresh context)','2026-12-12','Repaired the auxiliary inequality to sigma below 2. Clarified sum of absolute coefficients, parity of the bounded types and probabilities before padding.');
+INSERT INTO "reviews" VALUES(816,'V5.40','hostile-referee','passed','Independent referee_plancherel and review_limit (GPT-6, fresh context)','2026-12-12','Both reviews checked projection rotation, the row norm of the exterior powers and control of the mixture tail relative to the maximum.');
+INSERT INTO "reviews" VALUES(817,'V5.41','hostile-referee','passed','Independent referee_plancherel and review_limit (GPT-6, fresh context)','2026-12-12','Both reviews checked circular gap maximization, the uniform interpolation bound and symmetry at both endpoints.');
+INSERT INTO "reviews" VALUES(818,'V5.42','hostile-referee','passed','Independent referee_plancherel and review_limit (GPT-6, fresh context)','2026-12-12','Checked local kernel identification, exterior cost, block approximation and relative tail estimate.');
+INSERT INTO "reviews" VALUES(819,'V5.43','hostile-referee','passed','Independent review_exactlim (GPT-6, fresh context)','2026-12-12','Checked size adjustment by moves, interaction cost and explicit bounds. No dependence on fixed-size limit existence from the preprint.');
+INSERT INTO "reviews" VALUES(820,'V5.44','hostile-referee','passed','Independent referee_plancherel and review_limit (GPT-6, fresh context)','2026-12-12','Both reviews checked marked spanning corrections, coefficient norm estimate, simultaneous rounding and conditional moments.');
+INSERT INTO "reviews" VALUES(821,'V5.45','hostile-referee','passed','Independent review_exactlim (GPT-6, fresh context)','2026-12-12','Verified the sharpened exponents in the last paragraph of the direct limit proof using the separately reviewed energy inequality.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -6890,4 +6930,19 @@ INSERT INTO "sources" VALUES(2799,'V5.31','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2800,'V5.32','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/V/CycleCertificate.lean','V-positive.md §V5.32',1);
 INSERT INTO "sources" VALUES(2801,'V5.33','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-centralizer-improvement.md','V-positive.md §V5.33',1);
 INSERT INTO "sources" VALUES(2802,'V5.34','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-centralizer-improvement.md','V-positive.md §V5.34',1);
+INSERT INTO "sources" VALUES(2803,'V5.35','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-extension.md','V-character-size.md §V5.35',1);
+INSERT INTO "sources" VALUES(2804,'V5.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-extension.md','V-character-size.md §V5.36',1);
+INSERT INTO "sources" VALUES(2805,'V5.37','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-extension.md','V-character-size.md §V5.37',1);
+INSERT INTO "sources" VALUES(2806,'V5.38','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-upper.md','V-character-size.md §V5.38',1);
+INSERT INTO "sources" VALUES(2807,'V5.39','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-upper.md','V-character-size.md §V5.39',1);
+INSERT INTO "sources" VALUES(2808,'V5.40','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-plancherel.md','V-character-size.md §V5.40',1);
+INSERT INTO "sources" VALUES(2809,'V5.41','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-plancherel.md','V-character-size.md §V5.41',1);
+INSERT INTO "sources" VALUES(2810,'V5.42','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-plancherel.md','V-character-size.md §V5.42',1);
+INSERT INTO "sources" VALUES(2811,'V5.42','paper','Alexei Borodin, Andrei Okounkov and Grigori Olshanski (2000), Asymptotics of Plancherel measures for symmetric groups, J. Amer. Math. Soc. 13, 481–515. https://doi.org/10.1090/S0894-0347-00-00337-4','§1.2, Theorem 2, Definition 3.2 and Proposition 3.4, eq. (3.2) with z=n. https://arxiv.org/abs/math/9905032',1);
+INSERT INTO "sources" VALUES(2812,'V5.42','paper','Amol Aggarwal and Dor Elboim (2026), On the maximal dimension of an irreducible representation of the symmetric group, preprint. https://arxiv.org/abs/2605.25995','§2.1, Eq. (2.2), hook formula. Their Theorem 1 is for comparison only.',1);
+INSERT INTO "sources" VALUES(2813,'V5.43','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-plancherel.md','V-character-size.md §V5.43',1);
+INSERT INTO "sources" VALUES(2814,'V5.43','paper','Alexei Borodin, Andrei Okounkov and Grigori Olshanski (2000), Asymptotics of Plancherel measures for symmetric groups, J. Amer. Math. Soc. 13, 481–515. https://doi.org/10.1090/S0894-0347-00-00337-4','§1.2, Theorem 2, Definition 3.2 and Proposition 3.4, eq. (3.2) with z=n. https://arxiv.org/abs/math/9905032',1);
+INSERT INTO "sources" VALUES(2815,'V5.43','paper','Amol Aggarwal and Dor Elboim (2026), On the maximal dimension of an irreducible representation of the symmetric group, preprint. https://arxiv.org/abs/2605.25995','§2.1, Eq. (2.2), hook formula. Their Theorem 1 is for comparison only.',1);
+INSERT INTO "sources" VALUES(2816,'V5.44','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-energy.md','V-character-size.md §V5.44',1);
+INSERT INTO "sources" VALUES(2817,'V5.45','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-energy.md','V-character-size.md §V5.45',1);
 COMMIT;
