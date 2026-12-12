@@ -8,7 +8,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | formalized | 353 |
 | published | 17 |
 | derived | 690 |
-| computed | 200 |
+| computed | 201 |
 | heuristic | 596 |
 | conjecture | 12 |
 | refuted | 6 |
@@ -619,6 +619,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B5.46**](branches/B-short-modulus.md) A barrier for the transform criterion (`derived`)
     - [**B5.47**](branches/B-order-ranks.md) How many extra tests reject a vector? (`computed`)
     - [**B5.48**](branches/B-short-modulus.md) A strip test approaching the square-root exponent (`derived`)
+    - [**B5.49**](branches/B-order-ranks.md) Disjoint test through 16384 (`computed`)
   - [**B6**](branches/B-modular.md) Higher-order characters (`heuristic`)
     - [**B6.1**](branches/B-modular.md) A fixed order leaves false survivors on a positive density (`heuristic`)
     - [**B6.2**](branches/B-modular.md) Order dividing 60 up to n = 350 (`heuristic`)

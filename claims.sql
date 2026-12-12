@@ -1906,6 +1906,7 @@ INSERT INTO "claims" VALUES('A5.41',41,'Cancellation for arbitrary subsets of in
 INSERT INTO "claims" VALUES('A5.42',42,'Separation of arbitrary ramified vectors','derived','For any two choices, even at the same index, either the positive labels agree, the negative labels agree, or the product of primes in the symmetric difference of their profiles exceeds $X^{CM}$. This holds without a size restriction on either label.','A-counting-labels.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A5.43',43,'Recurrence of a profile and the additional rows','derived','Each represented profile has one common signed label and at most one pair per index. A signed label $a$ recurring at $k$ distinct indices has $\sum_{p\mid a}w(p)\le(2^{-k}+\varepsilon)L$. For $k$ occurrences in $W_{f_3}$ the union of its prime divisors up to $X$ above two and all primes $2<p\le X$ with $p\equiv\pm1\bmod8$ and $(a/p)=-1$ has weight at most $(2^{1-k}+\varepsilon)L$.','A-counting-labels.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A4.30',30,'Uniqueness from a single scalar congruence','formalized','Fix positive integers $B,h,r$ with $B$ and $h$ coprime. Among positive coprime pairs $D,s$ satisfying $s\le DB$, $hD^3<B^2$, $rD^3<B^2$ and $hs\equiv Dr^2\bmod B^2$, there is at most one pair, and it has $D^2<B$.','A-assignment-lists.md','Brocard/Arithmetic/MiddleCertificate.lean','Brocard.middle_certificate_unique','built',NULL);
+INSERT INTO "claims" VALUES('B5.49',49,'Disjoint test through 16384','computed','Over $8193\le n\le16384$ the mass inequality in B5.17 always holds and each of the 16,380 nonidentity vectors in the ramified spaces is rejected by at least $25/81$ of the eligible primes. The worst first rejection occurs at position 16, and the largest first rejecting prime is 863.','B-order-ranks.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -2168,6 +2169,7 @@ INSERT INTO "computations" VALUES(312,'B3.25','p≤3000, 0≤j≤31, n=p−1−j
 INSERT INTO "computations" VALUES(313,'B3.31','Two 50-offset tuples through diameters 358 and 352, all 192 unit starts mod 840 for diameters 356 and 350 using gaps 2,4,6,8.','Full CRT, Jacobi reciprocity, independent set include-or-omit recurrence.','Local CRT with pairwise gcds, lattice floor sums, Euler at primes, last eight positions automaton.','1225 pairs agree per tuple, modulus bits 205890 and 198337. Compatible counts 55,4,0 and 28,14,6,6,0. Both smaller diameters eliminated.','2026-12-12');
 INSERT INTO "computations" VALUES(314,'A12.20','18 decimal places of the minimum, every shift modulo 2^b for 1≤b≤10, every 16≤n<2^21','Stationary root bracket with the atanh series, binary carry histograms by two-state propagation, direct digit sums.','Convex tangent and positive Mercator tail bounds, direct modular addition, factorial valuations by incremental division.','0.981512763473977611 < sigma < 0.981512763473977612. 2046 shifts and 1398100 input pairs. 244290 indices with digit difference two.','2026-12-12');
 INSERT INTO "computations" VALUES(315,'B5.47','Every 4 ≤ n ≤ 8192. Extrema restricted to 737 ≤ n ≤ 8192.','Floor valuations and tables of squares. Eliminate rows from the high bit and record the parity at each eligible row.','Trial division and Euler-power columns. Eliminate low bits, reconstruct products and test their Euler powers at each level-three prime.','Every failure list agrees. 16253 words total, 14810 after 736. Minimum fraction 1/9 at 876, latest first prime 857 at 4194, latest ordinal 14 at 6508.','2026-12-12');
+INSERT INTO "computations" VALUES(316,'B5.49','All 8193 ≤ n ≤ 16384, separate from the B5.47 interval.','Floors, sieve, square tables and row elimination with parity tests for each word. Direct fourth power against factorial.','Trial division, Euler powers, independent column dependency search and Euler criterion on each product. Cube against factorial quotient.','16380 nonidentity vectors. Every eligible list and failure sequence agrees. No exceptions for mass or rank. Minimum fraction 25/81 at 8606, largest first prime 863 at 14248 and largest first ordinal 16 at 12957.','2026-12-12');
 CREATE TABLE dependencies (
     claim_id TEXT NOT NULL REFERENCES claims (id),
     depends_on TEXT NOT NULL REFERENCES claims (id),
@@ -4636,6 +4638,9 @@ INSERT INTO "dependencies" VALUES('A5.42','A5.39');
 INSERT INTO "dependencies" VALUES('A5.43','A5.41');
 INSERT INTO "dependencies" VALUES('A5.43','A5.42');
 INSERT INTO "dependencies" VALUES('A5.43','B5.17');
+INSERT INTO "dependencies" VALUES('B5.49','B5.17');
+INSERT INTO "dependencies" VALUES('B5.49','B5.18');
+INSERT INTO "dependencies" VALUES('B5.49','B5.47');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -7934,4 +7939,6 @@ INSERT INTO "sources" VALUES(3120,'A5.41','paper','NIST Digital Library of Mathe
 INSERT INTO "sources" VALUES(3121,'A5.42','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rigidity.md','A-counting-labels.md §A5.42',1);
 INSERT INTO "sources" VALUES(3122,'A5.43','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-rigidity.md','A-counting-labels.md §A5.43',1);
 INSERT INTO "sources" VALUES(3123,'A4.30','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). lean/Brocard/Arithmetic/MiddleCertificate.lean','A-assignment-lists.md §A4.30',1);
+INSERT INTO "sources" VALUES(3124,'B5.49','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-order-replay.md','B-order-ranks.md §B5.49',1);
+INSERT INTO "sources" VALUES(3125,'B5.49','script','.venv/bin/python -O -I scripts/modular/order_margin_extension.py','All 8193 ≤ n ≤ 16384, separate from the B5.47 interval.',1);
 COMMIT;

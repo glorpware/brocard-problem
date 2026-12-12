@@ -59,3 +59,9 @@ For $F=n!=Ds^2$, $n\ge4$, let $f_j$ be the product of the odd $p\le n$ outside $
 **Plain statement:** At every $737\le n\le8192$, each of the 14,810 nonidentity vectors of $W_1$ across these indices fails at least one ninth of the tests at primes of $f_3$. In this range the first $\min(14,t_3)$ tests in increasing prime order suffice, and so do all tests through 857.
 
 **Proof idea:** Reconstruct the ramified spaces twice, first by square tables and row elimination, then by Euler powers and independent column elimination. Retain the full list of failures for each vector. Compare all of them before taking extrema, including empty lists in the earlier range. Run `.venv/bin/python -O -I scripts/modular/order_margin.py`. See [the boundaries and controls](../docs/research/2026-12-11-order-replay.md#how-many-of-the-additional-tests-are-needed).
+
+### B5.49 Disjoint test through 16384
+
+**Plain statement:** Over $8193\le n\le16384$ the mass inequality in B5.17 always holds and each of the 16,380 nonidentity vectors in the ramified spaces is rejected by at least $25/81$ of the eligible primes. The worst first rejection occurs at position 16, and the largest first rejecting prime is 863.
+
+**Proof idea:** Extend both independent enumerations of B5.47 and both mass computations of B5.18 to the disjoint interval. Compare the entire sequence of eligible primes and every rejecting subsequence before reducing them to the reported extrema. Compare fractions exactly and count failures of the old one-ninth threshold. Run `.venv/bin/python -O -I scripts/modular/order_margin_extension.py`. See [the stress test](../docs/research/2026-12-11-order-replay.md#disjoint-test-through-16384).

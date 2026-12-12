@@ -35,3 +35,17 @@ Run `.venv/bin/python -O -I scripts/modular/order_margin.py`. This keeps the rej
 | From 4,096 | 8,219 | 9/37 | 4,194 | 14 | 857 |
 
 At 6,508 the single nonidentity vector passes the first thirteen tests before failing at 601. At 4,194 one vector needs 857, the eighth eligible prime. Thus both maxima in the table are sharp in this sample. At 876 and 1,543 a requirement of one eighth would already fail. These are tests of a possible *uniform lower bound*, with no extrapolation of a fixed prime cutoff. For any fixed finite set of odd primes, [A7.17](../../branches/A-factorial-signs.md) even permits all of them to divide $D$ simultaneously at arbitrarily large indices. They would then supply no additional tests.
+
+## Disjoint test through 16384
+
+Run `.venv/bin/python -O -I scripts/modular/order_margin_extension.py`. Before extending the range we asked whether both the observed one-ninth margin and the basic requirement of **any rejection at all** would survive a fresh sample. The proof needs only the latter. The two procedures above agreed at every index from 8,193 through 16,384, with every nonidentity vector compared on the entire list of eligible primes. All 8,192 indices passed the mass inequality $W^4>n!$ and had trivial $W_{f_3}$.
+
+| Statistic on the 16,380 nonidentity vectors | Value | First index attaining it |
+|---|---:|---:|
+| Smallest rejecting fraction | $25/81$ | 8,606 |
+| Smallest number of rejections | 21 | 8,346 |
+| Largest ordinal of first rejection | 16 | 12,957 |
+| Largest prime giving a first rejection | 863 | 14,248 |
+| Largest number of nonidentity vectors at one index | 15 | 11,498 |
+
+Five indices in this interval have at least one vector below a third, last 11,845. None falls below a quarter. Both short lists suggested by the earlier range fail. At 12,957 a vector needs the 16th eligible prime, 719. At 14,248 the unique nonidentity vector passes every eligible prime through 857 and first fails at 863. Thus stopping at 14 tests or at the prime 857 would leave unresolved indices. Neither failure contradicts the conjectured zero kernel for the complete list. In the combined range from 737 through 16,384 the minimum fraction is still $1/9$ and the combined test leaves no index.
