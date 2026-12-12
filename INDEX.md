@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 350 |
 | published | 17 |
-| derived | 531 |
+| derived | 538 |
 | computed | 194 |
 | heuristic | 596 |
 | conjecture | 12 |
@@ -671,6 +671,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C10.12**](branches/C-signs-and-approximation.md) A restriction on polynomial coefficients of a universal approximation (`derived`)
     - [**C10.13**](branches/C-signs-and-approximation.md) Exact dyadic pivots of nested square-root products (`derived`)
     - [**C10.14**](branches/C-signs-and-approximation.md) Exact replay of the dyadic pivots (`computed`)
+    - [**C10.15**](branches/C-moving-valuation-signs.md) Moving the first Legendre floor reverses the signs (`derived`)
+    - [**C10.16**](branches/C-moving-valuation-signs.md) Far pairs and an obstruction to improving the error (`derived`)
+    - [**C10.17**](branches/C-moving-valuation-signs.md) Retaining half the moving diagonal (`derived`)
+    - [**C10.18**](branches/C-moving-valuation-signs.md) Counting when either squarefree part is small (`derived`)
+    - [**C10.19**](branches/C-moving-valuation-signs.md) Prime cancellation for competing reciprocal powers (`derived`)
+    - [**C10.20**](branches/C-moving-valuation-signs.md) Correlation with bounded error at every small displacement (`derived`)
+    - [**C10.21**](branches/C-moving-valuation-signs.md) A lower bound for gaps between two small-part solutions (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

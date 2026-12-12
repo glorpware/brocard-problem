@@ -1738,6 +1738,13 @@ INSERT INTO "claims" VALUES('A5.35',35,'A sharp cost threshold for one dilation'
 INSERT INTO "claims" VALUES('A5.36',36,'Why this dilation alone cannot raise the leading coefficient','derived','For a hypothetical conductor with $k+1$ primes all in $(n/2,n]$, $k\sim cM$, $1/(4\log 2)<c<1/(2\log 2)$, the A5.20 strategy of retaining one factor and paying the unsigned costs of A5.35 cannot certify relative $o(1)$ cancellation on intervals of length $X=n^{1-\gamma}$ with $\gamma\asymp L^{-1/4}$.','A-method-limits.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A7.21',21,'Cancellation over integer arguments by entropy','derived','For $C(LM)^{2/3}\le l=\log P\le L/M$, $P$ integral and $J=\lfloor L/l\rfloor$, choose any subset of the first $J$ floors $\lfloor n/m^j\rfloor$ that includes at least one with $j<J$. The sign given by the parity of their sum, multiplied by $\exp(2\pi i\theta m)$ for any real $\theta$, has sum $O(P\exp(-c\sqrt l/J))$ over integers in any subinterval of $(P,2P]$, for absolute $c,C>0$.','A-method-limits.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('A7.22',22,'Progressions, squarefree arguments and the prime obstruction','derived','The absolute estimate of A7.21 survives restriction to any one progression, or to squarefree integers after reducing $c$. Counts of prescribed patterns on early digits also have the same absolute error, even with both counts restricted to one last parity.','A-method-limits.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.15',15,'Moving the first Legendre floor reverses the signs','derived','For $d=\lfloor NM^2/L\rfloor/N$, consider any $k=O(L/M)$ indices in $[N,N+dN]$ and primes in a subinterval of $[N^\eta,N^{1-\eta}]$ for fixed $0<\eta<1/10$. In any bounded function of these $k$ valuation signs, replacing each first floor $\lfloor i/p\rfloor$ by $\lfloor i/p+i/N\rfloor$ changes the $w_p$-weighted sum by less than any fixed negative power of $L$, uniformly for functions bounded by one.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.16',16,'Far pairs and an obstruction to improving the error','derived','In C10.15, for indices at distance greater than $N^{1-\eta/2}$ the weighted sign correlation is $O_\eta(Ld^2)$. The weight of simultaneous failures of the translation to reverse two signs is also $O_\eta(Ld^2)$, and the correlation error has the right order for arbitrary indices.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.17',17,'Retaining half the moving diagonal','derived','Fix $0\le a<1$ and a set of Brown indices with $S_i\le i^{a+o(1)}$. Under C10.15 with $\eta<(1-a)/4$, weight each full block by its logarithm, one coordinate of squared weight $\log p$ per layer. For coefficients $0\le c_i\le1$ the squared length of the sum of these signed rows on $N^{a+\eta}\le p\le N^{1-\eta}$ is at least $(1-a-2\eta)NL\sum c_i^2/2-o(NLk)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.18',18,'Counting when either squarefree part is small','derived','Under the hypothesis of C10.17 the limsup of the count through $X$ times $(\log\log X)^2/(\log X)^3$ is at most $(1+a)\pi^2/12$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.19',19,'Prime cancellation for competing reciprocal powers','derived','Let $Y=\exp(C L^{3/4})$ with $C$ sufficiently large. On any interval within $(P,2P]$, $Y/2\le P\le N$, the sums of $\exp(2\pi\mathrm i\sum_{s=1}^J A_s/x^s)$ on integers and on primes weighted by $\log p$ are $O(P\exp(-b(\log P)^3/L^2))$ for some absolute $b>0$, whenever $J\le2L/\log P$ and $P^{.45}\le\max_s |A_s|P^{-s}\le N^3$ for real $A_s$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.20',20,'Correlation with bounded error at every small displacement','derived','Uniformly for integers $1\le h\le N/Y$ and real $Y\le y\le N$, the sum of $w_pY_N(p)Y_{N+h}(p)$ over $y<p\le N$ equals $\log(N/\max(y,h))+O(1)$. The two corresponding single sums are $O(1)$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
+INSERT INTO "claims" VALUES('C10.21',21,'A lower bound for gaps between two small-part solutions','derived','For any Brown indices $N,N+h$ with $h>0$ and $N$ sufficiently large, $y\max(y,h)\gg N$ for all $y\ge\max(Y,S_N,S_{N+h})$. In particular if both $S$ are at most $N^a$ for fixed $0<a<1/2$, then $h\gg N^{1-a}$, while two square-neighbor solutions have $h\gg N/Y$.','C-moving-valuation-signs.md',NULL,NULL,NULL,NULL);
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -4168,6 +4175,16 @@ INSERT INTO "dependencies" VALUES('A5.34','A7.13');
 INSERT INTO "dependencies" VALUES('A5.36','A5.20');
 INSERT INTO "dependencies" VALUES('A5.36','A5.35');
 INSERT INTO "dependencies" VALUES('A7.22','A7.21');
+INSERT INTO "dependencies" VALUES('C10.16','C10.15');
+INSERT INTO "dependencies" VALUES('C10.17','C10.15');
+INSERT INTO "dependencies" VALUES('C10.17','C10.16');
+INSERT INTO "dependencies" VALUES('C10.18','C10.8');
+INSERT INTO "dependencies" VALUES('C10.18','C10.17');
+INSERT INTO "dependencies" VALUES('C10.19','A7.12');
+INSERT INTO "dependencies" VALUES('C10.20','A7.8');
+INSERT INTO "dependencies" VALUES('C10.20','A7.12');
+INSERT INTO "dependencies" VALUES('C10.20','C10.19');
+INSERT INTO "dependencies" VALUES('C10.21','C10.20');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -4933,6 +4950,13 @@ INSERT INTO "reviews" VALUES(830,'A5.35','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(831,'A5.36','hostile-referee','passed','Independent review_sparse (GPT-6, fresh context)','2026-12-12','Verified the applicability to one retained factor in this specific model and the endpoint when Y is smaller than n.');
 INSERT INTO "reviews" VALUES(832,'A7.21','hostile-referee','passed','Independent review_trajectory (GPT-6, fresh context)','2026-12-12','Checked both relative entropy bounds, the angular interpolation, polynomial exceptions, common samples, the order of the constants and all endpoint frequency losses.');
 INSERT INTO "reviews" VALUES(833,'A7.22','hostile-referee','passed','Independent review_trajectory (GPT-6, fresh context)','2026-12-12','Checked indicator expansions, large square divisors, last digit truncation and the limitation concerning dilation. No prime estimate invoked.');
+INSERT INTO "reviews" VALUES(834,'C10.15','hostile-referee','passed','Independent referee_motion (GPT-6, fresh context)','2026-12-12','Checked the differencing for real phases, dyadic convolution, multilinear smoothing and the total frequency budget.');
+INSERT INTO "reviews" VALUES(835,'C10.16','hostile-referee','passed','Independent referee_motion (GPT-6, fresh context)','2026-12-12','Verified the reduced-ratio exception and double jump estimate. Independent referee_jetgap passed the sharp example including the exact mean.');
+INSERT INTO "reviews" VALUES(836,'C10.17','hostile-referee','passed','Independent referee_motion (GPT-6, fresh context)','2026-12-12','Checked the layer replacement, projection bound, close neighbors and uniform energy split. The orientation may change between rows.');
+INSERT INTO "reviews" VALUES(837,'C10.18','hostile-referee','passed','Independent referee_motion (GPT-6, fresh context)','2026-12-12','Verified the nonnegative cosine summation, error integration and leading constant, with the asymptotic hypothesis on both possible neighbors.');
+INSERT INTO "reviews" VALUES(838,'C10.19','hostile-referee','passed','Independent review_sharpgap (GPT-6, fresh context)','2026-12-12','Checked all derivative and excluded-interval estimates in (3), including dependence on growing degree and the convolution ranges.');
+INSERT INTO "reviews" VALUES(839,'C10.20','hostile-referee','passed','Independent review_sharpgap (GPT-6, fresh context)','2026-12-12','Verified the capped budget and second moments in (5), empty prefix, last digit, jump errors, (6), and freezing the displacement.');
+INSERT INTO "reviews" VALUES(840,'C10.21','hostile-referee','passed','Independent review_sharpgap (GPT-6, fresh context)','2026-12-12','Checked the orientation-independent layer count, the conversion to prime weight, the two-part exceptional set and the alternative large endpoint ranges.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7011,4 +7035,16 @@ INSERT INTO "sources" VALUES(2831,'A5.35','conversation','Brocard overnight inve
 INSERT INTO "sources" VALUES(2832,'A5.36','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-cube-sharp.md','A-method-limits.md §A5.36',1);
 INSERT INTO "sources" VALUES(2833,'A7.21','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-trajectory.md','A-method-limits.md §A7.21',1);
 INSERT INTO "sources" VALUES(2834,'A7.22','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-trajectory.md','A-method-limits.md §A7.22',1);
+INSERT INTO "sources" VALUES(2835,'C10.15','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-doubled.md','C-moving-valuation-signs.md §C10.15',1);
+INSERT INTO "sources" VALUES(2836,'C10.15','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(2837,'C10.16','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-doubled.md','C-moving-valuation-signs.md §C10.16',1);
+INSERT INTO "sources" VALUES(2838,'C10.17','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-doubled.md','C-moving-valuation-signs.md §C10.17',1);
+INSERT INTO "sources" VALUES(2839,'C10.18','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-doubled.md','C-moving-valuation-signs.md §C10.18',1);
+INSERT INTO "sources" VALUES(2840,'C10.18','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(2841,'C10.19','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sharp-gap.md','C-moving-valuation-signs.md §C10.19',1);
+INSERT INTO "sources" VALUES(2842,'C10.19','paper','J. W. Sander (1992), Prime power divisors of binomial coefficients, J. reine angew. Math. 430, 1–20. DOI 10.1515/crll.1992.430.1','Lemma 1, pp. 2–3',1);
+INSERT INTO "sources" VALUES(2843,'C10.19','paper','Y.-F. S. Pétermann (1998), On an estimate of Walfisz and Saltykov for an error term related to the Euler function, J. Théor. Nombres Bordeaux 10, 203–236. DOI 10.5802/jtnb.225','Lemma C, p. 209',1);
+INSERT INTO "sources" VALUES(2844,'C10.20','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sharp-gap.md','C-moving-valuation-signs.md §C10.20',1);
+INSERT INTO "sources" VALUES(2845,'C10.20','paper','D. R. Johnston and A. Yang (2023), Some explicit estimates for the error term in the prime number theorem, J. Math. Anal. Appl. 527, 127460. DOI 10.1016/j.jmaa.2023.127460. https://arxiv.org/abs/2204.01980','Corollary 1.2 and Table 1',1);
+INSERT INTO "sources" VALUES(2846,'C10.21','conversation','Brocard overnight investigation (OpenAI Codex, Dec 11–12, 2026). docs/research/2026-12-11-sharp-gap.md','C-moving-valuation-signs.md §C10.21',1);
 COMMIT;
