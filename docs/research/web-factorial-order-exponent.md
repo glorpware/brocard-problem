@@ -1312,3 +1312,447 @@ B_{(p-1)/2,\ \chi_{\Delta_n}(\cdot/p)}\not\equiv0\bmod p
 with the primitive character of conductor \(\Delta_n/p\). This would settle the entire tail by (13.8), since eventually \(p>H_n\). It is **not proved**. It requires control of generalized Bernoulli values for a highly structured moving quadratic character; a density result for all quadratic fields or all n is insufficient to exclude an isolated new index. A stronger alternative is to prove a uniform contradiction to (14.1) from the joint residues (14.3), or a failure of either budget (12.8) for every outstanding n. Another independent sufficient target is the factorial-specific depth upper bound described after (15.3). The new explicit sums and reconstruction do not establish any of these uniform contradictions.
 
 **Coordination.** Rechecked the remote branch tip at entry (4b6892d3ce6e1eaaef3756f0fa1315e20c99004e), main and all live branch listings, and empty open PR/issue lists. Two newly observed branches, web-odd-kummer-rigidity and web-character-template-distance, reserve respectively the signed Galois group of the odd factorial polynomial and fixed Dirichlet-character templates for the prime-block assignment; their scope notes were read. Neither concerns the p-adic class number ratio of the quadratic factorial order. The previously inspected continued-fraction, odd power-free height and Wilson branches remain distinct. No new branch was created. The sole manuscript is extended; no shared index or claim registry is edited, no merge, force-push or deletion is performed.
+
+
+---
+
+## 17. Final continuation: canonical signed reconstruction and ramified dihedral extensions
+
+**13 December 2026; GPT-6.2, identifier gpt-6.2-sol-web. AI mathematical deductions pending independent review.** Sections 0–16 are retained with their provenance. This is the final research handoff on the reserved topic. No Lean, research code, numerical experiments, searches for counterexamples or enumeration of factorial indices were performed. The results below are unconditional deductions; no use is made of abc, GRH, the December announcement, or any unreviewed project claim. The conjecture remains open and no new individual index or finite range is excluded.
+
+The principal improvements are:
+
+1. The sign in the p-adic class number formula can be fixed **coherently at every prime**, using the same positive cyclotomic unit. This preserves the complete factorial prime-power assignment, not just its squared residues.
+2. For every n>=64, the dyadic L-value alone has **at most one** compatible bounded positive rational class-number-to-unit-index ratio and its dyadic sign. After that, one scaled digit at each odd prime suffices to reconstruct the two coprime consecutive factors of n!/4. This is an exact finite analytic criterion; no high-precision real L-value comparison is required.
+3. At an odd ramified prime p>=5, the entire narrow ring-class tower of p-power conductor stabilizes at precisely the valuation of the fundamental unit coefficient. At a Brown point, the exact factorial valuations determine these stabilization depths up to the small global unit index. They also force explicitly constrained dihedral extensions, including a single compositum whose rotation group has superexponentially growing order in n.
+
+The results are structural reductions, not a new practical square-testing procedure. In particular, the previous uniform Bernoulli nonvanishing target remains open.
+
+## 18. Coherent signs of the analytic invariants (FOE.18)
+
+Retain the notation of Section 11: F=n!, F=Ds^2, D>1 squarefree, K=Q(sqrt D), positive fundamental discriminant Delta=d_0^2 D, quadratic character chi=chi_Delta, c_K=|Pic^+(O_K)|, eta>1 the generator of totally positive units, h the factorial-order positive unit index, and V_p as in (12.4). Fix the positive real square roots throughout this section. When applying a p-adic embedding, map **all** the algebraic numbers in a formula by that same embedding.
+
+The sign ambiguity in (12.3) was harmless for the earlier valuation and squared-residue tests. It is not harmless if independently chosen signs are to be interpreted as assignments of prime powers to the lower or upper normalized neighbor. The following fixes the normalization.
+
+### 18.1. A single positive cyclotomic unit
+
+Let zeta=exp(2 pi i/Delta), and define the real Gauss sum and the cyclotomic product
+
+\[
+\tau=\sum_{u\bmod\Delta}\chi(u)\zeta^u,\qquad
+C=\prod_{\substack{1\le u<\Delta\\(u,\Delta)=1}}
+(1-\zeta^{-u})^{-\chi(u)}.
+\]
+
+The character is primitive, nontrivial, real and even. Thus tau is real and tau^2=Delta. Here are the elementary Gauss-sum facts used. If k is a unit modulo Delta, substitution gives
+\(\sum_u\chi(u)\zeta^{ku}=\chi(k)\tau\).
+If k is not a unit, primitivity supplies a unit t congruent to one modulo Delta/gcd(k,Delta) on which chi is nontrivial. Otherwise chi would factor through that proper divisor of Delta, since reduction of units to a divisor of a modulus is surjective. Substitution by t proves that the sum is zero. Finite Fourier orthogonality now gives
+\(\varphi(\Delta)|\tau|^2=\Delta\varphi(\Delta)\).
+Evenness makes tau real. No choice of sign in the quadratic Gauss-sum evaluation needs to be imported.
+
+The product C is a unit: each ratio \((1-\zeta^{-u})/(1-\zeta^{-1})\) for a unit u is an algebraic unit, by geometric sums both for it and for its inverse (take an inverse of u modulo Delta). The denominator factors cancel because the sum of chi over the units is zero. Conjugate terms pair to positive real factors, so C>0. For a cyclotomic automorphism indexed by t, permutation of the factors sends C to \(C^{\chi(t)}\). The same automorphism sends tau to \(\chi(t)\tau\). Consequently \(C\in\mathbb Q(\tau)=K\), and its norm is one.
+
+For 0<R<1, the real logarithmic series for \(|1-R\zeta^u|\), followed by the Gauss-sum identities just proved, gives
+
+\[
+-\sum_u\chi(u)\log|1-R\zeta^u|
+=\tau\sum_{k\ge1}\frac{\chi(k)R^k}{k}.
+\]
+
+Let R tend to one from below. On the finite sum all factors with nonzero character are nonzero at R=1. On the right Abel's limit is L(1,chi), since the Dirichlet series converges by bounded character partial sums. Therefore \(\log C=\tau L(1,\chi)\).
+
+Put \(\varepsilon_0=\tau/\sqrt\Delta\in\{-1,1\}\) and \(U=C^{\varepsilon_0}\). The real narrow class number formula (14.5) implies
+
+\[
+\log U=\sqrt\Delta L(1,\chi)=c_K\log\eta>0,\qquad U=\eta^{c_K}.
+\tag{18.1}
+\]
+
+In particular U is the same fixed positive norm-one unit for all primes. This proof also identifies the sign without assuming the positive Gauss-sum convention.
+
+### 18.2. Sign-normalized p-adic formula
+
+The closed cyclotomic logarithm formula in [6, Theorem 2.2, p. 218] gives, in any p-adic embedding,
+
+\[
+L_p(1,\chi)=\left(1-\frac{\chi(p)}p\right)\frac{\tau}{\Delta}\log_p C
+=\left(1-\frac{\chi(p)}p\right)\frac{\log_p U}{\sqrt\Delta}.
+\]
+
+Hence the invariant in (12.4) satisfies the following **signed**, rather than squared, equality at every prime:
+
+\[
+\boxed{V_p=\frac{\log_p U}{\sqrt F}.}
+\tag{18.2}
+\]
+
+The right side is in Q_p and independent of the embedding: conjugation sends U to U^{-1} and sqrt F to its negative, leaving the ratio unchanged. Thus the same real orientation is retained for all primes. Arbitrarily negating V_p at a prime is not permitted in the ensuing reconstruction.
+
+Suppose now \(n\ge6\) is Brown with positive root m. By (5.1), \(\alpha=m+\sqrt F=\eta^h\). Define the sign \(\sigma_p\) as the actual root sign: \(m\equiv\sigma_p\pmod{p^{e_p}}\) for odd p, and \(m\equiv\sigma_2\pmod{2^{e_2-1}}\) at two. These signs are unique. Let \(a/b=c_K/h\) in positive reduced terms. Equation (12.1) and the coherent orientation give
+
+\[
+\boxed{bV_p\equiv\sigma_p a
+\pmod{p^{r_p+v_p(a)}}},
+\qquad
+r_p=e_p-\mathbf1_{\{2,3\}}(p).
+\tag{18.3}
+\]
+
+Indeed \(bV_p=a\log_p\alpha/\sqrt F\) holds exactly. In particular it is valid to divide by a after taking enough precision; division by a possibly nonunit rational must not be done at insufficient precision.
+
+No new assumption is made on p being split, inert or ramified. The elementary logarithm calculation in Section 12.1 handles all three, including p=2 and p=3.
+
+## 19. Single-prime uniqueness with an explicit onset (FOE.19)
+
+The squared large-prime reconstruction of Section 14 required a product of primes exceeding a squared height bound. At a *single* prime we can compare the two possible signs directly, reducing the requisite modulus to a first power of the height bound. The dyadic factor of the factorial is particularly effective.
+
+Define integer bounds using only the known factorial and its squarefree kernel:
+
+\[
+d=\lfloor\log_2 D\rfloor,\quad
+L=\lfloor\log_2 F\rfloor+1,\quad
+S=\lceil\sqrt D\rceil,\qquad
+C^*=2S(d+2),\quad H^*=\left\lfloor\frac{L+4}{d}\right\rfloor.
+\tag{19.1}
+\]
+
+Here d>=1, H^*>=1, and both C^*,H^* are obtainable by integer comparisons, without any real L-value, regulator or class number. These coarse bounds are deliberately chosen for an elementary explicit threshold.
+
+At a Brown point \(a/b=c_K/h\) in lowest terms satisfies \(a\le C^*,b\le H^*\). In fact (7.2) gives
+\(c_K\le2\sqrt D(1+\tfrac12\log D)\le C^*\).
+By (5.2), \(c(D)\ge1/2\) gives
+\(\eta\ge\sqrt{1+D/4}+\sqrt D/2>\sqrt D\).
+Also \(\alpha=m+\sqrt F<3\sqrt F\), so
+\(\log_2\alpha<L/2+2\).
+Taking the ratio in (5.1) gives \(h<(L+4)/d\), and hence \(h\le H^*\).
+
+**Theorem.** For every integer n>=64 with D>1,
+
+\[
+\boxed{2^{e_2-1}>2C^*H^*.}
+\tag{19.2}
+\]
+
+Let r be the smallest positive integer with \(2^r>2C^*H^*\). There is **at most one triple**
+
+\[
+(a,b,\sigma_2),\qquad
+1\le a\le C^*,\quad 1\le b\le H^*,\quad (a,b)=1,
+\quad \sigma_2\in\{-1,1\},
+\tag{19.3}
+\]
+
+such that \(bV_2-\sigma_2 a\in2^r\mathbb Z_2\). If n is Brown, this triple exists, is exactly the reduced ratio c_K/h and its actual dyadic sign.
+
+**Proof of the explicit threshold.** Taking the squarefree kernel after removing the square \(\lfloor n/2\rfloor!^2\) gives
+
+\[
+D\le \frac{n!}{(\lfloor n/2\rfloor!)^2}\le n2^n.
+\]
+
+For even n the quotient is the central binomial coefficient; for odd n=2k+1 it is \((k+1)\binom{n}{k}\). Also S<=2 sqrt D, (d+2)/d<=3, and \(L+4\le2n^2\) for n>=4, since \(F\le n^n\) and \(\log_2 n\le n-1\). Hence
+
+\[
+C^*H^*\le6S(L+4)\le24n^{5/2}2^{n/2}.
+\]
+
+Legendre's digit-sum formula gives \(e_2=n-s_2(n)\) and \(s_2(n)\le\lfloor\log_2 n\rfloor+1\). Thus
+\(2^{e_2-1}\ge2^n/(4n)\).
+The desired strict inequality follows from \(2^{n/2}>192n^{7/2}\), valid at n=64 because \(2^{32}>192\cdot2^{21}\), and thereafter because the logarithmic derivative of their ratio is \((\log2)/2-7/(2n)>0\). This verifies the onset without a numerical search or PNT.
+
+For uniqueness, suppose two triples satisfy the congruence. Multiplying each by the other's denominator and subtracting yields
+
+\[
+2^r\mid \sigma_{2,1}a_1b_2-\sigma_{2,2}a_2b_1.
+\]
+
+The absolute value is at most \(2C^*H^*<2^r\), so this integer vanishes. Positivity forces equality of the signs, and equality of the two reduced fractions forces both coordinates to agree. This reasoning does **not** require V_2 to be 2-integral, nor either denominator to be odd. At Brownness (18.3), r<=e_2-1, and the bounds prove existence. QED.
+
+The same direct comparison works at any single prime p with \(p^{r_p}>2C^*H^*\). For each fixed p, Legendre's formula gives \(r_p=n/(p-1)+O_p(\log n)\); by (6.1) and (19.1),
+\(\log(2C^*H^*)=\tfrac12(\log2)n+o(n)\).
+Thus p=2,3,5 individually suffice eventually, because
+\(\log p/(p-1)>\tfrac12\log2\).
+These are independent reconstructions in the sense of using distinct completions, not statistically independent data. At a Brown point their recovered fractions agree. For fixed p>=7 this particular raw-precision inequality fails eventually, as the opposite coefficient comparison holds. This is not a prohibition on higher-precision or multi-prime reconstruction.
+
+## 20. Complete signed analytic criterion with a factorial-scale precision budget (FOE.20–21)
+
+### 20.1. The criterion
+
+The following exact characterization supersedes the expensive real comparison of Section 14.2 **when the additional signed data at all factorial primes are used**. It does not claim that the earlier squared data alone suffice.
+
+Assume n>=64, D>1. First require the unique candidate triple (19.3) with its dyadic congruence at the precision r. If none exists, exclude n. For each odd prime p<=n, require a sign \(\sigma_p\in\{-1,1\}\) with
+
+\[
+\frac{bV_p}{a}\equiv \sigma_p\pmod p.
+\tag{20.1}
+\]
+
+This is a valuation assertion in Q_p; it in particular requires integrality and a unit residue. Such a sign, if it exists, is unique because p is odd. If no sign exists at any of the primes, exclude n. Retain the sign at 2 from the original candidate.
+
+Put \(w_p=e_p-2\mathbf1_{\{2\}}(p)\), and define two positive integers from the signs:
+
+\[
+A=\prod_{\substack{p\le n\\\sigma_p=+1}}p^{w_p},
+\qquad
+B=\prod_{\substack{p\le n\\\sigma_p=-1}}p^{w_p}.
+\tag{20.2}
+\]
+
+Their product is F/4 by construction. Then
+
+\[
+\boxed{
+n!+1\text{ is a square}
+\quad\Longleftrightarrow\quad
+\text{the candidate and every sign exist, and } B-A=1.
+}
+\tag{20.3}
+\]
+
+**Proof.** If Brown, then (19.3) is the actual ratio and dyadic sign; (18.3) gives every odd sign, since \(r_p\ge1\). Each odd prime power of F belongs wholly to m-1 if the sign is +1 and to m+1 otherwise. At two, the chosen sign identifies the neighbor with the higher valuation e_2-1; the opposite neighbor has valuation 1. Dividing each by 2 assigns \(2^{e_2-2}\) exactly to the higher-valuation neighbor of the normalized pair. Thus \(A=(m-1)/2\), \(B=(m+1)/2\), and B-A=1.
+
+Conversely, the signs in (20.2) imply AB=F/4 regardless of whether any Brown solution exists. If B-A=1, the positive integer m=A+B satisfies
+
+\[
+m^2=(B-A)^2+4AB=1+F.
+\]
+
+This proves sufficiency without computing or certifying the underlying fundamental unit or class number. QED.
+
+There is also a CRT formulation: the signs specify \(m\equiv\sigma_p\bmod p^{e_p}\) at odd p and \(m\equiv\sigma_2\bmod2^{e_2-1}\). All are compatible and determine one residue modulo F/2. That residue has a positive representative \(1<m\le\sqrt{F+1}\) if and only if it supplies a Brown root. Indeed its square minus one is a positive multiple of F, and at that height must equal F; the dyadic square congruence follows directly from \(m=\sigma_2+2^{e_2-1}t\) with \(e_2\ge3\). The modulus F/2 exceeds the candidate height for F>=24. The ordered factor criterion (20.3) is preferable because it explicitly checks the missing gap one and the global orientation.
+
+In particular, proving a uniform failure of the dyadic reconstruction, a missing odd sign, or a gap other than one would now settle the tail. Merely producing the signs or the rational fraction does not establish Brownness. A finite analytical test of this kind is still an equivalent characterization, not by itself a proof of failure.
+
+### 20.2. Explicit finite p-adic approximations at all primes
+
+The criterion needs only finite precision. Write \(\lambda_p=L_p(1,\chi)\) and \(q'_p\) as in Section 12.2. Directly from (12.4), the rational scaling factor defining V_p has p-valuation \(-q'_p\), whether or not n is Brown.
+
+At the dyadic stage, precision \(N_2=r+q'_2\) for \(\lambda_2\) suffices: its induced error in \(bV_2\) is in \(2^r\mathbb Z_2\) for all positive integer denominators b. For the odd sign at a specified candidate, precision
+
+\[
+N_p=\max(1,\,1+q'_p+v_p(a)-v_p(b)),\qquad p\le n,\ p\ \text{odd},
+\tag{20.4}
+\]
+
+suffices. Multiplication by b/a and by the rational scaling factor sends an error of this depth to p Z_p, so it determines both integrality and the required residue, even when the unscaled V_p is not integral. In particular no unknown p-adic valuation of the fundamental unit is needed to choose the precision.
+
+For completeness, the general Fieker–Zhang expansion [6, Theorem 2.3] gives an explicit finite rational expression at each of these precisions. For any prime p and integer N>=1, let
+
+\[
+Q_p=\begin{cases}4&p=2,\\p&p\text{ odd},\end{cases}
+\quad M=\operatorname{lcm}(\Delta,Q_p),\quad
+k=\begin{cases}2&p=2,\\p-1&p\text{ odd},\end{cases}
+\quad J=2(N+5).
+\]
+
+Set
+
+\[
+\begin{split}
+Z_{p,N}=\sum_{\substack{1\le u<M\\(u,p)=1}}\chi(u)
+\left[
+-\frac{1}{Mk}\sum_{j=1}^{J}
+\frac{(-1)^{j+1}(u^k-1)^j}{j}
++\sum_{j=1}^{J}
+\frac{(-1)^j M^{j-1}B_j}{j u^j}
+\right].
+\end{split}
+\tag{20.5}
+\]
+
+Then
+
+\[
+\boxed{L_p(1,\chi)-Z_{p,N}\in p^N\mathbb Z_p.}
+\tag{20.6}
+\]
+
+To verify truncation, \(v_p(u^k-1)\ge1\) by Fermat for odd p and by odd-square congruences at p=2 (in fact >=3). Also \(v_p(M)\le3\) because Delta is fundamental, \(v_p(k)\le1\), and \(v_p(M)\ge1\). The logarithmic identity \(\log_p u=k^{-1}\log_p(u^k)\) is valid including p=2. For every integer j>=4, \(v_p(j)\le j/2\), from \(2^{j/2}\ge j\). Thus each logarithmic summand beyond J has valuation at least \(j/2-4>N\). The Bernoulli summands beyond J have valuation at least \(j-2-v_p(j)\ge j/2-2>N\), using von Staudt–Clausen as in Section 14.1. Both tails tend to zero p-adically; the finite outer sum cannot reduce the stated precision. At two the individual rational terms need not be integral, which is why the conclusion is expressed as a valuation on the *difference*. The auxiliary cutoff is intentionally conservative.
+
+This provides a formulation of all tests (19.3), (20.1) using only specified finite rational sums of a known Dirichlet character and ordinary Bernoulli numbers. No series is truncated by a heuristic rule, and no actual factorial-index calculation is undertaken.
+
+### 20.3. Aggregate precision
+
+The total weighted required precision is substantially smaller than the previous real norm-separation bound, despite involving all factorial primes. For each candidate,
+
+\[
+\sum_{p\le n}N_p\log p
+\le \log T_n+\vartheta(n)+\log C^*+r\log2
+=\tfrac12\log F+O(n).
+\tag{20.7}
+\]
+
+Indeed \(N_p\le1+q'_p+v_p(a)\) for odd p (here \(q'_p\ge0\)), the sum of the positive numerator valuations is at most log a, and \(\sum q'_p\log p=\log T_n-\mathbf1_{2\mid D}\log2\). Including the dyadic term \(r+q'_2\) yields the displayed upper bound after allowing the extra positive log 2 in vartheta(n). The exact identity \(\log T_n+\vartheta(n)=\tfrac12\log F+\tfrac12\log D\), the prime number theorem consequence (6.1), and (19.1) show \(\log C^*=O(n)\), \(r\log2\le\log(2C^*H^*)+\log2=O(n)\). All constants in the asymptotic bound are uniform over candidates.
+
+Equation (20.7) measures only precision, not runtime, data storage, or number of terms in (20.5). The character conductor Delta can be exponentially large in n. This criterion is not a faster alternative to the direct integer square test. Its potential research value is that the data specify an exact signed factorization of the factorial rather than merely class-number growth.
+
+## 21. A genus-theoretic refinement of the valuation and reconstruction budgets (FOE.22)
+
+Let t be the number of distinct prime divisors of Delta. The elementary narrow genus lower bound
+
+\[
+2^{t-1}\mid c_K
+\tag{21.1}
+\]
+
+can be proved here without any genus-field distribution theorem. For each ramified rational prime take its prime ideal in O_K. The square of that ideal is generated by the positive rational prime. Subset products therefore define a map from the elementary binary group of rank t to Pic^+(O_K). If a subset product with rational norm d_S (the squarefree product of its primes) is generated by a totally positive z, then \(z^2/d_S\) is a totally positive unit. Its class modulo squares of totally positive units is independent of the chosen generator. It gives a homomorphism on the kernel of the subset map, because multiplying two subset products removes their common ideal squares via positive rational generators.
+
+This homomorphism is injective: a trivial image gives \(z^2/d_S=u^2\) for a totally positive unit u, hence z/u is a totally positive square root of d_S. For a nonempty subset d_S is squarefree and greater than one; such a square root cannot be totally positive in a real quadratic field (if it belongs to the field, its two real conjugates have opposite signs). Thus the only trivial image comes from the empty subset. The totally positive units modulo their squares have order two, so the original kernel has order at most two. Its image is an elementary 2-subgroup of order at least \(2^{t-1}\), proving (21.1). This is the usual elementary ramified-ideal part of genus theory; compare the related proof already on main in docs/research/2026-12-12-adjacent-determinants.md, Section 6.
+
+Consequently, at any Brown point,
+
+\[
+v_2(L_2(1,\chi))\ge q'_2+t-1-\lfloor\log_2 H^*\rfloor,
+\qquad
+2^{\max(0,t-1-\lfloor\log_2 H^*\rfloor)}\mid a.
+\tag{21.2}
+\]
+
+The valuation assertion is valid even if its right side is negative, and follows immediately from (12.6). The second uses the reduced numerator of c_K/h. This supplies a further exact test before reconstruction; it is not by itself a contradictory lower bound. One can restrict the numerator in (19.3) to multiples of this known power of two. The odd-prime excess product (12.8) can likewise spend at most \(C^*/2^{t-1}\) rather than C^* on its odd part, because (21.1) reserves that dyadic factor of c_K. This refinement does not supply a uniform failure of either budget.
+
+## 22. Exact ramified conductor towers and the dihedral consequence (FOE.23–24)
+
+This section returns to the original class-group question and describes the entire local tower, rather than only the large-prime third band. It requires no global Brown hypothesis until Section 22.3.
+
+### 22.1. Stabilization at a ramified prime
+
+Fix any real quadratic K=Q(sqrt D), D>1 squarefree, and its totally positive generator \(\eta=x+y\sqrt D\) with x,y integral or half-integral. Let \(p\ge5\) ramify in K and put \(r=v_p(y)\ge0\). For \(j\ge0\) define the order \(\mathcal O_j=\mathbb Z+p^j\mathcal O_K\), its narrow class group \(G_j\), and \(A_j=\ker(G_j\to\operatorname{Pic}^+(\mathcal O_K))\).
+
+For j>=1 the local quotient \(U_{p^j}\) from (3.1) has order \(p^j\), by (13.2) since chi(p)=0, and is cyclic: Section 3.3 constructs a generator \(1+\sqrt D\) of exact order \(p^j\). At this ramified p, x is a p-unit by the norm-one equation. Section 3.1 proves that raising a unit with p-integral coordinates and unit constant term to the p-th power increases the coefficient valuation by exactly one, including the initial valuation zero. The least power of p that makes eta scalar modulo \(p^j\) is therefore \(p^{\max(0,j-r)}\). Since the local quotient is a p-group, this is its full scalar return order. The narrow exact sequence (2.1) now gives
+
+\[
+\boxed{A_j\cong C_{p^{\min(j,r)}},\qquad
+|G_j|=c_K p^{\min(j,r)}.}
+\tag{22.1}
+\]
+
+This includes j=0, the maximal order. The maps between successive orders induce surjections of their narrow class groups and of the kernels (equivalently by the local reductions and the common maximal-order target). Thus the class numbers grow by exactly p at each stage up to j=r and are constant at all subsequent stages; when r=0 there is no growth at all. This is a genuine stabilization of the groups under the natural surjections, not just of their orders.
+
+In particular the eventual p-primary order in the class-number tower is exactly
+
+\[
+p^{v_p(c_K)+r}=p^{v_p(L_p(1,\chi))},
+\tag{22.2}
+\]
+
+by (13.5), which was proved for every ramified p>=5. The earlier third-band result (13.6) is a special finite-depth case when no other prime contributes to the factorial conductor's p-part.
+
+### 22.2. A dihedral extension with prescribed inertia and conductor
+
+Suppose r>=1, still for a fixed real quadratic field and p>=5 ramified. Let \(\mathfrak p\) be the unique prime of O_K above p, so \(p\mathcal O_K=\mathfrak p^2\).
+
+There is a totally real field \(L_p^*/K\), cyclic of degree \(p^{k_p}\), with
+
+\[
+\boxed{
+r\le k_p\le r+v_p(c_K),\qquad
+e_{\mathfrak p}(L_p^*/K)=p^r,\qquad
+\mathfrak f(L_p^*/K)=\mathfrak p^{2r}.
+}
+\tag{22.3}
+\]
+
+Here \(\mathfrak f\) is the finite conductor ideal of the abelian extension; no other finite prime ramifies. Moreover \(L_p^*/\mathbb Q\) is Galois with dihedral group of order \(2p^{k_p}\).
+
+**Proof.** By the order ray-class correspondence of [1, Theorems 1.2 and 1.3], impose both real places and take the finite modulus to be the unit ideal of \(\mathcal O_r\). Its class field \(H_r^+\) has Galois group \(G_r\), contains the maximal-order narrow Hilbert class field \(H_K^+\), and lies in the narrow ray class field of modulus \(p^r\mathcal O_K=\mathfrak p^{2r}\). Thus only \(\mathfrak p\) can ramify at a finite place. Under Artin reciprocity, the kernel of the map to the maximal-order class group is the subgroup fixing \(H_K^+\). It is exactly the inertia group at \(\mathfrak p\): the fixed field of inertia is unramified at every finite prime, hence is contained in the maximal abelian extension unramified at finite primes, \(H_K^+\); the reverse inclusion follows from unramifiedness of \(H_K^+\). The kernel is cyclic of order \(p^r\) by (22.1).
+
+In a finite abelian p-group, any element of order \(p^r\) has a projection of order \(p^r\) onto one of its cyclic factors (take the maximum of its coordinate orders). Apply this to a generator of the inertia subgroup in the p-primary part of \(G_r\). Projection onto the chosen cyclic factor, after discarding the other primary components, gives a surjection \(G_r\to C_{p^{k_p}}\) which is injective on that inertia subgroup. The exponent k_p satisfies the stated inequalities by the order formula (22.1). Its fixed-field quotient gives \(L_p^*/K\) with the required inertia; it is totally real because real-place ramification has order at most two whereas the extension degree is odd.
+
+The conductor upper bound was already supplied by the containing ray class field. For exactness, the element \(z=1+p^{r-1}\sqrt D\) is a local unit at \(\mathfrak p\), congruent to one modulo \(\mathfrak p^{2r-1}\) but not scalar modulo \(p^r\). Its coefficient has valuation r-1. Add a sufficiently large rational integer multiple of \(p^r\) to obtain a totally positive integral lift with the same local residue. Its principal maximal-order ideal is trivial in the narrow ray class group of modulus \(\mathfrak p^{2r-1}\). Its image in \(A_r=U_{p^r}/\langle\eta\rangle\) is nontrivial: eta is scalar modulo \(p^r\) by the depth definition, whereas z is not. The projection defining \(L_p^*\) is injective on \(A_r\), so that principal ray class has nontrivial image in the extension. Therefore the character quotient cannot factor through the smaller ray modulus. As the extension has odd degree the real places can be omitted, and its finite conductor is exactly \(\mathfrak p^{2r}\).
+
+Finally the order and the full narrow modulus are invariant under the nontrivial automorphism of K/Q. By naturality of Artin reciprocity the class field is normal over Q and the automorphism acts on its class group by conjugation of ideals. This action is inversion: choose representatives coprime to the conductor, for which an ideal times its conjugate is generated by its positive rational norm (extend to the maximal order and contract back). Thus every subgroup defining a cyclic quotient is invariant. The field \(L_p^*\) is Galois over Q, and a lift of conjugation in its Galois group acts by inversion on the cyclic subgroup of odd order. The square of that lift is fixed by inversion, hence is the identity since the subgroup has odd order. The Galois group is the indicated dihedral semidirect product. QED.
+
+One must not assume that the inertia subgroup splits as a direct factor of the ring class group. The construction chooses a cyclic quotient that is *injective* on inertia, and may require the larger exponent \(k_p>r\). In particular if \(p\nmid c_K\), one can take \(k_p=r\) and the extension is totally ramified at \(\mathfrak p\). The claim of total ramification without that premise would not follow.
+
+### 22.3. One large dihedral field forced by a Brown point
+
+Assume n>=6 is Brown and let
+
+\[
+\mathcal R=\prod_{\substack{p\ge5\\p\mid D}}p^{r_p^*},
+\qquad r_p^*=v_p(y),
+\qquad R_s=\prod_{\substack{p\ge5\\p\mid D}}p^{v_p(s)}.
+\]
+
+This r_p^* is a coefficient depth, distinct from the precision r_p of (18.3). By (15.1), for each such prime
+\(r_p^*=v_p(s)-v_p(h)\); hence
+
+\[
+\boxed{\frac{R_s}{h}\le\mathcal R\le R_s.}
+\tag{22.4}
+\]
+
+More exactly \(\mathcal R=R_s/\prod_{p\ge5,p\mid D}p^{v_p(h)}\). If \(\mathcal R>1\), form the compositum of the fields in (22.3) for the primes with positive depth \(r_p^*\). The degrees over K are powers of distinct odd primes. The fields are Galois over K and linearly disjoint jointly: inductively a new prime-power degree is coprime to the product of the preceding degrees. Their direct-product Galois group over K is cyclic, of order
+
+\[
+N=\prod_{\substack{p\ge5,p\mid D\\r_p^*>0}}p^{k_p},
+\qquad
+\boxed{\mathcal R\mid N,\qquad N/\mathcal R\mid c_K.}
+\tag{22.5}
+\]
+
+Indeed (22.3) bounds each excess exponent by \(v_p(c_K)\). The compositum is normal over Q; conjugation acts by inversion on each cyclic factor, so its group over Q is dihedral of order 2N by the same odd-order argument. It is totally real. At each p in the product, inertia has order exactly \(p^{r_p^*}\), since all other component extensions are unramified at that prime and restriction of inertia to a component is surjective. Its finite conductor over K is exactly \(\mathcal R\mathcal O_K\): the class-field conductor of a compositum of abelian extensions is the least common multiple of the individual conductors, as follows from factoring the corresponding quotient maps through a common ray modulus. Thus the Galois obstruction has specified inertia and a controlled excess over the ramified-depth product.
+
+From Section 15.1, \(\log R_s/n\to\infty\) on the factorial sequence, whereas at Brown points \(h=O(\log n)\) and \(\log c_K=O(n)\). Consequently, along any hypothetical unbounded sequence of Brown points,
+
+\[
+\log\mathcal R=\log R_s+O(\log\log n),\qquad
+\log N=\log R_s+O(n),\qquad
+\frac{\log N}{\log D}\longrightarrow\infty.
+\tag{22.6}
+\]
+
+In particular \(\mathcal R>1\) eventually and the forced cyclic rotation degree exceeds every fixed power of D. At primes in the growing bands of Section 15.2 the individual forced inertia depths are also polynomially growing in n.
+
+These extensions are not claimed to violate a known discriminant or class-field bound. Their conductor grows with the factorial, and a large class-field extension is consistent with the general structure of real quadratic ring class fields. The genuine additional restriction is the exact coupling of the field D_n, conductor prime depths, and size of the Brown unit. To use this as an exclusion, an independent bound on the existence or conductor depths of these particular dihedral extensions is still required.
+
+The established connection of AAC-type questions with dihedral extensions appears in [7, Section 6] and its cited references. The higher-power tower and simultaneous compositum just proved use the order exact sequence and standard class-field correspondence directly, rather than assuming a conjectural p-rationality statement or relying on the proof of that paper's Theorem 6.4.
+
+## 23. Final audit and research disposition
+
+### 23.1. Scope of the completed investigation
+
+The original reservation sought a cyclic subgroup of the narrow factorial-order class group and a pointwise obstruction independent of direct Pell-regulator calculation. The manuscript now contains:
+
+- FOE.1–9: cyclic-subgroup construction, the exact finite annihilator divisibility, asymptotic height and index bounds, and the original open exponent target.
+- FOE.10–17: exact p-adic L-value valuations, a third-band Bernoulli test, joint squared rational reconstruction, the preceding real separation bound, growing ramified coefficient depths, and an unrestricted-field depth construction showing the need for factorial specificity.
+- FOE.18–24: coherent signs, an explicit single-prime reconstruction threshold, a complete signed finite analytic criterion, a uniform truncation and precision budget, narrow genus divisibility, and the exact ramified class-field tower and its dihedral consequence.
+
+These are internal manuscript labels only. The shared claim database and indexes are untouched. The work is ready for integration review, but not represented as a completed proof of Brocard's conjecture.
+
+### 23.2. Adversarial checks and qualifications
+
+- The sign choices in the earlier valuation statements are harmless there. Squared residues alone lost the actual assignments; the additional signed theorem fixes orientation using one explicit cyclotomic unit and uses more primes. The claim in Section 14.2 about the additional real check refers to its particular squared criterion, not to all possible analytic tests.
+- The dyadic reconstruction proof uses the strict inequality \(2^r>2C^*H^*\), not a comparison with the unsquared numerator alone. Both denominators can be even in the competing triples; the cross-multiplication proof is valid without dividing by either at 2.
+- The onset 64 uses no observed factorial examples. It is a deliberately conservative integer comparison. The bounds (19.1) are not claimed optimal.
+- The scaled odd sign requires enough digits to divide by a, including its p-part. In particular one unscaled digit of the L-value need not be enough at a highly ramified prime. The bound (20.7) counts precision, not the number of arithmetic operations.
+- The sign-to-neighbor formula removes two dyadic valuation units from n!, and assigns the remaining block according to the actual root sign. Assigning \(2^{e_2}\) to one normalized neighbor would be incorrect.
+- A candidate fraction that survives the congruences is not asserted to be the actual class-number ratio at a nonsolution. Sufficiency of (20.3) uses the exact gap one and AB=F/4, not a claim that the analytic approximations imply equality of real logarithms.
+- In Section 14.1 the elementary bound \(5^{j-3}>j\) for j>=4 alone suffices for the omitted even Bernoulli terms; the weaker alternative estimate with exponent j-2 need not be invoked. The new all-prime truncation proof does not rely on that alternative.
+- The p-primary stabilized ring class group need not itself be cyclic, even though its conductor kernel is. The dihedral quotient is chosen to inject inertia, with its degree explicitly allowed to contain an extra factor dividing the p-part of the maximal-order class number. The compositum uses pairwise coprime degrees, not an unsupported independence assumption.
+- The generalized Bernoulli criterion (13.8) uses a primitive character of conductor Delta/p; it does not evaluate the imprimitive character obtained by treating the ramified factor as zero at p. The Euler factor remains in the nonramified class number formula. These conventions were rechecked against [6] and [7].
+- The unrestricted-field example of Section 15.3 and the general tower theorem (22.1) prevent treating high ramified depth or large dihedral degree alone as an impossible property of all quadratic fields. No uniform restriction on the factorial field sequence has been proved.
+- All new results have undergone a written self-audit; there is no independent referee or formal verification for this final continuation. Earlier independent AI-review descriptions refer to the first turn. No claim of priority in the mathematical literature is made.
+
+### 23.3. References rechecked in this continuation
+
+No new conjectural input has been imported.
+
+- [6] Fieker–Zhang (2016), [publisher full text](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5AF6C8AA639096F737C10056CA814DB9/S1461157016000097a.pdf/an_application_of_the_padic_analytic_class_number_formula.pdf), rendered pp. 218–219, Theorems 2.1–2.3. Theorem 2.2 supplies the signed cyclotomic logarithm formula and Theorem 2.3 the all-prime expansion, with modulus divisible by 4 at two. The sign argument, truncation and reconstruction are derived above.
+- [7] Fellini (2024), [arXiv:2410.20934v3, full HTML](https://arxiv.org/html/2410.20934v3), [PDF](https://arxiv.org/pdf/2410.20934), rendered pp. 8–9 and Sections 3 and 6. Rechecked the interpolation convention, Proposition 2.4, Corollary 2.5, Theorem 2.6, and the stated contextual connection to p-rationality/dihedral fields. No composite AACM conjecture or uniform nonvanishing is assumed.
+- [1] Kopp–Lagarias, [arXiv:2212.09177v3](https://arxiv.org/pdf/2212.09177), rendered pp. 4–5, Theorems 1.2–1.3, and Theorem 7.5. These establish the order-class-field correspondence, compatibility with the maximal-order Artin map, and inclusions with both real places. The inertia identification, cyclic quotient argument, exact conductor and dihedral compositum are our deductions from the correspondence and standard ray-class conductor definitions.
+- The real quadratic narrow class number identity is the same classical formula as in (14.5); the Gauss-sum sign convention and real cyclotomic product identity used to compare it with [6] are justified directly in Section 18.
+
+### 23.4. First unresolved step and the most useful next lemma
+
+The earlier uniform Bernoulli nonvanishing problem (16.1) remains the cleanest pointwise sufficient target. It is not established even asymptotically in this manuscript. In particular a result for almost all indices or a heuristic independence model cannot exclude a single additional index.
+
+A sharper reformulation of the signed route is the following *open* deterministic obstruction: for every sufficiently large n, either there is no bounded triple (19.3) satisfying its dyadic congruence, or at least one scaled odd-prime residue (20.1) is not a sign, or the signed factor products (20.2) differ by something other than one. By (20.3) this is equivalent to eventual non-Brownness. The next genuinely new lemma must prove some part of that obstruction for an independently specified family, not merely recast the condition. In the field-theoretic route, an independent uniform upper bound on ramified conductor depths for the factorial fields that conflicts with (15.1) or (22.3) would likewise be substantive progress.
+
+To turn any eventual theorem into the full classification, the proof must supply an effective onset overlapping a rigorously justified initial classification; this manuscript supplies neither the needed uniform exclusion nor its effective onset. The finite reconstruction threshold 64 is a uniqueness threshold, not a nonsolution threshold.
+
+**Disposition:** finalize this branch as a collection of unconditional, review-pending structural deductions and exact certificates with explicit limitations. Do not mark the Brocard conjecture proved, and do not promote any label to formalized or independently reviewed on the basis of this final self-audit.
+
+### 23.5. Coordination
+
+At entry rechecked main at 5cd33a380926705e083a3addbebe7515b05ac389 and this branch at 1a9c8f13d3fce612628d99e8656502a496e67646, all remote branch listings, and empty open PR and issue lists. Re-read the changed live scope notes (continued-fraction periods, Wilson-row rank, fixed residue-class templates); their work remains distinct from coherent p-adic signs and ramified quadratic ring-class towers. The odd factorial-polynomial Kummer manuscript studies different degree-n fields and binary modules, not the real quadratic conductor towers here. No overlap requiring a reservation change was identified. Rechecked remote branches and PRs before committing; the same base and own prior tip were returned, with no additional branch. No new branch, merge, force-push, deletion or edits to main or any other manuscript. The referenced local workspace guidance files remained unavailable. The final commit is restricted to this manuscript and is intended for integrator review.
