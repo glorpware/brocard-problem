@@ -74,12 +74,7 @@ in \(R\) to the later factors gives coprime \(r,s>0\), \(rs=R\), with
 \(g_{00}^2r,g_{01}^2s,g_{10}^2r,g_{11}^2s\) divide the four displayed
 integers. These refinements are auxiliary checks, not inputs to C5.42.
 
-Lean: `Brocard.Analytic.factorial_pair_gcd_core` in
-`lean/Brocard/Analytic/FactorialPairGcdR3.lean` checks the signed algebraic
-divisibility core. It and the accompanying nonvanishing and combined lemmas
-passed the pinned module build and standard-axiom audit; the full-project gate
-is recorded in the verification note. No claim is made that Lean has checked
-the prime-block construction, logarithmic estimates, or counting theorem.
+**Lean:** [`Brocard.Analytic.signed_divisor_square`](../lean/Brocard/Analytic/FactorialPairGcdR3.lean) keeps the two extra hypotheses on the nonvanishing conclusion alone. [C9.1](C-brown-index-count-r4.md) applies the result to all four orientations.
 
 ### C5.41 Weighted sign packing with an aligned coordinate
 
@@ -216,6 +211,8 @@ For a nonempty family, the function
  \le4\log N-1.
 \]
 This proof does not assume the existence of two solutions in the window.
+
+**Lean:** [`Brocard.Analytic.uniform_brown_window`](../lean/Brocard/Analytic/UniformBrownWindow.lean) checks the general formula and a stronger short-window bound \(K\le2\log N\). For \(N\ge256\) the first five terms in Legendre's sum already give \(v_2(T)\ge9N/10\). Hence \(w_2\ge0.621N\) and \(w_2-E\ge N/2\). The parameterized inequality gives \(K\le2\log N\). Below 256, use \(K\le H+1\), \(\log(2N)\ge\log N\ge4\) and the upper bound on \(H\). The [packing review, §2.2](../docs/reviews/brown-count-packing.md) already derives \(2\log N\) by a different argument using the binary digit sum. The five-term proof above is the one checked in Lean.
 
 ### C5.43 Global polylogarithmic counting and its limit
 

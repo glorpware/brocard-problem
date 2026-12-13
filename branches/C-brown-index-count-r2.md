@@ -117,6 +117,8 @@ This independently restricts all signs and all four intersections. Multiplying
 two such cell bounds gives a weaker estimate for their union than (2); the
 main proof uses (2), not an unjustified strengthening of (5).
 
+**Lean:** [`Brocard.Analytic.block_intersections`](../lean/Brocard/Analytic/BlockIntersections.lean) also proves coprimality of the complementary gcds.
+
 ## 2. A fixed short window
 
 Let `N>=64` and let `H` be an integer with

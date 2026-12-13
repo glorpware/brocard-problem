@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 361 |
+| formalized | 368 |
 | published | 17 |
-| derived | 991 |
+| derived | 984 |
 | computed | 244 |
 | heuristic | 604 |
 | conjecture | 17 |
@@ -843,14 +843,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.7**](branches/C-analytic.md) Dyadic signs of two factorial-square roots (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_dyadic_signs` (built)
     - [**C5.8**](branches/C-analytic.md) Uniform real logarithmic inequality from one billion (`formalized`) — Lean: `Brocard.Analytic.fixed_gap_log_margin` (built)
     - [**C5.9**](branches/C-adjacent-factorial-squares.md) An effective cutoff for consecutive Brown indices (`derived`)
-    - [**C5.20**](branches/C-brown-index-count-reviewed.md) Exact signed prime-power agreement identities (`derived`)
-    - [**C5.40**](branches/C-brown-index-count-r3.md) Signed factorial-pair common-divisor square (`derived`) — Lean: `Brocard.Analytic.factorial_pair_gcd_core_nonzero` (built)
+    - [**C5.20**](branches/C-brown-index-count-reviewed.md) Exact signed prime-power agreement identities (`formalized`) — Lean: `Brocard.Analytic.signed_agreements` (built)
+    - [**C5.40**](branches/C-brown-index-count-r3.md) Signed factorial-pair common-divisor square (`formalized`) — Lean: `Brocard.Analytic.signed_divisor_square` (built)
     - [**C5.10**](branches/C-adjacent-factorial-squares.md) A seven-adic cutoff for consecutive Brown solutions (`derived`)
     - [**C5.21**](branches/C-brown-index-count-reviewed.md) Weighted packing from one aligned coordinate (`formalized`) — Lean: `Brocard.Analytic.SignPacking.parity_bound` (built)
     - [**C5.41**](branches/C-brown-index-count-r3.md) Sharp weighted sign packing with an aligned coordinate (`formalized`) — Lean: `Brocard.Analytic.SignPacking.sharp_bound` (built)
     - [**C5.11**](branches/C-adjacent-factorial-squares.md) Real logarithmic margin at the seven-adic cutoff (`formalized`) — Lean: `Brocard.Analytic.adjacent_seven_log_margin` (built)
-    - [**C5.22**](branches/C-brown-index-count-reviewed.md) Logarithmic Brown count in a short closed interval (`derived`)
-    - [**C5.42**](branches/C-brown-index-count-r3.md) Uniform logarithmic Brown count in factorial windows (`derived`)
+    - [**C5.22**](branches/C-brown-index-count-reviewed.md) Logarithmic Brown count in a short closed interval (`formalized`) — Lean: `Brocard.Analytic.closed_factor_window` (built)
+    - [**C5.42**](branches/C-brown-index-count-r3.md) Uniform logarithmic Brown count in factorial windows (`formalized`) — Lean: `Brocard.Analytic.uniform_brown_window` (built)
     - [**C5.12**](branches/C-brown-index-count.md) A squared gcd bound for two factorial sides (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_gcd_bound` (built)
     - [**C5.23**](branches/C-brown-index-count-reviewed.md) Unconditional cubic-logarithm Brown index bound (`derived`)
     - [**C5.43**](branches/C-brown-index-count-r3.md) Unconditional polylogarithmic Brown-index count (`derived`)
@@ -930,7 +930,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.108**](branches/C-adjacent-determinants.md) A uniform estimate at every prime through log n (`derived`)
     - [**C5.109**](branches/C-adjacent-determinants.md) Exclusion for three small primes with arbitrary powers (`derived`)
   - [**C6**](branches/C-brown-index-count-fourier.md) Factorial divisibility and cubic logarithmic counting (`heuristic`)
-    - [**C6.1**](branches/C-brown-index-count-fourier.md) Signed factorial blocks and common assignments (`derived`)
+    - [**C6.1**](branches/C-brown-index-count-fourier.md) Signed factorial blocks and common assignments (`formalized`) — Lean: `Brocard.Analytic.signed_window` (built)
     - [**C6.2**](branches/C-brown-index-count-fourier.md) Weighted sign packing with aligned coordinates (`formalized`) — Lean: `Brocard.Analytic.aligned_sign_packing` (built)
     - [**C6.3**](branches/C-brown-index-count-fourier.md) Unconditional Brown window and cubic logarithmic count (`derived`)
     - [**C6.4**](branches/C-brown-index-count-fourier.md) Optimized two-prime Brown counting coefficient (`derived`)
@@ -940,13 +940,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C6.8**](branches/C-polynomial-factorial-count-fourier.md) Cubic logarithmic counting for every fixed polynomial (`derived`)
     - [**C6.9**](branches/C-brown-index-count-fourier.md) Exact finite Brown packing and determinant replays (`computed`)
   - [**C8**](branches/C-brown-index-count-r2.md) Brown prime-power packing (`heuristic`)
-    - [**C8.1**](branches/C-brown-index-count-r2.md) Signed factorial roots and complete prime-power intersections (`derived`)
+    - [**C8.1**](branches/C-brown-index-count-r2.md) Signed factorial roots and complete prime-power intersections (`formalized`) — Lean: `Brocard.Analytic.block_intersections` (built)
     - [**C8.2**](branches/C-brown-index-count-r2.md) Weighted sign packing with an aligned coordinate (`formalized`) — Lean: `Brocard.Analytic.scaled_sign_packing` (built)
     - [**C8.3**](branches/C-brown-index-count-r2.md) Unconditional cubic logarithmic Brown index count (`derived`)
     - [**C8.4**](branches/C-brown-index-count-r2.md) Scalar window counts alone permit cubic logarithmic growth (`derived`)
     - [**C8.5**](branches/C-brown-index-count-r2.md) Square-gcd integer kernel (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_gcd_square` (built)
   - [**C9**](branches/C-brown-index-count-r4.md) Prime-power packing of factorial indices (`heuristic`)
-    - [**C9.1**](branches/C-brown-index-count-r4.md) Signed Brown roots and squared common divisors (`derived`)
+    - [**C9.1**](branches/C-brown-index-count-r4.md) Signed Brown roots and squared common divisors (`formalized`) — Lean: `Brocard.Analytic.four_root_choices` (built)
     - [**C9.2**](branches/C-brown-index-count-r4.md) Weighted sign packing with an aligned coordinate (`formalized`) — Lean: `Brocard.Analytic.SignPacking.cut_bound` (built)
     - [**C9.3**](branches/C-brown-index-count-r4.md) Unconditional cubic-logarithmic Brown index count (`derived`)
     - [**C9.4**](branches/C-polynomial-factorial-count-r4.md) Multiplicity-weighted p-adic closest-root bound (`derived`)

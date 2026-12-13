@@ -57,4 +57,12 @@ theorem factorial_pair_gcd_core_nonzero {R u v g : ℤ}
   ⟨factorial_pair_gcd_core hrel hgu hgv,
     factorial_pair_linear_ne_zero hrel hR hu⟩
 
+/-- Divisibility is unconditional. Only excluding zero needs restrictions on
+the multiplier and the first root. -/
+theorem signed_divisor_square {R u v g : ℤ}
+    (hrel : v * (v + 1) = R * u * (u + 1))
+    (hgu : g ∣ u) (hgv : g ∣ v) :
+    g ^ 2 ∣ R * u - v ∧ (1 < R → u ≠ 0 → R * u - v ≠ 0) :=
+  ⟨factorial_pair_gcd_core hrel hgu hgv, factorial_pair_linear_ne_zero hrel⟩
+
 end Brocard.Analytic

@@ -25,8 +25,9 @@ out a fourth one or prove unconditionally that there are only finitely many.
   For $n\ge4$, set $a=(m-1)/2$. Then $a(a+1)=n!/4$. The consecutive factors
   are coprime, so each prime power goes to one side. Nearby solutions must
   assign the prime powers of a common factorial in sufficiently different ways.
-  Counting possible assignments in short intervals and then summing gives
-  the bound. This settles the exponent target D3.1. Even an infinite sequence
+  For integers $N\ge64$ and $0\le H\le N/(10\log(2N))$, Lean checks
+  [at most $2\log N$ indices in the closed interval $[N,N+H]$](lean/Brocard/Analytic/UniformBrownWindow.lean).
+  Summing local estimates settles the exponent target D3.1. Even an infinite sequence
   as sparse as the powers of two would fit under this bound.
   [Counting proof](branches/C-brown-index-count.md) ·
   [Limits of the counting argument](branches/C-brown-index-count-r2.md)
@@ -162,7 +163,7 @@ independent AI referees produced the work of December 11–12.
 Whether each English translation captures its theorem requires a separate
 check. See [claim statuses](#claim-statuses) for the other evidence standards.
 
-The current registry contains **2,261 claims**, including 361 formalized claims, 991 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 390 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
+The current registry contains **2,261 claims**, including 368 formalized claims, 984 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 396 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
 
 The [source guide](docs/research/consolidation.md) identifies overlapping manuscripts, evidence limits and reproduction commands. The [claim index](INDEX.md) is generated from `claims.sql`. Standalone Lean drafts outside the registered import tree have separate verification records. The [formalization notebook](docs/research/lean-ideas.md) collects questions raised by the proofs.
 

@@ -108,6 +108,8 @@ c^2\le R|u|+|v|.
 This checks all four sign combinations. The direct product identity for
 `U` is the more efficient bound for the counting proof.
 
+**Lean:** [`Brocard.Analytic.signed_agreements`](../lean/Brocard/Analytic/SignedAgreements.lean) first identifies both gcds for any positive modulus dividing both consecutive products. Strict factorial growth rules out zero arguments at distinct indices.
+
 ### C5.21 Weighted sign packing with an aligned coordinate
 
 Plain statement: Let `K` sign rows have nonnegative coordinate weights
@@ -226,6 +228,8 @@ contains two solutions, or any solution at all. Identical sign words need
 not be ruled out in advance: (3) would itself exclude them when `E<M`.
 At smaller anchors sign words can coincide; at `N=5`, the positive roots
 `5` and `35` for indices `5` and `7` have the same word modulo `30`.
+
+**Lean:** [`Brocard.Analytic.closed_factor_window`](../lean/Brocard/Analytic/ClosedFactorWindow.lean) counts the filtered closed interval directly. It also proves the same bound when the input consists of indices with arbitrary signed factor roots.
 
 ### C5.23 Global cubic-logarithm bound
 

@@ -168,6 +168,16 @@ coarse upper bounds gives `2D+4log2`, not the sharper error `D+4log2`.
 The latter comes from the agreement-product argument (3)-(5). This
 distinction prevents a factor-of-two error in an alternative reconstruction.
 
+**Lean:** [`Brocard.Analytic.signed_window`](../lean/Brocard/Analytic/SignedWindow.lean) checks the assignments and correlations. The same module proves the stronger bound
+\[
+  \left|\sum_p w_p s_i(p)s_j(p)\right| \le H\log(2N)+\log 3
+\]
+for distinct indices and arbitrary orientations. Put \(T_i=i!/4\). The identity
+\[
+ (u-v)^2+(u+v+1)^2=2T_i+2T_j+1
+\]
+bounds both diagonals. If \(i<j\), then \(2T_i+1\le T_j\), so either square is at most \(3T_j\le3T(2N)^H\). Taking the log of the agreement product gives the upper bound. Reversing one orientation negates the correlation. See `window_correlation_abs`. This refinement is from the AI-written Lean proof and falls outside the earlier manuscript review.
+
 ### C6.2 Weighted sign packing
 
 **Plain statement:** Suppose `K` weighted sign vectors have total coordinate

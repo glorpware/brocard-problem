@@ -88,6 +88,8 @@ the relevant gcd. All four gcd squares are therefore at most
 \(R(a+1)+b\). These identities are an independent arithmetic check; the
 counting proof only needs the simpler agreement divisibility.
 
+**Lean:** [`Brocard.Analytic.four_root_choices`](../lean/Brocard/Analytic/FourRootChoices.lean) recovers the two signed roots from each solution and proves the common upper bound for all four pairs.
+
 ### C9.2 Weighted sign packing with one aligned coordinate
 
 **Plain statement:** Let \(K\) sign vectors have positive coordinate weights
