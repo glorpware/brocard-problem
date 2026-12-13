@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 355 |
+| formalized | 361 |
 | published | 17 |
-| derived | 997 |
+| derived | 991 |
 | computed | 244 |
 | heuristic | 604 |
 | conjecture | 17 |
@@ -846,8 +846,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.20**](branches/C-brown-index-count-reviewed.md) Exact signed prime-power agreement identities (`derived`)
     - [**C5.40**](branches/C-brown-index-count-r3.md) Signed factorial-pair common-divisor square (`derived`) — Lean: `Brocard.Analytic.factorial_pair_gcd_core_nonzero` (built)
     - [**C5.10**](branches/C-adjacent-factorial-squares.md) A seven-adic cutoff for consecutive Brown solutions (`derived`)
-    - [**C5.21**](branches/C-brown-index-count-reviewed.md) Weighted packing from one aligned coordinate (`derived`) — Lean: `Brocard.Analytic.weighted_sign_packing_of_energy` (built)
-    - [**C5.41**](branches/C-brown-index-count-r3.md) Sharp weighted sign packing with an aligned coordinate (`derived`)
+    - [**C5.21**](branches/C-brown-index-count-reviewed.md) Weighted packing from one aligned coordinate (`formalized`) — Lean: `Brocard.Analytic.SignPacking.parity_bound` (built)
+    - [**C5.41**](branches/C-brown-index-count-r3.md) Sharp weighted sign packing with an aligned coordinate (`formalized`) — Lean: `Brocard.Analytic.SignPacking.sharp_bound` (built)
     - [**C5.11**](branches/C-adjacent-factorial-squares.md) Real logarithmic margin at the seven-adic cutoff (`formalized`) — Lean: `Brocard.Analytic.adjacent_seven_log_margin` (built)
     - [**C5.22**](branches/C-brown-index-count-reviewed.md) Logarithmic Brown count in a short closed interval (`derived`)
     - [**C5.42**](branches/C-brown-index-count-r3.md) Uniform logarithmic Brown count in factorial windows (`derived`)
@@ -871,7 +871,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.19**](branches/C-brown-index-count.md) Dyadic summation of local logarithmic counts (`formalized`) — Lean: `Brocard.Analytic.dyadic_polylog_count` (built)
     - [**C5.50**](branches/C-multiplier-regulator.md) An unconditional regulator bound for a variable factorial multiplier (`derived`)
     - [**C5.51**](branches/C-multiplier-regulator.md) Square-near starts excluded at distances three and five (`derived`)
-    - [**C5.52**](branches/C-multiplier-regulator.md) A simultaneous four-cell factorization (`derived`)
+    - [**C5.52**](branches/C-multiplier-regulator.md) A simultaneous four-cell factorization (`formalized`) — Lean: `Brocard.Analytic.factorial_four_cells` (built)
     - [**C5.53**](branches/C-multiplier-regulator.md) Inert primes of odd factorial valuation in a prescribed class (`derived`)
     - [**C5.54**](branches/C-multiplier-regulator.md) Large squarefree parts for the half-sum and half-difference (`derived`)
     - [**C5.55**](branches/C-multiplier-regulator.md) A Gaussian refinement forces a large prime congruent to three modulo four (`derived`)
@@ -931,7 +931,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.109**](branches/C-adjacent-determinants.md) Exclusion for three small primes with arbitrary powers (`derived`)
   - [**C6**](branches/C-brown-index-count-fourier.md) Factorial divisibility and cubic logarithmic counting (`heuristic`)
     - [**C6.1**](branches/C-brown-index-count-fourier.md) Signed factorial blocks and common assignments (`derived`)
-    - [**C6.2**](branches/C-brown-index-count-fourier.md) Weighted sign packing with aligned coordinates (`derived`)
+    - [**C6.2**](branches/C-brown-index-count-fourier.md) Weighted sign packing with aligned coordinates (`formalized`) — Lean: `Brocard.Analytic.aligned_sign_packing` (built)
     - [**C6.3**](branches/C-brown-index-count-fourier.md) Unconditional Brown window and cubic logarithmic count (`derived`)
     - [**C6.4**](branches/C-brown-index-count-fourier.md) Optimized two-prime Brown counting coefficient (`derived`)
     - [**C6.5**](branches/C-polynomial-factorial-count-fourier.md) Polynomial congruence evaluation determinant (`derived`)
@@ -941,13 +941,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C6.9**](branches/C-brown-index-count-fourier.md) Exact finite Brown packing and determinant replays (`computed`)
   - [**C8**](branches/C-brown-index-count-r2.md) Brown prime-power packing (`heuristic`)
     - [**C8.1**](branches/C-brown-index-count-r2.md) Signed factorial roots and complete prime-power intersections (`derived`)
-    - [**C8.2**](branches/C-brown-index-count-r2.md) Weighted sign packing with an aligned coordinate (`derived`)
+    - [**C8.2**](branches/C-brown-index-count-r2.md) Weighted sign packing with an aligned coordinate (`formalized`) — Lean: `Brocard.Analytic.scaled_sign_packing` (built)
     - [**C8.3**](branches/C-brown-index-count-r2.md) Unconditional cubic logarithmic Brown index count (`derived`)
     - [**C8.4**](branches/C-brown-index-count-r2.md) Scalar window counts alone permit cubic logarithmic growth (`derived`)
     - [**C8.5**](branches/C-brown-index-count-r2.md) Square-gcd integer kernel (`formalized`) — Lean: `Brocard.Analytic.factorial_pair_gcd_square` (built)
   - [**C9**](branches/C-brown-index-count-r4.md) Prime-power packing of factorial indices (`heuristic`)
     - [**C9.1**](branches/C-brown-index-count-r4.md) Signed Brown roots and squared common divisors (`derived`)
-    - [**C9.2**](branches/C-brown-index-count-r4.md) Weighted sign packing with an aligned coordinate (`derived`)
+    - [**C9.2**](branches/C-brown-index-count-r4.md) Weighted sign packing with an aligned coordinate (`formalized`) — Lean: `Brocard.Analytic.SignPacking.cut_bound` (built)
     - [**C9.3**](branches/C-brown-index-count-r4.md) Unconditional cubic-logarithmic Brown index count (`derived`)
     - [**C9.4**](branches/C-polynomial-factorial-count-r4.md) Multiplicity-weighted p-adic closest-root bound (`derived`)
     - [**C9.5**](branches/C-polynomial-factorial-count-r4.md) Cubic-logarithmic count for fixed polynomial-factorial equations (`derived`)

@@ -1,20 +1,11 @@
+import Brocard.Analytic.AlignedPacking
 import Mathlib
 
 /-!
-# Weighted sign-packing scalar consequence
-
-Claim C5.21.
-
-The weighted sign-vector argument supplies an expanded energy inequality:
-the aligned coordinate contributes K ^ 2 * w, each diagonal entry contributes
-M, and each distinct ordered pair contributes at most E.
-
-This file proves only the scalar consequence of that energy inequality. It
-does not construct the sign vectors, prove their arithmetic pair bound, or
-formalize the parity refinement or the global counting argument.
-
-Proof-source status: draft. The pinned Lean 4.24.0 toolchain was unavailable
-when this source was written; no successful build or axiom audit is claimed.
+Claim C5.21. For weighted sign rows that agree on one coordinate of weight w,
+a pairwise bound E below w gives K ≤ (M − E)/(w − E). When K is odd and
+greater than one, the numerator improves to M − w. We allow any aligned set
+of total weight w and prove the bound for empty families as well.
 -/
 
 namespace Brocard.Analytic
@@ -58,5 +49,52 @@ theorem weighted_sign_packing_card_bound
   · have hKr : (0 : ℝ) < (K : ℝ) := by
       exact_mod_cast (Nat.pos_of_ne_zero hK)
     exact weighted_sign_packing_of_energy hKr hE henergy
+
+open Finset
+
+/-- An odd column of signs has a nonzero integral sum. -/
+theorem odd_column_square {ι : Type*} (rows : Finset ι) (s : ι → ℝ)
+    (hu : ∀ i ∈ rows, s i ^ 2 = 1) (ho : Odd rows.card) :
+    1 ≤ (∑ i ∈ rows, s i) ^ 2 := by
+  classical
+  let m := (rows.filter fun i => s i = 1).card
+  have he : ∑ i ∈ rows, s i = 2 * (m : ℝ) - rows.card := by
+    calc
+      _ = ∑ i ∈ rows, (2 * (if s i = 1 then (1 : ℝ) else 0) - 1) := by
+        apply sum_congr rfl
+        intro i hi
+        rcases sq_eq_one_iff.mp (hu i hi) with h | h <;> norm_num [h]
+      _ = _ := by rw [sum_sub_distrib, ← mul_sum, sum_boole]; simp [m]
+  obtain ⟨k, hk⟩ := ho
+  rw [he, hk]
+  push_cast
+  rcases le_or_gt m k with hm | hm
+  · have hc : (m : ℝ) ≤ k := by exact_mod_cast hm
+    nlinarith [sq_nonneg ((m : ℝ) - k)]
+  · have hc : (k : ℝ) + 1 ≤ m := by exact_mod_cast hm
+    nlinarith [sq_nonneg ((m : ℝ) - k - 1)]
+
+namespace SignPacking
+
+/-- The actual sign-array theorem. In the odd case factor out K − 1,
+rather than weakening the residual columns to zero. -/
+theorem parity_bound {ι π : Type*} {rows : Finset ι} {coords fixed : Finset π}
+    {sign : ι → π → ℝ} {weight : π → ℝ} {E : ℝ} (h : SignPacking rows coords fixed sign weight E)
+    (hgap : E < ∑ p ∈ fixed, weight p) :
+    let M := ∑ p ∈ coords, weight p
+    let W := ∑ p ∈ fixed, weight p
+    (rows.card : ℝ) ≤ (M - E) / (W - E) ∧
+      (Odd rows.card → 1 < rows.card → (rows.card : ℝ) ≤ (M - W) / (W - E)) := by
+  refine ⟨aligned_sign_packing h hgap, ?_⟩
+  intro ho hk
+  have hc : (1 : ℝ) < rows.card := by exact_mod_cast hk
+  have henergy := h.residual (d := 1) fun p hp =>
+    odd_column_square rows (fun i => sign i p) (fun i hi => h.unit i hi p hp) ho
+  dsimp only at henergy
+  apply (le_div_iff₀ (sub_pos.mpr hgap)).mpr
+  apply (mul_le_mul_iff_right₀ (sub_pos.mpr hc)).mp
+  linarith only [henergy]
+
+end SignPacking
 
 end Brocard.Analytic

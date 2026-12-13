@@ -128,6 +128,8 @@ K(K-1)(M-E)\le4\lfloor K^2/4\rfloor(M-w).
 This is a statement about arbitrary weighted sign arrays; its proof does
 not assume that a Brown index exists in the interval.
 
+**Lean:** [`Brocard.Analytic.SignPacking.cut_bound`](../lean/Brocard/Analytic/SignCutBound.lean) also gives the floor bound for the number of cuts.
+
 ### C9.3 The Brown window bound and global cubic logarithm
 
 **Plain statement:** For integers \(N\ge64\) and

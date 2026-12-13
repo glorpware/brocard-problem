@@ -124,6 +124,8 @@ subset. Add the aligned coordinate. Each off-diagonal product is
 This realizes the cap (or a singleton when the cap is one). Fixed individual
 weights or fixed dimension can impose additional restrictions.
 
+**Lean:** [`Brocard.Analytic.SignPacking.sharp_bound`](../lean/Brocard/Analytic/SharpPacking.lean) proves (3), (4) and the integer cap. The same file proves `packing_cap_attained` by giving equal weight to all permutations of a balanced column, with a separate construction for one row.
+
 ### C5.42 An explicit uniform Brown-window theorem
 
 Plain statement: For integers

@@ -143,10 +143,7 @@ odd, every other coordinate sum has square at least one. For odd `K>=3`,
 at the level of this scalar information: take equally weighted columns
 over all balanced sign columns. This refinement is not needed below.
 
-Lean: `Brocard.Analytic.weighted_sign_packing_of_energy` in
-`Brocard/Analytic/WeightedSignPackingEnergy.lean` is intended to check only the
-algebraic implication from (2) to (1). Its build status is recorded
-separately; it does not formalize the factorial encoding or the count.
+**Lean:** [`Brocard.Analytic.SignPacking.parity_bound`](../lean/Brocard/Analytic/WeightedSignPackingEnergy.lean) proves the energy and parity bounds from the signs themselves, including the empty and singleton cases.
 
 ### C5.22 Uniform Brown count in a closed short interval
 

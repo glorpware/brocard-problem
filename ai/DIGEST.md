@@ -27,7 +27,7 @@ C2 [heuristic]
 C3 [heuristic]
 C4 [heuristic]
 C5 [heuristic] .17 F ≤10000(log₂ X+2)³, .86 D only 4,5 adjacent, .70 D GRH gap, .93 D zeros
-C6 [heuristic] Fourier packing
+C6 [heuristic] .2 F multi-column packing, C5.41 F sharp cap, .52 F four cells
 C7 [heuristic] polynomials
 C8 [heuristic] projective; .4 scalar barrier
 C9 [heuristic] local vs global

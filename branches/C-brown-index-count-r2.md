@@ -208,6 +208,8 @@ of (10) can be increased by `M-w`, giving
 weights, these inequalities are sharp: an equal-weight family of all balanced sign columns
 attain the even bound. No attainability for factorial weights is asserted.
 
+**Lean:** [`Brocard.Analytic.scaled_sign_packing`](../lean/Brocard/Analytic/ScaledSignRows.lean) uses rows scaled by the square roots of their weights.
+
 ### C8.3 Unconditional local and global Brown counts
 
 Plain statement: For the integers `N,H` in (6), the number of Brown indices

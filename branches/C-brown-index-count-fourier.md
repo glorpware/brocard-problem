@@ -18,9 +18,9 @@ packing proposal; this note reconstructs it rather than representing an absent
 draft as a verified repository theorem. See the provenance and verification
 record in `docs/research/brown-packing-handoff.md`.
 
-Evidence status: C6.1–C6.4 are independently AI-reviewed written deductions
-(`derived`); C6.9 records finite checks (`computed`). The complete review is
-in `docs/reviews/brown-count-hostile-review.md`. No new result is `formalized`.
+C6.1–C6.4 received independent AI review. C6.9 records finite checks.
+See [the review](../docs/reviews/brown-count-hostile-review.md) and the
+Lean references at the individual claims for the scope of verification.
 
 All results below are unconditional. Neither ordinary abc, the project's
 announcement hypotheses, GRH, nor a large finite Brown search is used.
@@ -202,6 +202,8 @@ the vectors themselves to be distinct; the pairwise hypothesis is what
 matters. The method is the weighted binary Plotkin argument. A parity
 refinement and exact synthetic sharpness examples are recorded in
 `docs/reviews/brown-count-packing.md`.
+
+**Lean:** [`Brocard.Analytic.aligned_sign_packing`](../lean/Brocard/Analytic/AlignedPacking.lean) handles a finite set of aligned coordinates and includes the empty family.
 
 ### C6.3 The stated short window and integer blocks
 

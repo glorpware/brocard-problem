@@ -2,7 +2,7 @@
 
 **Precise connection.** Let $n,R$ be positive integers, $N=n!$, and suppose that $x,y$ are positive integer roots of $1+N,1+RN$. A pair of Brown indices $n,n+j$ gives $R=(n+1)\cdots(n+j)$. This branch uses the small multiplier in three ways. See [field tests](C-small-field-tests.md) and [exponents and analytic cutoff](C-exponent-tests.md) for the next steps.
 
-All six results are unconditional AI deductions with independent AI review. They have no Lean declarations. The tests concern a pair of squares, so none alone rules out an isolated Brown index.
+All six results are unconditional AI deductions with independent AI review. The Lean references below identify the formalized statements. The tests concern a pair of squares, so none alone rules out an isolated Brown index.
 
 ### C5.50 · How large must the least unit be?
 
@@ -34,6 +34,8 @@ One can choose pairwise coprime $A,B,C,D$. Then $k=qD^2-pA^2$ and $\ell=pC^2-qB^
 **Proof idea:** Assign each prime-power block of $n!/4$ to its two neighboring factors, one for each root. The remaining factors on the second side multiply to $R$, including extra powers of primes already assigned. Subtract the two products in each pair to get $kC=A+qD$ and $\ell D=pC-B$. Multiplying out gives the two diagonals, and their product recovers $R-1$.
 
 [Details](../docs/research/2026-12-12-cross-factors.md).
+
+**Lean:** [`Brocard.Analytic.factorial_four_cells`](../lean/Brocard/Analytic/FourCells.lean) returns all six coprimalities, positivity and both diagonal equations with subtraction cleared.
 
 ### C5.53 · A prime in a specified class
 
