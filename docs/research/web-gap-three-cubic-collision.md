@@ -1250,3 +1250,895 @@ quantifiers and prime hypotheses, the external theorem
 hypotheses, the branch's sole changed path, its required
 commit trailers and its remote tip. The final commit
 link is supplied in the conversation handoff.
+
+---
+
+## 13. Continuation: the two ends of the collision-prime range
+
+**AI mathematical deductions, pending independent review.** Continuation
+dated 13 December 2026; repository model tag: gpt-6.2-sol-web.
+The earlier manuscript and its review status are preserved. New labels
+GTC.9–GTC.15 are local to this manuscript. No claim of literature priority,
+human review, formal verification, finite search or new individual
+excluded Brown index is made.
+
+The live branch/PR/issue audit at the start of the continuation confirmed
+main at 5cd33a380926705e083a3addbebe7515b05ac389 and this branch at
+39b804953b70efaee0a49aa666e9acd962616546. The later revisions of
+web-higher-intersection-determinants (fa871c2e6eab6880e4db5facc3454e9db6effc25)
+and web-R3.83 (7f7da5540f064b128ca3bccbe30a36c39a59c541) were inspected;
+their scopes remain higher cell intersections and mixed-prefix fibers,
+respectively. The other reservations were unchanged; there were no open
+PRs or issues. No new branch is created. The continuation retains the
+specific two-index cubic collision scope: rational separation for
+large squared prime factors of the cubic, squarefree-norm descent and
+twist bounds for that cubic, and exact local factorial compatibility at
+its collision prime. The Wilson-complement identities below are used
+only at this prime, not as a general factorial-row or Wilson-squareclass
+distribution problem.
+
+### 13.1 Main additions
+
+Maintain \(t=n+2\), \(f(T)=T^3-T-1\), \(F=n!\),
+\(R=t^3-t=1+hP^2\), and a scalar collision \(t\ge6,\ P>t+1\)
+prime, \(f(t)=hP^2\). Write
+\[
+h=Dq_0^2,\quad D>0\text{ squarefree},\quad L=q_0P.
+\]
+Thus \(f(t)=DL^2\); \(D\) is the squarefree kernel of \(f(t)\),
+not its radical.
+
+The following are the principal additional conclusions.
+
+* **GTC.9 (rational separation).** For any positive integers \(a,b\)
+  with \(1\le a\le b\), and any integer modulus \(P>11b^3\) with
+  \(P^2\mid f(t)\),
+  \[
+  |bt-aP|^5\ \ge\ \frac{P^3}{6400a^7b^3}.
+  \tag{13.1}
+  \]
+  In particular a collision cannot approach any fixed rational
+  ratio \(t/P=a/b\) within \(O(P^{-2/5})\) with an arbitrarily
+  small implied constant. The constant in (13.1) is not optimized;
+  the previous sharper near-\(1\) bound (1.6) remains valid.
+* **GTC.10 (full squarefree descent).** The factorization
+  \(t-\alpha=\delta\lambda^2\) can be made with
+  \(N\delta=D\), \(N\lambda=L\), and coefficient bounds
+  \(5D^{1/3}\), \(4L^{1/3}\), respectively. The residual
+  squareclass is determined by the roots \(t\bmod\ell\) for
+  \(\ell\mid D\), together with at most one positive-unit bit.
+* **GTC.11 (uniform twist counting).** There is an absolute constant
+  \(C\) such that for every odd squarefree \(D>0\),
+  \[
+  \#\{t\ge6:\ \exists L>0,\ f(t)=DL^2\}
+   \le C\,52^{\omega(D)}.
+  \tag{13.2}
+  \]
+  This is obtained by a rank bound in the same fixed cubic field
+  and the pointwise integral-point theorem of Alpöge–Ho [5].
+  In particular, the number of such \(t\), over *all* \(t\ge6\)
+  with squarefree kernel at most \(H\), is
+  \[
+  \ll H(1+\log H)^{51}.
+  \tag{13.3}
+  \]
+* **GTC.12 (effective opposite-end restriction).** The integral
+  point height bound of Hajdu–Herendi [6] gives
+  \[
+  \log t\ll D^6(1+\log D)^9,\qquad
+  D\gg \frac{(\log t)^{1/6}}{(1+\log\log t)^{3/2}},
+  \tag{13.4}
+  \]
+  with effective absolute constants. Hence
+  \[
+  P\ll
+  \frac{t^{3/2}(1+\log\log t)^{3/4}}{(\log t)^{1/12}}.
+  \tag{13.5}
+  \]
+  Bugeaud's bound [7] also gives \(P^+(D)\gg\log\log t\)
+  for sufficiently large \(t\), where \(P^+(D)\) is the largest
+  prime factor. These are asymptotic restrictions with very weak
+  numerical onset, not practical finite exclusion bounds.
+* **GTC.13–15 (factorial gluing).** The full square condition
+  at the collision prime, the first two complementary-factorial
+  congruences, and the exact embedding of the small diagonal
+  factors into the four cells are given in Sections 17–18.
+
+All results in this continuation are unconditional. External inputs in
+the counting and effective-height deductions are stated separately.
+No abc, GRH, computations on Brown candidates, research code or Lean
+are used. The goal is a narrowing of the noncoprime pair branch, not a
+claim to resolve the whole conjecture.
+
+## 14. Rational separation, not only separation from \(t=P\)
+
+### Proposition 14.1 (GTC.9)
+
+Let \(t\) be any integer and let \(1\le a\le b\) be integers.
+If the integer modulus \(P>11b^3\) satisfies \(P^2\mid f(t)\), then
+(13.1) holds. Primality is not needed in this proposition.
+
+**Proof.** Put \(e=bt-aP\) (possibly negative), and set
+\[
+G(e)=e^3-b^2e-b^3.
+\]
+The rational-root test for \(f\) implies \(G(e)\ne0\).
+Expanding \(b^3 f(t)\) at \(bt=aP+e\) gives, modulo \(P^2\),
+\[
+G(e)+aP(3e^2-b^2)\equiv0\pmod{P^2}.
+\]
+Thus
+\[
+J=\frac{G(e)}{P},\qquad B=\frac{J+a(3e^2-b^2)}{P}
+\]
+are integers. If \(|e|\le2b\), then \(0<|G(e)|\le11b^3<P\),
+contradicting \(P\mid G(e)\). Hence \(|e|>2b\).
+
+If \(|e|>P/4\), (13.1) follows directly from
+\(P^5/4^5\ge P^3/(6400a^7b^3)\). Assume now \(|e|\le P/4\).
+Then
+\[
+|J|\le \frac{11|e|^3}{8P}<\frac{e^2}{2},\qquad
+1\le B\le\frac{4ae^2}{P}\le a|e|.
+\tag{14.1}
+\]
+Indeed \(3e^2-b^2>11e^2/4\), so the numerator defining \(B\)
+is positive, and its upper bound is at most \(4ae^2\).
+
+The elimination of \(P\) gives the exact equation \(H(J)=0\),
+where
+\[
+H(z)=z^2+a(3e^2-b^2)z-BG(e).
+\]
+Consider
+\[
+z_0=\frac{Be}{3a}-\frac{B^2}{27a^3}
+\in\frac1{27a^3}\mathbb Z.
+\]
+The sign of the second term is dictated by the plus sign of
+\(z^2\) in \(H\). Direct expansion gives
+\[
+H(z_0)=
+\left(\frac{2Bb^2}{3}-\frac{2B^3}{81a^4}\right)e+
+\frac{B^4}{729a^6}+\frac{B^2b^2}{27a^2}+Bb^3.
+\tag{14.2}
+\]
+By (14.1), \(|z_0|\le10e^2/27\) and \(|J|<e^2/2\).
+Throughout the intervening interval,
+\[
+H'(z)=2z+a(3e^2-b^2)>ae^2.
+\]
+
+Set \(M=100a^4b^3\). We prove \(|e|\le MB^3\).
+First, if \(H(z_0)=0\), multiplying (14.2) by \(729a^6/B\)
+gives
+\[
+18a^2(27a^4b^2-B^2)e+
+B^3+27a^4b^2B+729a^6b^3=0.
+\]
+Here \(27a^4b^2\) is not an integer square: its square root is
+\(3\sqrt3\,a^2 b\). The nonzero integral difference from \(B^2\)
+has absolute value at least one. Therefore
+\[
+|e|\le
+\frac{B^3+27a^4b^2B+729a^6b^3}{18a^2}<MB^3.
+\tag{14.3}
+\]
+For the last inequality use \(B\ge1,\ a,b\ge1\);
+the coefficient of \(B^3\) is at most
+\(1/(18a^2)+(3/2)a^2b^2+(81/2)a^4b^3<100a^4b^3\).
+
+Otherwise \(H(z_0)\ne0\), and the mean value theorem gives
+\[
+0<|J-z_0|<
+\frac{2Bb^2/(3a)+2B^3/(81a^5)}{|e|}
++\frac{B^4/(729a^7)+B^2b^2/(27a^3)+Bb^3/a}{e^2}.
+\tag{14.4}
+\]
+If \(|e|>MB^3\), the right side is less than
+\[
+\frac{b^2}{aM}+\frac{2b^3}{aM^2}
+\le \frac1{100a^3}+\frac1{5000a^3}
+<\frac1{27a^3}.
+\]
+This contradicts the nonzero distance of an integer from a point
+in \((27a^3)^{-1}\mathbb Z\). Both cases prove \(|e|\le MB^3\).
+
+Using (14.1) once more,
+\[
+|e|\le M\left(\frac{4ae^2}{P}\right)^3,
+\qquad
+P^3\le6400a^7b^3|e|^5.
+\]
+This proves the proposition. \(\square\)
+
+**Interpretation.** For a fixed rational \(a/b\in(0,1]\), the
+allowed ratios \(t/P\) avoid an explicitly shrinking neighborhood
+of that rational of radius
+\[
+\frac{P^{-2/5}}{b(6400a^7b^3)^{1/5}}.
+\]
+For example, \(a=1,b=2\) forbids
+\(|2t-P|<(P^3/51200)^{1/5}\) for \(P>88\).
+This constrains a collision with \(n\) near half its prime modulus,
+where factorial reflection would otherwise have a short displacement
+from the midpoint. No claim about all rational ratios simultaneously
+with growing denominators is made beyond the exact stated inequality.
+The bound concerns scalar collisions and is not by itself an
+obstruction to the factorial congruence.
+
+## 15. Remove all square factors in the fixed cubic field
+
+### Proposition 15.1 (GTC.10)
+
+Suppose \(t\ge6,\ D>0\) is squarefree and \(f(t)=DL^2\)
+with \(L\) a positive integer (no primality condition on \(L\)).
+Let \(K=\mathbb Q(\alpha)\) as in Section 5. There are
+\(\delta,\lambda\in\mathcal O_K\) with
+\[
+t-\alpha=\delta\lambda^2,\qquad N\delta=D,\quad N\lambda=L.
+\tag{15.1}
+\]
+In the integral basis \(1,\alpha,\alpha^2\), their coefficients
+can be chosen to have absolute values strictly less than
+\(5D^{1/3}\) and \(4L^{1/3}\), respectively.
+
+For a rational prime \(\ell\), let \(\rho_f(\ell)\) be the number
+of distinct roots of \(f\) modulo \(\ell\). For fixed \(D\), the
+possible squareclasses \([\delta]\in K^\times/K^{\times2}\)
+in (15.1) number at most
+\[
+2\prod_{\ell\mid D}\rho_f(\ell)\le 2\,3^{\omega(D)}.
+\tag{15.2}
+\]
+If \(\rho_f(\ell)=0\) for any \(\ell\mid D\), there is no such
+scalar collision. For each fixed admissible \(t\bmod D\), there
+are at most two residual squareclasses.
+
+**Proof.** For every prime \(\ell\mid f(t)\), any prime ideal
+above \(\ell\) dividing \(t-\alpha\) has residue field generated
+by the reduction of \(\alpha=t\bmod\ell\), because
+\(\mathcal O_K=\mathbb Z[\alpha]\). Therefore it is the unique
+degree-one ideal \((\ell,\alpha-t)\), and its valuation in the
+principal ideal is exactly \(v_\ell(f(t))\) by norms. This argument
+does not need unramifiedness, even at 23.
+
+Split off the odd exponents in this ideal factorization:
+\[
+(t-\alpha)=\mathfrak d\,\mathfrak c^2,\qquad
+N\mathfrak d=D,\quad N\mathfrak c=L.
+\]
+Class number one (Section 5) makes both factors principal.
+Choose a generator \(\lambda\) of \(\mathfrak c\) with positive
+real embedding, so its norm is \(L\); then
+\(\delta=(t-\alpha)/\lambda^2\) is integral of norm \(D\).
+Exactly the normalization and interpolation proof of Section 6,
+now with \(P\) replaced by \(L\) and \(h\) by \(D\), gives the
+stated coefficient bounds: \(\lambda_{\mathbb R}\in[L^{1/3},
+\alpha L^{1/3})\); all its embeddings have magnitude less than
+\(4L^{1/3}/3\); all embeddings of \(\delta\) have magnitude
+less than \(2D^{1/3}\). The coefficient inequalities (6.5)
+therefore apply unchanged.
+
+The ideal \(\mathfrak d\) is a product of exactly one norm-\(\ell\)
+prime above each \(\ell\mid D\). Its possibilities are in
+bijection with choosing a root of \(f\bmod\ell\) for each \(\ell\);
+the choices for a given \(t\) are fixed by \(t\bmod D\).
+Positive generators of the same ideal differ by a positive unit.
+By Dirichlet's unit theorem, \(K\) of signature \((1,1)\) has
+unit rank one, and its only roots of unity are \(\pm1\) (it has
+a real embedding). Positive units modulo squares have order two.
+This proves (15.2). \(\square\)
+
+The congruences \(D\equiv5\pmod6\), and \(D\equiv23\pmod{24}\)
+when \(t\) is odd, follow because \(L\) is coprime to 6
+and \(L^2\equiv1\pmod{24}\). Also
+\(\gcd(D,t(t-1)(t+1))=1\) since \(f(t)=t(t-1)(t+1)-1\).
+The full squarefree descent may have much smaller residual
+coefficients than the earlier \(h^{1/3}\) descent. It does
+not make the variable squarefree kernel a fixed constant.
+
+## 16. Uniform counting and effective height in the twist family
+
+### 16.1 A rank bound using only the fixed cubic field
+
+For any positive squarefree \(D\), define the elliptic curve
+\[
+E_D:\quad Y^2=X^3-D^2X-D^3.
+\]
+The polynomial on the right is irreducible (rescale the
+irreducible \(f\)) and has discriminant \(-23D^6\).
+Its splitting field is independent of \(D\). Let \(g_\ell\)
+be the number of distinct prime ideals of \(K\) above the
+rational prime \(\ell\). We prove
+\[
+\operatorname{rank}E_D(\mathbb Q)
+\le 1+\sum_{\ell\mid D}(g_\ell-1)
+\le 1+2\omega(D).
+\tag{16.1}
+\]
+In particular the ramified prime 23 contributes nothing unless
+it actually divides \(D\).
+
+The classical 2-descent map (see [4, Sections 1 and 3]) is
+\[
+E_D(\mathbb Q)/2E_D(\mathbb Q)\hookrightarrow
+K^\times/K^{\times2},\quad (X,Y)\longmapsto[X-D\alpha].
+\tag{16.2}
+\]
+For completeness the elementary justification of its kernel
+is included here. Send the point at infinity to the identity.
+For a nonvertical chord or tangent \(Y=mX+c\), the three
+intersection abscissae \(X_i\), counted with multiplicity,
+satisfy
+\[
+\prod_i(X_i-D\alpha)=(mD\alpha+c)^2
+\]
+by evaluation of the cubic intersection equation at \(D\alpha\).
+Thus the product of their squareclasses is trivial. A vertical
+line gives the same class for a point and its inverse, proving
+the homomorphism law including identity and tangencies.
+
+Suppose \(X-D\alpha=\eta^2\) in \(K^\times\). Let \(r_i\)
+be the three conjugates of \(\eta\) corresponding to the roots
+\(e_i=D\alpha_i\). Changing the sign of \(\eta\) if necessary,
+\(r_i^2=X-e_i\) and \(r_1r_2r_3=-Y\). Set
+\(s_1=\sum_i r_i\), \(s_2=\sum_{i<j}r_ir_j\), \(s_3=-Y\).
+These are rational, and
+\[
+Q=(X+s_2,-Y-s_1s_2)
+\]
+is rational on the curve: the product of \(X+s_2-e_i\)
+is \(\prod_i(r_i+r_j)^2\), with each unordered pair
+appearing once inside the squared product, and equals
+\((s_1s_2-s_3)^2\).
+More explicitly
+\(\prod_i(r_i^2+s_2)=[(r_1+r_2)(r_2+r_3)(r_3+r_1)]^2\).
+The line through \((X,-Y)\) of slope \(-s_1\) has
+intersection polynomial, in the shifted coordinate \(z\),
+\[
+f_D(X+z)-(-Y-s_1z)^2=z(z-s_2)^2,
+\]
+where \(f_D(X)=X^3-D^2X-D^3\). This uses
+\(s_1^2=3X+2s_2\) and \(f_D'(X)=s_2^2+2Ys_1\),
+obtained from the symmetric sums. The line is tangent at
+\(Q\), including a possible triple intersection \(s_2=0\).
+Consequently \(2Q=(X,Y)\). The kernel is exactly the doubled
+subgroup, proving (16.2). The curve has no rational 2-torsion
+by irreducibility, so the Mordell–Weil theorem makes the size
+of the domain equal to \(2^{\operatorname{rank}E_D(\mathbb Q)}\).
+
+Now take an affine rational point and a rational prime \(\ell\nmid D\).
+If \(v_\ell(X)<0\), the cubic term in the curve equation has
+strictly least valuation, so \(2v_\ell(Y)=3v_\ell(X)\) and
+\(v_\ell(X)\) is even. At each prime ideal \(\mathfrak p\)
+above \(\ell\), \(X\) dominates \(D\alpha\); the valuation
+of \(X-D\alpha\) is the ramification index times this even
+integer. If \(v_\ell(X)\ge0\) (including \(X=0\) with infinite
+valuation), a prime above \(\ell\) dividing \(X-D\alpha\)
+must have \(\alpha=X/D\bmod\ell\). The monogenic integral
+basis shows that at most one such ideal exists and it has
+residue degree one. The norm \(N(X-D\alpha)=Y^2\) then
+forces its valuation to be even. This argument works even
+at a ramified \(\ell\nmid D\).
+
+Hence all odd prime-ideal valuations of the squareclass
+(16.2) are supported over primes dividing \(D\). For each
+\(\ell\mid D\), the square norm imposes a parity equation
+\[
+\sum_{\mathfrak p\mid\ell} f_{\mathfrak p}\,
+ v_{\mathfrak p}(X-D\alpha)\equiv0\pmod2,
+\tag{16.3}
+\]
+where \(f_{\mathfrak p}\) is the residue degree. This is
+nontrivial: \(\sum_{\mathfrak p\mid\ell}e_{\mathfrak p}
+f_{\mathfrak p}=3\), so at least one residue degree is odd.
+There are at most \(2^{g_\ell-1}\) parity patterns over
+that prime.
+
+Since \(K\) has class number one, choose a positive real
+generator of every prime ideal. After removing squares,
+a class with a fixed pattern is represented by their product
+times a unit. Its norm is positive, so the unit must be
+positive at the real embedding. There are at most two
+such unit classes modulo squares by Dirichlet's theorem.
+This bounds the cardinality of (16.2) by
+\(2\prod_{\ell\mid D}2^{g_\ell-1}\), proving (16.1).
+
+The argument is an upper bound, not a calculation of the
+Selmer group or the rank. It also avoids enlarging the
+support to every bad prime: the precise monogenic norm
+argument is stronger here.
+
+### 16.2 Pointwise count (GTC.11)
+
+For odd squarefree \(D\), the integral model of \(E_D\) has
+discriminant \(\Delta=-16\cdot23D^6\). Its square-prime
+divisors consist of 2 and the primes dividing \(D\).
+The valuation at 2 is 4; at each odd \(\ell\mid D\)
+it is 6, except at 23 when it is 7.
+
+Theorem 1.1 of Alpöge–Ho [5] gives the pointwise bound
+for the affine integral model \(Y^2=X^3+AX+B\) with
+integer \(A,B\) and nonzero discriminant:
+\[
+\#E(\mathbb Z)\ll 2^{\operatorname{rank}E(\mathbb Q)}
+\prod_{\ell^2\mid\Delta}\left(4\left\lfloor
+v_\ell(\Delta)/2\right\rfloor+1\right).
+\tag{16.4}
+\]
+We have dropped their additional upper cap on each factor,
+which only weakens the bound. The implicit constant in their
+pointwise theorem is absolute. The statement applies to
+the displayed affine model without a minimality assumption;
+no averaging theorem for families of curves is being used.
+
+Combining (16.1) and (16.4) gives
+\[
+\#E_D(\mathbb Z)\ll
+2\cdot9\prod_{\ell\mid D}(13\cdot2^{g_\ell-1})
+\le18\cdot52^{\omega(D)}.
+\tag{16.5}
+\]
+Every \(t\ge6\) with \(f(t)=DL^2,\ L>0\), maps injectively
+to the integral point \((Dt,D^2L)\) of \(E_D\). Consequently
+(13.2) follows. All relevant \(D\) are odd since \(f(t)\) is
+odd; no even-\(D\) estimate is needed.
+
+For \(H\ge1\), sum over squarefree \(D\le H\). The
+52-fold divisor function \(\tau_{52}\) satisfies
+\(\tau_{52}(D)=52^{\omega(D)}\) for squarefree \(D\).
+Counting ordered factorizations and bounding the last
+factor by \(H\) divided by the product of the preceding
+51 factors gives
+\[
+\sum_{D\le H}\tau_{52}(D)
+\le H\left(\sum_{k\le H}\frac1k\right)^{51}
+\le H(1+\log H)^{51}.
+\]
+Thus (13.3) holds over all \(t\ge6\) with no upper bound on
+\(t\) imposed in that count.
+
+**Applications.** For \(0<\theta<1/2\), a scalar collision
+with \(t\le X\) and \(P\ge t^{1+\theta}\) has
+\[
+D\le h=f(t)/P^2<t^{1-2\theta}\le X^{1-2\theta}.
+\]
+Its candidate starts therefore number
+\[
+\ll X^{1-2\theta}(1+\log X)^{51}.
+\tag{16.6}
+\]
+For fixed \(A>0\), the stronger large-prime regime
+\(P\ge t^{3/2}/(\log t)^A\) forces \(D<(\log t)^{2A}\);
+the candidate starts up to \(X\) then number
+\[
+\ll_A (\log X)^{2A}(1+\log\log X)^{51}\quad(X\ge6).
+\tag{16.7}
+\]
+These bounds may be intersected with the general power-saving
+bound (1.12); they are designed for the high-prime end, and
+are not a new global bound for Brown indices. In particular,
+(16.7) is a polylogarithmic bound for a scalar collision
+subfamily, independent of the factorial square assumption.
+
+For a finite set of rational primes \(S\), the number of
+scalar starts with all prime factors of \(D\) in \(S\) is
+\(\ll 53^{|S|}\), since the sum of \(52^{\omega(D)}\)
+over its squarefree products is \(53^{|S|}\).
+This is a uniform finite count for bounded squarefree support.
+
+### 16.3 Effective lower size of the squarefree kernel (GTC.12)
+
+For a monic cubic \(G(X)=X^3+AX+B\) with integral
+coefficients and nonzero polynomial discriminant \(\Delta_G\),
+Hajdu–Herendi [6, Theorem 1] give
+\[
+\log\max(|X|,|Y|)
+\le5\cdot10^{64}c_1\log(c_1)(c_1+\log c_2)
+\]
+at integral solutions \(Y^2=G(X)\), with
+\[
+c_1=\frac{32|\Delta_G|^{1/2}}{3}
+\left(8+\tfrac12\log|\Delta_G|\right)^4,\qquad
+c_2=10^4\max(16A^2,256|\Delta_G|^{2/3}).
+\tag{16.8}
+\]
+Apply this theorem to \(G(X)=X^3-D^2X-D^3\);
+here the *polynomial* discriminant is \(-23D^6\),
+not the elliptic discriminant \(-16\cdot23D^6\).
+The point \((Dt,D^2L)\) is integral as above.
+Then
+\[
+c_1\ll D^3(1+\log D)^4,\qquad
+c_2\ll D^4.
+\]
+Substitution yields
+\[
+\log t\le C_0 D^6(1+\log D)^9
+\tag{16.9}
+\]
+with an effective absolute \(C_0\); (16.8) also supplies
+a completely explicit inequality without implicit constants.
+
+To invert it, if \(D\ge(\log t)^{1/6}\), the lower
+bound in (13.4) follows trivially after reducing its constant.
+Otherwise \(1+\log D\le1+\frac16\log\log t\).
+Rearrange (16.9) to get (13.4) in both ranges.
+Since \(P^2\le f(t)/D<t^3/D\), (13.5) follows.
+This narrows the prime range at the end opposite to the
+separation theorem of Section 4. In particular, fixed \(D\)
+and even bounded \(D\) cannot persist as \(t\) tends to infinity.
+The numerical constants in the known height theorem are
+too large to infer practical new lower cutoffs on Brown
+indices from this estimate alone.
+
+A second effective statement concerns prime support.
+Let \(M=\max(23,P^+(D))\) and \(s=\omega(23D)\).
+Here \(D\ne1\) by Proposition 15.1. Bugeaud [7,
+Corollary 1] bounds integral solutions of a monic
+short Weierstrass cubic, in terms of its height \(H_G\),
+largest prime divisor \(M\) of the polynomial discriminant,
+and number \(s\) of distinct such divisors, by
+\[
+\max(|X|,|Y|)\le H_G^{35}
+             \exp((100M)^{124(s+1)}).
+\]
+For our twist \(H_G=D^3\), so
+\[
+\log t\le105\log D+(100M)^{124(s+1)}.
+\tag{16.10}
+\]
+Since \(\log D\le\sum_{\ell\le M}\log\ell\ll M\)
+and \(s\le\pi(M)\ll M/\log M\), taking another logarithm
+gives \(\log\log t\ll M\).
+These Chebyshev estimates can be obtained elementarily:
+the product of the primes \(k<\ell\le2k\) divides
+\(\binom{2k}{k}\le4^k\); summation over dyadic intervals
+bounds the logarithm sum by \(O(M)\), and splitting at
+\(\sqrt M\) bounds \(\pi(M)\).
+For sufficiently large \(t\) the bounded alternative
+\(M=23\) is therefore impossible. We have
+\[
+P^+(D)\gg\log\log t.
+\tag{16.11}
+\]
+No assertion that the number of distinct prime divisors
+itself must grow is made.
+
+## 17. Exact factorial compatibility at the collision prime
+
+The scalar condition \(R=1+hP^2\) does not ensure
+\(P^2\mid n!+1\). Nor does that divisibility ensure
+that either factorial successor is a global square.
+The following exact local conditions clarify these
+separate obstructions.
+
+### 17.1 Simultaneous square residues (GTC.13)
+
+Assume \(P^2\mid F+1\) and put \(Q=(F+1)/P^2>0\).
+Then
+\[
+F+1=P^2Q,\qquad RF+1=P^2(RQ-h).
+\tag{17.1}
+\]
+Here \(P\nmid h\) by Section 2, so the two arguments
+\(Q,RQ-h\) cannot both vanish modulo \(P\). Therefore
+if both factorial successors are squares, at least one
+root has valuation exactly one at \(P\), and the other
+has valuation at least one.
+
+For an odd prime \(P\) and unit \(h\bmod P\), write
+\(\chi\) for the Legendre symbol with \(\chi(0)=0\).
+Outside the two boundary residues \(Q=0,h\bmod P\),
+the exact local condition for both terms (17.1) to be
+squares in the ring \(\mathbb Z_P\) of \(P\)-adic integers is
+\[
+\chi(Q)=\chi(Q-h)=1.
+\tag{17.2}
+\]
+This is necessary and sufficient locally, by the unit
+square criterion (Hensel's lemma); \(R\equiv1\bmod P^2\).
+At \(Q\equiv0\), the other term is a unit and requires
+\(\chi(-h)=1\), while \(Q\) must have even valuation
+and square leading unit. At \(Q\equiv h\), the unit
+\(Q\) requires \(\chi(h)=1\), and \(RQ-h\) must have
+even valuation and square leading unit. The usual
+convention includes zero as a \(P\)-adic square; the
+actual factorial successors in this application are positive.
+
+The number of nonboundary allowed classes modulo \(P\) is
+exactly
+\[
+N_P=\frac{P-3-\chi(h)-\chi(-h)}4.
+\tag{17.3}
+\]
+Indeed the hyperbola \(u^2-v^2=h\) over \(\mathbb F_P\)
+has \(P-1\) ordered solutions via \((u-v)(u+v)=h\).
+For each nonboundary class \(Q=u^2\) meeting (17.2)
+there are four solutions. At \(Q=0\) there are
+\(1+\chi(-h)\) solutions, and at \(Q=h\) there are
+\(1+\chi(h)\). Subtraction proves (17.3).
+
+For clarity about higher lifts, let \(\mu\) be normalized
+additive Haar measure on \(\mathbb Z_P\); a single
+class modulo \(P^k\) has measure \(P^{-k}\). Since \(R\)
+is a square unit, \(RQ-h\) is a square exactly when
+\(Q-h/R\) is. The set of \(Q\in\mathbb Z_P\) for which
+both expressions in (17.1), divided by \(P^2\), are
+squares has measure
+\[
+\frac{N_P}{P}+
+\frac{\mathbf1_{\chi(h)=1}+\mathbf1_{\chi(-h)=1}}{2P(P+1)}.
+\tag{17.4}
+\]
+The first term comes from the full nonboundary classes.
+Inside \(P\mathbb Z_P\), the square subset has measure
+\(\sum_{k\ge1}(1-1/P)/(2P^{2k})=1/(2P(P+1))\);
+translation by \(h/R\) handles the other boundary.
+These are disjoint classes. This proves (17.4) without
+any hypothesis on the distribution of factorial values.
+In particular it is **not** a probability statement
+about the deterministic value \(Q=(n!+1)/P^2\).
+
+Equivalently the full local condition is parameterized
+by \(z\in\mathbb Z_P^\times\):
+\[
+Q=\frac14\left(z+\frac{h/R}{z}\right)^2.
+\tag{17.5}
+\]
+To see this, choose local square roots \(u,v\) of
+\(Q,Q-h/R\). Their difference and sum multiply
+to \(h/R\), a unit; hence \(z=u-v\) is a unit
+and \(u+v=(h/R)/z\). Conversely these two formulae
+produce both local square roots. This description
+has no omitted boundary cases.
+
+### 17.2 The two complementary-factorial congruences (GTC.14)
+
+Let
+\[
+s=P-1-n=P-t+1,\qquad
+S_s=(-1)^s s!,\qquad
+H_s=\sum_{j=1}^s j^{-1},\quad
+H_s^{(2)}=\sum_{j=1}^s j^{-2},
+\]
+where the harmonic sums are rational numbers with
+denominators prime to \(P\) (so reduction modulo powers
+of \(P\) is defined). Here \(3\le s<P\).
+Define the integer Wilson quotient
+\(W=((P-1)!+1)/P\), by Wilson's theorem. The exact
+complementary product
+\[
+C_s=\prod_{j=1}^{s}(P-j),\qquad FC_s=(P-1)!
+\]
+satisfies the expansion
+\[
+C_s\equiv S_s(1-PH_s+P^2 E_s)\pmod{P^3},
+\qquad E_s=\frac{H_s^2-H_s^{(2)}}2.
+\tag{17.6}
+\]
+This follows by multiplying \(P-j=-j(1-P/j)\)
+and retaining the elementary symmetric sums through
+degree two.
+
+The congruence \(F\equiv-1\bmod P^2\) is equivalent to
+\[
+S_s\equiv1\pmod P,\qquad
+W\equiv H_s-A_s\pmod P,\quad
+A_s=(S_s-1)/P.
+\tag{17.7}
+\]
+For if \(F\equiv-1\bmod P^2\), invert the unit \(C_s\)
+in \(FC_s=-1+PW\) to obtain \(C_s\equiv1-PW\).
+Conversely that last congruence forces \(F\equiv-1\).
+Expand (17.6) to first order after \(S_s=1+PA_s\).
+
+When (17.7) holds, the next factorial residue is exactly
+\[
+\boxed{\displaystyle
+Q\equiv
+\frac{A_s-H_s+W}{P}+E_s-A_sH_s\pmod P.}
+\tag{17.8}
+\]
+Indeed \(P^2Q C_s=C_s-1+PW\); expand (17.6),
+divide by \(P^2\) and use \(C_s\equiv1\bmod P\).
+The apparent division by \(P\) in (17.8) is legitimate
+by (17.7), in the ring of rationals with denominator
+prime to \(P\). Formula (17.8) needs the Wilson quotient
+modulo \(P^2\), not merely its residue modulo \(P\).
+
+Combining (17.8) with (17.2)–(17.5) supplies a concrete
+local rejection condition strictly beyond the proposed
+first-gap congruence in Section 9. The two boundary cases
+require further precision, for which (17.5) gives an
+exact condition.
+
+**Why comparing the two complement lengths does not by
+itself prove a contradiction.** Put \(d=P-t=s-1\),
+and \(J_0=(d^3-d+1)/P\). The cubic collision implies
+\[
+d^3-d\equiv-1\pmod P,\qquad
+J_0\equiv3d^2-1\pmod P.
+\]
+The signed factorials at lengths \(s\) and \(s-3\) have
+ratio \(-s(s-1)(s-2)=-(d^3-d)\equiv1\bmod P\).
+Under (17.7) both signed factorials are 1 modulo \(P\);
+the same holds if one starts at \(s-3\) (including
+the possibility \(s-3=0\), with empty harmonic sums).
+Their first-order quotients satisfy
+\[
+A_s-A_{s-3}\equiv-J_0\pmod P,
+\]
+by subtracting the two signed products exactly and
+dividing by \(P\). Also
+\[
+H_s-H_{s-3}\equiv
+\frac{3d^2-1}{d^3-d}\equiv-(3d^2-1)\pmod P.
+\]
+Thus the difference between the two first-order
+Wilson tests is precisely the already known cubic
+condition \(J_0\equiv3d^2-1\bmod P\).
+The two tests are not independent restrictions.
+This explicitly explains why applying the first
+Wilson congruence at both endpoints does not close
+the gap. A genuinely new argument has to control
+an absolute complementary factorial value or the
+higher residue (17.8), not only their ratio.
+
+## 18. Square-factor embedding into the four cells (GTC.15)
+
+Return to the notation \(A,B,C,D_{\rm cell},p,q,k,\ell\)
+of Section 3 (rename the fourth cell \(D_{\rm cell}\)
+to distinguish it from the squarefree kernel).
+Write \(k=Pk_0,\ \ell=P\ell_0\).
+In the noncoprime Brown case
+\[
+k_0\mid BC,\qquad \ell_0\mid A D_{\rm cell},\qquad
+\gcd(k_0,\ell_0)=1,\quad k_0\ell_0=h.
+\tag{18.1}
+\]
+For if a prime divides \(k\) and \(A\), the equation
+\(kB=pA+D_{\rm cell}\) forces it to divide
+\(D_{\rm cell}\), impossible by cell coprimality.
+The equation \(kC=A+qD_{\rm cell}\) proves the reverse
+exclusion. Hence \(k\) is coprime to \(AD_{\rm cell}\).
+Likewise \(\ell A=qB-C\) and
+\(\ell D_{\rm cell}=pC-B\) show \(\ell\) coprime to \(BC\).
+Since \(h\mid F\) and is odd, the full exponents of
+\(k_0,\ell_0\) divide \(F/4=ABCD_{\rm cell}\), and
+must belong to the indicated complementary cells.
+
+Consequently, if \(u=x/P,\ v=y/P\), then
+\[
+\frac{v-u}{2}=\ell_0^2\,\frac{AD_{\rm cell}}{\ell_0},
+\qquad
+\frac{v+u}{2}=k_0^2\,\frac{BC}{k_0}.
+\tag{18.2}
+\]
+The two halves are coprime and their product is \(hF/4\).
+Thus every prime-power block of the small quotient
+is embedded completely, with doubled exponent, in
+one of the reduced halves. This refines the exact
+gluing description but introduces no uniform
+contradiction: \(h\mid F\) already allows such
+factor assignments in the absence of the square
+and size conditions.
+
+## 19. Proof audit, exact gap and next lemma
+
+The new results were checked symbolically against the following
+failure modes (self-review; no new independent AI or human review
+is claimed for Sections 13–19).
+
+* In rational separation, \(e\) and \(J\) can be negative.
+  The derivative bound is on the whole interval
+  \([-e^2/2,e^2/2]\); exact equality of the rational
+  approximant is handled separately by (14.3). The
+  rational-root argument and \(P>11b^3\) are essential.
+* The squarefree kernel \(D\), the residual quotient \(h\)
+  and the total square factor \(L=q_0P\) are different.
+  Removing all square factors works at the ramified prime
+  too, since the unique prime above a rational prime
+  dividing \(t-\alpha\) has degree one. The norm
+  factorization is not merely a support argument.
+* The twist counting uses a rank bound for *rational* points,
+  including those with denominators; their even valuations
+  outside \(D\) are proved. In (16.3) at least one
+  residue degree is odd even with ramification.
+  The no-rational-2-torsion hypothesis follows from
+  irreducibility. The pointwise theorem is used on the
+  stated affine model, not on an unspecified minimal model.
+* The polynomial discriminant and elliptic discriminant
+  differ by 16. The former enters (16.8) and (16.10),
+  the latter enters (16.4). No uniform point-count
+  bound is obtained by assuming a bounded rank.
+* No estimate of the height of \(D\) alone bounds every
+  factorial index by a constant, since \(D\) varies.
+  Neither (16.6) nor (16.7) excludes every candidate.
+* Formula (17.8) requires \(P^2\mid F+1\) first.
+  The boundary classes in (17.3) are not discarded as
+  impossible. Their full local condition involves all
+  higher valuations. Haar measure of allowed formal
+  lifts is not used as a probabilistic heuristic or a
+  distribution claim for \(n!\).
+* The two first-order Wilson tests at length difference
+  three are dependent via the cubic congruence.
+  Treating them as independent would overstate the
+  strength of the obstruction.
+
+**First gap remains:** prove that the scalar collision and
+the actual factorial residue are incompatible. The original
+sufficient lemma in Section 9 remains unproved. The sharper
+local target below is logically weaker and may succeed
+even if that sufficient lemma fails.
+
+**Next lemma (unproved).** For every \(n\ge8\) and prime
+\(P>n+3\) satisfying \(f(n+2)=hP^2\), either (17.7)
+fails, or the actual \(Q=(n!+1)/P^2\) fails the
+local square condition (17.5).
+In the nonboundary classes it suffices to prove that
+at least one of the Legendre symbols of \(Q,Q-h\)
+computed by (17.8) equals \(-1\); the boundary classes
+require the exact valuation tests of Section 17.1.
+
+This target is still sufficient rather than necessary
+for excluding a noncoprime Brown pair: a pair may pass
+all tests at its collision prime but fail to be a global
+square. It is not asserted that every candidate fails
+this local test. The conditional mathematical opportunity
+is to relate the normalized squarefree-kernel equations
+(15.1), including both small nonconstant coefficients,
+to the absolute complementary factorial values in
+(17.7)–(17.8). No identity making that relation
+uniform has been established. In particular one cannot
+use the ratio of adjacent tests again, as Section 17.2
+shows that doing so recovers only the cubic condition.
+
+Even proving this local target would leave the coprime
+distance-three case, other gaps, and an isolated fourth
+Brown index open. None of the present deductions excludes
+a new individual index, proves the conjecture, or improves
+the existing global Brown-index count.
+
+### Additional verified references
+
+[4] J. E. Cremona, T. A. Fisher, C. O'Neil, D. Simon,
+M. Stoll, “Explicit n-descent on elliptic curves III.
+Algorithms,” *Mathematics of Computation* 84 (2015),
+895–922. [DOI](https://doi.org/10.1090/S0025-5718-2014-02858-5).
+[Author preprint](https://mathe2.uni-bayreuth.de/stoll/papers/Explicit-Descent-III.pdf),
+Sections 1 and 3, especially preprint printed p.18.
+The classical descent background was opened; the proof
+of the map used here was also supplied above.
+
+[5] Levent Alpöge and Wei Ho, “The second moment of the
+number of integral points on elliptic curves is bounded,”
+[arXiv:1807.03761v3](https://arxiv.org/pdf/1807.03761),
+Theorem 1.1, printed p.1. The full theorem statement
+was opened and visually checked. Only the pointwise
+integral-point bound is imported, not a family moment
+or Selmer distribution result.
+
+[6] L. Hajdu and T. Herendi, “Explicit bounds for the
+solutions of elliptic equations with rational coefficients,”
+*Journal of Symbolic Computation* 25 (1998), 361–366.
+[Author-hosted article](https://math.unideb.hu/sites/default/files/inline-files/ellracuj.pdf),
+Theorem 1, preprint printed p.2. Its constants and the
+discriminant convention were opened and visually checked.
+The application (16.8)–(16.9) uses the general integral
+height bound, not any numerical solution procedure.
+
+[7] Yann Bugeaud, “On the size of integer solutions of
+elliptic equations,” *Bulletin of the Australian
+Mathematical Society* 57 (1998), 199–206.
+[DOI](https://doi.org/10.1017/S0004972700031592),
+Section 2, Corollary 1, printed p.201.
+The corollary and the height convention on the same
+page were opened and visually checked.
+
+The earlier references [1]–[3] remain unchanged.
+All new claims are pending external review. The remote
+tip, single changed path and live reservations are checked
+again at handoff in the conversation.
+
