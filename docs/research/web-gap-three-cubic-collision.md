@@ -60,6 +60,16 @@ checks. The proposed branch and file were absent before creation. The
 reservation was immediately committed remotely, its branch tip verified,
 and reservations checked again. No competing scope or open PR was found.
 
+At the terminal reservation check, two later branches had appeared:
+research/web-R3.83 at b5d89c12781f51924e7951c2d7b1f5ac97752bff
+(mixed factorial-prefix fibers), and
+research/web-higher-intersection-determinants at
+019f405a6a31581e0581d1933410193829e61c80
+(higher intersections of prime-power assignments at several indices).
+Their reservation manuscripts were read. Both explicitly acknowledge
+this earlier reservation and retain distinct scopes. Open PR and issue
+lists remained empty; main was unchanged.
+
 The local labels GTC.1–GTC.8 below are not new entries in claims.sql.
 
 ## 1. Statements and the exact scope of the improvement
