@@ -773,3 +773,472 @@ E2.12 reservation or open PR. The GitHub comparison showed exactly one
 changed path, this manuscript, and a complete read-back matched its
 submitted text. Final tip and commit-trailer verification accompany
 delivery. No merge, deletion or force-push was performed.
+
+
+---
+
+## 9. Continuation: complex conjugation and exact factorial inputs
+
+**13 December 2026; GPT-6.2 (commit model identifier gpt-6.2-sol-web).**
+New written AI deductions pending independent review. The original
+Sections 1–8 and their provenance are retained. This continuation does
+not use Lean, research code, experiments or counterexample searches.
+The main new unconditional result is a real-root obstruction, not a
+claim of a new general polynomial-factorial theorem. The quantitative
+results explicitly assume the stated Dedekind GRH; the final all-index
+cubic corollary additionally uses the existing published finite result P2.1.
+
+### 9.1. Simple roots, complex conjugation, and a terminal prime
+(local label E2.12-W8; unconditional)
+
+Let G(T) be a nonconstant rational polynomial, factored as
+\[
+G(T)=c\prod_{i=1}^u f_i(T)^{m_i},\qquad
+c=a/b\in\mathbb Q^\times,\quad a\ne0,\ b>0,
+\]
+where the f_i are distinct primitive irreducible integer polynomials and
+the m_i are positive integers. Define
+\[
+S(T)=\prod_{m_i=1}f_i(T).
+\]
+Thus the zeros of S are exactly the simple complex zeros of G.
+If there are no simple zeros, S=1. All assertions here concern
+actual multiplicities over characteristic zero.
+
+**Theorem.** If S has no real zero, there are only finitely many
+pairs of integers (n,t) with n positive and G(t)=n!.
+In particular, a fixed rational polynomial P(T) for which neither
+P(T) nor P(T)-1 has a simple real zero can satisfy
+4P(t)(P(t)-1)=n! at only finitely many positive indices n.
+
+**Proof.** At p in (n/2,n], v_p(n!)=1 (for n>=2).
+If p does not divide ab, integer t and the exact equation force some
+factor f_i(t) of multiplicity one to vanish modulo p. All valuations
+of the integer factors are nonnegative, and a contribution from a
+factor of multiplicity at least two would already exceed one.
+In particular S(t)=0 modulo p. If S=1, Bertrand's postulate
+supplies such a prime for all sufficiently large n, a contradiction.
+
+Otherwise write s=deg S and let l be its nonzero leading coefficient.
+The monic integer polynomial
+\[
+g(Y)=l^{s-1}S(Y/l)
+\]
+is squarefree; its roots are l times the roots of S. Let K be its
+splitting field in C, D=[K:Q], and Delta=|disc(g)|>0.
+For a prime p not dividing l Delta, a root of S modulo p is equivalent
+to a root of g modulo p (change Y=lt). The latter exists exactly if
+Frobenius fixes a root of g: the roots reduce distinctly at a place
+over p, and the Frobenius acts on the reductions by p-th powers.
+The splitting field is unramified outside Delta, since simple roots
+of a monic polynomial modulo such a prime lift in a finite unramified
+extension. These arguments also follow from [S5], Fact 2.1.
+
+Complex conjugation kappa belongs to Gal(K/Q) and fixes none of the
+roots, by the hypothesis that S has no real zeros. Every member
+of its conjugacy class C is likewise fixed-point-free on the roots.
+By the natural-density Chebotarev theorem [S5, Theorem 3.1], the
+primes with that class have counting function asymptotic to
+(|C|/D)x/log x. Thus their count in (n/2,n] is asymptotic to
+(|C|/D)n/(2 log n), which tends to infinity. After deleting the finitely
+many primes dividing ab l Delta, at least one such prime exists for
+every sufficiently large n. It has no root of S, contradicting the
+valuation-one requirement.
+
+For fixed n a nonconstant polynomial equation has finitely many
+integer roots, so the conclusion is finiteness of pairs. For the
+specialization G=4P(P-1), the factors P and P-1 are coprime, so its
+simple roots are exactly their simple roots. This proves the theorem.
+
+More generally the same proof works if the Galois group of S has
+*any* element fixing no root, even when S has real zeros. In particular,
+an infinite factorial family requires every element of the Galois
+group to fix a simple root. This is a restriction on the simple
+part, not merely on the radical of G. A rational simple root makes
+this particular obstruction unavailable, but is not sufficient for
+the factorial equation. The general Frobenius-root approach to
+polynomial-factorial equations has precedent in Berend–Harmse
+[existing L13]; no priority claim is made.
+
+For fixed G the integer-input theorem also holds with rational t:
+clear the denominators of G to get an integer polynomial F, and
+write F(t)=b_0 n! with fixed b_0. The rational root theorem
+shows that the reduced denominator of t divides the fixed leading
+coefficient of F. Delete those finitely many primes as well; at every
+remaining prime t is p-integral, and the preceding proof applies.
+
+### 9.2. Full fixed-model exclusion for the preceding construction
+(E2.12-W9; unconditional finiteness)
+
+For every fixed odd r>=3, retain A_r and P_r=A_r^r from Section 3.
+The derivative A_r' is nonnegative on R, and is positive except at 1.
+Consequently A_r is strictly increasing, A_r(0)=0 and A_r(1)=1.
+The only real zero of P_r is 0, with multiplicity r; the only real
+zero of P_r-1 is 1, also of multiplicity r. All simple zeros of
+P_r(P_r-1) are therefore nonreal (they are the zeros of V_r).
+By Section 9.1,
+\[
+4P_r(t)(P_r(t)-1)=n!,\qquad t\in\mathbb Q,
+\]
+has only finitely many solutions for each fixed r.
+In particular this excludes the entire fixed polynomial model
+at all sufficiently large n, **not just the Hensel sequences of
+Section 5**. It does not require the weighted equidistribution of
+factorial valuations (A7.5/B8.23), nor abc, nor GRH. The onset
+from this qualitative argument is not numerical and can depend on r.
+It does not exclude every solution with an arbitrary r-th-power
+neighbor, let alone all Brown roots.
+
+### 9.3. A quantitative height cost for varying polynomial models
+(E2.12-W10; explicitly conditional on Dedekind GRH)
+
+Retain the notation of Section 9.1 with S nonconstant, no real
+zeros, and t an integer. Set B=|ab l| Delta and
+\[
+E_K(z)=\left(\frac{z}{2\pi}+2\right)\log|\operatorname{disc}K|
+       +\left(\frac{z^2}{8\pi}+2\right)D .
+\]
+Assume GRH for the Dedekind zeta function(s) required by
+Grenié–Molteni's Chebotarev theorem in K/Q (in particular, GRH
+for zeta_K; the full Dedekind GRH is sufficient). Then at any
+solution with n>=2,
+\[
+\boxed{\frac n2\ \le\
+2\sqrt n\,E_K(\log n)+D\sqrt n\log n+D\log B.}       \tag{24}
+\]
+
+**Proof.** Use the unramified prime-power function psi_C of
+Grenié–Molteni [S6, p. 2, Theorem 1.1, eq. (1.5)]:
+\[
+\left|\frac D{|C|}\psi_C(x)-x\right|
+ \le \sqrt x\,E_K(\log x)\qquad(x\ge1).
+\]
+Subtract the bounds at x=n and x=n/2 and use that E_K(z) is
+nondecreasing for z>=0. The normalized difference is at least
+n/2-2 sqrt(n) E_K(log n).
+If G(t)=n!, every prime in the interval with class C must divide B,
+by Section 9.1. Their total logarithmic weight is at most log B.
+All contributions of prime powers with exponent >=2, even counting
+all such powers <=n rather than just those in the interval,
+sum to at most sqrt(n) log n: the bases are at most sqrt(n),
+and each contributes at most log n. Multiplication by D/|C|<=D
+gives the upper bound on the same difference. Rearrange to get (24).
+The subtraction of bad-prime and higher-power contributions is
+essential: a bound for psi_C alone is not a prime witness. □
+
+**Uniform version.** Fix s>=2 and allow G and S to vary with n,
+still with deg S=s and S without real zeros. Let H>=2 bound
+|a|, b and all absolute integer coefficients of S. Under the
+same Dedekind GRH hypotheses for the varying K, there are constants
+c_s>0 and n_s, depending only on s, such that any solution with
+integer t and n>=n_s must satisfy
+\[
+\boxed{\log H\ge c_s\,\frac{\sqrt n}{\log n}.}        \tag{25}
+\]
+The other factors and multiplicities of G need not have bounded
+degree or coefficient height. Only its rational constant and simple
+part enter this statement.
+
+Here are the uniform field bounds. The coefficients of the monic g
+other than its leading coefficient have absolute value at most H^s.
+Every root has absolute value at most 1+H^s by the elementary
+Cauchy root bound. Thus
+\[
+\Delta\le (4H^s)^{s(s-1)},\quad
+\log B=O_s(\log H),\quad D\le s!.
+\]
+Furthermore, for a finite Galois field K of degree D ramified only
+at primes dividing Delta,
+\[
+\log|\operatorname{disc}K|
+ \le D\bigl(\log\operatorname{rad}(\Delta)+\log D\bigr).
+                                                            \tag{26}
+\]
+For completeness, at a ramified p the completion has ramification
+index e dividing D. Over its maximal unramified subfield it is
+totally ramified, generated by a uniformizer with Eisenstein minimal
+polynomial of degree e; its ring of integers is generated by this
+uniformizer. The different is generated by the derivative at the
+uniformizer. The nonzero derivative terms with indices i=1,...,e
+have valuations congruent to i-1 modulo e and hence cannot cancel
+at the minimum. The leading term alone gives the upper bound
+e-1+e v_p(e) on the different exponent (uniformizer valuation
+normalized to one). The standard norm formula for the different,
+with D/e multiplying this exponent in a Galois extension, gives
+v_p(|disc K|)<=D(1-1/e+v_p(e))<=D(1+v_p(D)).
+The unramified part has trivial different. Sum over p|Delta.
+This proves (26). It is a coarse bound, and does not require a
+computation of the Galois group or of the field discriminant.
+
+It follows that log|disc K|=O_s(log H). On inserting these bounds
+in (24), the right side is
+\[
+O_s\bigl(\sqrt n\,\log n\log H+
+\sqrt n(\log n)^2+\log H\bigr).
+\]
+For large n the middle term is o(n) uniformly at fixed s and
+sqrt(n) log n>=1. Absorb the middle term into n/4 and combine
+the first and last terms. This proves (25).
+
+Consequently, in bounded simple degree, even polynomial
+parametrizations that change with n cannot use subcritical
+coefficient heights log H=o(sqrt(n)/log n) and have only nonreal
+simple zeros along an unbounded family of factorial solutions.
+This is an obstruction to a method of representing the unknown root;
+it is not an intrinsic bound on all possible Brown roots, since
+G(T)=4T(T-1) itself has real simple roots.
+
+### 9.4. Explicit cubic model: a quartic field suffices
+(E2.12-W11; GRH-conditional cutoff, then P2.1-dependent corollary)
+
+Keep
+\[
+A(T)=(2T^7-7T^4+14T)/9,\qquad P_3=A^3.
+\]
+We prove that, under the Dedekind GRH hypothesis for the fixed field
+defined below, no rational t can satisfy
+\[
+4A(t)^3(A(t)^3-1)=n!\qquad(n\ge 2^{28}).            \tag{27}
+\]
+This specializes Section 9.1 more efficiently than using the full
+degree-12 residual polynomial Q(T^3).
+
+**Algebraic reduction.** Put
+\[
+J(T)=2T^4+6T^3+12T^2+13T+9.
+\]
+Direct polynomial division gives
+\[
+9(A(T)-1)=(T-1)^3J(T).
+\]
+The only real root of A-1 is 1 and its multiplicity is exactly
+three, so J has no real root. It is squarefree by the derivative
+calculation for A in Section 3. If (27) holds with rational t,
+then (2A(t)^3-1)^2=n!+1. A rational whose square is an integer
+is integral. For n>=2 this integer square root is odd; hence
+A(t)^3 is an integer, and the rational A(t) is itself an integer.
+The rational root theorem applied to
+2T^7-7T^4+14T-9A(t) now shows that the denominator of t divides 2.
+
+Let g(Y)=128 J((Y-3)/4), so
+\[
+g(Y)=Y^4+42Y^2+56Y+525.
+\]
+Let K be the compositum of the splitting field of g with
+Q(zeta_3). It is Galois over Q, of degree D<=4!*2=48.
+For complex conjugation kappa in Gal(K/Q), every member of its class
+C acts on the four roots of g without fixed points, and nontrivially
+on zeta_3. At every unramified prime p not dividing 2 disc(g) 3,
+that class therefore implies p=2 mod 3 and J has no root modulo p.
+
+Such a prime in (n/2,n], p>7, contradicts (27). Indeed A(t) and
+t are p-integral. If p|A(t), the valuation on the left is >=3.
+Otherwise divisibility of the left requires A(t)^3=1 modulo p,
+hence A(t)=1 modulo p since cubing on F_p^* is bijective.
+The displayed factorization of A-1, and absence of roots of J,
+force t=1 modulo p and valuation of A-1 at least three.
+Either case contradicts v_p(n!)=1.
+
+**Discriminant by exact algebra, without computing a splitting field.**
+For each root alpha of J we have
+\[
+J'(\alpha)=14(\alpha^2+\alpha+1)^2/(\alpha-1),
+\]
+obtained by differentiating the factorization of A-1 and using
+9A'=14(T^3-1)^2. The products over the four roots are
+\[
+\prod(\alpha-1)=J(1)/2=21,\quad
+\prod(\alpha^2+\alpha+1)=9/4 .
+\]
+For the second equality use the resultant with T^2+T+1:
+J(zeta_3)=-3zeta_3^2 and its conjugate multiply to 9; divide
+by the leading coefficient 2 squared. The discriminant formula for
+a quartic of leading coefficient 2 gives
+\[
+\operatorname{disc}J=2^2\prod J'(\alpha)
+ =2^2\,3^3\,7^3.
+\]
+The roots of g are 4alpha+3, so
+\[
+\operatorname{disc}g=4^{12}\operatorname{disc}J/2^6
+=2^{20}3^3 7^3.
+\]
+Thus K is unramified outside 2,3,7. Apply the proof of (26) directly
+with this three-prime set, which also contains the ramification of
+Q(zeta_3):
+\[
+\log|\operatorname{disc}K|
+\le D\log(42D)<8D\le384.
+\]
+The strict inequality uses 42*48=2016<exp(8), for example
+exp(1)>8/3 by its positive Taylor series.
+
+**Effective terminal prime under GRH.** Assume GRH for K as in
+Section 9.3 and apply [S6, Theorem 1.1, eq. (1.5)] to C.
+For n>=2^28 all primes in the interval are above 7.
+If there were no class-C prime there, the same difference argument
+as in Section 9.3, now with no bad-prime cost in this interval,
+would require
+\[
+\frac{\sqrt n}{2}\le 2E_K(\log n)+48\log n.
+\]
+Using pi>3, D<=48 and log|disc K|<=384, with z=log n,
+the right side is at most
+\[
+2[384(z/6+2)+48(z^2/24+2)]+48z
+=4z^2+176z+1728.
+\]
+At n=2^28, z<20 by log 2<7/10, so this is less than 6848,
+while sqrt(n)/2=8192. For z>=28 log 2>14 the ratio of this
+positive quadratic to exp(z/2) is strictly decreasing:
+its logarithmic derivative is at most 2/z-1/2<0.
+Hence the inequality fails throughout n>=2^28. The class-C
+terminal prime exists, contradicting (27). □
+
+**Corollary (separate finite premise).** Under the preceding
+Dedekind GRH and the published initial classification P2.1
+(Berndt–Galway, through 10^9), the cubic polynomial image contains
+no normalized upper Brown neighbor at any positive index.
+Indeed 2^28<10^9; in the remaining finite prefix P2.1 permits
+only n=4,5,7 with upper neighbors 3,6,36, none a cube.
+A rational cube equal to an integer has integral cube root.
+No new finite search has been performed, and this corollary
+does not classify arbitrary cubic upper neighbors: A(t)^3 is
+a particular subset of cubes. For the assertion h>=2 the
+cases n<4 have n!/4<2 and cannot equal h(h-1).
+The previous search evidence is not an assumption of GRH.
+The mathematical tail theorem (27) uses no finite search premise.
+
+### 9.5. A real-tree barrier to the proposed unbounded-degree lemma
+(E2.12-W12; unconditional structural restriction)
+
+For a real nonconstant polynomial P with every finite local degree
+odd and all finite critical values in {0,1}, the derivative does
+not change sign on the real line. Hence P is strictly monotone
+and has odd degree, and both 0 and 1 have a unique real preimage.
+If deg P>1, **at least one of these two real preimages is critical.**
+
+Proof. The inverse image of [0,1] is the Shabat tree. Here is also
+an elementary justification of the connectedness being used:
+over the open interval there are deg P disjoint inverse-image
+edges, since no critical value lies inside. Their endpoints are
+the distinct zeros of P and P-1. All finite ramification is over
+these fibers, so subtracting the sum of local degrees minus one
+(=deg P-1, by the degree of P') from 2 deg P gives deg P+1
+vertices. The embedded graph has no cycle: a cycle would enclose
+a bounded region on whose boundary Im P vanishes; by the maximum
+principle Im P would vanish in the region, impossible for a
+nonconstant holomorphic polynomial. With deg P edges and
+deg P+1 vertices, the resulting forest is connected.
+The segment of the real axis between the two unique real
+preimages is one entire edge, whose interior contains no vertex.
+If both endpoints were regular they would be leaves of the
+graph. That edge would then be a connected component by itself,
+so the whole graph would have one edge, contrary to deg P>1. □
+
+In particular, composing two real polynomials whose finite
+critical values lie in {0,1} and whose local degrees lie in
+{1,r}, with odd r>=3, cannot preserve this passport if the inner
+polynomial actually has *both* critical values and the outer
+degree exceeds one. To preserve local degree r at each critical
+point of the inner polynomial, the outer map must be unramified
+at both its real input values 0,1 and take both to {0,1}.
+Strict monotonicity makes the images distinct. This contradicts
+the preceding lemma. The same obstruction holds after real
+affine changes of the two distinct inner critical values.
+It does not rule out composition with nonreal critical values,
+a one-critical-value inner polynomial, or indecomposable maps.
+It explains why straightforward real Shabat composition cannot
+establish the unbounded-degree conjecture of Section 7.4.
+No general bound on the degree of rational dessins is asserted.
+
+### 9.6. Proof audit, references, and next gap
+
+- The prime in (n/2,n] must have factorial valuation one. This
+  is an exact pointwise requirement, not a density argument over
+  different indices. Natural density plus the prime number theorem
+  gives a witness in every sufficiently large dyadic interval
+  for a *fixed* field. It alone supplies no numerical onset.
+- The GRH calculation keeps the normalization D/|C| and removes
+  higher prime powers and bad primes. The explicit bound for the
+  cubic field does not require knowing its exact Galois group.
+- The fixed-root obstruction only concerns simple factors. At a
+  multiple root of G the valuation may be compatible with an
+  integer factorial exponent >=2, which is why the terminal
+  interval is necessary.
+- The cubic proof works for rational t because integrality of
+  A(t) forces its denominator to divide 2. The general uniform
+  height statement uses integer t; it does not silently allow
+  arbitrary rational denominators in a varying family.
+- The earlier coefficient 21/11 is unchanged. The result
+  advances the factorial-specific obstruction and proves a
+  composition limitation, not a stronger broad lower coefficient.
+- Existing general multiplicity-capacity results of Berend–Harmse
+  (L13, Section 5), and Ma Yicen's research draft (L27, Theorems
+  1.1 and 6.1) already study allocation of factorial valuations
+  to polynomial factors. They were inspected for overlap; their
+  analytic mass laws are not used as hypotheses here.
+- The new GRH results use only the fixed-field Chebotarev theorem,
+  not the December announcement or ordinary abc. The relevant
+  GRH condition is stated explicitly; no proof of it is claimed.
+- No independent reviewer or formal checker was available for
+  this continuation. The derivations have undergone a written
+  self-audit, not the independent AI audits of the earlier turn.
+
+**[S5]** Hendrik Lenstra, *The Chebotarev Density Theorem*, author
+lecture notes, Fact 2.1 and Theorem 3.1, p. 3:
+https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf .
+The relevant text and rendered page were inspected. Used for the
+root/Frobenius criterion and natural density (not just infinitude).
+
+**[S6]** Loïc Grenié and Giuseppe Molteni, *An explicit Chebotarev
+density theorem under GRH*, J. Number Theory 200 (2019), 441–485,
+DOI https://doi.org/10.1016/j.jnt.2018.12.005 .
+Author preprint v3 https://arxiv.org/pdf/1709.07609 :
+definition of unramified psi_C on p. 1 and Theorem 1.1,
+equation (1.5), rendered p. 2 inspected. Used with base Q and
+absolute field discriminant, not polynomial discriminant.
+The theorem assumes Dedekind GRH. The interval subtractions and
+bounds (24), (25), (27) are our deductions.
+
+**[S7]** Daniel Berend and Jørgen E. Harmse, *On polynomial-factorial
+diophantine equations*, Trans. AMS 358 (2006), 1741–1779,
+https://doi.org/10.1090/S0002-9947-05-03780-3 .
+Section 5.4 and Conjecture 5.1 reviewed in the accessible article
+text and p. 1758 rendered page; context only.
+
+**[S8]** Ma Yicen, *Weighted equidistribution of factorial prime
+valuations in fixed power bands*, arXiv:2609.37460v1,
+https://arxiv.org/html/2609.37460v1 . Theorems 1.1 and 6.1
+and draft status read; no reliance on its unreviewed proof.
+
+**[S9]** Berndt–Galway, *On the Brocard–Ramanujan Diophantine
+equation n!+1=m^2*, Ramanujan J. 4 (2000), 41–42,
+https://doi.org/10.1023/A:1009873805276 .
+For the optional all-index corollary only, inherit project P2.1
+(see ai/P.md, L05 source-read record). This turn checked the
+publication metadata and the secondary confirmation in D. Marques,
+*The Fibonacci version of the Brocard–Ramanujan Diophantine
+equation*, Portugal. Math. 68 (2011), 185–189,
+https://doi.org/10.4171/PM/1887 ; the published finite computation
+was not reproduced and the original full text not reread this turn.
+
+**Next mathematical lemma toward Brocard.** Find a structural
+constraint forcing a hypothetical new upper neighbor into a
+polynomial image with no real simple roots, with a bounded
+simple degree and controlled coefficient height, or find an
+obstruction to the remaining images with real simple roots.
+Neither follows from the present results. The broad height question
+(23) and the full classification remain open. The trivial
+representation P(T)=T illustrates why restricting a chosen
+parametrization is not a restriction on all Brown indices.
+
+**Coordination for this continuation.** Rechecked live main, branch
+tips, the existing manuscript and open PR/issue lists. At entry,
+all prior tips matched the previous verification. Before writing,
+the new research/web-A6.109 reservation appeared; its manuscript
+concerns continued-fraction periods of sqrt(sf(n!)), explicitly
+disjoint from E2.12 and the Wilson branch. The base main remained
+5cd33a380926705e083a3addbebe7515b05ac389. Only the existing
+web-E2.12 manuscript is edited; no new branch is created. Final
+remote tip and changed-path verification accompany delivery.
