@@ -2049,3 +2049,880 @@ claims.sql are left for the integrator. The new results
 remain AI proof candidates pending independent review.
 The remote tip, file comparison and commit trailers will
 be checked at delivery in the conversation handoff.
+
+
+---
+
+## 20. Final continuation: the sparse terminal-quotient spectrum (MP.8--10)
+
+**AI-authored deductions, pending independent review.**
+13 December 2026. Same branch, continuing 3490fbfec73ff29a1e25cd335715486c1426b535.
+Model tag gpt-6.2-sol-web. No numerical enumeration, code, Lean, or
+counterexample searches. This closes the reserved investigation
+as a research handoff, not as a proof of the Brocard conjecture.
+
+The bound (17.11) was deliberately stronger than needed.
+The following exact digit criterion replaces that sufficient
+power bound by an equivalent pointwise target. We also retain
+the modulus from the entire largest-offset gap in the signed
+Wilson calculation; this permits additional factorial-lag
+levels for almost all anchors, even relative to prime-eligible
+anchors. These are different advances: the former identifies
+the exact Brown-height obstruction, and the latter extends
+the short-fiber theorem. Neither is an all-index exclusion.
+
+### 20.1 Quantization and isolation of a large terminal digit (MP.8)
+
+Let U be an integer with at least two distinct prime divisors.
+Use proper complementary unitary splits U=AB as in Section 17.
+Write Lambda(U) for the set of last canonical continued-fraction
+quotients of A/B over all those splits; thus L(U)=max Lambda(U).
+For J>=1 real define
+\[
+ g_U(J)=\frac{\sqrt{1+4UJ}-1}{2J},
+ \qquad \lambda_U(J)=\lfloor g_U(J)\rfloor .
+\tag{20.1}
+\]
+The function g_U is strictly decreasing: it is the positive
+solution of J g_U(J)^2+g_U(J)=U.
+
+For each unordered proper split choose the even-index orientation
+of Section 17, with penultimate convergent p/q, smaller positive
+root x=Aq, and J=x(x+1)/U=pq. Its terminal digit is exactly
+lambda_U(J), by (17.8). In particular every actual digit comes
+from a positive integer multiplier J. Not every such integer
+is attained.
+
+**Theorem.** If an actual terminal digit lambda satisfies
+\[
+                         \lambda^3\ge3U,
+\tag{20.2}
+\]
+then its multiplier, its smaller root, and its unordered proper
+split are uniquely determined. In fact
+\[
+                   \boxed{J=\lfloor U/\lambda^2\rfloor.}
+\tag{20.3}
+\]
+For the multiplier recovered in this way the two possible ordered
+splits are reciprocals of one another.
+
+**Proof.** Put y=x+1. Since lambda=floor(U/y),
+\[
+ U/(\lambda+1)<y\le U/\lambda,\qquad J=y(y-1)/U.
+\]
+Here y>=2, lambda<=U/2, and U>=6, so the function y(y-1)
+is strictly increasing on the entire bounding interval. Hence
+\[
+ \frac{U}{(\lambda+1)^2}-\frac1{\lambda+1}
+      <J\le \frac{U}{\lambda^2}-\frac1{\lambda}.
+\]
+Consequently
+\[
+ 0<\frac{U}{\lambda^2}-J
+   <\frac{U(2\lambda+1)}{\lambda^2(\lambda+1)^2}
+       +\frac1{\lambda+1}
+   <\frac{2U}{\lambda^3}+\frac1{\lambda+1}
+   \le1 ,
+\]
+using (20.2) and lambda>=2. This proves (20.3).
+A given J fixes the unique positive real solution of
+x(x+1)=UJ; if the digit is attained, that solution is an integer.
+Coprimality of x and x+1 fixes the allocation of every full
+prime-power block of U. This fixes the unordered split. QED.
+
+Thus the extreme terminal-digit spectrum has no repetitions
+apart from reciprocal orientation. It does not require an
+estimate of the number of typical split ratios.
+
+A useful separation estimate for any two adjacent multipliers is
+\[
+ \begin{split}
+ g_U(J)-g_U(J+1)
+ &>\sqrt U\left(J^{-1/2}-(J+1)^{-1/2}\right)-\frac1{2J}\\
+ &\ge \frac{\sqrt U}{2(J+1)^{3/2}}-\frac1{2J},
+                         \qquad J\ge1.
+ \end{split}
+\tag{20.4}
+\]
+The first inequality uses
+sqrt(U/J)-1/(2J)<g_U(J)<sqrt(U/J);
+the second is the integral of (1/2)t^(-3/2) from J to J+1.
+Taking floors costs strictly less than one in their difference.
+In particular if Q is a positive integer with
+\[
+                         U\ge9(Q+1)^3,
+\tag{20.5}
+\]
+the integers lambda_U(1),...,lambda_U(Q+1) strictly decrease.
+Monotonicity for the remaining multipliers then gives
+\[
+ \boxed{J\ne Q\quad\Longrightarrow\quad
+ |\lambda_U(J)-\lambda_U(Q)|
+       >\frac{\sqrt U}{2(Q+1)^{3/2}}-\frac32}
+                         \qquad(J\in\mathbb N,\ J\ge1).
+\tag{20.6}
+\]
+For J<Q use the adjacent pair Q-1,Q, and for J>Q use Q,Q+1.
+There is no lower adjacent multiplier when Q=1.
+The strict right side is nonnegative under (20.5).
+We do not assert optimality of the constants 3 or 9.
+
+### 20.2 Exact single-digit test at an earlier modulus (MP.9)
+
+**Theorem.** Let U have at least two distinct prime divisors,
+Q>=1 be integral, and assume (20.5). Then
+\[
+             \boxed{UQ=x(x+1)\text{ for some }x\ge1
+                      \iff \lambda_U(Q)\in\Lambda(U).}
+\tag{20.7}
+\]
+Neither coprimality of U,Q nor A,B>2Q is needed for this
+particular theorem. If the digit occurs, exactly one unordered
+proper unitary split of U attains it.
+
+**Proof.** If UQ is pronic, its positive root x satisfies
+x+1<sqrt(UQ)+1<U/2. The last inequality follows from (20.5),
+which in particular implies U>=16Q and U>4. The split of U
+between x and x+1 is proper: assigning all of U to one of
+these integers would contradict that height. It is the smaller
+root associated with its unordered split. Section 17 identifies
+its digit as lambda_U(Q). Conversely an actual split with that
+digit gives a positive integer multiplier J. By (20.4)--(20.6),
+lambda_U(J)=lambda_U(Q) forces J=Q, and the split's smaller
+root is therefore a positive root of UQ=x(x+1). The proof also
+gives uniqueness since x determines the split. QED.
+
+For a fixed U and target Q, this is an equality test against
+one specified integer, not a bound on the maximum digit.
+In particular a larger actual digit, coming from a multiplier
+J<Q, is not evidence that Q is attained. Controlling the
+maximum L(U) is sufficient but not necessary for excluding Q.
+
+The exact transfer law follows at once, with its full quantifiers.
+Let U_1 have at least two distinct prime factors, H>=1 integral,
+U_1>=9(H+1)^3, U_2=R U_1 with R>=1 integral, and let
+1<=J<=H, R dividing J. Then
+\[
+ \lambda_{U_1}(J)\in\Lambda(U_1)
+ \quad\Longleftrightarrow\quad
+ \lambda_{U_2}(J/R)\in\Lambda(U_2).
+\tag{20.8}
+\]
+Both conditions are equivalent to the same pronic equation
+x(x+1)=J U_1=(J/R)U_2. This proof uses (20.7) at both
+levels; its size condition is inherited by U_2 and J/R.
+For nested factorial unitary cutoffs this supplies the exact
+spectral counterpart to the carry redundancy (16.3).
+It is not a source of independent probabilities.
+
+### 20.3 The exact Brown target is smaller than a power-bound target
+
+Return to M_n=n!/4 and let U_n be the product of complete
+blocks of M_n with primes <=n/2, Q_n=M_n/U_n. For all
+sufficiently large n there are at least two prime factors in U_n,
+and
+\[
+ \log Q_n=O(n),\qquad
+ \log U_n=n\log n+O(n).
+\]
+The elementary argument in Section 17.3 suffices. In particular
+U_n/(Q_n+1)^3 tends to infinity. Thus all sufficiently large
+indices are covered by (20.7), with the explicitly specified
+target
+\[
+ \boxed{\displaystyle
+ \ell_n=\left\lfloor
+       \frac{\sqrt{n!+1}-1}{2Q_n}\right\rfloor,\qquad
+ n\text{ Brown}\iff\ell_n\in\Lambda(U_n).}
+\tag{20.9}
+\]
+The width of the empty digit band around this target
+*for any different multiplier* is at least the positive
+lower bound in (20.6), of order sqrt(U_n)/(Q_n+1)^(3/2).
+Its logarithm is (1/2)n log n+O(n).
+The target digit need not occur. This is a separation of
+possible multiplier labels, not a proof that the target is
+arithmetically impossible.
+
+Using the classical PNT already imported in Section 7,
+\[
+ \log Q_n=\vartheta(n)-\vartheta(n/2)
+           =n/2+o(n),\qquad
+ \log\ell_n=\tfrac12\log U_n-\tfrac14 n+o(n).
+\tag{20.10}
+\]
+Here vartheta(x)=sum_(p<=x) log p; vartheta(x)~x follows
+from the PNT by partial summation. The floor and the -1
+in (20.9) have o(1) logarithmic effect at this scale.
+A sufficient uniform estimate, weaker than (17.11), is
+\[
+ \log L(U_n)\le \tfrac12\log U_n-(1/4+\epsilon)n
+       \quad\text{eventually, for a fixed }\epsilon>0.
+\tag{20.11}
+\]
+It would force L(U_n)<ell_n eventually.
+The saving in (20.11) is only exponential in n, whereas
+the fixed positive power saving of (17.11) is exponential
+in n log n. Neither estimate is proved here. More precisely
+the exact target is just the eventual nonoccurrence of ell_n
+in the discrete set Lambda(U_n), not either maximum bound.
+
+For comparison, ordinary integer abc would give the much
+stronger conditional estimate L(U_n)=U_n^o(1).
+Here is the explicit dependence, not a new unconditional claim.
+Assume that for every epsilon>0 there exists K_epsilon such
+that any coprime positive triple a+b=c obeys
+c<=K_epsilon rad(abc)^(1+epsilon).
+For a proper split's root x and J=x(x+1)/U, put R_U=rad(U).
+Applying this hypothesis to 1+x=x+1 gives
+\[
+ x+1\le K_\epsilon(R_U J)^{1+\epsilon}
+       =K_\epsilon(R_U x(x+1)/U)^{1+\epsilon}.
+\]
+Since x+1<=2x, rearrangement yields
+\[
+ x\ge c_\epsilon(U/R_U)^{(1+\epsilon)/(1+2\epsilon)},\qquad
+ L(U)\le C_\epsilon
+      U^{\epsilon/(1+2\epsilon)}
+      R_U^{(1+\epsilon)/(1+2\epsilon)} .
+\tag{20.12}
+\]
+The constants depend on the stated abc constants and epsilon.
+For U_n, log R_U=O(n)=o(log U_n), so arbitrarily small
+fixed epsilon gives the claimed conditional subpower bound.
+This is a Euclidean restatement of the ordinary-abc
+prefix obstruction (cf. R3.20); no effective value of
+K_epsilon or threshold is available from this argument.
+No conjectural input is used in (20.1)--(20.11).
+
+### 20.4 The exact second digit and the smooth part of the quotient (MP.10)
+
+The full penultimate product can also be read in reverse
+using one Euclidean division. Let U,Q obey (20.5), set
+lambda=lambda_U(Q), and note lambda>Q (e.g. by (20.1)).
+Define the integers
+\[
+  b=\lfloor U/\lambda\rfloor-Q\lambda,\qquad
+  c=U-\lambda\lfloor U/\lambda\rfloor .
+\tag{20.13}
+\]
+Then UQ is pronic if and only if
+\[
+   1\le b\le2Q-1,\quad b\text{ odd},\qquad b^2-4Qc=1.
+\tag{20.14}
+\]
+Indeed, at a root x, write x=Qlambda+r_0, 0<=r_0<Q.
+Equation (17.9) is
+\[
+ U=Q\lambda^2+(2r_0+1)\lambda+c_-,\qquad
+ c_-=\frac{r_0(r_0+1)}Q.
+\tag{20.15}
+\]
+The integer c_- is between 0 and Q-1, hence below lambda.
+Thus b=2r_0+1 and c=c_-, proving necessity.
+Conversely (20.14) gives r_0=(b-1)/2 in [0,Q) and
+c=r_0(r_0+1)/Q; substitution proves
+UQ=(Qlambda+r_0)(Qlambda+r_0+1).
+This is an exact coefficient test, algebraically equivalent
+to the square test; no computational complexity gain is
+claimed.
+
+At a root there are only 2^omega(Q) possible residues r_0
+because Q divides r_0(r_0+1); this includes Q=1.
+The corresponding allowed pairs (b,c) are distinct.
+This does not assume a distribution of the Euclidean remainder
+c of the actual U.
+
+There is a further useful restriction on the smooth part
+of this potentially enormous terminal quotient. Put
+\[
+ c_+=\frac{(Q-r_0)(Q-r_0-1)}Q=Q-2r_0-1+c_- .
+\]
+Evaluating (20.15) modulo lambda and modulo lambda+1 gives
+\[
+ \gcd(U,\lambda)=\gcd(c_-,\lambda),\qquad
+ \gcd(U,\lambda+1)=\gcd(c_+,\lambda+1).
+\tag{20.16}
+\]
+Both c_-,c_+ are integers in [0,Q-1]. In particular,
+\[
+ \lambda\mid U\iff r_0=0,\qquad
+ \lambda+1\mid U\iff r_0=Q-1.
+\tag{20.17}
+\]
+For Q=1 both endpoints coincide. The implication from
+divisibility uses lambda>Q, so that the corresponding small
+coefficient must be zero. The endpoint factors lambda
+or lambda+1 are unitary divisors of U: in the first case
+U=lambda(Qlambda+1), in the second case
+U=(lambda+1)(Q(lambda+1)-1).
+
+For an interior residue 0<r_0<Q-1, both coefficients are
+positive, and coprimality of lambda,lambda+1 gives
+\[
+ \boxed{\gcd(U,\lambda(\lambda+1))
+       \le c_-c_+\le Q^2/16.}
+\tag{20.18}
+\]
+The last inequality follows by multiplying
+r_0(Q-r_0)<=Q^2/4 and
+(r_0+1)(Q-r_0-1)<=Q^2/4 and dividing by Q^2.
+If gcd(U,lambda(lambda+1)) is larger than Q^2/16
+at a root, all omitted blocks must therefore lie on one
+side, and the exact endpoint factorization just given holds.
+When gcd(U,Q)=1, r_0=0 means that every block of Q divides
+x and r_0=Q-1 that every block divides x+1.
+No assertion that these endpoint splits are impossible is made.
+Equations (20.16)--(20.18) are necessary structural restrictions,
+not a uniform estimate on the gcd of the actual target quotient.
+
+## 21. The full largest-offset gap in signed Wilson transfer (MP.11)
+
+We now return to the notation of Section 13.1, with
+M=j!/4, F=(j-1)!, j=k+t+1<=2k, and an active signed
+half-difference or half-sum w with 0<xi=w/M<4/j.
+Assume the largest active offset d>=4. All new primes
+are odd and exceed k, so their offsets have the same parity.
+Let e be the second-largest active offset if present, and
+e=0 if the active set is a singleton. In particular e<=d-2.
+Set
+\[
+ G=\gcd(D,d!/e!),\qquad D=d!/4,\qquad p_*=j-d .
+\tag{21.1}
+\]
+Then
+\[
+                 \boxed{u p_*\equiv\sigma_*\pmod G,\quad
+                         \gcd(u,G)=1.}
+\tag{21.2}
+\]
+To prove this, start with the exact signed congruence (13.2)
+\[
+ \sum_{p\in{\cal T}}\sigma_p
+         \frac{d!}{(j-p)!}\frac{Q_T}{p}
+                  \equiv uQ_T\pmod D .
+\]
+Every nonmaximal term vanishes modulo G, by the definition
+of e. Every prime in Q_T exceeds k>d; hence Q_T/p_* is
+a unit modulo G. Cancel it. This proves (21.2).
+In particular it is the full modulus G, not just an odd
+divisor of d(d-1), which the carry must invert.
+
+For d>=6,
+\[
+                          d(d-1)\mid G,
+\tag{21.3}
+\]
+since (d-2)! is divisible by four. More generally, for an
+integer g>=2 with d-g>=4, if all other active offsets are
+at most d-g, then
+\[
+                          (d)_g=d!/(d-g)!\mid G .
+\tag{21.4}
+\]
+This applies in particular if no prime lies strictly between
+p_* and p_*+g. The exact congruence remains valid for a
+singleton active set. Moduli smaller than d! are important
+here; we do not cancel four in a ring in which it is not
+invertible.
+
+If |u|=1, put tau=u sigma_*. Equation (21.2) implies
+p_* congruent to tau modulo G, so every other active prime
+p_*+a (a>0) must satisfy
+\[
+                           \gcd(a+\tau,G)=1.
+\tag{21.5}
+\]
+Otherwise a prime factor of G would divide p_*+a; that
+factor is at most d<k, impossible for a new prime.
+
+### 21.1 A stricter pointwise triple obstruction
+
+Retain the wider thresholds of Section 14.
+For a high-offset oriented collision of type B with even
+d=t, Section 13.3 proved u=-1 and sigma_*=+1, so tau=-1.
+The terminal prime j-2 must be active.
+If d>=6 and the offset d-2 is not active, all nonmaximal
+offsets are <=d-4. The odd integer d-3>=3 divides G,
+and then p_* congruent to -1 modulo d-3 implies
+j-2=p_*+d-2 congruent to 0 modulo d-3, impossible.
+When d=4 the required terminal offset 2 is itself d-2.
+Thus every type B oriented collision requires the prime
+p_*+2 to be active.
+
+Also if 3 divides the even integer d>=6, (21.3) gives
+p_* congruent to -1 modulo 3, and j-2 is divisible by
+three. This is impossible. In particular the triple
+described in (14.2) must satisfy the stronger conditions
+\[
+ \boxed{\text{triple}\ \Longrightarrow\
+      p_*=k+1,\ p_*+2=k+3\text{ both prime},\
+      t\text{ even},\ 3\nmid t,\
+      p_*\equiv-1\pmod{t(t-1)}\ (t\ge6).}
+\tag{21.6}
+\]
+For t=4 use the exact modulus (21.1) instead of the
+last displayed congruence. The earlier terminal-prime signs,
+j composite, j-2 prime, and k+1<kappa_2 t! still apply.
+The twin-prime condition is necessary, not sufficient.
+
+It follows in particular that for k>=kappa_3 t!,
+the at-most-two unsigned bound already holds if t is divisible
+by six or if k+1,k+3 are not both prime. This strengthens
+(14.5) pointwise for that range of anchors; it does not
+depend on an asymptotic twin-prime estimate.
+
+There is a related restriction when d=t is odd in an
+oriented high-offset collision. Section 13.3 forced
+tau=-1 and the prime j-1 to be active. If no offset d-2
+is active, then the odd number d-2>=3 divides G, by (21.1).
+But j-1=p_*+d-1 is divisible by d-2, a contradiction.
+Thus such a collision also requires the active prime p_*+2.
+For type A with even d we make no blanket twin-prime claim;
+(21.5) is the appropriate general test.
+
+### 21.2 A further arithmetic carry threshold
+
+Let t>=6 be congruent to 0 or 1 modulo 3, let a=2 or 4,
+and assume k>=((C+a/4)/5)t!, in the general model j<=2k.
+For 0<xi<a/j and active d>=4, (13.7) gives |u|<5.
+If d<t it improves to |u|<5/t<1, contrary to oddness.
+Hence d=t. Now 6 divides d(d-1), so (21.2)--(21.3)
+show u is coprime to 6. The only such integers with
+|u|<5 are +/-1. This extends the forced-carry conclusion
+of Section 13.2 for these t; it does not extend all the
+multiplicity conclusions to this smaller constant.
+Their proofs use additional endpoint height estimates
+which would need to be reconsidered at the smaller k.
+
+## 22. Arbitrarily many fixed extra lag levels for almost all anchors (MP.12)
+
+The enlarged congruence (21.4) gives a deterministic
+pointwise sieve, and a density result stronger than merely
+discarding anchors where no new prime is present.
+
+Fix a nonnegative integer h. For k>=5 let
+\[
+ m=m(k)=\max\{v\in\mathbb N:v!\le k\},\qquad t=m+h.
+\tag{22.1}
+\]
+For sufficiently large k depending on h, j=k+s+1 satisfies
+the general model j<=2k for every integer 1<=s<=t.
+In this section the active offset is bounded by s, while
+t is the common upper bound for all tested lags.
+The eligible anchors are those k for which at least one
+of k+1,...,k+h+1 is prime.
+
+**Theorem.** For each fixed h, except for o(X/log X)
+anchors k<=X, the following holds simultaneously for every
+1<=s<=m(k)+h. Every signed collision with 0<xi<4/j
+has largest active offset <=2. In particular, on each
+such anchor and lag, the exact terminal collision list
+of Theorem 5.2 is valid, and the unsigned prefix contains
+at most two positive roots below (j-1)!.
+The exceptional set has relative density zero even among
+the eligible anchors. The assertion is for each fixed h;
+it is not uniform in a growing h.
+
+### 22.1 The deterministic necessary residue classes
+
+For a collision with d>=4, oddness and (13.7) give
+\[
+ 1\le |u|<(C+1)d!/(k+1)<3d!/(k+1).
+\tag{22.2}
+\]
+If d<=m-1, the right side is <3/m, impossible for
+m>=3. Hence
+\[
+ m\le d\le m+h,\quad
+ p_*=j-d=k+a_*,\quad 1\le a_*\le h+1,\quad
+ 1\le |u|<3(m+h)^h.
+\tag{22.3}
+\]
+The last inequality uses d!/m!<= (m+h)^h, with empty
+product one for h=0. These estimates do not suppose the
+carry is +/-1.
+
+Choose the fixed integer g=h+2. For all sufficiently
+large m, d-g>=4. Either there is a prime within the
+next g-1 integers after p_*, or all other active offsets
+are at most d-g. In the latter case (21.4) gives the
+modulus L_d=(d)_g and
+\[
+               p_*\equiv\pm u^{-1}\pmod {L_d},
+               \qquad (u,L_d)=1,\quad
+               1\le |u|<3(m+h)^h.
+\tag{22.4}
+\]
+For fixed d, at most 6(m+h)^h reduced residue classes
+can occur: use the positive value |u| and allow both
+signs. Multiple u values may give the same class, which
+only improves the upper bound. Equations (22.3)--(22.4)
+are explicit deterministic necessary conditions for a
+high-offset collision, independent of the old prefix.
+If none holds and no close prime pair exists, there is no
+such collision for any of the lags under consideration.
+
+### 22.2 Analytic input and a close-prime estimate
+
+For the counting conclusion only, use the classical
+Brun--Titchmarsh inequality in the form
+\[
+ \pi(Z;L,a)\le\frac{2Z}{\varphi(L)\log(Z/L)}
+       \quad(Z>L,\ (a,L)=1).
+\tag{22.5}
+\]
+A verified statement is [S-BT] below. We also use the
+PNT already used in Section 7 to compare with the eligible
+anchor count. No conjecture on prime pairs or prime gaps
+is needed. In particular we do not use independence
+of actual factorial signs.
+
+For completeness, (22.5) already proves the qualitative
+fixed-close-pair estimate needed here. Fix a positive
+integer r. Choose any finite set P of odd primes not
+dividing r, and let W be their product. Apart from
+finitely many small primes, if p,p+r are prime then p
+lies in one of exactly prod_(q in P)(q-2) reduced
+classes modulo W. This follows because both p=0 and
+p=-r are forbidden modulo each q, and the two are distinct.
+The CRT and (22.5) give
+\[
+ \limsup_{Z\to\infty}
+    \frac{\#\{p\le Z:p,p+r\text{ prime}\}}{Z/\log Z}
+ \le 2\prod_{q\in P}\frac{q-2}{q-1}.
+\tag{22.6}
+\]
+The product tends to zero as P grows through the allowed
+primes: the sum of reciprocals of primes diverges.
+For a self-contained proof of this last fact, convergence
+would bound all finite Euler products prod_(p<=Y)(1-1/p)^(-1),
+but their geometric-series expansions contain every 1/a
+for 1<=a<=Y, contrary to divergence of the harmonic series.
+Removing finitely many primes has no effect on divergence.
+The limit in Z was taken with W fixed before expanding P,
+so there is no unjustified uniformity in a growing W.
+Thus for each fixed r the count is o(Z/log Z).
+A finite union over 1<=r<g, 1<=a_*<=h+1 shows that the
+close-prime-pair alternative of Section 22.1 contributes
+only o(X/log X) exceptional anchors.
+
+### 22.3 Count the residue-class alternative
+
+On the factorial shell m!<=k<(m+1)!, fix m and truncate
+at X. Write Z_m=min(floor X,(m+1)!-1)+h+1; every p_*
+in the shell is <=Z_m. The choices of d and a_* in
+(22.3) number at most (h+1)^2. For each d, L_d is
+the product of g consecutive integers, and for fixed h,
+\[
+ L_d\asymp_h m^g,\qquad
+ \log(Z_m/L_d)\ge\tfrac12\log Z_m
+\]
+for all sufficiently large m, since Z_m>=m! while
+L_d<= (m+h)^g. These estimates are uniform over the
+truncated shell and over d.
+
+For any fixed delta>0, an elementary totient estimate is
+phi(v)>=c_delta v^(1-delta): for all sufficiently large
+primes q, (1-1/q)>=q^(-delta); absorb the finitely many
+exceptions into one positive constant in the product formula
+for phi. Use delta=1/g. We get
+\[
+                    \varphi(L_d)\gg_h m^{g-1}=m^{h+1}.
+\]
+Combining the at-most-6(m+h)^h classes in (22.4) with
+(22.5), the number of anchors in the shell satisfying the
+residue-class alternative is
+\[
+                         O_h\left(\frac{Z_m}{m\log Z_m}\right).
+\tag{22.7}
+\]
+There is no loss from counting all primes up to Z_m,
+rather than only the primes in the actual shell: it is
+an upper bound. Mapping p_* to k=p_*-a_* adds only the
+fixed finite number of shifts already accounted for.
+
+Summing (22.7) yields o(X/log X). Here are the details for
+possibly truncated last shells. Let M_0=m(floor X).
+The number of shells is O(log X), since m!>=2^(m-1).
+Also sum_(m<=M_0) Z_m=O_h(X): the full factorial shell
+endpoints up to M_0! have a geometric-tail sum bounded
+by a constant multiple of M_0!, and the final endpoint
+is at most X+h+1. Shells with Z_m<=sqrt X therefore
+contribute O_h(sqrt X log X)=o(X/log X).
+For the remaining shells log Z_m>=(1/2)log X and their
+smallest m tends to infinity with X, since any fixed
+finite collection of shell endpoints is bounded.
+Their total is bounded by
+O_h(X/log X) times a factor tending to zero (the
+maximum 1/m on those shells). Finitely many initial
+shells contribute only a constant. This proves the
+required little-o without treating X as the end of
+a full shell.
+
+Combining the two alternatives, all high-offset collisions
+at any lag <=m+h require a set of anchors of cardinality
+o(X/log X). This is a global counting statement about
+necessary anchor conditions; it does not count Brown indices.
+The eligible anchors up to X number at least
+pi(X+1)-O(1)~X/log X, by including the shift a_*=1.
+Thus the result really holds for relative density one
+among those anchors. It is not merely a consequence
+of the vanishing density of the primes among integers.
+
+### 22.4 Recover the complete terminal collision list
+
+Outside the exceptional set, d>=4 is impossible for all
+lags in the theorem. For sufficiently large j, d=3 is also
+impossible: D=3, its maximal coefficient is a unit modulo 3,
+whereas
+\[
+ |u|<3(4/j+4/(j-1)+2/(3(j-3)))<1\quad(j\ge28).
+\]
+The latter contradiction is exactly the terminal argument
+of Section 13.5; it does not need the former lag condition.
+For d<=2 and j>=28, the same elementary bounds of
+Section 13.5 force u=0. The only possible positive xi<4/j are
+2/(j-2) (only offset 2 active, sign +1) and
+4/j-2/(j-2) (offsets 0,2 active, signs +1,-1).
+If no new prime is active then M divides w, also impossible
+at this height. Hence all signed half-differences and
+half-sums have exactly the terminal forms of Theorem 5.2.
+
+For same-oriented roots below F, only the difference
+B=F(j-4)/(j-2) can occur. Opposite-oriented positive roots
+have sums B or P=Fj/(j-2), with the original terminal
+sign conditions. A triple would contain two same-oriented
+roots with difference B; the sums of those two with the
+third would have to be B and P. But P-B=4F/(j-2)<B
+for j>=9. Thus at most two roots occur. The sufficiency
+of the terminal moves, when the signs, congruences and
+height hold, is the arithmetic of Theorem 5.2 and
+does not depend on the lag bound either. This proves
+the theorem in its exact stated range.
+
+This extends the original factorial-lag cutoff by any
+fixed number of additional levels for almost all eligible
+anchors. It says nothing about an adversarial sequence of
+exceptional anchors, and cannot establish unconditional
+finiteness. The Brown-index problem is much more sparse
+than the exceptional set we have bounded.
+
+## 23. Final proof audit, first gap and handoff
+
+### 23.1 Consolidated mathematical outcome
+
+The investigation began with R3.83, a statement marked
+heuristic at the base. Its original signed-Wilson transfer
+and unoriented at-most-two theorem have a self-contained
+proof, including the dyadic precision and exact boundary
+cases (Sections 1--6). The mixed-prefix decoder retains
+the congruence modulo a small factorial denominator; the
+higher-offset subset is uniquely recovered by its binary
+and ternary valuations. Its explicit concentration bound
+does not assume that actual prefix phases are random.
+
+The first continuation retained odd carries, proved the
+wider lag thresholds kappa_o,kappa_3,kappa_2, characterized
+the only possible triple, and identified exact dependencies
+between nested carry constraints (Sections 12--16).
+Sections 17--18 gave the Euclidean duality and exact paired
+Farey phase test, distinguishing finite rational continued
+fractions from the separate quadratic-irrational Pell work.
+
+This final continuation adds the following, with local
+labels only:
+
+- MP.8: at cube-scale terminal digits, the multiplier and
+  unordered unitary split are uniquely determined by the
+  digit; adjacent multiplier digits have an explicit
+  separation estimate.
+- MP.9: a single specified terminal digit is an exact
+  Brown test at the upper-half prime cutoff for all
+  sufficiently large n. Nested multiplier spectra obey
+  the exact transfer law (20.8). The weaker exponential
+  saving (20.11) is sufficient if a maximum bound is sought.
+- MP.10: exact Euclidean coefficient and gcd restrictions,
+  including the dichotomy (20.17)--(20.18) for the
+  smooth part of the target quotient. These retain the
+  actual tail residue rather than treating the quotient
+  alone as freely variable.
+- MP.11: full largest-offset-gap modulus and carry inversion,
+  sharper twin-prime and congruence obstructions to the
+  three-root configuration, and an arithmetic refinement
+  of the forced +/-1 carry threshold.
+- MP.12: for any fixed number of additional factorial-lag
+  levels, the old terminal collision classification holds
+  simultaneously at all those lags for relative density one
+  of the eligible anchors; the exceptional count is
+  o(X/log X). This uses Brun--Titchmarsh and PNT, not a
+  prime-pair conjecture.
+
+No new individual Brown index is excluded, no improved
+global Brown-index count is proved, and no unconditional
+finiteness claim is made. The exact digit and coefficient
+criteria are equivalent descriptions, not additional
+statistically independent tests. No assertion of literature
+priority is made.
+
+### 23.2 Final symbolic audit
+
+The following potential errors were explicitly checked.
+
+* The active and full-set denominators D remain distinct.
+  The parity proof for the signed carry uses active d.
+  The transfer moduli G and L_d divide that active D;
+  in the largest-gap argument the four lost in d!/4
+  is supplied by the retained (d-g)!, not inverted.
+* The sign in u p_* congruent to sigma_* follows directly
+  by cancelling Q_T/p_* in (13.2); it is not obtained
+  by assuming u positive. The largest-gap modulus does
+  not require d(d-1) itself to be prime or squarefree.
+  The stronger congruence (21.3) is restricted to d>=6.
+* The previous d=3 exceptions at j=14 and j=20 were
+  reread symbolically. They cannot be imported into
+  the asymptotic theorem, whose proof separately assumes
+  j>=28. The sum 21F/11 at j=14 is not a difference.
+* The twin-prime necessity uses an active terminal offset
+  and tau=-1. It is not asserted for all even-d type A
+  collisions or for all opposite-orientation sums.
+  The case d=4 has its own simple endpoint argument.
+* The smaller coefficient 1/5 in Section 21.2 forces
+  +/-1, not the entire earlier multiplicity proof at
+  that smaller coefficient. When d<t its bound is
+  <5/t<1; otherwise d=t and u is a unit modulo six.
+* Canonical continued-fraction index parity is as in
+  Sections 17--18. For the product ratio choose the
+  even-index orientation; the phase ratios use odd
+  index in the positive determinant criterion.
+  Every terminal spectrum digit is computed using the
+  smaller root for a proper split. It does not include
+  the trivial roots 0,U-1. The size condition (20.5)
+  ensures that an actual target root yields a proper split.
+* The floor in (20.3) is justified by a strict interval
+  of length less than one below U/lambda^2. It is not
+  a nearest-integer approximation without an error bound.
+  The strict separation of adjacent g_U values is proved
+  before taking floors. Larger multipliers are handled
+  by monotonicity, not by assuming the gap estimate stays
+  large at every integer. The two threshold constants
+  are sufficient and not asserted optimal.
+* Formula (20.7) requires only U,Q positive with its
+  explicit size and U support assumptions. The nested
+  transfer law pays those assumptions at both levels.
+  The paired phase criterion of Section 18 has its
+  own separate A,B>2Q hypothesis.
+* For the second digit and gcd identities the residual
+  coefficients c_-,c_+ are nonnegative integers
+  strictly smaller than Q. Only the interior residue
+  permits the product gcd bound using two positive
+  coefficients; endpoints instead yield exact unitary
+  factors. Q=1 is handled by the coincident endpoint.
+* The PNT scale in (20.10) concerns the squarefree
+  upper-half product, not rad(M_n) or the number of
+  new primes. The conditional abc comparison (20.12)
+  uses the fully stated hypothesis and no numerical
+  constant or effective threshold.
+* The density estimate for prime pairs is qualitative
+  and obtained with fixed modulus before passing to
+  larger finite sets of primes. In (22.7) the moduli
+  are at most a fixed power of m whereas Z_m>=m!.
+  All residue classes are reduced. The fixed h controls
+  every implied constant, and the sum handles a
+  truncated last factorial shell. The exceptional set
+  is relative to anchors, not candidate roots or
+  Brown indices. No independence assumption, unproved
+  prime-pair law, or distribution of actual prefix
+  phases is used.
+
+This is same-author symbolic review, not human review
+or formal verification. The original internal AI audits
+apply to the portions reviewed at that time; MP.1--12
+are still pending fresh independent mathematical review.
+
+### 23.3 Exact first gap and next proof obligation
+
+For sufficiently large n define U_n,Q_n,ell_n by
+(20.9). The remaining pointwise lemma can now be stated
+without an unnecessarily strong auxiliary exponent:
+
+**Unproved target.** Eventually, no ratio A/B of proper
+complementary full prime-power products of U_n has last
+canonical continued-fraction quotient equal to ell_n.
+
+By (20.7)--(20.9) this is equivalent to the assertion that
+there are only finitely many Brown indices. An effective
+threshold and exhaustive rigorous exclusion below it would
+still be needed for the exact classification.
+
+A stronger sufficient quantitative target is (20.11);
+the earlier positive-power target (17.11) is stronger
+still. Alternatively, the two canonical phase denominators
+in Section 18 must be ruled out pointwise, or the exact
+coefficient and gcd constraints of Section 20.4 must be
+shown incompatible with the actual factorial blocks.
+No uniform incompatibility is established. A proof of
+rarity of high digits, a count of prefix fibers, or the
+prime-anchor exceptional count cannot substitute for the
+nonoccurrence of the single required digit. Indeed (20.8)
+shows why nesting the same spectral conditions cannot
+provide independent exclusions.
+
+The mathematical obstacle is therefore localized precisely:
+control the extreme terminal Euclidean quotients of
+the complementary factorial block products, or prove a
+pointwise obstruction specific to the exact target.
+We have not found a theorem supplying this missing
+uniform control. The main conjecture and the global
+counting claims remain at their previous statuses.
+
+### 23.4 Sources, coordination, integration
+
+**[S-BT]** Adva Mond and Julien Portier, "Ternary Egyptian
+fractions with prime denominator", Research in Number Theory
+8, article 41 (2022), DOI:
+https://doi.org/10.1007/s40993-022-00339-4 .
+Publisher HTML, Section 3, Theorem 3.1:
+https://link.springer.com/article/10.1007/s40993-022-00339-4 .
+Opened and checked 13 December 2026. Only the classical
+Brun--Titchmarsh inequality is imported (their reference [4],
+Iwaniec--Kowalski, Analytic Number Theory, Theorem 6.6).
+The fixed-close-pair estimate and the factorial shell
+counting application are proved above. No data or prime
+enumerations are used. The PNT source previously verified
+in Section 10 remains sufficient for (20.10) and the
+eligible-anchor comparison.
+
+The exact Euclidean calculations are self-contained,
+with recurrences proved in Section 17. The related
+base-repository results R3.19--24, R3.67--89,
+R4.6--9, A1/A3 and A4 were consulted to avoid duplicating
+the least-root scale, support bounds, transport, and
+assignment-list results. The new results concern terminal
+digits, fixed-level signed fibers and their active offset
+gaps. They do not claim an improvement of the existing
+prime-prefix certificate asymptotics or the global
+determinant counting bounds.
+
+The initial and final pre-write live reservation checks
+confirmed all competing research branches at their last
+recorded tips, main unchanged at
+5cd33a380926705e083a3addbebe7515b05ac389, and the
+open PR and issue lists empty. The required repository
+AGENTS.md, README.md, ai/DIGEST.md and ai/P.md were
+reread. No other reservation overlaps the present scope.
+The unavailable external workspace instruction files
+remain a disclosed limitation. No conjectural input
+is used in MP.8--12, apart from the explicitly separated
+conditional comparison (20.12).
+
+This completes the reserved manuscript. All new assertions
+should remain AI proof candidates until independently
+reviewed. Shared indexes, claims.sql and other agents'
+manuscripts are untouched. No merge, force-push, deletion,
+new branch, Lean, research program, numerical experiment,
+enumeration, or counterexample search was performed.
+The final remote tip, commit trailers, branch comparison,
+and live reservations are verified at the conversation
+handoff.
