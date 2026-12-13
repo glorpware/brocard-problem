@@ -4,8 +4,11 @@
 Date: 13 December 2026. Pure written mathematics; no human review, formal
 verification, research code, numerical experiments or counterexample searches.
 The Brocard--Ramanujan conjecture remains open. No additional index or finite
-interval is excluded here. Section 11 contains a continuation with a stronger
-coefficient and an exceptional-pattern dichotomy; its claims are pending review.
+interval is excluded here. Sections 11--16 are successive mathematical
+continuations. The final uniform bound is Theorem 15.1 (cycle exponent
+4429/4000), which improves even the previous scalar-relaxation barrier by
+using the exact transitions between return gaps. All new results are pending
+independent mathematical review; earlier constants remain as proof milestones.
 
 ## Reservation and scope
 
@@ -2228,3 +2231,226 @@ This closes the pure-mathematical investigation at the
 present evidence standard: formal or human verification
 was not attempted, and every new assertion remains
 an AI-written deduction pending review.
+
+
+---
+
+## 16. Final structural synthesis and research handoff
+
+### Lemma 16.1 (A6.109-W19): reflected gap pairs and the divisor poset
+
+For every nonsquare integer \(D>1\), the cycle reflection
+(58) sends any gap between visits at indices \(i\) and
+\(i+g\) to the reversed gap between visits at
+\(1-i-g\) and \(1-i\). It reverses the ordered list
+of interior deficits.
+
+If \(\ell\) is even, every visit has a distinct
+reflected visit, so \(t\) is even. The initial gap
+from \(i=0\) to \(i=1\) has length one, and the other
+reflection-invariant gap crosses the antipodal
+axis. In particular \(J\ge1\), strengthening the
+earlier \(J\le2\) to \(1\le J\le2\).
+
+If a three-step gap is asymmetric (\(s\ne v\)),
+its reflected gap is different, has the opposite
+orientation, and has the **same multiplier** \(d\)
+in the factorization \(q=d(bs+c)\),
+\(u=d(bv+c)\). Thus, under the rational-rigidity
+hypotheses of Lemma 13.1, the asymmetric tame
+gap count is even and has the exact form
+
+\[
+T_{\mathrm{asym}}=2\#\{
+d\mid r/L:\text{a tame oriented gap of multiplier }d
+\text{ occurs}\}.                                    \tag{106}
+\]
+
+Here the set is over *distinct* positive integers
+\(d\); for each \(d\), the reflected pair accounts
+for exactly two occurrences.
+
+Furthermore, if \(\ell>6\), there is no asymmetric
+tame gap when \(r\) is either a prime power or a
+squarefree integer with at most two distinct
+prime factors.
+
+**Proof.** From (58), the numerator at the
+reflected index is unchanged, while the order
+of the intervening positions reverses. When
+\(\ell\) is even the equation
+\(2i\equiv1\pmod\ell\) has no solution, so
+no visit is fixed. The ordinary initial
+quotients satisfy \(P_0=P_1=a\), whence
+the gap \(0\to1\) is a length-one gap.
+The elementary reflection of a cyclic ordered
+set of an even number of vertices with no
+fixed vertex has two fixed edges: to see this,
+label its vertices modulo \(t\) so that
+reflection is \(j\mapsto c-j\), with \(c\)
+odd. It sends edge \(j\to j+1\) to
+edge \(c-j-1\to c-j\), and
+\(2j\equiv c-1\pmod t\) has exactly two
+solutions. The initial edge is one of them.
+
+For a three-step gap with
+\(q=dV,\ u=dW\), where \(V=bs+c\),
+\(W=bv+c\), the reflected starting
+denominator is \(Q_{i+2}=u=dW\)
+by (58). Its deficits are \((v,s)\),
+so its multiplier equals the same \(d\).
+Since \(s\ne v\), the gaps are distinct.
+Conversely, for each multiplier and each
+orientation there is at most one occurrence
+in the least cycle (Lemma 13.1), proving
+(106).
+
+For the exclusion, \(\alpha=b/c>2S\)
+and \(V,W>\alpha\); moreover
+\[
+\gcd(V,W)\mid(s-v),\qquad |s-v|<S.
+\]
+Thus \(V,W\) are **incomparable** proper
+divisors of \(r\): if one divided the
+other their gcd would be their smaller
+member, greater than \(S\).
+For a prime power, the positive divisors
+form a chain, so no such pair exists.
+
+Suppose instead that \(r\) is squarefree
+with at most two distinct prime factors.
+The one-prime case is again a chain.
+In the two-prime case \(r=pq\), the only
+incomparable proper positive divisors
+are \(p\) and \(q\).
+Consequently \(\{V,W\}=\{p,q\}\),
+\(L=\operatorname{lcm}(V,W)=r\), and
+the condition \(dL\mid r\) forces \(d=1\).
+Thus
+\[
+Q_{i+3}=\frac r{dW}=V=Q_i,
+\quad P_{i+3}=P_i=a.
+\]
+The reduced state repeats after three
+steps, contradicting the least period
+\(\ell>6\). QED.
+
+The last assertion applies to asymmetric
+**tame** gaps wherever their common
+parameter is available; it is not a
+classification of all three-step gaps
+or of squarefree factorial residuals.
+
+### What is actually proved
+
+**Unconditional, pure continued-fraction mathematics:** Theorem
+15.1 provides the universal bound (85), with the
+stronger explicit version (86). Lemmas 15.2--15.3
+give the exact transition obstruction, its
+incidence count and the polynomial inequality
+certifying the improved coefficient.
+Lemma 16.1 additionally describes the
+reflection-invariant divisor-lattice structure.
+
+**Brocard-specific necessary conditions:**
+For each hypothetical Brown solution,
+the cycle bound implies (87).
+The fixed-exponent form (88) follows
+from the factorial/binomial estimates.
+The uniform asymptotic (89) also uses
+the existing A6.94 deduction that the
+maximal-order exponent is eventually
+one or two. In this range Proposition
+12.1 identifies the maximal-order unit
+with the actual period unit, and (67)--(68)
+give exact factorial prime-power valuations
+of its last continued-fraction denominator.
+
+**Stronger results with explicit restrictions:**
+The residual divisor results (39)--(40),
+the central-range quotient budget
+(69)--(72), and the prime-power or
+small-squarefree-support exclusions
+are only as strong as their stated
+assumptions. They are not silently
+converted into claims about all
+factorial squarefree kernels.
+
+### The first mathematical gap toward classification
+
+A potential fourth Brown index can have an
+isolated, very long continued-fraction period.
+The present argument gives an increasingly
+strong **lower** bound for that period.
+It still supplies no conflicting upper bound.
+
+To complete the Brocard conjecture along
+this path one would need, for example,
+a theorem proving that every sufficiently
+large factorial squarefree kernel
+\(D=\operatorname{sf}(n!)\) has a period
+\[
+\ell<
+\left(\frac{4000}{4429\log2}-\varepsilon\right)\log n
+\]
+for some fixed \(\varepsilon>0\), **at any
+Brown solution**, or another structural
+contradiction that retains the exact
+coefficient equations (67). This proposed
+lemma is not proved; it is much stronger
+than general known continued-fraction
+period estimates and is not inferred
+from density or probabilistic models.
+
+A more local next lemma, with a plausible
+route from the present work, would exclude
+the sustained tame/non-tame chains in the
+near-extremal residual range by combining
+the denominator ratios of two consecutive
+gaps with the divisor budget (69). The
+sandwiched-gap argument has already
+shown that their scalar cost cannot be
+independent from one gap to the next.
+The next step must control **longer
+chains** and their global closure.
+
+### Evidence, limitations and terminal state
+
+This manuscript deliberately separates
+the original A6.108--109 results,
+the new pure-mathematical cycle lemmas,
+the imported existing A6.94 eventual
+exponent restriction, and unproved
+next lemmas. All research claims here
+are **AI-authored, pending independent
+mathematical review**; no human review,
+Lean verification, experimental
+counterexample search, or numerical
+enumeration is claimed for this
+continuation. The standard Pell and
+continued-fraction facts are supported
+by [S1], [S3] and [S4]; the
+\(3\bmod4\) prime interval input is
+[S2]. The new inequalities and
+return dynamics are proved in the
+manuscript rather than attributed
+to those external references.
+
+The work remains on the reserved branch
+research/web-A6.109, editing only
+docs/research/web-A6.109.md. The main
+branch, claim registry, and shared
+indexes are untouched. No merge,
+force-push, deletion, or additional
+branch is intended. The final branch
+tip, commit trailers, changed paths,
+and competing reservations are checked
+at handoff.
+
+**Final scope:** a strengthened
+necessary continued-fraction period
+condition and a new obstruction
+to scalar extremizers, not an
+unconditional finiteness theorem
+and not a solution of the
+Brocard--Ramanujan conjecture.
