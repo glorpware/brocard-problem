@@ -818,3 +818,583 @@ Context only. All Brocard consequences above are proved in this note.
 The source formulas and background are classical or published.
 No claim is made that these sources proved the Brocard restrictions
 stated here, or that this manuscript establishes literature priority.
+
+
+## 11. Continuation: finite-correction rigidity, explicit one-flip exclusion,
+## exact congruences and restricted counts
+
+13 December 2026. Continuation from
+[2b3b029f22fd4ed48cb5f91e7e12f2621bf8d4a3](https://github.com/glorpware/brocard-problem/commit/2b3b029f22fd4ed48cb5f91e7e12f2621bf8d4a3).
+**All results in Sections 11--16 are AI written deductions pending review.**
+The current continuation has a same-author proof audit only; the independent
+audits recorded above were for the previous draft, not these new sections.
+No Lean, research code, experiments or counterexample searches. No abc,
+GRH or announced conjectural hypothesis. The only external analytic input
+is the same fixed-modulus PNT (8), already sourced in Section 10; all new
+arithmetic and counting arguments are supplied here.
+
+Reservation recheck: live main remained 5cd33a380926705e083a3addbebe7515b05ac389;
+the other research heads were unchanged since the previous final check except
+web-A6.109, whose continuation at a31dceefe3d1c5fc3bea7d8d1cae3db2dbab146e
+still concerns continued-fraction cycle heights. No open PR was present.
+The work here remains on the existing character-template branch. It is
+distinct from the valuation-band and moving-label restrictions C10.8--9,
+C10.34--36. Section 15 explicitly uses the established C8.1/C8.2 packing
+mechanism; its application to fixed prime-class biases is the contribution,
+not a new general packing principle.
+
+### Lemma 11.1: an exponential-logarithmic error
+
+For a fixed template t of Section 1 there exists c_t>0 such that, writing
+L=log n,
+\[
+T_t(n)=K_t n+O_t(n\exp(-c_t\sqrt L)).
+\tag{35}
+\]
+The same conclusion holds after any fixed finite modification of t,
+with the drift changed by (33).
+
+Proof. In Lemma 2.1 the PNT error (8), together with the proper-prime-power
+error, gives G(x)=O(x exp(-c sqrt(log x))) for some c>0. Partial summation
+bounds the tail in (12) by O((1+sqrt(log y))exp(-c sqrt(log y)));
+indeed substitute v=sqrt(log x) into the tail integral. Take
+y=n exp(-d sqrt(L)), with a fixed 0<d<c. For large n,
+sqrt(log y)>=sqrt(L)-d, and log(k_0)=O(sqrt L).
+The short part in (14) has errors O(y) and n times the above tail.
+The long part costs O(n(1+log k_0)exp(-c sqrt(log y))).
+Decrease the exponential constant to absorb polynomial factors in sqrt L.
+The finitely many ramified-prime weights and the normalization in (17)
+have errors O(log n), as do fixed finite flips. These prove (35). No
+uniformity in a varying modulus or varying set of fixed flips is asserted.
+
+For later use, Legendre's digit formula also gives uniformly for p<=n
+\[
+0\le\lambda_p-\frac{v_p(N_n)\log p}{n}
+\le\frac{\log n+\log p+2\log2}{n},
+\qquad
+\lambda_p=\frac{\log p}{p-1}.
+\tag{36}
+\]
+Indeed the base-p digit sum is at most (p-1)(1+log n/log p), and
+normalizing by four subtracts two powers at p=2. All lambda_p are positive,
+decrease with p and tend to zero.
+
+### Theorem 11.2: a unique possible finite correction
+
+For an orientation of a Brown split let F_n be the set of mismatched
+prime signs relative to t. For every fixed integer k>=0, at most one
+finite set F with |F|<=k satisfies
+\[
+\sum_{p\in F}t(p)\lambda_p=K_t/2. \tag{37}
+\]
+If none exists, all sufficiently large Brown indices, in both orientations,
+have more than k mismatches. If F exists, for every fixed Y containing
+F, all sufficiently large Brown splits with <=k mismatches satisfy
+\[
+F_n\cap[2,Y]=F.
+\tag{38}
+\]
+Here [2,Y] in a prime-set identity means the primes in that interval.
+If |F|=k this forces F_n=F. The threshold can depend on k,t,Y.
+
+Proof. Distinct finite sets with the same sum would give a nontrivial
+rational linear relation among logarithms of distinct primes: clear
+the positive denominators p-1 and exponentiate. Unique factorization
+prohibits this. For compactness, take any sequence of sets of size
+<=k, pass to a subsequence of constant cardinality, order their elements,
+and successively extract subsequences so that every coordinate is
+constant or tends to infinity. The finite limits are distinct. The
+sum of signed lambda weights converges to the sum over those limits.
+Thus the possible finite sums of at most k terms form a compact subset
+of R, including the empty sum. The same argument applies if the sets
+are restricted by membership of any specified finite list of primes.
+
+The exact log-ratio identity in Section 7 and (35)--(36) give at any
+Brown split with |F_n|<=k
+\[
+\sum_{p\in F_n}t(p)\lambda_p
+=K_t/2+O_{t,k}(\exp(-c_t'\sqrt{\log n})),
+\tag{39}
+\]
+for some c_t'>0. We used the bounded number of Legendre errors and
+the fact that |log(u/v)|<=1/a. In any unbounded sequence of such
+splits, the compactness argument makes the limiting finite set satisfy
+(37). If none exists this is impossible. If F exists but (38) fails
+infinitely often, choose a prime of the fixed range at which membership
+fails on a subsequence; the limiting set then differs from F, contrary
+to uniqueness. This proves all assertions.
+
+In particular, if no finite set at all solves (37), the minimum
+Hamming distance (minimum number of flipped prime signs over the
+two orientations) tends to infinity along any unbounded sequence
+of Brown indices. This is an implication, not a proof of the required
+nonvanishing for every finite sum. The signed lambda weights are
+rationally independent, but K_t is an Euler-product constant and
+its independence from their rational span has not been established.
+
+### Corollary 11.3: quantitative escape in the exceptional case
+
+Assume (37) holds for F, |F|<=k. Put s=k-|F|. By (38), for all large
+qualifying n, F is contained in F_n, and the residual set H_n=F_n\F
+has size <=s. If s>=1 and H_n is nonempty, there is a constant C>0
+depending only on t,F,k such that
+\[
+\max H_n>C(\log n)^{1/(2s)}. \tag{40}
+\]
+If all residual signs t(p), p in H_n, are equal, then for some c'>0
+\[
+\min H_n>\exp(c'\sqrt{\log n}). \tag{41}
+\]
+
+Proof. Subtract (37) from (39). The nonzero residual sum has absolute
+value <=O(exp(-c_t' sqrt(L))). If all its primes are <=Y, let
+D=product_{p in H_n}(p-1)<=Y^s. Multiplying the sum by D gives log(U/V)
+for distinct positive integers U,V, by unique factorization. Both
+are <=exp(D s log2) because each lambda_p<=log2. By integration of 1/x,
+|log(U/V)|>=1/max(U,V). Thus the residual sum is at least
+\[
+Y^{-s}\exp(-s\log2\,Y^s)
+\]
+in absolute value. Taking Y=C L^{1/(2s)}, with C sufficiently small
+that s log2 C^s<c_t'/2, contradicts (39) eventually. For equal signs
+each summand is bounded by the absolute residual sum. If a prime is
+<=exp(c_t' sqrt(L)/2), monotonicity of lambda and this upper limit
+give a weight larger than O(exp(-c_t' sqrt(L))) eventually.
+This proves (41) with c'=c_t'/2. The mixed-sign conclusion is about
+the largest prime only, and does not assert (41) without its sign
+hypothesis. An empty residual set needs no escape bound.
+
+## 12. The modulo-three drift avoids every single prime weight
+
+### Theorem 12.1
+
+For the precise modulo-three template of Section 4 (positive at three)
+one has
+\[
+\boxed{\quad \frac{\log11}{10}<\frac{\Delta_3}{2}
+                    <\frac{\log5}{4}.\quad} \tag{42}
+\]
+Thus at sufficiently large Brown indices neither orientation can
+differ from that template at at most one prime.
+
+We give an exact analytic certificate, using no numerical value of
+an L-function, no prime search and no Brown computation.
+
+For the paired series in Lemma 4.1, retain the first three terms and
+bound the remaining integrals by one third of the integral on
+[8,infinity). This gives
+\[
+\frac{11}{20}<L(1,\chi_{-3})<
+\frac12+\frac1{20}+\frac1{56}+\frac1{24}
+=\frac{64}{105}.
+\]
+The lower bound keeps the first two positive terms. Write f(x)=log x/x
+and g(x)=(log x-1)/x^2, as before. In the derivative formula, retain
+the first integral over [5,7] exactly and view every subsequent
+selected interval [8+3j,10+3j] as the last two thirds of
+[7+3j,10+3j]. The decreasing g gives
+\[
+\frac{2\log5}{15}<L'(1,\chi_{-3})
+<f(5)-f(7)+\frac23 f(7)=f(5)-f(7)/3.
+\]
+Consequently the logarithmic derivative exceeds (7/32) log5.
+
+The following rational bounds suffice for the lower comparison:
+\[
+\log2>69/100,\quad \log5>8/5,\quad
+\log3<11/10,\quad\log11<12/5,\quad
+\log17>14/5,
+\]
+\[
+\log23,\log29>3,\quad
+\log41,\log47,\log53>7/2,\quad\log59>4.
+\]
+For explicit checks: log2>56/81 by its positive atanh series;
+log5>8/5 was proved in (30). The first six terms (orders 0--5)
+of exp(11/10) sum to 36015101/12000000>3.
+Also e>163/60 from orders 0--5 of its series, and
+exp(2/5)>559/375 from orders 0--3. Thus
+exp(12/5)>(163/60)^2(559/375)>11, the numerator being
+14852071>14850000 on denominator 1350000.
+Using log(1+x)>2x/(2+x) for x>0 (the first atanh term),
+log17>4(69/100)+2/33>14/5 and
+log41>5(69/100)+18/73>7/2.
+Finally e<11/4 gives e^3<23 and e^4<59. These verify all
+the displayed bounds; the inequalities also apply to the indicated
+larger integers by monotonicity.
+
+In the positive Euler sum 2 S_3 keep the explicit prime terms
+2,5,11,17,23,29,41,47,53,59. They are all 2 mod 3 and prime
+(by trial divisibility by 2,3,5,7 as needed). This is just a finite
+analytic lower certificate for a convergent positive series.
+From (20),
+\[
+\Delta_3-\frac{\log11}{5}>
+\frac{29}{96}\log5+\frac23\log2-\frac12\log3
+-\frac{11}{60}\log11
++\sum_{p=17,23,29,41,47,53,59}\frac{2\log p}{p^2-1}.
+\]
+The first four terms together exceed
+29/60+23/50-11/20-11/25=-7/150.
+The seven last terms respectively exceed
+19/1000, 11/1000, 7/1000, 4/1000, 3/1000, 2/1000, 2/1000,
+by the preceding bounds and their exact denominators
+144,264,420,840,1104,1404,1740. Their sum exceeds
+48/1000=6/125>7/150. This proves the strict lower half of (42).
+
+For the upper half, from log5<5/3 and log7>log5>3/2
+the logarithmic derivative is less than
+(1/3-1/14)/(11/20)=10/21.
+Every prime 2 mod 3 other than 2 lies in the progression 5+6j.
+The function h(x)=log x/(x^2-1) decreases for x>=5, by
+differentiation. The sum over the progression from 11 onward is
+bounded by (1/6) integral_5^infinity h(x) dx. Since
+h(x)<=(25/24)log x/x^2 for x>=5, we obtain
+\[
+2S_3\le \frac{2\log2}{3}+\frac{\log5}{12}
+ +\frac{25}{72}\frac{\log5+1}{5}
+<\frac7{15}+\frac5{36}+\frac5{27}.
+\]
+Here log2<7/10 and log5<5/3 as proved earlier. Also log3>1.
+Therefore
+\[
+\Delta_3<\frac{10}{21}+\frac7{15}+\frac5{36}+\frac5{27}
+-\frac12<\frac45<\frac{\log5}{2}.
+\]
+For instance the four positive rational terms are less than
+48/100,47/100,14/100,19/100 respectively, proving the middle
+inequality. This completes (42).
+
+The template has K_t=-Delta_3. A single flip solving (37) would
+have negative template sign, so p would be 2 mod 3. For p=2,5
+its weight is >=lambda_5, whereas for all others p>=11
+its weight is <=lambda_11. Neither is in the strict interval
+(42); the empty correction is also impossible. Theorem 11.2
+with k=1 completes the claim. This proof excludes a specified
+class of assignments, not an entire set of indices.
+
+### Corollary 12.2: stronger support when five lies on the even side
+
+Write o for the odd neighbor of a Brown solution. For all sufficiently
+large such indices, the number of primes 5 mod 6 dividing o is at least:
+one without further restrictions; two if 5 does not divide o; three
+if 3 does not divide o; and five if neither 3 nor 5 divides o.
+
+Proof. Equation (19) with (24) gives
+log J_3(o)>=(Delta_3/2-o(1))n; when 3 does not divide o,
+it gives log J_3(o)>=(Delta_3/2+(log3)/2-o(1))n.
+The case 5 absent and at most one such prime would have capacity
+<=n lambda_11, contradicting (42). The case 3 absent alone was
+proved in Corollary 4.2. If both are absent and at most four such
+primes occur, the capacity is at most
+n(lambda_11+lambda_17+lambda_23+lambda_29).
+Using e>8/3 gives log17<3 and log23,log29<4. Hence
+\[
+\lambda_{17}+\lambda_{23}+\lambda_{29}
+<3/16+2/11+1/7<13/24<(\log3)/2
+\]
+by (30). Thus (42) and the refined lower bound contradict the
+capacity. This proves the claimed five-prime restriction.
+
+## 13. A gap-one congruence for the modulo-eight defect set
+
+Take t(2)=+1, t(p)=chi_8(p) for odd primes, where chi_8=(2/·).
+Orient the Brown split with the even neighbor on the positive
+side, so the odd neighbor o is on the negative side. For n>=8,
+v_2(N_n)>=3; adjacency implies o=+1 or -1 modulo 8. Both have
+chi_8 value +1. Thus with F_n the mismatched primes, we have the
+exact syndrome
+\[
+\sum_{\substack{p\in F_n\\p\equiv3,5\ (8)}}v_p(n!)
+\equiv Q(n)\pmod2,\qquad
+(-1)^{Q(n)}=\chi_8(U_2(n)),
+\tag{43}
+\]
+where U_2(n)=n!/2^{v_2(n!)} is the odd factorial unit.
+
+Indeed the odd neighbor contains precisely the negatively signed
+inert prime blocks except for the inert primes in F_n; other primes
+do not affect chi_8(o). Its character is one, so the parity of
+the inert valuations remaining there is zero. This proves (43).
+Unlike Section 3, this step uses exact adjacency (or the necessary
+congruence o=+/-1 mod 8). A large mass from even-exponent flipped
+blocks cannot pay for an odd value of Q(n).
+
+### Theorem 13.1: explicit digit formula and uniform dyadic balance
+
+Write n=sum_{j>=0} b_j 2^j with b_j in {0,1} and finitely
+many nonzero bits. Then in F_2
+\[
+Q(n)=\sum_{j\ge2}b_j+b_0b_1+\sum_{j\ge0}b_jb_{j+2}. \tag{44}
+\]
+On every aligned dyadic interval of length 2^l (integer l>=1),
+the difference between the counts of Q=0 and Q=1 has absolute
+value at most 2^{ceil(l/2)}. In particular Q=1 has natural
+density one half and the counting error through X is O(sqrt X).
+
+Proof. Removing the even multipliers in n! gives the exact
+recursion U_2(n)=U_2(floor(n/2)) product_{k<=n,k odd} k.
+The product of chi_8(k) on a complete length-eight block of odd
+integers is +1; on an incomplete initial block it is -1 exactly
+when n mod 8 is 3 or 4. Hence Q(n) is the parity of occurrences
+of 011 or 100 in the binary digit triples (b_{j+2},b_{j+1},b_j),
+including leading zeros. The indicator modulo two is
+(b_{j+2}+b_{j+1})(1+b_{j+1}+b_j)
+=b_{j+2}+b_{j+2}b_{j+1}+b_{j+2}b_j+b_{j+1}b_j.
+Summing telescopes the adjacent-pair contributions except b_0 b_1,
+yielding (44).
+
+In an aligned dyadic interval the high bits are fixed and the
+lowest l bits range freely. The quadratic terms among the free
+bits have edges j--j+2 and, when l>=2, the edge 0--1.
+The first family gives two paths (even and odd positions) joined
+at their initial vertices by 0--1, so the graph is one path on
+l vertices. Fixed high bits add only linear terms and constants.
+The matrix of the polar bilinear form of this quadratic
+polynomial over F_2 is the path adjacency matrix. Its kernel
+has dimension 0 for l even and 1 for l odd: along the path the
+kernel equations force the second coordinate zero, all even
+coordinates zero and all odd coordinates equal; the last equation
+kills the latter when l is even. This also gives the stated rank
+for l=1. Therefore its rank r is 2 floor(l/2).
+
+For completeness let P be this quadratic polynomial and
+S=sum_{x in F_2^l}(-1)^{P(x)}. Squaring and setting y=x+h,
+\[
+|S|^2=\sum_h\sum_x(-1)^{P(x+h)+P(x)}.
+\]
+The inner sum vanishes unless h is in the kernel of the polar
+form, since its exponent then has a nonzero linear part in x;
+otherwise its absolute value is 2^l. There are 2^{l-r} kernel
+elements, so |S|<=2^{l-r/2}=2^{ceil(l/2)}.
+This is exactly the difference of the two counts. Decomposing
+[0,X) for integral X into aligned dyadic intervals using its
+binary expansion uses at most one block of each length; the
+geometric sum of errors is O(sqrt X). Real endpoints differ by
+at most one. This proves the density claim.
+
+Corollary: on a density-one-half family defined by explicit binary
+digits, any Brown split in this orientation must have an odd
+number of inert mismatches of odd factorial valuation. In particular
+it is impossible to repair the template using only flipped inert
+blocks of even valuation at those indices, regardless of how much
+logarithmic mass is moved or how the other primes are assigned.
+This is not a density-one-half exclusion of Brown indices themselves:
+odd-valuation mismatches may satisfy (43). The statement is
+self-contained and does not require the substantially stronger
+repository digit-independence result A7.17. That claim would permit
+additional joint restrictions with fixed odd-prime valuations,
+but is not invoked in this proof.
+
+## 14. Exact gap-one forces separation between indices near the same template
+
+Let M_i=log(i!/4), w_p(i)=v_p(i!/4) log p. For any Brown index
+i, orient its two factors arbitrarily, choose the signed root
+x_i=a_i if its positive side is the lower neighbor and x_i=-b_i
+otherwise. Then x_i(x_i+1)=i!/4, and all positively signed blocks
+divide x_i, all negatively signed blocks divide x_i+1.
+Writing m_i=sqrt(i!+1), we have x_i+1/2=+/- m_i/2.
+
+For distinct Brown indices n<m, the product of all prime-power
+blocks of n!/4 whose signs agree in the two orientations divides
+the nonzero integer x_n-x_m. The complementary block product divides
+the nonzero integer x_n+x_m+1. Both absolute values are <=m_m,
+since m_n<m_m. In particular if W_n,W_m are the two log weights of
+mismatches from the same template (at their respective factorials),
+then the weight of disagreeing blocks of n!/4 is at most W_n+W_m:
+each disagreement is a mismatch from the common template on at
+least one index and w_p(n)<=w_p(m). We get the exact inequality
+\[
+\boxed{2M_n-M_m\le 2(W_n+W_m)+\log5.} \tag{45}
+\]
+Indeed the agreeing product has logarithm at least M_n-W_n-W_m,
+and 2 log m_m=log(4 exp(M_m)+1)<=M_m+log5.
+This is the exact-gap divisibility mechanism of C8.1, applied to
+a fixed template. It does not require its drift or prime distribution.
+Orientations need not have been chosen consistently by parity.
+
+### Theorem 14.1: restricted logarithmic count with explicit leading bound
+
+For a fixed template t and C>=0 let B_{t,C}(X) count Brown indices
+i<=X admitting an orientation with W_i<=Ci. Then
+\[
+\limsup_{X\to\infty}\frac{B_{t,C}(X)}{\log X}
+\le\frac1{\log2}. \tag{46}
+\]
+For any fixed 0<=alpha<1/4 define B_{t,alpha}^{rel}(X) by
+W_i<=alpha M_i. Then
+\[
+\limsup_{X\to\infty}\frac{B_{t,\alpha}^{rel}(X)}{\log X}
+\le\frac{1}{\log((1-\alpha)/(1/2+\alpha))}. \tag{47}
+\]
+Both conclusions permit any fixed finite collection of templates,
+with the corresponding sum of upper bounds. In particular each
+fixed bound on the number of flips satisfies (46), by
+w_p(i)<=i log2.
+
+Proof. In (45), when W_i<=Ci, any pair n<m with m/n bounded by
+2-epsilon would have M_m/M_n<=2-epsilon/2 for all large n by
+Stirling, uniformly on that range. But (45) forces this ratio
+>=2-O_C(1/log n), a contradiction. Thus for every fixed epsilon>0
+the ratio of successive qualifying indices beyond a threshold is
+>=2-epsilon. Counting a geometric progression and then taking
+epsilon to zero proves (46), also for a finite solution set.
+For the relative version (45) yields
+(1-alpha)M_n <= (1/2+alpha)M_m+(log5)/2.
+As (1-alpha)/(1/2+alpha)>1, the same bounded-ratio Stirling
+argument gives successive index ratios at least this constant
+minus arbitrary positive epsilon. This proves (47).
+The orientation for each qualifying i may be chosen once;
+all pair bounds then apply to those choices.
+
+This uses more than near balance: the large block products divide
+actual differences of signed integer roots. It does not prohibit
+a single isolated large Brown index. The estimate concerns
+closeness to the same template; no separation across different
+templates follows from (45).
+
+## 15. Counting any macroscopic character or prime-class imbalance
+
+This section applies the existing weighted-sign packing principle
+(C8.2) to projection onto a fixed prime function, rather than just
+the common dyadic coordinate or valuation-band direction.
+
+### Theorem 15.1
+
+Fix any function f on primes with real values in [-1,1], constants
+c>0 and beta>=0. Count Brown indices i<=X where, in one (equivalently
+either, after absolute values) orientation,
+\[
+\left|\sum_{p\le i} f(p)s_i(p)w_p(i)\right|
+\ge c(\log i)^{-\beta} M_i. \tag{48}
+\]
+Their number is
+\[
+O_{c,\beta}((1+\log X)^{1+4\beta}). \tag{49}
+\]
+The constant is uniform in the chosen f. At beta=0 the count is
+O_c(log X); for beta<1/2 it improves the general cubic logarithmic
+bound on this restricted family. It is not an improvement for
+the unrestricted count. A different fixed f may even be selected
+for each dyadic shell, if common to all tested indices in that shell.
+
+Proof. On a shell Y<=i<2Y set
+rho=min(1,c(log(2Y))^{-beta}). If the original threshold exceeds
+one the corresponding index is impossible; otherwise (48) implies
+the lower bound rho M_i. Orient each qualifying row to make the
+projection nonnegative. Partition the shell into consecutive
+integer blocks with H=floor(rho^2 Y/32) as the maximum difference
+of indices, the final block possibly shorter. There are at most
+1+32/rho^2 blocks, since H+1>rho^2Y/32.
+
+At a block with anchor N>=Y, let M=M_N and
+D=H log(2Y). Then M_i-M<=D, and by Stirling, eventually
+M>=Y log(2Y)/4, so D<=rho^2 M/8. Use anchor vectors
+v_i=(sqrt(w_p(N))s_i(p))_{p<=N},
+z=(sqrt(w_p(N))f(p))_{p<=N}. Their squared norms are M and
+<=M respectively. Removing the added weight from the full
+projection loses at most D, hence
+\[
+\langle v_i,z\rangle\ge\rho M-D\ge(7/8)\rho M.
+\]
+By the two divisibility bounds of Section 14, now at anchor N,
+distinct rows have inner product <=D+log5. For the stated
+rho, rho^2 M tends to infinity, so eventually D+log5<=rho^2M/4.
+For k qualifying rows in the block, Cauchy--Schwarz gives
+\[
+k^2(49/64)\rho^2 M
+\le\left\|\sum_i v_i\right\|^2
+\le kM+k(k-1)\rho^2 M/4.
+\]
+If z=0 there are no such rows, and k=0 is harmless.
+Otherwise this implies k<2/rho^2. The shell therefore contains
+O(rho^{-4}) qualifying indices. Summing over Y=2^j up to X
+gives (49). All inequalities hold for the signed representatives,
+so no independent sign flip after imposing pair bounds is used.
+
+### Corollary 15.2: fixed residue classes must balance in any abundant family
+
+For a fixed modulus q>=2 and a reduced residue r modulo q, let
+C_r(i)=sum_{p<=i,p=r mod q} w_p(i).
+For each fixed epsilon>0, Brown indices for which either neighbor
+contains at least (1/2+epsilon) C_r(i) of that logarithmic mass
+number O_{q,epsilon}(log X) through X. The union over reduced
+classes has the same order for fixed q. More generally for
+epsilon=c/(log i)^beta the count is
+O_{q,c,beta}((1+log X)^{1+4beta}).
+
+Proof. Character orthogonality and Lemma 2.1 give
+C_r(i)=M_i/phi(q)+O_q(i), since the finitely many prime blocks at
+primes dividing q have total O_q(i). Use the indicator f of the
+class in Theorem 15.1; a majority of fraction 1/2+epsilon gives
+an absolute signed sum >=2epsilon C_r(i). For large i this
+is >=epsilon M_i/phi(q). Apply (49) and take a finite union.
+For the trivial case epsilon>1/2 the assertion is empty whenever
+C_r(i)>0, which holds eventually. This is a count of exceptional
+solution indices, not an assertion of equidistribution at every
+individual solution or the existence of an abundant sequence.
+
+## 16. Audit, first gaps and precise continuation target
+
+The previous drift bound is now supplemented by three genuinely
+different restrictions: sparse-correction rigidity (with an explicit
+one-prime exclusion modulo three and sharper support counts),
+an exact modulo-eight syndrome expressed by a binary quadratic
+polynomial, and logarithmic counts for structurally biased solutions.
+The first two are single-index necessary conditions with unspecified
+eventual onset where indicated; the third exploits exact divisibility
+between different Brown roots. None excludes a new individual n or
+an entire additional finite interval.
+
+Same-author audit:
+- The finite-set uniqueness uses independence of logs of distinct
+  primes over rational coefficients, not any unproved independence
+  of Euler constants. Compactness allows primes to escape to infinity.
+- In (39) the approximation error is uniform only because the number
+  of flips is fixed. In the escape argument the logarithm has a
+  nonzero rational argument different from one, and its height
+  is bounded before comparison with the analytic error. Mixed
+  signs cannot be treated as a sum of absolute values.
+- The lower and upper certificates in (42) retain the prime three
+  ramified normalization; the log11 subtraction is 2 lambda_11.
+  All estimates are rational or from positive series and integrals.
+  No estimate on a growing modulus is assumed.
+- The digit syndrome uses n>=8 to ensure the entire power of two
+  in the even normalized neighbor is divisible by eight. The free
+  low-bit quadratic graph really is a path; a bound for rank alone
+  would not prove the sign of the character at an individual n.
+- The packing proof compares differences of signed roots, not
+  of arbitrary coprime factors. Distinct indices ensure the
+  differences used are nonzero even with opposite orientations.
+  The shell anchor weights are bounded before Cauchy--Schwarz.
+  The projection argument fixes the function within the shell.
+- Neither a positive lower density of forbidden templates nor a
+  logarithmic count is an all-index obstruction. No independent
+  review of this continuation is recorded. The new results remain
+  pending review.
+
+First unresolved single-index gap: show that every possible
+assignment, not just the template with zero or one flips, violates
+the exact congruence/height constraints. For larger finite correction
+sets, the arithmetic of the constants in (37) remains unresolved.
+A sufficient next analytic lemma would exclude K_t/2 from the
+compact set of at most k signed lambda weights for a specified
+k>=2, with an analytic certificate separating it from every
+candidate sum. One can use (42) to restrict the small primes in such
+a certificate, but no such bound for all k is proved. For the
+exceptional zero-drift case, exploit the exact gap to exclude
+the escaping corrections of Corollary 11.3, not merely their
+asymptotic weights.
+
+A separate structural target is to force substantial projection
+onto a controlled finite family of prime-class directions for all
+Brown indices. Even if obtained, Theorem 15.1 would give restricted
+logarithmic sparsity, not eventual nonexistence. To prove classification
+one still needs a pointwise obstruction with an onset overlapping
+the existing finite verification. We do not assume either target.
+
+No literature priority claimed. The fixed-progression PNT and Euler
+constant framework are cited in Section 10; the weighted-packing
+predecessors are the repository's C8.1--2 and C10.8--9, read on main
+during this continuation. All new proofs are contained in these
+sections and require no new external computational inputs.
