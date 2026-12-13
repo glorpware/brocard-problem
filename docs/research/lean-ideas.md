@@ -41,3 +41,11 @@ The [single-prime proof](../../branches/C-polynomial-factorial-count-r3.md#a-sin
 ## 7. How much can a single exact valuation tell us about a polynomial?
 
 The [multiple-root exclusion](../../lean/Brocard/Analytic/MultipleRootExclusion.lean) obtains a simple complex root from any integer value divisible exactly once by a prime away from the leading coefficient. No discriminant bound enters. The same factorization suggests a test at a prescribed higher valuation \(r\). Write a primitive polynomial as \(\prod Q_i^{m_i}\). A value of valuation \(r\) requires \(r=\sum m_i v_p(Q_i(x))\), and the terms with positive valuation require simultaneous roots modulo \(p\). Can one combine this semigroup restriction across the valuation bands of \(n!\) for polynomials varying with \(n\)? A first test is to allow one simple factor of small degree and ask whether all valuation-one blocks must be forced into it at too high a total height.
+
+## 8. Can several forced primes share one last multiplier?
+
+The [prime-power bound](../../lean/Brocard/V/ExponentDivisibility.lean) extracts an odd prime of exact scalar return \(q^a\) for every such factor of the exponent exceeding two, taking the return relative to the appropriate intermediate unit. For the original unit the return at that prime must have the full \(q\)-part. Can two prime powers force *different* witnesses or, if the witness is shared, force a larger joint return? Start with exponent six and check the separate multipliers for the last square and cube. The coefficient of a sixth power contains overlapping factors. A count that assumes disjointness would lose precisely the case of interest.
+
+## 9. Where does the permutation construction stop working?
+
+In [the modified-chain proof](../../lean/Brocard/V/ModifiedChain.lean) the difference of two outputs of \(q\mapsto q(1+Gq)\) factors as \((q-r)(1+G(q+r))\). At every prime dividing \(G=n!/4\) the second factor is a unit. At an odd prime outside this support an output \(S\) requires \(1+4GS\) to be a square. This connects the sharp internal countermodels directly to the external prime sieve. For a bounded multiplier range, how many external primes force the first admissible \(S>1\) past that range? Keep the bound on \(S\) explicit, since a finite set of local tests cannot rule out arbitrarily large members of an already admissible progression.

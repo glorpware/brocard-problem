@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 423 |
+| formalized | 435 |
 | published | 17 |
-| derived | 957 |
+| derived | 945 |
 | computed | 243 |
 | heuristic | 577 |
 | conjecture | 17 |
@@ -2033,14 +2033,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.13**](branches/V-recursive-descent.md) Explicit elementary conductor support bound (`heuristic`)
     - [**V1.14**](branches/V-recursive-descent.md) Greedy conductor is a near-optimal support test (`heuristic`)
     - [**V1.15**](branches/V-recursive-descent.md) Exact greedy conductor prefix scan (`computed`)
-    - [**V1.16**](branches/V-binomial-returns.md) Exact scalar return at the bottom of the chain (`derived`)
-    - [**V1.17**](branches/V-binomial-returns.md) First returns at repeated and composite conductor ratios (`derived`)
-    - [**V1.18**](branches/V-binomial-returns.md) Exact coordinates in chains with modified radicands (`derived`)
-    - [**V1.19**](branches/V-binomial-returns.md) Flatness at eleven without a Brown solution (`derived`)
-    - [**V1.20**](branches/V-binomial-returns.md) Depth at the last removal of an odd conductor prime (`derived`)
-    - [**V1.21**](branches/V-binomial-returns.md) Sharp elementary height test for an integral generator (`derived`)
+    - [**V1.16**](branches/V-binomial-returns.md) Exact scalar return at the bottom of the chain (`formalized`) — Lean: `Brocard.Orders.binomial_returns` (built)
+    - [**V1.17**](branches/V-binomial-returns.md) First returns at repeated and composite conductor ratios (`formalized`) — Lean: `Brocard.Orders.all_returns` (built)
+    - [**V1.18**](branches/V-binomial-returns.md) Exact coordinates in chains with modified radicands (`formalized`) — Lean: `Brocard.Orders.modified_chain` (built)
+    - [**V1.19**](branches/V-binomial-returns.md) Flatness at eleven without a Brown solution (`formalized`) — Lean: `Brocard.Orders.flat_at_eleven` (built)
+    - [**V1.20**](branches/V-binomial-returns.md) Depth at the last removal of an odd conductor prime (`formalized`) — Lean: `Brocard.Orders.last_prime_return` (built)
+    - [**V1.21**](branches/V-binomial-returns.md) Sharp elementary height test for an integral generator (`formalized`) — Lean: `Brocard.Orders.sharp_generator_height` (built)
     - [**V1.22**](branches/V-binomial-returns.md) Exactly when the field can be held fixed in the precision examples (`derived`)
-    - [**V1.23**](branches/V-binomial-returns.md) Separate support tests for each prime index (`derived`)
+    - [**V1.23**](branches/V-binomial-returns.md) Separate support tests for each prime index (`formalized`) — Lean: `Brocard.Orders.support_bounds` (built)
     - [**V1.24**](branches/V-binomial-returns.md) Few support deletions preserve primitivity (`derived`)
     - [**V1.25**](branches/V-binomial-returns.md) Complete divisibility census through sixty (`computed`)
     - [**V1.26**](branches/V-binomial-returns.md) Composite returns and modified factorial chains in finite controls (`computed`)
@@ -2050,15 +2050,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.30**](branches/V-order-removals.md) Uniform quantitative exception bound across all enlargements (`derived`)
     - [**V1.31**](branches/V-order-removals.md) Exact isometry of odd exponents at every factorial prime (`derived`)
     - [**V1.32**](branches/V-order-removals.md) Indistinguishable embedded generators in nested chains with opposite outcomes (`derived`)
-    - [**V1.33**](branches/V-controlled-pairs.md) An elementary exponent bound at every index (`derived`)
-    - [**V1.34**](branches/V-controlled-pairs.md) The radical of the remaining conductor suffices (`derived`)
-    - [**V1.35**](branches/V-controlled-pairs.md) Exactly when support-preserving removal changes the unit group (`derived`)
-    - [**V1.36**](branches/V-controlled-pairs.md) A relative-index test without top-order primitivity (`derived`)
+    - [**V1.33**](branches/V-controlled-pairs.md) An elementary exponent bound at every index (`formalized`) — Lean: `Brocard.Orders.exponent_divisibility` (built)
+    - [**V1.34**](branches/V-controlled-pairs.md) The radical of the remaining conductor suffices (`formalized`) — Lean: `Brocard.Orders.conductor_radical` (built)
+    - [**V1.35**](branches/V-controlled-pairs.md) Exactly when support-preserving removal changes the unit group (`formalized`) — Lean: `Brocard.Orders.preserve_support` (built)
+    - [**V1.36**](branches/V-controlled-pairs.md) A relative-index test without top-order primitivity (`formalized`) — Lean: `Brocard.Orders.relative_criterion` (built)
     - [**V1.37**](branches/V-controlled-pairs.md) Localizing the square test to one order (`derived`)
     - [**V1.38**](branches/V-controlled-pairs.md) Uniform primitivity test in all even radicands (`derived`)
     - [**V1.39**](branches/V-controlled-pairs.md) All four residual controlled pairs satisfy the square exclusion (`computed`)
     - [**V1.40**](branches/V-controlled-pairs.md) Simultaneous even-order certificates through ten thousand (`computed`)
-    - [**V1.41**](branches/V-controlled-pairs.md) A prime-power bound by the last coefficient multiplier (`derived`)
+    - [**V1.41**](branches/V-controlled-pairs.md) A prime-power bound by the last coefficient multiplier (`formalized`) — Lean: `Brocard.Orders.exponent_lcm` (built)
     - [**V1.42**](branches/V-controlled-pairs.md) The exceptional coefficient fibers at four (`derived`)
     - [**V1.43**](branches/V-controlled-pairs.md) The smallest ratio in the nested coefficient construction (`derived`)
   - [**V2**](branches/V-factorial-shifts.md) Powerful signed factorial sums (`heuristic`)

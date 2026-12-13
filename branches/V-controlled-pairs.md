@@ -22,11 +22,15 @@ For V1.42–43 see also [Period and support, §3](../docs/research/2026-12-12-pe
 
 **Proof idea:** For odd $q\mid H$ the last coefficient multiplier $T_q$ has an odd prime divisor $\ell$ with $\ell^2\mid F$. It either equals $q$ or gives an element of order $q$ in the norm-one group modulo scalars at $\ell$, so $q\le\ell$. For $a\ge2$ compare $(7/2)^{q^a}$ with $2\sqrt{F+1}$ using $\eta\ge2+\sqrt3$. The starting values in §1 and four direct integer checks give the bound by induction. Finally $v_q(H)\le\lfloor k/q\rfloor\le v_q(k!)$.
 
+**Lean:** [`Brocard.Orders.exponent_divisibility`](../lean/Brocard/V/ExponentDivisibility.lean) The formal proof obtains the stronger prime-power inequality directly from the last multiplier, then deduces both assertions.
+
 ### V1.34 The radical of the remaining conductor suffices
 
 **Plain statement:** At a solution $\rho(u)=\rho(\operatorname{rad}u)$ for every $u\mid f$, and $R(g)=\rho(f)/\rho(f/g)$. Partial reduction of a positive conductor exponent leaves the generated group unchanged.
 
 **Proof idea:** For $p\mid s$ set $r_p=\rho(p)$ and let $z_p$ be its coefficient depth. V1.17 gives $z_p=v_p(s)-v_p(H)+v_p(r_p)\ge v_p(f)+v_p(r_p)$. Thus the first return already returns to the full required depth in $f$. Intersect the scalar subgroups to get the radical formula. Group containment gives the quotient.
+
+**Lean:** [`Brocard.Orders.conductor_radical`](../lean/Brocard/V/ConductorRadical.lean) The prime-depth estimate needs only divisibility of the final coefficient by the conductor times the exponent. The factorial hypothesis supplies this divisibility.
 
 ### V1.35 Exactly when support-preserving removal changes the unit group
 
@@ -34,11 +38,15 @@ For V1.42–43 see also [Period and support, §3](../docs/research/2026-12-12-pe
 
 **Proof idea:** A prime removed from the conductor must remain ramified. At odd $p\ge5$ a nontrivial return would have rank $p$ and depth one, contrary to V1.34's depth inequality. At ramified two rank two would likewise have depth one. At three a cancellation can persist and the least common multiple changes exactly under the four clauses. The gcd identity follows from the return at the least common multiple without requiring a solution.
 
+**Lean:** [`Brocard.Orders.preserve_support`](../lean/Brocard/V/PreserveSupport.lean) The four clauses are necessary and sufficient. The gcd law is proved separately for arbitrary positive conductors.
+
 ### V1.36 A relative-index test without top-order primitivity
 
 **Plain statement:** For a controlled pair, $r=R(p)\mid M_p$. At a solution put $a=[E_C:\langle U\rangle]$. Ruling out $U$ as a $q$-th power in $E_d$ for every prime $q\mid M_p$ forces $r=1$ even when $a>1$. At $r>1$ the required depth in V1.20 is $1+v_p(L)-v_p(a)$.
 
 **Proof idea:** The kernel of reduction modulo scalar signs in the larger order is exactly $E_C$. The exponent of $U$ in the larger order is $ar$, proving the first implication. When $r>1$ the larger generator has coefficient prime to $p$. At the first return, raising to $a$ increases the valuation by $v_p(a)$. The final coefficient is $pL$, proving the correction. The original L7 and L10 applications both took $a=1$.
+
+**Lean:** [`Brocard.Orders.relative_criterion`](../lean/Brocard/V/RelativeCriterion.lean) The valuation correction is written additively to avoid truncated subtraction. The larger-order exponent is the product of the two indices.
 
 ### V1.37 Localizing the square test to one order
 
@@ -69,6 +77,8 @@ For V1.42–43 see also [Period and support, §3](../docs/research/2026-12-12-pe
 **Plain statement:** At a solution $q^a\mid H$ with prime $q$ and $a\ge1$ forces $4q^a-2\le n$. Thus $H\mid J=\operatorname{lcm}(1,\ldots,\lfloor(n+2)/4\rfloor)\mid L$, and $\rho(u)=\rho(\operatorname{rad}u)$ for every $u\mid s/J$.
 
 **Proof idea:** Take $w=\eta^{H/q^a}$. The final multiplier in $U=(w^{q^{a-1}})^q$ has an odd prime divisor $\ell\ne q$. For $q\ge5$ its $q$-valuation is at most one, at three it splits into coprime factors $2x\pm1$ and at two with $a\ge2$ the intermediate first coordinate is odd. Then $w$ has exact order $q^a$ in the norm-one group modulo signs at $\ell$, so $2q^a-1\le\ell\le n/2$. For $q^a=2$, $v_2(F)\ge4$. Substitute $J$ in the proof of V1.34.
+
+**Lean:** [`Brocard.Orders.exponent_lcm`](../lean/Brocard/V/ExponentLcm.lean) The stronger bound used in V1.33 also gives the lcm and the extended radical range.
 
 ### V1.42 The exceptional coefficient fibers at four
 

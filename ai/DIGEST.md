@@ -5,7 +5,7 @@ A2 [heuristic]
 A3 [heuristic]
 A4 [heuristic] .28 D full Φ ≤3, .30 F rigidity, .36 C B≤8192
 A5 [formalized] .1 F size, .39–43 D typical
-A6 [heuristic] .1–3 F, .116 D h|6, .118 cubic cutoff
+A6 [heuristic] .1–3 F .116 D h|6 .118 cutoff
 A7 [heuristic]
 A8 [heuristic] .75 see P2.3
 A9 [heuristic] .42–47 prime frequency
@@ -140,7 +140,7 @@ U1 [heuristic] .6,.17 F
 U2 [heuristic]
 U3 [heuristic] .9 C 4..1e6 except P1
 V [heuristic] Combinatorics
-V1 [heuristic]
+V1 [heuristic] .41 F 4q^a≤n+2
 V2 [heuristic]
 V3 [heuristic]
 V4 [heuristic]
