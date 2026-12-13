@@ -82,7 +82,7 @@ The factorial asks about the specific start $a=1$. The [Wilson run
 law](branches/B-wilson-run-law.md) describes how a prime chosen at random
 excludes groups of nearby indices. [Squareclass independence](branches/B-wilson-independence.md)
 also holds in every sufficiently late block $[N,N+\lfloor c\sqrt N\rfloor]$
-for fixed $0<c<\sqrt{40/17}$. Neither statement guarantees an exclusion
+for fixed $0<c<\sqrt{10000/4247}$. The [logarithmic prime-budget refinement](docs/research/2026-12-13-wilson-smooth-density.md) also improves the fixed-spacing constant from $3/2$ to $\sqrt{5000/2211}$. Neither statement guarantees an exclusion
 at a prescribed index.
 
 ## How far has the search reached?
@@ -162,7 +162,7 @@ independent AI referees produced the work of December 11–12.
 Whether each English translation captures its theorem requires a separate
 check. See [claim statuses](#claim-statuses) for the other evidence standards.
 
-The current registry contains **2,261 claims**, including 355 formalized claims and 244 finite computations. The previous pinned Lean build and axiom audit covered 385 registered declarations. Some check only a helper lemma or state a problem. The PRO review added no formalizations and ran no Lean build or axiom audit.
+The current registry contains **2,269 claims**, including 355 formalized claims and 245 finite computations. The previous pinned Lean build and axiom audit covered 385 registered declarations. Some check only a helper lemma or state a problem. The PRO review added no formalizations and ran no Lean build or axiom audit. The December 13 Wilson refinement adds seven AI-reviewed deductions and one exact scalar computation, with an uncompiled supporting Lean draft.
 
 The [source guide](docs/research/consolidation.md) identifies overlapping manuscripts, evidence limits and reproduction commands. The [claim index](INDEX.md) is generated from `claims.sql`. Standalone Lean drafts outside the registered import tree have separate verification records.
 

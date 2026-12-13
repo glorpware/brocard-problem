@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 355 |
 | published | 17 |
-| derived | 997 |
-| computed | 244 |
+| derived | 1004 |
+| computed | 245 |
 | heuristic | 604 |
 | conjecture | 17 |
 | refuted | 6 |
@@ -653,6 +653,14 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.70**](branches/B-wilson-quartics.md) A lower bound on the number of failed tests (`derived`)
     - [**B3.71**](branches/B-wilson-quartics.md) Every diverging window accumulates failures in density (`derived`)
     - [**B3.72**](branches/B-wilson-quartics.md) Exponential lower-tail estimate from both Wilson offsets (`derived`)
+    - [**B3.73**](branches/B-wilson-smooth-density.md) A selected-variance certificate with logarithmic prime costs (`derived`)
+    - [**B3.74**](branches/B-wilson-smooth-density.md) A 4247/10000 bound for nonconsecutive smooth integers (`derived`)
+    - [**B3.75**](branches/B-wilson-smooth-density.md) A 2211/5000 uniform bound for all smooth integers (`derived`)
+    - [**B3.76**](branches/B-wilson-smooth-density.md) Longer independent full Wilson blocks and their fixed sign law (`derived`)
+    - [**B3.77**](branches/B-wilson-smooth-density.md) The improved full Wilson block under ordinary integer abc (`derived`)
+    - [**B3.78**](branches/B-wilson-smooth-density.md) An improved Wilson constant for every fixed minimum spacing (`derived`)
+    - [**B3.79**](branches/B-wilson-smooth-density.md) Exact Wilson density margins by two independent rational methods (`computed`)
+    - [**B3.80**](branches/B-wilson-smooth-density.md) An equality model for the logarithmic prime-cost lower bound (`derived`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)

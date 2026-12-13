@@ -1,0 +1,212 @@
+{
+  "arithmetic": "exact rational endpoints with outward decimal display",
+  "certificates": [
+    {
+      "amplitude": {
+        "lower": "0.116108303513826727",
+        "upper": "0.116108303513826728"
+      },
+      "b": "171/200",
+      "cost_integral_large_primes": {
+        "lower": "0.006482641511125063",
+        "upper": "0.006482641511125064"
+      },
+      "cost_integral_small_primes": {
+        "lower": "0.026720568843615686",
+        "upper": "0.026720568843615687"
+      },
+      "density": "4247/10000",
+      "expected_sign": "positive",
+      "kappa": "856562500000/857365575519",
+      "lambda": "103/250",
+      "lower_minus_upper": {
+        "lower": "0.000014801550510719",
+        "upper": "0.000014801550510720"
+      },
+      "name": "nonconsecutive",
+      "p": {
+        "lower": "1.195746685257284237",
+        "upper": "1.195746685257284238"
+      },
+      "parameter_checks": {
+        "amplitude_below_p_squared": true,
+        "p_above_one": true,
+        "p_below_five_quarters": true,
+        "p_squared_below_twob": true,
+        "positive_residual_scale": true,
+        "upper_decreases_with_selected_first_moment": true
+      },
+      "passed": true,
+      "required_positive_margin": "7/500000",
+      "selected_second_moment_lower": {
+        "lower": "0.016107986147581461",
+        "upper": "0.016107986147581462"
+      },
+      "selected_second_moment_upper": {
+        "lower": "0.016093184597070741",
+        "upper": "0.016093184597070742"
+      },
+      "y": {
+        "lower": "0.804253314742715762",
+        "upper": "0.804253314742715763"
+      }
+    },
+    {
+      "amplitude": {
+        "lower": "0.114239496227778025",
+        "upper": "0.114239496227778026"
+      },
+      "b": "413/500",
+      "cost_integral_large_primes": {
+        "lower": "0.009046122028738113",
+        "upper": "0.009046122028738114"
+      },
+      "cost_integral_small_primes": {
+        "lower": "0.024072535574215506",
+        "upper": "0.024072535574215507"
+      },
+      "density": "2211/5000",
+      "expected_sign": "positive",
+      "kappa": "4082500/6166479",
+      "lambda": "0",
+      "lower_minus_upper": {
+        "lower": "0.000020493229452826",
+        "upper": "0.000020493229452827"
+      },
+      "name": "unrestricted",
+      "p": {
+        "lower": "1.163993337549393161",
+        "upper": "1.163993337549393162"
+      },
+      "parameter_checks": {
+        "amplitude_below_p_squared": true,
+        "p_above_one": true,
+        "p_below_five_quarters": true,
+        "p_squared_below_twob": true,
+        "positive_residual_scale": true,
+        "upper_decreases_with_selected_first_moment": true
+      },
+      "passed": true,
+      "required_positive_margin": "1/50000",
+      "selected_second_moment_lower": {
+        "lower": "0.017398047628969822",
+        "upper": "0.017398047628969823"
+      },
+      "selected_second_moment_upper": {
+        "lower": "0.017377554399516996",
+        "upper": "0.017377554399516997"
+      },
+      "y": {
+        "lower": "0.836006662450606838",
+        "upper": "0.836006662450606839"
+      }
+    }
+  ],
+  "display_decimal_places": 18,
+  "log_series_terms": 96,
+  "method": "positive logarithm series; unsimplified residual and split integrals",
+  "negative_controls": [
+    {
+      "amplitude": {
+        "lower": "0.116108303513826727",
+        "upper": "0.116108303513826728"
+      },
+      "b": "171/200",
+      "cost_integral_large_primes": {
+        "lower": "0.006482641511125063",
+        "upper": "0.006482641511125064"
+      },
+      "cost_integral_small_primes": {
+        "lower": "0.026720568843615686",
+        "upper": "0.026720568843615687"
+      },
+      "density": "53/125",
+      "expected_sign": "negative",
+      "kappa": "33203125/33580111",
+      "lambda": "103/250",
+      "lower_minus_upper": {
+        "lower": "-0.002901470011215713",
+        "upper": "-0.002901470011215712"
+      },
+      "name": "nonconsecutive_excessive_claim",
+      "p": {
+        "lower": "1.195746685257284237",
+        "upper": "1.195746685257284238"
+      },
+      "parameter_checks": {
+        "amplitude_below_p_squared": true,
+        "p_above_one": true,
+        "p_below_five_quarters": true,
+        "p_squared_below_twob": true,
+        "positive_residual_scale": true,
+        "upper_decreases_with_selected_first_moment": true
+      },
+      "passed": true,
+      "required_positive_margin": null,
+      "selected_second_moment_lower": {
+        "lower": "0.016026710335121782",
+        "upper": "0.016026710335121783"
+      },
+      "selected_second_moment_upper": {
+        "lower": "0.018928180346337495",
+        "upper": "0.018928180346337496"
+      },
+      "y": {
+        "lower": "0.804253314742715762",
+        "upper": "0.804253314742715763"
+      }
+    },
+    {
+      "amplitude": {
+        "lower": "0.114239496227778025",
+        "upper": "0.114239496227778026"
+      },
+      "b": "413/500",
+      "cost_integral_large_primes": {
+        "lower": "0.009046122028738113",
+        "upper": "0.009046122028738114"
+      },
+      "cost_integral_small_primes": {
+        "lower": "0.024072535574215506",
+        "upper": "0.024072535574215507"
+      },
+      "density": "11/25",
+      "expected_sign": "negative",
+      "kappa": "50/77",
+      "lambda": "0",
+      "lower_minus_upper": {
+        "lower": "-0.004293071537177647",
+        "upper": "-0.004293071537177646"
+      },
+      "name": "unrestricted_excessive_claim",
+      "p": {
+        "lower": "1.163993337549393161",
+        "upper": "1.163993337549393162"
+      },
+      "parameter_checks": {
+        "amplitude_below_p_squared": true,
+        "p_above_one": true,
+        "p_below_five_quarters": true,
+        "p_squared_below_twob": true,
+        "positive_residual_scale": true,
+        "upper_decreases_with_selected_first_moment": true
+      },
+      "passed": true,
+      "required_positive_margin": null,
+      "selected_second_moment_lower": {
+        "lower": "0.017146720737268710",
+        "upper": "0.017146720737268711"
+      },
+      "selected_second_moment_upper": {
+        "lower": "0.021439792274446356",
+        "upper": "0.021439792274446357"
+      },
+      "y": {
+        "lower": "0.836006662450606838",
+        "upper": "0.836006662450606839"
+      }
+    }
+  ],
+  "passed": true,
+  "scope": "constant verification only; no numerical asymptotic onset"
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "B3.79",
+  "profiles": [
+    {
+      "name": "nonconsecutive",
+      "selection": "nonconsecutive",
+      "rho": "4247/10000",
+      "lambda": "103/250",
+      "b": "171/200",
+      "required_margin": "7/500000"
+    },
+    {
+      "name": "unrestricted",
+      "selection": "unrestricted",
+      "rho": "2211/5000",
+      "lambda": "0",
+      "b": "413/500",
+      "required_margin": "1/50000"
+    }
+  ]
+}
