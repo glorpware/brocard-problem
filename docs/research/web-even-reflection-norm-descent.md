@@ -2762,7 +2762,7 @@ if k is divisible by four, the b=1
 Eisenstein block of Section 4.3 has
 residue field F_2. If k=2 mod 4 and
 k>=6, write k=2s, s>=3 odd. Each
-nontrivial inverse-free Frobenius orbit
+Frobenius orbit
 of roots b!=1 of Y^s-1 gives an
 Eisenstein block of degree two over
 its associated unramified field by
@@ -2932,11 +2932,10 @@ Section 25.
 ### 24.1. The quadratic separation
 
 For k>=4, (5.4) before applying reflection
-gives |alpha_i-i|<1/(B_{k-1}^{old} B_k^{old}),
-where the old B_s denotes the product
-of half-integers from Section 5, not
-(24.1). To avoid ambiguity, the latter
-product is denoted b_s in this paragraph.
+gives |alpha_i-i|<1/(b_{k-1} b_k),
+where b_s denotes the product of
+half-integers from Section 5, to
+distinguish it from B_k in (24.1).
 At k=4, b_3 b_4=(15/8)(105/16)>8,
 and the product increases thereafter.
 Thus |alpha_i-i|<1/8 for every i.
@@ -4203,7 +4202,7 @@ sign is asserted.
 
 There is a useful
 replacement for the
-derivative in (27.2)
+derivative in Section 27.2
 at certain primes
 where it is not
 a unit. The general
@@ -4499,7 +4498,7 @@ kind of global relation.
 The small-index alternative gives
 another precise sufficient target:
 prove that r_2(L;2) cannot exceed
-w(k) whenever (O_L:R)<B_k in
+w(k) whenever [O_L:R]<B_k in
 a stated infinite family satisfying
 the local square-ideal gate.
 Alternatively a global relation
