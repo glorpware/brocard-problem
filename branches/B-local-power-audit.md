@@ -3,8 +3,8 @@
 **Integration note, 10 December 2026.** These written proofs and exact certificates
 repair the first-interval proposal in the July conversation and extend the existing
 Wilson sieve. They do not establish a new solution bound. The mathematical claims
-have no abc dependency. The companion Lean source covers a specified cubic core;
-its registered declaration passed the pinned project build and axiom audit.
+have no abc dependency. Lean proofs below cover the local criterion, smooth moduli,
+the three counterexamples and the two cubic examples.
 
 ## Every old prime remains locally soluble
 
@@ -37,6 +37,8 @@ In particular, $x^2\equiv n!+1\pmod {n!\operatorname{rad}(n!)}$ always has roots
 It has $2^{\pi(n)+1}$ roots: two at every odd prime power and four at the 2-power.
 The possible obstruction in that formulation concerns the least positive
 representative, not local existence.
+
+**Lean:** [`Brocard.LocalSquares.smooth_local_squares`](../lean/Brocard/Modular/SmoothLocalSquares.lean) constructs roots in the p-adic integers and reduces them at any finite precision before combining them by the Chinese remainder theorem.
 
 ## The proposed first-interval theorem is refuted
 
@@ -73,6 +75,8 @@ at that prime. Additional obstruction is possible only in the zero-residue branc
 The requirement $p^2\mid A$ does not finish that branch: it controls neither the
 parity of the full valuation nor the final unit.
 
+**Lean:** [`Brocard.LocalSquares.odd_prime_square_depth`](../lean/Brocard/Modular/OddPrimeSquareDepth.lean) includes the equivalence at each precision, including the first failing one.
+
 ### B3.20 Cubic obstruction after removing a prime square
 
 **Plain statement:** If $p$ is prime, $A\equiv p^2u\pmod {p^3}$ and $u$ is a
@@ -100,7 +104,7 @@ The second example is also a Wilson-prime case: $p=n+1=563$.
 
 **Lean:** `Brocard.LocalSquares.cubic_obstruction_and_controls`
 combines the general cubic implication with both exact factorial certificates.
-The remaining arguments for B3.17 and B1.2 are separate. [Original verification record](../docs/research/B3-R4-H5-integration-2026-12-10.md#integration-validation).
+B3.17 and B1.2 have separate proofs. [Original verification record](../docs/research/B3-R4-H5-integration-2026-12-10.md#integration-validation).
 [Proof source](../lean/Brocard/Modular/PrimeCubicUnit.lean).
 
 ## Three indices survive all first-interval prime powers
@@ -150,6 +154,8 @@ $$
 $$
 These examples disprove the assertion quantified over **all** $n\ge8$. They do not decide an
 eventual version with an independently justified larger cutoff.
+
+**Lean:** [`Brocard.LocalSquares.first_interval_counterexamples`](../lean/Brocard/Modular/FirstIntervalCounterexamples.lean) checks the finite residues in the kernel and treats the allowed exponents universally.
 
 ## Exact finite profile
 

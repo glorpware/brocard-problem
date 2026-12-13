@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 400 |
+| formalized | 409 |
 | published | 17 |
-| derived | 974 |
-| computed | 244 |
-| heuristic | 582 |
+| derived | 967 |
+| computed | 243 |
+| heuristic | 581 |
 | conjecture | 17 |
 | refuted | 6 |
 | blocked | 21 |
@@ -578,13 +578,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
 - [**B**](branches/B-modular.md) Modular methods (`heuristic`)
   - [**B1**](branches/B-modular.md) Fixed moduli (`heuristic`)
     - [**B1.1**](branches/B-modular.md) A fixed modulus stops excluding (`formalized`) — Lean: `Brocard.eventual_local_square` (built)
-    - [**B1.2**](branches/B-local-power-audit.md) All powers of primes at most the factorial index are locally soluble (`derived`)
+    - [**B1.2**](branches/B-local-power-audit.md) All powers of primes at most the factorial index are locally soluble (`formalized`) — Lean: `Brocard.LocalSquares.smooth_local_squares` (built)
   - [**B2**](branches/B-modular.md) Moving prime moduli (`heuristic`)
   - [**B3**](branches/B-modular.md) Wilson reduction for a prime above the index (`formalized`) — Lean: `Brocard.wilson_offset_square_iff` (built)
     - [**B3.1**](branches/B-modular.md) Q05: a witness prime within a controlled offset (`conjecture`)
     - [**B3.2**](branches/B-modular.md) No fixed window of nearby moduli suffices (`formalized`) — Lean: `Brocard.composite_offset_window` (built)
     - [**B3.3**](branches/B-modular.md) Least sufficient prime window through 100000 (`computed`)
-    - [**B3.4**](branches/B-modular.md) The first offset is a Wilson-prime condition (`heuristic`)
+    - [**B3.4**](branches/B-modular.md) The first offset is a Wilson-prime condition (`formalized`) — Lean: `Brocard.PrimeJets.wilson_necessity` (built)
     - [**B3.5**](branches/B-modular.md) Composite moduli up to twice the index divide its factorial (`formalized`) — Lean: `Brocard.composite_dvd_factorial` (built)
     - [**B3.6**](branches/B-modular.md) Density of nonsolutions passing short windows of modular tests (`derived`)
     - [**B3.7**](branches/B-modular.md) First nonsolution missed by a prime window of width 256 (`computed`)
@@ -597,8 +597,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.14**](branches/B-quadratic-probes.md) A finite comparison of moving quadratic and Wilson probes (`computed`)
     - [**B3.15**](branches/B-witness-scales.md) Dirichlet GRH (`conjecture`)
     - [**B3.16**](branches/B-local-power-audit.md) Refuted universal witness in the interval (n,2n] (`refuted`)
-    - [**B3.17**](branches/B-local-power-audit.md) Exact odd-prime valuation and unit criterion (`derived`)
-    - [**B3.18**](branches/B-local-power-audit.md) Three nonsquares soluble modulo every 2n-smooth modulus (`derived`)
+    - [**B3.17**](branches/B-local-power-audit.md) Exact odd-prime valuation and unit criterion (`formalized`) — Lean: `Brocard.LocalSquares.odd_prime_square_depth` (built)
+    - [**B3.18**](branches/B-local-power-audit.md) Three nonsquares soluble modulo every 2n-smooth modulus (`formalized`) — Lean: `Brocard.LocalSquares.first_interval_counterexamples` (built)
     - [**B3.19**](branches/B-local-power-audit.md) Independent local-square audit through 1000 (`computed`)
     - [**B3.20**](branches/B-local-power-audit.md) Cubic prime-power nonsquare obstruction (`formalized`) — Lean: `Brocard.LocalSquares.cubic_obstruction_and_controls` (built)
     - [**B3.21**](branches/B-growing-windows.md) A prime average for a short list of squareclasses (`derived`)
@@ -2185,21 +2185,21 @@ Statuses are defined in the workspace rule `mathematics.md`.
   - [**U1**](branches/U-external-prime-depth.md) Factorial and harmonic residues at reflected indices (`heuristic`)
     - [**U1.1**](branches/U-external-prime-depth.md) Exact complementary factorial defect (`formalized`) — Lean: `Brocard.PrimeJets.complementary_factorial_defect` (built)
     - [**U1.2**](branches/U-external-prime-depth.md) Transport squarehood by a unit (`formalized`) — Lean: `Brocard.PrimeJets.unit_square_transport` (built)
-    - [**U1.3**](branches/U-external-prime-depth.md) Square tests on the transported value (`derived`)
-    - [**U1.4**](branches/U-external-prime-depth.md) Wilson digits and reflection (`derived`)
-    - [**U1.5**](branches/U-external-prime-depth.md) Minimum tail for a new obstruction (`derived`)
+    - [**U1.3**](branches/U-external-prime-depth.md) Square tests on the transported value (`formalized`) — Lean: `Brocard.PrimeJets.transported_square_depth` (built)
+    - [**U1.4**](branches/U-external-prime-depth.md) Wilson digits and reflection (`formalized`) — Lean: `Brocard.PrimeJets.wilson_digits_and_reflection` (built)
+    - [**U1.5**](branches/U-external-prime-depth.md) Minimum tail for a new obstruction (`formalized`) — Lean: `Brocard.PrimeJets.minimum_new_tail` (built)
     - [**U1.6**](branches/U-external-prime-depth.md) Dyadic sparsity at every precision (`derived`)
     - [**U1.7**](branches/U-external-prime-depth.md) Fixed-window gain and Wilson exceptions (`derived`)
     - [**U1.8**](branches/U-external-prime-depth.md) Prime-base offsets through 100000 (`computed`)
     - [**U1.9**](branches/U-external-prime-depth.md) Singular first digit excludes an integer square (`formalized`) — Lean: `Brocard.PrimeJets.prime_square_singular_obstruction` (built)
     - [**U1.10**](branches/U-external-prime-depth.md) Pair the factors between reflected endpoints (`formalized`) — Lean: `Brocard.PrimeJets.reflected_factorial_product` (built)
-    - [**U1.11**](branches/U-external-prime-depth.md) Two reflected digits from a harmonic sum and a central product (`derived`)
+    - [**U1.11**](branches/U-external-prime-depth.md) Two reflected digits from a harmonic sum and a central product (`formalized`) — Lean: `Brocard.PrimeJets.reflected_two_digits` (built)
     - [**U1.12**](branches/U-external-prime-depth.md) Spacing of joint factorial and harmonic residues (`derived`)
     - [**U1.13**](branches/U-external-prime-depth.md) The midpoint prime through depth three (`derived`)
     - [**U1.14**](branches/U-external-prime-depth.md) All reflected indices at odd primes through 100000 (`computed`)
     - [**U1.15**](branches/U-external-prime-depth.md) Midpoint prime test through one million (`computed`)
     - [**U1.16**](branches/U-external-prime-depth.md) Sum and quotient criterion for two vanishing values (`formalized`) — Lean: `Brocard.PrimeJets.reflected_double_lift` (built)
-    - [**U1.17**](branches/U-external-prime-depth.md) Reflected singular pairs at gaps through 52, with no prime cutoff (`computed`)
+    - [**U1.17**](branches/U-external-prime-depth.md) Reflected singular pairs at gaps through 52, with no prime cutoff (`formalized`) — Lean: `Brocard.PrimeJets.reflected_radius` (built)
     - [**U1.18**](branches/U-external-prime-depth.md) Quadratic characters exclude simultaneous squares at fixed radii (`derived`)
   - [**U2**](branches/U-central-polynomial-states.md) Central polynomial jets, harmonic moments and unary prime witnesses (`heuristic`)
     - [**U2.1**](branches/U-central-polynomial-states.md) Exact central polynomial transport (`heuristic`)

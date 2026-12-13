@@ -155,10 +155,18 @@ The SHA-256 of the ASCII data rows is
 P4 has a separate kernel proof of the resulting solution classification.
 [Reproduction script](../scripts/modular/bounded_witnesses.py)
 
-### B3.4 The first offset (heuristic)
+<a id="b34-the-first-offset-heuristic"></a>
 
-If q = n + 1 is prime, n! + 1 ≡ 0 (mod q), so a solution needs q² | n! + 1: q must be a
-Wilson prime for that exact power.
+### B3.4 The first offset
+
+**Plain statement:** If $q=n+1$ is prime and $n!+1$ is a square, then
+$q^2\mid(q-1)!+1$. Thus $q$ must be a Wilson prime.
+
+**Proof idea:** Wilson's theorem gives the first factor of $q$. A prime
+dividing a square divides its root, giving the second factor. The
+conclusion permits higher powers as well.
+
+**Lean:** [`Brocard.PrimeJets.wilson_necessity`](../lean/Brocard/Modular/WilsonNecessity.lean)
 
 ### B3.5 Composite moduli below twice the factorial index
 

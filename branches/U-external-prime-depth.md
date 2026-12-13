@@ -35,7 +35,9 @@ in U1.13 also has prior documentation. No literature priority is claimed.
 
 ## The paired test
 
-### U1.11 Simultaneous divisibility at two reflected indices (derived)
+<a id="u111-simultaneous-divisibility-at-two-reflected-indices-derived"></a>
+
+### U1.11 Simultaneous divisibility at two reflected indices
 
 **Plain statement:** Let $p$ be odd prime and $a<b$ be odd, $a+b=p-1$.
 Suppose $p\mid F_a$. Set $r=(b-a)/2$, $L=(2r-1)!!$,
@@ -66,6 +68,8 @@ indices, where the companion of a successor is a factorial **minus** one.
 If both signed endpoints vanish modulo $p^j$, $j=1,2$, then $p^j\le L+2^r$
 for $p\equiv3\bmod4$, and $p^j\le L^2+4^r$ for $p\equiv1\bmod4$.
 This excludes every fixed positive radius at all sufficiently large primes.
+
+**Lean:** [`Brocard.PrimeJets.reflected_two_digits`](../lean/Brocard/Modular/SignedReflection.lean) proves the double-divisibility criterion for odd endpoints. The module also proves signed transfer and both integer spacing bounds.
 
 ### U1.12 A gap obstruction for two equal residues (derived)
 
@@ -113,7 +117,9 @@ derives Morley's congruence and treats the other classes as well.
 [Dobson](https://math.stackexchange.com/a/2359369) already records the
 unsigned combined condition. The sign and unit determine its meaning here.
 
-### U1.17 A bounded gap with no prime cutoff (computed certificate)
+<a id="u117-a-bounded-gap-with-no-prime-cutoff-computed-certificate"></a>
+
+### U1.17 A bounded gap with no prime cutoff
 
 **Plain statement:** For every odd prime $p$ and distinct odd positive
 $a<b$ with $a+b=p-1$ and $b-a\le52$, the two successors cannot both
@@ -147,8 +153,12 @@ and uses GNU `factor` on each input.
 python scripts/modular/reflected_radius.py --gnu
 ```
 
-The finite input is the **radius**, not the prime. This is a two-method
-computation plus a written reduction, not a Lean-verified classification.
+The finite input is the **radius**. The kernel checks the 309 witnesses by
+[Lucas's criterion](../lean/Brocard/Modular/ReflectedRadius.lean), multiplies the certified
+factors back to the 26 absolute constants and checks each possible repeated
+factor. The final implications quantify over every prime.
+
+**Lean:** [`Brocard.PrimeJets.reflected_radius`](../lean/Brocard/Modular/ReflectedRadius.lean) proves both the exclusion of two lifts and the consequence for simultaneous squares.
 
 ### U1.18 A test for simultaneous squares without assuming divisibility (derived)
 
@@ -177,7 +187,9 @@ and the test is silent. [Full proof and even radii](../docs/research/U-paired-ch
 
 ## Quantitative limits on using more digits
 
-### U1.5 Smallest possible complementary tail (derived)
+<a id="u15-smallest-possible-complementary-tail-derived"></a>
+
+### U1.5 Smallest possible complementary tail
 
 **Plain statement:** For $n\ge4$, $p>n$ prime and $k=p-1-n\ge1$, a
 rejection first appearing above depth one requires $k!\ge n+k$ for odd
@@ -187,6 +199,8 @@ weaker inequality is asymptotic to $\log n/\log\log n$.
 **Proof idea:** Such a prime divides $|(-1)^k k!-1|$, a nonzero integer.
 Compare it with $p=n+k+1$ and use Stirling's formula. This does not apply
 to $k=0$. [Bounds and proof](../docs/research/U-wilson-tails.md)
+
+**Lean:** [`Brocard.PrimeJets.minimum_new_tail`](../lean/Brocard/Modular/MinimumTail.lean) defines the least tail, proves both parity bounds and takes the limit of its ratio to $\log n/\log\log n$.
 
 ### U1.6 Dyadic bound for singular incidences (derived)
 
@@ -269,7 +283,8 @@ This compares prime bases, not the sizes of the moduli.
 
 ## Definitions and proof-source scope
 
-The five declarations below passed the pinned build and the named and whole-library axiom audits. Each entry identifies the formal statement.
+The entries identify the formal statements, including the integer carry
+in the Wilson quotient and the local criterion at every depth.
 
 ### U1.1 Exact complementary tail
 
@@ -291,7 +306,9 @@ can change the square class, so a test on $D$ alone would be incorrect.
 
 **Lean:** [unit_square_transport](../lean/Brocard/Modular/UnitSquareTransport.lean).
 
-### U1.3 The transported square test (derived; shared local background)
+<a id="u13-the-transported-square-test-derived-shared-local-background"></a>
+
+### U1.3 The transported square test
 
 **Plain statement:** With $n\ge4$, $p>n$ prime, $v=v_p(D)$, the first
 rejecting depth is $v+1$ if $v$ is odd or the leading unit $TD/p^v$ is
@@ -303,7 +320,11 @@ $v$, remove the even valuation and lift a nonzero root, or reject.
 Every nonsquare positive integer has a prime factor of odd multiplicity;
 for $F_n$ it must exceed $n$. [Full local argument](../docs/research/U-wilson-tails.md)
 
-### U1.4 The first digit after zero (derived)
+**Lean:** [`Brocard.PrimeJets.transported_square_depth`](../lean/Brocard/Modular/ExternalSquareDepth.lean) also gives the single-depth test at every prime divisor for an arbitrary positive integer.
+
+<a id="u14-the-first-digit-after-zero-derived"></a>
+
+### U1.4 The first digit after zero
 
 **Plain statement:** For $A=(-1)^k k!$ we have $p\mid F_n$ iff
 $p\mid A-1$. In that case
@@ -315,6 +336,8 @@ $$
 **Proof idea:** Expand $T=A\prod_{j=1}^k(1-p/j)$ modulo $p^2$; retain
 the integer carry before reducing. For odd $k$ the carry is $-F_k/p$.
 [All higher terms](../docs/research/U-wilson-tails.md#4-all-order-tail-expansion)
+
+**Lean:** [`Brocard.PrimeJets.wilson_digits_and_reflection`](../lean/Brocard/Modular/WilsonDigits.lean) includes the $7,63$ counterexample at $p=71$.
 
 ### U1.9 Singular first digit
 
@@ -348,7 +371,8 @@ forces both to vanish. Conversely substitute zero. Apply this algebra
 modulo $p^2$ with $F=F_a,G=F_b,Q=b!/a!$.
 
 **Lean:** [reflected_double_lift](../lean/Brocard/Modular/ReflectedDoubleLift.lean).
-This checks the algebra, not the harmonic expansion or the full U1.11.
+[U1.11](#u111-simultaneous-divisibility-at-two-reflected-indices) also uses
+the harmonic expansion and the reduction of the central product.
 
 ## Evidence and next question
 

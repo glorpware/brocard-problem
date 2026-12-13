@@ -182,6 +182,9 @@ import Brocard
 #print axioms Brocard.LocalProbability.same_neighbor_sign
 #print axioms Brocard.LocalProbability.wilson_square_iff
 #print axioms Brocard.LocalSquares.cubic_obstruction_and_controls
+#print axioms Brocard.LocalSquares.first_interval_counterexamples
+#print axioms Brocard.LocalSquares.odd_prime_square_depth
+#print axioms Brocard.LocalSquares.smooth_local_squares
 #print axioms Brocard.LogRun.no_three_from_one
 #print axioms Brocard.LogRun.ratio_classification
 #print axioms Brocard.LowerGap.lower_square_full_index_of_witnesses
@@ -237,10 +240,16 @@ import Brocard
 #print axioms Brocard.PowerShift.normalize_perfect_shift
 #print axioms Brocard.PowerShift.valuation_lock
 #print axioms Brocard.PrimeJets.complementary_factorial_defect
+#print axioms Brocard.PrimeJets.minimum_new_tail
 #print axioms Brocard.PrimeJets.prime_square_singular_obstruction
 #print axioms Brocard.PrimeJets.reflected_double_lift
 #print axioms Brocard.PrimeJets.reflected_factorial_product
+#print axioms Brocard.PrimeJets.reflected_radius
+#print axioms Brocard.PrimeJets.reflected_two_digits
+#print axioms Brocard.PrimeJets.transported_square_depth
 #print axioms Brocard.PrimeJets.unit_square_transport
+#print axioms Brocard.PrimeJets.wilson_digits_and_reflection
+#print axioms Brocard.PrimeJets.wilson_necessity
 #print axioms Brocard.PrimeMatrix.endpoint_sign
 #print axioms Brocard.PrimeMatrix.omitted_cofactor_div_mod
 #print axioms Brocard.PrimeMatrix.omitted_cofactor_exceptions
