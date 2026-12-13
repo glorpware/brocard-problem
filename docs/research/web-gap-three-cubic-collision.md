@@ -209,12 +209,10 @@ polynomial, such that
 \tag{1.12}
 \]
 
-This uses the published large-square-divisor estimate [2].
-No numerical value of \(C,\eta\) or onset is asserted.
-Outside this explicit exceptional set, any distance-three Brown pair
-has coprime roots. The estimate does not improve the repository's
-polylogarithmic bound for Brown indices themselves and does not prevent
-all Brown pairs from belonging to the exceptional set.
+This follows from the published cubic tail estimate [2,3];
+Section 7 checks its hypotheses. No numerical constants are asserted.
+It restricts possible starts without supplying pointwise exclusion
+or improving the existing Brown-index count.
 
 | Local label | Result | Inputs and evidence |
 |---|---|---|
@@ -853,7 +851,7 @@ The identity \(f(t)=hP^2\) and inequality
 \tag{6.3}
 \]
 
-**Proof: from embeddings to coefficients.** For
+**Proof: from embeddings to coefficients.** For nonzero
 \(\theta=u+v\alpha+w\alpha^2\), write
 \(M=\max_\sigma|\sigma(\theta)|\). Lagrange interpolation
 at the roots \(\alpha_i\) of \(f\) gives
@@ -889,6 +887,11 @@ At a Brown collision the residual element \(\beta\) thus has
 coefficients less than \(5n^{1/3}\) in absolute value. Since
 \(P^2<f(t)<t^3\), the coefficients of \(\gamma\) are less than
 \(4t^{1/2}\). The degree of the field is fixed throughout.
+
+This is an explicit specialization of the classical number-field
+factorization framework in [3, Section 3, Lemma 4]. The displayed
+constants and coefficient equations are provided for this fixed cubic;
+no novelty of the general descent mechanism is claimed.
 
 ### 6.1 Explicit equations, with no loss of coefficients
 
@@ -1163,6 +1166,18 @@ AI checking, not human review or formal verification.
 All new results retain the status **pending independent
 review**.
 
+Three separate AI reviews read the committed manuscript
+8c2e397a5691a585582b688047309ee3adae8071. Their scopes covered
+the gcd and separation proofs, the norm descent and factorial
+gluing, and the primary-source hypotheses, respectively.
+No material mathematical error was identified. The coefficient
+bound's general wording was corrected to require a nonzero
+element, since a strict bound at zero would read \(0<0\).
+Both applications were already nonzero. The reference to
+Minkowski's theorem was tightened to its precise printed pages.
+These reviews do not promote the results to human-reviewed or
+formally verified status.
+
 ## 11. Verified references and repository provenance
 
 [1] J. S. Milne, *Algebraic Number Theory*, version 3.08
@@ -1170,7 +1185,7 @@ review**.
 [Official PDF](https://www.jmilne.org/math/CourseNotes/ANT.pdf).
 Example 2.36, printed p. 38: this cubic and its integral
 basis. Theorem 3.41, printed pp. 62–63: prime factorization.
-Theorem 4.3 and Example 4.7, printed pp. 69–71:
+Theorem 4.3 and Example 4.7, printed pp. 70–71:
 Minkowski bound and class number one.
 The specified passages were opened and read. The new
 coordinate bounds and coefficient equations are proved
@@ -1190,8 +1205,9 @@ Only the theoretical argument is an input.
 270–284.
 [DOI 10.1112/blms/bdu116](https://doi.org/10.1112/blms/bdu116);
 [author preprint](https://arxiv.org/pdf/1307.2802).
-Underlying determinant-method input to [2].
-The preprint and publication metadata were inspected;
+Underlying determinant-method input to [2], and the general
+number-field factorization framework of Section 3, Lemma 4.
+These passages and publication metadata were inspected;
 no separate numerical estimate is imported from it.
 
 Repository sources were read at the stated main commit:
