@@ -128,6 +128,8 @@ of $\log u/(u-1)$ on $u>1$ give $\ell^{e_\ell}\le3^{n/2}$.
 Now $F>27^n$ from $n=100$ on (check $100!>27^{100}$, then induct).
 Hence $W_C<F^{1/3}3^{n/2}<F^{1/2}$, also impossible.
 
+**Lean:** [`Brocard.Orders.finite_primitivity`](../lean/Brocard/V/FinitePrimitivity.lean) The proof allows equality at the support threshold.
+
 ### V1.6 Exact interval check
 
 With $C=B$, the inequality $W^2>4F$ holds for $3\le n\le10^7$.

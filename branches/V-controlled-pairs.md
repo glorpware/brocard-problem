@@ -54,11 +54,15 @@ For V1.42–43 see also [Period and support, §3](../docs/research/2026-12-12-pe
 
 **Proof idea:** For a root $x+y\sqrt d$, $x$ is odd and $x^2-1=dy^2$, $F=\Phi(x)$. Every prime of $x$ is absent from $d$, occurs to half its factorial valuation and sees $-d$ as a nonzero square. Hence $x\mid K(d)$. At $p$, $(-d/p)=1$ precisely when $p\equiv(d/p)\bmod4$. Finally $K(d)^2\le F/W_d$ so the strict test $\Phi(K(d))<F$ includes the older $W_d^2>4F$.
 
+**Lean:** [`Brocard.Orders.local_capacity`](../lean/Brocard/V/LocalCapacity.lean) Includes the controlled-pair formula and the comparison with the global capacity.
+
 ### V1.38 Uniform primitivity test in all even radicands
 
 **Plain statement:** Let $P$ multiply the odd-prime blocks of odd valuation, $Q$ the largest such block or one, $B=2^{e_2}P/Q$ and $V$ the global odd eligibility product. If $B^3>F$ and $\Phi(V)<F$, a Brown $U$ generates every $E_d$ with $d$ even and $F/d$ an integer square.
 
 **Proof idea:** One has $K(d)\le V$ so V1.37 rules out squares. At an odd prime power step of prime degree $q$ from $x+y\sqrt d$, every block of $d$ other than the one at $q$ divides $A=dy^2$. Thus $A\ge B$ and the coefficient multiplier exceeds $A^{(q-1)/2}$, giving $F>A^q$. For at most $j$ deletions from the support of $C$, (11) gives the exact worst cases. For odd powers remove the $j$ largest optional blocks, then the greater of the next and $Q$. For squares remove the $j$ largest eligible ones.
+
+**Lean:** [`Brocard.Orders.even_primitivity`](../lean/Brocard/V/EvenPrimitivity.lean) The proof also allows equality in the lower bound on the cube of the residual mass.
 
 ### V1.39 All four residual controlled pairs satisfy the square exclusion
 

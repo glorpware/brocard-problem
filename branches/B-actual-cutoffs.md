@@ -8,6 +8,8 @@
 
 **Proof idea:** In the divisible branch lift the unit $s=(T/p^{e_p/2})^2$ in $p^{e_p}s^2-s=U_p$ by its unit derivative. The square condition for $s$ is precisely the displayed one, retaining the $2^{e_2}$ term at $n=7$. For the unit branch lift $T^2$ from one. The local choices can all be met to arbitrary finite precision by the Chinese remainder theorem. This imposes neither a global size restriction nor a common factorization into whole blocks.
 
+**Lean:** [`Brocard.Upper.normalized_branches`](../lean/Brocard/Modular/NormalizedBranches.lean) The central test works for any positive normalized input. The unit result for factorials assumes n ≥ 8.
+
 ### B8.35 A finite recovery cutoff in the limiting distribution
 
 **Plain statement:** Put $G_n(y)=\prod_{p\le y,\,p\mid A}p^{e_p}$ and let $Y_n$ be the first integer $y\ge1$ with $E<AG_n(y)^2+G_n(y)$, or infinity if none. Then $\Pr(Y_n>y)$ tends to $\Pr(c+\sum_p\lambda_p\sigma_p\ge\sum_{p\le y}\lambda_p(1-\sigma_p))$ for each fixed $y$, strictly between zero and one and tending to zero as $y$ grows.

@@ -1,11 +1,11 @@
-# n!+1=m² | P.md → PRO review | F Lean D reviewed C finite h heuristic
+# n!+1=m² | P.md PRO review | F Lean D reviewed C finite h heuristic
 A [heuristic] Arithmetic
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic]
 A3 [heuristic]
 A4 [heuristic] .28 D full Φ ≤3, .30 F rigidity, .36 C B≤8192
 A5 [formalized] .1 F size, .39–43 D typical
-A6 [heuristic] .1–3,64–65 F .116 D h|6 .118 cutoff
+A6 [heuristic] .1-3,16,23,26,64-65 F .116 D h|6 .118 cutoff
 A7 [heuristic]
 A8 [heuristic] .75 see P2.3
 A9 [heuristic] .38 F .42–47 D
@@ -20,7 +20,7 @@ B4 [heuristic]
 B5 [heuristic] .56–57 C odd to 32768, last 736/727
 B6 [heuristic] .32 D must retain δ_D
 B7 [heuristic]
-B8 [heuristic] .40–44 F .55–56 ≥3630
+B8 [heuristic] .22,34,40-44,48-49,53-54 F .55-56 ≥3630
 C [heuristic] Analytic
 C1 [heuristic]
 C2 [heuristic]
@@ -140,7 +140,7 @@ U1 [heuristic] .6,.17 F
 U2 [heuristic]
 U3 [heuristic] .9 C 4..1e6 except P1
 V [heuristic] Combinatorics
-V1 [heuristic] .41–43 F
+V1 [heuristic] .5,28,33-38,41-43 F
 V2 [heuristic]
 V3 [heuristic]
 V4 [heuristic]

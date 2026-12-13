@@ -304,13 +304,27 @@ Sander's theorem, gives no numerical bound on n, and neither remaining case is e
 Ma's 2026 preprint states a stronger distribution result. A bound k ≤ 6 follows from
 Berend–Harmse instead.
 
-### A6.15–A6.18 Related deductions (heuristic)
+### A6.15, A6.17 and A6.18 Related deductions (heuristic)
 
 - A6.15 (unreviewed): x² − D_n·y² = −1 is solvable only for n = 2 and 6.
-- A6.16 (unreviewed): a solution has even index exactly when b = (m + 1)/2 is a square.
 - A6.17 (unreviewed): a second proof, via primes ≡ ±1 (mod ℓ), that no prime ℓ ≥ 5 divides k.
 - A6.18 (unreviewed): the index bound also holds in the full ring of integers; if D ≡ 5 (mod 8) and
   the unit has half-integer coordinates, no large solution can come from that field.
+
+### A6.16 Even index in the integer-coordinate Pell group
+
+**Plain statement:** For $n\ge4$ write $n!=Ds^2$ with $D$ squarefree. Suppose
+$m+s\sqrt D$ is the $k$-th power of the positive fundamental norm-one unit in
+$\mathbb Z[\sqrt D]$. Then $k$ is even exactly when $(m+1)/2$ is a square.
+
+**Proof idea:** A square of a norm-one unit of first coordinate $t$ has first
+coordinate $2t^2-1$. Conversely, if $m+1=2t^2$ then $Ds^2=4t^2(t^2-1)$.
+Because $D$ is squarefree, $2t$ divides $s$ by comparing valuations.
+The positive unit $t+(s/(2t))\sqrt D$ has norm one and squares to the
+original unit. Its exponent in the same Pell group gives half the original
+index. This argument concerns the integer-coordinate order throughout.
+
+**Lean:** [Brocard.Orders.even_pell_index](../lean/Brocard/Arithmetic/EvenPellIndex.lean)
 
 ### A6.19 Capacity test (heuristic: one method)
 
@@ -1881,7 +1895,9 @@ second page), gives $v_p(V_k)=v_p(k)$. Hence $e_p=v_p(A)+2v_p(k)$.
 The distinct prime-power blocks multiply to a divisor of $Ak^2$.
 Use $A^k\le F$ for the inequality. The exclusion of 3 matters:
 $t=4,k=3$ gives $A=15,V_3=63$, so $v_3(V_3)=2\ne v_3(3)$.
-No independent review or Lean declaration.
+The written proof has had no independent review.
+
+**Lean:** [`Brocard.Orders.block_loss`](../lean/Brocard/Arithmetic/OddBlockLoss.lean) The formal proof derives the local valuation of the multiplier directly for primes at least five.
 
 ### A6.24 Global restriction: the index divides six
 
@@ -2130,7 +2146,9 @@ Hence $M(n)\mid A$, and $F=A(4A+3)^2>16A^3\ge16M(n)^3$.
 
 This criterion uses only integer valuations and inequalities.
 It is distinct from the normalized cubic-neighbor capacity (A8.20).
-No independent review or Lean declaration.
+The written proof has had no independent review.
+
+**Lean:** [`Brocard.Orders.cubic_index`](../lean/Brocard/Arithmetic/CubicPellMass.lean) The formal proof retains the full 2-block and treats the parity of the valuation at three separately.
 
 ### A6.27 Cubic index exclusion through ten million
 

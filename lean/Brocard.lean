@@ -62,6 +62,7 @@ import Brocard.Arithmetic.ConsecutiveFactors
 import Brocard.Arithmetic.CubicBandMargin
 import Brocard.Arithmetic.CubicCapacityCore
 import Brocard.Arithmetic.CubicLinearLift
+import Brocard.Arithmetic.CubicPellMass
 import Brocard.Arithmetic.CubicRangePrime
 import Brocard.Arithmetic.CubicUnitCube
 import Brocard.Arithmetic.CubicWilsonObstruction
@@ -80,6 +81,7 @@ import Brocard.Arithmetic.DyadicProfileRationalCell
 import Brocard.Arithmetic.DyadicProfileResidue
 import Brocard.Arithmetic.DyadicSumBound
 import Brocard.Arithmetic.EffectivePellOddMassMargin
+import Brocard.Arithmetic.EvenPellIndex
 import Brocard.Arithmetic.ExactValuationInterval
 import Brocard.Arithmetic.ExceptionalExpansion
 import Brocard.Arithmetic.ExceptionalNonsingular
@@ -119,6 +121,7 @@ import Brocard.Arithmetic.NoSmallLowerSquare
 import Brocard.Arithmetic.NormPrimeWitness
 import Brocard.Arithmetic.NormalizedFactorialLog
 import Brocard.Arithmetic.OddBlockEndpoint
+import Brocard.Arithmetic.OddBlockLoss
 import Brocard.Arithmetic.OddLinearCapacity
 import Brocard.Arithmetic.OddPellClass
 import Brocard.Arithmetic.OddPowerCapacity
@@ -299,10 +302,13 @@ import Brocard.Modular.FourthPowerUnit
 import Brocard.Modular.HalfFactorial
 import Brocard.Modular.LowerFactorCRT
 import Brocard.Modular.MinimumTail
+import Brocard.Modular.NormalizedBranches
 import Brocard.Modular.OddPrimeSquareDepth
+import Brocard.Modular.OmissionDefect
 import Brocard.Modular.OmittedCofactor
 import Brocard.Modular.OmittedCofactorExceptions
 import Brocard.Modular.OmittedEndpoint
+import Brocard.Modular.OneOfThree
 import Brocard.Modular.PrimeCubicUnit
 import Brocard.Modular.PrimeSquareSingularObstruction
 import Brocard.Modular.QuarticLocalRoots
@@ -313,6 +319,8 @@ import Brocard.Modular.ReflectedRadius
 import Brocard.Modular.RightShiftBlind
 import Brocard.Modular.RootCharacterRow
 import Brocard.Modular.RootClassRow
+import Brocard.Modular.SecondPrecision
+import Brocard.Modular.SharpOmission
 import Brocard.Modular.ShiftedPrimeObstruction
 import Brocard.Modular.SignatureRank
 import Brocard.Modular.SignedModulusMargin
@@ -326,6 +334,7 @@ import Brocard.Modular.ThirdRowObstruction
 import Brocard.Modular.UniquePositiveResidue
 import Brocard.Modular.UnitSquareTransport
 import Brocard.Modular.UpperBlockResidue
+import Brocard.Modular.UpperDyadicCheck
 import Brocard.Modular.UpperLabels
 import Brocard.Modular.UpperRootCRT
 import Brocard.Modular.WeightedBudget
@@ -401,8 +410,10 @@ import Brocard.V.ConductorRadical
 import Brocard.V.CubicNorm
 import Brocard.V.CycleCertificate
 import Brocard.V.DoubleBound
+import Brocard.V.EvenPrimitivity
 import Brocard.V.ExponentDivisibility
 import Brocard.V.ExponentLcm
+import Brocard.V.FinitePrimitivity
 import Brocard.V.FixedField
 import Brocard.V.FlatAtEleven
 import Brocard.V.FourFibers
@@ -410,9 +421,11 @@ import Brocard.V.GeneratorHeight
 import Brocard.V.HalfFactorial
 import Brocard.V.LastPrimeReturn
 import Brocard.V.LeastDilationRatio
+import Brocard.V.LocalCapacity
 import Brocard.V.ModifiedChain
 import Brocard.V.NestedDilation
 import Brocard.V.OddIsometry
+import Brocard.V.OrderThreshold
 import Brocard.V.PermutationSignLift
 import Brocard.V.PowerGap
 import Brocard.V.PreserveSupport

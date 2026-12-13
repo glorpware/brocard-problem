@@ -15,6 +15,8 @@ before choosing the multipliers.
 
 **Proof idea:** A totally positive square root must have first coordinate $u$ since squaring gives $2u^2-1$. Its second coordinate in the order is $gk!/(2u)$, integral exactly when $\gcd(u,C/g^2)=1$ by the norm and $F=4u^2(u^2-1)$. Every prime of $u$ misses $D$, so one must delete its entire power from $f$. The fraction of orders containing the root is $\prod_{p\mid u}(1+v_p(f))^{-1}$. At seven one needs $g_*=2$.
 
+**Lean:** [`Brocard.Orders.order_threshold`](../lean/Brocard/V/OrderThreshold.lean) The file also proves the support, divisor count and bound for the threshold.
+
 ### V1.29 How much support a change of generator must delete
 
 **Plain statement:** For $L=\log n$ at sufficiently large solutions with square upper factor one has $\sum_{p\mid g_*}v_p(F)\log p=(\log2-1/2+o(1))\log F$ and $\omega(g_*)\ge\sqrt n\exp(-C_0 L^{3/4})$ for an absolute $C_0$.

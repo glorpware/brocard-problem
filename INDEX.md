@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 449 |
+| formalized | 462 |
 | published | 17 |
-| derived | 932 |
+| derived | 923 |
 | computed | 243 |
-| heuristic | 576 |
+| heuristic | 572 |
 | conjecture | 17 |
 | refuted | 6 |
 | blocked | 21 |
@@ -131,17 +131,17 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.13**](branches/A-arithmetic.md) Companion quartic n! = 4t²(t²+1), given a prime theorem (`formalized`) — Lean: `Brocard.factorial_plus_quartic_of_breusch` (built)
     - [**A6.14**](branches/A-arithmetic.md) Large solutions have Pell index 1 or 2 (`heuristic`)
     - [**A6.15**](branches/A-arithmetic.md) Negative Pell for factorial kernels (`heuristic`)
-    - [**A6.16**](branches/A-arithmetic.md) Even index means a square upper factor (`heuristic`)
+    - [**A6.16**](branches/A-arithmetic.md) Even index means a square upper factor (`formalized`) — Lean: `Brocard.Orders.even_pell_index` (built)
     - [**A6.17**](branches/A-arithmetic.md) Second route: no large prime in the index (`heuristic`)
     - [**A6.18**](branches/A-arithmetic.md) The index bound in the maximal order (`heuristic`)
     - [**A6.19**](branches/A-arithmetic.md) Capacity test for the even index (`heuristic`)
     - [**A6.20**](branches/A-arithmetic.md) Doubled case up to n = 10000 (`heuristic`)
     - [**A6.21**](branches/A-arithmetic.md) Fixed-coefficient neighbor models (`heuristic`)
     - [**A6.22**](branches/A-arithmetic.md) Odd Pell powers share a square class (`formalized`) — Lean: `Brocard.Descent.trace_odd_power` (built)
-    - [**A6.23**](branches/A-arithmetic.md) Exact odd-block loss for a Pell power (`heuristic`)
+    - [**A6.23**](branches/A-arithmetic.md) Exact odd-block loss for a Pell power (`formalized`) — Lean: `Brocard.Orders.block_loss` (built)
     - [**A6.24**](branches/A-arithmetic.md) Global Pell-index restriction k | 6 (`heuristic`)
     - [**A6.25**](branches/A-arithmetic.md) Rational prime-prefix and finite degree certificates (`computed`)
-    - [**A6.26**](branches/A-arithmetic.md) Pointwise cubic Pell-index obstruction (`heuristic`)
+    - [**A6.26**](branches/A-arithmetic.md) Pointwise cubic Pell-index obstruction (`formalized`) — Lean: `Brocard.Orders.cubic_index` (built)
     - [**A6.27**](branches/A-arithmetic.md) Cubic Pell-index exclusion through ten million (`computed`)
     - [**A6.28**](branches/A-arithmetic.md) Uniform eventual restriction to Pell indices 1 and 2 (`heuristic`)
     - [**A6.29**](branches/A-arithmetic.md) Scalar large-prime Pell capacity margin (`formalized`) — Lean: `Brocard.PellIndex.large_prime_capacity_margin` (built)
@@ -789,7 +789,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.19**](branches/B-modular.md) Residual cofactor CRT (`heuristic`)
     - [**B8.20**](branches/B-modular.md) Uniqueness of a positive residue (`formalized`) — Lean: `Brocard.PrimeMatrix.unique_positive_residue` (built)
     - [**B8.21**](branches/B-modular.md) Residual CRT sieve through n=4000 (`computed`)
-    - [**B8.22**](branches/B-modular.md) Two-adic upper-block check and n=6 (`heuristic`)
+    - [**B8.22**](branches/B-modular.md) Two-adic upper-block check and n=6 (`formalized`) — Lean: `Brocard.Upper.upper_dyadic_check` (built)
     - [**B8.23**](branches/B-modular.md) Joint fixed-modulus valuation mass (`derived`)
     - [**B8.24**](branches/B-modular.md) Asymptotic signed-modulus dominance (`derived`)
     - [**B8.25**](branches/B-modular.md) Fixed-band near-saturation of kernel support (`derived`)
@@ -801,7 +801,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.31**](branches/B-modular.md) One modulus excludes seven residual indices (`formalized`) — Lean: `Brocard.PrimeMatrix.omitted_cofactor_exceptions` (built)
     - [**B8.32**](branches/B-factorial-unit-second-moment.md) A power-saving count for doubled Pell indices (`derived`)
     - [**B8.33**](branches/B-factorial-unit-second-moment.md) Counting Brown indices with a small squarefree neighbor (`derived`)
-    - [**B8.34**](branches/B-actual-cutoffs.md) The exact two local branches (`derived`)
+    - [**B8.34**](branches/B-actual-cutoffs.md) The exact two local branches (`formalized`) — Lean: `Brocard.Upper.normalized_branches` (built)
     - [**B8.35**](branches/B-actual-cutoffs.md) A finite recovery cutoff in the limiting distribution (`derived`)
     - [**B8.36**](branches/B-actual-cutoffs.md) Exact survival frequency after fixed eligibility checks (`derived`)
     - [**B8.37**](branches/B-actual-cutoffs.md) The two decay rates as the tests grow (`derived`)
@@ -815,13 +815,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.45**](branches/B-upper-omission.md) Two parity modes and the twelve capacity survivors (`computed`)
     - [**B8.46**](branches/B-upper-omission.md) Exact support constants at the first cutoff (`computed`)
     - [**B8.47**](branches/B-upper-omission.md) Effective central support restriction (`derived`)
-    - [**B8.48**](branches/B-omission-precision.md) First precision on all selected blocks suffices (`derived`)
-    - [**B8.49**](branches/B-omission-precision.md) Exact endpoint bounds for a missed block (`derived`)
+    - [**B8.48**](branches/B-omission-precision.md) First precision on all selected blocks suffices (`formalized`) — Lean: `Brocard.Upper.omission_defect` (built)
+    - [**B8.49**](branches/B-omission-precision.md) Exact endpoint bounds for a missed block (`formalized`) — Lean: `Brocard.Upper.sharp_omission` (built)
     - [**B8.50**](branches/B-omission-precision.md) Realizing false positives with full eligibility (`derived`)
     - [**B8.51**](branches/B-omission-precision.md) Three sharp additive constants (`derived`)
     - [**B8.52**](branches/B-omission-precision.md) Sharp leading constants even for one prescribed skipped prime (`derived`)
-    - [**B8.53**](branches/B-omission-precision.md) Second precision on the largest half suffices (`derived`)
-    - [**B8.54**](branches/B-omission-precision.md) One of three need not suffice (`derived`)
+    - [**B8.53**](branches/B-omission-precision.md) Second precision on the largest half suffices (`formalized`) — Lean: `Brocard.Upper.second_precision` (built)
+    - [**B8.54**](branches/B-omission-precision.md) One of three need not suffice (`formalized`) — Lean: `Brocard.Upper.one_of_three` (built)
     - [**B8.55**](branches/B-neighbor-support.md) A support bound for either normalized neighbor and both outer factors (`derived`)
     - [**B8.56**](branches/B-neighbor-support.md) Strict threshold crossings at four cutoffs (`computed`)
     - [**B8.57**](branches/B-neighbor-support.md) The two even valuation classes and the two outer sides (`derived`)
@@ -2024,7 +2024,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.3**](branches/V-carry-orders.md) Doubling bound (`formalized`) — Lean: `Brocard.Carries.double_bound` (built)
     - [**V1.9**](branches/V-carry-orders.md) Legendre sum of odd quotients (`formalized`) — Lean: `Brocard.Carries.carry_count` (built)
     - [**V1.4**](branches/V-carry-orders.md) Factorial weight by number of odd quotients (`derived`)
-    - [**V1.5**](branches/V-carry-orders.md) A support test for a fundamental Pell unit (`derived`)
+    - [**V1.5**](branches/V-carry-orders.md) A support test for a fundamental Pell unit (`formalized`) — Lean: `Brocard.Orders.finite_primitivity` (built)
     - [**V1.6**](branches/V-carry-orders.md) Complete support test through ten million (`computed`)
     - [**V1.7**](branches/V-carry-orders.md) A Brown unit generates the binomial order’s positive norm-one units (`derived`)
     - [**V1.8**](branches/V-carry-orders.md) Almost all intermediate orders force index one (`derived`)
@@ -2045,7 +2045,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.25**](branches/V-binomial-returns.md) Complete divisibility census through sixty (`computed`)
     - [**V1.26**](branches/V-binomial-returns.md) Composite returns and modified factorial chains in finite controls (`computed`)
     - [**V1.27**](branches/V-binomial-returns.md) Which controlled enlargements the support test decides (`computed`)
-    - [**V1.28**](branches/V-order-removals.md) Exactly which enlarged integer orders contain the square root (`derived`)
+    - [**V1.28**](branches/V-order-removals.md) Exactly which enlarged integer orders contain the square root (`formalized`) — Lean: `Brocard.Orders.order_threshold` (built)
     - [**V1.29**](branches/V-order-removals.md) How much support a change of generator must delete (`derived`)
     - [**V1.30**](branches/V-order-removals.md) Uniform quantitative exception bound across all enlargements (`derived`)
     - [**V1.31**](branches/V-order-removals.md) Exact isometry of odd exponents at every factorial prime (`formalized`) — Lean: `Brocard.Orders.odd_isometry` (built)
@@ -2054,8 +2054,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.34**](branches/V-controlled-pairs.md) The radical of the remaining conductor suffices (`formalized`) — Lean: `Brocard.Orders.conductor_radical` (built)
     - [**V1.35**](branches/V-controlled-pairs.md) Exactly when support-preserving removal changes the unit group (`formalized`) — Lean: `Brocard.Orders.preserve_support` (built)
     - [**V1.36**](branches/V-controlled-pairs.md) A relative-index test without top-order primitivity (`formalized`) — Lean: `Brocard.Orders.relative_criterion` (built)
-    - [**V1.37**](branches/V-controlled-pairs.md) Localizing the square test to one order (`derived`)
-    - [**V1.38**](branches/V-controlled-pairs.md) Uniform primitivity test in all even radicands (`derived`)
+    - [**V1.37**](branches/V-controlled-pairs.md) Localizing the square test to one order (`formalized`) — Lean: `Brocard.Orders.local_capacity` (built)
+    - [**V1.38**](branches/V-controlled-pairs.md) Uniform primitivity test in all even radicands (`formalized`) — Lean: `Brocard.Orders.even_primitivity` (built)
     - [**V1.39**](branches/V-controlled-pairs.md) All four residual controlled pairs satisfy the square exclusion (`computed`)
     - [**V1.40**](branches/V-controlled-pairs.md) Simultaneous even-order certificates through ten thousand (`computed`)
     - [**V1.41**](branches/V-controlled-pairs.md) A prime-power bound by the last coefficient multiplier (`formalized`) — Lean: `Brocard.Orders.exponent_lcm` (built)
