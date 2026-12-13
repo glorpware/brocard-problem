@@ -70,6 +70,13 @@ and manuscript were absent, and there were no open PRs or issues. The
 reservation was committed and pushed immediately. The post-push recheck
 confirmed its tip and found no new competing reservation or open PR.
 
+A later development and handoff check read research/web-R3.83 at
+b5d89c12781f51924e7951c2d7b1f5ac97752bff (mixed factorial-prefix
+fibers), and the updated distance-three manuscript at
+39b804953b70efaee0a49aa666e9acd962616546. Both remain distinct
+from this reservation. Main was unchanged and open PR/issue lists
+were empty. Only the present manuscript was committed on this branch.
+
 ## 1. Principal results
 
 All logarithms are natural. A Brown index is a positive integer n for
@@ -300,7 +307,7 @@ arguments is asserted.
 
 ## 3. A determinant for a single cell (HID.2)
 
-For this section assume
+Every divisor Q used below is a positive integer. For this section assume
 
 \[
 F\ge6,\quad
@@ -780,7 +787,7 @@ not necessarily that of D_1.
 For k>=2 define
 
 \[
-C_k=1+(k-1)(k-2).
+\Gamma_k=1+(k-1)(k-2).
 \tag{7.2}
 \]
 
@@ -792,7 +799,7 @@ If
 \boxed{
 2(k-1)w_S(N)
 \ \ge\
-M_N+C_k B_{N,H}+2\log4,
+M_N+\Gamma_k B_{N,H}+2\log4,
 }
 \tag{7.3}
 \]
@@ -819,12 +826,12 @@ Q_S=prod_{p in S}p^{v_p(n_1!/4)}. Equation (4.9) gives
 Using A,B from (5.4), the right side is at most
 
 \[
-M_N+A+C_k(B-A)+2\log4
-\le M_N+C_k B+2\log4,
+M_N+A+\Gamma_k(B-A)+2\log4
+\le M_N+\Gamma_k B+2\log4,
 \tag{7.6}
 \]
 
-since C_k>=1. Also log Q_S>=w_S(N). This contradicts
+since \(\Gamma_k\ge1\). Also log Q_S>=w_S(N). This contradicts
 (7.3), so each group has at most k-1 indices. QED.
 
 By (6.2),
@@ -857,7 +864,7 @@ then
 
 **Proof.** Set k=ceil(alpha log N). Both k-1 and k
 are asymptotic to alpha log N, and
-C_k=(alpha^2+o(1))(log N)^2. The strict positivity
+\(\Gamma_k=(\alpha^2+o(1))(\log N)^2\). The strict positivity
 condition in (7.3) is 2a_S alpha>1+c alpha^2.
 Proceed as in Section 6 and multiply the per-group bound by g_S. QED.
 
@@ -941,7 +948,7 @@ The elementary alternant identity is
 \tag{8.6}
 \]
 
-For the second line, divide by mathcal V and compare coefficients
+For the second line, divide by \(\mathcal V\) and compare coefficients
 of t^{ell-k} in
 
 \[
@@ -979,12 +986,12 @@ c_\ell F^{\ell-k}h_{\ell-k}(R)\right)
 The parenthesized integer is congruent to c_k modulo p^e.
 It has valuation at least min(b,e), and exactly b if b<e.
 Choose L sufficiently large that (L+1)e exceeds
-v_p(mathcal V)+ke+b in the exact case, or reaches the desired
+\(v_p(\mathcal V)\)+ke+b in the exact case, or reaches the desired
 lower bound in the other case. Equation (8.9) proves
 (8.3)--(8.4), prime by prime.
 
 A degree-k truncation need not preserve enough precision after
-accounting for v_p(mathcal V). The arbitrarily deeper truncation
+accounting for \(v_p(\mathcal V)\). The arbitrarily deeper truncation
 is part of the proof. It again includes p=2.
 
 Combining (8.3) with the real bound gives
@@ -999,10 +1006,135 @@ k\log Q+\log\mathcal V_Q+\log\mathcal C_Q
 \tag{8.10}
 \]
 
-Only the selected-prime part mathcal V_Q can be inserted.
-The proof does not show that all of mathcal V divides D_1.
+Only the selected-prime part \(\mathcal V_Q\) can be inserted.
+The proof does not show that \(\mathcal V\) itself divides D_1.
 This retains the selected local valuations of the factorial ratios
 and of their Vandermonde differences.
+
+
+### 8.1. Exact dyadic valuations and a stronger finite criterion
+
+Let s_2(t) denote the number of ones in the binary expansion of
+a nonnegative integer t, with s_2(0)=0. The Catalan coefficient
+has the exact valuation
+
+\[
+v_2(C_{k-1})=s_2(k)-1.
+\tag{8.11}
+\]
+
+To prove it, solve (2.3) formally and expand its square root. The
+binomial coefficients give
+C_{k-1}=k^{-1} binom(2k-2,k-1); this formula also appears
+in [S1, Theorem 1.4.1]. Legendre's sum in (6.2), evaluated
+digit by digit at two, is v_2(t!)=t-s_2(t). It follows that
+
+\[
+v_2\binom{2k-2}{k-1}=s_2(k-1).
+\]
+
+Writing t=v_2(k), binary subtraction gives
+s_2(k-1)=s_2(k)-1+t. Subtracting v_2(k) proves (8.11).
+
+For the canonical even roots and e=v_2(F), (8.4) therefore becomes
+
+\[
+\boxed{
+e>s_2(k)-1
+\quad\Longrightarrow\quad
+v_2(D_1)=ke+v_2(\mathcal V)+s_2(k)-1.
+}
+\tag{8.12}
+\]
+
+Without that strict hypothesis, (8.3) still gives the lower bound
+with the final term replaced by min(s_2(k)-1,e).
+This is an exact connection with binary digits, not a numerical
+approximation to a determinant.
+
+The factorial nodes contribute an additional universal divisor. Define
+
+\[
+J_k=\prod_{j=0}^{k-1}(j!)^{k-j},\qquad
+T_k=v_2(J_k)=\sum_{j=0}^{k-1}(k-j)v_2(j!).
+\tag{8.13}
+\]
+
+Then \(J_k\) divides \(\mathcal V\). Indeed R_i divides R_j for i<j, and
+
+\[
+\mathcal V
+=
+\prod_{i=1}^k R_i^{\,k-i+1}
+\prod_{i<j}\left(\frac{R_j}{R_i}-1\right).
+\tag{8.14}
+\]
+
+If d_i=n_i-n_1, then d_i>=i-1 and
+
+\[
+R_i=d_i!\binom{n_i}{d_i}.
+\]
+
+Thus (i-1)! divides R_i. Each factor in the second product
+of (8.14) is an integer, which proves \(J_k\mid\mathcal V\).
+In particular \(v_2(\mathcal V)\ge T_k\). Legendre's identity also gives
+
+\[
+T_k=
+\frac{k(k-1)(k+1)}6
+-\sum_{j=0}^{k-1}(k-j)s_2(j).
+\tag{8.15}
+\]
+
+There is an exact formula for the dyadic Vandermonde contribution:
+
+\[
+\boxed{
+v_2(\mathcal V)
+=
+\sum_{i=1}^k(k-i+1)v_2(R_i)
++
+\sum_{\substack{1\le i<k\\
+n_{i+1}=n_i+1\\n_i\ {\rm even}}}v_2(n_i).
+}
+\tag{8.16}
+\]
+
+For i<j, the ratio n_j!/n_i! is even unless n_j=n_i+1
+is odd. In every nonexceptional case R_j/R_i-1 is odd.
+In the exceptional case it equals n_i; the pair must be
+adjacent in the selected tuple. Take valuations in (8.14).
+This proves (8.16) without a classification of consecutive Brown
+indices or a finite search.
+
+Finally let e_N=v_2(N!/4). The following strengthens (1.8):
+
+\[
+\boxed{
+\begin{aligned}
+&2k w_N+
+2\bigl(T_k+\min\{s_2(k)-1,e_N\}\bigr)\log2\\
+&\qquad\ge M_N+k(k-1)B_{N,H}+2\log4\\
+&\Longrightarrow\quad K(N,H)\le k-1.
+\end{aligned}
+}
+\tag{8.17}
+\]
+
+If a k-tuple existed, apply (8.3), (8.11) and
+\(v_2(\mathcal V)\ge T_k\) at its first index. Its dyadic factorial
+valuation is at least e_N, and the clipped Catalan term is
+monotone in that valuation. Thus the first line of (8.17) is
+a lower bound for 2 log|D_1|. The argument in (5.6) makes
+the second line's right side a strict upper bound. This is a
+contradiction.
+
+No strict condition e_N>s_2(k)-1 is needed in (8.17).
+The clipped term treats all k. Since 0<=T_k=O(k^3), these
+additional terms are o(N log N) when k is of order log N.
+They improve the finite criterion but leave Theorem C's leading
+coefficient unchanged.
 
 ## 9. Interpretation, limits and first gaps (HID.8)
 
@@ -1107,6 +1239,8 @@ Independent AI reviewers checked:
 - both cofactor-dominance estimates for arbitrary real root signs;
 - the distinction between a cell and a complementary pair;
 - the precision needed for the extra Vandermonde valuation;
+- the Catalan binary-digit valuation, the universal factorial divisor,
+  the exact dyadic Vandermonde formula, and the strengthened finite criterion;
 - finite criteria with N not assumed to be a Brown index;
 - the selected-k-tuple asymptotic argument, without circularity;
 - overlap with existing pairwise packing, interpolation and Padé notes.
@@ -1114,6 +1248,9 @@ Independent AI reviewers checked:
 A direct fixed-prime extension from D_1 was rejected during development:
 selected primes can occupy opposite sides. D_0 supplies the correction.
 All grouped statements above use that separate determinant.
+A final transcription review also found and corrected a notation collision:
+the grouped coefficient is now Gamma_k, leaving C_j exclusively for
+Catalan numbers.
 
 The written arguments are AI-authored and remain pending human and
 integrator review. No claim is marked formalized, no theorem-prover
@@ -1127,7 +1264,8 @@ They provide classical ingredients and context; every deduction needed
 for the principal results and refinements is proved above.
 
 **[S1]** Richard P. Stanley, *Catalan Numbers*, Cambridge University Press,
-2015, Section 1.2, equation (1.1), and Proposition 1.3.1, pp. 3--4.
+2015, Sections 1.2--1.4, equation (1.1), Proposition 1.3.1 and
+Theorem 1.4.1, pp. 3--4.
 The recurrence, integrality and formal generating-function interpretation
 support Section 2.
 [Official publisher excerpt](https://assets.cambridge.org/97811070/75092/excerpt/9781107075092_excerpt.pdf).
