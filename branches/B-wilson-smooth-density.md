@@ -61,3 +61,7 @@ No numerical onset for an asymptotic statement is supplied.
 **Plain statement:** For admissible b in B3.73 put rho=(1/2)log(2/b). In the relaxed model of prime-logarithm configurations with total usage measure at most dt/t on [1/2,1], singletons on [b,1] with measure dt/t and pairs (t,b/(2t)) on [1/2,b] with half-measure dt/(2t) have total configuration mass rho, exhaust the measure, have small-prime first moment 2rho-1/2, and attain equality in the lower second-moment bound (19). This proves sharpness of that lower bound in this resource model, not an integer realization or optimality of the entire method.
 
 **Proof idea:** The pair involution preserves dt/t. Every singleton lies on the single-factor equality case; each pair has product b/2 and zero entropy remainder. Integrating mass and logarithmic size proves the stated equalities.
+
+## Continuation: growing-spacing widths and primitive valuation rank
+
+[Wilson gaps, primitive valuation rank, and growing-spacing widths](../docs/research/2026-12-13-wilson-gap-rank.md) gives seven locally labelled written proof candidates (WG1--WG7), pending independent review and registry integration. The gap-coordinate reduction works modulo every integer; ordinary abc gives the all-starts growing-spacing constant sqrt(6) with an integer left inverse, and the published Matomaki--Radziwill theorem gives a diverging width multiplier for almost all starts, unconditionally for squares. Earlier B3.73--80 statuses are unchanged. No new claim is formalized.
