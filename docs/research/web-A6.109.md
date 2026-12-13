@@ -1357,3 +1357,266 @@ The maximal-order integrality argument above is proved directly;
 it is not attributed to this source.
 
 All deductions W10--W11 remain AI-written and pending review.
+
+
+---
+
+## 13. Continuation: the exact divisor budget of asymmetric returns
+
+This section refines the exceptional alternative of Proposition 11.4.
+An asymmetric tame return does not merely require two divisors of
+the residual; **each occurrence consumes a distinct multiplier in
+one residual divisor lattice**. The observation permits a quantitative
+replacement for the loose half-density bound. A final rational
+optimization also slightly improves the uniform constant.
+
+### Lemma 13.1 (A6.109-W12): divisor-count bound for tame returns
+
+Assume the hypotheses of Lemma 4.1, including
+\(\alpha>2S\), and that at least one tame three-step gap
+has distinct deficits \(s\ne v\). All tame gaps then have the
+same unordered pair \(\{s,v\}\) and the same reduced positive
+rational number \(\alpha=b/c\). Put
+
+\[
+V=bs+c,\quad W=bv+c,\quad L=\operatorname{lcm}(V,W).
+\]
+
+Then \(L\mid r\), and if \(T\) is the total number of tame
+three-step gaps in the least reduced cycle,
+
+\[
+\boxed{T\le2\tau(r/L).}                                \tag{69}
+\]
+
+Moreover,
+
+\[
+\gcd(V,W)\mid(s-v),\quad
+L\ge\frac{VW}{|s-v|}>\frac{\alpha^2}{S},                 \tag{70}
+\]
+
+so the existence of such a gap forces
+\(r\ge L>\alpha^2/S\).
+
+**Proof.** In an oriented gap, write \(A=bd\) and
+\(k=cd\). Equation (17) gives
+\(q=dV\) and \(u=dW\), both dividing \(r\).
+Thus \(dL\mid r\), so \(d\mid r/L\).
+For each fixed \(d\) and orientation there is at most one
+gap in the least cycle: its starting reduced state
+\((P_i,Q_i)\) is uniquely \((a,dV)\) or \((a,dW)\),
+and a state does not repeat before the full period.
+There are at most two orientations, giving (69).
+
+If a number divides both \(V\) and \(W\), it divides
+\(b(s-v)\), and it is coprime to \(b\) because
+\(\gcd(b,c)=1\). Hence it divides \(s-v\).
+Since \(V>bs,\ W>bv\) and \(b\ge\alpha\),
+the lcm bound (70) follows from
+\(|s-v|<S\) and \(sv\ge1\). QED.
+
+This is a **pointwise exact divisor budget**, not an assertion that
+\(\tau(r/L)\) is uniformly small. In particular a bound for
+\(\tau(r)\) is not automatically a bound small enough to control
+a positive proportion of all visits.
+
+### Proposition 13.2 (A6.109-W13): a refined cycle bound with a quotient residual
+
+Assume the central range and thresholds (54):
+\(a\ge2^{10000}\),
+\(a^{169/250}\le r\le a^{713/1000}\),
+\(S=a^{7/50}\), \(K=a^{7/200}\).
+
+If an asymmetric tame three-step gap occurs, define \(L\) by
+Lemma 13.1. Then
+
+\[
+\boxed{
+\Lambda^2<
+2^{4\ell+7}
+U^{(331/300)\ell+6+(7/50)\tau(r/L)}.}                 \tag{71}
+\]
+
+If no asymmetric tame gap occurs, (59) holds, which is the
+same bound without the divisor term.
+
+**Proof.** With \(\delta=7/100\), the exact identity
+\(B=G-T_4-T\), where \(T\) counts tame three-step gaps,
+turns (52) into
+
+\[
+E_\delta=
+\frac{t\{J+(1-\delta)G+\delta T_4+\delta T\}}
+     {t+2G}.
+\]
+
+Put \(t_0=M+G\) and \(Q=(1-\delta)G+\delta T_4\);
+then \(0\le Q\le G\). As in Section 6, the function
+\(z/(z+2G)\) changes \(Qz/(z+2G)\) by at most \(J/2\)
+when \(z\) increases from \(t_0\) to \(t_0+J\).
+The remaining terms add at most \(J+\delta T\).
+The elementary inequality (61), whose proof uses only
+\(x=M/G\), \(y=T_4/G\), gives
+
+\[
+E_\delta\le (31/300)\ell
+                  +(3/2)J+\delta T
+             \le(31/300)\ell+3+\delta T.
+\]
+
+For \(G=0\) there are no tame gaps, and the same conclusion
+holds directly. Lemma 13.1 gives
+\(\delta T\le(7/50)\tau(r/L)\).
+Now (52), \(t\le\ell/2+1\), and
+\(128^t\le2^{(7/2)\ell+7}\)
+prove (71), with room for the displayed constants. QED.
+
+**Conditional interpretation.** Along any hypothetical unbounded
+sequence of Brown indices satisfying the central-range restriction,
+if the exceptional quotient obeys
+\(\tau(r/L)=o(\log n)\), then, using A6.94,
+
+\[
+\boxed{
+\ell\ge
+\left(\frac{300}{331\log2}-o(1)\right)\log n.}          \tag{72}
+\]
+
+The same conclusion holds if there are no asymmetric tame gaps.
+The condition \(\tau(r/L)=o(\log n)\) is a genuine additional
+arithmetic hypothesis, not a fact established for factorial
+squarefree kernels. The result sharpens the *description* of a
+possible exceptional cycle; it does not rule one out.
+
+### Theorem 13.3 (A6.109-W14): a final sharper rational coefficient
+
+The coefficient \(43/400\) in (43)--(44) can be replaced by
+\(537/5000\). Explicitly, for every nonsquare integer \(D>1\),
+
+\[
+\boxed{
+\Lambda^2<
+2^{9000\ell+7}U^{(5537/5000)\ell+6},}                \tag{73}
+\]
+
+and for \(a\ge2^{10000}\),
+
+\[
+\boxed{
+\Lambda^2<
+2^{4\ell+7}U^{(5537/5000)\ell+6}.}                   \tag{74}
+\]
+
+At a Brown index with maximal-order exponent \(h\),
+the exact analogue of (45) holds with \(443/400\)
+replaced by \(5537/5000\). For fixed \(h\), the
+period lower bound becomes
+
+\[
+\ell\ge
+\left(\frac{10000}{5537h\log2}-o(1)\right)\log n.
+                                                                  \tag{75}
+\]
+
+Using A6.94 for an unrestricted hypothetical unbounded
+Brown sequence,
+
+\[
+\boxed{\ell\ge
+\left(\frac{5000}{5537\log2}-o(1)\right)\log n.}       \tag{76}
+\]
+
+This improves (47) by the exact factor \(11075/11074\).
+The improvement is quantitative only and does not remove
+the first gap toward classification.
+
+**Proof.** Repeat the four-range proof of Theorem 11.1,
+with the following precise changes. The first boundary
+\(a^{169/250}\) and the middle thresholds
+\(S=a^{7/50}\), \(K=a^{7/200}\) remain unchanged.
+Move the upper boundary of Range III from
+\(a^{713/1000}\) to \(a^{357/500}\).
+
+The inequality (18) continues to hold throughout Range III.
+The only new endpoint check is
+
+\[
+\frac{\alpha^3}{rS}\ge
+\frac18a^{3-4(357/500)-7/50}
+=\frac18a^{1/250}>1,
+\]
+
+which holds for \(a\ge2^{10000}\).
+The bound \(\alpha>2S\) also continues to hold, with
+more room than this inequality.
+
+For \(0\le x\le1\), the scalar expression at \(y=0\)
+in (56) is **strictly less than** \(537/5000\).
+Indeed, after multiplying positive denominators,
+the comparison is exactly
+
+\[
+899x^2-167x+8>0.                                    \tag{77}
+\]
+
+The discriminant is \(167^2-4(899)(8)=-879<0\).
+For \(x\ge1\) the bound \(1/10<537/5000\)
+still applies. The monotonicity in \(y\) is unchanged.
+Thus the middle range has coefficient \(537/5000\).
+
+Range II remains below \(1283/12000<537/5000\);
+Range I remains below \(8/75<537/5000\).
+In Range IV, now \(r>a^{357/500}\), and
+
+\[
+\rho>
+\frac{357/500}{1+1/5000}
+>\frac{713}{1000}>\frac23.
+\]
+
+The decreasing function in (57) is bounded by its
+value at \(713/1000\), namely
+
+\[
+\frac{122262}{1139000}<\frac{537}{5000},
+\]
+
+where cross multiplication gives
+\(611310000<611643000\). This proves (74)
+with the same power-of-two and additive constants.
+For \(a<2^{10000}\) the trivial
+\(\Lambda^2<U^{2\ell}\) gives (73), since
+
+\[
+10002\left(2-\frac{5537}{5000}\right)
+=\frac{10002\cdot4463}{5000}<9000.
+\]
+
+The Brown transfer follows exactly as in Section 8,
+and only the eventual \(h\le2\) step invokes A6.94.
+The ratio of the coefficients in (76) and (47) is
+
+\[
+\frac{5000\cdot443}{5537\cdot400}
+=\frac{11075}{11074}.
+\]
+QED.
+
+### Remaining mathematical target
+
+The most promising next question is not another tiny optimization
+of the rational constant. It is whether the divisor-lattice
+multipliers \(d\mid r/L\) of Lemma 13.1 can support a **positive
+proportion** of all visits of the *same principal reduced cycle*.
+
+Proving that they cannot, or showing that intervening gaps must
+pay an additional power of \(a\), would move beyond the
+present one-dimensional density relaxation. A result on the
+number of divisors of \(r/L\) without a relation to \(\ell\)
+would not suffice: the quantifiers must be uniform over the
+factorial squarefree kernels or retain an explicit additional
+hypothesis. No such theorem is established here.
+
+W12--W14 are pure mathematical written deductions pending independent
+review. No experimental or formal verification was performed.
