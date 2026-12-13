@@ -1588,12 +1588,12 @@ These are rational, and
 \[
 Q=(X+s_2,-Y-s_1s_2)
 \]
-is rational on the curve: the product of \(X+s_2-e_i\)
-is \(\prod_i(r_i+r_j)^2\), with each unordered pair
-appearing once inside the squared product, and equals
-\((s_1s_2-s_3)^2\).
-More explicitly
-\(\prod_i(r_i^2+s_2)=[(r_1+r_2)(r_2+r_3)(r_3+r_1)]^2\).
+is rational on the curve: since
+\(r_i^2+s_2=(r_i+r_j)(r_i+r_k)\) for distinct \(i,j,k\),
+\[
+\prod_i(X+s_2-e_i)=
+[(r_1+r_2)(r_2+r_3)(r_3+r_1)]^2=(s_1s_2-s_3)^2.
+\]
 The line through \((X,-Y)\) of slope \(-s_1\) has
 intersection polynomial, in the shifted coordinate \(z\),
 \[
@@ -2018,8 +2018,8 @@ Consequently, if \(u=x/P,\ v=y/P\), then
 \]
 The two halves are coprime and their product is \(hF/4\).
 Thus every prime-power block of the small quotient
-is embedded completely, with doubled exponent, in
-one of the reduced halves. This refines the exact
+is embedded completely, with at least doubled exponent,
+in one of the reduced halves. This refines the exact
 gluing description but introduces no uniform
 contradiction: \(h\mid F\) already allows such
 factor assignments in the absence of the square
@@ -2142,3 +2142,23 @@ All new claims are pending external review. The remote
 tip, single changed path and live reservations are checked
 again at handoff in the conversation.
 
+
+### Continuation handoff audit
+
+The pre-handoff remote comparison confirmed the mathematical
+continuation at 414cb950b49fc63682ab9b36e44beef1b3ab296e,
+with exactly this manuscript changed relative to the original
+main base. The final reservation check detected one new branch,
+research/web-even-reflection-norm-descent, reserved at
+c867aaaf14a3b532758b6e8e632fcaffb00a6784.
+Its reservation was read: it concerns the degree-halving
+reflection quotient of the even factorial polynomial in
+a variable-degree field, not the fixed cubic for a gap-three
+pair. The two scopes remain disjoint. Main was unchanged,
+and the open issue and PR lists were empty.
+
+A final symbolic rereading clarified the product identity
+in the halving proof (16.2) and that (18.2) supplies *at least*
+the doubled valuation of each quotient block. These are
+wording clarifications, not a new independent review.
+No new computational or formal check has been performed.
