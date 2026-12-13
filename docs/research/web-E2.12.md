@@ -40,7 +40,7 @@ For a positive integer z define
 \qquad D_r(h)=\operatorname{fr}_r(h(h-1))\quad(h\ge2),
 \]
 
-using least nonnegative residues. Consider
+using least nonnegative residues. For a real coefficient C>0, consider
 
 \[
 \mathcal H_r(C):\quad
@@ -107,7 +107,7 @@ These labels are local to this manuscript; the claims database is unchanged.
 
 ## 2. Elementary specialization lemma (E2.12-W1)
 
-Two positive integers differing by a rational r-th power have identical
+Two positive integers whose ratio is a rational r-th power have identical
 r-th-power-free parts: their p-adic valuations differ by multiples of r.
 This applies even when a rational polynomial factor is not integral
 at an integer argument.
@@ -296,6 +296,14 @@ polynomial. Its root multiplicities are vertex degrees of an associated
 plane tree. In (11), this ramification pattern identifies the r-th powers
 that can be removed. The next step, lifting a simple root of the remaining
 factor, is arithmetic and saves one additional degree.
+
+There is also a dynamical connection. The critical points of A_r are
+exactly the r-th roots of unity, and A_r(zeta)=zeta fixes each one.
+Thus A_r is a *conservative polynomial* in the terminology of [S4].
+Taking its r-th power turns those distinct fixed critical values into
+the single value 1, while its zeros supply the other critical value 0.
+This is precisely why the residual factor in (11) has the required
+degree. The critical-point computation proves this directly.
 
 This vocabulary and the polynomial construction methods are established
 in [S2, Sections 2.2–2.3 and 3] and [S3, Section 6.7]. Our identities and
@@ -673,7 +681,12 @@ broad-versus-factorial distinction. Normalized polynomial integration
 and a truncated-binomial derivation independently gave the same
 coefficient L_r. The root author checked the cubic identity, used
 rational power classes to remove denominator ambiguity, and supplied
-the all-members exclusion of Proposition 5.2. All are AI checks.
+the all-members exclusion of Proposition 5.2. A final independent
+adversarial AI review of the committed proof checked Proposition 5.2
+for every k>=1, the general coefficient bound, the exact cubic identity
+and its constants, and the endpoint distinction; it found no further
+mathematical gap. This is not human or formal verification. All results
+remain AI deductions pending review.
 
 ### Corrections and limitations retained after review
 
@@ -721,6 +734,14 @@ construction and Proposition 6.19. It led to an intermediate
 degree-15 cubic construction with coefficient 15/8, superseded by
 21/11. No claim of novelty across the whole literature is made.
 
+**[S4]** F. Pakovich,
+*Conservative polynomials and yet another action of Gal(Qbar/Q) on plane trees*,
+Journal de Theorie des Nombres de Bordeaux 20(1) (2008), 205–218.
+[Primary full text](https://www.numdam.org/item/10.5802/jtnb.622.pdf).
+Read Section 2, p. 207, for the definition by fixed critical points.
+Only the terminology is borrowed; the critical-point calculation is
+proved in Section 3 above.
+
 **[R1]** Existing project
 [E2.12–14](../../branches/E-height-and-radicals.md) and
 [their proofs](2026-12-12-quartic-endpoint.md), Sections 1–3,
@@ -746,4 +767,9 @@ reserved B3.73–80 and was avoided. Open PR and open issue lists were
 empty. The branch and manuscript were absent before creation.
 The reservation was pushed immediately, its tip verified, and the
 post-push recheck found no competing E2.12 branch.
-Final coordination checks and tip verification accompany delivery.
+After the main proof commit 40e7efd1dfc2ebb656ab39336644ebaf6f855383,
+the live branch/PR recheck still found the same main tip and no competing
+E2.12 reservation or open PR. The GitHub comparison showed exactly one
+changed path, this manuscript, and a complete read-back matched its
+submitted text. Final tip and commit-trailer verification accompany
+delivery. No merge, deletion or force-push was performed.
