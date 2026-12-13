@@ -809,7 +809,8 @@ on \(h\). Only (47) uses A6.94; ordinary abc is not used.
 
 ### Lemma 11.2: a flexible tame-gap penalty
 
-Let real \(S,K\ge1\). Suppose that (18), \(\alpha>2S\), and
+Let real \(S,K\ge1\) satisfy \(2S\le a\) and
+\(S^2\le\sqrt a\). Suppose that (18), \(\alpha>2S\), and
 \(r<\alpha^3/S\) hold for the tame three-step gaps defined in
 Section 4, and that \(\ell>6\). Let \(\delta>0\) satisfy
 
@@ -829,7 +830,8 @@ r^tH\ge (2a)^M
                                                                   \tag{50}
 \]
 
-If \(r\ge\sqrt a\), writing \(\rho=\log r/\log U\), one further has
+If also \(r\ge\sqrt a\) and \(0<\delta\le1/2\),
+writing \(\rho=\log r/\log U\), one further has
 
 \[
 Z\le128^t U^{J+(2\rho-1)G-\delta B},\qquad
@@ -849,14 +851,16 @@ each non-tame three-step gap supplies either the unused factor
 As in (28), using \(r\ge\sqrt a\), \(U<4a\) and \(B\le G\le t\)
 turns (50) into the first inequality of (51): its power-of-two
 prefactor is at most
-\(2^{M+6G+2\delta B}\le128^t\) for the present applications
-\(\delta\le7/100\). The second inequality is (9). Taking the
+\(2^{M+6G+2\delta B}\le128^t\) because \(2\delta\le1\). The second inequality is (9). Taking the
 geometric mean of the two estimates with weights
 \(t/(t+2G)\) and \(2G/(t+2G)\) cancels \(\rho\), proving (52).
 The \(G=0\) case has \(E_\delta=J\). QED.
 
-The explicit bound \(\delta\le7/100\) is part of the last assertion of
-this lemma; (49)--(50) themselves do not need it.
+The conditions \(2S\le a\) and \(S^2\le\sqrt a\) guarantee
+\(\alpha\ge a/(r+\sqrt a)\) whenever \(s,v\le S\), including the
+non-tame case \(k>K\). Both applications below check these conditions.
+The restriction \(\delta\le1/2\) is used only for the uniform
+power-of-two prefactor in (51)--(52), not for (49)--(50).
 
 ### Proof of Theorem 11.1
 
