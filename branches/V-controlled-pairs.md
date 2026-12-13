@@ -86,8 +86,12 @@ For V1.42–43 see also [Period and support, §3](../docs/research/2026-12-12-pe
 
 **Proof idea:** Here $B_3=99$. The valuation of $B_i-B_j$ at three is zero for distinct residues of $i,j$ modulo three and gains one digit over $i-j$ for equal residues. At two it agrees exactly. For $9\mid N$ equality of outputs is equality of inputs modulo $\operatorname{lcm}(N,2)/3$. Exponents $3,1,-1$ give the three indicated residues and counting finishes.
 
+**Lean:** [`Brocard.Orders.four_fibers`](../lean/Brocard/V/FourFibers.lean) characterizes the image and computes the size of each fiber at four.
+
 ### V1.43 The smallest ratio in the nested coefficient construction
 
 **Plain statement:** For the bottom generator of V1.31 with $n\ge4$, $(B,F)=1$, take a positive $n$-smooth multiple $N$ of $F$. Put $\Delta=N$ except at $n=4$, $9\mid N$ when $\Delta=N/3$. For $B_a\equiv1\bmod N$ the larger $B_b\equiv1\bmod N$ divisible by $B_a$ have exactly the ratios $b/a\in1+\Delta\mathbb Z_{>0}$.
 
 **Proof idea:** Reducing $B_{ka+r}$ modulo $B_a$ gives $A_a^kB_r$ with invertible $A_a$ and strictly smaller positive $B_r$ for $0<r<a$. Hence coefficient divisibility is equivalent to exponent divisibility. By A6.65, $a$ is prime to $N$. Apply the exact odd fibers to $b=ca$. Even the least ratio $1+\Delta$ works in the tower of V1.32 because for each proper quotient and $j/i_s\ge3$ one has $B_j/B_{i_s}\ge3(1+FB_{i_s}^2)>B_{i_s}L$.
+
+**Lean:** [`Brocard.Orders.least_dilation_ratio`](../lean/Brocard/V/LeastDilationRatio.lean) proves minimality, including the exceptional factor of three for nine dividing the modulus at four.

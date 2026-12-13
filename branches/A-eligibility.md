@@ -18,6 +18,8 @@ over indices. They give no independence over primes at a chosen index.
 
 **Proof idea:** From $F=4t^2(t^2-1)$ each odd prime of $t$ takes exactly half its exponent in $F$. After stripping that exponent the negative cofactor is a square modulo $p$. At an even $t$ the remaining odd unit has squareclass $t^2-1$ modulo eight. This gives the two dyadic cases and hence the capacity by monotonicity. Stripping the odd-prime multiples recursively by Wilson gives $U_p\equiv(-1)^{e_p}\prod d_i!\bmod p$, recovering N4.26 at level one.
 
+**Lean:** [`Brocard.Upper.upper_capacity`](../lean/Brocard/Arithmetic/UpperCapacity.lean) proves the divisibility and size bound at a solution and the digit test. The more general `quartic_capacity` needs only the quartic identity.
+
 ### A9.39 Exact Fourier count on prime-power intervals
 
 **Plain statement:** Set $A=\lceil L/2\rceil$, $B=\lfloor L/2\rfloor$, $S=\sum_{d<p}\chi_p(d!)$, $T=\sum_{d<p}(-1)^d\chi_p(d!)$ from digit zero and $\epsilon=\chi_p(-1)$. For $L\ge1$ the count on $0\le n<p^L$ is $(p^L+p^A+\epsilon(S^L+S^AT^B))/4-(p+\epsilon S)/2$.

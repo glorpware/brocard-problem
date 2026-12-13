@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 437 |
+| formalized | 449 |
 | published | 17 |
-| derived | 943 |
+| derived | 932 |
 | computed | 243 |
-| heuristic | 577 |
+| heuristic | 576 |
 | conjecture | 17 |
 | refuted | 6 |
 | blocked | 21 |
@@ -404,7 +404,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A9.35**](branches/A-regulator-class-relations.md) Additional fixed-prime restrictions at Pell index two (`heuristic`)
     - [**A9.36**](branches/A-regulator-class-relations.md) Dual exact maximal-order regulator threshold scan through 1000 (`computed`)
     - [**A9.37**](branches/A-regulator-class-relations.md) Scalar packing margins and finite stress tests (`heuristic`) — Lean: `Brocard.Packing.regulator_relation_margins` (built)
-    - [**A9.38**](branches/A-eligibility.md) Exact complete-block capacity condition (`derived`)
+    - [**A9.38**](branches/A-eligibility.md) Exact complete-block capacity condition (`formalized`) — Lean: `Brocard.Upper.upper_capacity` (built)
     - [**A9.39**](branches/A-eligibility.md) Exact Fourier count on prime-power intervals (`derived`)
     - [**A9.40**](branches/A-eligibility.md) Dyadic eligibility from the 32-state digit system (`derived`)
     - [**A9.41**](branches/A-eligibility.md) Capacity and digit checks through ten thousand and on full digit blocks (`computed`)
@@ -807,11 +807,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.37**](branches/B-actual-cutoffs.md) The two decay rates as the tests grow (`derived`)
     - [**B8.38**](branches/B-actual-cutoffs.md) A second cutoff given the ramified relation (`derived`)
     - [**B8.39**](branches/B-actual-cutoffs.md) Finite controls for both local branches and the cutoff (`computed`)
-    - [**B8.40**](branches/B-upper-omission.md) Three labels with a complete central half-block (`derived`)
-    - [**B8.41**](branches/B-upper-omission.md) All local branches and the limitation of free internal choices (`derived`)
-    - [**B8.42**](branches/B-upper-omission.md) The omitted integer is a determined endpoint (`derived`)
-    - [**B8.43**](branches/B-upper-omission.md) Labelled and extended dyadic precision for the omitted integer (`derived`)
-    - [**B8.44**](branches/B-upper-omission.md) Selection and recovery from one forced odd prime (`derived`)
+    - [**B8.40**](branches/B-upper-omission.md) Three labels with a complete central half-block (`formalized`) — Lean: `Brocard.Upper.three_labels` (built)
+    - [**B8.41**](branches/B-upper-omission.md) All local branches and the limitation of free internal choices (`formalized`) — Lean: `Brocard.Upper.local_roots` (built)
+    - [**B8.42**](branches/B-upper-omission.md) The omitted integer is a determined endpoint (`formalized`) — Lean: `Brocard.Upper.omitted_endpoint` (built)
+    - [**B8.43**](branches/B-upper-omission.md) Labelled and extended dyadic precision for the omitted integer (`formalized`) — Lean: `Brocard.Upper.dyadic_precision` (built)
+    - [**B8.44**](branches/B-upper-omission.md) Selection and recovery from one forced odd prime (`formalized`) — Lean: `Brocard.Upper.forced_omission` (built)
     - [**B8.45**](branches/B-upper-omission.md) Two parity modes and the twelve capacity survivors (`computed`)
     - [**B8.46**](branches/B-upper-omission.md) Exact support constants at the first cutoff (`computed`)
     - [**B8.47**](branches/B-upper-omission.md) Effective central support restriction (`derived`)
@@ -1668,7 +1668,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**N4.23**](branches/N4-dyadic-gap-certificates.md) Exact primitive and all-gcd residue windows through 70 (`computed`)
     - [**N4.24**](branches/N4-dyadic-gap-certificates.md) Scalar target bound for the dyadic certificate (`formalized`) — Lean: `Brocard.GcdDyadic.target_le_square` (built)
     - [**N4.25**](branches/N4-character-dyadic-certificates.md) Sign-preserving affine character families (`heuristic`)
-    - [**N4.26**](branches/N4-character-dyadic-certificates.md) Digit criterion for free even-exponent blocks (`heuristic`)
+    - [**N4.26**](branches/N4-character-dyadic-certificates.md) Digit criterion for free even-exponent blocks (`formalized`) — Lean: `Brocard.Upper.free_column_digits` (built)
     - [**N4.27**](branches/N4-character-dyadic-certificates.md) Exact character-restricted signed dyadic depth (`heuristic`)
     - [**N4.28**](branches/N4-character-dyadic-certificates.md) Sign-sensitive size filter for character families (`heuristic`)
     - [**N4.29**](branches/N4-character-dyadic-certificates.md) Exact character-dyadic and size certificates through 1200 (`computed`)
@@ -2039,7 +2039,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.19**](branches/V-binomial-returns.md) Flatness at eleven without a Brown solution (`formalized`) — Lean: `Brocard.Orders.flat_at_eleven` (built)
     - [**V1.20**](branches/V-binomial-returns.md) Depth at the last removal of an odd conductor prime (`formalized`) — Lean: `Brocard.Orders.last_prime_return` (built)
     - [**V1.21**](branches/V-binomial-returns.md) Sharp elementary height test for an integral generator (`formalized`) — Lean: `Brocard.Orders.sharp_generator_height` (built)
-    - [**V1.22**](branches/V-binomial-returns.md) Exactly when the field can be held fixed in the precision examples (`derived`)
+    - [**V1.22**](branches/V-binomial-returns.md) Exactly when the field can be held fixed in the precision examples (`formalized`) — Lean: `Brocard.Orders.fixed_field` (built)
     - [**V1.23**](branches/V-binomial-returns.md) Separate support tests for each prime index (`formalized`) — Lean: `Brocard.Orders.support_bounds` (built)
     - [**V1.24**](branches/V-binomial-returns.md) Few support deletions preserve primitivity (`derived`)
     - [**V1.25**](branches/V-binomial-returns.md) Complete divisibility census through sixty (`computed`)
@@ -2048,8 +2048,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.28**](branches/V-order-removals.md) Exactly which enlarged integer orders contain the square root (`derived`)
     - [**V1.29**](branches/V-order-removals.md) How much support a change of generator must delete (`derived`)
     - [**V1.30**](branches/V-order-removals.md) Uniform quantitative exception bound across all enlargements (`derived`)
-    - [**V1.31**](branches/V-order-removals.md) Exact isometry of odd exponents at every factorial prime (`derived`)
-    - [**V1.32**](branches/V-order-removals.md) Indistinguishable embedded generators in nested chains with opposite outcomes (`derived`)
+    - [**V1.31**](branches/V-order-removals.md) Exact isometry of odd exponents at every factorial prime (`formalized`) — Lean: `Brocard.Orders.odd_isometry` (built)
+    - [**V1.32**](branches/V-order-removals.md) Indistinguishable embedded generators in nested chains with opposite outcomes (`formalized`) — Lean: `Brocard.Orders.nested_dilations` (built)
     - [**V1.33**](branches/V-controlled-pairs.md) An elementary exponent bound at every index (`formalized`) — Lean: `Brocard.Orders.exponent_divisibility` (built)
     - [**V1.34**](branches/V-controlled-pairs.md) The radical of the remaining conductor suffices (`formalized`) — Lean: `Brocard.Orders.conductor_radical` (built)
     - [**V1.35**](branches/V-controlled-pairs.md) Exactly when support-preserving removal changes the unit group (`formalized`) — Lean: `Brocard.Orders.preserve_support` (built)
@@ -2059,8 +2059,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**V1.39**](branches/V-controlled-pairs.md) All four residual controlled pairs satisfy the square exclusion (`computed`)
     - [**V1.40**](branches/V-controlled-pairs.md) Simultaneous even-order certificates through ten thousand (`computed`)
     - [**V1.41**](branches/V-controlled-pairs.md) A prime-power bound by the last coefficient multiplier (`formalized`) — Lean: `Brocard.Orders.exponent_lcm` (built)
-    - [**V1.42**](branches/V-controlled-pairs.md) The exceptional coefficient fibers at four (`derived`)
-    - [**V1.43**](branches/V-controlled-pairs.md) The smallest ratio in the nested coefficient construction (`derived`)
+    - [**V1.42**](branches/V-controlled-pairs.md) The exceptional coefficient fibers at four (`formalized`) — Lean: `Brocard.Orders.four_fibers` (built)
+    - [**V1.43**](branches/V-controlled-pairs.md) The smallest ratio in the nested coefficient construction (`formalized`) — Lean: `Brocard.Orders.least_dilation_ratio` (built)
   - [**V2**](branches/V-factorial-shifts.md) Powerful signed factorial sums (`heuristic`)
     - [**V2.10**](branches/V-factorial-shifts.md) A single prime factor survives both signs (`formalized`) — Lean: `Brocard.Carries.shift_obstruction` (built)
     - [**V2.1**](branches/V-factorial-shifts.md) Prime constraints on every initial signed sum (`derived`)

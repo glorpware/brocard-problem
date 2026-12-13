@@ -70,6 +70,8 @@ altered inputs identify the hypotheses a successful test must exploit.
 
 **Proof idea:** Preserving the field requires $S=R^2$, and internal valuations require $R$ coprime to $F$. The solution at $R^2 F$ therefore forces the seed condition by A6.64. Conversely lift the second coordinate of an odd power to one at all prescribed internal moduli, adding $\operatorname{rad}F$ for roughness. At four use periodicity of the seed with coefficient one. Large powers with coefficient $R$ satisfy V1.21 in every modified order. The first coordinate reduces to $A$ since $A^2\equiv1\bmod F$.
 
+**Lean:** [`Brocard.Orders.fixed_field`](../lean/Brocard/V/FixedField.lean) compares the actual generated subfields of the reals. The construction prescribes the precision and both generator coordinates along the chain.
+
 ### V1.23 Separate support tests for each prime index
 
 **Plain statement:** Let $F=dt^2$ with $W_d=\prod_{p\mid d}p^{v_p(F)}$. If the Brown unit is a $q$-th power in the totally positive group of $\mathbb Z[\sqrt d]$ for prime $q$, then $W_d^2<4F$ at $q=2$ and $W_d^q<Fq^{qv_q(F)\mathbf1_{q\mid d}}$ otherwise.

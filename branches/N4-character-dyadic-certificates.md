@@ -7,10 +7,12 @@ a square. B5 and B8 already study projected square classes, rank and
 weighted capacity. Here the two signs of the odd/even factor gap remain
 separate throughout a reduced meet-in-the-middle computation. All
 arguments below are unconditional; ordinary abc is not needed.
-No novelty claim is made. The written arguments await an independent
-hostile referee; only the finite computations are registered as computed.
+No novelty claim is made. N4.26 has a direct Lean proof. The other
+written arguments still await an independent hostile referee.
 
-## N4.25 Sign-preserving affine decomposition
+## Character methods and certificates
+
+### N4.25 Sign-preserving affine decomposition
 
 Plain statement. Put $H=n!/4$, $n\ge4$, $a_p=v_p(H)$, $e=a_2$,
 and $B_p=p^{a_p}$. Let $D$ be an odd unitary divisor of $H$ and
@@ -98,9 +100,9 @@ not exclude the negative sign (e.g. $n=8$). This is the same
 square-class mechanism studied in B5.7–B5.10; it is not a new
 Pell-index classification.
 
-## N4.26 Local digit test for the free columns
+### N4.26 Local digit test for the free columns
 
-Plain statement. For an odd prime $p\le n$, let $d_j$ be the
+**Plain statement:** For an odd prime $p\le n$, let $d_j$ be the
 base-$p$ digits of $n$. Then
 $$
  p\in F_n\quad\Longleftrightarrow\quad
@@ -113,7 +115,7 @@ $0\le r<p$. If $k$ is even then the free-column condition is
 $\left(\frac{-k!r!}{p}\right)=1$. This is an exact local
 formula, not an independence assumption on symbols at moving primes.
 
-Proof. By (2), the diagonal is the character of
+**Proof idea:** By (2), the diagonal is the character of
 $-H/p^{a_p}$. The factor $4^{-1}$ in the odd-prime residue
 of this quotient is a square and can be dropped. For a prime $p$
 write $U(m)=m!/p^{v_p(m!)}\pmod p$. Separate multiples of $p$:
@@ -131,7 +133,9 @@ All factors are units. For odd $p$ the exponent in $H$ is the
 same as that in $n!$, and the sign disappears when it is even.
 This proves (4). The two-digit case follows when $p^2>n$.
 
-## N4.27 Exact reduced dyadic depth algorithms
+**Lean:** [`Brocard.Upper.free_column_digits`](../lean/Brocard/Modular/FactorialUnitDigits.lean) proves both formulas with the free condition expressed as the negation of B5.24 at $n!/4$. The valuation and unit recursions are proved together, independently of the affine counting assertions in N4.25.
+
+### N4.27 Exact reduced dyadic depth algorithms
 
 For each sign define
 $$
@@ -256,7 +260,7 @@ rather than the unrestricted $2^{(1/2+o(1))\pi(n)}$.
 The hypothesis on $q_n$ is not proved. The unconditional
 result is the parameterized algorithm and the bound on $f_n$.
 
-## N4.28 Retaining orientation by a size interval
+### N4.28 Retaining orientation by a size interval
 
 Plain statement. In each family (1) let $P_F=\prod_{p\in F_n}B_p$.
 For nonempty $D$ the largest product is $U=D_0P_F$.
@@ -287,7 +291,7 @@ $81<180$, so it is removed. The remaining negative-sign
 family has depth 1. This illustrates why preserving the sign
 through both tests is important.
 
-## N4.29 Reproducible exact computations
+### N4.29 Reproducible exact computations
 
 Executed over every $4\le n\le1200$, with cap $\min(e,64)$.
 The two algorithms compare the free sets, all core assignments,

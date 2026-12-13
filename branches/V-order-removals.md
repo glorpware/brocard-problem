@@ -33,8 +33,12 @@ before choosing the multipliers.
 
 **Proof idea:** Use $B_i-B_j=2A_{(i+j)/2}B_{(i-j)/2}$. The scalar coordinate is a unit at every internal prime and A6.65 gives the exact remaining valuation, including at three for $n=5$. For any $n$-smooth $N$ this makes the odd classes modulo $\operatorname{lcm}(N,2)$ map bijectively to classes modulo $N$ with oddness required when $N$ is even. The source and target have the same size.
 
+**Lean:** [`Brocard.Orders.odd_isometry`](../lean/Brocard/V/OddIsometry.lean) also proves the induced bijection of odd residue classes, including the quotient at two.
+
 ### V1.32 Indistinguishable embedded generators in nested chains with opposite outcomes
 
 **Plain statement:** For $n\ge4$ with the seed in V1.22, any prescribed $n$-smooth precision and any finite length admit arbitrarily large nested multipliers $R$ equal to one at that precision. In all chains $R^2 C_j$ the identical embedded unit generates every row with coordinates congruent to $j!$ at that precision. Only the largest $R$ gives $R^2F+1$ square.
 
 **Proof idea:** Take $N$ the least common multiple of the precision and $F$. Pick odd $i>1$ with $B_i=1\bmod N$. At indices $i_s=i(1+2N)^s$ the coefficients $q_s=B_{i_s}$ form a strict divisibility chain and remain one modulo $N$, also at four. For a later exponent $j$ divide $B_j$ by each $q_s$ and include $B_j$ itself. The row coefficients are $q_s$ times the desired factorial or the factorial itself. V1.21 gives simultaneous primitivity for large $j$. A square at any proper multiplier would supply a smaller generator. The altered heights and exterior support distinguish them.
+
+**Lean:** [`Brocard.Orders.nested_dilations`](../lean/Brocard/V/NestedDilation.lean) constructs the nested tower at any prescribed length and preserves the embedded generator.
