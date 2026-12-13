@@ -65,3 +65,7 @@ No numerical onset for an asymptotic statement is supplied.
 ## Continuation: growing-spacing widths and primitive valuation rank
 
 [Wilson gaps, primitive valuation rank, and growing-spacing widths](../docs/research/2026-12-13-wilson-gap-rank.md) gives seven locally labelled written proof candidates (WG1--WG7), pending independent review and registry integration. The gap-coordinate reduction works modulo every integer; ordinary abc gives the all-starts growing-spacing constant sqrt(6) with an integer left inverse, and the published Matomaki--Radziwill theorem gives a diverging width multiplier for almost all starts, unconditionally for squares. Earlier B3.73--80 statuses are unchanged. No new claim is formalized.
+
+## Final continuation and handoff
+
+[Uniform gap bounds and exact integral rank reduction](../docs/research/2026-12-13-wilson-final.md) closes this research line with local written deductions WF1--WF5, pending independent review. It gives a direct uniform gap estimate, connects the stronger classical smooth-run bounds, uses Merikoski's published theorem for unconditional primitive rank at spacing at least 4 sqrt(N)(log N)^1.39 and width at most N^(18/19)/2, and identifies the exact old-prime quotient and graph-controlled torsion. The final note audits WG1--WG7 and records the outstanding gaps and integration steps. The earlier claim statuses remain unchanged. Brocard's conjecture remains open.
