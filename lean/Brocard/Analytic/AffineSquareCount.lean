@@ -1,9 +1,10 @@
 import Brocard.Analytic.ExplicitDyadicSum
 import Brocard.Analytic.WeightedSignPacking
+import Brocard.Arithmetic.KernelSize
 
 /-!
 Claim C7.4. The number of indices X/2 ≤ i < 2X for which s i!+a²
-is a square is uniformly O((log X)²). We also allow a general nonzero
+is a square is uniformly O((log X)²). We also allow an arbitrary
 integer constant b and either sign of the nonzero multiplier s. One
 actual root supplies a common reference for the entire window.
 -/
@@ -347,16 +348,52 @@ theorem uniform_quadratic_factorial_count {X : ℝ} (hX : 512 ≤ X)
     obtain ⟨x, hx⟩ := (isSquare_iff_exists_sq _).mp hm
     exact ⟨hl, hu, x, by unfold Root; exact_mod_cast hx.symm⟩
 
-/-- Completing the square gives the same uniform bound for varying
-quadratics with nonzero discriminant and controlled scaled coefficients. -/
+/-- At zero discriminant the reference label is zero, so use the
+factorial kernel itself. In the large range there are no hits. -/
+theorem zero_constant_exclusion {X : ℝ} (hX : 2048 ≤ X)
+    (hs : s ≠ 0) (hsize : (s.natAbs : ℝ) ≤ Real.exp (X / 64))
+    (hi : X / 2 ≤ (i : ℝ)) (hx : Root s 0 i x) : False := by
+  have he : IsSquare (s.natAbs * i.factorial) := by
+    refine ⟨x.natAbs,?_⟩
+    have h := congrArg Int.natAbs (show x^2 = s * i.factorial + 0 from hx)
+    simpa only [add_zero,Int.natAbs_pow,Int.natAbs_mul,Int.natAbs_natCast,sq] using h.symm
+  have hh := Brocard.Kernel.large_multiplier
+    (by exact_mod_cast (show (1024 : ℝ) ≤ i by linarith)) (Int.natAbs_ne_zero.mpr hs) he
+  have hs' := (Real.log_le_iff_le_exp (show (0 : ℝ) < s.natAbs by
+    exact_mod_cast Int.natAbs_pos.mpr hs)).mpr hsize
+  linarith
+
+theorem affine_square_count_all {X : ℝ} (hX : 512 ≤ X) (hs : s ≠ 0)
+    (hs' : (s.natAbs : ℝ) ≤ Real.exp (X / 64)) (hb' : (b.natAbs : ℝ) ≤ Real.exp (X / 64))
+    (S : Finset ℕ) (hS : ∀ i ∈ S, X / 2 ≤ i ∧ (i : ℝ) < 2 * X ∧ ∃ x, Root s b i x) :
+    (S.card : ℝ) ≤ 372 * (Real.log X) ^ 2 := by
+  by_cases hb : b ≠ 0
+  · exact affine_square_count hX hs hb hs' hb' S hS
+  obtain rfl := not_ne_iff.mp hb
+  have hsub : S ⊆ range 4096 := by
+    intro i h
+    obtain ⟨hl,hu,x,hx⟩ := hS i h
+    have hsmall : X < 2048 :=
+      lt_of_not_ge (fun hg => zero_constant_exclusion hg hs hs' hl hx)
+    exact mem_range.mpr (by exact_mod_cast (show (i : ℝ) < 4096 by linarith))
+  have hc : (S.card : ℝ) ≤ 4096 := by exact_mod_cast (card_le_card hsub).trans (card_range _).le
+  have hl : 4 ≤ Real.log X := by
+    have h := Real.log_le_log (by positivity : (0 : ℝ) < 2^9)
+      (by norm_num; exact hX : (2 : ℝ)^9 ≤ X)
+    rw [Real.log_pow] at h
+    norm_num at h
+    linarith [Real.log_two_gt_d9]
+  nlinarith
+
+/-- The bound for varying quadratics includes zero discriminant. -/
 theorem quadratic_count {A B C s : ℤ} {X : ℝ} (hX : 512 ≤ X)
-    (hs : 4*A*s ≠ 0) (hd : B^2 - 4*A*C ≠ 0)
+    (hs : 4*A*s ≠ 0)
     (hm : ((4*A*s).natAbs : ℝ) ≤ Real.exp (X / 64))
     (hd' : ((B^2 - 4*A*C).natAbs : ℝ) ≤ Real.exp (X / 64))
     (S : Finset ℕ) (hS : ∀ i ∈ S, X / 2 ≤ i ∧ (i : ℝ) < 2 * X ∧
       ∃ x : ℤ, A*x^2 + B*x + C = s*i.factorial) :
     (S.card : ℝ) ≤ 372 * (Real.log X) ^ 2 := by
-  apply affine_square_count hX hs hd hm hd'
+  apply affine_square_count_all hX hs hm hd'
   intro i hi
   obtain ⟨hl, hu, x, hx⟩ := hS i hi
   refine ⟨hl, hu, 2*A*x+B, ?_⟩

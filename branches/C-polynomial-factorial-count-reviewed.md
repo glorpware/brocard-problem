@@ -10,6 +10,8 @@ Plain statement: After discarding bad primes, grouping at one arbitrary good pri
 
 Proof idea: Compare the complete order-N mass removed at the bad primes with the order-N gain at the grouped prime; keep the root multiplicity in the local valuation.
 
+**Lean:** [`Brocard.PolynomialCount.grouping_loss`](../lean/Brocard/Analytic/GroupingLoss.lean) checks the normalized leading term and its sign, the exact full-depth alternatives at 3 and the sharp ceiling formula for powers.
+
 ## Obstructions to an unchecked extension
 
 Three points must be checked before asserting a polynomial extension.

@@ -74,3 +74,5 @@ For example \(X^2(X-1)^3\) is not a scalar perfect power, but its
 two root multiplicities are both at least two, so this argument applies.
 The converse is not asserted: having a simple root is necessary for an
 unbounded sequence of solution indices, and is not sufficient for one.
+
+**Lean:** [`Brocard.PolynomialCount.multiple_root_exclusion`](../lean/Brocard/Analytic/MultipleRootExclusion.lean) shows every hit has \(n<2\max(|s|,|\operatorname{lc}(P)|)\). A prime off the leading coefficient dividing one value exactly once detects a nonconstant irreducible factor of multiplicity one. Gauss’s lemma and separability then give a simple complex root. No estimate for the discriminant is needed.

@@ -72,13 +72,49 @@ congruence b − a − 1 ≡ 0 modulo that block becomes
 N | b − a − 1, and A4.1 then gives b = a + 1 once y ≠ 0. The difficulty moves into
 solving linear congruences with different moduli in 0/1 unknowns. Not implemented.
 
-## A5 The squarefree kernel of n!
+### A5 The squarefree kernel of n!
 
-Write n! = D_n·Y_n² with D_n squarefree: D_n is the product of the primes with odd
-exponent in n!.
+**Plain statement:** Every \(n!\) has a unique expression \(D_n Y_n^2\)
+with \(D_n\) squarefree and \(Y_n\) a positive integer.
 
-- **A5.1** (heuristic: source not read) Broughan (2002) proves log D_n = n log 2 + O(√n).
-- **A5.2** (heuristic) D_{n+1} is the squarefree part of D_n·(n+1). If D_n = D_m with
+**Proof idea:** Extract prime squares until no more divide. Modulo two,
+the exponent of each prime recovers its exponent in \(D_n\), hence
+\(D_n\) is the product of the primes of odd valuation. Positive square
+roots give uniqueness of \(Y_n\).
+
+**Lean:** [`Brocard.Kernel.factorial_kernel`](../lean/Brocard/Arithmetic/FactorialKernel.lean)
+
+### A5.1 Size of the squarefree kernel
+
+**Plain statement:** For every nonnegative integer \(n\),
+\[
+  |\log D_n - n\log 2| \le 16(\log 2)\sqrt n.
+\]
+
+**Proof idea:** At \(n>0\), set \(a=\lfloor\sqrt n\rfloor\),
+\(b=\lfloor\sqrt a\rfloor\), \(k=\lfloor n/2\rfloor\), and \(M=\binom nk\).
+Then \(n!=Mr(k!)^2\), where \(r=1\) for even \(n\) and \(r=k+1\) for
+odd \(n\). Thus \(D_n\) is the squarefree part of \(Mr\).
+
+For \(p\le b\), the full block \(p^{v_p(M)}\) is at most \(n\) by the
+binomial carry bound. Their product is at most \(n^b\le2^{4a}\), since
+\(n<(b+1)^4\) and \(b+1\le 2^b\). For \(b<p\le a\), we have \(p^4>n\)
+and the product of these blocks is at most \((\prod_{p\le a}p)^4\le2^{8a}\)
+by the elementary primorial bound. Every prime of \(M\) above \(a\)
+occurs just once. Each divides \(rD_n\) even if it also divides \(r\).
+Consequently
+\[
+   2^n\le(n+1)M\le(n+1)2^{12a}rD_n,\qquad D_n\le Mr\le 2^n n.
+\]
+Use \(n+1\le2^{2a}\) and take logarithms. The case \(n=0\) is immediate.
+This proof is independent of the historical reference L20, whose
+attribution remains unverified here.
+
+**Lean:** [`Brocard.Kernel.factorial_kernel_asymptotic`](../lean/Brocard/Arithmetic/KernelSize.lean)
+
+### A5.2 Recurrence and repeated kernels
+
+The [kernel recurrence](../lean/Brocard/Arithmetic/FactorialKernel.lean) gives \(D_{n+1}=\operatorname{sf}(D_n(n+1))\). The following classification still needs the consecutive-product theorem in Lean. If D_n = D_m with
   m > n, then (n+1)(n+2)⋯m is a square; Erdős–Selfridge (1975, Theorem 1, now read
   for the reviewed A11.5 proof) says a
   product of two or more consecutive integers is never a power, so m = n+1 is a square.
@@ -101,18 +137,43 @@ Lean: `Brocard.exists_pell_solution`, which returns an element of Mathlib's
 So a solution needs (m, Y_n) = (x₁, y₁)^k for some index k ≥ 1; in particular x₁ ≤ √(n!+1)
 and y₁ divides Y_n. For the known solutions k = 1, 1, 2 (n = 4, 5, 7).
 
-### A6.2 Logarithmic bound on the index (heuristic, not refereed)
+<a id="a62-logarithmic-bound-on-the-index-heuristic-not-refereed"></a>
 
-Since (x₁ + y₁√D_n) > 2√D_n and its k-th power m + √(n!) is less than 2√(n!+1),
-k < log(2√(n!+1)) / log(2√D_n). With A5.1 and Stirling's formula this gives
-k ≤ (log n − 1)/log 2 + O(log n / √n). It does not exclude k = 1.
+### A6.2 Logarithmic bound on the index
 
-### A6.3 R05: higher indices give Chebyshev equations (heuristic)
+**Plain statement:** When \(n\ge1024\) and a positive Pell unit raised
+to the \(k\)-th power has second coordinate \(Y_n\) at \(D_n\),
+\[
+  k \le \frac{\log n-1}{\log 2}+\frac{128\log n}{\sqrt n}.
+\]
+The error tends to zero uniformly over all such units.
 
-If d ≥ 2 divides k and t is the x-coordinate of the (k/d)-th Pell solution, then
+**Proof idea:** For a positive unit \((x,y)\) we have \(x^2\ge D_n\).
+By A6.7, \(Y_n\ge x^{k-1}\) for \(k\ge1\), so \(D_n^k\le n!\).
+Bound \(\log D_n\) with A5.1 and telescope
+\(\log(n!)\le n(\log n-1)+\log n+1\). Since \(16\sqrt n\le n/2\),
+first deduce \(k\log 2\le3\log n\). Substitute this in the error
+term \(16k\log 2\sqrt n\) to obtain the displayed bound.
+The case \(k=1\) remains possible.
+
+**Lean:** [`Brocard.Kernel.pell_index_bound`](../lean/Brocard/Arithmetic/PellIndexBound.lean)
+
+<a id="a63-r05-higher-indices-give-chebyshev-equations-heuristic"></a>
+
+### A6.3 R05 higher indices give Chebyshev equations
+
+**Plain statement:** If d ≥ 2 divides k and t is the x-coordinate of the (k/d)-th Pell solution, then
 m = T_d(t) and n! = (t² − 1)·U_{d−1}(t)², where T and U are the Chebyshev polynomials.
-For even k: n! = 4t²(t² − 1). Every prime in (n/2, n] must divide t² − 1. Whether the
+For even k, taking d = 2 gives n! = 4t²(t² − 1). Every prime in (n/2, n] must divide t² − 1.
+
+**Proof idea:** The multiplication formulas in the quadratic ring give
+the two Chebyshev recurrences, starting with the identity unit and the
+intermediate solution. Compare the Pell equations before and after taking
+the power. Any prime dividing the factorial just once must divide the
+unsquared factor. Whether the
 general theorems of Berend and Harmse (L13) apply to these polynomials is unchecked.
+
+**Lean:** [`Brocard.chebyshev_factorial`](../lean/Brocard/Arithmetic/ChebyshevCoordinates.lean)
 
 ### A6.4 Q01 (conjecture)
 

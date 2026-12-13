@@ -18,7 +18,10 @@ import Brocard.Analytic.FactorialPairGcdR4
 import Brocard.Analytic.FixedGapLogMargin
 import Brocard.Analytic.FourCells
 import Brocard.Analytic.FourRootChoices
+import Brocard.Analytic.GroupingLoss
 import Brocard.Analytic.IntegralPolynomialEndpoint
+import Brocard.Analytic.MultipleRootExclusion
+import Brocard.Analytic.PerfectPowerExclusion
 import Brocard.Analytic.PolynomialFactorialCount
 import Brocard.Analytic.PolynomialWindow
 import Brocard.Analytic.QuadraticSlabCount
@@ -47,6 +50,7 @@ import Brocard.Arithmetic.BinaryMassBudget
 import Brocard.Arithmetic.BinarySquareclassCertificate
 import Brocard.Arithmetic.BlockCapacity
 import Brocard.Arithmetic.ChebotarevCutoff
+import Brocard.Arithmetic.ChebyshevCoordinates
 import Brocard.Arithmetic.CofactorBlock
 import Brocard.Arithmetic.CofactorBudget
 import Brocard.Arithmetic.CofactorClassification
@@ -85,10 +89,12 @@ import Brocard.Arithmetic.ExplicitExponentMargin
 import Brocard.Arithmetic.ExplicitOddPrimeBound
 import Brocard.Arithmetic.FactorialDigitBracket
 import Brocard.Arithmetic.FactorialDyadicLower
+import Brocard.Arithmetic.FactorialKernel
 import Brocard.Arithmetic.ForcedLinearBlock
 import Brocard.Arithmetic.FullModulus
 import Brocard.Arithmetic.IndexInequality
 import Brocard.Arithmetic.InertCompanion
+import Brocard.Arithmetic.KernelSize
 import Brocard.Arithmetic.KernelSquareClasses
 import Brocard.Arithmetic.LargeExponentBudget
 import Brocard.Arithmetic.LargeExponentDichotomy
@@ -117,6 +123,7 @@ import Brocard.Arithmetic.OddPowerCapacity
 import Brocard.Arithmetic.PellDouble
 import Brocard.Arithmetic.PellForm
 import Brocard.Arithmetic.PellGrowth
+import Brocard.Arithmetic.PellIndexBound
 import Brocard.Arithmetic.PellIndexMassMargin
 import Brocard.Arithmetic.PellStrongDivisibility
 import Brocard.Arithmetic.PellTriple

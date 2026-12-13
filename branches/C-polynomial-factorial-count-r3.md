@@ -69,6 +69,8 @@ integrality of \(c\) follows from Gauss's lemma. Thus it falls in the
 perfect-power case. This finite-index statement does not require positivity
 of \(c\) or \(s\).
 
+**Lean:** [`Brocard.PolynomialCount.perfect_power_exclusion`](../lean/Brocard/Analytic/PerfectPowerExclusion.lean) handles the perfect-power case uniformly in \(Q,r\), with \(n<2\max(|c|,|s|)\). For the one-root case it divides off a linear factor and applies C5.49.
+
 ### C5.46 Polylogarithmic count for every fixed integral polynomial
 
 Plain statement: For fixed \(P\in\mathbb Z[X]\) of degree \(d\ge2\)

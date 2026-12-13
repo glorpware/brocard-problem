@@ -5,11 +5,11 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 416 |
+| formalized | 423 |
 | published | 17 |
-| derived | 960 |
+| derived | 957 |
 | computed | 243 |
-| heuristic | 581 |
+| heuristic | 577 |
 | conjecture | 17 |
 | refuted | 6 |
 | blocked | 21 |
@@ -71,8 +71,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A4.34**](branches/A-assignment-lists.md) A uniform gap at the opposite end (`derived`)
     - [**A4.35**](branches/A-assignment-lists.md) A shorter range when no block is constant (`derived`)
     - [**A4.36**](branches/A-assignment-lists.md) Search for a three-word target (`computed`)
-  - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`heuristic`)
-    - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`heuristic`)
+  - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`formalized`) — Lean: `Brocard.Kernel.factorial_kernel` (built)
+    - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`formalized`) — Lean: `Brocard.Kernel.factorial_kernel_asymptotic` (built)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)
     - [**A5.3**](branches/A-arithmetic.md) Even-exponent blocks carry half the mass (`heuristic`)
     - [**A5.4**](branches/A-arithmetic.md) Lower bounds for the squarefree parts of the two factors (`heuristic`)
@@ -117,8 +117,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A5.43**](branches/A-counting-labels.md) Recurrence of a profile and the additional rows (`derived`)
   - [**A6**](branches/A-arithmetic.md) Pell equation reduction (`heuristic`)
     - [**A6.1**](branches/A-arithmetic.md) A solution gives a Pell solution (`formalized`) — Lean: `Brocard.exists_pell_solution` (built)
-    - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`heuristic`)
-    - [**A6.3**](branches/A-arithmetic.md) R05: nonfundamental solutions give Chebyshev equations (`heuristic`)
+    - [**A6.2**](branches/A-arithmetic.md) Logarithmic bound on the Pell index (`formalized`) — Lean: `Brocard.Kernel.pell_index_bound` (built)
+    - [**A6.3**](branches/A-arithmetic.md) R05: nonfundamental solutions give Chebyshev equations (`formalized`) — Lean: `Brocard.chebyshev_factorial` (built)
     - [**A6.4**](branches/A-arithmetic.md) Q01: the fundamental solution is eventually too large (`conjecture`)
     - [**A6.5**](branches/A-arithmetic.md) Pell experiment up to n = 1000 (`computed`)
     - [**A6.6**](branches/A-arithmetic.md) A shared prime divides the Pell index (`formalized`) — Lean: `Brocard.shared_divisor_divides_index` (built)
@@ -858,8 +858,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.24**](branches/C-polynomial-factorial-count-reviewed.md) Cubic-logarithm count for every fixed polynomial (`formalized`) — Lean: `Brocard.PolynomialCount.integral_polynomial_all_endpoints` (built)
     - [**C5.44**](branches/C-polynomial-factorial-count-r3.md) Multiplicity-weighted local roots with bounded bad-prime loss (`derived`)
     - [**C5.14**](branches/C-brown-index-count.md) An unconditional polylogarithmic count for all Brown indices (`formalized`) — Lean: `Brocard.Analytic.local_global_brown_count` (built)
-    - [**C5.25**](branches/C-polynomial-factorial-count-reviewed.md) Bad-prime mass obstructs arbitrary one-prime grouping (`derived`)
-    - [**C5.45**](branches/C-polynomial-factorial-count-r3.md) Eventual exclusion of fixed perfect-power polynomials (`derived`)
+    - [**C5.25**](branches/C-polynomial-factorial-count-reviewed.md) Bad-prime mass obstructs arbitrary one-prime grouping (`formalized`) — Lean: `Brocard.PolynomialCount.grouping_loss` (built)
+    - [**C5.45**](branches/C-polynomial-factorial-count-r3.md) Eventual exclusion of fixed perfect-power polynomials (`formalized`) — Lean: `Brocard.PolynomialCount.perfect_power_exclusion` (built)
     - [**C5.15**](branches/C-brown-index-count.md) A diameter bound for integers in two residue classes (`formalized`) — Lean: `Brocard.Analytic.divisor_packing` (built)
     - [**C5.46**](branches/C-polynomial-factorial-count-r3.md) Polylogarithmic indices for fixed polynomial-factorial equations (`formalized`) — Lean: `Brocard.PolynomialCount.integral_polynomial_count` (built)
     - [**C5.16**](branches/C-brown-index-count.md) Oriented factorial sides in a common short interval (`formalized`) — Lean: `Brocard.Analytic.brown_window_data` (built)
@@ -867,7 +867,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.17**](branches/C-brown-index-count.md) An explicit cubic-logarithmic bound for every Brown index (`formalized`) — Lean: `Brocard.Analytic.brown_index_count` (built)
     - [**C5.48**](branches/C-brown-packing-refinements.md) Two-prime leading constant for Brown counting (`derived`)
     - [**C5.18**](branches/C-polynomial-factorial-count.md) A cubic-logarithmic count for fixed polynomial-factorial equations (`formalized`) — Lean: `Brocard.PolynomialCount.rational_coefficients_count` (built)
-    - [**C5.49**](branches/C-brown-packing-refinements.md) Eventual exclusion when every polynomial root is multiple (`derived`)
+    - [**C5.49**](branches/C-brown-packing-refinements.md) Eventual exclusion when every polynomial root is multiple (`formalized`) — Lean: `Brocard.PolynomialCount.multiple_root_exclusion` (built)
     - [**C5.19**](branches/C-brown-index-count.md) Dyadic summation of local logarithmic counts (`formalized`) — Lean: `Brocard.Analytic.dyadic_polylog_count` (built)
     - [**C5.50**](branches/C-multiplier-regulator.md) An unconditional regulator bound for a variable factorial multiplier (`derived`)
     - [**C5.51**](branches/C-multiplier-regulator.md) Square-near starts excluded at distances three and five (`derived`)

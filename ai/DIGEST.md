@@ -4,8 +4,8 @@ A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic]
 A3 [heuristic]
 A4 [heuristic] .28 D full Φ ≤3, .30 F rigidity, .36 C B≤8192
-A5 [heuristic] .39–43 D typical size & recurrence
-A6 [heuristic] .116 D h|6, .118 cubic cutoff
+A5 [formalized] .1 F size, .39–43 D typical
+A6 [heuristic] .1–3 F, .116 D h|6, .118 cubic cutoff
 A7 [heuristic]
 A8 [heuristic] .75 see P2.3
 A9 [heuristic] .42–47 prime frequency

@@ -1,6 +1,6 @@
 # Ideas raised by the Lean formalization
 
-These are research questions suggested by the proofs. They have no claim status. A useful answer should specify the extra hypothesis it uses and preserve the three known solutions.
+These questions are suggested by the proofs. Links distinguish steps that have since been checked in Lean. A useful answer should specify the extra hypothesis it uses and preserve the three known solutions.
 
 ## 1. Which sign cuts fit the four intersections?
 
@@ -30,8 +30,14 @@ Can the next gap be ruled out using the *same* harmonic sum at the two smaller e
 
 ## 5. Can varying discriminants include the exceptional value zero?
 
-[C7.4](../../lean/Brocard/Analytic/AffineSquareCount.lean) works for \(x^2=s n!+b\) with small signed \(s,b\ne0\). The common factor \(2b\) in the labels makes the argument collapse at \(b=0\). In that case \(s n!\) square forces the squarefree kernel of \(n!\) to divide \(s\). Factor out \(\lfloor n/2\rfloor!^2\). Each prime above \(\sqrt n\) occurs in the remaining integer at most once, and the smaller primes together contribute at most \(n^{\sqrt n}\), by counting base-\(p\) carries. A central binomial lower bound should let us add the singular discriminant uniformly. For \(r\)-th powers replace the two equal blocks by \(r\) copies of \(\lfloor n/r\rfloor!\) and quantify how fast \(r\) may grow.
+[C7.4](../../lean/Brocard/Analytic/AffineSquareCount.lean) works for \(x^2=s n!+b\) with small signed \(s,b\ne0\). The common factor \(2b\) in the labels makes the argument collapse at \(b=0\). In that case \(s n!\) square forces the squarefree kernel of \(n!\) to divide \(s\). Factor out \(\lfloor n/2\rfloor!^2\). Each prime above \(\sqrt n\) occurs in the remaining integer at most once, and the smaller primes together contribute at most \(n^{\sqrt n}\), by counting base-\(p\) carries. The [kernel size proof](../../lean/Brocard/Arithmetic/KernelSize.lean) now makes this quantitative. Splitting at the fourth root and using a primorial bound improves the logarithmic loss to at most \(16\log 2\sqrt n\). The [quadratic bound](../../lean/Brocard/Analytic/AffineSquareCount.lean) includes the singular discriminant.
+
+For \(r\)-th powers replace the two equal blocks by \(r\) copies of \(\lfloor n/r\rfloor!\) and quantify how fast \(r\) may grow.
 
 ## 6. Can a first hit itself improve the constants for subsequent windows?
 
 The [single-prime proof](../../branches/C-polynomial-factorial-count-r3.md#a-single-earlier-value-controls-later-residues) uses just one prime dividing a polynomial value exactly once. All primes \(n_0/2<p\le n_0\) avoiding \(sA\) work at the same earlier index. For later indices with a common residue modulo \(p\), an interpolation argument bounds the number of deep classes by \(d-1\). Can the dependence on \(p\) be removed by summing the gains over the entire band? First test the fact that only roots of \(P\bmod p\) occur in the shallow classes, so there are at most \(d\) of those. When a shallow root is simple, the whole class shares the full depth \(v_p(N!)\). A useful estimate must pay for conditioning on classes without losing the determinant contribution from the other primes.
+
+## 7. How much can a single exact valuation tell us about a polynomial?
+
+The [multiple-root exclusion](../../lean/Brocard/Analytic/MultipleRootExclusion.lean) obtains a simple complex root from any integer value divisible exactly once by a prime away from the leading coefficient. No discriminant bound enters. The same factorization suggests a test at a prescribed higher valuation \(r\). Write a primitive polynomial as \(\prod Q_i^{m_i}\). A value of valuation \(r\) requires \(r=\sum m_i v_p(Q_i(x))\), and the terms with positive valuation require simultaneous roots modulo \(p\). Can one combine this semigroup restriction across the valuation bands of \(n!\) for polynomials varying with \(n\)? A first test is to allow one simple factor of small degree and ask whether all valuation-one blocks must be forced into it at too high a total height.

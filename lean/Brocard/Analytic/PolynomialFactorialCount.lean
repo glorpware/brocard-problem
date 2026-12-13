@@ -1,5 +1,5 @@
 import Brocard.Analytic.ExplicitDyadicSum
-import Brocard.Arithmetic.UpperHalfPrime
+import Brocard.Analytic.MultipleRootExclusion
 import Mathlib
 
 /-!
@@ -16,44 +16,6 @@ open Polynomial Finset Filter Asymptotics
 open scoped Topology
 
 variable {P : ℤ[X]} {s x y : ℤ} {n p e t d E N H k : ℕ}
-
-def Hit (P : ℤ[X]) (s : ℤ) (n : ℕ) : Prop := ∃ x : ℤ, P.eval x = s * n.factorial
-
-/-- A fixed value divisible exactly once by p, with a leading unit. -/
-def Anchor (P : ℤ[X]) (p : ℕ) : Prop :=
-  p.Prime ∧ ¬ (p : ℤ) ∣ P.leadingCoeff ∧
-  ∃ x : ℤ, (p : ℤ) ∣ P.eval x ∧ ¬ (p : ℤ) ^ 2 ∣ P.eval x
-
-theorem factorial_prime_once (hn : 2 ≤ n) (hs : s ≠ 0) (hsize : 2 * s.natAbs ≤ n) :
-    ∃ p : ℕ, p.Prime ∧ n < 2 * p ∧ p ≤ n ∧ (p : ℤ) ∣ s * n.factorial ∧
-      ¬ (p : ℤ) ^ 2 ∣ s * n.factorial := by
-  obtain ⟨q,hq,hlo,hhi⟩ := Nat.exists_prime_lt_and_le_two_mul (n/2) (by omega)
-  have hq' := Nat.prime_iff_prime_int.mp hq
-  have hqs : ¬ (q : ℤ) ∣ s := by
-    intro hd
-    have := Nat.le_of_dvd (Int.natAbs_pos.mpr hs) (Int.natCast_dvd.mp hd)
-    omega
-  have hu : q ≤ n := by omega
-  refine ⟨q, hq, by omega, hu, dvd_mul_of_dvd_right
-    (Int.natCast_dvd_natCast.mpr (hq.dvd_factorial.mpr hu)) _, ?_⟩
-  intro hd
-  have hh : q^2 ∣ n.factorial := by
-    exact_mod_cast hq'.pow_dvd_of_dvd_mul_left 2 hqs hd
-  rw [hq.pow_dvd_iff_le_factorization (Nat.factorial_ne_zero _),
-    factorial_valuation_one_upper_half hq hu (by omega)] at hh
-  omega
-
-/-- Either there are no large hits, or one of them supplies the fixed
-prime for the subsequent packing argument. -/
-theorem Hit.anchor (hs : s ≠ 0) (hP : P ≠ 0) (h : Hit P s n)
-    (hn : 2 ≤ n) (hsize : 2 * s.natAbs ≤ n) (hl : 2 * P.leadingCoeff.natAbs ≤ n) :
-    ∃ p, Anchor P p := by
-  obtain ⟨p,hp,hpn,_,hd,he⟩ := factorial_prime_once hn hs hsize
-  obtain ⟨x,hx⟩ := h
-  refine ⟨p,hp,?_,x,by rw [hx]; exact hd, by rw [hx]; exact he⟩
-  intro hd'
-  have := Nat.le_of_dvd (Int.natAbs_pos.mpr (leadingCoeff_ne_zero.mpr hP)) (Int.natCast_dvd.mp hd')
-  omega
 
 /-- Cancelling a nonzero difference costs at most e digits. -/
 theorem cancel_depth (hp : p.Prime) (h : ¬ (p : ℤ) ^ (e+1) ∣ x)

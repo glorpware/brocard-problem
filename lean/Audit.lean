@@ -172,6 +172,9 @@ import Brocard
 #print axioms Brocard.HalfWilson.square_norm_shifts
 #print axioms Brocard.HalfWilson.third_right_all_prime_powers
 #print axioms Brocard.InertKernel.kernel_square_classes
+#print axioms Brocard.Kernel.factorial_kernel
+#print axioms Brocard.Kernel.factorial_kernel_asymptotic
+#print axioms Brocard.Kernel.pell_index_bound
 #print axioms Brocard.KnownBounds.moving_square_error
 #print axioms Brocard.KnownBounds.normalized_prime_support
 #print axioms Brocard.LargeExponent.cubic_capacity_core
@@ -237,9 +240,12 @@ import Brocard
 #print axioms Brocard.PellIndex.effective_odd_mass_margin
 #print axioms Brocard.PellIndex.large_prime_capacity_margin
 #print axioms Brocard.PellReturns.valuation_returns
+#print axioms Brocard.PolynomialCount.grouping_loss
 #print axioms Brocard.PolynomialCount.integral_polynomial_all_endpoints
 #print axioms Brocard.PolynomialCount.integral_polynomial_count
 #print axioms Brocard.PolynomialCount.integral_polynomial_windows
+#print axioms Brocard.PolynomialCount.multiple_root_exclusion
+#print axioms Brocard.PolynomialCount.perfect_power_exclusion
 #print axioms Brocard.PolynomialCount.rational_coefficients_count
 #print axioms Brocard.PolynomialCount.rational_polynomial_count
 #print axioms Brocard.PowerShift.factorial_index_cap
@@ -375,6 +381,7 @@ import Brocard
 #print axioms Brocard.binary_bad_mass_budget
 #print axioms Brocard.binary_centered_square_ge_nine
 #print axioms Brocard.binary_character_linearization
+#print axioms Brocard.chebyshev_factorial
 #print axioms Brocard.composite_dvd_factorial
 #print axioms Brocard.composite_offset_window
 #print axioms Brocard.conjecture_of_abc_half_137979
