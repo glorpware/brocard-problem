@@ -1636,3 +1636,824 @@ shared indexes or the claims database. No merge,
 force-push or deletion is performed. Final remote
 tip, trailers and changed-path verification accompany
 delivery.
+
+
+---
+
+## 13. Final continuation: exact descent, local defects, and the exceptional-prime alternative
+
+**AI mathematical deductions pending independent review.** 13 December 2026,
+GPT-6.2 (commit identifier gpt-6.2-sol-web). Final mathematical handoff
+for this branch. The full Brocard--Ramanujan conjecture remains open.
+No new individual index or finite interval is excluded. No research code,
+experiments, enumeration, counterexample search, Lean, abc, GRH, or
+announced conjectural result is used. All results below are written proofs.
+The reliance on the existing written V5.73 in the factorial sign argument
+of Section 12 remains explicit.
+
+### 13.1. Final outcome
+
+The following internal labels continue OKR.1--12. The general descent
+result and the bound on local defects do not require factorial polynomials.
+The factorial results apply to every hypothetical odd Brown index n>=401,
+without assuming harmonic coprimality, except where explicitly stated.
+
+| Label | Result |
+|---|---|
+| OKR.13 | For an odd-degree field with G=A_n or S_n, n>=9, every copy of the even-coordinate module in the normal closure's quadratic squareclasses descends uniquely to a square-norm class in the root field. |
+| OKR.14 | The multiplicity of that module in the localized class-group quotient equals the dimension of the space of square-norm classes that become S-split and unramified after base change. Its excess over the root-field rank is bounded by explicit local defects; the dyadic contribution is particularly simple for the factorial polynomial. |
+| OKR.15 | For all odd Brown n>=401, a nonsquare twist of alpha exists that splits above any S containing 2 with odd-prime product P<=(n-1)/8. Its conductor is exactly the squarefree ideal of odd valuations of alpha. If the ideal is square, this proves localized rank at least one for a prime cutoff (1-epsilon) log n. |
+| OKR.16 | Under alternating containment, the conjugates of that twist give an E_n extension of L with the same explicit splitting constraints, unramified outside a precisely characterized subset of the harmonic exceptional primes. Its relative discriminant is explicit. |
+| OKR.17 | A Newton polygon test, including the complete case of a double zero root mod p, decides which exceptional primes survive the base change as ramification. This yields a refined pointwise exclusion alternative. |
+
+The stronger rank-two and direct-factor conclusions in Section 12 remain
+valid with their previous, smaller product budget. They are not silently
+asserted with the larger budget of OKR.15. In particular the larger budget
+does not show that [J] itself survives in the larger localized quotient.
+
+### 13.2. The group-theoretic obstruction vanishes
+
+Let K be any totally real number field of odd degree n>=9, L its normal
+closure, and G=Gal(L/Q) containing A_n in the permutation action on the
+embeddings. Write H=Gal(L/K), the stabilizer of coordinate 1. Thus
+(G,H) is (A_n,A_{n-1}) or (S_n,S_{n-1}). Set
+
+\[
+V=\mathbb F_2^n,\quad T=\langle\mathbf 1\rangle,\quad
+E=\{v:\textstyle\sum_i v_i=0\}.
+\]
+
+Oddness gives V=T direct sum E. Section 12.6 proved E simple,
+self-dual and End_G(E)=F_2. We now additionally have
+
+\[
+H^2(G,E)=0. \tag{13.1}
+\]
+
+Here H^2 is ordinary group cohomology, with the indicated G-module
+coefficients. To prove (13.1), the permutation module V is the induced
+trivial module from H, equivalently the coinduced module because the
+index is finite. Shapiro's lemma and the direct sum give
+
+\[
+H^2(H,\mathbb F_2)\simeq H^2(G,V)
+ \simeq H^2(G,\mathbb F_2)\oplus H^2(G,E).
+\tag{13.2}
+\]
+
+The dimensions of the first and the first summand on the right are
+equal. Indeed for every k>=8 the integral second homology
+(Schur multiplier) of A_k and S_k is C_2. Their abelianizations
+are respectively trivial and C_2. With trivial coefficients F_2,
+the universal-coefficient theorem for homology gives
+
+\[
+\dim_{\mathbb F_2}H_2(Q,\mathbb F_2)
+=\dim(H_2(Q,\mathbb Z)\otimes\mathbb F_2)
+ +\dim\operatorname{Tor}^{\mathbb Z}_1
+       (H_1(Q,\mathbb Z),\mathbb F_2).
+\]
+
+Here Q is a finite group, not the rational numbers. The bar chain
+and cochain complexes over F_2 with trivial coefficients are
+linear duals, so the corresponding H^2 has the same dimension.
+It is one for A_k and two for S_k. Both degrees n and n-1
+are at least eight. This proves (13.1) from (13.2).
+The restriction n>=9 avoids low-degree Schur multiplier exceptions.
+
+The same Shapiro argument with H^1, whose trivial-coefficient
+version is Hom(Q,F_2), gives H^1(G,E)=0, though only (13.1)
+is needed below. In particular we do not assume Maschke's theorem
+in characteristic two.
+
+By the classification of extensions with abelian kernel, (13.1)
+says that every group extension with kernel E and quotient G
+inducing this action splits. We will use precisely this statement,
+with E identified with its dual by the nondegenerate dot product.
+It does not assert that arbitrary 2-group extensions of G split.
+
+### 13.3. Exact norm-kernel descent (OKR.13)
+
+For a field F of characteristic zero use additive notation
+[F^*/F^{*2}] for its squareclass vector space, and let [a] denote
+a squareclass. Define
+
+\[
+X_K=\ker\big(N_{K/\mathbb Q}:K^*/K^{*2}
+              \longrightarrow\mathbb Q^*/\mathbb Q^{*2}\big).
+\]
+
+For any [a] in X_K the conjugate orbit defines a G-linear map
+
+\[
+\Phi_a:E\longrightarrow L^*/L^{*2},\qquad
+\Phi_a(e_i+\mathbf1)=[\sigma_i(a)],
+\tag{13.3}
+\]
+
+where sigma_i run through the embeddings. More formally define the
+map on V by e_i -> [sigma_i(a)]; the norm-square condition kills
+T, and restriction to E gives (13.3). We claim the canonical map
+
+\[
+\boxed{X_K \simeq
+       \operatorname{Hom}_G(E,L^*/L^{*2})}.
+\tag{13.4}
+\]
+
+**Injectivity.** If a becomes a square in L, K(sqrt a)/K
+is either trivial or a quadratic intermediate extension of L/K.
+For H=A_{n-1} there is no such nontrivial extension, since H is
+perfect. For H=S_{n-1} its only possible quadratic character is
+sign, so the extension is K(sqrt d), where d represents the
+discriminant squareclass of the defining degree-n polynomial.
+This discriminant class is nonsquare in Q because G=S_n.
+Then [a]=[d] in K. Its norm class is [d]^n=[d] because n is odd,
+contrary to [a] in X_K. Thus restriction on X_K is injective.
+As e_1+1 maps to the restricted [a], (13.3) is injective as a map
+on X_K.
+
+**Surjectivity.** Let Phi be a nonzero G-map on E.
+By simplicity it is injective. Its image W is a stable
+squareclass subspace isomorphic to E. Adjoin square roots of
+representatives of a basis of W to L, giving M. Stability makes
+M/Q Galois, and the Kummer pairing identifies
+
+\[
+\operatorname{Gal}(M/L)\simeq W^*\simeq E^*
+\]
+
+equivariantly, so the Galois group of M/Q is an extension of G
+by E^*. By (13.1) and self-duality it splits. Choose a section
+and identify the group over K with E^* semidirect H.
+The class c=Phi(e_1+1) is fixed by H and is nonzero.
+Its evaluation character on E^* is therefore H-invariant.
+Extend this character to E^* semidirect H by making it zero on H.
+It is a homomorphism to F_2. The associated fixed field is a
+quadratic extension K(sqrt a)/K whose base change to L is
+L(sqrt c), so the class of a restricts to c.
+
+We still must ensure that a has rational square norm, not
+merely norm square in L. The sum of its conjugate classes in L
+is
+
+\[
+[N_{K/\mathbb Q}(a)]
+=\sum_i\Phi(e_i+\mathbf1)
+=\Phi(\mathbf1+n\mathbf1)=0.
+\]
+
+Thus its rational norm is square in L. If G=A_n it must
+already be square in Q, as L/Q has no quadratic subfield.
+If G=S_n its rational norm class is either 1 or d, the unique
+quadratic subfield's class. In the latter case replace a by da.
+The restriction to L is unchanged, and multiplication by d
+changes the rational norm class by [d]^n=[d], giving square norm.
+This yields a class in X_K. Its map equals Phi, because the
+elements e_i+1 span E and are a single G-orbit. The zero map
+comes from the zero class. Injectivity proves that the adjusted
+class is unique, irrespective of the choice of section. QED.
+
+The statement (13.4) holds without any unramified hypothesis;
+both sides can be infinite-dimensional. Only its localized
+finite-dimensional subspaces will be used for class groups.
+This is a descent result for the particular simple module E,
+not a claim that every H-invariant quadratic class of L descends.
+
+### 13.4. Exact local defect space (OKR.14)
+
+Retain the hypotheses of Section 13.2. For S a finite set of rational
+primes containing 2, let U_F denote the space of unramified quadratic
+radical classes of F, with all real places and all primes above S
+split, as in Section 12.6. Put
+
+\[
+W(K,L;S)=\{[a]\in X_K:\operatorname{res}_{L/K}[a]\in U_L\}.
+\]
+
+The exact descent isomorphism restricts to
+
+\[
+W(K,L;S)\simeq\operatorname{Hom}_G(E,U_L). \tag{13.5}
+\]
+
+Indeed a map has image in U_L if its value at e_1+1 does:
+the G-orbit spans E and U_L is G-stable. Conversely (13.4)
+supplies the unique square-norm lift. As U_L is finite, W is finite.
+
+Let mu_E(L;S) be the maximum integer q such that C(L;S)/2C(L;S)
+has a G-equivariant quotient isomorphic to E^{direct sum q}.
+Then
+
+\[
+\boxed{\mu_E(L;S)=\dim W(K,L;S).} \tag{13.6}
+\]
+
+To see this, dualize with the equivariant Artin pairing; q
+becomes the largest multiplicity of E in a submodule of U_L.
+Independent elements of Hom_G(E,U_L) give independent orbit
+submodules: a nonzero kernel of their sum map from E^{direct sum q}
+contains a simple submodule isomorphic to E, and its coordinate
+maps are scalars because End_G(E)=F_2, producing a nonzero scalar
+relation. This is the same kernel argument as in Section 12.6.
+Conversely a submodule E^{direct sum q} provides q independent
+maps. Thus (13.6) is exact, and concerns quotient multiplicity,
+not merely composition factors.
+
+It remains to compare W with U_K, whose dimension is r(K;S).
+The inclusion U_K subset W follows from positivity and even
+valuations (which imply square norm) and unramified base change.
+All elements of W are totally positive: their restrictions are
+positive at every real embedding of L, and every embedding of K
+extends to one of L.
+
+For each finite prime q of K choose a prime P of L above it.
+The extension L/K is Galois, so relative ramification index
+e(P/q) and the kernel of the local restriction on squareclasses
+do not depend on the choice. Let f(q/p) denote the residue
+degree of q over the rational prime p.
+
+**Primes outside S.** For p not in S (hence p odd) define
+
+\[
+I_p=\{\mathfrak q\mid p: 2\mid e(\mathfrak P/\mathfrak q)\}.
+\]
+
+If [a] is in W, v_P(a) is even because its radical over L is
+unramified. The relation v_P(a)=e(P/q)v_q(a) shows that odd
+valuations of a in K can only occur at q in I_p. Its square
+rational norm further gives
+
+\[
+\sum_{\mathfrak q\in I_p} f(\mathfrak q/p)v_\mathfrak q(a)
+ \equiv0\pmod2 .
+\]
+
+Consequently the parity defect at p belongs to
+
+\[
+D_p=\ker\Big(\mathbb F_2^{I_p}\longrightarrow\mathbb F_2,\
+ (x_\mathfrak q)\mapsto\sum_\mathfrak q f(\mathfrak q/p)x_\mathfrak q\Big).
+\tag{13.7}
+\]
+
+Its dimension is |I_p|-epsilon_p, where epsilon_p=1 if some
+q in I_p has odd residue degree, and zero otherwise. Only
+finitely many I_p are nonempty, since they require ramification
+in L/Q. At an odd local prime, even valuation is equivalent to
+the quadratic extension being unramified or trivial.
+
+**Primes in S.** For p in S, put
+
+\[
+Z_\mathfrak q=\ker(K_\mathfrak q^*/K_\mathfrak q^{*2}
+               \to L_\mathfrak P^*/L_\mathfrak P^{*2}),\qquad
+D_p=\ker\Big(
+\bigoplus_{\mathfrak q\mid p} Z_\mathfrak q
+\xrightarrow{\ \prod N_{K_\mathfrak q/\mathbb Q_p}\ }
+\mathbb Q_p^*/\mathbb Q_p^{*2}\Big). \tag{13.8}
+\]
+
+These are vector spaces. The local extension is Galois and
+Z_q identifies by Kummer theory with the quadratic characters
+of Gal(L_P/K_q). In particular Z_q vanishes for odd relative
+local degree. For [a] in W, complete splitting at P implies
+that its local class is in Z_q. The product of local norms
+is the global norm viewed in Q_p, so the class belongs to D_p.
+
+Together these maps define a finite-dimensional linear defect map
+
+\[
+\delta:W(K,L;S)\longrightarrow\bigoplus_{p}D_p .
+\]
+
+Its kernel is exactly U_K: outside S the parity conditions
+are precisely the unramified condition at odd primes; at S
+the zero local class means complete splitting; all real places
+already split. Conversely any class of U_K maps to zero.
+This proves the exact sequence
+
+\[
+0\to U_K\to W(K,L;S)\xrightarrow{\delta}
+       \bigoplus_p D_p, \tag{13.9}
+\]
+
+with no claim of surjectivity at the last term. In particular,
+
+\[
+\boxed{0\le\mu_E(L;S)-r(K;S)
+=\dim\operatorname{im}\delta\le\sum_p\dim D_p.}
+\tag{13.10}
+\]
+
+If every relative ramification index outside S is odd and every
+relative local degree at S is odd, all defect spaces vanish, so
+mu_E(L;S)=r(K;S). These sufficient hypotheses can be weakened
+to the actual vanishing of the D_p. Neither hypothesis is
+asserted uniformly for factorial fields.
+
+**At an unramified rational prime in S.** In this special case
+all the local extensions in (13.8) are unramified. Let the residue
+degrees of K at p be d_1,...,d_k and let l be the local degree
+of L over Q_p, equivalently the least common multiple of the
+d_i (the order of Frobenius on the embeddings). Write
+
+\[
+b_p=\#\{i: 2\mid l/d_i\}.
+\]
+
+Exactly b_p of the spaces Z_q have dimension one, generated
+by the unique nontrivial unramified quadratic squareclass.
+The others vanish. For odd p the norm of such a generator
+is the nontrivial unramified quadratic class of Q_p: reduction
+uses the norm of finite fields, which sends a nonsquare to a
+nonsquare. For p=2 the same fact can be seen directly. In an
+unramified local extension F/Q_2 choose integral a with
+residue trace 1 to F_2. The polynomial Y^2-Y-a is irreducible
+and separable modulo 2, so the unramified quadratic class
+is represented by 1+4a. Its norm is congruent to
+1+4 Tr(a) = 5 mod 8. This is the unramified nonsquare class
+of Q_2. Thus all b_p nonzero local norm maps have the same
+one-dimensional image, and
+
+\[
+\dim D_p=\max(0,b_p-1). \tag{13.11}
+\]
+
+This includes p=2 for the odd factorial polynomial:
+modulo 2,
+
+\[
+g_n(X)=X^{(n-1)/2}(X+1)^{(n+1)/2}+1.
+\]
+
+Its derivative has no zeros except possibly 0 and 1,
+neither of which is a root. The reduction is squarefree,
+so the splitting field over Q_2 is unramified. The d_i
+are the degrees of the distinct residue factors, and
+(13.11) gives the exact dimension of the local dyadic
+defect space without assuming it is attained globally.
+This also makes explicit why unramifiedness of L/Q at 2
+does not alone imply descent of complete splitting there.
+
+The general converse to OKR.11 is therefore (13.5)--(13.10).
+The globally possible E-quotients are accounted for by
+unique square-norm classes in K. The remaining discrepancy
+is local, and an upper bound on its dimension is known.
+Determining the actual image of delta is a separate
+arithmetic problem. There is no automatic equality of ranks
+and no claim that the class-group obstruction is independent
+of the root-field arithmetic.
+
+### 13.5. Larger splitting budget and a ray-class alternative (OKR.15)
+
+Return to odd factorial n>=401 and assume N=n!+1=m^2.
+Do NOT assume (alpha)=J^2 or harmonic coprimality in this section.
+Let S contain 2 and satisfy the new, much larger product budget
+
+\[
+P=\prod_{p\in S,\ p\ne2}p\le(n-1)/8,\qquad t=4P.
+\tag{13.12}
+\]
+
+Then 2t+1<=n and every selected prime is at most n.
+Use the twist from Section 12.2:
+
+\[
+\gamma_t=\alpha(\alpha-1)(\alpha-2t)(\alpha-2t-1).
+\]
+
+It is totally positive, has norm m^2, generates the same
+principal ideal as alpha, and is a square in every completion
+over S. These facts use only the root positions, units,
+and local square congruences (12.10). In particular they
+do not require the large bound T_S of Section 12.
+
+**Global nonsquareness for every such S.** If (alpha) is not
+a square ideal, gamma_t cannot be a square by its ideal
+valuations. If (alpha)=J^2, apply OKR.9 only with S={2}.
+That theorem, based on V5.73, makes [J] nonzero in C(K;{2}),
+and hence in the ordinary class group. If gamma_t were a
+square, J would be principal, impossible. Thus gamma_t is
+nonsquare in either case, even for the much larger set S
+in (13.12). This argument does not require [J] to survive
+in C(K;S) for the enlarged S.
+
+Define the squarefree integral ideal
+
+\[
+\mathfrak b_K=\prod_{\substack{\mathfrak q\text{ finite}\\
+                                  v_\mathfrak q(\alpha)\text{ odd}}}
+                      \mathfrak q .
+\tag{13.13}
+\]
+
+Its rational prime support is contained in
+
+\[
+\mathcal H_n=\{p:p\mid m,\ p\mid a_n\}, \tag{13.14}
+\]
+
+all p>n. Indeed alpha is a unit over p not dividing m;
+at p dividing m but not a_n, the simple-root argument
+of Section 4.1 gives even valuation at the sole prime
+with positive valuation. At p=2 it is a unit.
+The extension K(sqrt gamma_t)/K is unramified outside
+b_K, ramified exactly at the primes in b_K, and totally
+split at S and at the real places. At each prime of b_K
+the residue characteristic is odd and the quadratic
+extension is tame, with conductor exponent one.
+Thus its conductor is exactly b_K, with no real part.
+
+For a squarefree odd finite modulus b in a field F disjoint
+from S, let
+
+\[
+C(F;\mathfrak b,S)=
+\operatorname{Cl}_\mathfrak b(F)/
+\langle[\mathfrak q]_\mathfrak b:\mathfrak q\mid p,\ p\in S\rangle.
+\]
+
+The ray class group here uses no infinite places, so the
+associated extensions split at every real place. For the
+unit modulus this recovers C(F;S). Artin reciprocity yields
+
+\[
+\boxed{C(K;\mathfrak b_K,S)\twoheadrightarrow C_2.}
+\tag{13.15}
+\]
+
+In the square-ideal case b_K=1, so (13.15) proves
+r(K;S)>=1 with (13.12), with no Galois hypothesis. In the
+non-square-ideal case (13.15) is a ray-class restriction
+rather than an ordinary class-group restriction.
+
+For any fixed 0<epsilon<1 and sufficiently large n, S
+consisting of all primes at most (1-epsilon) log n satisfies
+(13.12), because the prime number theorem gives
+log P=(1-epsilon+o(1)) log n. This upgrades the prime
+cutoff from order log log n to order log n for the
+rank-one obstruction. The earlier rank-two/direct-factor
+bound remains valid with its smaller cutoff. No asymptotic
+onset is evaluated.
+
+### 13.6. Exact exceptional-prime criterion (OKR.16--17)
+
+Now also assume A_n subset G. Let gamma_i be the conjugates
+of gamma_t in L and M=L(sqrt gamma_i : 1<=i<=n).
+Because gamma_t has rational square norm and is nonsquare
+in K, its orbit map into the squareclasses of L is nonzero
+and injective on E by (13.4) and simplicity; alternatively
+the elementary descent of Section 3.2 already proves
+injectivity of this particular norm-kernel class.
+Therefore
+
+\[
+[M:L]=2^{n-1},\qquad \operatorname{Gal}(M/L)\simeq E.
+\tag{13.16}
+\]
+
+As in Theorem B, since the product of the square roots of
+the gamma_i can be chosen rational, the full Galois group
+is E semidirect G in its signed permutation action.
+Indeed the action preserves even total sign, and comparison
+of the orders gives the entire indicated subgroup.
+
+For each p|m, choose an embedding of L into a p-adic algebraic
+closure with v_p(p)=1. Let lambda_i=v_p(alpha_i)>=0, and
+e_p=e(L_P/Q_p), independent of the prime P in the normal
+extension. At p>n the units in gamma_i do not change these
+valuations. The normalized valuation in L of gamma_i is
+e_p lambda_i. Thus
+
+\[
+R_L=\{p\mid m:\ \exists i,\quad e_p\lambda_i\text{ is odd}\}
+       \ \subseteq\mathcal H_n. \tag{13.17}
+\]
+
+At all p in R_L the extension M/L ramifies at every prime
+of L over p: at the chosen P at least one quadratic radical
+ramifies, and Galois conjugation transports the ramification.
+At all other odd p it is unramified, since every radical
+has even valuation. At 2 all the conjugates split by the
+twist; likewise all primes above S and all real places split.
+This proves that the modulus for this extension over L is
+
+\[
+\mathfrak b_L=\prod_{p\in R_L}\prod_{\mathfrak P\mid p}\mathfrak P,
+\]
+
+and yields the exact ray-class module quotient
+
+\[
+\boxed{C(L;\mathfrak b_L,S)/2C(L;\mathfrak b_L,S)
+                        \twoheadrightarrow E.}
+\tag{13.18}
+\]
+
+If R_L is empty, the same quotient holds for the ordinary
+localized class group, even when b_K is nontrivial. This is a
+genuine relaxation of harmonic coprimality and the square-ideal
+condition in K.
+
+The relative discriminant and root discriminant are also exact:
+
+\[
+\mathfrak d_{M/L}=\mathfrak b_L^{\,2^{n-2}},\qquad
+\operatorname{rd}(M)=\operatorname{rd}(L)
+                       \prod_{p\in R_L}p^{1/(2e_p)}.
+\tag{13.19}
+\]
+
+Indeed a local elementary abelian 2-extension of odd residue
+characteristic has inertia at most C_2: a squareclass is
+specified by valuation parity and the unit residue squareclass.
+Where ramified, the relative ramification index is exactly two.
+The local different exponent in the normalized upper field
+is one (tame quadratic ramification); one can first remove the
+unramified part and use an Eisenstein equation X^2-u pi with
+derivative 2X of valuation one. Hence the relative discriminant
+exponent per prime of L is [M:L]/2, proving the first formula.
+Taking norms of the product of all primes above p uses
+sum f_P=[L:Q]/e_p, giving the second formula by the discriminant
+tower identity. This bound alone cannot contradict known
+discriminant bounds; the root discriminant of L is not
+controlled sufficiently tightly.
+
+**Newton polygon test.** Write
+
+\[
+g_n(X)=-m^2+c_1X+c_2X^2+\cdots+X^n .
+\]
+
+For p|m let a=v_p(m)>=1 and let ell be the multiplicity
+of the root zero in g_n modulo p, equivalently the smallest
+j with v_p(c_j)=0. The positive root valuations are the
+opposites of the negative slopes of the lower Newton polygon
+from (0,2a) to (ell,0), counted with horizontal multiplicity.
+For completeness this polygon rule follows by factoring over
+a p-adic splitting field: the coefficient of X^k is a signed
+elementary symmetric sum of products of n-k roots. Its
+valuation is at least the sum of the n-k smallest root
+valuations, with equality at every boundary between distinct
+valuation blocks because the minimizing product there is
+unique. These boundary points give the polygon, and its
+successive slopes recover the multiset. The roots are integral
+because the polynomial is monic integral. The number with
+positive valuation is ell by reducing the factorization.
+
+For any positive slope magnitude lambda=u/d in lowest terms,
+d divides e_p, and
+
+\[
+e_p\lambda\text{ is odd}
+\quad\Longleftrightarrow\quad
+u\text{ is odd and }v_2(d)=v_2(e_p).
+\tag{13.20}
+\]
+
+This is the exact criterion in L, since e_p lambda is an integer.
+Likewise in K, for each local irreducible factor of g_n,
+all of its roots have the same valuation lambda and the
+denominator divides the ramification index e(q/p); the parity
+of the corresponding ideal valuation is given by (13.20)
+with e(q/p) in place of e_p. Hence any positive slope with
+even reduced numerator is harmless, regardless of local
+factorization. For example, if the entire positive part is
+a single segment of length ell and v_2(ell)<v_2(2a), its
+slope magnitude 2a/ell has even reduced numerator; p is then
+harmless already in K. This includes a single segment of
+odd length. There is no inference that arbitrary odd ell
+forces a single segment.
+
+For p>n the splitting extension L_P/Q_p is tame because
+p does not divide |G|, which divides n!. In particular
+its inertia is cyclic, and e_p equals the order of an
+inertia generator acting on the n roots, the least common
+multiple of its cycle lengths. This expresses the 2-adic
+condition in (13.20) directly in terms of inertia. It does
+not require Frobenius to be a full cycle.
+
+**Complete double-zero-root case.** Suppose ell=2, so
+c_2 is a p-adic unit and b=v_p(c_1)>=1. Here c_1=n! H_n
+is nonzero, and b=v_p(a_n) because p>n. Hensel factorization
+isolates a monic degree-two factor reducing to X^2 from
+the factor with nonzero constant reduction.
+
+* If b<a, the positive slopes are 2a-b and b, each once.
+  The roots of these distinct valuations are fixed by the
+  local Galois group, hence both lie in Q_p. The contribution
+  to b_K is nontrivial exactly when b is odd. The contribution
+  to R_L is nontrivial exactly when b and e_p are both odd.
+  The valuation defect in K can therefore disappear in L
+  because of even ramification at a different root.
+* If b>=a, the slopes both have magnitude a. If a is even,
+  there is no odd valuation in K or L. If a is odd, the
+  contribution to b_K is nontrivial exactly when the degree-two
+  factor splits or is irreducible unramified; it is harmless
+  if that factor is irreducible ramified, because the local
+  ramification index then doubles the valuation. In L the
+  contribution to R_L is nontrivial exactly when e_p is odd.
+  Again even ramification elsewhere can remove a root-field
+  defect in the normal closure.
+
+The slope statements follow directly by comparing the middle
+point (1,b) with the line from (0,2a) to (2,0).
+For b=a the collinear points represent the same slope.
+No assumptions about the factorization of the other roots
+are made. For higher ell, (13.20) remains exact with actual
+Newton segments and the corresponding ramification indices;
+no general exclusion of higher multiplicity is asserted.
+
+The norm-square condition forces sum_i e_p lambda_i=2a e_p
+even, so the number of odd normalized root valuations at a
+given P is even. This is consistent with the even sign
+module; it does not force the number to be zero.
+
+**Final pointwise alternative.** Under (13.12), every hypothetical
+odd Brown index n>=401 must satisfy at least one of the following:
+(i) r(K;S)>=1, or (ii) some p|m and p|a_n produces an odd valuation
+in K as specified by (13.20). Under alternating containment,
+it must also satisfy at least one of:
+(iii) C(L;S)/2C(L;S) has an E quotient, or
+(iv) some p|m and p|a_n satisfies (13.20) in L.
+The proof is that absence of the indicated valuation defect
+makes the corresponding modulus in (13.15) or (13.18) trivial.
+The absence of both alternatives in either pair is a sufficient
+exclusion test. The larger splitting budget is legitimate in
+both pairs. With the smaller budget of Section 12 and b_K=1,
+the stronger conclusions of OKR.9--11 replace (i) and (iii).
+
+### 13.7. Final handoff and precise barriers
+
+The branch has now established the following hierarchy of
+conditional and unconditional implications, all for the
+specified odd factorial model:
+
+1. Sections 1--11: irreducibility of the odd factorial
+   polynomial and its square substitution, a single
+   unramified criterion under harmonic coprimality and the
+   residue class 7 mod 8, and the exact even signed group
+   under Brownness and alternating containment.
+2. Section 12: unit twists remove the mod-eight restriction
+   under the square-ideal condition; the localized square-root
+   ideal survives and splits off an order-two direct factor
+   with the smaller product budget. A second independent
+   unramified class forces rank at least two; amplification
+   gives the double E quotient in L under G containment.
+3. Section 13: square-norm descent of every E module is
+   exact in odd degree n>=9. Its local defect accounts for
+   the possible difference in multiplicities. A single
+   nontrivial radical survives splitting at a much larger set
+   of primes at every hypothetical odd Brown index, with
+   exact ray conductor and Newton-polygon classification.
+   The exceptional primes cannot simply be discarded, but
+   can sometimes be repaired by the normal closure.
+
+The most promising next target in this particular branch is
+now a pointwise bound on the **S-split square-norm space**,
+not an arbitrary class-number upper bound. For a fixed
+epsilon>0 and S_n consisting of primes at most
+(1-epsilon) log n, establish for an explicit infinite
+family of odd n>=401 with alternating containment that
+
+\[
+W(K_n,L_n;S_n)=0
+\quad\text{and}\quad
+\text{no positive slope satisfies (13.20) at any }
+p\mid(n!+1),\ p\mid a_n .
+\tag{13.21}
+\]
+
+When formulating the second condition without assuming
+Brownness, the Newton polygon uses constant-term valuation
+v_p(n!+1) instead of 2a; it suffices to prove it conditional
+on that valuation being even at every p. By (13.6) and
+(13.18), (13.21) would exclude every sufficiently large
+member of the family. An alternative root-field target,
+not requiring alternating containment, is r(K_n;S_n)=0
+and the corresponding absence of odd ideal valuations
+in K at the harmonic exceptional primes. With the smaller
+splitting budget, the earlier rank-one upper bound also
+suffices under the square-ideal condition.
+
+Neither target is proved. The actual image of the defect map
+in (13.9) is unknown. In particular group-cohomology splitting
+does not remove the local defect, and the mere existence
+of E quotients is compatible with ordinary class field theory.
+The harmonic numerator can share primes with the factorial
+neighbor; the Newton criterion characterizes their effect,
+but does not uniformly exclude them. Alternating containment
+itself is still a separate unproved uniform hypothesis.
+No ordinary or ray class-group upper bound adequate for
+(13.21) has been established. Even indices have a reflection
+symmetry and were deliberately excluded from the scope.
+No new individual Brown index, infinite family of actual
+indices, or finite search range has been excluded here.
+
+The manuscript is complete as a research handoff, not as a
+solution of Brocard. The strongest results are the precise
+conditional exclusion tests, the finite localization and
+amplification theorems, and the exact norm-kernel descent
+with its local defect. A future integrator should preserve
+the distinction between square norm and square ideal,
+between quotient and composition-factor multiplicity, and
+between rank one and rank two at different splitting budgets.
+No new shared claim IDs are assigned here.
+
+### 13.8. Verified references and final proof audit
+
+The earlier sources for Kummer theory and class field theory
+in Sections 10 and 12.8 remain the inputs for these classical
+facts. The new group-cohomological argument uses the following
+references, checked in text and rendered pages in this turn:
+
+- Caroline Lassueur and Nadia Mazza, *Endotrivial modules for
+  the Schur covers of the symmetric and alternating groups*,
+  [author manuscript, 18 May 2015](https://eprints.lancs.ac.uk/id/eprint/82264/1/endoSchurAnSn_Revised.pdf),
+  Section 3, printed p. 6. Used only for the classical Schur
+  multiplier values in degrees at least eight.
+- Clara Löh, *Group Cohomology*, lecture notes, University
+  of Regensburg, version 30 July 2019,
+  [author notes](https://loeh.app.uni-regensburg.de/teaching/grouphom_ss19/lecture_notes.pdf):
+  Theorem 1.5.10 and Remark 1.5.11 (extension classification,
+  pp. 33--38), Proposition 1.7.7 and Theorem 1.7.8 (finite-index
+  coinduction and Shapiro, pp. 60--61), Corollary 3.2.21
+  (universal coefficients for group homology, p. 135).
+  These give the classical ingredients of (13.1). The
+  norm adjustment, descent isomorphism and defect calculations
+  are proved here, not asserted by the cited notes.
+
+No claim is made that these sources establish the factorial
+Galois-group hypothesis or prove any Brocard consequence.
+The earlier reference to the prime number theorem in Section
+12.8 also suffices for the changed cutoff in Section 13.5.
+All exact local slope calculations are supplied in this text.
+
+Written self-audit of the final continuation:
+- The Schur multiplier calculation uses both degrees >=8;
+  H^2(G,E)=0 is a dimension consequence of Shapiro and the
+  actual direct decomposition V=T plus E. It is not
+  an application of semisimplicity of all G-modules.
+- Splitting the group extension does not by itself show
+  square rational norm. In the S_n case the unique rational
+  discriminant class is explicitly removed; odd degree
+  gives uniqueness of the resulting lift.
+- The vector-space comparison is for quotient multiplicity
+  and uses the scalar endomorphism ring. The defect sequence
+  is exact only through W and the kernel at W, not claimed
+  surjective onto all local defect spaces.
+- At p outside S, parity suffices only because p is odd.
+  At p in S full local squareclasses, not valuations alone,
+  are required. At real places positivity descends because
+  L is totally real. The formula (13.11) is only for primes
+  unramified in L/Q.
+- The larger budget uses nonprincipality in the ordinary
+  class group established with S={2}, not survival of J
+  in the enlarged localization. This is why rank one and
+  rank two are reported with different bounds.
+- A nonsquare ideal guarantees nonsquareness of the twist;
+  a square ideal requires the earlier V5.73-based detection.
+  Brownness alone does not guarantee a square ideal.
+- The exact modulus over L uses every conjugate's parity.
+  Units in gamma_t do not change odd valuations; the dyadic
+  splitting congruence treats the selected primes. Inertia
+  at each ramified odd prime has order two, so the relative
+  discriminant exponent is [M:L]/2, not the absolute
+  discriminant exponent over Q.
+- In the double-root case the quadratic local factor is
+  isolated by Hensel, and a different factor of g_n can
+  contribute extra even ramification to the splitting field.
+  No equivalence between harmonic divisibility and
+  ramification is asserted. The Newton-polygon criterion
+  is exact even if some local factors are not linear.
+- The final criteria are contrapositives of necessary
+  conditions, not new verified numerical exclusions. The
+  three known Brown solutions and the unresolved status of
+  the conjecture are unchanged.
+
+No independent referee or formal checker was available
+for this final turn. All additions are AI mathematical
+deductions pending independent review; no literature
+priority is claimed. No experimental result is used.
+
+**Final coordination.** Rechecked at entry and again before
+writing the final section. Main remained
+5cd33a380926705e083a3addbebe7515b05ac389 and this branch
+7832fd987f120357904211e4460dca67cec078d5 before this final
+update. The active character-template branch advanced to
+f4e01006c4ad79e34a852cd0140648b81f3c06f4 and the factorial
+quadratic-order exponent branch to
+0b779604b91d496b91f31d256df5a022c6b6ea11; their current
+scope notes were inspected and remain distinct. The
+continued-fraction, odd power-free and Wilson branch tips
+and scopes were unchanged from the previous turn's final
+check. Open issue and pull request queries returned none.
+There is no competing reservation. The parent workspace
+rule files remain unavailable, as recorded in Section 11.
+This finalization stays on the existing branch and
+manuscript. No shared indexes, claim database, main,
+other branches or previous proofs are edited; no new
+branch, merge, force-push or deletion is performed.
+Final remote tip and changed-path verification are
+reported in the delivery.
