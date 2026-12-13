@@ -959,3 +959,1093 @@ reflection quotient of even factorial polynomials and relative norm
 obstructions; its reservation was read and does not overlap this fixed-level
 root-prefix reconstruction. Open pull requests were empty at the preceding
 final audit. Only this manuscript is changed on research/web-R3.83.
+
+
+---
+
+## 12. Continuation: odd signed carries, longer lags, and Euclidean duality
+
+**AI-authored mathematical deductions, pending independent review.**
+13 December 2026. Continuation on the same branch from
+8fdb0463cb186eb8a0a81f2259871e37d0d0be53; model tag gpt-6.2-sol-web.
+The earlier manuscript and its review status are preserved. All new
+arguments below are unconditional. No research program, Lean,
+experiment, numerical enumeration, or counterexample search is used.
+
+### 12.1 Main additions
+
+Write
+\[
+ C=\sum_{h\ge0}\frac1{(2h)!}=\cosh 1,\qquad
+ S_1=\sum_{h\ge0}\frac1{(2h+1)!}=\sinh 1,
+\]
+and define
+\[
+ \kappa_o=(C+1/2)/3,\qquad
+ \kappa_3=(C+1)/3,\qquad
+ \kappa_2=C-1/2 .
+\tag{12.1}
+\]
+These are approximately 0.681, 0.848, and 1.043, respectively.
+The exact definitions, not these approximations, enter the proofs.
+
+As before take integers k>=5, t>=1, j=k+t+1>=9,
+M=j!/4 and F=(j-1)!. A root means an odd integer r with
+j! dividing r^2-1. An oriented prefix fixes r modulo k!;
+an unoriented prefix identifies a residue with its negative.
+
+The new results are:
+
+- **MP.1 (odd carry rigidity).** With k>=kappa_o t!, every
+  nonterminal collision of roots in one oriented prefix in an interval
+  of length F, with largest active offset d>=4, has d=t and signed
+  carry +1 or -1. With k>=kappa_3 t! the same holds for sums of two
+  positive short roots with opposite prefixes. The terminal cases
+  d<=3 are classified separately, including two small boundary levels.
+- **MP.2 (extended multiplicity).** For k>=kappa_o t!, every oriented
+  prefix has at most two roots in any half-open interval of length F.
+  For k>=kappa_3 t!, every unoriented prefix has at most three positive
+  roots below F. A triple has one explicitly described terminal-prime
+  pattern and requires k+1<kappa_2 t!. In particular for
+  k>=kappa_2 t!, the previous at-most-two R3.83 result holds with
+  a substantially smaller sufficient lag constant than 8/3.
+  No optimality or existence of a triple is claimed.
+- **MP.3 (extended exact decoder).** The old reconstruction formula
+  remains exact when its carry interval contains several integers.
+  At k>=kappa_o t!, there are at most three carries and at most twelve
+  candidate completions; at k>=kappa_2 t!, at most two carries and
+  eight completions. The actual multiplicity bounds are stronger.
+- **MP.4 (separation).** At k>=5t!/4, any distinct positive short
+  roots sharing a prefix up to sign have the relevant difference or
+  sum strictly exceeding F/8. In particular below F/16 the unoriented
+  prefix map is injective.
+- **MP.5 (exact overlap law).** Nested cutoff carries are rescaled
+  reductions of one CRT quantity. This identifies which overlapping
+  constraints are redundant, without a probabilistic model.
+- **MP.6 (Euclidean duality).** The largest last partial quotient
+  of the continued fractions of complementary unitary divisors of
+  a modulus is exactly a floor transform of its least positive
+  pronic root. A hypothetical Brown root specifies the penultimate
+  convergent product and last partial quotient at every sufficiently
+  large old modulus.
+- **MP.7 (paired phase gluing).** For a suitable fixed old split,
+  Brown's equation is equivalent to both complementary carry phases
+  having odd canonical continued-fraction length and penultimate
+  denominators whose product is the missing prime-power product.
+  This is a pointwise necessary-and-sufficient criterion for that
+  prefix, not a uniform exclusion of all prefixes.
+
+These results improve the structure of the fixed-level reconstruction,
+not the global count of Brown indices. No additional Brown index is
+excluded. Local labels MP.1--7 are not registry entries.
+
+## 13. Keep the signed carry, including its parity (MP.1)
+
+### 13.1 Setup and general transfer
+
+The conditions k>=kappa_o t!, k>=5 imply j<=2k:
+for t<=3 this follows from k>=5; for t>=4 use
+kappa_o>2/3 and (2/3)t!>=t+1. Every new prime is simple.
+
+Let w be a positive integer divisible by U, the product of the
+full old blocks of M, whose residues at the new primes belong
+to {0,+1,-1}. Put
+\[
+ \xi=w/M,\quad
+ \mathcal T=\{p\in\mathcal P:p\nmid w\},\quad
+ w\equiv-\sigma_p\pmod p,\ \sigma_p\in\{+1,-1\}.
+\]
+In the following signed-transfer proof only, use the active rather
+than full new-prime set:
+\[
+ Q_T=\prod_{p\in\mathcal T}p,\quad
+ d=\max_{p\in\mathcal T}(j-p),\quad
+ D=d!/\gcd(4,d!),\quad
+ E=4\sum_{p\in\mathcal T}\frac{\sigma_p}{p(j-p)!},\quad
+ A=DQ_T E.
+\tag{13.1}
+\]
+If 0<xi<4/j, the active set is nonempty; otherwise M divides w.
+All formulas use the active d and D. We never replace an active
+denominator by the full-set denominator when using its parity.
+
+The proof of (6.2) gives the exact integer
+\[
+ u=D(E-\xi)\in\mathbb Z,\qquad
+ A\equiv uQ_T\pmod D,\qquad
+ \xi=E-u/D .
+\tag{13.2}
+\]
+Indeed M/Q_T divides w, and Wilson's theorem gives
+\[
+ Q_T\xi\equiv4\sigma_p(Q_T/p)((j-p)!)^{-1}\pmod p .
+\]
+Multiply by D, compare with A, and divide the resulting integer
+divisibility by Q_T. This proves (13.2).
+
+Conversely for any signed active subset and integer u satisfying
+A congruent to u Q_T modulo D, the rational formula
+\[
+ w=(M/Q_T)(A-uQ_T)/D
+\tag{13.3}
+\]
+is an integer divisible by M/Q_T, and at the active primes its
+residues are exactly -sigma_p, by the same Wilson identity.
+Thus (13.2) retains the exact arithmetic, not just a size bound.
+
+### 13.2 The parity gain
+
+Suppose d>=4. Then D=d!/4 is even. In
+\[
+ A=\sum_{p\in\mathcal T}\sigma_p
+        \frac{d!}{(j-p)!}\frac{Q_T}{p}
+\]
+the term at the largest offset is odd and every other term is
+even: all offsets have the same parity and so are at most d-2
+unless maximal. As Q_T is odd, (13.2) gives
+\[
+                         \boxed{u\text{ is odd}.}
+\tag{13.4}
+\]
+This is stronger than the nonvanishing of u used in the preceding
+manuscript.
+
+The following elementary estimates will be used:
+\[
+ 37/24<C<3/2+5/96,\qquad
+ 7/6<S_1<7/6+1/100 .
+\tag{13.5}
+\]
+For C bound the entire tail starting at 4! by (1/24)/(1-1/5).
+For S_1 bound the entire tail starting at 5! by
+(1/120)/(1-1/6). The strict lower bounds keep the first
+nonzero additional terms. They give
+\[
+ 0<C-1<\kappa_o,\qquad
+ S_1-1/2<\kappa_o,\qquad
+ \kappa_o<\kappa_3<\kappa_2,\qquad 2/3<\kappa_o.
+\tag{13.6}
+\]
+For example S_1-1/2<203/300<49/72<kappa_o.
+No numerical evaluation of factorial candidates is involved.
+
+Write C_par=C for even d and C_par=S_1 for odd d. With
+0<xi<a/j, where a=2 or 4, (13.1)--(13.2) give
+\[
+ |u|<\frac{d!}{k+1}(C_{\rm par}+a/4).
+\tag{13.7}
+\]
+For a=2 assume k>=kappa_o t!, and for a=4 assume
+k>=kappa_3 t!. In both cases (13.7) gives |u|<3.
+By (13.4) we obtain u=+1 or -1.
+
+If d<t, then d!<=t!/t and (13.7) improves to |u|<3/t<1,
+since t>=5. This is impossible. Hence
+\[
+                    \boxed{d=t,\quad p_*=k+1\text{ prime}.}
+\tag{13.8}
+\]
+In particular the largest possible new offset must actually be
+active. A composite k+1, or odd k, rules out all these nonterminal
+collisions.
+
+### 13.3 The terminal-prime constraint
+
+Let L be the odd member of {d-1,d}; it is at least 3.
+Every active prime exceeds L. Modulo L, all but the maximal-offset
+term of A vanish, since their factorial ratio contains d(d-1).
+Also L divides D. Cancelling the unit Q_T/p_* gives
+\[
+             u p_*\equiv\sigma_*\pmod L,\qquad
+             p_*\equiv u\sigma_*\in\{+1,-1\}\pmod L .
+\tag{13.9}
+\]
+This cancellation does not require L prime.
+
+If d is even, j is odd, L=d-1. There are two possible types:
+
+- **Type A:** p_* congruent to +1 modulo d-1; then j-2 is a
+  multiple of d-1 greater than d-1, hence composite. Offset 2
+  is unavailable.
+- **Type B:** p_* congruent to -1 modulo d-1; then j is a
+  multiple of d-1 greater than d-1, hence composite. Offset 0
+  is unavailable.
+
+They are mutually exclusive at fixed j,k,t. If p_* is congruent
+to neither sign, the collision is impossible.
+
+For a=2, every type A collision must use the prime j (offset 0);
+every type B collision must use j-2 (offset 2). Indeed if the only
+remaining endpoint is also inactive, then
+\[
+ |u|<\frac{d!}{k+1}\left(\frac12+C-\frac32\right)
+     =\frac{d!}{k+1}(C-1)<1,
+\]
+by (13.6), impossible.
+
+In type B for either a=2 or a=4 under the respective hypotheses,
+u=+1 is impossible: offset 0 is absent and
+\[
+ u<D E\le (C-1)d!/(k+1)<1.
+\]
+Thus u=-1 and sigma_*=+1. For a=2 the required sign at offset 2
+is sigma_(j-2)=-1. If not, the negative part of E is bounded
+by the tail with offsets at least 4, and
+\[
+ 1=D(\xi-E)<(C-1)d!/(k+1)<1.
+\tag{13.10}
+\]
+For type A with a=2, the endpoint sign equals u: if u=+1 a
+positive offset 0 is required, and if u=-1 a negative offset 0
+is required. These follow by bounding the positive or negative
+part of E by the same tail if its dominant sign is absent.
+
+If d is odd, j is even. In (13.9) take L=d. For a=2, the
+prime j-1 (offset 1) must be active: otherwise
+\[
+ |u|<(S_1-1/2)d!/(k+1)<1 .
+\tag{13.11}
+\]
+Thus any high-offset oriented collision differs at this same
+prime. Also p_* congruent to +1 modulo d would make j-1 composite,
+so such an oriented collision requires p_* congruent to -1 modulo d.
+For a=4 we do not assert that offset 1 must always be active
+in this wider range.
+
+### 13.4 Strengthen the sum regime when k>=kappa_2 t!
+
+For even d, the positive carry is excluded in both types,
+since with one endpoint absent
+\[
+ DE\le (C-1/2)d!/(k+1)<1.
+\]
+Therefore u=-1. In type A, offset 0 must be active and negative.
+Otherwise
+\[
+ 1=D(\xi-E)<(1+C-3/2)d!/(k+1)
+              =\kappa_2 d!/(k+1)<1 .
+\]
+For type B a difference (a=2) is now impossible, because
+\[
+ 1=D(\xi-E)<(1/2+C-1)d!/(k+1)<1.
+\]
+This uses the exact threshold kappa_2 rather than the preliminary
+constant (1+C)/2. We will also derive the unsigned bound directly
+from the three-root condition in Section 14.
+
+### 13.5 Terminal offsets, including the small boundary exceptions
+
+For 0<xi<4/j and d<=2 the elementary estimates of Lemma 6.1
+still force u=0, independently of the improved lag constants.
+At d=2 with j>=11 use 8/j+2/(j-2)<=94/99; at j=9
+offset 0 is absent. At d<=1 use 4/j+4/(j-1)<1.
+The possible positive values of xi are
+\[
+ \frac{2}{j-2},\qquad \frac4j-\frac2{j-2}.
+\tag{13.12}
+\]
+The first requires only the active prime j-2, with sign +1,
+and is possible for sums but not differences of size <F.
+The second requires both endpoint primes with signs +1 at j,
+-1 at j-2. These are exactly the earlier P and B collisions
+after multiplying by 2M. In particular there is no terminal
+collision when j is even.
+
+For d=3, j is even, D=3, and the offset-3 prime is active.
+For j>=28 the old inequality
+4/28+4/27+2/75<1/3 applies. For even 22<=j<28
+one of the two possible offsets is unavailable by 21=3*7
+and 25=5^2; when offset 3 is active it is alone, and
+4/22+2/57<1/3 suffices. A zero carry is impossible modulo 3
+since the maximal-offset coefficient is a unit modulo 3.
+For the remaining j>=10 with d=3, the following symbolic
+boundary treatment gives the complete cases, not a search.
+When j=12 or 18 the offset-3 number is composite.
+At j=10 and 16 the offset-1 numbers 9 and 15 are composite.
+At j=16 the bound 4/16+2/39<1/3 rules it out.
+At j=10, |u|<2 and 3-adic compatibility gives
+u=-sigma_* (the active prime is 7), making
+xi=sigma_*(2/21+1/3)=sigma_* 3/7, which is outside (0,4/j).
+
+The only exceptional levels are j=14 and j=20. In either,
+the active offset-3 prime p_* is 2 modulo 3 and |u|<2;
+therefore u=sigma_*. Write a=4/(j-1), b=1/3-2/(3(j-3)).
+With optional offset 1, the expression for xi is
+sigma_1 a - sigma_* b (omit the first term if inactive).
+At j=14, a=4/13,b=3/11, so the possibilities in (0,2/7) are
+\[
+ \xi=5/143\quad(\sigma_1=\sigma_*=+1),\qquad
+ \xi=3/11\quad(\sigma_*=-1,\ \text{offset 1 inactive}).
+\]
+Indeed a-b=5/143, a+b>2/7 and a>b. At j=20,
+a=4/19,b=5/17, so b>4/j, b-a=27/323
+and a+b>4/j; the only allowed xi is 27/323
+with both signs negative. These rational comparisons cover all
+signs, including a missing offset 1.
+
+Under the stated lag hypotheses d=3 at these levels requires
+t=3, hence k=10 or 16. For t>=4,
+k>=kappa_o t!>16 already implies j>=22.
+The corresponding possible positive root differences or sums
+2M xi, in units of F, are
+\[
+\begin{array}{c|c|c}
+j&\text{difference (<F)}&\text{sum (<2F)}\\ \hline
+14&35/143&35/143\ \text{or}\ 21/11\\
+20&270/323&270/323 .
+\end{array}
+\tag{13.13}
+\]
+In particular the lone-offset sum at j=14 must not be discarded
+by applying a difference bound to it. This is only a list of
+necessary collision magnitudes, not a finite root-existence test.
+The exact compatibility condition (13.2) is retained throughout.
+
+## 14. Longer-lag prefix multiplicity and the only possible triple (MP.2)
+
+### 14.1 Oriented intervals
+
+Assume k>=kappa_o t!. Consider any half-open real interval for r
+of length F, with one fixed oriented prefix. For a pair s<r,
+w=(r-s)/2 satisfies 0<xi<2/j and the old-block divisibility and
+new-prime signed conditions by Lemma 1.1. This holds for arbitrary
+translated intervals, not just positive r.
+
+If any pair has d>=4, (13.8) forces the same p_*=k+1 at all
+such collisions. If j is odd, (13.9) makes one of j and j-2
+composite, so the other must be an active prime in every
+difference. The terminal difference B is impossible because it
+would require both primes. Type A and B cannot coexist.
+If j is even, every high-offset difference uses j-1 by
+(13.11), and no terminal difference is possible. The exceptional
+levels 14 and 20 cannot coexist with an active offset at least 4
+under these hypotheses. Thus in every high-offset case there
+is one common prime at which every pair of roots has opposite
+signs. Only two roots are possible.
+
+If no pair has d>=4, all differences have one fixed positive
+size, B or the exceptional difference of (13.13), or no pair
+is possible. Three ordered real numbers cannot have all
+pairwise differences equal to the same positive number. This
+proves
+\[
+ \boxed{k\ge\kappa_o t!\quad\Longrightarrow\quad
+       \text{at most two roots per oriented prefix in length }F.}
+\tag{14.1}
+\]
+
+### 14.2 Positive short roots up to sign
+
+Assume k>=kappa_3 t!, and restrict to 1<=r<F. The prefix and
+its negative are distinct since they are units modulo k!>2.
+By (14.1) at most two roots occur in each orientation.
+
+For opposite orientations use w=(r+s)/2, giving 0<xi<4/j.
+It satisfies exactly the same old-block hypothesis.
+Suppose a triple exists. Choose two roots s<r in one
+orientation and z in the opposite orientation; their
+two positive sums differ by r-s.
+
+If the same-orientation difference is terminal, then j and
+j-2 must both be prime. Nonterminal collisions cannot occur
+at this j,k,t by the mutually exclusive composite conclusions
+of (13.9); d=3 is not possible for odd j. The possible sums
+are B and P, whose difference P-B=4F/(j-2) is strictly
+less than B for j>=9. A triple is impossible.
+At j=14 or 20 only the magnitudes (13.13) occur.
+At 14 the difference between the two possible sums is
+(238/143)F, not (35/143)F; at 20 there is just one possible
+sum. Again a triple is impossible.
+
+Otherwise r-s has high active offset d=t. At p_*=k+1 the
+two roots have opposite signs; one of the two sums involving z
+is active there and the other is inactive there. The inactive
+sum cannot have any high active offset by (13.8). It must be
+terminal, since the small d=3 exceptions cannot coexist.
+For even j no terminal sum exists. For odd j in type A,
+j-2 is composite, so no terminal sum exists either.
+Therefore any triple is necessarily type B: j composite,
+j-2 prime, p_* prime, t even, p_* congruent to -1 modulo t-1.
+
+In type B the same-orientation difference has u=-1,
+sigma_*=+1 and sigma_(j-2)=-1 by Section 13.3. Consequently
+\[
+\begin{array}{c|cc}
+ &p_*&j-2\\ \hline
+s&+1&-1\\
+r&-1&+1
+\end{array}
+\tag{14.2}
+\]
+where the entries denote residues of the roots, not carries.
+The terminal sum P must have both roots negative at j-2.
+It must therefore be s+z=P, with z negative at j-2;
+at p_* the inactive sum forces z negative there as well.
+The other sum r+z has p_* active, with u=-1, sigma_*=+1,
+and offset 2 inactive. Both offsets 0 and 2 are thus absent
+from that sum. Its carry identity gives
+\[
+ 1=D(\xi-E)<(1+C-3/2)t!/(k+1)
+           =\kappa_2 t!/(k+1).
+\tag{14.3}
+\]
+In particular
+\[
+ \boxed{\text{a triple requires }k+1<\kappa_2 t!.}
+\tag{14.4}
+\]
+This is a necessary condition; we have not shown that any
+such triple occurs for an actual factorial prefix.
+
+There cannot be four roots. If s<r and z<w are two roots
+in each orientation, both differences must be type B
+as just proved, with the same terminal signs (14.2).
+The two smaller roots s,z both have sign +1 at p_*,
+so their sum has maximal active offset t with sigma_*=-1.
+As p_* is -1 modulo t-1, (13.9) then forces u=+1.
+Type B never permits this carry, a contradiction.
+
+Combining these arguments yields
+\[
+ \boxed{\begin{aligned}
+ k\ge\kappa_3 t! &\implies
+   \text{at most three positive short roots per unoriented prefix},\\
+ k\ge\kappa_2 t! &\implies
+   \text{at most two positive short roots per unoriented prefix}.
+ \end{aligned}}
+\tag{14.5}
+\]
+More precisely the second bound holds already under
+k>=kappa_3 t! and k+1>=kappa_2 t!.
+The possible three-root configuration satisfies
+s+z=P and r+z=P+(r-s) together with (14.2), (14.3).
+The formulas (13.2)--(13.3) and full signs must still hold.
+No triple existence or sharpness claim is made.
+
+The reduction from 8/3 to kappa_2 in the at-most-two
+theorem is a genuine strengthening of R3.83.
+The narrower collision list of the original theorem is NOT
+claimed unchanged in this extended parameter range.
+
+## 15. Decoder width and separation (MP.3--4)
+
+### 15.1 Keep several possible carries
+
+Return to the full new-prime set P and its full-set D,
+A(S), E(S), beta from Sections 1--3 of the original manuscript.
+For any real c and positive delta the exact equivalence
+(2.5)--(2.6) is valid with ALL integers u in (2.4).
+The proof of that equivalence never required a unique carry.
+The width condition was used only to bound the number of
+integers u to one.
+
+For each u, Theorem 3.1 still recovers the high-offset
+subset uniquely from uQ modulo D. At most four choices
+of low-offset primes remain. The compatible residue count
+and periodicity of Corollary 3.4 are unchanged.
+
+Take delta=2/j. For full-set d>=4 the length of (2.4)
+is bounded by
+\[
+ D(E_*+2/j)<(C+1/2)d!/(k+1).
+\tag{15.1}
+\]
+For d<=2 the bound of Lemma 4.1 remains <1.
+For d=3 at the small level j=10 only offset 3 is available
+and the length is at most 3(2/10+2/21)<1;
+at j=12 offset 3 is unavailable; at j>=14 the general bound
+3(4/(j-1)+2/(3(j-3))+2/j)<2 suffices, as seen at j=14
+and by monotonicity. An empty new set causes no exception.
+These bounds also hold in translated intervals.
+
+For k>=kappa_o t!, (15.1) is strictly less than 3;
+for k>=kappa_2 t! it is strictly less than 2 because C>3/2.
+A half-open interval of length <3 (respectively <2)
+contains at most three (respectively two) integers.
+Consequently the exact decoder requires at most twelve
+(respectively eight) algebraic candidates before the height
+test. No computational enumeration was performed.
+The actual oriented fiber bound is two by (14.1);
+the candidate count is not asserted to be sharp.
+
+### 15.2 A positive separation margin
+
+Assume the stronger k>=5t!/4. It implies both previous
+lag hypotheses. For d>=4, u=+1 is impossible in either
+even type by the missing endpoint, and for odd d by
+DE<S_1 d!/(k+1)<1. Hence u=-1.
+For even d, the absolute negative part of E is bounded
+by 4(C-1/2)/(k+1); for odd d it is bounded by
+4S_1/(k+1). Since S_1>C-1/2 (their difference is
+1/2-exp(-1)>0), either way
+\[
+ \frac{2M\xi}{F}=\frac{j\xi}{2}
+ \ge 2j\left(\frac1{d!}-\frac{S_1}{k+1}\right)
+ > 2(5/4-S_1)>1/8 .
+\tag{15.2}
+\]
+The last strict inequality follows from S_1<7/6+1/100.
+For d<=2 both B/F and P/F exceed 1/8 for j>=9.
+All exceptional magnitudes (13.13) also exceed 1/8.
+Therefore for same-oriented pairs the difference exceeds F/8,
+and for opposite-oriented positive short pairs their sum
+exceeds F/8. The unoriented-prefix map is injective on
+1<=r<=F/16, and the oriented map on any interval of length F/8.
+The theorem is a pointwise separation of roots sharing a
+prefix, not a lower bound on every nontrivial root.
+For example, comparing a root with 1 requires its prefix
+to be the global sign prefix, and says nothing about
+arbitrary mixed prefixes.
+
+## 16. Exact compatibility across overlapping cutoffs (MP.5)
+
+The preceding work proposed combining several overlapping carry
+restrictions to obtain a pointwise contradiction. Here is an exact
+description of the redundancy that such a strategy must overcome.
+
+Let M be any positive integer, Q a unitary divisor (a divisor
+coprime to M/Q), U=M/Q, and x an integer with
+M dividing x(x+1), 0<=x<U. Let
+\[
+ 0\le v_Q<U,\quad v_Q Q\equiv x\pmod U,\quad
+ h_Q=(v_Q Q-x)/U,\quad \beta_Q=v_Q/U .
+\]
+Assume U>1 for the prefix interpretation. Then
+\[
+ \boxed{0\le h_Q<Q,\qquad
+        h_Q\equiv-x U^{-1}\pmod Q,\qquad
+        \beta_Q=x/M+h_Q/Q.}
+\tag{16.1}
+\]
+For Q=1 the residue h_Q is zero. The bounds follow because
+v_Q Q is in [0,M) and x is in [0,U); an integral quotient
+of their difference is nonnegative and less than Q.
+The congruence follows by reduction modulo Q. Since x has
+residue 0 or -1 on every complete block of Q, h_Q is uniquely
+fixed by the tail sign choices, independently of the
+particular old signs. In particular for all formal tail
+sign choices there are exactly 2^omega(Q) possible residues
+h_Q; this statement does not say every choice admits a root
+of the required height.
+
+For the Wilson tail of the original manuscript, Section 2's
+carry satisfies
+\[
+                         uQ= A(S)+D h_Q .
+\tag{16.2}
+\]
+This follows from comparing (2.8) and (16.1). The congruence
+modulo D in the exact decoder is automatic for the u defined
+by (16.2) from a genuine h_Q and its tail signs. Conversely
+for prescribed old prefix v_Q, a small root 0<=x<U has
+h_Q=floor(v_Q Q/U)=floor(Q beta_Q) and
+x=v_Q Q-h_Q U. The full new-prime test is that h_Q U is
+0 or 1 modulo each full block of Q. These are equivalent
+descriptions, not independent tests.
+
+For nested removed-block products Q_1=R Q_2 with corresponding
+U_2=R U_1, suppose x<U_1. Because R is coprime to Q_2,
+(16.1) gives
+\[
+ h_{Q_1}\equiv R h_{Q_2}\pmod{Q_2},\qquad
+ \beta_{Q_1}-\beta_{Q_2}
+       =\frac{h_{Q_1}-R h_{Q_2}}{R Q_2}\in R^{-1}\mathbb Z .
+\tag{16.3}
+\]
+Thus h at the largest Q determines the smaller carries by
+multiplication by R^{-1} and canonical reduction.
+For any nested family containing a largest removed product,
+the vector of formal tail carries consistent with these
+CRT signs and the reduction laws has exactly as many choices
+as the tail signs of that largest product: 2^omega(Q_max).
+The assertion concerns formal carries prior to imposing the
+old phase and height. It follows in both directions from
+(16.1): choose signs at the largest Q, restrict them to
+each smaller Q, and the canonical residues are forced.
+Distinct largest sign words give distinct largest residues.
+
+Consequently, treating the different cutoff congruences as
+independent restrictions would overcount the information.
+The real issue is the closeness of the actual old phase
+beta_Q to this particular rational h_Q/Q, simultaneously with
+the exact numerator condition at Brown height. We next turn
+that condition into a pair of rational continued-fraction
+certificates.
+
+## 17. The least-root problem as a last-quotient problem (MP.6)
+
+All continued fractions in Sections 17--18 are *ordinary finite
+rational continued fractions*, with final partial quotient at
+least 2. They are not the continued fractions of quadratic
+irrationals in the separate Pell-period investigation A6.109.
+The elementary recurrences and determinant identity are included
+so no external analytic estimate is needed.
+
+### 17.1 A finite duality for arbitrary moduli
+
+Let U>=6 have at least two distinct prime divisors. A proper
+unitary split is U=AB, gcd(A,B)=1, A,B>1. Define
+\[
+ \rho(U)=\min\{x\ge1:U\mid x(x+1)\},\qquad
+ L(U)=\max_{\substack{AB=U,\ (A,B)=1\\A,B>1}}
+          \text{last canonical CF quotient of }A/B .
+\tag{17.1}
+\]
+The maximum is finite; the set of splits is nonempty.
+Then
+\[
+                       \boxed{L(U)=\left\lfloor
+                                  \frac U{\rho(U)+1}
+                                      \right\rfloor .}
+\tag{17.2}
+\]
+In particular
+\[
+ \frac{U}{L(U)+1}-1<\rho(U)\le \frac{U}{L(U)}-1.
+\tag{17.3}
+\]
+
+**Proof.** For a reduced positive noninteger A/B write its
+canonical continued fraction [a_0;...;a_s] with a_s>=2 and
+s>=1. Define the convergents p_i/q_i by
+p_(-2)=0,p_(-1)=1,q_(-2)=1,q_(-1)=0 and
+p_i=a_i p_(i-1)+p_(i-2), q_i=a_i q_(i-1)+q_(i-2).
+Induction gives
+p_i q_(i-1)-q_i p_(i-1)=(-1)^(i-1).
+For the penultimate convergent p/q, therefore
+B p-A q=(-1)^s. Reciprocal A/B -> B/A either inserts or
+removes the initial zero, flips s parity, and preserves the
+last quotient. Because A,B>1 no integer case is involved.
+
+Choose the even-s orientation. Then s>=2,
+\[
+                 A q+1=B p .
+\tag{17.4}
+\]
+The penultimate denominator q is strictly less than B/2:
+B=a_s q+q_(s-2), with a_s>=2 and q_(s-2)>=1.
+The two nontrivial CRT roots associated with the unordered
+split are x=A q and U-1-x. The former lies strictly below U/2
+and is the smaller one. The only possible ambiguity for odd U
+would be x=(U-1)/2, which is not a root since
+4x(x+1)=U^2-1; the analogous ambiguity cannot occur for even U.
+Every nontrivial root is so obtained by assigning each full
+prime-power block to x or x+1. The roots 0 and U-1 do not
+affect the least positive root when a proper split exists.
+
+The recurrence also gives A=a_s p+p_(s-2), with
+0<=p_(s-2)<p (for s=2 use p_1=a_1 p_0+1; for s>=4
+use positivity of the earlier numerators).
+Hence the last quotient for the even orientation is
+\[
+ a_s=\lfloor A/p\rfloor
+     =\lfloor U/(B p)\rfloor
+     =\lfloor U/(x+1)\rfloor.
+\tag{17.5}
+\]
+Maximizing this decreasing function of the smaller root
+over all proper splits proves (17.2). Rearrangement proves
+(17.3), including the strict lower endpoint. QED.
+
+For every positive root x of U-divisibility, x>=rho(U),
+and (17.3) gives x+1>U/(L(U)+1).
+The full-modulus exact Brocard test is
+\[
+        \boxed{M=n!/4\text{ is pronic}
+                      \ \Longleftrightarrow\
+                      L(M)\ge\sqrt{M/2}}\qquad(n\ge4).
+\tag{17.6}
+\]
+Indeed if M=rho(rho+1), then L=rho>=sqrt(M/2).
+If the least positive root has multiplier at least two,
+rho+1>sqrt(2M), so L<sqrt(M/2). Conversely multiplier
+one is exactly the pronic equation. This is an exact
+reformulation, not an independent proof of the inequality's
+failure at large n.
+
+### 17.2 The penultimate product retains the multiplier
+
+More generally let M=UQ with Q coprime to U. Put
+\[
+                  x_*=(\sqrt{4M+1}-1)/2.
+\]
+Assume U>2(x_*+1). If a Brown solution exists, its
+positive pronic root x=x_* is less than U/2 and x+1<U/2.
+Its old split U=AB is proper: A=1 would imply U divides x+1,
+and B=1 would imply U divides x. Orient so A divides x and
+B divides x+1. By the preceding proof it is the even-s
+orientation. The penultimate p/q is exactly
+\[
+             q=x/A,\qquad p=(x+1)/B,\qquad pq=Q.
+\tag{17.7}
+\]
+Conversely for ANY proper split in the even-s orientation,
+if its penultimate product is Q, (17.4) gives
+x(x+1)=ABpq=M. The upper-height assumption is needed only
+to guarantee that a genuine solution occurs in the smaller
+orientation, not for this sufficient direction.
+
+More generally for a positive congruence root in the
+smaller orientation, J=x(x+1)/U=pq is its full multiplier
+relative to U. If M divides x(x+1), then J=Q times its
+multiplier relative to M. The last quotient is
+\[
+ a_s=\lfloor U/(x+1)\rfloor=\lfloor x/J\rfloor.
+\tag{17.8}
+\]
+Thus at a Brown solution the exact terminal quotient is
+a_s=floor(x_*/Q), independent of the choice of old support
+with that Q. In particular every such prefix must contain
+a penultimate numerator and denominator supported entirely
+on the omitted prime-power blocks, in full, and a very
+large terminal quotient. When Q is squarefree the two
+penultimate coordinates are squarefree and coprime.
+The exact remainder x-a_s Q is the nonnegative residue of x
+modulo Q; using (17.4) gives
+\[
+ U=Q a_s^2+(2r_0+1)a_s+r_0(r_0+1)/Q,\qquad
+ r_0=x\bmod Q .
+\tag{17.9}
+\]
+The constant term is integral because Q divides x(x+1).
+Nested removed moduli Q_1=RQ_2 give
+a_(s,1)=floor(a_(s,2)/R) for the Brown terminal quotients.
+This is ordinary floor division, not a new independent
+restriction across the cutoffs.
+
+### 17.3 Height scale and a precise sufficient target
+
+For M=n!/4 take U_n to be the product of its full prime
+blocks with primes through n/2, and Q_n=M/U_n. For n>=4
+the omitted primes have exponent one. A simple elementary
+bound gives log Q_n=O(n): the product of primes k<p<=2k
+divides binomial(2k,k)<=4^k, and covering primes by
+dyadic ranges bounds their log sum by O(n).
+Also integral comparison gives log M=n log n+O(n).
+Consequently U_n>2(x_*+1) for all sufficiently large n,
+and uniformly for any larger initial-prime cutoff.
+At a Brown solution the terminal quotient in (17.8) is
+\[
+     \left\lfloor x_*/Q_n\right\rfloor
+       =\sqrt{M}/Q_n+O(1),
+ \qquad \log(\sqrt M/Q_n)=\tfrac12 n\log n+O(n).
+\tag{17.10}
+\]
+The equality with the explicit integer uses no asymptotic
+approximation; the last display merely describes its scale.
+
+A sufficient, still unproved, next lemma in Euclidean terms is:
+for some fixed 0<epsilon<1/2 and all sufficiently large n,
+\[
+                       L(U_n)\le U_n^{1/2-\epsilon}.
+\tag{17.11}
+\]
+By (17.3), every positive root of M-divisibility would then have
+x+1>U_n/(1+L(U_n))>=U_n^(1/2+epsilon)/2.
+Since U_n=M exp(-O(n)), this implies, for any fixed
+0<eta<epsilon and all sufficiently large n,
+\[
+                             x/M\ge M^{-1/2+\eta}.
+\]
+This is the earlier Section 8 target. Thus (17.11) would
+prove unconditional finiteness, although not classification
+without an effective threshold. It asks for a uniform bound
+on one terminal Euclidean quotient of every ratio of
+complementary prime-power products, not for the behavior
+of typical splits. No such bound is proved here.
+
+## 18. Complementary carry phases and a paired Farey test (MP.7)
+
+The duality above works directly with the two inherited factor
+products. There is a related exact certificate that uses
+the original decoder's phase beta itself.
+
+Fix a proper unitary split U=AB of an old modulus, M=UQ
+with gcd(U,Q)=1. Let z be the canonical integer
+in [0,U) congruent to 0 modulo A and -1 modulo B.
+For y=z+1 reduced modulo U, define two normalized phases
+\[
+ \beta_-=\frac{v_-}{U},\quad v_-Q\equiv z\pmod U,\qquad
+ \beta_+=\frac{v_+}{U},\quad v_+Q\equiv z+1\pmod U,
+ \quad 0\le v_\pm<U .
+\tag{18.1}
+\]
+The first phase is exactly the beta of Section 2, and the
+second tracks x+1, the complementary factor, rather than
+negating an integer and losing one unit. Both have strictly
+positive reduced numerators, and their reduced denominators
+are B and A, respectively. Indeed gcd(v_-,U)=A and
+gcd(v_+,U)=B by CRT and invertibility of Q. Write
+\[
+                 \beta_-=a/B,\qquad \beta_+=b/A
+\tag{18.2}
+\]
+in lowest terms, with 0<a<B, 0<b<A.
+
+### 18.1 The exact paired criterion
+
+Assume A,B>2Q. Then the prescribed split extends to a
+Brown solution if and only if both canonical rational
+continued fractions of beta_- and beta_+ have ODD length
+index s (that is, odd s in [a_0;...;a_s]), and the product
+of their penultimate denominators equals Q.
+
+**Necessity.** A Brown solution respecting this split has
+x=A c, x+1=B d with positive integers cd=Q, gcd(c,d)=1.
+Both x and x+1 are less than U/2, by the assumed A,B>2Q.
+Apply (16.1) separately to x and x+1 (the arithmetic
+of that identity uses only their height and invertibility
+of Q; the complementary factor has residues 0 or +1).
+Their canonical rational tail corrections are
+h_-/Q and h_+/Q. From (16.1) and the full block assignments,
+gcd(h_-,Q)=c and gcd(h_+,Q)=d. These equalities retain full
+exponents and hold also at Q=1, where both gcds are 1.
+Write these two fractions in lowest terms as H_-/d and H_+/c.
+The exact Brown equality gives
+\[
+ \boxed{
+ \frac aB-\frac{H_-}{d}=\frac1{B d},\qquad
+ \frac bA-\frac{H_+}{c}=\frac1{A c}.}
+\tag{18.3}
+\]
+In particular a d-B H_-=1 and b c-A H_+=1.
+
+For a reduced fraction a/B with B>1, the penultimate
+convergent of its canonical expansion has denominator
+at most B/2 and determinant sign (-1)^(s-1) in the order
+a q-B p. All integer pairs H,d with a d-B H=1
+and 0<d<B are unique: subtract the equations to see
+B divides the denominator difference. The pair is the
+penultimate convergent if the sign is +1, and its
+complement (a-p,B-q) otherwise. Since d<=Q<B/2,
+the complement is impossible. Thus s is odd and the
+penultimate denominator is exactly d. The case of
+penultimate numerator zero is allowed (beta=1/B and
+d=1); canonical [0;B] has odd s. Apply the same reasoning
+to the other phase to recover c. This proves necessity.
+
+**Sufficiency.** Suppose the two penultimate denominators
+are d and c, with cd=Q and both indices odd.
+Their penultimate fractions have determinant +1 as in
+(18.3), with integer numerators H_-,H_+. Define
+\[
+ x=M(\beta_--H_-/d)=A c,\qquad
+ y=M(\beta_+-H_+/c)=B d .
+\]
+The right expressions are positive integers.
+The first representations and d,c dividing Q imply
+x congruent to z modulo U and y congruent to z+1
+modulo U by (18.1). Since A,B>2Q and c,d<=Q,
+both x and y lie strictly below U/2. Thus y-x-1
+is divisible by U and has absolute value <U;
+it must be zero. Consequently
+x(x+1)=xy=ABcd=M. This proves the exact equivalence,
+without assuming independence of the two phase tests.
+
+For the upper-half removed prime band of Section 17.3,
+the size hypothesis A,B>2Q holds at any sufficiently large
+hypothetical Brown index: A=x/c>=x/Q and
+B=(x+1)/d> x/Q, while x/Q^2 tends to infinity since
+log Q=O(n) and log x=(1/2)n log n+O(n).
+Hence this paired criterion is a uniform necessary condition
+for every hypothetical solution at that cutoff, and an exact
+sufficient certificate for each fixed split meeting the
+explicit size hypothesis.
+
+### 18.2 Two terminal digits encode the split size
+
+At a solution under the hypotheses of Section 18.1 let
+lambda_-,lambda_+ be the last canonical quotients of the two
+phases. Since their canonical indices are odd, the preceding
+denominator is strictly smaller than the penultimate
+denominator, even when the latter equals one: for s=1 use
+q_(-1)=0, for s>=3 use strict growth after q_1.
+By the continued-fraction recurrence,
+\[
+ \lambda_-=\lfloor B/d\rfloor
+           =\lfloor (x+1)/d^2\rfloor,\qquad
+ \lambda_+=\lfloor A/c\rfloor
+           =\lfloor x/c^2\rfloor .
+\tag{18.4}
+\]
+In particular
+\[
+ \lambda_-\lambda_+\le U/Q
+       <(\lambda_-+1)(\lambda_++1),\qquad
+ \max(\lambda_-,\lambda_+)\ge\lfloor\sqrt{U/Q}\rfloor .
+\tag{18.5}
+\]
+This supplies a second pointwise necessary condition in the
+actual Wilson phase coordinates. The two large terminal digits
+cannot both be small at a Brown solution. Their product is
+controlled by the missing-factor mass, not a random-phase law.
+
+The two phases are not independent. If a_Q is the inverse
+of Q modulo U in [1,U-1] and J=(Q a_Q-1)/U, then
+\[
+ \beta_+-\beta_-\equiv a_Q/U=J/Q+1/M\pmod 1 .
+\tag{18.6}
+\]
+Here 0<=J<Q and J U congruent to -1 modulo Q (Q=1
+gives J=0). At a Brown solution (18.3) and (18.6) imply
+\[
+              H_+/c-H_-/d\equiv J/Q\pmod1 .
+\tag{18.7}
+\]
+For any given complementary unitary tail split c d=Q,
+this last congruence determines the two reduced rational
+residues H_- mod d and H_+ mod c uniquely: multiply by Q
+and use CRT. This is the tail information already in
+(16.1), not two new independent arithmetic filters.
+The genuinely missing statement is that the old phase
+fractions (18.2), tied to the factorial block products,
+cannot have the required Farey-adjacent approximants.
+
+## 19. Proof audit, limitations, and integration handoff
+
+### 19.1 What changed
+
+The odd-carry observation (13.4) is the reason for the
+improved constants. It prevents carries of absolute value 2,
+and allows a width budget of almost three instead of one.
+The largest active offset is forced to be exactly t; (13.9)
+then decides which endpoint number must be composite.
+This proof yields a strictly wider at-most-two multiplicity
+range, not a new excluded value of n.
+
+The exceptional d=3 cases were checked by algebraic boundary
+inequalities, not a search. In particular at j=14 the
+single active offset 3 can contribute the larger sum
+21F/11, which would be wrongly omitted if the difference
+bound were imposed on sums. The two exceptional magnitudes
+have no compatible difference of the required size for
+a triple. The previous examples are not recomputed.
+
+At the wider unsigned threshold, a type B triple is only
+a necessary possibility, with the explicit signs in (14.2)
+and forced terminal sum P. We neither assert realizability
+nor exclude it by an unjustified generic argument. The
+same-orientation sign condition and the loss of the maximal
+active prime in one sum are both essential.
+
+The multi-carry decoder uses the full-set D, while the
+collision proofs use the active-set D. Confusing them
+would invalidate the odd-carry conclusion. The exact
+compatibility congruence remains mandatory for every
+candidate. The phase width <3 or <2 is strict.
+
+The overlap law identifies precisely why merely adding
+nested congruences cannot supply extra independent
+information. This statement is conditional on the common
+height x<U_min for the normalized phases. Formal carry
+vectors are not counted as actual small-root vectors.
+
+In Euclidean duality, canonical CF index parity is the
+parity of s in [a_0;...;a_s], not the number s+1 of
+entries. For the old product ratio, reciprocal orientation
+changes that parity; the smaller CRT root uses even s.
+For the carry phases in (18.3) the positive determinant
+requires odd s. These are different conventions because
+the determinant is written in a different order. The
+last quotient in (17.8) is floor(x/J), not always
+floor((x+1)/J): the latter can fail when q=1.
+For the phase ratios (18.4) the odd-index hypothesis
+justifies using denominator ratios and handles s=1
+with penultimate numerator zero. The inequalities (18.5)
+are floor bounds, not asymptotic equalities.
+The paired test requires A,B>2Q and does not silently
+assume these inequalities for arbitrary old splits.
+
+All new arguments have been checked by same-author
+symbolic review. No fresh independent referee or proof
+assistant has been used in this continuation. The
+earlier internal AI reviews apply to the earlier results,
+not automatically to MP.1--7. All new claims remain
+pending independent review.
+
+### 19.2 First gap and next lemma
+
+The first missing pointwise step remains the uniform
+exclusion of the actual old phases at Brown height.
+The new exact formulation is (18.3), or the pair of
+canonical penultimate denominators in Section 18.1.
+Equivalently, for the old product ratio one can try
+to exclude penultimate products Q in (17.7).
+A sufficient quantitative next lemma is (17.11):
+uniformly bound the last Euclidean quotient for every
+proper unitary split of the product of full prime
+blocks through n/2. This would prove the earlier
+positive-power height improvement. A weaker sufficient
+target would only exclude the simultaneous odd-index
+phase condition with denominator product Q at each
+large factorial index. No such uniform estimate is
+proved; a proof only for most splits would not suffice.
+
+Neither multiplicity nor a comparison of carries at
+nested cutoffs prevents one exceptional mixed prefix.
+The structural results therefore sharpen the search
+for a proof but do not establish finiteness or a new
+finite exclusion range. No computational search has
+been substituted for this gap.
+
+### 19.3 References and scope
+
+All new lemmas are self-contained elementary arithmetic
+and continued-fraction deductions. The classical
+continued-fraction recurrences and determinant identity
+are proved in Section 17; the prime product bound uses
+the central binomial coefficient. No new external
+theorem is used. Previous verified references remain
+in Section 10. For comparison, the following repository
+sources were read at the original main base:
+
+- [R3.82--83 and their signed transfer](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/docs/research/2026-12-12-zero-runs.md),
+  Sections 3--4. Their short-lag collision theorem is
+  the baseline refined here.
+- [R3.19--24, factorial prime-prefix least roots](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/R-prime-prefix-roots.md).
+  In particular its modular-inverse target on a fixed
+  split is related to (17.2); we do not claim priority
+  for the general CRT/Bezout connection. The novel
+  statements here are the explicit last-quotient duality
+  and paired carry-phase equivalence relative to the
+  inspected manuscripts.
+- [R3 and R4 unit-shift models](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/R-unit-shift-models.md)
+  for the multiplier and prefix transport framework;
+  [A-arithmetic](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/A-arithmetic.md)
+  for the unitary partition model.
+
+The new proofs concern fixed-level modular-root fibers,
+rational CRT phases, and Euclidean quotients of finite
+integer ratios. They do not treat Pell periods, class
+groups, Wilson independence across indices, multicolumn
+cluster determinants, or distance-three quadratic
+norm obstructions. No literature priority is claimed.
+
+### 19.4 Coordination
+
+No new branch has been created. The initial live check
+confirmed main at 5cd33a380926705e083a3addbebe7515b05ac389,
+this branch at 8fdb0463cb186eb8a0a81f2259871e37d0d0be53,
+and no open pull requests or issues. The changed
+gap-three-cubic-collision and higher-intersection-determinants
+manuscripts were inspected; their scope remains distinct.
+The later pre-write check found advanced tips for those
+two branches and even-reflection-norm-descent. Their
+continuation sections and handoffs were inspected again:
+the distance-three work's continued fractions concern
+the specific two-index norm obstruction, not rational
+CRT phase gluing; the higher-intersection work concerns
+alternant quotients and multi-root rank; the reflection
+work concerns a variable-degree field. No overlapping
+reservation was found. Main remained unchanged and
+the PR/issue lists were empty at the pre-write check.
+
+The parent workspace instruction files remain unavailable
+as recorded in Section 0 of the earlier manuscript.
+Only docs/research/web-R3.83.md is modified. No merge,
+force-push, deletion, research code, Lean, experiments,
+or numerical counterexample searches. Shared indexes and
+claims.sql are left for the integrator. The new results
+remain AI proof candidates pending independent review.
+The remote tip, file comparison and commit trailers will
+be checked at delivery in the conversation handoff.
