@@ -1242,3 +1242,595 @@ disjoint from E2.12 and the Wilson branch. The base main remained
 5cd33a380926705e083a3addbebe7515b05ac389. Only the existing
 web-E2.12 manuscript is edited; no new branch is created. Final
 remote tip and changed-path verification accompany delivery.
+
+
+---
+
+## 10. Final continuation: mandatory power-free mass on both neighbors
+
+**13 December 2026; GPT-6.2 (commit identifier gpt-6.2-sol-web).**
+New written AI deductions pending independent review. No abc, GRH,
+numerical experiment, research code, or finite computational premise
+is used in Section 10. The fixed-parameter analytic mass law is already
+recorded in B8.23 (AI-reviewed, not specialist-reviewed); Section 10.1
+rederives its needed special case from the published Heath-Brown
+derivative theorem, so the new deductions do not depend on the
+unreviewed Ma preprint. We do not claim a new proof of the entire
+Brocard conjecture or priority over the polynomial-factorial literature.
+
+### 10.1. Analytic input, independently assembled
+
+Let F=n!, L=log F, e_p=v_p(F). For a fixed integer r>=2 and fixed
+0<=alpha<gamma<=1,
+\[
+\sum_{\substack{n^\alpha<p\le n^\gamma\\ e_p\equiv c\pmod r}}
+ e_p\log p=\left(\frac{\gamma-\alpha}{r}+o(1)\right)L.
+\tag{28}
+\]
+Here c is any fixed residue; n tends through all positive integers.
+For N=n!/4 (n>=4) the same conclusion holds with L=log N and
+e_p=v_p(N): the prime 2 contributes O(n) and the logarithmic
+normalization differs by log 4.
+
+This is the d=1 specialization of B8.23, and is the fixed-band
+statement of [S8, Theorem 1.1], itself corresponding to
+Berend--Harmse [S7, Conjecture 5.1]. For precision we give the
+needed independent analytic assembly. The external non-elementary
+inputs are the standard prime number theorem, Weyl's equidistribution
+criterion, and Heath-Brown's published k-th derivative theorem
+[S10, Theorem 1]. No effective rate is extracted.
+
+**Derivative consequence.** Fix positive u,c,C and a scale P tending
+to infinity. Suppose M is between constant multiples of P^u and P
+(or larger than the first and at most a constant times the second).
+On a real interval contained in [M,2M], suppose
+\[
+|g^{(k)}(x)|\asymp R M^{-k},\qquad P^c\ll R\ll P^C,
+\]
+with a fixed k>=3 chosen so that ku>C. The implied comparison
+constants are fixed. The sign is constant. Write N_0 for the number
+of integers in any subinterval. Translation of the subinterval and,
+if necessary, conjugation of the exponential sum allow [S10,
+Theorem 1] with lambda comparable to R M^{-k}. Its bound is
+\[
+\ll N_0^{1+\eta}
+\left(\lambda^{1/k(k-1)}
++N_0^{-1/k(k-1)}
++N_0^{-2/k(k-1)}\lambda^{-2/k^2(k-1)}\right).
+\]
+If N_0<=1 use the trivial estimate. Otherwise all powers of N_0
+after expansion are positive; replace N_0 by O(M). The bracket
+then becomes, after pulling out M^{1+eta},
+\[
+ (RM^{-k})^{1/k(k-1)}
+ +M^{-1/k(k-1)}+R^{-2/k^2(k-1)}.
+\]
+Each term saves a positive fixed power of P. Choose the auxiliary
+eta>0 small enough to absorb M^eta. Thus on every subinterval
+the sum is O(M P^{-sigma}) for some sigma>0 depending on the
+fixed parameters. The first derivative or a linear twist is not
+needed. Intervals containing an endpoint integer are handled by
+translation or by omitting at most one term.
+
+**Prime phases.** First assume
+1/(J+1)<alpha<gamma<1/J with J fixed. For a fixed nonzero
+integer vector (u_1,...,u_J), put
+\[
+f(x)=\frac n r\sum_{j=1}^J u_j x^{-j}.
+\]
+Let j0 be the least index of a nonzero u_j. On a dyadic interval
+(P,2P] meeting this band, put T=nP^{-j0}. Because the endpoints
+are strictly inside the band, there are fixed c0,C0>0 such that
+P^{c0} << T << P^{C0}. We prove, uniformly for any subinterval
+I of this dyadic piece,
+\[
+\sum_{p\in I}(\log p)\exp(2\pi i f(p))\ll P^{1-\sigma_0}.
+\tag{29}
+\]
+
+Use the finite Dirichlet convolution identity
+\[
+\Lambda=\Lambda_{\le V}+\mu_{\le U}*\log
+ -\mu_{\le U}*1*\Lambda_{\le V}+\mu_{>U}*1*\Lambda_{>V},
+\]
+where U=V=floor(P^{1/4}), log denotes the arithmetic function
+log x, and * is Dirichlet convolution. This identity follows
+by splitting mu and Lambda into their two truncations and using
+Lambda=mu*log and log=1*Lambda. The first term vanishes on I.
+
+For the two Type I terms, group the short factors into q<=UV
+and use the bound sum_{b|q} Lambda(b)=log q for the coefficient
+in the third term. The inner variable x lies at scale M=P/q
+at least P^{1/2}. The k-th derivative of f(qx) has magnitude
+comparable to T M^{-k}; its leading j0 term dominates, since the
+ratio of any later term to that term is O(P^{-1}) with fixed
+frequencies and fixed k. On each subinterval apply the derivative
+consequence above. Removing the log weight by partial summation
+and summing 1/q costs only fixed powers of log P. This gives a
+power-saving bound O(P^{1-sigma_1}).
+
+For the last convolution use coefficients mu(m), m>U, and
+b_l=sum_{d|l,d>V}Lambda(d)<=log l, l>V. In each nonempty dyadic
+product block, scales M,L_0 satisfy ML_0 asymp P and both
+are at least a fixed constant times P^{1/4}. Cauchy--Schwarz
+in m, followed by expansion over ordered pairs l1,l2, leads to
+unweighted sums of the phase f(ml1)-f(ml2). For a nonzero
+separation Delta=|l1-l2| the derivative magnitude on the
+intersection of the two product intervals is
+\[
+\asymp (T\Delta/L_0) M^{-k}.
+\]
+Indeed the leading reciprocal-power difference is bounded
+above and below by constant multiples of Delta L_0^{-j0-1}
+by the mean value theorem. For a later index j, its ratio
+to the leading term after differentiation is O((ML_0)^{-(j-j0)}).
+There is no loss in this comparison even when Delta=1.
+The intersection in m is an interval, so the subinterval
+version of the derivative estimate applies.
+
+There are O(L_0^2 P^{-c0/2}+L_0) diagonal or close pairs
+Delta<=L_0 P^{-c0/2}. Use the trivial O(M) bound for these.
+For the remaining pairs R=T Delta/L_0 lies between fixed
+multiples of P^{c0/2} and P^{C0}. Choose fixed k sufficiently
+large that k/5>C0, and use M>>P^{1/4}, hence M>>P^{1/5}.
+The derivative consequence gives O(M P^{-sigma_2}).
+The squared block sum is consequently at most
+\[
+\ll (ML_0\log(2P))^2
+       (P^{-c0/2}+L_0^{-1}+P^{-sigma_2}).
+\]
+After taking square roots and summing O((log P)^2) blocks we
+still have a positive power saving. Removing proper prime
+powers from the von Mangoldt sum costs O(sqrt(P)(log P)^2).
+This proves (29), with fixed parameters; no estimate with
+growing J or r is asserted.
+
+**Pass to valuation mass.** Abel summation against 1/p
+gives O(P^{-sigma_0}) on each dyadic piece. There are O(log n)
+pieces in the fixed band and P>>n^alpha, so every nonzero
+frequency sum with weights log p/p is o(1). The total weight
+is (gamma-alpha)log n+O(1), by the prime Mertens estimate.
+Thus the probability measures on the J-dimensional torus
+at the points
+\[
+(\{n/(rp)\},\ldots,\{n/(rp^J)\})
+\]
+with weights proportional to log p/p converge weakly to
+uniform measure: their nontrivial Fourier coefficients tend to
+zero. Weyl's criterion, or approximation by continuous
+functions and then trigonometric polynomials, yields convergence
+on the half-open r-adic boxes, since their boundaries have
+Lebesgue measure zero. At all inputs including boundaries,
+\[
+\lfloor n/p^j\rfloor\bmod r
+ =\lfloor r\{n/(r p^j)\}\rfloor .
+\]
+The valuation is the sum of the J floors. Exactly r^{J-1}
+of the r^J boxes have any specified sum residue. This proves
+the claimed residue fraction of reciprocal-prime weight.
+
+Uniformly for p<=n, Legendre gives
+\[
+|e_p-n/p|\le 1+n/(p(p-1)).
+\]
+Its total weighted error over ANY subset of primes is O(n),
+since theta(n)=O(n) and sum_p log p/(p(p-1)) converges.
+Stirling or the elementary integral bounds give L=n log n+O(n).
+We can therefore replace the reciprocal-prime weights by e_p log p
+with normalized error o(1). The same calculation without a residue
+condition gives total band mass ((gamma-alpha)+o(1))L, uniformly
+for fixed endpoints. For a general fixed band, discard a small
+neighborhood of 0 and fixed small neighborhoods of the finitely
+many remaining breakpoints 1/j and 1. The retained finite union
+lies strictly inside Legendre bands; the discarded total mass
+is at most its logarithmic width times L+o(L).
+First take n to infinity with this cover fixed, then let
+the discarded width tend to zero. This proves (28). □
+
+### 10.2. Mandatory residual support on each Brown neighbor
+(E2.12-W13; unconditional asymptotic; also a unitary-split theorem)
+
+Let r>=3 be fixed, put
+\[
+\beta_r=\frac{r-2}{2(r-1)},\quad
+N=n!/4,\quad e_p=v_p(N),\quad L=\log N.
+\]
+For each fixed 0<alpha<beta_r define
+\[
+c_{r,\alpha}=(1-1/r)(\beta_r-\alpha)>0.
+\]
+
+**Theorem.** For any sequence of unitary splits N=ab,
+gcd(a,b)=1, with log a/L and log b/L tending to 1/2
+(in particular, every unbounded sequence of Brown indices),
+each d in {a,b} satisfies
+\[
+\begin{aligned}
+\sum_{\substack{p\mid d,\ p>n^\alpha\\r\nmid e_p}}
+ e_p\log p&\ge(c_{r,\alpha}-o(1))L,\\
+\log\operatorname{fr}_r(d)
+ &\ge(c_{r,\alpha}-o(1))n^\alpha\log n,\\
+\#\{p\mid d:p>n^\alpha,\ r\nmid e_p\}
+ &\ge(c_{r,\alpha}/\alpha-o(1))n^\alpha .
+\end{aligned}                                                    \tag{30}
+\]
+In the last two estimates the error may depend on r, alpha
+and the convergence of the balance. For Brown indices the
+balance error is O(1/L), so the statement is uniform over
+all sufficiently large hypothetical Brown indices.
+
+**Proof.** Unitarity means v_p(d) is exactly e_p or zero.
+The total log mass of all r-divisible blocks is
+(1/r+o(1))L by (28). The total log mass of blocks with
+nonzero residue at primes p<=n^alpha is
+((1-1/r)alpha+o(1))L by the same law.
+Even giving ALL these blocks to d leaves at least
+\[
+\left(\frac12-\frac1r-(1-1/r)\alpha-o(1)\right)L
+=(c_{r,\alpha}-o(1))L
+\]
+to be contributed by nonzero residues at p>n^alpha. This
+is the first inequality. Each such prime contributes at least
+log p to the logarithm of the r-free part of d. Since
+e_p<=n/(p-1)<=n/(n^alpha-1), the second inequality follows
+by comparing the first sum with n/(n^alpha-1) times the
+logarithm of that r-free part and using L~n log n.
+Finally the function log x/(x-1) decreases for x>1:
+its derivative has numerator 1-1/x-log x<0. Thus each
+prime in the tail contributes at most
+n alpha log n/(n^alpha-1). Dividing the first inequality
+by this maximum yields the count. All bounds apply separately
+to either member. At a Brown index, b-a=1 and ab=N give
+log a, log b=L/2+O(1), as required. □
+
+Consequently for every fixed 0<epsilon<beta_r, for all
+sufficiently large hypothetical Brown indices,
+\[
+\boxed{\min(\operatorname{fr}_r(a),\operatorname{fr}_r(b))
+              \ge\exp(n^{\beta_r-\epsilon}).}                 \tag{31}
+\]
+Use alpha=beta_r-epsilon in (30); c_{r,alpha}log n tends
+to infinity. Similarly each side has at least
+n^{beta_r-epsilon} distinct nonzero-residue primes eventually
+by using alpha=beta_r-epsilon/2 for the count.
+For r=3, beta_r=1/4. No hypothetical large solution
+can have a normalized neighbor d=C x^3 with positive
+integer C<exp(n^{1/4-epsilon}), since the r-free part of C
+equals that of d and is at most C. This conclusion applies
+even when C varies with n, and to either side, not merely
+to cubes or a prescribed coefficient. For r=4 the exponent
+is 1/3; for fixed r increasing, beta_r tends to 1/2.
+The statement is not uniform in an extraction degree r
+growing with n. It says nothing for r=2, where beta_r=0.
+There is no numerical onset.
+
+The restriction is on nonzero-residue blocks, in contrast to
+B8.55--56's bounds for the total support, and on each residual
+part rather than E2.9's maximum or product. The fixed-degree
+perfect-power exclusions A8.46, A8.49 and E2.19 are special
+forms of the capacity obstruction; (30)--(31) retain moving
+coefficients and a tail of primes on each side. This is a
+necessary condition on arbitrary hypothetical Brown solutions.
+
+### 10.3. Sharpness of the exponent in the relaxed partition model
+(E2.12-W14; unconditional asymptotic)
+
+For every fixed r>=3 and fixed beta_r<gamma<1, for all large n
+there is a unitary split ab=N with
+\[
+|\log a-L/2|=O(n),\qquad
+|\log b-L/2|=O(n),\qquad
+\log\operatorname{fr}_r(a)=O_r(n^\gamma).
+\tag{32}
+\]
+There is no assertion of adjacency.
+
+**Proof.** Put all full blocks with e_p divisible by r into a.
+Their log mass is (1/r+o(1))L< L/2. The blocks with nonzero
+residue and p<=n^gamma have combined mass
+((1-1/r)gamma+o(1))L. By gamma>beta_r this more than supplies
+the deficit. Order these blocks by increasing prime and put
+successive whole blocks into a until its log first reaches L/2.
+This is an existence argument, not an executed search.
+The overshoot is at most the largest full block log weight,
+bounded by n log 2 using e_p<=n/(p-1) and the monotonicity
+in the proof of (30). Put the other blocks into b.
+The residual part of a uses only p<=n^gamma and each residue
+is at most r-1, so its logarithm is at most
+(r-1)theta(n^gamma)=O_r(n^gamma). This proves (32).
+
+In particular the relaxed model with only full factorial prime
+blocks, coprimality, and balance log d=L/2+o(L) has optimal
+power-scale exponent beta_r for the smaller log residual.
+Indeed (30) is a lower bound for every such sequence, whereas
+(32) gives a family with exponent at most any gamma>beta_r.
+This does not establish any sharpness for consecutive integers.
+The split in (32) may have log(b/a) of order n, vastly larger
+than the required log(1+1/a)=exp(-L/2+O(1)).
+The lost exact shift by one is precisely where a stronger
+Brocard argument must enter.
+
+### 10.4. Exceptional-prime cost for varying polynomial models
+(E2.12-W15; unconditional asymptotic)
+
+Fix r>=2. Along a sequence of n tending to infinity, allow
+a,b,W,V,t to depend on n. Here a/b is a nonzero reduced
+rational constant, b>0, W,V are nonzero integer polynomials
+coprime over Q[T], t is rational, and
+\[
+n!=\frac a b\, W(t)^r V(t).
+\tag{33}
+\]
+Use w=deg W, v=deg V and D=rw+v>0.
+Let H>=2 bound |a|, b, and the absolute coefficients of W,V.
+Assume that for some fixed 0<=beta<1,
+\[
+D\log(2DH)\le n^{\beta+o(1)}.                              \tag{34}
+\]
+The degrees may grow with n. The conclusion is
+\[
+\boxed{
+\frac{rw}{D}\le\frac1r+(1-1/r)\beta+o(1).
+}                                                         \tag{35}
+\]
+
+**Proof of the valuation step (exact inequality).** Write t=u/q
+in lowest terms, q>0. Put U=q^w W(u/q) and Z=q^v V(u/q),
+nonzero integers. Then
+\[
+n!=\frac{a}{b q^D}\,U^r Z .
+\]
+For W or V constant use the ordinary constant-polynomial
+resultant convention; coprimality and nonvanishing ensure
+R=|Res(W,V)| is a positive integer (if one factor is a
+nonzero constant, its appropriate power is the resultant).
+Let B=|ab|qR. For p not dividing B, the values U,Z cannot
+both be zero modulo p: q is invertible and a common root
+would force p|Res(W,V). Therefore if p|U and p does not
+divide B, e_p=v_p(n!) is exactly r v_p(U), hence r divides e_p.
+For a prime dividing B we have in all cases
+r v_p(U)<=e_p+v_p(b q^D), since a and Z are integers.
+This also accounts for exterior primes p>n. Consequently
+\[
+r\log|U|\le\log(b q^D)+
+\sum_{\substack{p\le n\\ r\mid e_p}} e_p\log p+
+\sum_{\substack{p\le n,\ p\mid B\\ r\nmid e_p}}e_p\log p .
+\tag{36}
+\]
+This inequality does not assume a fixed bad-prime set.
+
+**Uniform size estimates.** The rational root theorem applied
+to a W(T)^r V(T)-b n! shows that q divides the nonzero
+leading coefficient a lc(W)^r lc(V); in particular
+log q<=(r+2)log H. For the resultant, the Sylvester determinant
+has order w+v<=D with row Euclidean norms at most sqrt(D+1)H.
+Hadamard's inequality (including the constant-factor case) gives
+\[
+\log R\le D(\log H+\tfrac12\log(D+1)).
+\]
+Hence
+\[
+\log B=O_r(D\log(2DH)),\qquad
+\log(b q^D)=O_r(D\log(2DH)).
+\]
+The same bound implies log(b q^D)=o(log(n!)).
+In (33) the elementary polynomial upper bound
+|W(t)|<=H(w+1) max(1,|t|)^w and its analogue for V give
+\[
+\log(n!)\le D\log\max(1,|t|)
+                +O_r(\log(2DH)).
+\]
+By (34), D log(2DH)=o(log(n!)), so eventually |t|>2(D+1)H,
+uniformly in the changing polynomials. For any nonconstant
+integer polynomial f of degree k<=D and coefficient height H,
+the leading term dominates the sum of lower terms at such t:
+the latter is at most H |t|^k/(|t|-1), whereas the magnitude
+of the leading term is at least |t|^k. Thus
+\[
+\log|f(t)|=k\log|t|+O(\log(2DH)).
+\]
+The bound holds for a nonzero constant as well. Substituting
+in (33), using r fixed, yields
+\[
+\log(n!)=D\log|t|+O_r(\log(2DH)),
+\quad
+r\log|W(t)|=\frac{rw}{D}\log(n!)+O_r(\log(2DH)).
+\]
+Since |U|=q^w|W(t)|>=|W(t)|, (36) also bounds the last
+expression on the left. This direction avoids assuming that
+rational denominators are negligible individually; the full
+denominator term was already paid in (36).
+
+**Cost of the bad set.** For any fixed gamma with beta<gamma<1,
+split the last sum in (36) at Y=n^gamma. At p<=Y, discard
+the restriction p|B; by (28) the nonzero residues contribute
+((1-1/r)gamma+o(1))log(n!). At p>Y use e_p<=n/(Y-1) and
+sum_{p|B}log p<=log B. By (34) this tail is at most
+n^{1+beta-gamma+o(1)}=o(log(n!)). The first sum in (36)
+equals (1/r+o(1))log(n!). Divide by log(n!), take the
+upper limit, then let fixed gamma decrease to beta.
+This proves (35). All moving data entered only via (34);
+the analytic input always had fixed r and fixed endpoints. □
+
+For a fixed polynomial G=cW^r V with coprime factors this
+recovers the familiar degree-capacity criterion rw/D<=1/r
+for an unbounded factorial family. The fixed-polynomial
+version is already in the literature conditional on the
+valuation-mass formula [S7, Theorem 5.4(iii), p. 1759;
+S8, Theorem 6.1]. The new content is the varying-degree/
+coefficient tradeoff with quantitative allowance for moving
+exceptional primes and rational inputs. No assumption on
+real roots is needed, unlike Section 9.
+
+### 10.5. Consequences for the entire saturated Shabat approach
+(E2.12-W16; unconditional asymptotic)
+
+Let P in Q[T] have degree d>1 with all finite critical values
+in {0,1} and every finite local degree 1 or r, for fixed
+odd r>=3. The factorization into rational roots grouped by
+multiplicity can be written
+\[
+4P(T)(P(T)-1)=c W(T)^r V(T),
+\qquad W,V\in Z[T],\quad \gcd_{\mathbb Q[T]}(W,V)=1 ,
+\]
+with W,V squarefree after multiplication by rational constants.
+Take c in lowest terms and H bounding the data of this
+particular integer factorization, as in (34).
+Because all finite critical points have local degree r,
+\[
+w=(d-1)/(r-1),\qquad D=2d .
+\]
+This follows from counting the zeros of P' with multiplicity,
+each contributing r-1. It does not assume any of the real-root
+restrictions in Section 9. Inserting into (35) proves that
+any infinite family of factorial inputs whose complexity
+D log(2DH) satisfies (34) must obey
+\[
+\frac{r(d-1)}{2d(r-1)}
+ \le \frac1r+(1-1/r)\beta+o(1).
+\]
+Equivalently the asymptotic cost is
+\[
+\beta\ge
+\frac{r^2-2r+2}{2(r-1)^2}
+-\frac{r^2}{2d(r-1)^2}-o(1).                       \tag{37}
+\]
+In particular:
+
+* For each fixed nonconstant saturated model (d>1), there
+  are only finitely many factorial inputs, including rational
+  inputs. Here beta=0, while d>=r implies the right side
+  of (37) is at least beta_r>0.
+* For cubic saturated models of degree 21, even if their
+  rational coefficients vary, the lower complexity exponent
+  is 4/7. Thus no infinite sequence with
+  D log(2DH)<=n^{4/7-epsilon} is possible for fixed
+  epsilon>0. For fixed d this means log H has power-scale
+  lower exponent at least 4/7.
+* For a family with d tending to infinity, the limiting
+  necessary exponent is
+  1/2+1/(2(r-1)^2), equal to 5/8 for r=3.
+  This statement concerns the factorization height H, not
+  just a coefficient height for P without a factor bound.
+
+This concludes the factorial-specific study of the proposed
+unbounded-degree saturated-polynomial approach. Even a positive
+answer to the purely algebraic existence problem in Section 7.4
+would not supply an infinite factorial family with fixed r
+and subcritical total factorization complexity.
+It remains open whether rational saturated polynomials of
+arbitrarily high degree exist with the desired integral
+progressions; the broad necessary coefficient L_r in Section 3
+is unchanged. No claim is made that (37) holds for all
+parametrizations or provides any intrinsic lower bound on n.
+The direct Brown restriction in (31) requires no parametrization.
+
+### 10.6. Source checks, self-audit, and closing handoff
+
+**[S10]** D. R. Heath-Brown, *A New k-th Derivative Estimate for
+Exponential Sums via Vinogradov's Mean Value*, Proc. Steklov
+Inst. Math. 296 (2017), 88--103.
+Author version arXiv:1601.04493v3,
+https://arxiv.org/html/1601.04493v3 .
+Theorem 1 (p. 3 of author manuscript), and the subinterval
+transfer in Section 4 were read in the accessible text;
+publication metadata checked at
+https://ora.ox.ac.uk/objects/uuid%3A18acb1dd-6b8b-43a7-8205-2b97a6da55fb .
+The Oxford PDF theorem text was accessible, but the page-image
+request failed; the versioned HTML supplies the theorem formula.
+We use that theorem as an established input, not a reproof of
+Vinogradov's mean value theorem. The fixed-power-band prime
+sum and valuation assembly are spelled out in 10.1.
+
+**[S7/S8 recheck].** Berend--Harmse, Theorem 5.4(iii),
+printed p. 1759, was read in text and on the rendered page
+(https://scispace.com/pdf/on-polynomial-factorial-diophantine-equations-3tdp9mkzz2.pdf#page=19).
+It assumes their Conjecture 5.1. Ma's explicitly unreviewed
+arXiv:2609.37460v1, Theorems 1.1 and 6.1 and Section 5,
+were read in HTML. No result here relies solely on that draft.
+The main's B8.23 has a separate fixed-band proof; its statement,
+weight reduction and analytic method were reread.
+These are the antecedents of 10.1 and the fixed-model capacity
+bound, not sources for the new moving-set and two-neighbor
+deductions. A8.46, A8.49, E2.9, E2.19 and B8.55--60 were
+checked for scope. No claim of worldwide novelty.
+
+**Written self-audit.** The following points are essential:
+- (28) is a fixed-parameter result. Neither the bad-prime
+  cutoff gamma nor the Fourier dimension or r is allowed
+  to grow inside its limit.
+- All limits along hypothetical unbounded Brown families
+  express necessary conditions; existence is not assumed
+  as an established fact.
+- The full blocks, not only their residues, give log height.
+  Unitarity is needed in (30). Replacing a unitary divisor
+  by an arbitrary divisor would invalidate the argument.
+- The remainder exponent at each selected prime is at least
+  one, even if it is not exactly one; this is sufficient for
+  (30). The estimates give a separate lower bound on BOTH
+  residual parts, not just their product.
+- (32) constructs exact unitary partitions but does not
+  satisfy the shift by one. Its sharpness only concerns
+  the relaxed logarithmic balance model.
+- (36) counts the rational denominator, including primes
+  above n; the resultant prevents sharing only outside
+  the bad set. The varying-degree step requires the stated
+  product D log(2DH), not just log H=o(log(n!)).
+- The fixed r assumption is indispensable in the Fourier
+  approximation and in the uniform polynomial estimates.
+  The logarithmic lower complexity conclusions are about
+  the stated factorization, not an arbitrary representation
+  of a Brown root.
+- Section 10 has no new numerical cutoff. Section 9's
+  explicit cubic model exclusion has the stated GRH
+  hypothesis and optional inherited P2.1 premise only.
+  No finite computation is repeated or extended.
+- This turn has no independent referee or kernel check.
+  All new deductions are pending review. No previously
+  registered claim is upgraded, no priority is asserted.
+
+**Precisely what remains.** Equations (30)--(31) show that
+small power-free coefficients cannot carry the required
+factorial height, but (32) proves that the partition and
+mass constraints alone still permit near-balanced examples
+on the relevant scale. Neither this nor the earlier
+polynomial obstruction gives a contradiction to every
+exactly adjacent pair. A sufficient next lemma is the
+factorial-specific height bound (23), or, in the equivalent
+unitary split formulation, a lower bound on the nonzero
+gap |a-b| excluding 1 for all sufficiently large n.
+The new results impose size and residue-support conditions
+on each side of that gap but do not control the additive
+correlation between the two sides. No proof of the first
+missing implication was found. A classification would
+further need an effective onset and finite-prefix coverage.
+
+**Closeout inventory.** Sections 2--5 give the improved
+odd-degree necessary coefficient and the fixed-prime
+construction obstruction (W1--W6); Section 6 is a reproof
+of the conditional abc comparison (W7); Section 9 gives
+the Galois obstruction, conditional varying-model bound
+and cubic cutoff, and real-tree composition barrier
+(W8--W12). Section 10 gives the direct two-neighbor
+residual support bound (W13), sharpness in the relaxed
+partition problem (W14), moving polynomial factorization
+capacity (W15), and the saturated-model corollaries (W16).
+The coefficient endpoint and unbounded-degree algebraic
+existence question remain open. The full conjecture remains
+open. This closes the investigation on its reserved topic,
+without asserting a solution that has not been proved.
+
+**Coordination.** At entry, live main and all branch tips
+were checked against the preceding verified state. Before
+the closing write, the A6.109 branch had advanced to
+4465ee96332035b334ba238571b9182064fa724e (continued-fraction
+period bound), and the Wilson branch to
+b343e9abaa7a11ac0b895a21a161ffdc16cebe3b (Wilson gap and
+integer rank reduction). Their commit scope and changed
+paths were inspected; neither overlaps this manuscript's
+power-free residual mass and polynomial-factorial height
+question. The main base remains
+5cd33a380926705e083a3addbebe7515b05ac389.
+Only docs/research/web-E2.12.md is modified; no new branch,
+shared registry, main edit, merge, deletion or force push.
+Final remote verification accompanies the handoff.
