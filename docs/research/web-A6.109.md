@@ -1,34 +1,717 @@
-# A6.109: continued-fraction cycles and the period of a Brown index
+# A6.109: rational return rigidity and periods of Brown indices
 
-**Reservation and initial research plan. AI mathematical work pending review.**
-Author/model: gpt-6-pro-web. Date: 13 December 2026.
+**AI mathematical deductions, pending review.** Author/model: gpt-6-pro-web.
+Date: 13 December 2026. Pure written mathematics; no human review, formal
+verification, research code, numerical experiments or counterexample searches.
+The Brocard--Ramanujan conjecture remains open. No additional index or finite
+interval is excluded here.
 
-## Question, method and scope
+## Reservation and scope
 
-- Primary claim: A6.109 (period floors for a new Brown index), with its cycle inequality A6.108.
+- Primary claim: **A6.109**, improving the period estimate supported by A6.108.
 - Branch: research/web-A6.109.
-- Sole edited path: docs/research/web-A6.109.md.
+- Sole edited file: docs/research/web-A6.109.md.
 - Base: live main at 5cd33a380926705e083a3addbebe7515b05ac389.
-- Question: Can the reduced continued-fraction cycle inequalities improve the loss E <= ell/9 + O(1), and hence the necessary lower bound on the period of sqrt(sf(n!)) at a hypothetical further Brown index?
-- Method: retain the exact denominator recurrences at repeated visits to P=floor(sqrt(D)), study consecutive gaps of length three and reflection of the least period, and compare the resulting unit-height bounds with factorial growth. Seek a structural obstruction rather than a numerical scan.
-- Scope: pure mathematics and verified literature only. No Lean, research code, numerical experiments or counterexample searches. All results, if obtained, will carry their hypotheses, proofs, first gap and next lemma. No claim of a proof of the full Brocard conjecture or of literature priority is made.
+- Reservation: [97bb7603e607c42fde0f4370bd15878bb408dae6](https://github.com/glorpware/brocard-problem/commit/97bb7603e607c42fde0f4370bd15878bb408dae6).
 
-## Starting point
+**Question.** Can exact arithmetic in a reduced continued-fraction cycle
+improve the loss \(\ell/9+O(1)\) in the existing unit-height inequality, and
+therefore strengthen a necessary condition on a further Brown index?
 
-Write n!=D s^2 with D>1 squarefree. At a Brown index write m+sqrt(n!)=eta^h, where eta is the least totally positive maximal-order unit. Let ell be the ordinary continued-fraction period of sqrt(D). The existing manuscript docs/research/2026-12-12-period-and-support.md, Section 1, proves a bound through a reduced cycle x_i=(P_i+sqrt(D))/Q_i:
+**Method.** Retain denominator recurrences at visits to the largest
+numerator. For three-step returns, separation of rationals with bounded
+denominators forces a common parameter. Their return maps cannot occur
+consecutively in a long least period. Charge the remaining gaps to the unit
+product, then compare its height with factorial growth.
 
-Lambda^2 < 16^t (2sqrt(D))^(ell+E),
+Ordinary abc is a standing project hypothesis but is **not used here**.
+No announcement, GRH or Brocard finite-search result is used. The final
+unrestricted Brown-index asymptotic uses existing A6.94: the maximal-order
+exponent is eventually at most two. The continued-fraction theorem itself
+is proved without that dependency.
 
-where t counts visits P_i=floor(sqrt(D)) and E <= ell/9+O(1). Together with eventual h<=2, this gives ell >= (9/(10 log 2)-o(1)) log n. The combinatorial loss is largest when gaps of length three predominate. The present reservation asks whether their exact arithmetic is compatible with that extremum.
+## 1. Results and limits
 
-The first gap is a uniform improvement of the cycle inequality; no such improvement is asserted in this reservation. A useful next lemma would bound the combined contribution of consecutive length-three return gaps more sharply than multiplying the independent boundary estimates.
+All logarithms are natural. For a nonsquare integer \(D>1\), put
+\[
+a=\lfloor\sqrt D\rfloor,\qquad r=D-a^2,\qquad U=2\sqrt D.
+\]
+Let \(\ell\) be the ordinary simple continued-fraction period of \(\sqrt D\).
+Starting with \(x_0=a+\sqrt D\), let \(x_i\) be its reduced complete quotients
+and set \(\Lambda=\prod_{i=0}^{\ell-1}x_i\).
 
-## Hypotheses and evidence policy
+### Theorem 1: an explicit cycle-height inequality
 
-Ordinary abc is a standing project hypothesis but is not needed for the initial continued-fraction question. Any deduction using abc, an announced theorem, a finite classification, or an existing nontrivial project result will identify it explicitly. Existing AI deductions are not silently upgraded to published or human-reviewed theorems.
+For every nonsquare integer \(D>1\),
+\[
+\boxed{\Lambda^2<
+2^{716\ell+7}U^{(277/250)\ell+6}.}                 \tag{1}
+\]
+When \(a\ge2^{800}\), the smaller constant
+\[
+\boxed{\Lambda^2<
+2^{4\ell+7}U^{(277/250)\ell+6}}                   \tag{2}
+\]
+suffices. The large elementary constants make all quantifiers explicit;
+they are not optimized. The essential improvement is
+\(277/250<10/9\), the coefficient of \(\ell\log U\).
 
-## Coordination
+At a Brown index \(n\ge7\), write
+\[
+F=n!=Ds^2,\qquad m+\sqrt F=\eta^h,
+\]
+where \(D>1\) is squarefree and \(\eta>1\) is the least totally positive
+unit in the maximal order of \(\mathbb Q(\sqrt D)\). The ordinary period
+\(\ell\) is even. Theorem 1 gives the exact necessary inequality
+\[
+\boxed{\ell>
+\frac{h^{-1}\log(4F)-6\log U-7\log2}
+{(277/250)\log U+716\log2}.}                     \tag{3}
+\]
+Replace \(716\) by \(4\) if \(a\ge2^{800}\). A negative right side simply
+gives a vacuous bound; no positivity condition is concealed.
 
-Read AGENTS.md, README.md, ai/DIGEST.md and ai/P.md from live main. The referenced local ~/workspace/AGENTS.md and ~/workspace/rules/mathematics.md, and their /workspace counterparts, were absent. User instructions on pure mathematics and editing only this manuscript govern this run.
+### Corollary 2: improvement of A6.109
 
-Inspected every live research branch by comparison with main. Eight PRO branches have zero commits ahead and are incorporated into main. The active web-E2.12 manuscript concerns odd power-free heights and Shabat polynomials; the Wilson smooth-density branch reserves Wilson independence/density. Both are outside this scope. Open pull requests and open issues were empty. A fresh branch listing and main tree inspection showed this branch and manuscript absent immediately before creation. The reservation will be committed and pushed immediately, followed by a collision recheck.
+For each fixed positive integer \(h\), along Brown indices with that
+maximal-order exponent and \(n\) tending to infinity,
+\[
+\ell\ge
+\left(\frac{500}{277h\log2}-o(1)\right)\log n.     \tag{4}
+\]
+Using the existing eventual \(h\in\{1,2\}\) conclusion of **A6.94**,
+\[
+\boxed{\ell\ge
+\left(\frac{250}{277\log2}-o(1)\right)\log n}      \tag{5}
+\]
+along any unbounded sequence of Brown indices. This quantifies over such
+sequences if they exist; it does not assert their existence. Compared
+with A6.109, the leading coefficient increases by the factor
+\[
+\frac{2500}{2493}=1+\frac7{2493}.
+\]
+
+This is a modest quantitative improvement with a structural explanation.
+It does not improve the existing finite floors \(52,26\), prove finiteness,
+or classify the Brown indices. It requires longer periods but supplies no
+incompatible upper bound for the factorial fields.
+
+### Local result labels
+
+These labels are local; the shared claims database is unchanged.
+
+| Label | Result | Evidence / dependencies |
+|---|---|---|
+| A6.109-W1 | Three-step return equations and rational-parameter rigidity | Elementary proof; AI pending review |
+| A6.109-W2 | No adjacent tame three-step gaps in a long least period | Elementary proof; AI pending review |
+| A6.109-W3 | Additional product charge and loss at most \(27\ell/250+4\) | Elementary proof; AI pending review |
+| A6.109-W4 | Explicit cycle inequalities (1)--(2) | W1--W3 and reproof of A6.108's boundary argument |
+| A6.109-W5 | Brown inequalities (3)--(5) | (3)--(4) use Erdős's prime interval theorem; (5) also uses existing A6.94 |
+| A6.109-W6 | Residual-divisor refinement, including prime \(r\) | Elementary proof in Section 8; its asymptotic uses A6.94 |
+
+## 2. The reduced cycle and its product
+
+The standard conventions appear in [S1, pp. 482--485]. The needed facts
+are proved here to avoid ambiguity between the ordinary period, its
+norm-one double, and maximal-order units.
+
+Write
+\[
+x_i=\frac{P_i+\sqrt D}{Q_i},\quad d_i=\lfloor x_i\rfloor,
+\quad P_0=a,\quad Q_0=1.
+\]
+Rationalization gives
+\[
+P_{i+1}=d_iQ_i-P_i,\qquad
+Q_iQ_{i+1}=D-P_{i+1}^2.                          \tag{6}
+\]
+The conditions \(x_i>1\) and \(-1<x_i'<0\), with prime denoting quadratic
+conjugation, hold initially and are preserved by
+\(x_{i+1}=1/(x_i-d_i)\). They imply
+\[
+0<P_i<\sqrt D,\qquad
+\sqrt D-P_i<Q_i<\sqrt D+P_i.
+\]
+The recurrences preserve integral \(P_i,Q_i\): reduce \(P_{i+1}^2\)
+modulo \(Q_i\) for the new divisibility. There are finitely many reduced
+pairs. A reduced successor \(y\) has the unique reduced predecessor
+\(d+1/y\), where \(d=\lfloor-1/y'\rfloor\); hence there is no preperiod.
+After the first step this is also the continued fraction of \(\sqrt D\).
+Its least cycle length is therefore the ordinary period \(\ell\).
+
+The matrices
+\[
+M_i=\begin{pmatrix}d_i&1\\1&0\end{pmatrix}
+\]
+satisfy \(M_i(x_{i+1},1)^T=x_{i+1}(x_i,1)^T\). Their period product
+has eigenvalue \(\Lambda\) at \((x_0,1)^T\). Its bottom row shows
+\(\Lambda\in\mathbb Z[\sqrt D]\). Conjugation and the determinant give
+\[
+N(\Lambda)=(-1)^\ell.                            \tag{7}
+\]
+Multiplying (6) cyclically also gives
+\[
+\Lambda^2=
+\prod_i\frac{\sqrt D+P_i}{\sqrt D-P_i}.            \tag{8}
+\]
+Since \(x_i<U\), we always have \(\Lambda^2<U^{2\ell}\).
+
+Put
+\[
+s_i=a-P_i,\qquad t=\#\{i:P_i=a\},\qquad
+H=\prod_{s_i>0}s_i.
+\]
+Call a position with \(P_i=a\) a **visit**. There is at least one.
+All incoming and outgoing denominators at visits divide \(r\).
+At a nonvisit \(1\le s_i\le a-1\). Its factor in (8) is less than
+\(U/s_i\); a visit's factor is less than \(U^2/r\). Thus, with
+\(Z=(U/r)^t/H\),
+\[
+\Lambda^2<U^\ell Z,\qquad Z\le(U/r)^t.            \tag{9}
+\]
+
+### Reflection and adjacent visits
+
+The involution \(R(x)=-1/x'\) reverses the reduced cycle:
+\(R(x_0)=x_1\) and
+\(R(x_{i+1})=d_i+1/R(x_i)\), the unique reduced predecessor of \(R(x_i)\).
+Hence \(R(x_i)=x_{1-i}\), with indices modulo \(\ell\).
+If \(P_i=P_{i+1}\), then
+\[
+R(x_{i+1})=(P_{i+1}+\sqrt D)/Q_i=x_i.
+\]
+Thus \(x_i=x_{-i}\), and least periodicity forces \(2i=0\bmod\ell\).
+There are at most two such positions.
+
+Let \(J,M,G\) count cyclic gaps between visits of length one, two, and
+at least three. Let \(T_4\) count gaps of length at least four. Then
+\[
+J\le2,\quad t=J+M+G,\quad
+\ell\ge J+2M+3G+T_4,\quad t\le\ell/2+1.           \tag{10}
+\]
+
+## 3. The boundary estimate and its unspent factors
+
+This reproves A6.108's boundary argument [R1], retaining information
+needed below.
+
+A gap from visit \(i\) to visit \(i+g\) has boundary denominators
+\(Q_i,Q_{i+g-1}\). Their product over all gaps is \(r^t\), because
+\(Q_{i-1}Q_i=r\) at each visit. Repetition for \(g=1\) is intentional.
+For \(g=2\) the boundary product is
+\[
+D-P_{i+1}^2=r+s_{i+1}(2a-s_{i+1})\ge2a.          \tag{11}
+\]
+For \(g\ge3\), put \(s=s_{i+1},v=s_{i+2},q=Q_i,w=Q_{i+1}\). Then
+\[
+qw=r+s(2a-s),\quad
+w\mid2a-s-v,\quad w\mid r+sv.
+\]
+Both divisible quantities are positive. It follows that
+\[
+a<q(r/s+v)\le q(r+\sqrt a)\sqrt v.               \tag{12}
+\]
+Indeed \(w\le r+sv\) and \(qw/s=r/s+2a-s>a\); also \(s,v\ge1\)
+and \(v<a\) give the second inequality. Apply this backwards at the
+other end of the gap to obtain
+\[
+Q_iQ_{i+g-1}\sqrt{s_{i+2}s_{i+g-2}}
+>\left(\frac a{r+\sqrt a}\right)^2.              \tag{13}
+\]
+For \(g=4\) the deficits coincide, with total exponent one.
+Otherwise they are distinct. Interiors of different gaps are disjoint.
+Multiplication, bounding unspent positive integer factors of \(H\)
+below by one, proves
+\[
+r^tH\ge(2a)^M
+\left(\frac a{r+\sqrt a}\right)^{2G}.             \tag{14}
+\]
+For a three-step gap, the full contribution to \(H\) is \(sv\),
+whereas (13) uses only \(\sqrt{sv}\). This spare factor is essential.
+
+Using \(U<4a\), (14) gives
+\[
+\begin{array}{ll}
+r\le\sqrt a:&Z\le16^tU^J,\\[1mm]
+r\ge\sqrt a:&Z\le64^tU^{J-G}r^{2G}.
+\end{array}                                                       \tag{15}
+\]
+More precisely, the two constants before these simplifications are
+\(2^M16^G\) and \(2^{M+6G}\). They follow by using respectively
+\(r+\sqrt a\le2\sqrt a\) and \(r+\sqrt a\le2r\) in (14).
+
+## 4. Exact three-step returns
+
+Consider the numerator sequence
+\[
+a,\quad a-s,\quad a-v,\quad a,\qquad 1\le s,v<a,
+\]
+with three consecutive denominators \(q,w,u\); the final visit has
+denominator \(r/u\). The positive integers
+\[
+A=\frac{2a-s-v}{w},\qquad k=\frac{r+sv}{w}         \tag{16}
+\]
+are integral by the digit recurrence and Section 3's divisibility.
+Substitution gives
+\[
+\boxed{q=As+k,\qquad u=Av+k,\qquad q,u\mid r.}    \tag{17}
+\]
+
+### Lemma 4.1: rational-parameter rigidity
+
+Fix \(S,K\ge1\). Call a three-step gap **tame** if \(s,v\le S\) and
+\(k\le K\). If
+\[
+K^2\left(\frac{2aS^2}{r^2}+\frac{2S}{r}\right)<1, \tag{18}
+\]
+all tame gaps have the same rational number
+\[
+\alpha=\frac Ak=\frac{2a-s-v}{r+sv}.              \tag{19}
+\]
+If also \(\alpha>2S\), they share one unordered pair \(\{s,v\}\).
+
+**Proof.** We have
+\[
+0<\frac{2a}{r}-\alpha
+=\frac{2asv+r(s+v)}{r(r+sv)}
+\le\frac{2aS^2}{r^2}+\frac{2S}{r}.
+\]
+The reduced denominator of \(A/k\) is at most \(K\). Distinct rationals
+with positive denominators at most \(K\) differ by at least \(1/K^2\),
+by cross multiplication. They cannot both lie in this shorter common
+interval. This is elementary Farey-fraction separation; no distribution
+result is used.
+
+Equality of \(\alpha\) gives equality of \(\alpha sv+s+v\). A nonzero
+integer difference between products has magnitude at least one, while
+the difference of sums has magnitude less than \(2S\). The products and
+then the sums therefore agree. The unordered roots of the same quadratic
+coincide. QED.
+
+### Lemma 4.2: no adjacent tame gaps
+
+Suppose \(\ell>6\), (18) holds, and the common parameter satisfies
+\[
+\alpha>2S,\qquad r<\alpha^3/S.                    \tag{20}
+\]
+No two tame gaps are adjacent in the cyclic list of visit gaps.
+
+**Proof.** Write \(\alpha=b/c\) in lowest terms and put
+\(V=bs+c,\ W=bv+c\). For an oriented tame gap, (17) says
+\(q=dV,\ u=dW\) with an integer \(d\ge1\).
+
+If the next tame gap has the same orientation, its multiplier \(d'\)
+satisfies \(r=dd'VW\). After these two gaps the denominator is
+\(r/(d'W)=dV=q\), and the numerator is again \(a\). The state repeats
+after six steps, contradicting the least period exceeding six.
+
+If the next orientation is reversed, then \(r=dd'W^2\).
+Thus \(W^2\mid r\), while \(q=dV\mid r\) gives \(V\mid r\).
+If \(s=v\), there was only the first orientation, already excluded.
+Otherwise \(g=\gcd(V,W)\) divides \(s-v\), since \(\gcd(b,c)=1\);
+also \(\gcd(V,W^2)\le g^2\). Hence
+\[
+r\ge\operatorname{lcm}(V,W^2)
+\ge\frac{VW^2}{(s-v)^2}
+>b^3\frac{sv^2}{(s-v)^2}\ge\frac{\alpha^3}{S}.     \tag{21}
+\]
+For the final estimate, if \(s>v\) the middle ratio is at least
+\(v^2/s\ge1/S\); if \(v>s\), it is at least \(s\ge1\ge1/S\).
+Moreover \(b=\alpha c\ge\alpha\). This contradicts (20). QED.
+
+The same-orientation return is a fractional-linear involution of the
+outgoing denominator. The opposite orientation forces a square divisor
+of \(r\). These exact facts prevent repetition that the separate
+boundary estimates would permit.
+
+## 5. Additional charge in the middle residual range
+
+Assume
+\[
+a\ge2^{800},\qquad a^{33/50}\le r\le a^{43/60},
+\qquad S=a^{1/8},\quad K=a^{1/32}.                \tag{22}
+\]
+The hypotheses of Lemmas 4.1--4.2 hold. Indeed,
+\[
+K^2\left(\frac{2aS^2}{r^2}+\frac{2S}{r}\right)
+\le2a^{-3/400}+2a^{-189/400}<1.                   \tag{23}
+\]
+For a tame gap, \(2S\le a\) and \(S^2\le\sqrt a\le r\), so
+\[
+\alpha\ge\frac a{r+\sqrt a}\ge\frac a{2r}.
+\]
+This exceeds \(2S\) because \(a^{19/120}>4\), and
+\[
+\frac{\alpha^3}{Sr}\ge
+\frac18a^{3-4(43/60)-1/8}
+=\frac18a^{1/120}>1.                             \tag{24}
+\]
+The threshold is intentionally generous: the first term of (23) is at
+most \(2/64\), and \(800/120>3\) proves (24).
+If there are no tame gaps, the conclusions about their count hold directly.
+
+Let \(B\) count the **non-tame three-step gaps**. For \(\ell>6\), tame
+gaps form an independent set in the cyclic list of all \(t\) gaps, so
+there are at most \(t/2\) of them. There are \(G-T_4\) three-step gaps,
+giving
+\[
+B\ge\max\left(0,\frac{G-M-J}{2}-T_4\right).       \tag{25}
+\]
+
+### Every non-tame three-step gap adds \(a^{1/16}\)
+
+If \(s>S\) or \(v>S\), the spare factor \(\sqrt{sv}\) after (13)
+exceeds \(S^{1/2}=a^{1/16}\).
+
+Otherwise \(s,v\le S\) but \(k>K\). By (17) and (19),
+\[
+qusv\ge A^2(sv)^2
+=k^2\alpha^2(sv)^2
+>a^{1/16}\left(\frac a{r+\sqrt a}\right)^2.       \tag{26}
+\]
+Here \(\alpha\ge a/(r+\sqrt a)\) uses only the small deficits, not
+the bound on \(k\), so it remains valid in this non-tame case.
+
+Charged interior positions belong to disjoint gaps. Thus (14) strengthens to
+\[
+\boxed{r^tH\ge(2a)^M
+\left(\frac a{r+\sqrt a}\right)^{2G}a^{B/16}.}    \tag{27}
+\]
+Set \(\kappa=1/16\), \(\rho=\log r/\log U\). Using \(r\ge\sqrt a\),
+\(U<4a\), and \(B\le t\), we get
+\[
+Z\le2^{M+6G+2\kappa B}
+ U^{J+(2\rho-1)G-\kappa B}
+\le128^tU^{J+(2\rho-1)G-\kappa B}.               \tag{28}
+\]
+Take a weighted geometric mean of this and (9), putting weights
+\(t/(t+2G)\) on (28) and \(2G/(t+2G)\) on (9). The powers of \(\rho\)
+cancel:
+\[
+Z\le128^tU^E,\qquad
+E=\frac{t(J+G-\kappa B)}{t+2G}.                  \tag{29}
+\]
+If \(G=0\), this simply gives \(E=J\).
+
+## 6. The global combinatorial inequality
+
+In the middle range, for \(\ell>6\), we prove
+\[
+E\le\frac{27}{250}\ell+4.                        \tag{30}
+\]
+First set aside \(J\), put \(t_0=M+G\), and define
+\[
+B_0=\max(0,(G-M)/2-T_4),\qquad
+E_0=\frac{t_0(G-\kappa B_0)}{t_0+2G}.
+\]
+For \(G>0\), set \(x=M/G,\ y=T_4/G\). Then, writing \(z_+=\max(z,0)\),
+\[
+\frac{E_0}{2M+3G+T_4}
+=\frac{(x+1)[1-(1-x-2y)_+/32]}
+       {(x+3)(2x+3+y)}.                         \tag{31}
+\]
+When \(1-x-2y>0\), the derivative in \(y\) has the sign of \(3x-25\),
+which is negative since \(x<1\). Outside this region the numerator is
+constant and the denominator increases. Hence \(y=0\) maximizes (31).
+
+For \(0\le x\le1\), comparison with \(27/250\) is exactly
+\[
+1478x^2-224x+26
+=(38x-3)^2+34x^2+4x+17>0.                        \tag{32}
+\]
+For \(x\ge1\), the expression is at most \(1/10\), since
+\((2x+1)(x-1)\ge0\). Therefore
+\[
+E_0\le\frac{27}{250}(2M+3G+T_4).                 \tag{33}
+\]
+
+To restore \(J\), (25) gives \(B\ge B_0-J/2\). Put
+\(Q=G-\kappa B_0\), so \(0\le Q\le G\). The function
+\(f(z)=z/(z+2G)\) has \(Qf'(z)\le1/2\) for \(z\ge0\). Consequently
+\[
+E\le f(t_0+J)Q+(1+\kappa/2)J
+\le E_0+(3/2+\kappa/2)J
+\le E_0+4.
+\]
+Together with (10), this proves (30). If \(G=0\), use \(E=J\le2\)
+separately.
+
+Since \(t\le\ell/2+1\), (9), (29), and (30) give
+\[
+\Lambda^2<2^{4\ell+7}U^{(277/250)\ell+4}          \tag{34}
+\]
+in the middle range for \(\ell>6\).
+
+## 7. Exterior ranges and the universal theorem
+
+Outside the middle range, the old boundary estimates already beat the
+new coefficient.
+
+### Small residual
+
+For \(r\le\sqrt a\), (15) gives only the bounded exponent \(J\).
+For \(\sqrt a<r<a^{33/50}\), we have \(\rho<33/50\), and (15) gives
+\[
+Z\le64^tU^{J+(8/75)\ell}.                        \tag{35}
+\]
+If \(2\rho-1\ge0\), use \(G\le\ell/3\); otherwise replace its
+contribution by zero. Since \(8/75<27/250\), this fits (2).
+
+### Large residual
+
+If \(r>a^{43/60}\) and \(a\ge2^{800}\), then \(U<4a\) implies
+\[
+\rho>\frac{43}{60}\frac{800}{802}>\frac57.
+\]
+Also \(\rho<1\), because \(r\le2a<U\). Combining (9) and (15), and
+setting aside a contribution at most \(J\), reduces the excess
+exponent per \(2M+3G\) to
+\[
+\max_{x\ge0}
+\frac{\min((1-\rho)(x+1),\,2\rho-1)}{2x+3}
+=\frac{(2\rho-1)(1-\rho)}{3\rho-1}.              \tag{36}
+\]
+The increasing and decreasing branches meet at
+\(x=(3\rho-2)/(1-\rho)\ge0\), proving the equality.
+The derivative of the right side has the sign of \(2\rho(2-3\rho)\).
+Its value is therefore at most \(3/28\), its value at \(5/7\).
+Since \(3/28<27/250\), (2) follows in this range too.
+For \(G=0\), use the second bound of (15) directly.
+
+### Short periods and bounded \(a\)
+
+For \(\ell\le6\), the elementary \(\Lambda^2<U^{2\ell}\) implies (2),
+since \(2\ell<(277/250)\ell+6\).
+For \(a<2^{800}\), we have \(U<2^{802}\), and
+\(802(223/250)<716\) gives
+\[
+\Lambda^2<U^{2\ell}
+<2^{716\ell}U^{(277/250)\ell+6}.
+\]
+This proves (1)--(2) for every nonsquare integer \(D>1\).
+No enumeration of fields or continued fractions is used.
+
+## 8. Transfer to factorials and a divisor-sensitive refinement
+
+### Why the Brown period is even
+
+Erdős [S2, Section 15, p. 491] gives a prime \(p\equiv3\pmod4\) in
+\((n/2,n]\) for every integer \(n\ge7\). Its factorial valuation is one,
+so \(p\mid D\). A maximal-order unit of norm minus one would give
+integers \(X,Y\) with \(X^2-DY^2=-4\). Modulo \(p\), this would make
+minus one a square, impossible. Thus no such unit exists.
+In particular (7) makes \(\ell\) even and \(\Lambda\) totally positive.
+
+The maximal-order generator satisfies \(\eta\le\Lambda\); equality is
+neither needed nor asserted. Now
+\[
+4F<(m+\sqrt F)^2=\eta^{2h}\le\Lambda^{2h},
+\]
+so Theorem 1 proves (3).
+
+### Factorial growth
+
+Let \(q=\lfloor n/2\rfloor\). The integer
+\[
+C_n=\frac{n!}{(q!)^2}
+\]
+has squarefree part \(D\). For even \(n\), it is a central binomial
+coefficient; for odd \(n\), it is \(n\) times that coefficient at \(n-1\).
+The sum of a binomial row is a power of two, so
+\[
+4D\le n2^{n+1}\quad(n\ge7),\qquad
+\log U\le\tfrac12(n\log2+\log(2n)).               \tag{37}
+\]
+Integration of the increasing function \(\log x\) gives
+\[
+\log(n!)>n(\log n-1).                            \tag{38}
+\]
+For fixed \(h\), the numerator of (3) is at least
+\(h^{-1}n\log n-O_h(n)\), and its denominator is at most
+\((277/500)n\log2+O(\log n)\). This proves (4).
+Uniformity over \(h=1,2\) and existing A6.94 prove (5).
+
+No asymptotic formula or new lower bound for \(D\) is assumed.
+The upper bound (37) is sufficient. A6.94 is an existing independently
+AI-reviewed project deduction. Its substantial factorial prime-block
+argument is not re-proved here and is not represented as newly verified
+or externally published by this manuscript.
+
+### Few divisors in the residual \(r\)
+
+Distinct visits have distinct pairs \((a,Q_i)\), with \(Q_i\mid r\);
+hence \(t\le\tau(r)\), where \(\tau\) counts positive divisors.
+Equation (9) gives
+\[
+\Lambda^2<U^\ell(U/r)^{\tau(r)}.
+\]
+Every Brown index \(n\ge7\) therefore satisfies the exact refinement
+\[
+\boxed{\ell>
+\frac{\log(4F)}{h\log U}
+-\tau(r)\left(1-\frac{\log r}{\log U}\right).}    \tag{39}
+\]
+If \(r\) is prime, both divisors occur: the first states are
+\((a,1)\) and \((a,r)\). Thus \(t=2\), exactly.
+
+Using A6.94 again, along any unbounded Brown sequence satisfying
+\(\tau(r)=o(\log n)\), (37)--(39) yield
+\[
+\ell\ge(1/\log2-o(1))\log n.                     \tag{40}
+\]
+This includes a sequence on which \(r\) has a bounded number of
+divisors. The residual property is an explicit additional assumption;
+it is not proved for all Brown indices. No particular residual is
+asserted to be prime.
+
+## 9. First remaining gaps and next lemmas
+
+### Improving the cycle theorem
+
+The proof prevents adjacent tame three-step gaps. It still permits
+alternating tame and non-tame gaps and discards most exact equations
+for the latter. Inequality (32) has slack; \(27/250\) is not claimed
+optimal even within this relaxation.
+
+A concrete next lemma would strengthen (25):
+
+> In the middle range (22), prove that absolute constants
+> \(\epsilon>0,C>0\) exist with
+> \[
+> B\ge (G-M-J)/2-T_4+\epsilon G-C,
+> \]
+> or prove an equivalent additional product charge by retaining the
+> transitions across intervening non-tame gaps.
+
+This is **not proved here**. The inequality is substantive only when
+its right side is positive. The exact recurrence (17) identifies the
+information to retain in an attempted proof.
+
+A stronger, more distant target is an absolute \(C\) such that
+\[
+\log\Lambda^2\le
+\ell\log(2\sqrt D)+C\ell+C\log(2\sqrt D).          \tag{41}
+\]
+It would give the leading Brown-period coefficient \(1/\log2\)
+using A6.94. Neither (41) nor its failure is established here.
+Even (41) would remain a necessary period restriction.
+
+### The gap toward Brocard
+
+The first missing step is an incompatible **upper** bound for periods
+of these factorial squarefree kernels, or another obstruction that
+excludes all their possible long cycles.
+
+For example, set \(c_*=250/(277\log2)\). A sufficient next lemma for
+finiteness is
+\[
+\exists\epsilon,N>0\ \forall n\ge N,\quad
+n\text{ Brown}\Longrightarrow
+\ell(\sqrt{\operatorname{sf}(n!)})
+\le(c_*-\epsilon)\log n.                         \tag{42}
+\]
+Combined with (5), this would contradict every sufficiently large
+Brown index. It is a precisely quantified missing lemma, not a
+prediction or a proved bound; no argument for it is supplied.
+Classification would additionally require effective constants and
+an initial range reaching the resulting cutoff.
+
+Ordinary abc already gives conditional finiteness in the project.
+The present unconditional cycle theorem does not remove that
+hypothesis or provide the missing classification.
+
+## 10. Proof audit, sources and coordination
+
+### Audit record
+
+Three delegated mathematical agents checked the return equations,
+rational separation, both orientations, additional charge, scalar
+optimization and exterior ranges. The root independently reconstructed
+the argument, supplied the deliberately loose explicit constants
+(1)--(2), and checked the factorial transfer. A final review of the
+complete manuscript is recorded in the delivery commit.
+These are AI checks only; all new results remain pending review.
+
+The following distinctions were retained:
+
+1. Adjacency refers to the **visit-gap cycle**, not arbitrary occurrences.
+2. Six-step closure contradicts a **least** period greater than six;
+   short periods are handled separately.
+3. Equal deficits cannot use the gcd estimate involving \(s-v\).
+   They use same-orientation closure.
+4. The reduced denominator of the rational parameter is at most \(K\).
+   There is no distribution or probabilistic premise.
+5. The small-deficit bound on \(\alpha\) remains valid when \(k>K\).
+6. Only the unrestricted Brown asymptotic uses A6.94; the standalone
+   cycle theorem and exact necessary inequality are separate.
+7. Bounded \(D\) is absorbed by an explicit constant, without a new
+   factorial squarefree-kernel growth premise.
+8. No new finite period floor or excluded Brown range is asserted.
+
+### Verified primary sources
+
+**[S1]** A. J. van der Poorten, *Quadratic irrational integers with
+partly prescribed continued fraction expansion*, Publ. Math. Debrecen
+65(3--4) (2004), 481--496.
+[Journal PDF](https://publi.math.unideb.hu/paper/990/download/10_5486_PMD_2004_3260.pdf).
+The root read pp. 482--485, including equations (2)--(4),
+complete-quotient conventions and conjugation symmetry.
+The facts needed here are also proved in Section 2.
+The new constant and return obstruction are not attributed to that paper.
+
+**[S2]** P. Erdős, *Über die Primzahlen gewisser arithmetischer Reihen*,
+Mathematische Zeitschrift 39 (1935), 473--491.
+[Primary scan](https://www.renyi.hu/~p_erdos/1935-10.pdf).
+Section 15, p. 491, states the \(3\bmod4\) prime interval from real
+lower endpoint \(3.5\); the root checked extracted text and page image.
+Apply it at \(n/2\) in Section 8. The paper's historical finite
+verification is not rerun here. No new search is used.
+
+**[S3]** H. W. Lenstra Jr., *Solving the Pell equation*, Algorithmic
+Number Theory, MSRI Publications 44 (2008), 1--23.
+[Publisher text](https://library.slmath.org/books/Book44/files/01lenstra.pdf).
+The root checked pp. 2--3 for unit/period conventions and p. 7 in text
+and page image for the standard regulator/period comparison.
+This is context only. Its norm-one period is doubled when the ordinary
+period is odd, and its displayed estimate does not imply (41).
+
+### Existing project sources read at the base commit
+
+**[R1]** [A6.108--109](../../branches/A-period-bounds.md), with the full
+[period and support proof, Section 1](2026-12-12-period-and-support.md).
+The boundary argument is re-proved above. The improvement retains
+arithmetic and unspent factors discarded there.
+
+**[R2]** [A6.94](../../ai/A6.94.md), the eventual maximal-order exponent
+bound, and [A6.99](../../branches/A-pro-coefficients.md) for generator
+conventions. The all-Brown asymptotic (5) uses A6.94; explicit cubic
+cutoffs A6.118 are not required.
+
+**[R3]** [A6.116--119](../../branches/A-signed-exponents.md) and the
+[PRO integration review](2026-12-12-pro-integration.md), inspected
+to separate existing restrictions from the present result.
+
+No literature-priority claim is made. Checking cited statements and
+conventions does not make this new AI proof an externally published theorem.
+
+### Coordination record
+
+Read AGENTS.md, README.md, ai/DIGEST.md and ai/P.md from live main.
+The additional local paths ~/workspace/AGENTS.md and
+~/workspace/rules/mathematics.md, including their /workspace counterparts,
+were absent. The user's pure-mathematics and sole-manuscript instructions
+govern this run.
+
+All live research branches were inspected before reservation. Eight PRO
+branches had no commits ahead of main and were already incorporated.
+The active web-E2.12 manuscript concerns power-free heights and Shabat
+polynomials; the Wilson smooth-density branch concerns Wilson rows.
+Both were avoided. Open PR and open issue lists were empty.
+A fresh listing and main tree showed this branch and manuscript absent.
+The reservation was pushed immediately, its tip and content read back,
+and the collision recheck found no overlap.
+
+Only this manuscript is changed. No merge, force-push, deletion, shared
+index edit, claims-database mutation, Lean work or mathematical experiment
+was performed. Final branch, trailer, changed-path and content verification
+accompany delivery.
