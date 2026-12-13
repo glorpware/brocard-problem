@@ -7,10 +7,10 @@ All logarithms in this note are natural. A Brown index is a positive integer
 B(X)=\#\{1\le n\le X:n!+1=m^2\text{ for some }m\in\mathbb Z\}.
 \]
 
-**Manuscript status:** written deduction submitted for independent review.
+The original written deduction passed independent AI review.
 No abc hypothesis, GRH hypothesis, announced theorem, or finite search beyond
 the calculations explicitly recorded in the research handoff is used.
-The counting theorem below is not claimed to have been checked in Lean.
+The Lean references below identify the proofs of the counting theorem and its arithmetic ingredients.
 
 The input was the owner's *Counting Brown indices* brief, sections 3–4,
 read on 2026-12-10. Neither of the draft counting notes nor the four named
@@ -284,6 +284,8 @@ Sum over `r=6,...,floor(log_2 X)`; using a whole last dyadic interval can
 only increase the upper bound. This proves (4), and summing squares of
 `r+1` proves the stated cubic logarithm. For `1<=X<64`, the trivial bound
 is absorbed in the same big-O statement.
+
+**Lean:** [`Brocard.Analytic.explicit_dyadic_sum`](../lean/Brocard/Analytic/ExplicitDyadicSum.lean) checks (4), beginning with 63 terms below 64 and including the last slab at an exact power of two. The same file gives coefficients 20 and 2 in place of 40 and 4 by using the tighter local count.
 
 ## Relation to published counting and to finiteness
 

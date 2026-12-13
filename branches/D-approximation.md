@@ -38,6 +38,8 @@ three-column determinant used in the counting argument. The remaining
 obstacle for maximal-order forms is control of their coefficient heights.
 These Padé results are unconditional. C5.17 subsequently settled D3.1 by the factorial divisibility argument. The Brocard classification remains open.
 
+**Lean:** [`Brocard.Approximation.brown_half_exponent`](../lean/Brocard/Approximation/SubpowerCount.lean) checks the strict comparison of exponents. The supporting theorem `brown_count_subpower` proves little-o of every fixed positive power.
+
 ### D2.2 Divisibility between two solutions (heuristic)
 
 If u² = n! + 1 and v² = (n+h)! + 1 and B = (n+1)⋯(n+h), then B·u² − v² = B − 1, so

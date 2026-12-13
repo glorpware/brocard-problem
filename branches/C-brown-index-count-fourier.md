@@ -289,6 +289,8 @@ dyadic endpoints. Taking the trivial bound 63 below 64 gives, for
 Empty sums are zero; for `1<=X<64` use `B(X)<=floor X`. No published
 search interval is needed to justify this explicit bound.
 
+**Lean:** [`Brocard.Analytic.shifted_dyadic_sum`](../lean/Brocard/Analytic/ShiftedDyadicSum.lean) checks (13) with the summation index starting at seven. The same file checks (14) from the packing review.
+
 ### C6.4 Optimized cubic logarithmic coefficient
 
 **Plain statement:** The unconditional limsup bound (2) follows by also

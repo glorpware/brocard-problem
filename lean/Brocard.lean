@@ -7,6 +7,8 @@ import Brocard.Analytic.BrownWindowData
 import Brocard.Analytic.ClosedFactorWindow
 import Brocard.Analytic.DivisorPacking
 import Brocard.Analytic.DyadicPolylogCount
+import Brocard.Analytic.DyadicPolynomial
+import Brocard.Analytic.ExplicitDyadicSum
 import Brocard.Analytic.FactorialPairDyadicSigns
 import Brocard.Analytic.FactorialPairGcd
 import Brocard.Analytic.FactorialPairGcdR2
@@ -15,8 +17,11 @@ import Brocard.Analytic.FactorialPairGcdR4
 import Brocard.Analytic.FixedGapLogMargin
 import Brocard.Analytic.FourCells
 import Brocard.Analytic.FourRootChoices
+import Brocard.Analytic.QuadraticSlabCount
+import Brocard.Analytic.RealBrownCount
 import Brocard.Analytic.ScaledSignRows
 import Brocard.Analytic.SharpPacking
+import Brocard.Analytic.ShiftedDyadicSum
 import Brocard.Analytic.ShortIntervalPacking
 import Brocard.Analytic.SignCutBound
 import Brocard.Analytic.SignedAgreements
@@ -25,6 +30,7 @@ import Brocard.Analytic.UniformBrownWindow
 import Brocard.Analytic.WeightedSignPacking
 import Brocard.Analytic.WeightedSignPackingEnergy
 import Brocard.Approximation.PadeTripleBudget
+import Brocard.Approximation.SubpowerCount
 import Brocard.Arithmetic.AdaptivePellMassMargin
 import Brocard.Arithmetic.AllProfiles
 import Brocard.Arithmetic.AssignmentBound

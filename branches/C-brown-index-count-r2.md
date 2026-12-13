@@ -21,8 +21,8 @@ checkpoint and its two draft notes were unavailable at this base. See the
 
 The proof below is self-contained apart from elementary properties of primes,
 factorials, and real logarithms. It uses no version of abc, GRH, or an announced
-unproved theorem. Its evidence status is recorded in `claims.sql`; an auxiliary
-Lean source is not a formalization of the complete theorem. Independent review
+unproved theorem. The claim register and links below identify the Lean proofs
+of C8.1–C8.3. Independent review
 and actual execution results are recorded in the handoff, separately from this
 mathematical argument.
 
@@ -299,6 +299,8 @@ B(X)\le63
 In particular the leading asymptotic bound supplied by this cover is
 `(40/(3 log2))(log X)^3+O((log X)^2)`. For `1<=X<64`, the trivial
 bound suffices. This proves C8.3 without a finite Brown search.
+
+**Lean:** [`Brocard.Analytic.brown_dyadic_polynomial`](../lean/Brocard/Analytic/DyadicPolynomial.lean) evaluates both finite sums in (17). Subtracting the first six terms gives exactly 91 and 21.
 
 ## 3. What the estimate does not imply
 

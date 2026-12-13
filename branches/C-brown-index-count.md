@@ -51,6 +51,8 @@ consecutive integers, allowing a shorter last block. At a block starting at $N$,
 $$\tfrac12\log(4R\sqrt I)\ \le\ M/4+D/2+\log 2.$$
 Indeed $\log(I/T)+\log R\le D$. The two agreeing intersections give an inner product at most $2D+4\log2\le N/4$ for $N\ge64$. This replaces the agreement calculation in the first proof and gives the same local and global bounds.
 
+**Lean:** [`Brocard.Analytic.local_global_brown_count`](../lean/Brocard/Analytic/RealBrownCount.lean) uses the checked short-window estimate and converts C5.17 to a bound at every real endpoint. The proof explicitly rules out zero as an index.
+
 ### C5.15 A bound from two residue classes at coprime moduli
 
 **Plain statement:** Let distinct integers lie in an interval of diameter at most $U$. At each of finitely many pairwise coprime positive moduli $q$, suppose each integer is congruent to zero or minus one. Suppose all are zero at one modulus $q_0$. With $M=\sum_q\log q$ and $E=2\log U-M<\log q_0$, their number $K$ satisfies $K(\log q_0-E)\le M-E$.

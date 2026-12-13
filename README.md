@@ -22,6 +22,9 @@ out a fourth one or prove unconditionally that there are only finitely many.
 
   $$B(X)\le 10{,}000\,(\lfloor\log_2 X\rfloor+2)^3.$$
 
+  For real $X\ge64$, Lean also checks a [tighter explicit cubic polynomial](lean/Brocard/Analytic/DyadicPolynomial.lean)
+  in $\lfloor\log_2 X\rfloor$. The count is [little-o of every fixed positive power](lean/Brocard/Approximation/SubpowerCount.lean) of $X$.
+
   For $n\ge4$, set $a=(m-1)/2$. Then $a(a+1)=n!/4$. The consecutive factors
   are coprime, so each prime power goes to one side. Nearby solutions must
   assign the prime powers of a common factorial in sufficiently different ways.
@@ -163,7 +166,7 @@ independent AI referees produced the work of December 11–12.
 Whether each English translation captures its theorem requires a separate
 check. See [claim statuses](#claim-statuses) for the other evidence standards.
 
-The current registry contains **2,261 claims**, including 368 formalized claims, 984 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 396 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
+The current registry contains **2,261 claims**, including 374 formalized claims, 978 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 402 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
 
 The [source guide](docs/research/consolidation.md) identifies overlapping manuscripts, evidence limits and reproduction commands. The [claim index](INDEX.md) is generated from `claims.sql`. Standalone Lean drafts outside the registered import tree have separate verification records. The [formalization notebook](docs/research/lean-ideas.md) collects questions raised by the proofs.
 

@@ -25,7 +25,7 @@ More explicitly, for every integer \(N\ge64\) and integer
 contains at most \(4\log N\) Brown indices. The proof uses neither abc nor
 GRH, a finite Brocard search, a prime-distribution theorem, or any claim
 missing from the selected base. The evidence status and independent reviews
-are recorded in the handoff and claim register; no full Lean proof is asserted.
+are recorded in the handoff and claim register. Lean references accompany each result.
 
 ### C9.1 Signed roots, agreements, and squared common divisors
 
@@ -241,6 +241,8 @@ The elementary logarithm constants can be checked without decimal
 rounding: \(\log2=2\sum_{r\ge0}(1/3)^{2r+1}/(2r+1)>2/3\), while
 the positive exponential series gives \(e^{7/10}>2\), so
 \(10\log2<7\).
+
+**Lean:** [`Brocard.Analytic.quadratic_slab_count`](../lean/Brocard/Analytic/QuadraticSlabCount.lean) proves the displayed bound and allows 16 in place of 28 by using the stronger local estimate.
 
 ## Main objection and what the theorem does not imply
 

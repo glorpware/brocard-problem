@@ -27,15 +27,15 @@ C2 [heuristic]
 C3 [heuristic]
 C4 [heuristic]
 C5 [heuristic] .17 F cubic, .42 F 2log N local, .86 D 4,5 adjacent, .70 D GRH gap, .93 D zeros
-C6 [heuristic] .1–2 F signed packing, C5.41 F sharp cap, .52 F cells
+C6 [heuristic] .1–3 F signed packing, C5.41 F sharp cap, .52 F cells
 C7 [heuristic] polynomials
-C8 [heuristic] projective; .4 scalar barrier
-C9 [heuristic] local vs global
+C8 [heuristic] .3 F cubic, .4 scalar limit
+C9 [heuristic] .3 F dyadic sum
 C10 [heuristic] .3 D .532706 log³, .36 D square neighbor log^(11/4+ε)
 D [heuristic] Approximation
 D1 [heuristic]
 D2 [heuristic]
-D3 [heuristic] .1 D via C5.17; .27 triple cutoff
+D3 [heuristic] .1 F subpower, .27 triple cutoff
 D4 [heuristic]
 D5 [heuristic]
 E [heuristic] Arithmetic geometry
