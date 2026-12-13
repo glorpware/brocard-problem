@@ -4,7 +4,8 @@
 Date: 13 December 2026. Pure written mathematics; no human review, formal
 verification, research code, numerical experiments or counterexample searches.
 The Brocard--Ramanujan conjecture remains open. No additional index or finite
-interval is excluded here.
+interval is excluded here. Section 11 contains a continuation with a stronger
+coefficient and an exceptional-pattern dichotomy; its claims are pending review.
 
 ## Reservation and scope
 
@@ -738,3 +739,451 @@ Only this manuscript is changed. No merge, force-push, deletion, shared
 index edit, claims-database mutation, Lean work or mathematical experiment
 was performed. Final branch, trailer, changed-path and content verification
 accompany delivery.
+
+
+---
+
+## 11. Continuation: a sharper period coefficient and a rigid exceptional pattern
+
+**New work on 13 December 2026, AI-written, pending independent review.**
+This continuation does not change the hypotheses, claim status or scope of
+Sections 1--10. It sharpens Theorem 1 by moving the Farey thresholds with
+the size of the near-square residual. It also identifies a symmetry
+obstruction that the original nonadjacency argument did not exploit.
+
+### Theorem 11.1 (A6.109-W7): an improved universal cycle inequality
+
+For every nonsquare integer \(D>1\), retain the definitions
+\(a=\lfloor\sqrt D\rfloor\), \(r=D-a^2\), \(U=2\sqrt D\),
+\(\ell\), and \(\Lambda\) from Sections 1--2. Then
+
+\[
+\boxed{\Lambda^2<2^{9000\ell+7}
+ U^{(443/400)\ell+6}.}                                  \tag{43}
+\]
+
+If \(a\ge2^{10000}\), the stronger explicit version is
+
+\[
+\boxed{\Lambda^2<2^{4\ell+7}
+ U^{(443/400)\ell+6}.}                                  \tag{44}
+\]
+
+In particular the excess coefficient over the baseline \(\ell\log U\)
+decreases from \(27/250\) to \(43/400\). The latter is an admissible
+rational constant, not an optimal value for all continued fractions.
+
+At any Brown index \(n\ge7\), with \(F=n!=Ds^2\) and
+\(m+\sqrt F=\eta^h\), (43) implies
+
+\[
+\boxed{\ell>
+\frac{h^{-1}\log(4F)-6\log U-7\log2}
+     {(443/400)\log U+9000\log2}.}                       \tag{45}
+\]
+
+For \(a\ge2^{10000}\), replace \(9000\) by \(4\). Consequently, for
+every fixed \(h\) along a sequence of Brown indices of exponent \(h\),
+
+\[
+\ell\ge\left(\frac{800}{443h\log2}-o(1)\right)\log n.    \tag{46}
+\]
+
+Using the existing eventual \(h\in\{1,2\}\) result A6.94,
+
+\[
+\boxed{\ell\ge
+ \left(\frac{400}{443\log2}-o(1)\right)\log n}            \tag{47}
+\]
+
+along any unbounded sequence of Brown indices. This improves (5) by
+the exact factor
+
+\[
+\frac{400/443}{250/277}=\frac{2216}{2215}.
+\]
+
+The statements (43)--(46) are unconditional apart from the explicit
+Brown-solution premise and, for fixed-\(h\) (46), the stated restriction
+on \(h\). Only (47) uses A6.94; ordinary abc is not used.
+
+### Lemma 11.2: a flexible tame-gap penalty
+
+Let real \(S,K\ge1\). Suppose that (18), \(\alpha>2S\), and
+\(r<\alpha^3/S\) hold for the tame three-step gaps defined in
+Section 4, and that \(\ell>6\). Let \(\delta>0\) satisfy
+
+\[
+S^{1/2}\ge a^\delta,\qquad K^2\ge a^\delta.              \tag{48}
+\]
+
+Write \(B\) for the number of non-tame three-step gaps, while
+\(J,M,G,T_4,t\) retain the meanings of Sections 2--5. Then
+
+\[
+B\ge \max\left(0,\frac{G-M-J}{2}-T_4\right),             \tag{49}
+\]
+\[
+r^tH\ge (2a)^M
+       \left(\frac a{r+\sqrt a}\right)^{2G}a^{\delta B}.
+                                                                  \tag{50}
+\]
+
+If \(r\ge\sqrt a\), writing \(\rho=\log r/\log U\), one further has
+
+\[
+Z\le128^t U^{J+(2\rho-1)G-\delta B},\qquad
+Z\le U^{(1-\rho)t},                                     \tag{51}
+\]
+and therefore
+
+\[
+Z\le128^t U^{E_\delta},\qquad
+E_\delta=\frac{t(J+G-\delta B)}{t+2G}.                   \tag{52}
+\]
+
+**Proof.** Lemmas 4.1--4.2 exclude consecutive tame gaps; their count
+is at most \(t/2\), which gives (49). The proof of (27) shows that
+each non-tame three-step gap supplies either the unused factor
+\(\sqrt{sv}>S^{1/2}\), or the factor \(k^2>K^2\); (48) gives (50).
+As in (28), using \(r\ge\sqrt a\), \(U<4a\) and \(B\le G\le t\)
+turns (50) into the first inequality of (51): its power-of-two
+prefactor is at most
+\(2^{M+6G+2\delta B}\le128^t\) for the present applications
+\(\delta\le7/100\). The second inequality is (9). Taking the
+geometric mean of the two estimates with weights
+\(t/(t+2G)\) and \(2G/(t+2G)\) cancels \(\rho\), proving (52).
+The \(G=0\) case has \(E_\delta=J\). QED.
+
+The explicit bound \(\delta\le7/100\) is part of the last assertion of
+this lemma; (49)--(50) themselves do not need it.
+
+### Proof of Theorem 11.1
+
+It suffices first to prove (44) for \(a\ge2^{10000}\).
+For \(\ell\le6\), use \(\Lambda^2<U^{2\ell}\), since
+\((357/400)\ell<6\). Hence assume \(\ell>6\).
+
+**Range I: \(r<a^{33/50}\).** For \(r\le\sqrt a\), (15) gives
+\(Z\le16^tU^J\). For \(\sqrt a<r<a^{33/50}\), use the second estimate
+in (15):
+
+\[
+Z\le64^tU^{J+(2\rho-1)G}
+   \le64^t U^{J+(8/25)G}.
+\]
+
+Since \(G\le\ell/3\), \(J\le2\) and
+\(8/75<43/400\), both cases satisfy (44), using
+\(t\le\ell/2+1\).
+
+**Range II: \(a^{33/50}\le r<a^{169/250}\).** The old thresholds
+\(S=a^{1/8}\), \(K=a^{1/32}\) obey the hypotheses of
+Lemma 11.2 and give \(\delta=1/16\).
+Since \(\rho<169/250\), (51) yields
+
+\[
+Z\le128^t U^{J+(44/125)G-B/16}.
+\]
+
+Set \(B_0=\max(0,(G-M)/2-T_4)\).
+From (49), \(B\ge B_0-J/2\). When \(G>0\), put
+\(x=M/G\), \(y=T_4/G\). We claim
+
+\[
+\frac{(44/125)G-B_0/16}{2M+3G+T_4}
+       \le\frac{1283}{12000}<\frac{43}{400}.            \tag{53}
+\]
+
+Indeed, if \(0\le x\le1\) and
+\(0\le y\le(1-x)/2\), the left-hand ratio equals
+
+\[
+\frac{1283/4000+x/32+y/16}{2x+3+y}.
+\]
+
+Its derivative with respect to \(y\) has the sign of
+\(3x/32-533/4000<0\). Beyond \(y=(1-x)/2\)
+the numerator is constant while the denominator grows.
+At \(y=0\) the ratio is
+\((1283/4000+x/32)/(2x+3)\), strictly decreasing in \(x\).
+For \(x\ge1\) it is at most \((44/125)/5\).
+This proves (53); \(G=0\) is immediate. The removed \(J\) contributes
+at most \((1+1/32)J<3\). Thus the exponent of \(U\) in the
+bound for \(Z\) is at most \((43/400)\ell+3\).
+Since \(128^t\le2^{(7/2)\ell+7}\), (44) follows.
+
+**Range III: \(a^{169/250}\le r\le a^{713/1000}\).**
+Choose new thresholds
+
+\[
+S=a^{7/50},\qquad K=a^{7/200},\qquad
+\delta=\frac7{100}.                                    \tag{54}
+\]
+
+The rational-separation condition (18) follows from
+
+\[
+K^2\left(\frac{2aS^2}{r^2}+\frac{2S}{r}\right)
+ \le2a^{-1/500}+2a^{-233/500}<1.
+\]
+
+For a tame gap, \(2S<a\) and \(S^2\le\sqrt a\le r\),
+so \(\alpha\ge a/(r+\sqrt a)\ge a/(2r)\). In particular,
+
+\[
+\frac{\alpha}{2S}
+ \ge\frac14a^{147/1000}>1,\qquad
+\frac{\alpha^3}{rS}\ge\frac18a^{1/125}>1.
+\]
+
+All strict inequalities hold at \(a\ge2^{10000}\). Lemma 11.2
+therefore applies. Put
+
+\[
+B_0=\max\left(0,\frac{G-M}{2}-T_4\right),\qquad
+t_0=M+G.
+\]
+
+For \(G>0\), write \(x=M/G\), \(y=T_4/G\). The exponent (52)
+with \(J\) removed is bounded by
+
+\[
+\frac{E_0}{2M+3G+T_4}=
+\frac{(x+1)[1-(7/200)(1-x-2y)_+]}
+     {(x+3)(2x+3+y)}.                                  \tag{55}
+\]
+
+For \(0\le x\le1\) and \(y<(1-x)/2\), differentiation in
+\(y\) gives the sign of \((7/200)(3x+7)-1<0\).
+For larger \(y\), the numerator stays constant. Thus \(y=0\)
+maximizes (55). At \(0\le x\le1\), its value there is
+
+\[
+\frac{(x+1)(193+7x)}
+     {200(x+3)(2x+3)}
+     <\frac{43}{400},                                  \tag{56}
+\]
+
+because, after clearing positive denominators, this is exactly
+
+\[
+72x^2-13x+1>0,
+\]
+
+whose discriminant is \(169-288<0\) and leading coefficient positive.
+For \(x\ge1\), (55) is at most \(1/10<43/400\).
+Restoring \(J\) raises \(E_\delta\) by at most
+\((3/2+\delta/2)J<4\): this follows from
+\(B\ge B_0-J/2\) and from
+\((G-\delta B_0)\frac{d}{dz}[z/(z+2G)]\le1/2\).
+Consequently,
+
+\[
+E_\delta\le(43/400)\ell+4.
+\]
+
+Equation (52) and \(128^t\le2^{(7/2)\ell+7}\)
+give (44).
+
+**Range IV: \(r>a^{713/1000}\).**
+Here \(U<4a\) and \(a\ge2^{10000}\), so
+
+\[
+\frac{89}{125}
+ <\frac{713/1000}{1+1/5000}
+ <\rho=\frac{\log r}{\log U}<1.
+\]
+
+Use (9) and (15), discarding the \(J\) contribution at cost at
+most \(J\). With \(x=M/G\), their minimum exponent per
+\(2M+3G\), when \(G>0\), is at most
+
+\[
+\max_{x\ge0}
+ \frac{\min((1-\rho)(x+1),\,2\rho-1)}{2x+3}
+ =
+ \frac{(2\rho-1)(1-\rho)}{3\rho-1}.                     \tag{57}
+\]
+
+The intersection lies at \(x=(3\rho-2)/(1-\rho)\ge0\).
+The last expression decreases for \(\rho>2/3\), and at
+\(\rho=89/125\) it equals
+
+\[
+\frac{1908}{17750}<\frac{43}{400},
+\]
+
+the strict inequality being \(763200<763250\).
+For \(G=0\) only the \(J\) contribution remains.
+Using \(64^t\le2^{3\ell+6}\), we obtain (44).
+
+This exhausts \(1\le r\le2a\). Finally, if
+\(a<2^{10000}\), then \(U<2^{10002}\) and
+
+\[
+\Lambda^2<U^{2\ell}
+=U^{(443/400)\ell}U^{(357/400)\ell}
+<2^{9000\ell}U^{(443/400)\ell},
+\]
+
+because \(10002(357/400)<9000\).
+The universal inequality (43) follows.
+
+At a Brown index (43) and
+\(4F<(m+\sqrt F)^2=\eta^{2h}\le\Lambda^{2h}\)
+give (45). The factorial bounds (37)--(38) then yield (46).
+The dependency on A6.94 in (47) is explicit. QED.
+
+### Lemma 11.3 (A6.109-W8): reflection, palindromic gaps and the residual
+
+The reduced cycle has the exact symmetry
+
+\[
+P_{1-i}=P_i,\qquad Q_{1-i}=Q_{i-1}
+\quad(\text{indices modulo }\ell).                   \tag{58}
+\]
+
+If \(\ell\) is even, the number \(t\) of visits \(P_i=a\) is even.
+For any period, **at most one** three-step gap can have equal
+interior deficits \(s=v\). If \(\ell\) is odd, none can.
+
+At a Brown index \(n\ge7\), the residual
+\(r=D-\lfloor\sqrt D\rfloor^2\) is not a perfect square.
+
+**Proof.** The first identity in (58) follows from the reflection
+\(R(x_i)=-1/x_i'=x_{1-i}\), since
+\(R(x_i)=(P_i+\sqrt D)/Q_{i-1}\). The second follows by comparing
+denominators. If \(\ell\) is even, \(i\mapsto1-i\) has no fixed index
+because \(2i\equiv1\pmod\ell\) has no solution, so the visits pair up.
+
+Equality \(P_j=P_{j+1}\) implies \(2j\equiv0\pmod\ell\)
+by the proof in Section 2. In a three-step gap with \(s=v\),
+this equality holds at the pair of interior positions, with
+\(j=i+1\). If \(\ell\) is odd, the only possible \(j\) is
+\(0\), where \(P_0=P_1=a\), not an interior deficit. If
+\(\ell\) is even, the only remaining index is \(j=\ell/2\).
+Therefore there is at most one such gap.
+
+At a Brown index, Erdős's \(3\bmod4\) prime in
+\((n/2,n]\) divides squarefree \(D\) exactly once (Section 8).
+If \(r=b^2\), then \(D=a^2+b^2\). For a prime
+\(p\equiv3\pmod4\) dividing a sum of two squares, reduction
+modulo \(p\) forces \(p\mid a,b\) (otherwise \(-1\) would
+be a quadratic residue); hence \(p^2\mid D\), a contradiction.
+QED.
+
+### Proposition 11.4 (A6.109-W9): a stronger exceptional-pattern dichotomy
+
+Assume the central residual range of Theorem 11.1,
+\(a\ge2^{10000}\) and
+\(a^{169/250}\le r\le a^{713/1000}\), with thresholds (54).
+Suppose the cycle contains **no tame three-step gap with
+unequal interior deficits**. Then
+
+\[
+\boxed{\Lambda^2<
+ 2^{4\ell+7}U^{(331/300)\ell+6}.}                     \tag{59}
+\]
+
+In particular this applies if \(r\) is a prime power.
+
+Conversely, if a tame three-step gap with \(s\ne v\) exists,
+all tame gaps share the same unordered pair \(\{s,v\}\) and
+the same rational parameter \(\alpha=b/c\), and
+
+\[
+V=bs+c\mid r,\qquad W=bv+c\mid r,\qquad
+\gcd(V,W)\mid |s-v|<S.                                \tag{60}
+\]
+
+It follows that the exceptional alternative cannot occur when
+\(r\) is a prime power.
+
+**Proof.** In the first alternative, Lemma 11.3 says at most
+one tame three-step gap exists, because Lemma 4.1 makes their
+unordered deficit pairs equal. Hence
+\(B\ge G-T_4-1\). For \(G>0\), with
+\(t_0=M+G\), the estimate (52) without \(J\), and without
+the one exceptional gap, becomes
+
+\[
+E_0=\frac{t_0[G-\delta(G-T_4)]}{t_0+2G},
+\quad \delta=\frac7{100}.
+\]
+
+Put \(x=M/G,\ y=T_4/G\) (so \(0\le y\le1\)).
+The bound
+
+\[
+\frac{E_0}{2M+3G+T_4}\le\frac{31}{300}                \tag{61}
+\]
+
+is equivalent, after clearing positive denominators, to
+
+\[
+9(x+1)(93+7y)
+ \le93(x+3)(2x+3+y).
+\]
+
+The right side minus the left side is
+\(186x^2+(30x+216)y\ge0\), proving (61).
+The removed gap and \(J\le2\) contribute less than
+\(\delta+(3/2)J+\delta J/2<4\).
+Thus \(E_\delta\le(31/300)\ell+4\), and (52) proves (59);
+the cases \(G=0\) or \(\ell\le6\) are immediate from the
+previous inequalities.
+
+For the converse use (17) and \(\alpha=b/c\):
+writing \(A=bd\), \(k=cd\), one has
+\(q=dV\mid r\) and \(u=dW\mid r\), hence \(V,W\mid r\).
+Since \(\gcd(b,c)=1\), any common divisor of \(V,W\)
+divides \(s-v\). Moreover \(V,W>b\ge\alpha>2S\).
+If \(r=p^e\), then \(V,W\), both divisors of \(r\),
+are powers of the same prime; their gcd is their smaller
+member, strictly greater than \(2S>|s-v|\), a contradiction.
+QED.
+
+For a hypothetical unbounded sequence of Brown indices satisfying
+the **explicit central-range condition and no asymmetric tame gap**,
+(59), A6.94 and the factorial bounds give
+
+\[
+\ell\ge\left(\frac{300}{331\log2}-o(1)\right)\log n.   \tag{62}
+\]
+
+In particular (62) holds on such a sequence if every residual \(r\)
+is a prime power. No such sequence is asserted to exist.
+The condition is genuinely additional, and (59) does not replace the
+unrestricted theorem (43).
+
+A complementary extension of Lemma 4.2 follows from its proof:
+if the largest integer \(w\) with \(w^2\mid r\) is less than the
+common \(\alpha\), the opposite-orientation adjacency is impossible
+because it forces \(W^2\mid r\) with \(W>\alpha\). Thus a squarefree
+\(r\) does not need the separate condition \(r<\alpha^3/S\) for
+nonadjacency, provided the rational-rigidity and \(\alpha>2S\)
+hypotheses hold.
+
+### Audit and first open gap after the continuation
+
+The algebra in Theorem 11.1 separates four exhaustive ranges of the
+near-square residual. Its critical strict margins are the positive
+quadratics \(72x^2-13x+1\), the rational comparison
+\(1908/17750<43/400\), and the explicit powers of \(a\) in (54).
+All statements are written proof candidates, pending independent
+review. No Lean or finite experimental validation was performed.
+
+The first gap toward a further **uniform** improvement is now
+more specific. In the central range, near-extremal cycles require
+many tame gaps with **unequal** deficits, all sharing the single
+rational parameter \(\alpha\), with divisors \(V,W\mid r\)
+satisfying \(\gcd(V,W)<S\). It remains unproved whether this
+divisor configuration can support an unbounded positive proportion
+of tame gaps in one principal reduced cycle. A useful next lemma
+would show that it cannot, or supply an additional multiplicative
+charge for the intervening non-tame gaps.
+
+No part of this continuation excludes a new Brown index or gives
+an incompatible upper bound for its continued-fraction period.
+The results and the entire branch remain AI deductions pending review.
