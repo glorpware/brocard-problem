@@ -2162,3 +2162,990 @@ in the halving proof (16.2) and that (18.2) supplies *at least*
 the doubled valuation of each quotient block. These are
 wording clarifications, not a new independent review.
 No new computational or formal check has been performed.
+
+---
+
+## 20. Final continuation: quadratic class obstruction and abelian zero certificate
+
+**AI mathematical deductions, pending independent review.** Final
+continuation dated 13 December 2026, repository model tag
+gpt-6.2-sol-web. GTC.16–GTC.21 are internal manuscript labels.
+This section completes the reserved research investigation, not
+the proof of the Brocard–Ramanujan conjecture.
+
+The live start-of-turn audit found main unchanged at
+5cd33a380926705e083a3addbebe7515b05ac389 and this branch at
+58a91ac031621ba680b46fd742361ba5f106486f. No open PRs or issues
+were found. The revised higher-intersection-determinants note
+at ebf1bb0669277ba059c82edd238d4582256cf71a retains its
+multi-index determinant scope. The character-template-distance
+reservation treats fixed-modulus sign templates at one Brown
+index; A6.109 concerns periods for the factorial discriminant;
+factorial-order-exponent concerns its conductor class-group
+kernel. None covers the present fixed-gap reduced norm equation
+or the three-character certificate tied to its common exterior
+prime. The other branch reservations were unchanged. Only the
+existing manuscript is edited.
+
+### 20.1 Final contributions
+
+Continue with \(n\ge4\), \(F=n!\), \(t=n+2\),
+\(R=t^3-t\), and the scalar collision
+\[
+R-1=hP^2,\qquad P>t+1\ \text{prime},\quad
+5\le h\le n,\quad h\equiv5\pmod6.
+\tag{20.1}
+\]
+In particular \(P\nmid h\), \(\gcd(hP,R)=1\), and \(h\) is
+nonsquare. Write \(\mathcal O=\mathbb Z[\sqrt R]\).
+This is a different quadratic order from the order
+\(\mathbb Z[\sqrt{n!}]\) studied elsewhere in the project.
+
+The final investigation proves the following.
+
+* **GTC.16.** The reduced norm equation
+  \(v^2-Ru^2=-h\) is locally soluble with both coordinates units
+  at every finite prime. A purely local obstruction to that
+  equation alone is therefore impossible.
+* **GTC.17.** A primitive integral solution to this norm equation
+  exists if and only if one of \(2^{\omega(h)}\) explicit
+  products of split-prime classes is 2-torsion in the narrow
+  class group of \(\mathcal O\). For prime-power \(h\) the
+  condition simplifies exactly to
+  \([\mathfrak p]^2=1\), where
+  \(\mathfrak p=(P,\sqrt R-1)\).
+* **GTC.18.** The same integral norm obstruction is equivalent
+  to occurrence of \(h\) as an appropriately signed complete
+  denominator of the ordinary continued fraction of
+  \(\sqrt R\), within two periods. This is an exact criterion
+  for the scalar candidate, with no factorial enumeration.
+* **GTC.19.** If the class criterion passes, the original
+  factorial pair exists exactly when one of its primitive
+  norm-unit orbits meets an explicitly defined archimedean
+  interval of relative width \(1/(2F)\). There is at most
+  one orbit exponent per oriented ideal in that interval.
+  This is an exact reformulation, not a bound excluding the
+  interval.
+* **GTC.20.** A noncoprime pair forces an absent Frobenius
+  pattern in a degree-eight multiquadratic extension of
+  \(\mathbb Q\). Its seven nontrivial characters are
+  rational quadratic Dirichlet characters, with conductor
+  less than \(4t^5\). This is a direct elementary character
+  certificate independent of the variable nonabelian-field
+  arguments in the main branch.
+* **GTC.21.** There is an absolute \(C>0\) such that
+  a hypothetical sufficiently large noncoprime gap-three pair
+  forces one of those seven quadratic \(L\)-functions to have
+  a zero \(\rho=\beta+i\gamma\) with
+  \[
+  1-\frac C{\log n}<\beta<1,\qquad
+  |\gamma|<\frac C{\log n}.
+  \tag{20.2}
+  \]
+  More precisely, either one of three base quadratic
+  characters has such a zero, or one of the four other
+  characters has such a **nonreal** zero. This is an
+  unconditional necessary condition. Dirichlet GRH
+  consequently excludes sufficiently large noncoprime
+  gap-three pairs. That conditional consequence is also
+  implicit in existing C5.71; we do not claim it as new.
+  The direct seven-character certificate and the
+  signed, shrinking zero rectangle are the additions here.
+
+No numerical onset for GTC.21 is computed. No unconditional
+nonexistence of noncoprime pairs, no individual exclusion,
+and no improvement of the global Brown-index counting bound
+are asserted.
+
+## 21. The exact primitive norm obstruction
+
+### 21.1 The reduced equation is locally soluble everywhere (GTC.16)
+
+First \(R\) is nonsquare for every integer \(t\ge2\).
+If \(t\) is even, its two odd neighbors are coprime to each
+other and to \(t\). Were their product with \(t\) square,
+both odd neighbors would be squares differing by two,
+which is impossible. If \(t\) is odd and \(t\ge3\), then
+\[
+R=4t\frac{t-1}{2}\frac{t+1}{2}.
+\]
+The three positive factors after 4 are pairwise coprime.
+The last two are consecutive positive integers and cannot
+both be squares. This proves the assertion in all cases.
+
+If the two factorial successors are squares with common
+prime \(P\), then \(x=Pu,\ y=Pv\) for positive coprime
+integers \(u,v\). The necessary equation is
+\[
+v^2-Ru^2=-h.
+\tag{21.1}
+\]
+Conversely a solution of (21.1) with \(P^2u^2=F+1\)
+gives \(P^2v^2=RF+1\).
+
+For every rational prime \(r\ne P\), the rational solution
+\((u,v)=(1/P,1/P)\) belongs to
+\((\mathbb Z_r^\times)^2\) and satisfies (21.1)
+exactly. At \(P\), \(R\equiv1\bmod P^2\) supplies
+a unit square root \(w=\sqrt R\) in \(\mathbb Z_P\)
+by Hensel's lemma. Take
+\[
+v=\frac{1-h}{2},\qquad
+u=\frac{1+h}{2w}.
+\]
+Their norm is \(-h\), since
+\((v+wu)(v-wu)=1\cdot(-h)\).
+Both are units because \(5\le h<P-1\).
+The rational solution is also positive over \(\mathbb R\).
+
+Thus the primitive local norm tests at every finite prime
+and the real place all pass, regardless of whether a Brown
+pair exists. This does not say that the extra factorial
+condition is locally automatic at \(P\); Section 17 shows
+otherwise.
+
+### 21.2 Narrow class group criterion (GTC.17)
+
+Let \(G=\operatorname{Pic}^{+}(\mathcal O)\) be the group
+of invertible fractional ideal classes of the order
+\(\mathcal O=\mathbb Z[\sqrt R]\), modulo principal
+fractional ideals with totally positive generator.
+The two embeddings send \(\sqrt R\) to the positive and
+negative roots, respectively. Let
+\[
+\kappa=[(\sqrt R-1)]\in G.
+\]
+This is the common narrow class of any principal ideal
+with a generator having opposite signs at the two real
+embeddings: multiply a generator by \(-1\) if necessary,
+then its ratio with \(\sqrt R-1\) is totally positive.
+Consequently \(\kappa^2=1\); \(\kappa=1\) is allowed.
+
+For each prime \(r\mid hP\), let
+\[
+\mathfrak r_+=(r,\sqrt R-1),\qquad
+\mathfrak r_-=(r,\sqrt R+1).
+\]
+Both are invertible ideals of norm \(r\) with
+\(\mathfrak r_+\mathfrak r_-=r\mathcal O\).
+Indeed \(r\) is odd, coprime to \(R\), and
+\(R\equiv1\bmod r\); the roots \(1,-1\) are distinct,
+so the displayed ideals are comaximal and their
+intersection is \(r\mathcal O\). In particular
+\(r\) is prime to the order discriminant \(4R\)
+and hence to its conductor. Their inverse relation
+in \(G\) follows because the rational generator \(r\)
+is totally positive.
+
+For clarity, the ideal factorization needed here does
+not assume unique factorization of arbitrary ideals
+at conductor primes. For \(r\nmid2R\) the ring
+\(\mathcal O/r^j\mathcal O\) is isomorphic to
+\((\mathbb Z/r^j\mathbb Z)^2\) by the two unique
+simple-root lifts of \(\sqrt R\) at \(r\).
+This gives the local valuations at the two ideals
+and their product decomposition; ideals of norm
+coprime to \(2R\) factor accordingly. For an integral
+element its ideal norm is the absolute value of the
+element norm, by the determinant of multiplication
+on the basis \(1,\sqrt R\).
+
+Put \(\mathfrak p=\mathfrak P_+\), and for \(r\mid h\)
+write \(e_r=v_r(h)\). The element \(\sqrt R-1\)
+has norm \(-hP^2\) and is divisible by the plus
+ideal, not by the minus ideal, above each prime in
+its norm. Consequently
+\[
+(\sqrt R-1)=\mathfrak p^2 J,\qquad
+J=\prod_{r\mid h}\mathfrak r_+^{e_r}.
+\tag{21.2}
+\]
+
+**Theorem.** There exist coprime positive integers \(u,v\)
+satisfying (21.1) if and only if there exists a subset
+\(S\) of the prime divisors of \(h\) such that
+\[
+\boxed{\quad
+\left([\mathfrak p]\prod_{r\in S}
+[\mathfrak r_+]^{e_r}\right)^2=1
+\quad\text{in }G.\quad}
+\tag{21.3}
+\]
+
+**Proof.** If \(\alpha=v+u\sqrt R\) is a primitive
+solution, it has mixed signs, norm \(-h\), and its ideal
+has norm \(h\). At each \(r\mid h\), both split ideals
+cannot divide \(\alpha\): that would give
+\(\alpha\in r\mathcal O\), contradicting primitivity.
+Thus its ideal is
+\[
+J_S=\prod_{r\notin S,\ r\mid h}\mathfrak r_+^{e_r}
+       \prod_{r\in S}\mathfrak r_-^{e_r}.
+\]
+In the narrow class group \([J_S]=\kappa\), while
+(21.2) gives \([J]=\kappa[\mathfrak p]^{-2}\).
+Using the inverse relation at each split prime,
+\[
+[J_S]=\kappa
+\left([\mathfrak p]\prod_{r\in S}
+[\mathfrak r_+]^{e_r}\right)^{-2}.
+\tag{21.4}
+\]
+This is precisely (21.3).
+
+Conversely, (21.3) implies \([J_S]=\kappa\), so
+\(J_S=(\alpha)\) with \(\alpha\) of mixed signs,
+positive in the first embedding. Because \(J_S\)
+is integral, its generator belongs to \(\mathcal O\).
+Its norm is \(-h\), and its two integer coefficients
+are coprime: any common prime would divide \(h\)
+and force both split ideals at that prime to occur.
+If its rational coefficient is nonpositive, multiply
+by a sufficiently large totally positive unit of the
+order. Such a unit exists by Pell's theorem.
+The positive real embedding grows, while the negative
+conjugate tends to zero, making both coefficients
+positive. The ideal and primitivity remain unchanged.
+This proves the converse. \(\square\)
+
+**Prime-power quotient corollary.** If \(h=r^e\),
+the two subsets in (21.3) are empty and \(\{r\}\).
+By (21.2),
+\([\mathfrak p][\mathfrak r_+]^e=\kappa[\mathfrak p]^{-1}\).
+Since \(\kappa^2=1\), either subset satisfies (21.3)
+if and only if
+\[
+[\mathfrak p]^2=1.
+\tag{21.5}
+\]
+This means order dividing two in the narrow class group
+of the actual quadratic order, not its maximal order
+or the ordinary class group. It is an exact integral
+criterion for the reduced norm equation in this subfamily.
+
+For general \(h\), membership of \([\mathfrak p]\)
+in the subgroup generated by the displayed prime classes
+and the 2-torsion subgroup is necessary. It is not
+sufficient unless the specific subset condition
+(21.3) is met. Genus characters alone cannot establish
+(21.5): the question is whether a specified square of
+a class is the identity, not whether it is a square.
+
+## 22. Continued-fraction form and exact factorial height
+
+### 22.1 The finite period criterion (GTC.18)
+
+Here \(h\le t-2<\sqrt R/2\), because \(t\ge6\)
+gives \(t^3-t>4(t-2)^2\). If a primitive positive
+solution of (21.1) exists,
+\[
+0<\sqrt R-\frac vu
+=\frac h{u^2(\sqrt R+v/u)}
+<\frac1{2u^2}.
+\tag{22.1}
+\]
+Legendre's continued-fraction theorem [8] implies
+that \(v/u\) is a convergent of \(\sqrt R\).
+
+Write the ordinary simple continued fraction
+of \(\sqrt R\) with convergents \(p_j/q_j\) indexed
+from \(j=0\), and complete quotients
+\(\xi_i=(\sqrt R+m_i)/Q_i\), \(m_0=0,Q_0=1\).
+The usual recursions give
+\[
+m_{i+1}=a_iQ_i-m_i,\qquad
+Q_{i+1}=(R-m_{i+1}^2)/Q_i,\quad a_i=\lfloor\xi_i\rfloor.
+\]
+For every \(j\ge0\),
+\[
+p_j^2-Rq_j^2=(-1)^{j+1}Q_{j+1}.
+\tag{22.2}
+\]
+For completeness, insert
+\(\sqrt R=(p_j\xi_{j+1}+p_{j-1})/
+(q_j\xi_{j+1}+q_{j-1})\) and compare the two rational
+coefficients. This gives
+\[
+Rq_j-p_jm_{j+1}=Q_{j+1}p_{j-1},\qquad
+p_j-q_jm_{j+1}=Q_{j+1}q_{j-1}.
+\]
+Multiplying respectively by \(q_j,p_j\) and subtracting
+yields (22.2), using
+\(p_jq_{j-1}-p_{j-1}q_j=(-1)^{j-1}\).
+
+Convergents are primitive, so the converse holds too:
+a primitive positive solution exists exactly when some
+even \(j\) has \(Q_{j+1}=h\).
+For the ordinary quadratic-surd period \(\ell\),
+the complete quotients repeat from \(i=1\).
+Thus one needs only the condition
+\[
+\exists\ \text{odd }i,\quad
+1\le i\le 2\ell,\quad Q_i=h.
+\tag{22.3}
+\]
+For even \(\ell\), one period suffices, while for odd
+\(\ell\) the second period handles the opposite parity.
+No period lengths or denominator lists are computed here.
+
+This is equivalent to (21.3), by their separate
+equivalences with primitive norm solvability.
+It is a restriction on the small multiplier \(R\), not
+on the period of the factorial's squarefree part studied
+in A6.109.
+
+### 22.2 Unit-orbit height gluing (GTC.19)
+
+For every subset satisfying (21.3), choose one
+generator \(\alpha_S\) of \(J_S\) with positive first
+embedding and negative second embedding. Let
+\(\epsilon>1\) be the least totally positive unit
+of \(\mathcal O\) in its first embedding. The totally
+positive unit group is infinite cyclic; this follows
+from the real quadratic unit theorem and the finite
+index of the order's unit subgroup in that of the
+maximal order. Alternatively its positive logarithms
+form a discrete nonzero subgroup, by bounding both
+embeddings in a bounded interval and using Pell's theorem.
+All generators of this fixed sign and ideal are
+\[
+\alpha=\alpha_S\epsilon^j,\qquad j\in\mathbb Z.
+\tag{22.4}
+\]
+They all have norm \(-h\) and primitive integer
+coefficients. Normalize \(\alpha_S\), if desired, by
+\(\sqrt h\le\alpha_S<\epsilon\sqrt h\).
+
+Define the real scale
+\[
+A_F=\frac{2\sqrt{RF}}P,\qquad
+I_F=\left(A_F,\ A_F\left(1+\frac1{2F}\right)\right).
+\tag{22.5}
+\]
+
+**Theorem.** Under (20.1), there is a Brown pair with
+start \(n\), gap three, and common prime \(P\), if and
+only if at least one of the orbits (22.4) meets \(I_F\).
+
+**Proof.** A Brown pair gives the generator
+\[
+\alpha=\frac{\sqrt{RF+1}+\sqrt{R(F+1)}}P,
+\]
+so
+\[
+\frac{\alpha}{A_F}
+=\frac{\sqrt{1+1/(RF)}+\sqrt{1+1/F}}2.
+\]
+By \(1<\sqrt{1+z}<1+z/2\) for \(z>0\),
+this ratio lies strictly between 1 and \(1+1/(2F)\).
+The generator is in one of the specified primitive orbits.
+
+Conversely suppose \(\alpha=v+u\sqrt R\in I_F\).
+Its conjugate is \(-h/\alpha\), and
+\[
+u=\frac{\alpha+h/\alpha}{2\sqrt R},
+\qquad
+v=\frac{\alpha-h/\alpha}{2}.
+\]
+Both are positive because \(A_F>\sqrt h\).
+Put \(z=\alpha/A_F\) and
+\[
+a_F=\frac{h}{A_F^2}
+=\frac{R-1}{4RF}\in(0,1/(4F)).
+\]
+Then the integer \(P^2u^2\) satisfies
+\[
+P^2u^2=F(z+a_F/z)^2.
+\]
+Since \(1<z<1+1/(2F)\),
+\[
+F<P^2u^2<
+F\left(1+\frac3{4F}\right)^2
+=F+\frac32+\frac9{16F}<F+2.
+\]
+Here \(F\ge24\) suffices. The only possible integer
+is \(F+1\). Equation (21.1) now gives
+\(P^2v^2=R(F+1)-hP^2=RF+1\).
+Primitivity gives \(\gcd(Pu,Pv)=P\), as required.
+\(\square\)
+
+Equivalently, set
+\[
+\Theta_S=\frac{\log A_F-\log\alpha_S}{\log\epsilon}.
+\]
+The exact condition is that an integer \(j\) satisfy
+\[
+0<j-\Theta_S<
+\frac{\log(1+1/(2F))}{\log\epsilon}
+<\frac1{2F\log\epsilon}.
+\tag{22.6}
+\]
+There are at most \(2^{\omega(h)}\) possible oriented
+ideals, and at most one exponent in (22.6) per ideal.
+Indeed a totally positive unit \(>1\) in this order
+has integral trace \(2a\ge4\), and hence exceeds 2,
+whereas the multiplicative length of \(I_F\) is less
+than 2.
+
+This is an exact archimedean formulation of the factorial
+gluing problem, with precision on the scale \(1/n!\).
+The reduced norm condition by itself has no such precision.
+In particular the existence of a suitable class in (21.3)
+does not establish (22.6), and the bound on the number of
+orbits is not a proof of nonintersection with \(I_F\).
+
+## 23. A missing pattern of rational quadratic characters (GTC.20)
+
+Return now to an actual hypothetical noncoprime Brown pair
+and its four cells from Section 3:
+\[
+(x-1)/2=AB,\ (x+1)/2=CD_{\rm cell},\
+(y-1)/2=pAC,\ (y+1)/2=qBD_{\rm cell},
+\quad pq=R.
+\]
+Here \(k=qD_{\rm cell}^2-pA^2\),
+\(\ell=pC^2-qB^2\) and \(k\ell=R-1\).
+Both \(k=Pk_0,\ell=P\ell_0\) have \(P\)-valuation
+exactly one, with \(k_0\ell_0=h\).
+
+Use the three rational squareclasses
+\[
+a=-R,\qquad b=-h,\qquad c=qk.
+\tag{23.1}
+\]
+They are independent in \(\mathbb Q^\times/\mathbb Q^{\times2}\).
+The two negative classes are nonsquares, and their product
+\(Rh\) is nonsquare because \(\gcd(R,h)=1\) and \(h\)
+is nonsquare. The third has odd valuation at \(P\),
+whereas the first two have valuation zero there.
+The seven nonidentity products of these classes therefore
+give seven distinct primitive nonprincipal quadratic
+Dirichlet characters. For any such class \(d\), write
+\(\chi_d\) for the primitive character of the fundamental
+discriminant of \(\mathbb Q(\sqrt d)\).
+For odd primes not dividing its radicand it agrees
+with the Legendre symbol.
+
+**Theorem.** For every odd prime \(r\le n\) not dividing
+\(R(R-1)\), the pattern
+\[
+(\chi_a(r),\chi_b(r),\chi_c(r))=(1,1,-1)
+\tag{23.2}
+\]
+is impossible.
+
+**Proof.** The prime \(r\) divides exactly one of the
+four cells since \(ABCD_{\rm cell}=F/4\).
+The corresponding diagonal equation gives one of four
+nonzero square residues:
+\[
+\begin{array}{c|c|c}
+r\text{ divides}&\text{radicand}&\text{square residue mod }r\\ \hline
+A&qk&q^2D_{\rm cell}^2\\
+B&p\ell&p^2C^2\\
+C&-q\ell&q^2B^2\\
+D_{\rm cell}&-pk&p^2A^2
+\end{array}
+\tag{23.3}
+\]
+For example \(r\mid C\) gives
+\(\ell\equiv-qB^2\bmod r\), so \(-q\ell\)
+is a nonzero square. The other rows follow directly
+from the two diagonal identities. Nonzero follows
+from the excluded primes and pairwise coprimality.
+
+Modulo rational squares these four radicands are
+exactly \(c,abc,bc,ac\), respectively. Indeed their
+ratios to \(qk\) have classes \(1,Rh,-h,-R\),
+since \(pq=R\) and \(k\ell=hP^2\).
+Under (23.2) all four would be nonsquares modulo \(r\),
+contradicting (23.3). \(\square\)
+
+The resulting multiquadratic extension
+\(\mathbb Q(\sqrt a,\sqrt b,\sqrt c)\) has degree
+eight; the missing pattern is a single specified
+element of its elementary abelian Galois group.
+Every conductor of the seven characters is at most
+\(4RhP\), since all prime factors of the relevant
+squarefree radicands divide \(RhP\). Moreover
+\[
+RhP=\frac{R(R-1)}P<t^5.
+\tag{23.4}
+\]
+We use the coarse uniform bound \(4t^5\), not
+a lower bound or a claimed exact conductor.
+
+This also explains directly why neither of the two
+norm-one ratios \(\gamma_\pm\) in the main branch's
+C5.60/C5.71 can be a square in \(\mathbb Q(\sqrt R)\):
+at the two primes over \(P\), their numerator
+\(P(v+u\sqrt R)\) has valuations \((1,1)\),
+since its divided norm is \(-h\) coprime to \(P\).
+The denominator \(\sqrt R\pm1\) has valuations
+\((2,0)\) in one order or the other. Thus each ratio
+has valuations \(1,-1\), up to exchanging the primes.
+A square cannot have odd valuations. The same argument
+works in the maximal order since \(P\nmid2R\).
+
+## 24. Unconditional near-one zero certificate (GTC.21)
+
+The exact absence (23.2) leads to a stronger necessary
+analytic condition than just the failure of a GRH estimate.
+We give the proof with absolute, unoptimized constants.
+
+Let \(L=\log n\), and choose a fixed nonnegative
+\(C^\infty\) function \(w\) supported in \((1/2,1)\)
+with \(\int w(u)\,du=1\). For a Dirichlet character
+or the constant function 1, set
+\[
+T(\chi)=\frac1L\sum_{m\ge1}
+\frac{\Lambda(m)}m\,w\!\left(\frac{\log m}L\right)\chi(m).
+\tag{24.1}
+\]
+The principal expression \(T(1)=1+o(1)\) follows
+from the elementary Mertens estimate
+\(\sum_{m\le x}\Lambda(m)/m=\log x+O(1)\)
+and partial summation. That estimate follows in turn
+from
+\(\log(\lfloor x\rfloor!)=\sum_{m\le x}\Lambda(m)
+\lfloor x/m\rfloor\), the Chebyshev bound
+\(\sum_{m\le x}\Lambda(m)=O(x)\), and the elementary
+integral estimate for \(\log(\lfloor x\rfloor!)\).
+
+At any prime outside \(2R(R-1)\), (23.2) says
+\[
+(1+\chi_a(r))(1+\chi_b(r))(1-\chi_c(r))=0
+\quad(r\le n).
+\]
+The same holds for every prime power \(r^j\le n\):
+odd powers preserve the signs, and even powers give
+all signs \(+1\). On these primes the primitive
+characters of product squareclasses agree with the
+corresponding products of the characters.
+Prime powers of excluded primes contribute only
+\(o(1)\) to any normalized sum (24.1): on the support
+\(r^j>\sqrt n\), so the sum of their weights for each
+prime is at most \(2\|w\|_\infty\log r/\sqrt n\).
+Sum over prime divisors of \(2R(R-1)\), whose logarithms
+sum to \(O(\log n)\), and divide by \(L\).
+Expanding the pattern identity therefore gives
+\[
+T(1)+T(\chi_a)+T(\chi_b)+T(\chi_{ab})
+-T(\chi_c)-T(\chi_{ac})-T(\chi_{bc})-T(\chi_{abc})
+=o(1).
+\tag{24.2}
+\]
+
+### 24.1 Uniform zero mass at the logarithmic scale
+
+Let \(\chi\) be any of the seven primitive nonprincipal
+real characters, with conductor \(Q\le4t^5\).
+For \(\sigma>1\) the Hadamard product and functional
+equation for its completed Dirichlet \(L\)-function
+give the standard real partial-fraction identity
+\[
+\sum_\rho\frac{\sigma-\beta}
+ {(\sigma-\beta)^2+\gamma^2}
+=\frac12\log(Q/\pi)
+ +\frac12\frac{\Gamma'}{\Gamma}
+       \left(\frac{\sigma+\nu}2\right)
+ +\operatorname{Re}\frac{L'}L(\sigma,\chi),
+\tag{24.3}
+\]
+where \(\nu=0,1\) is its parity and the sum runs over
+nontrivial zeros \(\rho=\beta+i\gamma\) with multiplicity.
+This is the real, absolutely convergent version of
+the classical logarithmic derivative formula [9].
+For specificity, in the Hadamard product
+\(e^{A+Bs}\prod_\rho(1-s/\rho)e^{s/\rho}\),
+the functional equation and symmetry of the zeros
+imply \(\operatorname{Re}B=-\sum_\rho
+\operatorname{Re}(1/\rho)\); substituting into the
+logarithmic derivative gives (24.3). The equality
+can also be obtained by comparing the real logarithmic
+derivatives at 0 and 1 of the completed function,
+whose values there are nonzero. The real sums converge
+by the usual zero count \(N(T,\chi)=O(T\log(Q(T+2)))\)
+[10].
+
+Take \(\sigma=1+1/L\).
+The gamma factor is bounded on the relevant fixed
+real intervals, \(\log Q=O(L)\), and the Euler product
+gives
+\[
+\left|\frac{L'}L(\sigma,\chi)\right|
+\le-\frac{\zeta'}\zeta(\sigma)=O(L).
+\]
+All terms on the left of (24.3) are nonnegative.
+Write
+\[
+A_\rho=L(1-\beta),\qquad B_\rho=L\gamma,\qquad
+K(A,B)=\frac{1+A}{(1+A)^2+B^2}.
+\]
+Then (24.3), divided by \(L\), proves the uniform bound
+\[
+\sum_\rho K(A_\rho,B_\rho)\le C_0
+\tag{24.4}
+\]
+for some absolute \(C_0\), for all sufficiently large \(n\)
+and all seven possible characters. This estimate does
+not assume GRH, zero density, or a zero-free region
+inside the critical strip.
+
+### 24.2 Smoothed explicit formula and the shrinking rectangle
+
+Define
+\[
+W(A,B)=\int w(u)e^{-Au+iBu}\,du.
+\]
+For the primitive nonprincipal characters the explicit
+formula gives
+\[
+T(\chi)=-\sum_\rho W(A_\rho,B_\rho)+o(1),
+\tag{24.5}
+\]
+uniformly for the conductors in (23.4).
+Here are details of the normalization and uniform error.
+Use the Mellin transform of the test
+\(x^{-1}w(\log x/L)\):
+\[
+M(s)=L\int w(u)e^{(s-1)Lu}\,du.
+\]
+On a line \(\operatorname{Re}s>1\), Mellin inversion
+and the absolutely convergent Euler product identify
+(24.1) with the integral of
+\(- (L'/L)(s,\chi)M(s)/L\), divided by \(2\pi i\).
+Shift to \(\operatorname{Re}s=-1/2\).
+The poles of \(-L'/L\) at nontrivial zeros have
+residues minus their multiplicities; at most the
+trivial zero at \(s=0\) is crossed as well.
+Its normalized contribution is \(O(e^{-L/2})\).
+The shift is the standard smoothed explicit-formula
+argument [9]; horizontal boundaries can be taken
+along heights avoiding zeros, with
+\(L'/L=O(\log^2(Q(|\operatorname{Im}s|+2)))\)
+on those boundaries. This follows from the usual
+partial-fraction expansion and unit-interval zero
+count. The smooth test has arbitrarily rapid
+vertical decay by integration by parts, so these
+horizontal integrals vanish.
+
+On \(\operatorname{Re}s=-1/2\), the functional equation,
+the absolutely convergent Euler product at
+\(\operatorname{Re}(1-s)=3/2\), and the gamma logarithmic
+derivative give
+\[
+L'/L(s,\chi)=O(\log(Q(|\operatorname{Im}s|+2))).
+\]
+There is no trivial zero on this line.
+For \(s=-1/2+i\tau\), repeated integration by parts
+gives, with an absolute constant depending only on
+the fixed \(w\),
+\[
+|M(s)/L|\ll_w
+\frac{e^{-3L/4}}{(1+L^2(1+\tau^2))^2}.
+\]
+The remaining integral is therefore
+\(O_w(e^{-3L/4}\log(2Q))=o(1)\).
+All residue sums converge absolutely, either by this
+vertical decay and the standard zero count or by
+(24.4) and the bound below. This proves (24.5).
+
+For \(A\ge0\) and real \(B\), direct integration and
+four integrations by parts give
+\[
+|W(A,B)|\le
+C_1\frac{e^{-A/2}}{(1+A^2+B^2)^2}.
+\tag{24.6}
+\]
+The constants depend only on \(w\) and its fourth
+derivative; its compact support removes every boundary
+term. Since \((1+A)^2+B^2\le2(1+A^2+B^2)\),
+\[
+\frac{|W(A,B)|}{K(A,B)}
+\le \frac{2C_1e^{-A/2}}
+{(1+A)(1+A^2+B^2)}.
+\tag{24.7}
+\]
+In particular if \(A\ge C\) or \(|B|\ge C\),
+the ratio is at most \(2C_1/(1+C^2)\).
+Using (24.4), the sum of the absolute contributions
+of all zeros outside the rectangle \(A<C, |B|<C\)
+is at most \(2C_0C_1/(1+C^2)\), **uniformly in
+the conductor and \(n\)**.
+
+Choose a fixed absolute \(C\) so large that seven
+times this bound is less than \(1/4\).
+Substitution of (24.5) into (24.2), using \(T(1)=1+o(1)\),
+yields
+\[
+1=
+\sum_{d\in\{a,b,ab\}}\sum_{\rho\text{ of }L(s,\chi_d)}
+ W(A_\rho,B_\rho)
+-\sum_{d\in\{c,ac,bc,abc\}}
+ \sum_{\rho\text{ of }L(s,\chi_d)}
+ W(A_\rho,B_\rho)+o(1).
+\tag{24.8}
+\]
+All expressions are real because the characters
+are real and zeros occur in conjugate pairs.
+The total contribution of the outside zeros
+is less than \(1/4\) in absolute value. If no
+zero lies in the rectangle, (24.8) is impossible
+for sufficiently large \(n\). Thus (20.2) follows.
+
+There is a slightly stronger signed conclusion:
+if none of the three base functions has a zero
+inside the rectangle and all zeros of the four
+other functions inside it are real, then their
+contributions in (24.8) are nonpositive, because
+\(W(A,0)\ge0\). Even allowing the outside tail
+and the \(o(1)\) error, they cannot sum to 1.
+Hence either a base function has a zero in
+the rectangle or a nonbase function has a nonreal
+zero there. This proves the full GTC.21 assertion.
+
+### 24.3 Conditional exclusion and comparison
+
+Under GRH for the seven actual quadratic Dirichlet
+\(L\)-functions, all their nontrivial zeros satisfy
+\(\beta=1/2\). For sufficiently large \(n\), the
+rectangle (20.2) excludes the line \(\beta=1/2\);
+therefore no such noncoprime gap-three pair exists.
+Full Dirichlet GRH is more than is required for this
+conditional implication.
+
+The prior main-branch C5.71 already gives a conditional
+exclusion in its stated range: under Dirichlet GRH it
+forces a ratio of the form \(z^4=4v^4\) with
+\(v\in\mathbb Q(\sqrt R)\), which is a square in
+that field. The odd valuations at \(P\) established
+in Section 23 forbid this. We therefore attribute
+that existing conditional conclusion to C5.71,
+not to a new claim of priority. Our direct
+character proof requires no passage through the
+fourth-power classification and gives the
+unconditional signed, near-one zero certificate
+for seven explicit abelian characters.
+
+The constant in (20.2) is absolute but not evaluated.
+The argument does not exclude real zeros of the
+three base functions or low nonreal zeros permitted
+by known zero-free regions. Nor does it give a
+counterexample to GRH without first establishing a
+sufficiently large noncoprime Brown pair. No
+unconditional exclusion is inferred from an
+unproved zero-free hypothesis.
+
+## 25. Final synthesis, limitations and integration handoff
+
+### 25.1 Logical structure of the reserved case
+
+For a start \(n\ge4\), an actual noncoprime gap-three
+Brown pair forces all the following independent kinds
+of restrictions:
+
+1. **Scalar cubic:** \(f(t)=hP^2\) with the unique
+   possible exterior prime \(P>t+1\), \(5\le h\le n\);
+   rational-separation bounds of Sections 4 and 14.
+2. **Fixed cubic field:** the exact small squarefree
+   descent (15.1), the squareclass bound (15.2),
+   the twist count (16.5), and effective lower bounds
+   on \(D\) and its largest prime factor.
+3. **Real quadratic order:** the primitive norm
+   equation (21.1), exact narrow-class condition
+   (21.3), and equivalent signed period test (22.3).
+   Local norm solvability alone is automatic.
+4. **Factorial gluing:** the complementary-factorial
+   congruences (17.7)–(17.8), full local-square
+   criterion (17.5), and exact global unit-orbit
+   interval (22.5)–(22.6).
+5. **Analytic necessity:** the absent three-character
+   pattern (23.2), and consequently the shrinking
+   zero rectangle (20.2) with the signed refinement.
+
+Items 1 and 2 concern the scalar problem even when
+there is no factorial solution; item 3 is an
+additional norm-equation obstruction. The interval
+criterion in item 4 is necessary and sufficient
+after the scalar and class conditions. Item 5
+requires a hypothetical actual Brown pair, rather
+than merely a scalar solution or norm solution.
+These are different filters and reformulations;
+we have not proved their statistical independence.
+Neither the analytic condition nor any other
+individual necessary condition is asserted to be
+sufficient.
+
+### 25.2 Audit and first remaining gap
+
+The final symbolic audit checked the signs and
+quantifiers of the new arguments:
+
+* For (21.1) local primitive solvability the place
+  \(P\) is handled separately; using the rational
+  solution at that place would be invalid.
+* The quadratic order may be nonmaximal. Its narrow
+  group, negative-norm principal class, and split
+  ideals at primes coprime to its discriminant are
+  retained. No unrestricted ideal factorization
+  at conductor primes is assumed.
+* The norm criterion is for primitive solutions;
+  allowing common factors of the two coefficients
+  would introduce additional ideal distributions.
+* Continued-fraction index parity in (22.2) is
+  fixed by the initial convergent and the determinant
+  identity. Two periods account for odd period length.
+* The small interval in (22.5) is proved sufficient
+  by the integer gap \(F<P^2u^2<F+2\), not by
+  treating a small real relative error as an exact
+  equality.
+* In (23.1) squareclass independence uses the odd
+  \(P\)-valuation and nonsquare \(h\); both properties
+  are essential. Prime divisors of \(2R(R-1)\) are
+  removed rather than evaluated as units.
+* The pattern identity includes prime powers. The
+  induced primitive product characters agree only
+  at unramified primes; the excluded powers have
+  negligible weight on the chosen support.
+* In the explicit formula the logarithmic zero
+  mass, rather than a count of zeros in a fixed
+  unit interval, is uniformly bounded at scale
+  \(1/\log n\). This is why the rectangle has
+  constant numerator \(C\), not an extra
+  \(\log\log n\) factor.
+* The three base functions enter the zero sum with
+  the positive sign. Real zeros of the other four
+  contribute with the negative sign; this justifies
+  the signed alternative but not an assertion
+  that a Siegel zero must occur.
+
+The earlier cited pointwise bound of Alpöge–Ho
+[5, Theorem 1.1], effective height bound of
+Hajdu–Herendi [6, Theorem 1], Bugeaud's discriminant
+bound [7, Section 2 and Corollary 1], and the
+large-square-divisor estimate of Booker–Browning
+[1, equation (1)] were reopened and checked against
+the displayed source pages. The previous uses of
+polynomial versus elliptic discriminants remain
+consistent. No new independent proof audit or
+formal verification was conducted in this final
+continuation; all GTC labels remain AI deductions
+pending external review.
+
+**First remaining mathematical gap.** We cannot
+prove that for every \(t\ge6\) satisfying the
+scalar collision equation either (21.3) fails or
+all admissible unit orbits miss the factorial
+interval (22.5). In particular, no uniform
+link between the fixed cubic prime ideal and the
+narrow class of the split prime in the varying
+real quadratic order has been established.
+The exact congruence approach of Section 17 is
+an alternative sufficient obstruction, not a
+proved way of filling this gap.
+
+**Recommended next lemma (unproved).** In the
+subfamily \(h=r^e\), prove that for
+\(R=t^3-t=1+r^eP^2\), \(P>t+1\), and \(5\le r^e\le t-2\),
+the class of \((P,\sqrt R-1)\) in
+\(\operatorname{Pic}^+(\mathbb Z[\sqrt R])\) has
+order greater than two, or prove a uniform
+factorial-interval avoidance theorem for the
+remaining principal cases. The first alternative
+would eliminate that whole quotient subfamily
+even before the factorial condition, by (21.5).
+It is explicitly an unproved sufficient target,
+and may fail for scalar collisions. A uniform
+zero-free result for the actual characters of
+Section 23 is another sufficient analytic target.
+No unproved assertion in these targets is used
+elsewhere in the manuscript.
+
+The whole Brocard–Ramanujan conjecture remains open:
+even a complete exclusion of this reserved case
+would leave the coprime-root distance-three case,
+other distances, and a fourth isolated Brown
+index. No new individual index or finite
+range has been excluded in the three research
+stages. This final handoff is a completion of
+the reserved investigation, not a solved conjecture.
+
+### 25.3 Additional references and attribution
+
+[8] Classical Legendre approximation theorem for
+continued fractions, as stated and proved in
+[Stanford, Continued Fractions: Convergence](https://crypto.stanford.edu/pbc/notes/contfrac/converge.html).
+The hypotheses of coprimality and strict
+\(1/(2q^2)\) approximation are verified in (22.1).
+The norm-denominator identity is proved in the text.
+
+[9] H. Davenport, *Multiplicative Number Theory*,
+3rd ed., revised by H. L. Montgomery, Springer,
+2000: classical completed Dirichlet \(L\)-function,
+Hadamard product, logarithmic derivative and
+explicit-formula chapters. The real partial-fraction
+identity and smooth normalization used in Section 24
+are also derived there in the manuscript, rather
+than relying on an unspecified GRH estimate.
+For the standard partial-fraction/contour inputs,
+see [Notes on Davenport](https://w3.impa.br/~goncalves/NotesDavenport.pdf),
+Lemma 1.6 and Corollary 1.7 in the analytic
+Dirichlet \(L\)-function discussion (printed p.35
+of the PDF), and the completed-function Hadamard
+identity discussed in
+[The Distribution of Prime Numbers](https://dms.umontreal.ca/~andrew/PDF/PretendBook050111.pdf),
+p.37. Only classical unconditional analytic theory
+is imported.
+
+[10] M. A. Bennett, G. Martin, K. O'Bryant and
+A. Rechnitzer, “Counting zeros of Dirichlet
+\(L\)-functions,” *Mathematics of Computation*
+90 (2021), 1455–1482,
+[arXiv:2005.02989](https://arxiv.org/abs/2005.02989),
+Theorem 1.1 and Corollary 1.2. The actual theorem
+statement was reopened; its uniform zero-count
+bound implies the elementary unit-interval bound
+used in the contour argument. No computation
+from that paper is performed or reproduced here.
+
+[R4] Main-branch
+[C5.71](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/C-exponent-tests.md#c571--the-fourth-power-exception)
+and
+[C5.79](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/C-small-field-tests.md#c579--an-unconditional-zero-rectangle-for-the-cubic-gap).
+The former already gives the stated GRH implication
+in its range; the latter treats a quartic-field
+zero rectangle by a different splitting argument.
+Section 24 specializes to the common-exterior-prime
+case and needs only rational quadratic characters.
+No claim of novelty over all published literature
+is made.
+
+### 25.4 Integration recommendation and scope closure
+
+The integrator should retain the unconditional
+statements, including their hypotheses, as pair
+restrictions rather than individual-index exclusions.
+The most compact new claims for independent review
+are the rational separation theorem (GTC.9),
+fixed-field rank/point bounds (GTC.10–12), exact
+class criterion (GTC.17), interval equivalence
+(GTC.19), and the abelian zero certificate
+(GTC.20–21). The GRH consequence should be
+cross-referenced to C5.71, not promoted as a
+new unconditional theorem. The local gap and
+proposed next lemma must remain marked unproved.
+
+No Lean, numerical enumeration, research code,
+experiments or counterexample searches were used.
+No shared index, claims database, or other agent's
+manuscript was edited. No merge, force-push,
+deletion or additional branch was performed.
+The external local workspace instruction paths
+remain unavailable as disclosed in Section 0.
+The sole authorized manuscript on
+research/web-gap-three-cubic-collision is the
+complete research handoff. Its remote tip, commit
+trailers, changed paths, and competing reservations
+are verified in the final conversation handoff.
+
