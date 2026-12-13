@@ -1295,3 +1295,1197 @@ Repository comparisons are pinned to the inspected main:
 **[R4]** [Symmetric-gap packing](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/C-brown-symmetric-gap-packing.md).
 
 **[R5]** [D3.27: the explicit even-gap triple cutoff](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/D-pade-triple-cutoff.md).
+
+
+---
+
+## 12. Continuation: multicolumn determinants and factorial dispersion
+
+**13 December 2026; GPT-6.2, commit identifier gpt-6.2-sol-web.
+AI-written mathematical deductions pending independent review.** Sections
+0--11 retain their original provenance. This continuation has a same-author
+written proof audit only. The earlier independent reviews do not extend
+automatically to these new statements.
+
+The one-root-column height problem in (9.2)--(9.3) can be bypassed by using
+several root columns and then cancelling a forced common divisor of all
+determinant terms. This gives a strict improvement over the pairwise
+local gap-packing coefficient on the substantially wider scale
+H=O(N/log N). The local formula also controls partly aligned prime
+assignments and yields an improved count of small-multiplier roots at one
+factorial modulus. There is no new excluded individual Brown index,
+unconditional finiteness result, or improvement to the best existing
+global Brown count. No abc, GRH, prime distribution result, finite
+search premise, Lean, research code, experiments, or counterexample
+searches are used.
+
+The following local labels HID.9--HID.16 are not registry entries.
+
+### 12.1. Notation and statements (HID.9)
+
+Let F be a positive integer, let 1<=R_1<...<R_k be distinct positive
+integers, and let integers x_i satisfy x_i(x_i+1)=F R_i. Take integers
+a>=b>=1 with k=a+b, and form the integer determinant
+
+\[
+D_{a,b}=\det
+\left(
+1,R_i,\ldots,R_i^{a-1},\
+x_i,x_iR_i,\ldots,x_iR_i^{b-1}
+\right)_{i=1}^k .
+\tag{12.1}
+\]
+
+The column degree list, sorted in increasing real growth order, is
+
+\[
+d=(0,\tfrac12,1,\tfrac32,\ldots,b-1,b-\tfrac12,
+                  b,b+1,\ldots,a-1).
+\tag{12.2}
+\]
+
+The last segment is empty if a=b. Write s_i=floor(d_i), with indexing
+starting at i=1. Thus s is the sorted list of integer powers of R in
+the columns, and sum(d_i-s_i)=b/2.
+
+For factorial nodes R_i=n_i!/n_1!, with F=n_1!/4, the R_i form a
+divisibility chain and R_1=1. More generally, whenever R_i|R_{i+1},
+define the integer
+
+\[
+G=\prod_{i=1}^k R_i^{s_{k+1-i}},
+\qquad A=D_{a,b}/G.
+\tag{12.3}
+\]
+
+Without this chain use G=1 and A=D_{a,b}. In either case A is an
+integer, as proved below.
+
+At any p|F put e_p=v_p(F), and define the two sign classes according
+as p divides x_i or x_i+1. Exactly one choice holds, since p|F R_i
+and consecutive integers are coprime. Let r_p be the smaller of
+their sizes. Define
+
+\[
+E_p=\begin{cases}(a-r_p)(b-r_p),&r_p\le b,\\
+0,&r_p>b.\end{cases}
+\tag{12.4}
+\]
+
+Our basic divisibility theorem is
+
+\[
+\boxed{\prod_{p\mid F}p^{e_p E_p}\ \mid\ A.}
+\tag{12.5}
+\]
+
+This divisibility statement allows A=0; the ensuing height
+comparison does not. If F>=N>=64, R_{i+1}/R_i>=N and
+k<=sqrt(N)/8, then for either independent real root sign,
+
+\[
+\boxed{0<|A|<4F^{b/2}
+             \prod_{i=1}^k R_i^{d_i}/G.}
+\tag{12.6}
+\]
+
+In particular these hypotheses hold for factorial nodes with
+n_1>=N and k<=sqrt(N)/8. The integer normalization changes the
+logarithmic height cost, in the chain case, to
+
+\[
+\mathcal L_{a,b}(R)=
+\sum_{i=1}^k(d_i-s_{k+1-i})\log R_i .
+\tag{12.7}
+\]
+
+For a product Q of full prime-power blocks of F whose signs are
+constant across all rows (not necessarily the same sign at different
+primes), (12.5)--(12.6) imply
+
+\[
+\boxed{ab\log Q<
+  \tfrac b2\log F+\mathcal L_{a,b}(R)+\log4.}
+\tag{12.8}
+\]
+
+The gain is the product ab, rather than just a single column's
+approximation order. In particular taking a,b proportional to k
+and dividing this inequality by b amortizes the real height cost
+to O(k log R_k), while retaining a power Q^a. This is an inequality,
+not a claim that an integral b-th root of A exists. It does not
+prove the literal one-root-column target (9.2)--(9.3).
+
+### 12.2. A common divisor from the nested nodes
+
+A determinant term assigns the list of integer powers s to the
+rows in some permutation pi. If R_i|R_{i+1}, write
+R_i=R_1 prod_{l=2}^i (R_l/R_{l-1}). For each l, the exponent of
+the integer ratio R_l/R_{l-1} in prod R_i^{s_{pi(i)}} is the sum
+of the k-l+1 assigned powers in that tail. This is at least the
+sum of the smallest k-l+1 powers, the exponent in G. The
+R_1 exponent is the same in every term. Hence every term is
+divisible by G. This proves A integral.
+
+The same argument works whenever any entry of a column with
+original integer degree j is replaced by R_i^j times an arbitrary
+integer. In particular, replacing it by a higher nonnegative
+power of R_i, possibly multiplied by a row-class indicator, does
+not lose G. This termwise observation is essential in retaining
+the local precision after cancellation. Merely dividing a
+p-adic congruence by a large integer without paying its valuation
+would not suffice.
+
+### 12.3. Local rank loss from a minority sign class
+
+Use the Catalan coefficients c_l from (2.2), and the finite local
+inversion (2.5)--(2.7). Fix p|F, e=e_p. Write r=r_p. Choose as
+the reference branch the one occurring on the larger sign class
+(either one in a tie). To precision p^{(L+1)e}, with L arbitrarily
+large, every x_i on that class equals P_L(FR_i) or
+-1-P_L(FR_i), respectively.
+
+On the other r rows the branch differs from the reference by
+plus or minus (1+2P_L(FR_i)). Thus each root column j, 0<=j<b,
+is congruent to a reference polynomial column plus a correction
+supported on the r minority rows. Subtract the degree <a part of
+the reference polynomial using the first a columns in (12.1).
+The surviving reference column is
+
+\[
+\pm\sum_{\ell\ge a,\ 1\le\ell-j\le L}
+          c_{\ell-j} F^{\ell-j}(R_i^\ell)_i .
+\tag{12.9}
+\]
+
+Here a>=b ensures all displayed indices are positive. The
+minority correction remains an integer vector supported on r
+rows, whose i-th entry is a multiple of R_i^j.
+
+Expand the b root columns by multilinearity into reference
+terms and minority corrections. If t>r correction columns
+are selected, the term vanishes by their support rank. In a
+nonzero term with t<=r, the remaining b-t powers ell from (12.9)
+are distinct (identical powers give identical columns), each
+at least a. Their total forced exponent of F is at least
+
+\[
+\begin{aligned}
+\sum_{\text{reference columns}}(\ell-j)
+&\ge
+(b-t)a+\frac{(b-t)(b-t-1)}{2}
+-\frac{(b-t)(b-1+t)}2\\
+&=(b-t)(a-t).
+\end{aligned}
+\tag{12.10}
+\]
+
+We maximized the sum of j by selecting the b-t largest column
+indices. For r<b the displayed quantity is at least
+(a-r)(b-r); for r>=b the trivial lower bound zero suffices.
+
+After pulling out these F powers, the remaining determinant
+still has G as a factor by Section 12.2: all its original
+integer column degrees are preserved or increased. Choose L so
+that (L+1)e >= v_p(G)+E_p e. Passing from the finite polynomial
+congruence to the actual determinant and then dividing by G
+therefore proves v_p(A)>=E_p e in the divisibility sense.
+This proves (12.5), including p=2. The reference branch at
+each prime may be different.
+
+### 12.4. Archimedean separation with many root columns
+
+Write y_i=2x_i+1, so y_i^2=1+4FR_i. Replacing the x columns
+in (12.1) by the y columns multiplies its determinant by 2^b:
+subtract the corresponding R^j column and factor out two.
+Order the columns by d in (12.2), paying only a sign.
+
+The determinant term assigning the increasing growth exponents
+to the increasing R_i has absolute size at least
+
+\[
+(2\sqrt F)^b\prod_i R_i^{d_i},
+\]
+
+and at most that expression times (1+1/(4F))^{b/2}.
+For any permutation pi, comparison with this ordered term gives
+
+\[
+\frac{|\text{term}_{\pi}|}{|\text{ordered term}|}
+\le
+(1+1/(4F))^{b/2} N^{-\operatorname{inv}(\pi)/2}.
+\tag{12.11}
+\]
+
+Indeed every adjacent inverted pair of assigned exponents can
+be sorted at an increase in the power-product by at least
+sqrt(N): consecutive real exponents are at least 1/2 apart
+and consecutive node ratios are at least N. There are exactly
+inv(pi) adjacent swaps in such a sorting. The additional
+root-magnitude factors lie between one and
+(1+1/(4F))^{b/2} in every term.
+
+Put q=N^{-1/2}. The inversion generating identity
+
+\[
+\sum_{\pi\in S_k}q^{\operatorname{inv}(\pi)}
+=\prod_{j=1}^k(1+q+\cdots+q^{j-1})
+\le(1-q)^{-k}
+\]
+
+follows by inserting the largest entry into each possible
+position. Since q<=1/8 and kq<=1/8, the total contribution
+of all nonordered permutations relative to the ordered term
+is at most
+
+\[
+\exp(b/(8F))(\exp(2kq)-1)
+\le (8/7)(1/3)<1 .
+\tag{12.12}
+\]
+
+For these bounds use -log(1-q)<=2q, b<=F, and
+exp(t)<=1/(1-t) for 0<=t<1. There can be no cancellation
+of the leading term for any real root signs. The determinant
+with y columns is less than twice the ordered term in absolute
+value. Dividing by 2^b and G gives (12.6).
+The size bound 4 absorbs the factor exp(b/(8F)).
+This uses an explicit restriction on k, unlike the earlier
+one-root-column dominance proof, which is uniform in k.
+
+Without the separation hypothesis one always has the real
+upper bound
+
+\[
+|D_{a,b}|\le
+k! F^{b/2}(1+1/(4F))^{b/2}\prod_i R_i^{d_i}
+\tag{12.13}
+\]
+
+by the same rearrangement of the powers and the determinant
+term count. It is an upper bound even when the determinant
+vanishes. Section 13 proves nonvanishing in another way that
+works for arbitrary distinct integer multipliers.
+
+## 13. Exact local valuations: split Vandermondes and Catalan Hankel
+## determinants (HID.10)
+
+The lower bound (12.5) has an exact leading local coefficient.
+For a prime p|F, use its two sign classes I,J, with |J|=r=r_p
+the minority size. Write
+
+\[
+V_p=
+\prod_{\substack{i<j\\i,j\in I}}(R_j-R_i)
+\prod_{\substack{i<j\\i,j\in J}}(R_j-R_i).
+\tag{13.1}
+\]
+
+Empty products equal one. In a tie either order of the classes
+gives the same V_p. Define the shifted Catalan Hankel integer
+
+\[
+H_{m,s}=\det(C_{s+i+j})_{0\le i,j<m},
+\qquad H_{0,s}=1 .
+\tag{13.2}
+\]
+
+The classical shifted-Hankel evaluation [S4, eq. (1.1)] is
+
+\[
+H_{m,s}=\prod_{1\le i\le j\le s-1}
+                    \frac{2m+i+j}{i+j},
+\quad m,s\ge0 .
+\tag{13.3}
+\]
+
+In particular it is positive, H_{m,0}=H_{m,1}=1,
+and H_{m,2}=m+1. For m=0 the formula is also one.
+
+Only the following local congruence argument is new here.
+For r<=b, put E=(a-r)(b-r), m=b-r and s=a-b.
+Then G divides V_p, and
+
+\[
+\boxed{
+v_p(A)\ \ge\
+E e_p +v_p(V_p/G)+\min\{e_p,v_p(H_{m,s})\}.
+}
+\tag{13.4}
+\]
+
+For a nonzero A, if v_p(H_{m,s})<e_p this is an equality;
+indeed the strict inequality on H proves A nonzero itself,
+without any archimedean separation assumption:
+
+\[
+\boxed{
+v_p(A)=E e_p+v_p(V_p/G)+v_p(H_{m,s}).
+}
+\tag{13.5}
+\]
+
+For a potentially zero A, (13.4) means divisibility by the
+specified power. For r>b, the weaker extra lower bound
+max(0,v_p(V_p)-v_p(G)) follows by the separate alternating
+factor below; we do not assert (13.5) in that range.
+
+### Proof of the leading term
+
+Use the expansion from Section 12.3, but also expand each
+minority correction column into monomials supported on J.
+Its constant-in-F term is plus or minus R_i^j times the
+indicator of J; all further terms have a positive power of F.
+
+Every remaining determinant, after taking out the displayed
+F factors, is an integer polynomial in the R_i, alternating
+separately on the two row classes. Thus it contains the
+polynomial factor V_p. To justify this, setting any two
+variables of the same class equal makes their rows equal.
+The monic distinct linear factors R_j-R_i are nonassociate
+primes in the integer polynomial ring, so their full product
+divides there. This applies also to the zero polynomial.
+
+Suppose r<=b. Equality in the minimum exponent E in (12.10)
+requires exactly r minority correction columns. If fewer are
+chosen, the exponent is strictly larger. For r chosen
+corrections, equality further requires that they be the r
+lowest column indices j=0,...,r-1, with no positive F-power
+in them; otherwise the sum of reference j is smaller or an
+extra F-power appears. The reference exponents must be exactly
+a,a+1,...,a+b-r-1, in some order.
+
+Expand each such leading determinant along the r columns
+supported on J. Its minority block is the ordinary Vandermonde
+on J, using powers 0,...,r-1. Its majority block uses the
+consecutive powers 0,...,a+b-r-1, and is the ordinary
+Vandermonde on I up to the permutation of reference exponents.
+The signed coefficient sum over those permutations is, up
+to sign,
+
+\[
+\det(c_{a+u-j})_{\substack{0\le u<b-r\\r\le j<b}}.
+\tag{13.6}
+\]
+
+Reverse the column order j, then extract alternating row and
+column signs using c_l=(-1)^{l-1}C_{l-1}. This changes (13.6)
+to H_{b-r,a-b} up to sign. For r=b there are no reference
+columns in this leading term, and the coefficient determinant
+is the empty determinant one.
+
+The leading monomial matrix just described has determinant
+plus or minus V_p independently of its Catalan coefficient:
+take the reference powers in their increasing order.
+Its columns have integer degree at least their original
+degrees. Section 12.2 proves G|V_p (or G=1).
+
+Taking L>=k and then increasing it as needed, the finite
+local expansion consequently gives an integer Z_L with
+
+\[
+D_{a,b}\equiv
+ F^E V_p(\pm H_{b-r,a-b}+F Z_L)
+             \pmod {p^{(L+1)e_p}}.
+\tag{13.7}
+\]
+
+The sign may depend on the branch and row ordering, but
+has no effect on the valuation. Choose (L+1)e_p larger
+than the target valuation, including v_p(V_p), before
+division. The parenthesized term has valuation at least
+min(e_p,v_p(H)), exactly v_p(H) if it is less than e_p.
+This proves (13.4)--(13.5). If r>b the separate
+alternation alone gives v_p(D_{a,b})>=v_p(V_p) in the
+divisibility sense by arbitrarily deep truncations.
+Together with G|D this proves the stated weaker bound.
+
+The proof is entirely through finite congruences. It neither
+assumes that polynomial determinant values are divisible
+by their entire Vandermonde across both sign classes, nor
+assumes that the node ratios are p-adic units.
+
+### Consequences and a classical explanation
+
+Formula (13.3) implies that every prime divisor of H_{m,s}
+is at most 2a-2 when m=b-r and s=a-b (empty products have
+no prime divisors). Indeed every numerator is at most
+2m+2s-2<=2a-2, and the positive rational product is an
+integer. Therefore (13.5) holds automatically for every
+p|F with p>2a-2 and r_p<=b, even when e_p=1. It also holds
+whenever a=b or a=b+1, since the Hankel shift is then 0
+or 1. More generally the elementary bound
+
+\[
+0\le \log H_{m,s}\le k^2\log(2k)
+\tag{13.8}
+\]
+
+follows from (13.3), bounding each numerator by 2k and the
+number of factors by k^2. Thus for k=O(log n) and a fixed
+prime p in a factorial F=n!/4, e_p eventually exceeds
+v_p(H). This includes p=2 and any of its sign patterns
+with r_p<=b.
+
+A useful interpretation is that the balanced case is already
+a Vandermonde in the signed square roots. In fact if y_i=2x_i+1,
+then
+
+\[
+R_i=(y_i^2-1)/(4F).
+\]
+
+The y version of (12.1), by triangular column operations
+within the even and odd columns, is up to sign
+(4F)^{-sum s_i} times the alternant with exponents
+0,2,...,2a-2 and 1,3,...,2b-1 in the y_i.
+When a=b or a=b+1 these are exactly the consecutive
+exponents from 0 through k-1, so it is the ordinary
+Vandermonde. The other cases are incomplete alternants.
+The unequal column counts, with genuinely shifted Catalan
+Hankel coefficients, rather than the ordinary Vandermonde
+alone, are where the improvement arises.
+
+For completeness, positivity of the coefficient in (13.2)
+does not need the product formula. The Catalan numbers are
+moments of the positive measure
+
+\[
+d\nu(t)=\frac1{2\pi}\sqrt{\frac{4-t}{t}}\,dt,\quad 0<t<4.
+\]
+
+Indeed substitute t=4 sin^2(theta), yielding the moments
+4^j (4/pi) integral_0^{pi/2} sin^{2j}(theta)cos^2(theta)
+dtheta. Integration by parts gives initial moment one and
+successive ratio 2(2j+1)/(j+2), the ratio of consecutive
+Catalan numbers. The shifted moment matrix is the Gram
+matrix of the independent monomials 1,t,...,t^{m-1} in
+the positive measure t^s dnu, hence positive definite.
+We use the verified classical product formula for the
+more specific prime support and uniform size bound only.
+
+## 14. Improved cluster bounds on the scale N/log N (HID.11)
+
+Retain M_N,w_N,B_{N,H},K(N,H) of (1.7)--(1.9). For a fixed
+finite prime set S containing two put
+
+\[
+\mu=\sum_{p\in S}\frac{\log p}{p-1},
+\quad g=2^{|S|-1},\quad
+w_S(N)=\sum_{p\in S}v_p(N!/4)\log p .
+\tag{14.1}
+\]
+
+Use the unique even signed representative at every Brown
+index and partition by its signs at S other than two.
+There are at most g groups. For S={2} there is one group.
+
+### Finite criterion
+
+For k=a+b<=sqrt(N)/8, a>=b>=1, N>=max(64,max S), put
+
+\[
+\mathcal W_{a,b}=
+\sum_{i>k/2}(s_i-s_{k+1-i})+\frac b2 .
+\tag{14.2}
+\]
+
+Then
+
+\[
+\boxed{
+ab\,w_S(N)\ge
+\frac b2 M_N+\mathcal W_{a,b} B_{N,H}+\log4
+\quad\Longrightarrow\quad K(N,H)\le g(k-1).
+}
+\tag{14.3}
+\]
+
+To prove it, suppose one group has k indices. Anchor at
+its first index n_1 and put A_0=log(n_1!/N!) (this is a
+real shift, not the normalized determinant A). The selected
+prime mass is at least w_S(N). Apply (12.8). Since
+s_i-s_{k+1-i} is negative or zero on the first half,
+nonnegative on the second half, and each
+log R_i lies between zero and B_{N,H}-A_0, (12.7) gives
+
+\[
+\mathcal L_{a,b}(R)\le
+\mathcal W_{a,b}(B_{N,H}-A_0).
+\]
+
+Also log F=M_N+A_0 and \mathcal W_{a,b}>=b/2.
+The necessary strict inequality (12.8) now contradicts
+(14.3). The anchor N need not be a solution.
+
+### Asymptotic optimization
+
+For a fixed t in (0,1/2], take b/k=t+O(1/k), and let k
+tend to infinity. The sorted integer degrees satisfy
+
+\[
+s_i=k f_t(i/k)+O(1),
+\qquad f_t(u)=\tfrac u2+\tfrac12(u-2t)_+.
+\tag{14.4}
+\]
+
+The error is uniformly bounded in i by the degree list (12.2)
+and b/k=t+O(1/k). Here z_+=max(z,0).
+Consequently
+
+\[
+\mathcal W_{a,b}=k^2 h(t)+O(k),\quad
+h(t)=\int_{1/2}^1 f_t(u)du-\int_0^{1/2}f_t(u)du
+=\begin{cases}
+1/4-t^2,&0<t\le1/4,\\
+3/8-t+t^2,&1/4\le t\le1/2 .
+\end{cases}
+\tag{14.5}
+\]
+
+The Riemann sum error is O(k) after multiplying by k,
+since f_t is Lipschitz with constant at most one. The
+additional b/2 term is O(k). The formula is obtained by
+integrating the two linear pieces at 2t.
+
+Let H=H(N)>=0 be integer valued and suppose
+
+\[
+\limsup_{N\to\infty}\frac{H(N)\log N}{N}\le c,
+\qquad 0\le c<2\mu .
+\tag{14.6}
+\]
+
+Define
+
+\[
+f_\mu(c)=
+\begin{cases}
+\mu-\sqrt{c(\mu-c)},&0\le c\le\mu/5,\\
+\mu+c-\sqrt{\frac32 c(\mu+c)},&\mu/5\le c<2\mu .
+\end{cases}
+\tag{14.7}
+\]
+
+These expressions agree at the boundary and are positive
+throughout the asserted domain. Then the new local theorem is
+
+\[
+\boxed{
+\limsup_{N\to\infty}
+\frac{K(N,H(N))}{\log N}\le \frac{g}{2 f_\mu(c)}.
+}
+\tag{14.8}
+\]
+
+In particular, without any assumption on the other primes,
+
+\[
+\boxed{
+H=o(N/\log N)
+\quad\Longrightarrow\quad
+K(N,H)\le(\tfrac1{2\log2}+o(1))\log N .
+}
+\tag{14.9}
+\]
+
+This retains the coefficient in (1.12) on a window scale
+larger by a logarithmic factor.
+
+**Proof.** Write L=log N, take k=ceil(alpha L),
+b=floor(tk) (or floor(k/2) at t=1/2), a=k-b, for
+fixed alpha>0 and fixed t>0. Eventually b>=1 and
+k<=sqrt(N)/8. By Legendre and the elementary factorial
+growth estimates,
+
+\[
+w_S(N)=\mu N+O_S(L),\quad M_N=NL-N+O(L),\quad
+B_{N,H}\le(c+o(1))N.
+\]
+
+Dividing the difference of the two sides of the
+sufficient inequality in (14.3) by NL^2 shows that
+a strictly positive margin follows from
+
+\[
+\alpha\left[(1-t)\mu-\frac{c h(t)}t\right]>\frac12 .
+\tag{14.10}
+\]
+
+There is no circular use of a local count: the selected
+k-tuple contradiction bounds an arbitrary group.
+
+For 0<t<=1/4 the bracket is
+mu-(mu-c)t-c/(4t). For 1/4<=t<=1/2 it is
+mu+c-(mu+c)t-3c/(8t).
+For c>0 these are strictly concave, with matching first
+derivatives at t=1/4. The maximum is attained at
+
+\[
+t_*=\begin{cases}
+\sqrt{c/(4(\mu-c))},&0<c\le\mu/5,\\
+\sqrt{3c/(8(\mu+c))},&\mu/5\le c<2\mu .
+\end{cases}
+\tag{14.11}
+\]
+
+Both expressions lie in their indicated intervals.
+Substitution gives (14.7); at c=0 the supremum mu
+is approached as fixed positive t decreases to zero.
+Let alpha decrease to the infimum permitted by
+(14.10), after taking the limsup, and multiply by g.
+This proves (14.8)--(14.9).
+
+### Comparison with true-gap pairwise packing
+
+In the common layered vector notation of [R4], the
+pairwise weighted inner product for rows at i<j is
+at most log(j!/i!)+O(1); the selected S projection
+contributes at least w_S(N) to every pair within a group.
+Expanding the squared norm of a sum of k rows, and
+using sum_{i<j}(z_j-z_i)<=floor(k^2/4)(z_k-z_1)
+for ordered real z_i, gives the necessary leading
+inequality
+
+\[
+k^2 w_S(N)\le k M_{N+H}
+                 +\tfrac12 k^2 B_{N,H}+O(k^2).
+\]
+
+Hence that pairwise argument alone gives coefficient
+g/(mu-c/2) for c<2mu. Taking t=1/2 in (14.10) recovers
+this coefficient. For every 0<c<2mu, (14.11) is
+strictly below 1/2 and strictly maximizes the bracket,
+so (14.8) is strictly stronger; at c=0 it halves the
+coefficient. This comparison uses the actual-gap
+pairwise ceiling, not just the weaker frozen-window
+ceiling g/(mu-c). It does not claim global improvement
+over [R4].
+
+## 15. A clipped sign-bias inequality, without grouping (HID.12)
+
+For a tuple of k Brown indices starting at n_1, define
+
+\[
+\beta_p=\frac{|\# I_p-\# J_p|}{k}
+        =1-\frac{2r_p}{k},\qquad
+\delta_k=\frac{a-b}{k},\qquad w_p=v_p(F)\log p .
+\]
+
+From (12.4),
+
+\[
+4E_p=k^2(\beta_p^2-\delta_k^2)_+.
+\]
+
+Thus the single determinant, for k in the range of
+(12.6), controls all primes simultaneously:
+
+\[
+\boxed{
+\sum_{p\mid F}w_p(\beta_p^2-\delta_k^2)_+
+<
+\frac{2b}{k^2}\log F+
+\frac{4}{k^2}(\mathcal L_{a,b}(R)+\log4).
+}
+\tag{15.1}
+\]
+
+At equal column counts this uses the squared sign sums;
+unequal column counts discard the small biases while
+retaining a sharper constraint on highly aligned primes.
+No individual prime is counted more than once. In
+contrast to the individual-cell bounds of Section 5,
+one common determinant supplies all these valuations.
+
+Suppose a sequence of hypothetical clusters lies in
+[N,N+H(N)] with H log N/N of upper limit at most c<infinity,
+and k/log N tends to alpha>0. For any fixed 0<delta<1
+choose b=ceil((1-delta)k/2), a=k-b. For all large N
+these satisfy a>=b>=1 and delta_k<=delta. In particular
+the left side with the fixed delta is at most the left
+side of (15.1). This one-sided rounding is needed:
+replacing delta_k by delta using an O(1/k) error per
+unit mass could leave a nonvanishing error after summing
+all primes.
+
+With t=(1-delta)/2, (14.5) now yields
+
+\[
+\boxed{
+\frac1N\sum_{p\mid F}w_p(\beta_p^2-\delta^2)_+
+\le \frac{1-\delta}{\alpha}+4c h(t)+o(1).
+}
+\tag{15.2}
+\]
+
+Here n_1/N tends to one; log F/(N log N) tends to one,
+and log R_k<=B_{N,H}. The estimate applies to all primes
+at once for each fixed delta.
+
+**Near-unanimous fixed primes.** If a fixed finite S
+containing two has beta_p tending to one for every p in S,
+then the left side of (15.2) is at least
+(1-delta^2)mu-o(1), with mu as in (14.1).
+When c<2mu, letting delta range over its fixed values
+(equivalently optimizing t as in Section 14) gives
+
+\[
+\alpha\le \frac1{2 f_\mu(c)} .
+\tag{15.3}
+\]
+
+In particular at c=0, let delta increase to one after
+taking the limit, to obtain alpha<=1/(2mu). Unlike a
+grouping argument, this conclusion permits o(k) minority
+assignments at each prime; their exact positions can
+differ between primes. If a very short cluster attains
+the dyadic limiting coefficient alpha=1/(2log2),
+no other fixed prime can be asymptotically unanimous.
+Indeed adding that prime to S gives a strictly smaller
+upper bound. This is a restriction on sign patterns
+across a hypothetical cluster, not a statement that
+any actual cluster attaining the bound exists.
+
+## 16. Single-modulus application: fewer low-height congruence roots
+## (HID.13)
+
+For an integer n>=4 set F=n!/4 and let L_n(U) count
+positive integer m>1 with
+
+\[
+m^2-1=R n!,\qquad 1\le R\le U,\quad R\in\mathbb Z .
+\tag{16.1}
+\]
+
+This is the same L_n(Q) as [R6, W4.13], with U the
+multiplier cap; no coprimality of the multiplier with
+n! is imposed. The existing elementary scalar packing
+theorem gives leading coefficient 1/log 2 at polynomial
+caps. The following is a stricter bound at subexponential
+caps, and more generally for a range of exponential caps.
+
+Let U=U(n)>=1 with limsup log U(n)/n<=c, and set
+lambda=log2. If 0<=c<lambda, then
+
+\[
+\boxed{
+\limsup_{n\to\infty}\frac{L_n(U(n))}{\log n}
+\le
+\frac{1}{2(\lambda+c-\sqrt{2c(\lambda+c)})}.
+}
+\tag{16.2}
+\]
+
+In particular for every fixed C>0,
+
+\[
+\boxed{
+L_n(n^C)\le(\tfrac1{2\log2}+o(1))\log n.
+}
+\tag{16.3}
+\]
+
+The same conclusion holds whenever log U=o(n).
+The constant is strictly better than the scalar dyadic
+coefficient 1/(lambda-c) throughout 0<=c<lambda.
+
+**Proof.** Every m in (16.1) is odd, since n! is even.
+Choose the even root x of x(x+1)=F R obtained from
+(m-1)/2 and -(m+1)/2. This orientation is unique and
+makes every root divisible by 2^{v_2(F)}. Distinct
+positive m give distinct multipliers R; order them
+increasingly. There need not be a divisibility chain
+or separation of these arbitrary nodes.
+
+Take k=ceil(alpha log n), b=floor(tk) with fixed
+t in (0,1/2], a=k-b. If k roots existed, select any
+k. For p=2 the minority size is zero. By (13.5) and
+(13.8), v_2(H_{b,a-b})<v_2(F) eventually, uniformly
+over all such selections, since the former is
+O(k^2 log k) and the latter n+O(log n).
+Thus D_{a,b} is nonzero and
+
+\[
+v_2(D_{a,b})\ge ab\,v_2(F).
+\]
+
+This proof uses the exact local leading coefficient to
+replace the separation argument. No assumption is made
+that arbitrary multipliers grow geometrically. Use
+(12.13) with G=1. Since each R_i<=U,
+
+\[
+ab\,v_2(F)\log2
+\le \tfrac b2\log F+
+  \left(\tfrac{a(a-1)}2+\tfrac{b^2}2\right)\log U+
+  \log(k!)+\tfrac b2\log(1+1/(4F)).
+\tag{16.4}
+\]
+
+The last two terms are O(k log k). As before, divide
+by n(log n)^2. A contradiction follows if
+
+\[
+\alpha\left[(1-t)\lambda-
+       \frac{c((1-t)^2+t^2)}{2t}\right]>\tfrac12.
+\]
+
+The bracket is lambda+c-(lambda+c)t-c/(2t).
+For 0<c<lambda its strictly concave maximum is at
+t=sqrt(c/(2(lambda+c))) in (0,1/2).
+Its value is the positive denominator expression in
+(16.2) before multiplication by two. At c=0 let fixed
+positive t decrease to zero. Choosing alpha just above
+the resulting threshold proves (16.2)--(16.3).
+At t=1/2 the bracket is (lambda-c)/2, which recovers
+the previous scalar dyadic coefficient; the strict
+improvement follows from the interior maximum.
+
+The same argument works in any sign group at a fixed
+finite S containing two, replacing lambda by mu and
+multiplying by g. Exact nonvanishing still uses the
+dyadic prime, and the divisibility at the other primes
+uses (12.5) for G=1. We do not assert a useful bound at
+c=lambda (or at the respective grouped endpoint).
+
+This application narrows the set of small possible
+multipliers at each factorial modulus without examining
+any of them. It does not force L_n(1)=0. The multiplier
+one remains precisely the Brown equation. The method
+does not create other distinct low-height roots from
+one root, so it provides no contradiction to an
+isolated solution.
+
+## 17. Retaining every gap: global rank summation and its barrier
+## (HID.14--15)
+
+The larger window bound permits a global count of order
+(log X)^3. We can do better than a crude disjoint-window
+cover by summing the full dispersion cost over consecutive
+tuples of actual solution indices. The resulting constant
+is close to, but weaker than, the existing symmetric-gap
+bound [R4]. An explicit limiting model explains this
+failure of the scalar use of the new determinants.
+
+### 17.1. A finite rank-sum inequality
+
+Let N<=U be integers with N>=max(64,max S), and take
+a,b as before, k<=sqrt(N)/8. Define
+
+\[
+B=\log(U!/N!),\quad
+\mathcal D_j=\sum_{i=j+1}^k(d_i-s_{k+1-i}),
+\quad 1\le j<k.
+\tag{17.1}
+\]
+
+All \mathcal D_j>=0: the sum of the largest k-j integer
+degrees minus the sum of the smallest k-j is nonnegative,
+and d_i-s_i>=0. If a sign group has m Brown indices in
+the interval, then, for
+
+\[
+P=ab w_S(N)-\tfrac b2\log(U!/4)-\log4>0,
+\]
+
+we have
+
+\[
+\boxed{m\le k-1+B\sum_{j=1}^{k-1}\mathcal D_j/P.}
+\tag{17.2}
+\]
+
+For m<k this is immediate. Otherwise apply (12.8) to
+each of the m-k+1 consecutive k-tuples of the group.
+Writing z_i=log(n_i!) for the ordered indices, the
+exact dispersion term in each tuple is a sum of its
+consecutive gaps with weights \mathcal D_j. Thus each
+tuple requires P to be less than that weighted sum.
+For each fixed j, each gap of the whole group occurs
+at most once in position j of a sliding tuple. Their
+total unweighted length is at most B. Summing proves
+(17.2). This is a rank summation, not an assumption
+that the solution indices have uniform spacing.
+
+Using (14.4) and the same Riemann sum argument,
+
+\[
+\sum_{j=1}^{k-1}\mathcal D_j
+=\sum_{i=1}^k(i-1)(d_i-s_{k+1-i})
+=k^3 J(t)+O(k^2),
+\]
+
+where
+
+\[
+J(t)=\int_0^1(2u-1)f_t(u)\,du
+=\frac16-t^2+\frac43t^3.
+\tag{17.3}
+\]
+
+The integral follows from f_t(u)=u/2+(u-2t)_+/2.
+
+### 17.2. A global coefficient from this method
+
+Let B_Brown(X) count all positive Brown indices through X.
+For every fixed 0<t<=1/2 we obtain
+
+\[
+\boxed{
+\limsup_{X\to\infty}\frac{B_{\rm Brown}(X)}{(\log X)^3}
+\le
+\frac{2gJ(t)}{3t(1-t)^2\mu^2}.
+}
+\tag{17.4}
+\]
+
+To prove this, use consecutive integer multiplicative
+shells [N,U] with N=floor((1+epsilon)^j),
+U=floor((1+epsilon)^{j+1})-1, for fixed epsilon>0
+and j sufficiently large to give distinct starts.
+Writing L=log N, we have B=(epsilon+o(1))NL,
+log(U!/4)=(1+epsilon+o(1))NL. Choose
+k=ceil(alpha L), b=floor(tk), a=k-b, with
+
+\[
+\alpha=(1+\epsilon)/((1-t)\mu).
+\]
+
+Then the leading margin P/(NL^2) is
+t alpha [(1-t)alpha mu-(1+epsilon)/2]>0.
+Substitute (17.3) in (17.2) and sum over the g groups.
+The shell count is at most
+
+\[
+\left(\frac{2\epsilon(1+\epsilon)gJ(t)}
+                  {t(1-t)^2\mu^2}+o(1)\right)L^2 .
+\]
+
+The additive O(k) is lower order for fixed epsilon.
+Since L grows by log(1+epsilon)+o(1) per shell,
+the sum of L^2 is asymptotic to
+(log X)^3/(3 log(1+epsilon)); the final possibly
+truncated shell has only O((log X)^2) cost and
+the finite prefix O(1). Let epsilon decrease to
+zero after the limsup, proving (17.4).
+
+For the explicit rational choice t=7/16,
+J(t)=89/1024 and t(1-t)^2=567/4096. Hence
+
+\[
+\limsup_{X\to\infty}\frac{B_{\rm Brown}(X)}{(\log X)^3}
+\le\frac{712g}{1701\mu^2}.
+\tag{17.5}
+\]
+
+For S={2,3} this is 1424/(1701 mu^2), close to but
+larger than the existing symmetric-gap coefficient
+pi^2/(12 mu^2) of [R4]. It is not an improvement
+on that result. No improved order of growth follows.
+
+### 17.3. Why optimizing the unweighted determinants is not enough
+
+In fact no t in (17.4) beats the old symmetric-gap
+coefficient for the same fixed S. The elementary
+polynomial inequality
+
+\[
+8 J(t)-5t(1-t)^2
+=\frac{4-15t+6t^2+17t^3}{3}>0,\quad0\le t\le1/2,
+\tag{17.6}
+\]
+
+proves that the coefficient in (17.4) exceeds
+5g/(12 mu^2), which exceeds g pi^2/(24 mu^2)
+since pi^2<10. To certify the strict polynomial
+inequality, let P_0(t)=4-15t+6t^2+17t^3.
+At t_0=7/16, P_0=39/4096 and P_0'=3/256.
+As P_0''>=12 throughout this interval,
+
+\[
+P_0(t)\ge39/4096+(3/256)(t-t_0)+6(t-t_0)^2
+\ge39/4096-(3/256)^2/24>0 .
+\]
+
+No numerical optimization is used.
+
+There is a structural explanation in the limiting
+scalar model. On a bounded local interval in the
+coordinate y=log(n)^2/2 near a large anchor N,
+log(n_j!/n_i!)/N is y_j-y_i+o(1) uniformly,
+by the mean value theorem and factorial growth.
+For a hypothetical uniformly spaced array with density
+rho log N in y, a selected consecutive k-tuple with
+k~alpha log N has minimal possible weighted dispersion
+among its k-subsets, because all \mathcal D_j>=0.
+Its leading normalized inequality (12.8), retaining
+only the selected fixed-prime weight, is
+
+\[
+t(1-t)\mu\le \frac{t}{2\alpha}+\frac{\alpha J(t)}{\rho}.
+\tag{17.7}
+\]
+
+For arbitrary subsets of the array the right side
+is no smaller. For every fixed alpha>0, the
+inequality holds whenever
+
+\[
+\rho\le\frac{2J(t)}{t(1-t)^2\mu^2},
+\]
+
+by the arithmetic-geometric mean inequality applied
+to the two terms on the right. Equation (17.6)
+shows that the density rho=pi^2/(8 mu^2) already
+satisfies every such fixed-parameter constraint,
+with strict margin. This is the density corresponding
+to the previous symmetric-gap leading coefficient,
+whose integration in y contributes a factor 1/3.
+
+This is only a uniform real-position model for the
+leading scalar inequalities (12.8). It asserts
+neither realization by integer roots nor satisfaction
+of the all-prime bias and exact valuation formulas
+(13.5), (15.1). In particular it does not establish
+an impossibility theorem for every future use of
+the determinant. It explains why improving the
+global coefficient requires information beyond
+unweighted fixed-prime tuple bounds and their
+straightforward scalar optimization. A potential
+direction is to combine the full sign-bias tail
+(15.1), rather than its selected-prime truncation,
+with the weighted symmetric energy method.
+
+## 18. Continuation audit, sources and next lemma (HID.16)
+
+### What was accomplished and what was not
+
+The principal new results of this continuation are:
+
+- multicolumn rank loss (12.5) with exact integer normalization
+  from the nested nodes, and sign-uniform nonvanishing;
+- exact local valuation (13.5) with the split Vandermonde and
+  the shifted Catalan Hankel coefficient; unconditional
+  nonvanishing via an aligned prime at suitable k;
+- the strict local coefficient improvement (14.8) on the
+  N/log N scale and the stronger near-unanimity version (15.3);
+- the single-factorial small-multiplier bound (16.2), halving
+  the previous elementary coefficient at subexponential caps;
+- the global rank-sum comparison (17.4)--(17.7), which identifies
+  a precise limitation of the scalar truncation.
+
+The determinants in (12.1) are a standard kind of alternant;
+Catalan Hankel products are classical. No priority claim over
+the determinant or interpolation literature is made.
+All Brocard-specific deductions here are written out.
+The main inequalities do not depend on any imported conjecture.
+
+The first remaining obstacle toward a genuinely improved global
+bound is a forced contribution from **other** primes to the
+clipped statistic (15.1), or an effective use of the exact
+valuations (13.5) beyond the selected-prime bound.
+For example, an additional uniform leading surplus of order N
+on the left of (15.2) in clusters close to saturating (14.8),
+or an inequality coupling the sign-bias profile to their real
+positions, would be a substantive next step. Neither is proved.
+It would have to retain correlations on the same tuple; the
+uniform-position model of Section 17 shows why the selected
+prime mass alone does not suffice for a better global leading
+coefficient.
+
+The deeper gap toward classification is unchanged: neither
+a cluster obstruction nor an upper bound on small-multiplier
+root counts excludes one isolated solution with multiplier one.
+We do not infer an all-index exclusion from rarity, and we have
+not shown that any Brown solution generates many distinct
+small-multiplier roots. No effective finite classification
+or improvement of the existing global cubic-logarithmic
+count is claimed.
+
+### Same-author proof audit
+
+- The common factor G was extracted term by term using integer
+  divisibility chains. The full Vandermonde cannot simply be
+  cancelled globally. For r<=b the leading sparse determinant
+  proves G divides the split Vandermonde, not conversely.
+- The local exponent bound retains distinct reference degrees
+  and their column indices. A rank loss of r without the
+  distinct-degree cost would not justify (12.10).
+- The exact leading term requires the r smallest sparse
+  column indices, the consecutive smallest surviving reference
+  degrees, and the F-constant part of all sparse corrections.
+  Higher terms are divisible by the split Vandermonde even if
+  they vanish, because they alternate within both classes.
+- The finite truncation precision in (13.7) is increased before
+  dividing; it pays for the whole split Vandermonde valuation.
+  Formula (13.5) uses a strict inequality on v_p(H), with
+  the clipped bound otherwise. The exponent is zero at r=b,
+  where the empty Hankel determinant equals one.
+- The sign-uniform real dominance uses strictly increasing
+  half-integer growth exponents and a bounded inversion sum.
+  For arbitrary multipliers there is no chain or separation,
+  so Section 16 instead proves nonvanishing using p=2.
+- The finite local criteria can anchor at a nonsolution;
+  the shift to the first selected index is paid explicitly.
+  The real degree sum is not the sum of integer column degrees.
+- In (15.2) rounding b upward ensures delta_k<=delta, before
+  summing the all-prime left side. All other limiting parameters
+  and prime sets are fixed. No convergence of the entire
+  infinite sign profile is assumed.
+- Rank-summing consecutive tuples counts each actual gap at
+  most once per gap position. It does not assume a uniform
+  density of solutions. The model in Section 17.3 is separate
+  from the theorem and makes no arithmetic-realization claim.
+- All new deductions are AI-authored and pending independent
+  mathematical review. No human or formal review has occurred
+  in this continuation.
+
+### Verified source and project comparisons
+
+**[S4]** Johann Cigler, *Shifted Hankel determinants of Catalan
+numbers and related results*, author-hosted preprint, Section 1,
+equation (1.1), printed p. 1:
+https://homepage.univie.ac.at/johann.cigler/preprints/cat-hank-pol.pdf .
+Read the theorem formula in the extracted text and inspected the
+rendered first page on 13 December 2026. Used solely for the
+classical product (13.3), attributed there to Krattenthaler
+Theorem 33. The local determinant coefficient and all factorial
+consequences are proved here. The positivity proof is independent
+of the product identity. [S1--S3] remain the previous verified
+context, not new dependencies.
+
+**[R6]** [W4.13, same-index low-height factorial-root packing](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/W-low-height-factorial-packing.md).
+The preceding conversation read the proof and scope. Section 16
+improves its small-cap leading coefficient by a different
+determinant argument. We do not claim improvement of its
+growing-cap or cross-index multiplicity results.
+
+[R1--R4] supply the earlier signed-block and layered vector
+comparisons; the new rank sum is rederived in full. The
+previous symmetric coefficient is explicitly retained as
+stronger globally.
+
+### Coordination
+
+The existing branch and complete manuscript at
+fa871c2e6eab6880e4db5facc3454e9db6effc25 were checked at entry.
+Live main remained 5cd33a380926705e083a3addbebe7515b05ac389.
+The other branch tips initially matched the previous handoff;
+open PR and issue lists were empty. Before the continuation
+write, a new reservation, research/web-even-reflection-norm-descent
+at c867aaaf14a3b532758b6e8e632fcaffb00a6784, and the advanced
+research/web-R3.83 and research/web-gap-three-cubic-collision
+tips (7f7da5540f064b128ca3bccbe30a36c39a59c541 and
+414cb950b49fc63682ab9b36e44beef1b3ab296e) were inspected.
+Their reflection-norm descent, mixed prefix fiber reconstruction
+and two-index cubic collision topics remain distinct from this
+multicolumn determinant continuation. The character-template
+branch concerns individual assignments relative to fixed
+prime functions and restricted-family counts, rather than
+the local rank-loss and split-Vandermonde identity above.
+No new branch has been created. Only this manuscript is
+edited. No merge, deletion, force push, registry edit,
+or mathematical experiment. The parent workspace instruction
+files remain unavailable as recorded in Section 0. Final
+remote tip, changed-path and trailer checks accompany delivery.
