@@ -142,8 +142,9 @@ These quantities depend only on the prefix and the two factorial levels.
 ### Lemma 1.1: normalization and dyadic precision
 
 In this model, \(\gcd(D,Q)=1\), \(D\mid U\), and (1.5) is the exact
-liftability condition. Old-block pronic assignments are equivalent to
-the oriented prefix condition \(r\equiv a\bmod k!\).
+liftability condition. Among integers r satisfying \(j!\mid r^2-1\),
+the prescribed old-block pronic assignments are equivalent to the
+oriented prefix condition \(r\equiv a\bmod k!\).
 
 **Proof.** Every prime factor of D is at most \(d<k\), whereas new
 primes exceed k. Hence \(\gcd(D,Q)=1\). The product of the consecutive
@@ -350,6 +351,33 @@ The second assertion includes u=0. The first is only asserted when
 the largest selected offset exists, so it does not assign a valuation
 to zero.
 
+### Corollary 3.4: exact compatibility counts and carry periodicity
+
+For a fixed integer u, the full subset congruence
+\[
+                         A(S)\equiv uQ\pmod D
+\]
+has exactly \(2^{|\mathcal L|}\) solutions if \(u\bmod D\in\mathcal C\),
+and no solutions otherwise. These are counts before imposing the
+height interval.
+
+For every subset S and integer u,
+\[
+                  X(S,u+D)=X(S,u)-M.                    \tag{3.7}
+\]
+In particular, the high-offset assignment determined by a compatible
+carry depends only on its residue modulo D. The interval selects the
+absolute integer carry; an oriented prefix alone need not determine
+the high-offset assignment across different height intervals.
+
+**Proof.** Theorem 3.1 makes the map from high-offset subsets to residues
+injective. The definition of \(\mathcal C\) therefore supplies exactly one
+such subset in the compatible case. Every coefficient at an offset
+zero, one or two is divisible by D, so the low-offset choices are
+independent and unrestricted by this congruence. There are
+\(2^{|\mathcal L|}\) of them. Subtracting the two expressions in (2.5)
+gives \(-(U/D)DQ=-M\), proving (3.7). \(\square\)
+
 ## 4. The original factorial lag guarantees a unique carry
 
 Impose the hypotheses of R3.83:
@@ -431,7 +459,7 @@ roots have difference
 \[
                        B=F\frac{j-4}{j-2}.             \tag{5.2}
 \]
-If both endpoint primes are not present, the fiber has size at most one.
+If either endpoint prime is absent, the fiber has size at most one.
 
 **Proof.** Theorem 2.1 fixes u and every bulk sign. When j is even,
 only offset one is possible among the remaining offsets, and its phase
@@ -869,8 +897,10 @@ The proof development explicitly checked the following possible failures.
 
 Three parallel AI proof reviews separately examined: the signed transfer
 and collision theorem; the exact decoder and its translated generalization;
-and the finite Fourier concentration proof. They found no flaw in the
-stated results. The decoder review supplied the simpler d=3 width bound
+and the finite Fourier concentration proof. No unresolved substantive proof error was identified after revision.
+The decoder review required the explicit full-root hypothesis in the
+statement of Lemma 1.1; its proof and applications already used that
+hypothesis. It also verified Corollary 3.4 and supplied the simpler d=3 width bound
 in Lemma 4.1 and stressed the full residual compatibility test. The
 collision review supplied the sufficiency of the three moves.
 The concentration review supplied the wider Fejer bandwidth and warned
@@ -905,3 +935,27 @@ The new results are claimed relative to the inspected repository
 manuscripts, not as a claim of literature priority. Shared indexes and
 the claims database are left for the integrator. The sole repository
 change in this conversation is this manuscript.
+
+## 11. Final handoff and coordination
+
+The completed contribution is the exact carry-and-residue reconstruction
+of Section 2, the injectivity and exact compatibility counts of Section 3,
+and the translated-interval refinement and sufficient collision moves of
+Section 5. The manuscript also supplies a self-contained proof of the
+previously provisional R3.83 multiplicity statement and an explicit finite
+concentration estimate. It claims neither a new excluded Brown index nor
+an unconditional finiteness theorem.
+
+The first open gap and the precise sufficient next lemma are stated in
+Section 8. An integrator can review this manuscript before updating R3.83
+or creating claim entries for the reconstruction refinements. No status
+promotion is requested on the strength of the internal AI reviews alone.
+
+The final live reservation check found main still at the recorded base.
+The latest distance-three collision and higher-intersection manuscripts
+remain distinct from this work. The newly visible branch
+research/web-even-reflection-norm-descent studies the degree-halving
+reflection quotient of even factorial polynomials and relative norm
+obstructions; its reservation was read and does not overlap this fixed-level
+root-prefix reconstruction. Open pull requests were empty at the preceding
+final audit. Only this manuscript is changed on research/web-R3.83.
