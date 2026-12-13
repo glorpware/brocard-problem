@@ -10,9 +10,17 @@ namespace Brocard.Analytic
 
 open Finset Filter Asymptotics
 
+
+/-- Width and count constants are independent of N, H and the set of
+witnesses. Using arbitrary finite subsets allows truncated last windows. -/
+def WindowCount (Q : ℕ → Prop) (L C : ℕ) : Prop :=
+  ∀ (N H : ℕ), 64 ≤ N → (H : ℝ) ≤ N / (L * Real.log (2 * N)) →
+    ∀ S : Finset ℕ, (∀ i ∈ S, N ≤ i ∧ i ≤ N + H ∧ Q i) →
+      (S.card : ℝ) ≤ C * Real.log N
+
 /-- The window length does not shrink as the left endpoint moves right. -/
-theorem admissible_mono {A N : ℕ} (hA : 64 ≤ A) (hN : A ≤ N) :
-    (A : ℝ) / (10 * Real.log (2 * A)) ≤ N / (10 * Real.log (2 * N)) := by
+theorem window_mono {A N K : ℕ} (hK : 0 < K) (hA : 64 ≤ A) (hN : A ≤ N) :
+    (A : ℝ) / (K * Real.log (2 * A)) ≤ N / (K * Real.log (2 * N)) := by
   have ha : (0 : ℝ) < A := by exact_mod_cast (show 0 < A by omega)
   have han : (A : ℝ) ≤ N := by exact_mod_cast hN
   have hn := ha.trans_le han
@@ -26,16 +34,25 @@ theorem admissible_mono {A N : ℕ} (hA : 64 ≤ A) (hN : A ≤ N) :
   have hh := (le_div_iff₀ (by positivity : 0 < 2 * (A : ℝ))).mp
     (show Real.log (2 * N) - Real.log (2 * A) + 1 ≤ (2 * (N : ℝ)) / (2 * A) by
       linarith only [hs])
-  apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
-  linarith only [hh, mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr han)]
+  have hlA : 0 < Real.log (2 * A) := by linarith
+  have hlN : 0 < Real.log (2 * N) := by linarith
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+  have h : (A : ℝ) * Real.log (2 * N) ≤ N * Real.log (2 * A) := by
+    linarith only [hh, mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr han)]
+  linarith only [mul_le_mul_of_nonneg_left h (Nat.cast_nonneg K)]
+
+theorem admissible_mono {A N : ℕ} (hA : 64 ≤ A) (hN : A ≤ N) :
+    (A : ℝ) / (10 * Real.log (2 * A)) ≤ N / (10 * Real.log (2 * N)) := by
+  simpa using window_mono (by decide : 0 < 10) hA hN
 
 /-- Use a width h and stride h+1. The last fiber can be a singleton, and
 the input may already be truncated at any endpoint. -/
-theorem brown_slab_count {A : ℕ} (hA : 64 ≤ A) (S : Finset ℕ)
-    (hS : ∀ i ∈ S, A ≤ i ∧ i < 2 * A ∧ ∃ m, IsSolution i m) :
-    (S.card : ℝ) ≤ 20 * (Real.log (2 * A)) ^ 2 + 2 * Real.log (2 * A) := by
+theorem WindowCount.slab {Q : ℕ → Prop} {A K C : ℕ}
+    (hw : WindowCount Q K C) (hK : 0 < K) (hA : 64 ≤ A) (S : Finset ℕ)
+    (hS : ∀ i ∈ S, A ≤ i ∧ i < 2 * A ∧ Q i) :
+    (S.card : ℝ) ≤ (K * Real.log (2 * A) + 1) * (C * Real.log (2 * A)) := by
   let L := Real.log (2 * A)
-  let h := ⌊(A : ℝ) / (10 * L)⌋₊
+  let h := ⌊(A : ℝ) / (K * L)⌋₊
   let b := A / (h + 1) + 1
   let block (n : ℕ) := (n - A) / (h + 1)
   let start (r : ℕ) := A + (h + 1) * r
@@ -43,11 +60,11 @@ theorem brown_slab_count {A : ℕ} (hA : 64 ≤ A) (S : Finset ℕ)
   have hl : 0 < L := Real.log_pos (by
     have : (64 : ℝ) ≤ A := by exact_mod_cast hA
     linarith)
-  have hfloor : (h : ℝ) ≤ A / (10 * L) := Nat.floor_le (by positivity)
-  have hwidth : (A : ℝ) < 10 * L * ((h : ℝ) + 1) := by
+  have hfloor : (h : ℝ) ≤ A / (K * L) := Nat.floor_le (by positivity)
+  have hwidth : (A : ℝ) < K * L * ((h : ℝ) + 1) := by
     rw [mul_comm]
-    exact (div_lt_iff₀ (by positivity : 0 < 10 * L)).mp (Nat.lt_floor_add_one _)
-  have hb : (b : ℝ) ≤ 10 * L + 1 := by
+    exact (div_lt_iff₀ (by positivity : 0 < K * L)).mp (Nat.lt_floor_add_one _)
+  have hb : (b : ℝ) ≤ K * L + 1 := by
     have hh : ((A / (h + 1) : ℕ) : ℝ) * ((h : ℝ) + 1) ≤ A := by
       exact_mod_cast Nat.div_mul_le_self A (h + 1)
     have hle := (mul_le_mul_iff_left₀ (show (0 : ℝ) < (h : ℝ) + 1 by positivity)).mp
@@ -64,7 +81,7 @@ theorem brown_slab_count {A : ℕ} (hA : 64 ≤ A) (S : Finset ℕ)
     intro n hn
     have hu := (hS n hn).2.1
     exact mem_range.mpr (Nat.lt_succ_iff.mpr (Nat.div_le_div_right (by omega : n - A ≤ A)))
-  have hfiber (r : ℕ) : ((S.filter fun n => block n = r).card : ℝ) ≤ 2 * L := by
+  have hfiber (r : ℕ) : ((S.filter fun n => block n = r).card : ℝ) ≤ C * L := by
     let F := S.filter fun n => block n = r
     by_cases he : F.Nonempty
     · obtain ⟨n, hn⟩ := he
@@ -73,16 +90,16 @@ theorem brown_slab_count {A : ℕ} (hA : 64 ≤ A) (S : Finset ℕ)
         rw [← hnr]
         exact (hblock n hnS).1.trans_lt (hS n hnS).2.1
       have hlow : A ≤ start r := Nat.le_add_right _ _
-      have hshort : (h : ℝ) ≤ start r / (10 * Real.log (2 * start r)) :=
-        hfloor.trans (admissible_mono hA hlow)
-      have hc := twice_log_window (hA.trans hlow) hshort F (by
+      have hshort : (h : ℝ) ≤ start r / (K * Real.log (2 * start r)) :=
+        hfloor.trans (window_mono hK hA hlow)
+      have hc := hw _ _ (hA.trans hlow) hshort F (by
         intro j hj
         obtain ⟨hjS, hjr⟩ := mem_filter.mp hj
         rw [← hjr]
         exact ⟨(hblock j hjS).1, (hblock j hjS).2, (hS j hjS).2.2⟩)
       have hl' : Real.log (start r) ≤ L := Real.log_le_log
         (by exact_mod_cast (show 0 < start r by omega)) (by exact_mod_cast hN.le)
-      exact hc.trans (mul_le_mul_of_nonneg_left hl' (by norm_num))
+      exact hc.trans (mul_le_mul_of_nonneg_left hl' (by positivity))
     · have hzero := not_nonempty_iff_eq_empty.mp he
       change (F.card : ℝ) ≤ _
       rw [hzero, card_empty, Nat.cast_zero]
@@ -90,10 +107,19 @@ theorem brown_slab_count {A : ℕ} (hA : 64 ≤ A) (S : Finset ℕ)
   calc
     _ = ∑ r ∈ range b, ((S.filter fun n => block n = r).card : ℝ) := by
       rw [card_eq_sum_card_fiberwise hmaps, Nat.cast_sum]
-    _ ≤ ∑ _r ∈ range b, 2 * L := sum_le_sum (fun r _ => hfiber r)
-    _ = (b : ℝ) * (2 * L) := by simp
-    _ ≤ (10 * L + 1) * (2 * L) := mul_le_mul_of_nonneg_right hb (by positivity)
-    _ = _ := by unfold L; ring
+    _ ≤ ∑ _r ∈ range b, C * L := sum_le_sum (fun r _ => hfiber r)
+    _ = (b : ℝ) * (C * L) := by simp
+    _ ≤ (K * L + 1) * (C * L) := mul_le_mul_of_nonneg_right hb (by positivity)
+
+theorem brown_slab_count {A : ℕ} (hA : 64 ≤ A) (S : Finset ℕ)
+    (hS : ∀ i ∈ S, A ≤ i ∧ i < 2 * A ∧ ∃ m, IsSolution i m) :
+    (S.card : ℝ) ≤ 20 * (Real.log (2 * A)) ^ 2 + 2 * Real.log (2 * A) := by
+  have hw : WindowCount (fun i => ∃ m, IsSolution i m) 10 2 := by
+    simpa only [WindowCount, Nat.cast_ofNat] using
+      (fun N H => @twice_log_window N H)
+  have hh := hw.slab (by decide) hA S hS
+  push_cast at hh
+  linarith only [hh]
 
 /-- The logarithm of the right endpoint of slab j. -/
 noncomputable def slabLog (j : ℕ) : ℝ := ((j : ℝ) + 1) * Real.log 2

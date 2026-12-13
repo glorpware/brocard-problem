@@ -178,6 +178,56 @@ own start. There are \(O_{P,s}(\log Y)\) blocks, each contributing
 \(O_{P,s}(\log Y)\). Summing the shells gives (3). Finitely many smaller
 indices are absorbed in the constant.
 
+**Lean:** [`Brocard.PolynomialCount.integral_polynomial_count`](../lean/Brocard/Analytic/PolynomialFactorialCount.lean) checks the conclusion by the following alternative proof.
+
+#### A single earlier value controls later residues
+
+Let \(A\) be the leading coefficient. If all hits have
+\(n<2|s|+2|A|+2\), there is nothing to count beyond that bound.
+Otherwise fix one larger hit \(P(w)=s n_0!\). A Bertrand prime
+\(n_0/2<p\le n_0\) avoids \(sA\) and divides \(P(w)\) exactly once.
+Only this last property and \(p\nmid A\) are used for clustering.
+
+For a later window starting at \(N\), write \(E=v_p(N!)\) and
+\(e=\lfloor(E-2)/(d-1)\rfloor\), taking \(N\) large enough for \(E\ge2\).
+Within any residue class modulo \(p\), the witnesses occupy at most
+\(d-1\) classes modulo \(p^{e+1}\). Indeed, suppose \(d\) nodes \(x_i\)
+in the first class are distinct modulo \(p^{e+1}\). Divide \(P\)
+successively by the monic polynomials \(X-x_i\). At each step all
+remaining values of the quotient lose at most \(e\) powers of \(p\),
+since the differences \(x_i-x_j\) have valuation at most \(e\).
+Thus every remainder vanishes modulo \(p^2\), giving
+\[
+ P(w)\equiv A\prod_i (w-x_i)\pmod {p^2}.
+\]
+Some factor must vanish modulo \(p\). All then do, contradicting
+\(p\parallel P(w)\) since \(d\ge2\).
+
+Take \(k\) witnesses from distinct indices in one deep class.
+Set \(D=\binom{k}{2}\), \(c=\sum_{0\le j<k}\lfloor j/d\rfloor\),
+\(R=N!/p^E\), and \(V=\prod_{i<j}|x_i-x_j|\). The factorials
+strictly increase in the window, so \(V>0\). Evaluate the basis
+\(X^{j\bmod d}P(X)^{\lfloor j/d\rfloor}\) on the witnesses.
+The degrees are \(0,\ldots,k-1\), so the absolute determinant is
+\(|A|^c V\). The columns give the divisor \(R^c\), and the differences
+give \(p^{(e+1)D}\). Coprimality allows multiplication of these divisors.
+
+For \(H\le N\), the height estimate in `difference_bound` gives
+\(|x_i-x_j|^d\le B N!(2N)^H\) with \(B\) fixed. Combining the bounds,
+using \(dc\le D\le dc+kd\) and \(\log R\le N\log N\), gives
+\[
+ D\big((d(e+1)-E)\log p-\log |A|-\log B-H\log(2N)\big)
+ \le kdN\log N.
+\]
+Put \(L=16pd\). For \(N\ge2p(d+2)\), the first term in parentheses
+is at least \(4N/L\) by \(E\ge\lfloor N/p\rfloor\). For sufficiently
+large \(N\), the two fixed logarithms cost at most \(N/L\), and
+\(H\le N/(L\log(2N))\) costs at most another \(N/L\).
+Consequently \(k\le(1+2dL)\log N\). There are at most \(p(d-1)\)
+deep classes. Dyadic summation as above finishes the proof.
+The constants can depend on the chosen prime. This argument supplies
+neither a uniform bound across polynomials nor a last possible index.
+
 ## Scope tests and invalid shortcuts
 
 For repeated roots it is false that \(P\) occupies at most \(d\) root

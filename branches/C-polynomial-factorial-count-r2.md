@@ -242,6 +242,8 @@ divisor of `cs`. Its valuation in `s n!` is exactly one, whereas its valuation
 in `c(ax+b)^d` is a multiple of `d>=2`. Thus there are no sufficiently large
 solutions in this case, which also proves (1).
 
+**Lean:** [`Brocard.PolynomialCount.integral_polynomial_windows`](../lean/Brocard/Analytic/PolynomialWindow.lean) checks the local and global conclusions by the single-prime argument in [C5.46](C-polynomial-factorial-count-r3.md#c546-polylogarithmic-count-for-every-fixed-integral-polynomial). The local constant works from 64 onward.
+
 ### C7.3 Fixed rational coefficients and rational variables
 
 Plain statement: The count in (1) also holds for each fixed `P in Q[x]` of
@@ -270,6 +272,8 @@ is monic and integral, and the equation becomes
 `x=y/a_d` solving the original equation. The sets of solution indices are
 therefore identical, and C7.2 applies to this fixed equation. Clearing the
 original rational coefficients and multiplier first proves the stated extension.
+
+**Lean:** [`Brocard.PolynomialCount.rational_polynomial_count`](../lean/Brocard/Analytic/RationalPolynomialCount.lean) clears the coefficients of \(P/s\) once. The lemmas `rational_denominator` and `scale_witness` prove the denominator divisibility and the equivalence at each index.
 
 ## Scope and objections
 

@@ -202,7 +202,9 @@ to $k=0$. [Bounds and proof](../docs/research/U-wilson-tails.md)
 
 **Lean:** [`Brocard.PrimeJets.minimum_new_tail`](../lean/Brocard/Modular/MinimumTail.lean) defines the least tail, proves both parity bounds and takes the limit of its ratio to $\log n/\log\log n$.
 
-### U1.6 Dyadic bound for singular incidences (derived)
+<a id="u16-dyadic-bound-for-singular-incidences-derived"></a>
+
+### U1.6 Dyadic bound for singular incidences
 
 **Plain statement:** For integers $X\ge4$, $H\ge1$, there are at most
 
@@ -219,6 +221,8 @@ can change a decision at only $o(X)$ indices if $H=o(\sqrt X)$.
 divides $|(-1)^k k!-1|\le2H^k$. Take logs and sum. Each prime and $k$
 fix one $n$. At $k=0$ add at most $\pi(2X+1)-\pi(X)$ indices.
 [Full counting argument](../docs/research/U-wilson-tails.md#counting-indices-where-greater-depth-can-change-a-decision)
+
+**Lean:** [`Brocard.PrimeJets.singular_incidence_bound`](../lean/Brocard/Modular/SingularIncidences.lean) counts ordered incidences first and bounds the union of improved indices, including the Wilson row. The proof uses the primorial estimate for that row.
 
 ### U1.7 Fixed windows and Wilson exceptions (derived)
 

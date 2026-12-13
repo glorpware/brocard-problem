@@ -1,6 +1,6 @@
 # Fixed-polynomial factorial counts by grouped Vandermonde divisibility
 
-Manuscript for independent mathematical review; no formal verification or priority claim. All logarithms are natural. Baseline: `1b9187c444631a7887f18b80a284ffe490832830`. This note was derived in the present investigation from the owner's brief, elementary valuation arguments, and the stated primary-source inputs. It uses no abc, GRH, or announced conjecture.
+The counting conclusion has a separate Lean proof linked under C5.24. This manuscript records the original argument and makes no priority claim. All logarithms are natural. Baseline: `1b9187c444631a7887f18b80a284ffe490832830`. This note was derived in the present investigation from the owner's brief, elementary valuation arguments, and the stated primary-source inputs. It uses no abc, GRH, or announced conjecture.
 
 The published comparison is Bui–Pratt–Zaharescu, *Power savings for counting solutions to polynomial-factorial equations*, [DOI 10.1016/j.aim.2023.109021](https://doi.org/10.1016/j.aim.2023.109021), Theorem 1.1 and Remark 1.4. The prime-power larger sieve comparison is Gallagher, [Theorem 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa18/aa1819.pdf#page=1). The proof below is written out and does not import an unverified counting theorem from either source.
 
@@ -41,6 +41,8 @@ Thus “choose any one good prime and delete the bad primes” does not establis
 Plain statement: For every fixed integer polynomial P of degree at least two and fixed nonzero integer s, the number of indices n<=X with P(x)=s n! for some integer x is O_{P,s}((1+log X)^3).
 
 Proof idea: Factor the polynomial, retain multiplicity-aware prime-power collision depths, and group at a sufficiently large fixed finite set of good primes. Their extra determinant divisibility dominates the mass of every excluded prime.
+
+**Lean:** [`Brocard.PolynomialCount.integral_polynomial_all_endpoints`](../lean/Brocard/Analytic/IntegralPolynomialEndpoint.lean) proves the count with a single constant for all real \(X\ge1\), using [the alternative argument for C5.46](C-polynomial-factorial-count-r3.md#c546-polylogarithmic-count-for-every-fixed-integral-polynomial). The finite set argument below remains a written proof.
 
 ## A finite-prime Vandermonde proof
 

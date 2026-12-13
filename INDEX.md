@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 409 |
+| formalized | 416 |
 | published | 17 |
-| derived | 967 |
+| derived | 960 |
 | computed | 243 |
 | heuristic | 581 |
 | conjecture | 17 |
@@ -855,18 +855,18 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C5.23**](branches/C-brown-index-count-reviewed.md) Unconditional cubic-logarithm Brown index bound (`formalized`) — Lean: `Brocard.Analytic.explicit_dyadic_sum` (built)
     - [**C5.43**](branches/C-brown-index-count-r3.md) Unconditional polylogarithmic Brown-index count (`derived`)
     - [**C5.13**](branches/C-brown-index-count.md) Cardinality bound for aligned weighted sign vectors (`formalized`) — Lean: `Brocard.Analytic.weighted_sign_packing` (built)
-    - [**C5.24**](branches/C-polynomial-factorial-count-reviewed.md) Cubic-logarithm count for every fixed polynomial (`derived`)
+    - [**C5.24**](branches/C-polynomial-factorial-count-reviewed.md) Cubic-logarithm count for every fixed polynomial (`formalized`) — Lean: `Brocard.PolynomialCount.integral_polynomial_all_endpoints` (built)
     - [**C5.44**](branches/C-polynomial-factorial-count-r3.md) Multiplicity-weighted local roots with bounded bad-prime loss (`derived`)
     - [**C5.14**](branches/C-brown-index-count.md) An unconditional polylogarithmic count for all Brown indices (`formalized`) — Lean: `Brocard.Analytic.local_global_brown_count` (built)
     - [**C5.25**](branches/C-polynomial-factorial-count-reviewed.md) Bad-prime mass obstructs arbitrary one-prime grouping (`derived`)
     - [**C5.45**](branches/C-polynomial-factorial-count-r3.md) Eventual exclusion of fixed perfect-power polynomials (`derived`)
     - [**C5.15**](branches/C-brown-index-count.md) A diameter bound for integers in two residue classes (`formalized`) — Lean: `Brocard.Analytic.divisor_packing` (built)
-    - [**C5.46**](branches/C-polynomial-factorial-count-r3.md) Polylogarithmic indices for fixed polynomial-factorial equations (`derived`)
+    - [**C5.46**](branches/C-polynomial-factorial-count-r3.md) Polylogarithmic indices for fixed polynomial-factorial equations (`formalized`) — Lean: `Brocard.PolynomialCount.integral_polynomial_count` (built)
     - [**C5.16**](branches/C-brown-index-count.md) Oriented factorial sides in a common short interval (`formalized`) — Lean: `Brocard.Analytic.brown_window_data` (built)
     - [**C5.47**](branches/C-brown-packing-checks.md) Independent exact synthetic packing replay (`computed`)
     - [**C5.17**](branches/C-brown-index-count.md) An explicit cubic-logarithmic bound for every Brown index (`formalized`) — Lean: `Brocard.Analytic.brown_index_count` (built)
     - [**C5.48**](branches/C-brown-packing-refinements.md) Two-prime leading constant for Brown counting (`derived`)
-    - [**C5.18**](branches/C-polynomial-factorial-count.md) A cubic-logarithmic count for fixed polynomial-factorial equations (`derived`)
+    - [**C5.18**](branches/C-polynomial-factorial-count.md) A cubic-logarithmic count for fixed polynomial-factorial equations (`formalized`) — Lean: `Brocard.PolynomialCount.rational_coefficients_count` (built)
     - [**C5.49**](branches/C-brown-packing-refinements.md) Eventual exclusion when every polynomial root is multiple (`derived`)
     - [**C5.19**](branches/C-brown-index-count.md) Dyadic summation of local logarithmic counts (`formalized`) — Lean: `Brocard.Analytic.dyadic_polylog_count` (built)
     - [**C5.50**](branches/C-multiplier-regulator.md) An unconditional regulator bound for a variable factorial multiplier (`derived`)
@@ -954,9 +954,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C9.6**](branches/C-brown-index-count-r4.md) Common-divisor-square identity (`formalized`) — Lean: `Brocard.Analytic.common_factor_sq_dvd_scaled_difference` (built)
   - [**C7**](branches/C-polynomial-factorial-count-r2.md) Fixed-polynomial factorial determinant counts (`heuristic`)
     - [**C7.1**](branches/C-polynomial-factorial-count-r2.md) Polynomial root labels with fixed bad-prime losses (`derived`)
-    - [**C7.2**](branches/C-polynomial-factorial-count-r2.md) Cubic logarithmic count for every fixed integral polynomial (`derived`)
-    - [**C7.3**](branches/C-polynomial-factorial-count-r2.md) Fixed rational polynomial equations reduce to the integral count (`derived`)
-    - [**C7.4**](branches/B-affine-prime-tests.md) A uniform quadratic factorial count (`derived`)
+    - [**C7.2**](branches/C-polynomial-factorial-count-r2.md) Cubic logarithmic count for every fixed integral polynomial (`formalized`) — Lean: `Brocard.PolynomialCount.integral_polynomial_windows` (built)
+    - [**C7.3**](branches/C-polynomial-factorial-count-r2.md) Fixed rational polynomial equations reduce to the integral count (`formalized`) — Lean: `Brocard.PolynomialCount.rational_polynomial_count` (built)
+    - [**C7.4**](branches/B-affine-prime-tests.md) A uniform quadratic factorial count (`formalized`) — Lean: `Brocard.Analytic.Affine.uniform_quadratic_factorial_count` (built)
   - [**C10**](branches/C-signs-and-approximation.md) Simultaneous sign tests, restrictions and controls (`heuristic`)
     - [**C10.1**](branches/C-signs-and-approximation.md) Pair conditions allow cubic growth in the logarithm (`derived`)
     - [**C10.2**](branches/C-signs-and-approximation.md) A signed autocorrelation estimate in rank order (`derived`)
@@ -2188,7 +2188,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**U1.3**](branches/U-external-prime-depth.md) Square tests on the transported value (`formalized`) — Lean: `Brocard.PrimeJets.transported_square_depth` (built)
     - [**U1.4**](branches/U-external-prime-depth.md) Wilson digits and reflection (`formalized`) — Lean: `Brocard.PrimeJets.wilson_digits_and_reflection` (built)
     - [**U1.5**](branches/U-external-prime-depth.md) Minimum tail for a new obstruction (`formalized`) — Lean: `Brocard.PrimeJets.minimum_new_tail` (built)
-    - [**U1.6**](branches/U-external-prime-depth.md) Dyadic sparsity at every precision (`derived`)
+    - [**U1.6**](branches/U-external-prime-depth.md) Dyadic sparsity at every precision (`formalized`) — Lean: `Brocard.PrimeJets.singular_incidence_bound` (built)
     - [**U1.7**](branches/U-external-prime-depth.md) Fixed-window gain and Wilson exceptions (`derived`)
     - [**U1.8**](branches/U-external-prime-depth.md) Prime-base offsets through 100000 (`computed`)
     - [**U1.9**](branches/U-external-prime-depth.md) Singular first digit excludes an integer square (`formalized`) — Lean: `Brocard.PrimeJets.prime_square_singular_obstruction` (built)

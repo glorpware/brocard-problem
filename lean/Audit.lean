@@ -12,6 +12,7 @@ import Brocard
 #print axioms Brocard.Alternating.exists_small_opposite_prime
 #print axioms Brocard.Alternating.global_lift_classification
 #print axioms Brocard.Alternating.residue_mul_complement_le
+#print axioms Brocard.Analytic.Affine.uniform_quadratic_factorial_count
 #print axioms Brocard.Analytic.SignPacking.cut_bound
 #print axioms Brocard.Analytic.SignPacking.parity_bound
 #print axioms Brocard.Analytic.SignPacking.sharp_bound
@@ -236,6 +237,11 @@ import Brocard
 #print axioms Brocard.PellIndex.effective_odd_mass_margin
 #print axioms Brocard.PellIndex.large_prime_capacity_margin
 #print axioms Brocard.PellReturns.valuation_returns
+#print axioms Brocard.PolynomialCount.integral_polynomial_all_endpoints
+#print axioms Brocard.PolynomialCount.integral_polynomial_count
+#print axioms Brocard.PolynomialCount.integral_polynomial_windows
+#print axioms Brocard.PolynomialCount.rational_coefficients_count
+#print axioms Brocard.PolynomialCount.rational_polynomial_count
 #print axioms Brocard.PowerShift.factorial_index_cap
 #print axioms Brocard.PowerShift.normalize_perfect_shift
 #print axioms Brocard.PowerShift.valuation_lock
@@ -246,6 +252,7 @@ import Brocard
 #print axioms Brocard.PrimeJets.reflected_factorial_product
 #print axioms Brocard.PrimeJets.reflected_radius
 #print axioms Brocard.PrimeJets.reflected_two_digits
+#print axioms Brocard.PrimeJets.singular_incidence_bound
 #print axioms Brocard.PrimeJets.transported_square_depth
 #print axioms Brocard.PrimeJets.unit_square_transport
 #print axioms Brocard.PrimeJets.wilson_digits_and_reflection

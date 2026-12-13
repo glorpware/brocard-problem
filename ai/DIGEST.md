@@ -13,7 +13,7 @@ A10 [heuristic] signed offsets .97–117
 A11 [heuristic]
 A12 [heuristic] .19 D digit exponent .981513
 B [heuristic] Modular methods
-B1 [heuristic] B1.1 F fixed mod
+B1 [heuristic] .1–2 F old primes
 B2 [heuristic]
 B3 [formalized] Wilson .3 width215 to 1e5, .40 D run moments, .49 D rank, .54 D gaps
 B4 [heuristic]
@@ -28,7 +28,7 @@ C3 [heuristic]
 C4 [heuristic]
 C5 [heuristic] .17 F cubic, .42 F 2log N local, .86 D 4,5 adjacent, .70 D GRH gap, .93 D zeros
 C6 [heuristic] .1–3 F signed packing, C5.41 F sharp cap, .52 F cells
-C7 [heuristic] polynomials
+C7 [heuristic] .2–4 F counts
 C8 [heuristic] .3 F cubic, .4 scalar limit
 C9 [heuristic] .3 F dyadic sum
 C10 [heuristic] .3 D .532706 log³, .36 D square neighbor log^(11/4+ε)
@@ -136,7 +136,7 @@ T3 [heuristic]
 T4 [heuristic]
 T6 [heuristic] moving primes
 U [heuristic] Reflected primes
-U1 [heuristic]
+U1 [heuristic] .6,.17 F
 U2 [heuristic]
 U3 [heuristic] .9 C 4..1e6 except P1
 V [heuristic] Combinatorics
