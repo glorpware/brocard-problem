@@ -8,7 +8,7 @@ or counterexample searches were used.
 **The Brocard--Ramanujan conjecture remains open.** This note proves eventual
 necessary restrictions on the prime powers in both normalized neighbors of
 a hypothetical solution. It excludes no new individual index or finite
-range. The asymptotic onset is not evaluated. The classical analytic method
+range. The asymptotic onsets are not evaluated. Sections 17--22 are the final handoff, including sharp majority-class support, Hamming-ball counts and logarithmic escape bounds. All new deductions remain pending independent review. The classical analytic method
 and the Euler constants are not claimed as new.
 
 ## 0. Reservation and scope
@@ -1398,3 +1398,752 @@ constant framework are cited in Section 10; the weighted-packing
 predecessors are the repository's C8.1--2 and C10.8--9, read on main
 during this continuation. All new proofs are contained in these
 sections and require no new external computational inputs.
+
+
+## 17. Final continuation: sharp prime-class support, with prescribed placements
+
+**AI mathematical deductions pending review.** Final continuation, 13 December
+2026, from [f4e01006c4ad79e34a852cd0140648b81f3c06f4](https://github.com/glorpware/brocard-problem/commit/f4e01006c4ad79e34a852cd0140648b81f3c06f4).
+Sections 17--22 complete this research line. They have a same-author written
+audit, not a new independent referee pass. No Lean, research code, numerical
+experiments, enumeration or counterexample searches. No abc, GRH or announced
+unproved hypothesis is used. All asymptotic moduli and prescribed finite sets
+are fixed unless a statement explicitly says otherwise.
+
+Coordination recheck: main remains 5cd33a380926705e083a3addbebe7515b05ac389.
+No open PRs. The other heads are unchanged from the preceding final check
+except web-factorial-order-exponent at
+0b779604b91d496b91f31d256df5a022c6b6ea11. Its scope note and new commit
+comparison were inspected: the topic remains quadratic-order class-group
+annihilators/exponents, not the prime-residue-class support or template
+distance studied here. The continuing A6.109, E2.12, odd-Kummer and Wilson
+scopes remain distinct. No new branch, shared-index or registry edits.
+
+We use M_n=log(n!/4), lambda_p=log p/(p-1), w_p(n)=v_p(n!/4)log p.
+For a positive divisor u of N_n=n!/4 define
+\[
+P(u)=\prod_{p\in\mathcal P}p^{v_p(u)},\qquad
+Q(u)=u/P(u),\qquad
+\omega_{\mathcal P}(u)=\#\{p\mid u:p\in\mathcal P\}.
+\]
+Let the prime set P consist of a fixed union of reduced residue classes
+modulo q, with optional fixed finite modifications. Its density among
+primes is d (the number of selected reduced classes divided by phi(q)).
+For S a fixed finite set of primes, write W(S)=sum_{p in S}lambda_p.
+All formulas in these sections apply in particular to q=2, with the
+prime two assigned by a finite modification.
+
+### Lemma 17.1: the same constant in the factorial and harmonic means
+
+For some real kappa=kappa_P,
+\[
+\begin{aligned}
+\log P(N_n)&=d M_n+\kappa n+o(n),\\
+\sum_{\substack{p\le x\\p\in\mathcal P}}\lambda_p
+ &=d\log x-d\gamma+\kappa+o(1).
+\end{aligned} \tag{50}
+\]
+Here gamma is Euler's constant. These are pointwise asymptotics, not
+statistical assertions about n.
+
+Proof. Outside the finitely many exceptional primes, the mean-zero function
+1_P(p)-d on reduced residue classes is a finite linear combination of
+nonprincipal Dirichlet characters by character orthogonality. Lemma 2.1
+applies to each complex character. Each exceptional-prime contribution
+to the factorial mean has limit (after division by n) equal to its
+coefficient times lambda_p. Hence
+\[
+\kappa=\lim_{x\to\infty}\sum_{p\le x}(1_{\mathcal P}(p)-d)\lambda_p
+\]
+exists and gives the first formula (50), with the normalization by four
+affecting it by only O(1).
+
+For completeness, the classical prime harmonic constant used in R4.7
+can be derived as follows. The prime number theorem with a logarithmic
+saving gives psi(x)=x+O(x/(log x)^2) for x>=3. Partial summation yields
+A(x)=sum_{k<=x}Lambda(k)/k=log x+c+o(1), because the integral of the
+PNT error against dx/x^2 converges. For h>0, another partial summation
+gives -zeta'(1+h)/zeta(1+h)=h integral_1^infty A(x)x^(-1-h)dx.
+Insert the asymptotic for A. The log x term contributes 1/h, the
+constant contributes c, and the remainder is o(1) as h decreases to zero
+(split at a fixed large cutoff). The Laurent expansion of zeta at one
+gives -zeta'(1+h)/zeta(1+h)=1/h-gamma+o(1), so c=-gamma.
+The omitted higher powers when one replaces A(x) by
+sum_{p<=x}log p/(p-1) have total o(1): they are a tail of the absolutely
+convergent sum over p^j with j>=2 of log p/p^j. Thus
+\[
+\sum_{p\le x}\lambda_p=\log x-\gamma+o(1).
+\tag{51}
+\]
+Combining the defining convergent sum for kappa and (51) gives the second
+formula (50). This also establishes both statements for the full prime
+set, including its finite modifications. The established PNT input
+is precisely (8); (51) is the same classical constant cited by R4.7--8
+from Rosser--Schoenfeld (1962), equations (2.8), (2.31). No numerical
+Euler constant is used.
+
+### Theorem 17.2: sharp lower support for a majority prime class
+
+Assume d>1/2 and put alpha=1-1/(2d), so 0<alpha<=1/2. Let S be any fixed
+finite set of primes, not necessarily contained in P. At every sufficiently
+large Brown index, either neighbor u with gcd(u,product(S))=1 satisfies
+\[
+\boxed{\quad
+\omega_{\mathcal P}(u)\ \ge\
+\left(\frac{d}{\alpha}
+       \exp\!\left(\gamma-\alpha+\frac{W(S)}d\right)-o(1)\right)
+  \frac{n^\alpha}{\log n}.
+\quad} \tag{52}
+\]
+The statement means that for each epsilon>0 all qualifying n beyond
+a threshold satisfy the bound with epsilon in place of o(1).
+The threshold can depend on q, P, S and epsilon. In particular S empty
+gives the stated bound simultaneously for both neighbors.
+
+Proof. Let v be the opposite neighbor. Adjacency gives
+log v=M_n/2+O(N_n^(-1/2)). The prime-component identity
+\[
+\log P(u)=\log P(N_n)-\log v+\log Q(v)
+\]
+is exact. Every prime in S belongs with its whole block to v for n
+large, so
+\[
+\frac{\log P(u)}n\ \ge\
+(d-1/2)(\log n-1)+\kappa+W(S\setminus\mathcal P)+o(1).
+\tag{53}
+\]
+We used Stirling, M_n=n(log n-1)+O(log n), and (36) for fixed primes.
+The lower bound diverges because d>1/2.
+
+Write r_1<r_2<... for all primes in P outside S. If k=omega_P(u),
+Legendre's inequality and decreasing lambda_p give
+\[
+\frac{\log P(u)}n
+\le \sum_{i=1}^k\lambda_{r_i}
+=d\log r_k-d\gamma+\kappa-W(S\cap\mathcal P)+o(1).
+\tag{54}
+\]
+The asymptotic is applicable because (53) forces k to tend to infinity
+along any unbounded sequence of qualifying indices. Subtracting (54)
+from (53) cancels kappa exactly and gives
+\[
+\log r_k\ \ge\ \alpha\log n+\gamma-\alpha+W(S)/d+o(1).
+\tag{55}
+\]
+If C=exp(gamma-alpha+W(S)/d), then for each fixed 0<eta<C,
+r_k>=(C-eta)n^alpha eventually. By the PNT in fixed progressions,
+the number of allowed primes up to that cutoff is
+(d(C-eta)/alpha+o(1)) n^alpha/log n.
+This bounds k from below. Let eta decrease after taking the
+large-index limit. This proves (52).
+
+The cancellation in (55) matters: a separate numerical calculation
+of each prime-class Euler constant is not needed, even for an
+arbitrary union of reduced classes. A prime forbidden from u
+has the same multiplicative effect on the constant whether it lies
+in P or its complement. In the former case its block is lost from
+the prefix capacity; in the latter case it consumes capacity in v.
+
+The d=1 case for all primes is R4.7, with R4.8 for fixed exclusions.
+The d>1/2 extension to specified prime classes is the contribution
+here. For d=3/4, alpha=1/3 and the constant in (52) with S empty is
+(9/4)exp(gamma-1/3); for d=2/3, alpha=1/4; for d=3/5, alpha=1/6.
+The boundary d=1/2 is different: the log n term in (53) disappears
+and one must keep the actual drift kappa. Sections 4--5 and 12
+address that case. One cannot set alpha=0 in (52).
+
+### Corollary 17.3: residue-class order statistics and unbalanced templates
+
+Let q>=2 be fixed, h=phi(q), and for a neighbor u arrange the h counts
+of distinct prime divisors in the reduced residue classes in decreasing
+order k_1>=...>=k_h. For each integer j with 1<=j and j-1<h/2 put
+\[
+d_j=(h-j+1)/h,\qquad \alpha_j=1-\frac1{2d_j}.
+\]
+If u avoids S as in Theorem 17.2, then
+\[
+k_j\ge
+\left(\frac{\exp(\gamma-\alpha_j+W(S)/d_j)}
+                 {h\alpha_j}-o(1)\right)
+\frac{n^{\alpha_j}}{\log n}. \tag{56}
+\]
+Indeed the bottom h-j+1 classes form a prime family of density d_j,
+whose support count in u is at most (h-j+1)k_j. Apply (52).
+Although the bottom classes can depend on u and n, there are finitely
+many possible unions for fixed q,j, so the thresholds and errors can
+be taken uniformly over these choices.
+
+For even h (in particular q>=3), each neighbor has at least h/2
+reduced classes with at least order n^(2/(h+2))/log n distinct prime
+divisors, by j=h/2. This does not say which classes or that all
+classes meet the bound.
+
+Now let t be any sign template constant on each reduced residue class
+modulo fixed q except for finitely many primes. If its majority sign
+occupies a fraction d>1/2 of the reduced classes, then in either
+orientation every sufficiently large Brown split differs from t at
+at least
+\[
+\left(\frac{d}{\alpha}\exp(\gamma-\alpha)-o(1)\right)
+\frac{n^\alpha}{\log n}
+\tag{57}
+\]
+distinct prime blocks, alpha=1-1/(2d). For the majority-sign prime
+family take the neighbor assigned the opposite sign. Each of its
+prime divisors in that family is a mismatch, so (52) applies.
+This excludes every bounded-Hamming or O(n^theta) correction for
+theta<alpha, without any nonvanishing assumption on Euler constants.
+It also proves that the mean-zero templates of Sections 11--12 are
+the only periodic templates for which bounded corrections could
+even be considered asymptotically. The statements hold for a fixed
+finite family of such periodic templates by taking the largest
+of the finite thresholds.
+
+## 18. Sharpness even with fixed exact congruences
+
+### Theorem 18.1: matching relaxed splits
+
+Use the hypotheses of Theorem 17.2. Fix disjoint finite prime sets S,T
+and a fixed positive integer modulus B. Prescribe that primes of S
+are in v and those of T are in u. Assume every prime dividing B
+is in S or T; alternatively assign the remaining primes of B to T,
+which does not change the constant in (52). For every sufficiently
+large n, there are positive coprime integers u,v with uv=N_n,
+having the prescribed placements, such that
+\[
+\begin{aligned}
+\omega_{\mathcal P}(u)
+ &=\left(\frac{d}{\alpha}
+          \exp\!\left(\gamma-\alpha+\frac{W(S)}d\right)+o(1)\right)
+       \frac{n^\alpha}{\log n},\\
+|\log(u/v)|&=O_{\mathcal P,S,T,B}(n^{1-\alpha}\log n),\\
+v-u&\equiv1\pmod B,\qquad |v-u|>1.
+\end{aligned} \tag{58}
+\]
+Thus the leading constant of (52) is sharp for exact factorial blocks,
+unitarity, any fixed congruence modulus, prescribed finite placements,
+and logarithmic imbalance o(n). No claim of sharpness for actual
+consecutive factors is made.
+
+Proof. First assign all Q-primes to u except for S; then assign to u
+a growing prefix of P-primes outside S in increasing prime order,
+leaving the rest in v. Let C=exp(gamma-alpha+W(S)/d) as in (55).
+The additional logarithmic weight required to reach M_n/2 is
+\[
+M_n/2-\log Q(N_n)+\sum_{p\in S\setminus\mathcal P}w_p(n)
+=n[(d-1/2)(\log n-1)+\kappa+W(S\setminus\mathcal P)+o(1)].
+\tag{59}
+\]
+This is positive for n large and smaller than the entire available
+P-weight. It is exactly the target from (53).
+
+For each fixed c>0 and y=c n^alpha, the permitted prefix has weight
+\[
+\sum_{\substack{p\le y\\ p\in\mathcal P\setminus S}} w_p(n)
+=n[d\log y-d\gamma+\kappa-W(S\cap\mathcal P)+o(1)].
+\tag{60}
+\]
+Indeed (36) bounds the total floor/digit error by
+O(pi(y)log n)=o(n), since alpha<=1/2, and (50) supplies the
+prime harmonic sum. Compare (59) with (60) at y=(C-eta)n^alpha
+and y=(C+eta)n^alpha for each fixed 0<eta<C. The first prefix is
+strictly too light, the second strictly heavy enough, eventually.
+Consequently the first crossing prime has r=(C+o(1))n^alpha,
+and the number of primes through it in the allowed classes has
+the desired asymptotic by PNT. All required T-primes in P enter
+the prefix eventually; those in Q already belong to u.
+Overshooting M_n/2 by the last complete block costs at most
+w_r(n)<=n log r/(r-1)=O(n^(1-alpha)log n).
+This proves the balance and count assertions before imposing B.
+
+For large n each full prime block at any prime dividing B
+is divisible by that prime's entire power in B. Let B_u,B_v be
+the coprime factors of B supported on primes currently in u,v,
+respectively. CRT supplies a unit h modulo B satisfying
+\[
+h\equiv v\pmod{B_u},\qquad h\equiv-u^{-1}\pmod{B_v}.
+\]
+The inverses exist, and modulus-one conditions are vacuous.
+Replacing u by u times a rational multiplier with unit residue h
+modulo B, and v by v divided by that multiplier, while retaining
+integer factors and the B-prime placements, gives v-u=1 modulo B.
+Indeed modulo B_u the new u is zero and new v is one; modulo B_v
+the new v is zero and new u is minus one.
+
+This multiplier can always be obtained using a bounded number of
+unused primes in (n/2,n]. Lift h to a reduced residue class modulo
+lcm(q,B); every unit class modulo B has such a lift by CRT at
+the prime-power factors. All sufficiently large primes in the lifted
+class lie in P or all lie in Q, because the exceptional set is finite.
+There are arbitrarily many such primes in (n/2,n] as n increases,
+by fixed-modulus PNT; all have factorial exponent one.
+If the class lies in P, these primes are currently in v
+(the P-prefix ends at O(n^alpha)); transfer one to u.
+If the class lies in Q, these primes are currently in u;
+transfer ord_B(h)-1 of them to v, obtaining the multiplier
+h^(-(ord_B(h)-1))=h modulo B. If h is the identity no transfer
+is needed. The number of moves is bounded in terms of fixed B.
+No prime in S,T or dividing B is moved. Thus the changes in the
+log ratio are O_B(log n), and in the P-support count O_B(1).
+Both preserve the leading asymptotic and balance in (58).
+
+Finally, there are at least two more unused primes in (n/2,n]
+congruent to 1 modulo lcm(q,B). They lie in the same prime family
+and are on the same side in the initial construction.
+Transferring neither, the first, or both gives three distinct
+ordered splits, all with the same congruence and within the same
+asymptotic bounds. At most two ordered splits of a given positive
+integer into consecutive positive factors exist (at most one
+unordered pair, since x(x+1) strictly increases). At least one
+of the three therefore has |v-u|>1. This proves the last assertion
+of (58) without looking for or numerically checking a counterexample.
+
+Theorem 18.1 concerns sharp majority-class support, not a new general
+local-model construction. C10.46 on main obtains far stronger
+logarithmic balance and a growing modulus but a different objective;
+here we attain the precise minimum support constant in a prescribed
+prime family, including arbitrary fixed excluded-prime placements.
+The fixed modulus is selected before n grows. We do not claim
+the construction at a modulus growing like a whole factorial,
+or an error as small as N_n^(-1/2).
+
+## 19. A two-index Hamming obstruction with a sharp-scale constant
+
+Let n<j be distinct Brown indices, with arbitrary signed orientations
+as in Section 14. On all primes p<=n partition the blocks of n!/4
+into agreeing and disagreeing signs at n,j. Let k_same,k_diff be
+their respective numbers of distinct primes. Fix 0<epsilon<1
+and assume 1<r=j/n<=2-epsilon. Put beta=1-r/2.
+
+### Theorem 19.1
+
+Uniformly over such pairs and both orientations, as n grows,
+\[
+\boxed{\quad
+\min(k_{\rm same},k_{\rm diff})
+\ge
+\left(\frac{\exp(\gamma-\beta)r^{-r/2}}{\beta}-o(1)\right)
+\frac{n^\beta}{\log n}.
+\quad} \tag{61}
+\]
+In particular no reorientation can make the two sign rows differ
+on fewer than this many primes.
+
+Proof. The agreeing block product divides the nonzero difference
+of signed roots; the disagreeing product divides the nonzero sum
+of signed roots plus one. Each absolute integer is <=m_j, where
+m_j^2=j!+1. These are the exact C8.1 intersections, already used
+in Section 14. Since the two block products multiply to N_n,
+each has log weight at least M_n-log m_j. Stirling gives, uniformly
+on 1<r<=2-epsilon,
+\[
+(M_n-\log m_j)/n
+=\beta\log n-\beta-(r/2)\log r+o(1).
+\]
+For either block product with k distinct primes its logarithm
+divided by n is at most the sum of lambda_p over the k smallest
+primes, by Legendre and monotonicity. The lower bound above
+forces k to infinity uniformly since beta>=epsilon/2.
+Using (51), its largest possible prefix prime p_k satisfies
+\[
+\log p_k\ge\beta\log n+\gamma-\beta-(r/2)\log r+o(1).
+\]
+PNT at the resulting lower cutoff gives (61). Uniformity follows
+from beta bounded away from zero and r in a compact interval:
+the cutoffs tend to infinity uniformly, and their logarithms
+are beta log n+O_epsilon(1). No claim is made uniformly as r tends
+to two. The endpoints k=0 are already excluded by the positive
+log-weight lower bound for large n.
+
+This is an application of C8.1 and the prime-prefix capacity
+mechanism of R4.7, not a new signed-root identity. It retains
+the number of changed prime positions rather than only weighted
+distances. If n and j both have at most O(n^theta) and O(j^theta)
+mismatches from a common template, for fixed theta<1/2, then
+successive such indices have
+\[
+j/n\ge 2(1-\theta)-o(1). \tag{62}
+\]
+Otherwise take a fixed positive gap below 2(1-theta), so beta
+exceeds theta by a fixed positive amount, and apply (61):
+the Hamming distance on the anchor primes is at most the sum of
+the two mismatch counts. This would contradict (61).
+The theta=0 case recovers the limiting ratio two of Theorem 14.1.
+For theta>=1/2 (62) gives no nontrivial separation.
+
+## 20. Sublinear Hamming radius gives a stronger counting restriction
+
+The next theorem extends the logarithmic counting result for
+O(n)-weighted defects to much larger unweighted Hamming balls.
+It works for arbitrary sign templates, without a periodicity
+or zero-drift hypothesis.
+
+### Theorem 20.1: shell estimate
+
+Fix a dyadic shell of integers Y<=i<2Y, where Y is a positive
+power of two. Let t(p) be any signs on the primes through 2Y,
+common to all indices of the shell. Let K=K(Y)>=0 be a bound
+on the number of mismatched primes at every qualifying i, in some
+orientation (chosen once for that i). Set
+\[
+y=\max(2,K\log(2Y)),\qquad R=\log(Y/y).
+\]
+There exist absolute constants R_0,Y_0,C>0 such that for Y>=Y_0
+and R>=R_0 the number of qualifying Brown indices is at most
+\[
+\boxed{\quad C\left(\frac{\log(2Y)}{R}\right)^2.\quad} \tag{63}
+\]
+In particular the hypothesis holds eventually whenever K=o(Y/log Y).
+The template may change from shell to shell; it must be shared
+within each shell.
+
+Proof. Partition the shell into consecutive integer blocks with
+maximum difference of indices H=floor(YR/(64 log(2Y))); the last
+may be shorter. Their number is at most 1+64 log(2Y)/R. At a
+block anchor N>=Y let M=M_N and let
+\[
+T_*=\sum_{y<p\le N} w_p(N).
+\]
+By (51) and Legendre, sum_{p<=y} w_p(N)<=N(log y+C_1)
+with an absolute constant C_1 (also for small y). Stirling therefore
+gives T_*>=N(R-C_2), with another absolute constant C_2.
+For large enough R this gives T_*>=NR/2 and T_*>=8N.
+
+Orient each qualifying row s_i to have at most K mismatches.
+In the real vector space of anchor primes put
+v_i(p)=sqrt(w_p(N))s_i(p), and z(p)=sqrt(w_p(N))t(p)
+for p>y, zero otherwise. The total anchor weight of mismatched
+tail primes is at most
+\[
+K\frac{2N\log(2Y)}y\le2N,
+\]
+using p-1>=p/2 for p>=2; if K=0 the weight is zero.
+Thus <v_i,z>>=T_*-4N>=T_*/2 and ||z||^2=T_*.
+The template direction is normalized only on the aligned tail,
+not on the whole factorial mass.
+
+For distinct rows the C8.1 intersection argument at the anchor
+gives <v_i,v_j><=D+log5, where D=H log(2Y).
+With R and Y large enough,
+D+log5<=YR/32<=T_*/16.
+If k qualifying rows occur in the block, Cauchy--Schwarz and
+the pair bound give
+\[
+k^2T_*/4\le \left\|\sum_i v_i\right\|^2
+\le kM+k(k-1)T_*/16 .
+\]
+For k>0, rearrangement yields k<=16M/(3T_*).
+The empty case is trivial. As M<=N log(2Y), k=O(log(2Y)/R).
+Multiplying by the bound for the number of blocks proves (63).
+All constants are independent of the template and the Hamming
+bound within the displayed domain.
+
+### Corollary 20.2: global restricted counts
+
+For an arbitrary common template (even shell-dependent), count
+indices through X whose sign assignment differs from the template
+on at most k(n) prime positions in some orientation. The
+following consequences of (63) are unconditional:
+\[
+\begin{array}{c|c}
+\text{Allowed Hamming radius } k(n)&\text{Upper count through }X\\
+\hline
+O(n^\theta),\ 0\le\theta<1 & O(\log X)\\
+O(\pi(n)\exp(-c(\log n)^\delta)),\
+       c>0,\ 0<\delta\le1 & O((\log X)^{3-2\delta})\\
+O(\pi(n)/(\log n)^c),\ c>0 &
+ O((\log X)^3/(\log\log X)^2)\\
+o(\pi(n)) & o((\log X)^3).
+\end{array} \tag{64}
+\]
+Each first-three-line bound is asymptotic, with constants depending
+on the stated parameters and Hamming-radius constants. Finite
+initial shells are absorbed in the bound. For the final line,
+uniform little-o means that all qualifying i beyond a threshold
+satisfy the corresponding inequality with arbitrary small
+constant.
+
+Proof. Take K(Y) to bound k(i) in the whole shell. By PNT
+pi(i)=O(Y/log Y) there. In the first line, R>=(1-theta)log Y
+-O(log log Y), giving a bounded shell count. In the second,
+R>>_(c,delta)(log Y)^delta (if K=0 the cutoff y=2 only helps).
+For the third, R>=c log log Y-O(1). For the fourth, R tends
+to infinity. Apply (63) and sum over dyadic shells, with
+log Y proportional to the shell number. For the third sum,
+split shell numbers at the square root of the last shell number
+to bound the initial and final parts by the displayed order.
+For the little-o assertion, make the factor 1/R^2 smaller than
+any fixed tolerance on all sufficiently late shells before summing
+their squared shell numbers. This establishes (64).
+
+A fixed finite collection of templates gives the same orders by
+a finite union. The distinction from Section 15 is that the proof
+discards the highly weighted small primes that might consume
+almost all of an unweighted Hamming budget. This yields an
+O(log X) count even for n^0.99 defects, although their combined
+weights can exceed a fixed small fraction of M_n. It improves
+only restricted counts; it does not force a Brown assignment
+near any template. The underlying Gram inequality is the
+established C8.2 packing principle. C10.8--9 uses a different
+large-prime alignment from fixed valuation bands and small
+squarefree labels; (63)--(64) quantify alignment given a direct
+Hamming radius around an arbitrary common prime-sign template.
+
+## 21. Stronger escape bounds for the finite-correction exceptional case
+
+The central arithmetic question left by Theorem 11.2 is whether
+the drift of a balanced template can vanish after some finite
+correction. We do not assume its answer. If the unique finite
+correction exists, however, one can strengthen Corollary 11.3
+without a new conjecture, using linear forms in logarithms.
+
+### Lemma 21.1: rational logarithmic separation of partial corrections
+
+For distinct primes p_1<...<p_r, signs epsilon_i in {-1,1},
+and l_i=1+log p_i, define S_j=sum_{i<=j}epsilon_i lambda_{p_i}.
+For each fixed s>=1 there is a constant C_s such that whenever
+1<=j<=r<=s,
+\[
+S_j\ne0,\qquad
+|S_j|\ge \exp(-C_s l_j\prod_{i=1}^j l_i).
+\tag{65}
+\]
+Proof. Let D_j=product_{i<=j}(p_i-1), and set
+b_i=epsilon_i D_j/(p_i-1), a nonzero rational integer.
+Then D_j S_j=log(prod p_i^{b_i}), nonzero by unique
+factorization. Apply the real-field case of Matveev's estimate
+in Bugeaud--Mignotte--Siksek [BMS], Theorem 9.4, with field Q,
+degree one, positive numbers p_i of absolute log height log p_i,
+B=max|b_i|<=D_j, A_i=log p_i>=0.16. The nonzero multiplicative
+form is prod p_i^{b_i}-1. Its logarithmic absolute value is
+bounded below by
+\[
+-1.4\,30^{j+3}j^{4.5}(1+\log D_j)\prod_{i=1}^j\log p_i .
+\]
+If |D_j S_j|<=1, its exponential minus one has absolute value
+at most e D_j |S_j|, by the mean value theorem. Divide by e D_j.
+If |D_j S_j|>1 the elementary lower bound 1/D_j already
+suffices. In both cases log D_j<=sum_{i<=j}log p_i<=j l_j,
+so absorbing constants for 1<=j<=s proves (65).
+For j=1 the simpler direct estimate
+|S_1|=lambda_{p_1}>=log2/p_1 will be used below.
+
+### Theorem 21.2: every escaping prime is stretched-exponentially large
+
+Fix t and k as in Theorem 11.2, and suppose its unique correction
+F exists with |F|<=k. Put s=k-|F|. For s>=1 there is c>0 such
+that at every sufficiently large Brown index with <=k mismatches
+and H_n=F_n\F nonempty,
+\[
+\boxed{\quad
+\min H_n>\exp\!\left(c(\log n)^{1/(2F_{2s})}\right).
+\quad} \tag{66}
+\]
+Here F_j denotes the Fibonacci number (F_1=F_2=1), not
+the finite prime set F. If s<=2 the stronger bound
+\[
+\min H_n>\exp(c\sqrt{\log n})
+\tag{67}
+\]
+holds for all choices of signs. The constants and the unspecified
+onset may depend on t,F,k. The conclusion concerns the smallest
+residual prime, not just the largest.
+
+Proof. By (38), F is contained in F_n eventually. Subtract
+(37) from (39) to get a residual sum with absolute value at most
+eta_n=C_0 exp(-c_0 sqrt(log n)), for fixed positive constants
+C_0,c_0. Enumerate its r<=s distinct primes in increasing order
+p_1,...,p_r and use S_j and l_i of Lemma 21.1 with their template
+signs. Let j_0 be the first j such that |S_j|<=2 eta_n; it
+exists because the full sum has absolute value <=eta_n.
+
+For each j<j_0, the triangle inequality yields
+\[
+|S_j|/2<|S_j|-\eta_n\le
+\left|\sum_{i>j}\epsilon_i\lambda_{p_i}\right|
+\le s\lambda_{p_{j+1}} .
+\]
+Since lambda_p<=C exp(-(1+log p)/2) for an absolute C
+(use lambda_p<=2 log p/p and the boundedness of
+log p/sqrt p), (65) implies
+\[
+l_{j+1}\le C_s' l_j\prod_{i=1}^j l_i .
+\tag{68}
+\]
+For j=1 the exact single-term lower bound instead gives
+l_2<=C_s' l_1, if j_0>1.
+
+Define a_1=a_2=1 and for j>=2 define
+a_{j+1}=a_j+sum_{i<=j} a_i. The elementary Fibonacci recurrence
+gives a_j=F_{2j-2} for j>=2, since
+sum_{i=2}^j F_{2i-2}=F_{2j-1}-1.
+Successive application of (68) proves
+l_i<=C_s'' l_1^{a_i} for every i<=j_0. If j_0=1 the exact
+single-term lower bound and |S_1|<=2 eta_n already imply
+l_1>>sqrt(log n). Otherwise apply (65) at j_0 to the bound
+|S_{j_0}|<=2 eta_n. It gives
+\[
+\sqrt{\log n}\ll_{t,F,k} l_{j_0}\prod_{i\le j_0}l_i
+\ll_{t,F,k} l_1^{F_{2j_0}}
+\le O_{t,F,k}(l_1^{F_{2s}}).
+\]
+The additive constant in log(2 eta_n) is absorbed for large n.
+As l_1=1+log p_1, this proves (66) with a slightly smaller c.
+
+For r<=2, if the signs agree (or r=1), the absolute sum is
+at least lambda_{p_1}. If r=2 and the signs disagree, monotonicity
+gives |S_2|=lambda_{p_1}-lambda_{p_2}>=lambda_{p_1}-lambda_{p_1+1}
+where lambda(x)=log x/(x-1) is defined for real x>1.
+Differentiating and integrating on [p_1,p_1+1] gives
+\[
+\lambda_{p_1}-\lambda_{p_1+1}
+=\int_{p_1}^{p_1+1}\frac{\log x-1+1/x}{(x-1)^2}\,dx
+\ge\frac{\log2-1/2}{p_1^2}.
+\]
+The numerator is increasing on x>=2 and its value there is
+positive. The residual upper bound then forces
+log p_1>>sqrt(log n), proving (67). This last case needs no
+linear-forms theorem.
+
+For example when exactly three extra primes are allowed, (66)
+uses exponent 1/(2F_6)=1/16. The exponent deteriorates with s,
+which is held fixed before n grows. Corollary 11.3 did not
+control the smallest mixed-sign residual prime; the partial-sum
+argument here does. Theorem 21.2 still does not decide whether
+F exists. In particular the inhomogeneous target K_t/2 is
+not an algebraic logarithm supplied by the hypotheses; applying
+Matveev directly to that target would be unjustified.
+
+**Verified external input [BMS].** Y. Bugeaud, M. Mignotte and
+S. Siksek, *Classical and modular approaches to exponential
+Diophantine equations I. Fibonacci and Lucas perfect powers*,
+Annals of Mathematics 163 (2006), 969--1018,
+[DOI 10.4007/annals.2006.163.969](https://doi.org/10.4007/annals.2006.163.969).
+[Publisher PDF](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf),
+Theorem 9.4, journal p. 989, PDF page index 20; the theorem
+and its notation were read and the theorem page visually inspected
+in this final continuation. The real-field estimate is the form
+of Matveev's theorem used in (65). We use it only for rational
+positive primes and integer exponents after clearing denominators.
+No computational results about Fibonacci or Lucas powers are used.
+The remaining analytic input is (8), already sourced in Section 10.
+
+## 22. Final audit and handoff
+
+### Summary of established implications
+
+The manuscript now develops one coherent investigation, from
+factorial character means to exact-congruence and Hamming
+restrictions. All new manuscript statements remain **pending
+independent mathematical review** and are not registry entries.
+
+| Section | Result | Limitation |
+| --- | --- | --- |
+| 2--5 | Linear factorial bias for fixed characters and explicit positive modulo-three and modulo-eight contributions to both neighbors | Fixed modulus; asymptotic onset not evaluated |
+| 7--8 | Linear lower bound for logarithmic defect from nonzero-drift templates, sharp under relaxed balance | Need exact gap one |
+| 11--12 | At most one finite zero-drift correction for each fixed template; exclude zero/one correction for the modulo-three template; sharper small-prime placement support counts | Finite-correction existence for general k unresolved |
+| 13 | Exact modulo-eight mismatch syndrome with binary quadratic formula and dyadic discrepancy O(sqrt X) | Congruence on a restricted assignment, not an exclusion of half the Brown indices |
+| 14--15 | Logarithmic count for O(n)-weighted defects; restricted projection counts | No unconditional closeness or bias of all Brown solutions |
+| 17 | Sharp-scale polynomial support in every majority prime-class union, with arbitrary fixed omitted primes; polynomial Hamming lower bound for unbalanced periodic templates | d=1/2 is a separate critical case |
+| 18 | Matching relaxed splits with exact factorial blocks and any fixed gap congruence; rigorous nonadjacent existence at the same leading support constant | No control at a factorial-scale modulus or the actual Brown height precision |
+| 19 | Polynomial lower bound on the Hamming distance (and its complement) between Brown rows at ratios below two | Does not address isolated or widely separated indices |
+| 20 | O(log X) restricted count for polynomially many mismatches n^theta, theta<1; subcubic-logarithmic counts for shrinking fractions of prime positions | Template must be common within each shell |
+| 21 | All extra primes in the exceptional finite-correction regime must escape on stretched-exponential scales | Conditional implication on the existence of that finite correction, not a nonvanishing theorem |
+
+No theorem here excludes an additional individual n or a new complete
+finite interval. No unconditional finiteness of Brown indices or
+classification by 4,5,7 is asserted. No literature-priority claim.
+
+### Final mathematical audit (same author)
+
+The following points were rechecked before delivery.
+
+- The mean identity in Section 2 needs the higher-prime-power
+  correction (15); the faster remainder of (35) retains the floor
+  decomposition. Both use only fixed-modulus estimates.
+- Sections 4, 5 and 12 use rational inequalities/positive series
+  with explicit margins, not computed L-values. The lower bound
+  in (42) indeed follows from the retained seven terms exceeding
+  48/1000>7/150, and the upper bound retains the ramified prime.
+  The support refinements follow from monotonicity of lambda_p.
+- In Section 11 distinct finite signed prime sums are separated
+  by unique factorization; compactness allows some primes to
+  escape. Independence of the Euler constant from prime logs
+  is not claimed. Section 21 applies Matveev only to homogeneous
+  residual sums and treats every partial sum as nonzero.
+- The digit formula (44) is obtained by telescoping the adjacent
+  bit pairs and retaining the edge 0--1; fixed high bits alter
+  only linear/constant terms. The rank is 2 floor(l/2), including
+  the one-bit case. Density is for indices, not solutions.
+- Formula (52) retains both kinds of excluded primes; the
+  terms W(S cap P) and W(S outside P) add, not multiply.
+  The unknown class constant cancels because the very same
+  kappa appears in both equations (50). The Stirling term -n
+  contributes -alpha to the final exponential constant.
+  All asymptotics with finite families take a common onset.
+  The alpha=0 endpoint must not be substituted in the formula.
+- In (58) the prefix ends at O(n^alpha), below n/2.
+  Hence each congruence adjustment uses available exponent-one
+  blocks, and the direction of the transfer is specified by
+  its prime class. The CRT target has the correct sign for
+  v-u=1. Three distinct splits ensure at least one is
+  nonadjacent, which was not proved by the older construction
+  in Section 8 alone. The fixed modulus quantifier is essential.
+- In (61) both integer differences of signed roots are nonzero
+  for distinct indices; bounding both gives lower support on
+  both sign sets. The uniformity is only for ratios at most
+  2-epsilon, not as the ratio approaches two.
+- The Hamming-ball count uses the norm of the template restricted
+  to the tail, not the full norm. The discarded prefix weight
+  and the anchor-to-row weight change are separately bounded.
+  Signs are selected before applying the pairwise inequality.
+  No claim about differing unrelated templates on a single
+  shell follows from (63).
+- The independent AI cross-audits recorded in Section 9 relate
+  only to the earlier draft. Sections 11--22 have same-author
+  written checks, not an independent review in this environment.
+  The new derivations require independent mathematical review
+  before registration as derived or any stronger status.
+  The parent workspace instruction files remain unavailable,
+  as recorded at reservation. No project-wide verification
+  or formalization was attempted, in compliance with the
+  current user scope.
+
+### Precisely where the proof stops
+
+For an unbalanced periodic template the first obstruction
+is now polynomial Hamming distance (57). For a balanced
+template the first missing arithmetic lemma remains
+\[
+K_t/2\notin
+\{\sum_{p\in F} t(p)\lambda_p:F\text{ finite}\}.
+\tag{69}
+\]
+Only particular small finite sets have been excluded in
+Section 12; neither (65) nor any argument about independence
+of prime logarithms proves (69). Even a proof of (69) would
+only force a growing number of mismatches, not rule out
+all assignments. Theorems 17.2 and 18.1 show exactly why
+a support-capacity argument supplemented with fixed local
+congruences cannot improve the majority-class leading term.
+The sign packing proves conditional sparsity of families,
+not nonexistence of even one further Brown index.
+
+A next sufficiently concrete target for an integrator is to
+combine the exact mismatch syndrome with **growing-modulus**
+constraints on the same correction set, retaining the
+factorial valuation powers and the required height.
+One would need either a lower bound for the minimum gap
+of every surviving split that is strictly greater than one,
+or a genuine upper bound for an actual Brown assignment's
+distance from a template that contradicts a proved lower bound.
+A fixed-modulus certificate alone cannot do this by (58).
+Neither sufficient target is assumed here. The analytic
+thresholds in this manuscript are also not evaluated, so
+they cannot be spliced directly to a finite search boundary.
+
+This is the final handoff for the character-template-distance
+investigation. Preserve the manuscript-only scope and evidence
+status; assign any registry IDs after independent review.
+Main, other branches and shared claim/index files are unchanged
+by this conversation. No merge, force-push or deletion.
