@@ -1191,3 +1191,169 @@ charge for the intervening non-tame gaps.
 No part of this continuation excludes a new Brown index or gives
 an incompatible upper bound for its continued-fraction period.
 The results and the entire branch remain AI deductions pending review.
+
+
+---
+
+## 12. Continuation: the period unit is the exact Brown generator
+
+This section strengthens the **interpretation**, rather than the numeric
+constant, of the period bounds. It distinguishes the maximal-order
+generator from the least integral-coordinate generator and removes
+that distinction at all Brown indices whose maximal-order exponent
+is one or two. This observation is independent of the central-residual
+estimates of Section 11.
+
+### Proposition 12.1 (A6.109-W10): exact generator at small exponent
+
+Let \(D>1\) be squarefree with even ordinary period \(\ell\).
+Let \(\eta>1\) generate the totally positive units of
+\(\mathcal O_{\mathbb Q(\sqrt D)}\) and let
+\(\Lambda=\prod_{i=0}^{\ell-1}x_i\), as before. If
+
+\[
+\eta^h\in\mathbb Z[\sqrt D],\qquad h\in\{1,2\},         \tag{63}
+\]
+
+then
+
+\[
+\boxed{\eta=\Lambda.}                                  \tag{64}
+\]
+
+Consequently, at every Brown index with maximal-order exponent
+\(h\in\{1,2\}\), and in particular at every sufficiently large
+Brown index by A6.94,
+
+\[
+\boxed{m+s\sqrt D=\Lambda^h.}                           \tag{65}
+\]
+
+**Proof.** If \(D\equiv2,3\pmod4\), the maximal order is already
+\(\mathbb Z[\sqrt D]\), so \(\eta\) has integral coordinates.
+If \(D\equiv1\pmod4\), the maximal order is
+\(\mathbb Z[(1+\sqrt D)/2]\).
+Suppose \(\eta\notin\mathbb Z[\sqrt D]\). Then
+
+\[
+\eta=(u+v\sqrt D)/2
+\]
+
+with \(u,v\) both odd integers. For \(h=1\), this contradicts
+(63) directly. For \(h=2\),
+
+\[
+\eta^2=\frac{u^2+Dv^2}{4}+\frac{uv}{2}\sqrt D
+\]
+
+has a half-integral \(\sqrt D\)-coefficient, again contradicting
+(63). Thus \(\eta\in\mathbb Z[\sqrt D]\) in either case.
+
+The classical Pell--continued-fraction theorem states that when
+\(\ell\) is even, the period product \(\Lambda\) is the
+**least** integral-coordinate unit greater than one of norm \(+1\).
+Equivalently, if \(P_j/Q_j\) are the ordinary convergents of
+\(\sqrt D\), with indices beginning at \(0\), then
+
+\[
+\Lambda=P_{\ell-1}+Q_{\ell-1}\sqrt D,                   \tag{66}
+\]
+
+and this is the smallest positive integral solution to
+\(P^2-DQ^2=1\). A proof by the convergent approximation
+criterion and the first repeated complete quotient is given in
+[S4]; see also [S3]. Since the maximal-order unit \(\eta\)
+belongs to \(\mathbb Z[\sqrt D]\) and is least already in
+the larger maximal order, it is also the least in the smaller
+order. Therefore \(\eta=\Lambda\).
+
+At a Brown index, Section 8 proves that \(\ell\) is even, and
+\(m+s\sqrt D\in\mathbb Z[\sqrt D]\); (65) follows. QED.
+
+**Scope caution.** The assertion is not that every Brown index
+has \(h\le2\). That eventual restriction is the existing
+project deduction A6.94, and it is needed to apply (65)
+uniformly to hypothetical large Brown indices. No new
+effective cutoff follows.
+
+### Corollary 12.2 (A6.109-W11): exact continuant coefficients
+
+Under the hypotheses of Proposition 12.1, write
+
+\[
+P=P_{\ell-1},\quad Q=Q_{\ell-1},\quad
+P^2-DQ^2=1.
+\]
+
+At a Brown index the two cases are exactly:
+
+\[
+\begin{array}{c|cc|c}
+h&m&s&n!\\ \hline
+1&P&Q&DQ^2\\
+2&2P^2-1&2PQ&4P^2(P^2-1)
+\end{array}                                             \tag{67}
+\]
+
+Thus the square root of the factorial square part is exactly
+one final convergent denominator when \(h=1\), and exactly
+twice the product of the final convergent numerator and
+denominator when \(h=2\).
+
+For every odd prime \(p\le n\) with \(v_p(n!)=2k+1\),
+both cases force
+
+\[
+\boxed{v_p(Q)=k.}                                       \tag{68}
+\]
+
+**Proof.** Expand \(\Lambda\) and \(\Lambda^2\) using
+\(P^2-DQ^2=1\), giving (67). If \(h=1\),
+then \(s=Q\) and \(v_p(s)=\lfloor v_p(n!)/2\rfloor=k\).
+If \(h=2\), \(s=2PQ\). Since the odd exponent of \(p\)
+in \(n!\) means \(p\mid D\), the Pell equation gives
+\(P^2\equiv1\pmod p\), so \(p\nmid P\).
+For odd \(p\), \(v_p(s)=v_p(Q)=k\). QED.
+
+This connects the full prime-power blocks of the factorial to a
+**specific continuant**, not merely to an arbitrary Pell unit
+or a vector of locally permissible residues. It is an exact
+reformulation, not a claim that the valuations in (68)
+alone prevent the convergent from existing.
+
+### A precise next step: period height versus prescribed valuations
+
+Theorem 11.1 controls a *real* statistic, the product of the reduced
+complete quotients, and obtains a lower bound for \(\ell\).
+Equation (68) imposes large, correlated *local* divisibility
+conditions on the final denominator of the **same** period.
+A stronger obstruction would couple these two requirements.
+
+For example, one sufficient but unproved target is:
+
+> For each sufficiently large \(n\), let \(D=\operatorname{sf}(n!)\)
+> and assume its period is even. If the final convergent
+> denominator \(Q_{\ell-1}\) has all valuations required in
+> (68) at primes with odd \(v_p(n!)\), and \(P_{\ell-1}\)
+> satisfies the complementary factorial coefficient equality
+> of (67), derive an upper bound for \(\ell\) that contradicts
+> (47), or another direct inconsistency.
+
+The **complementary coefficient equality** is indispensable:
+a single large integer can meet many prime-power divisibility
+conditions without being the required exact factorial square part.
+Thus the statement is a research target, not an established
+period upper bound, and no local-to-global inference is claimed.
+
+### Primary source checked for the generator identification
+
+**[S4]** Ben Lynn, *Continued Fractions -- The Pell Equation*,
+[Stanford mathematics notes](https://crypto.stanford.edu/pbc/notes/contfrac/pell.html),
+the theorems relating Pell solutions, convergents, periods and
+the least positive solution. The HTML statements and proofs were
+read on 13 December 2026. Their convergent indexing differs by one
+from (66), which follows the usual \(P_0/Q_0\) convention.
+The maximal-order integrality argument above is proved directly;
+it is not attributed to this source.
+
+All deductions W10--W11 remain AI-written and pending review.
