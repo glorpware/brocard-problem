@@ -40,9 +40,10 @@ The eight live PRO branches were inspected and were already ancestors of
 main. The five other research scopes inspected were web-A6.109,
 web-E2.12, web-factorial-order-exponent, web-odd-kummer-rigidity, and
 wilson-smooth-density-2026-12-13. Reservations were rechecked immediately
-after pushing and during development. Later changes to the A6.109 and
-odd-Kummer manuscripts retained their distinct scopes. No open pull request
-was present at these checks.
+after pushing and during development. Later changes to the A6.109, odd-Kummer and Wilson manuscripts retained
+their distinct scopes. The final Wilson continuation concerns higher-power
+row rank and does not overlap this reservation. No open pull request was
+present at these checks.
 
 Ordinary abc and the project's additional standing hypotheses are **not
 used**. No GRH, finite Brocard search, special-function numerical value,
@@ -131,9 +132,9 @@ large integer n there exists a unitary split \(N_n=uv\) with
 |\log(u/v)|\le2(r-1)\log n,\qquad
 W_t(u,v;n)=\left(\frac{|K_t|}{2}+o(1)\right)n.            \tag{7}
 \]
-This is a proved existence construction, not an experiment. It does not
-produce consecutive factors. It identifies why balance alone cannot
-improve (6).
+This is a proved existence construction, not an experiment. No adjacency
+is claimed for the constructed factors. It identifies why the specified
+relaxed balance alone cannot improve (6).
 
 ## 2. The analytic input and the factorial mean
 
@@ -567,8 +568,8 @@ This proves the second assertion in (2).
 
 ## 6. Why the Euler constants appear
 
-The two reduced residue classes modulo three each have prime density
-one half. That leading fact does not decide the balance of the factorial
+The two reduced residue classes modulo three each have relative density
+one half among primes. That leading fact does not decide the balance of the factorial
 components. A small prime contributes about
 \(n\log p/(p-1)\) to the logarithm of its factorial block, so the
 second term has size n and can have a persistent sign.
@@ -692,6 +693,19 @@ not claimed to be adjacent. Actual Brown neighbors require
 \(|\log(u/v)|\) of order \(N^{-1/2}\), which is much smaller than
 the allowed logarithmic error here.
 
+For clarity, the obstruction also applies to a proposed uniform upper-distance
+lemma using any **fixed finite family** of templates. The general triangle
+inequality in Section 7 applies to the relaxed splits just constructed.
+Since their logarithmic imbalance is \(O(\log n)=o(n)\), it gives
+\[
+W_t(u,v;n)\ge |K_t|n/2-o(n)
+\]
+simultaneously for every t in that family and for both orientations; take
+the maximum of the finitely many error constants. Thus none of those
+splits satisfies an upper threshold \((|K_t|/2-\eta)n\) with a fixed
+positive \(\eta\). This asserts simultaneous lower bounds, not simultaneous
+sharpness for every template.
+
 ## 9. First gap, next lemma, and scope of the narrowing
 
 The proved results constrain **what a further solution would have to
@@ -703,9 +717,9 @@ in (2); their support counts must not be added as if disjoint.
 The first unresolved gap is the absence of a reason that a Brown
 assignment must be sufficiently close to one of finitely many fixed
 character templates. Equation (6) gives a necessary lower distance.
-It supplies no matching upper distance. Theorem C proves that unitarity,
-exact factorial blocks and logarithmic balance alone do not provide
-the missing improvement.
+It supplies no matching upper distance. Theorem C together with the final paragraph of Section 8 proves that
+unitarity, exact factorial blocks and the specified relaxed logarithmic
+balance alone do not provide the missing improvement.
 
 A precise **sufficient next lemma**, currently open, is:
 
@@ -721,9 +735,9 @@ A precise **sufficient next lemma**, currently open, is:
 Theorem B would contradict this lemma and prove eventual nonexistence.
 No derivation of the lemma is supplied; it would have to use additional
 arithmetic, such as the exact gap one, beyond the relaxed hypotheses
-of Theorem C. Even a proof of eventual nonexistence would need an
-effective onset and coverage of the remaining finite interval to
-classify the solutions as exactly \(4,5,7\).
+of Theorem C. To finish by combining this asymptotic argument with finite verification,
+an explicit onset and coverage of the remaining finite interval would
+still be needed to classify the solutions as exactly \(4,5,7\).
 
 A separate next task is to make the threshold in Theorem A explicit
 from suitable fixed-modulus prime-counting error constants. This would
@@ -745,14 +759,26 @@ all indices beyond that threshold.
 - Every eventual conclusion has an existential threshold; no coverage from
   the repository's finite verification endpoint is inferred.
 - Prime-power mass is not a radical, a count, or a valuation-parity statement.
-- The sharpness construction concerns nonadjacent relaxed splits and cannot
-  be used as a counterexample to Brocard.
+- The sharpness construction concerns relaxed splits whose adjacency is not
+  controlled. It neither asserts nor rules out adjacency and supplies no
+  counterexample to Brocard.
 
 **Evidence status:** all new statements in this manuscript remain AI
 mathematical deductions pending review. Separate AI agents developed and
 cross-checked the analytic mean, the modulo-three bounds and the
 modulo-eight certificate. This is not human review, formal verification,
 or a promotion to a registry status.
+
+Three cross-audits read the full draft at
+[705b9bed14f08932740ea43dc59042e2411a062d](https://github.com/glorpware/brocard-problem/commit/705b9bed14f08932740ea43dc59042e2411a062d).
+They independently checked the floor decomposition, Abel limit, normalization,
+both constant certificates, both-neighbor transfer, placement refinements,
+rough-support bound and harmonic-band construction. No defect was found in
+those proofs. One scope correction was required: the sharpness construction
+does not prove its factors nonadjacent. The principal statement and checklist
+now state that adjacency is not controlled. The finite-family obstruction is
+also made explicit using the general distance inequality. These AI audits
+do not establish human acceptance or literature priority.
 
 ## 10. Verified sources and precise use
 
