@@ -1780,3 +1780,451 @@ deduction pending independent review. No numerical
 experiment, enumeration or counterexample search was
 used; the extremal formulas follow from differentiation,
 quadratic algebra, and explicit cyclic-word construction.
+
+
+---
+
+## 15. Final continuation: an arithmetic improvement beyond the scalar barrier
+
+**Status: AI-written mathematical deductions pending independent review.**
+This section uses no Lean, numerical experiments, counterexample search,
+or new analytic hypothesis. The main improvement is *structural*: a
+non-tame three-step gap flanked on both sides by tame gaps must pay
+more than the ordinary non-tame penalty. This defeats the alternating
+abstract extremizer in Section 14 and sharpens the uniform coefficient.
+
+### Theorem 15.1 (A6.109-W16): an improved cycle bound
+
+For every nonsquare integer \(D>1\), with the definitions of Sections
+1--2,
+
+\[
+\boxed{\Lambda^2<
+2^{9000\ell+7}U^{(4429/4000)\ell+6}.}                  \tag{85}
+\]
+
+When \(a\ge2^{10000}\),
+
+\[
+\boxed{\Lambda^2<
+2^{4\ell+7}U^{(4429/4000)\ell+6}.}                     \tag{86}
+\]
+
+These are unconditional statements about continued fractions. Their
+coefficient \(429/4000\) *above* the baseline \(\ell\log U\) is strictly
+smaller than the scalar-relaxation barrier (79).
+
+Consequently a Brown index \(n\ge7\), written
+\(n!=Ds^2\), \(m+\sqrt{n!}=\eta^h\), satisfies
+
+\[
+\boxed{
+\ell>
+\frac{h^{-1}\log(4n!)-6\log U-7\log2}
+{(4429/4000)\log U+9000\log2}.}                        \tag{87}
+\]
+
+For \(a\ge2^{10000}\), replace \(9000\) by \(4\).
+For every fixed \(h\), along Brown indices tending to infinity
+with that exponent,
+
+\[
+\ell\ge
+\left(\frac{8000}{4429h\log2}-o(1)\right)\log n.
+                                                                  \tag{88}
+\]
+
+Using the existing project deduction A6.94, sufficiently
+large Brown indices have \(h\in\{1,2\}\), hence
+
+\[
+\boxed{\ell\ge
+\left(\frac{4000}{4429\log2}-o(1)\right)\log n.}        \tag{89}
+\]
+
+The quantifiers of (88)--(89) are those of (4)--(5):
+in particular these are necessary conditions on any hypothetical
+unbounded sequence; no such sequence is asserted to exist.
+
+### Lemma 15.2 (A6.109-W17): a sandwiched gap has an extra charge
+
+Assume \(a\ge2^{10000}\) and
+
+\[
+a^{169/250}\le r\le a^{357/500}.                       \tag{90}
+\]
+
+Define a *tame* three-step gap as in Section 4, with
+\(K=a^{7/200}\), but choose \(S\) according to the range:
+
+\[
+ S=\begin{cases}
+ a^{7/50},&r\le a^{713/1000},\\
+ a^{143/1000},&r>a^{713/1000}.
+ \end{cases}                                           \tag{91}
+\]
+
+All tame gaps share one rational parameter and one unordered
+deficit pair and cannot be adjacent in the cyclic gap list,
+provided \(\ell>6\). Every non-tame three-step gap contributes
+at least \(a^{7/100}\) beyond the basic boundary inequality (13).
+Every such non-tame gap whose **immediately preceding and
+following** visit gaps are both tame contributes at least
+
+\[
+\boxed{a^{73/1000}}                                    \tag{92}
+\]
+
+instead. No claim is made that all non-tame gaps are sandwiched.
+
+**Proof.** For either choice in (91), let
+\[
+\Delta=\frac{2aS^2}{r^2}+\frac{2S}{r}.
+\]
+In the lower range, \(\Delta<4a^{-9/125}\), and in the
+upper range, \(\Delta<4a^{-7/50}\). Since
+\(K=a^{7/200}\), these bounds give \(K^2\Delta<1\).
+Also \(S^2<\sqrt a\le r\), so any gap with
+both deficits at most \(S\) has
+
+\[
+\alpha'=\frac{2a-s'-v'}{r+s'v'}
+      \ge\frac a{r+S^2}\ge\frac a{2r}.                  \tag{93}
+\]
+
+For the common tame parameter \(\alpha\), this implies
+\(\alpha>2S\). Moreover
+\[
+\frac{\alpha^3}{Sr}\ge\frac{a^3}{8r^4S}.
+\]
+In the lower range the last expression is at least
+\(a^{8/1000}/8>1\); in the upper range it is at least
+\(a^{1/1000}/8>1\).
+Thus Lemmas 4.1--4.2 apply. The large threshold
+\(a\ge2^{10000}\) ensures every indicated strict inequality,
+without a finite case check.
+
+The ordinary extra charge is exactly the proof of (27):
+a deficit above \(S\) contributes at least
+\(\sqrt S\ge a^{7/100}\), while for two small
+deficits \(k>K\) contributes \(k^2>K^2=a^{7/100}\).
+
+Now take a non-tame three-step gap \(g\) lying between two
+tame gaps. Let \(q'\) be its starting denominator and
+\(u'\) its last interior denominator. The preceding tame
+gap has end denominator \(q'=r/(dW)\), where
+\(W=bv+c>\alpha\ge a/(2r)\), in the notation of Lemma
+13.1. The following tame gap starts with a denominator
+at least \(\alpha\). Since it is the ending visit of
+\(g\), its incoming denominator is \(u'\) and their
+product is \(r\). Therefore
+
+\[
+q',u'<\frac{2r^2}{a}.                                  \tag{94}
+\]
+
+Suppose that the first deficit \(s'\) of \(g\) exceeds
+\(S\) but its second deficit \(v'\) is at most \(S\).
+Its exact three-step equations give, with \(k'\ge1\),
+
+\[
+q'=k'\frac{r+s'(2a-s')}{r+s'v'}
+ \ge\frac{as'}{r+s'v'}
+ \ge\frac{aS}{r+S^2}
+ \ge\frac{aS}{2r}.                                     \tag{95}
+\]
+
+The opposite strict inequality in (94) is impossible,
+because \(a^2S>4r^3\). In both ranges this follows from
+
+\[
+\frac{a^2S}{r^3}\ge a^{1/1000}>4.
+\]
+
+The same argument, replacing \(q',s'\) by \(u',v'\),
+excludes \(s'\le S<v'\). Therefore either **both**
+deficits of \(g\) exceed \(S\), or **both** are at most
+\(S\).
+
+In the first case the unused factor \(\sqrt{s'v'}\)
+from the proof of (27) exceeds \(S\), and hence exceeds
+\(a^{73/1000}\).
+
+In the second case, let \(\alpha'\) be the rational
+parameter of \(g\). If \(\alpha'=\alpha\), the
+identity
+\(\alpha's'v'+s'+v'=2a-\alpha'r\), together with
+\(\alpha>2S\), forces the same unordered deficit pair
+as for the tame gaps (the second part of Lemma 4.1
+does not depend on the size of \(k'\)).
+The **proof** of Lemma 4.2 excludes adjacency for
+these two gaps using their common parameter and
+deficits; it never uses the bound \(k'\le K\) for
+the second gap. Therefore \(\alpha'\ne\alpha\).
+
+Both parameters lie in an interval of length \(\Delta\)
+immediately below \(2a/r\). Since \(\alpha=A/k\)
+with \(k\le K\) and \(\alpha'=A'/k'\), their
+distinctness yields
+
+\[
+\frac1{Kk'}\le|\alpha-\alpha'|<\Delta,
+\qquad k'>\frac1{K\Delta}.                             \tag{96}
+\]
+
+In the lower range,
+\(k'>a^{37/1000}/4\), so
+\(k'^2>a^{74/1000}/16>a^{73/1000}\).
+The last inequality follows from
+\(a^{1/1000}\ge2^{10}>16\).
+In the upper range,
+\(k'>a^{105/1000}/4\), giving an even stronger
+inequality. The spare factor \(k'^2\) in (26) is
+therefore at least (92). QED.
+
+### Lemma 15.3 (A6.109-W18): a second-order gap-count inequality
+
+Under Lemma 15.2, let \(T\) count tame three-step gaps,
+\(B\) non-tame three-step gaps, and \(C\) **sandwiched**
+non-tame three-step gaps. Use \(J,M,G,T_4,t,\ell\) as before.
+Then
+
+\[
+T=G-T_4-B,\qquad t=J+M+G,\qquad T\le t/2,              \tag{97}
+\]
+
+and
+
+\[
+\boxed{C\ge
+\max(0,\,2G-3B-2J-2M-4T_4).}                         \tag{98}
+\]
+
+Let \(\delta=7/100\), \(\epsilon=3/1000\), and
+\(\widehat\delta=\delta+\epsilon=73/1000\).
+Put
+
+\[
+B_0=\max\left(0,\frac{G-M}{2}-T_4\right).
+\]
+
+Then
+
+\[
+\boxed{\delta B+\epsilon C
+ \ge\widehat\delta B_0-\frac{\widehat\delta}{2}J.}    \tag{99}
+\]
+
+**Proof.** The tame gaps are nonadjacent, so each tame
+gap has two incidences with non-tame gaps. If \(U_0=t-T\)
+counts all non-tame gaps, at least \(3T-t\) of these
+gaps have two tame neighbors: otherwise the total
+number of incidences would be less than \(2T\).
+At most \(J+M+T_4\) of these are not three-step
+gaps. This proves
+\[
+C\ge\max(0,3T-t-J-M-T_4),
+\]
+equivalent to (98).
+
+The nonadjacency bound in (97) gives
+\(B\ge B_0-J/2\). Put \(B'=B+J/2\ge B_0\).
+For \(B_0>0\), (98) gives
+\[
+C\ge\max(0,4B_0-3B'-J/2).
+\]
+For \(B_0=0\), the same inequality is trivial
+because its right side vanishes. Since
+\(x\mapsto\max(0,x)\) is 1-Lipschitz,
+
+\[
+\delta B+\epsilon C\ge
+\delta B'+\epsilon\max(0,4B_0-3B')
+ -\frac{\delta+\epsilon}{2}J.
+\]
+
+For \(B'\ge B_0\), the function
+\(\delta B'+\epsilon\max(0,4B_0-3B')\)
+is nondecreasing: its slopes are
+\(\delta-3\epsilon>0\) and \(\delta>0\).
+Its value at \(B'=B_0\) is
+\((\delta+\epsilon)B_0\). This proves
+(99). QED.
+
+### Proof of Theorem 15.1
+
+First suppose \(a\ge2^{10000}\) and \(\ell>6\).
+Outside the central residual range (90), the four-range
+proof of Theorem 13.3 applies, now with the smaller
+target coefficient \(\beta=429/4000\).
+
+For \(r<a^{33/50}\), the excess is at most
+\((8/75)\ell+O(1)\);
+\[
+8/75<429/4000.
+\]
+
+For \(a^{33/50}\le r<a^{169/250}\), the proof of
+(53) gives at most
+\((1283/12000)\ell+O(1)\);
+\[
+1283/12000<429/4000.
+\]
+
+For \(r>a^{357/500}\), set
+\(\rho=\log r/\log U\).
+Since \(U<4a\), the lower bound \(a\ge2^{10000}\)
+gives
+
+\[
+\rho>\frac{3570}{5001}>\frac{3569}{5000}>\frac23.
+\]
+
+The decreasing rational expression from (57) is
+therefore at most
+
+\[
+\frac{1529739}{14267500}<\frac{429}{4000}.          \tag{100}
+\]
+
+Indeed, the last strict inequality is the positive
+integer comparison
+\(6\,118\,956\,000<6\,120\,757\,500\).
+The same power-of-two and \(J\) overheads
+as in Section 11 fit (86).
+
+It remains to prove the middle bound. Lemma 15.2
+strengthens (27) to
+
+\[
+r^tH\ge (2a)^M
+ \left(\frac a{r+\sqrt a}\right)^{2G}
+ a^{\delta B+\epsilon C}.                             \tag{101}
+\]
+
+Arguing exactly as in (28)--(29), and using
+\(\delta B+\epsilon C\le\widehat\delta G\), gives
+
+\[
+Z\le128^tU^E,\quad
+E=\frac{t(J+G-\delta B-\epsilon C)}{t+2G}.             \tag{102}
+\]
+
+When \(G>0\), write \(t_0=M+G\) and
+\(Q_0=G-\widehat\delta B_0\). Lemma 15.3 gives
+\[
+E\le\frac{tQ_0}{t+2G}
+       +\left(1+\frac{\widehat\delta}{2}\right)J.
+\]
+Since \(0\le Q_0\le G\),
+\[
+\frac{d}{dz}\frac{zQ_0}{z+2G}
+ =\frac{2GQ_0}{(z+2G)^2}\le\frac12.
+\]
+Consequently
+\[
+E\le
+\frac{t_0(G-\widehat\delta B_0)}{t_0+2G}
++\left(\frac32+\frac{\widehat\delta}{2}\right)J.       \tag{103}
+\]
+
+Put \(x=M/G\), \(y=T_4/G\). The first term
+divided by \(2M+3G+T_4\) is
+
+\[
+f(x,y)=
+\frac{(x+1)[1-(73/2000)(1-x-2y)_+]}
+     {(x+3)(2x+3+y)}.                                 \tag{104}
+\]
+
+For \(0\le x\le1\), the derivative in \(y\) is
+negative before \(y=(1-x)/2\), and thereafter
+the numerator is constant while the denominator
+increases. Thus \(f(x,y)\le f(x,0)\).
+When \(x\ge1\), \(f(x,y)\le1/10\).
+For \(0\le x\le1\), we have
+
+\[
+f(x,0)=
+\frac{73x^2+2000x+1927}
+     {2000(2x^2+9x+9)}
+<\frac{429}{4000},                                    \tag{105}
+\]
+
+since the last comparison is precisely
+\[
+712x^2-139x+7>0.
+\]
+Its discriminant is
+\(139^2-4(712)(7)=-615<0\).
+Therefore (103), \(J\le2\), and (10) imply
+
+\[
+E\le\frac{429}{4000}\ell+4.
+\]
+
+If \(G=0\) then \(E=J\le2\).
+Since \(t\le\ell/2+1\), (102) implies (86),
+with room in the additive \(+6\).
+
+For \(\ell\le6\), the elementary inequality
+\(\Lambda^2<U^{2\ell}\) is already stronger
+than (86). Finally, for \(a<2^{10000}\),
+\(U<2^{10002}\), and
+\[
+10002\left(2-\frac{4429}{4000}\right)
+=\frac{10002\cdot3571}{4000}<9000.
+\]
+Thus (85) holds universally.
+
+The Brown transfer uses
+\(4n!<(m+\sqrt{n!})^2=\eta^{2h}
+\le\Lambda^{2h}\)
+and the factorial bounds (37)--(38), as before.
+Only (89) invokes A6.94. QED.
+
+### Why this is genuinely beyond Proposition 14.1
+
+The relaxation of Section 14 requires the *same* penalty
+\(\delta B\) for every non-tame gap. The new proof
+uses **where those gaps occur** and the exact denominators
+at either side. In the abstract alternating extremizer,
+almost every non-tame three-step gap is sandwiched;
+(92) therefore forces a strictly greater penalty.
+The universal constant \(\beta=429/4000\) in
+Theorem 15.1 is below the old scalar barrier (79).
+For an exact comparison, note that
+\(\sqrt{31390}<886/5\), because
+\((886/5)^2=784996/25>31390\). Hence
+\[
+\beta_{\mathrm{relax}}
+=\frac{451-2\sqrt{31390}}{900}
+>\frac{451-1772/5}{900}
+=\frac{483}{4500}
+>\frac{429}{4000}.
+\]
+(The final inequality is
+\(483\cdot4000>429\cdot4500\).)
+
+The mechanism is not a pointwise exclusion of Brown
+indices: it is a new **cycle-local** obstruction to
+simultaneously saturating the scalar bound.
+
+### Exact scope and next gap
+
+The bounds (85)--(86) are unconditional cycle theorems,
+the Brown formulas (87)--(88) retain their explicit \(h\),
+and (89) inherits A6.94. No finite cutoff or further
+Brown index is excluded. The first unproved arithmetic
+step is to bound the density of longer chains in which
+the non-tame gap is no longer sandwiched. The present
+incidence estimate counts only length-three gaps with
+tame neighbors on *both* sides; finer chains and
+the divisor multipliers \(d\mid r/L\) remain available
+for further structure. A proof of a uniform upper
+period estimate incompatible with (89) is still missing.
+
+This closes the pure-mathematical investigation at the
+present evidence standard: formal or human verification
+was not attempted, and every new assertion remains
+an AI-written deduction pending review.
