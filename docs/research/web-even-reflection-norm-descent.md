@@ -13,6 +13,8 @@ hypotheses are separated explicitly.
 
 **Continuation notice (Sections 13--20):** the residual square-element case is now resolved for every even n>=6; the old odd-order class-group premise is shown vacuous for n=6 mod 8, n>=14. Read the stronger prime-half unit and class-group criteria below. The original Brocard conjecture remains open.
 
+**Final continuation notice (Sections 21--28):** the manuscript now includes simultaneous residue ranks, explicit dyadically split representatives for all even residue classes, a quadratic-node order-index bound, exact local square-ideal tests, and an extended Artin evaluation. The reserved research is complete; the Brocard conjecture is not solved. Read Section 28 for the final proof audit and remaining gaps.
+
 ## 0. Reservation and scope
 
 - Key: **even-reflection-norm-descent**, extending the model V5.64--65.
@@ -2356,3 +2358,2422 @@ Only the existing reserved manuscript is
 continued. The remote tip, changed path,
 required commit trailers and branch
 reservation list are verified at handoff.
+
+
+---
+
+## 21. Final continuation: simultaneous residue maps, all dyadic classes,
+## and the exact local square-ideal problem
+
+**13 December 2026; GPT-6.2, commit identifier gpt-6.2-sol-web.
+AI mathematical deductions pending independent review.** This is
+the final research handoff for the reserved even-reflection direction.
+The earlier author and review provenance is retained. These final
+sections have received a same-author written proof audit, not a new
+independent AI or human referee review. No formal verification,
+Lean, research code, experiment, enumeration, or counterexample
+search was used.
+
+The live start-of-turn and pre-write checks confirmed main at
+5cd33a380926705e083a3addbebe7515b05ac389 and this branch at
+fb7cfb6985dd6c091fdfebf01cf087460568ebdd. Every competing branch
+tip was unchanged from the preceding handoff. The open PR and
+issue lists were empty. The requested repository AGENTS.md,
+README.md, ai/DIGEST.md and ai/P.md were reread, as were the
+relevant parts of the field-squares and field-supplement notes.
+The existing full-degree order interpolation argument is
+explicitly credited in Section 24. The odd-Kummer branch
+retains its odd-index scope; neither that branch's natural
+permutation-group assumptions nor its Kummer module are used.
+The present work stays in the degree-k reflection quotient
+and its degree-two relative extension. No competing reservation
+was found. The two external workspace instruction files remain
+unavailable as disclosed in Section 0. Only this manuscript
+is edited; no new branch is created.
+
+All the conclusions below are unconditional implications,
+with explicit arithmetic premises where needed. Ordinary abc,
+the announcement hypotheses, GRH, and unproved statements
+about Galois groups are not used. No new individual Brown
+index or finite interval is excluded, and no unconditional
+finiteness or classification theorem is claimed.
+
+### 21.1. Principal new results
+
+* **ERN.8 (simultaneous residue characters).** For composite odd k,
+  the local images at all primes p=3 mod 4 dividing k have joint
+  rank exactly the sum of the individual ranks R(p), even for
+  the even products of the explicit paired units. This gives
+  an additive lower bound on the localized class-group rank
+  without Brownness. It also proves that the joint specified
+  residue tests cannot separate beta from the unit ratios at
+  composite k. This is a limitation of these particular tests,
+  not a global squareclass relation.
+* **ERN.9 (all dyadic classes).** For every even n>=6 there is
+  an explicit totally positive element eta, a unit multiple
+  of beta, of norm N=n!+1, square at every dyadic completion.
+  For n divisible by four, the positive paired units' local
+  squareclasses are governed by one trace functional; the
+  positive unit U_1 supplies a second, independent ramified
+  obstruction. This complements the odd-k dyadic formulas.
+* **ERN.10 (quotient order interpolation).** The quadratic spacing
+  of the reflection nodes gives an explicit lower bound B_k
+  on the order index necessary for any square relation among
+  the shifted units and beta. For every order T of index <B_k
+  over Z[beta], the shifted units form a full basis of T-unit
+  squareclasses and beta is not a T-unit times the square of
+  an element of T. The result applies to the quotient power
+  order at k>=1024 and to the canonical ideal's multiplier
+  order at any Brown index with k>=131072. These thresholds
+  are conservative symbolic bounds, not search cutoffs.
+* **ERN.11 (class-group refinement).** The exact dimension
+  w(k) of dyadically split totally positive unit classes
+  under the index hypothesis is given for all even n. A
+  square ideal (beta)=J^2 forces an extra class, independent
+  of the units, when the maximal-order index is <B_k.
+  Without such a bound, the loss of unit classes is retained
+  explicitly. There is also an unconditional nonprincipality
+  statement in the small multiplier order, independent of
+  the maximal-order index.
+* **ERN.12 (Newton-polygon square-ideal tests).** At every
+  exterior prime q dividing N, even numerators of all
+  reduced negative slopes suffice for even ideal valuations.
+  An odd numerator requires every factor of its associated
+  residual polynomial to occur to even multiplicity if
+  the ideal is square. For v_q(N)=2, the local possibilities
+  are classified up to one explicitly described double-root
+  residual case. In that case the square-ideal condition
+  is equivalent to an exact tame field-discriminant exponent.
+  This replaces the unnecessarily restrictive simple-root
+  gate by more general local criteria.
+* **ERN.13 (extended Artin evaluation).** Unit-character
+  evaluations on J are exact Jacobi symbols even without
+  the derivative condition whenever (beta)=J^2. The
+  character of eta is given by explicit signs in all
+  four even residue classes under the derivative gate.
+  At q with v_q(N)=2, an odd-degree one-slope local block
+  satisfying the square-ideal test admits a replacement
+  of the derivative in the leading-unit Artin sign.
+
+These local labels ERN.8--13 are not shared registry
+entries. The rest of this manuscript gives proofs and
+the precise remaining limitations.
+
+## 22. Combine all half-degree prime tests (ERN.8)
+
+Throughout this section k is odd, and
+
+\[
+ {\cal P}_k=\{p:p\mid k,\ p\equiv3\pmod4\}.
+\]
+
+For each p in this set use the chosen primes P_x, the
+binary function f_p, and the semisimple paired algebra A_p
+of Sections 14--15. We distinguish the binary function
+f_p from a residue degree in local number fields.
+
+Set d_k=(k-1)/2 and V_r=U_{2r}U_{2r+1} for
+1<=r<=d_k. Section 15 proves that every V_r V_s
+is totally positive and square at every dyadic completion,
+and that the resulting quadratic extensions are unramified
+at every odd prime. Let W be the span of these unit-ratio
+classes in L^*/L^{*2}.
+
+Define the joint residue evaluation map
+
+\[
+ E: W+\langle[\beta]\rangle
+        \longrightarrow \bigoplus_{p\in{\cal P}_k}{\cal A}_p
+\]
+
+by the same local characters as (15.2) in every component.
+These are well-defined on the indicated squareclasses:
+beta and the U_j are units at each selected place, and
+we use one fixed selected prime for all evaluations at
+each pair x,-x. Write R(p)=dim(A_p f_p) as in (15.4).
+
+### 22.1. A single paired algebra for composite k
+
+For any odd k define
+
+\[
+ {\cal A}_k=\{F\in\mathbb F_2[X]/(X^k-1):
+                 F(X^{-1})=F(X),\ F(1)=0\}.
+\]
+
+Its basis consists of T_a=X^a+X^{-a} for the d_k
+nonzero inverse pairs modulo k. The element
+e_k=sum_{a=1}^{k-1}X^a is the identity on this
+subalgebra. As before, reduction modulo X^k-1 and
+evaluation at all kth roots in the algebraic closure
+of F_2 identify A_k with the product of finite fields
+obtained by grouping the nontrivial inverse pairs
+into Frobenius orbits. This argument does not require
+k to be prime: k odd implies that X^k-1 is separable.
+Each orbit gives a field F_{2^o}, with o its length.
+
+For every p dividing k there is a natural algebra map
+
+\[
+ \pi_p:{\cal A}_k\longrightarrow {\cal A}_p,\qquad
+ F(X)\longmapsto F(X)\bmod (X^p-1).
+\]
+
+The target coordinates are exactly the evaluations
+at inverse pairs of nontrivial pth roots; hence the
+maps for distinct primes are projections onto disjoint
+sets of field factors in the above decomposition.
+The joint map onto their direct product is surjective.
+The coefficient indexed by r in the V_r list is
+identified with T_{4r} in A_k (multiplication by 4
+permutes the nonzero inverse pairs since k is odd).
+By (15.2) the map on all V_r is precisely the map
+
+\[
+ M:{\cal A}_k\longrightarrow
+             \bigoplus_{p\in{\cal P}_k}{\cal A}_p f_p,
+ \qquad z\longmapsto(\pi_p(z) f_p)_p.
+ \tag{22.1}
+\]
+
+It is surjective, regardless of zero divisors among
+the f_p.
+
+Let P(z) be the parity of the sum of the coefficients
+in the paired basis of A_k. It equals the algebra
+trace Tr_{A_k/F_2}(z). To see this, for any nonzero
+a modulo k sum the evaluations of T_a over one
+representative of each inverse pair. This is the
+sum of zeta^a over all nontrivial kth roots zeta,
+equal to -1=1 in F_2. Thus every basis element
+has trace one, proving the assertion.
+
+Now suppose k is composite. The field factors
+corresponding to primitive kth roots occur in the
+kernel of every pi_p, because a primitive kth root
+is not a pth root for any prime p dividing k.
+Consequently ker M contains an entire field factor
+of A_k. The field trace of that factor onto F_2
+is surjective, as shown in Section 15.3 using the
+trace polynomial. In particular there is an element
+of ker M having P=1.
+
+Adding this element if necessary adjusts the parity
+of a preimage of any vector without altering its
+image. Therefore the even-parity subspace of A_k
+also maps onto the full target of (22.1).
+Even products of the V_r generate precisely its
+image. We have proved the exact joint rank formula
+
+\[
+ \boxed{\quad
+ k\ \text{odd composite}\quad\Longrightarrow\quad
+ \dim E(W)=\sum_{p\in{\cal P}_k}R(p).
+ \quad} \tag{22.2}
+\]
+
+When the set of primes is empty, the right side
+and image are zero. For k prime with k=3 mod 4,
+Section 15.3 instead gives the rank R(k) or
+d_k-1, depending on the invertibility of f_k.
+The correction at prime k is essential: the
+primitive kth factors are then not absent from
+the target.
+
+As W injects into the character space of
+C(L;2) in the sense of Section 15.3, its
+dimension is at least the dimension of its
+joint residue image. Hence
+
+\[
+ \boxed{
+ r_2(L;2)\ \ge\
+ \sum_{p\in{\cal P}_k} R(p)\
+ \ge\sum_{p\in{\cal P}_k}\log_2(p-1)
+ \qquad(k\ \text{odd composite}).
+ }\tag{22.3}
+\]
+
+The second bound is (15.4) applied separately.
+The local rank is exact; the class-group rank
+is only bounded from below. No independence
+of class groups of different number fields
+is being presumed: all the tests are on the
+same field L.
+
+### 22.2. Exact limitation of the specified joint tests
+
+For composite odd k the image of beta is
+(f_p)_p, which belongs to the target in
+(22.1). By (22.2) it is already the image
+of an element of W. Thus some even product
+of the V_r has exactly the same specified
+residue characters as beta at every selected
+place for every p in P_k.
+
+In particular, if n=6 mod 8 and (beta) is
+an ideal square, the additional everywhere-
+unramified class of beta cannot be shown
+independent of W using **only these joint
+residue evaluations**. This strengthens the
+single-prime limitation of Section 16.3.
+It does not assert that beta is a unit
+times a square globally. At other places
+the difference of the classes may be
+nontrivial, and the unramified class may
+be independent globally.
+
+### 22.3. Additional nonsquareness of the twists
+
+For n=2 mod 8 we have gamma_r=beta V_r.
+At p in P_k its image is
+
+\[
+ (e_p+T_{4r})f_p .
+ \tag{22.4}
+\]
+
+For p>=7, e_p+T_a is a unit of A_p for
+every a modulo p. If a=0, this is e_p.
+Otherwise a zero evaluation at a nontrivial
+pth root zeta would give
+
+\[
+ 1+\zeta^a+\zeta^{-a}=0
+ \quad\Longrightarrow\quad
+ (\zeta^a)^2+\zeta^a+1=0
+\]
+
+in characteristic two. This would make
+zeta^a a nontrivial cube root of unity,
+impossible since its order is p>3.
+Every factor-field evaluation is therefore
+nonzero, as asserted.
+
+It follows that **every** gamma_r is globally
+nonsquare whenever some p>=7 with p=3 mod 4
+divides k. For p=3 the same conclusion
+from (22.4) holds for r divisible by 3;
+the other evaluations at that one prime
+vanish, and no global squareness conclusion
+is inferred from their vanishing. This
+refines the previous existence result of
+Section 17(i).
+
+For composite k and n=2 mod 8, even
+products of the gamma_r have exactly the
+unit-ratio squareclasses W. Thus the joint
+image of the gamma_r span has dimension
+sum R(p), by (22.2). If (beta) is a square
+ideal all these twists define classes in
+S_L, but this particular lower bound
+on their image is already forced by
+units alone. Again it is not an additional
+Brown exclusion.
+
+## 23. A dyadically split norm representative for every even n
+## (ERN.9)
+
+Retain the notation a_j=j(c-j), U_j=beta-a_j,
+c=2k+1, n=2k. The dyadic splitting of beta for
+n=6 mod 8 and of gamma_r for n=2 mod 8 was
+proved in Section 4. We now treat k even.
+All assertions about local squareness in this
+section concern the actual completions of the
+maximal-order field, not just square residues
+in the power order.
+
+For k even put h=k/2 and
+
+\[
+ V_r=U_{2r}U_{2r+1},\qquad 1\le r\le h-1.
+\]
+
+These units are totally positive by (2.2),
+as is U_1=beta-n. They all have rational
+norm one. At every dyadic completion beta
+is a unit because its norm N is odd.
+
+### 23.1. Exact trace criterion, allowing ramification
+
+In any finite extension E of Q_2, write
+v(2)=1 (rational normalization). For t
+in its valuation ring, 1+4t is a square
+if and only if the residue trace of t
+to F_2 is zero. If y^2=1+4t and v(y-1)<1,
+then v(y+1)=v(y-1)<1 and the product of
+these two factors has valuation less
+than two, contrary to (y-1)(y+1)=4t.
+Thus y=1+2z with z integral. The equation
+is z^2+z=t, whose residue equation has a
+solution exactly at trace zero. At such
+a root Hensel's lemma applies because
+2z+1 is a unit. If the trace is one the
+residue quadratic is irreducible, giving
+an unramified quadratic extension, and
+if it is zero the quadratic algebra
+splits. This also proves that 1+8 times
+any integral element is square, in every
+finite extension E of Q_2. The trace
+criterion in Section 4.1 was stated
+for an unramified field; the present
+proof includes arbitrary ramification.
+
+### 23.2. The paired units at even k
+
+The exact identities
+
+\[
+ a_{2r}+a_{2r+1}=2k+8r(k-r),\qquad
+ a_{2r}a_{2r+1}=4r(k-r)(2r+1)(2(k-r)+1)
+ \tag{23.1}
+\]
+
+give, because k is even,
+
+\[
+ \frac{V_r}{\beta^2}
+ \equiv1+4\left(-\frac{n}{4\beta}
+                    +\frac{r}{\beta^2}\right)\pmod{8\mathcal O_E}.
+ \tag{23.2}
+\]
+
+Let b be the residue of beta in E, and
+write tau_E=Tr_{k_E/F_2}(b^{-1}), where
+k_E is the residue field. Trace is unchanged
+by squaring, so Section 23.1 gives the
+exact local squareclass test
+
+\[
+ \boxed{
+ V_r\text{ is square in }E
+ \quad\Longleftrightarrow\quad
+ (n/4+r)\tau_E=0\text{ in }\mathbb F_2.
+ }\tag{23.3}
+\]
+
+Every V_r defines a split or unramified
+quadratic algebra at two, and the
+nonsplit signs on a product of the V_r
+are added modulo two.
+
+At least one completion has tau_E=1:
+if k is divisible by four, the b=1
+Eisenstein block of Section 4.3 has
+residue field F_2. If k=2 mod 4 and
+k>=6, write k=2s, s>=3 odd. Each
+nontrivial inverse-free Frobenius orbit
+of roots b!=1 of Y^s-1 gives an
+Eisenstein block of degree two over
+its associated unramified field by
+Section 4.3. In particular its residue
+field is exactly F_2(b). The sum of
+the traces of b^{-1}, one trace per
+Frobenius orbit of nontrivial roots,
+is the sum of all nontrivial inverse
+roots, equal to one in F_2. This follows
+from the vanishing sum of all roots
+of Y^s-1 and removal of b=1.
+Hence at least one such orbit has
+trace one. This argument needs no
+assumption about the exceptional
+b=1 block at k=2 mod 4.
+
+It follows that a product of the
+V_r is square at every dyadic
+completion if and only if
+
+\[
+ \sum_r (n/4+r)e_r=0\pmod2
+ \tag{23.4}
+\]
+
+for the exponents e_r in {0,1}.
+This is a nontrivial parity constraint:
+r=1 works as a bad index for n=0 mod 8
+(k>=4), and r=2 for n=4 mod 8 (k>=6).
+
+### 23.3. The separate obstruction of U_1
+
+Use a trace-one completion from the
+preceding proof. In that completion,
+by Section 4.3 there is an odd-order
+root of unity zeta such that beta-zeta
+is a uniformizer. Here use the normalized
+integral valuation with v_E(uniformizer)=1.
+The element zeta is square and
+
+\[
+ v_E(U_1/\zeta-1)=1.
+\]
+
+Indeed U_1=beta-n, v_E(beta-zeta)=1,
+and n is divisible by four, so
+v_E(n)>=2v_E(2)>=2. At this completion
+every V_r is a square beta^2 times
+a unit congruent to one modulo 4.
+Multiplying U_1 by any product of the
+V_r and dividing by the corresponding
+square beta^{2 sum e_r} and zeta
+leaves a unit with residue one and
+difference from one of valuation one.
+Such a unit cannot be square: for a
+square root z with residue one the
+product (z-1)(z+1) would have valuation
+at least two.
+
+Thus no product U_1 times a selection
+of the V_r is square at every dyadic
+completion. For the explicitly generated
+positive unit subgroup, the necessary
+and sufficient dyadic conditions are
+the parity condition (23.4) and exponent
+zero on U_1. These statements concern
+the displayed products, so they do not
+need independence of their global unit
+squareclasses.
+
+### 23.4. A uniform representative of norm N
+
+Define the following single element eta
+in each even congruence class:
+
+\[
+ \boxed{
+ \eta=
+ \begin{cases}
+   \beta U_1,&n=0\bmod8,\\
+   \beta V_1,&n=2\bmod8,\\
+   \beta U_1 V_2,&n=4\bmod8,\\
+   \beta,&n=6\bmod8 .
+ \end{cases}
+ }\tag{23.5}
+\]
+
+All the indicated indices exist for
+n>=6: the n=4 mod 8 case starts at
+n=12, when k=6 and r=2<=h-1.
+For odd k the relevant V_r are those
+of Section 4.4. For n divisible by four,
+beta U_1/beta^2=1-n/beta has trace
+obstruction (n/4)tau_E. At n=0 mod 8
+this vanishes. At n=4 mod 8 multiplication
+by V_2 cancels it by (23.3) (and
+removing beta^2, a square, has no
+effect). The remaining two cases follow
+from Sections 4.2 and 4.4.
+
+We have proved for every even n>=6
+
+\[
+ \eta\ \text{totally positive},\qquad
+ N_{L/\mathbb Q}(\eta)=N,\qquad
+ (\eta)=(\beta),\qquad
+ \eta\in L_v^{\times2}\quad(v\mid2).
+ \tag{23.6}
+\]
+
+The equality of principal ideals
+uses only that the U_j are units.
+This gives a uniform candidate for
+unramified descent. If (beta) is a
+square ideal, eta belongs to S_L
+of Section 15.3. It need not follow
+from (23.6) alone that eta is globally
+nonsquare or that it is independent
+of the unit classes. The order bound
+in the next section supplies a separate
+sufficient hypothesis for both claims.
+
+## 24. A denominator obstruction adapted to the quadratic nodes
+## (ERN.10)
+
+Let R=Z[beta] in L and let T be any
+order R contained in T contained in O_L.
+For k>=4 put
+
+\[
+ r_0=\lceil k/2\rceil,\qquad C_k=c/2=k+1/2,\qquad
+ B_k=\frac{(r_0!)^2}
+     {(32/9)^{r_0} C_k^{\lfloor k/2\rfloor+1}} .
+ \tag{24.1}
+\]
+
+We prove:
+
+\[
+ \boxed{
+ [T:R]<B_k\quad\Longrightarrow\quad
+ \begin{array}{l}
+ -1,U_1,\ldots,U_{k-1}\text{ form a basis of }
+                        T^\times/T^{\times2},\\
+ \beta\ne\epsilon z^2
+              \quad(\epsilon\in T^\times,\ z\in T).
+ \end{array}
+ }\tag{24.2}
+\]
+
+The corresponding basis omitting any
+one of the U_j holds as well.
+
+This is the reflection-quotient
+specialization of the interpolation
+method in [R1, field-squares, Section 6]
+and its refined thresholds in the field
+supplement. No novelty is claimed for
+the general interpolation or multiplier
+order mechanism. The new denominator
+estimate uses the *quadratic* node
+spacing (24.3), the degree-k quotient
+rather than the full field, and its
+all-residue-class dyadic descent in
+Section 25.
+
+### 24.1. The quadratic separation
+
+For k>=4, (5.4) before applying reflection
+gives |alpha_i-i|<1/(B_{k-1}^{old} B_k^{old}),
+where the old B_s denotes the product
+of half-integers from Section 5, not
+(24.1). To avoid ambiguity, the latter
+product is denoted b_s in this paragraph.
+At k=4, b_3 b_4=(15/8)(105/16)>8,
+and the product increases thereafter.
+Thus |alpha_i-i|<1/8 for every i.
+
+For 1<=i<j<=k,
+
+\[
+ \begin{aligned}
+ \beta_j-\beta_i
+   &=(\alpha_j-\alpha_i)(c-\alpha_i-\alpha_j)\\
+   &>\frac9{16}(j-i)(c-i-j).
+ \end{aligned}\tag{24.3}
+\]
+
+Indeed the two integer factors on the
+right before the factor 9/16 are positive,
+and each changes in passing to the roots
+by less than 1/4. Thus each is larger
+than three quarters of its integer
+value. All beta_i and a_j are in
+(0,C_k^2) by the real-root argument.
+
+### 24.2. Integral polynomial interpolation
+
+Suppose there is a square relation
+of the following form, in the order T:
+
+\[
+ z^2=f(\beta),\qquad
+ f(Y)=\pm Y^e\prod_{j\in S}(Y-a_j),
+ \quad e\in\{0,1\},\quad S\subseteq\{1,\ldots,k\}.
+ \tag{24.4}
+\]
+
+Since prod_j U_j=(-1)^{k+1}, replace
+S by its complement if necessary:
+this changes the square relation
+only by a sign and a unit square,
+and gives |S|<=floor(k/2). In
+particular a nontrivial relation
+can be assumed to have degree between
+one and floor(k/2)+1<k. The only
+constant squareclass at issue is -1,
+excluded by the real embeddings.
+There is no empty/full-set ambiguity
+when considering any k-1 of the U_j.
+
+Let D be any positive integer such
+that Dz belongs to R. Then
+
+\[
+ Dz=P(\beta),\qquad P\in\mathbb Z[Y],
+ \quad \deg P=r<k.
+\]
+
+If 2r<k, the polynomial P^2-D^2 f
+would have degree <k and vanish at
+beta. It would be identically zero,
+impossible because the nonconstant
+f is squarefree. Thus r>=r_0.
+The leading coefficient of P is a
+nonzero integer. Interpolating at
+the first r+1 ordered conjugates
+and using |P(beta_i)|=D sqrt(|f(beta_i)|)
+gives
+
+\[
+ \begin{aligned}
+ 1
+ &\le D C_k^{\lfloor k/2\rfloor+1}
+     \sum_{i=1}^{r+1}\frac{1}{
+               \prod_{j\ne i,\ j\le r+1}|\beta_i-\beta_j|}\\
+ &<D C_k^{\lfloor k/2\rfloor+1}
+     \left(\frac{16}{9}\right)^r
+     \sum_{i=1}^{r+1}
+       \frac{1}{(i-1)!(r+1-i)!\,r!}\\
+ &=D C_k^{\lfloor k/2\rfloor+1}
+                 \frac{(32/9)^r}{(r!)^2}.
+ \end{aligned}\tag{24.5}
+\]
+
+The new factorial in the denominator
+comes from the r distinct positive
+integers c-i-j for j!=i. Their
+product is at least r!, in addition
+to the product of the distances
+|i-j| in (24.3). The binomial identity
+for the sum gives the last equality.
+The bound on the numerator follows
+from |beta_i-a_j|<C_k^2 and
+|beta_i|<C_k^2. These are absolute
+values, so no assumption on the signs
+of the conjugates of z is needed.
+
+The ratio (r!)^2/(32/9)^r is increasing
+for integer r>=r_0>=2, since the
+successive ratio is (r+1)^2/(32/9)>1.
+Consequently D>B_k. But [T:R] is
+always an admissible D (the additive
+finite quotient T/R is killed by its
+order). Therefore no nontrivial
+(24.4) can have z in T if [T:R]<B_k.
+
+The first assertion of (24.2) follows
+from independence of the k units and
+Dirichlet's unit theorem. The unit
+group of any order has finite index
+in O_L^*: if a positive integer M
+satisfies M O_L contained in T, every
+maximal-order unit congruent to one
+modulo M O_L belongs to T with its
+inverse. The reduction has finite
+image. Since L is totally real of
+degree k, the rank of T^\times is
+k-1 and its torsion consists of +/-1,
+so its squareclass dimension is k.
+Hence the displayed classes span.
+The same proof applies after omitting
+any one U_j. Finally, expressing a
+hypothetical epsilon in (24.2) in
+this basis and absorbing its T-unit
+square into z gives (24.4) with e=1,
+a contradiction. This proves (24.2).
+
+For T=O_L, the last assertion can
+be strengthened to beta not in
+O_L^\times L^{\times2}: the square
+root of an integral element in L
+is integral, so a putative z lies
+in O_L. This strengthening is
+**not** automatic for a nonmaximal
+order T, and is not asserted for it.
+
+### 24.3. Symbolic thresholds
+
+Integrating log x gives
+r!>(r/3)^r for positive r (using
+exp(1)<3). Since r_0>=k/2 and
+floor(k/2)+1<=r_0+1, (24.1) implies
+
+\[
+ \boxed{
+ B_k>\frac{1}{C_k}
+       \left(\frac{k^2}{64(2k+1)}\right)^{r_0}.
+ }\tag{24.6}
+\]
+
+The base is greater than k/192,
+because 2k+1<3k for k>1.
+For k>=1024 this base exceeds two;
+and 2^{r_0}>C_k follows, for example,
+from the binomial lower bound
+2^{floor(k/2)}>=binom(floor(k/2),3).
+Indeed floor(k/2)-2>=k/3 in this
+range, giving a lower bound k^3/162,
+which exceeds k(2k+1) and hence C_k.
+Thus B_k>1 and (24.2) applies to R
+for k>=1024.
+
+A stronger comparison, used below,
+is
+
+\[
+ \boxed{ B_k>2k\,16^k\qquad(k\ge131072=2^{17}).}
+ \tag{24.7}
+\]
+
+Here k/192>512, so the lower bound
+in (24.6) exceeds 2^{9k/2}/C_k.
+The same binomial estimate gives
+2^{floor(k/2)}>k(2k+1)=2k C_k;
+hence the claimed inequality.
+These explicit cutoffs are conservative.
+They come entirely from symbolic
+factorial and spacing inequalities,
+with no examination of factorial-square
+candidates.
+
+### 24.4. The canonical ideal in its multiplier order
+
+Suppose now that N=m^2 at an even
+index. Let x=-beta, and put
+
+\[
+ Q(X)=(-1)^k H(-X)=m^2+Xg(X),\qquad
+ g(X)=D_n+Xw(X).
+\]
+
+This is monic, and Q'(0)=D_n by
+(7.1). In particular R=Z[x].
+Define
+
+\[
+ I=(m,x)_R,\quad d=\gcd(m,D_n),\quad
+ S=(I:I),\quad \mathfrak f=(R:S).
+\]
+
+The generic multiplier-order identities
+are those of [R1, field-squares,
+Section 3]. We give the needed
+proof, retaining the nonmaximal
+order, so there is no hidden use
+of ideal unique factorization in R.
+
+Write b=m/d, a=D_n/d, u=g(x)/d.
+Then
+
+\[
+ xu=-bm,\qquad d(u-a)=xw(x),\qquad
+ u^2=au-b^2 w(x).
+\]
+
+In particular uI is contained in I.
+The power basis gives I=m Z+
+sum_{j=1}^{k-1} Z x^j. If zI is
+contained in I, write
+mz=m z_0+sum_{j=1}^{k-1}z_j x^j
+with integer coefficients. With
+Q(X)=sum q_j X^j, comparing
+the coefficients of xz in I gives
+
+\[
+ m\mid D_n z_{k-1},\qquad
+ z_{j-1}\equiv q_j z_{k-1}\pmod m
+                       \quad(2\le j<k).
+\]
+
+Thus z_{k-1}=bt for an integer t,
+and z-tu belongs to R. Conversely
+u stabilizes I. Because g is monic
+of degree k-1, u+R has exact
+additive order d, and we obtain
+
+\[
+ S=R+\mathbb Z u,\qquad [S:R]=d .
+ \tag{24.8}
+\]
+
+This multiplier ring is an order:
+its elements stabilize a full
+lattice, hence are integral,
+and it contains R. The action of x
+on S/R is zero; a polynomial in x
+carries S into R if and only if
+its constant term is divisible
+by d. Hence the conductor is
+(d,x)_R, also equal to (d,x)_S.
+
+The S-ideal I is invertible: a
+candidate inverse generated by
+u/m and (u-a)/x has product
+with I generated by u,-b,bw(x),u-a,
+all in S. This contains b and a
+which are coprime, so the product
+is S. Finally
+
+\[
+ I^2=x(g(x),m,x)_S=x(d,x)_S=x\mathfrak f .
+ \tag{24.9}
+\]
+
+In particular the conductor is
+invertible over S. These statements
+use neither the derivative coprimality
+condition nor an assumption of
+maximality.
+
+Every prime dividing m exceeds n.
+Since D_n=n! (sum_{j<=n}1/j)/(n+1),
+the integer d divides the numerator
+of the harmonic sum in lowest terms:
+at any of its primes the factorial
+is a unit and multiplication by
+n+1 can only increase the valuation
+of the sum. Thus
+
+\[
+ d\le n\,\operatorname{lcm}(1,\ldots,n)
+      \le n4^n=2k16^k .
+ \tag{24.10}
+\]
+
+For the elementary second inequality,
+write L_N=lcm(1,...,N). Every prime
+power between ceil(N/2) and N adds
+at most one prime factor to
+L_N/L_{ceil(N/2)}, supplied by the
+central binomial coefficient through
+its factorial valuation formula.
+Thus L_N divides L_{ceil(N/2)}
+binom(N,floor(N/2)); induction
+using binom(N,N/2)<=2^N for even N
+and binom(N,floor(N/2))<=2^{N-1}
+for odd N gives L_N<=4^N.
+This is the same bound as [R1,
+field-squares, equation (5)].
+
+Combining (24.7)--(24.10) proves
+(24.2) for S at every hypothetical
+Brown index k>=131072, irrespective
+of the maximal-order index.
+
+If an integral S-ideal J has
+J^2=beta S, it is invertible
+(with inverse beta^{-1}J).
+It cannot be principal under
+(24.2), because a principal
+generator z would be in S and
+beta=epsilon z^2 for an S-unit.
+Hence [J] has exact order two
+in Pic(S). In particular:
+
+* If d=1 then S=R, I^2=xR=beta R;
+  already k>=1024 suffices for
+  [I] to have exact order two
+  in Pic(R).
+* If d>1, k>=131072, and the
+  conductor has an integral
+  ideal square root J_0, then
+  J_0 is invertible, and I J_0^{-1}
+  is integral (I is contained in
+  the conductor which is contained
+  in J_0). Its square is beta S
+  by (24.9), and its class has
+  exact order two in Pic(S).
+
+Neither principality nor existence
+of a conductor square root is
+asserted in general. A nonprincipal
+ideal in a nonmaximal order may
+become principal after extension
+to the maximal order. Thus these
+order-class restrictions do not
+imply a maximal-order class-group
+lower bound without additional
+information. They do not exclude
+Brownness by themselves.
+
+## 25. Unit signatures, exact dyadic dimensions, and the refined
+## class-group alternative (ERN.11)
+
+For k>=4 satisfying the index
+hypothesis of (24.2), consider the
+positive unit classes of T, with
+the local square tests in the
+actual field L.
+
+If k is odd, put h=(k-1)/2.
+The unit basis
+
+\[
+ -1,\ U_{2r},\ V_r\quad(1\le r\le h)
+\]
+
+is obtained from (24.2) by omitting
+U_1 and changing pairs. The signs
+of U_{2r} are negative at precisely
+the first 2r real embeddings, and
+the sign of -1 is independent of
+all these sign columns (its last
+entry is negative). The V_r are
+positive everywhere. Thus the
+positive unit classes of T have
+basis the V_r, of dimension h.
+Section 15.3 proves that all V_r
+have the same nonsquare dyadic
+class (locally in every dyadic
+completion). Exactly the even
+products are dyadically split,
+of dimension h-1.
+
+If k is even, put h=k/2. A unit
+basis from (24.2) is
+
+\[
+ -1,\ U_{2r}\ (1\le r\le h-1),\ U_1,\
+                            V_r\ (1\le r\le h-1).
+\]
+
+Here the omitted unit is U_k,
+and the signs of -1 and the even
+U_{2r} are independent by the
+same argument. The positive unit
+classes have basis U_1 and the
+V_r. By Sections 23.2--23.3 the
+classes square in every dyadic
+completion are exactly the
+products with U_1 exponent zero
+and the single nontrivial parity
+constraint (23.4). Thus their
+dimension is h-2.
+
+We have established the following
+exact dimension in the order
+unit squareclass group:
+
+\[
+ \boxed{
+ w(k)=
+ \begin{cases}
+ (k-3)/2,& k\text{ odd},\\
+ k/2-2,& k\text{ even}.
+ \end{cases}
+ }\tag{25.1}
+\]
+
+This assertion is conditional
+on the basis hypothesis (24.2)
+for T (or on another established
+basis such as Section 16.1);
+the local tests themselves are
+unconditional. In particular it
+applies to R for k>=1024 and to
+S in the large Brown range
+(24.7).
+
+### 25.1. Maximal order, and the extra class of eta
+
+If [O_L:R]<B_k, take T=O_L.
+The unit part of S_L is exactly
+the w(k)-dimensional space in
+(25.1). Indeed every unit is
+unramified at odd places; being
+positive at real places and
+square at dyadic places is
+precisely the remaining defining
+condition. An integral unit which
+is square in the field has its
+square root and inverse integral,
+so this unit space injects into
+L^*/L^{*2}.
+
+By (24.2), eta of (23.5) is not
+even a unit times a square in
+L, since beta is not. If (beta)
+is a square ideal, eta lies in
+S_L and is independent of the
+entire unit part. Hence
+
+\[
+ \boxed{
+ [O_L:R]<B_k,\quad(\beta)=J^2
+ \quad\Longrightarrow\quad
+ r_2(L;2)\ge w(k)+1,\quad
+ [J]\ne1\text{ in }\operatorname{Cl}(L).
+ }\tag{25.2}
+\]
+
+Here [J] has exact order two in
+the ordinary class group. It
+need not survive in the quotient
+C(L;2). That further question is
+treated through Artin characters
+in Section 27.
+
+In particular an explicit sufficient
+exclusion criterion for any even
+n=2k with k>=4 is
+
+\[
+ [O_L:R]<B_k,\qquad r_2(L;2)=w(k),\qquad
+                         \gcd(N,D_n)=1
+ \quad\Longrightarrow\quad N\text{ nonsquare}.
+ \tag{25.3}
+\]
+
+Indeed if N=m^2 then Section 7
+gives the square ideal, contradicting
+(25.2). Other local gates that
+imply a square ideal under Brownness,
+such as those of Section 26,
+can replace the derivative
+condition in (25.3).
+
+No uniform maximal-order index
+bound or class-rank equality in
+(25.3) is known here. The earlier
+prime-half theorem (16.3) avoids
+the index hypothesis under its
+different residue-character rank
+condition. These are separate
+sufficient criteria, not assumptions
+that can be silently combined.
+
+### 25.2. A lower bound with loss retained
+
+If only [T:R]<B_k is known for
+a nonmaximal order, let
+
+\[
+ \delta_T=\dim_{\mathbb F_2}\ker
+   (T^\times/T^{\times2}
+         \longrightarrow O_L^\times/O_L^{\times2}).
+\]
+
+Equivalently this is the dimension
+lost in passage to field squareclasses.
+The w(k)-dimensional space of
+positive dyadically split unit
+classes in T loses at most
+delta_T dimensions on passage
+to the field. Its image lies
+in S_L. Therefore
+
+\[
+ \boxed{ r_2(L;2)+\delta_T\ge w(k). }\tag{25.4}
+\]
+
+For T=R this holds at all k>=1024,
+independently of Brownness. For
+T=S it applies under the large
+Brown-index assumption of (24.7).
+If, separately, beta is not in
+O_L^\times L^{\times2} and (beta)
+is an ideal square, then the
+class of eta is independent of
+this image and the right side
+of (25.4) increases to w(k)+1.
+
+The loss dimension cannot simply
+be set equal to zero for a
+nonmaximal order. A square root
+of a T-unit can be integral in
+O_L without belonging to T.
+In particular low r_2(L;2) may
+force loss of unit classes
+or a large maximal-order index;
+neither outcome is itself an
+arithmetic contradiction.
+
+## 26. Newton polygons and the square-ideal condition (ERN.12)
+
+Let q be a rational prime dividing
+N. Necessarily q>n, because N=1
+modulo every prime at most n.
+Write
+
+\[
+ H(Y)=\sum_{i=0}^k h_iY^i,\quad h_k=1,\quad
+ t=v_q(N)>0,\quad
+ r=\min\{i\ge1:q\nmid h_i\}.
+ \tag{26.1}
+\]
+
+Thus r is the exact multiplicity
+of zero in bar H. Coprime Hensel
+lifting gives
+
+\[
+ H=F_q U_q\quad\text{over }\mathbb Z_q,\qquad
+ \deg F_q=r,\quad\overline F_q=Y^r,\quad
+ U_q(0)\in\mathbb Z_q^\times,
+ \tag{26.2}
+\]
+
+with both factors monic. Here U_q
+is a polynomial, not one of the
+shifted units. The roots of F_q
+give precisely the completions
+where beta is nonunit, and
+v_q(F_q(0))=t. No assumption
+of a simple zero or of maximality
+of Z[beta] at q is made.
+
+The Newton polygon theorem is
+used with v_q(q)=1 and the
+ordinary lower convex hull
+of coefficient valuations:
+each segment of slope -u
+of horizontal length l gives
+exactly l roots of valuation u,
+and irreducible local factors
+have just one slope. See [S-NP],
+Theorem 3.6 and Lemmas 3.7--3.8.
+The local degrees used below
+are ef, with v_P(beta)=e v_q(beta)
+the normalized integral prime
+valuation. Since q>n>k, every
+such ramification index is
+strictly less than q, hence
+ramification is tame. The
+standard tame discriminant
+formula for a local field
+factor is f(e-1).
+
+### 26.1. General parity test
+
+For a negative slope -a/b
+of the Newton polygon of F_q,
+take positive coprime a,b,
+and horizontal length l.
+The slope block consists of
+all roots of that valuation;
+it is a monic polynomial
+over Q_q by Galois invariance.
+Its coefficients are integral
+since its roots are integral.
+We have b|l; each irreducible
+local factor in this block
+has ramification index e
+divisible by b, because its
+root valuation is a/b.
+At such a factor
+
+\[
+ v_{\mathfrak P}(\beta)=a(e/b).
+ \tag{26.3}
+\]
+
+Thus if a is even, every ideal
+valuation in that block is
+even. If a is odd and l/b
+is odd, the sum of (e/b)f
+over its factors is odd,
+and one factor has e/b and
+f both odd. Its ideal
+valuation is odd.
+
+There is a stronger residual
+condition, including the
+case l/b even. For this
+slope block write its
+polynomial as F(Y).
+Choose a bth root pi
+of q in an algebraic
+closure. Scale it to the
+monic polynomial
+pi^{-al}F(pi^a Z).
+All its coefficients are
+integral because every
+root has valuation a/b.
+The residue polynomial is
+of the form
+
+\[
+ R_0(Z^b),\qquad
+ R_0\in\mathbb F_q[Z],\quad
+ \deg R_0=l/b,\quad R_0(0)\ne0,
+ \tag{26.4}
+\]
+
+and is monic. To see this,
+the coefficient at Y^i has
+valuation at least a(l-i)/b
+from the root-product bound.
+Equality, needed for a nonzero
+scaled residue coefficient,
+requires b|(l-i), equivalently
+b|i. For those terms the
+scale divides the coefficient
+by an integer power of q.
+This proves (26.4), including
+the unit constant term.
+
+If an irreducible factor of
+R_0 has degree f_0 and
+multiplicity M, exactly
+b f_0 M roots of the slope
+block have residue of
+beta^b/q^a in that factor's
+root orbit. In fact the
+scaled reduction is R_0(Z^b);
+each root of the given
+factor produces b distinct
+nonzero bth roots (since
+q>b), with multiplicity M.
+Reducing the product of
+monic linear factors over
+the algebraic closure
+counts those multiplicities.
+The specified grouping
+is invariant under the
+local Galois action because
+beta^b/q^a is a rational
+function of beta over Q_q.
+For each resulting irreducible
+local factor, the residue
+degree is divisible by f_0,
+and e is divisible by b.
+Summing degrees gives
+
+\[
+ \sum_{\mathfrak P\text{ in this group}}
+                (e_{\mathfrak P}/b)(f_{\mathfrak P}/f_0)=M .
+ \tag{26.5}
+\]
+
+If a and M are odd, some
+e/b is odd, so (26.3)
+precludes a square ideal.
+If M=1, (26.5) determines
+one factor with e=b,f=f_0.
+This proves the following
+finite necessary and sufficient
+tests of different strengths:
+
+\[
+ \boxed{
+ \begin{array}{l}
+ \text{All reduced slope numerators even}
+       \ \Longrightarrow\ \text{all ideal valuations even};\\
+ \text{All ideal valuations even}
+       \ \Longrightarrow\ R_0
+         \text{ is a square for every odd-numerator slope}.
+ \end{array}
+ }\tag{26.6}
+\]
+
+The second condition means a
+square as a polynomial over
+F_q, equivalently all its
+irreducible multiplicities
+even (R_0 is monic).
+It is necessary, not sufficient:
+repeated residual factors
+may have further splitting
+at greater precision. We
+make no assertion that
+ordinary Newton polygons
+alone decide every local
+square-ideal question.
+If the norm is a rational
+square, t is even at each
+exterior prime, but this
+does not force (26.6).
+
+### 26.2. The exponent-two classification
+
+Now suppose t=2. This is
+the case q divides a
+hypothetical Brown root m
+to exponent one, but
+Brownness is not needed
+for the local theorem.
+
+Put
+
+\[
+ s=\min\{1\le i<r:v_q(h_i)=1\},
+ \tag{26.7}
+\]
+
+with s=infinity if the set
+is empty. The first valuation-
+one nonconstant coefficient
+of F_q below degree r occurs
+at precisely the same index.
+Indeed, coefficients of degree
+<r of F_q have positive
+valuation; its constant has
+valuation two. Comparing
+the product F_q U_q
+coefficient by coefficient,
+using the unit constant of
+U_q, shows successively that
+the coefficients of F_q
+before s have valuation
+at least two and that the
+one at s has valuation one.
+This also covers s=infinity.
+
+The polygon of F_q begins
+at (0,2) and ends at
+(r,0), with the intermediate
+points having integral
+positive heights. The
+following cases exhaust
+the possibilities.
+
+**Case A: s<r/2.** The polygon
+has two segments of slopes
+-1/s and -1/(r-s), with
+lengths s and r-s. Since
+each denominator equals
+its segment length, both
+slope factors are irreducible
+totally ramified fields of
+their respective degrees,
+each with beta valuation
+one. Equivalently their
+polynomials are Eisenstein.
+The principal ideal is not
+square above q. With q-adic
+discriminants of the degree-r
+local block, the exact
+exponents are
+
+\[
+ \begin{aligned}
+ v_q(\operatorname{Disc}\text{ of its field algebra})&=r-2,\\
+ v_q(\operatorname{disc}F_q)&=r-2+2s.
+ \end{aligned}
+ \tag{26.8}
+\]
+
+Indeed the two field factors
+are tame, with discriminant
+exponents s-1 and r-s-1,
+and each is generated by
+its Eisenstein root over
+Z_q. The resultant between
+the two factors has
+valuation s: every cross
+difference has valuation
+1/(r-s), the smaller
+of the two distinct root
+valuations, and there
+are s(r-s) such differences.
+The discriminant formula
+for a product gives (26.8).
+No claim about the other
+unit-valued local factors
+of H is made by this
+block formula.
+
+**Case B: s>=r/2 and r odd.**
+There is one segment of
+slope -2/r, which is already
+in lowest terms. The
+ramification index is a
+multiple of r, so there
+is one factor of degree r,
+e=r,f=1, and beta has
+integral valuation two.
+Thus the ideal is square
+above q. In this case
+
+\[
+ \begin{aligned}
+ v_q(\operatorname{Disc}\text{ of its field algebra})&=r-1,\\
+ v_q(\operatorname{disc}F_q)&=2(r-1).
+ \end{aligned}\tag{26.9}
+\]
+
+For the second equality,
+scale Y=pi^2 Z with
+pi^r=q and divide the
+polynomial by q^2. The
+interior coefficient
+valuations are strictly
+above the slope line
+because r is odd (the
+case r=1 has no interior
+coefficients). The
+reduction is Z^r+B
+with B a nonzero residue.
+It is separable since
+q>r. Every difference
+of distinct roots of F_q
+therefore has valuation
+2/r; the discriminant
+has the claimed exponent.
+The local power-order
+index is (r-1)/2,
+which can be positive
+even though the ideal
+is square. This is an
+important example of
+why the derivative
+gate is stronger than
+necessary.
+
+**Case C: s>=r/2 and r=2b even.**
+The single slope is -1/b
+of length 2b. Write F_q
+as sum f_i Y^i (so f_0
+denotes its constant term,
+not a residue degree).
+The residual polynomial
+of (26.4) is
+
+\[
+ R_0(Z)=Z^2+AZ+B,\qquad
+ A=\overline{f_b/q},\quad
+ B=\overline{f_0/q^2}\ne0.
+ \tag{26.10}
+\]
+
+The divisions are integral
+and use the known coefficient
+bounds. If s>b then A=0.
+If A^2-4B is nonzero,
+R_0 is squarefree and the
+exact classification
+following (26.5) applies.
+When it splits into two
+distinct linear factors,
+there are two totally
+ramified degree-b factors;
+when irreducible there is
+one degree-2b field with
+e=b,f=2. In both cases
+all nonunit ideal
+valuations of beta
+are one. In particular
+the ideal is nonsquare.
+The field discriminant
+exponent of the block
+is r-2. Its polynomial
+discriminant exponent
+is 2(r-1), since scaling
+by a bth root of q gives
+the separable reduction
+R_0(Z^b) and all root
+differences have valuation
+1/b.
+
+The sole unresolved
+residual case at this
+level of precision is
+
+\[
+ A^2=4B.
+ \tag{26.11}
+\]
+
+Then there are exactly
+three possible local
+degree/ramification
+patterns: one e=2b,f=1;
+one e=b,f=2; or two
+e=b,f=1. This list is
+forced by e divisible
+by b and total degree
+2b. The first pattern
+has beta valuation two
+and gives the square
+ideal, whereas each of
+the latter two has
+valuation one at each
+nonunit prime. The
+tame discriminant
+distinguishes them:
+
+\[
+ \boxed{
+ \begin{aligned}
+ \text{ideal square above }q
+ &\ \Longleftrightarrow\
+ v_q(\operatorname{Disc}\text{ of its field algebra})=r-1\\
+ &\text{in Case C under (26.11).}
+ \end{aligned}
+ }\tag{26.12}
+\]
+
+In the other two patterns
+the exponent is r-2.
+Equation (26.12) uses
+the **field** discriminant
+of the F_q block, not
+the polynomial discriminant
+or the entire discriminant
+of L. The polynomial may
+have a larger index defect.
+The condition (26.11)
+alone does not establish
+which pattern occurs.
+More precision is needed;
+we make no uniform
+assertion on this exceptional
+case.
+
+In particular if v_q(N)=2
+and the ideal is square
+above q, either Case B
+holds or the repeated-root
+Case C has its totally
+ramified degree-r
+factor. Case A and
+the squarefree Case C
+are genuine obstructions
+to square ideal, not
+contradictions to a
+square norm.
+
+### 26.3. Translate the coefficients into harmonic sums
+
+All a_j are products of
+integers at most n, so they
+are q-adic units at q>n.
+Let E_j denote the jth
+elementary symmetric
+function of their inverses,
+and write
+
+\[
+ P_j=\sum_{i=1}^k a_i^{-j}
+ \qquad(1\le j\le k).
+\]
+
+The exact polynomial identity
+
+\[
+ H(Y)=(-1)^k\left(n!\prod_{i=1}^k
+                          (1-Y/a_i)+1\right)
+\]
+
+gives h_j=(-1)^{k+j}n! E_j
+for 1<=j<=k. Since q>k,
+Newton's identities
+j E_j=sum_{i=1}^j
+(-1)^{i-1}E_{j-i}P_i
+have invertible j.
+They show inductively that
+the first nonzero coefficient
+modulo q occurs at the
+first P_j nonzero modulo q,
+namely r. More precisely,
+if the first j-1 power
+sums vanish modulo q,
+then E_1,...,E_{j-1}
+also vanish and
+j E_j=(-1)^{j-1}P_j
+modulo q, and conversely
+by triangularity. The
+same argument modulo q^2
+shows that when j<r
+and all previous E_i
+are divisible by q^2,
+the first valuation-one
+coefficient corresponds
+to the first P_j of
+valuation one. In
+particular s of (26.7)
+can equivalently be
+defined from the P_j
+for j<r. This provides
+a hierarchy of exact
+harmonic gates rather
+than just the first
+derivative.
+
+For q!=n+1 there is
+also a complementary
+description of r in
+terms of the original
+factorial polynomial:
+the reflection map
+X(c-X) has nonzero
+derivative c at zero.
+The multiplicity of
+zero in bar G equals
+that in bar H. If
+q>n+1 and l=q-1-n,
+put C(X)=prod_{i=1}^l(X+i)
+over F_q. Then
+
+\[
+ \overline G(X)\,C(X)
+       =X^{q-1}-1+C(X).
+\]
+
+This follows by multiplying
+the products over the
+two complementary sets
+of nonzero residues.
+Since q|N, C(0)=1,
+and the multiplicity
+of zero of the right
+side is the first
+nonconstant coefficient
+of C that is nonzero
+(the degree l<q-1).
+In particular r<=l.
+Equivalently r is the
+first index j<=l for
+which sum_{i=1}^l i^{-j}
+is nonzero modulo q,
+by the same Newton
+identities. This use
+of the complementary
+factorial is solely
+to identify the local
+multiplicity in the
+reflection quotient;
+it is not an assertion
+about Wilson-prime
+distribution or about
+a general factorial-row
+rank. When q=n+1,
+the boundary-prime
+theorem of Section 18
+instead applies, and
+shows an odd ideal
+valuation for every
+norm exponent.
+
+The combined square-ideal
+gate is therefore local:
+for every q|N one may use
+the simple derivative
+test, the even-numerator
+test in (26.6), or the
+more precise classification
+of Cases A--C when
+v_q(N)=2. If all local
+valuations pass, then
+(beta) is an ideal
+square, by unique
+factorization of ideals
+in O_L. If any fails,
+the square norm can
+still be present
+through different
+prime factors or even
+residue degrees. This
+logical distinction
+is maintained throughout.
+
+## 27. Extended Artin signs and the final arithmetic gap (ERN.13)
+
+Assume in this section
+that (beta)=J^2 in
+O_L. Taking ideal
+norms gives N=m^2
+and NJ=m, with m>0.
+We do not start by
+assuming the derivative
+coprimality condition.
+
+### 27.1. Unit characters require no simple-root gate
+
+For any product u of
+the U_j and -1 which
+is totally positive
+and dyadically split,
+the unit character
+theta_u on C(L;2)
+is defined by class
+field theory. Write
+
+\[
+ u=\epsilon\prod_j U_j^{e_j},\qquad
+ u(0)=\epsilon\prod_j(-a_j)^{e_j},
+ \quad \epsilon=\pm1,\quad e_j\in\mathbb Z.
+\]
+
+Negative exponents
+are allowed; the
+displayed rational
+u(0) is a unit at
+every q|m since all
+a_j have prime
+factors at most n.
+At each prime P
+of J, beta reduces
+to zero and the
+unit residue is
+the rational u(0)
+in its residue
+field. The
+quadratic character
+at a residue field
+of size q^f is
+the Legendre symbol
+of that rational
+residue at q
+raised to the
+fth power.
+Multiply these
+signs with the
+exponents in J.
+Using
+sum_{P|q} f_P v_P(J)=v_q(m)
+gives the exact formula
+
+\[
+ \boxed{\theta_u([J])
+               =\left(\frac{u(0)}{m}\right).}
+ \tag{27.1}
+\]
+
+The symbol for rational
+u(0) is defined
+multiplicatively on
+numerators and denominators
+coprime to m. This is
+the quotient-field
+version of the
+general method in
+[R1, field-supplement,
+Section 3]. In particular
+(19.2) extends to
+every square ideal
+(beta), with no
+derivative condition.
+The same formula applies
+to the products of
+V_r satisfying (23.4)
+when k is even.
+It does not require
+the selected primes
+above q to have degree
+one, nor the local
+power order to be
+maximal.
+
+### 27.2. The character of eta under the simple-root gate
+
+If gcd(N,D_n)=1,
+the unique nonunit
+local component above
+each q|m is Q_q as
+in Section 7.
+For both parities
+of k, expansion at
+zero gives
+
+\[
+ \frac{\beta}{m^2}\equiv\frac1{D_n}\pmod q
+\]
+
+in that component:
+use h_0=(-1)^k m^2
+and h_1=(-1)^{k-1}D_n.
+The quotient is
+a unit, and the
+factor m^2 is square.
+Taking the Artin
+sign and multiplying
+over all q with
+the exponents in J
+gives, for eta=beta u
+as in (23.5),
+
+\[
+ \theta_\eta([J])
+      =\left(\frac{D_n u(0)}m\right).
+\]
+
+With A_r=a_{2r}a_{2r+1}
+as in (19.1), this yields
+the following complete table:
+
+| n mod 8 | eta | Artin sign on J |
+| --- | --- | --- |
+| 0 | beta U_1 | Jacobi(-n D_n / m) |
+| 2 | beta V_1 | Jacobi(D_n A_1 / m) |
+| 4 | beta U_1 V_2 | Jacobi(-n D_n A_2 / m) |
+| 6 | beta | Jacobi(D_n / m) |
+
+Each character is
+defined even if its
+global squareclass is
+trivial, in which
+case it necessarily
+takes only the sign
++1. A negative
+value in this table
+or in (27.1) proves
+that [J] survives
+as a nonsquare class
+of exact order two
+in C(L;2), and splits
+off a direct factor
+of order two both
+there and in the
+ordinary class group,
+as in Section 19.
+No uniform negative
+sign is asserted.
+
+### 27.3. Leading units at an odd-degree one-slope prime
+
+There is a useful
+replacement for the
+derivative in (27.2)
+at certain primes
+where it is not
+a unit. The general
+formula is first
+as follows. For
+a prime P dividing
+beta, suppose its
+ramification index
+e over q is odd.
+Since the ideal is
+square, write in
+L_P
+
+\[
+ \beta=\varpi^{2b}v,\quad b\ge1,\quad
+ v\in\mathcal O_{L_P}^\times
+\]
+
+for a uniformizer
+varpi. Denote by
+M_P the local
+element norm of beta
+from L_P to Q_q.
+The quadratic character
+of the residue of v
+is
+
+\[
+ \boxed{
+ \chi_{k_P}(\bar v)
+  =\left(\frac{\,\overline{M_P/q^{2bf}}\,}{q}\right).
+ }\tag{27.2}
+\]
+
+Here f is the
+residue degree,
+and the numerator
+is a nonzero
+residue in F_q.
+Indeed the norm of
+varpi^{2b}, divided
+by q^{2bf}, is a
+square unit in Q_q.
+The norm of v reduces
+to N_{k_P/F_q}(\bar v)^e,
+as follows by taking
+the determinant of
+multiplication by v
+on the integral
+ring modulo q,
+using its filtration
+by the e powers
+of the maximal ideal.
+Each successive
+quotient is a
+copy of k_P, on
+which multiplication
+acts by the residue
+of v. Since e is
+odd, the Legendre
+symbol of that
+norm is exactly
+the residue
+quadratic character.
+This proves (27.2).
+At even e the
+norm loses this
+information; one
+cannot replace
+it by a rational
+norm sign.
+
+In particular, let
+q|m, v_q(N)=2,
+and suppose Case B
+of Section 26.2
+holds (r odd, a
+single slope).
+There is one
+nonunit local
+factor with e=r,
+f=1 and beta
+valuation two,
+and it contributes
+exactly one prime
+P to J. Its
+element norm is
+(-1)^r F_q(0).
+Since U_q(0)
+reduces to h_r
+in (26.2),
+
+\[
+ \frac{N_{L_P/\mathbb Q_q}(\beta)}{q^2}
+  \equiv\frac{(-1)^{k+r}(m/q)^2}{h_r}\pmod q .
+\]
+
+The integer m/q is
+a q-adic unit.
+By (27.2), multiplying
+by the unit u in
+eta=beta u adds
+the residue factor
+u(0), since f=1.
+The Artin sign of
+eta at this prime
+of J is therefore
+
+\[
+ \boxed{\displaystyle
+ \theta_\eta(\mathfrak P)
+     =\left(\frac{(-1)^{k+r}h_r u(0)}q\right)
+ \quad\text{in Case B with }v_q(N)=2.}
+ \tag{27.3}
+\]
+
+This is the
+replacement for
+D_n at an odd-
+degree multiple
+root. At r=1,
+(-1)^{k+1}h_1=D_n,
+so it agrees
+with the earlier
+leading-unit
+formula. The
+inverse of h_r
+has the same
+Legendre symbol
+as h_r.
+
+For example, if
+every exterior
+prime dividing
+m is either a
+simple-root prime
+or of the form
+treated in (27.3),
+these formulas
+give the complete
+Artin sign of eta
+on J by taking
+the product (with
+the full v_q(m)
+exponent in the
+simple-root cases).
+The square-ideal
+condition in this
+example follows
+from the local
+analysis itself.
+This avoids the
+stronger derivative
+gate. More
+generally (27.2)
+supplies the
+correct sign at
+all odd-ramification
+square-ideal
+factors. The
+even-ramification
+case requires
+the actual leading
+unit, not just
+the rational norm.
+
+Neither (27.1)
+nor (27.3) gives
+a uniform
+contradiction:
+a nontrivial
+Artin sign is
+compatible with
+a class group
+of even order.
+These are
+additional exact
+necessary
+arithmetic data,
+not independence
+or randomness
+assumptions.
+
+## 28. Final synthesis, proof audit, and integration handoff
+
+### 28.1. Scope completed
+
+The reflection quotient for even n>=6
+is now understood at the following
+levels. This table distinguishes
+proved facts from the implications
+whose premises still need to be
+controlled.
+
+| Sections | Result | Evidence status and limits |
+| --- | --- | --- |
+| 2--6, 14 | Degree-halving reflection, discriminant norm, universal nonsquareness of beta, irreducible H(Y^2) | Written proofs; polynomial Pell question closed for every even n>=6 |
+| 6, 14 | Relative quartic splitting group D_4 at an even Brown index | Necessary under the square-norm hypothesis; not an exclusion |
+| 15--17, 22 | Single and simultaneous residue rank tests; explicit unit squareclasses | Unconditional rank lower bounds; exact limitation of the joint specified tests for composite k |
+| 16 | Prime-half maximal-order unit basis, beta not unit times square under R(p)=d_p | Explicit arithmetic hypothesis; one specific prime-class relation would exclude the indicated family under the derivative gate |
+| 4, 23 | Dyadically split totally positive representative eta of norm N for every even n>=6 | Explicit local proof, no global squareclass independence inferred from local splitting alone |
+| 24 | Quotient order squareclass basis and denominator bound; multiplier-order nonprincipality | Exact bound on index, unconditional application to R at k>=1024 and to S in large Brown range; nonmaximal orders kept distinct |
+| 25 | Positive dyadic unit dimension, class-group rank and loss alternatives | Under the stated index or basis premises; no general upper bound on the localized rank |
+| 9, 18, 26 | Boundary prime, general slope/residual square-ideal tests, exponent-two classification | Necessary/sufficient distinctions retained; double-root residual case needs additional local data |
+| 19, 27 | Exact Artin evaluations at the square-root ideal | Unit formula no longer needs derivative gate; explicit leading-unit replacements at odd-degree primes; no uniform sign contradiction |
+
+The central mathematical advance of
+this research direction is **not**
+an implication from square norm
+to square element. That implication
+is false in general and unavailable
+here. Instead, (14.4) proves
+universal nonsquareness of the
+actual reflection quotient root,
+(23.6) gives the all-even local
+descent representative, and the
+derivative, Newton, unit, and
+class-group theorems identify
+the exact extra arithmetic
+conditions needed for this
+strategy.
+
+The first proposed exclusion using
+odd localized class number was
+logically correct but was shown
+vacuous in its original range
+by (15.7). It must not be
+integrated as a substantive
+new index exclusion. The
+stronger prime-half result and
+the order-index criterion
+(25.3) replace that test,
+without claiming their class
+rank premises occur uniformly.
+
+### 28.2. First remaining gap and precise next targets
+
+At a hypothetical even Brown
+index N=m^2, there are two
+separate possibilities:
+
+1. Some nonunit prime valuation
+   of beta is odd. This includes
+   every prime boundary n+1.
+   The local information in
+   Section 26 describes possible
+   odd valuations even when the
+   rational norm exponent is even.
+   No general contradiction between
+   such local configurations and
+   the square integer N has been
+   proved.
+2. The ideal of beta is square.
+   Then eta is in the everywhere-
+   unramified, dyadically split
+   squareclass space. To obtain
+   an exclusion one must force a
+   contradiction in its class-group
+   or ideal structure, not just
+   prove existence of the extension.
+   In the prime-half family the
+   exact necessary extra rank and
+   nonprincipal class follow from
+   Section 16. Under the small
+   maximal-index hypothesis the
+   stronger condition (25.2) holds
+   in all even residue classes.
+   In either case the class group
+   is allowed to have the required
+   rank.
+
+The original polynomial Pell target
+(11.1) is solved. The next specific
+unproved target in the prime-half
+case remains (16.7):
+
+> For k=p=3 mod 4 with R(p)=d_p,
+> and gcd(N,D_n)=1, establish
+> that the class of the specified
+> ideal B of (16.7) lies in
+> 2C(L;2).
+
+Such a lemma would exclude Brownness
+in that family. No reason has been
+proved that this class must be
+square. The composite-k joint
+rank theorem (22.2) shows
+precisely why repeating those
+same local tests at all p|k
+cannot substitute for that
+kind of global relation.
+
+The small-index alternative gives
+another precise sufficient target:
+prove that r_2(L;2) cannot exceed
+w(k) whenever (O_L:R)<B_k in
+a stated infinite family satisfying
+the local square-ideal gate.
+Alternatively a global relation
+among the class-group characters
+which contradicts the required
+Artin evaluations would suffice.
+Neither is asserted here, and
+a theorem bounding an order
+rather than the maximal order
+does not automatically give such
+a statement.
+
+For the first, derivative-exceptional
+case, a separate target is to
+exploit the actual factorial
+identities constraining the
+power sums P_j and the higher
+residual polynomial coefficients.
+Even an exact local ideal
+classification at every exterior
+prime would not on its own
+exclude a rational square
+norm with odd ideal valuations.
+A further arithmetic relation is
+needed. There is no proof here
+that either possibility cannot
+hold at an isolated fourth
+Brown index. Odd indices other
+than the known solutions are
+outside this reserved scope.
+
+The Brocard--Ramanujan conjecture
+therefore remains open. This
+handoff completes the reserved
+investigation, not the proof
+of the conjecture.
+
+### 28.3. Same-author proof audit of the final sections
+
+The following checks are retained
+explicitly to avoid overstating
+the final results.
+
+* In the joint residue map, the
+  different projections correspond
+  to disjoint sets of nontrivial
+  pth root pairs in A_k. Only
+  for composite k is a primitive
+  kth root factor absent from
+  every projection. Its field
+  trace is onto, so one can adjust
+  parity in the kernel. This
+  proves the joint *image* rank,
+  not the global equality of
+  any squareclasses.
+* In the even-k trace calculation
+  ramification is permitted:
+  the proof first puts a putative
+  square root of 1+4t in 1+2 O_E.
+  The trace at a b!=1 block for
+  k=2 mod 4 is calculated in
+  the actual residue field by
+  the earlier Eisenstein
+  factorization; no assertion
+  about the exceptional b=1
+  factor is used. The nonsquare
+  U_1 class is detected at a
+  completion with uniformizer
+  beta-zeta, independently
+  of the trace of the V_r.
+* The displayed eta has norm N
+  in all four congruence classes,
+  since each correcting factor
+  is a norm-one unit, and every
+  correcting pair is totally
+  positive. Local square status
+  is not confused with global
+  square status.
+* In (24.5) the product of
+  the r distinct positive
+  integers c-i-j provides the
+  additional factorial; without
+  the quadratic spacing this
+  bound would be false.
+  A square relation can reduce
+  to at most half of the shifted
+  unit factors by the one product
+  relation, with the sign
+  retained. Interpolation uses
+  a degree <k integer polynomial
+  for Dz and the actual conjugate
+  values. The factorial lower
+  bounds give conservative
+  symbolic thresholds, not
+  numerical verification.
+* A square root of an element of
+  T need not lie in T even if
+  integral. The assertion in
+  (24.2) for nonmaximal orders
+  is deliberately limited to
+  square roots lying in T.
+  A generator of a principal
+  integral ideal of T belongs
+  to T, which is sufficient
+  for the ideal nonprincipality
+  deductions. Only in the
+  maximal order is the root
+  condition automatic.
+* The multiplier-order calculation
+  uses the monic polynomial
+  Q(X)=(-1)^k H(-X), whose constant
+  term is m^2 and derivative is
+  D_n. Its conductor is an
+  invertible S-ideal, not
+  necessarily a square. An
+  integral square-root ideal,
+  when assumed, is invertible
+  because its square is
+  invertible. No unrestricted
+  ideal factorization in R
+  or S is assumed.
+* The dimension (25.1) is a
+  dimension of order unit
+  classes under the established
+  basis. The exact real-signature
+  rank and nontrivial dyadic
+  constraints justify it. The
+  dimension lost upon extension
+  to the maximal order is
+  retained in (25.4). A
+  maximal-order principal
+  square-root ideal cannot
+  follow from an order
+  principal test alone.
+* In (26.5) the irreducible
+  factor degree of the residual
+  polynomial and the reduced
+  slope denominator both divide
+  their appropriate local
+  invariants. Odd multiplicity
+  then forces an odd ideal
+  valuation only for an odd
+  slope numerator. The
+  converse in (26.6) is
+  only a sufficient test
+  using even numerators.
+* The exponent-two polygon is
+  determined by the first
+  valuation-one coefficient
+  below r. Case B has degree
+  odd and integral valuation
+  two. Case C has degree
+  even, denominator b and
+  possibly a double residual
+  root. Its three degree
+  patterns are all retained,
+  and the field discriminant
+  criterion does not confuse
+  polynomial and field
+  discriminants. Unit-valued
+  local factors outside
+  F_q do not enter its
+  discriminant calculations.
+* In (27.1) the unit residue
+  is rational at all nonunit
+  primes of beta. Multiplication
+  with the ideal exponents
+  supplies exactly the
+  rational Jacobi denominator.
+  At odd ramification (27.2)
+  uses the leading unit of
+  the element norm after
+  removing a square, not
+  the zero residue of beta.
+  At even ramification the
+  same norm sign does not
+  recover the character.
+  Formula (27.3) retains
+  the sign (-1)^{k+r}
+  and the coefficient h_r
+  rather than silently
+  reusing h_1.
+* The rank statements
+  are lower bounds; none
+  supplies an impossible
+  upper bound on actual
+  class numbers. A possible
+  large or even class group
+  is not a contradiction.
+
+These are internal symbolic
+checks of written arguments.
+All final statements remain
+**AI proof candidates pending
+independent mathematical
+review**. There has been
+no formal or human review
+of this continuation.
+
+### 28.4. Sources, comparison, and repository closure
+
+**[S-NP]** Michael Stoll, *p-adic
+Analysis in Arithmetic Geometry*,
+University of Bayreuth, winter
+semester 2015/2016, print version
+29 March 2020,
+[author PDF](https://mathe2.uni-bayreuth.de/stoll/teaching/pAdicAnalysis-WS2015/Skript-pAdicAnalysis-pub-print.pdf).
+Section 3, Theorem 3.6 and Lemmas
+3.7--3.8, printed p.16. The
+statements and rendered page
+were opened and checked on
+13 December 2026. Only the
+classical Newton-polygon slope
+and factorization statements
+are imported; the residual
+parity, multiplicity, and
+square-ideal deductions of
+Section 26 are proved here.
+
+The previously verified [M-ANT]
+and [M-CFT] references in Sections
+12 and 20 support Dirichlet's
+unit theorem, the elementary
+local-field facts, and the
+Hilbert class field correspondence.
+[C-E] and [C-D] of Section 12
+support the tame field discriminant
+formula and Eisenstein maximality
+used in Section 26. The class-field
+applications use the ordinary
+ideal class group and its quotient
+by dyadic prime classes because
+the extensions split at every real
+place and above two.
+
+The following repository sources,
+pinned to main at the stated base,
+were reopened for the comparison
+and proof framework:
+
+- [R1, field-squares, Sections 3, 5--6 and 10](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/docs/research/2026-12-12-field-squares.md):
+  general multiplier order, derivative bound,
+  interpolation and unit signatures, and
+  boundary factorization. Section 24 reuses
+  the general algebraic method in the
+  reflection quotient; Section 18 already
+  explicitly credits the original boundary
+  coefficient argument.
+- [R1, field supplement, Sections 3--4](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/docs/research/2026-12-12-field-supplement.md):
+  improved full-degree interpolation
+  thresholds, unit Artin/Jacobi method,
+  and ramified dyadic square criterion.
+  Section 23's unit-pair trace formulas
+  and Section 27's odd-degree multiple-
+  root leading norm calculation are
+  specific to the quotient.
+- [V-factorial-field](https://github.com/glorpware/brocard-problem/blob/5cd33a380926705e083a3addbebe7515b05ac389/branches/V-factorial-field.md):
+  project claims and scope comparisons.
+
+No priority over all published
+literature is claimed. The
+classical tools are distinguished
+from the new specialized
+deductions. No shared index,
+claim registry, proof source,
+other manuscript, or other
+branch has been modified.
+The final handoff verifies the
+remote tip, the required commit
+trailers, and the sole changed
+path relative to main. There is
+no merge, force-push, deletion,
+new branch, research code,
+Lean, numerical experiment,
+enumeration, or counterexample
+search in this research direction.
+
