@@ -69,3 +69,7 @@ No numerical onset for an asymptotic statement is supplied.
 ## Final continuation and handoff
 
 [Uniform gap bounds and exact integral rank reduction](../docs/research/2026-12-13-wilson-final.md) closes this research line with local written deductions WF1--WF5, pending independent review. It gives a direct uniform gap estimate, connects the stronger classical smooth-run bounds, uses Merikoski's published theorem for unconditional primitive rank at spacing at least 4 sqrt(N)(log N)^1.39 and width at most N^(18/19)/2, and identifies the exact old-prime quotient and graph-controlled torsion. The final note audits WG1--WG7 and records the outstanding gaps and integration steps. The earlier claim statuses remain unchanged. Brocard's conjecture remains open.
+
+## Concluding power-rank investigation
+
+[Wilson rows in every power: uniform binomial expansion and exterior-prime obstruction](../docs/research/2026-12-13-wilson-power-rank.md) is the current final handoff. It records local WA1--WA7: a uniform prime-modulus expansion, a finite all-moduli augmented-rank criterion, larger unconditional augmented widths, the exact remaining internal-prime generators, actual Wilson-sign primitive rank on full blocks of width N^(1/3-epsilon) for almost all starts, and the typical old-prime rank law. All new statements are unconditional written proof candidates pending independent review. The augmentation is kept explicitly distinct from the actual row lattice. Earlier conditional abc statements and evidence levels are unchanged. No new individual Brown index is excluded.
