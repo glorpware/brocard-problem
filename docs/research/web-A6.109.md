@@ -1620,3 +1620,163 @@ hypothesis. No such theorem is established here.
 
 W12--W14 are pure mathematical written deductions pending independent
 review. No experimental or formal verification was performed.
+
+
+---
+
+## 14. The exact limit of the scalar gap-count relaxation
+
+The coefficient in (76) is already close to the best obtainable
+from the particular **scalar** relaxation used in Sections 11--13.
+This matters because pursuing further numerical changes in that
+constant without using more arithmetic would not materially narrow
+the problem.
+
+### Proposition 14.1 (A6.109-W15): sharp scalar coefficient
+
+Fix \(\delta=7/100\). Consider only the abstract constraints
+
+\[
+t=J+M+G,\quad
+\ell\ge J+2M+3G+T_4,\quad
+B\ge\max(0,(G-M-J)/2-T_4),                              \tag{78}
+\]
+
+with \(J=O(1)\), and the two scalar upper bounds for \(Z\)
+appearing in (51). These constraints do **not** require the
+complete-quotient recurrences, principal-class membership, or
+integer realization of the boundary factors.
+
+When \(J/\ell\to0\), the least possible uniform leading excess
+coefficient for this relaxed model is
+
+\[
+\boxed{
+\beta_{\mathrm{relax}}
+ =\frac{451-2\sqrt{31390}}{900}.
+}                                                       \tag{79}
+\]
+
+In particular,
+
+\[
+\frac{31}{300}
+ <\beta_{\mathrm{relax}}
+ <\frac{537}{5000}
+ <\frac{43}{400}.                                       \tag{80}
+\]
+
+The last inequality in (80) is also the strict algebraic
+certificate (77). The scalar gap between the final universal
+coefficient and (79) is small but positive; it is not a
+claim of actual continued-fraction optimality.
+
+**Proof.** Set \(J=0\) at leading order. For \(G>0\)
+put \(x=M/G\) and \(y=T_4/G\). The geometric mean of the
+two scalar bounds, after the non-tame charge, gives
+
+\[
+f(x,y)=
+\frac{(x+1)
+ [1-(7/200)(1-x-2y)_+]}
+ {(x+3)(2x+3+y)}.                                     \tag{81}
+\]
+
+As in the proof of (55), \(y=0\) maximizes this ratio.
+For \(x\ge1\), \(f(x,0)\le1/10\).
+For \(0\le x\le1\),
+
+\[
+f(x,0)=
+\frac{7x^2+200x+193}
+ {200(2x^2+9x+9)}.                                   \tag{82}
+\]
+
+Its derivative has the sign of
+\(-337x^2-646x+63\). The unique maximum on
+\([0,1]\) occurs at
+
+\[
+x_*=\frac{-323+2\sqrt{31390}}{337}\in(0,1).           \tag{83}
+\]
+
+To identify the maximum exactly, the quadratic
+\[
+(400b-7)x^2+(1800b-200)x+(1800b-193)
+\]
+must have a double zero at \(x_*\).
+Its discriminant is zero exactly when
+
+\[
+90000b^2-90200b+8649=0.
+\]
+The smaller root, which has the required tangency in
+\(x\in(0,1)\), is (79). Its value exceeds \(1/10\),
+so the \(x\ge1\) branch does not dominate.
+
+It remains to show that this optimum is not merely an artifact
+of taking a weighted geometric mean where the two input bounds
+cannot meet. For any \(x\in(0,1)\) choose the abstract residual
+exponent
+
+\[
+\rho(x)=
+\frac{x+2+(7/200)(1-x)}{x+3}.                         \tag{84}
+\]
+
+Then the two scalar exponents
+\((1-\rho)(x+1)\) and
+\(2\rho-1-(7/200)(1-x)\) are equal.
+At \(x=x_*\) the value of \(\rho(x_*)\) belongs strictly
+between \(169/250\) and \(357/500\):
+indeed \(0<x_*<1/5\) gives
+\(407/600<\rho(x_*)<\)
+\( (11/5+7/200)/(16/5)\);
+the lower fraction exceeds \(169/250\),
+and the upper one is less than \(357/500\).
+[These two coarse fractions are not needed for the main bound;
+they merely place the scalar equality inside the central range.]
+
+To see that the gap-count constraint itself is asymptotically
+attainable *as a combinatorial model*, take long even cyclic
+words of visit gaps with \(G\) length-three entries,
+\(M/G\to x_*\) length-two entries, and \(J=T_4=0\).
+Choose \((G+M)/2\) of the length-three gaps tame and
+arrange them alternately with all the other gaps.
+The remaining length-three gaps number \((G-M)/2\),
+so the lower bound on \(B\) in (78) is attained
+up to rounding. Assign the abstract non-tame cost
+\(a^\delta\). Choosing (84) balances the two scalar
+bounds. Therefore no smaller leading coefficient
+can be deduced **solely** from (78) and these two bounds.
+
+This construction is a formal weighted gap model, **not**
+a construction of a squarefree \(D\), a continued-fraction
+cycle, a factorial, or a Brown solution. It does not
+satisfy or purport to satisfy the exact equations (16)--(17).
+QED.
+
+### Why the next lemma must be arithmetic
+
+Proposition 14.1 isolates the point at which scalar
+optimization stops being useful. The relaxed extremizer has
+asymptotically alternating tame and non-tame gaps with
+\(M/G\) close to (83), and a residual exponent near (84).
+The exact return equations, the distinguished
+principal reduced cycle, and the quotient-divisor budget
+of Lemma 13.1 are absent from that model.
+
+A meaningful next lemma would exclude this asymptotic
+pattern **for actual reduced cycles**, for example by
+showing that the multipliers \(d\mid r/L\) cannot support
+the required tame-gap density while the intervening
+gaps satisfy the reciprocal denominator transitions.
+Without such a structural lemma, improvements in the
+constant beyond (76) would remain minor and would not
+approach Brocard classification.
+
+This scalar-barrier result is an AI-written mathematical
+deduction pending independent review. No numerical
+experiment, enumeration or counterexample search was
+used; the extremal formulas follow from differentiation,
+quadratic algebra, and explicit cyclic-word construction.
