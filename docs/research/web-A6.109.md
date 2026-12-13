@@ -91,6 +91,11 @@ with A6.109, the leading coefficient increases by the factor
 \frac{2500}{2493}=1+\frac7{2493}.
 \]
 
+Equivalently, for every \(\epsilon>0\) there is \(N_\epsilon\) such that
+every Brown index \(n\ge N_\epsilon\) satisfies
+\(\ell\ge(250/(277\log2)-\epsilon)\log n\).
+No numerical value of \(N_\epsilon\) is asserted.
+
 This is a modest quantitative improvement with a structural explanation.
 It does not improve the existing finite floors \(52,26\), prove finiteness,
 or classify the Brown indices. It requires longer periods but supplies no
@@ -125,7 +130,8 @@ Rationalization gives
 P_{i+1}=d_iQ_i-P_i,\qquad
 Q_iQ_{i+1}=D-P_{i+1}^2.                          \tag{6}
 \]
-The conditions \(x_i>1\) and \(-1<x_i'<0\), with prime denoting quadratic
+The denominators \(Q_i\) are positive. The conditions \(x_i>1\) and
+\(-1<x_i'<0\), with prime denoting quadratic
 conjugation, hold initially and are preserved by
 \(x_{i+1}=1/(x_i-d_i)\). They imply
 \[
@@ -628,9 +634,18 @@ Three delegated mathematical agents checked the return equations,
 rational separation, both orientations, additional charge, scalar
 optimization and exterior ranges. The root independently reconstructed
 the argument, supplied the deliberately loose explicit constants
-(1)--(2), and checked the factorial transfer. A final review of the
-complete manuscript is recorded in the delivery commit.
-These are AI checks only; all new results remain pending review.
+(1)--(2), and checked the factorial transfer.
+
+After the proof checkpoint
+[4465ee96332035b334ba238571b9182064fa724e](https://github.com/glorpware/brocard-problem/commit/4465ee96332035b334ba238571b9182064fa724e),
+all three agents read the complete manuscript and returned a mathematical
+PASS. Their assigned focuses were respectively the reduced cycle and
+return lemmas, the global constants and exterior ranges, and the Brown
+transfer and dependencies. The final edits explicitly state positivity
+of the denominators, spell out the asymptotic quantifiers, and clarify
+that both (5) and (40) use A6.94. No mathematical defect requiring a
+proof change was reported. These are AI checks only; all new results
+remain pending review.
 
 The following distinctions were retained:
 
@@ -642,8 +657,9 @@ The following distinctions were retained:
 4. The reduced denominator of the rational parameter is at most \(K\).
    There is no distribution or probabilistic premise.
 5. The small-deficit bound on \(\alpha\) remains valid when \(k>K\).
-6. Only the unrestricted Brown asymptotic uses A6.94; the standalone
-   cycle theorem and exact necessary inequality are separate.
+6. The asymptotics with variable exponent \(h\), (5) and (40), use A6.94;
+   the standalone cycle theorem and exact necessary inequalities are
+   separate.
 7. Bounded \(D\) is absorbed by an explicit constant, without a new
    factorial squarefree-kernel growth premise.
 8. No new finite period floor or excluded Brown range is asserted.
@@ -710,6 +726,13 @@ Both were avoided. Open PR and open issue lists were empty.
 A fresh listing and main tree showed this branch and manuscript absent.
 The reservation was pushed immediately, its tip and content read back,
 and the collision recheck found no overlap.
+
+After the proof checkpoint, main remained at the original base and
+the open PR list was still empty. The two other active branches had
+advanced; their current scope and changed-path records remained in the
+power-free-height and Wilson directions. The comparison with main
+showed exactly one changed path, this manuscript. Final tip, trailers
+and complete content read-back are verified at delivery.
 
 Only this manuscript is changed. No merge, force-push, deletion, shared
 index edit, claims-database mutation, Lean work or mathematical experiment
