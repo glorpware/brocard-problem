@@ -7,9 +7,13 @@ audits. No human review or formal verification is recorded.
 **The Brocard--Ramanujan conjecture remains open.** This manuscript proves
 necessary restrictions on several simultaneous Brown indices. It excludes
 no new individual index or finite search range and does not prove finiteness.
-Its principal counting consequence is a smaller leading coefficient in
-windows of length comparable to N/(log N)^2. It does not improve the
-existing global O((log X)^3) bound.
+The completed manuscript improves local leading coefficients on the
+N/log N window scale (Sections 12--15), halves the previous elementary
+small-cap root-count coefficient (Section 16), proves complementary
+clipped-bias bounds including integer multiplicities (Section 19), and
+establishes erasure-robust full rank of low-height sign matrices
+(Section 20). It does not improve the best existing global cubic-log
+coefficient or prove finiteness. The final handoff is in Section 22.
 
 ## 0. Reservation and scope
 
@@ -30,7 +34,7 @@ existing global O((log X)^3) bound.
 
 No Lean, research code, experiments, numerical enumeration or counterexample
 searches were used. Shared indexes and the claims database are left to the
-integrator. The labels HID.1--HID.8 are internal labels only.
+integrator. The labels HID.1--HID.21 are internal labels only.
 All results are unconditional: neither ordinary abc nor any additional
 standing project hypothesis, GRH, prime-distribution theorem, or finite
 Brocard search is used.
@@ -2489,3 +2493,906 @@ edited. No merge, deletion, force push, registry edit,
 or mathematical experiment. The parent workspace instruction
 files remain unavailable as recorded in Section 0. Final
 remote tip, changed-path and trailer checks accompany delivery.
+
+
+---
+
+## 19. Final continuation: complementary bias bounds from alternant
+## quotients, including integer multiplicities (HID.17--18)
+
+**13 December 2026; GPT-6.2, commit identifier gpt-6.2-sol-web.
+AI-written mathematical deductions pending independent review.**
+The earlier author and review provenance is retained. This is the
+final research continuation and integrator handoff for the reserved
+higher-intersection direction, not a resolution of Brocard.
+
+Sections 12--15 control the upper tail of prime-assignment bias.
+The complementary question is whether nearly balanced primes must
+also obey a constraint. The answer is yes: an integral quotient
+of alternants produces a *lower* bound on a clipped bias statistic.
+Its polynomial nature permits repeated roots, unlike the original
+determinants. This gives a weighted integer-multiplicity theorem.
+Section 20 further proves a robust linear-independence theorem using
+the inverse square-root series and the first nonzero moment. Neither
+deduction uses a conjectural input or an external computational search.
+
+### 19.1. A polynomial quotient, with repeated rows permitted
+
+Let F>=2 be an integer with 2|F. Take a multiset of k>=2 pairs
+(R_i,x_i), 0<=i<k, satisfying
+
+\[
+1\le R_0\le\cdots\le R_{k-1}\le U,\qquad
+x_i(x_i+1)=F R_i,\qquad x_i\in2\mathbb Z.
+\tag{19.1}
+\]
+
+All R_i are positive integers. In particular, repeating one actual
+root a positive integer number of times is permitted. The even
+orientation is used to give nonvanishing at two. Write y_i=2x_i+1,
+M=log F, B=log U, w_p=v_p(F)log p. For each p|F let
+
+\[
+s_{p,i}=\begin{cases}
+1,&p\mid x_i,\\-1,&p\mid x_i+1,
+\end{cases}
+\qquad z_p=\sum_{i=0}^{k-1}s_{p,i},
+\quad r_p=(k-|z_p|)/2.
+\tag{19.2}
+\]
+
+The sums include multiplicities. Let h=floor(k/2),
+epsilon=k-2h in {0,1}, and choose 1<=j<=h. Define
+
+\[
+a=h+\epsilon+j,\quad b=h-j,\quad
+s=a-b=2j+\epsilon,\quad J=j(j+\epsilon),\quad
+D=2J-j=s(s-1)/2.
+\tag{19.3}
+\]
+
+We allow b=0 here. Let a_0=h+epsilon,b_0=h be the balanced
+column counts. Let e_0<...<e_{k-1} be the increasing list of
+
+\[
+0,2,\ldots,2a-2,\qquad 1,3,\ldots,2b-1
+\]
+
+with the odd list empty if b=0. Then e_i-i=(i-2b)_+ and
+sum(e_i-i)=D.
+
+Define the following symmetric polynomial in k indeterminates:
+
+\[
+\mathscr S_j(Y)=
+\frac{\det(Y_i^{e_\ell})_{0\le i,\ell<k}}
+     {\prod_{i<\ell}(Y_\ell-Y_i)} .
+\tag{19.4}
+\]
+
+This is a polynomial quotient, not a ratio defined only for
+distinct numerical Y_i. Indeed the numerator is alternating,
+so each of the distinct monic linear prime factors
+Y_l-Y_i divides it in the integer polynomial ring. Their
+product divides it there. The resulting integer polynomial
+is symmetric and homogeneous of degree D. It is the
+staircase Schur polynomial with shape (s-1,s-2,...,1);
+we do not need a tableau formula or assume new properties
+of Schur polynomials.
+
+Put
+
+\[
+T_j=2^{-D}\mathscr S_j(y_0,\ldots,y_{k-1}).
+\tag{19.5}
+\]
+
+The theorem below proves this is an integer, including when
+some or all of the y_i coincide.
+
+### 19.2. Formal factorization and prime valuations
+
+For p|F let E_{0,p}=(h-r_p)(h+epsilon-r_p).
+The following claims hold:
+
+\[
+\begin{aligned}
+&T_j\in\mathbb Z,\\
+&v_p(T_j)\ge (J-E_{0,p})_+v_p(F)\quad(p\mid F).
+\end{aligned}
+\tag{19.6}
+\]
+
+The valuation inequality for T_j=0 means divisibility by the
+specified power. Moreover, whenever r_p<=b and
+v_p(H_{b-r_p,s})<v_p(F),
+
+\[
+v_p(T_j)=v_p(H_{b-r_p,s}).
+\tag{19.7}
+\]
+
+In particular, if
+
+\[
+v_2(F)>v_2(H_{b,s}),
+\tag{19.8}
+\]
+
+then T_j is nonzero. The H notation and classical product
+identity are those of (13.2)--(13.3); H_{0,s}=1.
+
+**Proof.** First work in the ring
+Z[R_0,...,R_{k-1}][[Z]], with the R_i independent
+indeterminates and Z a formal parameter. Fix any two sign
+classes of sizes k-r and r, and set x_i(Z) equal to
+phi(Z R_i) or -1-phi(Z R_i) according to its class. Let
+y_i(Z)=2x_i(Z)+1, so y_i(Z)^2=1+4ZR_i. These are integral
+formal series with the indicated constant terms.
+
+Denote the formal determinants of (12.1) by D_{a,b}(Z)
+and D_{a_0,b_0}(Z), and let V_split be the product of the
+two within-class Vandermondes in the indeterminates R_i.
+The column operations of Section 13 give an identity
+over this ring:
+
+\[
+\mathscr S_j(y(Z))D_{a_0,b_0}(Z)
+       =\pm 2^D Z^J D_{a,b}(Z).
+\tag{19.9}
+\]
+
+For clarity, replacing x columns by y columns multiplies
+D_{a,b} by 2^b. Multiplying each column R_i^l by (4Z)^l
+and changing from (y_i^2-1)^l to y_i^{2l} by triangular
+operations produces the indicated alternant. The sum of
+the integer column degrees differs from that of the
+balanced case by J, and the number of root columns is
+smaller by j. Thus the factor in (19.9) is
+(4Z)^J/2^j=2^D Z^J. The balanced alternant is the
+ordinary Vandermonde in y; (19.4) supplies its exact
+polynomial quotient. One may first establish the identity
+after inverting Z and 2; after multiplication it is an
+identity in the original integral domain.
+
+The proof of (13.7) by column expansion establishes
+coefficientwise formal identities, not merely evaluated
+congruences. To restate the needed part, every coefficient
+of D_{a,b}(Z) is alternating separately within the two
+classes and hence divisible by V_split. If r<=b, the
+minimum exponent of Z is E=(a-r)(b-r)=E_0-J, and the
+coefficient there after division by V_split is
+plus or minus H_{b-r,s}. For r>b it suffices that the
+power series D_{a,b}(Z)/V_split is integral. For b=0
+the polynomial determinant is the ordinary Vandermonde
+in all R_i: the same statements hold with r=0 or r>0
+respectively. In the balanced determinant r<=b_0 always,
+the exponent is E_0=(a_0-r)(b_0-r), and the leading
+coefficient after division by V_split is plus or minus
+H_{b_0-r,epsilon}=1. Thus
+
+\[
+D_{a_0,b_0}(Z)=V_{\rm split} Z^{E_0} U_0(Z),
+\qquad U_0(0)=\pm1.
+\]
+
+Here U_0 is a unit over the same integer formal-series
+ring. Divide (19.9) by the nonzero *formal* polynomial
+V_split and by the indicated powers of Z. When r<=b,
+the Z exponents cancel and the leading coefficient of
+2^{-D} S_j(y(Z)) is plus or minus H_{b-r,s}.
+When r>b, a nonnegative power Z^{J-E_0} remains.
+Equivalently there is an integer formal series U_1 with
+
+\[
+\mathscr S_j(y(Z))
+=2^D Z^{(J-E_0)_+}U_1(Z),
+\quad
+U_1(0)=\pm H_{b-r,s}\quad\text{if }r\le b.
+\tag{19.10}
+\]
+
+Now specialize the R_i to the actual integer multipliers,
+possibly equal, and for each prime p|F choose the classes
+as in (19.2). Substitute Z=F in the p-adic sense.
+This is justified by truncating to arbitrary finite
+precision before substitution, since p|F and all
+coefficients are integers. The local Catalan inversion
+of Section 2 identifies the specialized formal root
+series with the actual signed x_i at every precision.
+In particular all polynomial identities in (19.10)
+remain valid under specialization. This order of
+operations matters: evaluating V_split first and
+dividing a zero determinant would be invalid.
+
+At p=2 all x_i are even, so r_2=0<=b and the expression
+S_j(y) is divisible by 2^D. Hence T_j is an ordinary
+integer, not merely a p-adic quotient. At all p|F,
+(19.10) then gives (19.6). If r<=b and the leading
+Hankel integer has p-valuation less than v_p(F), the
+positive-degree terms cannot cancel its first nonzero
+p-adic digit; this proves (19.7) and (19.8). QED.
+
+From the product formula (13.3), every numerator
+contributing to H_{b,s} is at most 2k (the empty product
+causes no issue). The number of factors is at most s^2.
+Consequently
+
+\[
+v_2(H_{b,s})\log2\le s^2\log(2k).
+\tag{19.11}
+\]
+
+This bound depends quadratically on the *imbalance* s,
+not on the number of repeated rows k. It is useful
+even when there are many more copies than distinct roots.
+
+### 19.3. A height bound that also works with repeated roots
+
+Put
+
+\[
+C_{k,j}(F)=D\log k+\log((s-1)!)+
+                     \tfrac D2\log(1+1/(4F)).
+\tag{19.12}
+\]
+
+We claim that, whenever T_j is nonzero,
+
+\[
+\log|T_j|\le
+\tfrac D2 M+
+\tfrac12\sum_{i=0}^{k-1}(i-2b)_+\log R_i+C_{k,j}(F).
+\tag{19.13}
+\]
+
+Here no separation of the multipliers and no bound of
+the form k<=sqrt(N)/8 are required.
+
+To prove this without importing a Schur coefficient bound,
+use divided differences on the numerator of (19.4) with
+distinct indeterminates. Replacing row i by the divided
+difference on Y_0,...,Y_i divides the determinant by the
+Vandermonde: the transformation is lower triangular, with
+diagonal entry 1/prod_{l<i}(Y_i-Y_l). The divided difference
+of X^e at i+1 nodes is the complete homogeneous symmetric
+polynomial h_{e-i}(Y_0,...,Y_i), interpreted as zero for
+e-i<0 and one for e-i=0. This follows, for example, by the
+usual divided-difference recursion and
+h_d(A,u)-h_d(A,v)=(u-v)h_{d-1}(A,u,v), an identity obtained
+by grouping the monomials in u and v. Thus the quotient
+(19.4) is the determinant of these polynomial entries
+with e=e_l. It is a polynomial identity and remains
+valid at repeated numerical nodes.
+
+The first 2b+1 columns, whose exponents are 0 through 2b,
+form a unit upper triangular block and are zero below
+it. Expand the remaining (s-1)-square determinant.
+Write Y_i'=|y_i|, which is nondecreasing and at least one.
+Every nonzero term is a product of complete homogeneous
+polynomials of total degree D. A degree-q such polynomial
+in at most k variables has at most k^q monomials (one may
+map each weakly ordered tuple of q variables into the set
+of all ordered tuples). Its absolute value on the first
+i+1 nodes is at most k^q(Y_i')^q. By rearrangement of the
+increasing exponents and the increasing log Y_i', each
+product is bounded by
+
+\[
+k^D\prod_i (Y_i')^{e_i-i}.
+\]
+
+There are at most (s-1)! terms. Finally
+Y_i'=sqrt(1+4FR_i)<=2 sqrt(FR_i) sqrt(1+1/(4F)).
+Division by 2^D proves (19.13). The inequality is also
+a valid size bound when T_j=0, before taking logarithms.
+
+### 19.4. Complementary clipped-bias theorem
+
+Assume (19.8). Summing (19.6) over p|F and using
+sum w_p=M gives
+
+\[
+J M-\sum_{p\mid F}w_p\min(J,E_{0,p})
+\le\log|T_j|.
+\]
+
+Since 4E_{0,p}=z_p^2-epsilon^2,
+4J=s^2-epsilon^2 and epsilon^2=epsilon, (19.13) yields
+the following exact finite inequality:
+
+\[
+\boxed{
+\sum_{p\mid F}w_p\min(s^2,z_p^2)
+\ge s M
+ -2\sum_{i=0}^{k-1}(i-2b)_+\log R_i
+ -4 C_{k,j}(F).
+}
+\tag{19.14}
+\]
+
+The terms on the left are a *lower* clipped tail, in
+contrast to the upper clipped tail (15.1). The parity
+correction cancels exactly, for both odd and even k.
+No independence, probability law or prime distribution
+assumption is made.
+
+For any selected prime set S, let W_S=sum_{p|F,p in S} w_p.
+We may bound its contribution to the clipped sum by s^2 W_S.
+Since the remaining sum without clipping is at least
+its clipped value and sum (i-2b)_+=D, we obtain
+
+\[
+\boxed{
+\sum_{\substack{p\mid F\\p\notin S}}w_p z_p^2
+\ge s M-s^2 W_S-s(s-1) B-4 C_{k,j}(F).
+}
+\tag{19.15}
+\]
+
+Alignment on S is not required for this inequality.
+For multiplicities m_i on distinct actual roots, its
+left side is exactly the squared norm of the weighted
+sum of the unselected prime-sign rows at the common
+modulus F. Thus the bound controls genuine integer row
+weights, including repeated roots. It is not valid to
+apply it to a real-weight vector merely by replacing
+the integer k by its total real weight.
+
+### 19.5. Asymptotic weighted surplus
+
+Consider factorial anchors F=N!/4, multipliers bounded
+by U_N with limsup log U_N/N<=c<infinity, and a fixed
+finite selected prime set S with
+
+\[
+\mu=\sum_{p\in S}\frac{\log p}{p-1}.
+\]
+
+Take even signed roots with integer multiplicities and
+total k=k(N). Suppose liminf k/log N>=alpha>0 and
+log k=o(N). For any fixed 0<sigma<alpha choose the
+integer s of the same parity as k with s~sigma log N,
+2+epsilon<=s<=k, so that j=(s-epsilon)/2.
+For large N the Hankel condition (19.8) follows if
+s^2 log(2k)=o(N). We state this latter condition
+explicitly; log k=o(N) alone is not sufficient for
+(19.8). For example k=O(log N), or even
+log k=o(N/(log N)^2), suffices.
+
+Under this condition, M=N log N+O(N),
+W_S=mu N+O_S(log N), and C_{k,j}=o(N(log N)^2).
+It follows from (19.15) that
+
+\[
+\boxed{
+\liminf_{N\to\infty}
+\frac{\sum_{p\mid F,\ p\notin S}w_p z_p^2}
+     {N(\log N)^2}
+\ge \sigma-(\mu+c)\sigma^2.
+}
+\tag{19.16}
+\]
+
+For every alpha>0 this is strictly positive for
+sufficiently small positive sigma. If mu+c>0 and
+alpha>=1/(2(mu+c)), taking the supremum over sigma
+gives 1/(4(mu+c)). If alpha is smaller, the supremum
+is alpha-(mu+c)alpha^2, by increasing sigma to alpha.
+For mu+c=0 the supremum is alpha.
+
+For an unweighted cluster with k/log N->alpha,
+(19.16) forces an order-N contribution from primes
+outside S to the normalized quadratic bias mass
+sum w_p (z_p/k)^2. For weighted copies the bound is
+on the unnormalized integer-weight sum; it is not
+scale invariant. This precisely addresses one of
+the missing surplus mechanisms identified in
+Section 18, but it does not yet give that surplus
+for arbitrary real tapers in the global proof.
+
+For comparison with prior results, at b=0 the Schur
+quotient is, up to sign, prod_{i<l}(y_i+y_l):
+the even-exponent alternant factors as the ordinary
+Vandermonde times this product. Hence the endpoint
+s=k has a simple pair-product interpretation. The
+intermediate staircases are the useful clipped
+interpolation between balanced and fully even
+alternants. Do not count (19.14) and (15.1) as
+independent height budgets: their quotient identity
+(19.9) relates the two determinant heights.
+
+## 20. First nonzero moments and erasure-robust rank (HID.19--20)
+
+This separate consequence of the Catalan model gives a
+strong nonconcentration result for the entire sign matrix.
+It does not require the sign-uniform real dominance of
+Section 12 or the Hankel nonvanishing criterion of
+Section 19.
+
+### 20.1. A support bound for every integer relation
+
+Let F>=2, and take distinct positive integer multipliers
+R_1,...,R_k<=U with integers x_i satisfying
+x_i(x_i+1)=FR_i. Either signed orientation is allowed
+independently. Define y_i=2x_i+1 and s_{p,i} as before.
+For any nonzero integer coefficient vector c=(c_i), let
+l=number of nonzero coefficients, L_c=sum |c_i|, and
+
+\[
+Q_c=\prod_{\substack{p\mid F\\\sum_i c_i s_{p,i}=0}}
+                           p^{v_p(F)}.
+\]
+
+The following finite support bound holds:
+
+\[
+\boxed{
+\log Q_c\le
+\tfrac12\log F+(l-\tfrac12)\log U+
+(l-1)\log4+\log(3L_c).
+}
+\tag{20.1}
+\]
+
+In other words the signs of the roots cannot satisfy
+a small-coefficient integer relation on arbitrarily
+large factorial prime-power mass.
+
+**Proof.** Define the signed power moments
+
+\[
+M_d(c)=\sum_i c_i y_i R_i^d.
+\]
+
+Since the R_i of the l nonzero coefficients are
+distinct and all y_i are nonzero, the ordinary
+l-square Vandermonde in these R_i is invertible
+over Q. Thus at least one M_d(c) is nonzero for
+0<=d<=l-1. Let d be the *first* such exponent.
+
+The inverse square-root series has integral
+coefficients:
+
+\[
+B_d(T)=\sum_{u=0}^d (-1)^u\binom{2u}{u}T^u,
+\qquad
+(1+4T)^{-1/2}=\sum_{u\ge0}(-1)^u\binom{2u}{u}T^u.
+\]
+
+The latter formal identity follows by the binomial
+series; it can also be checked by differentiating
+the series and comparing constant terms. Since
+1+2 phi(T)=(1+4T)^{1/2}, their formal product is one.
+The local inversion of Section 2 consequently gives,
+for every p|F with e=v_p(F),
+
+\[
+y_i B_d(FR_i)\equiv s_{p,i}
+                   \pmod {p^{(d+1)e}}.
+\tag{20.2}
+\]
+
+This includes p=2: the signed expansion of x_i
+itself fixes the branch, so there is no division
+by two or ambiguous square-root lifting step.
+
+For any prime in Q_c the weighted sum of (20.2)
+is zero. By the choice of d all lower real moments
+vanish *exactly*, not just modulo p. Hence
+
+\[
+Q_c^{d+1}\mid
+ (-1)^d\binom{2d}{d} F^d M_d(c).
+\tag{20.3}
+\]
+
+The crucial cancellation is that Q_c is a product
+of full prime-power blocks. At each of its primes
+the valuation of F^d is precisely d times the
+valuation of Q_c. Therefore
+
+\[
+Q_c\mid \binom{2d}{d}M_d(c).
+\tag{20.4}
+\]
+
+It would be weaker to compare (20.3) directly with
+real height, paying a spurious factor d+1 on the
+omitted prime mass. No cancellation of a nonintegral
+factor is made in (20.4).
+
+The integer on the right is nonzero. Its absolute
+value is at most
+4^d L_c sqrt(1+4FU) U^d
+<=3 L_c 4^d sqrt F U^{d+1/2}.
+Comparing with Q_c and using d<=l-1 proves (20.1).
+More precisely one may keep the actual first
+nonzero moment d in the bound. QED.
+
+### 20.2. Sign patterns cannot concentrate in a proper subspace
+
+For p|F consider the column pattern
+
+\[
+v_p=(s_{p,1},\ldots,s_{p,k})\in\{1,-1\}^k,
+\qquad w_p=v_p(F)\log p .
+\]
+
+In this displayed definition the same letter v is
+traditionally used for the p-adic valuation; the
+vector v_p is a column, whereas v_p(F) in w_p
+denotes the integer valuation. To avoid any ambiguity
+in the remainder of this section write the column
+as u_p instead.
+
+For every proper real linear subspace L of R^k,
+
+\[
+\boxed{
+\sum_{\substack{p\mid F\\u_p\in L}}w_p
+\le
+\tfrac12\log F+(k-\tfrac12)\log U+
+(k-1)\log4+\log(3k^{(k+1)/2}).
+}
+\tag{20.5}
+\]
+
+**Proof.** Let P be the primes whose columns lie in L.
+Their sign-column matrix has rank r<k over R, hence
+the same rank over Q, since its entries are integers.
+If r=0, there are no such nonzero columns, so the
+claim is immediate. Otherwise select r linearly
+independent columns and r row coordinates with
+a nonsingular r-square minor. Add one further row
+coordinate. The resulting (r+1)-square-row,
+r-column matrix has a nonzero integral left-kernel
+vector given by its signed r-minors. Extend it by
+zeros to all k rows. It is orthogonal to the r
+basis columns, hence to every column of P.
+Hadamard's inequality for sign entries gives
+each coefficient absolute value at most r^{r/2}.
+Thus its support has size at most r+1<=k and
+its l1 norm is at most (r+1)r^{r/2}<=k^{(k+1)/2}.
+Apply (20.1) to this nonzero vector. The primes
+of P are included in Q_c, which proves (20.5).
+
+In fact the stronger r-dependent bound with k
+replaced by r+1 holds for any collection of sign
+columns of rank r<k. This observation uses only
+the rank of the collection, not rationality of
+the ambient real subspace L.
+
+**Equivalent erasure statement.** For any set
+P of retained prime columns, let
+
+\[
+W=\log F-\sum_{p\in P}w_p .
+\]
+
+If
+
+\[
+\boxed{
+W+(k-\tfrac12)\log U+(k-1)\log4+
+                  \log(3k^{(k+1)/2})<\tfrac12\log F,
+}
+\tag{20.6}
+\]
+
+then the sign matrix restricted to P has full row
+rank k. Its k row vectors are linearly independent
+over R (and over Q). The condition on W is a
+logarithmic mass condition, not a fraction of the
+number of primes. It permits removal of any
+specified columns, including the most heavily
+weighted ones. In particular the weighted Euclidean
+Gram matrix on the retained primes is positive
+definite. No uniform lower bound on its smallest
+eigenvalue at the global counting scale follows
+from rank alone.
+
+### 20.3. Factorial applications
+
+Let F=n!/4 and U=U(n) with log U=o(n). Take all
+positive integer roots m>1 of m^2-1=R n! with
+R<=U, and orient x=(m-1)/2 or -(m+1)/2 as desired.
+Distinct positive m give distinct multipliers R.
+By Section 16 their number k is O(log n), with
+limsup k/log n<=1/(2 log2). If k=0 the rank
+claim is vacuous; if k=1 every nonempty column
+set gives full rank. For all k>=2 the right side
+of (20.5) is
+
+\[
+(\tfrac12+o(1))\log F
+\]
+
+uniformly in the choice of subspace and the
+retained prime columns. Indeed k log U=o(n log n)
+and log(3k^{(k+1)/2})=O(log n log log n).
+This proves the following unconditional theorem:
+
+**Any proper linear subspace of the sign-column
+space of all these low-height roots contains at most
+(1/2+o(1)) of the factorial's total logarithmic
+prime-power mass. In particular, for any fixed
+eta>0, retaining any set of primes of mass at
+least (1/2+eta) log F preserves full row rank for
+all sufficiently large n.**
+
+Equivalently, every rank-deficient set of prime
+columns must omit at least (1/2-o(1)) of the
+factorial mass. This is far stronger than merely
+requiring that the roots have different sign
+patterns. It applies without restricting the
+number of erased primes or specifying their
+identities. In particular all fixed finite prime
+sets may be erased.
+
+For Brown clusters at n_i in [N,N+H], use the
+common anchor F=N!/4 (not necessarily a Brown
+index) and R_i=n_i!/N!. For H=O(N/log N), the
+previous local theorem gives k=O(log N) by
+covering the interval with a bounded number of
+shorter windows in the useful range of (14.8).
+If H=o(N/log N), log U=o(N) and the entire
+erasure theorem holds for all the cluster's
+rows. More generally for limsup H log N/N<=c,
+limsup k/log N<=alpha, and every fixed eta>0,
+the same full-rank conclusion holds if the
+retained mass is at least
+(1/2+alpha c+eta)log F (when this requirement
+is at most the available total mass).
+This follows directly from (20.6) and
+log U<=H log(N+H). The bound can alternatively
+be applied to selected smaller tuples.
+
+A consequence for arbitrary nonnegative real
+weights on a sufficiently short cluster is
+that a nonzero weighted sum of the sign rows
+cannot vanish identically on the retained
+primes. In particular deleting any fixed set
+of selected primes still leaves no exact
+balancing relation, even with signed real
+coefficients. This strengthens the exact
+positive-balancing obstruction suggested
+by (19.15). It is a rank result, not a
+quantitative lower bound on the norm of
+such a real-weight combination.
+
+## 21. Global counting: what the final continuation does and does not
+## establish (HID.21)
+
+The new lower-tail theorem is an actual arithmetic
+constraint beyond the fixed-prime scalar use of Section 17.
+It forces positive unselected-prime quadratic mass for
+integer multiplicities, and the moment theorem excludes
+exact cancellation on a majority of factorial mass.
+However, a proof of a strictly better *leading global
+coefficient* is still missing.
+
+Here is a precise description of the remaining gap.
+Use the normalized, layered vectors and the log-squared
+coordinate y(n)=(log n)^2/2 of [R4], Section 3. Let S
+be the fixed selected prime set for an aligned class,
+mu=sum_{p in S}log p/(p-1), and let V_i and P_i
+denote respectively the full normalized row and its
+S-projection. At a large real anchor t write
+L_t=sqrt(2t) and use the nonnegative cosine taper
+
+\[
+f_i(t)=
+\begin{cases}
+\cos(\pi(y(n_i)-t)/(2\mu)),&|y(n_i)-t|\le\mu,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+
+The earlier symmetric proof uses orthogonal projection
+and the pair ceiling to bound the kernel
+mu-|y(n_i)-y(n_j)| with a diagonal of size L_t+O_S(1).
+If one could prove, for some fixed eta>0, the additional
+uniform estimate
+
+\[
+\left\|\sum_i f_i(t)(V_i-P_i)\right\|^2
+     \ge \eta L_t \sum_i f_i(t)^2
+\tag{21.1}
+\]
+
+on sufficiently large anchors, then the same proof
+for these particular taper weights would replace the
+diagonal L_t+O(1) by (1-eta)L_t+O(1). The integration
+in [R4, Section 2] needs the inequality only for
+these chosen weights, so it would give the improved
+coefficient (1-eta)g pi^2/(24 mu^2). A suitably
+integrated version of (21.1) would also suffice.
+
+This is a sufficient target, not an established
+lemma or an assertion that the pointwise form
+must be true. Integer multiplicities in (19.15)
+cannot be substituted for arbitrary f_i(t) without
+controlling their rounding error in the sign-vector
+norm. The surplus (19.16) is of order N(log N)^2
+for *unnormalized integer weights*. It does not
+increase quadratically if all those weights are
+multiplied by a large integer and s is optimized
+at order log N. Dividing a rounded multiple of
+a cosine taper by its rounding scale therefore
+weakens this surplus; a rounding error of
+comparable or larger order may remain. Exact
+rank from (20.6) does not supply a uniform spectral
+gap either. These two routes cannot be combined
+by simply asserting that a positive norm is a
+fixed positive fraction of the diagonal.
+
+There is also a useful accounting check: for
+distinct roots the quotient identity (19.9) links
+the upper clipped statistic (15.1) to the
+complementary lower one (19.14). Using the same
+height budget twice, or optimizing two exponents
+as though their alternants were unrelated, could
+produce a spurious improvement. The previous
+scalar obstruction in Section 17.3 remains valid
+for its stated truncated model.
+
+The best global unrestricted result recorded on
+main, pi^2/(12(log2+log3/2)^2) times (log X)^3
+plus its stated remainder, is therefore **not
+superseded by this manuscript**. The local and
+single-modulus leading coefficient improvements
+in Sections 14 and 16 stand separately.
+
+## 22. Final review and integrator handoff
+
+### Results suitable for independent mathematical review
+
+The completed manuscript concerns unconditional
+higher intersections, multicolumn determinant
+divisibility, exact local Catalan coefficients,
+and quantitative restrictions on clusters of
+Brown indices and low-height factorial roots.
+The following table provides an integration map.
+All labels are local; no shared claim identifier
+has been allocated or promoted by this branch.
+
+| Manuscript sections | Result | Significance and limitations |
+|---|---|---|
+| 1--8 (HID.1--7) | Individual and complementary prime-block intersection inequalities, explicit cluster criteria | First higher-order determinant stage; no isolated-index obstruction |
+| 9--11 (HID.8) | Exact selected-prime valuation of one-column determinants and factorial divisor refinement | Extra finite precision; no improved asymptotic global count |
+| 12 (HID.9) | Multicolumn rank loss, integer nested-node normalization, sign-uniform nonvanishing | Divisibility exponent (a-r)(b-r); dispersion-dependent real height |
+| 13 (HID.10) | Split Vandermonde and shifted Catalan Hankel valuation | Exact under the explicit p-valuation hypothesis; general lower bound otherwise |
+| 14--15 (HID.11--12) | Optimized cluster bound on N/log N scale and upper clipped sign-bias inequality | Strict local improvement over actual-gap pairwise scalar packing |
+| 16 (HID.13) | Small-multiplier root count at one factorial modulus | Halves the previous elementary leading coefficient for log U=o(n) |
+| 17--18 (HID.14--16) | Global rank-sum calculation and its scalar barrier | Does not beat the existing symmetric-gap coefficient |
+| 19 (HID.17--18) | Integral staircase alternant quotient; complementary clipped bias; repeated-root and integer-multiplicity surplus | New lower-tail information, nonvanishing via the aligned dyadic prime; no automatic real-weight transfer |
+| 20 (HID.19--20) | First-nonzero-moment support bound and erasure-robust full rank | For subexponential caps, any retained mass strictly above one half preserves full row rank |
+| 21 (HID.21) | Explicit sufficient spectral surplus target for better global counting | Unproved (21.1), not a theorem of global improvement |
+
+The most direct quantitative advances are (14.8),
+(16.2), (19.14)--(19.16), and (20.1)--(20.6).
+For the integrator, the structural novelty of the
+final continuation is the **formal quotient before
+specialization** in Section 19 and the **cancellation
+of the common factorial powers after identifying the
+first nonzero real moment** in Section 20. The
+underlying alternants, Vandermondes, Catalan series,
+and shifted Hankel determinant product are classical.
+No literature-priority claim is made.
+
+### Same-author audit of the final continuation
+
+1. Section 19 permits repeated numerical roots only
+   after factoring formal Vandermondes in independent
+   variables. The divided-difference polynomial
+   identity likewise extends before specialization.
+   No 0/0 ratio at repeated roots is used.
+2. The balanced exponent E_0 and difference J
+   obey E=(E_0-J) exactly when r<=b; otherwise
+   the formal quotient has a nonnegative remaining
+   exponent J-E_0. The proof includes b=0 and both
+   parities of k. In the lower-tail formula the
+   epsilon correction cancels since epsilon^2=epsilon.
+3. T_j=2^{-D} S_j(y) is an integer because the
+   dyadic formal identity is established before
+   applying the height estimate. Dyadic alignment
+   supplies nonvanishing only under (19.8), and
+   the asymptotic form explicitly imposes
+   s^2 log(2k)=o(N). No assumption of real
+   separation for repeated multipliers is made.
+4. The bound (19.13) uses the degree of the
+   Schur quotient, not the degree of the original
+   alternant. The triangular divided-difference
+   block has size 2b+1, leaving s-1 columns.
+5. The moment argument requires distinct multipliers,
+   unlike the weighted quotient argument. Its
+   Vandermonde ensures a first nonzero moment
+   among the l supported rows. Formula (20.4)
+   cancels exactly d copies of the selected full
+   prime-power blocks, not the entire F at every
+   prime or an uncontrolled partial power.
+6. The rank argument takes a kernel vector of a
+   finite integer matrix of signs, using r independent
+   columns and r+1 rows. It does not assume that
+   an arbitrary real hyperplane has a small
+   integer normal. The integer normal is constructed
+   for the columns actually lying in it. The
+   cofactor bound holds uniformly over all choices
+   of retained primes.
+7. Erasure robustness is measured in logarithmic
+   prime-power mass, not the count of primes.
+   Full rank excludes exact dependencies but
+   does not prove the quantitative real-weight
+   estimate (21.1).
+8. The single-root obstruction remains: none of
+   these statements forces a root with R=1 to
+   generate a second distinct low-height root,
+   much less a sufficiently large forbidden
+   collection. The b=0 quotient at repeated
+   copies of a single root does not supply such
+   a contradiction. The results do not exclude
+   any new individual Brown index.
+
+The final continuation received a same-author
+symbolic audit, not a new independent referee
+report. All its mathematical deductions remain
+**AI results pending independent review**. Earlier
+independent AI reviews apply only to their
+recorded portions. No new source or computation
+was needed: the classical Hankel product is the
+previously verified [S4, (1.1)], and [R4] provides
+the symmetric-taper comparison. All other final
+deductions are proved here.
+
+### First remaining gap and next research lemma
+
+For the determinant/counting direction, (21.1)
+or an integrated substitute is the next specific
+lemma. A proof would require a scale-uniform
+weighted surplus, not just an integer-multiplicity
+surplus, full rank, or a qualitative separating
+direction. The strongest obstruction to
+classification is still the isolated-index
+problem: one must show that a single Brown
+solution forces additional arithmetic relations
+that contradict the factorial height at that
+index. No such lemma is proved here, and no
+finite classification or unconditional finiteness
+claim is made.
+
+This final handoff terminates the reserved
+research direction in the present conversation.
+An integrator may review and register the
+proved statements independently; this branch
+does not request merging or promotion of
+the open targets. No edits have been made to
+main, shared registries, other reservations,
+or proof code.
+
+### Final coordination
+
+At entry and before the final write, live
+main remained 5cd33a380926705e083a3addbebe7515b05ac389.
+The reserved branch was at ebf1bb0669277ba059c82edd238d4582256cf71a.
+All listed remote branch tips at the final
+pre-write check agreed with the previous
+verified handoff, including the completed
+mixed-prefix and distance-three manuscripts
+and the separate even-reflection reservation.
+Open PR and issue lists remained empty.
+No competing scope was found. Section 20
+uses the sign matrix of simultaneous factorial
+roots, not the Wilson squareclass/power-rank
+model or the per-index character-template
+distance question of the other reservations.
+
+Only docs/research/web-higher-intersection-determinants.md
+is changed on this branch. No new branch, merge,
+force push, deletion, research code, Lean, numerical
+experiment, enumeration, or counterexample search.
+The two external workspace instruction files remain
+unavailable as already recorded in Section 0.
+A final remote verification of the tip, changed
+paths, trailers, and reservation list accompanies
+delivery.
