@@ -1,10 +1,31 @@
 # Research prompts
 
 Reusable prompts for the four kinds of task in the workspace rule `mathematics.md`.
-They follow the workspace rules: no novelty claims, scores are judgment, statuses are the
-rule's.
-Each task starts from `ai/DIGEST.md` and the claim it works on, and ends by updating that
-claim and its digests.
+Use the project’s evidence standards. Treat scores as judgments and avoid priority claims.
+Local tasks start from `ai/DIGEST.md` and the relevant claim. The integrator updates
+the registry and digests after reviewing each web manuscript.
+
+## Independent web research
+
+Start each conversation after the preceding chat has pushed its reservation.
+Use the same prompt in each chat with a GitHub connection that can create branches and commits.
+
+```text
+Prove or narrow the conjecture that n! + 1 = m² has positive solutions only at n = 4, 5, 7. Work autonomously in https://github.com/glorpware/brocard-problem. Pure mathematics only. Seek structural explanations and unexpected connections. No Lean, research code, experiments or counterexample searches.
+
+Read AGENTS.md, README.md, ai/DIGEST.md and ai/P.md. Inspect live research branches, reservations and open PRs. Choose an unclaimed question yourself. Use its primary claim ID as <key>, or a descriptive slug for a new direction.
+
+I authorize creating and pushing one new branch per conversation from live main, research/web-<key>. Immediately commit and push your question, method and scope in docs/research/web-<key>.md. Create only if absent. If taken, choose another topic. Recheck reservations after pushing and each turn. If topics overlap, the later chat must change direction and update its reservation on its own branch.
+
+Edit only your manuscript. Give precise statements, rigorous proofs, verified citations, explicit hypotheses, the first gap and the next lemma. Challenge your reasoning. Mark AI results pending review.
+
+Before ending every reply, including the first, commit your work, push only your branch, verify its tip and link the commit. Never merge, force-push or delete. If blocked, report it honestly and deliver the text here.
+
+For <ID> use gpt-6-pro-web for GPT-6 Pro or gpt-6.2-sol-web for GPT-6.2 Sol at extra-high. End each commit with
+
+AI-Co-Author: <ID>
+Model: <ID>
+```
 
 ## Explore one subproblem
 
