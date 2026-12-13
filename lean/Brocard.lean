@@ -69,6 +69,7 @@ import Brocard.Arithmetic.CyclotomicCapacity
 import Brocard.Arithmetic.CyclotomicLogMass
 import Brocard.Arithmetic.CyclotomicSupport
 import Brocard.Arithmetic.DifferenceCollision
+import Brocard.Arithmetic.DilationSpectrum
 import Brocard.Arithmetic.DyadicDigits
 import Brocard.Arithmetic.DyadicProfileBits
 import Brocard.Arithmetic.DyadicProfileCells
@@ -94,6 +95,7 @@ import Brocard.Arithmetic.ForcedLinearBlock
 import Brocard.Arithmetic.FullModulus
 import Brocard.Arithmetic.IndexInequality
 import Brocard.Arithmetic.InertCompanion
+import Brocard.Arithmetic.InternalValuation
 import Brocard.Arithmetic.KernelSize
 import Brocard.Arithmetic.KernelSquareClasses
 import Brocard.Arithmetic.LargeExponentBudget

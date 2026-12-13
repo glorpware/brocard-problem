@@ -227,9 +227,11 @@ import Brocard
 #print axioms Brocard.Orders.all_returns
 #print axioms Brocard.Orders.binomial_returns
 #print axioms Brocard.Orders.conductor_radical
+#print axioms Brocard.Orders.dilation_spectrum
 #print axioms Brocard.Orders.exponent_divisibility
 #print axioms Brocard.Orders.exponent_lcm
 #print axioms Brocard.Orders.flat_at_eleven
+#print axioms Brocard.Orders.internal_valuation
 #print axioms Brocard.Orders.last_prime_return
 #print axioms Brocard.Orders.modified_chain
 #print axioms Brocard.Orders.preserve_support

@@ -14,9 +14,9 @@ order `Z[sqrt(D)]`, and put `h=min{k>0:s|y_k}`. Then
 The term *coprime dilation* means `r(r+1)=Nt²` with `gcd(t,F)=1`.
 It preserves every factorial prime exponent on its assigned side.
 
-All deductions are unconditional. The five proof records have passed an
-independent AI hostile review; no human review or Lean verification is
-claimed. The finite census is a separate two-method computation.
+All five unconditional deductions passed independent AI review. Lean also
+checks A6.64 and A6.65. The finite census is a separate two-method
+computation. No human review is claimed.
 [Full proofs and rejected extensions](../docs/research/A6-exact-dilation-proof.md)
 · [AI referee](../docs/research/A6-exact-dilation-referee.md)
 · [Verification and reproduction](../docs/research/A6-exact-dilation-verification.md)
@@ -47,6 +47,8 @@ to necessary and sufficient seed existence.
 
 Brocard itself requires `B=1`. Coprimality alone allows `B>1`.
 
+**Lean:** [`Brocard.Orders.dilation_spectrum`](../lean/Brocard/Arithmetic/DilationSpectrum.lean) The theorem includes natural densities as limits over initial segments. The base-order identity is `dilation_base_index`.
+
 ### A6.65 Full internal valuation law and the exact exception at four
 
 **Plain statement:** If `n>=5`, `F=n!`, and `A,B>0` satisfy
@@ -70,6 +72,8 @@ is `B_3/(3B)=1+160B²`, a unit modulo three. The cube at `n=4` is
 `485+99 sqrt(24)`, providing the actual failure and its exact subsequent
 law. See proof section 2. Sanna's Lucas valuation results supply the
 primary-literature comparison; the proof handles these exceptions directly.
+
+**Lean:** [`Brocard.Orders.internal_valuation`](../lean/Brocard/Arithmetic/InternalValuation.lean) This covers all target valuation vectors and computes both internal valuations for every positive exponent at four.
 
 ### A6.66 Complete terminal-prime and adjacent-class-number tests
 

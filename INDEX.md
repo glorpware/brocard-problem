@@ -5,9 +5,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 
 | Status | Claims |
 | --- | --- |
-| formalized | 435 |
+| formalized | 437 |
 | published | 17 |
-| derived | 945 |
+| derived | 943 |
 | computed | 243 |
 | heuristic | 577 |
 | conjecture | 17 |
@@ -179,8 +179,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A6.61**](branches/A-pell-padic-plateaus.md) CRT compression of Bernoulli polynomial and measure sums (`heuristic`)
     - [**A6.62**](branches/A-pell-padic-plateaus.md) Independent finite p-adic residue census through factorial index fifty-five (`computed`)
     - [**A6.63**](branches/A-pell-padic-plateaus.md) Joint dyadic-triadic and exact negative valuation certificates (`heuristic`)
-    - [**A6.64**](branches/A-pell-exact-dilation-spectrum.md) Exact gcd spectrum and complete coprime Pell dilation criterion (`derived`)
-    - [**A6.65**](branches/A-pell-exact-dilation-spectrum.md) Full factorial-prime valuation law and the sharp triadic exception (`derived`)
+    - [**A6.64**](branches/A-pell-exact-dilation-spectrum.md) Exact gcd spectrum and complete coprime Pell dilation criterion (`formalized`) — Lean: `Brocard.Orders.dilation_spectrum` (built)
+    - [**A6.65**](branches/A-pell-exact-dilation-spectrum.md) Full factorial-prime valuation law and the sharp triadic exception (`formalized`) — Lean: `Brocard.Orders.internal_valuation` (built)
     - [**A6.66**](branches/A-pell-exact-dilation-spectrum.md) Terminal-prime completion of the exact Pell and adjacent class tests (`derived`)
     - [**A6.67**](branches/A-pell-exact-dilation-spectrum.md) Complete factorial-smooth conductor profile and redundancy of deeper tests (`derived`)
     - [**A6.68**](branches/A-pell-exact-dilation-spectrum.md) Unique factorial block assignment and exact dilation counts (`derived`)
