@@ -3785,13 +3785,11 @@ All full blocks that belong to u³ pass the tests, hence u³|C*;
 N≤2u^6≤2(C*)² by adjacency. This is necessary, not sufficient,
 and no assertion of independence of the prime-unit tests is used.
 
-Lean: `Brocard.OddCapacity.cubic_unit_cube` (modular core built and audited). Its hypotheses
-are the reduced identity U=w³v and m|u³; take m=p³.
-The prime-free factorization bridge is in the written argument, not
-in this Lean statement. Mathlib current documentation
-(Mathlib.Data.Nat.Factorization.Basic) lists the relevant
-Nat.ordProj_mul_ordCompl_eq_self and Nat.ordCompl_mul declarations;
-the original session lacked the pinned toolchain. The A8.61 continuation built and audited the declaration.
+**Lean:** [`Brocard.OddCapacity.refined_cubic_capacity`](../lean/Brocard/Arithmetic/CubicUnitCube.lean)
+derives the prime-free identity from adjacency, checks the unit tests and proves
+both $u^3\mid C^*\mid C_3$ and $N\le2(C^*)^2$. The unit test at three uses
+an exhaustive kernel proof in $\mathbb Z/9\mathbb Z$. The digit algorithm below
+is separate from this bound.
 
 **Digit recursion:** for an odd prime p take modulus m=p except
 m=9 when p=3. More generally m is a power of p. Define

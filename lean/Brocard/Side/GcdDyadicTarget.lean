@@ -1,10 +1,8 @@
 import Mathlib
 
-/-! Claim N4.24.
-# Scalar target bound for the dyadic gcd-window certificate (draft)
-
-Auxiliary inequality only. The full prime-block reduction and finite
-certificate computations are not formalized by this source.
+/-!
+Claim N4.24. For natural d ≥ 1 and h ≤ a, the dyadic window target
+d h² is at most (d a)².
 -/
 
 namespace Brocard.GcdDyadic

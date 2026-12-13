@@ -1,13 +1,8 @@
 import Mathlib
 
 /-!
-Claim N4.13: an auxiliary scalar inequality for the odd-prime cutoff in the
-factorial gcd spectrum.
-
-Status: draft, unbuilt. The pinned Lean toolchain was unavailable in the research
-environment on 2026-12-09. This source contains no admitted steps, but it has not
-been compiled or subjected to an axiom audit. It does not formalize the complete
-gcd spectrum, the valuation reduction, or the resulting cutoff theorem.
+Claim N4.13. For every natural r, (2r + 5)² ≤ 25 · 3ʳ. This is the
+scalar inequality in the odd-prime cutoff for the factorial gcd spectrum.
 -/
 
 namespace Brocard.GcdSpectrum

@@ -1,10 +1,8 @@
 import Mathlib
 
 /-!
-Claim N4.18: termwise bound for the deterministic conditional coupling.
-
-Draft only, unbuilt and unaudited. This is not a formalization of
-the quotient factorization, probability coupling or limit theorems.
+Claim N4.18. For c ≤ b and |s| ≤ 1 the loss |bs − cs| is at most
+b − c. This is the termwise estimate used in the conditional coupling.
 -/
 
 namespace Brocard.GcdJoint

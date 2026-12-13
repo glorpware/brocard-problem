@@ -2,8 +2,8 @@ import Mathlib.Data.Int.Basic
 import Mathlib.Tactic.Ring
 
 /-!
-Claim A10.72. Algebraic factorization for the signed-shift norm.
-Unbuilt draft; no p-adic or analytic theorem is asserted here.
+Claim A10.72. If r² = T then both (w² − c)² − T and c² − T factor
+as differences of squares over the integers.
 -/
 
 namespace Brocard.RootShift

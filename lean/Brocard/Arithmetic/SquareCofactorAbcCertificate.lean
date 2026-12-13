@@ -40,4 +40,13 @@ theorem square_cofactor_abc_integer_contradiction {D R B x : ℕ}
   have hx : x ^ 100 ≤ (x + 1) ^ 100 := Nat.pow_le_pow_left (Nat.le_succ x) 100
   exact (not_lt_of_ge (hx.trans (hheight.le.trans hhigh))) hlow
 
+/-- Both independent arithmetic checks in the claim, audited together. -/
+theorem square_cofactor_certificates :
+    ((3 / 2 : ℚ) *
+      (∑ j ∈ Finset.range 16, ((1 : ℚ) / (2 * j + 1) - 1 / (2 * j + 2))) - 101 / 100 =
+      18289200427 / 2750543864640 ∧ (0 : ℚ) < 18289200427 / 2750543864640) ∧
+    ∀ D R B x : ℕ, 16 * D ^ 3 < x ^ 2 → (x + 1) ^ 100 < (2 * B) ^ 100 * R ^ 101 →
+      B ^ 100 * R ^ 101 ≤ 2 ^ 100 * D ^ 150 → False :=
+  ⟨sixteen_band_abc_margin, fun _ _ _ _ => square_cofactor_abc_integer_contradiction⟩
+
 end Brocard.Packing

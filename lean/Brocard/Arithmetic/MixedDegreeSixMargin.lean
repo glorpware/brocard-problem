@@ -1,9 +1,8 @@
 import Mathlib.Tactic
 
 /-!
-Claim A9.23. Scalar contradiction used by the degree-six radical-saving argument.
-The analytic bounds are hypotheses. This draft does not assert the abc conjecture
-or prove the analytic argument.
+Claim A9.23. For rational n > 0, the inequalities 17n/100 ≤ L and
+2997L/1000 ≤ 101n/200 are incompatible. This is the numerical step only.
 -/
 
 namespace Brocard.Packing

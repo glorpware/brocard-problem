@@ -1,11 +1,8 @@
 import Mathlib.Data.Nat.ModEq
 
-/-! Claim N4.35.
-# Auxiliary step for power-of-two character lifting (N4.35)
-
-This draft cancels the common power-of-two multiplier before extracting the
-next parity equation. It is not a formalization of the full character
-hierarchy. The pinned Lean toolchain was unavailable for this run.
+/-!
+Claim N4.35. For natural d ≠ 0, a·d and b·d agree modulo 2d exactly
+when a and b agree modulo two.
 -/
 
 namespace Brocard.CharacterLifting

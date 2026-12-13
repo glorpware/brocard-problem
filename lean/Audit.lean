@@ -181,7 +181,7 @@ import Brocard
 #print axioms Brocard.LocalProbability.one_of_three_neighbors
 #print axioms Brocard.LocalProbability.same_neighbor_sign
 #print axioms Brocard.LocalProbability.wilson_square_iff
-#print axioms Brocard.LocalSquares.nonsquare_mod_prime_cube_of_nonsquare_unit
+#print axioms Brocard.LocalSquares.cubic_obstruction_and_controls
 #print axioms Brocard.LogRun.no_three_from_one
 #print axioms Brocard.LogRun.ratio_classification
 #print axioms Brocard.LowerGap.lower_square_full_index_of_witnesses
@@ -194,7 +194,6 @@ import Brocard
 #print axioms Brocard.OddCapacity.block_capacity_factorization
 #print axioms Brocard.OddCapacity.cubic_band_margin
 #print axioms Brocard.OddCapacity.cubic_lift_unique
-#print axioms Brocard.OddCapacity.cubic_unit_cube
 #print axioms Brocard.OddCapacity.cubic_wilson_obstruction
 #print axioms Brocard.OddCapacity.cyclotomic_capacity
 #print axioms Brocard.OddCapacity.cyclotomic_log_mass
@@ -209,6 +208,7 @@ import Brocard
 #print axioms Brocard.OddCapacity.odd_linear_capacity
 #print axioms Brocard.OddCapacity.odd_power_capacity
 #print axioms Brocard.OddCapacity.progression_capacity_upper
+#print axioms Brocard.OddCapacity.refined_cubic_capacity
 #print axioms Brocard.OddCapacity.third_derivative_cubic_margin
 #print axioms Brocard.OddCapacity.uniform_odd_exponent
 #print axioms Brocard.OddCapacity.weighted_prefix_step
@@ -225,7 +225,7 @@ import Brocard
 #print axioms Brocard.Packing.mixed_degree_six_margin
 #print axioms Brocard.Packing.pell_cofactor_index_trichotomy
 #print axioms Brocard.Packing.regulator_relation_margins
-#print axioms Brocard.Packing.square_cofactor_abc_integer_contradiction
+#print axioms Brocard.Packing.square_cofactor_certificates
 #print axioms Brocard.PadeTriple.scalar_budget
 #print axioms Brocard.PellBlockSigns.fundamental_detected
 #print axioms Brocard.PellBlockSigns.scalar_alternatives

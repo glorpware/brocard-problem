@@ -1,8 +1,9 @@
 import Brocard.Arithmetic.ShiftPrimeTest
 
 /-!
-Claim A10.96. Algebraic bridge only; the analytic existence of a prime
-witness is an explicit argument. Draft, not compiled in this continuation.
+Claim A10.96. If a prime through the factorial index sees both c − 1
+and c + 1 as nonsquares, then m + c is not an integer square. Existence
+of the witnessing prime is an explicit hypothesis.
 -/
 
 namespace Brocard.RootShift

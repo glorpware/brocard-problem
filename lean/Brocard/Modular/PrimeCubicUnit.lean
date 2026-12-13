@@ -89,4 +89,15 @@ theorem factorial562_passes_square_fails_cube :
   · exact nonsquare_mod_prime_cube_of_nonsquare_unit
       (Fact.out : Nat.Prime 563) two_ninety_nonsquare_mod563 factorial562_prime_cube_residue
 
+/-- Check the general implication and both factorial instances together. -/
+theorem cubic_obstruction_and_controls :
+    (∀ p u A : ℕ, p.Prime → ¬ IsSquare (u : ZMod p) →
+      A ≡ p ^ 2 * u [MOD p ^ 3] → ∀ m : ℕ, ¬ m ^ 2 ≡ A [MOD p ^ 3]) ∧
+    (((23 : ℕ).factorial + 1) % (47 ^ 2) = 0 ∧
+      ∀ m : ℕ, ¬ m ^ 2 ≡ (23 : ℕ).factorial + 1 [MOD 47 ^ 3]) ∧
+    (((562 : ℕ).factorial + 1) % (563 ^ 2) = 0 ∧
+      ∀ m : ℕ, ¬ m ^ 2 ≡ (562 : ℕ).factorial + 1 [MOD 563 ^ 3]) :=
+  ⟨fun _ _ _ => nonsquare_mod_prime_cube_of_nonsquare_unit,
+    factorial23_passes_square_fails_cube, factorial562_passes_square_fails_cube⟩
+
 end Brocard.LocalSquares

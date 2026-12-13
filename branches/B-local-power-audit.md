@@ -98,13 +98,9 @@ $$
 Both numbers therefore pass the square of the displayed prime and fail its cube.
 The second example is also a Wilson-prime case: $p=n+1=563$.
 
-**Lean:** `Brocard.LocalSquares.nonsquare_mod_prime_cube_of_nonsquare_unit`
-states the general cubic implication. Companion declarations supply the two exact
-factorial certificates. The source is written for Lean 4.24.0 and Mathlib v4.24.0.
-The five public declarations passed individual axiom checks. The registered
-cubic implication also passed the full project build and axiom audit. B3.20
-retains its `heuristic` status. The remaining arguments for B3.17 and B1.2
-are separate. [Original verification record](../docs/research/B3-R4-H5-integration-2026-12-10.md#integration-validation).
+**Lean:** `Brocard.LocalSquares.cubic_obstruction_and_controls`
+combines the general cubic implication with both exact factorial certificates.
+The remaining arguments for B3.17 and B1.2 are separate. [Original verification record](../docs/research/B3-R4-H5-integration-2026-12-10.md#integration-validation).
 [Proof source](../lean/Brocard/Modular/PrimeCubicUnit.lean).
 
 ## Three indices survive all first-interval prime powers

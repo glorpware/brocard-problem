@@ -1,9 +1,9 @@
 import Mathlib
 
 /-!
-Claim A9.31. Finite integer certificate for the seven binary squareclass
-Fourier recurrences. The coefficient table is the one in A9.25.
-This source is a draft; it has not been built in the pinned project.
+Claim A9.31. The seven binary Fourier recurrences of A9.25 satisfy the
+24-step scaling identity from steps four to 28, the finite component bounds
+and the signed value 32 at step seven.
 -/
 
 namespace Brocard.Packing

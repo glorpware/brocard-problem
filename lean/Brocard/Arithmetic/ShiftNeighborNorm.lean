@@ -1,7 +1,9 @@
 import Mathlib
 
-/-! Claim A10.86: elementary norm identities for A10.74. The class-field argument
-is not formalized here. This source is an unbuilt draft. -/
+/-!
+Claim A10.86. The norms (c ± 1)² − (c² − 1) equal ±2(c ± 1), with
+matching signs. The identities hold for every integer c.
+-/
 
 namespace Brocard.ShiftNeighborNorm
 

@@ -1,11 +1,8 @@
 import Mathlib
 
-/-! Claim N4.41.
-# Two-way CRT small-side bound (N4.41)
-
-This is the elementary size implication used before CRT reconstruction.
-It does not formalize the modular equations, asymptotic dominance, or
-factorial character systems. Unbuilt and unaudited draft.
+/-!
+Claim N4.41. If the product of two natural numbers is less than m²,
+at least one of the numbers is less than m.
 -/
 
 namespace Brocard.CharacterCoreCRT

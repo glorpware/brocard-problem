@@ -327,8 +327,7 @@ Proof idea: unpack the witness, install the primality instance and apply
 A10.1. Lean: Brocard.RootShift.signed_square_excluded_of_witness in
 lean/Brocard/Arithmetic/SignedPollackBridge.lean. This is only an
 algebraic implication, not a formalization of Pollack or Tatuzawa.
-The declaration passed the pinned project build and axiom audit. The claim retains
-its `heuristic` status.
+The declaration passed the pinned project build and axiom audit. The formal result covers exactly the statement above.
 
 ## Evidence and integration
 

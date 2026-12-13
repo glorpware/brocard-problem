@@ -269,8 +269,7 @@ This compares prime bases, not the sizes of the moduli.
 
 ## Definitions and proof-source scope
 
-The five registered Lean declarations below passed the pinned project build and
-axiom audit. Their registry status remains `heuristic`.
+The five declarations below passed the pinned build and the named and whole-library axiom audits. Each entry identifies the formal statement.
 
 ### U1.1 Exact complementary tail
 

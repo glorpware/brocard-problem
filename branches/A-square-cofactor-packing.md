@@ -424,9 +424,9 @@ $(x+1)^{100}\le2^{200}D^{150}$, contradicting monotonicity. The rational
 band sum is evaluated exactly. The abc inequality and the derivation of
 Pell growth remain explicit upstream inputs.
 
-**Lean:** `Brocard.Packing.square_cofactor_abc_integer_contradiction` and
-the helper `sixteen_band_abc_margin` in
-`Brocard/Arithmetic/SquareCofactorAbcCertificate.lean`.
+**Lean:** [`Brocard.Packing.square_cofactor_certificates`](../lean/Brocard/Arithmetic/SquareCofactorAbcCertificate.lean)
+combines the exact sixteen-band computation with the integer contradiction. All
+height and growth hypotheses remain explicit.
 
 ## Sources read and remaining questions
 

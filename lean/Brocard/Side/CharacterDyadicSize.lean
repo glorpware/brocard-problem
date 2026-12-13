@@ -1,7 +1,9 @@
 import Mathlib
 
-/-! Claim N4.30. Draft: the elementary interval condition used by N4.28.
-This file has not been built or axiom-audited. -/
+/-!
+Claim N4.30. For DE = H with D > 0 and L ≤ D ≤ U, E < D implies
+H < U² and D < E implies L² < H.
+-/
 
 namespace Brocard.CharacterDyadic
 
