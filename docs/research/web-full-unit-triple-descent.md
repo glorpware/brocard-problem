@@ -736,3 +736,9 @@ All links in this list refer to the base-main versions unless otherwise specifie
 
 No literature-priority claim is made for the new elementary or specialized structural statements. Their novelty assertion is limited to the repository material inspected.
 
+
+## 10. Reserved continuation and finalization scope
+
+Resumed the same branch from [ff49797486738a1adb015d09458d46e7e7d526f5](https://github.com/glorpware/brocard-problem/commit/ff49797486738a1adb015d09458d46e7e7d526f5) at the user's request to deepen this path and finalize it. The live inventory again contained 24 branches, main remained at the original base, and no open PR was returned. The current two-Selmer manuscript at 25af29bed41f7522f1cc425e3ac1b31d7357c153 was checked and remains disjoint: its Selmer, Cassels--Tate, and higher lifting questions do not claim the full-unit fiber problem.
+
+The continuation stays within K125/K128 and this manuscript. Its three concrete tasks are to sharpen the exact extremal rational-height bound, investigate the arithmetic restrictions omitted by the Hesse correspondence, and analyze the signed cubic recurrence at its limiting exponent. Only rigorous symbolic deductions will be retained. Any proposed obstruction that is not proved will remain an explicit gap. The final handoff will state what this direction has and has not established for the original Brocard target.
