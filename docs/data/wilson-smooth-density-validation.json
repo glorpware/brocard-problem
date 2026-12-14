@@ -1,0 +1,35 @@
+{
+  "added_rows": {
+    "claims": 8,
+    "computations": 1,
+    "dependencies": 14,
+    "meta": 0,
+    "reviews": 8,
+    "sources": 14
+  },
+  "base_commit": "0acb26efcfa7d6e9c902a3749310f7c8682d4a7e",
+  "checks": {
+    "all_prior_registry_rows_and_evidence_preserved": true,
+    "baseline_index_generation_matches_remote_blob": true,
+    "dependency_graph_acyclic": true,
+    "full_registry_evidence_foreign_keys_roundtrip_index": "passed",
+    "lean_compilation_and_axiom_audit": "NOT RUN: pinned toolchain absent",
+    "lean_draft_static_no_placeholders_or_new_axioms": true,
+    "local_link_targets_against_remote_tree_and_new_files": 2350,
+    "new_claim_translations_and_generated_digests": "passed",
+    "python_syntax_and_line_lengths": "passed"
+  },
+  "date": "2026-12-13",
+  "new_claims": [
+    "B3.73",
+    "B3.74",
+    "B3.75",
+    "B3.76",
+    "B3.77",
+    "B3.78",
+    "B3.79",
+    "B3.80"
+  ],
+  "scope": "Added research and complete registry structure; full repository test suite and project checker were not run in the partial snapshot.",
+  "tests": "7 unittest tests passed"
+}

@@ -7,9 +7,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 437 |
 | published | 17 |
-| derived | 943 |
-| computed | 243 |
-| heuristic | 577 |
+| derived | 950 |
+| computed | 244 |
+| heuristic | 596 |
 | conjecture | 17 |
 | refuted | 6 |
 | blocked | 21 |
@@ -653,6 +653,33 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B3.70**](branches/B-wilson-quartics.md) A lower bound on the number of failed tests (`derived`)
     - [**B3.71**](branches/B-wilson-quartics.md) Every diverging window accumulates failures in density (`derived`)
     - [**B3.72**](branches/B-wilson-quartics.md) Exponential lower-tail estimate from both Wilson offsets (`derived`)
+    - [**B3.73**](branches/B-wilson-smooth-density.md) A selected-variance certificate with logarithmic prime costs (`derived`)
+    - [**B3.74**](branches/B-wilson-smooth-density.md) A 4247/10000 bound for nonconsecutive smooth integers (`derived`)
+    - [**B3.75**](branches/B-wilson-smooth-density.md) A 2211/5000 uniform bound for all smooth integers (`derived`)
+    - [**B3.76**](branches/B-wilson-smooth-density.md) Longer independent full Wilson blocks and their fixed sign law (`derived`)
+    - [**B3.77**](branches/B-wilson-smooth-density.md) The improved full Wilson block under ordinary integer abc (`derived`)
+    - [**B3.78**](branches/B-wilson-smooth-density.md) An improved Wilson constant for every fixed minimum spacing (`derived`)
+    - [**B3.79**](branches/B-wilson-smooth-density.md) Exact Wilson density margins by two independent rational methods (`computed`)
+    - [**B3.80**](branches/B-wilson-smooth-density.md) An equality model for the logarithmic prime-cost lower bound (`derived`)
+    - [**B3.81**](branches/B-wilson-valuation-rank.md) Suffix rows at isolated prime multiples (`heuristic`)
+    - [**B3.82**](branches/B-wilson-valuation-rank.md) Density of a union of bad gaps (`heuristic`)
+    - [**B3.83**](branches/B-wilson-valuation-rank.md) Primitive valuation rank at growing spacings under ordinary abc (`heuristic`)
+    - [**B3.84**](branches/B-wilson-valuation-rank.md) Primitive valuation rank at fixed spacings under ordinary abc (`heuristic`)
+    - [**B3.85**](branches/B-wilson-valuation-rank.md) Square independence for simultaneous choices of width (`heuristic`)
+    - [**B3.86**](branches/B-wilson-valuation-rank.md) All powers in the same families under ordinary abc (`heuristic`)
+    - [**B3.87**](branches/B-wilson-valuation-rank.md) A uniform bound on missing suffix coordinates (`heuristic`)
+    - [**B3.88**](branches/B-wilson-valuation-rank.md) Length of a bad interval from prime powers (`heuristic`)
+    - [**B3.89**](branches/B-wilson-valuation-rank.md) Turning smooth runs into old-prime witnesses (`heuristic`)
+    - [**B3.90**](branches/B-wilson-valuation-rank.md) Unconditional primitive rank by doubling a short-interval witness (`heuristic`)
+    - [**B3.91**](branches/B-wilson-valuation-rank.md) Exact integral quotient on the bad gaps (`heuristic`)
+    - [**B3.92**](branches/B-wilson-valuation-rank.md) A graph presentation of a partial valuation quotient (`heuristic`)
+    - [**B3.93**](branches/B-wilson-valuation-rank.md) A binomial expansion uniform in the prime modulus (`heuristic`)
+    - [**B3.94**](branches/B-wilson-valuation-rank.md) A finite all-moduli test with auxiliary factorial rows (`heuristic`)
+    - [**B3.95**](branches/B-wilson-valuation-rank.md) All-starts widths for the augmented matrix (`heuristic`)
+    - [**B3.96**](branches/B-wilson-valuation-rank.md) Typical augmented primitive rank without abc (`heuristic`)
+    - [**B3.97**](branches/B-wilson-valuation-rank.md) Generating the actual quotient by remaining suffixes (`heuristic`)
+    - [**B3.98**](branches/B-wilson-valuation-rank.md) Primitive rank for actual Wilson signs (`heuristic`)
+    - [**B3.99**](branches/B-wilson-valuation-rank.md) Rank of the old-prime rows at a typical start (`heuristic`)
   - [**B4**](branches/B-modular.md) Quadratic reciprocity exclusions (`heuristic`)
   - [**B5**](branches/B-modular.md) Character matrices (`heuristic`)
     - [**B5.1**](branches/B-modular.md) R01: a trivial kernel excludes n (`heuristic`)

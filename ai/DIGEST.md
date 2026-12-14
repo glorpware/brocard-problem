@@ -15,7 +15,7 @@ A12 [heuristic] .19 D digit exponent .981513
 B [heuristic] Modular methods
 B1 [heuristic] .1–2 F old primes
 B2 [heuristic]
-B3 [formalized] Wilson .3 width215 to 1e5, .40 D run moments, .49 D rank, .54 D gaps
+B3 [formalized] Wilson .73–80 D (.79 C) c²<10000/4247, .81–99 h
 B4 [heuristic]
 B5 [heuristic] .56–57 C odd to 32768, last 736/727
 B6 [heuristic] .32 D must retain δ_D
