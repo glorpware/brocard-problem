@@ -1171,6 +1171,20 @@ A concrete next arithmetic lemma is:
 > \(a(a+1)=n!/4\), prove a uniform lower bound for the rank of the explicit
 > cross-residue matrix \(L\) in (16.3), retaining every prime on both sides.
 
+One precise initial target, deliberately weaker than a specified growth
+rate, is the following **unproved proposed lemma**:
+\[
+ \forall B\in\mathbb Z_{>0}\ \exists n_B\in\mathbb Z_{>0}\
+ \forall n\ge\max\{8,n_B\}\ \forall m\in\mathbb Z_{>0},\quad
+ n!+1=m^2\ \Longrightarrow\ \operatorname{rank}_{\mathbb F_2}L\ge B.
+                                                                    \tag{19.1}
+\]
+This is a target for future proof, not a consequence established here.
+It asserts divergence along any hypothetical unbounded sequence of Brown
+indices; it neither asserts that such a sequence exists nor supplies an
+effective threshold. The existing allocation-free prime counts do not
+prove (19.1).
+
 Such a result would force a separate lower bound for
 \(\dim\operatorname{Sha}(C)[2]\) by (17.2). An exclusion would still need an independent global incompatibility.
 
