@@ -12,6 +12,9 @@ joint support constant, and characterizes exactly the support exponents
 permitted by logarithmic balance. It excludes no new individual index
 or finite interval. No asymptotic onset is evaluated.
 
+
+**Final research handoff:** Sections 19--26 extend the single-index reconstruction to any fixed support excess and prove a restricted 7/5 multiplicative spacing theorem, with an O(log X) count for the near-minimal-support subclass. All new results remain pending independent review; the conjecture is not solved.
+
 ## 0. Reservation, scope, and coordination
 
 - New-direction key: **joint-valuation-residue-support**.
@@ -1839,3 +1842,1087 @@ No priority claim is made.
 before the update; the remote tip and one-file change are checked after
 the commit. The classification remains open, with no new finite range
 excluded.
+
+
+## 19. Final continuation: unrestricted fixed excess, two-index residue laws and multiplicative spacing
+
+**Final manuscript checkpoint, 14 December 2026. AI written deductions pending
+independent review.** The research direction K130 is now closed for this
+conversation, not proved to completion as a conjecture. The classification
+of Brown indices remains open. No new individual index or finite interval
+is excluded. All deductions in Sections 19--26 are mathematical, without
+Lean, research code, experiments, enumeration of candidate solutions or
+counterexample searches. The new proofs were self-audited; no fresh independent
+referee is claimed. No abc, GRH, announced hypothesis or finite Brown search
+is used. The analytic support-to-height deductions use the preceding JVR.6,
+JVR.7 and JVR.10, with their pending-review status. The new moving two-index
+law is proved using the same classical analytic tools but with a new
+dominant-phase analysis.
+
+Resumed the sole manuscript at 8f1bcc26a253f70ccb7b9c249f57e40602ed6c88.
+All refs and open PRs were rechecked at the start and before the final
+write. Main remains b8e880e8832e69f9c555d469284b6b92043a58f6. New or
+advanced scopes were inspected at frey-archimedean-degree (fd762cf),
+frey-two-selmer-growth (0ec9c0b), odd-division-field-maximality (08ea194),
+and full-unit-triple-descent (a13bce1). These concern distinct invariants
+or full unit-target triples, not joint support and its reference partition.
+The pair divisibility below is the known C5.40 refinement, reproved here
+for the needed common blocks; general multi-index counting and Pell
+periods remain with their existing reservations. C10.19--20 uses moving
+reciprocal phases for valuation parity correlations; the present
+fixed-dimensional mod-four limit at arbitrary bounded index ratios
+is a separate application, not an assertion of priority for the method.
+No competing reservation or open PR was found. The original branch and
+base are unchanged. The referenced parent workspace files are still
+unavailable. The previous evidence and attribution records are preserved;
+this continuation uses GPT-6.2, with the requested gpt-6.2-sol-web
+commit label (the exact thinking-effort setting is not independently
+verified).
+
+### 19.1 Final results at a glance
+
+In the concrete selector (9.1), put rho=9/16, b=1/9 and X=C_* n^b.
+The final results are:
+
+- JVR.17: a single rational reconstruction from a fixed prime prefix
+  handles every fixed multiplicative excess, not only the 25 percent
+  subclass and not only the even orientation.
+- JVR.18: the exchanged block height is bounded in terms of a support
+  exponent s, even when the excess grows polynomially.
+- JVR.19: a modular reconstruction using the entire reference U works
+  for s<1/3; a real continued-fraction reconstruction works for s<5/9.
+- JVR.20: a moving two-index joint valuation law on fixed logarithmic
+  prime bands, with exact rational-line and independent torus limits.
+- JVR.21: two Brown indices with a neighbor of selected support exponent
+  b+o(1) must have multiplicative separation at least 7/5-o(1).
+  Thus for each fixed support envelope n^(b+o(1)), the qualifying
+  counting function is at most (1/log(7/5)+o(1)) log X.
+- JVR.22: at the limiting gap ratio 7/5, the discrepancy |5m-7n|
+  must have power exponent one; more generally, support exponents
+  below 2/9 force a fixed multiplicative gap, and support exponents
+  from 2/9 up to 1/3 obey an explicit polynomial spacing restriction.
+
+The pointwise reconstruction gates are necessary conditions plus exact
+final arithmetic tests, not a uniform exclusion theorem. The spacing
+results do not exclude a single isolated fourth index.
+
+## 20. JVR.17: a prime-prefix rational reconstruction allowing omitted blocks
+
+Here the selector is arbitrary with fixed rho>1/2 and b as in Section 14.
+Write N=n!/4, L=log N, X=c n^b, and
+
+\[
+ K_n=\rho X/\log X,\qquad
+ V=\prod_{\substack{p>X\\p\text{ selected}}}p^{e_p},\qquad U=N/V .
+\]
+
+Suppose D,E are the two positive consecutive factors of N at a Brown
+index, and E-D=sigma in {+1,-1}. As in (14.1), put
+
+\[
+ a=\gcd(U,E),\quad z=\gcd(V,D),\quad
+ D=Uz/a,\quad E=Va/z .
+\]
+
+All exchanged prime powers are complete; a and z are positive and
+coprime, and a|U, z|V are unitary divisors. The exact equality is
+
+\[
+ Va^2-Uz^2=\sigma az.                                      \tag{20.1}
+\]
+
+Let P be a fixed positive prime cutoff, and define
+
+\[
+ M=\prod_{p\le P}p^{e_p},\qquad W(P)=\sum_{p\le P}\frac{\log p}{p-1}.
+\]
+
+Eventually P<X and M divides U with complete prime-power blocks; in
+particular gcd(M,V)=1. Put g=gcd(M,a). At primes of M not in a, D
+is divisible by the full block. There E is congruent to sigma.
+Primes of M in a contribute exactly their full block to g. Hence
+
+\[
+ M/g\mid Va-\sigma z,\qquad M\mid g(Va-\sigma z).           \tag{20.2}
+\]
+
+This remains valid if D is odd, if a contains the full dyadic block,
+and if some other small primes are omitted from D. Equation (20.2)
+alone does not enforce the adjacency congruences at omitted primes:
+it is a necessary, not sufficient, condition. Equation (20.1) is
+retained as the final exact test.
+
+### 20.1 Finite reconstruction lemma (including nonunit numerators)
+
+Let M>1, gcd(V,M)=1, and let H,G>=1 be integer bounds. Suppose
+
+\[
+ 1\le a,z\le H,\quad \gcd(a,z)=1,\quad
+ 1\le g=\gcd(M,a)\le G,\quad M\mid g(Va-\sigma z).
+\]
+
+If M>2(GH)^2, at most one signed reduced ratio sigma z/a can occur.
+
+Proof: take R to be the least positive residue of V modulo M. Each
+candidate gives a nonzero vector (g a,sigma g z) in the lattice
+
+\[
+ \Lambda=\{(q,t)\in{\mathbb Z}^2:\ t\equiv Rq\pmod M\}.
+\]
+
+Its two coordinates have magnitude at most GH. The determinant of
+any two such vectors is a multiple of M and has magnitude at most
+2(GH)^2<M. It must vanish. The positive first coordinate and
+gcd(a,z)=1 determine a,z and sigma from their common slope.
+No assumption that a is invertible modulo M is used.
+
+There is an exact continued-fraction description, not just uniqueness.
+For a candidate let k=(Rga-sigma gz)/M. Reducing the fraction k/(ga)
+gives p/q with q<=GH and
+
+\[
+ 0<|Rq-Mp|\le GH,\qquad
+ |R/M-p/q|\le GH/(Mq)<1/(2q^2).
+\]
+
+The strict nonzero residual follows from gcd(R,M)=1 and q<M.
+Legendre's criterion for rational approximation [R9] makes p/q a
+convergent of R/M. At most one such reduced convergent with the
+indicated denominator and residual bounds can occur: the determinant
+argument shows collinearity, and gcd(p,q)=1 then fixes the positive
+denominator and numerator of the convergent. Its residual divided
+by q is the signed correction sigma z/a. Conversely, any recovered
+ratio must still pass a,z<=H, g<=G, the exact divisibility (20.2),
+the unitary conditions and (20.1). This is a finite mathematical
+reconstruction criterion, not an executed search.
+
+There is also a necessary partial-quotient condition. For a
+nonterminal convergent p_j/q_j of R/M, its error is
+1/[q_j^2(tail_{j+1}+q_{j-1}/q_j)] by the determinant identity for
+consecutive convergents. The complete quotient tail_{j+1} is between
+the next partial quotient A_{j+1} and A_{j+1}+1. Thus
+the above residual bound implies
+
+\[
+ A_{j+1}+2> M/(GHq_j)\ge M/(GH)^2 .                       \tag{20.3}
+\]
+
+The terminal convergent R/M has residual zero and cannot be the
+candidate. Either finite continued-fraction convention is harmless:
+the strict Legendre inequality identifies a convergent; the
+nonterminal error identity applies in a convention containing it.
+The cases q=1 and initial convergent are included.
+
+### 20.2 Any fixed multiplicative excess
+
+Fix C>=1, and consider every sufficiently large Brown index with
+
+\[
+ k_S(D)\le C K_n .
+\]
+
+By JVR.10 put
+
+\[
+ H_C=\rho\operatorname{arcosh}((C+1)/2).
+\]
+
+The exchanged heights satisfy max(log a,log z)<= (H_C+o(1)) n,
+uniformly on this class. By JVR.7 with fixed forbidden primes,
+as in (15.6), any fixed finite set T of primes on E must have
+
+\[
+ W(T)\le\rho\log C
+\]
+
+if it occurs at arbitrarily large indices of this class. For the
+finitely many subsets of primes <=P this yields, uniformly,
+
+\[
+ \log g/n\le\rho\log C+o(1).
+\]
+
+Choose any fixed t>H_C and v>rho log C. The prime number theorem
+and partial summation give W(P)->infinity, so choose a fixed P
+with W(P)>2(t+v). Legendre's formula gives log M/n->W(P).
+Take H=ceil(exp(tn)), G=ceil(exp(vn)); eventually M>2(GH)^2.
+The finite criterion of Section 20.1 therefore applies.
+
+This proves the claimed reconstruction for every fixed C, regardless
+of parity or omissions. Unlike the previous dyadic gate, the
+threshold is not restricted by one prime block. In the concrete
+selector the old 25 percent threshold is subsumed; the old dyadic
+gate can still use a smaller modulus in that particular subclass.
+
+Furthermore (20.3) implies that along this class the maximum partial
+quotient of the continued fraction of (V mod M)/M satisfies
+
+\[
+ \liminf\frac{\log(2+\max A_j)}n
+ \ge W(P)-2(H_C+\rho\log C)                               \tag{20.4}
+\]
+
+for every fixed P with positive right side. Use t,v arbitrarily
+close to the strict lower limits. The error statements are
+asymptotic, with no evaluated onset. In particular at C=1 the
+right side is W(P); any such unbounded sequence requires a partial
+quotient exponentially large at essentially the full logarithmic
+size of every fixed prefix modulus. No bound excluding those
+partial quotients has been proved here.
+
+The proof uses the full prime powers of the prefix, rather than a
+modulus formed from small integers only. It is not contradicted by
+JVR.16: the latter modulus has much smaller prime-power exponents.
+
+## 21. JVR.18--19: a polynomial support envelope and two reconstruction scales
+
+Fix an arbitrary selector rho>1/2 and suppose, along a sequence of
+logarithmically balanced unitary splits DE=N,
+
+\[
+ \log D=\log E=L/2+o(L),\qquad k_S(D)\le n^{s+o(1)}
+ \quad(b\le s\le1).
+\]
+
+In this section the weaker balance precision is sufficient for
+the normalized exponents. The reference U,V satisfies log U=log V=
+L/2+o(n), by JVR.6. With a,z as before,
+
+\[
+ \boxed{\limsup\frac{\log a}{L},\
+        \limsup\frac{\log z}{L}\le\rho(s-b).}              \tag{21.1}
+\]
+
+Proof: all primes in z are selected, exceed X, and divide D.
+Fix delta>0 with s+delta<1, and put Y=n^(s+delta).
+The full selected block weight in (X,Y] is
+(rho(s+delta-b)+o(1))L by the difference of the tail estimates.
+Above Y, the selected primes in D number at most n^(s+o(1));
+each complete block has log weight at most 2n log n/Y by
+Legendre's formula. Their combined weight is o(L). Let delta
+decrease to zero. At s=1 use the entire V of log weight
+(1/2+o(1))L=rho(1-b)L+o(L). Since
+log a-log z=log U-log D=o(L), (21.1) follows.
+If s<b, the earlier support bound JVR.2 rules out this sequence.
+The conclusions also hold uniformly for a fixed envelope
+k_S(D)<=n^s, or k_S(D)<=n^(s+xi(n)) with a specified xi(n)->0,
+by the sequential criterion for a uniform asymptotic bound.
+
+For a Brown solution, (20.1) holds exactly, so there are two
+ways to use (21.1):
+
+**Full reference modulus.** Take M=U, g=a in the finite lemma.
+With a,z<=H=N^t (round to an integer), it suffices that U>2H^4.
+Thus the gate applies at every sufficiently large qualifying
+index whenever
+
+\[
+ \rho(s-b)<1/8,\quad\text{equivalently}\quad
+                  s<1-\frac{3}{8\rho}.                    \tag{21.2}
+\]
+
+Choose t strictly between rho(s-b) and 1/8. This is a modular
+reconstruction at the larger modulus U, distinct from the
+fixed-prefix gate which has log M of order n.
+
+**Real reference approximation.** Put T=sqrt(V/U)>0. Dividing
+(20.1) by Ua^2 gives the exact equality
+
+\[
+ T^2-(z/a)^2=\frac{\sigma z}{Ua}.
+\]
+
+Consequently
+
+\[
+ 0<|T-z/a|
+ =\frac{z/a}{U(T+z/a)}<1/U.                                \tag{21.3}
+\]
+
+If a,z<=H and U>2H^2, there is at most one such reduced
+positive fraction z/a: two distinct fractions differ by at
+least 1/H^2>2/U. Moreover (21.3) is less than 1/(2a^2),
+so Legendre's theorem makes z/a a convergent of T.
+Its sign sigma is fixed by T-z/a. All comparisons can be
+made as inequalities of positive rational squares; no
+numerical approximation is required. A rational T causes
+no exception to the strict approximation argument.
+
+Choose t between rho(s-b) and 1/4. The sufficient condition
+for the large-index real gate becomes
+
+\[
+ \boxed{s<1-\frac1{4\rho}.}                                 \tag{21.4}
+\]
+
+For the concrete selector rho=9/16, b=1/9, these two ranges
+are respectively s<1/3 and s<5/9. They are strict; nothing is
+asserted at the endpoints. The real gate can use a larger
+support exponent but depends on the real square root of a
+reference ratio. In fact T=sqrt(N)/U, so it is not an
+independent way to evaluate the original square root, and no
+speed advantage or automatic rejection follows. Its value
+is the specified denominator and unitary-divisor constraints.
+Neither gate proves that the reconstructed correction fails
+for every index in its range.
+
+## 22. JVR.20: a moving two-index joint valuation law
+
+This section proves the input for the final spacing result.
+It concerns prime statistics for arbitrary integer indices n,m,
+not presumed Brown. All analytic moduli and the number of active
+Legendre floors on a fixed power band are fixed.
+
+Let n,m tend to infinity with n<m and m/n->r, 1<=r<infinity.
+Fix h,d>=1 and a reduced progression s_0 modulo d. Write
+e_p(n)=v_p(n!/4), e_p(m)=v_p(m!/4). Consider a fixed power band
+with coordinate x=log p/log n, bounded away from zero and one.
+On a closed subband I=[l,u] strictly between 1/(J+1) and 1/J,
+the number J of active floors is the same for n and m for all
+large n, by m/n=O(1). The prime 2 is absent. Use the torus
+coordinates
+
+\[
+ t_j=\{n/(hp^j)\},\quad t'_j=\{m/(hp^j)\},\quad 1\le j\le J.
+\]
+
+Normalize the positive measure in the progression by assigning
+each such prime mass log p/(p log n).
+
+If r is irrational, the limiting measure on the band is
+(u-l)/phi(d) times full Haar measure on the 2J-dimensional
+torus. In particular the two valuation residues are independent
+uniform residues modulo h.
+
+If r=A/B is rational in lowest terms, put delta_n=Bm-An.
+Pass, if necessary, to a subsequence on which
+
+\[
+ \chi=\lim\frac{\log(1+|\delta_n|)}{\log n}\in[0,1]
+\]
+
+exists. When chi=0 the case delta_n=0 is allowed, even
+infinitely often. Avoid also the finitely many positive
+breakpoints chi/j and (1-chi)/(j-k) for distinct active digit
+indices j,k. On each remaining closed subband, each pair
+(t_j,t'_j) has the following Haar law:
+
+- if jx<chi throughout the band, the pair is uniform on the
+  two-dimensional torus;
+- if jx>chi throughout the band, the pair has Haar law
+  (B t,A t) mod 1 for uniform t on the circle.
+
+The J pairs are independent under the limit measure. Thus the
+two valuation residues are obtained by adding the J independent
+digit-pair residues modulo h. One full-torus pair suffices to
+make the resulting sum uniform on the two-dimensional residue
+group. If all pairs have rational-line law, the sum is the
+J-fold convolution of that single digit-pair law.
+
+These statements are limits along the specified sequence,
+not a claim of uniform estimates over all growing h,d, J or
+rational denominators.
+
+### 22.1 Proof by fixed Fourier frequencies
+
+Fix integer Fourier coefficients alpha_j,beta_j, not all zero.
+Their phase, before imposing a prime progression, is
+
+\[
+ F(p)=\frac1h\sum_{j=1}^J(\alpha_j n+\beta_j m)p^{-j}.
+\]
+
+In the irrational case every nonzero coefficient pair gives a
+coefficient comparable in magnitude to n. The first nonzero
+power dominates by a fixed power of n throughout the band.
+
+In the rational case a nonzero coefficient with
+B alpha_j+A beta_j !=0 has magnitude comparable to n.
+A resonant coefficient with B alpha_j+A beta_j=0 is exactly
+beta_j delta_n/B. For chi>0 its nonzero magnitude has exponent
+chi in n; when chi=0 it is at most subpolynomial. The sizes of
+the corresponding terms on a dyadic segment p comparable to
+P=n^x have exponents 1-jx and chi-jx, respectively. Away
+from the listed breakpoints, these exponents are either
+strictly negative for all nonzero terms, or a single
+positive exponent is strictly greatest, separated from the
+others and from zero by a fixed margin on the closed band.
+The margin may depend on the band and sequence. If chi=1
+the crossover values are zero and there is still a unique
+largest exponent among different powers. The comparison
+does not require a particular sign of delta_n.
+
+In the first case F(p)->0 uniformly; the Fourier character
+tends to one. In the second case let the dominant term have
+amplitude T=|c_j|P^(-j), where c_j is its coefficient including
+1/h. For some fixed eta_0>0 we have n^eta_0<<T<<n.
+Every other term is smaller by a fixed power of n. The same
+dominance holds for any prescribed fixed derivative order,
+because the active degrees and derivative orders are fixed.
+The relevant exponential sum over primes is
+
+\[
+ \sum_{P<p\le Y}\log p\ e(F(p)+\theta p)
+             =O(P n^{-\eta_1})                            \tag{22.1}
+\]
+
+uniformly on each dyadic subinterval in the closed band,
+for fixed theta and some eta_1>0.
+
+Here is the verification that the moving, possibly nonleading
+dominant term permits (22.1). The derivative estimate is
+Heath-Brown's Theorem 1 [R2], rechecked on the rendered printed
+page 3 in this continuation. If M>=n^{l/4}, a derivative of
+fixed order k has magnitude comparable to R M^(-k) with
+n^zeta<<R<<n, and 0<zeta fixed, choose a fixed k>8/l. The
+bound (6.7), with sufficiently small fixed epsilon, then
+gives O(M n^(-zeta')) for some zeta'>0. All length exponents
+before substituting the derivative size are positive, so it
+holds on any subinterval of length O(M) by replacing the
+interval length by O(M). Conjugation handles a negative
+dominant derivative. This step never uses the logarithmic
+amplitude regime.
+
+Use the exact Vaughan decomposition (6.10) at cutoff P^(1/3).
+For Type I the inner scales M>=cP^(1/3) and derivative
+amplitude comparable to T give that power saving uniformly.
+The grouped coefficient is at most log t as explained in
+Section 6.3, and partial summation for the inner logarithm
+and the outer harmonic sum cost only logarithmic factors.
+
+For Type II, with inner scales M,W comparable to the
+factor ranges, MW comparable to P and M,W>=cP^(1/3), apply
+Cauchy--Schwarz to the variable with divisor-bounded
+coefficient (its second moment is O(M(log n)^3)).
+Expand pairs v,w in the other variable. Pairs with
+|v-w|<W n^(-eta_0/2) number O(W^2 n^(-eta_0/2)+W);
+bound their inner sums trivially. On the other pairs the
+amplitude of the dominant term of F(vt)-F(wt) is comparable
+to T |v-w|/W>=c n^(eta_0/2). For every fixed inverse power j,
+
+\[
+ |v^{-j}-w^{-j}|\asymp_j |v-w| W^{-j-1}.
+\]
+
+Hence the same dominant term remains separated by a fixed
+power from the other terms, even for close pairs retained
+in the estimate. It is not necessary that it be the smallest
+inverse-power degree. The common allowed inner interval
+satisfies the derivative hypotheses; the linear twists
+have zero derivative of order k. The resulting Type II
+square estimate is bounded by
+
+\[
+ O\big(P^2(\log n)^5
+       (n^{-\eta_0/2}+W^{-1}+n^{-\zeta'})\big).
+\]
+
+Taking square roots, summing at most O((log n)^2) dyadic
+pieces and removing prime powers of exponent >=2 (cost
+O(sqrt(P)(log n)^2)) proves (22.1), after reducing the saving.
+All inner scales exceed n^{l/4} eventually. This uses the
+same classical Vaughan identity and moment bound proved
+in Sections 6.2--6.3, with the altered dominant term
+explicitly checked.
+
+Impose the fixed prime progression by the finite additive
+Fourier expansion of its indicator. The bound (22.1) holds
+for every one of its fixed linear twists. Partial summation
+by 1/p and the O(log n) dyadic pieces show that the normalized
+weighted Fourier coefficient tends to zero in the oscillatory
+case. In the vanishing-phase case, the fixed-progression
+PNT gives the Fourier coefficient (u-l)/phi(d).
+The zero frequency has that same mass.
+
+For irrational r this is the Fourier characterization of
+full Haar measure. For rational r a frequency is in the
+annihilator precisely when each active full-torus pair has
+zero coefficients, and each rational-line pair satisfies
+B alpha_j+A beta_j=0. This is precisely the condition that
+all the phase terms tend to zero. Thus the limit is the
+product of the asserted Haar laws. The Fourier criterion
+follows by trigonometric polynomial approximation to
+continuous functions. Each individual coordinate has uniform
+marginal under either Haar law because A,B are nonzero
+integers. Boundaries of the floor-residue grid have measure
+zero. Continuous upper and lower approximations therefore
+allow the exact residue events, including boundary points
+at finite n. Finally
+floor(n/p^j) mod h = floor(h{n/(hp^j)}), and similarly
+for m, gives the convolution statement. QED.
+
+### 22.2 Extending across a range of power exponents
+
+On any fixed positive range [a,b'] contained in (0,1),
+there are finitely many active digit breakpoints and finitely
+many rational resonance and crossover breakpoints. Remove
+open neighborhoods of total length at most epsilon, keeping
+a finite union of closed subbands. Apply the preceding
+limit on each. By fixed-progression PNT and partial summation,
+the total normalized weight of the removed intervals is
+at most O(epsilon)+o(1), even without a residue restriction.
+Let epsilon decrease to zero after the index limit.
+In this way the bandwise probability lower bounds can be
+integrated on the power coordinate. No quantitative moving
+Fourier dimension or prime short-interval estimate is being
+claimed. Endpoint exponents 1 and a fixed positive lower
+cutoff are approached from the interior in the same way.
+
+## 23. Rational-line residue probabilities
+
+We need lower bounds for the joint event of both valuations
+being zero modulo four. Here h may first be arbitrary.
+
+On the rational line with fixed coprime positive A,B, the
+single digit-pair law is
+
+\[
+ \mu_{A,B}=\operatorname{law}
+  (\lfloor h B t\rfloor\bmod h,\lfloor h A t\rfloor\bmod h),
+  \qquad t\text{ uniform in }[0,1).
+\]
+
+### 23.1 A nonnegative one-digit correlation
+
+Write t=(j+u)/(AB), with j uniform on {0,...,AB-1}
+and u uniform on [0,1), independent. By coprimality,
+j mod A and j mod B are independent. The event of a
+zero first digit residue is (j mod A+u)/A<1/h.
+The analogous condition uses B for the other digit.
+Thus conditional on u the two probabilities are
+nonincreasing functions f_A(u), f_B(u), each having
+mean 1/h. Their product has mean at least the product
+of their means: integrate
+(f_A(u)-f_A(v))(f_B(u)-f_B(v))>=0 over the unit square.
+Consequently
+
+\[
+ \mu_{A,B}(0,0)\ge 1/h^2.                                  \tag{23.1}
+\]
+
+This uses the common starting endpoint of both digit
+intervals. It would not be justified for arbitrary translated
+intervals, or for sums of several digits by this argument alone.
+
+### 23.2 The convolution bound for many digits
+
+Define the homomorphism
+
+\[
+ \phi:(\mathbb Z/h\mathbb Z)^2\longrightarrow\mathbb Z/h\mathbb Z,
+      \qquad (r,s)\longmapsto A r-B s.
+\]
+
+It is surjective since gcd(A,B)=1; its kernel has size h
+and is generated by (B,A). Write instead
+t=(j+u)/(hAB), j uniform on {0,...,hAB-1}. The digit pair
+is (floor(j/A),floor(j/B)) mod h. Increasing j by AB
+adds (B,A), so its law is invariant under this kernel.
+Its image under phi equals j mod B minus j mod A.
+By CRT these residues are independent uniforms on
+{0,...,B-1} and {0,...,A-1}, reduced modulo h.
+
+Let q_A=(A mod h)/A and q_B=(B mod h)/B, with least
+nonnegative remainders, and q=q_A q_B. A uniform integer
+on {0,...,A-1} reduced modulo h has law
+(1-q_A)U_h+q_A nu_A, where U_h is uniform on the residue
+group and nu_A is uniform on the initial remainder
+interval (omit it if the remainder is zero). The analogous
+decomposition holds for B. Taking their difference gives
+(1-q)U_h+q nu for some probability law nu. Its J-fold
+convolution is (1-q^J)U_h+q^J nu^{*J}. Kernel invariance
+is preserved by convolution, so
+
+\[
+ \boxed{\mu_{A,B}^{*J}(0,0)\ge(1-q^J)/h^2.}                 \tag{23.2}
+\]
+
+In particular if either A or B is divisible by h the
+joint law of the summed residues is exactly uniform.
+For A=B=1 the digits on the two sides are equal;
+the summed pair is uniform on the diagonal and its
+zero-pair probability is 1/h. This separate case is
+stronger than the trivial lower bound from (23.2).
+These exact probability calculations concern the
+torus limit, not a statistical independence hypothesis
+for actual prime assignments.
+
+For the boundary ratio A/B=7/5 and h=4, a useful exact
+one-digit improvement is
+
+\[
+ \mu_{7,5}(0,0)=1/16+1/560.                                \tag{23.3}
+\]
+
+Indeed in the first representation above,
+f_7(u)=(1+1_{u<3/4})/7 and
+f_5(u)=(1+1_{u<1/4})/5. Their product has integral
+(1+3/4+1/4+1/4)/35=9/140=1/16+1/560.
+Here q=(3/7)(1/5)=3/35. All constants are symbolic,
+with no numerical experiments.
+
+## 24. A full-valuation divisibility for two exact adjacent splits
+
+Return to two Brown indices n<m, and choose any one of
+their normalized neighbors D_n,D_m. A signed integer
+x is D_n if this is the smaller neighbor and -D_n if it
+is the larger. Thus x(x+1)=N_n and |x|=D_n. Choose y
+similarly at m. Let R=N_m/N_n=m!/n!>1.
+
+The known pair identity (C5.40) is
+
+\[
+ Rx-y=y^2-Rx^2\ne0.
+\]
+
+Nonvanishing follows by substituting y=Rx into
+y(y+1)=R x(x+1), which would give R(R-1)x^2=0.
+If p divides both D_n and D_m, then v_p(x)=e_p(n) and
+v_p(y)=e_p(m)=e_p(n)+v_p(R). Both terms on the right
+are divisible by p^(e_p(n)+e_p(m)), including when
+the valuation increases between indices. Therefore
+
+\[
+ \boxed{\prod_{p\mid\gcd(D_n,D_m)}p^{e_p(n)+e_p(m)}
+               \ \mid\ Rx-y.}                             \tag{24.1}
+\]
+
+This is the full-valuation part of the sharper C5.40
+divisibility, not merely the square of the earlier gcd.
+The direct proof avoids confusion of the two sets of
+factorial powers. Also
+
+\[
+ \log|Rx-y|\le\log R+\tfrac12 L_n+O(1).
+\]
+
+When m/n->r<infinity, Stirling gives
+log R=(r-1)n log n+o(n log n).
+For any prime subset, replacement of e_p(n)log p by
+n log p/p costs O(n) in absolute total error; explicitly
+sum the bound 1+n/[p(p-1)] for Legendre's error, add
+the fixed normalization at 2, and use PNT.
+The same holds at m, with O(m). In particular for common
+prime support P_{n,m},
+
+\[
+ \liminf\frac1{\log n}
+       \sum_{p\in P_{n,m}}\frac{\log p}{p}\ge c_1
+ \quad\Longrightarrow\quad
+ \boxed{(1+r)c_1\le r-1/2.}                                \tag{24.2}
+\]
+
+The assertion holds with c_1 any valid lower limit;
+the normalization on the two indices is kept separately
+before applying (24.1). No counting estimate for unrestricted
+Brown indices is imported.
+
+## 25. JVR.21--22: multiplicative spacing and a support-gap tradeoff
+
+Use only the concrete selector p congruent to 3,5,7 modulo
+8 and e_p not divisible by 4. It has rho=9/16 and b=1/9.
+At each qualifying index n choose one neighbor D_n with
+the stipulated support bound, with no need to orient it
+by parity. Let U_n,V_n be the reference partition at
+X_n=C_* n^b.
+
+### 25.1 The common reference mass
+
+For n<m with ratio tending to r<infinity, every prime
+below n^(b-epsilon) is in both U_n and U_m eventually.
+Every prime congruent to 1 modulo 8 is in both references
+as long as p<=n, since it is unselected. By fixed-progression
+PNT and partial summation, the union of these two sets
+has normalized reciprocal logarithmic weight tending
+from below, as epsilon decreases to zero, to
+
+\[
+ b+(1-b)/4=1/3.
+\]
+
+We can add the disjoint set of primes congruent to 3,5,7
+modulo 8 above n^(b+epsilon) with both e_p(n) and
+e_p(m) zero modulo 4. They are unselected at both indices.
+They have, by Section 22, at least the bandwise
+probability for the zero-zero event multiplied by
+the progression factor 3/4 and integrated over
+the power range from b to 1. This is a lower bound:
+no independence of the two true neighbor assignments
+has been assumed.
+
+If r is irrational, the zero-zero probability is 1/16
+everywhere. If r=1, any band has either uniform pair
+law or uniform diagonal residue law, giving at least
+1/16 as well. If r=A/B>1 is rational, a one-floor
+band x>1/2 has probability at least 1/16 by (23.1);
+on a multi-floor band with J>=2, (23.2) gives at least
+(1-q^2)/16 with q=((A mod 4)/A)((B mod 4)/B).
+A full-torus digit pair gives exactly 1/16 and does
+not weaken the lower bound. The same statements hold
+after passing to a subsequence for chi, and integrating
+the fixed-band bounds as in Section 22.2.
+
+Denote a valid lower bound for common reference support
+weight, divided by log n, by c_ref. We have proved
+
+\[
+ \begin{split}
+ c_{\rm ref}&\ge 3/8 &&(r\text{ irrational or }r=1),\\
+ c_{\rm ref}&\ge 3/8-(7/384)q^2 &&(r=A/B>1).
+ \end{split}                                               \tag{25.1}
+\]
+
+Indeed the base uniform added mass is
+(3/4)(1-b)/16=1/24, and the possible loss is at most
+(3/4)(1/2-b)q^2/16=7q^2/384. This proof does not replace
+joint valuation residues by their marginal laws.
+
+### 25.2 Transfer to actual neighbors
+
+The primes in U_n but not in D_n are precisely the primes
+of the exchanged factor a_n. For a support exponent at
+most s_n tending in upper limit to s>=b, (21.1) gives
+log a_n/L_n<=rho(s-b)+o(1). Hence these removed primes
+have total reciprocal logarithmic weight at most
+(rho(s-b)+o(1))log n. This follows by the uniform weight
+replacement just before (24.2). For m the same assertion
+uses log m/log n->1 at finite ratio. If the corresponding
+upper exponent at m is s', a valid lower bound for the
+common actual mass in (24.2) is therefore
+
+\[
+ c_1=c_{\rm ref}-\rho(s+s'-2b).                            \tag{25.2}
+\]
+
+Only the moved-out products are subtracted; the moved-in
+products do not destroy common reference primes.
+
+In particular when both support exponents are b+o(1),
+all reference support lost by either neighbor is o(log n)
+in this measure. This is stronger than needed for fixed
+multiplicative excess C, and applies even if the excess
+over K_n grows subpolynomially.
+
+### 25.3 The 7/5 multiplicative gap theorem
+
+Suppose a sequence of pairs n<m of Brown indices tending
+to infinity has both selected support exponents b+o(1).
+Then
+
+\[
+ \boxed{\liminf m/n\ge7/5.}                                \tag{25.3}
+\]
+
+Proof: if this fails, take a subsequence with m/n->r
+in [1,7/5). The actual common mass satisfies (25.1)
+with no loss in (25.2). If r=1 or irrational, (24.2)
+requires (1+r)3/8<=r-1/2, hence r>=7/5, contradiction.
+
+Otherwise write r=A/B>1 in lowest terms. B=1 or 2
+is impossible for 1<r<7/5. For B=3 necessarily A=4,
+so q=0 and again the bound is 3/8. For B>=4 use
+
+\[
+ q\le9/(AB)\le9/B^2,\qquad
+ (7/384)q^2\le189/(128 B^4).
+\]
+
+On the other hand the required common mass upper bound
+from (24.2) differs from 3/8 by
+
+\[
+ \frac38-\frac{r-1/2}{1+r}
+ =\frac{7B-5A}{8(A+B)}
+ >\frac5{96B}.
+\]
+
+The numerator is a positive integer and A/B<7/5.
+For B>=4, B^3>=64>567/20, so
+189/(128B^4)<5/(96B). The lower bound in (25.1)
+still strictly exceeds the permissible upper bound.
+This gives the contradiction in the rational case.
+The elementary comparisons include all rational ratios
+below 7/5, however large their fixed denominators.
+QED.
+
+An immediate corollary is a restricted counting law.
+Fix a function xi(n)->0 and count indices for which
+some neighbor satisfies k_S(D)<=n^(b+xi(n)).
+For every fixed 0<eta<2/5, sufficiently late pairs have
+m/n>=7/5-eta by the compactness argument above.
+Ordering those indices and multiplying successive ratios
+gives
+
+\[
+ \boxed{\limsup_{Y\to\infty}
+       \frac{\#\{\text{qualifying Brown }n\le Y\}}{\log Y}
+                       \le\frac1{\log(7/5)}.}               \tag{25.4}
+\]
+
+The same bound holds for every fixed multiplicative
+excess k_S(D)<=C K_n. To see inclusion, take a fixed
+xi tending to zero large enough to absorb the fixed
+constant and logarithmic factor. If C<1 there are
+eventually no such indices by JVR.7. No uniform onset
+in C or xi is asserted. This is a genuine improved
+upper order for this specified subclass only, not for
+all Brown indices.
+
+### 25.4 The boundary ratio cannot be approached at a power-saving rate
+
+Suppose both exponents are b+o(1) and m/n->7/5.
+Then necessarily
+
+\[
+ \boxed{\frac{\log(1+|5m-7n|)}{\log n}\longrightarrow 1.}   \tag{25.5}
+\]
+
+Otherwise pass to a subsequence with the limit chi<1.
+On a subband with power x<chi, the first digit pair is
+full torus, so the summed residue probability is exactly
+1/16. For x>chi all pairs are rational-line pairs.
+
+If chi>1/2, all multi-floor bands are thus uniform and
+the one-floor range x>chi has positive length 1-chi,
+where (23.3) strictly increases the zero-zero mass above
+1/16. This makes c_ref>3/8, contradicting (24.2)
+at r=7/5. If chi<=1/2, the whole one-floor range
+of length 1/2 gives the gain 1/560 in probability.
+The possible multi-floor loss is bounded by
+(7/384)(3/35)^2=3/22400 in normalized common mass;
+the one-floor gain in common mass is
+(3/4)(1/2)(1/560)=3/4480.
+Their difference is 3/5600>0. Again c_ref>3/8.
+Equality at a breakpoint is immaterial by the omitted
+neighborhood argument. This proves (25.5). It does not
+rule out convergence to 7/5 at discrepancy n^(1-o(1)),
+nor establish a larger fixed gap constant.
+
+### 25.5 Larger polynomial support and the small-gap tradeoff
+
+For n<m with m/n->1, pass to a subsequence on which
+
+\[
+ \chi=\lim\frac{\log(1+m-n)}{\log n}\in[0,1]
+\]
+
+exists. Now A=B=1. For x<chi the first digit pair
+is full torus and the summed residue pair is uniform;
+for x>chi all digit pairs are diagonal and the summed
+residues coincide uniformly. The integrated common
+reference mass is at least
+
+\[
+ c_{\rm ref}=\frac38+\frac9{64}
+                  (1-\max(\chi,1/9)).                     \tag{25.6}
+\]
+
+This follows from the base 1/3, plus the class factor
+3/4 times probability 1/16 on the part of (b,1)
+below chi and probability 1/4 above chi. The term
+b=1/9 accounts for the prefix already counted.
+
+Let the two upper support exponents be s,s' in [b,1].
+Inserting (25.6) and (25.2) in (24.2), with r=1,
+proves the tradeoff
+
+\[
+ \boxed{\frac{s+s'}2\ge
+   \frac29+\frac{1-\max(\chi,1/9)}8.}                       \tag{25.7}
+\]
+
+For example if both neighbors have support at most
+n^(s+o(1)) at their respective indices, with s<2/9,
+there cannot be pairs with m/n->1. Thus for each
+fixed s<2/9 and each prescribed vanishing exponent
+error, the restricted count is O(log Y), by the same
+compactness and multiplicative packing argument.
+For 2/9<=s<1/3, (25.7) excludes chi<=1/9 and
+requires chi>=25/9-8s. Equivalently, for any fixed
+epsilon>0, sufficiently late pairs in this specified
+class satisfy
+
+\[
+ m-n\ge n^{25/9-8s-\epsilon}.
+\]
+
+If this failed, select a sequence violating it.
+The exponent on the right is at most one and below
+one after subtracting epsilon; hence m/n->1 and
+a subsequence for chi contradicts (25.7).
+For epsilon large enough that the exponent is nonpositive,
+the inequality is automatic. At s=1/3 the argument
+does not give a positive polynomial gap restriction
+because the plateau max(chi,1/9) permits small chi.
+These are exact implications about the joint low-support
+class, not improvements to the best general Brown
+count for unrestricted indices.
+
+## 26. Final self-audit, dependencies and handoff
+
+The final mathematical direction can be summarized by the
+following three successive levels of information:
+
+1. **Capacity and sharpness.** JVR.1--9 characterize which
+   simultaneous support exponents are possible under
+   logarithmic balance and give the exact selector-dependent
+   leading constant. JVR.10--11 quantify how close a
+   near-minimal allocation is to the reference partition.
+   JVR.15--16 show that a substantial growing family of
+   low-precision congruences cannot improve that relaxation.
+2. **Single-index exact gates.** JVR.12, JVR.17 and JVR.19
+   use exact adjacency to reconstruct at most one correction.
+   In the fixed-excess regime a fixed prime prefix suffices
+   even with erasures of entire blocks. At polynomial support
+   exponents the full reference modulus and real ratio
+   extend the scope to s<1/3 and s<5/9 for the concrete
+   selector. The uniquely possible correction must satisfy
+   the full unitary conditions and the exact equation.
+3. **Recurrence restriction.** JVR.20 proves the moving
+   joint residue input; JVR.21--22 combine it with the
+   complete two-index valuation divisibility to show a
+   7/5 multiplicative gap for asymptotically minimum
+   support exponents and stronger sparse-support counting
+   and gap constraints than balance alone can establish.
+
+### 26.1 Challenges checked
+
+- The rational reconstruction in Section 20 does not assume
+  invertibility of a modulo the prefix. A prime block moved
+  out of U is charged to g=gcd(M,a); the remaining congruence
+  is exact. The finite determinant bound counts both signs.
+  The final equation cannot be replaced by the erased
+  prefix congruence. Continued fractions serve to identify
+  the one possible direction; they do not prove it absent.
+- For the exponent envelope in (21.1), the tail cutoff is
+  chosen at s+delta with delta fixed before n increases.
+  The endpoint s=1 uses the full reference tail, so the
+  proof does not apply a sublinear estimate beyond its
+  range. All gates have strict height inequalities.
+- The real target is sqrt(N)/U. It therefore does not
+  constitute a numerically independent square test or
+  prove any complexity improvement. No search was run.
+- The two-index analytic proof never treats a nearly
+  resonant Fourier coefficient as comparable to n.
+  Its actual power exponent chi is retained. A dominant
+  reciprocal power may have a higher degree than a
+  nonleading term; the Type II difference bound shows
+  why this dominance survives. Small, vanishing amplitudes
+  contribute character value one rather than cancellation.
+- The law on a rational line has uniform coordinate
+  marginals, so floor-grid boundaries have Haar measure
+  zero. The number of floors is fixed on each retained
+  closed band. Removed bands are paid for before letting
+  their total length go to zero. No approximation of
+  valuations inside their residue classes was used.
+- A one-digit correlation lower bound does not automatically
+  extend to multiple digits. Section 23.2 uses the quotient
+  by the cyclic kernel and its convolution mixture to
+  bound all J. The special r=1 diagonal case is explicit.
+- The spacing theorem keeps the later valuation at the
+  later index. Replacing (24.1) by just a gcd square would
+  lose the factor 1+r in (24.2). Reference disagreement
+  losses are charged on both indices with their respective
+  weights; no near-equality of the two actual neighbors
+  across different indices is assumed.
+- Irrational and rational limit ratios are both considered;
+  the rational denominators in (25.3) need not be bounded
+  in advance. A convergent subsequence has a fixed ratio,
+  and the proof treats that ratio. The compactness argument
+  gives eventual multiplicative separation without claiming
+  any explicit numerical onset. At the equality ratio 7/5,
+  the distinct case chi=1 is not rejected.
+- The new counting laws concern only explicitly specified
+  support envelopes, not all Brown indices. They are
+  compatible with infinitely many qualifying indices at
+  exponential spacing, and with an isolated fourth index.
+  No independent new reviewer or formal checker has been
+  used. A careful human or separate-model referee should
+  first audit the moving-phase estimates of Section 22
+  and the earlier secondary-tail theorem JVR.6.
+
+### 26.2 First remaining pointwise gap
+
+For the concrete selector, let U,V be the actual reference
+products and let M be a fixed prime prefix with W(P)
+sufficiently large relative to the prescribed support
+excess. We still have no uniform lower bound for the
+height of the actual small lattice direction
+t congruent to (V mod M) q modulo M, or proof that its
+reconstructed unitary correction fails (20.1).
+In particular, a very large continued-fraction partial
+quotient of (V mod M)/M has not been excluded by
+any of the proven distribution results. They govern
+prime counts and logarithmic weights, not the residue
+of the multiplicative prime product at the full prefix
+precision. Neither uniqueness nor the new pair separation
+implies absence.
+
+A concrete remaining lemma, sufficient for a strict
+improvement over the minimum-support constant but not
+the full classification, is:
+
+> Fix the concrete selector (9.1). Prove that there are
+> a fixed prefix P and h_0>0 such that, for every sufficiently
+> large n, no positive coprime unitary divisors a|U, z|V
+> with max(log a,log z)<h_0 n satisfy
+> (M/g)|(Va +/- z) for g=gcd(M,a).
+
+One can instead try to prove a suitable bound on the
+maximum partial quotient of (V mod M)/M using (20.4),
+or use the final exact equation for the unique possible
+small ratio. These targets are open, not deductions.
+The first target would force positive exchange height
+and then, by JVR.10, a positive support excess; the
+already larger odd-side lower bound in JVR.7 covers
+the opposite allocation if applicable. A solution with
+much more diffuse support can escape all these gates.
+The general problem therefore still requires a new
+pointwise argument that covers such allocations as well.
+
+### 26.3 Evidence and sources for the final continuation
+
+Earlier source roles and hypotheses in Section 12 and
+Section 18 are unchanged. The only additional named
+external input is the classical continued-fraction
+criterion below. Heath-Brown's Theorem 1 was reopened
+and the rendered statement on printed page 3 inspected
+during this continuation. Its proof is not reproduced.
+The fixed-progression PNT is the same R3 input already
+stated in (6.5); only fixed moduli are used in all new
+analytic applications. The finite group, residue
+probability, lattice determinant and exact pair
+divisibility arguments are proved here directly.
+
+**R9.** Frits Beukers, *Elementary Number Theory*,
+Utrecht University, fall semester 2013 course notes,
+Theorem 8.1.5 (Legendre), printed p.84, chapter 8.
+[Author-hosted PDF](https://webspace.science.uu.nl/~beuke106/getaltheorie/getalscript.pdf#page=88).
+The rendered page was inspected. The theorem identifies
+a reduced fraction as a convergent under the strict
+error bound 1/(2q^2); no stronger approximation result
+is imported. The next-partial-quotient bound in (20.3)
+uses the elementary continued-fraction determinant identity.
+
+**R10.** Prior project pair and analytic comparisons:
+[C5.40 at the current main snapshot](https://github.com/glorpware/brocard-problem/blob/b8e880e8832e69f9c555d469284b6b92043a58f6/branches/C-brown-index-count-r3.md)
+includes the full valuation increase refinements; the
+present application rederives (24.1) from the exact
+quadratic identity.
+[C10.19--20](https://github.com/glorpware/brocard-problem/blob/9b2b124fcd5fcdcc7af88a0dc6f130a3d281b333/branches/C-moving-valuation-signs.md)
+uses competing reciprocal-power phases for moving parity
+correlations and is related analytic background. The
+mod-four rational-line limit and its use with the
+near-minimal selector reference are the present direction.
+No mathematical priority over the literature is asserted.
+
+**Handoff:** JVR.1--22 are internal labels, with the new
+deductions remaining pending independent review. All
+proofs, hypotheses, limitations, and the first missing
+pointwise lemma are in this one manuscript. No shared
+claim status, index or other file has been changed.
+The reserved branch's mathematical exploration is
+finalized, without a proof of the classification.
+The remote tip and exact one-file change are verified
+after the final commit. Main is not merged, rebased or
+modified by this conversation.
