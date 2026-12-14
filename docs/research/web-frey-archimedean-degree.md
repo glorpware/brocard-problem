@@ -772,6 +772,8 @@ The initial reservation was committed immediately after creating this branch fro
 
 Separate AI reviews checked the primitive periods, both signs of the model, the factor from the minimal differential, the exact Petersson normalization, nonoptimal Manin integrality, squarefree bad-prime cancellation, the symmetric-square conductor at $2$, the degree-$163$ isogeny argument, and the logical distinction between a lower bound and an exclusion. The author-hosted Watkins revision was checked separately from the earlier arXiv version. All numerical coefficients displayed here were obtained by symbolic algebra or quoted from a specified theorem; no value was obtained by an experiment.
 
+A final review fetched the completed manuscript at [b414182c9cb1c928aa296e7cd2ba1ed4a93820fe](https://github.com/glorpware/brocard-problem/commit/b414182c9cb1c928aa296e7cd2ba1ed4a93820fe). Separate reviewers checked Sections 1–2 and 5, and Sections 3–4 and 6–7, against the actual committed text. They reported no necessary mathematical or scope corrections. A remote comparison against the recorded base confirmed that only this manuscript was changed; its fetched contents agreed with the submitted text. This closeout adds only the review record and leaves all mathematical statements unchanged.
+
 The reviewers identified two presentation risks that are resolved in the text: an upper estimate must concern the minimum degree, and the stronger Watkins constant must be attributed to its later author-hosted file. Mathematical peer review remains outstanding. The shared registry and indexes were left untouched for the integrator.
 
 ## 9. Verified references and exact uses
