@@ -54,11 +54,15 @@ For V1.42–43 see also [Period and support, §3](../docs/research/2026-12-12-pe
 
 **Proof idea:** For a root $x+y\sqrt d$, $x$ is odd and $x^2-1=dy^2$, $F=\Phi(x)$. Every prime of $x$ is absent from $d$, occurs to half its factorial valuation and sees $-d$ as a nonzero square. Hence $x\mid K(d)$. At $p$, $(-d/p)=1$ precisely when $p\equiv(d/p)\bmod4$. Finally $K(d)^2\le F/W_d$ so the strict test $\Phi(K(d))<F$ includes the older $W_d^2>4F$.
 
+**Lean:** [`Brocard.Orders.local_capacity`](../lean/Brocard/V/LocalCapacity.lean) Includes the controlled-pair formula and the comparison with the global capacity.
+
 ### V1.38 Uniform primitivity test in all even radicands
 
 **Plain statement:** Let $P$ multiply the odd-prime blocks of odd valuation, $Q$ the largest such block or one, $B=2^{e_2}P/Q$ and $V$ the global odd eligibility product. If $B^3>F$ and $\Phi(V)<F$, a Brown $U$ generates every $E_d$ with $d$ even and $F/d$ an integer square.
 
 **Proof idea:** One has $K(d)\le V$ so V1.37 rules out squares. At an odd prime power step of prime degree $q$ from $x+y\sqrt d$, every block of $d$ other than the one at $q$ divides $A=dy^2$. Thus $A\ge B$ and the coefficient multiplier exceeds $A^{(q-1)/2}$, giving $F>A^q$. For at most $j$ deletions from the support of $C$, (11) gives the exact worst cases. For odd powers remove the $j$ largest optional blocks, then the greater of the next and $Q$. For squares remove the $j$ largest eligible ones.
+
+**Lean:** [`Brocard.Orders.even_primitivity`](../lean/Brocard/V/EvenPrimitivity.lean) The proof also allows equality in the lower bound on the cube of the residual mass.
 
 ### V1.39 All four residual controlled pairs satisfy the square exclusion
 
@@ -86,8 +90,12 @@ For V1.42–43 see also [Period and support, §3](../docs/research/2026-12-12-pe
 
 **Proof idea:** Here $B_3=99$. The valuation of $B_i-B_j$ at three is zero for distinct residues of $i,j$ modulo three and gains one digit over $i-j$ for equal residues. At two it agrees exactly. For $9\mid N$ equality of outputs is equality of inputs modulo $\operatorname{lcm}(N,2)/3$. Exponents $3,1,-1$ give the three indicated residues and counting finishes.
 
+**Lean:** [`Brocard.Orders.four_fibers`](../lean/Brocard/V/FourFibers.lean) characterizes the image and computes the size of each fiber at four.
+
 ### V1.43 The smallest ratio in the nested coefficient construction
 
 **Plain statement:** For the bottom generator of V1.31 with $n\ge4$, $(B,F)=1$, take a positive $n$-smooth multiple $N$ of $F$. Put $\Delta=N$ except at $n=4$, $9\mid N$ when $\Delta=N/3$. For $B_a\equiv1\bmod N$ the larger $B_b\equiv1\bmod N$ divisible by $B_a$ have exactly the ratios $b/a\in1+\Delta\mathbb Z_{>0}$.
 
 **Proof idea:** Reducing $B_{ka+r}$ modulo $B_a$ gives $A_a^kB_r$ with invertible $A_a$ and strictly smaller positive $B_r$ for $0<r<a$. Hence coefficient divisibility is equivalent to exponent divisibility. By A6.65, $a$ is prime to $N$. Apply the exact odd fibers to $b=ca$. Even the least ratio $1+\Delta$ works in the tower of V1.32 because for each proper quotient and $j/i_s\ge3$ one has $B_j/B_{i_s}\ge3(1+FB_{i_s}^2)>B_{i_s}L$.
+
+**Lean:** [`Brocard.Orders.least_dilation_ratio`](../lean/Brocard/V/LeastDilationRatio.lean) proves minimality, including the exceptional factor of three for nine dividing the modulus at four.

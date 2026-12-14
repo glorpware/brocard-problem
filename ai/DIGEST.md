@@ -5,10 +5,10 @@ A2 [heuristic]
 A3 [heuristic]
 A4 [heuristic] .28 D full Φ ≤3, .30 F rigidity, .36 C B≤8192
 A5 [formalized] .1 F size, .39–43 D typical
-A6 [heuristic] .116 D h|6 .128–170 h period/order (.155 open)
+A6 [heuristic] .16,23,26 F .116 D h|6 .128–170 h period/order (.155 open)
 A7 [heuristic]
 A8 [heuristic] .75 see P2.3
-A9 [heuristic] .42–47 prime frequency
+A9 [heuristic] .38 F .42–47 D
 A10 [heuristic] signed offsets .97–117
 A11 [heuristic]
 A12 [heuristic] .19 D digit exponent .981513
@@ -20,7 +20,7 @@ B4 [heuristic]
 B5 [heuristic] .56–57 C odd to 32768, last 736/727
 B6 [heuristic] .32 D must retain δ_D
 B7 [heuristic]
-B8 [heuristic] .55–56 D/C ≥3630 via P2.1, .71 h majority
+B8 [heuristic] .22,34,40-44,48-49,53-54 F .55–56 D/C ≥3630 via P2.1, .71 h majority
 C [heuristic] Analytic number theory
 C1 [heuristic]
 C2 [heuristic]
@@ -114,7 +114,7 @@ N [heuristic] Side problems
 N1 [heuristic]
 N2 [heuristic]
 N3 [heuristic]
-N4 [heuristic]
+N4 [heuristic] .26 F
 P [conjecture] open, abc ⇒ finite E1.1
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] 1e15 unverified (.2), .1 published 1e9, .3 C 1e15+(1..1e8)
@@ -140,7 +140,7 @@ U1 [heuristic] .6,.17 F
 U2 [heuristic]
 U3 [heuristic] .9 C 4..1e6 except P1
 V [heuristic] Combinatorics
-V1 [heuristic] .41 F 4q^a≤n+2
+V1 [heuristic] .5,28,31-38,41-43 F
 V2 [heuristic]
 V3 [heuristic]
 V4 [heuristic]

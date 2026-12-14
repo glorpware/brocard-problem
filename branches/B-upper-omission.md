@@ -22,11 +22,15 @@ separately labelled throughout.
 
 **Proof idea:** The middle factor is coprime to both outer factors. Their gcd divides two. Thus each odd prime occurs at exactly one label, with the exponent doubled in the middle. At odd $t$ one outer factor is divisible by four and the other exactly by two. Conversely the labelled products give a solution precisely when they are the three required consecutive integers.
 
+**Lean:** [`Brocard.Upper.three_labels`](../lean/Brocard/Modular/UpperLabels.lean) proves the complete allocation and the two exact dyadic possibilities. The same module derives the quartic from an upper square.
+
 ### B8.41 All local branches and the limitation of free internal choices
 
 **Plain statement:** At odd $p\mid F$ both outer roots lift uniquely. Exactly two central roots exist when $p$ is eligible and none otherwise. At 2 odd roots exist exactly when $E\ge5$. Even roots require and suffice to have $E=2+2h$, $h\ge1$, with $U_2\equiv3\bmod8$ at $h=1$ or $7\bmod8$ at $h>1$.
 
 **Proof idea:** At odd primes the two outer derivatives are units. In the central case divide by the exact even prime power and lift two simple roots. At two the substitution $t=1+4u$ gives a simple equation after division by 32. For $t=2^h z$ first solve for $z^2$ and use the square-unit condition. CRT realizes any finite internal precision on admissible branches by infinitely many integers. In particular every factorial from eight permits all outer choices at odd primes with odd parity at two.
+
+**Lean:** [`Brocard.Upper.local_roots`](../lean/Brocard/Modular/QuarticLocalRoots.lean) classifies the roots in the rings of p-adic integers. `odd_depths` gives the valuations. `arbitrary_truncations` and `unbounded_outer` prove the finite-precision limitation.
 
 ### B8.42 The omitted integer is a determined endpoint
 
@@ -34,17 +38,29 @@ separately labelled throughout.
 
 **Proof idea:** Whole half-blocks imply $t\mid C$ and the omitted blocks give $d$ prime to $t$. Substitution gives $C^2=Ad^4+d^2$ strictly between $Ad^4$ and $A(d+1)^4$. Conversely $D^2\mid C^2$ supplies $t=C/D$ with $t^2=AD^2+1$. The oddness preserves the dyadic mode. For example $F=1560000,C=100$ reconstructs odd $t=25$ from even $D=4$ despite the even input capacity.
 
+**Lean:** [`Brocard.Upper.omitted_endpoint`](../lean/Brocard/Modular/OmittedEndpoint.lean) uses `endpoint_max` to identify the maximum over the entire unbounded set. `full_omission` gives the unitary divisor and `recover` supplies the converse.
+
 ### B8.43 Labelled and extended dyadic precision for the omitted integer
 
 **Plain statement:** For even $t$ set $M=2^{2h}$. Then $D^2\equiv -V^2/(U_2-M)\bmod16M$. For odd $t$ put $H=2^{E-3}$. Then $D\equiv H\pm C\bmod2H$ and $D^2\equiv C^2-A\bmod2^{E+2}$.
 
 **Proof idea:** At $t=2^hz$, the odd fourth power of $z$ is one modulo sixteen. Thus $U_2-M\equiv-z^2\bmod16M$ and $V=zD$. At odd $t$ the valuation $E-3$ is exact on one of $C-D,C+D$, giving the two labels. Since $v_2(A)=E-2$, reducing $AD^4=C^2-D^2$ gives the last congruence. At $F=2397600,C=45$ the labels allow one but the stronger condition excludes it.
 
+**Lean:** [`Brocard.Upper.dyadic_precision`](../lean/Brocard/Modular/DyadicOmission.lean) writes the two signed substitutions as natural-number congruences and proves the required dyadic denominator is a unit.
+
 ### B8.44 Selection and recovery from one forced odd prime
 
 **Plain statement:** For each odd selected $p\mid t$ one has $D^2\equiv-A^{-1}-C^2\bmod p^{2e_p}$. A block $p^{e_p/2}>D$ in $V$ forces selection, and the residue of $-A^{-1}\bmod p^{e_p}$ must already equal $D^2$ as an integer.
 
 **Proof idea:** Set $X=D^2$ in $AX^2+X-C^2=0$. The unit root modulo $p$ has derivative $-1$ and lifts uniquely. Substitution of $-A^{-1}-C^2$ leaves $AC^4$, divisible by $p^{2e_p}$. The first precision follows by reduction. Unitary selection prevents partial omission of a block larger than $D$. For $F=11145600,C=45$ the first precision at three passes and the second fails.
+
+**Higher precision.** Let $Y=t^2$ and $N=AC^2$. Then $Y^2-Y=N$ and $Y=1+AD^2$. The integer recurrence $b_0=0$, $b_{j+1}=b_j^2-N$ uses only the capacity data. For $j\ge0$ its errors satisfy
+$$
+Y-b_{j+1}=Y^{j+2}w_j,\qquad w_j\equiv2^j\pmod Y.
+$$
+Indeed $w_0=1$. Factoring the next difference of squares gives $w_{j+1}=w_j(2-Y^{j+1}w_j)$. At each odd $p\mid t$ the error therefore has **exact** valuation $(j+2)e_p$. Substituting $b_1=-AC^2$ gives the second precision above. The extra digits still require a reason why a prime belongs to the central factor.
+
+**Lean:** [`Brocard.Upper.forced_omission`](../lean/Brocard/Modular/ForcedOmission.lean) also proves exact valuations for both congruences and for the error of an integer recurrence at every precision in `higher_precision`.
 
 ### B8.45 Two parity modes and the twelve capacity survivors
 

@@ -177,7 +177,7 @@ questions. **No human review is recorded.** Lean checks the formal statements.
 Whether each English translation captures its theorem requires a separate
 check. See [claim statuses](#claim-statuses) for the other evidence standards.
 
-The registry contains **2,447 claims**, including 437 formalized claims, 950 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 439 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
+The registry contains **2,447 claims**, including 462 formalized claims, 930 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 464 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
 
 [Source and replay guide](docs/research/consolidation.md) ·
 [Formalization notebook](docs/research/lean-ideas.md).

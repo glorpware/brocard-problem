@@ -686,14 +686,13 @@ the new contribution is a reproducible residual CRT predicate, with two methods
 and an explicit uniqueness condition. A full checkout/project check and an
 independent hostile-referee review were not available.
 
-### B8.22 The two-adic upper-block check and n=6 (heuristic)
+### B8.22 The two-adic upper-block check and n=6
 
 Plain statement: in a doubled solution with t even, write e=v_2(N).
 Then e=2v_2(t) is even and positive; N/2^e ≡ 2^e−1 mod 8.
 If t is odd, e≥3. Applying the check to the two B8.21 survivors leaves n=7,
-where t=6. This is a finite consequence of the computed filter and the written
-necessary-condition proofs, not a Lean-checked theorem or a new search bound
-for the unrestricted conjecture.
+where t=6. The larger search that supplies these two indices is a separate
+finite computation. The unrestricted conjecture remains open.
 
 Proof idea: cancel the full 2-power from t², and use that every odd square is
 1 mod 8. For t odd, t²−1 is divisible by 8.
@@ -703,8 +702,10 @@ N/2^e=u²(2^e u²−1)≡2^e−1 mod 8. If t is odd then t²≡1 mod 8, giving e
 In particular the required odd unit is 3 mod 8 for e=2, and 7 mod 8 for e≥4.
 At n=6, N=180=2²·3²·5, e=2. Odd t is impossible; even t requires N/4≡3
 mod 8, but 45≡5. At n=7, N=1260=6²(6²−1), so t=6 gives m=71.
-No independent review or Lean build for this deduction. The 2-adic test is
-documented separately; the script stops at the two CRT survivors.
+The script stops at the two CRT survivors. The written proof has had no
+independent review.
+
+**Lean:** [`Brocard.Upper.upper_dyadic_check`](../lean/Brocard/Modular/UpperDyadicCheck.lean) The test is checked on the supplied pair from B8.21. Its search remains a separate computation.
 
 ### B8.23 Joint fixed-modulus valuation mass (derived)
 
