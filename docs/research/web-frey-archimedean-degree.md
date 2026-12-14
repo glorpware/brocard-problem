@@ -9,11 +9,11 @@
 - Initial reservation: [f234642f6ab7e68d83513cdf50e2f61e070191b4](https://github.com/glorpware/brocard-problem/commit/f234642f6ab7e68d83513cdf50e2f61e070191b4).
 - Owned file: docs/research/web-frey-archimedean-degree.md only.
 - Primary question: new direction, **archimedean periods and modular-degree cost**.
-- Evidence status: **written AI mathematical arguments, pending independent human review**. Parallel AI proof audits and source checks do not change that status. The labels AD1–AD9 below are local to this manuscript, not entries in the shared claims database.
+- Evidence status: **written AI mathematical arguments, pending independent human review**. Parallel AI proof audits and source checks do not change that status. The labels AD1–AD14 below are local to this manuscript, not entries in the shared claims database.
 
 The reserved question was to determine the period-lattice area of the semistable factorial Frey curve, deduce a modular-degree lower bound, and identify the missing upper bound needed for an exclusion. The original provisional lower bound used only the first Fourier coefficient. The completed argument retains that elementary result and strengthens it using established symmetric-square bounds. The related question of height change under a fixed-degree isogeny is also within the original reservation.
 
-The results are unconditional consequences of a hypothetical solution. Neither ordinary abc, GRH, BSD, the announced standing hypotheses, nor a conjectural Manin-constant assertion is used. Modularity and the other external theorems actually used are specified below.
+AD1–AD12 are unconditional consequences of a hypothetical solution. Neither ordinary abc, BSD, the announced standing hypotheses, nor a conjectural Manin-constant assertion is used. AD13–AD14 additionally assume GRH for the individual symmetric-square L-function, stated explicitly in Section 13. Modularity and the other external theorems actually used are specified below.
 
 **Outcome.** For the least degree $\delta(E_A)$ of a nonconstant morphism over $\mathbb Q$ from the modular curve of the exact conductor to the signed Frey curve, we prove the necessary growth law
 
@@ -32,9 +32,23 @@ $$
 \tag{S2}
 $$
 
-We also give an explicit lower bound with all constants, an exact period formula, and the exact height change for the first degree-two quotient. These are structural necessities. **They do not prove that another Brown index is impossible, provide a new numerical exclusion range, or settle the conjecture.** The first unresolved step is a sufficiently small, independently proved upper bound for the minimum degree.
+The completed continuation strengthens the unconditional lower bound to
 
-The model and finite conductor are existing E3.2 results; they are reproduced for completeness, not claimed anew. The general connection between periods, modular degree and height is classical, as explained by Pasten [P, Section 3]. The contribution here is its precise factorial specialization, explicit normalization and bounds, the resulting growth law, and the separation of that law from the missing obstruction.
+$
+\boxed{
+\delta(E_A)\ge
+\left(\frac{e^{\gamma-4/99}}{2376}+o(1)\right)
+\frac{P_n\sqrt{n!}}{n^2},
+}
+\tag{S3}
+$
+
+where $\gamma$ is Euler's constant. The proof retains the forced coefficients at every integer supported on primes through $n$. It also gives a finite, explicit prime-product bound in AD11. Under the separate symmetric-square GRH hypothesis, AD14 proves
+$\zeta(2)/2+o(1)\le L(1,\operatorname{Sym}^2 f)\le8\zeta(2)+o(1)$ and improves the error in (S1) to $O(1)$.
+
+All asymptotic inequalities are uniform necessary statements about hypothetical solutions; their precise quantifiers are given below. We also give an exact period formula and the exact height change for the first degree-two quotient. These are structural necessities. **They do not prove that another Brown index is impossible, provide a new numerical exclusion range, or settle the conjecture.** The first unresolved step is a sufficiently small, independently proved upper bound for the minimum degree.
+
+The model and finite conductor are existing E3.2 results; they are reproduced for completeness, not claimed anew. The general connection between periods, modular degree and height is classical, as explained by Pasten [P, Section 3]. The contribution here is its precise factorial specialization, explicit normalization and bounds, the resulting growth law, the refinement using forced bad-prime coefficients, and the separation of those necessities from the missing obstruction. The analytic refinements specialize the methods of Watkins [W] and Lumley [LM]; no priority claim for a general L-function method is made.
 
 ## 1. Model, conductor and differential
 
@@ -359,6 +373,8 @@ The earlier arXiv version of [W] has $0.033$ in place of $0.057$. Equation (29) 
 ## 4. Necessary modular-degree growth
 
 ### AD5. Explicit lower bound for every parametrization
+
+The continuation in AD11–AD12 strengthens this valid initial bound.
 
 Under (1)–(3), every rational parametrization (19) satisfies
 
@@ -772,7 +788,7 @@ The initial reservation was committed immediately after creating this branch fro
 
 Separate AI reviews checked the primitive periods, both signs of the model, the factor from the minimal differential, the exact Petersson normalization, nonoptimal Manin integrality, squarefree bad-prime cancellation, the symmetric-square conductor at $2$, the degree-$163$ isogeny argument, and the logical distinction between a lower bound and an exclusion. The author-hosted Watkins revision was checked separately from the earlier arXiv version. All numerical coefficients displayed here were obtained by symbolic algebra or quoted from a specified theorem; no value was obtained by an experiment.
 
-A final review fetched the completed manuscript at [b414182c9cb1c928aa296e7cd2ba1ed4a93820fe](https://github.com/glorpware/brocard-problem/commit/b414182c9cb1c928aa296e7cd2ba1ed4a93820fe). Separate reviewers checked Sections 1–2 and 5, and Sections 3–4 and 6–7, against the actual committed text. They reported no necessary mathematical or scope corrections. A remote comparison against the recorded base confirmed that only this manuscript was changed; its fetched contents agreed with the submitted text. This closeout adds only the review record and leaves all mathematical statements unchanged.
+A final review fetched the completed manuscript at [b414182c9cb1c928aa296e7cd2ba1ed4a93820fe](https://github.com/glorpware/brocard-problem/commit/b414182c9cb1c928aa296e7cd2ba1ed4a93820fe). Separate reviewers checked Sections 1–2 and 5, and Sections 3–4 and 6–7, against the actual committed text. They reported no necessary mathematical or scope corrections. A remote comparison against the recorded base confirmed that only this manuscript was changed; its fetched contents agreed with the submitted text. That initial closeout added only the review record and left the mathematical statements unchanged. Sections 10–15 record the subsequent continuation.
 
 The reviewers identified two presentation risks that are resolved in the text: an upper estimate must concern the minimum degree, and the stronger Watkins constant must be attributed to its later author-hosted file. Mathematical peer review remains outstanding. The shared registry and indexes were left untouched for the integrator.
 
@@ -790,9 +806,9 @@ The reviewers identified two presentation risks that are resolved in the text: a
 
 **[KS] Timo Keller and Michael Stoll.** *Complete verification of strong BSD for many modular abelian surfaces over $\mathbb Q$*, Forum of Mathematics, Sigma 13 (2025), e20, DOI [10.1017/fms.2024.133](https://doi.org/10.1017/fms.2024.133). [Publisher article](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/complete-verification-of-strong-bsd-for-many-modular-abelian-surfaces-over-mathbf-q/8154162660F5F225C45787570719D85D). Section 3.5, Proposition 3.8 and Corollary 3.9 verify the norm convention and exact symmetric-square formula. Only that unconditional analytic identity is used; no BSD assertion is used.
 
-**[W] Mark Watkins.** *Explicit lower bounds on the modular degree of an elliptic curve*. [Author-hosted revised manuscript](https://magma.maths.usyd.edu.au/~watkins/papers/degphi.pdf), Section 1, Lemma 3.4 on printed p. 9, and the semistable specialization in Theorem 5.1. Lemma 3.4 gives $0.057/\log R$ in this version. Its relevant pages were verified through the primary PDF's indexed text when direct opening failed. The [2004 arXiv version](https://arxiv.org/pdf/math/0408126) instead gives $0.033/\log R$; it was checked for comparison and is not the source of $0.057$. No revision date is asserted.
+**[W] Mark Watkins.** *Explicit lower bounds on the modular degree of an elliptic curve*. [Author-hosted revised manuscript](https://magma.maths.usyd.edu.au/~watkins/papers/degphi.pdf), Section 1, Lemma 3.4 on printed p. 9, and the semistable specialization in Theorem 5.1. Lemma 3.4 gives $0.057/\log R$ in this version. For the continuation, the proof of that lemma on printed p. 9 supplies the Mellin inequality (62), including the absolute contour-error constant $5$; Lemma 3.1 supplies the real zero-free interval. Those proof inputs, not merely the final numerical lower bound, are used in AD10–AD12. Its relevant pages were verified through the primary PDF's indexed text when direct opening failed. The [2004 arXiv version](https://arxiv.org/pdf/math/0408126) instead gives $0.033/\log R$; it was checked for comparison and is not the source of $0.057$. No revision date is asserted.
 
-**[LW] Yuk-Kam Lau and Jie Wu.** *A density theorem on automorphic L-functions and some applications*, Transactions of the American Mathematical Society 358 (2006), 441–472, DOI [10.1090/S0002-9947-05-03774-8](https://doi.org/10.1090/S0002-9947-05-03774-8). [Author PDF](https://hkumath.hku.hk/~yklau/p/28.pdf). Definitions on author-PDF pp. 2–3 and equation (1.12) on p. 4 give the normalized squarefree-level formulation of the uniform logarithmic bounds used in (30).
+**[LW] Yuk-Kam Lau and Jie Wu.** *A density theorem on automorphic L-functions and some applications*, Transactions of the American Mathematical Society 358 (2006), 441–472, DOI [10.1090/S0002-9947-05-03774-8](https://doi.org/10.1090/S0002-9947-05-03774-8). [Author PDF](https://hkumath.hku.hk/~yklau/p/28.pdf). Definitions on author-PDF pp. 2–3 and equation (1.12) on p. 4 give the normalized squarefree-level formulation of the uniform logarithmic bounds used in (30). Equations (1.7)–(1.9) also specify the gamma factors; at weight two and symmetric power two they are the factors in (76).
 
 **[HL] Jeffrey Hoffstein and Paul Lockhart.** *Coefficients of Maass forms and the Siegel zero*, Annals of Mathematics 140 (1994), 161–176. [Author-hosted PDF](https://www.math.columbia.edu/~goldfeld/CoeffMaassForms.pdf). Theorem 0.1 and the holomorphic-form remark are part of the classical basis for the adjoint lower bound.
 
@@ -802,13 +818,586 @@ The reviewers identified two presentation risks that are resolved in the text: a
 
 **[PS] Classical asymptotics.** NIST DLMF [Section 5.11, equation 5.11.1](https://dlmf.nist.gov/5.11) for Stirling, and [Section 27.12](https://dlmf.nist.gov/27.12) for the prime number theorem. Only $\log(n!)=n\log n-n+O(\log n)$ and $\vartheta(n)=n+o(n)$ are used for (S2).
 
+**[MT] Jared Duker Lichtman.** *Mertens' prime product formula, dissected*, Integers 21A (2021), #A17. [Publisher PDF](https://math.colgate.edu/~integers/graham17/graham17.pdf). Theorem 1.1 on printed p. 1 gives $\sum_{p\le x}(\log p)/p=\log x+O(1)$ and $\prod_{p\le x}(1-p^{-1})^{-1}\sim e^\gamma\log x$. These are the Mertens estimates used in (67)–(69) and (86). The weighted smooth-integer distribution in Section 12 is derived here from its exact Euler factors.
+
+**[LM] Allysa Lumley.** *Explicit bounds for L-functions on the edge of the critical strip*, [arXiv:1804.09850](https://arxiv.org/pdf/1804.09850), version 1, 26 April 2018. Section 1.1 specifies the class of L-functions. Equations (3.1)–(3.2) give the Hadamard identities; Lemmas 3.1–3.2 on printed pp. 5–6 give the two GRH explicit formulas specialized in (82). The short Euler-product formula (78) is derived from those formulas with the fixed gamma parameters of this family. No later numerical optimization or assumption about zeros of $\zeta(s)$ is used.
+
 All referenced inputs and their relevant statements were checked on 14 December 2026. All new deductions in this manuscript remain AI results pending independent human review.
 
 
 ## 10. Continuation: factorial ramification in the analytic factor
 
-**Continuation scope, 14 December 2026.** Resume the same branch from 236750b83c3cd35789459d7888971fdfb5700a34; no new branch is created. The first nine sections remain the completed initial investigation. This continuation examines the symmetric-square factor in (28), using the fact that every prime through n is a multiplicative-reduction prime. The questions are whether its forced Euler coefficients strengthen the unconditional degree bound, whether their full smooth-number harmonic mass yields a sharper asymptotic constant, and what a separately stated GRH hypothesis would imply for the remaining Euler product. A proof review will distinguish unconditional deductions, conditional deductions and the still missing exclusion.
+**Continuation scope, 14 December 2026.** Resume the same branch from 236750b83c3cd35789459d7888971fdfb5700a34; no new branch is created. The first nine sections remain the completed initial investigation. This continuation examines the symmetric-square factor in (28), using the fact that every prime through n is a multiplicative-reduction prime. The questions are whether its forced Euler coefficients strengthen the unconditional degree bound, whether their full smooth-number harmonic mass yields a sharper asymptotic constant, and what a separately stated GRH hypothesis would imply for the remaining Euler product. The completed continuation below distinguishes unconditional deductions, conditional deductions and the still missing exclusion.
 
-The intended method is a refinement of the positive Dirichlet-series/Mellin argument in Watkins [W], followed by exact use of the bad-prime Euler factors. No coefficient sums or prime products will be numerically evaluated. Any GRH result will state its own analytic assumption and will not infer that assumption from the project's announced research hypotheses.
+The method refines the positive Dirichlet-series/Mellin argument in Watkins [W], followed by exact use of the bad-prime Euler factors. No coefficient sum or prime product was numerically evaluated. The GRH results state their own analytic assumption and do not infer it from the project's announced research hypotheses.
 
 Live main remains at the original base. The existing branch tip and manuscript were read, as were current branch reservations and open PRs. The new research/web-full-unit-triple-descent reservation at a13bce1b720fc909f87de8527b0b56acc1540250 studies K125/K128 and explicitly leaves modular degree to its existing owner. No overlapping reservation or open PR was found. The manuscript-only and pure-mathematics boundaries continue to apply.
+
+
+## 11. Forced positive coefficients and a finite product refinement
+
+The conductor identity $Q=P_n$ has a second role besides its appearance in the degree formula: it fixes the local symmetric-square factors at every small prime. Write $L(s)=L(s,\operatorname{Sym}^2 f)$ and $\mathcal L(f)=L(1)$ in the unitary normalization already fixed in Section 3.
+
+### AD10. Positivity and the coefficients forced by bad reduction
+
+For $\Re s>1$, put
+
+$$
+Z(s)=\zeta(s)L(s)=\sum_{r\ge1}\frac{u_r}{r^s}.
+\tag{59}
+$$
+
+Then $u_r\ge0$ for every $r$. If every prime divisor of $r$ divides $Q$, then
+
+$$
+u_r=\sigma_{-1}(r):=\sum_{d\mid r}\frac1d,
+\qquad
+u_{p^e}=1+p^{-1}+\cdots+p^{-e}\quad(p\mid Q).
+\tag{60}
+$$
+
+Here $u_1=1$, and $1$ is included among integers supported on the indicated primes.
+
+**Proof.** Rearranging (27) gives
+$Z(s)=\zeta(2s)D(s)\prod_{p\mid Q}(1+p^{-s})$.
+Each factor on the right has nonnegative Dirichlet coefficients, so their absolutely convergent product has nonnegative coefficients. At a multiplicative prime,
+
+$$
+Z_p(s)=\frac1{(1-p^{-s})(1-p^{-s-1})}.
+$$
+
+Expanding the two geometric series gives (60) at prime powers. Multiplicativity then gives the divisor sum for every integer with that prime support. $\square$
+
+### The external contour estimate, with its sign specified
+
+Set
+
+$$
+R=Q^2,\qquad c_0=\frac4{99},\qquad
+\eta=\frac{c_0}{\log R},\qquad \sigma=1-\eta.
+\tag{61}
+$$
+
+For $R\ge210^2$ and every real $X>0$, the proof of [W, Lemma 3.4, printed p. 9] gives
+
+$$
+\boxed{
+S_X:=\sum_{r\ge1}u_r r^{-\sigma}e^{-r/X}
+\le
+\mathcal L(f)\Gamma(\eta)X^\eta
++5\sqrt R\,X^{-1/2+\eta}.
+}
+\tag{62}
+$$
+
+The curve is non-CM by AD1, and the required analytic and zero-free inputs apply. In (62), $R$ always denotes the symmetric-square conductor; the letter used for the residue in part of Watkins's proof is not reused here.
+
+For completeness, the direction of (62) is important. Mellin inversion and the contour shift in that proof give the residues
+
+$$
+S_X=\mathcal L(f)\Gamma(\eta)X^\eta+Z(\sigma)+E(X),
+\qquad
+|E(X)|\le5\sqrt R\,X^{-1/2+\eta}.
+$$
+
+The stated real zero-free interval implies $L(\sigma)>0$: it is positive to the right of $1$ and has no zero between $\sigma$ and $1$. Also $\zeta(\sigma)<0$ for $0<\sigma<1$. Thus $Z(\sigma)<0$, and discarding this residue gives an upper bound for $S_X$. This is why a lower estimate for selected positive coefficients in $S_X$ gives a lower estimate for $\mathcal L(f)$. The coefficient $5$ is the published contour bound, not a numerical estimate made in this investigation. No GRH enters (62).
+
+### AD11. Explicit lower bound retaining all divisors of the conductor squared
+
+Define the finite product
+
+$$
+\begin{aligned}
+\mathcal P(Q)
+&=\sum_{r\mid Q^2}\frac{\sigma_{-1}(r)}r\\
+&=\prod_{p\mid Q}
+ \left(1+p^{-1}+2p^{-2}+p^{-3}+p^{-4}\right)\\
+&=\prod_{p\mid Q}
+ \frac{(1-p^{-3})(1-p^{-4})}
+      {(1-p^{-1})(1-p^{-2})}.
+\end{aligned}
+\tag{63}
+$$
+
+Then
+
+$$
+\boxed{\mathcal L(f)\ge\frac{\mathcal P(Q)}{60\log Q}.}
+\tag{64}
+$$
+
+Consequently, every parametrization (19) satisfies the unconditional pointwise bound
+
+$$
+\boxed{
+\deg\phi\ge\mathfrak B_{\mathrm{bad}}(n):=
+\frac{Q\mathcal P(Q)\,b(1-b^{-1})^{3/2}}
+     {480\pi^2\log Q\,\log(16b)}.
+}
+\tag{65}
+$$
+
+In fact (64) holds for any semistable rational elliptic curve of conductor $Q\ge210$. Such a curve has multiplicative reduction at a bad prime, hence nonintegral $j$, so the same non-CM argument applies.
+
+**Proof.** The three formulas in (63) follow by expanding the possibilities $e=0,1,2$ at each prime. For the last equality, with $t=p^{-1}$,
+$(1-t^3)(1-t^4)/((1-t)(1-t^2))=(1+t+t^2)(1+t^2)$.
+
+Choose
+$X=(10^5R)^{50/49}$. Since $R\ge210^2$, we have
+$\eta\le1/100$, $\log(10^5)/\log R<5/4$, and
+
+$$
+\begin{aligned}
+\eta\log X
+&<\frac4{99}\frac{50}{49}\frac94<\frac1{10},\\
+\Gamma(\eta)X^\eta
+&\le\frac1\eta e^{1/10}
+ \le\frac{55}{2}\log R<28\log R,\\
+5\sqrt R\,X^{-1/2+\eta}
+&\le5\sqrt R\,X^{-49/100}
+ =\frac5{\sqrt{10^5}}<\frac1{50}.
+\end{aligned}
+\tag{66}
+$$
+
+The gamma bound follows from log-convexity:
+$\Gamma(1+\eta)\le1$ between $\Gamma(1)=\Gamma(2)=1$.
+The elementary inequality $e^{1/10}\le(1-1/10)^{-1}=10/9$
+gives the displayed constant.
+
+Each divisor of $Q^2=R$ is at most $R$, and $X\ge10^5R$. Therefore
+$e^{-r/X}\ge1-10^{-5}\ge99/100$ on these indices.
+Also $r^{-\sigma}\ge r^{-1}$. Positivity and AD10 now give
+
+$$
+\frac{99}{100}\mathcal P(Q)
+\le S_X
+\le28(\log R)\mathcal L(f)+\frac1{50}.
+$$
+
+Since $\mathcal P(Q)\ge1$,
+
+$$
+\mathcal L(f)\ge
+\frac{97\mathcal P(Q)}{2800\log R}
+\ge\frac{\mathcal P(Q)}{30\log R}
+=\frac{\mathcal P(Q)}{60\log Q}.
+$$
+
+Equations (28) and (13), and $c_\phi^2\ge1$, give (65). $\square$
+
+This strictly strengthens (31) throughout its stated range: since $2,3\mid Q$,
+$\mathcal P(Q)\ge(1+1/2)(1+1/3)=2>171/100$, and the ratio of (65) to (31) is $100\mathcal P(Q)/171$.
+
+For the primorial conductor, Mertens's theorem [MT, Theorem 1.1] and the absolutely convergent Euler products at $2,3,4$ give
+
+$$
+\mathcal P(P_n)\sim
+\frac{e^\gamma\zeta(2)}{\zeta(3)\zeta(4)}\log n.
+\tag{67}
+$$
+
+Thus the refinement gains a factor of order $\log n$ over AD5. No product has been numerically evaluated. This is a specialization of the positivity method in [W], not a claimed new general analytic method.
+
+## 12. Full smooth-integer mass and the asymptotic constant
+
+The finite divisor set in (63) is not the full set whose coefficients are fixed. Call a positive integer $n$-smooth if all its prime divisors are at most $n$, and include $1$. On this entire set, (60) is exact.
+
+### AD12. Stronger unconditional asymptotic lower bound
+
+Define its convergent harmonic mass by
+
+$$
+T_n=\sum_{\substack{r\ge1\\r\ n\text{-smooth}}}
+        \frac{\sigma_{-1}(r)}r
+=\prod_{p\le n}\frac1{(1-p^{-1})(1-p^{-2})}.
+\tag{68}
+$$
+
+The total logarithmic moment, divided by the mass, is
+
+$$
+\begin{aligned}
+\mu_n
+&=\frac1{T_n}
+ \sum_{\substack{r\ge1\\r\ n\text{-smooth}}}
+ \frac{\sigma_{-1}(r)\log r}{r}\\
+&=\sum_{p\le n}
+  \left(\frac{\log p}{p-1}+
+        \frac{\log p}{p^2-1}\right)
+=\log n+O(1).
+\end{aligned}
+\tag{69}
+$$
+
+In particular $T_n\sim e^\gamma\zeta(2)\log n$.
+
+**Proof of the mass and moment formulas.** For fixed $n$ the product in (68) has finitely many primes, and each geometric series converges absolutely, even after a factor equal to the exponent is inserted. Multiplication gives (68). Taking the negative logarithmic derivative of
+$\prod_{p\le n}(1-p^{-s})^{-1}(1-p^{-s-1})^{-1}$
+at $s=1$, or termwise multiplication of the differentiated geometric series, gives the exact sum in (69). Its difference from
+$\sum_{p\le n}(\log p)/p$ is bounded by absolutely convergent series.
+The first Mertens estimate in [MT, Theorem 1.1] proves the last equality.
+The prime-product estimate there, and the Euler product for $\zeta(2)$, prove the asymptotic for $T_n$. $\square$
+
+The normalized weights $\sigma_{-1}(r)/(rT_n)$ can be regarded as a probability distribution on the $n$-smooth integers. Formula (69) states that its expected value of $\log r$ is $\log n+O(1)$. This permits a cutoff far smaller than the analytic conductor without losing a fixed proportion of its harmonic mass. Only the following elementary first-moment estimate is needed: for $Y>1$,
+
+$$
+\sum_{\substack{r>Y\\r\ n\text{-smooth}}}
+ \frac{\sigma_{-1}(r)}r
+\le \frac{T_n\mu_n}{\log Y}.
+\tag{70}
+$$
+
+It follows from $\log r>\log Y$ term by term. Combining (62), (70), and $r^{-\sigma}\ge r^{-1}$ gives, for all $X>0,Y>1$,
+
+$$
+\boxed{
+\mathcal L(f)\ge
+\frac{
+ e^{-Y/X}T_n(1-\mu_n/\log Y)
+ -5\sqrt R\,X^{-1/2+\eta}}
+ {\Gamma(\eta)X^\eta}.
+}
+\tag{71}
+$$
+
+This inequality is valid even when its displayed right side is negative. Its usefulness requires a suitable choice of parameters.
+
+Take
+
+$$
+Y=\exp((\log n)^2),\qquad
+X=R(\log R)^4.
+\tag{72}
+$$
+
+The prime number theorem gives $\log R=2\log Q\sim2n$.
+Hence $Y/X\to0$ and $\mu_n/\log Y=O(1/\log n)\to0$.
+With $c_0=4/99$ as in (61),
+
+$$
+\begin{aligned}
+\Gamma(\eta)X^\eta
+ &=\left(1+o(1)\right)
+    \frac{\log R}{c_0}e^{c_0},\\
+5\sqrt R\,X^{-1/2+\eta}
+ &=5e^{c_0}(\log R)^{-2}
+   \exp\!\left(\frac{4c_0\log\log R}{\log R}\right)
+ =o(1).
+\end{aligned}
+\tag{73}
+$$
+
+Indeed $\Gamma(\eta)\sim1/\eta$ and
+$X^\eta=\exp(c_0+4c_0\log\log R/\log R)$.
+Substitution in (71) yields
+
+$$
+\boxed{
+\mathcal L(f)\ge
+\left(C_{\mathrm{sm}}+o(1)\right)
+\frac{\log n}{\log Q},
+\qquad
+C_{\mathrm{sm}}=
+\frac{2e^{\gamma-4/99}\zeta(2)}{99}.
+}
+\tag{74}
+$$
+
+Using (28), $c_\phi^2\ge1$, (14), and
+$\log Q\sim n$, $\log F\sim n\log n$, we obtain
+
+$$
+\boxed{
+\deg\phi\ge
+\left(\frac{e^{\gamma-4/99}}{2376}+o(1)\right)
+\frac{Q\sqrt F}{n^2}.
+}
+\tag{75}
+$$
+
+This proves (S3) for the minimum degree as well.
+The constant is
+$C_{\mathrm{sm}}/(8\pi^2)=e^{\gamma-4/99}/2376$,
+using $\zeta(2)=\pi^2/6$.
+
+**Quantifiers and uniformity.** For every $\varepsilon>0$ there is an $n_0$ such that every hypothetical solution (1) with $n\ge n_0$ and every rational parametrization (19) satisfy (75) with the coefficient replaced by
+$e^{\gamma-4/99}/2376-\varepsilon$.
+The analogous statement holds for (74) with $C_{\mathrm{sm}}-\varepsilon$.
+All errors are bounded in terms of $n$ alone: the mass, moment, conductor, cutoffs and period bounds are fixed by $n$, and (62) has an absolute error bound. No existence of arbitrarily large Brown indices is asserted.
+
+The additional $\log n$ comes from a forced positive harmonic mass. It is not an assumption about random traces or the density of solutions. The cutoff argument also explains why merely retaining the coefficient $u_1=1$ loses this factor.
+
+## 13. A separate GRH hypothesis and a short Euler product
+
+Everything through AD12 is unconditional. This section introduces the following additional hypothesis for the individual curve under consideration:
+
+> **H_GRH.** Every nontrivial zero of the unitary function
+> $L(s,\operatorname{Sym}^2 f)$ has real part $1/2$.
+
+For a uniform statement about a family of hypothetical Brown curves, H_GRH is assumed for each member of that family. It is not inferred from the announced research hypotheses in AGENTS.md. No RH assumption for $\zeta(s)$, BSD hypothesis or conjectural Ramanujan assertion is required below.
+
+The relevant standard analytic data are explicit. The symmetric square of this non-CM weight-two form is a cuspidal degree-three L-function. Its conductor is $R=Q^2$, and its completed function, up to a nonzero constant independent of $s$, is
+
+$$
+\Xi(s)=R^{s/2}
+ \Gamma_{\mathbb R}(s+1)^2
+ \Gamma_{\mathbb R}(s+2)L(s),
+\qquad
+\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2).
+\tag{76}
+$$
+
+It is entire of order one with the usual functional equation; these are the analytic properties used in [W, LW]. In the notation of [LM], its fixed gamma parameters are $(1,1,2)$, as also follows from [LW, equations (1.7)–(1.9)].
+
+At a good prime the inverse roots are $\alpha_p^2,1,\beta_p^2$, all of absolute value one by Hasse's bound. At a multiplicative prime they are $p^{-1},0,0$. Therefore, if
+
+$$
+-\frac{L'}L(s)=\sum_{r\ge2}\frac{\Lambda_L(r)}{r^s},
+\tag{77}
+$$
+
+then $\Lambda_L(r)$ is real, is zero away from prime powers, and satisfies
+$|\Lambda_L(r)|\le3\Lambda(r)$, where $\Lambda$ is the von Mangoldt function. These proved local facts give the Ramanujan condition needed by [LM].
+
+### AD13. Uniform Euler-product approximation under H_GRH
+
+Under H_GRH, for $x\ge2$,
+
+$$
+\boxed{
+\log\mathcal L(f)
+=\sum_{p\le x}\log L_p(1)
++O\!\left(
+ \frac{\log R}{\sqrt x\log x}+\frac1{\log x}
+\right).
+}
+\tag{78}
+$$
+
+The implied constant is absolute for this family. In particular,
+$x=(\log Q)^2$ makes the error $O(1/\log\log Q)=o(1)$ as $Q\to\infty$.
+
+**Proof.** Write the nontrivial zeros, with multiplicity, as
+$\rho=1/2+i\gamma_\rho$, and put
+
+$$
+B=\sum_\rho\Re\frac1\rho
+ =\sum_\rho\frac{1/2}{1/4+\gamma_\rho^2}\ge0.
+\tag{79}
+$$
+
+The series converges. The real part of the Hadamard identity in [LM, equations (3.1)–(3.2)] gives
+
+$$
+B\le
+3\sum_\rho\Re\frac1{2-\rho}
+=3\Re\frac{\Xi'}{\Xi}(2)
+\ll\log R.
+\tag{80}
+$$
+
+The inequality is termwise:
+$(1/2)/(1/4+t^2)\le3(3/2)/(9/4+t^2)$.
+For the final estimate, the gamma parameters are fixed and
+$L'/L(2)=O(1)$ by the absolutely convergent Euler product and (77).
+No correction for poles of $\Xi$ is present because $\Xi$ is entire.
+Our $B$ is the negative real part of the Hadamard constant denoted $B(f)$ in [LM]; it is not that signed constant.
+
+Define
+
+$$
+H_R=\frac12\left(
+ \log(R/\pi^3)
+ +\sum_{\kappa\in(1,1,2)}
+      \psi((1+\kappa)/2)\right)
+=\frac12\log R+O(1),
+\tag{81}
+$$
+
+where $\psi=\Gamma'/\Gamma$. Put
+$T_x=\sum_{2\le r\le x}\Lambda_L(r)r^{-1}(1-r/x)$.
+The two precise external formulas are [LM, Lemmas 3.1–3.2].
+Specializing their gamma terms to the fixed positive parameters above gives
+
+$$
+\begin{aligned}
+\log\mathcal L(f)
+&=\sum_{2\le r\le x}
+ \frac{\Lambda_L(r)}{r\log r}
+ \frac{\log(x/r)}{\log x}
+ +\frac{H_R-B}{\log x}
+ +O\!\left(\frac{B}{\sqrt x\log^2x}
+           +\frac1{x\log^2x}\right),\\
+(1+1/x+O(x^{-1/2}))B
+&=H_R(1-1/x)-T_x+O(1/x).
+\end{aligned}
+\tag{82}
+$$
+
+There is no zero gamma parameter; the residual gamma expressions in the second line of [LM, Lemma 3.2] are consequently $O(1/x)$. The positive fixed parameters also keep every implied constant independent of the curve.
+
+By (80), the second line gives
+$H_R-B=T_x+O(\log R/\sqrt x)$.
+Substitute this into the first line. Expanding the two finite sums cancels their logarithmic weights, leaving
+
+$$
+\log\mathcal L(f)
+=\sum_{2\le r\le x}\frac{\Lambda_L(r)}{r\log r}
+ -\frac1{x\log x}\sum_{2\le r\le x}\Lambda_L(r)
+ +O\!\left(\frac{\log R}{\sqrt x\log x}\right).
+\tag{83}
+$$
+
+The classical Chebyshev bound and (77) give
+$|\sum_{2\le r\le x}\Lambda_L(r)|\le3\sum_{2\le r\le x}\Lambda(r)\ll x$;
+thus the middle term is $O(1/\log x)$.
+Alternatively the needed bound follows immediately from the prime number theorem already used above, enlarging the constant on a bounded interval.
+
+It remains to replace the first sum in (83) by complete local factors.
+At a prime $p\le x$ its omitted terms have absolute sum at most
+$3\sum_{k:\,p^k>x}1/(kp^k)$.
+For $\sqrt x<p\le x$, these terms start at $k=2$, whose total over all such primes is $O(x^{-1/2})$ by comparison with the sum over integers.
+For $p\le\sqrt x$, the geometric tail is $O(1/x)$ per prime, and there are at most $\sqrt x$ such primes.
+The total error is therefore $O(x^{-1/2})$, which is absorbed by the error in (78).
+Since $\mathcal L(f)>0$ and every $L_p(1)>0$, the real logarithms are well defined.
+This proves (78). $\square$
+
+The cancellation in (82) is essential. Bounding the two occurrences of $H_R$ separately would lose the small error needed at the cutoff $(\log Q)^2$.
+
+## 14. Bounded analytic factor under symmetric-square GRH
+
+### AD14. Fixed bounds and the sharper degree law
+
+Under H_GRH, uniformly over hypothetical Brown solutions,
+
+$$
+\boxed{
+\frac{\zeta(2)}2+o(1)
+\le\mathcal L(f)\le
+8\zeta(2)+o(1)
+}
+\tag{84}
+$$
+
+as $n\to\infty$. This is a pair of bounds, not a claim that $\mathcal L(f)$ has a limit.
+
+**Proof.** Take $x=(\log Q)^2$ in (78). Since $\log Q\sim n$,
+eventually $x>n$ and $\log x/\log n\to2$.
+For every $p\le n$ the factor is
+$L_p(1)=(1-p^{-2})^{-1}$, so their product tends to $\zeta(2)$.
+
+All primes in $n<p\le x$ are good. Write
+$\alpha_p=e^{i\theta_p}$ and $\beta_p=e^{-i\theta_p}$.
+The exact local formula gives
+
+$$
+\frac{1-p^{-1}}{(1-p^{-2})^2}
+\le
+L_p(1)
+=\frac1{(1-p^{-1})
+ (1-2\cos(2\theta_p)p^{-1}+p^{-2})}
+\le(1-p^{-1})^{-3}.
+\tag{85}
+$$
+
+The left endpoint uses $\cos(2\theta_p)=-1$, and the right endpoint uses $\cos(2\theta_p)=1$; no distribution assertion about $\theta_p$ is made.
+
+Mertens's theorem gives
+
+$$
+\prod_{n<p\le x}(1-p^{-1})
+\sim\frac{\log n}{\log x}\longrightarrow\frac12,
+\qquad
+\prod_{n<p\le x}(1-p^{-2})^{-2}\longrightarrow1.
+\tag{86}
+$$
+
+The product over this interval is therefore bounded below by
+$1/2+o(1)$ and above by $8+o(1)$.
+Multiplying by the bad-prime product and by the $\exp(o(1))$ error from (78) proves (84). All bounds on the good factors are independent of the individual traces, giving uniformity. $\square$
+
+Equations (28) and (14), Manin integrality, and the particular parametrization with multiplier at most $163$ constructed in AD6 imply
+
+$$
+\boxed{
+\left(\frac1{96}+o(1)\right)
+ \frac{Q\sqrt F}{\log F}
+\le\delta(E_A)\le
+\left(\frac{163^2}{6}+o(1)\right)
+ \frac{Q\sqrt F}{\log F}.
+}
+\tag{87}
+$$
+
+For the lower bound apply $c_\phi^2\ge1$ to every map.
+For the upper bound use the particular bounded-multiplier map, not an assertion about arbitrary maps.
+The constants follow from
+$(\zeta(2)/2)/(8\pi^2)=1/96$ and
+$8\zeta(2)/(8\pi^2)=1/6$.
+Thus, under the explicitly stated hypothesis,
+
+$$
+\boxed{
+\log\delta(E_A)
+=\frac12\log F+\log Q-\log\log F+O(1).
+}
+\tag{88}
+$$
+
+More formally, for every $\varepsilon>0$, all sufficiently large hypothetical Brown indices satisfying H_GRH obey (84) with lower endpoint $\zeta(2)/2-\varepsilon$ and upper endpoint $8\zeta(2)+\varepsilon$, and obey (87) with the analogous $\varepsilon$ changes to its two constants.
+The threshold is uniform; this does not assert existence of an unbounded family.
+
+There is a structural reason the general logarithmic uncertainty can be removed under this hypothesis. The small primes, which normally contribute terms of order $p^{-1}$ to the logarithm of an Euler product, are all multiplicative here and contribute only factors $(1-p^{-2})^{-1}$. The remaining good primes up to the GRH cutoff have harmonic mass
+$\sum_{n<p\le x}p^{-1}\to\log2$.
+Their possible local logarithmic coefficients lie in $[-1,3]$, giving the constants $1/2$ and $8$.
+This uses no equidistribution assumption.
+
+## 15. Final assessment, first gap and handoff
+
+### Proven results and their limits
+
+The continuation is complete within its reserved scope. AD10–AD12 prove an unconditional improvement by a factor of order $\log n$ over the initial explicit degree lower bound. AD11 is pointwise and explicit. AD12 retains all available smooth-integer mass and gives the leading coefficient in (75). AD13–AD14 give a separate conditional refinement: symmetric-square GRH makes the remaining analytic factor lie between fixed positive constants and reduces the logarithmic error in the degree formula to $O(1)$.
+
+These statements sharpen necessary conditions on any further Brown solution. They do not exclude a new index, prove unconditional finiteness, or establish that $4,5,7$ are the only indices. No numerical exclusion range or complete classification is claimed. Every new result remains **AI-derived, pending independent human review**.
+
+### The first unresolved inequality
+
+The initial gap in Section 6 remains the first gap toward an exclusion by this degree method. The stronger finite comparison now available is
+
+$$
+U(n)<\mathfrak B_{\mathrm{bad}}(n)
+=
+\frac{P_n\mathcal P(P_n)\,b(1-b^{-1})^{3/2}}
+ {480\pi^2\log P_n\,\log(16b)},
+\qquad b=\frac{1+\sqrt{n!+1}}2,
+\tag{89}
+$$
+
+where $U(n)$ would have to be an **independently proved upper bound for the minimum degree at every hypothetical solution** in the claimed range. No such conflicting upper bound has been established here. The upper half of (87) is compatible with its lower half and therefore cannot supply the missing contradiction.
+
+A precise next sufficient lemma remains U($\varepsilon$), equation (51): construct or bound a rational parametrization at hypothetical Brown solutions by
+$\exp((1/2-\varepsilon)\log Q\log\log Q)$
+for some fixed $0<\varepsilon<1/2$ and all sufficiently large indices.
+Together with the unconditional growth law (37), that lemma would prove finiteness. It is **unproved**, and obtaining an effective threshold and treating every residual index would be additional work required for the conjectured classification.
+
+The finite comparison (89) is the more precise target if an explicit construction emerges. There is no claim that upper-degree methods are the only possible route to Brocard's problem, or that a general polynomial bound is an established theorem.
+
+### Challenges applied to the continuation
+
+- The positive series is $\zeta(s)L(s)$, whose coefficients are nonnegative. The coefficients of $L(s)$ itself can be negative and were never used in a positivity argument.
+- The real residue $Z(1-\eta)$ in the Mellin shift is negative. Discarding it in the opposite direction would invalidate the lower bound; the sign is fixed explicitly above.
+- The finite set $r\mid Q^2$ and the full smooth-integer set are distinguished. The latter's tail is controlled by (70) before it is inserted into a smoothed sum.
+- The symmetric-square conductor is $R=Q^2$, while $F=n!$ and the earlier $N=F/4$ have different roles. The factor $2$ between $\log R$ and $\log Q$ is retained in (64) and (74).
+- The gamma parameters, completion, positivity of logarithms, zero multiplicities and Hadamard sign in the GRH argument are specified. The short product is proved by cancellation of two sourced formulas rather than assumed without an error term.
+- H_GRH is an additional assumption. The unconditional coefficient and smooth-mass bounds do not depend on it.
+- Neither a small finite discriminant nor the existence of some modular map provides the missing small-degree upper bound. The minimum, not an arbitrary parametrization, is the upper-bound object.
+- Asymptotic statements have uniform conditional-on-existence quantifiers. No hypothetical unbounded sequence is treated as an observed sequence, and no external theorem is described as a solution to Brocard's conjecture.
+
+### Continuation coordination and review
+
+The continuation scope was committed and pushed at [fd762cf6e80267db43ec5ba6020d8e8931b5afe4](https://github.com/glorpware/brocard-problem/commit/fd762cf6e80267db43ec5ba6020d8e8931b5afe4); its remote tip and the reservations were then rechecked. Main remained at the original base. Before the mathematical update, all 24 live branches and the open-PR list were checked again. The only new reservation since the initial closeout was full-unit-triple-descent, whose scope is disjoint. The advanced joint-valuation-residue-support and odd-division-field-maximality manuscripts were also reviewed for scope at [4d8f1d6b5cbae665df86b83c4ea5e1729aa14acb](https://github.com/glorpware/brocard-problem/commit/4d8f1d6b5cbae665df86b83c4ea5e1729aa14acb) and [9f28c36b41beaf0db28f895c93b84f9c85a85285](https://github.com/glorpware/brocard-problem/commit/9f28c36b41beaf0db28f895c93b84f9c85a85285), respectively. Both expressly acknowledge this reservation and retain distinct scopes. No open PR was present.
+
+Three parallel AI audits separately checked the contour/coefficient refinement, the full smooth-mass argument and its asymptotic constant, and the GRH truncation and local-factor bounds. The author checked the primary source passages and every conversion of constants. These are mathematical text reviews; no research code, experiment, prime enumeration, counterexample search or formal proof assistant was used.
+
+The manuscript is the sole changed repository file. Shared claims and indexes are left for the integrator, and the branch is left unmerged.
