@@ -1081,3 +1081,761 @@ rechecked during development after main advanced. No competing
 reservation appeared. The sole deliverable is this manuscript.
 The final remote tip and one-file change are verified after the
 commit, rather than represented here by a self-referential hash.
+
+
+## 13. Continuation (14 December 2026): stability, dyadic reconstruction, and larger congruence ranges
+
+**AI written deductions pending independent review.** Continuation author:
+GPT-6.2; requested web attribution label gpt-6.2-sol-web (the exact
+thinking-effort setting is not independently verified here). No new branch,
+Lean, research code, experiments, numerical enumeration, or counterexample
+search. No independent new AI referee is claimed for this continuation;
+the proofs were challenged by the author. The earlier authorship and evidence
+record above is preserved. No abc, GRH, announced theorem or finite Brown
+classification is used. The new analytic deductions use the preceding
+JVR.6 and (8.1), with their existing pending-review status. They do not
+independently certify that earlier analytic proof.
+
+**Scope:** continue the precise K130 / JVR-NL question on the same branch.
+The new results are a sharp stability law at the support minimum, an exact
+adjacency-sensitive dyadic reconstruction gate for near-minimal support,
+a strengthened bound for small squarefree parts, and a stronger simultaneous
+congruence limitation. These do not cover all Brown indices.
+
+### 13.1 Coordination
+
+Resumed the verified previous tip 13bf0ceaf7cc4311bed0c174f9935f26d1fef6ff.
+Rechecked all live refs and open PRs at the beginning and before writing.
+Main is b8e880e8832e69f9c555d469284b6b92043a58f6, as at the preceding closeout.
+Three new reservations appeared since the preceding turn. Their topic notes
+were read at their live tips:
+
+- frey-archimedean-degree (f234642): periods and modular degree.
+- frey-two-selmer-growth (b61b507): two-isogeny Selmer growth.
+- odd-division-field-maximality (aac37d2): odd division representations.
+
+None claims this branch's support, stability or congruence problem.
+No open PR was returned, and no overlapping new reservation was found.
+The original branch and base are retained. Only this manuscript is edited.
+The external workspace instructions noted in Section 0 remain unavailable.
+No changes to the shared registry are made.
+
+## 14. JVR.10: sharp quantitative stability of a minimum-support split
+
+Fix a selector S of density rho>1/2 as in Section 6. Write
+
+\[
+ b=1-\frac1{2\rho},\qquad c=\exp((\kappa+1/2)/\rho),
+ \qquad X=c n^b,\qquad K_0=\#\{p\le X:p\text{ selected}\}.
+\]
+
+Here b denotes a real exponent, not a factor. By (8.1),
+
+\[
+ K_0\sim \rho X/\log X.
+\]
+
+All limits use fixed selector data. The deterministic reference split is
+
+\[
+ V=\prod_{\substack{p>X\\p\text{ selected}}}p^{e_p},\qquad
+ U=N/V.
+\]
+
+JVR.6 and Stirling give log U=log V=L/2+o(n).
+For an arbitrary unitary split D E=N satisfying the stronger balance
+log D=log E=L/2+o(n), define exact exchanged blocks
+
+\[
+ a=\gcd(U,E),\qquad z=\gcd(V,D),\qquad
+ D=Uz/a,\qquad E=Va/z.
+ \tag{14.1}
+\]
+
+Thus a divides U, z divides V, both are unitary divisors there, and
+gcd(a,z)=1. The reference and actual prime allocations differ on precisely
+the primes dividing az. Write
+
+\[
+ \Delta_n=k_S(D)/(\rho X/\log X)-1.
+\]
+
+**Theorem.** Along any sequence of such splits with
+limsup Delta_n <= epsilon for a fixed epsilon>=0,
+
+\[
+ \boxed{\limsup_{n\to\infty}\frac{\log(az)}{n}
+       \le 2\rho\operatorname{arcosh}(1+\epsilon/2).}
+ \tag{14.2}
+\]
+
+Individually,
+
+\[
+ \limsup\frac{\log a}{n},\quad
+ \limsup\frac{\log z}{n}
+ \ \le\ \rho\operatorname{arcosh}(1+\epsilon/2).
+ \tag{14.3}
+\]
+
+In particular at the asymptotic minimum (epsilon=0), all disagreements
+carry o(n) total logarithmic weight, not merely o(L). This compares the
+actual prime allocation to one specified arithmetic partition, without
+assuming independence of assignment signs.
+
+**Proof.** Use the normalized block weight w(p)=e_p log p/n.
+Let R consist of selected p<=X moved from U to E, and Q of selected
+p>X moved from V to D. Let F consist of unselected primes moved from U to E.
+Write
+
+\[
+ r_n=\sum_{p\in R}w(p),\quad
+ u_n=\sum_{p\in F}w(p),\quad
+ x_n=\sum_{p\in Q}w(p).
+\]
+
+These are nonnegative. Equation (14.1) and balance give
+r_n+u_n=x_n+o(1). The exact count difference is
+k_S(D)-K_0=|Q|-|R|. Also
+
+\[
+ w(p)\le\frac{\log p}{p-1},\qquad
+ w(p)\ge\frac{\log p}{p}-\frac{\log p+2\log2}{n}.
+ \tag{14.4}
+\]
+
+The upper bound decreases for p>1. The lower bound follows from
+the first Legendre floor, with the normalization at 2 explicitly
+subtracted. Hence x_n <= |Q| log X/(X-1)=O(1) under the count hypothesis.
+The other two normalized weights are bounded as well.
+
+Pass to any subsequence with x_n->x, r_n->r, u_n->u; then x=r+u.
+The following two extremal count comparisons are the key:
+
+\[
+ \liminf |Q|\frac{\log X}{X}\ge \rho(e^{x/\rho}-1),\qquad
+ \limsup |R|\frac{\log X}{X}\le \rho(1-e^{-r/\rho}).
+ \tag{14.5}
+\]
+
+To prove the first, put Z=X exp(x/rho), I=selected primes in (X,Z],
+and t_Z=log Z/(Z-1). For any fixed multiplier Z/X the estimates
+(6.3), (8.1) give
+
+\[
+ \sum_{p\in I}w(p)=\rho\log(Z/X)+o(1),\quad
+ |I|\frac{\log X}{X}=\rho(Z/X-1)+o(1).
+\]
+
+The formula also holds for Z=X with I empty.
+For p>Z, w(p)-t_Z<=0. For p<=Z, (14.4) gives
+w(p)-t_Z >= -O(log Z/Z^2+log Z/n), uniformly for all sufficiently
+large n; log p/p is decreasing on [3,infinity), and the prime 2 is
+also above the moving lower bound. On (X,Z] the count is
+O(X/log X), so the sum of its negative errors is o(1).
+Consequently
+
+\[
+ \sum_{p\in Q}(w(p)-t_Z)
+ \le\sum_{p\in I}(w(p)-t_Z)+o(1).
+\]
+
+Both weights tend to x, and t_Z X/log X -> X/Z.
+Rearranging proves the first inequality of (14.5).
+
+For the second put Z=X exp(-r/rho), J=selected primes in (Z,X].
+The same asymptotics give its weight r+o(1) and count
+rho(1-Z/X)X/log X+o(X/log X). Here w(p)-t_Z<=0 on J;
+the possible negative error below Z is o(1) in total, since the
+number of such primes is O(X/log X). Therefore
+
+\[
+ \sum_{p\in R}(w(p)-t_Z)
+ \ge\sum_{p\in J}(w(p)-t_Z)-o(1).
+\]
+
+Rearrangement gives the second comparison, also for r=0.
+These arguments do not assume monotonicity of exact Legendre valuations;
+they compare the one-sided bounds (14.4) with a common threshold.
+
+Subtract the inequalities for the counts. Since r<=x,
+
+\[
+ \liminf\Delta_n\ge
+ e^{x/\rho}+e^{-r/\rho}-2
+ \ge 2\cosh(x/\rho)-2.
+ \tag{14.6}
+\]
+
+It follows that x<=rho arcosh(1+epsilon/2).
+Every subsequential limit obeys this bound. As
+log z/n=x_n and log a/n=r_n+u_n=x_n+o(1),
+(14.2)--(14.3) follow. QED.
+
+The stronger first inequality of (14.6) charges unselected blocks
+placed on the opposite side: equality in the second comparison with
+the hyperbolic cosine requires u=0. A simple weaker consequence is
+arcosh(1+epsilon/2)<=sqrt(epsilon), from cosh t>=1+t^2/2.
+
+### 14.1 Sharpness of the stability law (JVR.11)
+
+For any fixed x>=0, begin with the reference U,V. Move all selected blocks
+in (X exp(-x/rho),X] to V, and all those in (X,X exp(x/rho)] to U.
+These are disjoint bands. Let D be the resulting U-side and E the V-side.
+
+By JVR.6 the two exchanged weights both tend to x when divided by n,
+and (8.1) gives their exact leading counts. Thus
+
+\[
+ \frac{\log(az)}{n}\to 2x,\qquad
+ \Delta_n\to 2\cosh(x/\rho)-2,\qquad
+ \log D=\log E=L/2+o(n).
+ \tag{14.7}
+\]
+
+For x=0 no blocks are exchanged. For positive x this saturates the
+bound (14.2). It proves optimality for the stated balance relaxation,
+not for exact adjacency. Section 17 strengthens this sharpness to
+include simultaneous gap congruences beyond the old subpolynomial
+modulus range.
+
+## 15. JVR.12: a full-dyadic adjacency gate for near-minimal support
+
+At a Brown index let D be either normalized neighbor and E the other.
+Their difference E-D is sigma in {+1,-1}. Suppose along such indices
+
+\[
+ \limsup \Delta_n\le\epsilon,\qquad
+ \rho\operatorname{arcosh}(1+\epsilon/2)<\frac{\log2}{2},
+ \qquad 1+\epsilon<2^{1/\rho}.
+ \tag{15.1}
+\]
+
+The inequalities are strict and epsilon>=0 is fixed.
+
+Then for every sufficiently large index along the sequence:
+(i) D is even; (ii) the rational correction in (14.1), including its
+orientation, is uniquely determined by one rational residue modulo
+the entire dyadic block of N.
+
+Indeed if D is odd, the fixed opposite-prime version of JVR.7
+with T={2} would give k_S(D)/(\rho X/log X)>=2^{1/rho}-o(1),
+contradicting the second inequality in (15.1). Hence D is even.
+All primes dividing V exceed X, so V is odd for large n; since
+E is odd, a and z are odd too.
+
+Put
+
+\[
+ e=v_2(N)=n-s_2(n)-2,\quad M=2^e,\quad H=2^{\lfloor(e-2)/2\rfloor}.
+ \tag{15.2}
+\]
+
+Here s_2(n) is the binary digit sum and e/n->1 by Legendre's formula.
+For e>=2, 2H^2<M. By (14.3) and the first inequality in (15.1),
+a,z<=H eventually. The exact adjacency condition gives
+
+\[
+ Va\equiv \sigma z\pmod M
+ \quad\Longleftrightarrow\quad
+ V(\sigma a/z)\equiv1\pmod M.
+ \tag{15.3}
+\]
+
+All rational congruences here have odd denominators, hence are defined.
+There is at most one signed reduced fraction of the form sigma a/z with
+1<=a,z<=H, both odd. If two existed, the congruence would imply
+
+\[
+ M\mid\sigma a z'-\sigma' a'z,\qquad
+ |\sigma a z'-\sigma' a'z|\le 2H^2<M.
+\]
+
+The determinant is therefore zero, and positivity and reducedness
+give the same fraction and sign. This argument is independent of
+an integer square root of n!+1 and does not require enumeration.
+
+**Exact gate after the asymptotic reduction.** Form the reference U,V at
+the prescribed real cutoff X. If no signed rational satisfying (15.3)
+and the height bounds exists, the near-minimal-support alternative is
+impossible. If it exists, test the necessary unitary conditions a|U,
+z|V, gcd(a,U/a)=gcd(z,V/z)=1. Finally the exact equation is
+
+\[
+ Va^2-Uz^2=\sigma az.                                     \tag{15.4}
+\]
+
+Under the divisor conditions this equation is equivalent to E-D=sigma,
+because E-D=(Va^2-Uz^2)/(az). Together with DE=N it is sufficient
+for a Brown solution, regardless of whether the support bound was used.
+The reconstructed pair must also obey the proposed support restriction
+to belong to that subclass.
+
+**Concrete scope for (9.1).** rho=9/16, b=1/9, c=C_*.
+The hypotheses (15.1) hold with epsilon=1/4:
+rho arcosh(1+1/8)<=rho/2=9/32<log 2/2, and 5/4<2^(16/9).
+Consequently the above unique-residue gate applies eventually
+throughout the class
+
+\[
+ k_S(D)\le \frac54\frac{81}{16}C_*
+                        \frac{n^{1/9}}{\log n}.
+ \tag{15.5}
+\]
+
+This does not assert an effective onset. The exact congruence and
+uniqueness hold for any index satisfying the displayed arithmetic
+hypotheses; the support-to-height transfer is asymptotic.
+
+More generally, any fixed finite set T of primes on E must obey
+
+\[
+ W(T)=\sum_{p\in T}\frac{\log p}{p-1}\le \rho\log(1+\epsilon)
+ \tag{15.6}
+\]
+
+in the limit, by applying JVR.7 with its stated fixed T correction.
+In the equality case no strict exclusion follows. In particular every
+fixed prime with weight strictly above the right side is forced onto D
+eventually; at epsilon=0 every fixed prime is eventually on D.
+For a finite T occurring on only a subsequence apply the same argument
+to that subsequence.
+
+### 15.1 Remaining pointwise height question
+
+For odd V and M=2^e define
+
+\[
+ {\cal H}_n(V)=\frac1n\min\{\log(az):
+ a,z\text{ positive odd coprime integers},\ Va\equiv\pm z\pmod M\}.
+\]
+
+The set is nonempty (take a=1 and the positive residue of V modulo M).
+Equation (14.2) proves that a near-minimal Brown side needs
+
+\[
+ \limsup{\cal H}_n(V)\le
+ 2\rho\operatorname{arcosh}(1+\epsilon/2).
+\]
+
+Thus a uniform positive lower bound on this actual modular rational
+height would prove a positive support excess, with the coefficient
+given by (14.6) and the dyadic allocation constraint (15.1).
+There is no such lower bound here: V is a prescribed prime product
+whose residue is not known to be equidistributed or far from small
+rational numbers. Its ordinary real size is not a substitute.
+This is the first unresolved arithmetic step of this reduction.
+
+## 16. Squarefree parts and the near-extremal allocation
+
+For a positive integer t, sf(t) is the product of primes with odd
+valuation. The squarefree part here is not the radical.
+
+### 16.1 JVR.13: a specified terminal squareclass
+
+Use the selector (9.1) and reference U,V. JVR.3 with h=2, d=8 gives
+
+\[
+ \frac{\log\operatorname{sf}(U)}n\longrightarrow\frac{\log2}{4},
+ \qquad
+ \frac{\log\operatorname{sf}(V)}n\longrightarrow\frac{3\log2}{4}.
+ \tag{16.1}
+\]
+
+To verify this, the odd exponent primes of U outside p<=X are
+exactly those congruent to 1 modulo 8. The selected odd primes below
+X contribute at most theta(X)=o(n), and the prime 2 is immaterial.
+Each of the four prime classes has odd-valuation count
+(log 2/4+o(1)) n/log n. For any fixed eta>0, primes below n^(1-eta)
+have negligible count and logarithmic weight on this scale;
+the remaining log p/log n is between 1-eta and 1. Taking eta to zero
+converts the count into (16.1). The two reference squarefree parts
+multiply to sf(N).
+
+Since a,z are unitary divisors on opposite sides,
+
+\[
+ \operatorname{sf}(D)=\operatorname{sf}(U)
+            \operatorname{sf}(z)/\operatorname{sf}(a).
+\]
+
+Both exchanged squarefree logarithms lie between zero and the
+corresponding exchanged logarithm. Therefore the absolute change
+is at most max(log a,log z), not their sum.
+The analogous relation holds for E. Under the stability hypothesis,
+
+\[
+ \limsup\left|\frac{\log\operatorname{sf}(D)}n-\frac{\log2}{4}\right|
+ \le \rho\operatorname{arcosh}(1+\epsilon/2),
+ \tag{16.2}
+\]
+
+and replace log2/4 by 3log2/4 for E. In particular at the support
+minimum the squarefree logarithms have the two distinct fixed limits
+(16.1), rather than merely tending to infinity. At every fixed
+terminal band, mismatched prime counts are o(n/log n) when epsilon=0:
+each mismatch there contributes at least log p to log(az)=o(n).
+
+If one squarefree logarithm is o(n), a strict support excess follows
+already from (16.2). Specifically if log sf(D)=o(n), then
+liminf k_S(D)/(\rho X/log X) is at least
+
+\[
+ 1+2\left(\cosh\left(\frac{\log2}{4\rho}\right)-1\right)>1.
+ \tag{16.3}
+\]
+
+If log sf(E)=o(n), replace log2 by 3log2 in the numerator.
+For proof, take a subsequence approaching the liminf if finite and
+apply (16.2); an infinite liminf already satisfies the bound.
+These are strict improvements for specified subclasses; they use
+balance and the small-squareclass premise, not adjacency itself.
+
+### 16.2 JVR.14: a sharp support exponent with a sparse squareclass
+
+Again fix (9.1). Suppose for some fixed 0<=alpha<=1, along a sequence
+of logarithmically balanced unitary splits,
+
+\[
+ \log\operatorname{sf}(D)\le n^{\alpha+o(1)}.
+\]
+
+Let beta be any limit of log(1+k_S(D))/log n. Then
+
+\[
+ \boxed{\beta\ge B(\alpha):=
+ \begin{cases}
+ 1-8\alpha/3,&0\le\alpha\le3/11,\\
+ (3-2\alpha)/9,&3/11\le\alpha\le1.
+ \end{cases}}
+ \tag{16.4}
+\]
+
+This applies to every Brown sequence with the indicated squareclass
+condition, with the usual equivalent epsilon-loss interpretation.
+
+**Proof.** The sixteen joint cells fall into four groups:
+
+| | selected | unselected |
+|---|---:|---:|
+| odd valuation | 6 | 2 |
+| even valuation | 3 | 5 |
+
+An odd cell of D has count at most n^(alpha+o(1)) since each such prime
+contributes at least log2 to log sf(D). A selected cell has count
+at most k_S(D). Applying (2.2) on a subsequence realizing beta,
+
+\[
+ 8\le 5+2\alpha+3\beta+6\min(\alpha,\beta).
+\]
+
+The right hand side is increasing in beta. At beta=alpha it equals
+5+11alpha, so solving on the two sides of that breakpoint gives
+(16.4), including equality at alpha=3/11. QED.
+
+If alpha<1, the opposite neighbor E contains all but o(n/log n) of
+the selected odd-valuation primes, since those on D number at most
+n^(alpha+o(1)). JVR.3 therefore gives
+
+\[
+ k_S(E)\ge (3\log2/4-o(1))\,n/\log n.                       \tag{16.5}
+\]
+
+The bound for D is sharp at the logarithmic-balance level: in JVR.4
+choose exponents 1 on the five unselected even cells, alpha on the two
+unselected odd cells, B(alpha) on the three selected even cells and
+min(alpha,B(alpha)) on the six selected odd cells. Give E exponent one
+on every cell. The sum for D is exactly eight. Thus the feasible-region
+theorem constructs such factors with the stated support exponent and
+squarefree logarithm at most n^(alpha+o(1)), since each prime logarithm
+is at most log n. If alpha=0 the squarefree logarithm may be zero or
+subpolynomial; the construction is not claimed to have an exact square.
+
+For actual square neighbors, alpha=0 applies and both selected support
+exponents are one. This does not settle the existence of square-neighbor
+solutions; it proves that this family is outside the near-minimal
+support regime. For arbitrary Brown solutions the necessary alpha
+restriction has not been established.
+
+## 17. JVR.15: congruence barriers at a superlogarithmic cutoff
+
+This section strengthens both Section 5 and the sharpness results.
+Write
+
+\[
+ M(y)=\operatorname{lcm}(1,\dots,\lfloor y\rfloor),\qquad
+ \lambda(M)=\exp((\mathbb Z/M\mathbb Z)^\times).
+\]
+
+Here exp of a group is its exponent (not the real exponential).
+Davenport's constant d(G) in this section means the least positive
+length of a sequence guaranteeing a nonempty identity-product
+subsequence; it is not the zero-sum-free maximum.
+
+### 17.1 Two published inputs
+
+For finite abelian G, the van Emde Boas--Kruyswijk bound, in Alford,
+Granville and Pomerance [R7, Theorem 2, p.706], gives
+
+\[
+ d(G)\le \left\lceil \exp(G)(1+\log(|G|/\exp(G)))\right\rceil.
+ \tag{17.1}
+\]
+
+The maximum order of an element equals the exponent for finite
+abelian groups. The ceiling suffices for our application.
+
+The standard upper-bound sieve, as stated in Luca--Pomerance
+[R8, Lemma 3.1, second assertion, p.6 of the author PDF], gives,
+uniformly for positive integers k and t>1,
+
+\[
+ \#\{q\le t:q,\ kq+1\text{ prime}\}
+ \ll \frac{k}{\varphi(k)}\frac{t}{(\log t)^2}.
+ \tag{17.2}
+\]
+
+Both relevant pages were opened and their rendered originals inspected
+during this continuation. No conjecture on prime pairs is assumed.
+
+### 17.2 A small exponent of the universal small-modulus group
+
+**Lemma.** As y tends to infinity,
+
+\[
+ \boxed{\log\lambda(M(y))\ll
+                  y\log\log y/\log y.}                    \tag{17.3}
+\]
+
+**Proof.** The Chinese remainder theorem and Euler's theorem imply
+lambda(M(y)) divides the lcm of p^(a-1)(p-1) over primes p<=y,
+with a=floor(log y/log p). Each such totient is <=y.
+Consequently every prime power dividing lambda(M(y)) is <=y.
+The contribution of powers beyond the first is
+O(sqrt(y) log y). The first powers of primes q<=y/log y contribute
+O(y/log y), by the prime number theorem.
+
+If q>y/log y divides lambda(M(y)), then for large y it exceeds sqrt y.
+It cannot arise from p^(a-1) because that would require p^2<=y.
+Thus q divides p-1 for some prime p<=y, so p=kq+1 with
+1<=k<=log y. By (17.2), the number of such q for a given k is at most
+
+\[
+ O\left(\frac{k}{\varphi(k)}\frac{y/k}{\log^2(y/k)}\right)
+ =O\left(\frac{y}{\varphi(k)\log^2 y}\right)
+\]
+
+uniformly in this range. Multiplying by log y and summing gives
+O((y/log y) sum_{k<=log y}1/phi(k)).
+For completeness,
+
+\[
+ \sum_{k\le T}\frac1{\varphi(k)}
+ =\sum_{d\le T}\frac{\mu^2(d)}{d\varphi(d)}
+                         \sum_{j\le T/d}\frac1j
+ \ll 1+\log T,
+\]
+
+using k/phi(k)=sum_{d|k}mu^2(d)/phi(d); the infinite sum of
+mu^2(d)/(d phi(d)) converges by its Euler product.
+The resulting large-prime contribution is
+O(y log log y/log y). Add the other two bounds. QED.
+
+In particular log lambda(M(y))=o(y), a useful contrast with
+log M(y)~y. The calculation did not require any growing-modulus
+prime number theorem.
+
+### 17.3 The new cutoff
+
+Fix b>0 as in Section 14. There exists an absolute-for-fixed-b
+constant c_b>0 such that for every integer sequence y_n->infinity with
+
+\[
+ y_n\le c_b\frac{\log n\,\log\log n}{\log\log\log n}          \tag{17.4}
+\]
+
+for all sufficiently large n, the Davenport constant of
+G_n=(Z/M(y_n)Z)^times satisfies
+
+\[
+ d(G_n)=O(n^{b/2}).
+ \tag{17.5}
+\]
+
+No numerical value for c_b is claimed. Indeed log M(y)=O(y)
+and (17.1)--(17.3) give log d(G_n) <=
+O(y log log y/log y)+O(log(2+y)).
+At the upper envelope in (17.4) the first expression is at most
+C c_b log n eventually for an absolute C. Monotonicity of the
+elementary bound for sufficiently large y allows smaller cutoffs.
+Choose c_b so that C c_b<b/3; the logarithmic additive term is
+o(log n), giving (17.5). For the little-o version of (17.4),
+d(G_n)=n^{o(1)}. An explicit scale not needing the unknown constant
+is y_n=floor(log n sqrt(log log n)), which is in the little-o range.
+
+The modulus M(y_n) itself can be much larger than any fixed power of n;
+its group exponent rather than its size is the crucial quantity.
+It nevertheless divides N for large n: every prime power p^a<=y_n
+is available in n!, and for p=2 the factor 2^(a+2)<=4y_n<=n
+guarantees availability after dividing by four. All its prime factors
+are <=y_n=o(n^b).
+
+### 17.4 JVR.16: sharp support and stability with all these congruences
+
+Fix a selector rho>1/2 and any fixed x>=0. For all sufficiently
+large n there exist exact unitary splits D E=N with
+
+\[
+ \log D=\log E=L/2+o(n),\quad E>D,\quad E/D\to\infty,
+\]
+
+\[
+ \Delta_n\to2\cosh(x/\rho)-2,\qquad
+ \frac{\log(az)}{n}\to2x
+\]
+
+(where a,z refer to the unshifted reference X), and simultaneously
+
+\[
+ \boxed{M(y_n)\mid D,\qquad E\equiv1\pmod{M(y_n)},\qquad
+                   E-D\equiv1\pmod q\quad(1\le q\le y_n).}
+ \tag{17.6}
+\]
+
+Here y_n may obey (17.4), including the explicit superlogarithmic example.
+
+**Proof.** Start from the reference partition with slightly smaller
+cutoff X'=X(1-eta_n), where eta_n>0 will tend to zero sufficiently
+slowly. Swap the two bands of Section 14.1 using X' instead of X.
+The E-side consists entirely of selected primes above
+X' exp(-x/rho), which is comparable to X. In particular E is
+coprime to M(y_n), and D contains all its required prime powers.
+
+Use the group G_n and repeatedly extract identity-product subsequences
+of the blocks in E until fewer than d(G_n) remain. Transfer just the
+residual blocks to D. The retained product E is one modulo M(y_n).
+Each moved prime is at least a fixed positive multiple of X, so
+its normalized block weight is O(log X/X). By (17.5) the total
+number transferred is o(X/log X), and total logarithmic weight
+transferred is o(n). These losses are uniform for X'/X in [1/2,1]
+and the fixed x. Thus the leading count, both exchanged masses and
+the stronger balance are unaffected. Relative to the unshifted
+reference the extra disagreements due to the slight cutoff shift
+have weight o(n) by JVR.6 and count o(X/log X) by (8.1), uniformly
+on the fixed multiplicative ranges involved.
+
+Before the residual transfer the log E minus L/2 is
+rho eta_n n+o(eta_n n) if eta_n is chosen slowly enough.
+Indeed the reference tail gains -rho log(1-eta_n)n,
+and the two bands' weights still cancel to o(n), uniformly.
+Choose eta_n tending to zero but dominating the uniform errors
+(including the transfer bound), and with eta_n n tending to infinity.
+The final E is then larger than D, with log(E/D) tending to infinity.
+The congruence survives since it holds by the retained product.
+This proves (17.6) and all the claimed limits. QED.
+
+At x=0 this combines the previously separate sharpness statements
+JVR.5 and JVR.8, and permits a much larger common modulus. At x>0 it
+also attains the exact quantitative stability law. It does not
+impose the full old-prime blocks of N in the common modulus;
+notably the dyadic precision in (15.2) has order n in its exponent,
+whereas M(y_n) uses only order log y_n at 2.
+
+**Full exponent region as well.** If y_n is in the little-o
+version of (17.4), then d(G_n)=n^{o(1)}. Starting with any feasible
+profile of JVR.4, move the at most pi(y_n)=n^{o(1)} blocks at primes
+dividing M(y_n) into A, then extract identity products from B as in
+Section 5 using the sharper residual bound. The number of changed
+blocks is n^{o(1)}, so JVR.1 gives o(L) total weight, and each
+limiting exponent is preserved. The same diagonal argument as
+Section 5 yields the ordered nonadjacent construction. Here no
+o(n) balance is asserted for arbitrary profiles; that stronger
+precision in the preceding theorem uses the large-prime support of E.
+
+## 18. Continuation audit and next obligations
+
+The main mathematical gains are exact in the stated asymptotic models.
+They narrow any hypothetical near-minimal Brown split to an explicit
+reference and a small, uniquely determined signed rational correction.
+The strict support increase for small squarefree labels is proved in
+that subclass. It is not an unconditional positive increase for
+both neighbors of every Brown index.
+
+Self-audit and potential failure points:
+
+- The reference cutoff X grows like n^b with b>0 fixed. The weighted
+  tail and unweighted sublinear count inputs are those of JVR.6 and
+  (8.1); the latter is not applied at scale n. Their uniformity over
+  fixed multiplicative ranges is essential.
+- The proof of (14.5) avoids ordering exact valuations. In the region
+  below each comparison point the total possible negative error is
+  o(1), because O(X/log X) primes times
+  O(log X/X^2+log X/n) tends to zero. Above the point the upper
+  bound is exact; no error times all primes through n is used.
+- In the stability theorem log D=log E=L/2+o(n) is essential,
+  not only log D/L->1/2. Boundedness of the exchanged mass follows
+  from the selected count bound before subsequential limits are used.
+- Rational reconstruction uses both signs and strict 2H^2<M.
+  Denominators are odd; the dyadic normalization in N is e=v_2(n!)-2.
+  There is no guarantee a small fraction exists or that it passes
+  the divisor tests. The proof does not turn uniqueness into absence.
+- The squarefree argument uses the parity kernel, not the complete
+  prime-power mass; the asymptotic coefficient is converted from
+  the raw count, not from the uniform valuation-mass law.
+- The Carmichael exponent is not the group order; the lcm can be
+  very large even when the zero-sum bound is small. Lemma (17.3)
+  controls all prime powers, and the uniform sieve is used with
+  t=y/k, k<=log y. No assertion relies on the 2026 preprints about
+  Davenport's constant.
+- The modulus M(y_n) need not be <=n. Its divisibility in N is
+  proved prime power by prime power. Only large-prime residual
+  transfers are used for the sharp-constant and o(n) statements.
+- These are written proofs, not finite verification. The preceding
+  AI review status is inherited only for earlier inputs; there has
+  been no new independent referee pass in this continuation.
+
+**First open step for the near-minimum class.** Determine a positive
+uniform lower bound for the actual dyadic rational height in Section
+15.1, or prove that its unique reconstructed small fraction fails the
+unitary conditions or (15.4) for every sufficiently large n in the
+specified class. The exact missing congruence is not replaced by a
+fixed-prime residue estimate. A uniform lower bound at the full
+dyadic precision would produce a strict support excess through the
+sharp inequality (14.6).
+
+A next lemma that does not assume any distribution of actual factorial
+products would suffice in a weaker form: for the concrete selector,
+prove that there is a fixed h_0>0 such that for all sufficiently large
+n, every pair of odd coprime unitary divisors a|U, z|V with
+Va congruent to plus or minus z modulo 2^e satisfies log(az)>=h_0 n.
+This is an open target. If proved, (14.2) would give a positive
+increase over the sharp support constant (with D even, or else JVR.7
+already gives a larger constant). It would not exclude the more
+diffuse solutions. The superlogarithmic constructions explain why a
+proof using only much smaller common moduli cannot establish the same
+adjacency-sensitive support improvement.
+
+### Additional checked references
+
+**R7.** W. R. Alford, A. Granville and C. Pomerance, *There are
+infinitely many Carmichael numbers*, Annals of Mathematics (2) 139
+(1994), 703--722, Theorem 2, printed p.706.
+[Author-hosted scan](https://math.dartmouth.edu/~carlp/PDF/paper95.pdf#page=4),
+[official publication and DOI](https://annals.math.princeton.edu/1994/193-3/p06).
+The scan's running header says volume 140, whereas the journal's
+official article record says 139; the theorem and printed page agree.
+Only its finite abelian group identity-product bound is used.
+
+**R8.** Florian Luca and Carl Pomerance, *On the range of Carmichael's
+universal-exponent function*, author manuscript dated August 23, 2013,
+Lemma 3.1, second assertion, printed p.6.
+[Author-hosted PDF](https://www.math.dartmouth.edu/~carlp/rangeoflambda12.pdf#page=6).
+The stated uniform upper-bound sieve is the only imported estimate
+beyond the earlier sources. The Carmichael exponent bound (17.3)
+and its applications are derived here, not attributed to that paper.
+No priority claim is made.
+
+**Continuation closeout.** Live reservations and open PRs were rechecked
+before the update; the remote tip and one-file change are checked after
+the commit. The classification remains open, with no new finite range
+excluded.
