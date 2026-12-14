@@ -803,3 +803,12 @@ The reviewers identified two presentation risks that are resolved in the text: a
 **[PS] Classical asymptotics.** NIST DLMF [Section 5.11, equation 5.11.1](https://dlmf.nist.gov/5.11) for Stirling, and [Section 27.12](https://dlmf.nist.gov/27.12) for the prime number theorem. Only $\log(n!)=n\log n-n+O(\log n)$ and $\vartheta(n)=n+o(n)$ are used for (S2).
 
 All referenced inputs and their relevant statements were checked on 14 December 2026. All new deductions in this manuscript remain AI results pending independent human review.
+
+
+## 10. Continuation: factorial ramification in the analytic factor
+
+**Continuation scope, 14 December 2026.** Resume the same branch from 236750b83c3cd35789459d7888971fdfb5700a34; no new branch is created. The first nine sections remain the completed initial investigation. This continuation examines the symmetric-square factor in (28), using the fact that every prime through n is a multiplicative-reduction prime. The questions are whether its forced Euler coefficients strengthen the unconditional degree bound, whether their full smooth-number harmonic mass yields a sharper asymptotic constant, and what a separately stated GRH hypothesis would imply for the remaining Euler product. A proof review will distinguish unconditional deductions, conditional deductions and the still missing exclusion.
+
+The intended method is a refinement of the positive Dirichlet-series/Mellin argument in Watkins [W], followed by exact use of the bad-prime Euler factors. No coefficient sums or prime products will be numerically evaluated. Any GRH result will state its own analytic assumption and will not infer that assumption from the project's announced research hypotheses.
+
+Live main remains at the original base. The existing branch tip and manuscript were read, as were current branch reservations and open PRs. The new research/web-full-unit-triple-descent reservation at a13bce1b720fc909f87de8527b0b56acc1540250 studies K125/K128 and explicitly leaves modular degree to its existing owner. No overlapping reservation or open PR was found. The manuscript-only and pure-mathematics boundaries continue to apply.
