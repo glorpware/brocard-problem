@@ -1,5 +1,9 @@
 # Lean structural proof drafts — 14 December 2026
 
+This note records the first batch. See the
+[second batch](2026-12-14-lean-structural-drafts-2.md) for further statements
+and the later refactoring of three wrappers to canonical repository proofs.
+
 ## Status
 
 - Branch: `feat/lean-structural-lemmas`.
@@ -21,10 +25,14 @@ and toolchain pins are unchanged.
 Source: [LeastRootLifting.lean](../../lean/drafts/LeastRootLifting.lean).
 Namespace: `Brocard.RootTransport.LiftingDraft`. Nine public theorems.
 
-This extends [R3.1](../../lean/Brocard/Models/LeastRoot.lean) and
-[R3.6](../../lean/Brocard/Models/LeastRootMonotone.lean), using
-[A1.1](../../lean/Brocard/Arithmetic/ConsecutiveFactors.lean) for the
-connection to Brocard solutions.
+This uses [R3.1](../../lean/Brocard/Models/LeastRoot.lean) and
+[R3.6](../../lean/Brocard/Models/LeastRootMonotone.lean). The exact persistence
+criterion, plateau height formula, and solution bridge already have
+canonical proofs in [R3.7](../../lean/Brocard/Models/PlateauCriterion.lean),
+[R3.8](../../lean/Brocard/Models/PlateauQuotient.lean), and
+[R3.3](../../lean/Brocard/Models/BrownHeightOne.lean), respectively.
+The second batch refactors the corresponding draft wrappers to reuse those
+proofs directly; these three statements are not new mathematical results.
 
 For M>0, let r(M) be the first positive integer such that
 M divides r(M)(r(M)+1), and let h(M)=r(M)(r(M)+1)/M. The main statement is:

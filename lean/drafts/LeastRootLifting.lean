@@ -1,5 +1,5 @@
-import Brocard.Models.LeastRootMonotone
-import Brocard.Arithmetic.ConsecutiveFactors
+import Brocard.Models.PlateauQuotient
+import Brocard.Models.BrownHeightOne
 
 /-!
 # Exact lifting of the least consecutive-product root
@@ -10,8 +10,9 @@ the user explicitly requested no compilation. No claim status is promoted.
 For a positive modulus M, write r for its first positive root of
 M ∣ r * (r + 1), and h = r * (r + 1) / M for its height. The same r remains
 the first root after multiplying M by a positive a exactly when a ∣ h.
-This refines the existing monotonicity statement R3.6 and connects it to
-the height-one detector R3.1 and the consecutive-factor equivalence A1.1.
+The exact persistence and height formulas already appear as R3.7 and R3.8;
+the wrappers below reuse them. The solution bridge likewise reuses R3.3.
+The remaining consequences connect those facts to the height-one detector.
 
 All statements are unconditional. The namespace and file are separate from
 the audited library until a future pinned-toolchain build and axiom audit.
@@ -25,17 +26,7 @@ namespace Brocard.RootTransport.LiftingDraft
 theorem first_eq_iff_dvd_height {M a : ℕ} (hM : 0 < M) (ha : 0 < a) :
     firstRoot (M * a) (Nat.mul_pos hM ha) = firstRoot M hM ↔
       a ∣ height M hM := by
-  constructor
-  · intro heq
-    have hd := (first_spec (Nat.mul_pos hM ha)).2
-    rw [heq, ← height_eq hM] at hd
-    exact (Nat.mul_dvd_mul_iff_left hM).mp hd
-  · intro hd
-    apply Nat.le_antisymm
-    · apply first_le (Nat.mul_pos hM ha) (first_spec hM).1
-      rw [← height_eq hM]
-      exact Nat.mul_dvd_mul_left M hd
-    · exact first_mono hM ha
+  exact plateau_iff hM ha
 
 /-- Failure of that divisibility criterion forces a strict increase. -/
 theorem first_lt_iff_not_dvd_height {M a : ℕ} (hM : 0 < M) (ha : 0 < a) :
@@ -67,16 +58,7 @@ theorem height_le_mul_lifted_height {M a : ℕ} (hM : 0 < M) (ha : 0 < a) :
 theorem mul_lifted_height_eq_of_dvd {M a : ℕ} (hM : 0 < M) (ha : 0 < a)
     (hd : a ∣ height M hM) :
     a * height (M * a) (Nat.mul_pos hM ha) = height M hM := by
-  have heq := (first_eq_iff_dvd_height hM ha).mpr hd
-  apply Nat.mul_left_cancel hM
-  calc
-    M * (a * height (M * a) (Nat.mul_pos hM ha)) =
-        (M * a) * height (M * a) (Nat.mul_pos hM ha) := by ring
-    _ = firstRoot (M * a) (Nat.mul_pos hM ha) *
-        (firstRoot (M * a) (Nat.mul_pos hM ha) + 1) :=
-      height_eq (Nat.mul_pos hM ha)
-    _ = firstRoot M hM * (firstRoot M hM + 1) := by rw [heq]
-    _ = M * height M hM := (height_eq hM).symm
+  exact plateau_height hM ha hd
 
 /-- After an exact consecutive product, every multiplier at least two raises the root. -/
 theorem first_lt_of_hit {M a : ℕ} (hM : 0 < M) (ha : 2 ≤ a)
@@ -117,14 +99,7 @@ theorem terminal_multiplier_iff {M a : ℕ} (hM : 0 < M) (ha : 0 < a) :
 theorem solution_exists_iff_height_one {n M : ℕ} (hn : 2 ≤ n) (hM : 0 < M)
     (hfactorial : n.factorial = 4 * M) :
     (∃ m : ℕ, IsSolution n m) ↔ height M hM = 1 := by
-  rw [← hit_iff_height_one hM]
-  constructor
-  · rintro ⟨m, hm⟩
-    obtain ⟨a, ha, _⟩ := (solution_iff_consecutive hn).mp hm
-    exact ⟨a, by omega⟩
-  · rintro ⟨a, ha⟩
-    refine ⟨2 * a + 1, (solution_iff_consecutive hn).mpr ?_⟩
-    exact ⟨a, by rw [hfactorial, ha], rfl⟩
+  exact brown_iff_height_one hn hM hfactorial
 
 end Brocard.RootTransport.LiftingDraft
 
