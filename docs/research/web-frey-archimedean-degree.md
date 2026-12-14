@@ -34,14 +34,14 @@ $$
 
 The completed continuation strengthens the unconditional lower bound to
 
-$
+$$
 \boxed{
 \delta(E_A)\ge
 \left(\frac{e^{\gamma-4/99}}{2376}+o(1)\right)
 \frac{P_n\sqrt{n!}}{n^2},
 }
 \tag{S3}
-$
+$$
 
 where $\gamma$ is Euler's constant. The proof retains the forced coefficients at every integer supported on primes through $n$. It also gives a finite, explicit prime-product bound in AD11. Under the separate symmetric-square GRH hypothesis, AD14 proves
 $\zeta(2)/2+o(1)\le L(1,\operatorname{Sym}^2 f)\le8\zeta(2)+o(1)$ and improves the error in (S1) to $O(1)$.
@@ -900,7 +900,7 @@ S_X=\mathcal L(f)\Gamma(\eta)X^\eta+Z(\sigma)+E(X),
 |E(X)|\le5\sqrt R\,X^{-1/2+\eta}.
 $$
 
-The stated real zero-free interval implies $L(\sigma)>0$: it is positive to the right of $1$ and has no zero between $\sigma$ and $1$. Also $\zeta(\sigma)<0$ for $0<\sigma<1$. Thus $Z(\sigma)<0$, and discarding this residue gives an upper bound for $S_X$. This is why a lower estimate for selected positive coefficients in $S_X$ gives a lower estimate for $\mathcal L(f)$. The coefficient $5$ is the published contour bound, not a numerical estimate made in this investigation. No GRH enters (62).
+The stated real zero-free interval implies $L(\sigma)>0$: it is positive to the right of $1$ and has no zero between $\sigma$ and $1$. Also $\zeta(\sigma)<0$ for $0<\sigma<1$. Thus $Z(\sigma)<0$, and discarding this residue gives an upper bound for $S_X$. Here $Z(\sigma)$ denotes analytic continuation; the unsmoothed Dirichlet series is not evaluated to the left of its convergence half-plane. This is why a lower estimate for selected positive coefficients in $S_X$ gives a lower estimate for $\mathcal L(f)$. The coefficient $5$ is the published contour bound, not a numerical estimate made in this investigation. No GRH enters (62).
 
 ### AD11. Explicit lower bound retaining all divisors of the conductor squared
 
@@ -1126,7 +1126,7 @@ $e^{\gamma-4/99}/2376-\varepsilon$.
 The analogous statement holds for (74) with $C_{\mathrm{sm}}-\varepsilon$.
 All errors are bounded in terms of $n$ alone: the mass, moment, conductor, cutoffs and period bounds are fixed by $n$, and (62) has an absolute error bound. No existence of arbitrarily large Brown indices is asserted.
 
-The additional $\log n$ comes from a forced positive harmonic mass. It is not an assumption about random traces or the density of solutions. The cutoff argument also explains why merely retaining the coefficient $u_1=1$ loses this factor.
+The additional $\log n$ comes from a forced positive harmonic mass. It is not an assumption about random traces or the density of solutions. The cutoff argument also explains why retaining only a bounded amount of harmonic mass loses this factor. Watkins's general proof retains the squares, whose harmonic mass tends to $\zeta(2)$; the additional bad-prime information available here supplies mass of order $\log n$.
 
 ## 13. A separate GRH hypothesis and a short Euler product
 
@@ -1401,3 +1401,8 @@ The continuation scope was committed and pushed at [fd762cf6e80267db43ec5ba6020d
 Three parallel AI audits separately checked the contour/coefficient refinement, the full smooth-mass argument and its asymptotic constant, and the GRH truncation and local-factor bounds. The author checked the primary source passages and every conversion of constants. These are mathematical text reviews; no research code, experiment, prime enumeration, counterexample search or formal proof assistant was used.
 
 The manuscript is the sole changed repository file. Shared claims and indexes are left for the integrator, and the branch is left unmerged.
+
+
+**Final committed-text review.** The three reviewers fetched the actual manuscript at [54ee098f0bbb01ea9804186440678e3e67cf6fac](https://github.com/glorpware/brocard-problem/commit/54ee098f0bbb01ea9804186440678e3e67cf6fac). Their separate reviews covered AD10–AD11, AD12, and AD13–AD14, together with the opening and the final gap statement. They found no necessary mathematical correction. The closeout repairs the two display delimiters around (S3), explicitly identifies the analytically continued value in the Mellin residue, and clarifies the comparison with the squares retained in Watkins's general proof. None of these changes alters a theorem or a constant.
+
+The remote file at that mathematical commit matched the submitted text exactly. A comparison against the live main base showed only this manuscript, and a subsequent branch inventory showed no changes to other research tips. The final result remains written mathematics pending independent human review, with H_GRH confined to AD13–AD14.
