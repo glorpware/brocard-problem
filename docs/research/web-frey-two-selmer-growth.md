@@ -306,7 +306,7 @@ For \(t\in\mathbb Q_2^\times\), write \(t=2^h u\) with \(u\in\mathbb Z_2^\times\
 \]
 This is equivalently the norm criterion from \(\mathbb Q_2(i)\), or \((t,-1)_2=1\).
 
-For necessity, let \(r=\min(v_2(X),v_2(Y))\). Unequal valuations give total valuation \(2r\) and odd part \(1\bmod4\). Equal valuations give total valuation \(2r+1\), since two odd squares sum to \(2\bmod8\); the odd part is again \(1\bmod4\).
+For necessity, use the convention \(v_2(0)=+\infty\) and let \(r=\min(v_2(X),v_2(Y))\). Since \(t\ne0\), this minimum is finite. Unequal valuations give total valuation \(2r\) and odd part \(1\bmod4\). Equal valuations give total valuation \(2r+1\), since two odd squares sum to \(2\bmod8\); the odd part is again \(1\bmod4\).
 
 For sufficiency, an odd unit \(u\equiv1\bmod8\) is a square in \(\mathbb Q_2\). If \(u\equiv5\bmod8\), write \(u=(\sqrt{u-4})^2+2^2\). Multiplication by \((1+i)^h\), with negative powers allowed, supplies a norm representation for \(2^hu\). The criterion that a two-adic odd unit is square exactly at residue \(1\bmod8\) follows by lifting odd roots one binary digit at a time. \(\square\)
 
@@ -453,7 +453,7 @@ Applying (2.1) to the dual isogeny, together with (7.2)–(7.3), gives exactly (
  \dim_{\mathbb F_2}E(\mathbb Q)/2E(\mathbb Q)
  =\operatorname{rank}E(\mathbb Q)+2.
 \]
-Isogenous curves have equal Mordell-Weil rank: their maps compose to multiplication by two and become inverse isomorphisms after tensoring with \(\mathbb Q\). Taking dimensions proves (1.12).
+Isogenous curves have equal Mordell-Weil rank: their maps compose to multiplication by two and become isomorphisms after tensoring with \(\mathbb Q\), with \(\tfrac12\widehat\phi\) inverse to \(\phi\). Taking dimensions proves (1.12).
 
 For completeness, \(C\) has exactly one nonzero rational point of order two. Its other two roots are \(m\pm\sqrt{F}\), and
 \[
@@ -647,6 +647,10 @@ The new branch and manuscript were both absent before creation. The reservation 
 At the final pre-commit recheck, main remained at the same base and there were no open pull requests. The later branch research/web-frey-archimedean-degree, at f234642f6ab7e68d83513cdf50e2f61e070191b4, was read: it explicitly acknowledges this branch's prior Selmer reservation and reserves period areas, modular degree, and Faltings-height normalization instead. The updated joint-valuation-residue-support manuscript at 8f1bcc26a253f70ccb7b9c249f57e40602ed6c88 was also reread; it acknowledges this reservation and retains its support/stability/congruence scope. Its pre-existing JVR.3 supplies the prime-count input just credited in Section 8. Neither recheck requires a change of scope.
 
 This manuscript does not duplicate the existing isogeny discriminant envelopes, odd division-field work, or the strict Selmer group for the different CM curve \(y^2=x^3+n!\). Shared indexes and the claims database are unchanged.
+
+After the full manuscript was pushed at [f3def2c152086ecc5e44418f623e1cb6206ca4a1](https://github.com/glorpware/brocard-problem/commit/f3def2c152086ecc5e44418f623e1cb6206ca4a1), two independent AI readers audited the assembled proof and verified the cited classical statements. No substantive gap was reported. The final wording makes the scaled inverse isogeny explicit and states the valuation-at-zero convention. This review does not change the pending-independent-review status.
+
+The post-push reservation check found that odd-division-field-maximality had advanced to 08ea1940ea30e3d6da31b9240def2f5af25dcbcd. Its continuation was inspected: the added two-adic division-field and adelic-intersection work explicitly excludes Selmer groups and ranks and acknowledges this reservation. The subsequent pre-final-commit check found no further branch changes and no open PRs. Comparison with the recorded base verified that this branch changes only the owned manuscript.
 
 No Lean, research code, numerical experiment, enumeration, or counterexample search was performed. Repository reads, manuscript commits and source inspection were the only tool-assisted activities.
 
