@@ -1350,3 +1350,350 @@ The actual first gap is finding this extra input, not calculating a still larger
 **Self-audit.** Checked the distinctions between \(K_4\) and \(K_4L\), the full adelic image and the product of its local projections, and finite and infinite intersections. The index calculation uses the commutator of the *global* group, not simply the 2-adic determinant kernel. The commutator-layer proof accounts for trace zero in characteristic two, where the identity itself is trace zero. The nonsquare and twice-square cases have the same index formula but not always the same odd intersection degree at small indices. The square-case infinite-field formulas require a valuation-two prime; the mod-eight criterion does not. Both fourth-root nonnormality arguments use positive nonsquares; the lower-square quartic is proved cyclic separately and its exact odd conductor does not assume every odd valuation is odd. The square-neighbor analytic estimates are uniform only in the fixed moduli and do not give a numerical threshold. The two directions in the Tate argument are justified via distinct nonsingular reductions. No external or independent referee was available during this continuation; the derivations have only the stated self-checks and the earlier separately reviewed project inputs. Retain pending-review status.
 
 **Coordination.** Resumed the existing manuscript at commit aac37d228ed335840b94085abd1b14f7a6bdc56a. Live branch inventory and open PRs were checked at the start and again before the commit. Two new reservations, research/web-frey-archimedean-degree and research/web-frey-two-selmer-growth, were read; they explicitly exclude odd division image questions. All other previously inspected reservation tips and main were unchanged. No overlap identified. Only this file is edited; the original sections and their attribution are preserved. The referenced parent workspace files remain unavailable; no local Git authentication or Lean access is needed for this connected-GitHub manuscript update. No merge, force push or deletion. For this continuation use the supplied GPT-6.2 commit attribution convention gpt-6.2-sol-web; the interface thinking-effort setting cannot be independently verified here.
+
+
+---
+
+# Final continuation: factorial division fields and localized class groups
+
+14 December 2026. Local labels ODF21–ODF29. **AI written deductions pending independent review.** This concludes this conversation's odd-division-field investigation. The new construction is defined at every candidate factorial index, not merely at a presumed solution. No new individual index or certified interval is excluded. All arguments in this final continuation are unconditional and use no asymptotic valuation-mass assumption, ordinary abc, announced theorem, GRH, or experiment.
+
+## 27. Final main theorem: a canonical S-class obstruction
+
+For \(n\ge8\) put \(F=n!\), \(C=F+1\), \(N=F/4\), and
+\[
+ B_n:y^2=x^3+Cx^2+CNx,\qquad
+ d_F=\prod_{\substack{p\ {\rm prime}\\v_p(C)\ {\rm odd}}}p.
+\]
+Thus \(d_F=1\) exactly at a Brown index, and every prime dividing \(d_F\) is greater than \(n\). The construction of the fields below does not require factoring \(C\) or assuming \(d_F=1\).
+
+Let \(\ell\equiv1\bmod4\) be a prime with \(5\le\ell\le n\). Assume the action on \(B_n[\ell]\) is irreducible. This is automatic for \(\ell\ge13\), by ODF22 below, and holds at any hypothetical Brown index also for \(\ell=5\). If it fails at five, that itself excludes the Brown hypothesis by the earlier integral-Frey irreducibility theorem. Let \(k\ge1\), \(s=\lceil k/2\rceil\), and \(h=\varphi(\ell^s)/2\). In particular \(h\) is even.
+
+**ODF21 (main theorem).** There are explicitly specified fields \(J_{\ell,k}/K_{\ell,k}/\mathbb Q\), defined via the Galois action on cyclic subgroups of \(B_n[\ell^k]\) and a cyclotomic character, such that
+\[
+ [K_{\ell,k}:\mathbb Q]=h\,\ell^{k-1}(\ell+1),\qquad
+ \operatorname{Gal}(J_{\ell,k}/K_{\ell,k})\simeq\mathbb Z/h\mathbb Z.
+ \tag{27.1}
+\]
+All finite primes of \(K_{\ell,k}\) over rational primes at most \(n\) split completely in \(J_{\ell,k}\); every real place also splits. The relative discriminant satisfies
+\[
+ \boxed{
+ {\rm N}_{K_{\ell,k}/\mathbb Q}\mathfrak D_{J_{\ell,k}/K_{\ell,k}}
+       =d_F^{h^2}.
+ } \tag{27.2}
+\]
+Here \(\mathfrak D_{J/K}\) denotes the relative discriminant ideal in the base field (not the different in the extension).
+
+Consequently the particular cyclic extension is everywhere unramified if and only if \(n!+1\) is square. In particular, with \(S\) the set of all finite primes of \(K_{\ell,k}\) above rational primes at most \(n\), a Brown index requires an Artin quotient
+\[
+ \boxed{\operatorname{Cl}(\mathcal O_{K_{\ell,k},S})
+           \twoheadrightarrow \mathbb Z/h\mathbb Z.} \tag{27.3}
+\]
+This is stronger than merely asserting that a class number is even: for large \(k\) the exponent of the localized ideal class group must be divisible by \(\ell^{s-1}(\ell-1)/2\). However, as section 33 shows, the nonsquare alternative also forces an almost equally large quotient, so the growing odd part alone cannot distinguish the two cases.
+
+At \(\ell=5,k=1\), the base degree is only \(12\), the extension is quadratic, and its relative discriminant norm is \(d_F^4\). At \(\ell=13,k=1\), the base degree is \(84\), the extension is cyclic of degree \(6\), and the relative discriminant norm is \(d_F^{36}\). The former statements require irreducibility at five; the latter hold at every \(n\ge13\). These are exact degree computations, not enumeration of indices.
+
+The theorem is related to E7.6 and E7.11, which use a pure cubic field and its associated quartic. It does not repeat the cubic case or improve its small base-field degree. It supplies a different family, at arbitrarily high odd prime-power levels, with an exact relative discriminant and a simultaneous class-group refinement. E3.46 already describes residual conductor costs of the factorial j-fibre; the canonical \(B_n\) and its local calculations below make that input unnecessary for this argument. The new conclusions concern relative extensions of projective torsion fields, not modular level-lowering, Selmer groups, or the conductors of the elliptic curves themselves.
+
+## 28. ODF22: full odd image at every factorial j-fibre for primes at least eleven
+
+The nonsingular curve \(B_n\) has a rational point of order two, namely \((0,0)\). Its invariants are
+\[
+ c_4=16C(C-3N)=4C(F+4),\qquad
+ \Delta=16(CN)^2(C^2-4CN)=16C^3N^2,\qquad
+ j=64(F+4)^3/F^2.
+\]
+If \(C=m^2\), translating \(E_a\) by \(x=X+a\) gives
+\(y^2=X(X^2+mX+N)\). Its quadratic twist by \(m\) is \(B_n\). Thus the projective representations and determinants agree, and ODF6 applies to \(B_n\) at Brown indices.
+
+We can prove more without the Brown hypothesis. For an odd prime \(p\le n\), \(C\) and \(F+4\) are units at \(p\). Hence \(c_4\) is a unit, the model is minimal with multiplicative reduction, and \(v_p(\Delta)=2v_p(F)\). ODF1 provides a prime \(p\ne\ell\) at which the local valuation is prime to \(\ell\), and ODF2–3 give a full elementary root subgroup at every \(\ell^k\), and then \(\operatorname{SL}_2\), provided the representation modulo \(\ell\) is irreducible. The determinant is full by the Weil pairing.
+
+For \(\ell\ge11\), reducibility would produce a stable cyclic subgroup of order \(\ell\). Together with the rational order-two subgroup, it would give a rational cyclic isogeny of degree \(2\ell\), since the orders are coprime. The cyclic-degree list [CL, Theorem 4.6] has no even degree greater than 18. Therefore reducibility is impossible for every \(\ell\ge11\).
+
+It follows for all \(n\ge8\) and all primes \(\ell\ge11\) (with no upper bound on \(\ell\) in this statement) that
+\[
+ \rho_{B_n,\ell^k}(G_{\mathbb Q})
+     =\operatorname{GL}_2(\mathbb Z/\ell^k\mathbb Z)
+       \quad(k\ge1).
+ \tag{28.1}
+\]
+At \(\ell=5,7,3\), the same implication from irreducibility holds, but this cyclic-degree argument does not prove irreducibility. At Brown indices it follows from ODF6; at five a reducible representation is an exclusion certificate. No claim is made here about the existence of such a certificate at a specific index. The preceding argument is independent of all assumptions about class numbers.
+
+By ODF5, the finite division fields of \(B_n\) at any distinct odd primes at which irreducibility holds are mutually linearly disjoint over \(\mathbb Q\): the full determinants are the independent cyclotomic characters. This strengthens the earlier full-image assertion, which concerned hypothetical solutions only, for the range \(\ell\ge11\).
+
+## 29. ODF23: the exact local projective action for the candidate curve
+
+For the rest of this continuation take \(5\le\ell\le n\), an odd prime with irreducible residual action; put \(R_k=\mathbb Z/\ell^k\mathbb Z\). The upper bound \(\ell\le n\) is essential: at the characteristic \(\ell\) we will use multiplicative reduction, not a good-reduction ordinary/supersingular dichotomy.
+
+### All decomposition groups at factorial primes
+
+At any odd prime \(p\le n\), Tate uniformization gives a full local representation, in a suitable basis,
+\[
+ \rho_{B_n,\ell^k}|_{G_{\mathbb Q_p}}\sim
+  \delta_p\begin{pmatrix}\chi_k & t\\0&1\end{pmatrix},
+ \tag{29.1}
+\]
+where \(\chi_k\) is the cyclotomic character and \(\delta_p\) is a scalar unramified quadratic sign (possibly trivial). This is [DDT, Proposition 2.12(a)], reduced modulo \(\ell^k\); it applies also at \(p=\ell\).
+
+At two, \(C\equiv1\bmod 8\), since \(v_2(F)\ge7\), so \(m=\sqrt C\) exists in \(\mathbb Q_2\), and \(a=(m-1)/2,\ b=a+1\) are 2-adic integers with \(ab=N\). Choose \(A=a\) if \(a\) is even and \(A=-b\) otherwise. Then \(v_2(A)=v_2(F)-2\ge5\). The curve \(y^2=x(x-A)(x+1)\) is a local quadratic twist of the translated curve giving \(B_n\); in the case \(A=-b\) use the substitution \(x\mapsto -x-1\) and a twist by \(-1\). The explicit change \(x=4X,\ y=8Y+4X\) yields
+\[
+ Y^2+XY=X^3-(A/4)X^2-(A/16)X.
+\]
+This integral model has \(c_4=A^2+A+1\), a unit, and discriminant valuation \(2v_2(F)-12>0\). Thus it is minimal multiplicative. This verifies (29.1) projectively at \(p=2\) as well; the scalar quadratic sign can now be ramified due to the local twist. Its square is still one, so none of the characters used below sees that sign.
+
+In particular, after adjoining the full \(\ell^k\)-th roots of unity, **the entire projective decomposition group**, not just inertia, at each prime over \(p\le n\) is a subgroup of a unipotent group. This includes the place \(p=\ell\).
+
+### Exterior primes
+
+For \(p>n\), if \(p\nmid C\) then \(\Delta\) is a unit and the curve has good reduction. Otherwise put \(e=v_p(C)>0\). We have \(p>3,\ p\ne\ell\). In the maximal unramified local extension adjoin \(u=C^{1/4}\). The change \(x=u^2X,y=u^3Y\) gives the integral equation
+\[
+ Y^2=X^3+u^2 X^2+NX,
+\]
+whose reduction is \(Y^2=X^3+\bar N X\), nonsingular since \(\bar N\ne0\) and \(p>2\). The units already have fourth roots over the maximal unramified extension and this Kummer extension has ramification degree \(4/\gcd(4,e)\). Its inertia acts through the corresponding fourth-root scaling on the good reduction curve. Good reduction identifies prime-to-\(p\) torsion with its reduction over an algebraic closure of the residue field: injectivity follows from the prime-to-\(p\) formal group torsion lemma, and equality follows from both torsion groups having the same cardinality. See [Sil, VII.3.1, VII.4.1]; the scaling calculation here is direct. A primitive fourth-root scaling on the reduction squares to negation; a square-root scaling itself is negation. Therefore:
+\[
+ \begin{cases}
+ \text{projective inertia is trivial},& e\text{ even},\\
+ \text{projective inertia has order two, with a lift }A_0^2=-I,
+       & e\text{ odd}.
+ \end{cases}                                                       \tag{29.2}
+\]
+At an exterior prime the cyclotomic determinant is unramified, hence the lift has determinant one. In the odd case Cayley–Hamilton gives trace zero (substitute \(A_0^2=-I\) and determinant one and multiply by the inverse). If \(\ell\equiv1\bmod4\), the roots of \(X^2+1\) in \(R_k\) are distinct units \(i_\ell,-i_\ell\) with unit difference. The eigenspaces are complementary free rank-one summands, by the associated projection idempotents and the non-scalar trace/determinant data modulo \(\ell\). The **only** primitive invariant lines are those two eigenspaces: a primitive eigenvector must have a unit coordinate in at least one eigenspace, forcing its eigenvalue to be the corresponding root and its other coordinate to vanish. Their eigenvalue ratio is \(-1\). If instead \(\ell\equiv3\bmod4\), the polynomial has no root modulo \(\ell\), and no primitive line can be invariant. This distinction will be essential for the ramification criterion.
+
+The result (29.2) gives projective, rather than full linear, inertia; treating every exterior prime with even \(e\) as good on this *particular twist* would be incorrect. No such assertion is used.
+
+## 30. ODF24: a sharp half-depth lemma for local line stabilizers
+
+Let \(k\ge1,\ s=\lceil k/2\rceil\). Write \(R=R_k\), with \(v_\ell(0)=k\) in this finite ring and other valuations truncated at \(k\). Suppose \(g\) preserves a primitive line \(L=Rv\subset R^2\). It acts on \(L\) by a scalar \(\lambda\in R^\times\), and on the quotient \(R^2/L\) by \(\mu=\det(g)/\lambda\). These scalar characters are multiplicative on the line stabilizer.
+
+**Lemma.** Suppose, after a change of basis and multiplication by a scalar sign, that
+\[
+ g=\begin{pmatrix}\chi&t\\0&1\end{pmatrix},
+ \qquad\chi\equiv\pm1\bmod\ell^s.
+\]
+Then \(\mu^2\equiv1\bmod\ell^s\).
+
+**Proof.** A scalar sign multiplies \(\mu\) by that sign and has no effect on its square. If \(\chi\equiv-1\bmod\ell^s\), then \(\chi-1\) is a unit. A change of upper triangular basis diagonalizes \(g\) over \(R\). An invariant primitive line for this diagonal matrix must be one of its two eigenspaces because the eigenvalue difference is a unit. Therefore \(\lambda=1\) or \(\chi\), and \(\mu=\chi\) or \(1\), as desired.
+
+If \(\chi\equiv1\bmod\ell^s\), take \(v=(x,y)\). If \(y\) is a unit, the second coordinate of the eigenvector equation forces \(\lambda=1\). Otherwise \(x\) is a unit, so use \(v=(1,z)\). Then
+\[
+ \lambda=\chi+tz,\qquad (\lambda-1)z=0\ \text{in }R.
+\]
+If \(v_\ell(tz)<s\), write \(r=v_\ell(t),w=v_\ell(z)\). Since
+\(\chi-1\) is divisible by \(\ell^s\), we have
+\(v_\ell(\lambda-1)=r+w<s\). The second identity implies \(r+2w\ge k\). But \(r+w\ge\lceil(k+r)/2\rceil\ge s\), a contradiction. Hence \(\lambda\equiv1\bmod\ell^s\), and so \(\mu=\chi/\lambda\equiv1\bmod\ell^s\). This also covers zero coordinates and parameters. \(\square\)
+
+The half-depth is sharp in the unipotent case. If \(s<k\), the matrix
+\[
+ U(1)=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\]
+preserves \(R(1,\ell^s)\), since \(2s\ge k\), with eigenvalue
+\(1+\ell^s\) on that line. Its quotient eigenvalue is \((1+\ell^s)^{-1}\).
+The square of either eigenvalue generates \(1+\ell^s R\), a cyclic group of order \(\ell^{k-s}\). Indeed for odd \(\ell\) the binomial expansion inductively gives
+\(v_\ell((1+\ell^s)^{\ell^j}-1)=s+j\), and squaring preserves this odd order. At \(s=k\) the group in question is already trivial. Thus one cannot replace \(\ell^s\) by an arbitrarily higher modulus in the assertion that this squared scalar is trivial.
+
+## 31. ODF25: construction of the fields, and the smaller real cyclotomic base
+
+Assume \(\ell\equiv1\bmod4\) as in section 27. Choose any cyclic subgroup \(T\) of exact order \(\ell^k\) of \(B_n[\ell^k]\), or equivalently any primitive line. Let
+\[
+ Q_T=\mathbb Q(T),\qquad Z_s^+=\mathbb Q(\zeta_{\ell^s})^+,\qquad
+ K_{\ell,k}=Q_T Z_s^+.
+\]
+Here \(Q_T\) is the fixed field of the setwise stabilizer of the subgroup, not the field of all its points. The superscript \(+\) denotes the maximal real cyclotomic subfield. Work in the full division field \(\mathcal L_k=\mathbb Q(B_n[\ell^k])\), which contains \(Z_s^+\). Its Galois group is the full \(\operatorname{GL}_2(R_k)\) by section 28. The subgroup fixing \(K_{\ell,k}\) is
+\[
+ \mathcal H=\{g:gT=T,\quad \det g\equiv\pm1\bmod\ell^s\}.
+\]
+It acts on the quotient \(B_n[\ell^k]/T\) via \(\mu(g)\in R_k^\times\).
+Define the canonical character on this subgroup by
+\[
+ \vartheta(g)=\mu(g)^{-2}\bmod\ell^s
+       =(\lambda(g)/\det g)^2\bmod\ell^s,
+ \qquad
+ \vartheta:\mathcal H\longrightarrow (R_s^\times)^2.
+ \tag{31.1}
+\]
+The equality uses \(\det g=\lambda(g)\mu(g)\); \(R_s=\mathbb Z/\ell^s\mathbb Z\), and the superscript \(2\) denotes the subgroup of squares of units. The character has cyclic image of order \(h=\varphi(\ell^s)/2\). Surjectivity follows by taking determinant-one diagonal matrices in a basis with first vector generating \(T\): their quotient eigenvalues vary over all units. Let \(J_{\ell,k}=\mathcal L_k^{\ker\vartheta}\). This is a Galois cyclic extension of \(K_{\ell,k}\) of degree \(h\). The action is independent of the choice of generator for the line and the quotient. Conjugating the choice of line gives a conjugate pair of fields, with identical degree, ramification and class-group conditions.
+
+The character is invariant under quadratic twists (both scalar eigenvalues pick up the same sign). More intrinsically, it is the projective eigenvalue ratio on the chosen line divided by the cyclotomic determinant, reduced modulo \(\ell^s\). Thus \(J_{\ell,k}\) can also be constructed inside the compositum of the projective \(\ell^k\)-division field and \(\mathbb Q(\zeta_{\ell^s})\). Indeed the subgroup acting trivially on both of these fields consists of scalar matrices whose determinant is one modulo \(\ell^s\); such scalars lie in \(\ker\vartheta\). For the base field the real subfield at level \(s\), not the full cyclotomic field at level \(k\), is sufficient. This saves a factor \(2\ell^{k-s}\) in the base degree relative to the construction using full roots at level \(k\).
+
+The special linear group acts transitively on the primitive lines in \(R_k^2\), since a primitive vector can be completed to a determinant-one basis. Thus it is also transitive after restricting to \(G_{Z_s^+}\). There are
+\(\ell^{k-1}(\ell+1)\) lines (section 8). It follows that the degree of \(Q_TZ_s^+\) over \(Z_s^+\) is exactly that number. In particular the degree over \(\mathbb Q\) is (27.1), not a lower bound; \(Q_T\) and \(Z_s^+\) are linearly disjoint. The argument is valid for all \(k\ge1\).
+
+At any finite prime of \(K_{\ell,k}\) over \(p\le n\), the decomposition group acting on the torsion module is contained in the line stabilizer and has determinant \(\pm1\bmod\ell^s\). By (29.1) and ODF24, its image under \(\vartheta\) is trivial. This proves **complete splitting** at all these primes, including primes over \(\ell\). It is stronger than unramifiedness.
+
+Since \(Z_s^+\) is real, it is necessary to check real places, rather than silently apply the totally imaginary version of the Hilbert class field theorem. At a real embedding of \(K_{\ell,k}\), the corresponding complex conjugation preserves the line. It has order dividing two, hence the scalar on the quotient is \(1\) or \(-1\) over \(R_k\) (the only roots of \(x^2=1\) for odd \(\ell\)). Its image under \(\vartheta\) is trivial. All real places split. We will use the **ordinary** ideal class group, not the narrow one.
+
+At \(p>n\), local cyclotomic inertia is trivial. If \(p\nmid d_F\), (29.2) implies that all inertia matrices are scalar signs or the identity, so \(\vartheta\) is trivial on them. If \(p\mid d_F\), the nontrivial projective involution fixes exactly two primitive lines. Its lift \(A_0\) has both squared eigenvalues equal to \(-1\), so on either of those two lines the image under \(\vartheta\) is \(-1\), of order two in the squares of \(R_s^\times\). On any other line the projective involution does not preserve the line, and the intersection with its stabilizer consists only of the scalar kernel, which maps trivially. In particular there is relative ramification over precisely those primes corresponding to the fixed lines. This completes the local construction of ODF21, apart from the discriminant count.
+
+## 32. ODF26: exact relative discriminant and the S-class group test
+
+We detail the discriminant norm calculation to avoid confusing the field discriminant of a large projective extension with the relative discriminant of the smaller cyclic extension.
+
+Let \(p\mid d_F\). The real cyclotomic base \(Z_s^+\) is unramified over \(\mathbb Q\) at \(p\). For each prime \(\mathfrak q\) of \(Z_s^+\) over \(p\), fix a prime in the normal division field above it. Its local decomposition group acts on the \(\ell^{k-1}(\ell+1)\) primitive lines, corresponding to embeddings of \(K_{\ell,k}\) over \(Z_s^+\). The primes of \(K_{\ell,k}\) over \(\mathfrak q\) are the decomposition orbits. Within an orbit the inertia-orbit size is the ramification index over \(\mathfrak q\) and the number of inertia orbits is its residue degree. These statements follow by taking the stabilizer of one coset in the Galois group, so that the indices of the decomposition and inertia stabilizers give \(ef\) and \(e\), respectively.
+
+The fixed set of the projective inertia has exactly two lines; it is stable under decomposition because inertia is normal in decomposition. The primes corresponding to those lines have ramification index one over \(\mathfrak q\), and their residue degrees over \(\mathfrak q\) sum to two. At exactly those primes \(J_{\ell,k}/K_{\ell,k}\) has ramification index two; elsewhere over \(\mathfrak q\) it is unramified. The relative extension is cyclic of degree \(h\) and these ramified primes are tame because \(p\ne2\). Thus the local relative discriminant exponent is \(h(1-1/2)=h/2\) at each such base prime. This follows from the tame different exponent \(e-1=1\) and summation of residue degrees in the normal extension [SD, Theorem 12.25].
+
+On taking the norm to \(\mathbb Q\), the exponent at \(p\) is consequently
+\[
+ \sum_{\mathfrak q\mid p}
+        f(\mathfrak q/p)\,2(h/2)
+ =h[Z_s^+:\mathbb Q]=h^2.
+\]
+The equality uses unramifiedness of the cyclotomic base at \(p\). All other finite primes have relative discriminant exponent zero by section 31. This proves (27.2) exactly, and in particular the absolute discriminants satisfy
+\[
+ |\operatorname{disc}J_{\ell,k}|
+       =|\operatorname{disc}K_{\ell,k}|^h d_F^{h^2}.
+ \tag{32.1}
+\]
+
+When \(d_F=1\), the extension is abelian, unramified at finite and infinite places, and split at all finite primes in \(S\). By the ordinary Hilbert class field theorem [SC, section 22.6], its Artin map is a quotient of \(\operatorname{Cl}(\mathcal O_K)\). Splitting at \(S\) kills all classes of primes in \(S\). The quotient of the ideal class group by the subgroup generated by those classes is exactly \(\operatorname{Cl}(\mathcal O_{K,S})\): localization deletes precisely those prime ideal generators from the fractional ideal group and leaves the same principal ideal relations. This proves (27.3).
+
+There are two distinct tests:
+1. An exact equivalence: the *specified* extension is everywhere unramified if and only if \(d_F=1\).
+2. A one-sided exclusion: if the exponent of \(\operatorname{Cl}(\mathcal O_{K,S})\) is not divisible by \(h\), then \(n\) is not Brown.
+
+An unrelated quotient of order \(h\) of the localized class group is not asserted to imply that \(J/K\) is unramified, or that \(n\) is Brown. Nor is the discriminant formula itself a computational shortcut for determining \(d_F\). The point is that the fields and their characters were defined from the factorial input without its square root, so independent constraints on the class group or on principal-ideal Frobenius relations are meaningful candidate exclusion criteria. No computation of any such class group is performed here.
+
+For example, at five and \(k=1\) irreducibility gives \(s=1,h=2\), \(Z_s^+=\mathbb Q(\sqrt5)\), and
+\[
+ [K_{5,1}:\mathbb Q]=12,\qquad [J_{5,1}:K_{5,1}]=2.
+\]
+If the five-torsion action is reducible then the Brown hypothesis already fails, by section 28. Otherwise odd order of this degree-twelve localized class group suffices for exclusion. This is a precise alternative for every \(n\ge8\), not a claim that its class group has been evaluated at any index. The earlier degree-three S-class obstruction of E7.6 is potentially cheaper; neither obstruction is known to subsume the other.
+
+## 33. ODF27: optimal depth in the untwisted projective stabilizer quotient
+
+To quantify what this method can and cannot gain at higher levels, return to the full cyclotomic base \(Z_k=\mathbb Q(\zeta_{\ell^k})\). Here one may also take \(\ell\equiv3\bmod4\), provided \(5\le\ell\le n\) and the residual action is irreducible. Let \(K^*=Q_T Z_k\), and let \(P^*\) be the compositum of the projective division field with \(Z_k\). Then
+\[
+ \operatorname{Gal}(P^*/Z_k)
+   =\operatorname{PSL}_2(R_k)=\operatorname{SL}_2(R_k)/\{\pm I\}
+\]
+by full image and the Weil pairing. The stabilizer of \(T\) in this group consists of upper triangular determinant-one matrices modulo \(\{\pm I\}\) in a basis extending the line. Its quotient by upper unipotents is the cyclic group
+\[
+ \mathcal T_k=(R_k^\times)^2,
+\]
+given by the squared eigenvalue on the line. Let \(V^*/K^*\) be the cyclic subextension specified by this quotient, of degree \(\varphi(\ell^k)/2\).
+
+We can determine its largest subextension that is unramified everywhere and split at every prime over \(p\le n\). At each such prime the decomposition group in the projective field over \(Z_k\) is unipotent by (29.1). ODF24 with \(\chi=1\) shows that every image in \(\mathcal T_k\) belongs to
+\[
+ U_s=1+\ell^s R_k,\qquad s=\lceil k/2\rceil.
+\]
+This entire subgroup is generated by local inertia images from factorial primes: choose the odd prime \(p\ne\ell\) supplied by ODF1, where \(v_p(\Delta_{B_n})=2v_p(F)\) is a unit modulo \(\ell\). Its inertia has a full upper root group \(U(R_k)\) by ODF2; passing to \(Z_k\) does not diminish it because the latter extension is unramified at \(p\). Transitivity of the special linear group on primitive lines permits choosing a conjugate of this prime at which the distinguished line corresponds, in the local Tate basis, to \(R_k(1,\ell^s)\). Equivalently move that local line to the distinguished line by an element of the global Galois group over \(Z_k\) and conjugate inertia. The sharp example at the end of section 30 then produces the generator \((1+\ell^s)^2\) in the line-stabilizer quotient. This proves equality, not just containment, of the subgroup generated by all internal inertia or decomposition images with \(U_s\) (for \(s=k\) the equality is trivial).
+
+Thus killing all such decomposition groups retains exactly \(\mathcal T_k/U_s\), of order \(h=\varphi(\ell^s)/2\). For \(\ell\equiv1\bmod4\), a prime \(p>n\) with odd \(v_p(C)\) adds precisely the order-two element \(-1\) to the subgroup to be killed, by (29.2); fixed lines exist and every exterior nontrivial inertia image in the quotient is this same element. Since \(U_s\) has odd order, it does not contain \(-1\). If instead \(\ell\equiv3\bmod4\), the projective involution has no fixed line, so no exterior inertia enters the stabilizer quotient at all. There are no real places of \(K^*\). Consequently the exact largest unramified \(S\)-split subextension of this **specified** cyclic extension \(V^*/K^*\) has degree
+\[
+ \begin{cases}
+ h,&d_F=1,\\
+ h/2,&d_F>1,\ \ell\equiv1\bmod4,\\
+ h,&d_F>1,\ \ell\equiv3\bmod4.
+ \end{cases}                                                       \tag{33.1}
+\]
+This is an optimum within the projective line-stabilizer cyclic quotient; it is not an upper bound on the whole Hilbert class field of \(K^*\), nor a statement about arbitrary torsion field extensions. In particular it would be incorrect to count each exterior prime as an independent halving: all of them have the same image in this cyclic quotient.
+
+One can also retain the full depth \(k\) by replacing a line with an ordered pair of complementary lines. Over \(Z_k\) the stabilizer of such a pair in the projective group is the diagonal torus \(\mathcal T_k\). An upper unipotent over \(R_k\) preserving two complementary lines must be identity: if its parameter has valuation \(r<k\), then the increment divided by \(\ell^r\) modulo \(\ell\) is nonzero nilpotent, whereas in the two-line basis it would be diagonal (and nilpotent). This is impossible. Hence the projective full field over the field of that pair and \(Z_k\) is a cyclic extension of degree \(\varphi(\ell^k)/2\), split at all factorial primes; for \(\ell\equiv1\bmod4\) it is unramified at every exterior prime exactly when \(d_F=1\). The pair field is larger: there are \(\ell^{k-1}(\ell+1)\) choices of a first line and \(\ell^k\) complementary lines for each, and the action of the special linear group on ordered pairs is transitive by rescaling one basis vector to arrange determinant one. This gives a tradeoff between base degree and retained depth. No optimality among all possible subfields is claimed.
+
+The essential limitation revealed by (33.1) is that **almost all the higher-level divisibility is present even at nonsolutions**. For a fixed \(\ell\equiv1\bmod4\), the canonical unramified quotient loses only one factor of two when \(d_F>1\). Growing \(\ell\)-primary class-group divisibility is not a new proof of squareness. The unknown is whether the extra 2-primary layer survives for the relevant factorial input.
+
+## 34. ODF28: simultaneous primes and the single shared inertia relation
+
+Choose a nonempty finite set \(I\) of distinct primes \(\ell\equiv1\bmod4\), \(5\le\ell\le n\), with irreducible residual images, and for each choose a level \(k_\ell\). Form the individual pairs \(J_\ell/K_\ell\) of section 31, write \(s_\ell=\lceil k_\ell/2\rceil\), \(h_\ell=\varphi(\ell^{s_\ell})/2\), and put \(H_0=\prod_{\ell\in I}h_\ell\), \(r=|I|\). Let \(K\) and \(J\) be the respective composita. The full division fields are mutually linearly disjoint by (28.1) and ODF5 (at five use the irreducibility hypothesis). Therefore
+\[
+ [K:\mathbb Q]=\prod_{\ell\in I}h_\ell\,\ell^{k_\ell-1}(\ell+1),
+ \qquad
+ \operatorname{Gal}(J/K)=\prod_{\ell\in I}(R_{s_\ell}^\times)^2
+       \simeq\prod_{\ell\in I}\mathbb Z/h_\ell\mathbb Z.              \tag{34.1}
+\]
+The compositum of the smaller real cyclotomic bases has degree \(H_0\), since their conductors are coprime; it is real and unramified at every \(p>n\).
+
+All primes over \(p\le n\), and all real places, split completely in \(J/K\), by the separate splitting results and base change. For \(p\mid d_F\), the exterior inertia acts simultaneously via the same local fourth-root scaling of the *same curve* \(B_n\) of section 29. Thus the projective inertia in the joint field is cyclic of order two, generated by a tuple of split involutions; it is not a product of independent order-two groups. Each of the \(r\) involutions has two fixed lines. The full product action on the tuple of primitive lines is transitive and its fixed set under this inertia has size \(2^r\). At a prime corresponding to such a fixed tuple, the inertia image in (34.1) is precisely
+\[
+ \delta=(-1,-1,\ldots,-1),
+\]
+of order two, whereas outside those fixed tuples the nontrivial projective inertia is not in the tuple stabilizer and the remaining scalar inertia has trivial image. The same conclusion follows directly in the full linear compositum: a generator has fourth power one and its square acts by \(-I\) on each module, which every squared scalar character kills. All other exterior primes are relatively unramified.
+
+At each prime of the real cyclotomic compositum above \(p\mid d_F\), the fixed tuple set is stable under decomposition and contributes total residue degree \(2^r\) in the base \(K\), by the orbit argument of section 32. The relative discriminant exponent is \(H_0/2\) at exactly these primes. Norming to \(\mathbb Q\) multiplies the sum by the cyclotomic degree \(H_0\), giving
+\[
+ \boxed{{\rm N}_{K/\mathbb Q}\mathfrak D_{J/K}
+      =d_F^{\,2^{r-1}H_0^2}.}                                      \tag{34.2}
+\]
+In particular the largest everywhere unramified subextension of \(J/K\), already split at \(S\), has Galois group exactly
+\[
+ \begin{cases}
+  \displaystyle\prod_{\ell\in I}\mathbb Z/h_\ell\mathbb Z,&d_F=1,\\
+  \displaystyle
+     \left(\prod_{\ell\in I}(R_{s_\ell}^\times)^2\right)/\langle\delta\rangle,
+       &d_F>1.
+ \end{cases}                                                       \tag{34.3}
+\]
+There is only a **single** order-two loss, even with arbitrarily many prime characteristics. This is a simultaneous ramification relation surviving the global linear disjointness of the division fields. The reason is local: the inertia is correlated by the same fourth root of \(C\). Global independence must not be interpreted as independence of inertia at a specified rational prime.
+
+In particular the localized class group of the common base at a Brown index surjects onto the entire product in (34.1). If all selected primes are \(5\bmod8\), each \(h_\ell\) has 2-adic valuation one, so its 2-primary product is \((\mathbb Z/2)^r\); at a nonsquare input the 2-primary part of the canonical quotient (34.3) has rank \(r-1\). The rank statement is about the specified quotient, not the whole localized class group. Without the residue-class restriction one must use (34.3) rather than claiming a loss of one 2-rank: the diagonal element may itself be a square in the product. There is no asserted bound on any extra class-group quotients.
+
+## 35. ODF29: finite-level completion of the earlier mixed-prime formulas
+
+We return to the Brown curve \(E_a\) of sections 16–26, not the arbitrary-input model \(B_n\). Let \(K_{2^j}=\mathbb Q(E_a[2^j])\), and keep \(D(x)\) as the odd-conductor quadratic field from section 16. The following refinement closes the finite-level issue left in section 24 in both eventual cases.
+
+For \(j=1\), the field is \(\mathbb Q\). For \(j=2\),
+\[
+ K_4\cap\Omega=
+   \prod_{\substack{x=a,b\\ v_2(x)\ {\rm even}}}D(x).
+ \tag{35.1}
+\]
+Indeed \(K_4=\mathbb Q(i,\sqrt a,\sqrt b)\), and \(\gcd(a,b)=1\) means at most one of the two radicals can have an odd power of two in its rational squareclass. The generator \(i\) removes any sign contribution but cannot remove \(\sqrt2\). By the quadratic conductor decomposition of section 20, a character in this multiquadratic field has no dyadic component exactly when it uses no radical with odd dyadic valuation, after removing its sign with \(i\). This proves (35.1), including a trivial \(D(x)\) or a square factor. Intersecting with any \(\mathbb Q(\zeta_M)\), \(M\) odd, then retains exactly those generators whose conductor divides \(M\), since the odd supports are disjoint. Section 10 shows this also equals the intersection with \(\mathbb Q(E_a[M])\).
+
+In the nonsquare case, \(K_8\) contains \(K_4\) and \(\zeta_8\), hence \(i,\sqrt2\). It already contains all of \(D(a)D(b)\), which is the entire infinite intersection by ODF14. For \(b=t^2\), Yelton's Theorem 1(a) [Y] gives the formula (21.1) over \(L_8=\mathbb Q(\zeta_8)\) itself, not merely over \(L\). Every algebraic manipulation in the upper-square part of section 21 uses only \(i\), square roots of \(i\) and of \(2\), already in \(L_8\). Therefore the exact finite equality is
+\[
+ K_8=\mathbb Q(\zeta_8,\sqrt{t-1},\sqrt t,\sqrt{t+1},a^{1/4}).
+ \tag{35.2}
+\]
+The subfield omitting the fourth root is multiquadratic, and the real fourth-root field of a positive nonsquare is nonnormal, as proved in section 21. In particular
+\[
+ K_8\cap\Omega=D(t-1)D(t)D(t+1).
+\]
+Under the valuation-two witness of section 18 this is already the entire infinite intersection by ODF15; the witness is eventually forced by B8.23. Thus for every \(j\ge3\) and every odd \(M\), in the nonsquare case or the upper-square case with witness, the formula for the mixed-prime field intersection is exactly the infinite-tower formula (20.1) or (21.4), respectively. No extra two-primary levels are needed. The conductor-divisibility rule in \(M\) is retained, so equality of the infinite intersections is not being confused with equality at every odd finite level.
+
+For completeness, in either of those cases \(K_8\cap L=\mathbb Q(\zeta_8)\). In the nonsquare case use \(F_2\cap\mathbb Q^{ab}=L(\sqrt a,\sqrt b)\) and the commutator calculation modulo eight: the abelian part of \(K_8\) is the field fixed by \(S(2)\bmod8\). It equals \(K_4 L_8\), since the determinant of an element \(I+4A\bmod8\) is \(1+4\operatorname{tr}(A)\bmod8\). In the upper-square case (35.2) gives the abelian part explicitly. Both abelian parts have exponent two over \(\mathbb Q\), and the maximal exponent-two subfield of the dyadic cyclotomic tower is \(L_8\). This gives the asserted equality. Since \(H'\) contains \(S(3)\) in both cases, the full two-adic image contains the entire principal \(\operatorname{GL}_2\) congruence subgroup at level eight: for a matrix equal to identity mod eight, choose an image element with that determinant and identity mod eight, using \(K_8\cap L=L_8\) and surjectivity of the determinant, then correct its determinant-one difference by \(S(3)\subset H'\). The earlier stronger inverse-image mod-four result in the eventual cases remains valid. No extra assertion about the exceptional lower-square finite dyadic conductor is necessary for the eventual dichotomy, and none is made here.
+
+## 36. Final self-audit, references, and handoff
+
+### Scope and sources
+
+For this final continuation I checked the changed neighboring reservations for modular-degree asymptotics, two-Selmer growth, and full-unit triple descent. None claims the projective division-field or localized class-group construction developed here. The already-integrated E7.6/E7.11 and E3.37–46 are cited as related background; the former address the pure cubic/quartic pair, the latter address Artin conductors and level-lowering of residual representations. Neither a class-number computation nor a new residual conductor estimate is claimed here. The new section uses only the earlier manuscript's group and local Tate lemmas and the classical external inputs listed below.
+
+- [CL] Chiloyan and Lozano-Robledo, *A classification of isogeny-torsion graphs of Q-isogeny classes of elliptic curves*, arXiv:2001.05616v3, Theorem 4.6, printed p. 8; https://arxiv.org/pdf/2001.05616 . Reopened and rendered page 8, verifying the degree list (no even degree greater than 18). Used in ODF22, with the elementary coproduct of the rational 2- and odd cyclic subgroups.
+- [DDT] Darmon, Diamond and Taylor, *Fermat's Last Theorem*, author version dated 9 September 2007, Proposition 2.12(a), printed pp. 57–58; https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf . Both pages inspected and rendered. The full local representation, including the scalar nonsplit sign and cyclotomic diagonal, is used, not merely a residual conductor formula. Proposition 2.11(a) handles good reduction away from the torsion characteristic. ODF2 already proves the precise inertia root group using Tate uniformization.
+- [Sil] J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Springer, 2009, VII.3.1 and VII.4.1 (prime-to-residue-characteristic torsion and unramifiedness at good reduction), VII.5.1 (minimal-model criterion for multiplicative reduction); https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf . The local reduction sections and propositions were inspected; the minimal-model proposition was rendered. The prime-to-\(p\) reduction argument is also explained directly in section 29.
+- [SC] Andrew V. Sutherland, MIT 18.785, Lecture 22, 29 November 2016, sections 22.5–22.6, pp. 9–10; https://math.mit.edu/classes/18.785/2016fa/LectureNotes22.pdf . Section 22.6 was rendered and inspected. The ordinary Hilbert class field and Artin quotient statement are the class-field-theoretic inputs; localization and the splitting requirement are made explicit in the proof.
+- [SD] Andrew V. Sutherland, MIT 18.785, Lecture 12, 18 October 2017, Theorem 12.25, p. 8; https://math.mit.edu/classes/18.785/2017fa/LectureNotes12.pdf . Rendered and inspected. Only the tame different exponent and its conversion to the relative discriminant are used.
+- [Y] Jeffrey Yelton, *A note on 8-division fields of elliptic curves*, arXiv:1704.06190v2, Theorem 1(a), printed p. 1; https://arxiv.org/pdf/1704.06190 . Reopened; the formula gives the level-eight generators over the finite field containing \(\zeta_8\). ODF29 verifies that all simplifications in the upper-square case already hold there.
+
+Other inputs (Bertrand, the Weil pairing, Goursat, quadratic conductor decomposition) have the source records in sections 14 and 26. The new algebraic proofs use no fixed-modulus mass asymptotic; only the earlier claim that the upper-square witness is forced *eventually* uses B8.23.
+
+### Adversarial self-checks
+
+1. Distinguish \(B_n\) for every candidate from \(E_a\) which requires the Brown hypothesis. The rational 2-isogeny is available for the former, but full rational two-torsion generally is not. The cyclic \(2\ell\)-degree argument, rather than the cyclic \(4\ell\)-argument, is the appropriate irreducibility proof here.
+2. The condition \(\ell\le n\) is used for complete splitting at the prime \(\ell\); it is absent in (28.1), not in the class-field theorem. The construction at five is conditional on irreducibility and failure of irreducibility is a different obstruction.
+3. At 2 the auxiliary curve is only a local twist of a multiplicative curve. Scalar quadratic signs, including ramified ones, disappear from the squared quotient character. At the exterior primes an even valuation can give scalar inertia, not necessarily good reduction of the particular model.
+4. Over a nonfield residue ring a unipotent matrix can preserve a primitive line while acting nontrivially on it. The sharp half-depth lemma is needed: a residual-line argument at level one cannot simply be repeated for every higher level. The local witness and transitivity supply a prime where the sharp matrix action actually occurs.
+5. The smaller cyclotomic field is real. Real places are checked individually, so the ordinary class group applies. The balanced character (31.1) is not the raw projective ratio; using the latter over the smaller real base would retain unwanted cyclotomic contributions.
+6. At an exterior odd valuation, \(-1\) is a square unit only for \(\ell\equiv1\bmod4\); the two fixed lines are necessary for relative ramification. For \(\ell\equiv3\bmod4\) that inertia is absorbed in the line field and the canonical cyclic test no longer detects it.
+7. Count fixed lines or tuples with residue degrees, not primes naively: decomposition can permute the two fixed lines. The tame discriminant exponent \(h/2\) is relative to the smaller base and the norm adds the degree \(h\) of the real cyclotomic field. This explains the exact exponent \(h^2\).
+8. At distinct primes the *global* division fields are independent. The *local* exterior inertia has a single common generator from the fourth-root scaling. The simultaneous loss of degree two is not a product of losses, and the rank of the 2-primary quotient depends on the valuations of the cyclic group orders.
+9. The explicit class-group quotient is a necessary condition, not a characterization of the full class group. The exact equivalence is for the particular cyclic extension defined here. The growing odd-order quotient exists in the nonsquare case too; it does not supply independent evidence of squareness.
+10. Rechecked the earlier modulo-eight commutators, the two fourth-root nonnormality arguments, and the global index calculation against their stated hypotheses. No blocking defect was found in this self-audit. ODF29 addresses the finite-level intersection qualification for the two eventual cases. There was no fresh independent referee available for this final continuation; **all ODF results retain pending-review status**. No literature-priority, Lean verification, or human verification is asserted.
+
+### First missing lemma and final research assessment
+
+The original strategy asked whether a hypothetical Brown solution has an exceptional odd image. The answer is the opposite: all odd images are full. The next stage computed the two possible eventual adelic indices and the exact abelian order-eight criterion. Those results alone do not contradict existence.
+
+The final stage is more directly useful for an exclusion: it provides an input-only class-field test. At every \(n\ge13\), for example, \(K_{13,1}\) is defined without a square root of \(n!+1\), has degree 84, and admits the specified cyclic extension of degree six. Its localized class group must surject onto the cyclic group of order six if \(n\) is Brown; at a nonsquare input the canonical cyclic extension loses its degree-two layer when one restricts to the maximal unramified subextension. This difference is exact but does not say that the entire localized class group lacks such a layer.
+
+A concrete sufficient next lemma is the following, **not established here**:
+
+> On a specified family of candidate indices \(n\ge8\), either the five-torsion representation of \(B_n\) is reducible, or there is an allowed irreducible prime \(\ell\equiv1\bmod4\), \(5\le\ell\le n\), and level \(k\) for which the localized class group of \(K_{\ell,k}\) has exponent not divisible by \(\varphi(\ell^{\lceil k/2\rceil})/2\). Equivalently for this particular exclusion strategy, one could prove an independent principal-ideal relation with nontrivial value under the proposed everywhere-unramified Artin character (31.1), keeping the factorial primes split. The simultaneous version can instead forbid the entire product quotient (34.1).
+
+Such a lemma would exclude every index in that family. Neither an upper bound on the degree of the existing division fields, nor a generic estimate on the *number* of class-group characters, supplies it automatically. The class groups vary with the input and level. Finiteness of a class group of one fixed field does not contradict increasing required cyclic orders in different fields. A theorem on the relevant 2-primary quotient, independent of the sought squarefree-part factorization, is the most focused remaining obstruction. The preexisting pure cubic S-class condition E7.6 provides a lower-degree complementary route, so the present family should not be advertised as an efficient replacement without an independent class-group theorem.
+
+**Final result:** unconditional structural theorems and explicit class-field exclusion criteria; no solution of the Brocard–Ramanujan conjecture, no newly certified excluded index or interval, no numerical onset for the earlier eventual statements. The remaining unresolved step is explicit, not postponed as purported background work. This manuscript is ready for independent mathematical review and possible integration, with all ODF labels provisional. The highest-priority audit is the local half-depth lemma, the balanced character and its real-place condition, and the exact discriminant counts (27.2), (34.2), followed by the earlier commutator/index arguments.
+
+### Coordination and final status
+
+Resumed the existing branch from commit 08ea1940ea30e3d6da31b9240def2f5af25dcbcd. Rechecked the live branch inventory and open PRs at the start and immediately before the final commit. Read the updated topic scopes for research/web-frey-archimedean-degree and research/web-frey-two-selmer-growth and the new research/web-full-unit-triple-descent reservation. No conflicting ownership was identified. Main remained at b8e880e8832e69f9c555d469284b6b92043a58f6; no open PRs were returned before committing. The host instruction files referenced by AGENTS.md remain unavailable; this limitation is inherited from the earlier turns. Only this manuscript is edited. No new branch, merge, force push, deletion, registry edit, Lean, research code, experiment, enumeration, or counterexample search was used. Use the supplied continuation attribution gpt-6.2-sol-web; the interface thinking-effort setting cannot be independently verified. Close this investigation with the final commit and read-back verification; no autonomous future work is promised.
