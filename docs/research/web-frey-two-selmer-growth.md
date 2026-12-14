@@ -1,4 +1,4 @@
-# Factorial Frey curves: an exact 2-Selmer space and a forced growth law
+# Factorial Frey curves: Selmer groups, a reciprocity matrix, and explicit Sha classes
 
 ## Status, ownership, and result
 
@@ -49,6 +49,17 @@ The logarithm is natural. Equation (0.4) is a theorem about the explicitly defin
 No numerical onset is claimed.
 
 The manuscript proves a stronger exact statement, including an explicit basis of the relevant Selmer group and its locally soluble genus-one coverings. The factorial-specific conclusion is the Selmer interpretation of a guaranteed set of contributing primes. Its prime-count asymptotic is a specialization of the previously reserved JVR.3, acknowledged and reproved for self-containment in Section 8. The isogeny-descent and local-duality tools are classical; no literature-priority claim is made.
+
+### Finalized continuation: an explicit higher-descent obstruction
+
+Sections 13--20 resolve the first higher-descent question from the original closeout. The Cassels--Tate pairing on \(V\) is a finite quadratic-residue matrix with every local factor specified. Its radical is \(\operatorname{Sel}_2(E)\), and modulo \([N]\) it is the image of \(\operatorname{Sel}_4(C_m)\to\operatorname{Sel}_2(C_m)\).
+
+If \(t\) counts primes \(q\equiv3\bmod4\) to odd exponent in the upper neighbor \(b\), there is an explicitly represented orthogonal summand
+\[
+ (\mathbb Z/2\mathbb Z)^{2\lfloor t/2\rfloor}
+ \subseteq\operatorname{Sha}(C_m)[2^\infty].
+\]
+Every nonzero class in it has an everywhere locally soluble quartic with no rational point. This depends on allocation; no growth assertion for \(t\) at every Brown index is made. The complete matrix, independent local criterion, higher filtration and remaining gap follow below. No new index is excluded.
 
 ## 1. General setup and exact theorem
 
@@ -575,7 +586,7 @@ on a specified remaining range. No proof of (9.1) is given. An asymptotic upper 
 
 Equation (9.1) identifies the missing quantitative theorem; naming it does not establish it. It cannot be justified by a generic expectation of small ranks, average Selmer statistics, or an assumption that locally soluble quartics have rational points.
 
-### Next structural lemma to investigate
+### Original next structural lemma, resolved in the continuation
 
 The explicit basis makes a more concrete, intermediate question possible:
 
@@ -585,7 +596,7 @@ The explicit basis makes a more concrete, intermediate question possible:
 > higher-descent obstruction retaining \(a,b\) and their full prime-power
 > valuations.
 
-The map here is induced by \(C_m[4]\xrightarrow{[2]}C_m[2]\). A proof would distinguish genuinely global information from the local conditions already exhausted. The known rational subgroup \(\langle[-a],[-b]\rangle\) must be retained. No formula for this obstruction or bound on its rank is claimed.
+The map here is induced by \(C_m[4]\xrightarrow{[2]}C_m[2]\). The known rational subgroup \(\langle[-a],[-b]\rangle\) must be retained. This was the open lemma at the first closeout. Sections 13--16 now give the complete obstruction formula, its radical, and an independent local description. The current gap is stated in Section 19.
 
 A computed or proved nontrivial obstruction for one covering would identify a Tate-Shafarevich phenomenon; it would not on its own exclude the Brown parameter. Any exclusion must explain why the whole necessary structure cannot occur.
 
@@ -669,3 +680,549 @@ No Lean, research code, numerical experiment, enumeration, or counterexample sea
 **[SP]** Ivan Soprounov, *A short proof of the prime number theorem for arithmetic progressions*, author-hosted note, Theorem 2.1, p. 1. Read the fixed-modulus PNT statement used in Proposition FS6. Its nonvanishing input is classical; no effectiveness or growing-modulus extension is imported. [Author PDF](https://academic.csuohio.edu/soprunov-ivan/wp-content/uploads/sites/93/2023/02/primes.pdf).
 
 Cassels's original 1965 paper is the source attributed by KLO for (2.5); this run verified the formula in KLO's readable primary article and does not claim to have rechecked Cassels's original proof. The broader use of isogeny imbalance to produce large Selmer groups is established in this literature. The contribution recorded here is the explicit consecutive-factor specialization and its factorial forcing, not a priority claim for that general mechanism.
+
+
+## 13. Continuation: an explicit higher-descent obstruction
+
+This continuation resumes the same branch at 0ec9c0b85c23a384408aee8d1269867e5973fb4b and resolves the original Section 9's next lemma. The Brocard classification remains open. All deductions remain **AI-written mathematics pending independent review**.
+
+Retain
+\[
+ b=a+1,\quad N=ab,\quad m=a+b>0,\quad32\mid ab,\quad
+ \phi:E\to C,\quad\widehat\phi:C\to E.
+\]
+The space \(V\), its bases, and \(\mathcal S,s,\varepsilon\) are as in FS1.
+Let \(\beta\) be the Cassels--Tate pairing on \(V\), pulled back from
+\(\operatorname{Sha}(C)[\widehat\phi]=\operatorname{Sha}(C)[2]\). Write its values multiplicatively in \(\{1,-1\}\), identifying \(0,1/2\in\mathbb Q/\mathbb Z\) with \(1,-1\).
+
+For a signed squarefree representative \(d\), put
+\[
+ \alpha_p(d)=v_p(d)\in\{0,1\},\qquad d_p=d/p^{\alpha_p(d)}.
+\]
+At odd primes use the Legendre symbol of the unit \(d_p\); at two use
+\((w/2)=(-1)^{(w^2-1)/8}\) for odd signed integers \(w\).
+
+### Theorem FS7: the complete reciprocity matrix
+
+For \([d],[e]\in V\),
+\[
+ \boxed{\displaystyle
+ \beta(d,e)=\prod_{p\mid b}
+ \left(\frac{d_p}{p}\right)^{\alpha_p(e)}
+ \left(\frac{e_p}{p}\right)^{\alpha_p(d)}.}                         \tag{13.1}
+\]
+The prime two occurs exactly when \(b\) is even. The expression is well-defined on squareclasses, bilinear, symmetric and alternating.
+
+Choose a basis \(g_1,\ldots,g_v\) of \(V\), and define
+\[
+ (-1)^{M_{ij}}=\beta(g_i,g_j),\qquad
+ \rho=\operatorname{rank}_{\mathbb F_2}M,\qquad W=\operatorname{rad}\beta.
+\]
+Then
+\[
+ \boxed{W\simeq\operatorname{Sel}_2(E),}                            \tag{13.2}
+\]
+using the injection induced by \(\phi:E[2]\to C[\widehat\phi]\). Under
+\(q:V\to V/\langle[N]\rangle\simeq\operatorname{Sel}_2(C)\),
+\[
+ \boxed{\operatorname{im}(\operatorname{Sel}_4(C)\to
+ \operatorname{Sel}_2(C))=q(W)=W/\langle[N]\rangle.}                 \tag{13.3}
+\]
+
+Writing \(r\) for the common rank, and
+\(t_E=\dim\operatorname{Sha}(E)[2]\), \(t_C=\dim\operatorname{Sha}(C)[2]\),
+\[
+ \boxed{r+t_E=s-\varepsilon-\rho,\qquad t_C-t_E=\rho,}              \tag{13.4}
+\]
+\[
+ \dim\operatorname{im}(\operatorname{Sel}_4(C)\to\operatorname{Sel}_2(C))
+ =s+1-\varepsilon-\rho.                                           \tag{13.5}
+\]
+In particular,
+\[
+ \rho\text{ is even},\quad0\le\rho\le s-\varepsilon,\quad
+ r\le s-\varepsilon-\rho,\quad t_C\ge\rho.                         \tag{13.6}
+\]
+No finiteness hypothesis on full Tate--Shafarevich groups is used.
+
+The classical radical statements are [PS, Proposition 2.9], [HD, Theorem 2.1] and [FSS, Section 4 and Theorem 6.3]. The family-specific formula and its local factors are proved next.
+
+## 14. Proof of the pairing formula
+
+### 14.1 A pushout function from the split cubic
+
+In coordinates \(U,Z,W_0\), the original covering satisfies
+\[
+ D_d:\quad W_0^2=dU^4+mU^2Z^2+(N/d)Z^4,\qquad
+ dW_0^2=(dU^2+aZ^2)(dU^2+bZ^2).                                  \tag{14.1}
+\]
+For \(\pi_d:D_d\to E\), take
+\[
+ f_d=(dU^2+aZ^2)/Z^2=(x+a)\circ\pi_d.                             \tag{14.2}
+\]
+Since \(\operatorname{div}_E(x+a)=2[T_a]-2[O]\), \(T_a=(-a,0)\),
+one has \(\operatorname{div}(f_d)=2B_d\) with
+\(B_d=\pi_d^*([T_a]-[O])\). Pullback on Jacobians is \(\phi:E\to C\).
+Thus the class of \(B_d\) in \(\operatorname{Pic}^0(D_d)\simeq C\) is
+\(\phi(T_a)=(0,0)\), the nonzero point in \(C[\widehat\phi]\).
+This makes \(f_d\) a pushout function for the next isogeny descent.
+
+The classical formula [HD, Section 3, printed pp. 7--8] gives
+\[
+ \beta(d,e)=\prod_v(f_d(P_v),e)_v,\qquad P_v\in D_d(\mathbb Q_v),    \tag{14.3}
+\]
+with points avoiding zeros and poles. Local duality ensures independence of local choices; Hilbert reciprocity makes rational constant rescaling harmless. A smooth local curve has points outside the finite excluded set.
+
+Equivalently choose \(P=(x,y)\in E(\mathbb Q_v)\) with \([x]=[d]\); its preimage on \(D_d\) exists, and
+\[
+ \lambda_v(d,e)=(x+a,e)_v.                                        \tag{14.4}
+\]
+Generic points suffice; local constancy handles exceptional torsion coordinates.
+
+### 14.2 Odd primes and infinity
+
+For odd \(p\),
+\[
+ \lambda_p(d,e)=
+ \begin{cases}
+ (d,e)_p,&p\mid a,\\
+ (-1)^{\frac{p-1}{2}\alpha_p(d)\alpha_p(e)},&p\mid b,\\
+ 1,&p\nmid ab.
+ \end{cases}                                                     \tag{14.5}
+\]
+For \(p\mid a\), if \(v_p(x)\le0\), the ratio \(1+a/x\) is a square unit.
+If \(v_p(x)>0\), then \(x+b\equiv1\bmod p\) is square; the curve forces
+\([x+a]=[x]\).
+
+For \(p\mid b\), nonpositive \(v_p(x)\) makes \(1+b/x\) square, hence \(x+a\) square. Positive \(v_p(x)\) gives \([x+a]=[-1]\), trivial when \(p\equiv1\bmod4\). Suppose \(p\equiv3\bmod4\) and \(h=v_p(b)\) is odd. A positive \(k=v_p(x)\) must be odd: \(k<h\) would make \(x(x+b)\) square, contradicting the nonsquare \(x+a\); \(k>h\) forces \(k+h\) even; \(k=h\) is already odd. Negative \(k\) is even by the leading cubic term. Therefore \([x+a]=[-1]^{\alpha_p(d)}\). If \(h\) is even instead, \(p\notin\mathcal S\); \(d,e\) and \(x+a\) are units modulo squares, so the Hilbert factor is one.
+
+At an odd good prime, \(e\) is a unit modulo squares and \(v_p(x+a)\) is even. Negative \(v_p(x)\) is covered by the cubic leading term; near \(x=-a\), the other two factors are units; the remaining integral cases are immediate. This proves the final line.
+
+At infinity the generic \(x\) lie in \((0,\infty)\) or \((-b,-a)\), where the signs of \(x\) and \(x+a\) agree. Hence
+\[
+ \lambda_\infty(d,e)=(d,e)_\infty.                                \tag{14.6}
+\]
+
+### 14.3 Every dyadic factor
+
+Define \(\chi(d)\in\mathbb F_2\) by \((d,-1)_2=(-1)^{\chi(d)}\).
+For \(d=2^\alpha u\), \(u\) odd, this is \((u-1)/2\bmod2\). Then
+\[
+ \lambda_2(d,e)=
+ \begin{cases}
+ (d,e)_2,&32\mid a,\\
+ 1,&32\mid b,\ \varepsilon=1,\\
+ (-1)^{\chi(d)\chi(e)},&32\mid b,\ \varepsilon=0.
+ \end{cases}                                                     \tag{14.7}
+\]
+If \(h=v_2(a)\ge5\) and \(v_2(x)\le h-3\), then \(1+a/x\in1+8\mathbb Z_2\) is square. Otherwise \(v_2(x)\ge h-2\ge3\), so \(x+b\equiv1\bmod8\) is square. Both give \([x+a]=[x]\).
+
+If \(h=v_2(b)\ge5\) and \(v_2(x)\le h-3\), the square ratio \(1+b/x\) forces \(x+a\) square. Otherwise \(v_2(x)\ge3\), and \(x+a\equiv-1\bmod8\). Only the classes \(1,-1\) occur. For \(\varepsilon=1\), every allowed \(e\) satisfies \((e,-1)_2=1\).
+
+For \(\varepsilon=0\), write \(a=-s_0^2\) over \(\mathbb Q_2\), since
+\(-a=1-b\equiv1\bmod32\). If \(x+a=t_0^2\), the norm identity
+\(x=s_0^2+t_0^2\) gives \(\chi(d)=0\). If \(x+a=-t_0^2\), then
+\[
+ -b/x=1+\bigl(y/(xt_0)\bigr)^2
+\]
+is a norm. Since \(\chi(-b)=1\), it follows that \(\chi(d)=1\).
+This proves (14.7).
+
+### 14.4 Hilbert reciprocity
+
+For odd \(p\), with \(d=p^\alpha d_p,\ e=p^\gamma e_p\),
+\[
+ (d,e)_p=(-1)^{\frac{p-1}{2}\alpha\gamma}
+                    (d_p/p)^\gamma(e_p/p)^\alpha.                \tag{14.8}
+\]
+At two, write \(d=2^\alpha u,\ e=2^\gamma v\), and set
+\(\omega(u)=(u^2-1)/8\bmod2\). Then
+\[
+ (d,e)_2=(-1)^{\chi(d)\chi(e)+\alpha\omega(v)+\gamma\omega(u)}.       \tag{14.9}
+\]
+Multiply (14.3) by \(\prod_v(d,e)_v=1\). Infinity and all primes of \(a\) cancel. At odd primes of \(b\), (14.5) cancels the diagonal sign in (14.8). For even \(b\), the first exponent in (14.9) cancels (14.7) when \(\varepsilon=0\); when \(\varepsilon=1\) it is already zero on \(V\). Only the residue-symbol factors in (13.1) remain. For even \(a\), its whole dyadic factor cancels instead.
+
+The expression is bilinear on squareclasses; diagonal values are squares of signs and equal one. This also verifies alternation directly.
+
+### 14.5 Radical and dimensions
+
+The isogeny Selmer sequence injects \(j:\operatorname{Sel}_2(E)\to V\), since \(\operatorname{Sel}_{\phi}(E)=0\). Its image is the isogeny-pairing radical [PS, Proposition 2.9]. The ordinary pairing on \(\operatorname{Sel}_2(C)\) is pulled back from the same \(\operatorname{Sha}(C)[2]\) pairing, and its radical is the image of \(\operatorname{Sel}_4(C)\) [FSS]. Since \(\ker q=\langle[N]\rangle\) is rational, (13.2)--(13.3) follow.
+
+The rational subspace \(T_{\rm rat}=\langle[-a],[-b]\rangle\) has dimension two and lies in \(W\). Thus \(\rho\le\dim V-2=s-\varepsilon\).
+The ordinary Selmer sequence for \(E\) has rational-point dimension \(r+2\).
+Taking dimensions proves (13.4)--(13.6).
+
+## 15. Independent full-two-torsion description of the radical
+
+For a signed squarefree \(d\in V\), factor it uniquely as
+\[
+ d=u v,\qquad v>0,
+\]
+where every prime of \(|u|\) divides \(a\), every prime of \(v\) divides \(b\), and \(u\) carries the sign of \(d\). Two goes to the factor containing it.
+
+### Theorem FS8: canonical second coordinate and exact local conditions
+
+One has \([d]\in W\) exactly when all rows below hold.
+
+| Place or case | Condition |
+| --- | --- |
+| Every odd \(p\mid a\) | \((v/p)=1\) |
+| Odd \(q\mid b,\ q\equiv1\pmod4\) | \((u/q)=1\) |
+| Odd \(q\mid b,\ q\equiv3\pmod4\) | \(\alpha_q(v)\equiv v_q(b)(1-(u/q))/2\pmod2\) |
+| \(32\mid a\) | \(v\equiv1\pmod8\) |
+| \(32\mid b\) | \(u\equiv1,7\pmod8\), and \((v,-1)_2=(u,-1)_2^\varepsilon\) |
+
+For even \(v_q(b)\), the third row is already \(V\)'s support restriction.
+For \(32\mid b,\varepsilon=1\), the last Hilbert equality is already \(V\)'s dyadic condition. All conditions are linear in prime/sign exponents over \(\mathbb F_2\).
+
+When they hold, the unique lift to \(\operatorname{Sel}_2(E)\) is the Kummer triple \(([d],[u],[v])\), represented by
+\[
+ \mathcal Q_d:\quad uY^2=dX^2+aT^2,\qquad vZ^2=dX^2+bT^2           \tag{15.1}
+\]
+in \(\mathbb P^3\). Its map to \(E\) is
+\(x=dX^2/T^2,\ y=dXYZ/T^3\); its degree-two map to \(D_d\) is
+\((U,Z_{\rm old},W_0)=(X,T,YZ)\).
+
+**Proof.** Full two-descent represents a class by a squareclass triple with product one. Its Kummer map is
+\(([x],[x+a],[x+b])\), with the usual torsion values. The local image has size four at an odd prime and eight at two, by maximal isotropy [SSD, Section 2, equations (7)--(11)].
+
+The support restriction can be proved directly. Put \(t=x+a\), so
+\(y^2=t(t-a)(t+1)\). For any prime not dividing \(a\), positive \(v_p(t)\) makes the other factors units; negative \(v_p(t)\) gives total valuation \(3v_p(t)\). Both force \(v_p(t)\) even. Similarly \(t=x+b\), with
+\(y^2=t(t-b)(t-1)\), confines the third coordinate's support to \(b\). The third coordinate is positive at infinity, including its torsion specialization. Thus coprimality of \(a,b\) forces the lift's coordinates to be \((d,u,v)\). No global auxiliary squareclass remains free.
+
+The complete local images for pairs \(([x],[x+a])\) are:
+
+| Place | Image |
+| --- | --- |
+| Odd \(p\mid a\) | \((d_0,d_0)\), arbitrary local \(d_0\) |
+| Odd \(q\mid b,\ q\equiv1\pmod4\) | \((d_0,1)\), arbitrary \(d_0\) |
+| Odd \(q\mid b,\ q\equiv3\pmod4,\ v_q(b)\) odd | \((d_0,[-1]^{v_q(d_0)})\), arbitrary \(d_0\) |
+| Odd \(q\mid b,\ q\equiv3\pmod4,\ v_q(b)\) even | All unit-class pairs |
+| Odd \(p\nmid ab\) | All unit-class pairs |
+| \(2,\ 32\mid a\) | \((d_0,d_0)\), arbitrary \(d_0\) |
+| \(2,\ 32\mid b,\varepsilon=0\) | \((d_0,[-1]^{\chi(d_0)})\), arbitrary \(d_0\) |
+| \(2,\ 32\mid b,\varepsilon=1\) | \((d_0,z_0)\), with \(\chi(d_0)=0,\ z_0\in\{1,-1\}\) |
+| \(\mathbb R\) | Equal signs in the two coordinates |
+
+Containment follows from Section 14 and the first-coordinate images already established. Each odd-prime candidate has four elements and each dyadic candidate eight; local cardinalities prove equality. The good-prime row is also the standard unramified image.
+
+Substitute \((d,u)=(uv,u)\). The odd rows become the Legendre conditions. For even \(a\), the odd number \(v\) must be square over \(\mathbb Q_2\), meaning \(v\equiv1\bmod8\). For even \(b\), \(u\) must have class \(1\) or \(-1\), and the remaining equation is
+\(\chi(v)=\varepsilon\chi(u)\). This proves necessity and sufficiency.
+
+The standard covering construction gives (15.1). Its coefficients and root differences \(a,b,b-a\) are nonzero, so it is a smooth genus-one covering. Substitution verifies the maps. Uniqueness also follows from injectivity of \(j\). \(\square\)
+
+**Proof pitfall.** Solubility of three separate quotient conics does not imply local solubility of their intersection. Every odd \(p\mid a\) remains a row even when \(v_p(a)\) is even. Replacing \(a\) by its squarefree part and deleting such primes loses a genuine condition. The proof uses the complete local Kummer group.
+
+
+## 16. Block structure and exact rank decomposition
+
+For each odd \(p\in\mathcal S\), put
+\[
+ p^\star=(-1)^{(p-1)/2}p.
+\]
+Use the basis \([p^\star]\) for these primes, \([2]\), and \([-1]\) when
+\(\varepsilon=0\). In that case this is an elementary change of basis from (1.9); when \(\varepsilon=1\), it is (1.9) itself.
+
+Let \(\mathcal U\) be spanned by the generators at primes of \(a\), together with \([-1]\) when present. Let \(\mathcal B\) be spanned by the favorable prime generators of \(b\). Put \([2]\) into the factor containing two. Then
+\[
+ V=\mathcal U\oplus\mathcal B.
+\]
+The subspace \(\mathcal U\) is isotropic: its elements have zero valuation at all primes of \(b\).
+
+Define
+\[
+ \mathcal T=\{q\mid b:q\text{ odd},\ q\equiv3\pmod4,\
+                      v_q(b)\text{ odd}\},\qquad t=|\mathcal T|.
+\]
+Positivity of \(b\) gives
+\[
+ t\equiv\varepsilon\pmod2.                                        \tag{16.1}
+\]
+Write \([z/p]=(1-(z/p))/2\in\mathbb F_2\) for an additive residue symbol.
+In this ordered basis,
+\[
+ M=\begin{pmatrix}0&L\\L^{\mathsf T}&D_0\end{pmatrix},               \tag{16.2}
+\]
+where the cross-block entries are
+\[
+\begin{array}{c|c}
+\text{row and column}&L\text{ entry}\\ \hline
+p^\star,q^\star\quad(p\mid a,\ q\mid b\text{ odd}) &[q/p]\\
+2,q^\star\quad(2\mid a)&[q/2]\\
+p^\star,2\quad(2\mid b)&[2/p]\\
+-1,q^\star&[{-1}/q]\\
+-1,2&0
+\end{array}                                                       \tag{16.3}
+\]
+The block \(D_0\) is zero except on the \(t\) columns indexed by \(\mathcal T\), where it equals \(J_t+I_t\): zero diagonal, one off the diagonal.
+
+This follows from (13.1) and quadratic reciprocity. In particular
+\((p^\star/q)=(q/p)\); two upper-neighbor odd generators pair nontrivially precisely when both primes are \(3\bmod4\). The two factors for an upper-neighbor generator \(2\) cancel by \((q/2)=(2/q)\).
+
+For
+\[
+ \ell=\operatorname{rank}L,\qquad K_L=\ker L\subseteq\mathcal B,
+\]
+one has the exact identity
+\[
+ \boxed{\rho=2\ell+\operatorname{rank}(D_0|_{K_L}).}                \tag{16.4}
+\]
+Here \(D_0|_{K_L}\) means the bilinear form restricted to
+\(K_L\times K_L\), represented in any basis of \(K_L\), rather than
+the linear map from \(K_L\) to the dual of the whole space \(\mathcal B\).
+Indeed \((u,v)\in\ker M\) requires \(v\in K_L\) and
+\(L^{\mathsf T}u=D_0v\). The latter is solvable exactly when \(D_0v\) annihilates \(K_L\), or \(v\in\operatorname{rad}(D_0|_{K_L})\).
+For every such \(v\), its \(u\)-fiber has dimension
+\(\dim\mathcal U-\ell\). Counting dimensions proves (16.4).
+
+In particular,
+\[
+ \boxed{\rho\ge\max\{2\ell,t-\varepsilon\}.}                        \tag{16.5}
+\]
+The second bound is the rank of the principal block \(J_t+I_t\), whose kernel is zero for even \(t\), and the all-ones line for odd \(t\). If \(t\le1\), then \(D_0=0\) and \(\rho=2\ell\).
+
+A uniform theorem on the cross-residue rank \(\ell\) would force separate Tate--Shafarevich growth. The present work determines the exact matrix and its rank decomposition; it does not prove that uniform arithmetic theorem.
+
+## 17. Explicit independent Hasse-principle failures
+
+### Theorem FS9: a visible elementary two-primary summand
+
+Put
+\[
+ h=t-\varepsilon=2\lfloor t/2\rfloor.
+\]
+Then
+\[
+ \boxed{\operatorname{Sha}(C)[2^\infty]\text{ contains an orthogonal
+ direct summand }(\mathbb Z/2\mathbb Z)^h.}                         \tag{17.1}
+\]
+Its generators have explicit representatives among the original quartics \(D_d\).
+
+If \(\varepsilon=0\), take
+\[
+ H=\langle[q]:q\in\mathcal T\rangle\subset V.
+\]
+Here \(t\) is even and \(\dim H=t\).
+
+If \(\varepsilon=1\), choose \(q_0\in\mathcal T\), and take
+\[
+ H=\langle[q_0q]:q\in\mathcal T\setminus\{q_0\}\rangle\subset V.
+\]
+Here \(t\) is odd and \(\dim H=t-1\). The positive representatives have signed odd part \(1\bmod4\), hence belong to \(V\). The cases \(t=0,1\) both give \(H=0\).
+
+Every nonzero class in \(H\) gives an everywhere locally soluble \(D_d\) with no rational point. Its class in \(\operatorname{Sel}_2(C)\) does not lift to \(\operatorname{Sel}_4(C)\).
+
+**Proof.** For \(\varepsilon=0\), distinct basis primes pair to \(-1\) by quadratic reciprocity. The additive matrix on \(H\) is \(J_h+I_h\), nonsingular since \(h\) is even.
+
+For \(\varepsilon=1\), the \(t\) vectors \([-q]\) again have additive off-diagonal pairing one. The generators of \(H\) are \(e_0+e_i\); two distinct such generators have pairing \(1+1+1=1\), with zero diagonal. The same nonsingular matrix \(J_h+I_h\) results.
+
+Thus \(H\cap W=0\). Since the rational-point subgroup of \(V\) is contained in \(W\), the quotient map \(V\to\operatorname{Sha}(C)[2]\) is injective on \(H\), and its image is nondegenerate for the Cassels--Tate pairing. For any element of \(\operatorname{Sha}(C)[2^\infty]\), its pairing functional on this finite subgroup is represented by a unique element of that subgroup. Subtracting this element gives an orthogonal complement. This proves the direct-summand assertion without assuming the ambient group finite.
+
+A nonzero element of \(H\) cannot lift through (13.3), and its quartic therefore cannot have a rational point. Local solubility holds by FS1. \(\square\)
+
+There is an independent check using FS8. Every representative \(d\in H\) is a positive product of primes of \(\mathcal T\); its canonical split is \(u=1,\ v=d\). For any selected \(q\mid d\), the local row would demand
+\[
+ 1=\alpha_q(v)\equiv v_q(b)[1/q]=0\pmod2.
+\]
+The higher covering therefore has a local obstruction, although the original quartic is locally soluble at every place. Global uniqueness of the second coordinate is the essential step.
+
+The same obstruction has an elementary projective proof which includes
+points with \(T=0\). If \(\mathcal Q_d\) had a \(\mathbb Q_q\)-point,
+choose primitive coordinates \((X,Y,Z,T)\in\mathbb Z_q^4\). Its first
+equation modulo \(q\) is \(Y^2\equiv-T^2\), since \(q\mid b\) and
+\(a=b-1\). As \(q\equiv3\bmod4\), this forces \(q\mid Y,T\).
+Then \(dX^2=Y^2-aT^2\) is divisible by \(q^2\); because
+\(v_q(d)=1\), one has \(q\mid X\). The second equation
+\(dZ^2=dX^2+bT^2\) now has right side divisible by \(q^3\), so
+\(q\mid Z\). This contradicts primitivity. Thus the obstruction to
+the uniquely possible higher covering is independent of affine charts.
+
+The construction supplies \(2^h-1\) distinct nonzero Tate--Shafarevich classes. It does not assert that their displayed curves are pairwise nonisomorphic as abstract curves.
+
+Combining the results,
+\[
+ \boxed{t_C\ge\rho\ge\max\{2\ell,t-\varepsilon\},}                  \tag{17.2}
+\]
+\[
+ \boxed{r+t_E=s-\varepsilon-\rho\le s-t.}                           \tag{17.3}
+\]
+For a Brown solution, \(\mathcal T\) consists of the odd-valuation primes \(3\bmod4\) assigned to the upper neighbor \(b\). No positive growth rate for \(t\) is asserted. The asymptotic number of all such factorial primes does not determine which factor receives them.
+
+## 18. Full two-primary structure and every lifting image
+
+### Theorem FS10: the isogeny identifies the doubles
+
+Let
+\[
+ X_E=\operatorname{Sha}(E)[2^\infty],\qquad
+ X_C=\operatorname{Sha}(C)[2^\infty].
+\]
+Then \(\phi:X_E\to X_C\) is injective,
+\(\widehat\phi:X_C\to X_E\) is surjective, and
+\[
+ \boxed{\phi(X_E)=2X_C.}                                         \tag{18.1}
+\]
+For every \(k\ge1\),
+\[
+ \boxed{\phi(\operatorname{Sha}(E)[2^k])
+        =2\operatorname{Sha}(C)[2^{k+1}].}                        \tag{18.2}
+\]
+
+**Proof.** The kernel of \(\phi\) on \(\operatorname{Sha}(E)\) is zero by (7.1). The image--annihilator theorem [HD, Theorem 3.1(ii), or PS, Theorem 3], applied to \(\widehat\phi\), makes it surjective on Tate--Shafarevich groups. That theorem does not assume finite groups. Restriction to the two-primary parts remains surjective by primary decomposition of torsion groups. Composition gives (18.1).
+
+If \(\phi(x)\) is killed by \(2^k\), injectivity forces \(2^kx=0\). Therefore
+\[
+ \phi(X_E[2^k])=X_C[2^k]\cap2X_C=2X_C[2^{k+1}],
+\]
+which proves (18.2). \(\square\)
+
+The fixed-primary structure theorem and Cassels--Tate duality give a noncanonical decomposition
+\[
+ X_C\simeq
+ (\mathbb Q_2/\mathbb Z_2)^\delta
+ \oplus\bigoplus_{j\ge1}(\mathbb Z/2^j\mathbb Z)^{2e_j},             \tag{18.3}
+\]
+with finite \(\delta\ge0\) and only finitely many \(e_j\ne0\).
+The divisible subgroup is the pairing radical; the finite reduced quotient has a perfect alternating pairing [Mi, I.6, Remarks 6.7, 6.10 and Theorem 6.13].
+
+To see the even multiplicities, choose a reduced-group element of maximal order \(2^j\), choose a partner pairing with it to an element of that order, and split off the resulting two cyclic factors by orthogonality. Induction proves the claim. The extension by the divisible subgroup splits because divisible abelian groups are injective.
+
+Equation (18.1) gives
+\[
+ X_E\simeq
+ (\mathbb Q_2/\mathbb Z_2)^\delta
+ \oplus\bigoplus_{j\ge2}(\mathbb Z/2^{j-1}\mathbb Z)^{2e_j}.         \tag{18.4}
+\]
+Consequently
+\[
+ t_C=\delta+2\sum_{j\ge1}e_j,\qquad
+ t_E=\delta+2\sum_{j\ge2}e_j,\qquad
+ \boxed{\rho=2e_1.}                                               \tag{18.5}
+\]
+The explicit summand in FS9 supplies \(h/2\) of these exponent-two pairs.
+
+For \(k\ge1\), put
+\[
+ L_k=\operatorname{im}\bigl(
+ \operatorname{Sel}_{2^k}(C)\to\operatorname{Sel}_2(C)\bigr),
+\]
+with map induced by multiplication by \(2^{k-1}\) on torsion. Then
+\[
+ \boxed{\dim L_k=r+1+\delta+2\sum_{j\ge k}e_j.}                     \tag{18.6}
+\]
+Its image in \(\operatorname{Sha}(C)[2]\) is \(2^{k-1}X_C[2^k]\), while the rational-point term maps onto
+\(C(\mathbb Q)/2C(\mathbb Q)\), of dimension \(r+1\). Equation (18.3) gives the remaining dimension.
+
+Thus
+\[
+ \dim\operatorname{Sel}_2(C)-\dim L_k=2\sum_{j<k}e_j,\qquad
+ \dim L_k-\dim L_{k+1}=2e_k.                                      \tag{18.7}
+\]
+Every dimension loss is even. The images eventually stabilize, with
+\[
+ \boxed{\dim\bigcap_{k\ge1}L_k=r+1+\delta.}                         \tag{18.8}
+\]
+The stable classes can include divisible Tate--Shafarevich 2-torsion. Survival through every finite two-power descent does not by itself prove rational solubility.
+
+The unconditional parity conclusion is
+\[
+ r+\delta\equiv s-\varepsilon\pmod2.                              \tag{18.9}
+\]
+Removing \(\delta\) requires an additional premise. Likewise \(\rho=0\) says only \(e_1=0\); higher exponent blocks and a divisible subgroup may remain.
+
+## 19. Finalized scope, remaining gap, and next lemma
+
+### Completed part of the research
+
+The original next lemma is now resolved:
+
+1. The first isogeny Selmer space \(V\) is explicit.
+2. Its Cassels--Tate pairing is the residue formula (13.1).
+3. Its radical is independently characterized by the complete local conditions of FS8.
+4. That radical modulo \([N]\) is precisely the image of the \(4\)-Selmer group.
+5. Specified upper-neighbor primes produce an explicit nondegenerate Tate--Shafarevich summand and Hasse-principle failures.
+6. The abstract higher filtration is described without finite full \(\operatorname{Sha}\).
+
+Every prime in the support of \(a\) is retained, including those to even exponent. At this first higher-descent stage, the remaining exponent dependence is parity and the dyadic case. Formula (13.1) does not recover the full factorial exponents. It precisely states what this descent sees; it does not prove those data determine the consecutive factors.
+
+### An abstract compatibility result
+
+Put \(D=s-\varepsilon\). The exact identities are
+\[
+ r+t_C=D,\qquad t_C-t_E=\rho.
+\]
+For any even \(0\le\rho\le D\), they are compatible with
+\[
+ r=D-\rho,\qquad X_E=0,\qquad X_C=(\mathbb Z/2\mathbb Z)^\rho
+\]
+with a perfect alternating pairing. The unique maps to and from \(X_E=0\) satisfy the required injection, surjection, adjointness and compositions: multiplication by two on \(X_C\) is zero.
+
+More precisely, the actual abstract space \(V\) with its matrix can be accommodated: set \(W=\operatorname{rad}\beta\), declare \(W\) to be a rational-point space of dimension \(r+2\), and set \(X_C=V/W\) with its induced perfect pairing. The distinguished rational line \([N]\) gives the required quotient \(V/\langle[N]\rangle\); higher images stabilize at \(W/\langle[N]\rangle\). If the subgroup of FS9 is included, the already proved constraint is \(\rho\ge h\).
+
+This is a statement of abstract consistency, not a construction of elliptic curves or Brown solutions. It shows that even maximal allowed pairing rank can be absorbed by finite Tate--Shafarevich torsion. These dimension identities and pairing data alone do not give a contradiction.
+
+### First unresolved arithmetic step
+
+No uniform lower bound for \(\ell=\operatorname{rank}L\), or for the allocation statistic \(t\), is proved from the full factorial equation. Prime counts without allocation information and random-matrix expectations do not establish one.
+
+A concrete next arithmetic lemma is:
+
+> Under the factorial valuations and the consecutive factorization
+> \(a(a+1)=n!/4\), prove a uniform lower bound for the rank of the explicit
+> cross-residue matrix \(L\) in (16.3), retaining every prime on both sides.
+
+Such a result would force a separate lower bound for
+\(\dim\operatorname{Sha}(C)[2]\) by (17.2). An exclusion would still need an independent global incompatibility.
+
+For the next descent stage, the explicit intersections (15.1) are available. One can ask for the next higher pairing on the surviving classes and a factorial-specific rank theorem. No formula or uniform bound for that next pairing is asserted. The higher filtration specifies why vanishing of the first pairing does not settle the next one.
+
+The Brocard classification, unconditional finiteness, and exclusion of any new index remain outside the proved conclusions. Ordinary abc and the project's announced standing hypotheses were not used.
+
+## 20. Continuation sources and audit record
+
+**[HD]** Tom Fisher, *Higher descents on an elliptic curve with a rational 2-torsion point*, Mathematics of Computation 86 (2017), no. 307, 2493--2518; arXiv:1509.03234. Read Theorem 2.1 (printed p. 4), Theorem 3.1 (p. 6), and the pushout/Hilbert-symbol formula in Section 3 (pp. 7--8). Theorem 3.1 explicitly does not require finite Tate--Shafarevich groups. [Primary preprint](https://arxiv.org/pdf/1509.03234).
+
+**[PS]** Tom Fisher, *The Cassels--Tate pairing and the Platonic solids*, Journal of Number Theory 98 (2003), 105--155. Read the author PDF's Theorem 3 (printed p. 16), its proof, and Proposition 2.9 (pp. 19--20), for isogeny image--annihilator and Selmer-radical statements. [Author PDF](https://www.dpmms.cam.ac.uk/~taf1000/papers/ctp.pdf).
+
+**[FSS]** Tom Fisher, Edward F. Schaefer and Michael Stoll, *The yoga of the Cassels--Tate pairing*, LMS Journal of Computation and Mathematics 13 (2010), 451--460, DOI 10.1112/S1461157010000185. Read Section 4 and Theorem 6.3 (p. 459), identifying the explicit and Cassels--Tate pairings and recording the \(2\)-to-\(4\) radical property. [Publisher PDF](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/050D1C1B9EA8B1F6057352CE7C4EC7C5/S1461157010000185a.pdf/div-class-title-the-yoga-of-the-cassels-tate-pairing-div.pdf).
+
+**[SSD]** Alexei Skorobogatov and Peter Swinnerton-Dyer, *2-Descent on elliptic curves and rational points on certain Kummer surfaces*, Advances in Mathematics 198 (2005), 448--483, DOI 10.1016/j.aim.2005.06.005. Read Section 2, pp. 453--454, equations (7)--(11), for triples, torsion values and local maximal-isotropic images. Only these unconditional preliminaries are used; later Kummer-surface results with finiteness hypotheses are not invoked. [Author-hosted published PDF](https://www.ma.imperial.ac.uk/~anskor/SSD_AM.pdf).
+
+**[Mi]** J. S. Milne, *Arithmetic Duality Theorems*, second edition, 2006. Read I.6, Remark 6.7 (p. 77), Remark 6.10 (p. 79), and Theorem 6.13(a) (p. 82), for fixed-primary structure, adjointness, alternation for the elliptic rational-divisor polarization, and the divisible radical. [Author's book](https://jmilne.org/math/Books/ADTnot.pdf).
+
+The continuation reread AGENTS.md, README.md, ai/DIGEST.md and ai/P.md on live main, still at b8e880e8832e69f9c555d469284b6b92043a58f6. The starting live inventory had no open PRs. The only neighboring reservation advanced since the preceding final check was frey-archimedean-degree at 236750b83c3cd35789459d7888971fdfb5700a34. Its completed manuscript was read and still expressly excludes Selmer groups, rank and Tate--Shafarevich groups. No overlap requiring a scope change was found.
+
+The final pre-commit inventory contained 24 branches, including main,
+and no open PRs. The new reservation full-unit-triple-descent at
+a13bce1b720fc909f87de8527b0b56acc1540250 was read in full: it concerns
+K125/K128, cubic descent for three prime-power assignments sharing a
+full unit-residue tuple, and expressly leaves Selmer groups to this
+reservation. Three advanced neighboring manuscripts were also inspected:
+frey-archimedean-degree at 54ee098f0bbb01ea9804186440678e3e67cf6fac,
+joint-valuation-residue-support at 4d8f1d6b5cbae665df86b83c4ea5e1729aa14acb,
+and odd-division-field-maximality at 9f28c36b41beaf0db28f895c93b84f9c85a85285.
+Their continuations concern analytic modular-degree bounds, support
+spacing, and projective division fields and class groups, respectively.
+No overlap requiring a change of direction was found. These are recorded
+snapshots, not an assertion that neighboring branches cannot later advance.
+
+A last read before publishing inspected frey-archimedean-degree at
+4ae04efdc18eb2927dad25d0f3b4e536ed536299 and the completed
+full-unit-triple-descent manuscript at ff49797486738a1adb015d09458d46e7e7d526f5.
+The former adds its final review and presentation corrections; the latter
+develops rational target heights, a weighted Hesse cubic and an integer
+cubic recurrence for assignment triples. Both retain their disjoint scopes.
+The branch count, main tip and empty open-PR list were unchanged.
+
+The same branch and base are retained; only this manuscript is edited. The unavailable external-workspace guidance is already recorded in Section 11. No mathematical code, Lean, experiment, numerical enumeration, counterexample search, merge, force push or deletion is used.
+
+Parallel read-only AI work checked the pairing and local factors, independently derived its radical using full two-torsion, and audited the primary-group structure, explicit Hasse-principle failures and abstract limitation. These are AI checks, not human review or formal verification. The general duality machinery is classical, with no priority claim made for it. All family-specific formulas remain pending independent review.
+
+Three final readers then checked the assembled Sections 13--20, including
+source locations, isogeny directions, dyadic cases, the rank decomposition,
+projective boundary points and the possible divisible subgroup. They found
+no substantive correction necessary. The final text clarifies that the
+rank in (16.4) is the rank of a restricted bilinear form and includes the
+elementary projective obstruction above. This audit does not change the
+pending-independent-review status.
+
