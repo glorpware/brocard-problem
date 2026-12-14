@@ -1,5 +1,8 @@
 # Further Lean structural drafts — 14 December 2026
 
+The [third batch](2026-12-14-lean-structural-drafts-3.md) continues these
+results with prime-power formulas, finite incidence bounds, and radius chains.
+
 ## Status and relationship to the first batch
 
 This continues [the first batch](2026-12-14-lean-structural-drafts.md) on
@@ -8,8 +11,8 @@ This continues [the first batch](2026-12-14-lean-structural-drafts.md) on
 `b8e880e8832e69f9c555d469284b6b92043a58f6`.
 
 The three new modules add **29 public theorem scripts, two private
-supporting proofs, and one definition**. The six modules from this
-conversation now contain **53 public theorems, three private supporting
+supporting proofs, and one definition**. At the end of this batch, the six
+conversation modules contained **53 public theorems, three private supporting
 theorems, and three definitions**.
 
 Every addition is an **uncompiled draft**. The owner's instruction not to
