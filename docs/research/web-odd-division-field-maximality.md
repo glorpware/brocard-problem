@@ -1010,3 +1010,343 @@ of the handoff.
 manuscript receives an independent check. The main claims to audit are
 ODF1–ODF6 and the core calculations in ODF8. ODF7–ODF10 are explicit
 consequences and controls. The classification gap is section 12.
+
+
+---
+
+# Continuation: exact mixed-prime entanglement and adelic index
+
+14 December 2026. Local labels ODF11–ODF20, **AI written deductions pending independent review**. Continuation of ODF6 and (10.3) on the same branch. This section studies the two-primary division tower only insofar as it controls odd-prime entanglement, the full adelic image, and torsion over abelian fields. It does not study Selmer groups, ranks, modular degrees, or isogeny discriminant optimization. No new index is certified excluded; no Lean, experiments, enumeration, or research code. The eventual conclusions use the previously reviewed, unconditional analytic input B8.23, not abc or the announced standing hypotheses. The elementary finite-level statements below are independent of B8.23.
+
+## 16. Notation and summary of the new theorems
+
+Put \(b=a+1\), \(N=ab=n!/4\), and keep the positive-parameter model
+\[
+ E=E_a:y^2=x(x-a)(x+1).
+\]
+For the field statements, write
+\[
+ L=\mathbb Q(\zeta_{2^\infty}),\quad
+ \Omega=\bigcup_{M\ {\rm odd}}\mathbb Q(\zeta_M),\quad
+ F_2=\mathbb Q(E[2^\infty]),\quad K_j=\mathbb Q(E[j]).
+\]
+Here the union in \(\Omega\) is directed by divisibility. For \(x>0\) an integer define
+\[
+ d(x)=\prod_{\substack{p\ {\rm odd}\\v_p(x)\ {\rm odd}}}p,\qquad
+ d(x)^*=(-1)^{(d(x)-1)/2}d(x),\qquad
+ D(x)=\mathbb Q(\sqrt{d(x)^*}).
+\]
+If \(d(x)=1\), interpret \(D(x)=\mathbb Q\). The signed discriminant \(d(x)^*\) is odd, fundamental when nontrivial, and has absolute value \(d(x)\).
+
+The **full adelic index** means the index of the image in
+\(\operatorname{GL}_2(\widehat{\mathbb Z})\), including the factor six for full rational 2-torsion. All image statements are up to a choice of compatible Tate bases.
+
+**ODF11–20 summary.** At any hypothetical Brown index \(n\ge8\) with neither \(a\) nor \(b\) square, the full adelic index is exactly \(48\), and
+\[
+ F_2\cap\mathbb Q^{\rm ab}=L(\sqrt a,\sqrt b),\qquad
+ F_2\cap\Omega=D(a)D(b).
+\]
+For every odd \(M\), the intersection with the \(M\)-division field is exactly the compositum of those \(D(x)\), \(x=a,b\), for which \(d(x)\mid M\).
+
+If a factor is square, the same full adelic index is exactly \(192\) provided the square factor has an odd prime divisor of valuation \(2\bmod4\). This witness is forced at all sufficiently large hypothetical Brown indices (no numerical onset is given). The two square cases have different abelian fields, described exactly in sections 20–21. The lower-square case is eventually impossible by an elementary terminal-prime argument.
+
+In particular, for every sufficiently large hypothetical Brown index, there are exactly two structural possibilities:
+
+| Case | 2-adic image index in the kernel of reduction modulo two | Full adelic index | Degree of \(F_2\cap\Omega\) | Torsion over \(\mathbb Q^{\rm ab}\) |
+| --- | ---: | ---: | ---: | --- |
+| Neither factor square | 2 | 48 | 4 | \((\mathbb Z/4)^2\) |
+| \(b=t^2\) | 4 | 192 | 8 | \(\mathbb Z/8\times\mathbb Z/4\) |
+
+In both cases the full 2-adic image is the inverse image of its image modulo four. In the second row the odd intersection is \(D(t-1)D(t)D(t+1)\). These are conclusions under the Brown hypothesis, not assertions that either family contains an unbounded sequence of solutions.
+
+## 17. ODF11: the exact modulo-four and modulo-eight commutator
+
+Let \(H\) be the image on \(T_2(E)\), so \(H\subseteq\Gamma_2:=I+2M_2(\mathbb Z_2)\). Denote the closed commutator subgroup by \(H'\). For \(r\ge1\) put
+\[
+ S(r)=\ker\bigl(\operatorname{SL}_2(\mathbb Z_2)\longrightarrow
+ \operatorname{SL}_2(\mathbb Z/2^r\mathbb Z)\bigr).
+\]
+Write \(T_1=(-1,0)\), \(T_2=(0,0)\), and choose a Tate basis whose reductions in \(E[2]\) are \(T_1,T_2\). Here subscripts on these points are not level numbers.
+
+Yelton's Theorem 1(a) [Y] gives
+\[
+ K_4=\mathbb Q(i,\sqrt a,\sqrt b).
+\]
+For a Galois element write its sign changes on \(\sqrt a,\sqrt b,i\) as \(\alpha,\beta,\gamma\in\mathbb F_2\), respectively (zero means unchanged). Then the mod-four action in the chosen basis is
+\[
+ I+2\begin{pmatrix}\gamma&\alpha+\gamma\\ \beta&0\end{pmatrix}
+       \pmod4.                                                     \tag{17.1}
+\]
+Here is a direct check, including the diagonal entry that cannot be inferred solely from x-coordinates. Put \(v=\sqrt b\). A half of \(T_1\) is
+\(P_1=(v-1,iv(v-1))\). Indeed the tangent through \(T_1\) has slope \(i(v-1)\), and its intersection polynomial is \((x+1)(x-(v-1))^2\). Changing the sign of \(i\) negates \(P_1\), adding \(T_1\). Changing the sign of \(v\) gives \((-v-1,iv(v+1))\), which is precisely the translate by \(T_2\) using the addition formula \(x\mapsto-a/x,\ y\mapsto ay/x^2\). This gives the first column. A half \(P_2\) of \(T_2\) has x-coordinate \(i\sqrt a\) or its negative (halving formula, or tangent through \(T_2\)). Translation by \(T_1\) exchanges the two x-values, while translation by \(T_2\) negates the point and fixes x. Thus the top entry in column two is \(\alpha+\gamma\). The determinant modulo four equals the cyclotomic character, \(1+2\gamma\), forcing the remaining diagonal entry to be zero in the increment. Replacing either lift by a different half conjugates by a matrix equal to identity modulo two and does not alter this increment.
+
+Let \(X=E_{12}\), \(Y=E_{21}\), \(C=E_{11}+X\) in \(M_2(\mathbb F_2)\). If neither factor is square, the three signs vary independently: \(a,b\) are positive coprime nonsquares, so \(a,b,ab\) are nonsquares, and \(-1\) is independent of their positive classes. The increment space is \(\langle X,Y,C\rangle\). If \(b\) is square it is \(\langle X,C\rangle\); if \(a\) is square it is \(\langle Y,C\rangle\). Both cannot be squares since positive consecutive squares with difference one are only 0 and 1.
+
+For any \(A,B\) in the increment space,
+\[
+ [I+2A,I+2B]\equiv I+4[A,B]\pmod8
+\]
+where the group commutator on the left and additive matrix commutator on the right use the same order convention. Products add the increments modulo eight. Since \([X,Y]=I\), \([C,X]=X\), \([C,Y]=I+Y\) over \(\mathbb F_2\), the image of \(H'\) modulo eight is exactly \(I+4W\), with
+\[
+ W=\begin{cases}
+ \mathfrak{sl}_2(\mathbb F_2)& a,b\text{ nonsquares},\\
+ \langle X\rangle& b\text{ square},\\
+ \langle I+Y\rangle& a\text{ square}.
+ \end{cases}                                                       \tag{17.2}
+\]
+This distinguishes the two consecutive square cases: \(X\) has rank one whereas \(I+Y\) is invertible over \(\mathbb F_2\).
+
+## 18. ODF12: lift the commutator without a classification of 2-adic images
+
+### Filtration lifting
+
+If a closed subgroup \(J\subseteq S(r)\), \(r\ge2\), maps onto \(S(r)/S(r+1)\simeq\mathfrak{sl}_2(\mathbb F_2)\), then \(J=S(r)\).
+Indeed
+\[
+ (I+2^k A)^2\equiv I+2^{k+1}A\pmod{2^{k+2}}\quad(k\ge2).
+\]
+Squaring propagates all three independent increments to every higher layer, and successive correction followed by closedness gives every element of \(S(r)\). The layer is precisely trace-zero matrices by the determinant identity, with all three basis directions realized by elementary matrices and a determinant-one diagonal.
+
+Since \(H\subseteq\Gamma_2\), its commutators lie in \(S(2)\). In the nonsquare case (17.2) and the lifting lemma give **\(H'=S(2)\)** exactly. This needs no valuation or prime-distribution assumption.
+
+### A two-direction local lemma
+
+Suppose \(H\subseteq\Gamma_2\) contains complete root groups \(U(2^r\mathbb Z_2)\) and \(V(2^s\mathbb Z_2)\) along transverse primitive lines (the reductions of the lines modulo two must differ), and has an element \(g\) of determinant \(3\bmod4\). Here \(r,s\ge1\). Then
+\[
+ H'\supseteq S(r+s).                                                \tag{18.1}
+\]
+In a basis on the two lines, the complete groups are standard upper and lower unipotents, with all their parameters (changes of primitive basis only multiply parameters by units). Set \(k=r+s\ge2\). The commutator of \(U(2^r)\) and \(V(2^s)\) is \(I+2^k I\) modulo \(2^{k+1}\) (the diagonal \(1,-1\) reduces to \(I\)). The omitted higher terms have valuation at least \(k+1\).
+
+Since \(k-1\ge r,s\), the elements \(U(2^{k-1}),V(2^{k-1})\) are also present. For the first one, expand
+\[
+ [g,U(2^{k-1})]\equiv
+ I+2^{k-1}(gXg^{-1}-X)\pmod{2^{k+1}},
+\]
+using integral \(X=E_{12}\) and that \(gXg^{-1}-X\) is even (the cross term has valuation at least \(2k-1\ge k+1\)). For \(g=(g_{ij})\), its top-right coefficient before the factor \(2^{k-1}\) is \(g_{11}^2/\det(g)-1\equiv2\bmod4\), while the bottom-left coefficient \(-g_{21}^2/\det(g)\) vanishes modulo four. The diagonal contributes at most the scalar direction at the next layer. The analogous lower commutator has bottom-left increment one, top-right zero. Thus the three commutators span the entire trace-zero layer at \(k\). Apply the filtration lifting lemma to \(H'\cap S(k)\). This proves (18.1).
+
+### Finding the directions in the factorial
+
+At an odd prime \(p\) dividing \(a\) or \(b\), section 3 gives multiplicative reduction and discriminant valuation \(2e_p\), \(e_p=v_p(n!)\). The proof of ODF2 with torsion characteristic two gives the complete root group of parameters \(2e_p\mathbb Z_2\), even when \(2e_p\) is not a 2-adic unit. Indeed in (3.5) the ramification degree at level \(2^j\) is \(2^j/\gcd(2^j,2e_p)\); the unit is still a \(2^j\)-th power in the maximal unramified extension since \(p\ne2\). The inverse-limit group is exactly the indicated ideal.
+
+The line reduces to \(T_1\) for \(p\mid a\), and to \(T_2\) for \(p\mid b\). On a Tate curve the nonzero \(\mu_2\) point lies in the nonsingular reduction group; the other two nonzero points have positive parameter valuation \(v(q_E)/2\) and lie outside it. On the given odd-prime minimal equation the two colliding roots reduce to the node. For \(p\mid a\) they are \(0,a\) and for \(p\mid b\) they are \(a,-1\). The remaining nonzero 2-torsion point is the unique nonsingular one. Passing through the unramified split extension does not affect inertia or this line. Thus the two directions are genuinely distinct modulo two.
+
+If one factor is a square and has an odd prime with \(e_p\equiv2\bmod4\), it gives parameter ideal \(4\mathbb Z_2\). Bertrand's prime above \(n/2\) has exponent one and must belong to the other factor, giving parameter ideal \(2\mathbb Z_2\). The determinant condition comes from the Weil pairing over \(\mathbb Q\). Equation (18.1) gives \(H'\supseteq S(3)\). Together with (17.2),
+\[
+ H'=\{g\in S(2): g\bmod8\in I+4W\},\qquad
+ |H'/S(3)|=2                                                       \tag{18.2}
+\]
+in either square case with this explicit witness.
+
+No step assumes that full residual image lifts at the prime two. Only exact root groups or exact commutator layers are used.
+
+## 19. ODF13: the global adelic index and the abelian field cutoff
+
+Let \(G\) denote the full adelic image and \(G'\) its closed commutator subgroup. By ODF6 the odd image is full. We claim
+\[
+ G'=H'\times\prod_{\ell\ {\rm odd}}\operatorname{SL}_2(\mathbb Z_\ell).
+                                                                    \tag{19.1}
+\]
+At any finite level, the commutator projects onto the commutator of each of its two factors (the two-primary image and the full odd product). The first is a 2-group; the second is generated by odd-prime-power order elementary root groups and consequently has no nontrivial 2-group quotient. Goursat's lemma gives their full product. Projecting to every finite level, followed by compactness, proves (19.1). In particular this does not require that the 2-primary and odd towers themselves be disjoint.
+
+By the Kronecker–Weber theorem [KW], the closed commutator of the absolute Galois group of \(\mathbb Q\) is the kernel of its full cyclotomic character. The full Weil pairing determinant is this character. Surjectivity of the map onto its image gives \(G'=G\cap\ker(\det)\). Since the determinant on \(G\) is surjective, the index in the ambient group \(\Gamma_2\times\prod_{\ell\ {\rm odd}}\operatorname{GL}_2(\mathbb Z_\ell)\) equals the index of the determinant-one subgroups. By (19.1) this is \([S(1):H']\). The ambient group has index six in the full general linear group. Each successive special-linear layer from \(S(1)\) to \(S(2)\) to \(S(3)\) has size eight, including the first (expand the determinant mod four and realize the three directions).
+
+It follows that
+\[
+ [\operatorname{GL}_2(\widehat{\mathbb Z}):G]=
+ \begin{cases}
+ 48 &a,b\text{ nonsquares},\\
+ 192&\text{one factor square and the valuation-two witness holds}.
+ \end{cases}                                                       \tag{19.2}
+\]
+Without the witness, (17.2) still gives index at least 192 in the square cases, not necessarily equality.
+
+Also \(F_2\cap\mathbb Q^{\rm ab}\) is the fixed field of \(H'\). The determinant-one congruence subgroup \(S(r)\) in \(H\) is the subgroup fixing \(K_{2^r}L\). Thus if \(H'\supseteq S(r)\), every abelian subfield of \(F_2\) lies in \(K_{2^r}L\). In the nonsquare case \(H'=S(2)\), giving
+\[
+ F_2\cap\mathbb Q^{\rm ab}=K_4L=L(\sqrt a,\sqrt b).                  \tag{19.3}
+\]
+In either square case with witness it suffices to find the maximal abelian subfield of \(K_8L\); no unknown higher division-field generators enter.
+
+For comparison, the generic full-rational-two-torsion adelic problem is studied in [CFZ]. Here one root difference equals one, so its full \(\Gamma_2\) image criterion is not applicable; (17.1)–(19.2) treat this particular deficit explicitly without invoking any database of images.
+
+## 20. ODF14: exact odd intersections, with no square factor
+
+By ODF9, for every odd \(M\) one has
+\(F_2\cap K_M=F_2\cap\mathbb Q(\zeta_M)\), including the full odd tower by directed union. The Kronecker–Weber theorem and Chinese remainder theorem identify \(\mathbb Q^{\rm ab}\) with the compositum \(L\Omega\), with independent dyadic and odd cyclotomic Galois factors. Removing the dyadic character factor from the quadratic field \(\mathbb Q(\sqrt x)\) gives \(D(x)\): for example, the odd prime Gauss sums generate \(\sqrt{(-1)^{(p-1)/2}p}\), and \(L\) contains \(i,\sqrt2\). Thus \(L(\sqrt x)=L D(x)\). The odd conductor of \(D(x)\) is precisely \(d(x)\), since each prime dividing that odd fundamental discriminant ramifies, and the Gauss-sum construction places it in \(\mathbb Q(\zeta_{d(x)})\).
+
+Coprimality makes the supports of \(d(a),d(b)\) disjoint. Therefore (19.3) proves
+\[
+ F_2\cap\Omega=D(a)D(b),\qquad
+ F_2\cap K_M=\prod_{\substack{x\in\{a,b\}\\d(x)\mid M}}D(x).         \tag{20.1}
+\]
+The product denotes compositum. A character which uses both nontrivial quadratic generators has conductor \(d(a)d(b)\), so it cannot enter at a smaller modulus by cancellation. This proves the formula even if one factor is twice a square (its odd discriminant is trivial), but neither is an actual square. In particular the mixed intersection degree is \(2^j\), where \(j\) counts the nontrivial \(d(x)\) dividing \(M\). Nothing in (20.1) assigns the individual prime factors of the known product \(d(a)d(b)=d(n!)\) to the correct sides.
+
+## 21. ODF15–16: square factors produce new abelian fields
+
+In this section assume the square-case witness of section 18 when asserting the entire maximal abelian subfield of \(F_2\). All calculations of the maximal abelian subfield of \(K_8L\) itself hold for the indicated positive square parameters without that witness.
+
+Use Yelton [Y, Theorem 1(a), p. 1] with roots \((a,0,-1)\), hence generators \(A_1=1,A_2=i\sqrt b,A_3=\sqrt a\). Put \(u=\sqrt a\), \(v=\sqrt b\). The formula gives
+\[
+ K_8L=L(u,v,\sqrt{i(v+u)},\sqrt{iv(u+i)},\sqrt{u(1-v)}).             \tag{21.1}
+\]
+All choices of square-root sign generate the same fields. In \(L\), both \(2\) and \(i\) are squares. We compare radicands modulo squares in the stated intermediate fields. In particular no claim is made that adjoining a fourth root is automatically abelian.
+
+### ODF15: upper square \(b=t^2\), \(t\ge2\)
+
+Here \(u^2=t^2-1=a\), \(v=t\). From a root \(w^2=t+u\) we obtain
+\[
+ (w+w^{-1})^2=2(t+1),\quad (w-w^{-1})^2=2(t-1).
+\]
+Conversely \((\sqrt{t+1}+\sqrt{t-1})/\sqrt2\), with signs giving their product \(u\), is a square root of \(t+u\). Hence the first radicand in (21.1) adds precisely those outer square roots over \(L(u)\).
+
+Next \((u+i)(-u+i)=-t^2\), so
+\[
+ \frac{(u+i+it)^2}{u+i}=2i(t+1).
+\]
+The second radicand \(it(u+i)\) consequently has the squareclass of \(t(t+1)\) over \(L(u)\). After the outer roots it adds \(\sqrt t\). Finally \(u(1-t)\) adds \(\sqrt u\), since \(1-t\) is already a square in the field with \(i,\sqrt{t-1}\). Hence the exact equality is
+\[
+ K_8L=L(\sqrt{t-1},\sqrt t,\sqrt{t+1},a^{1/4}).                    \tag{21.2}
+\]
+Choose a positive real fourth root. The field \(B=L(\sqrt{t-1},\sqrt t,\sqrt{t+1})\) is abelian over \(\mathbb Q\) and contains \(\sqrt a\). The extra fourth root has degree at most two over \(B\), but cannot be in any abelian extension of \(\mathbb Q\): the real quartic \(\mathbb Q(a^{1/4})\) is not normal. For completeness \(X^4-a\) is irreducible for positive nonsquare \(a\): a rational linear factor is impossible, and factoring as \((X^2+cX+d)(X^2-cX+e)\) forces either \(c=0,e=-d,a=d^2\), or \(d=e,d^2=-a\), both impossible. Its nonreal conjugate \(ia^{1/4}\) is absent from the real root field. Therefore \(K_8L/B\) has degree two and its maximal abelian subfield is exactly \(B\).
+
+With the valuation witness this proves
+\[
+ F_2\cap\mathbb Q^{\rm ab}=L(\sqrt{t-1},\sqrt t,\sqrt{t+1}),\qquad
+ F_2\cap\Omega=D(t-1)D(t)D(t+1).                                   \tag{21.3}
+\]
+The odd supports of the three integers are pairwise disjoint, since their pairwise gcd divides two. Thus for odd \(M\),
+\[
+ F_2\cap K_M=\prod_{\substack{x=t-1,t,t+1\\d(x)\mid M}}D(x).         \tag{21.4}
+\]
+This is not just the original quadratic field of \(\sqrt a\), since that is the product of the outer roots, and the middle root adds another possible character.
+
+### ODF16: lower square \(a=t^2\), \(t\ge1\)
+
+Here \(b=t^2+1\) is nonsquare, \(u=t,v=\sqrt b\). The identities
+\[
+ \frac{(v+t+i)^2}{v+t}=2(t+i),\qquad
+ \frac{(1-v+it)^2}{1-v}=2(1+it)
+\]
+show the first and third radicands of (21.1) have classes \(t+i\) and \(t(t+i)\) over \(L(v)\): for the last, use \(1+it=i(t-i)\) and \((t+i)(t-i)=v^2\). The middle radicand is equivalent to \(v(t+i)\). It follows that
+\[
+ K_8L=L(\sqrt t,\sqrt{t+i},b^{1/4}).                                \tag{21.5}
+\]
+Let \(z=b^{1/4}>0\), \(w=\sqrt{t+i}\), and \(q=zw\). Then \(q^2=v(t+i)\), \(q\bar q=b\). Set \(x=q+\bar q\); its square is \(2b+2t\sqrt b\), and with a consistent sign \(y=2v/x\) has square \(2b-2t\sqrt b\). The field
+\[
+ T_t=\mathbb Q(\sqrt{2b+2t\sqrt b})
+\]
+is cyclic quartic. Indeed \(x\) determines \(v\); the norm of \(x^2\) in the quadratic field \(\mathbb Q(v)\) is \(4b\), a rational nonsquare, so adjoining \(x\) has degree two there. The automorphism \(v\mapsto-v,\ x\mapsto y\) exists (both satisfy the conjugate quadratic relation), sends \(y\mapsto-x\), and has order four. The field contains both roots, so this gives the full cyclic group. Also \(q=(x\pm iy)/2\), hence \(L(q)=LT_t\).
+
+Consequently \(B=L(\sqrt t,T_t)\) is an abelian subfield of (21.5), and \(K_8L=B(z)\) because \(w=q/z\). As in the upper-square case \(z\) is a positive real fourth root of a positive nonsquare and cannot lie in any abelian extension. The extension over \(B\) has degree two. This proves, with the witness,
+\[
+ F_2\cap\mathbb Q^{\rm ab}=L(\sqrt t,T_t).                           \tag{21.6}
+\]
+This is a cyclic-quartic, rather than solely multiquadratic, phenomenon.
+
+For precision about its odd conductor define \(T_t^{\rm odd}=(LT_t)\cap\Omega\), the field of the odd part of a faithful quartic Dirichlet character of \(T_t\). By Kronecker–Weber, deleting the dyadic component of the character is unambiguous up to choice of faithful generator, and \(LT_t=LT_t^{\rm odd}\). For an odd prime \(p\mid b\), necessarily \(p\equiv1\bmod4\); over \(\mathbb Q_p\) the element \(i\) is available. The field \(T_t\mathbb Q(i)=\mathbb Q(i,q)\) from the displayed formulas, and
+\[
+ q^4=b(t+i)^2.
+\]
+If \(e=v_p(b)\), precisely one of \(t+i,t-i\) has valuation \(e\), the other zero. Hence \(v_p(q^4)\) is \(e\) or \(3e\). After an unramified extension the unit part has a fourth root; inertia in this Kummer extension has order \(4/\gcd(4,e)\). At any odd prime outside \(b\) this order is one (unit radicand after the unramified extension adjoining \(i\)). These computations use valuations on the rational local field, not on an arbitrarily ramified extension.
+
+The odd conductor is therefore the squarefree integer
+\[
+ f_t=\prod_{\substack{p\ {\rm odd},\,p\mid b\\4\nmid v_p(b)}}p,        \tag{21.7}
+\]
+because a character of 2-power order at an odd prime factors through the units modulo that prime and is nontrivial precisely when inertia is nontrivial. This uses the cyclotomic prime-power decomposition and the total ramification of the local prime-power cyclotomic factor [KW, proof of Proposition 20.3]. The quadratic subfield of \(T_t^{\rm odd}\), if the latter has order four, is \(D(b)\), by squaring the character and removing its dyadic component. At a Brown index with \(a=t^2\), a terminal prime has exponent one in \(b\), so the odd character really has order four. (For general nonfactorial parameters, the odd part may have smaller degree, and no quartic order assertion is made without this witness.) At a Brown index, (21.6) yields
+\[
+ F_2\cap\Omega=D(t)T_t^{\rm odd}.
+\]
+The supports of \(d(t)\) and \(f_t\) are disjoint. For odd \(M\), the intersection with \(K_M\) is the compositum of \(D(t)\) if \(d(t)\mid M\), and of the following subfield of \(T_t^{\rm odd}\): the full quartic field if \(f_t\mid M\), its unique quadratic subfield if \(d(b)\mid M\) but \(f_t\nmid M\), otherwise \(\mathbb Q\). This follows by listing the powers of the one quartic character and checking conductors, with no cancellation against the character supported on \(t\).
+
+The lower-square alternative is eventually impossible for factorial inputs (section 23). Its inclusion here isolates the actual field-theoretic distinction; the quartic calculation is not needed for the eventual dichotomy.
+
+## 22. ODF17: exact abelian eight-torsion criterion
+
+For every integer \(a>0\), independently of factoriality, equation (17.2) determines the points of \(E[8]\) rational over \(\mathbb Q^{\rm ab}\): they are precisely the vectors fixed by \(H'\bmod8\). Every point of \(E[4]\) is fixed, because \(K_4\) is abelian. A vector of order eight is primitive, i.e. its mod-two reduction is nonzero.
+
+- If neither factor is square, the trace-zero increment space contains \(I\), so no primitive vector is fixed.
+- If \(a\) is square the increment \(I+Y\) is invertible, so again no primitive vector is fixed.
+- If \(b\) is square the only condition is that the second coordinate be even. This is the subgroup \(\mathbb Z/8\times\mathbb Z/4\); the points of order eight are precisely those with \(4P=T_1=(-1,0)\).
+
+Thus **there is an abelian point of order eight if and only if the upper factor \(b\) is square**. This statement does not need the local valuation witness. If that witness holds in the upper-square case, \(H'\supseteq S(3)\) also prevents a fixed primitive vector modulo sixteen (its level-three layer contains the identity increment), and therefore prevents all higher 2-power torsion. The nonsquare and lower-square cases already prevent order eight. At a Brown index ODF9 excludes all odd torsion over abelian extensions, so these are also the full torsion groups, with the witness qualification in the upper-square case.
+
+There is an explicit field description for the abelian order-eight points when \(b=t^2\). Halves of \(T_1\) have x-coordinate \(t-1\) or \(-t-1\) and y-coordinate in \(\mathbb Q(i)\) (nonzero purely imaginary). By the divisibility-by-two criterion of Bekker–Zarhin [BZ, Theorem 1.1], halving the first type requires square roots of \(t-1,\ t-1-a=-t(t-1),\ t\); halving the second requires roots of \(-t-1,\ -t(t+1),\ -t\). Any field containing one such order-eight point contains its double and hence \(i\), and must contain each of these square roots. Conversely over the corresponding fields the halves exist, and all four halves differ by rational two-torsion. Thus the exact point fields for these two types are respectively
+\[
+ \mathbb Q(i,\sqrt t,\sqrt{t-1}),\qquad
+ \mathbb Q(i,\sqrt t,\sqrt{t+1}).                                   \tag{22.1}
+\]
+Their degrees are eight if all three odd squarefree parts are nontrivial, and their compositum has degree sixteen then. We establish precisely that condition eventually in section 23. This gives a concrete torsion criterion equivalent to the square-neighbor alternative, not a construction of such torsion from the factorial hypothesis alone.
+
+## 23. ODF18: factorial-specific eventual restrictions
+
+We now explicitly import the earlier reviewed analytic result [B8.23](../../ai/B8.23.md) and its statement and proof in [B-modular.md](../../branches/B-modular.md#b823-joint-fixed-modulus-valuation-mass-derived). For fixed positive integers \(h,d\), any residue \(r\bmod h\) and reduced class \(s\bmod d\), with \(e_p=v_p(N)\) and \(\mathcal L=\log N\), it gives (using the full band \(0,1\))
+\[
+ \sum_{\substack{p\le n,\ e_p\equiv r\bmod h\\p\equiv s\bmod d}}
+          e_p\log p=\left(\frac1{h\varphi(d)}+o(1)\right)\mathcal L.
+                                                                    \tag{23.1}
+\]
+The prime two contributes only \(O(n)=o(\mathcal L)\). We need only \(h=2,4\) and \(d=1,4,8\), all fixed. This is a previously reviewed written analytic deduction, not a theorem re-proved or independently refereed in this continuation. Its proof imports high-derivative exponential sum estimates and the prime number theorem in progressions; see its full source list. No effective onset is asserted.
+
+From \(b-a=1,ab=N\) we have \(\log a,\log b=(1/2+o(1))\mathcal L\). If a factor is square but has no odd prime of exponent \(2\bmod4\), all its odd prime exponents are \(0\bmod4\). Equation (23.1) with \(h=4,d=1\) would bound its log by \((1/4+o(1))\mathcal L\), impossible for all sufficiently large \(n\). This proves the valuation witness in section 18 eventually for either square case. The quantifier is uniform over all possible splits at the specified \(n\): the mass bound is a statement about the full factorial and does not depend on the split.
+
+### Excluding some elementary degeneracies
+
+The fixed-modulus PNT in progressions [PNT] supplies primes in \((n/2,n]\) in every reduced class modulo eight, for every sufficiently large \(n\). Such primes have exponent one and cannot lie in a square or twice a square. If \(a=c t^2\) for \(c=1,2\), all these primes must divide \(b=ct^2+1\), requiring \((-c/p)=1\), contradicted by an inert class in that interval. If \(b=2t^2\), they must divide \(a=2t^2-1\), requiring \((2/p)=1\), again impossible. These elementary terminal obstructions overlap the project's earlier power-neighbor investigations (A8.6–17); no numerical improvement on them is claimed.
+
+In particular for sufficiently large hypothetical solutions, \(a\) is neither square nor twice square, and \(b\) is not twice square. In the nonsquare case this implies both \(d(a),d(b)>1\). In the square case only \(b=t^2\) survives.
+
+### All three odd squarefree parts in the upper-square field are nontrivial
+
+Suppose \(b=t^2\). Then \(N=t^2(t-1)(t+1)\) and \(\log t=(1/4+o(1))\mathcal L\). The valuation witness shows \(d(t)>1\), since \(e_p=2v_p(t)\) on every odd prime dividing \(t\). If \(t-1=c s^2\) for \(c=1,2\), then \(t=cs^2+1\), so every odd prime dividing \(t\) has \((-c/p)=1\). If \(t+1=2s^2\), then \(t=2s^2-1\) and every odd prime dividing \(t\) has \((2/p)=1\). In each of these three cases the primes dividing \(t\) have even \(e_p\) and belong to one half of the reduced classes for a fixed nonprincipal quadratic character modulo four or eight. By (23.1) their complete factorial-block mass is at most \((1/4+o(1))\mathcal L\), and since \(v_p(t)=e_p/2\) their contribution to \(\log t\) is at most \((1/8+o(1))\mathcal L\). The dyadic contribution is \(O(n)\). This contradicts the required log of \(t\).
+
+The remaining case \(t+1=s^2\) requires separate treatment: every terminal prime of exponent one must divide \(t-1=s^2-2\) (neither \(t^2\) nor \(t+1\) permits exponent one). Thus every such prime has \((2/p)=1\), contradicted by the PNT in progressions. Therefore
+\[
+ d(t-1)>1,\qquad d(t)>1,\qquad d(t+1)>1
+\]
+for every sufficiently large hypothetical upper-square solution. This is a finite set of fixed-modulus arguments, not a claim of equidistribution in moduli increasing with \(n\). The mass technique is inherited from B8.23 and related B8.24–25; the use here is to make the degree of the odd intersection in (21.3) exact.
+
+## 24. ODF19: conclude the eventual full-image dichotomy
+
+For large \(n\), section 23 and (20.1) give intersection degree four in the nonsquare case (two independent quadratic fields with disjoint nonempty supports). For an upper square, (21.3) gives degree eight (three independent quadratic fields with pairwise disjoint nonempty supports).
+
+By ODF6 and the elementary field-compositum version of Goursat's lemma, the index of the full adelic image in the product of its own 2-adic projection and the full odd group equals the degree of the intersection of the two division towers. This can be proved at finite levels by the Galois compositum degree formula; the inverse-limit statement follows since the intersection just computed is finite, and the finite indices eventually attain that degree.
+
+Divide the relative adelic indices of (19.2), namely 8 and 32 after removing the factor six, by the respective intersection degrees 4 and 8. The index of \(H\) in \(\Gamma_2\) is therefore 2 or 4. But the images modulo four have exactly sizes 8 or 4 by (17.1), inside the order-sixteen group \(\Gamma_2\bmod4\). Their full inverse images already have the corresponding indices. Equality of indices and containment show that \(H\) is exactly the full inverse image in both eventual cases. In particular the groups in section 16 can be specified as
+\[
+ H=\begin{cases}
+ \{g\in\Gamma_2:g_{22}\equiv1\bmod4\}& a,b\text{ nonsquares},\\
+ \{g\in\Gamma_2:g_{22}\equiv1,\ g_{21}\equiv0\bmod4\}& b=t^2,
+ \end{cases}
+\]
+in the basis of section 17 and for sufficiently large hypothetical Brown indices. Equation (17.1) specifies which root-squareclasses label its cosets; a naked matrix group without those determinant-character labels would lose the mixed-prime information.
+
+The conclusions also imply the complete mod-\(2^kM\) image in a direct field-theoretic sense: pairs of 2-adic and odd Galois elements must agree on the specified intersection, and every such compatible pair is attained in the infinite compositum. At any particular finite level one must restrict to the intersection of those finite fields (the whole infinite intersection need not yet lie in the smaller fields). For \(k\ge3\) the entire odd intersection is already visible after adjoining the dyadic cyclotomic tower to \(K_{2^k}\); we do not assert it is contained in \(K_{2^k}\) alone for a prescribed finite \(k\) without checking dyadic factors.
+
+## 25. ODF20: precise remaining exclusion target
+
+There is now an exact algebraic alternative instead of an unspecified two-primary exceptional image. In the generic case any attempt to construct an abelian point of order eight from factoriality would force the upper-square alternative. That alternative, if established, reduces the arithmetic problem to \(n!=4t^2(t-1)(t+1)\) and simultaneously forces the three nontrivial, disjoint odd quadratic characters above.
+
+A concrete next lemma sufficient for a genuine exclusion on a specified family is either of the following, **not proved here**:
+
+1. Construct a factorial-specific point of exact order eight over an abelian field at a candidate Brown index whose upper factor cannot be square (e.g. whose Pell exponent is odd by A6.116). ODF17 would contradict that construction.
+2. In the upper-square case, independently force an identification or a missing member among the three characters \(D(t-1),D(t),D(t+1)\) in the odd cyclotomic intersection. Their supports are disjoint and nonempty eventually, so any such equality or a trivial one contradicts ODF15/18. A statement merely that they are quadratic characters supported on primes through \(n\) is insufficient: that is already automatic.
+
+The actual first gap is finding this extra input, not calculating a still larger division degree. We have not proved that factoriality supplies abelian 8-torsion in the generic case, nor an independent constraint on the three characters in the square case. The existing odd-descent target of section 12 remains open. Neither a large Galois image nor an exact finite list of possible image indices contradicts existence of an elliptic curve. No new numerical range, effective onset, or classification of \(n\) follows.
+
+## 26. Sources, self-audit, and coordination for this continuation
+
+**[Y]** Jeffrey Yelton, *A note on 8-division fields of elliptic curves*, arXiv:1704.06190v2 (2 August 2017), Theorem 1(a), printed p. 1. https://arxiv.org/pdf/1704.06190 . Opened and inspected, including the rendered first page. The formulas (21.1) follow by the specified cyclic order of the roots and choices of square roots. The new simplifications of the radicands and determination of the abelian subfields are written out here.
+
+**[BZ]** Boris M. Bekker and Yuri G. Zarhin, *The divisibility by 2 of rational points on elliptic curves*, MPIM preprint 2016-32, Theorem 1.1, printed p. 1 (PDF page 5). https://archive.mpim-bonn.mpg.de/id/eprint/3001/1/preprint_2016_32.pdf . Opened and inspected. Used only for the necessary and sufficient square-root criterion in section 22. The tangent and translation check in section 17 is direct.
+
+**[KW]** Andrew V. Sutherland, MIT 18.785 Number Theory I, Lecture 20, 15 November 2017, Theorem 20.1 and Proposition 20.3. https://math.mit.edu/classes/18.785/2017fa/LectureNotes20.pdf . Opened and inspected the theorem and the prime-power inertia description. Used for the maximal abelian extension of \(\mathbb Q\), the decomposition of cyclotomic characters, and the local conductor calculation. The quadratic Gauss-sum identification is the standard identity \((\sum_{x\bmod p}(x/p)\zeta_p^x)^2=(-1)^{(p-1)/2}p\); the absence of other odd conductor factors follows from CRT.
+
+**[PNT]** Zeév Rudnick, *Primes in arithmetic progressions: fixed modulus*, course notes, 26 May 2015, section 2, p. 2. https://www.math.tau.ac.il/~rudnick/courses/sieves2015/fixed%20progressions.pdf . Opened and inspected. Only the qualitative fixed-modulus asymptotic for the difference between the counts at \(n\) and \(n/2\) is used. No numerical threshold or counterexample search.
+
+**[CFZ]** David Corwin, Tony Feng, Zane Kun Li, Sarah Trebat-Leder, *Elliptic curves with full 2-torsion and maximal adelic Galois representations*, arXiv:1207.5169v2, Theorem 1.1, p. 2. https://arxiv.org/pdf/1207.5169 . Opened and inspected for background; its maximal-\(\Gamma_2\) hypothesis is not assumed for this family and its theorem is not an input to the new index formula.
+
+**Imported prior results:** ODF1–ODF9 (earlier sections, pending review), reviewed B8.23 with the precise specialization (23.1); prior terminal power tests A8.6–17 and B8.24–25 acknowledged as related arithmetic, not newly registered results. Section 18 uses the same classical Tate argument and sources [DDT], [T] as ODF2. No new theorem is asserted from an uninspected source.
+
+**Self-audit.** Checked the distinctions between \(K_4\) and \(K_4L\), the full adelic image and the product of its local projections, and finite and infinite intersections. The index calculation uses the commutator of the *global* group, not simply the 2-adic determinant kernel. The commutator-layer proof accounts for trace zero in characteristic two, where the identity itself is trace zero. The nonsquare and twice-square cases have the same index formula but not always the same odd intersection degree at small indices. The square-case infinite-field formulas require a valuation-two prime; the mod-eight criterion does not. Both fourth-root nonnormality arguments use positive nonsquares; the lower-square quartic is proved cyclic separately and its exact odd conductor does not assume every odd valuation is odd. The square-neighbor analytic estimates are uniform only in the fixed moduli and do not give a numerical threshold. The two directions in the Tate argument are justified via distinct nonsingular reductions. No external or independent referee was available during this continuation; the derivations have only the stated self-checks and the earlier separately reviewed project inputs. Retain pending-review status.
+
+**Coordination.** Resumed the existing manuscript at commit aac37d228ed335840b94085abd1b14f7a6bdc56a. Live branch inventory and open PRs were checked at the start and again before the commit. Two new reservations, research/web-frey-archimedean-degree and research/web-frey-two-selmer-growth, were read; they explicitly exclude odd division image questions. All other previously inspected reservation tips and main were unchanged. No overlap identified. Only this file is edited; the original sections and their attribution are preserved. The referenced parent workspace files remain unavailable; no local Git authentication or Lean access is needed for this connected-GitHub manuscript update. No merge, force push or deletion. For this continuation use the supplied GPT-6.2 commit attribution convention gpt-6.2-sol-web; the interface thinking-effort setting cannot be independently verified here.
