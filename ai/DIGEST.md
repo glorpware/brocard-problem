@@ -1,11 +1,11 @@
-# n!+1=m² | P.md → PRO review | F Lean D reviewed C finite h heuristic
+# n!+1=m² | P.md → web + PRO | F Lean D reviewed C finite h heuristic
 A [heuristic] Arithmetic
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic]
 A3 [heuristic]
 A4 [heuristic] .28 D full Φ ≤3, .30 F rigidity, .36 C B≤8192
 A5 [formalized] .1 F size, .39–43 D typical
-A6 [heuristic] .1–3,64–65 F .116 D h|6 .118 cutoff
+A6 [heuristic] .116 D h|6 .128–170 h period/order (.155 open)
 A7 [heuristic]
 A8 [heuristic] .75 see P2.3
 A9 [heuristic] .42–47 prime frequency
@@ -20,14 +20,14 @@ B4 [heuristic]
 B5 [heuristic] .56–57 C odd to 32768, last 736/727
 B6 [heuristic] .32 D must retain δ_D
 B7 [heuristic]
-B8 [heuristic] .55–56 D/C ≥3630 via P2.1
+B8 [heuristic] .55–56 D/C ≥3630 via P2.1, .71 h majority
 C [heuristic] Analytic number theory
 C1 [heuristic]
 C2 [heuristic]
 C3 [heuristic]
 C4 [heuristic]
-C5 [heuristic] .17 F cubic, .42 F 2log N local, .86 D 4,5 adjacent, .70 D GRH gap, .93 D zeros
-C6 [heuristic] .1–3 F signed packing, C5.41 F sharp cap, .52 F cells
+C5 [heuristic] .17 F cubic .86 D adjacent .70 D GRH .110–150 h gcd/rank .151 open
+C6 [heuristic] .1–3 F packing .52 F cells
 C7 [heuristic] .2–4 F counts
 C8 [heuristic] .3 F cubic, .4 scalar limit
 C9 [heuristic] .3 F dyadic sum
@@ -40,7 +40,7 @@ D4 [heuristic]
 D5 [heuristic]
 E [heuristic] Arithmetic geometry
 E1 [heuristic] ordinary abc ⇒ E1.1. Announced E1.43 unproved ⇒ .22 F, .29 D
-E2 [heuristic] .27 D quartic, .29 odd
+E2 [heuristic] .27 D quartic .44 h split
 E3 [heuristic]
 E4 [heuristic]
 E5 [heuristic]
@@ -75,7 +75,7 @@ G19 [blocked]
 G20 [blocked]
 G21 [blocked]
 G22 [blocked]
-H [heuristic] Variants, bounds and simpler equations
+H [heuristic] Variants
 H1 [heuristic]
 H2 [heuristic]
 H3 [heuristic] .37 D exact v2, .57 D ≤(11/10+o(1))k starts even k≥6
@@ -123,9 +123,9 @@ P4 [formalized] exact pairs to 100000
 R [heuristic] What is special about the shift 1
 R1 [heuristic] .45 D defect O(√n log n/loglog n), .53 D all heights
 R2 [heuristic]
-R3 [heuristic] .67 D carry, .78 C intervals, .80–81 C zeros, .82–89 h
+R3 [heuristic] .67 D carry .78 C intervals .80–81 C zeros .82–102 h digits
 R4 [heuristic] .30 D polynomial Pell iff d=2,4
-S [heuristic] Related work in other repositories
+S [heuristic] Related work
 S1 [heuristic]
 S2 [heuristic]
 S3 [heuristic]
@@ -144,7 +144,7 @@ V1 [heuristic] .41 F 4q^a≤n+2
 V2 [heuristic]
 V3 [heuristic]
 V4 [heuristic]
-V5 [heuristic] .58 D Gram, .80 C 2^3..2^128
+V5 [heuristic] .80 C 2^3..2^128 .81–110 h fields
 W [heuristic] Prime overlap
 W1 [heuristic]
 W2 [heuristic]

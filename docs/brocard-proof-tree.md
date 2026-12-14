@@ -190,6 +190,38 @@ factorial restriction in the quartic height problem. The
 [review and priorities](research/2026-12-12-pro-integration.md#priorities-after-review)
 explain the separating examples and the two bounded exponent cases.
 
+### Candidate tests at one index
+
+The [December 14 review](research/2026-12-14-web-integration.md)
+adds the following provisional implications. They carry no independent
+referee status. In particular they cannot yet be used to shorten a
+verified range.
+
+- **Contradict a required congruence.** Write $F=Ds^2$ with $D>1$
+  squarefree. [A6.158](../branches/A-web-factorial-order.md)
+  requires a specific Bernoulli residue to vanish at every eligible
+  prime in $((n+2)/4,n/3]$ above the index bound. A single nonvanishing
+  would suffice for exclusion. The character changes with both $n$ and
+  the chosen prime. No pointwise nonvanishing input is known here.
+- **Reconstruct a unique split.** A6.165–166 take a dyadic congruence,
+  then one scaled odd sign at each remaining prime. A missing fraction
+  or sign excludes the index. Otherwise check the resulting integer gap.
+  Compare [A6.138](../branches/A-web-period.md) in the two unbounded
+  exponent cases. Both methods use the same unit. Counting their
+  matching valuation predictions as independent tests would be circular.
+- **Forbid one last quotient.** Factor $N=UQ$ with $U\ge9(Q+1)^3$
+  and at least two distinct prime factors in $U$. [R3.99](../branches/R-web-mixed-prefix.md)
+  would reduce exclusion to absence of the specified terminal digit on
+  all proper coprime splits of $U$. Taking $Q=1$ always leaves the
+  full modulus. A gain requires a smaller $U$ and a uniform bound on
+  its digits.
+
+The [reviewed Wilson estimate](../branches/B-wilson-smooth-density.md)
+controls independent rows for each fixed block before taking a prime
+density limit. A witness for this index requires the prime and the row
+to satisfy the Wilson offset relation. The [cluster estimates](../branches/C-web-higher-intersections.md)
+instead constrain several roots at once. A single survivor evades them.
+
 ### Interval certificates and alternative tests
 
 For a uniform interval certificate the following inequality suffices. For a block starting at $x$, choose a prime cutoff, a height ceiling for the block endpoint, and a rounding scale $T$ as in R3.23. With $d$ non-anchor prime powers, it suffices to find a basis of the exact congruence lattice whose leading Gram determinants satisfy

@@ -5,6 +5,7 @@ positive integer pairs satisfying $n!+1=m^2$? Call such an $n$ a **Brown
 index**. We can bound how often these indices occur. We still cannot rule
 out a fourth one or prove unconditionally that there are only finitely many.
 
+[Ten new research papers and their limits](docs/research/2026-12-14-web-integration.md) ·
 [Review of PRO-01 through PRO-10](docs/research/2026-12-12-pro-integration.md) ·
 [Pairs, consecutive products and prime witnesses](docs/research/2026-12-12-complementary.md) ·
 [Overnight research report](docs/research/2026-12-12-overnight.md) ·
@@ -76,7 +77,7 @@ assignments for any target. The target relevant to Brocard already allows
 at most two, and one is always the empty assignment.
 
 [Proofs, checks and limitations](docs/research/2026-12-12-evidence.md) ·
-[Current priorities](docs/research/2026-12-12-pro-integration.md#priorities-after-review)
+[Current priorities](docs/research/2026-12-14-web-integration.md#next-tests)
 
 The [complementary investigations](docs/research/2026-12-12-complementary.md)
 settle the odd-part valuation formula H3.37 for every length divisible by
@@ -91,6 +92,11 @@ $[N,N+\lfloor c\sqrt N\rfloor]$. Its
 [continuations](branches/B-wilson-valuation-rank.md) investigate independence
 modulo all powers. These later arguments await independent review.
 No statement guarantees a witness at a prescribed index.
+
+Two proposals target one index. [A6.158](branches/A-web-factorial-order.md)
+tests a whole interval of primes through Bernoulli numbers.
+[E2.44](branches/E-web-residual-mass.md) constrains both factors even
+without the gap of one. Neither gives an exclusion for every large index.
 
 ## How far has the search reached?
 
@@ -165,12 +171,13 @@ most original work. Claude reviewed A10, A11, H3, K4, M4 and the
 conditional synthesis on December 9. Codex and independent AI referees
 produced the work of December 11–12.
 The December 13 Wilson work carries a separate AI review for seven
-written deductions and one finite certificate. The nineteen further
-Wilson claims remain provisional. **No human review is recorded.** Lean checks the formal statements.
+written deductions and one finite certificate. The [December 14 review](docs/research/2026-12-14-web-sources.md)
+records 176 further proposals awaiting independent review and two open
+questions. **No human review is recorded.** Lean checks the formal statements.
 Whether each English translation captures its theorem requires a separate
 check. See [claim statuses](#claim-statuses) for the other evidence standards.
 
-The current registry contains **2,288 claims**, including 437 formalized claims, 950 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 439 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
+The registry contains **2,447 claims**, including 437 formalized claims, 950 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 439 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
 
 [Source and replay guide](docs/research/consolidation.md) ·
 [Formalization notebook](docs/research/lean-ideas.md).

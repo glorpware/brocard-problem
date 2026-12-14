@@ -32,6 +32,10 @@ Throughout this map n≥4, F=n!, N=F/4, L=F+1, F=DY² (D squarefree), b_p=p^v_p(
 
 11. **Controls.** B3.58–60 force simultaneous affine nonsquares through growing prime cutoffs. E2.12–14 give a strict lower threshold 3/2 for the uniform quartic height coefficient and conditional sufficiency above it under ordinary abc. The exact factorial restriction remains open. E2.21–23 distinguish conductor, isogeny and field equality. V5.58 gives an integral square Gram factor of the moment matrix iff the numerical square, V5.59 single sign is open, V5.65 proves irreducibility of G_n(Y²) over ℚ for n≠4. V5.80 C excludes n=2^a for 3≤a≤128. These written and finite results add no Lean declarations.
 
+12. **Web research, 14 December.** Read docs/research/2026-12-14-web-integration.md and its source record. B3.76 D gives Wilson square independence for all signs, fixed 0<c<√(10000/4247), H=⌊c√N⌋ and N sufficiently large. Hold the block fixed in the prime limit. B3.77 D needs ordinary abc for its larger constant. B3.79 C checks two numerical margins. Later B3.81–99 are provisional. Distinguish the actual matrix from one with auxiliary rows.
+
+13. **Candidates awaiting independent review.** A6.128–170 compare period, exact coefficient, Bernoulli residues and signed reconstruction. E2.44 counts nonmultiples of a fixed exponent in balanced coprime splits. B8.71 counts primes in a fixed majority of residue classes. R3.99 isolates a terminal digit. V5.89 and V5.108 need ideal parity and different localized rank hypotheses. C5.130 concerns gap three with a common root prime. C5.141 and C5.143 propose local coefficient 1/(2 log 2), C5.150 full sign rank above half the block weight. A6.155 and C5.151 remain open. No new classification or global count follows.
+
 ## 3. Proof obligations and reuse
 
 | Intended payoff | Next mathematical implication to seek | Failure already isolated |

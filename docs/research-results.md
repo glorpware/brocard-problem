@@ -6,6 +6,24 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
 
 [Counting and exclusion](#counting-and-exclusion) · [Pell equations and cubic restrictions](#pell-equations-and-cubic-restrictions) · [Approximation and clusters](#approximation-and-clusters) · [Factorizations and prime witnesses](#factorizations-and-prime-witnesses) · [Squares near the root](#squares-near-the-root) · [Nearby powers and products](#nearby-powers-and-products) · [Square cofactors and coupled squares](#square-cofactors-and-coupled-squares) · [Factor assignments and root certificates](#factor-assignments-and-root-certificates) · [Shifts and factorial gaps](#shifts-and-factorial-gaps) · [Searches and spacing](#searches-and-spacing) · [Pell indices and odd powers](#pell-indices-and-odd-powers) · [Classification and conditional bounds](#classification-and-conditional-bounds) · [Other models and evidence limits](#other-models-and-evidence-limits)
 
+## Ten web investigations · 14 December 2026
+
+[Review and next tests](research/2026-12-14-web-integration.md) ·
+[Eight conversations, ten histories and corrections](research/2026-12-14-web-sources.md)
+
+The first eight Wilson entries carry a prior review. The rest of this
+group consists of proposals and open questions. None changes the
+classification or the verified search interval.
+
+| What would a solution have to do? | Evidence and limitation |
+|---|---|
+| Have a very specific unit | [A6.128–146](../branches/A-web-period.md) sharpen a period lower bound. [A6.147–170](../branches/A-web-factorial-order.md) relate the same unit to local signs and Bernoulli residues. Short periods and inconsistent signs could exclude individual indices. Long periods and consistent signs still allow the wrong gap. |
+| Divide the prime powers almost equally | [E2.44](../branches/E-web-residual-mass.md) forces many exponents outside each fixed multiple class. [B8.71](../branches/B-web-character-distance.md) forces many primes in any fixed majority of reduced residue classes. Both lose the exact difference of one. |
+| Give a small root on a smaller modulus | [R3.90–102](../branches/R-web-mixed-prefix.md) restrict the lifts and identify one terminal continued-fraction digit to exclude. The worst prefix is unresolved. |
+| Realize particular ideal classes | [V5.81–97](../branches/V-web-odd-kummer.md) detect an odd-degree ideal class under a square-ideal hypothesis. [V5.98–110](../branches/V-web-even-reflection.md) separate an even-degree obstruction from rank already supplied by units. A square norm need not give a square ideal. |
+| Coexist with nearby solutions | [C5.110–130](../branches/C-web-cubic-collision.md) constrain a common root prime at gap three. [C5.131–151](../branches/C-web-higher-intersections.md) give short-window and rank candidates. Neither argument forces a second index. |
+| Pass external-prime tests | [B3.73–80](../branches/B-wilson-smooth-density.md) extend the reviewed range of independent Wilson rows. [B3.81–99](../branches/B-wilson-valuation-rank.md) study dependencies modulo all powers. A sign law over varying primes supplies no witness for a prescribed index. |
+
 ## Ten PRO reports · 12 December 2026
 
 [Assessment by lemma](research/2026-12-12-pro-integration.md) ·
