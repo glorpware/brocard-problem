@@ -1,0 +1,1562 @@
+{
+  "profiles": {
+    "path": "docs/computations/gcd-gap-frontier/profiles.csv",
+    "sha256": "6dd6bd64a9716249dded369b268d54ad2c3bd373b6d51b26b9f62b0cd699c8d3"
+  },
+  "factor-assignment": {
+    "path": "docs/computations/n4-factor-assignment-audit.json",
+    "sha256": "7bbec8dabdc3de9031a54fa48d2efa1e3b1dbc7f4c2ac375b71577b083615385"
+  },
+  "free-mass": {
+    "path": "docs/computations/n4-free-mass-audit.json",
+    "sha256": "237d0aa0c46d849fb6ad4fd612ac519cc195031ac8901c9a71d2eb584fd74418"
+  },
+  "core-syndrome": {
+    "path": "docs/computations/n4-core-syndrome-audit.json",
+    "sha256": "9f9c5fda706c9148ab412fd19f47db4b2298eb6e8857f2bc3b049a596f6ca376",
+    "header": {
+      "version": 1,
+      "columns": [
+        "n",
+        "e",
+        "character_only_nullity",
+        "dyadic_signature_image_mask",
+        "ell_rhs_consistent",
+        "signature_all_odd",
+        "signed_nullity",
+        "positive_cores",
+        "negative_cores",
+        "canonical_negative_cores"
+      ],
+      "summary": {
+        "rows": 7997,
+        "characterDeficiencyIndices": [
+          4,
+          19,
+          21,
+          27,
+          38,
+          40,
+          47,
+          50,
+          56,
+          57,
+          58,
+          59,
+          62,
+          65,
+          70,
+          72,
+          73,
+          103,
+          104,
+          123,
+          167,
+          220,
+          319,
+          474
+        ],
+        "dyadicSignatureNonzeroIndices": [
+          19,
+          21,
+          27,
+          38,
+          40,
+          57,
+          58,
+          59,
+          70,
+          72,
+          103,
+          104,
+          167,
+          220,
+          319
+        ],
+        "oddEConsistentEll": [
+          5,
+          8,
+          9,
+          14,
+          22,
+          33,
+          39,
+          57,
+          70,
+          85,
+          94,
+          148,
+          186
+        ],
+        "oddENegative": [
+          5,
+          14,
+          22,
+          57,
+          70,
+          94,
+          148
+        ],
+        "evenELocalState": 1003,
+        "evenELocalStateFrom475": 944,
+        "negativeFrom475": 944,
+        "maxChiNullity": 2,
+        "allSignedCountsMatch": true
+      }
+    }
+  },
+  "dyadic-root": {
+    "path": "docs/computations/n4-dyadic-root-audit.json",
+    "sha256": "d3b1db4e7be277235f8d654b947b6b154e19848cde14e81cadb080b707cd0a9b",
+    "header": {
+      "version": 2,
+      "scope": "All signed first-level N4 cores; exact quartic rescue at every first-level ineligible n>=8. Early n4..7 fallback old prefix. All mathematical decisions exact.",
+      "columns": [
+        "n",
+        "e",
+        "nullity",
+        "positive_cores",
+        "negative_cores",
+        "free_count",
+        "ordinary_prefix_last",
+        "ordinary_prefix_candidates",
+        "exact_solutions",
+        "noncanonical_cores",
+        "noncanonical_capacity_pass",
+        "odd_e_negative_cores",
+        "least_eligible_depth_1_to_4_or_0",
+        "first_depth_eligible_cores_with_hit",
+        "first_depth_nonpower",
+        "first_depth_eligible_cores_no_hit"
+      ],
+      "summary": {
+        "indices": 7997,
+        "coreCount": 9022,
+        "positive": 8007,
+        "negative": 1015,
+        "noncanonical": 22,
+        "canonicalNegative": 1003,
+        "noncanonicalCapacity": 8,
+        "noncanonicalDyadicEligible": 20,
+        "noncanonicalDyadicNonpower": 0,
+        "noncanonicalDyadicNoHit": 20,
+        "noncanonicalDyadicHits": 0,
+        "noncanonicalBoth": 0,
+        "eligibleCores": 8964,
+        "eligibleOldFailedCores": 5385,
+        "rootNonpower": 0,
+        "rootSizeOnly": 1014,
+        "rootDivisorFail": 0,
+        "rootHits": 7950,
+        "rootCandidates": 7950,
+        "dyadicFallback": 58,
+        "ordinaryCandidates": 8003,
+        "ordinarySmallBrute": 252,
+        "oddEnegative": 7,
+        "negativeCanonical": 1003,
+        "eligibleIndices": [
+          7950,
+          7993,
+          7993,
+          7991
+        ],
+        "maxNullity": 1,
+        "lastNoncanonical": 474,
+        "lastPositiveNullity": 474,
+        "lastOddENegative": 148,
+        "rescueIndices": 43,
+        "rescueParents": 51,
+        "rescueChildren": 44,
+        "rescueHits": 43,
+        "rescueNontrivial": 0,
+        "rescueExact": [],
+        "firstDepthAndRescueAllIndicesFrom8": 7993,
+        "exact": [
+          [
+            4,
+            "5"
+          ],
+          [
+            5,
+            "11"
+          ],
+          [
+            7,
+            "71"
+          ]
+        ],
+        "priorFreeMassRows": 7997,
+        "priorFullCoreRows": 2997
+      },
+      "synthetic": {
+        "cases": 10436,
+        "eligible": 8340,
+        "ineligible": 2096,
+        "nonpower": 7096,
+        "hitCounts": [
+          7701,
+          408,
+          187,
+          7,
+          37
+        ],
+        "oldThresholdFails": 4916,
+        "oldIncomplete": 137,
+        "sharp": [
+          [
+            3,
+            1,
+            "15"
+          ],
+          [
+            4,
+            1,
+            "63"
+          ],
+          [
+            4,
+            2,
+            "15"
+          ],
+          [
+            5,
+            1,
+            "255"
+          ],
+          [
+            5,
+            2,
+            "63"
+          ],
+          [
+            5,
+            3,
+            "15"
+          ],
+          [
+            6,
+            1,
+            "1023"
+          ],
+          [
+            6,
+            2,
+            "255"
+          ],
+          [
+            6,
+            3,
+            "63"
+          ],
+          [
+            6,
+            4,
+            "15"
+          ],
+          [
+            7,
+            1,
+            "4095"
+          ],
+          [
+            7,
+            2,
+            "1023"
+          ],
+          [
+            7,
+            3,
+            "255"
+          ],
+          [
+            7,
+            4,
+            "63"
+          ],
+          [
+            8,
+            1,
+            "16383"
+          ],
+          [
+            8,
+            2,
+            "4095"
+          ],
+          [
+            8,
+            3,
+            "1023"
+          ],
+          [
+            8,
+            4,
+            "255"
+          ],
+          [
+            9,
+            1,
+            "65535"
+          ],
+          [
+            9,
+            2,
+            "16383"
+          ],
+          [
+            9,
+            3,
+            "4095"
+          ],
+          [
+            9,
+            4,
+            "1023"
+          ],
+          [
+            10,
+            1,
+            "262143"
+          ],
+          [
+            10,
+            2,
+            "65535"
+          ],
+          [
+            10,
+            3,
+            "16383"
+          ],
+          [
+            10,
+            4,
+            "4095"
+          ]
+        ],
+        "outside": {
+          "W": 153,
+          "x": 9,
+          "y": 17,
+          "e": 4,
+          "k": 1
+        }
+      },
+      "noncanonical": [
+        [
+          4,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          5,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          14,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          19,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          22,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          40,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          47,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          50,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          56,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          57,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          58,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          59,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          62,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          65,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          70,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          72,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          73,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          94,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          103,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          123,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          148,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          474,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "firstDepthExceptionalIndices": [
+        1920,
+        2436,
+        2880,
+        3166,
+        3329,
+        3841,
+        4126,
+        4344,
+        4554,
+        5094,
+        5183,
+        5184,
+        5245,
+        5398,
+        5541,
+        5718,
+        5751,
+        5839,
+        6096,
+        6240,
+        6241,
+        6338,
+        6419,
+        6486,
+        6512,
+        6528,
+        6587,
+        6624,
+        6691,
+        6803,
+        6838,
+        6861,
+        6928,
+        7200,
+        7201,
+        7224,
+        7225,
+        7241,
+        7316,
+        7681,
+        7731,
+        7763,
+        7881
+      ],
+      "rescue": [
+        {
+          "n": 1920,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 42,
+          "active": 42,
+          "free": 9,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 1920,
+          "s": -1,
+          "parents": 1,
+          "children": 0,
+          "rank": 42,
+          "active": 42,
+          "free": 9,
+          "dyadicCandidates": 0,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 2436,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 50,
+          "active": 50,
+          "free": 15,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 2436,
+          "s": -1,
+          "parents": 1,
+          "children": 0,
+          "rank": 50,
+          "active": 50,
+          "free": 15,
+          "dyadicCandidates": 0,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 2880,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 61,
+          "active": 61,
+          "free": 13,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 2880,
+          "s": -1,
+          "parents": 1,
+          "children": 0,
+          "rank": 61,
+          "active": 61,
+          "free": 13,
+          "dyadicCandidates": 0,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 3166,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 72,
+          "active": 72,
+          "free": 21,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 3329,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 58,
+          "active": 58,
+          "free": 22,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 3841,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 77,
+          "active": 77,
+          "free": 26,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 3841,
+          "s": -1,
+          "parents": 1,
+          "children": 0,
+          "rank": 77,
+          "active": 77,
+          "free": 26,
+          "dyadicCandidates": 0,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 4126,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 79,
+          "active": 79,
+          "free": 26,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 4344,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 81,
+          "active": 81,
+          "free": 26,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 4554,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 86,
+          "active": 86,
+          "free": 20,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5094,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 88,
+          "active": 88,
+          "free": 28,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5183,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 96,
+          "active": 96,
+          "free": 24,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5184,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 91,
+          "active": 91,
+          "free": 29,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5245,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 94,
+          "active": 94,
+          "free": 25,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5398,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 86,
+          "active": 86,
+          "free": 24,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5541,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 89,
+          "active": 89,
+          "free": 32,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5541,
+          "s": -1,
+          "parents": 1,
+          "children": 1,
+          "rank": 89,
+          "active": 89,
+          "free": 32,
+          "dyadicCandidates": 0,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5718,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 97,
+          "active": 97,
+          "free": 30,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5751,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 96,
+          "active": 96,
+          "free": 27,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 5839,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 102,
+          "active": 102,
+          "free": 35,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6096,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 94,
+          "active": 94,
+          "free": 31,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6240,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 112,
+          "active": 112,
+          "free": 32,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6241,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 113,
+          "active": 113,
+          "free": 31,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6338,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 101,
+          "active": 101,
+          "free": 37,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6419,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 119,
+          "active": 119,
+          "free": 34,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6486,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 105,
+          "active": 105,
+          "free": 34,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6512,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 99,
+          "active": 99,
+          "free": 34,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6512,
+          "s": -1,
+          "parents": 1,
+          "children": 0,
+          "rank": 99,
+          "active": 99,
+          "free": 34,
+          "dyadicCandidates": 0,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6528,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 121,
+          "active": 121,
+          "free": 30,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6587,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 101,
+          "active": 101,
+          "free": 37,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6624,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 118,
+          "active": 118,
+          "free": 38,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6691,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 113,
+          "active": 113,
+          "free": 32,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6803,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 115,
+          "active": 115,
+          "free": 38,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6803,
+          "s": -1,
+          "parents": 1,
+          "children": 0,
+          "rank": 115,
+          "active": 115,
+          "free": 38,
+          "dyadicCandidates": 0,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6838,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 122,
+          "active": 122,
+          "free": 34,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6861,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 133,
+          "active": 133,
+          "free": 31,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 6928,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 119,
+          "active": 119,
+          "free": 35,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7200,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 114,
+          "active": 114,
+          "free": 37,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7201,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 121,
+          "active": 121,
+          "free": 39,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7224,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 122,
+          "active": 122,
+          "free": 39,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7225,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 123,
+          "active": 123,
+          "free": 38,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7241,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 116,
+          "active": 116,
+          "free": 49,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7316,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 133,
+          "active": 133,
+          "free": 27,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7681,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 126,
+          "active": 126,
+          "free": 36,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7681,
+          "s": -1,
+          "parents": 1,
+          "children": 0,
+          "rank": 126,
+          "active": 126,
+          "free": 36,
+          "dyadicCandidates": 0,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7731,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 119,
+          "active": 119,
+          "free": 46,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7763,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 129,
+          "active": 129,
+          "free": 43,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        },
+        {
+          "n": 7881,
+          "s": 1,
+          "parents": 1,
+          "children": 1,
+          "rank": 126,
+          "active": 126,
+          "free": 39,
+          "dyadicCandidates": 1,
+          "nontrivial": 0,
+          "exact": []
+        }
+      ],
+      "parts": [
+        {
+          "from": 4,
+          "through": 3000,
+          "indices": 2997,
+          "coreCount": 3378,
+          "positive": 3007,
+          "negative": 371,
+          "noncanonical": 22,
+          "canonicalNegative": 359,
+          "noncanonicalCapacity": 8,
+          "noncanonicalDyadicEligible": 20,
+          "noncanonicalDyadicNonpower": 0,
+          "noncanonicalDyadicNoHit": 20,
+          "noncanonicalDyadicHits": 0,
+          "noncanonicalBoth": 0,
+          "eligibleIndices": [
+            2990,
+            2993,
+            2993,
+            2991
+          ],
+          "eligibleCores": 3365,
+          "eligibleOldFailedCores": 1340,
+          "rootNonpower": 0,
+          "rootSizeOnly": 375,
+          "rootDivisorFail": 0,
+          "rootHits": 2990,
+          "rootCandidates": 2990,
+          "dyadicFallback": 13,
+          "ordinaryCandidates": 3003,
+          "ordinarySmallBrute": 252,
+          "exact": [
+            [
+              4,
+              "5"
+            ],
+            [
+              5,
+              "11"
+            ],
+            [
+              7,
+              "71"
+            ]
+          ],
+          "noncanonicalExamples": [
+            {
+              "n": 4,
+              "s": 1,
+              "rootEligible": false,
+              "rootHits": null,
+              "bitA": 2,
+              "bitB": 2,
+              "bitV": 1,
+              "e": 1,
+              "exact": 1
+            },
+            {
+              "n": 5,
+              "s": -1,
+              "rootEligible": false,
+              "rootHits": null,
+              "bitA": 3,
+              "bitB": 3,
+              "bitV": 1,
+              "e": 1,
+              "exact": 1
+            },
+            {
+              "n": 47,
+              "s": 1,
+              "rootEligible": true,
+              "rootHits": 0,
+              "bitA": 97,
+              "bitB": 83,
+              "bitV": 17,
+              "e": 40,
+              "exact": 0
+            },
+            {
+              "n": 50,
+              "s": 1,
+              "rootEligible": true,
+              "rootHits": 0,
+              "bitA": 103,
+              "bitB": 88,
+              "bitV": 23,
+              "e": 45,
+              "exact": 0
+            },
+            {
+              "n": 62,
+              "s": 1,
+              "rootEligible": true,
+              "rootHits": 0,
+              "bitA": 90,
+              "bitB": 134,
+              "bitV": 60,
+              "e": 55,
+              "exact": 0
+            },
+            {
+              "n": 72,
+              "s": -1,
+              "rootEligible": true,
+              "rootHits": 0,
+              "bitA": 116,
+              "bitB": 164,
+              "bitV": 64,
+              "e": 68,
+              "exact": 0
+            },
+            {
+              "n": 94,
+              "s": -1,
+              "rootEligible": true,
+              "rootHits": 0,
+              "bitA": 219,
+              "bitB": 238,
+              "bitV": 28,
+              "e": 87,
+              "exact": 0
+            },
+            {
+              "n": 103,
+              "s": -1,
+              "rootEligible": true,
+              "rootHits": 0,
+              "bitA": 208,
+              "bitB": 237,
+              "bitV": 99,
+              "e": 96,
+              "exact": 0
+            }
+          ],
+          "dyadicExceptionalIndices": [
+            4,
+            5,
+            6,
+            7,
+            1920,
+            2436,
+            2880
+          ],
+          "maxNullity": 1,
+          "oddEnegative": 7,
+          "oddEexamples": [
+            5,
+            14,
+            22,
+            57,
+            70,
+            94,
+            148
+          ],
+          "negativeCanonical": 359,
+          "priorRows": 2997
+        },
+        {
+          "from": 3001,
+          "through": 5000,
+          "indices": 2000,
+          "coreCount": 2271,
+          "positive": 2000,
+          "negative": 271,
+          "noncanonical": 0,
+          "canonicalNegative": 271,
+          "noncanonicalCapacity": 0,
+          "noncanonicalDyadicEligible": 0,
+          "noncanonicalDyadicNonpower": 0,
+          "noncanonicalDyadicNoHit": 0,
+          "noncanonicalDyadicHits": 0,
+          "noncanonicalBoth": 0,
+          "eligibleIndices": [
+            1994,
+            2000,
+            2000,
+            2000
+          ],
+          "eligibleCores": 2264,
+          "eligibleOldFailedCores": 1484,
+          "rootNonpower": 0,
+          "rootSizeOnly": 270,
+          "rootDivisorFail": 0,
+          "rootHits": 1994,
+          "rootCandidates": 1994,
+          "dyadicFallback": 7,
+          "ordinaryCandidates": 2000,
+          "ordinarySmallBrute": 0,
+          "exact": [],
+          "noncanonicalExamples": [],
+          "dyadicExceptionalIndices": [
+            3166,
+            3329,
+            3841,
+            4126,
+            4344,
+            4554
+          ],
+          "maxNullity": 0,
+          "oddEnegative": 0,
+          "oddEexamples": [],
+          "negativeCanonical": 271
+        },
+        {
+          "from": 5001,
+          "through": 6500,
+          "indices": 1500,
+          "coreCount": 1690,
+          "positive": 1500,
+          "negative": 190,
+          "noncanonical": 0,
+          "canonicalNegative": 190,
+          "noncanonicalCapacity": 0,
+          "noncanonicalDyadicEligible": 0,
+          "noncanonicalDyadicNonpower": 0,
+          "noncanonicalDyadicNoHit": 0,
+          "noncanonicalDyadicHits": 0,
+          "noncanonicalBoth": 0,
+          "eligibleIndices": [
+            1485,
+            1500,
+            1500,
+            1500
+          ],
+          "eligibleCores": 1674,
+          "eligibleOldFailedCores": 1282,
+          "rootNonpower": 0,
+          "rootSizeOnly": 189,
+          "rootDivisorFail": 0,
+          "rootHits": 1485,
+          "rootCandidates": 1485,
+          "dyadicFallback": 16,
+          "ordinaryCandidates": 1500,
+          "ordinarySmallBrute": 0,
+          "exact": [],
+          "noncanonicalExamples": [],
+          "dyadicExceptionalIndices": [
+            5094,
+            5183,
+            5184,
+            5245,
+            5398,
+            5541,
+            5718,
+            5751,
+            5839,
+            6096,
+            6240,
+            6241,
+            6338,
+            6419,
+            6486
+          ],
+          "maxNullity": 0,
+          "oddEnegative": 0,
+          "oddEexamples": [],
+          "negativeCanonical": 190
+        },
+        {
+          "from": 6501,
+          "through": 7000,
+          "indices": 500,
+          "coreCount": 558,
+          "positive": 500,
+          "negative": 58,
+          "noncanonical": 0,
+          "canonicalNegative": 58,
+          "noncanonicalCapacity": 0,
+          "noncanonicalDyadicEligible": 0,
+          "noncanonicalDyadicNonpower": 0,
+          "noncanonicalDyadicNoHit": 0,
+          "noncanonicalDyadicHits": 0,
+          "noncanonicalBoth": 0,
+          "eligibleIndices": [
+            491,
+            500,
+            500,
+            500
+          ],
+          "eligibleCores": 547,
+          "eligibleOldFailedCores": 420,
+          "rootNonpower": 0,
+          "rootSizeOnly": 56,
+          "rootDivisorFail": 0,
+          "rootHits": 491,
+          "rootCandidates": 491,
+          "dyadicFallback": 11,
+          "ordinaryCandidates": 500,
+          "ordinarySmallBrute": 0,
+          "exact": [],
+          "noncanonicalExamples": [],
+          "dyadicExceptionalIndices": [
+            6512,
+            6528,
+            6587,
+            6624,
+            6691,
+            6803,
+            6838,
+            6861,
+            6928
+          ],
+          "maxNullity": 0,
+          "oddEnegative": 0,
+          "oddEexamples": [],
+          "negativeCanonical": 58
+        },
+        {
+          "from": 7001,
+          "through": 7500,
+          "indices": 500,
+          "coreCount": 568,
+          "positive": 500,
+          "negative": 68,
+          "noncanonical": 0,
+          "canonicalNegative": 68,
+          "noncanonicalCapacity": 0,
+          "noncanonicalDyadicEligible": 0,
+          "noncanonicalDyadicNonpower": 0,
+          "noncanonicalDyadicNoHit": 0,
+          "noncanonicalDyadicHits": 0,
+          "noncanonicalBoth": 0,
+          "eligibleIndices": [
+            494,
+            500,
+            500,
+            500
+          ],
+          "eligibleCores": 562,
+          "eligibleOldFailedCores": 422,
+          "rootNonpower": 0,
+          "rootSizeOnly": 68,
+          "rootDivisorFail": 0,
+          "rootHits": 494,
+          "rootCandidates": 494,
+          "dyadicFallback": 6,
+          "ordinaryCandidates": 500,
+          "ordinarySmallBrute": 0,
+          "exact": [],
+          "noncanonicalExamples": [],
+          "dyadicExceptionalIndices": [
+            7200,
+            7201,
+            7224,
+            7225,
+            7241,
+            7316
+          ],
+          "maxNullity": 0,
+          "oddEnegative": 0,
+          "oddEexamples": [],
+          "negativeCanonical": 68
+        },
+        {
+          "from": 7501,
+          "through": 8000,
+          "indices": 500,
+          "coreCount": 557,
+          "positive": 500,
+          "negative": 57,
+          "noncanonical": 0,
+          "canonicalNegative": 57,
+          "noncanonicalCapacity": 0,
+          "noncanonicalDyadicEligible": 0,
+          "noncanonicalDyadicNonpower": 0,
+          "noncanonicalDyadicNoHit": 0,
+          "noncanonicalDyadicHits": 0,
+          "noncanonicalBoth": 0,
+          "eligibleIndices": [
+            496,
+            500,
+            500,
+            500
+          ],
+          "eligibleCores": 552,
+          "eligibleOldFailedCores": 437,
+          "rootNonpower": 0,
+          "rootSizeOnly": 56,
+          "rootDivisorFail": 0,
+          "rootHits": 496,
+          "rootCandidates": 496,
+          "dyadicFallback": 5,
+          "ordinaryCandidates": 500,
+          "ordinarySmallBrute": 0,
+          "exact": [],
+          "noncanonicalExamples": [],
+          "dyadicExceptionalIndices": [
+            7681,
+            7731,
+            7763,
+            7881
+          ],
+          "maxNullity": 0,
+          "oddEnegative": 0,
+          "oddEexamples": [],
+          "negativeCanonical": 57
+        }
+      ]
+    }
+  }
+}

@@ -159,9 +159,9 @@ predicate controls, checks the exact signed gap against
 $(D+E)^2=n!+1$ with its orientation, and compares the solution count at each
 index against an integer square-root test of $n!+1$.
 
-Source and retained data:
-[n4_factor_assignment_audit.py](../scripts/side/n4_factor_assignment_audit.py),
-[n4-factor-assignment-audit.json](../docs/computations/n4-factor-assignment-audit.json).
+The script and instructions for reproducing the data are
+[n4_factor_assignment_audit.py](../scripts/side/n4_factor_assignment_audit.py) and the
+[report guide](../docs/computations/README.md).
 The data contain every index, all nontrivial-core rejection stages, and the
 exact integers for each of the eight small failures. Commands, checksums and
 the execution environment are recorded in the

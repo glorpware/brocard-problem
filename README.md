@@ -1,3 +1,5 @@
+AI slop maths for Brocard's conjecture made by a fool (me). I wanted to see if available models would be capable of proving it with some guidance, but openai beat me to it. I like this one because I found it myself back in high school by being a huge nerd who knew her factorials and noticed that 71²=7!+1 (which in itself looks nice because of the 7 and 1 symmetry) and then that 5!+1=11² and 4!+1=5². Couldn't find more, and a quick online search broke my poor heart. what a funny unsolved problem. Anyway, dumping this, if anyone on this planets wants to look at it. I'll update from time to time may, to deliver something that can be understood by a human, maybe there's something interesting in all the unrelated explorations.
+
 # Brocard–Ramanujan problem
 
 **Lean checked the exact classification in an isolated build.** For natural
@@ -147,10 +149,8 @@ without the gap of one. Neither gives an exclusion for every large index.
 
 ## Independent approaches
 
-An alternative proof can aim to exclude **every remaining index**. Starting from the local U3.9
-certificates, a theorem covering all $n\ge1{,}000{,}001$ would suffice.
-Using P2.1 moves that starting point to $10^9+1$. The [proof tree](docs/brocard-proof-tree.md)
-explains four equivalent ways to exclude an individual index.
+The [proof tree](docs/brocard-proof-tree.md) gives four equivalent tests.
+An independent proof could start at $1{,}000{,}001$ using U3.9 or at $10^9+1$ using P2.1.
 
 | Active question | Current progress | Missing step |
 | --- | --- | --- |
@@ -163,19 +163,14 @@ explains four equivalent ways to exclude an individual index.
 
 ## Conditional results
 
-[The conditional result E8](docs/research/conditional-height.md) excludes
-$n\ge100\,000$ under H and uses P4 for the finite range. The
-[source comparison](docs/research/conditional-height-sources.md) explains why
-either of two spectral estimates suffices. Only the cyclic route is needed
-for [the complete proof](branches/E8-conditional-height.md).
+Either of [two spectral estimates](docs/research/conditional-height-sources.md)
+implies H, which suffices for [E8](docs/research/conditional-height.md).
+The [complete proof](branches/E8-conditional-height.md) uses the cyclic estimate.
 
-The [trace analysis](docs/research/height-traces.md) gives an equivalent
-inequality involving the prime factors of the two neighbors of a trace.
-The [normalized jet construction](docs/research/height-jets.md) justifies
-the converse. A separate elementary estimate works through trace $2^{53}$.
-Two [finite searches](docs/research/height-range.md) extend the numerical
-evidence through $2^{100}$. The proof using the cyclic estimate covers
-all admissible traces and is independent of these searches.
+The [trace inequality](docs/research/height-traces.md) is equivalent to H
+by the [normalized jet construction](docs/research/height-jets.md).
+Independent checks include an elementary estimate through trace $2^{53}$
+and [finite searches](docs/research/height-range.md) through $2^{100}$.
 
 The [ordinary abc assumption](branches/E-geometry.md) implies finiteness
 (E1.1). It also implies that the nearest perfect powers on either side of a
@@ -237,7 +232,7 @@ default library’s formalization count.
 | `parking-lot.md` | Side findings and discarded ideas |
 | `scripts/` | Reproduction, checks, registry and conversion tools |
 | `src/brocard_tools/` | The `claims` command and project checker |
-| `docs/` | [Results](docs/research-results.md), [proof tree](docs/brocard-proof-tree.md), [context pack](docs/fable/PACK.md), [research guides](docs/guides/research-prompts.md), [literature](docs/reference/literature.md), proofs, small datasets and certificates |
+| `docs/` | [Results](docs/research-results.md), [proof tree](docs/brocard-proof-tree.md), [paper digests and original sources](docs/reference/papers/), [rebuild reports and context pack](docs/computations/README.md), [research guides](docs/guides/research-prompts.md), [literature](docs/reference/literature.md), proofs, small datasets and certificates |
 | `assets.json` | Paths, sizes and checksums for external inputs cached in `assets/fetched/` |
 | `tests/` | Tooling and research tests |
 

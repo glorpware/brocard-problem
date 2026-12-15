@@ -38,3 +38,11 @@ htmlcov/
 
 # Claims working database: rebuilt from claims.sql (rules/app-data.md)
 /claims.sqlite3
+
+# Generated locally. See docs/computations/README.md.
+/docs/computations/gcd-gap-frontier/profiles.csv
+/docs/computations/n4-core-syndrome-audit.json
+/docs/computations/n4-dyadic-root-audit.json
+/docs/computations/n4-factor-assignment-audit.json
+/docs/computations/n4-free-mass-audit.json
+/docs/fable/PACK.md

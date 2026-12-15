@@ -17,7 +17,7 @@ From a repository checkout with Node.js:
 node scripts/side/n4_free_mass_audit.mjs 8000 4 docs/computations/character-core-crt.csv > /tmp/n4-free-mass-audit.json
 ```
 
-See the script and committed JSON for parameters and exact certificates.
+See the script and [rebuild guide](../computations/README.md) for the parameters and the expected report hash.
 During the research session the complete JavaScript audit function was executed in the available V8 environment in three complete executions, with expanded controls and comparisons to earlier decision rows and summaries. The Node CLI wrapper itself was not executed in this session. Final results: 7997 indices, 4310442 odd-prime cells, 17241768 membership decisions (two methods), 2997 previous CSV rows cross-checked, 662421 shift-identity checks (85214 crossing cases deliberately excluded), 3999 independent canonical-negative classifications, 7878 abstract signed gap/CRT controls. Known Brown pairs checked by integer square root through 50. See the chapter for the full methods and limits.
 
 Exact final artifact Git blob identifiers:

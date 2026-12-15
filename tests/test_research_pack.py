@@ -39,7 +39,7 @@ def test_research_pack_register() -> None:
             links.update((claim, item) for item in match[1].split(","))
     assert seen == set(expected)
     assert links == edges
-    pack = (ROOT / "docs/fable/PACK.md").read_text(encoding="utf-8")
+    pack = render["build"]()
     assert "\n".join(rows) in pack
     assert "](branches/" not in pack
 
@@ -48,9 +48,8 @@ def test_research_pack_register() -> None:
 def test_research_pack_relative_links() -> None:
     """Resolve the actual claim and parking lot links from the generated file."""
     path = ROOT / "docs/fable/PACK.md"
-    links = set(
-        re.findall(r"\]\((\.\.?/[^)#\s]+\.md)(?:#[^)]*)?\)", path.read_text("utf-8"))
-    )
+    render = runpy.run_path(str(ROOT / "scripts/fable/build_pack.py"))
+    links = set(re.findall(r"\]\((\.\.?/[^)#\s]+\.md)(?:#[^)]*)?\)", render["build"]()))
     assert links
     assert not {link for link in links if not (path.parent / link).is_file()}
     assert "../research/2026-12-11-prime-profile.md" in links

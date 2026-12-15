@@ -416,7 +416,7 @@ are retained. The synthetic and finite results do not prove the
 growing-depth inequalities or asymptotic statements.
 
 Script: scripts/side/n4_dyadic_root_audit.mjs.
-Report: docs/computations/n4-dyadic-root-audit.json.
+[Rebuild the dyadic-root report](../docs/computations/README.md) with `--only dyadic-root`.
 The report stores every index row, all rescue parents and the
 noncanonical indices, along with summary and synthetic controls.
 The initial full scan was executed in V8 in six batches
@@ -463,7 +463,7 @@ The same complete finite results are reproduced for each checked
 batch 4–3000, 3001–5500, 5501–7000, 7001–8000.
 
 Script: scripts/side/n4_core_syndrome_audit.mjs.
-Report: docs/computations/n4-core-syndrome-audit.json.
+[Rebuild the core-syndrome report](../docs/computations/README.md) with `--only core-syndrome`.
 Finite evidence only: neither full character rank nor affine
 inconsistency is proved for any unbounded range of factorial indices.
 

@@ -319,7 +319,7 @@ explain substantive differences in the copies on main.
 The Wilson branch predated changes to the registry. The integration
 retained the starting main's 2,261 claims and all their evidence,
 then added the Wilson records. It regenerated the claim index, per-claim
-notes and [compact guide](../fable/PACK.md) from the combined data.
+notes and [compact guide](../computations/README.md#research-context-pack) from the combined data.
 Formatting two fenced Python examples left their syntax trees unchanged.
 The four Wilson Lean drafts match their original versions and remain
 outside the library. No Lean compilation or axiom audit ran in this review.

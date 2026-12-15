@@ -80,7 +80,7 @@ separate records. The A10 review snapshot's Pollack reference points to
 E3.36 moved from `lean/FreyOddNeutralityDraft.lean` into
 [the Lean library](../../lean/Brocard/Geometry/FreyOddNeutrality.lean).
 
-The verification tools come from `e785822`, and the [research pack](../fable/PACK.md)
+The verification tools come from `e785822`, and the [research pack](../computations/README.md#research-context-pack)
 uses the generator from `09dd957` with the current registry. Six disconnected
 local tips have identical trees in the previous main history. The pairs are
 `631fb35/6d15709` (papers), `4e1fd04/560e24a` (local main), `da68938/56b22c9`

@@ -5,6 +5,8 @@ This handoff records the research branch at its published tip. The [evening inte
 Date: 2026-12-10. Branch research/n4-factor-assignment-obstruction.
 Starting head: e661c5d7a45f4f5f4861faaabddb59fe6e8ce44e. No writes targeted main.
 
+[Rebuild the exact archived reports](../computations/README.md) using the checked headers and the row generators. The ranges below describe the original runs.
+
 ## Evidence scope
 
 N4.58–N4.63 have complete written proof candidates, retained as heuristic

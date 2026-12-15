@@ -2,15 +2,14 @@
 
 Claim **J8.7**, run on 2026-12-09 using Python 3.14.6. The source checkout
 started at `0beec2ff74de5e0f64bf13c4c7ae82ad1dd7e87d`; the scripts and outputs
-are committed together on `research/abc-radical-gap-profile`.
+were developed together on `research/abc-radical-gap-profile`.
 
 ## Reproduction
 
 From the repository root:
 
 ```sh
-python3 scripts/generalized/gcd_gap_frontier.py --limit 300 \
-  --extra 500 1000 2000 --output docs/computations/gcd-gap-frontier
+python3 scripts/rebuild_reports.py --only profiles
 ```
 
 The scripts use the Python standard library. The optional figure script below
@@ -38,7 +37,7 @@ ff80abc885662d1e427abffa1e230af44289f09eba68a41629644c50ef9b6f2b
 Serialization is specified in [summary.json](summary.json): each integer is
 lowercase hexadecimal, fields are separated by `|` in the stated order, and
 each record ends in a newline. Hexadecimal avoids Python's decimal integer
-string-length limit. The per-record hashes in [profiles.csv](profiles.csv)
+string-length limit. The per-record hashes in [the generated profiles.csv](../README.md)
 identify the full integer values without storing thousands of very large
 factorials and powers repeatedly.
 
@@ -104,5 +103,6 @@ zero is excluded from the exact-budget theorem.
 To reproduce the SVG and PNG using an environment with Matplotlib:
 
 ```sh
+python3 scripts/rebuild_reports.py --only profiles
 python3 docs/computations/gcd-gap-frontier/render_figure.py
 ```

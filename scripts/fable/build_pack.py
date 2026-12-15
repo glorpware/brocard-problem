@@ -2,7 +2,7 @@
 
 The pack is the hand-written header (docs/fable/header.md) followed by sections built
 from the claims database, the literature index and the parking lot. Run from the
-repository root after `python3 scripts/restore_db.py`:
+repository root using the committed claims.sql:
 
     python3 scripts/fable/build_pack.py [--check]
 
@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HEADER = ROOT / "docs" / "fable" / "header.md"
 PACK = ROOT / "docs" / "fable" / "PACK.md"
-DB = ROOT / "claims.sqlite3"
+DUMP = ROOT / "claims.sql"
 LITERATURE = ROOT / "docs" / "reference" / "literature.md"
 PARKING = ROOT / "parking-lot.md"
 
@@ -173,8 +173,9 @@ def parking_section() -> list[str]:
 ################################################################
 def build() -> str:
     """Return the full pack text."""
-    db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    db = sqlite3.connect(":memory:")
     try:
+        db.executescript(DUMP.read_text(encoding="utf-8"))
         body = claims_section(db)
     finally:
         db.close()

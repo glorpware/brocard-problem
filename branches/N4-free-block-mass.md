@@ -564,7 +564,7 @@ the analytic argument.
 Reproduction: from the root (standard Node.js 22+; no external npm packages):
 ~~~sh
 node scripts/side/n4_free_mass_audit.mjs 8000 4 docs/computations/character-core-crt.csv > /tmp/n4-free-mass-audit.json
-cmp /tmp/n4-free-mass-audit.json docs/computations/n4-free-mass-audit.json
+echo '237d0aa0c46d849fb6ad4fd612ac519cc195031ac8901c9a71d2eb584fd74418  /tmp/n4-free-mass-audit.json' | sha256sum -c -
 ~~~
 The execution here used a V8 JavaScript tool to execute the identical
 audit function and CSV comparator in three complete executions, not the Node CLI itself.

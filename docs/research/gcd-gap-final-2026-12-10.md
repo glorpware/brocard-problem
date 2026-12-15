@@ -97,7 +97,7 @@ python3 scripts/generalized/gcd_interval_counts.py > "$work/counts.json"
 python3 scripts/generalized/gcd_gap_smooth.py > "$work/smooth.json"
 python3 scripts/generalized/gcd_gap_rough.py > "$work/rough.json"
 cmp "$work/frontier/summary.json" docs/computations/gcd-gap-frontier/summary.json
-cmp "$work/frontier/profiles.csv" docs/computations/gcd-gap-frontier/profiles.csv
+echo "6dd6bd64a9716249dded369b268d54ad2c3bd373b6d51b26b9f62b0cd699c8d3  $work/frontier/profiles.csv" | sha256sum -c -
 cmp "$work/counts.json" docs/computations/gcd-interval-counts/summary.json
 cmp "$work/smooth.json" docs/computations/gcd-gap-smooth/summary.json
 cmp "$work/rough.json" docs/computations/gcd-gap-rough/summary.json

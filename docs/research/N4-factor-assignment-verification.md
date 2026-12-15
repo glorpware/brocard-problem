@@ -112,6 +112,8 @@ The existing synthetic reconstruction checks also ran.
 
 ### New terminal audit
 
+[Rebuild and verify the report](../computations/README.md) from the recorded parameters.
+
 ```sh
 uv run python scripts/side/n4_factor_assignment_audit.py \
   --through 3000 --brute-through 50 \
