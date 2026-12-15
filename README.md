@@ -32,7 +32,8 @@ out a fourth one or prove unconditionally that there are only finitely many.
   assign the prime powers of a common factorial in sufficiently different ways.
   For integers $N\ge64$ and $0\le H\le N/(10\log(2N))$, Lean checks
   [at most $2\log N$ indices in the closed interval $[N,N+H]$](lean/Brocard/Analytic/UniformBrownWindow.lean).
-  Summing settles D3.1. The bound still allows a sequence as sparse as powers of two.
+  A [reviewed refinement](branches/C-autocorrelation-bounds.md) gives
+  $B(X)\le0.532687(\log X)^3+O((1+\log X)^2)$.
   [Counting proof](branches/C-brown-index-count.md) ·
   [Limits of the counting argument](branches/C-brown-index-count-r2.md)
 - **A smaller count for square neighbors.** If $a$ or $a+1$ is square,
@@ -187,8 +188,8 @@ lists 176 proposals and two open questions.
 branches and follow-ups. Its Lean drafts are uncompiled.
 **No human review is recorded.**
 
-Of **2,760 claims**, 462 are formalized, 1,237 reviewed deductions
-and 249 finite computations. The earlier build and audit cover 464
+Of **2,770 claims**, 462 are formalized, 1,245 reviewed deductions
+and 251 finite computations. The earlier build and audit cover 464
 registered declarations. The [library audit](lean/AuditAll.lean)
 includes private and generated theorems.
 

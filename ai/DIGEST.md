@@ -31,7 +31,7 @@ C6 [heuristic] .1–3 F packing .52 F cells
 C7 [heuristic] .2–4 F counts
 C8 [heuristic] .3 F cubic, .4 scalar limit
 C9 [heuristic] .3 F dyadic sum
-C10 [heuristic] .3 D .532706 log³, .36 D square neighbor log^(11/4+ε)
+C10 [heuristic] .59 D .532687 log³ .61 cond cap .36 D square side log^(11/4+ε)
 D [heuristic] Approximation
 D1 [heuristic]
 D2 [heuristic]

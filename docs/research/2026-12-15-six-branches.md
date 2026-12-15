@@ -8,7 +8,7 @@ $n!+1=m^2$ has a positive integer solution beyond $n=4,5,7$. Call such
 an $n$ a Brown index. For $n\ge4$ put $a=(m-1)/2$ and $b=a+1$. Then
 $ab=n!/4$ and each full prime power belongs to just one neighbor.
 
-Four findings change which arguments are worth pursuing.
+Five findings change which arguments are worth pursuing.
 
 1. The binary matrix in [the Selmer paper, §19](web-frey-two-selmer-growth.md)
    must have growing rank. The proof works even for coprime splits that
@@ -29,6 +29,9 @@ Four findings change which arguments are worth pursuing.
    gap congruences together still admit many false assignments.
    With balance and gap congruences alone the leading cost of a fixed
    list of modular guesses is explicit for the test in B8.134.
+5. A signed spline lowers the unrestricted cubic coefficient to
+   $0.532687$. A finite matrix test indicates at most $0.000013$
+   further improvement within this particular method.
 
 ## Histories and review decisions
 
@@ -47,8 +50,8 @@ and exact declaration names for the translated steps.
 | `research/web-odd-division-field-maximality` · `9f28c36` | [E7.27–55, ODF1–29](../../branches/E-division-fields.md) | Distinguish absolute inertia from its restriction to a line field. ODF20 is an open question. The proposed test in §36 requires the qualification below. |
 
 The five papers and nine structural arguments account for 99 entries.
-The extensions below add 214. Of the 313 additions, 307 are reviewed
-written deductions, five are finite computations and one is an open
+The extensions below add 224. Of the 323 additions, 315 are reviewed
+written deductions, seven are finite computations and one is an open
 question. The 462 claims already marked formalized keep their status.
 
 ## What the rank measures
@@ -168,6 +171,37 @@ $\log\ell\le(5.18\log2+o(1))n$. Under Dirichlet GRH the bound
 on $\log\ell$ becomes $(2(\log2)^2+o(1))n/L$. Neither auxiliary
 estimate is a bound for a prescribed twist.
 
+## How far the signed kernel can take the cubic count
+
+The [459-knot spline](../../branches/C-autocorrelation-bounds.md)
+in C10.59 gives an unconditional estimate for all Brown indices
+$$
+ \#\{n\le X:n!+1\text{ is a square}\}
+ \le 0.532687(\log X)^3+O((1+\log X)^2).
+$$
+This improves the coefficient $0.532706$ in C10.3. The signed
+autocorrelation is a sum of translates of one cubic spline.
+Grouping equal shifts before taking absolute values gives a
+rational upper bound for the weighted moment in the denominator
+of $\rho_f$. The lower bound $\rho_f>0.81073054$ follows by
+integer arithmetic. It also applies in the table below.
+
+[The grid argument](../../branches/C-autocorrelation-grid.md)
+estimates the best ratio $\rho_*$ available in C10.2.
+A positive semidefinite matrix with constant diagonals gives
+a bound for every profile, by extending it to a sequence of
+inner products and averaging over shifted grid cells. Conversely
+a separating matrix gives a vector, via real polynomial factorization.
+Its step profile gives a lower bound with loss at most $1/(3q^2)$
+at grid spacing $1/q$. This gives matching limits with a stated error.
+
+At $q=128$, **assuming the three finite tests of C10.57**, we get
+$0.81073054<\rho_*\le0.81075$. The infimum of leading coefficients
+from C10.2 is then strictly between $0.532674$ and $0.532687$.
+This limits that particular argument. It says nothing about a lower
+bound on the number of Brown indices. The signed spline estimate
+above uses none of these matrix tests.
+
 ## How often can one of the dimensions be small?
 
 Let $d_D$
@@ -175,8 +209,8 @@ be the dimension constructed in [E3.96](../../branches/E-pair-of-signs.md).
 The pairing on that elementary summand is perfect. Its dimension
 is at least the number of column primes congruent to three modulo
 four with odd valuation, less two. Use $L=\log n$,
-$G=(\log L)^2/L^3$ and $\rho_f>0.81070175$ from
-[the signed kernel](2026-12-11-signed-kernel.md).
+$G=(\log L)^2/L^3$ and $\rho_f>0.81073054$ from
+[the signed kernel in C10.59](../../branches/C-autocorrelation-bounds.md).
 
 The table bounds the count of Brown indices through $X$ where
 $\min(d_+,d_-)$ is at most the stated threshold. Each coefficient
@@ -617,9 +651,9 @@ moving prime estimates, and the revised modular degree estimate. This
 was not a reproof of the external literature or a check of every
 numerical constant in it.
 
-The **233 Lean files** under [drafts](../../lean/drafts) in this change
-include the original nine and 224 follow-ups. The guides and registry
-sources link 308 declaration references for 197 claims. Some links cover
+The **251 Lean files** under [drafts](../../lean/drafts) in this change
+include the original nine and 242 follow-ups. The guides and registry
+sources link 326 declaration references for 207 claims. Some links cover
 one finite step only. For example, the five-isogeny draft starts with
 cleared duplication identities, the rank drafts take analytic bounds
 as arguments, and the final unconditional height draft uses the unit
@@ -650,7 +684,13 @@ takes the series identity, normalized coefficient bound and
 finite prefix test as inputs. The [cutoff argument](../../lean/drafts/CutoffTransition.lean)
 uses closed sublevel sets. The [odd-band estimate](../../lean/drafts/OddSignalBound.lean)
 assumes the integral bound and attempts a direct sum through 64.
-All 233 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
+The [matrix margin](../../lean/drafts/TriangularMargin.lean),
+[translated rows](../../lean/drafts/TranslatedRows.lean),
+[extension](../../lean/drafts/ExtendToeplitz.lean) and
+[coefficient interval](../../lean/drafts/CoefficientInterval.lean)
+cover steps in the grid argument. The numerical data, cell identities
+and existence of the polynomial factor remain separate inputs.
+All 251 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
 owner's request. The audited entry points have no imports from this work.
 
 For the finite result W1.9 run this from the project repository.
@@ -703,6 +743,30 @@ sum, using point counts and direct polynomial extraction. The
 [tests](../../tests/test_frey_central_sum.py) include changed signs,
 a missing last entry and a common error that violates the lower bound.
 E3.142 keeps the inequality as an explicit premise.
+
+To regenerate the [spline heights](../data/c-signed-spline.json)
+on standard output, run
+`nice -n 19 ionice -c3 python3 -I scripts/analytic/spline_search.py`
+in Python 3.14.6. The output matched the JSON byte for byte.
+The [search tests](../../tests/test_spline_search.py)
+check the gradient inputs independently by differences.
+
+For C10.58 and C10.60 run
+
+```sh
+nice -n 19 ionice -c3 python3 -I scripts/analytic/autocorrelation_grid.py
+python3 -I scripts/analytic/signed_spline.py
+```
+
+C10.58 checks 13,284 lags and all 152,940 residuals required by
+the triangular test, both directly and by polynomial multiplication.
+The [grid tests](../../tests/test_autocorrelation_grid.py) include
+a changed last lag that passes the individual interval test.
+C10.60 compares all 459 autocorrelation coefficients, the signed
+control and the three moments using direct shifts and a polynomial
+square. The [spline tests](../../tests/test_signed_spline.py)
+include a short zero-integral example. Both finite calculations
+have their own registry entries.
 
 ## Next tests
 

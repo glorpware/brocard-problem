@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1237 |
-| computed | 249 |
+| derived | 1245 |
+| computed | 251 |
 | heuristic | 748 |
 | conjecture | 20 |
 | refuted | 6 |
@@ -1267,6 +1267,16 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**C10.49**](branches/C-residue-models.md) The order-three obstruction and semiprimes (`derived`)
     - [**C10.50**](branches/C-residue-models.md) Corrections outside a fixed positive power (`derived`)
     - [**C10.51**](branches/C-residue-models.md) Many false splits with arbitrary prescribed small sides (`derived`)
+    - [**C10.52**](branches/C-autocorrelation-grid.md) A finite positive semidefinite certificate for an upper bound (`derived`)
+    - [**C10.53**](branches/C-autocorrelation-grid.md) A triangular check on a large matrix (`derived`)
+    - [**C10.54**](branches/C-autocorrelation-grid.md) Compressing a sum of real autocorrelations (`derived`)
+    - [**C10.55**](branches/C-autocorrelation-grid.md) A lower bound from a finite vector (`derived`)
+    - [**C10.56**](branches/C-autocorrelation-grid.md) Finite optimization with an error of at most one third of a grid square (`derived`)
+    - [**C10.57**](branches/C-autocorrelation-bounds.md) A short triangular certificate on the grid of step 1/128 (`derived`)
+    - [**C10.58**](branches/C-autocorrelation-bounds.md) Integer data for the upper test (`computed`)
+    - [**C10.59**](branches/C-autocorrelation-bounds.md) A cubic count with coefficient below 0.532687 (`derived`)
+    - [**C10.60**](branches/C-autocorrelation-bounds.md) Finite cross-check of the signed spline (`computed`)
+    - [**C10.61**](branches/C-autocorrelation-bounds.md) How much coefficient improvement remains in C10.2? (`derived`)
 - [**D**](branches/D-approximation.md) Diophantine approximation (`heuristic`)
   - [**D1**](branches/D-approximation.md) Continued fractions (`heuristic`)
   - [**D2**](branches/D-approximation.md) Simultaneous approximation (`heuristic`)

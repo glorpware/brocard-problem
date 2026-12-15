@@ -11,6 +11,11 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
 [Sources, decisions and limits](research/2026-12-15-six-branches.md)
 cover the five manuscripts and nine original Lean drafts.
 
+- [C10.59](../branches/C-autocorrelation-bounds.md) bounds the count
+  through $X$ by $0.532687(\log X)^3+O((1+\log X)^2)$.
+  [C10.52–56](../branches/C-autocorrelation-grid.md) approximate the
+  best ratio for the signed kernel to within $1/(3q^2)$ on a grid
+  of step $1/q$. C10.57 and C10.61 keep the integer tests explicit.
 - [E3.76–79](../branches/E-cross-residue-rank.md) force growth of the
   binary cross-residue rank. [E3.80–82](../branches/E-regular-columns.md)
   strengthen the pairing bound. [E3.83–86](../branches/E-rank-spacing.md)
@@ -130,7 +135,7 @@ classification or the verified search interval.
 
 [Complementary report](research/2026-12-12-complementary.md) · [Morning report](research/2026-12-12-overnight.md) · [17 fields ranked](research/2026-12-11-field-survey.md) · [Detailed evidence and reproduction](research/2026-12-12-evidence.md)
 
-- **Actual Brown indices.** [C10.36](research/2026-12-11-diffuse-labels.md) lowers the logarithmic count exponent to $11/4+\epsilon$ for solutions with a square neighbor or the specified small prime weight. [C10.21](research/2026-12-11-sharp-gap.md) forces separation depending on the smaller squarefree part. For general solutions [C10.3](research/2026-12-11-signed-kernel.md) gives leading constant at most $0.532706$ at exponent three.
+- **Actual Brown indices.** [C10.36](research/2026-12-11-diffuse-labels.md) lowers the logarithmic count exponent to $11/4+\epsilon$ for solutions with a square neighbor or the specified small prime weight. [C10.21](research/2026-12-11-sharp-gap.md) forces separation depending on the smaller squarefree part. At exponent three, [C10.59](../branches/C-autocorrelation-bounds.md) improves [C10.3](research/2026-12-11-signed-kernel.md) from $0.532706$ to $0.532687$.
 - **One specified factorial.** [R1.45](research/2026-12-11-probe-rank.md) bounds relations between shifted squareclasses. The [representations and bundles](research/2026-12-11-bundles.md) distinguish a local trace condition from a stronger one contradicted by representation theory. [A6.80–94](../branches/A-ray-blocks.md) and [A6.95–98](../branches/A-single-order.md) recover the split from marked unit data. [B5.17](../branches/B-order-ranks.md) originally required full rank and a mass inequality. [B6.32](../ai/B6.32.md) gives a sufficient one-word test and [B5.56–57](../branches/B-pro-rank.md) extend the comparison through 32,768.
 - **Why averages have limits.** [A5.39–43](research/2026-12-11-rigidity.md) give simultaneous restrictions even on labels of arbitrary size, with exceptions. [C10.44–51](../branches/C-residue-models.md) construct families passing many necessary conditions. [I4.21–23](research/2026-12-11-powerful-units.md) count false assignments in tiny intervals with simultaneous unit tests. [B6.10](../branches/B-growing-characters.md) shows a change in behavior at character order $(\log n)/2$ for a restricted construction. [B3.27–34](../branches/B-first-primes.md) show how the first exterior primes can cooperate or all fail.
 - **Full unit residues.** [A4.28–36](../branches/A-assignment-lists.md) give two proofs of the upper bound three for arbitrary targets. The extreme pair determines possible middle ratios. No triple occurs for loss product through 8,192. The [interval decision model](research/2026-12-11-interval-search.md) explains why enumeration based on size alone is expensive.

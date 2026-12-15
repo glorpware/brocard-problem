@@ -14,6 +14,7 @@ with the integration snapshot at `8e143ce`.
 
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
+| [c-signed-spline.json](c-signed-spline.json) | C10.59–60 | OpenAI Codex (`gpt-6.3-astra`, owner-supplied ID) | Left half of the [signed kernel](../../branches/C-autocorrelation-bounds.md) including its center. Generate on standard output with `nice -n 19 ionice -c3 python3 -I scripts/analytic/spline_search.py` (Python 3.14.6). Verify with `python3 -I scripts/analytic/signed_spline.py`. |
 | [u-reflected-gap.json](u-reflected-gap.json) | U1.25–26 | OpenAI Codex (`gpt-6.3-astra`, owner-supplied ID). For the reflected-pair spacing test, derive Bézout identities and recursive full-order certificates at even gaps through 16. | [Two integer replays and scope](../../branches/U-reflected-gap.md). Run `python3 -I scripts/modular/reflected_gap.py`. |
 | [pro-replays-1212.json](pro-replays-1212.json) | PRO-01 to PRO-10, source and replay evidence | OpenAI Codex (`gpt-6.3-astra`, owner-supplied attribution) | [Source hashes, commands and scope](../research/2026-12-12-pro-sources.md#how-to-reproduce-the-experimental-checks) |
 | [wilson-frontier-1212.json](wilson-frontier-1212.json) | P2.3 | OpenAI Codex (`gpt-6.3-astra`, owner-supplied attribution) | [Two replays and provenance for 100 million indices above 10¹⁵](../research/2026-12-12-complementary-evidence.md) |
