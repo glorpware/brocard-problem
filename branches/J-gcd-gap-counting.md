@@ -401,7 +401,7 @@ one has $\ell<\Gamma$. At $\delta=\delta_\ast$, $\ell=\Gamma$;
 apply the same upper bound with $\gamma<\Gamma$ and let it tend
 to $\Gamma$ (including the trivial $\Gamma=0$ case when $\rho=1$:
 there are at most a bounded number of bases by the real root interval
-length $O(1/n)$). The nonnegative log of $1+M$ handles empty shells.
+length ${O(1/n)}$). The nonnegative log of $1+M$ handles empty shells.
 Finally, on any sequence with $\log D/L\to\delta_\ast$ satisfying
 the budget, the last abc inequality gives the lower gcd limit
 $1-\rho\delta_\ast/b$ and J8.2 gives the upper limit

@@ -67,7 +67,7 @@ For fixed integer c >= 2, n_c! = 1 if n=0; prod_(1<=m<=n, gcd(c,m)=1) m if n>0 (
 - f_720(a)=0 for a not in Σ <= density-1 agreement.
 - Incidence matrix in ascending alphabet order:
 
-  $M=\begin{bmatrix}3&0&1&1\cr1&3&1&0\cr0&1&3&1\cr1&1&0&3\end{bmatrix}$.
+  $M=\left[\matrix{3&0&1&1\cr1&3&1&0\cr0&1&3&1\cr1&1&0&3}\right]$.
 
 - M^2 has all entries positive; M/5 row-stochastic => φ primitive, f_720(a)=1/4 for a in Σ <= §3 frequency rule.
 

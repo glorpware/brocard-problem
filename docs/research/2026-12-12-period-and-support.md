@@ -64,7 +64,7 @@ the digits, since an infinite simple continued fraction determines
 its value.
 
 The product of the digit matrices
-$\left(\begin{smallmatrix}a_i&1\cr1&0\end{smallmatrix}\right)$ in
+$\pmatrix{a_i&1\cr1&0}$ in
 increasing order from 0 to $\ell-1$ takes $(x_0,1)^t$ to
 $\Lambda(x_0,1)^t$ with $\Lambda=\prod x_i>1$, by applying the
 rightmost factor first. Its bottom row shows

@@ -118,7 +118,7 @@ where δ = 4/(q̄^2 M^2 l log q̄ + 8l + 8).
 
 [note: (9.b) is the printed coefficient; unlike the carried part of the expansion on p. 6, it does not subtract q from i+j+u when v = 1.]
 
-- X_(K,Q) = (S_(K,Q)(0), S_(K,Q)(1))^T and A = $\begin{pmatrix}\alpha(0,0)&\alpha(1,0)\cr\alpha(0,1)&\alpha(1,1)\end{pmatrix}$ => X_(Kq,Qq) <= A X_(K,Q).
+- X_(K,Q) = (S_(K,Q)(0), S_(K,Q)(1))^T and A = $\pmatrix{\alpha(0,0)&\alpha(1,0)\cr\alpha(0,1)&\alpha(1,1)}$ => X_(Kq,Qq) <= A X_(K,Q).
 
 (10) β(v,u) = (1/q^2) sum_(i=0..q-1) sum_(j=max{0,vq-i-u}..min{q-1,(v+1)q-i-u-1}) 1.
 
@@ -141,7 +141,7 @@ where δ = 4/(q̄^2 M^2 l log q̄ + 8l + 8).
 - (12) similarly.
 - α(0,0)+β(1,0) <= β(0,0)+β(1,0)-ε = 1-ε <= (11), (10).
 - α(0,1)+β(1,1) <= β(0,1)+β(1,1)-ε = 1-ε <= (12), (10).
-- Take the comparison matrix A = $\begin{pmatrix}\alpha(0,0)&\beta(1,0)\cr\alpha(0,1)&\beta(1,1)\end{pmatrix}$; then X_(Kq,Qq) <= A' X_(K,Q). [note: printed definition uses A, subsequent inequalities A'.]
+- Take the comparison matrix A = $\pmatrix{\alpha(0,0)&\beta(1,0)\cr\alpha(0,1)&\beta(1,1)}$; then X_(Kq,Qq) <= A' X_(K,Q). [note: printed definition uses A, subsequent inequalities A'.]
 - Start with K_1 = 1, Q_1 = q^(t-s); iterate s times to get X_(K,Q) <= (A')^s X_(K_1,Q_1) <= (A')^s (1,1)^T.
 - S_(K,Q)(0) <= (1-ε)^s <= exp(-8s/(q^2 m_1^2 m_2^2)) <= [9, Lemma 5], giving (9).
 

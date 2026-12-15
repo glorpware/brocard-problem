@@ -91,7 +91,16 @@ where c_0=1/(sin θ cos^3 θ), c_1=(θ-sin θ cos θ)tan^4 θ, c_2=tan^3 θ sin^
 [p. 7] Let f be nonnegative compactly supported real with continuous derivative, absolutely convergent Laplace transform F(z)=int_0^inf f(t) exp(-zt) dt for Re z > 0; F_0(z)=F(z)-f(0)/z. Suppose 0 < η <= 3/2 and |F_0(z)| <= D/|z|^2 for every Re z >= 0, |z| >= η, for some absolute D. If s=1+it, t >= 1000, then
 
 [p. 8]
-(4.8) $\begin{aligned}\Re\sum_{n\ge1}\frac{\Lambda(n)f(\log n)}{n^s}&\le-\sum_{|1+it-\rho|\le\eta}\Re\left\lbrace F(s-\rho)+f(0)\left(\frac{\pi}{2\eta}\cot\frac{\pi(s-\rho)}{2\eta}-\frac1{s-\rho}\right)\right\rbrace\cr&+\frac{f(0)}{4\eta}\left\lbrace\int_{-\infty}^\infty\frac{\log|\zeta(s-\eta+2\eta ui/\pi)|}{\cosh^2u}\thinspace du-\int_{-\infty}^\infty\frac{\log|\zeta(s+\eta+2\eta ui/\pi)|}{\cosh^2u}\thinspace du\right\rbrace\cr&+D\left\lbrace1.8+\frac{\log t}{3}+\sum_{|s-\rho|\ge\eta}\frac1{|s-\rho|^2}\right\rbrace.\end{aligned}$
+
+$$
+\begin{aligned}
+\Re\sum_{n\ge1}\frac{\Lambda(n)f(\log n)}{n^s}&\le-\sum_{|1+it-\rho|\le\eta}\Re\left\lbrace F(s-\rho)+f(0)\left(\frac{\pi}{2\eta}\cot\frac{\pi(s-\rho)}{2\eta}-\frac1{s-\rho}\right)\right\rbrace\\
+&+\frac{f(0)}{4\eta}\left\lbrace\int_{-\infty}^\infty\frac{\log|\zeta(s-\eta+2\eta ui/\pi)|}{\cosh^2u}\thinspace du-\int_{-\infty}^\infty\frac{\log|\zeta(s+\eta+2\eta ui/\pi)|}{\cosh^2u}\thinspace du\right\rbrace\\
+&+D\left\lbrace1.8+\frac{\log t}{3}+\sum_{|s-\rho|\ge\eta}\frac1{|s-\rho|^2}\right\rbrace.
+\end{aligned}
+\tag{4.8}
+$$
+
 Also sum_(n>=1) Λ(n)f(log n)/n <= F(0)+1.8D.
 - Combine [9, Lemmas 4.5, 4.6].
 - Left contour bounded by (3.1), Lemma 4.3; right contour by Lemma 4.4, (3.2); distant zeros by Lemmas 4.5–4.6. Negligible improvements if t >= t_0 > 1000.
@@ -173,8 +182,23 @@ T_3=λ[L_1/3+[5.409+5.392B(1/sqrt(η)-2)]L_1+209.1+η^(-2){(log A-log η+(2/3)L_
  <= κ_1 (M_1 B^(2/3)/E^2)(L_1/L_2)^(2/3),
 where κ_1=(L_1(T_0)/L_2(T_0))^(2/3)/((log T_0)^(2/3)(loglog T_0)^(1/3)).
 - log ζ(1+η) <= γη-log η <= (2/3)L_2+(2/3)log(B/L_2)-log E+κ_2 E/B^(2/3) <= (3.2),(5.9), κ_2=γ(L_2(T_0)/(B L_1(T_0)))^(2/3). [note: κ_2 in source already contains B^(-2/3), yet the displayed bound multiplies by B^(-2/3) again.]
-(5.12) $\begin{aligned}T_2&\le\frac1{2\eta}\left[\frac b{b_0}(\frac23 L_2+B\eta^{3/2}L_1+\log A)+\frac23 L_2+\frac23\log(B/L_2)-\log E+\frac{\kappa_2 E}{B^{2/3}}\right]\cr&=\left[\frac1{3E}(\frac b{b_0}+1)+\frac{bE^{1/2}}{2b_0}\right]B^{2/3}L_1^{2/3}L_2^{1/3}+\frac1{2E}\left[\frac b{b_0}\log A+\frac23\log(B/L_2)-\log E+\frac{\kappa_2 E}{B^{2/3}}\right]B^{2/3}\frac{L_1^{2/3}}{L_2^{2/3}}.\end{aligned}$
-(5.13) $\begin{aligned}T_3&\le\frac{M_1}{B^{2/3}L_1^{2/3}L_2^{1/3}}\left[(\kappa_3+\frac{5.392B^{4/3}}{E^{1/2}}(L_1/L_2)^{1/3}-10.784B)L_1+\frac1{E^2}(BL_1/L_2)^{4/3}\left\lbrace\frac{\log A+\frac43L_2+\frac23\log(B/L_2)-\log E}{1.879}+0.213\right\rbrace\right]\cr&=M_1(BL_1/L_2)^{2/3}\left[\frac{5.392}{E^{1/2}}+\frac4{5.637E^2}+\frac{\kappa_3-10.784B}{B^{4/3}}(L_2/L_1)^{1/3}+\frac1{E^2L_2}\left\lbrace\frac{\log A+\frac23\log(B/L_2)-\log E}{1.879}+0.213\right\rbrace\right].\end{aligned}$
+
+$$
+\begin{aligned}
+T_2&\le\frac1{2\eta}\left[\frac b{b_0}(\frac23 L_2+B\eta^{3/2}L_1+\log A)+\frac23 L_2+\frac23\log(B/L_2)-\log E+\frac{\kappa_2 E}{B^{2/3}}\right]\\
+&=\left[\frac1{3E}(\frac b{b_0}+1)+\frac{bE^{1/2}}{2b_0}\right]B^{2/3}L_1^{2/3}L_2^{1/3}+\frac1{2E}\left[\frac b{b_0}\log A+\frac23\log(B/L_2)-\log E+\frac{\kappa_2 E}{B^{2/3}}\right]B^{2/3}\frac{L_1^{2/3}}{L_2^{2/3}}.
+\end{aligned}
+\tag{5.12}
+$$
+
+$$
+\begin{aligned}
+T_3&\le\frac{M_1}{B^{2/3}L_1^{2/3}L_2^{1/3}}\left[(\kappa_3+\frac{5.392B^{4/3}}{E^{1/2}}(L_1/L_2)^{1/3}-10.784B)L_1+\frac1{E^2}(BL_1/L_2)^{4/3}\left\lbrace\frac{\log A+\frac43L_2+\frac23\log(B/L_2)-\log E}{1.879}+0.213\right\rbrace\right]\\
+&=M_1(BL_1/L_2)^{2/3}\left[\frac{5.392}{E^{1/2}}+\frac4{5.637E^2}+\frac{\kappa_3-10.784B}{B^{4/3}}(L_2/L_1)^{1/3}+\frac1{E^2L_2}\left\lbrace\frac{\log A+\frac23\log(B/L_2)-\log E}{1.879}+0.213\right\rbrace\right].
+\end{aligned}
+\tag{5.13}
+$$
+
 Here κ_3=1/3+5.409+209.1/(log K+log T_0) <= t>=T_0 and L_1(T_0)>log(KT_0).
 
 [p. 14]
@@ -202,10 +226,29 @@ where J as (6.1).
 - C_5(R)<=1.0146 <= (3.6),(4.7); |F_0(z)|<=C_5(R)λ f(0)/|z|^2 <= 1.0146 λ f(0)/|z|^2, Re z>=0, |z| >= (R+1)λ.
 [p. 16]
 - Lemma 4.2 with D=1.0146λ f(0), η=1/2. For Re s=1, Im s>=1000:
-(6.2) $\begin{aligned}\Re\sum_{n\ge1}\frac{\Lambda(n)f(\log n)}{n^s}&\le-\sum_{|s-\rho|\le1/2}\Re\lbrace F(s-\rho)+f(0)(\pi\cot(\pi(s-\rho))-1/(s-\rho))\rbrace\cr&+\frac{f(0)}2\int_{-\infty}^{\infty}\frac{\log|\zeta(s-1/2+ui/\pi)|-\log|\zeta(s+1/2+ui/\pi)|}{\cosh^2u}\thinspace du\cr&+D\lbrace1.8+\frac{\log t}3+\sum_{|s-\rho|\ge1/2}|s-\rho|^{-2}\rbrace.\end{aligned}$
+
+$$
+\begin{aligned}
+\Re\sum_{n\ge1}\frac{\Lambda(n)f(\log n)}{n^s}&\le-\sum_{|s-\rho|\le1/2}\Re\lbrace F(s-\rho)+f(0)(\pi\cot(\pi(s-\rho))-1/(s-\rho))\rbrace\\
+&+\frac{f(0)}2\int_{-\infty}^{\infty}\frac{\log|\zeta(s-1/2+ui/\pi)|-\log|\zeta(s+1/2+ui/\pi)|}{\cosh^2u}\thinspace du\\
+&+D\lbrace1.8+\frac{\log t}3+\sum_{|s-\rho|\ge1/2}|s-\rho|^{-2}\rbrace.
+\end{aligned}
+\tag{6.2}
+$$
+
 - sum_(n>=1) Λ(n)f(log n)/n <= F(0)+1.8D.
 - Weighted combination: log(jt)<=L_1, J increasing, (3.3), P_K>=0:
-(6.3) $\begin{aligned}0&\le\sum_{n=1}^\infty\frac{\Lambda(n)}n f(\log n)\sum_{j=0}^K b_j\cos(jt\log n)=\Re\sum_{j=0}^K b_j\sum_{n=1}^\infty\frac{\Lambda(n)}{n^{1+ijt}}f(\log n)\cr&\le-\Re\sum_{j=0}^K b_j\sum_{|1+ijt-\rho|\le1/2}\lbrace F(1+ijt-\rho)+f(0)(\pi\cot(\pi(1+ijt-\rho))-1/(1+ijt-\rho))\rbrace\cr&+bf(0)J(Kt+1)-\frac12\sum_{j=1}^K b_j\int_{-\infty}^\infty\frac{\log|\zeta(3/2+ijt+ui/\pi)|}{\cosh^2u}\thinspace du+b_0F(0)\cr&+D\lbrace b(1.8+L_1/3)+1.8b_0+\sum_{j=1}^K b_j\sum_{|1+ijt-\rho|\ge1/2}|1+ijt-\rho|^{-2}\rbrace.\end{aligned}$
+
+$$
+\begin{aligned}
+0&\le\sum_{n=1}^\infty\frac{\Lambda(n)}n f(\log n)\sum_{j=0}^K b_j\cos(jt\log n)=\Re\sum_{j=0}^K b_j\sum_{n=1}^\infty\frac{\Lambda(n)}{n^{1+ijt}}f(\log n)\\
+&\le-\Re\sum_{j=0}^K b_j\sum_{|1+ijt-\rho|\le1/2}\lbrace F(1+ijt-\rho)+f(0)(\pi\cot(\pi(1+ijt-\rho))-1/(1+ijt-\rho))\rbrace\\
+&+bf(0)J(Kt+1)-\frac12\sum_{j=1}^K b_j\int_{-\infty}^\infty\frac{\log|\zeta(3/2+ijt+ui/\pi)|}{\cosh^2u}\thinspace du+b_0F(0)\\
+&+D\lbrace b(1.8+L_1/3)+1.8b_0+\sum_{j=1}^K b_j\sum_{|1+ijt-\rho|\ge1/2}|1+ijt-\rho|^{-2}\rbrace.
+\end{aligned}
+\tag{6.3}
+$$
+
 - Right contour: $-\frac12\int_{-\infty}^\infty\frac{\sum_{j=1}^K b_j\log|\zeta(3/2+ijt+iu/\pi)|}{\cosh^2u}\thinspace du\le0.851b_0$ <= [9, Thm. 3 proof], special properties of σ=3/2, sharper than Lemma 4.4.
 (6.4) sum_(j=1..K) b_j sum_(|1+ijt-ρ|>=1/2) |1+ijt-ρ|^(-2)
  <= sum_(j=1..K) b_j[3.2357 log(jt)+5.316 loglog(jt)+16.134-4N(jt,1/2)]
@@ -220,7 +263,16 @@ c=4/π^2+π(1-β)H(R)/[w(0)(π/2-π(1-β))^2].
 [note: signs in the printed RHS of (6.6) differ from those obtained by applying the cotangent bound to the negative real part; (6.7) uses the negative of that RHS. Retained as printed.]
 - c π^2 λ f(0)b_1 N(t,1/2)>=0:
 (6.7) $-\Re\sum_{j=0}^K b_j\sum_{|1+ijt-\rho|\le1/2}\lbrace F(1+ijt-\rho)+f(0)(\pi\cot(\pi(1+ijt-\rho))-1/(1+ijt-\rho))\rbrace\le-b_1[F(1-\beta)-0.3334\pi^2f(0)(1-\beta)]+c\pi^2\lambda f(0)\sum_{j=0}^K b_jN(jt,1/2)$ <= (6.5),(6.6) as cited.
-(6.8) $\begin{aligned}0&\le-b_1[F(1-\beta)-0.3334\pi^2 f(0)(1-\beta)]+(c\pi^2\lambda f(0)-4D)\sum_{j=1}^K b_jN(jt,1/2)\cr&+f(0)[bJ(Kt+1)+0.851b_0]+b_0F(0)+D\lbrace b(1.8+L_1/3+3.2357L_1+5.316L_2+16.134)+1.8b_0\rbrace.\end{aligned}$ <= (6.3),(6.4),(6.5),(6.7).
+
+$$
+\begin{aligned}
+0&\le-b_1[F(1-\beta)-0.3334\pi^2 f(0)(1-\beta)]+(c\pi^2\lambda f(0)-4D)\sum_{j=1}^K b_jN(jt,1/2)\\
+&+f(0)[bJ(Kt+1)+0.851b_0]+b_0F(0)+D\lbrace b(1.8+L_1/3+3.2357L_1+5.316L_2+16.134)+1.8b_0\rbrace.
+\end{aligned}
+\tag{6.8}
+$$
+
+<= (6.3),(6.4),(6.5),(6.7).
 - H(R)<=134.87, w(0)>=5.64531:
 (6.9) cπ^2 λ f(0)-4D=[4+π(1-β)H(R)/(w(0)(β-1/2)^2)-4.0584]λ f(0)<=0.
 - Drop sum in (6.8) <= (6.9).

@@ -122,7 +122,7 @@ $$
 
 in a fixed union of reduced progressions. In the special
 case $h(t)=\log t$ and $0<u\le1$ allow any fixed selection
-of joint cells (progression and residue of $e_p=v_p(T_i)$)
+of joint cells (progression and residue of ${e_p=v_p(T_i)}$)
 as in [B8.76](B-valuation-support.md). Call this set $U_i$,
 and let $d$ be its fraction of all cells, counted equally.
 Write $\mu(P)=\sum_{p\in P}\log p/p$ and

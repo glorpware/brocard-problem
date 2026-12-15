@@ -35,10 +35,10 @@ force $N-1$ or $N+1$ to be square.
 - [`Brocard.Draft.Middle.period_converse`](../lean/drafts/MiddlePeriod.lean) — A determinant of either sign at the prescribed denominator forces a square.
 - [`Brocard.Draft.Middle.no_shorter_period`](../lean/drafts/MiddlePeriod.lean) — The obstruction to a smaller denominator when U,V are coprime.
 
-**Proof.** Write $S(t)=\left(\begin{smallmatrix}t&1\cr1&0\end{smallmatrix}\right)$.
+**Proof.** Write $S(t)=\pmatrix{t&1\cr1&0}$.
 Matrix action means the fractional linear map, so $S(t)$ acts
 by $x\mapsto t+1/x$. When $4N+1$ is square, use B8.111 with
-$M=S(A_0)\cdots S(A_j)=\left(\begin{smallmatrix}a&b\cr z&d\end{smallmatrix}\right)$
+$M=S(A_0)\cdots S(A_j)=\pmatrix{a&b\cr z&d}$
 and $\mu=aq+rz$. Symmetry and multiplication give
 
 $$

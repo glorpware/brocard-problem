@@ -203,7 +203,7 @@ the Tate–Shafarevich group splits off by pairing with this finite subspace.
 
 **Proof.** In [§16](../docs/research/web-frey-two-selmer-growth.md)
 take a rank-size minor $J$ of $L_0$. The selected generators have
-matrix $\left(\begin{smallmatrix}0&J\cr J^\top&D'\end{smallmatrix}\right)$.
+matrix $\pmatrix{0&J\cr J^\top&D'}$.
 The top equation of its kernel kills the second coordinate and the
 bottom kills the first. The rational-point space is in the radical
 of the full form, so the chosen subspace injects into

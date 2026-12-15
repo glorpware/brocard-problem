@@ -694,7 +694,7 @@ $$
 
 **Proof.** The strip $0\le x<1$, $y>1/Q$ embeds in
 $\Gamma_0(Q)\backslash\mathbb H$, apart from boundary identifications. Indeed, if
-$\gamma=\begin{pmatrix}u&v\cr c&d\end{pmatrix}$ has $c\ne0$, then $|c|\ge Q$ and
+$\gamma=\pmatrix{u&v\cr c&d}$ has $c\ne0$, then $|c|\ge Q$ and
 
 $$
 \operatorname{Im}(\gamma z)

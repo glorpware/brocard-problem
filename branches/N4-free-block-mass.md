@@ -408,7 +408,7 @@ completion $D=1,E=H$ is a nonexact congruence survivor; (53.1)
 identifies its small factor explicitly.
 
 For $n\in\mathcal S$, $H>V(V+1)$ with $V=V_1$ (if $V=1$ use $H\ge6$;
-otherwise $V^3>V(V+1)$). In the positive empty core $A=1,B=H/V=m>V$,
+otherwise ${V^3>V(V+1)}$). In the positive empty core $A=1,B=H/V=m>V$,
 the two residues are $(1,V)$. If $V>1$ the second fails $r^2\le V$;
 if $V=1$ the orientations coincide. This rejects every nontrivial
 completion of the original core, not a refined subcube. Its only

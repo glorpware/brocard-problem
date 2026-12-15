@@ -253,7 +253,7 @@ reduced modulo $\ell$. Full rational two-torsion gives $a_p\equiv p+1\pmod4$. Th
 The prime $p=\ell$ is deliberately absent from the $\text{prime-to-}\ell$ conductor. The restriction to odd residual primes also matters: $E_A[2]$ is the trivial representation because all two-torsion is rational. Using it discards the factorial inertia and does not meet the irreducibility hypothesis in the level-lowering argument. If $\ell>n$, the curve has good reduction there and $E_A[\ell]$ extends to a finite flat group scheme over $\mathbb Z_\ell$. For good ordinary reduction, inertia has semisimplification $1\oplus\bar\chi_\ell$; for good supersingular reduction the local representation is irreducible. No ordinary assumption follows from the factorial equation [DDT, Proposition 2.11].
 
 For $\ell\ge5$ and $\ell\le n$, reduction is multiplicative and the local representation is an unramified quadratic twist of
-$\begin{pmatrix}\bar\chi_\ell&\ast\cr0&1\end{pmatrix}$. The precise finite-flat criterion is
+$\pmatrix{\bar\chi_\ell&\ast\cr0&1}$. The precise finite-flat criterion is
 
 $$
 E_A[\ell]\text{ is finite flat at }\ell

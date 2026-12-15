@@ -77,7 +77,7 @@ $$
 f_h(X)=\det(1-Xh)=\prod_{\text{cycles of }h}(1-X^j)
 $$
 
-in the permutation representation. Its coefficients as functions of $g$ are virtual characters. Indeed they are signed traces at $g^P$ of exterior powers. For any representation with eigenvalues $z_i$ at $g$, the sum $\sum_i z_i^P$ is an integer polynomial in elementary symmetric functions by Newton's identities (iterate the coefficient comparison in $-Xf'(X)/f(X)$ for $f=\prod(1-Xz_i)$). Products of characters come from tensor products.
+in the permutation representation. Its coefficients as functions of $g$ are virtual characters. Indeed they are signed traces at $g^P$ of exterior powers. For any representation with eigenvalues $z_i$ at $g$, the sum $\sum_i z_i^P$ is an integer polynomial in elementary symmetric functions by Newton's identities (iterate the coefficient comparison in $-Xf'(X)/f(X)$ for ${f=\prod(1-Xz_i)}$). Products of characters come from tensor products.
 
 Distinct cycle types of $h$ give distinct coefficient vectors even modulo $\ell$. In an algebraic closure of the residue field, each factor $1-X^j$ has simple roots of orders dividing $j$, including primitive roots of order $j$ since $\ell\nmid j$. The multiplicity at a primitive root counts the cycles whose lengths are multiples of that order. These integer counts recover the cycle numbers by descending in length.
 

@@ -614,7 +614,7 @@ $$
 The product converges to a positive constant because
 $g(p)=1/3+O(1/p)$ and each factor is positive. Take
 $Q=\lfloor\sqrt N\rfloor$ (or $Q=n$ in intervals with
-$N>n^2$ and $N=O(n^2)$). Small $N$ can be absorbed in
+$N>n^2$ and ${N=O(n^2)}$). Small $N$ can be absorbed in
 the implicit constant. Reference: [Wirsing theorems,
 Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Wirsing_theorems),
 the nonnegative multiplicative mean-value formula. This

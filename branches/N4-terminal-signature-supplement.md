@@ -317,7 +317,7 @@ A self-orthogonal code can contain an all-ones vector.
 Moreover the skew identity by itself cannot force rank
 larger than half the skew rank: in a symplectic basis for
 an alternating form of rank $2h$, take the rank $h$ upper
-off-diagonal block $\begin{pmatrix}0&I_h\cr0&0\end{pmatrix}$
+off-diagonal block $\pmatrix{0&I_h\cr0&0}$
 and zero on the radical, then change basis by congruence.
 This gives a matrix attaining the rank bound for that
 skew form. It need not satisfy the factorial's prescribed

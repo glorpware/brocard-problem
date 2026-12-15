@@ -280,7 +280,7 @@ energy proof. A fixed-width $z$-window centered at $z_i$ has index
 range of length $O_S(i/u_i)$, endpoints $i(1+O_S(1/u_i))$.
 Indeed $|u_j-u_i|=O_S(1/u_i)$ and exponentiation gives this
 range. It can be partitioned into $O_S(1)$ of the integer windows
-of C6.3 (each admits a span comparable to $i/(10u_i)$),
+of C6.3 (each admits a span comparable to ${i/(10u_i)}$),
 so at most $O_S(u_i)$ Brown indices are in it.
 For such pairs $\lambda_i\lambda_j/\min(u_i,u_j)=O_S(u_i^{-2})$.
 The sum in (11) is therefore $O_S(\sum_i u_i^{-1})$.

@@ -114,7 +114,7 @@ $$
 6v(\gamma-1)\le 212 Z M(Z)^2. \tag{5}
 $$
 
-The function $Z M(Z)^2$ increases on $Z>0$ (on the logarithmic piece its derivative is $M(M-2)$). At $Z_0=n/(215r^2)$ we have
+The function $Z M(Z)^2$ increases on $Z>0$ (on the logarithmic piece its derivative is ${M(M-2)}$). At $Z_0=n/(215r^2)$ we have
 
 $$
 \log(3nL/Z_0)=\log(645 Lr^2)<r.
