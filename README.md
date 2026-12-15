@@ -1,9 +1,27 @@
 # Brocard–Ramanujan problem
 
-**The conjecture remains open.** Are $(4,5)$, $(5,11)$ and $(7,71)$ the only
-positive integer pairs satisfying $n!+1=m^2$? Call such an $n$ a **Brown
-index**. We can bound how often these indices occur. We still cannot rule
-out a fourth one or prove unconditionally that there are only finitely many.
+**Lean checked the exact classification in an isolated build.** For natural
+numbers $n,m$, the only pairs satisfying $n!+1=m^2$ are $(4,5)$, $(5,11)$
+and $(7,71)$. We call such an $n$ a **Brown index**. The
+[proof and verification record](docs/research/height-verification.md)
+give the theorem statements, assumptions, commands and checks.
+
+For $n\ge100{,}000$, a solution would make $N=n!/4$ the product of the
+consecutive integers $(m-1)/2$ and $(m+1)/2$. Let $R$ be the product of
+the distinct primes dividing $N$ and $S$ the product of those occurring
+just once. [The quadratic height inequality H](docs/research/conditional-height.md)
+would force $N\le e^{72}R^7S^4$. An explicit factorial estimate gives
+$N>e^{72}R^7S^4$ throughout this range. P4 covers the smaller indices.
+
+[The proof of H](docs/research/height-sources.md) uses a cyclic estimate
+from OpenAI's Beal work. Applying it to a quadratic unit and its negative
+handles either choice of consecutive factor for each prime power.
+The [4.36.0 compatibility patch](lean/patches/README.md) adapts 43 of
+the 798 imported OpenAI modules.
+The final result [E8.21](ai/E8.21.md) needs no abc or other number-theoretic
+hypothesis. It is AI-authored with AI review and no recorded human check.
+The default library still registers [P](ai/P.md) as the conjecture statement.
+The optional verification leaves that registration unchanged.
 
 [Conditional classification E8](docs/research/conditional-height.md) ·
 [Six branches, residue rank and reconstruction](docs/research/2026-12-15-six-branches.md) ·
@@ -16,6 +34,8 @@ out a fourth one or prove unconditionally that there are only finitely many.
 [Source and branch guide](docs/research/consolidation.md) · [Tools](#tools)
 
 ## What is settled
+
+The results below also have arguments independent of the cyclic estimate.
 
 - **Known pairs and initial range.** Lean checks the three pairs and proves
   the classification through $n=100{,}000$ (P1, P4). For example,
@@ -41,7 +61,7 @@ out a fourth one or prove unconditionally that there are only finitely many.
   a reviewed proof gives $O_\epsilon((\log X)^{11/4+\epsilon})$ indices
   through $X$ for every $\epsilon>0$. This includes $7!/4=35\cdot36$.
   The same bound holds for a larger class defined by the primes in a
-  squarefree part. The general upper bound still has exponent three.
+  squarefree part. The general counting argument gives exponent three.
   [Counting argument](docs/research/2026-12-11-diffuse-labels.md)
 - **Which prime powers can go together?** At a large Brown index, the
   [binary residue matrix](branches/E-factorial-endpoint.md)
@@ -60,7 +80,8 @@ out a fourth one or prove unconditionally that there are only finitely many.
   at or above $10^9$ and a published search covers the rest. The only
   pair at distance two or four is $5,7$ (C5.6). A pair $n,n+3$
   with a perfect square anywhere from $n$ through $n+4$ must be $4,7$
-  (C5.51). The unrestricted distance-three case is open. D3.27 excludes three
+  (C5.51). That argument needs the square condition. E8.21 gives the
+  same conclusion without it. D3.27 excludes three
   solutions at prescribed even gaps beyond an explicit threshold.
   [Pairs](branches/C-analytic.md) · [Adjacent indices](docs/research/2026-12-12-adjacent-determinants.md) ·
   [Distance three](docs/research/2026-12-12-regulator-gap.md) ·
@@ -105,7 +126,7 @@ gives squareclass independence for every sufficiently late block
 $[N,N+\lfloor c\sqrt N\rfloor]$. Its
 [continuations](branches/B-wilson-valuation-rank.md) investigate independence
 modulo all powers. These later arguments await independent review.
-No statement guarantees a witness at a prescribed index.
+These Wilson results give no witness at a prescribed index.
 
 Two proposals target one index. [A6.158](branches/A-web-factorial-order.md)
 tests a whole interval of primes through Bernoulli numbers.
@@ -121,12 +142,12 @@ without the gap of one. Neither gives an exclusion for every large index.
 | 4–1,000,000 | [U3.9](branches/U-correlated-prime-witnesses.md) supplies 999,994 exclusions. Two verifiers agree. Only 4, 5 and 7 remain. |
 | Powers of two, $2^3$ through $2^{128}$ | [V5.80](docs/research/2026-12-12-field-supplement.md) gives a prime nonresidue witness for each of 126 indices. This is a sparse family. |
 | Through $10^9$ | [P2.1](branches/P-problem.md) records Berndt and Galway’s published search. The project has not rerun it. |
-| Through $10^{15}$ | [P2](branches/P-problem.md) is a reported search. P2.2 reproduces a wrong rejection by one modular test in an archived revision. Another prime rules out that specific index. The full range remains unverified here. |
-| $10^{15}+1$ through $10^{15}+100{,}000{,}000$ | [P2.3](ai/P2.3.md) excludes every index. Two methods agree on each first rejecting prime above its block. This separate interval includes the first 40,000 checks of [I5.1](ai/I5.1.md) and [A8.75](branches/A8-cubic-gap-deepening.md). It leaves the preceding gap open. |
+| Through $10^{15}$ | [P2](branches/P-problem.md) is a reported search. P2.2 reproduces a wrong rejection by one modular test in an archived revision. Another prime rules out that specific index. The project has not reproduced that search in full. |
+| $10^{15}+1$ through $10^{15}+100{,}000{,}000$ | [P2.3](ai/P2.3.md) excludes every index. Two methods agree on each first rejecting prime above its block. This separate interval includes the first 40,000 checks of [I5.1](ai/I5.1.md) and [A8.75](branches/A8-cubic-gap-deepening.md). This computation covers only the indicated interval. |
 
-## What remains open
+## Independent approaches
 
-A proof must exclude **every remaining index**. Starting from the local U3.9
+An alternative proof can aim to exclude **every remaining index**. Starting from the local U3.9
 certificates, a theorem covering all $n\ge1{,}000{,}001$ would suffice.
 Using P2.1 moves that starting point to $10^9+1$. The [proof tree](docs/brocard-proof-tree.md)
 explains four equivalent ways to exclude an individual index.
@@ -142,21 +163,19 @@ explains four equivalent ways to exclude an individual index.
 
 ## Conditional results
 
-**[E8 gives the exact classification under a quadratic height inequality](docs/research/conditional-height.md).**
-It excludes $n\ge100\,000$ and uses P4 below that bound. The [source comparison](docs/research/conditional-height-sources.md)
-shows how either of two spectral estimates supplies the hypothesis. E8 uses
-neither abc nor the announcement below. Its [Lean drafts](branches/E8-conditional-height.md)
-are uncompiled.
+[The conditional result E8](docs/research/conditional-height.md) excludes
+$n\ge100\,000$ under H and uses P4 for the finite range. The
+[source comparison](docs/research/conditional-height-sources.md) explains why
+either of two spectral estimates suffices. Only the cyclic route is needed
+for [the complete proof](branches/E8-conditional-height.md).
 
 The [trace analysis](docs/research/height-traces.md) gives an equivalent
-inequality involving only the prime factors of a trace’s two neighbors.
+inequality involving the prime factors of the two neighbors of a trace.
 The [normalized jet construction](docs/research/height-jets.md) justifies
-the converse. H holds through trace $2^{53}$ by a written argument.
-Two [finite searches](docs/research/height-range.md) extend the evidence
-through $2^{100}$. These bounds concern the trace. The verified factorial cutoff remains 100,000.
-The [source audit](docs/research/height-sources.md) identifies the proposed
-proof term, its 798 upstream modules and the remaining verification.
-The universal inequality remains a hypothesis here.
+the converse. A separate elementary estimate works through trace $2^{53}$.
+Two [finite searches](docs/research/height-range.md) extend the numerical
+evidence through $2^{100}$. The proof using the cyclic estimate covers
+all admissible traces and is independent of these searches.
 
 The [ordinary abc assumption](branches/E-geometry.md) implies finiteness
 (E1.1). It also implies that the nearest perfect powers on either side of a
@@ -194,10 +213,14 @@ lists 176 proposals and two open questions.
 branches and follow-ups. Its Lean drafts are uncompiled.
 **No human review is recorded.**
 
-Of **2,791 claims**, 462 are formalized, 1,263 reviewed deductions
-and 253 finite computations. The earlier build and audit cover 464
-registered declarations. The [library audit](lean/AuditAll.lean)
-includes private and generated theorems.
+Of **2,792 claims**, 462 are formalized, 1,265 reviewed deductions
+and 253 finite computations. **691 claims link to Lean.** The earlier
+[library audit](lean/AuditAll.lean) covered 464 registered declarations,
+including the 462 formalized claims. Another 227 claim records cite files
+under `lean/drafts`. Some are partial or uncompiled. The separate
+[E8 audit](lean/AuditHeight.lean) covers the 23 height files under the
+4.36.0 pins. Its results are recorded with those claims, outside the
+default library’s formalization count.
 
 [Source and replay guide](docs/research/consolidation.md) ·
 [Formalization notebook](docs/research/lean-ideas.md).
@@ -247,8 +270,10 @@ uv run ruff format && uv run ruff check && uv run mypy
 
 `lean/lean-toolchain` selects Lean 4.36.0. `lean/lakefile.toml` selects Mathlib
 v4.36.0, and `lean/lake-manifest.json` locks the exact dependency revisions.
-The recorded proof checks used Lean 4.24.0. The project has yet to be built
-and audited with 4.36.0.
+The most recent audit of the entire default library used Lean 4.24.0.
+The [isolated height build](docs/research/height-verification.md#reproduction)
+used 4.36.0 and its own axiom audit. It covers the E8 proof, its
+dependencies and the optional calculations described there.
 
 Lean is installed with elan in `~/.elan`. The commands below use its full path.
 `lean/.lake` is a symbolic link to a build folder in `~/.cache/ws`, never part of the

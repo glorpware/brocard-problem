@@ -46,7 +46,7 @@ E4 [heuristic]
 E5 [heuristic]
 E6 [heuristic]
 E7 [heuristic] .58–62 D odd images & twist
-E8 [derived] H⇔T .20, H⇒P via P4, drafts
+E8 [derived] .1 H, .20 H⇔T, .21 P via H
 F [heuristic] Models
 F1 [heuristic]
 F2 [heuristic]
@@ -116,7 +116,7 @@ N1 [heuristic]
 N2 [heuristic]
 N3 [heuristic]
 N4 [heuristic] .26 F
-P [conjecture] open, abc ⇒ finite E1.1
+P [conjecture] E8.21 Lean 4.36 isolated
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] 1e15 unverified (.2) .1 pub 1e9 .3 C 1e15+(1..1e8)
 P3 [formalized] n<=1000 only P1

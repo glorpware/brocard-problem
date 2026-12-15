@@ -4,12 +4,12 @@ import drafts.ConditionalHeight.Classification
 import drafts.ConditionalHeight.Upstream
 
 /-!
-Claim E8. Assuming H, the natural solutions of n! + 1 = m² are exactly
+Claim E8.21. The natural solutions of n! + 1 = m² are exactly
 (4, 5), (5, 11) and (7, 71).
 
-Uncompiled test of the complete composition using an external proof term for H.
-The source proof, adapter and classification all need verification in the same
-environment. This optional file has no place in the checked Brocard imports.
+Apply E8 to the proof of H in Upstream.lean. This optional file has no
+extra mathematical hypothesis. See docs/research/height-verification.md
+for the isolated build, statement checks and audit.
 -/
 
 set_option autoImplicit false

@@ -6,7 +6,7 @@ import drafts.ConditionalHeight.Height
 Claim E8.6. For n at least 100000, the weighted cost of the primes of n!/4 is
 bounded by five factorial differences, a subtraction at n/2 and a remainder.
 
-Uncompiled draft of §3. All divisions in the arguments to F and Q are natural divisions.
+See §3. All divisions in the arguments to F and Q are natural divisions.
 Legendre's formula is applied on a common finite index set, including zero terms.
 -/
 
@@ -225,7 +225,8 @@ private theorem expand_Q {n N : ℕ} (hn : 100000 ≤ n) (hF : n.factorial = 4 *
   intro j _
   rw [exchange m 2, exchange m 3, exchange m 5, exchange m 30]
   unfold f residue
-  push_cast
+  -- Fix: push_cast also rewrote the natural divisions inside f.
+  simp only [Int.cast_add, Int.cast_sub, Int.cast_natCast]
   ring
 
 ----------------------------------------------------------------

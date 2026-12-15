@@ -8,10 +8,9 @@ import OAI.NumberTheory.Beal.Cyclic.Local
 /-!
 Claim E8.2. The cyclic global inequality with its local rules implies H.
 
-Uncompiled cross-project draft. The OAI imports refer to openai/math at
-d8a83e95f2784780115951f4e26343f0de305676, not a dependency of Brocard.
-Version compatibility has not been tested. This file is optional. It assumes
-the exact external proposition G and never imports a proof of G.
+The four interface modules come from openai/math at
+d8a83e95f2784780115951f4e26343f0de305676. They compile unchanged on 4.36.0.
+This file assumes G. Upstream.lean separately supplies its proof.
 -/
 
 set_option autoImplicit false
@@ -68,14 +67,14 @@ private theorem positive_gain {p : Nat.Primes} {x : PadicAlgCl p.val} {e : ℕ}
     (he : e ≠ 0) (h₃ : p.val = 3 → 5 ≤ e) (b : Bool)
     (hx : J (x - Shape.ε b) ((e : ℝ) / 2) ((e : ℝ) / 2 - 1)) :
     hex.Local p 3 x (credit p.val e b) := by
-  have he' : 1 ≤ (e : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero he
   have hm : hex.vd p.val < (e : ℝ) / 2 - hex.wild p.val := by
     by_cases hp : p.val = 3
     · have h : 5 ≤ (e : ℝ) := by exact_mod_cast h₃ hp
       norm_num [Shape.vd, Shape.wild, Shape.n, hp]
       linarith
     · norm_num [Shape.vd, Shape.wild, Shape.n, hp]
-      linarith
+      -- Fix: norm_num leaves a goal about naturals here.
+      exact Nat.pos_of_ne_zero he
   by_cases he₁ : e = 1
   · subst e
     have hp : p.val ≠ 3 := fun h => by have := h₃ h; omega
@@ -338,7 +337,7 @@ private theorem finite_places {k N : ℕ} {A : Qbar} (ha : traceRoot k (A ^ 2))
     refine ⟨?_, (hzero i).le⟩
     rw [← map_div₀, ratios (t := A ^ 2) rfl]
     cases i
-    · simpa only [Bool.false_eq_true, if_false, map_neg] using h₂
+    · simpa only [Bool.false_eq_true, ite_false, map_neg] using h₂
     · exact h₁
   · simpa [Fintype.sum_bool, hzero] using hd
 

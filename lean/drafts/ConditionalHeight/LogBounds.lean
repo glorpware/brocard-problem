@@ -6,7 +6,7 @@ import Mathlib
 Claim E8.10. The logarithms of 2, 3, 5 and 100000 satisfy the rational bounds
 used in the conditional classification.
 
-Uncompiled draft. Use Mathlib's bounds for log 2 and the tangent inequality at
+Use Mathlib's bounds for log 2 and the tangent inequality at
 3^12 / 2^19 and 5^3 / 2^7 and their reciprocals.
 -/
 

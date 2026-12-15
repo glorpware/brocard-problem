@@ -7,7 +7,7 @@ Claim E8.20. With normalized jets, all the local tests hold exactly when
 four does not divide the trace, N divides A(k) and every simple prime
 of A(k) occurs in N.
 
-Uncompiled draft. This characterization needs neither the minimum trace in H
+This characterization needs neither the minimum trace in H
 nor the minimum exponent at three. The forward direction uses normalized jets.
 -/
 

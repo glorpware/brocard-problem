@@ -7,7 +7,7 @@ import drafts.ConditionalHeight.LogBounds
 Claim E8.3. The printed two-layer inequality and the first-coefficient rules
 imply H.
 
-Partial uncompiled draft. This file proves the real integral bounds in (11)
+Partial formalization. This file proves the real integral bounds in (11)
 at the chosen weights and combines the two estimates over finite places.
 The construction of the points, their heights, the local change of coordinates
 and the application of Corollary 3.5 are in §3 of the source comparison.
@@ -58,7 +58,8 @@ private theorem integrate_piece {a b c d w : ℝ} (ha : 0 < a) (hab : a ≤ b)
   have hp := ((hasDerivAt_const x (-A)).fun_div (hasDerivAt_id' x) hx₀).sub
     ((Real.hasDerivAt_log hx₀).const_mul B)
   convert hp using 1
-  field_simp <;> ring
+  field_simp
+  ring
 
 ----------------------------------------------------------------
 /-- With nonpositive derivative lower bound and zero contact, weight zero attains d. -/
@@ -147,7 +148,7 @@ theorem trial_equal_depth (b : Bool) {c : ℝ} (hc : 0 ≤ c) :
     unfold w y
     have hsq := sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)
     field_simp
-    <;> nlinarith only [congrArg (fun t : ℝ => c * t) hsq, hsq]
+    nlinarith only [congrArg (fun t : ℝ => c * t) hsq, hsq]
   refine ⟨w, hw, ?_⟩
   have hw' : 0 ≤ w := hw
   change rate b * c ≤ trial S c c w

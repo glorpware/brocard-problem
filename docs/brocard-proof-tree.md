@@ -1,6 +1,17 @@
 # A proof dependency tree for the Brocard–Ramanujan problem
 
-**What would finish the problem?** P4 proves the classification through $n=100000$ in Lean. R3.55 gives a common-modulus certificate through 110142. The project's U3.9 prime witnesses cover every index from 4 through $10^6$. A tail beginning at 1000001 would finish the classification using those finite results. [U3.9 prime witnesses](../branches/U-correlated-prime-witnesses.md). [Final R3 handoff](research/R3-final-closeout.md). Conditional on [E1.43](../branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality) there is also an explicit upper endpoint. E1.43 is the explicit rational abc inequality announced in December 2026; it has no published proof, and this project assumes it. The hard part is to cover the interval between these two results. This tree breaks the coverage problem into smaller, testable statements. It distinguishes a consequence that **must** hold if the conjecture is true from a stronger estimate that would be **enough** to prove it. [Certified lower range P4](../branches/P-problem.md#p4-proof) · [Conditional upper bound E1.22](../branches/E-conditional-abc.md#e122-an-explicit-last-index-bound) · [Prior synthesis](conditional-synthesis.md)
+**A separate route now covers the whole range.** [E8.21](research/height-verification.md) applies an estimate from the OpenAI Math source to a quadratic unit. The resulting Lean proof uses P4 and excludes every index from 100000 onward. The routes below seek different proofs and more detailed information about factorials.
+
+**Which work does this use?** [A1.1](../lean/Brocard/Arithmetic/ConsecutiveFactors.lean)
+turns a square into consecutive factors. [P4](../lean/Brocard/Problem/CertifiedSieve.lean)
+checks the small cases. Both enter the height proof. With E8.21, the
+exclusion of Brown indices above 7 no longer needs a larger finite search.
+A general method to exhibit a small rejecting prime, a rank estimate for
+factorial partitions or a bound for other polynomials at factorial values
+asks for information the classification alone does not give. The
+independent methods below remain relevant to those questions.
+
+**How could other methods finish?** P4 proves the classification through $n=100000$ in Lean. R3.55 gives a common-modulus certificate through 110142. The project's U3.9 prime witnesses cover every index from 4 through $10^6$. A tail beginning at 1000001 would finish the classification using those finite results. [U3.9 prime witnesses](../branches/U-correlated-prime-witnesses.md). [Final R3 handoff](research/R3-final-closeout.md). Conditional on [E1.43](../branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality) there is also an explicit upper endpoint. E1.43 is the explicit rational abc inequality announced in December 2026; it has no published proof, and this project assumes it. The hard part is to cover the interval between these two results. This tree breaks the coverage problem into smaller, testable statements. It distinguishes a consequence that **must** hold if the conjecture is true from a stronger estimate that would be **enough** to prove it. [Certified lower range P4](../branches/P-problem.md#p4-proof) · [Conditional upper bound E1.22](../branches/E-conditional-abc.md#e122-an-explicit-last-index-bound) · [Prior synthesis](conditional-synthesis.md)
 
 Write $F=n!$, $L=F+1$, $N=F/4$, $H=\lfloor(\sqrt{4N+1}-1)/2\rfloor$. Use these last two quantities for $n\ge4$. A Brown index has $L=m^2$. A *pointwise* obligation applies separately to each index. A *uniform* obligation supplies one argument on a specified range. [Published Berndt–Galway search](https://doi.org/10.1023/A:1009873805276)
 

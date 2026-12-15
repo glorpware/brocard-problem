@@ -6,7 +6,7 @@ import drafts.ConditionalHeight.JetOrders
 Claim E8.15. For every eligible trace the exponents of A(k) pass the local
 tests of H, at both roots and for every jet.
 
-Uncompiled draft. This is the constructive direction of the arithmetic
+This is the constructive direction of the arithmetic
 criterion. No normalized jet, spectral estimate or factorial is needed.
 -/
 
@@ -122,7 +122,7 @@ theorem A_pos (hk : 2 < k) (hd : ¬4 ∣ k) : 0 < A k :=
 theorem A_odd (hk : 2 < k) (hd : ¬4 ∣ k) (hp : p ≠ 2) :
     (A k).factorization p = (disc k).factorization p := by
   have h := congrArg (fun a : ℕ => a.factorization p) (disc_eq hk hd)
-  dsimp only at h
+  -- Fix: 4.36 already reduces the lambda in both congrArg applications.
   rw [Nat.factorization_mul (by positivity) (A_pos hk hd).ne', Finsupp.add_apply,
     Nat.prime_two.factorization_pow, Finsupp.single_eq_of_ne hp, zero_add] at h
   exact h.symm
@@ -132,7 +132,6 @@ theorem A_odd (hk : 2 < k) (hd : ¬4 ∣ k) (hp : p ≠ 2) :
 theorem A_two (hk : 2 < k) (hd : ¬4 ∣ k) :
     (disc k).factorization 2 = discard k + (A k).factorization 2 := by
   have h := congrArg (fun a : ℕ => a.factorization 2) (disc_eq hk hd)
-  dsimp only at h
   rwa [Nat.factorization_mul (by positivity) (A_pos hk hd).ne', Finsupp.add_apply,
     Nat.factorization_pow_self Nat.prime_two] at h
 

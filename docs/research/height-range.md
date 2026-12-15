@@ -136,7 +136,9 @@ that the replay fails in either case.
 This is finite computational evidence, independent of the spectral
 method and of J₁. It supplements the
 [analytic bound through $2^{53}$](height-traces.md#an-unconditional-bound-near-the-cutoff).
-It leaves the universal statement H open. The written reduction and
+This search alone gives no bound outside its range. The separate
+[Lean proof of H](height-verification.md) covers every admissible trace.
+The written reduction and
 software were produced by AI. This computation has no Lean certificate.
 
 ## How much an abc bound would supply

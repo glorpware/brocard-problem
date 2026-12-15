@@ -7,7 +7,7 @@ import Brocard.Arithmetic.ConsecutiveFactors
 /-!
 Claim E8.8. Assuming H, no natural pair with n at least 100000 solves n! + 1 = m².
 
-Uncompiled draft. The reduction uses the existing consecutive-factor equivalence A1.1.
+The reduction uses the existing consecutive-factor equivalence A1.1.
 -/
 
 set_option autoImplicit false

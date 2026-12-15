@@ -6,8 +6,8 @@ import drafts.ConditionalHeight.Envelope
 Claim E8.15. H implies the integer trace inequality (T). Conversely,
 (T) implies H if every prime admits a jet with unit value at that prime.
 
-Uncompiled draft. This uses (T) in logarithmic form, with the prime
-weights combined in cost. A witness for NormalizedJets is separate.
+The logarithmic and product statements are proved equivalent below.
+A witness for NormalizedJets is separate.
 -/
 
 set_option autoImplicit false
@@ -86,5 +86,86 @@ theorem height_of_arithmetic (hj : NormalizedJets) (T : ArithmeticCriterion) : H
 /-- The normalized jet hypothesis is needed only in the reverse implication. -/
 theorem height_iff_arithmetic (hj : NormalizedJets) : Height ↔ ArithmeticCriterion :=
   ⟨arithmetic_of_height, height_of_arithmetic hj⟩
+
+-- --- Multiplicative form of the trace criterion --- --
+
+open UniqueFactorizationMonoid
+
+----------------------------------------------------------------
+/-- The product S of primes occurring exactly once. -/
+def simplePart (n : ℕ) : ℕ :=
+  ∏ p ∈ n.primeFactors with n.factorization p = 1, p
+
+----------------------------------------------------------------
+/-- The empty product is one, so taking its logarithm is legitimate too. -/
+private theorem simplePart_pos (n : ℕ) : 0 < simplePart n :=
+  prod_pos fun _ hp => (Nat.prime_of_mem_primeFactors (mem_filter.mp hp).1).pos
+
+----------------------------------------------------------------
+/-- The logarithm of an integer product of primes. -/
+private theorem log_primes (s : Finset ℕ) (hs : ∀ p ∈ s, p.Prime) :
+    log ((∏ p ∈ s, p : ℕ) : ℝ) = ∑ p ∈ s, log p := by
+  rw [Nat.cast_prod]
+  exact log_prod fun p hp => (Nat.cast_pos.mpr (hs p hp).pos).ne'
+
+----------------------------------------------------------------
+/-- A simple prime contributes seven through the radical and four through S. -/
+theorem cost_products (n : ℕ) :
+    cost n = 7 * log ((radical n : ℕ) : ℝ) + 4 * log (simplePart n) := by
+  -- Fix: specify the natural radical before coercing to ℝ. The radical in a field is trivial.
+  rw [cost, Nat.radical_eq_prod_primeFactors, simplePart,
+    log_primes _ (fun _ hp => Nat.prime_of_mem_primeFactors hp),
+    log_primes _ (fun _ hp => Nat.prime_of_mem_primeFactors (mem_filter.mp hp).1),
+    mul_sum, mul_sum, sum_filter, ← sum_add_distrib]
+  apply sum_congr rfl
+  intro p _
+  by_cases he : n.factorization p = 1 <;> simp [weight, he]
+  ring
+
+----------------------------------------------------------------
+/-- The literal product inequality (T) for one admissible trace. -/
+def ProductBound (k : ℕ) : Prop :=
+  (A k : ℝ) ^ 7 ≤ exp 90 * (k : ℝ) ^ 10 * 3 ^ 21 *
+    ((radical (A k) : ℕ) : ℝ) ^ 14 * (simplePart (A k) : ℝ) ^ 8
+
+----------------------------------------------------------------
+/-- The global product inequality keeps the exact original trace conditions. -/
+def ProductCriterion : Prop :=
+  ∀ k : ℕ, 2 ^ 36 ≤ k → ¬4 ∣ k → 5 ≤ (disc k).factorization 3 → ProductBound k
+
+----------------------------------------------------------------
+/-- Taking logs introduces no loss, including the constant 90 and the power of three. -/
+theorem product_iff_log (hk : 2 < k) (hd : ¬4 ∣ k) :
+    ProductBound k ↔
+      7 * log (A k) - 2 * cost (A k) - 21 * log 3 ≤ 10 * log k + 90 := by
+  have hk₀ : 0 < k := by omega
+  have ha := A_pos hk hd
+  have hr := Nat.radical_pos (A k)
+  have hs := simplePart_pos (A k)
+  rw [ProductBound, ← log_le_log_iff (by positivity) (by positivity),
+    log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity),
+    log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity),
+    log_pow, log_exp, log_pow, log_pow, log_pow, log_pow, cost_products]
+  simp only [Nat.cast_ofNat]
+  constructor <;> intro h <;> linarith only [h]
+
+----------------------------------------------------------------
+/-- Pass between the logarithmic and product versions of (T) at every trace. -/
+theorem product_iff_arithmetic : ProductCriterion ↔ ArithmeticCriterion := by
+  constructor
+  · intro h k hk hd h₃
+    exact (product_iff_log (by omega : 2 < k) hd).mp (h k hk hd h₃)
+  · intro h k hk hd h₃
+    exact (product_iff_log (by omega : 2 < k) hd).mpr (h k hk hd h₃)
+
+----------------------------------------------------------------
+/-- This direction needs no hypothesis about normalized jets. -/
+theorem product_of_height (H : Height) : ProductCriterion :=
+  product_iff_arithmetic.mpr (arithmetic_of_height H)
+
+----------------------------------------------------------------
+/-- This is (T) with both integer products spelled out. -/
+theorem height_iff_product (hj : NormalizedJets) : Height ↔ ProductCriterion :=
+  (height_iff_arithmetic hj).trans product_iff_arithmetic.symm
 
 end Brocard.Draft.ConditionalHeight.Traces

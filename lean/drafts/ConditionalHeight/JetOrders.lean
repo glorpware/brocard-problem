@@ -7,7 +7,7 @@ Claim E8.13. For a trace root, the derivative of its difference from a sign
 has valuation at least m minus half the discriminant exponent, minus one
 if p does not divide m. In the latter case a normalized jet attains equality.
 
-Uncompiled draft of (12)–(14) in docs/research/height-traces.md.
+See (12)–(14) in docs/research/height-traces.md.
 Here the integer inputs are positive naturals, including both neighbors of the trace.
 The proof of (12) multiplies through by p, so it also works at m = 0.
 -/

@@ -4,6 +4,12 @@
 
 The index gives each claim’s current evidence level. Linked handoffs describe the checks available when their authors wrote them.
 
+**Exact classification in an isolated Lean build.** [E8.21](research/height-verification.md)
+uses the [quadratic height argument](research/conditional-height.md) and
+[a port of the cyclic estimate](research/height-sources.md) from OpenAI Math.
+Lean 4.36.0 checked both the pairs and the original set of indices.
+The gaps in individual methods below describe what those methods alone establish.
+
 [Counting and exclusion](#counting-and-exclusion) · [Pell equations and cubic restrictions](#pell-equations-and-cubic-restrictions) · [Approximation and clusters](#approximation-and-clusters) · [Factorizations and prime witnesses](#factorizations-and-prime-witnesses) · [Squares near the root](#squares-near-the-root) · [Nearby powers and products](#nearby-powers-and-products) · [Square cofactors and coupled squares](#square-cofactors-and-coupled-squares) · [Factor assignments and root certificates](#factor-assignments-and-root-certificates) · [Shifts and factorial gaps](#shifts-and-factorial-gaps) · [Searches and spacing](#searches-and-spacing) · [Pell indices and odd powers](#pell-indices-and-odd-powers) · [Classification and conditional bounds](#classification-and-conditional-bounds) · [Other models and evidence limits](#other-models-and-evidence-limits)
 
 ## Six-branch integration · 15 December 2026
@@ -271,7 +277,8 @@ classification or the verified search interval.
   abc. V4's recursive Eisenstein sieve excludes the remaining signed cubic cases
   through $10000$, allowing arbitrary common divisors: only $2!=1^3+1^3$, with no
   positive difference. The finite computations share mathematical reductions, the
-  newer ones awaiting independent review. Brocard itself remains open.
+  newer ones awaiting independent review. These shift and power results alone do
+  not settle the Brocard classification.
   [Research overview](../branches/V-connections.md) ·
   [Final handoff](../docs/research/V-final-handoff.md) ·
   [Replayed data](../docs/data/v-followup-results.json)

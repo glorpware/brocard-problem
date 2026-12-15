@@ -7,10 +7,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1263 |
+| derived | 1265 |
 | computed | 253 |
 | heuristic | 748 |
-| conjecture | 21 |
+| conjecture | 20 |
 | refuted | 6 |
 | blocked | 21 |
 
@@ -1641,7 +1641,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E7.61**](branches/E-class-character-twist.md) The proposed exponent obstruction fails (`derived`)
     - [**E7.62**](branches/E-class-character-twist.md) What a principal ideal test would measure (`derived`)
   - [**E8**](branches/E8-conditional-height.md) Classification from a quadratic height inequality (`derived`)
-    - [**E8.1**](branches/E8-conditional-height.md) H, the quadratic unit height input (`conjecture`)
+    - [**E8.1**](branches/E8-conditional-height.md) H, the quadratic unit height input (`derived`)
     - [**E8.2**](branches/E8-conditional-height.md) Cyclic global inequality implies H (`derived`)
     - [**E8.3**](branches/E8-conditional-height.md) Printed two-layer estimate implies H (`derived`)
     - [**E8.4**](branches/E8-conditional-height.md) Local tests on consecutive factors (`derived`)
@@ -1661,6 +1661,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E8.18**](branches/E8-conditional-height.md) Ordinary abc leaves finitely many exceptional traces (`derived`)
     - [**E8.19**](branches/E8-conditional-height.md) A normalized jet by finite extensions (`derived`)
     - [**E8.20**](branches/E8-conditional-height.md) Exact local assignments and the arithmetic equivalent of H (`derived`)
+    - [**E8.21**](branches/E8-conditional-height.md) Exact Brocard classification from the cyclic estimate (`derived`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)

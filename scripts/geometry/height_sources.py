@@ -1,6 +1,7 @@
-"""Inspect the pinned source files for the proposed proof of E8.1.
+"""Inspect the pinned source files and isolated Lean 4.36.0 port for E8.1.
 
 Run with the lean directory of openai/math at d8a83e95f278.
+Pass --verify-port with the directory containing the adapted OAI tree.
 Reads text and optionally Git trees. Does not invoke Lean or contact a server.
 """
 
@@ -46,6 +47,8 @@ REVIEW = re.compile(
     r"opaque|partial +def)\b"
 )
 SOURCE_DIGEST = "c759f6a941ddad461189dea51eeb7c0ad20e9c3ea792967cacfa5bcf736a8805"
+# Only the 798 OAI modules in the verification copy. Excludes the five metadata files.
+PORT_DIGEST = "d7fccc7d95a212ec07445211275d62d6e1f420749b6ccbd6a5697e2833dbf3e4"
 
 
 # --- Source graph --- #
@@ -166,12 +169,54 @@ def verify_paths(git_dir: Path, graph: Sources) -> None:
 
 
 ################################################################
+def oai_dependencies(graph: Sources, module: str) -> tuple[str, ...]:
+    """Keep the order and multiplicity of imports within the source tree."""
+    return tuple(name for name in graph.edges[module] if name.startswith("OAI."))
+
+
+################################################################
+def verify_port(original: Sources, port: Sources, expected: str) -> None:
+    """Require the same OAI graph, the pristine interface and exact port bytes."""
+    if original.edges.keys() != port.edges.keys():
+        raise ValueError("changed OAI module set")
+    for module in original.edges:
+        if oai_dependencies(original, module) != oai_dependencies(port, module):
+            raise ValueError(f"changed OAI dependencies in {module}")
+    for module in reachable(original, INTERFACE):
+        path = module_path(module)
+        if original.hashes[path] != port.hashes[path]:
+            raise ValueError(f"changed interface in {module}")
+    digest = fingerprint(port.hashes)
+    if digest != expected:
+        raise ValueError(f"port mismatch, observed SHA-256 {digest}")
+
+
+################################################################
+def report_port(root: Path, original: Sources) -> None:
+    """Report the verified overlay separately from the original release."""
+    port = source_graph(root, ROOTS)
+    verify_port(original, port, PORT_DIGEST)
+    changes = sum(original.hashes[p] != h for p, h in port.hashes.items())
+    print("Port SHA-256", PORT_DIGEST)
+    print("Changed OAI modules", changes, "of", len(port.edges))
+    print(
+        "Additional direct external imports",
+        sorted(port.references - original.references),
+    )
+    print(
+        "Removed direct external imports", sorted(original.references - port.references)
+    )
+
+
+################################################################
 def main() -> None:
     """Check the pinned input and report the distinct layers and review lines."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--mathlib-git", type=Path)
-    parser.add_argument("--list", action="store_true", help="only print OAI paths")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true", help="only print OAI paths")
+    mode.add_argument("--verify-port", type=Path, metavar="STAGE")
     args = parser.parse_args()
     graph = source_graph(args.root, ROOTS)
     digest = source_fingerprint(args.root, graph)
@@ -193,6 +238,8 @@ def main() -> None:
     print("Text matches for manual review including comments")
     for module, number, line in graph.hits:
         print(module, number, line)
+    if args.verify_port is not None:
+        report_port(args.verify_port, graph)
     print("No Lean elaboration or axiom checks.")
 
 

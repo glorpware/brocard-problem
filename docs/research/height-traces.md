@@ -36,6 +36,15 @@ prime, with no relation between primes. The [finite-extension construction](heig
 proves J₁, so **H is equivalent to (T)**. The [local source](#a-local-source-for-normalized-jets)
 below provides an alternative way to obtain the same hypothesis.
 
+[TraceCriterion.lean](../../lean/drafts/ConditionalHeight/TraceCriterion.lean)
+checks the equivalence between the logarithmic and product forms. It
+takes the radical in the natural numbers before casting it to the reals.
+The cost is $7\log R+4\log S$ because a prime of exponent one receives
+both contributions. Multiplying the height inequality by 30 gives
+$7\log A-14\log R-8\log S-21\log3\le10\log k+90$ exactly.
+[Applying the proof of H](height-verification.md) therefore gives (T)
+for every admissible trace, independently of J₁.
+
 In particular a single counterexample to (T) would refute H even without
 J₁. In the Brocard family, $k=4a+2$ gives $\Delta=16a(a+1)$.
 For $N=a(a+1)$ one has $m_2=v_2(N)+2$. Thus $A=N$ for odd $v_2(N)$
@@ -224,6 +233,8 @@ The second component of the image of the natural number $p$ is zero.
 Consequently the second component at $[p]$ is 1. By
 [the definition of $D$ on integral inputs and its error bounds](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets/FontaineDual.lean#L178-L235),
 restricting $D$ to the integral algebraic elements gives a jet in H and
-$Dp=1$. This supplies J₁ if those local results are accepted. The
+$Dp=1$. This supplies J₁. The
 normalization also appears in [B, §4.3, p. 17](conditional-height-sources.md#sources).
-The external proof and this application have not been checked locally in Lean.
+The [local application](../../lean/drafts/ConditionalHeight/Normalized.lean)
+compiled with the eleven reachable OAI modules under the same
+[4.36.0 pins](height-verification.md#reproduction).

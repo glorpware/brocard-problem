@@ -27,6 +27,44 @@ def write(root: Path, path: str, text: str) -> None:
 
 
 ################################################################
+def local_imports(entry: str) -> set[str]:
+    """Follow every local import, stopping at upstream package boundaries."""
+    pending = [f"drafts.ConditionalHeight.{entry}"]
+    seen: set[str] = set()
+    while pending:
+        module = pending.pop()
+        if module in seen:
+            continue
+        seen.add(module)
+        if module.startswith(("OAI.", "Mathlib.", "Lean.")) or module == "Mathlib":
+            continue
+        path = ROOT / "lean" / AUDIT["module_path"](module)
+        pending.extend(AUDIT["imports"](path.read_text(encoding="utf8")))
+    return seen
+
+
+################################################################
+def test_proof_boundaries() -> None:
+    """Keep the conditional proof independent and distinguish G from its proof."""
+    conditional = local_imports("Classification")
+    cyclic = local_imports("Cyclic")
+    witness = local_imports("SourceClassification")
+    jets = local_imports("Normalized")
+    assert not any(m.startswith("OAI.") for m in conditional)
+    assert {m for m in cyclic if m.startswith("OAI.")} == set(AUDIT["INTERFACE"])
+    assert not any(m.startswith("Brocard.") for m in cyclic)
+    assert conditional | cyclic <= witness
+    assert {m for m in witness if m.startswith("OAI.")} == set(AUDIT["ROOTS"]) | set(
+        AUDIT["INTERFACE"]
+    )
+    assert {m for m in jets if m.startswith("OAI.")} == set(AUDIT["JET_ROOTS"])
+    assert "Brocard.Geometry.AbcFiniteness" in local_imports("AbcTrace")
+    assert not any(m.startswith("Brocard.Geometry.") for m in witness)
+    assert "drafts.ConditionalHeight.Normalized" not in witness
+    assert "Brocard.Problem.CertifiedSieve" in conditional
+
+
+################################################################
 def test_interface_and_witness_imports() -> None:
     """The audited interfaces are the exact direct external imports of each draft."""
     for name, group in [
@@ -133,3 +171,39 @@ def test_mathlib_path_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     with pytest.raises(ValueError, match="missing"):
         AUDIT["verify_paths"](tmp_path, graph)
     assert tuple(seen) == AUDIT["MATHLIB"]
+
+
+# --- Isolated compatibility changes --- #
+################################################################
+def test_port_boundaries(tmp_path: Path) -> None:
+    """A matching digest alone cannot authorize a new input or changed interface."""
+    first, second = AUDIT["INTERFACE"]
+    top = AUDIT["ROOTS"][0]
+    top_path = AUDIT["module_path"](top)
+    child = "OAI.Helper"
+    entry = f"import {first}\nimport {second}\nimport {child}\n"
+    write(tmp_path, top_path, entry)
+    write(tmp_path, AUDIT["module_path"](first), "import OAI.Base\n")
+    write(tmp_path, AUDIT["module_path"](second), "module\n")
+    write(tmp_path, "OAI/Base.lean", "module\n")
+    write(tmp_path, "OAI/Helper.lean", "import Mathlib.Original\n")
+
+    graph = AUDIT["source_graph"]
+    original = graph(tmp_path, [top])
+    write(tmp_path, "OAI/Helper.lean", "import Mathlib.Added\n")
+    port = graph(tmp_path, [top])
+    digest = AUDIT["fingerprint"](port.hashes)
+    AUDIT["verify_port"](original, port, digest)
+    with pytest.raises(ValueError, match="port mismatch"):
+        AUDIT["verify_port"](original, original, digest)
+    write(tmp_path, top_path, entry.replace(f"import {child}\n", ""))
+    with pytest.raises(ValueError, match="module set"):
+        AUDIT["verify_port"](original, graph(tmp_path, [top]), digest)
+    write(tmp_path, top_path, entry + f"import {child}\n")
+    with pytest.raises(ValueError, match="dependencies"):
+        AUDIT["verify_port"](original, graph(tmp_path, [top]), digest)
+    write(tmp_path, top_path, entry)
+    write(tmp_path, "OAI/Base.lean", "module\r\n")
+    changed = graph(tmp_path, [top])
+    with pytest.raises(ValueError, match=r"changed interface in OAI\.Base"):
+        AUDIT["verify_port"](original, changed, AUDIT["fingerprint"](changed.hashes))

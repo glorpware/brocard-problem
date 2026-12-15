@@ -7,7 +7,7 @@ Claim E8.11. Negation exchanges the two tests. The short and long flags give
 at least the required gain on average, including the separate losses at 3
 and at primes of exponent one.
 
-Uncompiled draft of the common sign argument from §1 of the source comparison.
+The common sign argument from §1 of the source comparison.
 -/
 
 set_option autoImplicit false

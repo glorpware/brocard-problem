@@ -6,7 +6,7 @@ import drafts.ConditionalHeight.Height
 Claim E8.4. For any positive integer a, every local root of the quadratic of trace
 4a + 2 passes the tests of H with the exponents of a(a + 1).
 
-Uncompiled draft of the local lemma in §2. All scale identities use real exponents.
+The local lemma in §2. All scale identities use real exponents.
 The bounds include the prime 2 and exponents equal to 1.
 -/
 

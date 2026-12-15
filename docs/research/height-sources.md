@@ -1,11 +1,12 @@
-# What a Lean check of the height inequality would have to establish
+# The Lean proof of the height inequality
 
 [H](conditional-height.md#1-the-height-input) is the full quadratic-unit
 inequality. The [conditional proof](conditional-height.md) uses **H alone**.
 The [source comparison](conditional-height-sources.md) proves the implications
 from two inputs G and C. This audit separates the proof of the implication
-G → H, the proposed proof of G and the application to Brocard. **All
-the Lean drafts linked here are uncompiled.** The names below refer
+G → H, the proof of G and the application to Brocard. [All three
+checked on Lean 4.36.0](height-verification.md) with the
+[compatibility patch](../../lean/patches/README.md). The names below refer
 to [OpenAI Math Release, December 14, 2026](conditional-height-sources.md#sources),
 commit `d8a83e95f2784780115951f4e26343f0de305676`.
 
@@ -20,6 +21,12 @@ commit `d8a83e95f2784780115951f4e26343f0de305676`.
 | All primes and both roots | `∀ p [Fact p.Prime]`, then `∀ z` satisfying $z^2+1=kz$ | The quadratic has roots in each algebraic closure. Both are units, including at 2. |
 | At exponent zero test $z$. Otherwise choose a sign per root before testing every jet | `LocalTest` contains `∃ ε` outside `J`, whose last field is `∀ j` | The jet never influences the choice of sign. There is no global sign across places or roots. |
 | Weighted sum with the exception at 3 | `gain` summed over `N.primeFactors` | At zero the gain vanishes. For $p\ne3$ the numerator $30g$ at exponent one is $7-22=-15$, at exponent two it is zero. At 3 it is $7e-14-21$ for $e\ge5$. Exponents 1 through 4 there cannot occur. |
+
+The [Lean audit](../../lean/AuditHeight.lean) checks that the formula with
+a freely chosen finitely supported exponent function on primes is equivalent
+to `Height`. It repeats the tests with `J` and the piecewise gains from (H).
+It uses [Mathlib's equivalence](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Factorization/Defs.lean#L299-L307)
+between those assignments and positive integers.
 
 The tests are consistent. The [consecutive-product lemma](conditional-height.md#local-lemma)
 gives infinitely many inputs, for example $a=3^j$ with $j\ge23$,
@@ -38,9 +45,9 @@ The four files giving this interface are `Cyclic/Global`,
 [`Cyclic/Local`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Local.lean#L14-L55),
 [`Cyclic/Cover`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Cover.lean#L12-L44) and
 [`Jets`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Jets.lean#L14-L36). The table follows the order of
-the draft. See [the complete estimates](conditional-height-sources.md#2-the-cyclic-source-statement-implies-h).
+the Lean file. See [the complete estimates](conditional-height-sources.md#2-the-cyclic-source-statement-implies-h).
 
-| Draft step | Obligation checked |
+| Adapter step | Obligation checked |
 | --- | --- |
 | `restrictJet` and `bound` | The source controls the additive error by the maximum input norm, hence by one on integral inputs. Its product estimate agrees. Every **source** jet thus supplies an H jet. Universal quantification in H gives the required source bound. The reverse extension is unnecessary. |
 | `inactive_gain` | A unit has exact valuation zero. The loss and gain can be zero because $p\ne3$. |
@@ -60,7 +67,7 @@ then applies the very same `pairs_of_height` and `conjecture_of_height`
 as the [conditional classification](../../lean/drafts/ConditionalHeight/Classification.lean).
 The project definition `Brocard.Conjecture` stays unchanged.
 
-## The proposed witness for G
+## The witness for G
 
 The useful result in the Beal work occurs **before** the signature
 analysis. [`Main.lean`, lines 7–9 and 36](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Main.lean#L6-L44)
@@ -98,10 +105,11 @@ global_of_spectral @Spectral.inequality localBridge
    supplies the other bound. [`SpectralBound.bound`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/SpectralBound/GlobalEstimate.lean#L99-L117)
    takes those inputs and the prime estimate to finish by a limit.
 
-Thus there is a specific candidate term with no further visible
-hypothesis at its application site. Neither the final Beal assertion,
-ordinary abc nor the announced number field conjectures enter that type.
-This inspection does not validate every internal argument.
+This produces a closed term of the required type. The final Beal
+assertion, ordinary abc and the announced number field conjectures do
+not enter the proof. The inspection above explains the construction.
+The [axiom checks](height-verification.md#module-and-axiom-checks) test
+the compiled dependencies, including the instances selected by Lean.
 
 ## Reproducing the source inventory
 
@@ -155,7 +163,7 @@ declaration or certify kernel dependencies. The upstream
 names `BealConjecture.beal_conjecture`, with `propext`, `Quot.sound`
 and `Classical.choice` permitted. It does not audit the Brocard proof.
 
-## Compatibility and remaining checks
+## Compatibility and the isolated build
 
 | Source | Lean | Mathlib |
 | --- | --- | --- |
@@ -175,36 +183,33 @@ in `AbcFiniteness` also uses the new name `primorial_le_four_pow`.
 These changes preserve the existing abc statement for the separate
 [finite-exception argument](height-range.md#how-much-an-abc-bound-would-supply).
 Neither file enters the conditional classification or its cyclic witness.
-Paths and names cannot settle implicit arguments, typeclass search,
-rewriting, tactics or changes to Lean itself. The available 4.36.0
-toolchain lacks matching built project dependencies here. The existing
-main build directory is for 4.24.0. The upstream toolchain is absent.
+Seven other files under `lean/Brocard` still use `primorial_le_4_pow`.
+That name is absent from the pinned Mathlib sources. Those files lie
+outside this build. A check of the entire default library on 4.36.0
+would also need to address those references.
+
 The upstream [Lake file](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/lakefile.lean#L210-L335) declares
-35 package requirements and includes compatibility patching. It was
-read as text. No package update, patches or toolchain changes were made.
+35 package requirements and includes compatibility patching. The isolated
+build used the Brocard toolchain and its nine pinned packages. It did not
+run the upstream package configuration. We made a separate
+[4.36.0 port](../../lean/patches/README.md) of the reachable subset.
+All four files for the interface of G and the three proof entry points
+are byte-identical to the original. The patch changes 43 transitive
+dependencies, including types involving completion and multilinear maps.
+Five added Mathlib imports bring the number of distinct direct Mathlib
+imports to 328. The OAI edges are unchanged.
 
-For an isolated check, keep the project pins. Build the following
-stages separately and inspect the axioms of each named conclusion.
-The optional stages should import the exact source subset above
-without adding it to the default Brocard library.
+The [reproduction guide](height-verification.md#reproduction) checks the
+original and adapted trees with `--verify-port` and builds the proofs in
+stages. The application of the adapted proof term establishes the original
+Brocard definition of H without changing the project pins or making OAI a
+default dependency. This run tests the port on 4.36.0. A verbatim build in
+OpenAI's own 4.34.1 environment is outside its scope.
 
-1. Check `conjecture_of_height`, its dependencies and the pair
-   classification with the premise `Height` visible. Check the
-   local arithmetic reduction separately.
-2. Add the four interface files and check `height_of_cyclic` with
-   its argument `G`. This leaves the proof of G outstanding.
-3. Check `source_global` and `height_from_source` with the proof
-   imports. Then check `pairs_from_source` and
-   `conjecture_from_source` in that same environment, allowing only
-   the three standard axioms. If an upstream-version check succeeds
-   first it still needs repeating under the project pins.
-4. Independently, [`normalized_from_source`](../../lean/drafts/ConditionalHeight/Normalized.lean)
-   only serves the reverse direction of the [arithmetic criterion](height-traces.md).
-   The source witness for H does not invoke that reduction.
-
-The first missing **local verification** of the proposed witness is
-elaboration of these inputs together. No build or axiom inspection was
-authorized in this pass. [E8.1](../../ai/E8.1.md) remains a hypothesis.
+The separate [normalized jet](../../lean/drafts/ConditionalHeight/Normalized.lean)
+serves the reverse direction of the [arithmetic criterion](height-traces.md)
+and the characterization of local assignments. The proof of H takes a direct
+route through G.
 
 ## The printed check
 
@@ -232,4 +237,4 @@ Both arguments draw on spectral estimates. Their agreement is a check
 on the deductions, with no independent verification of the shared theory.
 
 This audit and the accompanying work are AI-authored and AI-reviewed.
-No human verification or successful Lean run is claimed here.
+No human verification is recorded.

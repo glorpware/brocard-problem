@@ -7,7 +7,7 @@ import drafts.ConditionalHeight.LogBounds
 Claim E8.7. For n at least 100000, the logarithm of n!/4 exceeds the factorial
 majorant by more than 72 + 109n/4320.
 
-Uncompiled draft of §4. The proof uses the tangent bound for log twice at each
+See §4. The proof uses the tangent bound for log twice at each
 integer step. This avoids integrating a floor function. Decimals are exact rationals.
 -/
 

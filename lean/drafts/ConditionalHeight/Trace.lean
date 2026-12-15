@@ -7,7 +7,7 @@ import drafts.ConditionalHeight.LogBounds
 Claim E8.5. Assume H. If N = a(a + 1) is at least 2^72 and divisible by 3^5,
 then log N is at most the weighted prime cost of N plus 72.
 
-Uncompiled draft of (2). The single correction at 3 is retained before rounding.
+Inequality (2). The single correction at 3 is retained before rounding.
 -/
 
 set_option autoImplicit false

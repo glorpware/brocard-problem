@@ -121,9 +121,9 @@ or convergence of a sequence of derivatives is required. $\square$
 ## Consequence for H
 
 Combine this result with the [trace argument](height-traces.md).
-It gives **H if and only if (T)** in ordinary mathematics. The universal
-inequality (T) itself still has to be established. The existence proof
-here only discharges the jet premise of the reverse implication.
+It gives **H if and only if (T)** in ordinary mathematics. This existence
+proof supplies the jet needed for the reverse implication. The
+[separate Lean proof of H](height-verification.md) implies (T) directly.
 The [alternative construction](height-traces.md#a-local-source-for-normalized-jets)
 uses OpenAI's local Fontaine data.
 
@@ -158,5 +158,8 @@ Andrew V. Sutherland, 2025, *18.785 Number Theory I*, MIT lecture notes.
   Eisenstein description, then the inclusion of fields from proximity
   to a separable element. The operator construction is our argument.
 
-This is an AI-authored proof. A local Lean check of this construction
-remains outstanding.
+This is an AI-authored proof. The [Lean file](../../lean/drafts/ConditionalHeight/JetTower.lean)
+checks the scaling and gluing from the stated tower assumptions.
+The construction of the finite levels and their comparison remain written
+arguments. The [other route](height-traces.md#a-local-source-for-normalized-jets)
+uses local Fontaine data and supplies J₁ in Lean without those assumptions.

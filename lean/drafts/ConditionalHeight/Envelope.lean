@@ -7,7 +7,7 @@ Claim E8.15. Assume a normalized jet exists at each prime. A passing
 assignment excludes multiples of four and has gain at most that of A(k)
 at every prime, even where a simple factor contributes a negative gain.
 
-Uncompiled draft. The normalized jet is used only for necessity.
+The normalized jet is used only for necessity.
 The choice of sign in a passing test need not be the preferred one.
 -/
 
@@ -154,7 +154,7 @@ theorem exponent_limit (hj : NormalizedJets) (hk : 2 < k) (ht : Tests k N) (hp :
   by_cases h₂ : p = 2
   · subst p
     exact two_limit hj hk ht
-  letI : Fact p.Prime := ⟨hp⟩
+  let _ : Fact p.Prime := ⟨hp⟩
   rw [A_odd hk (admissible hj hk ht) h₂, odd_high hk hp h₂]
   constructor
   · have := side hk ht p

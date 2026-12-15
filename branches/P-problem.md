@@ -8,11 +8,18 @@ The question is due to Brocard (1876, 1885) and Ramanujan (1913).
 
 ### P The Brocard–Ramanujan conjecture
 
-Status: conjecture. Under the project’s abc assumption, E1.1 proves finiteness. The exact classification remains open under that assumption. Unconditional finiteness also remains open. [Abc hypothesis and proof](E-geometry.md#e11-brocard-finiteness-under-abc)
+The registry keeps P as the conjecture statement. In a [separate Lean
+4.36.0 build](../docs/research/height-verification.md), [E8.21](E8-conditional-height.md#e821-the-final-classification)
+proves the classification using the cyclic estimate from the OpenAI Math
+release. This proof has no abc hypothesis. [E1.1](E-geometry.md#e11-brocard-finiteness-under-abc)
+gives a different finiteness argument under ordinary abc.
 
 Plain statement: n! + 1 is a square exactly when n is 4, 5 or 7.
 
-Proof idea: none. The Lean file only states the conjecture; it proves nothing about it.
+Proof idea: [E8](E8-conditional-height.md#e8-the-classification) reduces
+the problem to the height bound H with a factorial estimate and P4.
+[E8.1](E8-conditional-height.md#e81-the-height-input) supplies H.
+The file registered here only gives the target definition.
 
 Lean: `Brocard.Conjecture`, the same statement as `Erdos398.erdos_398` in Google
 DeepMind's Formal Conjectures.

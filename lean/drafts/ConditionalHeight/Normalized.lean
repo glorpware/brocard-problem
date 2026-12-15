@@ -8,7 +8,7 @@ import OAI.NumberTheory.Beal.Jets.FontaineDual
 Claim E8.14. The local Fontaine construction supplies a jet taking the
 value one at p for each prime p.
 
-Uncompiled external-source draft. Compare FontaineBase, FontaineDual and
+For the 4.36.0 port in lean/patches/README.md, compare FontaineBase, FontaineDual and
 FontaineWitt in openai/math at d8a83e95f2784780115951f4e26343f0de305676.
 This local witness is independent of the cyclic height proof.
 -/
@@ -49,19 +49,28 @@ theorem coefficient_at_prime {p : Nat.Primes} (F : Fontaine p) :
   exact h
 
 ----------------------------------------------------------------
+/-- The coefficient at p is exactly one, a stronger statement than the norm required. -/
+theorem exists_jet_from_source (p : ℕ) [hp : Fact p.Prime] : ∃ j : Jet p, j.D p = 1 := by
+  let q : Nat.Primes := ⟨p, hp.out⟩
+  obtain ⟨F⟩ := nonempty_fontaine q
+  exact ⟨coefficientJet F, coefficient_at_prime F⟩
+
+----------------------------------------------------------------
 /-- The source supplies the extra existence statement used in the converse to (T). -/
 theorem normalized_from_source : NormalizedJets := by
   intro p hp
-  let q : Nat.Primes := ⟨p, hp.out⟩
-  obtain ⟨F⟩ := nonempty_fontaine q
-  refine ⟨coefficientJet F, ?_⟩
-  change ‖(coefficientJet F).D q.val‖ = 1
-  rw [coefficient_at_prime, norm_one]
+  obtain ⟨j, hj⟩ := exists_jet_from_source p
+  exact ⟨j, by rw [hj, norm_one]⟩
 
 ----------------------------------------------------------------
 /-- The optional source witness discharges only the normalized jet premise of E8.15. -/
 theorem height_iff_arithmetic_from_source : Height ↔ ArithmeticCriterion :=
   height_iff_arithmetic normalized_from_source
+
+----------------------------------------------------------------
+/-- Eliminate the normalized-jet premise from the exact product version of (T). -/
+theorem height_iff_product_from_source : Height ↔ ProductCriterion :=
+  height_iff_product normalized_from_source
 
 ----------------------------------------------------------------
 /-- The same source also supplies the normalized jet for the exact assignment test. -/

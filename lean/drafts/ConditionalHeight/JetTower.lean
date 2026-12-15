@@ -6,7 +6,7 @@ import drafts.ConditionalHeight.JetOrders
 Claim E8.19. A compatible sequence of finite-extension estimates
 supplies a jet with value one at the prime.
 
-Partial uncompiled draft of docs/research/height-jets.md. The input states the
+Partial formalization of docs/research/height-jets.md. The input states the
 finite-level rules and (18) for neighboring levels. The construction of these
 data from local fields is still a written proof. Normalized.lean provides a
 separate route using the upstream library.
@@ -160,7 +160,9 @@ private theorem product (x y : PadicAlgCl p) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ 
   let n := max (T.level (x * y)) (max (T.level x) (T.level y))
   have hx' : T.level x ≤ n := by unfold n; omega
   have hy' : T.level y ≤ n := by unfold n; omega
-  have hz : ‖x * y‖ ≤ 1 := by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy
+  have hz : ‖x * y‖ ≤ 1 := by
+    rw [norm_mul]
+    exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hy
   have h₀ := T.scale_error n (T.mul n x y hx hy hx' hy')
   have ha := scalar_le (le_refl ‖y‖) (T.compare x hx hx')
   have hb := scalar_le (le_refl ‖x‖) (T.compare y hy hy')

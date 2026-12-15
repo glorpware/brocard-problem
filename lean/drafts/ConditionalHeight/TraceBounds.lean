@@ -6,7 +6,7 @@ import drafts.ConditionalHeight.Trace
 Claim E8.12. H holds through trace 2^53. It also holds at every trace
 when the only prime in the support is three.
 
-Uncompiled draft. Only the value part of the local tests enters the proof.
+Only the value part of the local tests enters the proof.
 No global inequality or normalized jet is assumed.
 -/
 
@@ -84,7 +84,7 @@ theorem side (hk : 2 < k) (ht : Tests k N) (q : ℕ) :
     N.factorization q ≤ (k - 2).factorization q ∨
     N.factorization q ≤ (k + 2).factorization q := by
   by_cases hp : q.Prime
-  · letI : Fact q.Prime := ⟨hp⟩
+  · let _ : Fact q.Prime := ⟨hp⟩
     by_cases he : N.factorization q = 0
     · exact Or.inl (by omega)
     obtain ⟨z, hz⟩ := local_root k q

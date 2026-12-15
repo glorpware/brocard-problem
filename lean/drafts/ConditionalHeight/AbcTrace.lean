@@ -7,7 +7,7 @@ import Brocard.Geometry.AbcFiniteness
 Claim E8.18. Under ordinary integer abc, at most finitely many traces
 can violate H, uniformly over every exponent assignment.
 
-Uncompiled draft. The numerical inequality (17) is in terms of an
+The numerical inequality (17) is in terms of an
 unspecified witness for abc at exponent 3/2. The cyclic route imports
 neither this file nor any abc hypothesis.
 -/
@@ -123,6 +123,11 @@ private theorem trace_log (hK : HalfBound K) (hk : 2 < k) :
     show (4 : ℝ) = 2 ^ 2 by norm_num, log_pow, Nat.cast_ofNat] at hl
   linarith
 
+-- --- Combining the two large-power bounds --- --
+
+-- Fix: elaborating the casts and comparisons of 2^129 and 2^338 exceeds the default depth.
+set_option maxRecDepth 4096
+
 ----------------------------------------------------------------
 /-- Any failing trace satisfies (17), quantified over the supplied abc constant K. -/
 theorem abc_failure (hK : HalfBound K) (hk : 2 < k) (hn : 0 < N)
@@ -155,7 +160,8 @@ theorem finite_failing_traces (habc : Brocard.AbcBound) : {k : ℕ | Fails k}.Fi
   have h := abc_failure hK (by omega : 2 < k) hn h₃ ht hf
   have hk₁ : (1 : ℝ) ≤ k := by exact_mod_cast (by omega : 1 ≤ k)
   have hk₂ : (k : ℝ) ≤ (k : ℝ) ^ 2 := by nlinarith
-  have hc : (1 : ℝ) ≤ 2 ^ 338 * 3 ^ 63 := by norm_num
+  have hc : (1 : ℝ) ≤ 2 ^ 338 * 3 ^ 63 :=
+    one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num)) (one_le_pow₀ (by norm_num))
   have hl := hk₂.trans (le_mul_of_one_le_left (sq_nonneg _) hc)
   have : (k : ℝ) < B := (hl.trans_lt h).trans_le hB
   exact_mod_cast this
@@ -172,8 +178,10 @@ theorem height_of_small_constant (hK : HalfBound K) (hu : K ≤ 2 ^ 38) : Height
   have hk' : (2 : ℝ) ^ 53 ≤ k := by exact_mod_cast (by omega : 2 ^ 53 ≤ k)
   have hu' := pow_le_pow_left₀ hK.1.le hu 14
   have hl' := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) hk' 2)
-    (by norm_num : (0 : ℝ) ≤ 2 ^ 338 * 3 ^ 63)
+    (by positivity : (0 : ℝ) ≤ 2 ^ 338 * 3 ^ 63)
   have := (hl'.trans_lt h).trans_le hu'
+  -- Fix: norm_num leaves 2^338 unevaluated. Each half fits its exponent limit.
+  rw [show (338 : ℕ) = 169 + 169 by decide, pow_add] at this
   norm_num at this
 
 end Brocard.Draft.ConditionalHeight.Traces

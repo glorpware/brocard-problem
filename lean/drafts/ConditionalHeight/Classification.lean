@@ -7,7 +7,7 @@ import Brocard.Problem.CertifiedSieve
 Claim E8. Assuming H, the natural solutions of n! + 1 = m² are exactly
 (4, 5), (5, 11) and (7, 71).
 
-Uncompiled draft of §5. The last declaration concludes the exact imported
+See §5. The last declaration concludes the exact imported
 Formal Conjectures statement. Its only extra hypothesis is Height.
 -/
 

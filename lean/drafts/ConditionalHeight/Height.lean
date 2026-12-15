@@ -6,7 +6,7 @@ import Mathlib
 Claim E8.1. A quadratic unit of trace at least 2^36 that passes all the local tests
 has total weighted gain at most one third of the logarithm of its trace plus three.
 
-Uncompiled draft of the hypothesis H in §1 of docs/research/conditional-height.md.
+The hypothesis H in §1 of docs/research/conditional-height.md.
 The external height inequality is an explicit argument to the classification theorem.
 -/
 

@@ -4,21 +4,30 @@
 [Source comparison and bibliography](../docs/research/conditional-height-sources.md) ·
 [Source audit](../docs/research/height-sources.md) ·
 [Arithmetic criterion](../docs/research/height-traces.md) ·
-[Lean drafts](../lean/drafts/ConditionalHeight) ·
+[Lean files](../lean/drafts/ConditionalHeight) ·
+[Build and replay](../docs/research/height-verification.md) ·
 [Exact checks](../scripts/geometry/conditional_height.py)
 
-**Status.** The classification is a reviewed conditional deduction. The external assumption H is [E8.1](#e81-the-height-input). The project keeps [P](../ai/P.md) open. The classification uses neither ordinary abc nor the December announcement. The separate finite-exception statement E8.18 uses ordinary abc. All E8 Lean files are uncompiled drafts in `Brocard.Draft.ConditionalHeight`. Earlier checks of A1.1 and P4 used Lean 4.24.0. No human review is recorded.
+**Status.** E8 proves the implication from [H](#e81-the-height-input).
+[E8.21](#e821-the-final-classification) applies it to a proof of H. Lean
+checked both results in an [isolated 4.36.0 build](../docs/research/height-verification.md)
+including A1.1 and P4. Neither proof requires ordinary abc or the December
+announcement. The separate finite-exception statement E8.18 assumes abc.
+The optional files use `Brocard.Draft.ConditionalHeight` and leave
+the default registration of [P](../ai/P.md) unchanged. No human review is recorded.
 
 The dependency table separates the optional sources from the proof using H. The registry links A1.1 and P4 to P for its definitions. Neither assumes the classification. The local notation $N$ means a positive integer, $e_p=v_p(N)$ its prime exponents, and $W(N)=7\sum_{p\mid N}\log p+4\sum_{e_p=1}\log p$ the weighted prime cost.
 
 | Starting point | Consequence | Where to check |
 | --- | --- | --- |
+| OpenAI spectral inequality and local bridge | G | [Proof term](../docs/research/height-sources.md#the-witness-for-g) |
 | G, the cyclic source proposition | H via E8.2 | [Source comparison §2](../docs/research/conditional-height-sources.md#2-the-cyclic-source-statement-implies-h) |
 | C, the printed inequality and coefficient rules | H via E8.3 | [Source comparison §3](../docs/research/conditional-height-sources.md#3-the-printed-inequality-implies-h) |
 | H, E8.4, E8.10 | $\log N\le W(N)+72$ for the consecutive products in E8.5 | [Proof §2](../docs/research/conditional-height.md#2-from-a-trace-to-consecutive-factors) |
 | E8.6, E8.10 | Unconditional strict gap E8.7 for $N=n!/4$ | [Proof §§3–4](../docs/research/conditional-height.md#3-a-finite-factorial-inequality) |
 | E8.5, E8.7, A1.1 | No solution for $n\ge100\,000$ | E8.8 |
 | E8.8 and P4 | Classification under H | E8 |
+| E8.1 and E8 | Both exact classifications | E8.21 |
 | Local bounds and a normalized jet | H is equivalent to (T) | E8.13, E8.15, E8.19–20 |
 | Ordinary value tests | Proof through trace $2^{53}$, finite evidence through $2^{100}$ | E8.12, E8.16–17 |
 | Ordinary abc | At most finitely many failing traces | E8.18 |
@@ -37,19 +46,24 @@ Assuming H, the natural solutions of $n!+1=m^2$ are exactly $(4,5),(5,11)$ and $
 
 By E8.8 any solution has $n<100\,000$. [P4](../lean/Brocard/Problem/CertifiedSieve.lean#L189) classifies all pairs through that endpoint, including zero. It gives the reverse implication too. Taking the set of first coordinates recovers [the project conjecture](../lean/Brocard/Problem/Statement.lean).
 
-[Lean: Classification.lean](../lean/drafts/ConditionalHeight/Classification.lean) gives `pairs_of_height` and `conjecture_of_height`. The variants `pairs_of_consecutive_bound` and `conjecture_of_consecutive_bound` take just the intermediate inequality (2). The optional [SourceClassification.lean](../lean/drafts/ConditionalHeight/SourceClassification.lean) gives `pairs_from_source` and `conjecture_from_source` with an unverified external proof term.
+[Lean: Classification.lean](../lean/drafts/ConditionalHeight/Classification.lean) gives `pairs_of_height` and `conjecture_of_height`. The variants `pairs_of_consecutive_bound` and `conjecture_of_consecutive_bound` take just the intermediate inequality (2). See E8.21 for the application.
 
 ### E8.1 The height input
 
-**[Plain statement: E8.1](../ai/E8.1.md)** · Conjecture in this project
+**[Plain statement: E8.1](../ai/E8.1.md)** · Derived, checked in the isolated build
 
 A quadratic unit of trace at least $2^{36}$ that passes all the local tests has total weighted gain at most one third of the logarithm of its trace plus three.
 
-**[Hypothesis: §1](../docs/research/conditional-height.md#1-the-height-input)**
+**[Proof idea: the witness for G](../docs/research/height-sources.md#the-witness-for-g)**
 
-[The exact statement](../docs/research/conditional-height.md#1-the-height-input) quantifies over all prime exponents with finite support and $e_3\ge5$. At each root of $z^2+1=kz$ it tests a value and every allowed approximate derivative, called a jet. For $e_p>0$ one sign must work for all jets. No factorial occurs in the hypothesis. E8.2 and E8.3 give two conditional ways to supply it.
+[The exact statement](../docs/research/conditional-height.md#1-the-height-input) quantifies over all prime exponents with finite support and $e_3\ge5$. At each root of $z^2+1=kz$ it tests a value and every allowed approximate derivative, called a jet. For $e_p>0$ one sign must work for all jets. No factorial occurs in the hypothesis.
 
-[Lean: Height.lean](../lean/drafts/ConditionalHeight/Height.lean) defines `Height`, `LocalTest`, `Jet`, `J`, `gain` and `cost`. The exponents are encoded by the prime factorization of $N$. [Upstream.lean](../lean/drafts/ConditionalHeight/Upstream.lean) gives the proposed `source_global` and `height_from_source` separately. The [source inventory](../scripts/geometry/height_sources.py) traces the 798 upstream modules and [its tests](../tests/test_height_sources.py) cover changed inputs.
+The [spectral proof](../docs/research/height-sources.md#the-witness-for-g)
+combines a global estimate and a local bridge. It gives exactly G for
+the interface compiled unchanged from OpenAI Math. E8.2 then gives H,
+including the contribution at 3. E8.3 is a separate implication.
+
+[Lean: Height.lean](../lean/drafts/ConditionalHeight/Height.lean) defines `Height`, `LocalTest`, `Jet`, `J`, `gain` and `cost`. The exponents are encoded by the prime factorization of $N$. [Upstream.lean](../lean/drafts/ConditionalHeight/Upstream.lean) gives `source_global` and `height_from_source` separately. The [source inventory](../scripts/geometry/height_sources.py) traces the 798 upstream modules and [its tests](../tests/test_height_sources.py) cover changed inputs.
 
 ### E8.2 The cyclic statement
 
@@ -61,7 +75,7 @@ The cyclic global inequality with its local rules implies H.
 
 Take a root $t$ and use the two ratios $t,-t$. Their conjugates and inverses lie in a set of size at most four. Unit numerators and denominators make every finite minimum zero. The two ratios let E8.11 average the short and long gains at each embedding, including embeddings at 2. The cyclic budget at parameter 3 contributes less than two beyond the archimedean bound. See [the exact external proposition and substitutions](../docs/research/conditional-height-sources.md#2-the-cyclic-source-statement-implies-h).
 
-[Lean: Cyclic.lean](../lean/drafts/ConditionalHeight/Cyclic.lean) gives `height_of_cyclic` assuming `Global Shape.Local`. It refers to external OAI imports at the pinned revision. They are outside the Brocard dependency graph.
+[Lean: Cyclic.lean](../lean/drafts/ConditionalHeight/Cyclic.lean) gives `height_of_cyclic` assuming `Global Shape.Local`. It uses four OAI files at the pinned revision. The isolated build supplies them without adding them to the default Brocard targets.
 
 ### E8.3 The printed statement
 
@@ -155,7 +169,7 @@ The logarithms of 2, 3, 5 and 100000 satisfy the rational bounds used in the con
 
 **[Proof idea: §4](../docs/research/conditional-height.md#4-the-analytic-comparison)**
 
-Integrate the first two terms of the geometric series for $2/(1-u^2)$ and bound the remainder. Take $u=1/3,1/5,1/9$ to enclose the logarithms of $2,3/2,5/4$. Adding multiples of $\log2$ gives the remaining bounds. The draft uses a second route via the log tangent at powers of $3$ and $5$ divided by nearby powers of $2$ and their reciprocals.
+Integrate the first two terms of the geometric series for $2/(1-u^2)$ and bound the remainder. Take $u=1/3,1/5,1/9$ to enclose the logarithms of $2,3/2,5/4$. Adding multiples of $\log2$ gives the remaining bounds. The Lean proof uses a second route via the log tangent at powers of $3$ and $5$ divided by nearby powers of $2$ and their reciprocals.
 
 [Lean: LogBounds.lean](../lean/drafts/ConditionalHeight/LogBounds.lean) gives `log_two_bounds`, `log_three_bounds`, `log_five_bounds` and `log_cutoff`.
 
@@ -173,7 +187,7 @@ Multiplication by $-1$ preserves the jet bound whenever the derivative threshold
 
 ## Exploring H directly
 
-Here $k>2$ is the trace, $\Delta=(k-2)(k+2)$ and $m_p$ is the larger of the two exponents of $p$ in $k-2,k+2$. Write J₁ for the existence at each prime of a jet with $V(Dp)=0$. The declarations below use the namespace `Brocard.Draft.ConditionalHeight.Traces`. These are precise deductions about H. They leave its global bound open.
+Here $k>2$ is the trace, $\Delta=(k-2)(k+2)$ and $m_p$ is the larger of the two exponents of $p$ in $k-2,k+2$. Write J₁ for the existence at each prime of a jet with $V(Dp)=0$. The declarations below use the namespace `Brocard.Draft.ConditionalHeight.Traces`. These are precise deductions about H. They are independent of the global bound from E8.1.
 
 ### E8.12 Ordinary value tests
 
@@ -201,7 +215,7 @@ Here $m=v_p(c)$ for $c=k-2\varepsilon$. Write $c=p^m u$ and differentiate the pr
 
 ### E8.14 An external source of jets
 
-**[Plain statement: E8.14](../ai/E8.14.md)** · Derived under the local Fontaine results
+**[Plain statement: E8.14](../ai/E8.14.md)** · Derived, checked with the local Fontaine results
 
 The local Fontaine construction supplies a jet taking the value one at $p$ for each prime $p$.
 
@@ -209,7 +223,7 @@ The local Fontaine construction supplies a jet taking the value one at $p$ for e
 
 Use the [OpenAI Witt construction and dual coefficient](../docs/research/height-traces.md#a-local-source-for-normalized-jets). The parameter $p-[p]$ has second component $-1$. The integer $p$ has second component zero, so the bracket $[p]$ has second component one. The coefficient rules restricted to integral algebraic elements imply the jet rules of H. There is no spectral input to this argument.
 
-[Normalized.lean](../lean/drafts/ConditionalHeight/Normalized.lean) gives `coefficient_at_prime` and `normalized_from_source` using the external files.
+[Normalized.lean](../lean/drafts/ConditionalHeight/Normalized.lean) gives `coefficient_at_prime`, `exists_jet_from_source` and `normalized_from_source` using the external files.
 
 ### E8.15 The largest gain
 
@@ -226,7 +240,7 @@ $$
  \qquad (k\ge2^{36},\ 4\nmid k,\ 3^5\mid\Delta).
 $$
 
-[TraceDomain.lean](../lean/drafts/ConditionalHeight/TraceDomain.lean) gives `canonical_tests`, [Envelope.lean](../lean/drafts/ConditionalHeight/Envelope.lean) gives `gain_limit`, and [TraceCriterion.lean](../lean/drafts/ConditionalHeight/TraceCriterion.lean) gives `height_iff_arithmetic` in logarithmic form. [Tests](../tests/test_height_traces.py) check the algebra at both roots and the cases of the table.
+[TraceDomain.lean](../lean/drafts/ConditionalHeight/TraceDomain.lean) gives `canonical_tests`, [Envelope.lean](../lean/drafts/ConditionalHeight/Envelope.lean) gives `gain_limit`, and [TraceCriterion.lean](../lean/drafts/ConditionalHeight/TraceCriterion.lean) gives `height_iff_arithmetic` in logarithmic form and `height_iff_product` with the exact products. [Tests](../tests/test_height_traces.py) check the algebra at both roots and the cases of the table.
 
 ### E8.16 A necessary condition for failure
 
@@ -285,10 +299,37 @@ With normalized jets, all the local tests hold exactly when four does not divide
 
 **Proof idea:**
 
-The necessary conditions come from E8.15. Lowering a positive exponent to another positive exponent preserves both estimates with the same sign. A starting exponent at least two gives an integral derivative, so zero also works. This proves [the characterization](../docs/research/height-jets.md#consequence-for-h) without a cutoff or any extra condition at 3. The universal inequality is still open here.
+The necessary conditions come from E8.15. Lowering a positive exponent to another positive exponent preserves both estimates with the same sign. A starting exponent at least two gives an integral derivative, so zero also works. This proves [the characterization](../docs/research/height-jets.md#consequence-for-h) without a cutoff or any extra condition at 3. E8.1 independently establishes the global inequality.
 
-[Assignments.lean](../lean/drafts/ConditionalHeight/Assignments.lean) gives `tests_iff` with J₁ explicit. [Normalized.lean](../lean/drafts/ConditionalHeight/Normalized.lean) gives `tests_iff_from_source` and `height_iff_arithmetic_from_source` using the separate external witness.
+[Assignments.lean](../lean/drafts/ConditionalHeight/Assignments.lean) gives `tests_iff` with J₁ explicit. [Normalized.lean](../lean/drafts/ConditionalHeight/Normalized.lean) gives `tests_iff_from_source`, `height_iff_arithmetic_from_source` and `height_iff_product_from_source` using the separate external witness.
+
+### E8.21 The final classification
+
+**[Plain statement: E8.21](../ai/E8.21.md)** · Derived, checked in the isolated build
+
+The natural solutions of $n!+1=m^2$ are exactly $(4,5),(5,11)$ and $(7,71)$.
+
+**[Proof idea: applying E8.1](../docs/research/height-verification.md#what-was-checked)**
+
+E8.1 supplies H for all eligible traces and assignments. In particular a solution
+with $n\ge100\,000$ gives a trace for which E8.5 bounds the logarithm of $n!/4$
+by its prime cost plus 72. E8.7 gives a strict inequality in the opposite
+direction. Applying E8, which incorporates this exclusion and P4, proves
+the pair classification and then the equality of the two sets of indices.
+The proof uses the checked spectral estimate. It needs no abc hypothesis.
+
+[SourceClassification.lean](../lean/drafts/ConditionalHeight/SourceClassification.lean)
+gives `pairs_from_source` and `conjecture_from_source`. The latter has type
+`Brocard.Conjecture`.
 
 ## Review scope
 
-Fresh AI referees reviewed the written local argument, factorial estimate, two source comparisons and complete conditional deduction. Separate static reviews examined the draft interfaces. The reviews did not certify the external inequality or its upstream proof. The claim records contain the scope of each review. No new claim is marked formalized.
+Independent AI referees checked the local argument, factorial estimate,
+two source comparisons and conditional deduction. A further reviewer
+compared the [port](../lean/patches/README.md) with the pinned source,
+checked the imports, inspected the use of the cyclic result and read the
+build and audit output. Other reviews covered the source fingerprints,
+the arithmetic criterion and the statement comparison. These reviews did not independently rederive the
+upstream spectral theory. The [verification record](../docs/research/height-verification.md)
+covers the machine checks. The project reserves `formalized` for its
+default registered Lean workflow.

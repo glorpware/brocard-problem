@@ -6,7 +6,7 @@ import drafts.ConditionalHeight.TraceBounds
 Claim E8.16. A failure of H forces a small product of the two neighbors
 after retaining at most two copies of each prime on each side.
 
-Uncompiled draft of the necessary inequality (16) in docs/research/height-range.md.
+The necessary inequality (16) in docs/research/height-range.md.
 The replay of finite bands is a separate computation.
 -/
 
@@ -33,7 +33,7 @@ def charge (k : ℕ) : ℕ := capped (k - 2) * capped (k + 2)
 ----------------------------------------------------------------
 /-- Each factor in the product is positive. -/
 theorem capped_pos (n : ℕ) : 0 < capped n :=
-  Finset.prod_pos fun p hp => pow_pos (Nat.prime_of_mem_primeFactors hp).pos _
+  Finset.prod_pos fun _ hp => pow_pos (Nat.prime_of_mem_primeFactors hp).pos _
 
 ----------------------------------------------------------------
 /-- The argument to the logarithm is positive, even with empty products. -/
@@ -67,7 +67,7 @@ private theorem sum_excess (hk : 2 < k) (hd : n ∣ disc k) :
   have hadd : (n.factorization q - 2 : ℕ) + min 2 (n.factorization q) = n.factorization q :=
     by omega
   have hr := congrArg (fun a : ℕ => (a : ℝ)) hadd
-  dsimp only at hr
+  -- Fix: 4.36 already reduces the lambda in congrArg.
   rw [Nat.cast_add] at hr
   rw [excess, Nat.cast_pow, log_pow]
   linear_combination log q * hr
@@ -123,6 +123,7 @@ private theorem charged_cost (hk : 2 < k) (hn : 0 < N) (ht : Tests k N) :
   linarith
 
 ----------------------------------------------------------------
+set_option maxRecDepth 4096 in
 /-- The necessary integer comparison used by the search, without a cutoff above k. -/
 theorem failure_charge (hk : 2 < k) (hn : 0 < N) (h₃ : 5 ≤ N.factorization 3)
     (ht : Tests k N) (hf : ¬Bound k N) :
@@ -140,13 +141,14 @@ theorem failure_charge (hk : 2 < k) (hn : 0 < N) (h₃ : 5 ≤ N.factorization 3
   have hl := log_lt_log (by positivity) hd'
   rw [log_pow, Nat.cast_ofNat] at hl
   rw [Bound, sum_gain hn h₃, not_le] at hf
-  have hreal : (2 : ℝ) ^ 129 * 3 ^ 21 * (charge k : ℝ) ^ 7 < (k : ℝ) ^ 4 := by
-    apply (log_lt_log_iff (by positivity) (by positivity)).mp
-    rw [log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity),
-      log_pow, log_pow, log_pow, log_pow]
-    push_cast
-    linarith only [hf, hl, charged_cost hk hn ht, log_two_bounds.2]
-  exact_mod_cast hreal
+  -- Fix: keep the large powers symbolic through the cast and positivity checks.
+  apply (Nat.cast_lt (α := ℝ)).mp
+  simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
+  rw [← Real.log_lt_log_iff (by positivity) (by positivity),
+    log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity),
+    log_pow, log_pow, log_pow, log_pow]
+  push_cast
+  linarith only [hf, hl, charged_cost hk hn ht, log_two_bounds.2]
 
 ----------------------------------------------------------------
 /-- An integer certificate for a particular trace suffices for every assignment there. -/

@@ -1,0 +1,670 @@
+diff --git a/OAI/NumberTheory/ABC/Witt/Basic.lean b/OAI/NumberTheory/ABC/Witt/Basic.lean
+--- a/OAI/NumberTheory/ABC/Witt/Basic.lean
++++ b/OAI/NumberTheory/ABC/Witt/Basic.lean
+@@ -214,5 +214,5 @@
+   constructor
+   · intro h
+-    refine ⟨⟨fun k => (mathEquiv x).out.coeff (k+n)⟩, ?_⟩
++    refine ⟨WittVector.mk p (fun k => (mathEquiv x).out.coeff (k+n)), ?_⟩
+     ext ⟨j, hj⟩
+     rw [slot_ofFull]
+diff --git a/OAI/NumberTheory/Beal/Bose/Measure.lean b/OAI/NumberTheory/Beal/Bose/Measure.lean
+--- a/OAI/NumberTheory/Beal/Bose/Measure.lean
++++ b/OAI/NumberTheory/Beal/Bose/Measure.lean
+@@ -153,5 +153,4 @@
+   apply measure_congr
+   filter_upwards [h.pos] with z hz
+-  apply propext
+   change log (z / b) ∈ Ioc x y ↔ z ∈ Ioc (b * exp x) (b * exp y)
+   rw [mem_Ioc, mem_Ioc, lt_log_iff_exp_lt (div_pos hz hb), log_le_iff_le_exp (div_pos hz hb),
+diff --git a/OAI/NumberTheory/Beal/Bose/Newton.lean b/OAI/NumberTheory/Beal/Bose/Newton.lean
+--- a/OAI/NumberTheory/Beal/Bose/Newton.lean
++++ b/OAI/NumberTheory/Beal/Bose/Newton.lean
+@@ -49,9 +49,9 @@
+     ∃ g ∈ M.space, L.av (g w) = exp (-(Fintype.card D * s)) ∧ ∀ v ≠ w, g v = 0 := by
+   refine ⟨∏ d, u • t d, hM.subring.prod_mem (fun d _ => ht d), ?_, ?_⟩
+-  · rw [prod_apply, map_prod]
++  · rw [Finset.prod_apply, map_prod]
+     simp [hnorm, hu, ← exp_nat_mul]
+   · intro v hv
+     obtain ⟨d, hd⟩ := hk v hv
+-    rw [prod_apply]
++    rw [Finset.prod_apply]
+     exact prod_eq_zero (mem_univ d) (by simp [hd])
+
+diff --git a/OAI/NumberTheory/Beal/Calibration/MoveCosts.lean b/OAI/NumberTheory/Beal/Calibration/MoveCosts.lean
+--- a/OAI/NumberTheory/Beal/Calibration/MoveCosts.lean
++++ b/OAI/NumberTheory/Beal/Calibration/MoveCosts.lean
+@@ -242,5 +242,5 @@
+     exact hne (by simp [liftedL, corr, hz])
+   · left
+-    simpa [liftedL, one_apply] using hne
++    simpa [liftedL, Matrix.one_apply] using hne
+
+ end
+@@ -321,5 +321,5 @@
+   have hmat (σ : K →+* ℂ) : (Act.xOnly M h).mat.map (emb σ) =
+       fromBlocks (M.map (emb σ)) ((0 : ℝ) • M.map (emb σ)) 0 1 := by
+-    ext (i | i) (j | j) <;> simp [Act.xOnly, one_apply, apply_ite (emb σ)]
++    ext (i | i) (j | j) <;> simp [Act.xOnly, Matrix.one_apply, apply_ite (emb σ)]
+   simpa using exists_lift (Act.xOnly M h) w 0 h r (fun σ => M.map (emb σ)) P
+     hmat (det_map M hdet) rfl (by simp) hi hr hpred
+@@ -370,5 +370,5 @@
+ lemma rows_cipher :
+     (cipher s).map (emb σ) = fromRows (C s σ) (Y s) := by
+-  ext (i | i) (j | j) <;> simp [cipher, C, Y, linear, one_apply, apply_ite (emb σ)]
++  ext (i | i) (j | j) <;> simp [cipher, C, Y, linear, Matrix.one_apply, apply_ite (emb σ)]
+
+ lemma proj_eq :
+@@ -450,5 +450,5 @@
+
+ lemma basisA_head : (basisA s v σ).submatrix Sum.inl id = C s σ := by
+-  ext i (j | j) <;> simp [basisA, cipherFlag, C, linear, one_apply, apply_ite (emb σ)]
++  ext i (j | j) <;> simp [basisA, cipherFlag, C, linear, Matrix.one_apply, apply_ite (emb σ)]
+
+ def seg : XCoord m ⊕ Unit → Coord m := Sum.map id (fun _ => 0)
+@@ -542,5 +542,5 @@
+   · intro σ
+     change (Act.mix s U t v).mat.map (emb σ) = _
+-    ext (i | i) (j | j) <;> simp [Act.mix, basisA, one_apply, apply_ite (emb σ)]
++    ext (i | i) (j | j) <;> simp [Act.mix, basisA, Matrix.one_apply, apply_ite (emb σ)]
+   · exact fun _ i => (Act.mix_h_mem s v ht hu (.inl i)).1
+
+@@ -601,5 +601,5 @@
+     funext j
+     rw [backward, Matrix.mul_apply, Fintype.sum_sum_type, add_comm]
+-    simp [one_apply, -Fintype.sum_sum_type, -Fin.sum_univ_two]
++    simp [Matrix.one_apply, -Fintype.sum_sum_type, -Fin.sum_univ_two]
+
+ variable (σ : K →+* ℂ)
+diff --git a/OAI/NumberTheory/Beal/Cone/Batch.lean b/OAI/NumberTheory/Beal/Cone/Batch.lean
+--- a/OAI/NumberTheory/Beal/Cone/Batch.lean
++++ b/OAI/NumberTheory/Beal/Cone/Batch.lean
+@@ -30,5 +30,5 @@
+     (h : ∀ i, (b i).Gen (t i)) : (∑ i, b i).Gen (Fam.tpi t) := by
+   induction he : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     cases isEmpty_or_nonempty I with
+     | inl hempty =>
+diff --git a/OAI/NumberTheory/Beal/Cone/Geometry.lean b/OAI/NumberTheory/Beal/Cone/Geometry.lean
+--- a/OAI/NumberTheory/Beal/Cone/Geometry.lean
++++ b/OAI/NumberTheory/Beal/Cone/Geometry.lean
+@@ -3,4 +3,5 @@
+ public import OAI.NumberTheory.Beal.Cone.Sector
+ import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
++import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+ /-!
+diff --git a/OAI/NumberTheory/Beal/Degree/Interpolation.lean b/OAI/NumberTheory/Beal/Degree/Interpolation.lean
+--- a/OAI/NumberTheory/Beal/Degree/Interpolation.lean
++++ b/OAI/NumberTheory/Beal/Degree/Interpolation.lean
+@@ -70,5 +70,5 @@
+     ∃ s : Finset K, #s = d+1 ∧ (∀ x ∈ s, x ∈ S) ∧ Spread v (v ϖ ^ d) s := by
+   induction d using Nat.strong_induction_on with
+-  | h d ih =>
++  | ind d ih =>
+     obtain rfl | hd := d.eq_zero_or_pos
+     · exact ⟨{0}, by simp [Spread]⟩
+diff --git a/OAI/NumberTheory/Beal/Degree/Multinomial.lean b/OAI/NumberTheory/Beal/Degree/Multinomial.lean
+--- a/OAI/NumberTheory/Beal/Degree/Multinomial.lean
++++ b/OAI/NumberTheory/Beal/Degree/Multinomial.lean
+@@ -34,6 +34,6 @@
+   have : Fact p.Prime := ⟨hp⟩
+   obtain ⟨e,k,hk,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hm p hp.ne_one
+-  rw [padicValNat.mul (left_ne_zero_of_mul hm) (right_ne_zero_of_mul hm),
+-    padicValNat.pow, padicValNat.self hp.one_lt, padicValNat.eq_zero_of_not_dvd hk,
++  rw [Nat.padicValNat_def, Nat.multiplicity_mul (left_ne_zero_of_mul hm) (right_ne_zero_of_mul hm),
++    Nat.multiplicity_pow, Nat.multiplicity_self hp.one_lt, multiplicity_eq_zero_of_not_dvd hk,
+     mul_one, add_zero, Nat.cast_mul, Nat.cast_pow, map_mul, map_pow,
+     av_eq_one_of_coprime hv hl (hp.coprime_iff_not_dvd.mpr hk), mul_one]
+@@ -46,9 +46,9 @@
+   have : Fact p.Prime := ⟨hp⟩
+   have h : (1:ℝ) < p := by exact_mod_cast hp.one_lt
+-  rw [defect, sub_nonneg, le_div_iff₀' (sub_pos.mpr h)]
++  rw [defect, Nat.padicValNat_def, sub_nonneg, le_div_iff₀' (sub_pos.mpr h)]
+   obtain rfl | hm := m.eq_zero_or_pos
+   · simp
+   · rw [← Nat.cast_one (R := ℝ), ← Nat.cast_sub hp.one_lt.le]
+-    exact_mod_cast (sub_one_mul_padicValNat_factorial_lt_of_ne_zero p hm.ne').le
++    exact_mod_cast (sub_one_mul_multiplicity_factorial_lt_of_ne_zero p hm.ne').le
+
+ private theorem defect_step (hp : p.Prime) (m : ℕ) :
+@@ -59,5 +59,6 @@
+     exact_mod_cast (show m + 1 ≤ p + p*(m/p) by
+       have := Nat.mod_lt m hp.pos; have := Nat.mod_add_div m p; omega)
+-  rw [defect, ← padicValNat_mul_div_factorial, padicValNat_factorial_mul, Nat.cast_add, defect]
++  rw [defect, Nat.padicValNat_def, ← multiplicity_mul_div_factorial,
++    multiplicity_factorial_mul, Nat.cast_add, defect, Nat.padicValNat_def]
+   have := sub_pos.mpr h
+   field_simp
+@@ -105,7 +106,7 @@
+   calc
+     _ ≤ ∑ i ∈ s, defect p (f i) := by
+-      simp only [defect, sum_sub_distrib, ← sum_div]
++      simp only [defect, Nat.padicValNat_def, sum_sub_distrib, ← sum_div]
+       have := defect_nonneg hp (∑ i ∈ s, f i)
+-      rw [defect, Nat.cast_sum] at this
++      rw [defect, Nat.padicValNat_def, Nat.cast_sum] at this
+       linarith only [this, e']
+     _ ≤ _ := by
+diff --git a/OAI/NumberTheory/Beal/Frobenius.lean b/OAI/NumberTheory/Beal/Frobenius.lean
+--- a/OAI/NumberTheory/Beal/Frobenius.lean
++++ b/OAI/NumberTheory/Beal/Frobenius.lean
+@@ -24,6 +24,5 @@
+   have : Finite (𝓞 K ⧸ v.asIdeal) := by
+     apply Nat.finite_of_card_ne_zero
+-    change Ideal.absNorm _ ≠ 0
+-    rw [v.absNorm_eq]
++    rw [← Ideal.absNorm_eq_natCard, v.absNorm_eq]
+     exact pow_ne_zero _ v.resPrime.property.ne_zero
+   let invariant := Algebra.isInvariant_of_isGalois ℤ ℚ K (𝓞 K)
+@@ -37,5 +36,8 @@
+     Classical.epsilon_spec this
+   refine ⟨σ, fun x => ?_⟩
+-  exact (v.abv_lt_one_iff (σ • x - x ^ v.resPrime.val)).mpr (hσ x)
++  apply (v.abv_lt_one_iff (σ • x - x ^ v.resPrime.val)).mpr
++  have hx := hσ x
++  rw [← Ideal.absNorm_eq_natCard] at hx
++  exact hx
+
+ end OAI.NumberTheory.Beal
+diff --git a/OAI/NumberTheory/Beal/Jets/Cast.lean b/OAI/NumberTheory/Beal/Jets/Cast.lean
+--- a/OAI/NumberTheory/Beal/Jets/Cast.lean
++++ b/OAI/NumberTheory/Beal/Jets/Cast.lean
+@@ -31,5 +31,7 @@
+   refine ⟨VExact.natCast hn, ?_⟩
+   generalize hm : padicValNat p n = m
+-  obtain ⟨k,hk⟩ : p^m ∣ n := hm ▸ pow_padicValNat_dvd
++  obtain ⟨k,hk⟩ : p^m ∣ n := by
++    rw [← hm, Nat.padicValNat_def]
++    exact pow_multiplicity_dvd p n
+   rw [hk, Nat.cast_mul, Nat.cast_pow]
+   have h := (self (p:=p)).pow_loss m
+@@ -42,12 +44,13 @@
+   cases n with
+   | ofNat n =>
+-    simpa [padicValInt] using (natCast (p:=p) (n:=n) (by simpa using hn))
++    simpa [padicValInt, Nat.padicValNat_def] using (natCast (p:=p) (n:=n) (by simpa using hn))
+   | negSucc n =>
+-    simpa [padicValInt] using (natCast (p:=p) (n:=n+1) (by omega)).neg
++    simpa [padicValInt, Nat.padicValNat_def] using (natCast (p:=p) (n:=n+1) (by omega)).neg
+
+ theorem JExact.ratCast {n : ℚ} (hn : n ≠ 0) :
+     JExact (n : PadicAlgCl p) (padicValRat p n) (padicValRat p n - 1 : ℝ) := by
+   rw [Rat.cast_def, padicValRat, Int.cast_sub, Int.cast_natCast, Int.cast_natCast]
+-  exact (intCast (by simpa using hn)).div_loss (natCast n.den_ne_zero)
++  exact (intCast (by simpa using hn)).div_loss
++    (by simpa only [Nat.padicValNat_def] using natCast (p:=p) n.den_ne_zero)
+
+ end OAI.NumberTheory.Beal
+diff --git a/OAI/NumberTheory/Beal/Jets/FontaineWitt.lean b/OAI/NumberTheory/Beal/Jets/FontaineWitt.lean
+--- a/OAI/NumberTheory/Beal/Jets/FontaineWitt.lean
++++ b/OAI/NumberTheory/Beal/Jets/FontaineWitt.lean
+@@ -5,4 +5,5 @@
+
+ public import OAI.NumberTheory.Beal.Jets.FontaineBase
++import Mathlib.RingTheory.AdicCompletion.Functoriality
+ import Mathlib.RingTheory.Perfectoid.FontaineTheta
+ import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+diff --git a/OAI/NumberTheory/Beal/Jets/Valuation.lean b/OAI/NumberTheory/Beal/Jets/Valuation.lean
+--- a/OAI/NumberTheory/Beal/Jets/Valuation.lean
++++ b/OAI/NumberTheory/Beal/Jets/Valuation.lean
+@@ -175,5 +175,5 @@
+ theorem VExact.natCast {n : ℕ} (hn : n ≠ 0) :
+     VExact p (n : PadicAlgCl p) (padicValNat p n) := by
+-  simpa only [map_natCast, Padic.valuation_natCast, Int.cast_natCast] using
++  simpa only [Nat.padicValNat_def, map_natCast, Padic.valuation_natCast, Int.cast_natCast] using
+     VExact.padic (x := (n : ℚ_[p])) (by exact_mod_cast hn)
+
+@@ -189,5 +189,5 @@
+
+ theorem VExact.self : VExact p (p : PadicAlgCl p) 1 := by
+-  simpa only [padicValNat.self hp.out.one_lt, Nat.cast_one] using
++  simpa only [Nat.padicValNat_def, Nat.multiplicity_self hp.out.one_lt, Nat.cast_one] using
+     VExact.natCast (p:=p) hp.out.ne_zero
+
+@@ -197,5 +197,5 @@
+   next h => subst q; exact VExact.self
+   next h =>
+-    have hv : padicValNat p q = 0 := padicValNat.eq_zero_of_not_dvd
++    have hv : padicValNat p q = 0 := Nat.padicValNat_def.trans <| multiplicity_eq_zero_of_not_dvd
+       ((Nat.prime_dvd_prime_iff_eq hp.out hq).not.mpr h)
+     simpa only [hv, Nat.cast_zero] using VExact.natCast (p:=p) hq.ne_zero
+diff --git a/OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean b/OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Disk.lean
+@@ -12,4 +12,5 @@
+ public import Mathlib.Analysis.Complex.BorelCaratheodory
+ import Mathlib.Analysis.Complex.HasPrimitives
++import Mathlib.Analysis.Complex.RemovableSingularity
+
+ /-! # Local logarithmic derivative bounds
+diff --git a/OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean b/OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Laplace.lean
+@@ -3,4 +3,5 @@
+ public import Mathlib.NumberTheory.LSeries.SumCoeff
+ import Mathlib.Analysis.Calculus.ParametricIntegral
++import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+ /-! # Laplace transforms used for PNT
+diff --git a/OAI/NumberTheory/Beal/PrimeEstimate/Right.lean b/OAI/NumberTheory/Beal/PrimeEstimate/Right.lean
+--- a/OAI/NumberTheory/Beal/PrimeEstimate/Right.lean
++++ b/OAI/NumberTheory/Beal/PrimeEstimate/Right.lean
+@@ -22,5 +22,6 @@
+ lemma growth_A : Growth A 1 1 := by
+   unfold A
+-  refine ⟨by fun_prop, fun x _ => ?_⟩
++  have h : Monotone A := fun _ _ h => Nat.cast_le.mpr (Nat.floor_mono (Real.exp_le_exp.mpr h))
++  refine ⟨h.measurable, fun x _ => ?_⟩
+   rw [abs_of_nonneg (by positivity),one_mul,one_mul]
+   exact Nat.floor_le (by positivity)
+diff --git a/OAI/NumberTheory/Beal/Profile/RasterInterpolation.lean b/OAI/NumberTheory/Beal/Profile/RasterInterpolation.lean
+--- a/OAI/NumberTheory/Beal/Profile/RasterInterpolation.lean
++++ b/OAI/NumberTheory/Beal/Profile/RasterInterpolation.lean
+@@ -35,6 +35,6 @@
+       (h₁ : ∀ r, 0 < r → j r ≤ g r + (t - 1) * d) :
+       p (L.layer D S n j) := by
+-    have e : (0 : Plane) = (1 - t) • up (-(t * d)) + t • up (-((t - 1) * d)) := by
+-      rw [← up_mul, ← up_mul, ← up_add, show (1 - t) * (-(t * d)) + t * (-((t - 1) * d)) = 0 by ring, up_zero]
++    have e : (0 : Plane) = (1 - t) • Cone.up (-(t * d)) + t • Cone.up (-((t - 1) * d)) := by
++      rw [← Cone.up_mul, ← Cone.up_mul, ← Cone.up_add, show (1 - t) * (-(t * d)) + t * (-((t - 1) * d)) = 0 by ring, Cone.up_zero]
+     have h := Read.interp_read_shift hx (L.layer D S n j) e
+     rw [Probe.shift_zero, layer_shift hj, layer_shift hj] at h
+@@ -44,5 +44,5 @@
+       le_rfl
+   -- This gives the tap, since m is also bounded by the combination.
+-  have tap : p (Probe.tap (up m)) := by
++  have tap : p (Probe.tap (Cone.up m)) := by
+     obtain ⟨r, ea, eb, em, hr⟩ := (hf.near.and (hg.near.and (hh.near.and self_mem_nhdsWithin))).exists
+     have hm := hle r hr
+diff --git a/OAI/NumberTheory/Beal/Segre/Grid.lean b/OAI/NumberTheory/Beal/Segre/Grid.lean
+--- a/OAI/NumberTheory/Beal/Segre/Grid.lean
++++ b/OAI/NumberTheory/Beal/Segre/Grid.lean
+@@ -229,8 +229,8 @@
+   let f (d : ℝ) := Real.log ((D.hi/2 - 4*d)/(D.lo/2 + 4*d)) * (t * (1 - 8*d/D.lo))
+   have hf : ContinuousAt f 0 := by
+-    have := D.pos
+-    have := D.hi_pos
++    have hlo := D.pos
++    have hhi := D.hi_pos
+     unfold f
+-    fun_prop (disch := simp; positivity)
++    fun_prop (disch := simp only [mul_zero, sub_zero, add_zero] <;> positivity)
+   have h0 : f 0 = D.len * t := by simp [f, Band.len, div_div_div_cancel_right₀ (show (2:ℝ) ≠ 0 by norm_num)]
+   obtain ⟨d,hd,h⟩ := ((eventually_small g D).and
+diff --git a/OAI/NumberTheory/Beal/Width/Shape.lean b/OAI/NumberTheory/Beal/Width/Shape.lean
+--- a/OAI/NumberTheory/Beal/Width/Shape.lean
++++ b/OAI/NumberTheory/Beal/Width/Shape.lean
+@@ -146,5 +146,5 @@
+
+ theorem card : Fintype.card (Res v) = Ideal.absNorm v.asIdeal :=
+-  (Nat.card_eq_fintype_card (α := Res v)).symm
++  (Nat.card_eq_fintype_card (α := Res v)).symm.trans (Ideal.absNorm_eq_natCard v.asIdeal).symm
+
+ def red : 𝓞 K →+* Res v := Ideal.Quotient.mk v.asIdeal
+diff --git a/OAI/NumberTheory/Beal/Width/Sphere.lean b/OAI/NumberTheory/Beal/Width/Sphere.lean
+--- a/OAI/NumberTheory/Beal/Width/Sphere.lean
++++ b/OAI/NumberTheory/Beal/Width/Sphere.lean
+@@ -152,5 +152,5 @@
+       (basisMatrix K)ᵀᴴ * (basisMatrix K)ᵀ := by
+   ext1 i j
+-  simp only [RingHom.mapMatrix_apply, map_apply, Complex.ofRealHom_eq_coe, mul_apply,
++  simp only [RingHom.mapMatrix_apply, map_apply, Complex.ofRealHom_eq_coe, Matrix.mul_apply,
+     conjTranspose_apply, transpose_apply, basis_apply]
+   exact sum_fold K (base K i) (base K j)
+diff --git a/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Admissible.lean b/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Admissible.lean
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Admissible.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Admissible.lean
+@@ -44,5 +44,6 @@
+
+ instance : CompactSpace (Points H v) := by
+-  refine isCompact_iff_compactSpace.mp <| FlexPrice.isCompact_of_bddAbove ?_
++  refine isCompact_iff_compactSpace.mp <| FlexPrice.isCompact_of_bddAbove
++    (C := {p : FlexPrice Plane v | Admissible H p}) ?_
+     (fun L T => ⟨_, fun p hp => hp.1 L T⟩)
+   change IsClosed {p : FlexPrice Plane v | Admissible H p}
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean b/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
+@@ -345,5 +345,5 @@
+     -(finrank K V * (mean E + log N)) ≤ cost g := by
+   induction n : finrank K V using Nat.strong_induction_on generalizing V with
+-  | h n' ih =>
++  | ind n' ih =>
+     cases subsingleton_or_nontrivial V
+     · simp [cost_subsingleton, ← n, Module.finrank_zero_of_subsingleton]
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Gauge/Minkowski.lean b/OAI/NumberTheory/Transcendence/Arith/Gauge/Minkowski.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Gauge/Minkowski.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Gauge/Minkowski.lean
+@@ -523,5 +523,5 @@
+         logCount g (t + log (finrank K V + 1)) := by
+   induction hr : finrank K V using Nat.strong_induction_on generalizing V with
+-  | h n ih =>
++  | ind n ih =>
+     cases subsingleton_or_nontrivial V
+     · refine Eventually.of_forall fun t => ?_
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Geometry/Count.lean b/OAI/NumberTheory/Transcendence/Arith/Geometry/Count.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Geometry/Count.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Geometry/Count.lean
+@@ -699,5 +699,5 @@
+   rw [Basis.det_apply, ← isUnit_iff_isUnit_det] at hu
+   refine ⟨hu.unit, fun i j => ?_⟩
+-  rw [Units.val_mul, mul_apply]
++  rw [Units.val_mul, Matrix.mul_apply]
+   simp only [GeneralLinearGroup.map_apply, IsUnit.unit_spec, Basis.toMatrix_apply]
+   exact (mul_repr b g hb (c j) i).symm
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Geometry/Lattice.lean b/OAI/NumberTheory/Transcendence/Arith/Geometry/Lattice.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Geometry/Lattice.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Geometry/Lattice.lean
+@@ -40,7 +40,10 @@
+ lemma discreteCost_lattice : DiscreteCost ℝ (L : Set E) (‖·‖) where
+   span := IsZLattice.span_top
+-  finite t := ((finite_inter_discrete L
+-    (Metric.isBounded_closedBall (x := (0 : E)) (r := t))).subset
+-      (fun x h => ⟨by simpa using h.2, h.1⟩)).image _
++  finite t := by
++    apply Set.Finite.image
++    refine (finite_inter_discrete L
++      (Metric.isBounded_closedBall (x := (0 : E)) (r := t))).subset ?_
++    rintro x ⟨hx, ht⟩
++    exact ⟨by simpa using ht, hx⟩
+
+ lemma latticeMin_pos {i : ℕ} (hi : i < finrank ℝ E) : 0 < latticeMin L i := by
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean b/OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Adic.lean
+@@ -93,5 +93,5 @@
+   have him := le_maximalIdeal hI
+   have hj : I ≤ Ideal.jacobson ⊥ := him.trans (jacobson_eq_maximalIdeal _ bot_ne_top).ge
+-  refine ⟨hj, fun f hf a ha hu => ?_⟩
++  refine ⟨by rwa [← Ideal.jacobson_bot], fun f hf a ha hu => ?_⟩
+   have : IsAdicComplete (Ideal.span {f.eval a}) (integers K) :=
+     isAdicComplete_span (mem_maximalIdeal_iff_norm.mp (him ha))
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean b/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
+@@ -413,6 +413,6 @@
+ /-- For comparison with Mathlib's valuation normalization. -/
+ theorem cp_norm_eq_valuation (x : ℂ_[p]) : ‖x‖ = ((Valued.v x : NNReal) : ℝ) := by
+-  rw [PadicComplex.norm_eq_norm, Valuation.norm_def, PadicComplex.RankOne.hom_eq_embedding,
+-    Valuation.embedding_restrict]
++  rw [PadicComplex.norm_eq_norm, Valuation.norm_def]
++  exact congrArg (fun r : NNReal => (r : ℝ)) (Valuation.embedding_restrict (PadicComplex.valued p).v x)
+
+ /-- Comparison with Mathlib's ring of integers (`𝓞_ℂ_[p]`). -/
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean b/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+@@ -84,9 +84,7 @@
+
+ lemma e_pos : 0 < v.e := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+   exact Ideal.ramificationIdx_pos ..
+
+ lemma f_pos : 0 < v.f := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+   exact Ideal.inertiaDeg_pos ..
+
+@@ -313,15 +311,17 @@
+
+ @[simp] lemma norm_algebraMap (x : K) :
+-    ‖algebraMap K v.Completion x‖ = v.abv x :=
+-  UniformSpace.Completion.norm_coe (WithAbs.toAbs v.abv x)
++    ‖algebraMap K v.Completion x‖ = v.abv x := by
++  change ‖algebraMap K v.abv.Completion x‖ = _
++  rw [AbsoluteValue.Completion.algebraMap_def]
++  exact AbsoluteValue.Completion.norm_coe (WithAbs.toAbs v.abv x)
+
+ lemma denseRange_algebraMap : DenseRange (algebraMap K v.Completion) := by
+   let e : v.abv.Completion ≃ᵢ v.Completion :=
+     ⟨v.completionEquiv.symm.toEquiv, Isometry.of_dist_eq fun _ _ => rfl⟩
+-  have h := e.surjective.denseRange.comp UniformSpace.Completion.denseRange_coe e.continuous
++  have h := e.surjective.denseRange.comp (AbsoluteValue.Completion.denseRange_coe v.abv) e.continuous
+   intro x
+   apply closure_mono _ (h x)
+   rintro _ ⟨y, rfl⟩
+-  exact ⟨y.ofAbs, rfl⟩
++  exact ⟨y.ofAbs, congrArg e (AbsoluteValue.Completion.algebraMap_def v.abv y.ofAbs)⟩
+
+ instance : NontriviallyNormedField v.Completion :=
+@@ -358,13 +358,21 @@
+ def extend : v.Completion →+* F :=
+   (UniformSpace.Completion.extensionHom (f.comp (WithAbs.equiv v.abv).toRingHom)
+-    (v.isometry_comp_withAbs f hf).continuous).comp v.completionEquiv.toRingHom
++    (v.isometry_comp_withAbs f hf).continuous).comp
++      (AbsoluteValue.Completion.toCompletion.comp v.completionEquiv.toRingHom)
+
+ lemma extend_isometry : Isometry (v.extend f hf) :=
+-  (v.isometry_comp_withAbs f hf).completion_extension.comp v.completionEquiv_isometry
++  (v.isometry_comp_withAbs f hf).completion_extension.comp
++    ((AbsoluteValue.Completion.isometry_toCompletion v.abv).comp v.completionEquiv_isometry)
+
+ @[simp] lemma extend_apply (x : K) :
+-    v.extend f hf (algebraMap K v.Completion x) = f x :=
+-  UniformSpace.Completion.extensionHom_coe (f.comp (WithAbs.equiv v.abv).toRingHom)
+-    (v.isometry_comp_withAbs f hf).continuous (WithAbs.toAbs v.abv x)
++    v.extend f hf (algebraMap K v.Completion x) = f x := by
++  have h : AbsoluteValue.Completion.toCompletion
++      (v.completionEquiv (algebraMap K v.Completion x)) =
++      (WithAbs.toAbs v.abv x : UniformSpace.Completion (WithAbs v.abv)) :=
++    AbsoluteValue.Completion.toCompletion_algebraMap v.abv x
++  exact (congrArg (UniformSpace.Completion.extensionHom
++    (f.comp (WithAbs.equiv v.abv).toRingHom) (v.isometry_comp_withAbs f hf).continuous) h).trans
++      (UniformSpace.Completion.extensionHom_coe (f.comp (WithAbs.equiv v.abv).toRingHom)
++        (v.isometry_comp_withAbs f hf).continuous (WithAbs.toAbs v.abv x))
+
+ @[simp] lemma norm_extend (x : v.Completion) :
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Place/Infinity.lean b/OAI/NumberTheory/Transcendence/Arith/Place/Infinity.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Infinity.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Infinity.lean
+@@ -44,6 +44,8 @@
+
+ @[simp] lemma embedding_algebraMap (x : K) :
+-    embedding v (algebraMap K (Place.inf v).Completion x) = v.embedding x :=
+-  InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
++    embedding v (algebraMap K (Place.inf v).Completion x) = v.embedding x := by
++  change InfinitePlace.Completion.extensionEmbedding v (algebraMap K v.Completion x) = _
++  rw [AbsoluteValue.Completion.algebraMap_def]
++  exact InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
+
+ @[simp] lemma norm_embedding (x) : ‖embedding v x‖ = ‖x‖ :=
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean b/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+@@ -60,5 +60,5 @@
+     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
+   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
+-  simp [WithZero.exp]
++  rw [WithZero.log_exp]
+
+ @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
+diff --git a/OAI/NumberTheory/Transcendence/MatrixApprox/PiKronecker.lean b/OAI/NumberTheory/Transcendence/MatrixApprox/PiKronecker.lean
+--- a/OAI/NumberTheory/Transcendence/MatrixApprox/PiKronecker.lean
++++ b/OAI/NumberTheory/Transcendence/MatrixApprox/PiKronecker.lean
+@@ -227,5 +227,5 @@
+
+ /-- Multilinear tensoring. -/
+-def piKVecMulti : MultilinearMap R (fun i => μ i → R) ((∀ i, μ i) → R) where
++def piKVecMulti : MultilinearMap (RingHom.id R) (fun i => μ i → R) ((∀ i, μ i) → R) where
+   toFun := piKVec
+   map_update_add' _ _ _ _ := by
+@@ -234,10 +234,10 @@
+   map_update_smul' _ _ _ _ := by
+     funext
+-    simp only [Pi.smul_apply, piKVec_update, smul_mul_assoc]
++    simp only [Pi.smul_apply, piKVec_update, smul_mul_assoc, RingHom.id_apply]
+
+ theorem piKVecMulti_apply (v : ∀ i, μ i → R) : piKVecMulti v = piKVec v := rfl
+
+ /-- Kronecker product as a multilinear map of its factors. -/
+-def piKroneckerMulti : MultilinearMap R (fun i => Matrix (μ i) (ν i) R)
++def piKroneckerMulti : MultilinearMap (RingHom.id R) (fun i => Matrix (μ i) (ν i) R)
+     (Matrix (∀ i, μ i) (∀ i, ν i) R) where
+   toFun := piKronecker
+@@ -357,8 +357,8 @@
+
+ /-- Linearization. -/
+-def piKVecLift : MultilinearMap R (fun i => μ i → R) E ≃ₗ[R] (((∀ i, μ i) → R) →ₗ[R] E) :=
++def piKVecLift : MultilinearMap (RingHom.id R) (fun i => μ i → R) E ≃ₗ[R] (((∀ i, μ i) → R) →ₗ[R] E) :=
+   PiTensorProduct.lift.trans (piKVecEquiv.arrowCongr (LinearEquiv.refl _ _))
+
+-theorem piKVecLift_piKVec (f : MultilinearMap R (fun i => μ i → R) E) (v : ∀ i, μ i → R) :
++theorem piKVecLift_piKVec (f : MultilinearMap (RingHom.id R) (fun i => μ i → R) E) (v : ∀ i, μ i → R) :
+     piKVecLift f (piKVec v) = f v := by
+   change PiTensorProduct.lift f (piKVecEquiv.symm _) = _
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean b/OAI/NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean
+--- a/OAI/NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean
+@@ -71,6 +71,11 @@
+     exact ⟨_, ((Price.continuous_eval y).tendsto q).comp (show Tendsto P F (𝓝 q) from h)⟩
+   choose p hp using lim
+-  exact ⟨⟨p, Price.closed.mem_of_tendsto (tendsto_pi_nhds.mpr hp) (Eventually.of_forall Price.spec)⟩,
+-    tendsto_id'.mp (IsInducing.subtypeVal.tendsto_nhds_iff.mpr (tendsto_pi_nhds.mpr hp))⟩
++  let val : Price K S → Obj K S → ℝ := fun q => q
++  have hi : IsInducing val := ⟨rfl⟩
++  have hv : Tendsto val F (𝓝 p) := tendsto_pi_nhds.mpr hp
++  let q : Price K S := ⟨p, Price.closed.mem_of_tendsto hv (Eventually.of_forall Price.spec)⟩
++  have hq : Tendsto id (F : Filter (Price K S)) (𝓝 q) :=
++    (hi.tendsto_nhds_iff (y := q) (f := id) (l := (F : Filter (Price K S)))).mpr hv
++  exact ⟨q, tendsto_id'.mp hq⟩
+
+ /-- Stretch, with incidence conclusion. -/
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean
+@@ -171,5 +171,8 @@
+   let near := U ∩ {q | q.pay d < q.pay c + (γ - 1) ∧ q.pay c + (γ - 10) < q.pay y}
+   have near_mem : near ∈ 𝓝 p := by
+-    refine inter_mem mem (inter_mem ?_ ?_)
++    refine inter_mem mem ?_
++    change {q : Price K S | q.pay d < q.pay c + (γ - 1)} ∩
++      {q : Price K S | q.pay c + (γ - 10) < q.pay y} ∈ 𝓝 p
++    refine inter_mem ?_ ?_
+     · exact (isOpen_lt (Price.pay_continuous d)
+         ((Price.pay_continuous c).add continuous_const)).mem_nhds hd
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+@@ -29,5 +29,5 @@
+ theorem fg_cut (w : M →* Multiplicative ℤ) {P : Submonoid M} (hP : P.FG) :
+     (cut w P).FG := by
+-  obtain ⟨s, rfl⟩ := hP
++  obtain ⟨s, rfl⟩ := Submonoid.isMulFG_iff.mp hP
+   -- Use multiplicity vectors on s plus a slot for leftover weight.
+   let G := Multiplicative (Option s → ℕ)
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+@@ -108,5 +108,5 @@
+       c, fun n x hx => g (ofAdd n, x) (words_iff.mp hx)⟩
+     have f := fs.inter_of_left (P.bank b)
+-    exact ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
++    exact Submonoid.isMulFG_iff.mpr ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
+   · rintro _ ⟨⟨n,x⟩, ⟨hx, hn⟩, rfl⟩
+     obtain ⟨c, h⟩ := (hb n x hx).liquid
+@@ -136,5 +136,5 @@
+       ∀ n x j, issues M n x j → 0 ≤ j → x ∈ Words B n := by
+   let w : GradedTensor K S →* _ := MonoidHom.snd _ _
+-  obtain ⟨s, hs⟩ := fg_cut w fg
++  obtain ⟨s, hs⟩ := Submonoid.isMulFG_iff.mp (fg_cut w fg)
+   let B : Alpha K S := (fun t => (toAdd t.1.1, t.1.2)) '' (s : Set (GradedTensor K S))
+   have good (t) (ht : t ∈ (s : Set (GradedTensor K S))) :
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean
+@@ -271,5 +271,7 @@
+ lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Price K S}
+     (h : ∀ x, Continuous (fun a => f a x)) : Continuous f :=
+-  IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi h)
++  by
++    have hv : Continuous (fun a => (f a : Obj K S → ℝ)) := continuous_pi h
++    exact hv.subtype_mk (p := IsPrice) (fun a => (f a).spec)
+
+ lemma continuous_pull (f : S → S') : Continuous (fun p : Price K S' => p.pull f) :=
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean
+@@ -150,5 +150,5 @@
+   classical
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     rcases isEmpty_or_nonempty I with he | ⟨⟨i⟩⟩
+     · rw [Fintype.prod_empty, ← one_obj, obj_eq]
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean b/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean
+--- a/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean
+@@ -176,5 +176,5 @@
+     Op (Matrix.of (fun (x : ∀ i, A i) (y : ∀ i, B i) => ∏ i, M i (x i) (y i))) (∏ i, a i) := by
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n IH =>
++  | ind n IH =>
+     rcases isEmpty_or_nonempty I with e|hne
+     · simp only [Finset.univ_eq_empty, Finset.prod_empty]
+diff --git a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+--- a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+@@ -411,10 +411,10 @@
+
+ @[simp] theorem partner_partner (j x : ℕ) : partner j (partner j x) = x :=
+-  Nat.xor_xor_cancel_right x (2 ^ j)
++  by simp [partner, Nat.xor_assoc]
+
+ theorem partner_ne (j x : ℕ) : partner j x ≠ x := by
+   intro heq
+   have h := congrArg (fun y ↦ x ^^^ y) heq
+-  simp [partner] at h
++  simp [partner, ← Nat.xor_assoc] at h
+
+ /-- A comparator partner is a valid position in the same power-of-two array. -/
+diff --git a/OAI/NumberTheory/Transcendence/Shared/Compound.lean b/OAI/NumberTheory/Transcendence/Shared/Compound.lean
+--- a/OAI/NumberTheory/Transcendence/Shared/Compound.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Compound.lean
+@@ -234,5 +234,5 @@
+     (A : Matrix m n R) (B : Matrix n m R) :
+     (A * B).det = ∑ x : m → n, (A.submatrix id x).det * ∏ i, B (x i) i := by
+-  simp only [det_apply', mul_apply, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum,
++  simp only [det_apply', Matrix.mul_apply, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum,
+     Finset.sum_mul, submatrix_apply, id_eq, mul_assoc]
+   rw [Finset.sum_comm]
+diff --git a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean
+--- a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean
+@@ -247,5 +247,5 @@
+   filter_upwards [eventually_ge_atTop (n+d+1)] with N hN
+   have hn : n < N-d := by omega
+-  simp [approxPoly, Polynomial.coeff_monomial, hn]
++  simp [approxPoly, Polynomial.coeff_monomial, Finsupp.single_apply, hn]
+
+ private theorem coeff_toLaurent_nat (P : Polynomial ℤ) (n : ℕ) :
+diff --git a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Rigidity.lean b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Rigidity.lean
+--- a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Rigidity.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Rigidity.lean
+@@ -242,5 +242,5 @@
+     rw [convexHull_prod, closure_prod_eq]
+     exact ⟨hf, hg⟩
+-  exact closure_minimal (convexHull_min (fun p hp ↦ h p.1 hp.1 p.2 hp.2) hc) hclosed hp
++  exact closure_minimal (convexHull_min (fun p (hp : p ∈ S ×ˢ S) ↦ h p.1 hp.1 p.2 hp.2) hc) hclosed hp
+
+ variable [FiniteDimensional ℝ E] [Nontrivial E]
+diff --git a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+--- a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+@@ -4,4 +4,5 @@
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
+ public import Mathlib.Data.Prod.Lex
++import Mathlib.Data.Finset.Max
+ import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
+
+diff --git a/OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean b/OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean
+--- a/OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean
+@@ -130,5 +130,5 @@
+   classical
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     rcases isEmpty_or_nonempty I with he | ⟨⟨i⟩⟩
+     · rw [Fintype.prod_empty, ← one_obj, obj_eq]
