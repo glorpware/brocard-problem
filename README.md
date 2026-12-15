@@ -1,282 +1,358 @@
-AI slop maths for Brocard's conjecture made by a fool (me). I wanted to see if available models would be capable of proving it with some guidance, but openai beat me to it. I like this one because I found it myself back in high school by being a huge nerd who knew her factorials and noticed that 71²=7!+1 (which in itself looks nice because of the 7 and 1 symmetry) and then that 5!+1=11² and 4!+1=5². Couldn't find more, and a quick online search broke my poor heart. what a funny unsolved problem. Anyway, dumping this, if anyone on this planets wants to look at it. I'll update from time to time may, to deliver something that can be understood by a human, maybe there's something interesting in all the unrelated explorations.
+<details>
+<summary><strong>71² = 7! + 1</strong> · How it started</summary>
+
+AI slop maths for Brocard's conjecture made by a fool (me). I wanted to see if available models would be capable of proving it with some guidance, but openai beat me to it.
+
+I like this one because I found it myself back in high school by being a huge nerd who knew her factorials and noticed that 71²=7!+1 (which in itself looks nice because of the 7 and 1 symmetry) and then that 5!+1=11² and 4!+1=5². Couldn't find more, and a quick online search broke my poor heart. what a funny unsolved problem.
+
+Anyway, dumping this, if anyone on this planets wants to look at it. I'll update from time to time may, to deliver something that can be understood by a human, maybe there's something interesting in all the unrelated explorations.
+
+</details>
 
 # Brocard–Ramanujan problem
 
-**Lean checked the exact classification in an isolated build.** For natural
-numbers $n,m$, the only pairs satisfying $n!+1=m^2$ are $(4,5)$, $(5,11)$
-and $(7,71)$. We call such an $n$ a **Brown index**. The
-[proof and verification record](docs/research/height-verification.md)
-give the theorem statements, assumptions, commands and checks.
+**Which factorials are one less than a perfect square?**
 
-For $n\ge100{,}000$, a solution would make $N=n!/4$ the product of the
-consecutive integers $(m-1)/2$ and $(m+1)/2$. Let $R$ be the product of
-the distinct primes dividing $N$ and $S$ the product of those occurring
-just once. [The quadratic height inequality H](docs/research/conditional-height.md)
-would force $N\le e^{72}R^7S^4$. An explicit factorial estimate gives
-$N>e^{72}R^7S^4$ throughout this range. P4 covers the smaller indices.
+To get $n!$, multiply the integers from $1$ to $n$. For example,
+$4! = 1\cdot2\cdot3\cdot4 = 24$. Add one and you get $25$, a square.
+The same thing happens at $5$ and $7$. Why skip $6$? Because $6!+1=721$
+falls between $26^2$ and $27^2$.
 
-[The proof of H](docs/research/height-sources.md) uses a cyclic estimate
-from OpenAI's Beal work. Applying it to a quadratic unit and its negative
-handles either choice of consecutive factor for each prime power.
-The [4.36.0 compatibility patch](lean/patches/README.md) adapts 43 of
-the 798 imported OpenAI modules.
-The final result [E8.21](ai/E8.21.md) needs no abc or other number-theoretic
-hypothesis. It is AI-authored with AI review and no recorded human check.
-The default library still registers [P](ai/P.md) as the conjecture statement.
-The optional verification leaves that registration unchanged.
+| $4! + 1$ | $5! + 1$ | $7! + 1$ |
+| :---: | :---: | :---: |
+| $25 = 5^2$ | $121 = 11^2$ | $5041 = 71^2$ |
 
-[Conditional classification E8](docs/research/conditional-height.md) ·
-[Six branches, residue rank and reconstruction](docs/research/2026-12-15-six-branches.md) ·
-[Ten earlier papers and their limits](docs/research/2026-12-14-web-integration.md) ·
-[Review of PRO-01 through PRO-10](docs/research/2026-12-12-pro-integration.md) ·
-[Pairs, consecutive products and prime witnesses](docs/research/2026-12-12-complementary.md) ·
-[Overnight research report](docs/research/2026-12-12-overnight.md) ·
-[Claim index](INDEX.md) · [Results by topic](docs/research-results.md) ·
-[Proof tree](docs/brocard-proof-tree.md) ·
-[Source and branch guide](docs/research/consolidation.md) · [Tools](#tools)
+**These are the only three solutions.** Over the natural numbers (including zero),
+the only pairs $(n,m)$ satisfying $n!+1=m^2$ are $(4,5)$, $(5,11)$ and $(7,71)$.
 
-## What is settled
+> [!NOTE]
+> Lean 4.36.0 checked the [full proof](docs/research/height-verification.md)
+> in a separate build. It uses an estimate from OpenAI’s work on Beal’s
+> conjecture and requires no unproved number-theoretic assumptions.
+>
+> AI systems wrote and reviewed the research. No human review is recorded.
 
-The results below also have arguments independent of the cyclic estimate.
+[Proof idea](#why-there-is-no-fourth-solution) · [Lean check](#what-lean-checked) · [Explore](#beyond-the-proof) · [Tools](#tools)
 
-- **Known pairs and initial range.** Lean checks the three pairs and proves
-  the classification through $n=100{,}000$ (P1, P4). For example,
-  $7!+1=5041=71^2$. [Proofs](branches/P-problem.md)
-- **Unconditional count.** If $B(X)$ counts Brown indices up to a positive
-  integer $X$, Lean checks [C5.17](lean/Brocard/Analytic/BrownPolylogCount.lean).
+## Why there is no fourth solution
 
-  $$B(X)\le 10{,}000\thinspace(\lfloor\log_2 X\rfloor+2)^3.$$
+Subtract one from $71^2$ and factor the difference of squares. Then halve both factors.
 
-  For real $X\ge64$, Lean also checks a [tighter explicit cubic polynomial](lean/Brocard/Analytic/DyadicPolynomial.lean)
-  in $\lfloor\log_2 X\rfloor$. The count is [little-o of every fixed positive power](lean/Brocard/Approximation/SubpowerCount.lean) of $X$.
+$$
+\begin{aligned}
+7! &= 71^2-1 = 70\cdot72,\\
+\frac{7!}{4} &= 35\cdot36.
+\end{aligned}
+$$
 
-  For $n\ge4$, set $a=(m-1)/2$. Then $a(a+1)=n!/4$. The consecutive factors
-  are coprime, so each prime power goes to one side. Nearby solutions must
-  assign the prime powers of a common factorial in sufficiently different ways.
-  For integers $N\ge64$ and $0\le H\le N/(10\log(2N))$, [Lean proves](lean/Brocard/Analytic/UniformBrownWindow.lean)
-  that there are at most $2\log N$ Brown indices in the closed interval $[N,N+H]$.
-  A [reviewed refinement](branches/C-autocorrelation-bounds.md) gives
-  $B(X)\le0.532687(\log X)^3+O((1+\log X)^2)$.
-  [Counting proof](branches/C-brown-index-count.md) ·
-  [Limits of the counting argument](branches/C-brown-index-count-r2.md)
-- **A smaller count for square neighbors.** If $a$ or $a+1$ is square,
-  a reviewed proof gives $O_\epsilon((\log X)^{11/4+\epsilon})$ indices
-  through $X$ for every $\epsilon>0$. This includes $7!/4=35\cdot36$.
-  The same bound holds for a larger class defined by the primes in a
-  squarefree part. The general counting argument gives exponent three.
-  [Counting argument](docs/research/2026-12-11-diffuse-labels.md)
-- **Which prime powers can go together?** At a large Brown index, the
-  [binary residue matrix](branches/E-factorial-endpoint.md)
-  has rank $\gg n^{1/4}(\log\log n)^2/(\log n)^3$.
-  [Both signs](branches/E-sign-endpoint.md) force large pairings.
-  [E3.153–156](branches/E-count-by-rank.md) bound the number of
-  exceptions to larger dimensions. The
-  [proposed class group quotient test](branches/E-class-character-twist.md)
-  admits every input $n\ge8$, including nonsolutions.
-- **Beyond the first pairing.** In a [related family](branches/E-many-order-four.md),
-  both signs admit many Tate–Shafarevich factors of orders two and
-  four. At $B=4096$ the [positive group](branches/E-4096-fourth.md)
-  also has two of order sixteen. This example fails the factorial test.
-- **Which gaps are settled?** The only consecutive Brown indices are
-  **4 and 5** (C5.86). Two interpolation determinants exclude starts
-  at or above $10^9$ and a published search covers the rest. The only
-  pair at distance two or four is $5,7$ (C5.6). A pair $n,n+3$
-  with a perfect square anywhere from $n$ through $n+4$ must be $4,7$
-  (C5.51). That argument needs the square condition. E8.21 gives the
-  same conclusion without it. D3.27 excludes three
-  solutions at prescribed even gaps beyond an explicit threshold.
-  [Pairs](branches/C-analytic.md) · [Adjacent indices](docs/research/2026-12-12-adjacent-determinants.md) ·
-  [Distance three](docs/research/2026-12-12-regulator-gap.md) ·
-  [Triples](branches/D-pade-triple-cutoff.md)
-- **A stronger character identity.** At the three known indices a graph on
-  subsets gives a representation of the alternating group of dimension
-  $5,11,71$, respectively, with absolute trace one off the identity. Lean
-  checks that for $n\ge9$ no virtual character of a solution's degree could
-  have that property. The numerical equation itself gives a weaker local
-  condition, with freedom at mixed orders.
-  [Graph and formal statements](branches/V-alternating-characters.md) ·
-  [Quantitative obstruction](branches/V-character-disk.md)
+The result is a pair of **consecutive numbers**. They share no prime divisor,
+so every copy of a given prime stays on one side. Here $35=5\cdot7$ and $36=2^2\cdot3^2$.
 
-## What the outside approaches changed
+The [same trick](lean/Brocard/Arithmetic/ConsecutiveFactors.lean) works for
+any solution with $n\ge 4$. The factorial is even, so $m$ is odd.
+Halving $m-1$ and $m+1$ gives consecutive integers $a$ and $a+1$.
 
-A [comparison of 17 fields](docs/research/2026-12-11-field-survey.md)
-identified three ways to test a single index. [Shifted squareclasses](branches/R-shifted-factorial-rank.md)
-have few independent relations at a Brown root. [Alternating groups](branches/V-character-size.md)
-force large traces at mixed orders. [Quadratic orders](branches/B-placement-comparison.md)
-require one specific nontrivial squareclass to pass all the stated quadratic tests.
-This removes the earlier size hypothesis. Two computations find no such
-survivor from 728 through 32,768. A proof for all larger indices is missing.
+$$
+N=\frac{n!}{4}=a(a+1).
+$$
 
-[Fixed lists](branches/B-reconstruction-cover.md) have a sharp leading
-cost under balance and congruence tests. [False assignments](branches/B-quotient-tuning.md)
-pass both at optimal leading support. The [unit map](branches/A-assignment-lists.md)
-allows three assignments at most, two at Brocard's target including
-the empty one.
+Can we split the prime powers of $N$ into two groups whose products differ
+by exactly one? The proof handles two ranges.
 
-[Proofs, checks and limitations](docs/research/2026-12-12-evidence.md) ·
-[Current priorities](docs/research/2026-12-15-six-branches.md#next-tests)
+- **Through 100,000**, a [sieve checked in Lean](lean/Brocard/Problem/CertifiedSieve.lean)
+  rules out all other indices by testing which remainders a square can have.
+- **From 100,000 onward**, the two descriptions of $N$ give contradictory
+  bounds. The factorial accumulates repeated prime factors faster than the
+  bound for consecutive integers allows.
 
-The [complementary investigations](docs/research/2026-12-12-complementary.md)
-settle the odd-part valuation formula H3.37 for every length divisible by
-eight. For even $k\ge6$ the number of positive starts $a$ with
-$1+a(a+1)\cdots(a+k-1)$ square is at most $(11/10+o(1))k$ as $k$ grows.
-The factorial asks about the specific start $a=1$. The [Wilson run
-law](branches/B-wilson-run-law.md) describes how a prime chosen at random
-excludes groups of nearby indices. For each fixed $0<c<\sqrt{10000/4247}$,
-[the reviewed Wilson refinement](branches/B-wilson-smooth-density.md)
-gives squareclass independence for every sufficiently late block
-$[N,N+\lfloor c\sqrt N\rfloor]$. Its
-[continuations](branches/B-wilson-valuation-rank.md) investigate independence
-modulo all powers. These later arguments await independent review.
-These Wilson results give no witness at a prescribed index.
+<details>
+<summary><strong>The two bounds</strong> · Where the height inequality enters</summary>
 
-Two proposals target one index. [A6.158](branches/A-web-factorial-order.md)
-tests a whole interval of primes through Bernoulli numbers.
-[E2.44](branches/E-web-residual-mass.md) constrains both factors even
-without the gap of one. Neither gives an exclusion for every large index.
+Let $R$ be the product of the distinct primes dividing $N$. Let $S$ be
+the product of the primes that occur exactly once. In the example above,
+$R=2\cdot3\cdot5\cdot7=210$ and $S=5\cdot7=35$.
+
+For a hypothetical solution with $n\ge100{,}000$, both rows would apply.
+
+| Description of $N$ | Consequence |
+| --- | --- |
+| [Consecutive factors](docs/research/conditional-height.md#2-from-a-trace-to-consecutive-factors) | $N\le e^{72}R^7S^4$ |
+| [A quarter of a factorial](docs/research/conditional-height.md#4-the-analytic-comparison) | $N>e^{72}R^7S^4$ |
+
+Look at the prime $2$. Whether it occurs twice or a thousand times, it
+contributes just $2^7$ to the upper bound. In $N$ itself, each extra copy
+doubles the product.
+
+The [upper bound](docs/research/conditional-height.md) follows from a
+height inequality called **H**. The [proof of H](docs/research/height-sources.md)
+applies OpenAI’s cyclic estimate to the quadratic unit
+$t=m+\sqrt{n!}$ and to $-t$. Using both signs accounts for either choice
+of factor for each prime power.
+
+The [complete argument](branches/E8-conditional-height.md) connects these steps.
+Of the [two approaches to H](docs/research/conditional-height-sources.md),
+Lean uses the cyclic one. For a different view, see the
+[equivalent trace inequality](docs/research/height-traces.md), the
+[proof of equivalence](docs/research/height-jets.md) and the
+[finite checks](docs/research/height-range.md).
+
+</details>
+
+## What Lean checked
+
+Lean is a proof assistant. It checks each step against definitions, earlier
+theorems and allowed axioms. Here it checked both the
+[exact pairs](lean/drafts/ConditionalHeight/SourceClassification.lean)
+and the [original problem statement](lean/Brocard/Problem/Statement.lean).
+
+The [verification record](docs/research/height-verification.md) explains how
+the statements were compared. [Six checkers](docs/research/height-verification.md#kernel-replay)
+accepted the exported proof. To repeat the check, follow the
+[isolated build instructions](docs/research/height-verification.md#reproduction).
+
+<details>
+<summary><strong>Why does the index still say “conjecture”?</strong></summary>
+
+[P](ai/P.md) records the question in the default library.
+[E8.21](ai/E8.21.md) records the answer. Its registry status is `derived`.
+The Lean verification ran separately, so the default library’s count of
+formalized claims excludes it.
+
+The [height audit](lean/AuditHeight.lean) used Lean and Mathlib 4.36.0.
+A [compatibility patch](lean/patches/README.md) adapts 43 of the 798 imported
+OpenAI modules. The [last full audit of the default library](lean/AuditAll.lean)
+used Lean 4.24.0. The proof export depends only on `propext`,
+`Classical.choice` and `Quot.sound`.
+
+</details>
+
+## Beyond the proof
+
+**How big a prime do you need to spot a nonsquare?**
+
+The number $12!+1$ is a nonsquare. Yet every time you divide it by a
+positive integer built from primes up to $24$, some square gives the same
+remainder. [Lean checks this](branches/B-local-power-audit.md) for
+$n=12,15,23$ with primes up to $2n$.
+
+Browse the [results by topic](docs/research-results.md) or follow the
+[proof tree](docs/brocard-proof-tree.md) to see which results depend on
+one another. Earlier notes that call the problem open predate the height proof.
+
+<details>
+<summary><strong>How close together could solutions be?</strong></summary>
+
+Call $n$ a **Brown index** if $n!+1$ is a square. The following pair
+results use the published search through one billion and are independent
+of the height proof.
+
+- [Only 4 and 5 are consecutive](docs/research/2026-12-12-adjacent-determinants.md).
+- [At distance two or four](branches/C-analytic.md), the only pair is $5,7$.
+- [At distance three](docs/research/2026-12-12-regulator-gap.md), if $n$ and $n+3$
+  both work and there is a square from $n$ through $n+4$, the pair must be $4,7$.
+
+There are also [bounds for triples](branches/D-pade-triple-cutoff.md) and
+independent ways to estimate the number of solutions.
+
+- The [counting argument](branches/C-brown-index-count.md) bounds the number
+  of Brown indices up to $X$ by [a cubic in the logarithm](lean/Brocard/Analytic/BrownPolylogCount.lean).
+  See the [sharper polynomial](lean/Brocard/Analytic/DyadicPolynomial.lean),
+  [short intervals](lean/Brocard/Analytic/UniformBrownWindow.lean),
+  [growth compared with powers of X](lean/Brocard/Approximation/SubpowerCount.lean)
+  and [limits of this approach](branches/C-brown-index-count-r2.md).
+- An [AI-reviewed refinement](branches/C-autocorrelation-bounds.md) gives
+  an upper bound with leading term $0.532687(\ln X)^3$. When one neighbor is a square,
+  as $36$ is in the example, [a smaller exponent works](docs/research/2026-12-11-diffuse-labels.md).
+
+</details>
+
+<details>
+<summary><strong>Can a test rule out one index at a time?</strong></summary>
+
+A [survey of 17 fields](docs/research/2026-12-11-field-survey.md)
+connects [shifted factorials](branches/R-shifted-factorial-rank.md),
+[quadratic orders](branches/B-placement-comparison.md) and
+[alternating groups](branches/V-character-size.md).
+A [graph construction](branches/V-alternating-characters.md) recovers the
+three roots $5,11,71$ as dimensions of representations of alternating groups. The [obstruction](branches/V-character-disk.md)
+uses a stronger condition than the factorial equation alone supplies.
+
+Other approaches include [Pell equations](branches/A-signed-exponents.md),
+[interval certificates](branches/R-binary-contraction.md),
+[finite rank tests](branches/B-pro-rank.md) and
+[the size of each factor’s prime support](branches/B-neighbor-support.md).
+Two proposals use [Bernoulli numbers](branches/A-web-factorial-order.md)
+and [restrictions on both factors](branches/E-web-residual-mass.md).
+
+A [test based on Wilson’s theorem](branches/B-wilson-run-law.md) can rule
+out groups of nearby indices. Even the [refined argument](branches/B-wilson-smooth-density.md)
+leaves open how to find a rejecting prime for a prescribed index.
+[Further work on higher powers](branches/B-wilson-valuation-rank.md) awaits
+independent review. Some of those arguments assume the abc conjecture.
+
+</details>
+
+<details>
+<summary><strong>Which ways of splitting the prime powers can fool a test?</strong></summary>
+
+Some [splits pass the balance and congruence tests](branches/B-quotient-tuning.md)
+even when the factors are not consecutive. A separate argument bounds
+[how many guesses suffice](branches/B-reconstruction-cover.md) to reconstruct
+a candidate. The [unit map](branches/A-assignment-lists.md) limits the choices.
+A proposed [class group test](branches/E-class-character-twist.md)
+accepts every input from $8$ onward.
+
+The [binary residue matrix](branches/E-factorial-endpoint.md)
+captures restrictions on which primes can go together. The arguments
+study [both signs](branches/E-sign-endpoint.md),
+[exceptional ranks](branches/E-count-by-rank.md) and
+[higher pairings](branches/E-many-order-four.md).
+The [example at 4,096](branches/E-4096-fourth.md) fails the factorial test.
+
+</details>
 
 ## How far has the search reached?
 
-| Range in $n$ | Evidence and limits |
+The proof uses the check through **100,000**. A separate search covered
+100 million consecutive indices just above $10^{15}$.
+
+<details>
+<summary><strong>Search ranges, certificates and caveats</strong></summary>
+
+| Range of $n$ | What was checked |
 | --- | --- |
-| Through 100,000 | [P4](branches/P-problem.md) proves the exact pairs in Lean. |
-| 100,001–110,142 | [R3.55](docs/research/R3-final-closeout.md) gives an independent interval certificate. |
-| 4–1,000,000 | [U3.9](branches/U-correlated-prime-witnesses.md) supplies 999,994 exclusions. Two verifiers agree. Only 4, 5 and 7 remain. |
-| Powers of two, $2^3$ through $2^{128}$ | [V5.80](docs/research/2026-12-12-field-supplement.md) gives a prime nonresidue witness for each of 126 indices. This is a sparse family. |
-| Through $10^9$ | [P2.1](branches/P-problem.md) records Berndt and Galway’s published search. The project has not rerun it. |
-| Through $10^{15}$ | [P2](branches/P-problem.md) is a reported search. P2.2 reproduces a wrong rejection by one modular test in an archived revision. Another prime rules out that specific index. The project has not reproduced that search in full. |
-| $10^{15}+1$ through $10^{15}+100{,}000{,}000$ | [P2.3](ai/P2.3.md) excludes every index. Two methods agree on each first rejecting prime above its block. This separate interval includes the first 40,000 checks of [I5.1](ai/I5.1.md) and [A8.75](branches/A8-cubic-gap-deepening.md). This computation covers only the indicated interval. |
+| Through 100,000 | [Lean proof P4](branches/P-problem.md) of the exact pairs. |
+| 100,001–110,142 | [Independent interval certificate](docs/research/R3-final-closeout.md). |
+| 4–1,000,000 | [Two verifiers](branches/U-correlated-prime-witnesses.md) agree on 999,994 exclusions. |
+| $2^3$ through $2^{128}$ | [126 powers of two](docs/research/2026-12-12-field-supplement.md) only. |
+| Through $10^9$ | [Berndt and Galway’s published search](ai/P2.1.md). The project did not rerun it. |
+| Through $10^{15}$ | [Reported search](ai/P2.md), never reproduced here in full. [One archived test](ai/P2.2.md) rejected an index incorrectly. A different prime excludes that index. |
 
-## Independent approaches
+[Two computations](ai/P2.3.md) also excluded all 100 million indices
+immediately **after** $10^{15}$. This separate interval includes the
+[first 40,000 checks](ai/I5.1.md) in the [cubic gap study](branches/A8-cubic-gap-deepening.md).
+It does not verify the preceding search.
 
-The [proof tree](docs/brocard-proof-tree.md) gives four equivalent tests.
-An independent proof could start at $1{,}000{,}001$ using U3.9 or at $10^9+1$ using P2.1.
-
-| Active question | Current progress | Missing step |
-| --- | --- | --- |
-| Can a split of $n!/4$ have gap one? | With P2.1, [B8.55–56](branches/B-neighbor-support.md) require at least 3,630 distinct primes on each side. | Control growing support while retaining both the powers and the gap. |
-| Can one certify whole intervals? | [R3](branches/R-binary-contraction.md) bounds the rank needed for certain Chinese remainder certificates. | Find certificates uniformly with a proved bound on their size. |
-| Can the necessary squareclass be rejected? | [B6.32](branches/B-placement-comparison.md) identifies the word. [B5.56–57](branches/B-pro-rank.md) bound the finite survivors. | Find a rejecting row at or below $n$ even at exceptional indices. |
-| Can a Pell equation force a contradiction? | [A6.116–119](branches/A-signed-exponents.md) leave maximal-order exponents $1,2,3,6$, with explicit bounds for $3,6$. | Exclude the exact coefficient, including possible cubic exceptions. |
-| Can external primes detect every nonsquare? | [B3.18](branches/B-local-power-audit.md) shows that even all moduli supported on primes through $2n$ miss $n=12,15,23$. | Prove a witness exists for each outstanding index without assuming nonsquareness. |
-
+</details>
 
 ## Conditional results
 
-Either of [two spectral estimates](docs/research/conditional-height-sources.md)
-implies H, which suffices for [E8](docs/research/conditional-height.md).
-The [complete proof](branches/E8-conditional-height.md) uses the cyclic estimate.
+Some earlier arguments assume the abc conjecture or hypotheses about zeta
+zeros. The final proof is independent of both.
 
-The [trace inequality](docs/research/height-traces.md) is equivalent to H
-by the [normalized jet construction](docs/research/height-jets.md).
-Independent checks include an elementary estimate through trace $2^{53}$
-and [finite searches](docs/research/height-range.md) through $2^{100}$.
+<details>
+<summary><strong>What follows from abc or hypotheses about zeta zeros?</strong></summary>
 
-The [ordinary abc assumption](branches/E-geometry.md) implies finiteness
-(E1.1). It also implies that the nearest perfect powers on either side of a
-sufficiently large factorial are squares (E1.5). For positive integers
-$a+b=c$ with $\gcd(a,b)=1$ and any $\varepsilon>0$ it gives
-$c<K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$, with no numerical
-$K_\varepsilon$. The radical is the product of distinct prime divisors. Lean
-takes `Brocard.AbcBound` explicitly.
+The [ordinary abc conjecture](branches/E-geometry.md) implies that only
+finitely many indices work. It supplies no numerical cutoff.
 
-The project also [assumes](AGENTS.md) the December 2026 announcement by
-Levent Alpöge and an unnamed colleague. Their announcement has no published
-proof. The Lean archive contains proof placeholders.
-[E1.43](branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality)
-assumes $c\le K_j\operatorname{rad}(abc)^{1+1/(j+1)}$ for every integer $j\ge0$,
-with $K_j=2^{2^{2^{12j+90}}}$. At $j=0$, Lean checks the implication
-$n<2^{2^{90}-88}$ (E1.22). $K_0$ exceeds the $10^{141698}$ needed to
-close the search (E1.23). The sharper [E1.29 cutoff](branches/E-abc-cutoffs.md)
-also assumes E1.43 and leaves a gap. [Research synthesis](docs/conditional-synthesis.md).
+For a separate investigation the project [assumed](AGENTS.md) a December
+2026 announcement by Levent Alpöge and an unnamed colleague.
+The [explicit abc inequality](branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality)
+has no published proof in the project record. Even the
+[sharper cutoff](branches/E-abc-cutoffs.md) leaves a gap.
+See the [conditional synthesis](docs/conditional-synthesis.md).
 
-Two different sets of **unproved zeta hypotheses** give explicit spacing.
-The [quartic-field argument](docs/research/2026-12-12-cubic-exception.md)
-requires GRH only for quartic fields containing $\sqrt2$ and classifies
-pairs through distance 43. The [three-exponent argument](docs/research/2026-12-12-three-exponents.md)
-uses C5.69 to reach distance 89. Both use P2.1 below $10^9$ and leave an
-isolated fourth index possible. Neither argument uses abc.
+Under different unproved hypotheses about zeta zeros, the
+[quartic-field argument](docs/research/2026-12-12-cubic-exception.md)
+classifies pairs up to distance 43 and the
+[three-exponent argument](docs/research/2026-12-12-three-exponents.md)
+reaches 89. Both rely on the published search through $10^9$.
+Either would still allow an isolated fourth index.
 
-## Evidence and authorship
+</details>
 
-All work is AI-authored. Claude reviewed A10, A11, H3, K4, M4 and the
-conditional synthesis on December 9. Codex and AI referees contributed
-December 11–12. The Wilson work has a separate review.
-The [December 14 record](docs/research/2026-12-14-web-sources.md)
-lists 176 proposals and two open questions.
-[December 15](docs/research/2026-12-15-six-branches.md) covers six
-branches and follow-ups. Its Lean drafts are uncompiled.
-**No human review is recorded.**
+## Reading the archive
 
-Of **2,792 claims**, 462 are formalized, 1,265 reviewed deductions
-and 253 finite computations. **691 claims link to Lean.** The earlier
-[library audit](lean/AuditAll.lean) covered 464 registered declarations,
-including the 462 formalized claims. Another 227 claim records cite files
-under `lean/drafts`. Some are partial or uncompiled. The separate
-[E8 audit](lean/AuditHeight.lean) covers the 23 height files under the
-4.36.0 pins. Its results are recorded with those claims, outside the
-default library’s formalization count.
+Use the [claim index](INDEX.md) to look up a result and its status. The [paper index](docs/reference/papers/) links the
+digests and original sources.
 
-[Replay guide](docs/research/consolidation.md) ·
-[Public history](docs/public-history.md) ·
-[Formalization notebook](docs/research/lean-ideas.md).
+<details>
+<summary><strong>What do the 2,792 claim records mean?</strong></summary>
 
-## How it is organized
+| Status | Count | Evidence |
+| --- | ---: | --- |
+| Formalized | 462 | Lean checked the registered result in the default library. |
+| Derived | 1,265 | An independent AI reviewer checked an informal proof. |
+| Computed | 253 | Two methods agreed over a stated finite range. |
+| Published | 17 | The cited source was read. |
+| Heuristic | 748 | An idea or observation still needs a proof. |
+| Conjecture | 20 | A question or hypothesis, including the original target. |
+| Blocked | 21 | The approach reached a specific obstacle. |
+| Refuted | 6 | A counterexample or contradiction rules it out. |
 
-| Path | What it holds |
-| --- | --- |
-| `claims.sql` | Claim registry and evidence. Restore the untracked `claims.sqlite3` from it. |
-| `INDEX.md` | Claim tree generated by `claims index` |
-| `branches/` | Definitions, proofs, failures and plain-language translations keyed by claim ID |
-| `lean/` | Lean library, imports, axiom checks and standalone drafts |
-| `ai/` | Project digest and one note per claim |
-| `parking-lot.md` | Side findings and discarded ideas |
-| `scripts/` | Reproduction, checks, registry and conversion tools |
-| `src/brocard_tools/` | The `claims` command and project checker |
-| `docs/` | [Results](docs/research-results.md), [proof tree](docs/brocard-proof-tree.md), [paper digests and original sources](docs/reference/papers/), [rebuild reports and context pack](docs/computations/README.md), [research guides](docs/guides/research-prompts.md), [literature](docs/reference/literature.md), proofs, small datasets and certificates |
-| `assets.json` | Paths, sizes and checksums for external inputs cached in `assets/fetched/` |
-| `tests/` | Tooling and research tests |
+**691 records link to Lean.** The default audit covers 464 declarations.
+Another 227 records cite files under [drafts](lean/drafts/).
+Some drafts are partial or uncompiled. See the
+[formalization notebook](docs/research/lean-ideas.md).
 
-Large results live outside Git in `../results/`. Each computation has a
-SQLite database and a README recording its command, commit and inputs.
+</details>
 
-### Claim statuses
+<details>
+<summary><strong>Where are the papers, reviews and unfinished ideas?</strong></summary>
 
-formalized (Lean-checked) · published (source read, theorem cited) · derived (informal
-proof reviewed by an independent AI referee) · computed (finite check, two independent
-methods, range stated) · heuristic · conjecture · refuted or blocked. The database refuses
-a status its evidence doesn't support. A finite computation is never a proof.
+- **Research notes.** The [source guide](docs/research/consolidation.md)
+  connects the [literature](docs/reference/literature.md),
+  [proofs by claim](branches/) and [evidence checks](docs/research/2026-12-12-evidence.md).
+- **Other experiments.** Explore [consecutive products](docs/research/2026-12-12-complementary.md),
+  [ten research proposals](docs/research/2026-12-12-pro-integration.md),
+  [the overnight report](docs/research/2026-12-12-overnight.md)
+  and the [parking lot](parking-lot.md).
+- **Reviews.** Claude and Codex contributed to the AI reviews. See
+  [ten earlier manuscripts](docs/research/2026-12-14-web-integration.md),
+  [their source records](docs/research/2026-12-14-web-sources.md),
+  [six later investigations](docs/research/2026-12-15-six-branches.md)
+  and their [remaining questions](docs/research/2026-12-15-six-branches.md#next-tests).
+- **Project records.** Read the [public history](docs/public-history.md),
+  [AI digests](ai/) and [research prompts](docs/guides/research-prompts.md).
+
+</details>
 
 ## Tools
 
-```sh
-python3 scripts/restore_db.py            # initialize a fresh checkout
-uv sync --frozen --extra research         # optional SymPy
-uv run claims --help                     # registry commands
-uv run claims digests                    # refresh generated claim notes
-python3 scripts/fable/build_pack.py       # rebuild the compact register
-uv run claims index                      # regenerate INDEX.md
-uv run claims lean-files                 # regenerate lean/Brocard.lean and lean/Audit.lean
-uv run claims lean-verify                # Lean build and axiom audit
-python3 -I scripts/check.py              # project check (the workspace checker runs it too)
-python3 -I scripts/latex_to_md.py SRC OUT.md --source-label 'Source: arXiv:…'  # paper source to Markdown
-uv run pytest                            # offline tests
-uv run ruff format && uv run ruff check && uv run mypy
-```
+For the full classification, use the [Lean reproduction guide](docs/research/height-verification.md#reproduction).
+For the project checks and the default library, start at the repository root.
 
-`lean/lean-toolchain` selects Lean 4.36.0. `lean/lakefile.toml` selects Mathlib
-v4.36.0, and `lean/lake-manifest.json` locks the exact dependency revisions.
-The most recent audit of the entire default library used Lean 4.24.0.
-The [isolated height build](docs/research/height-verification.md#reproduction)
-used 4.36.0 and its own axiom audit. It covers the E8 proof, its
-dependencies and the optional calculations described there.
+<details>
+<summary><strong>Restore the database and run the tests</strong></summary>
 
-Lean is installed with elan in `~/.elan`. The commands below use its full path.
-`lean/.lake` is a symbolic link to a build folder in `~/.cache/ws`, never part of the
-repository. To set it up in a fresh checkout:
+In a fresh checkout, use Python 3.14 and the `uv` package manager.
+The first command creates a local `claims.sqlite3` from [claims.sql](claims.sql).
+It refuses to overwrite an existing database.
 
 ```sh
-C=~/.cache/ws/brocard-problem-exploration
-mkdir -p $C/lake && ln -s $C/lake lean/.lake
-cd lean && MATHLIB_CACHE_DIR=$C/mathlib-cache ~/.elan/bin/lake exe cache get
+python3 scripts/restore_db.py
+python3 -I scripts/check.py
+uv sync --frozen --extra research
+uv run claims --help
+uv run pytest
+uv run ruff format --check
+uv run ruff check
+uv run mypy
 ```
+
+The [claims tools](src/brocard_tools/) manage the registry.
+The [rebuild guide](docs/computations/README.md) explains how to regenerate
+reports and a compact research pack. [assets.json](assets.json) lists
+external inputs and checksums.
+
+</details>
+
+<details>
+<summary><strong>Regenerate files and check the default Lean library</strong></summary>
+
+These commands regenerate files and run the default audit with Lake,
+[Lean](lean/lean-toolchain) and [Mathlib](lean/lakefile.toml) 4.36.0.
+**`lean-verify` updates `claims.sqlite3` and rewrites `claims.sql`.**
+
+```sh
+uv run claims digests
+uv run claims index
+uv run claims lean-files
+uv run claims lean-verify
+```
+
+For other tasks, see the [scripts](scripts/), [tests](tests/) and
+[paper conversion tool](scripts/latex_to_md.py).
+
+</details>
