@@ -1,0 +1,135 @@
+"""Test the offline source comparison for H on controlled inputs."""
+
+# --- Imports --- #
+import hashlib
+import runpy
+import subprocess
+import sys
+from graphlib import CycleError
+from pathlib import Path
+
+import pytest
+
+# --- Configuration --- #
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/geometry/height_sources.py"
+AUDIT = runpy.run_path(str(SCRIPT))
+DRAFTS = ROOT / "lean/drafts/ConditionalHeight"
+
+
+# --- Inputs --- #
+################################################################
+def write(root: Path, path: str, text: str) -> None:
+    """Create one small source file under an isolated test folder."""
+    target = root / path
+    target.parent.mkdir(exist_ok=True, parents=True)
+    target.write_text(text, encoding="utf8")
+
+
+################################################################
+def test_interface_and_witness_imports() -> None:
+    """The audited interfaces are the exact direct external imports of each draft."""
+    for name, group in [
+        ("Cyclic", "INTERFACE"),
+        ("Upstream", "ROOTS"),
+        ("Normalized", "JET_ROOTS"),
+    ]:
+        text = (DRAFTS / f"{name}.lean").read_text()
+        imports = AUDIT["imports"](text)
+        assert {m for m in imports if m.startswith("OAI.")} == set(AUDIT[group])
+    for path in DRAFTS.glob("*.lean"):
+        if path.stem not in {"Cyclic", "Upstream", "Normalized"}:
+            assert not any(
+                m.startswith("OAI.") for m in AUDIT["imports"](path.read_text())
+            )
+    assert (
+        "global_of_spectral @Spectral.inequality localBridge"
+        in (DRAFTS / "Upstream.lean").read_text()
+    )
+
+
+################################################################
+def test_unknown_imports_and_missing_files(tmp_path: Path) -> None:
+    """Incomplete or unfamiliar source trees must fail visibly."""
+    with pytest.raises(FileNotFoundError):
+        AUDIT["source_graph"](tmp_path, ["OAI.Entry"])
+    for bad in ("OAI..Bad", "../OAI", "OAI./tmp"):
+        with pytest.raises(ValueError, match="invalid module"):
+            AUDIT["module_path"](bad)
+    with pytest.raises(ValueError, match="import syntax"):
+        AUDIT["imports"]("public import OAI.Foo OAI.Bar")
+    write(tmp_path, "OAI/Entry.lean", "import Unseen.Package")
+    with pytest.raises(ValueError, match="unknown package"):
+        AUDIT["source_graph"](tmp_path, ["OAI.Entry"])
+    write(tmp_path, "OAI/Entry.lean", "import OAI.Entry")
+    with pytest.raises(CycleError):
+        AUDIT["source_graph"](tmp_path, ["OAI.Entry"])
+
+
+################################################################
+def test_diamond_and_screening(tmp_path: Path) -> None:
+    """Keep one shared child, both external roots and comments for manual review."""
+    write(tmp_path, "OAI/A.lean", "module\npublic import OAI.B\nmeta import OAI.C")
+    write(tmp_path, "OAI/B.lean", "import all OAI.D\nimport Mathlib.Data.Nat.Basic")
+    write(tmp_path, "OAI/C.lean", "import OAI.D\nimport Lean.Elab.Tactic.ElabTerm")
+    write(tmp_path, "OAI/D.lean", "-- axiom check\ntheorem gap : False := by sorry\n")
+    write(tmp_path, "OAI/E.lean", "import Unseen.Package")
+    graph = AUDIT["source_graph"](tmp_path, ["OAI.A"])
+    assert len(graph.edges) == 4
+    assert AUDIT["reachable"](graph, ["OAI.A"]) == set(graph.edges)
+    assert not AUDIT["imports"]("-- import OAI.Entry")
+    assert AUDIT["reachable"](graph, ["OAI.B"]) == {"OAI.B", "OAI.D"}
+    assert graph.references == {"Mathlib.Data.Nat.Basic", "Lean.Elab.Tactic.ElabTerm"}
+    assert graph.hits == (
+        ("OAI.D", 1, "-- axiom check"),
+        ("OAI.D", 2, "theorem gap : False := by sorry"),
+    )
+
+
+################################################################
+def test_raw_bytes_and_paths(tmp_path: Path) -> None:
+    """Bind both the declaration files and build metadata to the manifest digest."""
+    paths = [AUDIT["module_path"](name) for name in AUDIT["ROOTS"]]
+    paths.extend(AUDIT["METADATA"])
+    digest = hashlib.sha256()
+    for path in sorted(paths):
+        write(tmp_path, path, "module\n")
+        hashed = hashlib.sha256(b"module\n").hexdigest()
+        digest.update(f"{hashed}  {path}\n".encode())
+    graph = AUDIT["source_graph"](tmp_path, AUDIT["ROOTS"])
+    original = AUDIT["source_fingerprint"](tmp_path, graph)
+    assert original == digest.hexdigest()
+    write(tmp_path, "lean-toolchain", "module\r\n")
+    assert AUDIT["source_fingerprint"](tmp_path, graph) != original
+    result = subprocess.run(
+        [sys.executable, "-I", "-O", str(SCRIPT), str(tmp_path), "--list"],
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert "source mismatch" in result.stderr
+    assert not result.stdout
+
+
+################################################################
+def test_mathlib_path_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test both pins, including failure of the second after a successful first."""
+    write(tmp_path, "OAI/A.lean", "import Mathlib.Required")
+    graph = AUDIT["source_graph"](tmp_path, ["OAI.A"])
+    seen: list[str] = []
+
+    ################################################################
+    def ls_tree(args: list[str], *, text: bool, env: dict[str, str]) -> str:
+        """Represent a repository with a path missing from the second revision."""
+        assert text
+        assert args[:4] == ["git", "-C", str(tmp_path), "ls-tree"]
+        assert env["GIT_NO_LAZY_FETCH"] == "1"
+        seen.append(args[-2])
+        return "Mathlib/Required.lean" if len(seen) == 1 else ""
+
+    monkeypatch.setattr(subprocess, "check_output", ls_tree)
+    with pytest.raises(ValueError, match="missing"):
+        AUDIT["verify_paths"](tmp_path, graph)
+    assert tuple(seen) == AUDIT["MATHLIB"]

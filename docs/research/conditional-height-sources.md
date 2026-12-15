@@ -122,7 +122,7 @@ $$
 
 This drops the negative constant. The charge $S$ satisfies $S\ge\max\{h(\alpha),-\log3\}$. No condition of total reality on $P$ is needed.
 
-For each algebraic integral argument, fix a system of compatible roots to define its lift, with $\partial0=0$. The following three facts from [B, Lemma 4.1](#sources) suffice.
+At each prime fix **one** first-order parameter $\xi_p$ as in [B, §4.3](#sources) for the whole calculation. For each integral algebraic argument choose a system of compatible roots to define its lift, with $\partial0=0$. When changing lifts of individual arguments below, keep $\xi_p$ fixed. The following three facts from [B, Lemma 4.1](#sources) suffice.
 
 - Polynomial relations over $\mathbb Z_p$ between integral arguments hold after formal differentiation with coefficients $\partial x_i$, up to an integral error.
 - The product rule is exact for compatible multiplicative lifts.
@@ -245,7 +245,7 @@ This proves **C implies H**.
 
 ## Scope of the Lean drafts
 
-The [cyclic draft](../../lean/drafts/ConditionalHeight/Cyclic.lean) imports the two OAI declarations for G and its local predicate. It assumes G explicitly. The upstream [line supplying G](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Main.lean#L36) uses `global_of_spectral @Spectral.inequality localBridge`. Checking that term and its dependencies is outside the present deduction.
+The [cyclic draft](../../lean/drafts/ConditionalHeight/Cyclic.lean) imports the two OAI declarations for G and its local predicate. It assumes G explicitly. The upstream [line supplying G](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Main.lean#L36) uses `global_of_spectral @Spectral.inequality localBridge`. A [separate source witness](../../lean/drafts/ConditionalHeight/Upstream.lean) applies that term. The [source audit](height-sources.md) records the exact imports and what still requires checking.
 
 The draft replaces two exact bounds with estimates. The frame has at most four elements, and for any complex root $z$ the bound $|z|^2\le k|z|+1$ implies $|z|\le2k$. This still gives $\log 2+\tfrac13\log(2k)\le M$. No OAI import appears in the [classification from H](../../lean/drafts/ConditionalHeight/Classification.lean).
 
@@ -262,7 +262,7 @@ example (G : Global Shape.Local) : Brocard.Conjecture :=
   conjecture_of_height (height_of_cyclic G)
 ```
 
-The [printed draft](../../lean/drafts/ConditionalHeight/Printed.lean) starts with the objective in (11). It evaluates the two test weights and proves the weighted summation with the two upper bounds as premises. The passage from the printed theorems to admissible data and those upper bounds remains a written proof. The [sign calculation](../../lean/drafts/ConditionalHeight/Signs.lean) is shared. All three drafts are uncompiled.
+The [printed draft](../../lean/drafts/ConditionalHeight/Printed.lean) starts with the objective in (11). It evaluates the two test weights and proves the weighted summation with the two upper bounds as premises. The passage from the printed theorems to admissible data and those upper bounds remains a written proof. The [sign calculation](../../lean/drafts/ConditionalHeight/Signs.lean) is shared. The [end-to-end draft](../../lean/drafts/ConditionalHeight/SourceClassification.lean) applies the source witness to the pair classification and the project conjecture. All of these drafts are uncompiled.
 
 ## Sources
 

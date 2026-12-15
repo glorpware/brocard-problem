@@ -73,6 +73,13 @@ $$
 
 Only the indicated cases are used. Equivalently the exponent assignment is encoded by a positive integer $N=\prod_p p^{e_p}$. This is how the [Lean statement](../../lean/drafts/ConditionalHeight/Height.lean) presents H. The input refers to arbitrary integral traces and local tests. It contains no condition on a factorial or a search interval. Section 2 verifies all its local hypotheses for the traces we need.
 
+A separate [analysis of all trace assignments](height-traces.md) reduces H to
+the arithmetic inequality (T), using a [normalized jet](height-jets.md)
+for the converse. A [finite search](height-range.md) and an
+[opposite-sign and source audit](height-sources.md) test complementary
+parts of the argument. None of these additional checks is a premise of
+the deduction from H to the classification.
+
 ## 2. From a trace to consecutive factors
 
 For a positive integer $N$ define

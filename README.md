@@ -148,6 +148,16 @@ shows how either of two spectral estimates supplies the hypothesis. E8 uses
 neither abc nor the announcement below. Its [Lean drafts](branches/E8-conditional-height.md)
 are uncompiled.
 
+The [trace analysis](docs/research/height-traces.md) gives an equivalent
+inequality involving only the prime factors of a trace’s two neighbors.
+The [normalized jet construction](docs/research/height-jets.md) justifies
+the converse. H holds through trace $2^{53}$ by a written argument.
+Two [finite searches](docs/research/height-range.md) extend the evidence
+through $2^{100}$. These bounds concern the trace. The verified factorial cutoff remains 100,000.
+The [source audit](docs/research/height-sources.md) identifies the proposed
+proof term, its 798 upstream modules and the remaining verification.
+The universal inequality remains a hypothesis here.
+
 The [ordinary abc assumption](branches/E-geometry.md) implies finiteness
 (E1.1). It also implies that the nearest perfect powers on either side of a
 sufficiently large factorial are squares (E1.5). For positive integers
@@ -184,8 +194,8 @@ lists 176 proposals and two open questions.
 branches and follow-ups. Its Lean drafts are uncompiled.
 **No human review is recorded.**
 
-Of **2,782 claims**, 462 are formalized, 1,255 reviewed deductions
-and 252 finite computations. The earlier build and audit cover 464
+Of **2,791 claims**, 462 are formalized, 1,263 reviewed deductions
+and 253 finite computations. The earlier build and audit cover 464
 registered declarations. The [library audit](lean/AuditAll.lean)
 includes private and generated theorems.
 

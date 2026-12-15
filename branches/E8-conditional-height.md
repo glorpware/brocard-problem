@@ -2,10 +2,12 @@
 
 [Full argument](../docs/research/conditional-height.md) ·
 [Source comparison and bibliography](../docs/research/conditional-height-sources.md) ·
+[Source audit](../docs/research/height-sources.md) ·
+[Arithmetic criterion](../docs/research/height-traces.md) ·
 [Lean drafts](../lean/drafts/ConditionalHeight) ·
 [Exact checks](../scripts/geometry/conditional_height.py)
 
-**Status.** The classification is a reviewed conditional deduction. The external assumption H is [E8.1](#e81-the-height-input). The project keeps [P](../ai/P.md) open. This branch uses neither ordinary abc nor the December announcement. All E8 Lean files are uncompiled drafts in `Brocard.Draft.ConditionalHeight`. Earlier checks of A1.1 and P4 used Lean 4.24.0. No human review is recorded.
+**Status.** The classification is a reviewed conditional deduction. The external assumption H is [E8.1](#e81-the-height-input). The project keeps [P](../ai/P.md) open. The classification uses neither ordinary abc nor the December announcement. The separate finite-exception statement E8.18 uses ordinary abc. All E8 Lean files are uncompiled drafts in `Brocard.Draft.ConditionalHeight`. Earlier checks of A1.1 and P4 used Lean 4.24.0. No human review is recorded.
 
 The dependency table separates the optional sources from the proof using H. The registry links A1.1 and P4 to P for its definitions. Neither assumes the classification. The local notation $N$ means a positive integer, $e_p=v_p(N)$ its prime exponents, and $W(N)=7\sum_{p\mid N}\log p+4\sum_{e_p=1}\log p$ the weighted prime cost.
 
@@ -17,6 +19,9 @@ The dependency table separates the optional sources from the proof using H. The 
 | E8.6, E8.10 | Unconditional strict gap E8.7 for $N=n!/4$ | [Proof §§3–4](../docs/research/conditional-height.md#3-a-finite-factorial-inequality) |
 | E8.5, E8.7, A1.1 | No solution for $n\ge100\,000$ | E8.8 |
 | E8.8 and P4 | Classification under H | E8 |
+| Local bounds and a normalized jet | H is equivalent to (T) | E8.13, E8.15, E8.19–20 |
+| Ordinary value tests | Proof through trace $2^{53}$, finite evidence through $2^{100}$ | E8.12, E8.16–17 |
+| Ordinary abc | At most finitely many failing traces | E8.18 |
 
 The precise link to the Beal research is the general height inequality used in its proof. The theorem about three powers requires exponents at least three. A square and primes occurring just once prevent direct use of that theorem or of the 3-fullness criterion. E8.9 supplies a separate replay of the finite range.
 
@@ -32,7 +37,7 @@ Assuming H, the natural solutions of $n!+1=m^2$ are exactly $(4,5),(5,11)$ and $
 
 By E8.8 any solution has $n<100\,000$. [P4](../lean/Brocard/Problem/CertifiedSieve.lean#L189) classifies all pairs through that endpoint, including zero. It gives the reverse implication too. Taking the set of first coordinates recovers [the project conjecture](../lean/Brocard/Problem/Statement.lean).
 
-[Lean: Classification.lean](../lean/drafts/ConditionalHeight/Classification.lean) gives `pairs_of_height` and `conjecture_of_height`. The variants `pairs_of_consecutive_bound` and `conjecture_of_consecutive_bound` take just the intermediate inequality (2).
+[Lean: Classification.lean](../lean/drafts/ConditionalHeight/Classification.lean) gives `pairs_of_height` and `conjecture_of_height`. The variants `pairs_of_consecutive_bound` and `conjecture_of_consecutive_bound` take just the intermediate inequality (2). The optional [SourceClassification.lean](../lean/drafts/ConditionalHeight/SourceClassification.lean) gives `pairs_from_source` and `conjecture_from_source` with an unverified external proof term.
 
 ### E8.1 The height input
 
@@ -44,7 +49,7 @@ A quadratic unit of trace at least $2^{36}$ that passes all the local tests has 
 
 [The exact statement](../docs/research/conditional-height.md#1-the-height-input) quantifies over all prime exponents with finite support and $e_3\ge5$. At each root of $z^2+1=kz$ it tests a value and every allowed approximate derivative, called a jet. For $e_p>0$ one sign must work for all jets. No factorial occurs in the hypothesis. E8.2 and E8.3 give two conditional ways to supply it.
 
-[Lean: Height.lean](../lean/drafts/ConditionalHeight/Height.lean) defines `Height`, `LocalTest`, `Jet`, `J`, `gain` and `cost`. The exponents are encoded by the prime factorization of $N$.
+[Lean: Height.lean](../lean/drafts/ConditionalHeight/Height.lean) defines `Height`, `LocalTest`, `Jet`, `J`, `gain` and `cost`. The exponents are encoded by the prime factorization of $N$. [Upstream.lean](../lean/drafts/ConditionalHeight/Upstream.lean) gives the proposed `source_global` and `height_from_source` separately. The [source inventory](../scripts/geometry/height_sources.py) traces the 798 upstream modules and [its tests](../tests/test_height_sources.py) cover changed inputs.
 
 ### E8.2 The cyclic statement
 
@@ -165,6 +170,124 @@ Negation exchanges the two tests. The short and long flags give at least the req
 Multiplication by $-1$ preserves the jet bound whenever the derivative threshold is at most the value threshold. Raising the two score factors to the eighth power gives $243/4$ and $27/4$. This proves slope bounds of $2/3$ and $4/15$. The source scores average to at least the requested gain. Using the two rational lower slopes gives exactly $7/15$ per unit of usable depth. The shift at 3 and the separate light case then give exactly $g(p,e)$ in the [gain table](../docs/research/conditional-height-sources.md#two-signs).
 
 [Lean: Signs.lean](../lean/drafts/ConditionalHeight/Signs.lean) gives `J.neg`, `rate_lt` and `credit_pair`.
+
+## Exploring H directly
+
+Here $k>2$ is the trace, $\Delta=(k-2)(k+2)$ and $m_p$ is the larger of the two exponents of $p$ in $k-2,k+2$. Write J₁ for the existence at each prime of a jet with $V(Dp)=0$. The declarations below use the namespace `Brocard.Draft.ConditionalHeight.Traces`. These are precise deductions about H. They leave its global bound open.
+
+### E8.12 Ordinary value tests
+
+**[Plain statement: E8.12](../ai/E8.12.md)** · Derived
+
+H holds through trace $2^{53}$. It also holds at every trace when the only prime in the support is three.
+
+**Proof idea:**
+
+At a root $z$ tested with the sign $\varepsilon$, the identity $(z-\varepsilon)^2=(k-2\varepsilon)z$ puts the selected prime power in one neighbor. Thus $N\mid\Delta$. A power of three divides a single neighbor, giving $N\le2k$. Otherwise a second odd prime pays at least $14\log5$ in twice the total cost. A second prime equal to two also leaves unused factors of two in the other neighbor. [Keeping that saving](../docs/research/height-traces.md#an-unconditional-bound-near-the-cutoff) gives the stated range.
+
+[TraceBounds.lean](../lean/drafts/ConditionalHeight/TraceBounds.lean) gives `divides`, `single_prime` and `height_through_53`.
+
+### E8.13 The derivative of a shifted root
+
+**[Plain statement: E8.13](../ai/E8.13.md)** · Derived
+
+For a trace root, the derivative of its difference from a sign has valuation at least $m$ minus half the discriminant exponent, minus one if $p$ does not divide $m$. In the latter case a normalized jet attains equality.
+
+**Proof idea:**
+
+Here $m=v_p(c)$ for $c=k-2\varepsilon$. Write $c=p^m u$ and differentiate the product, retaining its leading term. In the equation $(z-\varepsilon)^2=cz$, the errors on both sides have valuation at least $m$. Subtract them and use that $Dz-D(z-\varepsilon)$ is integral. Division by $2z-k$ gives [the bound and equality case](../docs/research/height-traces.md#a-derivative-calculation).
+
+[JetOrders.lean](../lean/drafts/ConditionalHeight/JetOrders.lean) gives `integer_order` for positive naturals and `root_order`.
+
+### E8.14 An external source of jets
+
+**[Plain statement: E8.14](../ai/E8.14.md)** · Derived under the local Fontaine results
+
+The local Fontaine construction supplies a jet taking the value one at $p$ for each prime $p$.
+
+**Proof idea:**
+
+Use the [OpenAI Witt construction and dual coefficient](../docs/research/height-traces.md#a-local-source-for-normalized-jets). The parameter $p-[p]$ has second component $-1$. The integer $p$ has second component zero, so the bracket $[p]$ has second component one. The coefficient rules restricted to integral algebraic elements imply the jet rules of H. There is no spectral input to this argument.
+
+[Normalized.lean](../lean/drafts/ConditionalHeight/Normalized.lean) gives `coefficient_at_prime` and `normalized_from_source` using the external files.
+
+### E8.15 The largest gain
+
+**[Plain statement: E8.15](../ai/E8.15.md)** · Derived
+
+H implies the integer trace inequality (T). Conversely, (T) implies H if every prime admits a jet with unit value at that prime.
+
+**Proof idea:**
+
+For $4\nmid k$ take $A=\Delta$ at odd traces. At even traces take $A=\Delta/4$ if $m_2$ is even, $\Delta/16$ otherwise. E8.13 shows that these exponents pass the tests for both roots and every jet. Under J₁ the sharp case excludes multiples of four, bounds every exponent and forces each simple prime of $A$ to occur. This last step prevents dropping negative gains. Summing gives [the arithmetic criterion](../docs/research/height-traces.md#the-arithmetic-criterion), with $R$ the product of primes dividing $A$ and $S$ the product of its simple primes.
+
+$$
+ A^7\le\exp(90)\,k^{10}3^{21}R^{14}S^8
+ \qquad (k\ge2^{36},\ 4\nmid k,\ 3^5\mid\Delta).
+$$
+
+[TraceDomain.lean](../lean/drafts/ConditionalHeight/TraceDomain.lean) gives `canonical_tests`, [Envelope.lean](../lean/drafts/ConditionalHeight/Envelope.lean) gives `gain_limit`, and [TraceCriterion.lean](../lean/drafts/ConditionalHeight/TraceCriterion.lean) gives `height_iff_arithmetic` in logarithmic form. [Tests](../tests/test_height_traces.py) check the algebra at both roots and the cases of the table.
+
+### E8.16 A necessary condition for failure
+
+**[Plain statement: E8.16](../ai/E8.16.md)** · Derived
+
+A failure of H forces a small product of the two neighbors after retaining at most two copies of each prime on each side.
+
+**Proof idea:**
+
+Let $F(d)=\prod_{p\mid d}p^{\min(2,v_p(d))}$. Keep only positive contributions from exponents above two, retaining the extra subtraction at three. By E8.12 each prime power lies on one side, even when two divides both neighbors. Summing and using $129\log2<90$ gives [the necessary condition](../docs/research/height-range.md#a-sufficient-inequality)
+$2^{129}3^{21}(F(k-2)F(k+2))^7<k^4$.
+
+[Capped.lean](../lean/drafts/ConditionalHeight/Capped.lean) gives `failure_charge` and `bound_of_charge`.
+
+### E8.17 A finite interval search
+
+**[Plain statement: E8.17](../ai/E8.17.md)** · Computed
+
+No pair survives the relaxed bound from E8.16 in the 47 bands covering $2^{53}<k\le2^{100}$.
+
+**Finite check:**
+
+In each interval at least one charge must be at most the integer search limit. Check both orientations. One method generates the repeated prime powers and the remaining squarefree factor, then uses trial division on the opposite side. The other starts from the capped product, extends the squared factors and uses a greatest common divisor with a squared primorial. Both methods examined 2,362,158 oriented cases, with the same counts per band. [The exact replay](../docs/research/height-range.md#finite-computation) keeps even the cases excluded by the condition at three. This is finite evidence only.
+
+[Script](../scripts/geometry/height_range.py) · [Controls](../tests/test_height_range.py). There is no Lean certificate for the enumeration.
+
+### E8.18 What ordinary abc gives
+
+**[Plain statement: E8.18](../ai/E8.18.md)** · Derived under ordinary abc
+
+Under ordinary integer abc, at most finitely many traces can violate H, uniformly over every exponent assignment.
+
+**Proof idea:**
+
+Choose one positive witness $K$ at exponent $3/2$ and reduce $(k-2)+4=k+2$ by the common divisor. The radical of that triple is at most twice $F(k-2)F(k+2)$. Combining the abc inequality with E8.16 gives [the bound](../docs/research/height-range.md#how-much-an-abc-bound-would-supply) $2^{338}3^{63}k^2<K^{14}$ at every failing trace. A numerical bound $K\le2^{38}$ would suffice using E8.12 alone. This extra size assumption is separate from ordinary abc.
+
+[AbcTrace.lean](../lean/drafts/ConditionalHeight/AbcTrace.lean) gives `finite_failing_traces` with explicit `Brocard.AbcBound`, `abc_failure` and `height_of_small_constant`.
+
+### E8.19 A normalized jet from finite extensions
+
+**[Plain statement: E8.19](../ai/E8.19.md)** · Derived
+
+A compatible sequence of finite-extension estimates supplies a jet with value one at the prime.
+
+**Proof idea:**
+
+In each finite extension write an integral element as a uniformizer power times a unit polynomial. Differentiate this polynomial expression and divide by the corresponding derivative for $p$. Division by the Eisenstein polynomial gives integral additive errors and product errors divisible by the product. At the next level a unit multiplier matches the earlier operator on the uniformizer. The two operators then agree modulo each argument. [Krasner’s lemma and a tower of finite extensions](../docs/research/height-jets.md) let us take the first value of each argument. These choices preserve both error estimates and $Dp=1$.
+
+[JetTower.lean](../lean/drafts/ConditionalHeight/JetTower.lean) is **partial**. `JetTower.exists_jet` and `normalized_of_towers` cover the scaling and gluing step. The finite-level input remains a written construction.
+
+### E8.20 All admissible assignments
+
+**[Plain statement: E8.20](../ai/E8.20.md)** · Derived
+
+With normalized jets, all the local tests hold exactly when four does not divide the trace, $N$ divides $A(k)$ and every simple prime of $A(k)$ occurs in $N$. E8.19 supplies those jets, so H is equivalent to (T).
+
+**Proof idea:**
+
+The necessary conditions come from E8.15. Lowering a positive exponent to another positive exponent preserves both estimates with the same sign. A starting exponent at least two gives an integral derivative, so zero also works. This proves [the characterization](../docs/research/height-jets.md#consequence-for-h) without a cutoff or any extra condition at 3. The universal inequality is still open here.
+
+[Assignments.lean](../lean/drafts/ConditionalHeight/Assignments.lean) gives `tests_iff` with J₁ explicit. [Normalized.lean](../lean/drafts/ConditionalHeight/Normalized.lean) gives `tests_iff_from_source` and `height_iff_arithmetic_from_source` using the separate external witness.
 
 ## Review scope
 

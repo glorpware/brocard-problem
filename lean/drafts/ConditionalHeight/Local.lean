@@ -49,7 +49,7 @@ theorem scale_le_one (q : ℕ) [Fact q.Prime] {s : ℝ} (hs : 0 ≤ s) : scale q
 
 ----------------------------------------------------------------
 /-- Use the norm on the algebraic closure, with the prime normalized to `1/p`. -/
-private theorem norm_nat {n : ℕ} (hn : n ≠ 0) :
+theorem norm_nat {n : ℕ} (hn : n ≠ 0) :
     ‖(n : PadicAlgCl p)‖ = scale p (n.factorization p) := by
   have hcoe : ((n : ℚ_[p]) : PadicAlgCl p) = (n : PadicAlgCl p) :=
     map_natCast (algebraMap ℚ_[p] (PadicAlgCl p)) n
@@ -59,7 +59,7 @@ private theorem norm_nat {n : ℕ} (hn : n ≠ 0) :
 
 ----------------------------------------------------------------
 /-- Natural numbers, including zero, are integral. -/
-private theorem norm_nat_le (n : ℕ) : ‖(n : PadicAlgCl p)‖ ≤ 1 := by
+theorem norm_nat_le (n : ℕ) : ‖(n : PadicAlgCl p)‖ ≤ 1 := by
   by_cases hn : n = 0
   · simp [hn]
   rw [norm_nat hn]
@@ -69,20 +69,20 @@ private theorem norm_nat_le (n : ℕ) : ‖(n : PadicAlgCl p)‖ ≤ 1 := by
 
 ----------------------------------------------------------------
 /-- Use the ultrametric inequality to combine errors without enlarging the bound. -/
-private theorem add_le {x y : ℂ_[p]} {a : ℝ} (hx : ‖x‖ ≤ a) (hy : ‖y‖ ≤ a) :
+theorem add_le {x y : ℂ_[p]} {a : ℝ} (hx : ‖x‖ ≤ a) (hy : ‖y‖ ≤ a) :
     ‖x + y‖ ≤ a :=
   (PadicComplex.isNonarchimedean p x y).trans (max_le hx hy)
 
 ----------------------------------------------------------------
 /-- The same radius controls the difference of two errors. -/
-private theorem sub_le {x y : ℂ_[p]} {a : ℝ} (hx : ‖x‖ ≤ a) (hy : ‖y‖ ≤ a) :
+theorem sub_le {x y : ℂ_[p]} {a : ℝ} (hx : ‖x‖ ≤ a) (hy : ‖y‖ ≤ a) :
     ‖x - y‖ ≤ a := by
   rw [sub_eq_add_neg]
   exact add_le hx (by rwa [norm_neg])
 
 ----------------------------------------------------------------
 /-- Transport the scalar to the completion before multiplying. -/
-private theorem scalar_le {x : PadicAlgCl p} {y : ℂ_[p]} {a b : ℝ}
+theorem scalar_le {x : PadicAlgCl p} {y : ℂ_[p]} {a b : ℝ}
     (hx : ‖x‖ ≤ a) (hy : ‖y‖ ≤ b) : ‖(x : ℂ_[p]) * y‖ ≤ a * b := by
   rw [norm_mul, PadicComplex.norm_extends]
   exact mul_le_mul hx hy (norm_nonneg _) ((norm_nonneg _).trans hx)
@@ -138,7 +138,7 @@ theorem sign_bound {ε : PadicAlgCl p} (hε : ε = 1 ∨ ε = -1) :
 
 ----------------------------------------------------------------
 /-- Repeated addition suffices at valuation threshold zero. -/
-private theorem nat_bound (n : ℕ) : ‖j.D n‖ ≤ 1 := by
+theorem nat_bound (n : ℕ) : ‖j.D n‖ ≤ 1 := by
   induction n with
   | zero => simpa using j.zero_bound
   | succ n ih =>
@@ -198,7 +198,7 @@ theorem root_unit {k : ℕ} {z : PadicAlgCl p} (hz : z ^ 2 + 1 = (k : PadicAlgCl
 
 ----------------------------------------------------------------
 /-- The derivative of the polynomial is a unit off the support. -/
-private theorem inactive {k : ℕ} {z : PadicAlgCl p}
+theorem inactive {k : ℕ} {z : PadicAlgCl p}
     (hz : z ^ 2 + 1 = (k : PadicAlgCl p) * z) (hu : ‖2 * z - (k : PadicAlgCl p)‖ = 1) :
     J z 0 0 := by
   have hz' := root_unit hz

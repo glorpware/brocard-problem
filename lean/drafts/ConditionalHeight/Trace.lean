@@ -21,7 +21,7 @@ open Finset Real
 
 ----------------------------------------------------------------
 /-- Separate log N, the weighted cost and the unique correction at three. -/
-private theorem sum_gain {N : ℕ} (hN : 0 < N) (h₃ : 5 ≤ N.factorization 3) :
+theorem sum_gain {N : ℕ} (hN : 0 < N) (h₃ : 5 ≤ N.factorization 3) :
     (∑ p ∈ N.primeFactors, gain p (N.factorization p) * log p) =
       7 / 30 * log N - 1 / 15 * cost N - 7 / 10 * log 3 := by
   have hp₃ : 3 ∈ N.primeFactors :=

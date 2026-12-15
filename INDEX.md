@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1255 |
-| computed | 252 |
+| derived | 1263 |
+| computed | 253 |
 | heuristic | 748 |
 | conjecture | 21 |
 | refuted | 6 |
@@ -1652,6 +1652,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E8.9**](branches/E8-conditional-height.md) Two independent replays of the P4 interval (`computed`)
     - [**E8.10**](branches/E8-conditional-height.md) Rational logarithm bounds for the cutoff (`derived`)
     - [**E8.11**](branches/E8-conditional-height.md) Opposite signs give the required average (`derived`)
+    - [**E8.12**](branches/E8-conditional-height.md) Unconditional trace range and support at three (`derived`)
+    - [**E8.13**](branches/E8-conditional-height.md) Derivative at a quadratic root (`derived`)
+    - [**E8.14**](branches/E8-conditional-height.md) A normalized jet from local Fontaine data (`derived`)
+    - [**E8.15**](branches/E8-conditional-height.md) A single arithmetic inequality for the maximal gain (`derived`)
+    - [**E8.16**](branches/E8-conditional-height.md) A necessary product bound for a failing trace (`derived`)
+    - [**E8.17**](branches/E8-conditional-height.md) Finite trace obstruction through 2^100 (`computed`)
+    - [**E8.18**](branches/E8-conditional-height.md) Ordinary abc leaves finitely many exceptional traces (`derived`)
+    - [**E8.19**](branches/E8-conditional-height.md) A normalized jet by finite extensions (`derived`)
+    - [**E8.20**](branches/E8-conditional-height.md) Exact local assignments and the arithmetic equivalent of H (`derived`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)

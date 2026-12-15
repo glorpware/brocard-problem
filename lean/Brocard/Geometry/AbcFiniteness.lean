@@ -1,4 +1,4 @@
-import Mathlib.RingTheory.Radical
+import Mathlib.RingTheory.Radical.NatInt
 import Mathlib.NumberTheory.Primorial
 import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Order.Filter.AtTopBot.Finite
@@ -82,7 +82,7 @@ theorem finite_factorial_add_one_square_of_abc (habc : AbcBound) :
       _ ≤ B ^ 2 * r ^ 3 := hnat
       _ ≤ B ^ 2 * (4 ^ n * m) ^ 3 := by
         gcongr
-        exact hr.trans (Nat.mul_le_mul_right _ (primorial_le_4_pow n))
+        exact hr.trans (Nat.mul_le_mul_right _ (primorial_le_four_pow n))
       _ = (B ^ 2 * (4 ^ n) ^ 3) * m ^ 3 := by ring
   have hfac : n.factorial < m ^ 2 := by omega
   have hupper : n.factorial < B ^ 4 * (4 ^ 6) ^ n := by

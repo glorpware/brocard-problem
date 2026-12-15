@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.RingTheory.Radical
+import Mathlib.RingTheory.Radical.NatInt
 import Mathlib.Tactic
 
 /-! Claim E1.26. Excess prime powers in a product of consecutive integers. -/
