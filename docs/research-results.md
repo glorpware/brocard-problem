@@ -16,6 +16,17 @@ cover the five manuscripts and nine original Lean drafts.
   strengthen the pairing bound. [E3.83–86](../branches/E-rank-spacing.md)
   bound the low-rank exceptions. [E3.89–92](../branches/E-character-rank.md)
   use Dirichlet GRH for stronger bounds.
+- [E3.93–107](../branches/E-signed-radical.md) treat quadratic twists,
+  both signs and the dimensions left in the pairing kernels. The
+  [single-prime construction](../branches/E-prime-twist.md) maximizes
+  rank on a specified family of classes.
+- [E3.108–116](../branches/E-quadratic-sieve.md) give a quantitative
+  quadratic large sieve. [E3.117–122](../branches/E-factorial-endpoint.md)
+  sharpen the prime rectangle bounds. At every sufficiently large Brown
+  index there is a sign at which the pairing rank is
+  $\gg\sqrt n(\log\log n)^2/(\log n)^3$ while the kernel dimension is
+  $\gg n/\log n$. [E3.120,123–125](../branches/E-sign-endpoint.md)
+  distinguish the two signs, their sum and the auxiliary prime.
 - [E7.56–58](../branches/E-factorial-odd-image.md) give full odd
   image at all candidate inputs. [E7.59–62](../branches/E-class-character-twist.md)
   close off the proposed class group exponent test.

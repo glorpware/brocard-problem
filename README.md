@@ -42,8 +42,9 @@ out a fourth one or prove unconditionally that there are only finitely many.
   squarefree part. The general upper bound still has exponent three.
   [Counting argument](docs/research/2026-12-11-diffuse-labels.md)
 - **Which prime powers can go together?** At a large Brown index, the
-  binary matrix of [quadratic residues across the two factors](branches/E-cross-residue-rank.md)
-  has rank at least $n^{1/4-\epsilon}$ for each fixed $\epsilon>0$.
+  [binary residue matrix](branches/E-factorial-endpoint.md)
+  has rank $\gg n^{1/4}(\log\log n)^2/(\log n)^3$.
+  [Both signs](branches/E-sign-endpoint.md) force large pairings.
   [Few indices have low rank](branches/E-rank-spacing.md). The
   [proposed class group quotient test](branches/E-class-character-twist.md)
   admits every input $n\ge8$, including nonsolutions.
@@ -182,7 +183,7 @@ lists 176 further proposals and two open questions. The
 covers the next six branches and follow-ups. All Lean files from this
 batch are uncompiled drafts. **No human review is recorded.**
 
-The registry contains **2,687 claims**, including 462 formalized claims, 1,165 reviewed written deductions and 248 finite computations. The earlier build and axiom audit cover 464 registered declarations. The [whole-library audit](lean/AuditAll.lean) includes private and generated theorems.
+The registry contains **2,720 claims**, including 462 formalized claims, 1,198 reviewed written deductions and 248 finite computations. The earlier build and axiom audit cover 464 registered declarations. The [whole-library audit](lean/AuditAll.lean) includes private and generated theorems.
 
 [Source and replay guide](docs/research/consolidation.md) ·
 [Formalization notebook](docs/research/lean-ideas.md).

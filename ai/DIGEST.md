@@ -41,7 +41,7 @@ D5 [heuristic]
 E [heuristic] Arithmetic geometry
 E1 [heuristic] ordinary abc ⇒ E1.1. Announced E1.43 unproved ⇒ .22 F, .29 D
 E2 [heuristic] .27 D quartic .44 h split
-E3 [heuristic] .78,.82 D rank .89–92 D B3.15
+E3 [heuristic] .93–125 D signs, sieve, kernels. .89–92,103,107,125 B3.15
 E4 [heuristic]
 E5 [heuristic]
 E6 [heuristic]
@@ -123,7 +123,7 @@ P4 [formalized] exact pairs to 100000
 R [heuristic] Shift 1
 R1 [heuristic] .45 D defect O(√n log n/loglog n), .53 D all heights
 R2 [heuristic]
-R3 [heuristic] .67 D carry .78 C intervals .80–81 C zeros .82–102 h digits
+R3 [heuristic] .67 D carry .78,80–81 C .82–102 h .103–105 D
 R4 [heuristic] .30 D polynomial Pell iff d=2,4
 S [heuristic] Related work
 S1 [heuristic]
@@ -146,7 +146,7 @@ V3 [heuristic]
 V4 [heuristic]
 V5 [heuristic] .80 C 2^3..2^128 .81–110 h fields
 W [heuristic] Prime overlap
-W1 [heuristic] .9 C .10–19 D sharp 8, H=o(N^1/5)
+W1 [heuristic] .6–19 D (.9 C) 8 sharp, H=o(N^1/5)
 W2 [heuristic]
 W3 [heuristic]
 W4 [heuristic] sparse support / multipliers

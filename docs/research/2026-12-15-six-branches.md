@@ -47,7 +47,7 @@ and exact declaration names for the translated steps.
 | `research/web-odd-division-field-maximality` · `9f28c36` | [E7.27–55, ODF1–29](../../branches/E-division-fields.md) | Distinguish absolute inertia from its restriction to a line field. ODF20 is an open question. The proposed test in §36 requires the qualification below. |
 
 The five papers and nine structural arguments account for 99 entries.
-The extensions below add 141. Of the 240 additions, 235 are reviewed
+The extensions below add 174. Of the 273 additions, 268 are reviewed
 written deductions, four are finite computations and one is an open
 question. The 462 claims already marked formalized keep their status.
 
@@ -93,6 +93,80 @@ also shortens the local argument for the signed curve and its degree-two
 quotient. A Bézout identity for $c_4^3$ and $\Delta$ has a common weight
 of twelve under changes of variables. It proves minimality over a discrete
 valuation ring. Computing the conductor still needs reduction theory.
+
+## Looking at both signs of the root
+
+For the two signs $D=1,-1$ use the curves
+$C_D:y^2=x(x^2-2Dm x+D^2)$. Thus $C_1$ is the curve denoted
+$C_m$ above. An alternating pairing on a binary vector space
+splits the calculation into two parts. Its rank $\rho_D$ counts
+the dimensions that pair nontrivially in paired directions.
+Its radical is the space of vectors pairing trivially with
+everything, of dimension $w_D$. Here we use the full dual
+isogeny Selmer spaces defined in
+[E3.102](../../branches/E-signed-radical.md).
+
+For every sufficiently large hypothetical Brown index put
+$$
+ L=\log n,\quad l=\log L,\quad G=l^2/L^3.
+$$
+Of the primes $3\bmod4$ through $n$, let $U$ count those of odd
+valuation in $n!$ and $Z$ those of even valuation. They have sizes
+$(\log 2+o(1))n/(2L)$ and $(1-\log 2+o(1))n/(2L)$.
+
+| Quantity | Lower bound without a hypothesis on zeros |
+| --- | --- |
+| $\rho_D$ for **each** sign | $\gg n^{2-\sqrt3}l^e/L^{1+e}$, $e=1+1/\sqrt3$ |
+| $\rho_++\rho_-$ | At least $U+c n^{1/3}G$ for an absolute $c>0$ |
+| $w_++w_-$ | At least $Z+2$ |
+| $\rho_D,w_D$ for the **same** sign, which may vary | $\rho_D\gg\sqrt n\,G$ and $w_D\ge Z/2+1$ |
+
+Each rank supplies an orthogonal elementary summand in the
+two-primary Tate–Shafarevich group of that curve. Every nonzero
+class in the summand is locally soluble and has no rational
+representative on its covering. The radical measures what the
+pairing leaves unresolved. The image of the four-Selmer group
+in the two-Selmer group of $C_D$ has dimension $w_D-1$ and
+$$
+ \sum_{D=\pm1}
+ \left(\operatorname{rank} C_D(\mathbb Q)+
+       \dim_{\mathbb F_2} 2\operatorname{Sha}(C_D)[4]\right)
+ \ge Z-2.
+$$
+This leaves open how much comes from rational points. No upper
+bound in these arguments conflicts with the displayed inequalities.
+See the [signed forms and their radicals](../../branches/E-signed-radical.md),
+[the two orientations](../../branches/E-pair-of-signs.md) and
+[the final estimates](../../branches/E-sign-endpoint.md).
+Under the separate assumption of Dirichlet GRH, E3.107 permits
+$\rho_D>c\sqrt n$ in the last row for every fixed
+$0<c<A/(4\log2)$.
+
+The quantitative step is a [quadratic large sieve](../../branches/E-quadratic-sieve.md).
+Cancel the gcd of each pair of indices **before** summing the
+character. The extra terms together give a
+[sum of squares](../../branches/E-coprime-sieve.md). Removing small
+squarefree parts from a Gaussian sum cancels two integrals exactly.
+An induction on the shorter length then absorbs the divisor costs
+[above a moving threshold](../../branches/E-sieve-threshold.md).
+For disjoint sets of odd primes of sizes $\gg n^x/L,\gg n^y/L$
+through $n^x,n^y$, respectively, this yields
+[rank $\gg n^{xy/(x+y)}G$](../../branches/E-rank-endpoint.md)
+when $x,y$ stay in a fixed compact subinterval of $(0,1]$.
+The [factorial estimates](../../branches/E-factorial-endpoint.md)
+give $r\gg n^{1/4}G$ with balance error $O(n)$ in the logarithms,
+allowing deletions of total weight $O(n)$. For weaker balance
+the earlier fixed-$\epsilon$ result continues to apply.
+
+A [general twist](../../branches/E-twist-pairing.md) changes a
+binary diagonal. For a [single auxiliary prime](../../branches/E-prime-twist.md)
+the achievable maximum on the specified family is exact. On
+the ensuing auxiliary curve one can force dimension at least
+$k+c n^{1/3}G$ for some $c>0$, where $k\sim(\log 2)n/L$ counts
+all odd primes of odd valuation. One may take $\ell>n$ with
+$\log\ell\le(5.18\log2+o(1))n$. Under Dirichlet GRH the bound
+on $\log\ell$ becomes $(2(\log2)^2+o(1))n/L$. Neither auxiliary
+estimate is a bound for a prescribed twist.
 
 ## Why the class group test fails
 
@@ -430,9 +504,9 @@ moving prime estimates, and the revised modular degree estimate. This
 was not a reproof of the external literature or a check of every
 numerical constant in it.
 
-The **149 Lean files** under [drafts](../../lean/drafts) in this change
-include the original nine and 140 follow-ups. The guides and registry
-sources link 186 declaration references for 124 claims. Some links cover
+The **185 Lean files** under [drafts](../../lean/drafts) in this change
+include the original nine and 176 follow-ups. The guides and registry
+sources link 234 declaration references for 157 claims. Some links cover
 one finite step only. For example, the five-isogeny draft starts with
 cleared duplication identities, the rank drafts take analytic bounds
 as arguments, and the final unconditional height draft uses the unit
@@ -447,7 +521,15 @@ state equivalences directly for the project's `Brocard.IsSolution`.
 The fine interval estimates and counting limits remain written
 arguments. The [sign cube comparison](../../lean/drafts/CoverCube.lean)
 and [character count](../../lean/drafts/SubsetCharacters.lean) translate
-finite parts of the list and residue arguments. All 149 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
+finite parts of the list and residue arguments. The
+[diagonal optimization](../../lean/drafts/MaximumDiagonal.lean)
+and the [coordinate version](../../lean/drafts/CoordinateMaximum.lean)
+treat binary forms. The [Jacobi identity](../../lean/drafts/CoprimeJacobi.lean),
+[Gaussian summation](../../lean/drafts/GaussianFourier.lean),
+[Mellin inversion](../../lean/drafts/MellinRemainder.lean) and
+[induction](../../lean/drafts/UniformInduction.lean) are separate steps.
+The inputs include the Gauss sum and quantitative analytic bounds.
+All 185 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
 owner's request. The audited entry points have no imports from this work.
 
 For the finite result W1.9 run this from the project repository.
@@ -501,7 +583,7 @@ of settling the conjecture.
 
 | Priority and next step | Leverage | Feasibility | Partial payoff | Lean feasibility |
 | --- | --- | --- | --- | --- |
-| 1. Find an upper bound or a forced radical for the actual Selmer pairing that would conflict with E3.82. Keep the consecutive-factor condition. | High | Low | High | Medium for finite matrices |
+| 1. Separate rational points from classes lifting to order four in E3.106. Test upper bounds for the ranks or the surviving part of Sha against the forced dimension. | High | Low | High | Medium for finite matrices |
 | 2. Strengthen the fixed-list tests using the exact middle digit or gap equation. The cost for the filters in B8.138 is settled to leading order. | High | Medium | High | High for integral steps |
 | 3. Use a character specific to the extension in ODF21. Any argument using only the abstract quotient in §36 fails by E7.60. | High | Low | Medium | Low |
 | 4. Narrow the gap between A4.86 and A4.75 by bounding both quotients in the coefficient criterion A4.84. | Medium | Medium | High | High for divisibilities |

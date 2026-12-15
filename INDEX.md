@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1165 |
+| derived | 1198 |
 | computed | 248 |
 | heuristic | 748 |
 | conjecture | 20 |
@@ -1480,6 +1480,39 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E3.90**](branches/E-character-rank.md) Many products with one sign pattern (`derived`)
     - [**E3.91**](branches/E-character-rank.md) A uniform lower bound at Brown indices (`derived`)
     - [**E3.92**](branches/E-character-rank.md) How rarely the rank can fall below a fixed square-root bound (`derived`)
+    - [**E3.93**](branches/E-twist-pairing.md) A common family of locally soluble quartics (`derived`)
+    - [**E3.94**](branches/E-twist-pairing.md) The twist changes a diagonal (`derived`)
+    - [**E3.95**](branches/E-pair-of-signs.md) A one-third exponent in at least one direction (`derived`)
+    - [**E3.96**](branches/E-pair-of-signs.md) Nondegenerate subspaces on the two signs (`derived`)
+    - [**E3.97**](branches/E-pair-of-signs.md) A combined bound at every Brown index (`derived`)
+    - [**E3.98**](branches/E-prime-twist.md) One linear condition on products (`derived`)
+    - [**E3.99**](branches/E-prime-twist.md) Completing a symmetric matrix over the binary field (`derived`)
+    - [**E3.100**](branches/E-prime-twist.md) The exact maximum for the prime-twist family (`derived`)
+    - [**E3.101**](branches/E-prime-twist.md) Application to the factorial with fewer prescribed primes (`derived`)
+    - [**E3.102**](branches/E-signed-radical.md) Full negative-sign space and both radicals (`derived`)
+    - [**E3.103**](branches/E-prime-twist.md) Smaller primes under Dirichlet GRH (`derived`)
+    - [**E3.104**](branches/E-signed-radical.md) The full negative-sign form (`derived`)
+    - [**E3.105**](branches/E-signed-radical.md) A lower bound for the two radicals (`derived`)
+    - [**E3.106**](branches/E-signed-radical.md) One sign with both a large pairing and a large radical (`derived`)
+    - [**E3.107**](branches/E-signed-radical.md) The same sign under a character hypothesis (`derived`)
+    - [**E3.108**](branches/E-coprime-sieve.md) The extra terms are squares (`derived`)
+    - [**E3.109**](branches/E-coprime-sieve.md) Gaussian cancellation on coprime pairs (`derived`)
+    - [**E3.110**](branches/E-coprime-sieve.md) Separating the remainder (`derived`)
+    - [**E3.111**](branches/E-quadratic-sieve.md) A bound using shorter character sums (`derived`)
+    - [**E3.112**](branches/E-quadratic-sieve.md) The shorter scales leave a margin (`derived`)
+    - [**E3.113**](branches/E-sieve-threshold.md) A threshold for the divisor cost (`derived`)
+    - [**E3.114**](branches/E-quadratic-sieve.md) A recursive inequality with a single divisor cost (`derived`)
+    - [**E3.115**](branches/E-quadratic-sieve.md) A uniform bound for the quadratic large sieve (`derived`)
+    - [**E3.116**](branches/E-quadratic-sieve.md) The loss at equal lengths (`derived`)
+    - [**E3.117**](branches/E-rank-endpoint.md) Two moving prime ranges (`derived`)
+    - [**E3.118**](branches/E-rank-endpoint.md) Weight above two cutoffs (`derived`)
+    - [**E3.119**](branches/E-factorial-endpoint.md) Retaining primes after deletions of bounded weight (`derived`)
+    - [**E3.120**](branches/E-sign-endpoint.md) A quantitative bound on a single sign (`derived`)
+    - [**E3.121**](branches/E-factorial-endpoint.md) Two consequences for the cross rectangles (`derived`)
+    - [**E3.122**](branches/E-factorial-endpoint.md) An adjustable cutoff for the regular columns (`derived`)
+    - [**E3.123**](branches/E-sign-endpoint.md) The total dimension and the auxiliary prime (`derived`)
+    - [**E3.124**](branches/E-sign-endpoint.md) A lower bound for each sign separately (`derived`)
+    - [**E3.125**](branches/E-sign-endpoint.md) The auxiliary endpoint under Dirichlet GRH (`derived`)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
   - [**E5**](branches/E-geometry.md) Norm forms (`heuristic`)
   - [**E6**](branches/E-factorial-elliptic-denominators.md) Constructive factorial divisibility on the coupled-square curve (`heuristic`)

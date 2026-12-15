@@ -8,7 +8,8 @@ constant, the rank is at least the indicated power of n.
 
 Uncompiled draft. X and Y here are logarithms of the two interval
 endpoints, A is the logarithmic loss per chosen prime and E the extra
-logarithmic cost of the sieve. Prime distribution, the sieve estimate
+logarithmic cost of the sieve. The two losses A, B may be distinct
+in the helper lemma used in E3.117. Prime distribution, the sieve estimate
 and their asymptotic onsets are required inputs.
 -/
 
@@ -60,6 +61,34 @@ def SieveAt (P Q : Finset ℕ) (k l : ℕ) (B : ℝ) : Prop :=
     ∑ d ∈ products P k, (∑ t ∈ products Q l, c t * (jacobiSym (t : ℤ) d : ℝ)) ^ 2 ≤
       B * ∑ t ∈ products Q l, (c t) ^ 2
 
+/-- A finite rank inequality with unequal prime costs and both floor losses. -/
+theorem logarithmic_rank_unequal (hp : ∀ p ∈ P, p.Prime) (hq : ∀ q ∈ Q, q.Prime)
+    (hd : Disjoint P Q) {X Y A B H E : ℝ} (hx : 0 < X) (hy : 0 < Y)
+    (ha : 0 ≤ A) (hb : 0 ≤ B) (hh : 0 ≤ H) (hax : A ≤ X) (hby : B ≤ Y)
+    (hm : (⌊H / X⌋₊ : ℝ) * exp (X - A) ≤ P.card)
+    (ht : (⌊H / Y⌋₊ : ℝ) * exp (Y - B) ≤ Q.card)
+    (hs : SieveAt P Q ⌊H / X⌋₊ ⌊H / Y⌋₊ (exp (H + E))) :
+    (1 - A / X - B / Y) * H - E - X - Y ≤
+      (Module.finrank (ZMod 2) (rowSpace P Q) : ℝ) * log 2 := by
+  let k := ⌊H / X⌋₊
+  let l := ⌊H / Y⌋₊
+  let r := Module.finrank (ZMod 2) (rowSpace P Q)
+  have hl : l ≤ Q.card := by
+    have hc : (l : ℝ) ≤ Q.card :=
+      (le_mul_of_one_le_right (Nat.cast_nonneg _) (one_le_exp (sub_nonneg.mpr hby))).trans ht
+    exact_mod_cast hc
+  have hu : (k : ℝ) * (X - A) + l * (Y - B) ≤ (r : ℝ) * log 2 + (H + E) := by
+    apply exp_le_exp.mp
+    calc
+      _ = exp ((k : ℝ) * (X - A)) * exp ((l : ℝ) * (Y - B)) := exp_add _ _
+      _ ≤ (P.card.choose k : ℝ) * Q.card.choose l :=
+        mul_le_mul (choose_exp _ _ (sub_nonneg.mpr hax) hm)
+          (choose_exp _ _ (sub_nonneg.mpr hby) ht) (exp_pos _).le (by positivity)
+      _ ≤ 2 ^ r * exp (H + E) := prime_product_rank hp hq hd k l hl hs
+      _ = _ := by rw [exp_add ((r : ℝ) * log 2), exp_nat_mul, exp_log (by norm_num : (0 : ℝ) < 2)]
+  dsimp only [k, l, r] at hu
+  linarith only [hu, floor_loss hx ha hh, floor_loss hy hb hh]
+
 /-- A finite rank inequality with both floor losses retained. -/
 theorem logarithmic_rank (hp : ∀ p ∈ P, p.Prime) (hq : ∀ q ∈ Q, q.Prime)
     (hd : Disjoint P Q) {X Y A H E : ℝ} (hx : 0 < X) (hy : 0 < Y)
@@ -68,25 +97,8 @@ theorem logarithmic_rank (hp : ∀ p ∈ P, p.Prime) (hq : ∀ q ∈ Q, q.Prime)
     (ht : (⌊H / Y⌋₊ : ℝ) * exp (Y - A) ≤ Q.card)
     (hs : SieveAt P Q ⌊H / X⌋₊ ⌊H / Y⌋₊ (exp (H + E))) :
     (1 - A / X - A / Y) * H - E - X - Y ≤
-      (Module.finrank (ZMod 2) (rowSpace P Q) : ℝ) * log 2 := by
-  let k := ⌊H / X⌋₊
-  let l := ⌊H / Y⌋₊
-  let r := Module.finrank (ZMod 2) (rowSpace P Q)
-  have hl : l ≤ Q.card := by
-    have hc : (l : ℝ) ≤ Q.card :=
-      (le_mul_of_one_le_right (Nat.cast_nonneg _) (one_le_exp (sub_nonneg.mpr hay))).trans ht
-    exact_mod_cast hc
-  have hu : (k : ℝ) * (X - A) + l * (Y - A) ≤ (r : ℝ) * log 2 + (H + E) := by
-    apply exp_le_exp.mp
-    calc
-      _ = exp ((k : ℝ) * (X - A)) * exp ((l : ℝ) * (Y - A)) := exp_add _ _
-      _ ≤ (P.card.choose k : ℝ) * Q.card.choose l :=
-        mul_le_mul (choose_exp _ _ (sub_nonneg.mpr hax) hm)
-          (choose_exp _ _ (sub_nonneg.mpr hay) ht) (exp_pos _).le (by positivity)
-      _ ≤ 2 ^ r * exp (H + E) := prime_product_rank hp hq hd k l hl hs
-      _ = _ := by rw [exp_add ((r : ℝ) * log 2), exp_nat_mul, exp_log (by norm_num : (0 : ℝ) < 2)]
-  dsimp only [k, l, r] at hu
-  linarith only [hu, floor_loss hx ha hh, floor_loss hy ha hh]
+      (Module.finrank (ZMod 2) (rowSpace P Q) : ℝ) * log 2 :=
+  logarithmic_rank_unequal hp hq hd hx hy ha ha hh hax hay hm ht hs
 
 /-- In the power application take τ strictly between zero and one quarter.
 The explicit margin packages the fixed choices of density and sieve losses. -/
