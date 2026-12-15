@@ -1,6 +1,11 @@
 import drafts.SignedRadiusCompatibility
 
 /-!
+Claim U1.21. After one hit, two successive signed block tests detect the next two hits
+provided the middle parameter also squares to one. For strictly increasing hits
+$r_0,\dots,r_k$ at depth two with fixed effective sign and $p>2r_k+1$, one has
+$r_k\ge r_0+3k$.
+
 # Compatibility along chains of reflected radii
 
 Standalone proof-source draft, 2026-12-14. Not compiled or axiom-audited:

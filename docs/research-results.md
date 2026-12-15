@@ -6,6 +6,40 @@ The index gives each claim’s current evidence level. Linked handoffs describe 
 
 [Counting and exclusion](#counting-and-exclusion) · [Pell equations and cubic restrictions](#pell-equations-and-cubic-restrictions) · [Approximation and clusters](#approximation-and-clusters) · [Factorizations and prime witnesses](#factorizations-and-prime-witnesses) · [Squares near the root](#squares-near-the-root) · [Nearby powers and products](#nearby-powers-and-products) · [Square cofactors and coupled squares](#square-cofactors-and-coupled-squares) · [Factor assignments and root certificates](#factor-assignments-and-root-certificates) · [Shifts and factorial gaps](#shifts-and-factorial-gaps) · [Searches and spacing](#searches-and-spacing) · [Pell indices and odd powers](#pell-indices-and-odd-powers) · [Classification and conditional bounds](#classification-and-conditional-bounds) · [Other models and evidence limits](#other-models-and-evidence-limits)
 
+## Six-branch integration · 15 December 2026
+
+[Sources, decisions and limits](research/2026-12-15-six-branches.md)
+cover the five manuscripts and nine original Lean drafts.
+
+- [E3.76–79](../branches/E-cross-residue-rank.md) force growth of the
+  binary cross-residue rank. [E3.80–82](../branches/E-regular-columns.md)
+  strengthen the pairing bound. [E3.83–86](../branches/E-rank-spacing.md)
+  bound the low-rank exceptions. [E3.89–92](../branches/E-character-rank.md)
+  use Dirichlet GRH for stronger bounds.
+- [E7.56–58](../branches/E-factorial-odd-image.md) give full odd
+  image at all candidate inputs. [E7.59–62](../branches/E-class-character-twist.md)
+  close off the proposed class group exponent test.
+- [B8.98–100](../branches/B-support-reconstruction.md) recover a
+  sparse exchange by higher modular lifts. [B8.105–108](../branches/B-band-bias.md)
+  bound the number of such indices under a majority condition.
+- [A4.52–53](../branches/A-unit-height.md),
+  [A4.60–63](../branches/A-further-height.md),
+  [A4.64–66](../branches/A-fifth-exchange.md),
+  [A4.67–70](../branches/A-endpoint-height.md) and
+  [A4.71–75](../branches/A-unit-constant.md) bound the modulus of a full
+  unit target of height $H\ge2$. Two assignments require
+  $N<H^{(21+\sqrt{21})/6}$ and three require $N<H^4$.
+  Under ordinary abc, [A4.79](../branches/A-height-abc.md) strengthens
+  the two-assignment exponent to $839/197+\epsilon$.
+- [W1.9–11](../branches/W-eight-successors.md) give the sharp eight-term
+  bound and the unique exception in nine terms. [W1.12–14](../branches/W-long-successors.md)
+  use gap counts on arbitrary intervals. [W1.15–19](../branches/W-global-windows.md)
+  bound exceptional starts simultaneously over all prime powers. The finite
+  computation is W1.9.
+- [U1.22–26](../branches/U-reflected-gap.md) put two reflected pairs
+  of factorial successors vanishing modulo the same odd prime square
+  at least 18 apart in radius. The finite computation is U1.25.
+
 ## Ten web investigations · 14 December 2026
 
 [Review and next tests](research/2026-12-14-web-integration.md) ·

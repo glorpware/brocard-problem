@@ -1,5 +1,12 @@
 # Further Lean structural drafts — 14 December 2026
 
+> **[Integration, 15 December](2026-12-15-six-branches.md).**
+> The original status notes below describe the source branch.
+> The [claim guide](../../branches/W-structural-drafts.md) identifies
+> all nine arguments and the uncompiled declarations. The sequel gives
+> [the sharp eight-term result](../../branches/W-eight-successors.md)
+> and [arbitrary spans](../../branches/W-long-successors.md).
+
 The [third batch](2026-12-14-lean-structural-drafts-3.md) continues these
 results with prime-power formulas, finite incidence bounds, and radius chains.
 

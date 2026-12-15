@@ -14,6 +14,7 @@ with the integration snapshot at `8e143ce`.
 
 | File | Claims | Written by | Command and meaning |
 | --- | --- | --- | --- |
+| [u-reflected-gap.json](u-reflected-gap.json) | U1.25–26 | OpenAI Codex (`gpt-6.3-astra`, owner-supplied ID). For the reflected-pair spacing test, derive Bézout identities and recursive full-order certificates at even gaps through 16. | [Two integer replays and scope](../../branches/U-reflected-gap.md). Run `python3 -I scripts/modular/reflected_gap.py`. |
 | [pro-replays-1212.json](pro-replays-1212.json) | PRO-01 to PRO-10, source and replay evidence | OpenAI Codex (`gpt-6.3-astra`, owner-supplied attribution) | [Source hashes, commands and scope](../research/2026-12-12-pro-sources.md#how-to-reproduce-the-experimental-checks) |
 | [wilson-frontier-1212.json](wilson-frontier-1212.json) | P2.3 | OpenAI Codex (`gpt-6.3-astra`, owner-supplied attribution) | [Two replays and provenance for 100 million indices above 10¹⁵](../research/2026-12-12-complementary-evidence.md) |
 | [D3-minor-arithmetic.json](D3-minor-arithmetic.json) | D3.16 | Binomial convolution and ODE; Bareiss minors and rational RREF | [135 maximal-order triples and prime-support tests](../research/D3-multicolumn-minors.md#4-exact-finite-experiment-and-smoothness-obstruction-d316) |

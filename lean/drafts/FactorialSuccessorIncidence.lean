@@ -5,6 +5,11 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!
+Claim W1.8. A fixed $d>1$ divides at most $2\lceil L/7\rceil$ successors in an
+interval of $L$ consecutive nonnegative indices. In one seven-term window the gcds
+with one fixed successor and distinct other terms are pairwise coprime and their
+product divides that fixed successor.
+
 # Incidence and product bounds for factorial successors
 
 Standalone proof-source draft, 2026-12-14. Not compiled or axiom-audited:

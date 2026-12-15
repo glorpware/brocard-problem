@@ -2,6 +2,8 @@ import drafts.FactorialSuccessorTransport
 import Brocard.Modular.SignedReflection
 
 /-!
+Claim W1.7. The gcd of $F_i,F_j,F_k$ is one for $0\le i<j<k\le i+6$.
+
 # Seven-term overlap for factorial successors
 
 Standalone proof-source draft, 2026-12-14. Not compiled or axiom-audited:

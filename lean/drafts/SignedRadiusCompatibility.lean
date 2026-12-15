@@ -2,6 +2,10 @@ import drafts.ReflectedRadiusSeparation
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
+Claim U1.20. After a hit at $r$, the hit at $r+d$ with parameter $\eta$ is equivalent
+to $p^j\mid B^2-\epsilon\eta4^d$. At positive depth the effective sign of a hit is
+unique, and must be positive for $p\equiv3\bmod4$.
+
 # Compatibility of the effective signs at reflected radii
 
 Standalone proof-source draft, 2026-12-14. Not compiled or axiom-audited:

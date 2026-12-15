@@ -2,6 +2,9 @@ import Brocard.Models.PlateauQuotient
 import Brocard.Models.BrownHeightOne
 
 /-!
+Claim R3.103. For $M,a>0$, multiplying $M$ by $a$ preserves the first root and ends at
+height one exactly when $a=h(M)$.
+
 # Exact lifting of the least consecutive-product root
 
 Standalone proof-source draft, 2026-12-14. Not compiled or kernel-checked:

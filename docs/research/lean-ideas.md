@@ -2,6 +2,25 @@
 
 These questions are suggested by the proofs. Links distinguish steps that have since been checked in Lean. A useful answer should specify the extra hypothesis it uses and preserve the three known solutions.
 
+## Drafts from the six-branch integration
+
+[The 15 December guide](2026-12-15-six-branches.md) maps the written
+claims to standalone sources. These have had static review only.
+
+- **Questions 2–3.** [B8.105](../../branches/B-band-bias.md)
+  uses a centered projection on a band instead of fixing individual
+  signs. [B8.101](../../branches/B-support-spacing.md) bounds the two
+  same-side intersections $D_n\cap D_m$ and $E_n\cap E_m$ using a
+  single difference of signed roots. The cofactor question in §3
+  remains open.
+- **Question 4.** [U1.19–21](../../branches/W-structural-drafts.md)
+  treat compatible signed radius tests. [U1.22–26](../../branches/U-reflected-gap.md)
+  treat actual reflected factorial hits.
+- **Questions 11–12.** [B8.98–100](../../branches/B-support-reconstruction.md)
+  absorb omitted primes with powers of a shared denominator. A fixed
+  number of lifts suffices for a nonempty fixed selection among the
+  $h\varphi(d)$ cells with fixed moduli and support exponent $0\le s<1$. Optimal precision by block remains open.
+
 ## 1. Which sign cuts fit the four intersections?
 
 [C5.52](../../branches/C-multiplier-regulator.md) constructs the intersections from two pairs of coprime numbers. [C5.41](../../branches/C-brown-index-count-r3.md) allows an arbitrary balanced cut of the rows at each coordinate. At an actual pair the cut also determines two factors of the predecessor of the factorial quotient. For three rows, the decompositions at the three pairs must come from the same eight intersections. Can the identities for the three predecessors exclude all simultaneous extremizers of the weighted bound? Start with exact equality in the column square bound and eliminate the eight products using the three differences of consecutive factors.
@@ -27,6 +46,13 @@ with natural logarithms. Can a lower bound for the *integer* cofactor on the lar
 The [signed transfer test](../../lean/Brocard/Modular/SignedReflection.lean) suggests fixing \(p\) first. Write \(L_r=(2r-1)!!\), \(\eta=(-1)^{(p+1)/2}\) and \(D_r=L_r^2-\eta4^r\). Suppose \(p^j\) divides both \(D_r\) and \(D_{r+d}\), with \(d>0\). Set \(M=\prod_{i=1}^d(2r+2i-1)\). Subtracting \(M^2D_r\) from \(D_{r+d}\) gives \(\eta4^r(M-2^d)(M+2^d)\). At an odd prime the two factors cannot both vanish, so \(p^j\le M+2^d\). For \(j=2\), \(p>2(r+d)+1\) rules out \(d=1,2\). This already applies before either candidate supplies a factorial hit.
 
 Can the next gap be ruled out using the *same* harmonic sum at the two smaller endpoints? For two odd reflected pairs the radii have the same parity. At gap four, subtracting the two harmonic conditions removes the Wilson quotient. Compare the resulting polynomial in the smaller radius with \(M\pm16\) by the resultant method in [U1.12](../../branches/U-external-prime-depth.md). Keep the initial factorial condition and any exceptional primes separate.
+
+**Partial answer.** For two pairs of factorial successors vanishing
+modulo \(p^2\), the gap is at least 18 by
+[U1.26](../../branches/U-reflected-gap.md). At gap four it already
+suffices to require equal lower factorial and harmonic residues modulo
+\(p\). If the initial factorial condition is dropped and the midpoint
+is allowed, \(p=11\) and radii zero and four pass both remaining tests.
 
 ## 5. Can varying discriminants include the exceptional value zero?
 

@@ -1,5 +1,13 @@
 # Rational target height and cubic descent in a full unit-residue fiber
 
+> **[Integration, 15 December](2026-12-15-six-branches.md).**
+> The original status notes below describe the source branch.
+> [A4.37–51](../../branches/A-full-unit-descent.md) record TD1–15.
+> For triples [A4.53](../../branches/A-unit-height.md) improves TD9 to
+> $N<H^4$. For pairs at height at least two see
+> [A4.75](../../branches/A-unit-constant.md), which gives
+> $N<H^{(21+\sqrt{21})/6}$.
+
 ## 0. Reservation, outcome, and evidence status
 
 **The Brocard--Ramanujan classification remains open.** This manuscript proves structural restrictions on the full unit-residue map used to study coprime factorizations of n!/4. It excludes no new Brown index and changes no certified finite range.

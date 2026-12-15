@@ -72,6 +72,27 @@ def test_index_lists_the_tree_with_status(connection: sqlite3.Connection) -> Non
 
 
 ################################################################
+def test_index_reads_claims_once_in_sibling_order(
+    connection: sqlite3.Connection,
+) -> None:
+    """A single read keeps position order, breaking ties by numeric ID."""
+    add_claim(connection, "A10", "Tenth")
+    add_claim(connection, "A2", "Second")
+    add_claim(connection, "A2.1", "Nested")
+    connection.execute("UPDATE claims SET position = 0 WHERE id IN ('A10', 'A2')")
+    statements: list[str] = []
+    connection.set_trace_callback(statements.append)
+    try:
+        text = render_index(connection)
+    finally:
+        connection.set_trace_callback(None)
+    order = ["A", "A2", "A2.1", "A10", "A1", "B"]
+    offsets = [text.index(f"**{claim_id}**") for claim_id in order]
+    assert offsets == sorted(offsets)
+    assert len([sql for sql in statements if "from claims" in sql.lower()]) == 1
+
+
+################################################################
 def test_lean_files_list_claim_modules(connection: sqlite3.Connection) -> None:
     """The root imports each Lean file once; the audit prints each declaration."""
     edit_claim(

@@ -9,6 +9,14 @@ file hashes. For example, `git show 94423c2:branches/C-brown-index-count.md`
 retrieves the original projective manuscript. Current IDs and evidence levels
 come from `claims.sql`.
 
+## Six branches from 14 December
+
+The [integration guide](2026-12-15-six-branches.md) maps the five papers
+and three sets of structural drafts to their source commits and permanent
+claim numbers. The original texts are available at the six non-first
+parents of `c6084ec`. The current texts include review corrections and
+links to the follow-ups. All Lean work in this batch is uncompiled.
+
 ## Ten PRO investigations
 
 Read the [assessment by claim](2026-12-12-pro-integration.md) and

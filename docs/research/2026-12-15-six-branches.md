@@ -1,0 +1,305 @@
+# Six branches on the Brocard–Ramanujan problem
+
+15 December 2026 · [Project](../../README.md) · [Index](../../INDEX.md) ·
+[Earlier investigations](2026-12-14-web-integration.md)
+
+**No fourth solution has been ruled out.** The problem asks whether
+$n!+1=m^2$ has a positive integer solution beyond $n=4,5,7$. Call such
+an $n$ a Brown index. For $n\ge4$ put $a=(m-1)/2$ and $b=a+1$. Then
+$ab=n!/4$ and each full prime power belongs to just one neighbor.
+
+Three findings change which arguments are worth pursuing.
+
+1. The binary matrix in [the Selmer paper, §19](web-frey-two-selmer-growth.md)
+   must have growing rank. The proof works even for coprime splits that
+   have approximately equal logarithms and need not be consecutive.
+   The next question is whether such large ranks can be incompatible
+   with another requirement on a Brown index.
+2. The localized class groups in [the division-field paper, §36](web-odd-division-field-maximality.md)
+   always have the proposed quotients, including at nonsolutions.
+   Even a simultaneous test with several primes cannot exclude an index
+   by the absence of these quotients.
+3. For many choices of a set of primes, a neighbor containing few
+   selected primes can be reconstructed by modular lifting. For the
+   nine residue cells below, **any fixed support exponent below one**
+   also cuts the count of such Brown indices through $X$ to $O(\log X)$.
+   This still allows isolated solutions.
+
+## Histories and review decisions
+
+The local merge `c6084ec` has `b8e880e` as first parent and the six tips
+below as its other parents. Their 27 source commits remain in the history.
+The links give short statements, proof ideas, references to full arguments
+and exact declaration names for the translated steps.
+
+| Original branch and tip | Registered work | Review decision |
+| --- | --- | --- |
+| `feat/lean-structural-lemmas` · `41652a3` | [R3.103–105, U1.19–21, W1.6–8](../../branches/W-structural-drafts.md) | Retain the nine standalone drafts. Close a missing parenthesis in the seven-term proof, make the direction of the chain test precise and identify the positive parameters. |
+| `research/web-frey-archimedean-degree` · `4ae04ef` | [E3.52–65, AD1–14](../../branches/E-archimedean-degree.md) | Restrict the area estimate AD3 to its model hypotheses. The final two estimates use an additional symmetric-square zero hypothesis. |
+| `research/web-frey-two-selmer-growth` · `25af29b` | [E3.66–75, FS1–10](../../branches/E-selmer-growth.md) | Include the missing interval endpoint in FS6. Keep the two-isogeny here distinct from the one in AD8. The rank question in (19.1) is addressed below. |
+| `research/web-full-unit-triple-descent` · `803c094` | [A4.37–51, TD1–15](../../branches/A-full-unit-descent.md) | Require positive integers in TD3 and include modulus one in TD13. The cubic recurrence alone does not impose all the required divisibilities. TD15 uses ordinary abc. |
+| `research/web-joint-valuation-residue-support` · `4d8f1d6` | [B8.76–97, JVR.1–22](../../branches/B-valuation-support.md) | Separate the empty selector, specify the bounded and growing cutoff cases, and require uniform error control for moving sets. Give the upper frequency bound used in the joint law. |
+| `research/web-odd-division-field-maximality` · `9f28c36` | [E7.27–55, ODF1–29](../../branches/E-division-fields.md) | Distinguish absolute inertia from its restriction to a line field. ODF20 is an open question. The proposed test in §36 requires the qualification below. |
+
+The five papers and nine structural arguments account for 99 entries.
+The extensions below add 79. Of the 178 additions, 175 are reviewed
+written deductions, two are finite computations and one is an open
+question. The 462 claims already marked formalized keep their status.
+
+## What the rank measures
+
+For a coprime split of $N=n!/4$, let $P$ contain all odd primes of
+$a$. Let $Q$ contain the odd primes of $b$ that are $1\bmod4$ or
+have odd factorial valuation. An entry in row $p$, column $q$ is
+zero if $q$ is a square modulo $p$ and one otherwise. Let $r$ be
+the rank over $\mathbb F_2$. With $W=\log N$, call the split
+balanced if $\log a/W$ and $\log b/W$ tend to $1/2$.
+
+- **All balanced splits.** For every fixed $\epsilon>0$, eventually
+  $r\ge n^{1/4-\epsilon}$, even after deleting $o(W)$ total log weight
+  of prime powers. Products of distinct primes turn a single binary row
+  class into many equal quadratic signs. A quadratic large sieve bounds
+  its size. Both sides must supply enough primes for this argument.
+  [E3.76–79, with the sieve statement and source](../../branches/E-cross-residue-rank.md)
+- **All sufficiently large Brown indices.** The rate for the rank of the
+  full pairing improves to $n^{2-\sqrt3-\epsilon}$ by retaining both an
+  invertible minor on regular columns and an even block of exceptional
+  columns. Under the descent identification in FS1 and FS7 a nondegenerate
+  subspace gives an orthogonal elementary summand of that dimension or
+  larger in the two-primary Tate–Shafarevich group of
+  $C_m:y^2=x^3-2mx^2+x$. This uses no finiteness hypothesis on the
+  whole group. [E3.80–82](../../branches/E-regular-columns.md)
+- **Small rank is restrictive.** For any fixed $0<\tau<1/2$, there are
+  $O_\tau(\log X)$ Brown indices through $X$ with $r\le n^\tau$.
+  Low rank forces almost all eligible weight in a high band onto one
+  side, with each prime weighted by $\log p/(p\log n)$. This is a count of exceptions. The argument does not imply
+  that an infinite sequence of Brown indices would escape the set.
+  [E3.83–86](../../branches/E-rank-spacing.md)
+- **With Dirichlet GRH, B3.15.** Every sufficiently large Brown index
+  has $r>(11/20)\sqrt n/\log n$. For any fixed $0\le c<A/(8\log2)$
+  with $A>19/20$ as defined in E3.88, at most $O_c(\log X)$ indices
+  have $r\le c\sqrt n$. The proof uses smoothed prime sums and permits
+  zeros at conductor primes. This is a separate hypothesis from the
+  symmetric-square condition in AD13–14.
+  [E3.88–92, with sources and constants](../../branches/E-character-rank.md)
+
+The [minimality test E3.87](../../branches/E-minimal-models.md)
+also shortens the local argument for the signed curve and its degree-two
+quotient. A Bézout identity for $c_4^3$ and $\Delta$ has a common weight
+of twelve under changes of variables. It proves minimality over a discrete
+valuation ring. Computing the conductor still needs reduction theory.
+
+## Why the class group test fails
+
+At every $n\ge8$, put $C=n!+1$ and consider
+$B_n:y^2=x^3+Cx^2+CNx$. The image on $B_n[M]$ is the full general
+linear group for every odd $M>1$. At five a rational stable line would
+give $h^5(h-4)=256N(h+1)$ for a rational parameter $h$. Integrality
+and a divisor of five exclude this for every positive integer $N$.
+At three and seven use inertia when $C$ is nonsquare and the original
+image argument up to twist when it is square.
+[E7.56–58](../../branches/E-factorial-odd-image.md)
+
+The specified extension in ODF21 still detects squareness by its own
+ramification. But over the stated base fields, multiplying its character
+by the sign of $\sqrt C$ removes the inertia at the extra primes. The
+twisted character remains onto and is trivial at the prescribed places.
+Consequently even the degree-twelve field at five always has the requisite
+even localized class number. A test of the original character on principal
+ideals prime to the squarefree part of $C$ amounts to a quadratic sign
+on their absolute norms. [E7.59–62](../../branches/E-class-character-twist.md)
+
+## Reconstructing and counting sparse splits
+
+For fixed $d,h$ a cell specifies a reduced residue of $p$ modulo $d$
+and a residue of $v_p(n!/4)$ modulo $h$. Let $\rho$ be the fraction
+of the $h\varphi(d)$ cells selected. This measures the share of the
+factorial's logarithm carried by the selected prime powers. The share
+by prime count can differ. Selecting $p\equiv3,5,7\bmod8$ with
+$4\nmid v_p(n!/4)$ takes nine cells, so $\rho=9/16$.
+
+Suppose one neighbor has at most $n^{s+o(1)}$ selected primes, with
+a fixed vanishing error envelope. The chosen neighbor may vary.
+
+- For **any** nonempty fixed selection of cells and any fixed
+  $0\le s<1$, an integer $k\ge1$ with
+  $(k+1)\rho(1-s)>1/2$ suffices for eventual reconstruction. Lift
+  modulo a power of the selected high blocks, retaining factors lost
+  to a moving denominator. The determinant test proves uniqueness and
+  convergents recover the ratio. This does not estimate the practical
+  cost of constructing those blocks.
+  [B8.98–100](../../branches/B-support-reconstruction.md)
+- For the nine cells and $1/9\le s<11/27$, pairs $n<m$ tending to
+  infinity satisfy $\liminf m/n\ge27(1-s)/16$. At $s=1/9$ this
+  improves the earlier $7/5$ to $3/2$. For $11/27\le s<5/9$ one
+  still gets a power lower bound on $m-n$.
+  [B8.101–104](../../branches/B-support-spacing.md)
+- A different argument treats every fixed $0\le s<1$. A band in
+  which the chosen cells form a strict majority gives a common
+  positive projection for the rows of signs. Their pairwise correlations
+  bound the number in a short multiplicative interval. The result is
+  $O(\log X)$, with dependence on the selector and exponent. Any
+  prescribed bound $o(n/\log n)$ instead gives $o((\log X)^3)$.
+  [B8.105–108](../../branches/B-band-bias.md)
+
+## Multiplicity at a unit target
+
+Write $N>1$ as a product of pairwise coprime blocks greater than
+one. Choose primitive nonzero coordinates $u,v$ prime to $N$ for
+a target, and let $H=\max(|u|,|v|)$ be their height. A split
+$ab=N$ into whole blocks is accepted if $a\mid vb-u$ and $b\mid ua+v$.
+The following bounds hold for $H\ge2$.
+
+| Number of distinct assignments required | Necessary size bound | Source |
+| --- | --- | --- |
+| One | $N\le(H^2-H+1)(H^3-2H^2+3H-1)$, sharp | [A4.44](../../branches/A-full-unit-descent.md) |
+| Two | $N^3<H^{13}$, then $N^7<H^{30}$ | [A4.54–56](../../branches/A-double-height.md), [A4.57–59](../../branches/A-third-exchange.md) |
+| Two, asymptotically | $N^{34}\ll H^{145}$, then $N^{163}\ll H^{695}$ | [A4.60–63](../../branches/A-further-height.md), [A4.64–66](../../branches/A-fifth-exchange.md) |
+| Two, with a specified constant | $N<2H^{(21+\sqrt{21})/6}$ | [A4.67](../../branches/A-exchange-integrality.md), [A4.68](../../branches/A-exchange-growth.md), [A4.69–70](../../branches/A-endpoint-height.md) |
+| Two, constant one | $N<H^{(21+\sqrt{21})/6}$ | [A4.71–72, 75](../../branches/A-unit-constant.md), [A4.73](../../branches/A-height-reduction.md), [A4.74](../../branches/A-height-logarithms.md) |
+| Two, assuming ordinary abc | $N\ll_\epsilon H^{839/197+\epsilon}$ for every $\epsilon>0$ | [A4.76–79](../../branches/A-height-abc.md) |
+| Three | $N<H^4$ | [A4.52–53](../../branches/A-unit-height.md) |
+
+At or above $H^4$, two quotients of the same sign would determine
+the same product in a short residue interval. A cubic identity excludes
+that coincidence. For opposite signs, iterating the divisibilities
+requires keeping common factors. The next quotients bound those factors.
+Two fourth-power congruences control the case of opposite signs at the
+next step. A further reduction bounds the common factor by two
+different products and uses the smaller estimate. Neither asymptotic
+bound specifies a constant.
+
+The unconditional bound with constant one controls **all** further divisions, even at
+primes shared by the initial data. A violation would give a pair of
+positive integers at each step, or two zeros at once. Separation of
+rational logarithms excludes the two zeros. When the coefficients
+grow, the mean of the two logarithms would eventually become negative.
+When the coefficients have magnitude one, the ratio between the larger
+and smaller entries increases while the maximum strictly decreases.
+The finite cases matter for the factor of one. For instance $h=j=2$
+and $p=d=1$ would make both distinct moduli greater than one divide
+the prime $2\cdot2^4-1=31$. The target $1$ has minimum
+height one. The two-assignment bound gives no obstruction there.
+The empty assignment is always present.
+
+The conditional improvement uses two nearly equal pairs of products.
+In the first pair the logarithmic errors fix the sign of the difference.
+If the second pair were equal, a rational fourth power would lie too
+close to one. These two nonvanishing statements are unconditional.
+Applying ordinary integer abc to the two differences gives the smaller
+exponent, with no numerical estimate for its constant.
+
+## Sharp short windows and arbitrary spans
+
+A prime divides at most two of any **eight consecutive** numbers $i!+1$.
+For nine consecutive numbers, the only violation is 23 at indices
+14, 18 and 22. Therefore the product of nine divides the square of
+their least common multiple, with exactly one starting index requiring
+an additional factor of 23. For equal nonzero residues of $i!$ at
+three indices of span at most eight, the sharp prime bound is 54,767.
+[W1.9–11](../../branches/W-eight-successors.md)
+
+For positive $m$, a prime $p$ and a fixed nonzero residue, the number
+of hits of $(i!)^m$ on an integer interval of span $H$ is at most
+$$
+ 1+\tfrac{3^{2/3}}2 m^{1/3}H^{2/3}.
+$$
+At each gap $d$ a polynomial bounds the number of pairs by $md$.
+Overlapping translates of the hit set then give the result, including
+the rounding for short intervals. The finite inequality also bounds
+the power of the least common multiple needed for a product of
+$(i!)^m+1$. [W1.12–14](../../branches/W-long-successors.md)
+
+There is also a bound across **all starting positions**. Fix $m$ and
+let $H=o(N^{1/5})$. For all but $o(N)$ starts in $[N,2N)$, every unit
+residue at every prime power occurs at most twice in that window if
+$6\nmid m$, and at most three times if $6\mid m$. The same exponent
+suffices for the least common multiple. A single integer depending only
+on $m,H$ is divisible by the product of the missing factors over all
+starts. To see this, charge each triple to a determinant for its two
+gaps. Its different evaluation rows contribute their full prime powers.
+When both gaps are one and $6\mid m$, the determinant vanishes and
+there are triples beyond every starting bound. The examples use
+arbitrary unit residues. [W1.15–19](../../branches/W-global-windows.md)
+
+## Reflected endpoints
+
+For an odd prime $p$, consider $x\le(p-1)/2$ for which $p^2$ divides
+both $x!+1$ and $(p-1-x)!+1$. Two such $x$ are **at least 18 apart**,
+including when one is the midpoint. This is a lower bound. No example
+at 18 is asserted. For an even gap $2m$ pair the outer factors of the
+intervening block. The two reflected blocks give a common root of the
+compressed polynomial modulo $p^2$ whose derivative vanishes modulo $p$.
+Each such start contributes two powers of $p$ to one discriminant.
+For the first eight even gaps all repeated factors are too small.
+[U1.22–26](../../branches/U-reflected-gap.md) also give a bound for
+growing gaps and explain why the harmonic and central conditions alone
+can admit a gap of four at $p=11$.
+
+## Evidence and how to inspect it
+
+**AI work, with no human verification recorded.** The source papers
+identify their authors and earlier checks. The integration, its further
+proofs, code and independent AI reviews used `gpt-6.3-astra`, the
+model ID supplied by the owner. Fresh referees considered the arguments
+with their stated inputs. The registry records a review per deduction.
+For external theorems use the exact references in the linked manuscripts
+and extensions. The checks included the quadratic large sieve, smoothed
+explicit formula, local reduction and reciprocity inputs, the fixed and
+moving prime estimates, and the revised modular degree estimate. This
+was not a reproof of the external literature or a check of every
+numerical constant in it.
+
+The **76 Lean files** under [drafts](../../lean/drafts) in this change
+include the original nine and 67 follow-ups. The guides and registry
+sources link 79 declaration references for 64 claims. Some links cover
+one finite step only. For example, the five-isogeny draft starts with
+cleared duplication identities, the rank drafts take analytic bounds
+as arguments, and the final unconditional height draft uses the unit
+descent but assumes the initial estimates and the growing-coefficient
+obstruction. The conditional draft assumes the extraction of the
+limiting exponents and uses the project's ordinary abc hypothesis.
+The short-window proof uses finite kernel reductions whose cost and
+success are unknown. The initial valuation
+case split also uses many arithmetic tactics. All 76 are source
+drafts. **No Lean or Lake command, build or axiom audit was run** at the
+owner's request. The audited entry points have no imports from this work.
+
+For the finite result W1.9 run from the project repository:
+
+```sh
+nice -n 19 ionice -c3 python3 -I scripts/side/factorial_successor_windows.py
+```
+
+A polynomial elimination and an independent factorial-row scan report
+the same 29 tuples including residues. The row scan covers all 5,571
+primes through 54,767 and all indices from zero through $p-1$ in each
+row. The [tests](../../tests/test_factorial_successor_windows.py) also
+introduce wrong coefficients, an excessive degree, a lowered endpoint
+and an omitted triple. This is separate from the written proof for
+unbounded primes.
+
+For U1.25 run `python3 -I scripts/modular/reflected_gap.py`. The two
+determinants agree on all eight cases. The script also checks the
+integer polynomial identities and the 84 prime witnesses in the
+[certificate](../data/u-reflected-gap.json). The
+[tests](../../tests/test_reflected_gap.py) corrupt the polynomial,
+degree, factor lists, witness order and modular arithmetic separately.
+The proof of U1.26 needs only the identities and the certified factors.
+
+## Next tests
+
+These are research priorities judged by the integrating agent. High,
+medium and low refer to the specific next step, not to the probability
+of settling the conjecture.
+
+| Priority and next step | Leverage | Feasibility | Partial payoff | Lean feasibility |
+| --- | --- | --- | --- | --- |
+| 1. Find an upper bound or a forced radical for the actual Selmer pairing that would conflict with E3.82. Keep the consecutive-factor condition. | High | Low | High | Medium for finite matrices |
+| 2. Bound simultaneous sparse exchanges with the actual gap equation after B8.100 reconstruction. A unique candidate still has to fail a test. | High | Medium | High | High for integral steps |
+| 3. Use a character specific to the extension in ODF21. Any argument using only the abstract quotient in §36 fails by E7.60. | High | Low | Medium | Low |
+| 4. Test the exponent of A4.75 by constructing families with two distinct assignments. | Medium | Medium | High | High for divisibilities |
+| 5. After build authorization, start with the small algebraic files, then assess kernel cost for the sharp successor proof. | Medium | High | High | High except for finite reductions |
+
+For further context see the [Lean notebook](lean-ideas.md) and the
+[proof tree](../brocard-proof-tree.md).

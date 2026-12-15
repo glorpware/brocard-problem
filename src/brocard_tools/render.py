@@ -3,7 +3,7 @@
 # --- Imports --- #
 import sqlite3
 
-from brocard_tools.database import children_of, dependencies_of, list_claims, sources_of
+from brocard_tools.database import dependencies_of, list_claims, parent_of, sources_of
 from brocard_tools.model import STATUSES, Claim
 
 # --- Configuration --- #
@@ -105,13 +105,13 @@ def _index_line(claim: Claim, indent: int) -> str:
 
 ################################################################
 def _index_lines(
-    connection: sqlite3.Connection, parent: str | None, indent: int
+    children: dict[str | None, list[Claim]], parent: str | None, indent: int
 ) -> list[str]:
     """Return the index lines for the subtree under `parent`, depth first."""
     lines: list[str] = []
-    for claim in children_of(connection, parent):
+    for claim in children.get(parent, []):
         lines.append(_index_line(claim, indent))
-        lines.extend(_index_lines(connection, claim.claim_id, indent + 1))
+        lines.extend(_index_lines(children, claim.claim_id, indent + 1))
     return lines
 
 
@@ -120,8 +120,13 @@ def render_index(connection: sqlite3.Connection) -> str:
     """Return INDEX.md: counts per status, then the claim tree."""
     claims = list_claims(connection)
     counts = dict.fromkeys(STATUSES, 0)
+    children: dict[str | None, list[Claim]] = {}
     for claim in claims:
         counts[claim.status] += 1
+        children.setdefault(parent_of(claim.claim_id), []).append(claim)
+    # Stable sorting preserves the numeric ID order of list_claims for ties.
+    for siblings in children.values():
+        siblings.sort(key=lambda claim: claim.position)
     lines = [
         "# Claim index",
         "",
@@ -133,7 +138,7 @@ def render_index(connection: sqlite3.Connection) -> str:
     ]
     lines.extend(f"| {status} | {counts[status]} |" for status in STATUSES)
     lines.extend(["", "## Tree", ""])
-    lines.extend(_index_lines(connection, None, 0))
+    lines.extend(_index_lines(children, None, 0))
     return "\n".join(lines) + "\n"
 
 

@@ -1,5 +1,14 @@
 # Factorial Frey curves: Selmer groups, a reciprocity matrix, and explicit Sha classes
 
+> **[Integration, 15 December](2026-12-15-six-branches.md).**
+> The original status notes below describe the source branch.
+> [E3.66–75](../../branches/E-selmer-growth.md) record the reviewed
+> deductions FS1–10. [E3.76–79](../../branches/E-cross-residue-rank.md)
+> resolve the proposed rank target (19.1) and give a quantitative bound.
+> [Low ranks](../../branches/E-rank-spacing.md) impose an additional
+> counting restriction. The [Dirichlet GRH estimates](../../branches/E-character-rank.md)
+> use the separate hypothesis B3.15.
+
 ## Status, ownership, and result
 
 **The Brocard classification remains open.** This manuscript gives an unconditional necessary structure for any further positive solution of \(n!+1=m^2\). It excludes no new index and changes no certified finite range.
@@ -1179,11 +1188,15 @@ rate, is the following **unproved proposed lemma**:
  n!+1=m^2\ \Longrightarrow\ \operatorname{rank}_{\mathbb F_2}L\ge B.
                                                                     \tag{19.1}
 \]
-This is a target for future proof, not a consequence established here.
-It asserts divergence along any hypothetical unbounded sequence of Brown
-indices; it neither asserts that such a sequence exists nor supplies an
-effective threshold. The existing allocation-free prime counts do not
-prove (19.1).
+The original manuscript leaves this target open. It asserts divergence
+along any hypothetical unbounded sequence of Brown indices and supplies
+no effective threshold. Allocation-free prime counts alone do not prove
+(19.1).
+
+**15 December follow-up.** [E3.78](../../branches/E-cross-residue-rank.md)
+proves (19.1) by amplifying both sides with squarefree products in a
+quadratic large sieve. [E3.82](../../branches/E-regular-columns.md)
+also uses the exceptional block of the pairing.
 
 Such a result would force a separate lower bound for
 \(\dim\operatorname{Sha}(C)[2]\) by (17.2). An exclusion would still need an independent global incompatibility.

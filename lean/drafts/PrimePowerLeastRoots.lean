@@ -3,6 +3,10 @@ import Brocard.Arithmetic.ConsecutiveFactors
 import drafts.LeastRootCompletion
 
 /-!
+Claim R3.105. For $q=p^e$ with $p$ prime and $e>0$, $r(q)=h(q)=q-1$ and $C(q)=q(q-1)$.
+Among all prime powers including $1$, only $2$ is a positive consecutive product. A
+factorial quarter that is a prime power rules out a solution at $n\ge4$.
+
 # Exact least roots at prime-power moduli
 
 Standalone proof-source draft, 2026-12-14. Not compiled or axiom-audited:

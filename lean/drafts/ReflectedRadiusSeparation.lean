@@ -1,6 +1,9 @@
 import Brocard.Modular.SignedReflection
 
 /-!
+Claim U1.19. Two hits at $r,r+d$ with the same effective sign and $d>0$ require
+$p^j\le B+2^d$. At depth two, if $p>2(r+d)+1$, gaps one and two are impossible.
+
 # Separation of two reflected radii at a fixed prime
 
 Draft proof source. Not compiled or axiom-audited, at the user's request.

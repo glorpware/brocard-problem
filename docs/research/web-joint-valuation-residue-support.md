@@ -1,5 +1,13 @@
 # Joint prime residues and factorial valuations in consecutive factors
 
+> **[Integration, 15 December](2026-12-15-six-branches.md).**
+> The original status notes below describe the source branch.
+> [B8.76–97](../../branches/B-valuation-support.md) record JVR.1–22.
+> For the extensions see [higher lifts](../../branches/B-support-reconstruction.md),
+> [spacing](../../branches/B-support-spacing.md) and
+> [logarithmic counts](../../branches/B-band-bias.md). At minimum
+> support the lower limit for the ratio improves from $7/5$ to $3/2$.
+
 **AI-authored mathematical deductions, pending external review.**
 Author/model: gpt-6-pro-web. Date: 14 December 2026.
 Written mathematics and independent AI proof audits; no human review or

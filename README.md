@@ -5,7 +5,8 @@ positive integer pairs satisfying $n!+1=m^2$? Call such an $n$ a **Brown
 index**. We can bound how often these indices occur. We still cannot rule
 out a fourth one or prove unconditionally that there are only finitely many.
 
-[Ten new research papers and their limits](docs/research/2026-12-14-web-integration.md) ·
+[Six branches and the rank of the residue matrix](docs/research/2026-12-15-six-branches.md) ·
+[Ten earlier papers and their limits](docs/research/2026-12-14-web-integration.md) ·
 [Review of PRO-01 through PRO-10](docs/research/2026-12-12-pro-integration.md) ·
 [Pairs, consecutive products and prime witnesses](docs/research/2026-12-12-complementary.md) ·
 [Overnight research report](docs/research/2026-12-12-overnight.md) ·
@@ -17,7 +18,7 @@ out a fourth one or prove unconditionally that there are only finitely many.
 
 - **Known pairs and initial range.** Lean checks the three pairs and proves
   the classification through $n=100{,}000$ (P1, P4). For example,
-  $7!+1=5041=71^2$. [Statements and proof ideas](branches/P-problem.md)
+  $7!+1=5041=71^2$. [Proofs](branches/P-problem.md)
 - **Unconditional count.** If $B(X)$ counts Brown indices up to a positive
   integer $X$, Lean checks [C5.17](lean/Brocard/Analytic/BrownPolylogCount.lean).
 
@@ -31,8 +32,7 @@ out a fourth one or prove unconditionally that there are only finitely many.
   assign the prime powers of a common factorial in sufficiently different ways.
   For integers $N\ge64$ and $0\le H\le N/(10\log(2N))$, Lean checks
   [at most $2\log N$ indices in the closed interval $[N,N+H]$](lean/Brocard/Analytic/UniformBrownWindow.lean).
-  Summing local estimates settles the exponent target D3.1. Even an infinite sequence
-  as sparse as the powers of two would fit under this bound.
+  Summing settles D3.1. The bound still allows a sequence as sparse as powers of two.
   [Counting proof](branches/C-brown-index-count.md) ·
   [Limits of the counting argument](branches/C-brown-index-count-r2.md)
 - **A smaller count for square neighbors.** If $a$ or $a+1$ is square,
@@ -41,6 +41,12 @@ out a fourth one or prove unconditionally that there are only finitely many.
   The same bound holds for a larger class defined by the primes in a
   squarefree part. The general upper bound still has exponent three.
   [Counting argument](docs/research/2026-12-11-diffuse-labels.md)
+- **Which prime powers can go together?** At a large Brown index, the
+  binary matrix of [quadratic residues across the two factors](branches/E-cross-residue-rank.md)
+  has rank at least $n^{1/4-\epsilon}$ for each fixed $\epsilon>0$.
+  [Few indices have low rank](branches/E-rank-spacing.md). The
+  [proposed class group quotient test](branches/E-class-character-twist.md)
+  admits every input $n\ge8$, including nonsolutions.
 - **Which gaps are settled?** The only consecutive Brown indices are
   **4 and 5** (C5.86). Two interpolation determinants exclude starts
   at or above $10^9$ and a published search covers the rest. The only
@@ -77,7 +83,7 @@ assignments for any target. The target relevant to Brocard already allows
 at most two, and one is always the empty assignment.
 
 [Proofs, checks and limitations](docs/research/2026-12-12-evidence.md) ·
-[Current priorities](docs/research/2026-12-14-web-integration.md#next-tests)
+[Current priorities](docs/research/2026-12-15-six-branches.md#next-tests)
 
 The [complementary investigations](docs/research/2026-12-12-complementary.md)
 settle the odd-part valuation formula H3.37 for every length divisible by
@@ -166,22 +172,19 @@ isolated fourth index possible. Neither argument uses abc.
 
 ## Evidence and authorship
 
-AI models wrote the mathematics, code and Lean proofs. ChatGPT supplied
-most original work. Claude reviewed A10, A11, H3, K4, M4 and the
+All work is AI-authored. Claude reviewed A10, A11, H3, K4, M4 and the
 conditional synthesis on December 9. Codex and independent AI referees
-produced the work of December 11–12.
-The December 13 Wilson work carries a separate AI review for seven
-written deductions and one finite certificate. The [December 14 review](docs/research/2026-12-14-web-sources.md)
-records 176 further proposals awaiting independent review and two open
-questions. **No human review is recorded.** Lean checks the formal statements.
-Whether each English translation captures its theorem requires a separate
-check. See [claim statuses](#claim-statuses) for the other evidence standards.
+contributed on December 11–12. The Wilson work has a separate review.
+The [December 14 record](docs/research/2026-12-14-web-sources.md)
+lists 176 further proposals and two open questions. The
+[December 15 review](docs/research/2026-12-15-six-branches.md)
+covers the next six branches and follow-ups. All Lean files from this
+batch are uncompiled drafts. **No human review is recorded.**
 
-The registry contains **2,447 claims**, including 462 formalized claims, 930 reviewed written deductions and 244 finite computations. The pinned build and named axiom audit cover 464 registered declarations. Some of these state problems or check only part of a larger claim. The separate [whole-library audit](lean/AuditAll.lean) checks private and generated theorems as well.
+The registry contains **2,625 claims**, including 462 formalized claims, 1,105 reviewed written deductions and 246 finite computations. The earlier build and axiom audit cover 464 registered declarations, including problem statements and partial results. The [whole-library audit](lean/AuditAll.lean) includes private and generated theorems.
 
 [Source and replay guide](docs/research/consolidation.md) ·
 [Formalization notebook](docs/research/lean-ideas.md).
-Standalone Lean drafts have separate verification records.
 
 ## How it is organized
 

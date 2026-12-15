@@ -1,6 +1,8 @@
 import Brocard.Side.FactorialSuccessorTriple
 
 /-!
+Claim W1.6. The gcd of $F_i,F_j,F_k$ is one for $0\le i<j<k\le i+5$.
+
 # Six-term overlap for factorial successors
 
 Standalone proof draft, 2026-12-14. Not compiled or audited: the user

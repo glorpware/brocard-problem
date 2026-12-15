@@ -1,6 +1,10 @@
 import Brocard.Models.PlateauQuotient
 
 /-!
+Claim R3.104. $C(M)$ is the least positive multiple of $M$ of the form $x(x+1)$. It is
+idempotent and numerically increasing under divisibility, and a multiple $N$ of $M$
+with $N>0$ preserves the root exactly when $N\mid C(M)$.
+
 # Least consecutive-product completions and simultaneous plateaus
 
 Standalone proof-source draft, 2026-12-14. Not compiled or axiom-audited:

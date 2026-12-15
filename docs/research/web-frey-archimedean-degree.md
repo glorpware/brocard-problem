@@ -1,5 +1,12 @@
 # Archimedean periods and modular degree of a factorial Frey curve
 
+> **[Integration, 15 December](2026-12-15-six-branches.md).**
+> The original status notes below describe the source branch.
+> [E3.52–65](../../branches/E-archimedean-degree.md) record AD1–14
+> and separate the additional symmetric-square hypothesis.
+> [E3.87](../../branches/E-minimal-models.md) gives a shorter
+> minimality argument for both models.
+
 ## Reservation, scope and evidence status
 
 - Date: 14 December 2026.

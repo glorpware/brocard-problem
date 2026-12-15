@@ -1,5 +1,13 @@
 # Odd division fields of a hypothetical Brocard solution
 
+> **[Integration, 15 December](2026-12-15-six-branches.md).**
+> The original status notes below describe the source branch.
+> [E7.27–55](../../branches/E-division-fields.md) record ODF1–29.
+> ODF20 remains a question. [E7.56–58](../../branches/E-factorial-odd-image.md)
+> extend ODF22 to all odd levels. [E7.59–62](../../branches/E-class-character-twist.md)
+> show that the abstract class group quotient test proposed in §36
+> cannot exclude an index. The test on the specified extension survives.
+
 ## Reservation, result, and evidence status
 
 **The classification remains open.** This manuscript gives an unconditional
@@ -1681,6 +1689,14 @@ Other inputs (Bertrand, the Weil pairing, Goursat, quadratic conductor decomposi
 10. Rechecked the earlier modulo-eight commutators, the two fourth-root nonnormality arguments, and the global index calculation against their stated hypotheses. No blocking defect was found in this self-audit. ODF29 addresses the finite-level intersection qualification for the two eventual cases. There was no fresh independent referee available for this final continuation; **all ODF results retain pending-review status**. No literature-priority, Lean verification, or human verification is asserted.
 
 ### First missing lemma and final research assessment
+
+> **15 December follow-up.** The original proposal below is partly
+> settled. Full image at five holds for all the inputs by
+> [E7.58](../../branches/E-factorial-odd-image.md). The localized
+> class groups always admit the proposed product quotients by
+> [E7.60–61](../../branches/E-class-character-twist.md), even at a
+> nonsquare input. E7.62 explains exactly what remains of the proposed
+> principal-ideal test for ideals prime to the exterior discriminant.
 
 The original strategy asked whether a hypothetical Brown solution has an exceptional odd image. The answer is the opposite: all odd images are full. The next stage computed the two possible eventual adelic indices and the exact abelian order-eight criterion. Those results alone do not contradict existence.
 
