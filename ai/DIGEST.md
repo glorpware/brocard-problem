@@ -20,7 +20,7 @@ B4 [heuristic]
 B5 [heuristic] .56–57 C ≤32768 last 736/727
 B6 [heuristic] .32 D must retain δ_D
 B7 [heuristic]
-B8 [heuristic] .55–56 ≥3630 P2.1 .76–133 D (.120,127 C) lifts, sharp support
+B8 [heuristic] .55–56 ≥3630 P2.1 .76–147 D (.120,127 C) lifts, list cost, false splits
 C [heuristic] Analytic number theory
 C1 [heuristic]
 C2 [heuristic]
@@ -86,7 +86,7 @@ I [heuristic] Probability models and sampling
 I1 [heuristic]
 I2 [heuristic]
 I3 [heuristic]
-I4 [heuristic] .21–26 D fine local law
+I4 [heuristic] .21–39 D tails, joint laws ± B3.15
 I5 [heuristic] .1 see P2.3
 J [heuristic] n!+A=m^k
 J1 [heuristic]

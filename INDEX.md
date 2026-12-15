@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1138 |
+| derived | 1165 |
 | computed | 248 |
 | heuristic | 748 |
 | conjecture | 20 |
@@ -1021,6 +1021,20 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.131**](branches/B-signed-neighbor.md) Choosing the precision prime by prime (`derived`)
     - [**B8.132**](branches/B-sharp-balance.md) Tuning the imbalance without changing the residue (`derived`)
     - [**B8.133**](branches/B-sharp-balance.md) Near-equal false positives at the sharp support bound (`derived`)
+    - [**B8.134**](branches/B-reconstruction-cover.md) A covering model for the strict reconstruction test (`derived`)
+    - [**B8.135**](branches/B-reconstruction-cover.md) Finite comparison with fair signs (`derived`)
+    - [**B8.136**](branches/B-reconstruction-cover.md) Optimal size of a single guess (`derived`)
+    - [**B8.137**](branches/B-reconstruction-cover.md) The best guess after filtering by the gap (`derived`)
+    - [**B8.138**](branches/B-reconstruction-cover.md) The price of covering all surviving assignments (`derived`)
+    - [**B8.139**](branches/B-reconstruction-cover.md) The depth needed for a given list size (`derived`)
+    - [**B8.140**](branches/B-small-lists.md) Rounding a bounded number of rows (`derived`)
+    - [**B8.141**](branches/B-small-lists.md) The first four list sizes without a filter (`derived`)
+    - [**B8.142**](branches/B-small-lists.md) Two rows with a common shift in each row (`derived`)
+    - [**B8.143**](branches/B-small-lists.md) Limiting scores on a narrow window (`derived`)
+    - [**B8.144**](branches/B-small-lists.md) One and two guesses after filtering (`derived`)
+    - [**B8.145**](branches/B-terminal-balance.md) Simultaneous false positives at square-root precision (`derived`)
+    - [**B8.146**](branches/B-quotient-tuning.md) Tuning the ratio in a coset (`derived`)
+    - [**B8.147**](branches/B-quotient-tuning.md) Arbitrary units at high precision with sharp support (`derived`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
@@ -1736,6 +1750,19 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I4.24**](branches/I4-product-sums.md) A longer range of frequencies (`derived`)
     - [**I4.25**](branches/I4-product-sums.md) Balance and congruence at finer precision (`derived`)
     - [**I4.26**](branches/I4-product-sums.md) Flipping a small proportion of one band (`derived`)
+    - [**I4.27**](branches/I4-tilted-splits.md) Exponential moments with a moving prime cutoff (`derived`)
+    - [**I4.28**](branches/I4-tilted-splits.md) A sharp tail and the cost of reducing weights (`derived`)
+    - [**I4.29**](branches/I4-terminal-characters.md) A translated triangle in the explicit formula (`derived`)
+    - [**I4.30**](branches/I4-terminal-characters.md) Uniform phase separation in a fixed progression (`derived`)
+    - [**I4.31**](branches/I4-phase-bounds.md) Uniform phase separation at the primes (`derived`)
+    - [**I4.32**](branches/I4-tilted-congruences.md) A local law with biased signs (`derived`)
+    - [**I4.33**](branches/I4-fine-prefix.md) A prefix sum just above half the tail threshold (`derived`)
+    - [**I4.34**](branches/I4-tilted-congruences.md) Prescribing the smaller primes in a fair split (`derived`)
+    - [**I4.35**](branches/I4-prime-subsets.md) Simultaneous selection in a residue and a short interval (`derived`)
+    - [**I4.36**](branches/I4-two-bands.md) Short selections in a group of bounded exponent (`derived`)
+    - [**I4.37**](branches/I4-two-bands.md) The main band handles high orders and high frequencies (`derived`)
+    - [**I4.38**](branches/I4-two-bands.md) Splitting off the small orders (`derived`)
+    - [**I4.39**](branches/I4-two-bands.md) A mixed local law for sparse changes (`derived`)
   - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
     - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`computed`)
 - [**J**](branches/J-generalized.md) The generalized equation n! + A = m^k (`heuristic`)

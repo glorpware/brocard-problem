@@ -34,6 +34,21 @@ cover the five manuscripts and nine original Lean drafts.
   of joint balance and congruence estimates. [B8.132–133](../branches/B-sharp-balance.md)
   give many false splits even with sharp leading support and
   relative error smaller than every fixed negative power of $n$.
+- [B8.134–139](../branches/B-reconstruction-cover.md) give the leading
+  cost of covering a family by a fixed list of guesses for the sufficient
+  reconstruction test. [B8.140–144](../branches/B-small-lists.md)
+  quantify the improvement for short lists on a narrow window.
+  The inputs are [I4.27–28](../branches/I4-tilted-splits.md) and
+  [I4.32, 34](../branches/I4-tilted-congruences.md) together with
+  [I4.33](../branches/I4-fine-prefix.md).
+- [I4.36–39](../branches/I4-two-bands.md) yield
+  [B8.146–147](../branches/B-quotient-tuning.md). For every majority
+  selector the false splits can have any prescribed unit gap residue
+  even at moduli with many digits at two. For the nine cells,
+  [B8.145](../branches/B-terminal-balance.md) reaches all gap tests
+  through $\sqrt n/32$ under Dirichlet GRH via
+  [I4.29–30](../branches/I4-terminal-characters.md) and
+  [I4.35](../branches/I4-prime-subsets.md).
 - [A4.52–53](../branches/A-unit-height.md),
   [A4.60–63](../branches/A-further-height.md),
   [A4.64–66](../branches/A-fifth-exchange.md),

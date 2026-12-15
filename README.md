@@ -5,7 +5,7 @@ positive integer pairs satisfying $n!+1=m^2$? Call such an $n$ a **Brown
 index**. We can bound how often these indices occur. We still cannot rule
 out a fourth one or prove unconditionally that there are only finitely many.
 
-[Six branches and the rank of the residue matrix](docs/research/2026-12-15-six-branches.md) ·
+[Six branches, residue rank and reconstruction](docs/research/2026-12-15-six-branches.md) ·
 [Ten earlier papers and their limits](docs/research/2026-12-14-web-integration.md) ·
 [Review of PRO-01 through PRO-10](docs/research/2026-12-12-pro-integration.md) ·
 [Pairs, consecutive products and prime witnesses](docs/research/2026-12-12-complementary.md) ·
@@ -76,12 +76,12 @@ require one specific nontrivial squareclass to pass all the stated quadratic tes
 This removes the earlier size hypothesis. Two computations find no such
 survivor from 728 through 32,768. A proof for all larger indices is missing.
 
-Even [extremely close balance, optimal leading support and many small
-congruences](branches/B-sharp-balance.md) admit more false assignments
-than any fixed power of $n$. Checking
-[the full unit residues](branches/A-assignment-lists.md) leaves at most three
-assignments for any target. The target relevant to Brocard already allows
-at most two, and one is always the empty assignment.
+[Fixed lists of modular guesses](branches/B-reconstruction-cover.md)
+have a sharp leading cost, even after filtering by balance and congruences.
+[Many false assignments](branches/B-quotient-tuning.md) meet both tests
+at optimal leading support. The [full unit map](branches/A-assignment-lists.md)
+allows at most three assignments per target. Brocard's target allows at
+most two, including the empty assignment.
 
 [Proofs, checks and limitations](docs/research/2026-12-12-evidence.md) ·
 [Current priorities](docs/research/2026-12-15-six-branches.md#next-tests)
@@ -182,7 +182,7 @@ lists 176 further proposals and two open questions. The
 covers the next six branches and follow-ups. All Lean files from this
 batch are uncompiled drafts. **No human review is recorded.**
 
-The registry contains **2,660 claims**, including 462 formalized claims, 1,138 reviewed written deductions and 248 finite computations. The earlier build and axiom audit cover 464 registered declarations, including problem statements and partial results. The [whole-library audit](lean/AuditAll.lean) includes private and generated theorems.
+The registry contains **2,687 claims**, including 462 formalized claims, 1,165 reviewed written deductions and 248 finite computations. The earlier build and axiom audit cover 464 registered declarations. The [whole-library audit](lean/AuditAll.lean) includes private and generated theorems.
 
 [Source and replay guide](docs/research/consolidation.md) ·
 [Formalization notebook](docs/research/lean-ideas.md).

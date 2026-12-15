@@ -27,6 +27,8 @@ Four findings change which arguments are worth pursuing.
 4. A continued fraction gives an exact test at a single index. Even
    sharp leading support, very close balance and a growing list of
    gap congruences together still admit many false assignments.
+   With balance and gap congruences alone the leading cost of a fixed
+   list of modular guesses is explicit for the test in B8.134.
 
 ## Histories and review decisions
 
@@ -45,7 +47,7 @@ and exact declaration names for the translated steps.
 | `research/web-odd-division-field-maximality` · `9f28c36` | [E7.27–55, ODF1–29](../../branches/E-division-fields.md) | Distinguish absolute inertia from its restriction to a line field. ODF20 is an open question. The proposed test in §36 requires the qualification below. |
 
 The five papers and nine structural arguments account for 99 entries.
-The extensions below add 114. Of the 213 additions, 208 are reviewed
+The extensions below add 141. Of the 240 additions, 235 are reviewed
 written deductions, four are finite computations and one is an open
 question. The 462 claims already marked formalized keep their status.
 
@@ -201,32 +203,112 @@ much easier, and the model only considers this sufficient test.
 [B8.114–119](../../branches/B-optimal-cutoff.md) ·
 [B8.121–125](../../branches/B-partial-powers.md)
 
+## How many guesses give a guarantee?
+
+Let a list of guesses be fixed before seeing the prime assignments.
+Charge it for covering every assignment in a given family by
+$2RT^2<M$ in **either** orientation. Both orientations use the same
+guessed residue. This gives a sufficient reconstruction procedure
+if the family includes all possible consecutive splits. The lower
+bounds below concern this guarantee. The family also contains
+nonconsecutive splits, and an algorithm can use other information.
+
+Put $L=\log n$, $M_1=\log L$ and $j=k+1$. A prime block has weight
+$v_p(N)\log p/n$. A guess earns the weight times the fraction
+of available precision used, positive when correct and negative
+otherwise. Let $Z$ be the absolute sum of these signed scores.
+The test is exactly $Z>u_j=\log(2R)/(jn)$.
+[B8.134–135](../../branches/B-reconstruction-cover.md)
+
+For example, restrict to coprime splits $DE=N$ with
+$$
+ 0<\log(E/D)/n<h,\quad E-D\equiv1\bmod B,\qquad
+ h=\exp(-L^{5/2}/(1000M_1^{3/2})).
+$$
+Take $B$ the least common multiple of the integers through $LM_1/2$
+and $2^{\lfloor L^2/(32M_1\log2)\rfloor}$. These conditions retain
+any consecutive split ordered by size for large $n$. For this
+example and also with **no filters** the following hold.
+
+- If $j=o(L)$, the smallest list size $Q$ has
+  $$
+    \log Q\sim \frac{\pi j}{2}e^{-1/(2j)}
+                \frac{n^{1/(2j)}}{\log n}.
+  $$
+- With a budget of $\lfloor n^a\rfloor$ guesses for fixed $a>0$,
+  the least sufficient $j$ is
+  $$
+    \frac{L-1}{2(M_1+\log M_1+\log(4a/\pi)+o(1))}.
+  $$
+
+The key change occurs for **short lists**. With one guess, reversing
+just the assignment at two in a constant guess uses the balance
+condition to nearly double the guaranteed score. The least $j$
+drops from $\sim L/(2\log2)$ to $\sim L/(4\log2)$.
+Two guesses give no further leading improvement on the filtered
+family. Three already do. For arbitrary fixed list size, a finite
+optimization approximates the limiting filtered score with
+a proved truncation error as $j\to\infty$.
+[B8.136–139](../../branches/B-reconstruction-cover.md) ·
+[B8.140–144](../../branches/B-small-lists.md)
+
+The counting argument changes the sign probabilities to make
+a large score typical. At threshold $u\to\infty$ with
+$y=(\pi/4)e^u=o(n)$ the logarithm of the full-precision tail
+probability is asymptotic to $-y/\log y$. The same leading cost
+persists after the filters, although they can increase the share
+covered by one guess. Reversing carefully selected small primes
+attains the sharp filtered probability unconditionally for
+$y\le n^{\alpha/2}$ or $B=1$, with $\alpha$ as in I4.31, and
+throughout the wider range under Dirichlet GRH. Elsewhere in
+the unconditional range B8.137 gives an upper bound with a
+polynomial loss, enough for the leading list cost.
+These are probabilities for random assignments at a **fixed**
+index. They do not estimate the chance of another solution.
+[I4.27–28](../../branches/I4-tilted-splits.md) ·
+[I4.31](../../branches/I4-phase-bounds.md) ·
+[I4.32, 34](../../branches/I4-tilted-congruences.md) ·
+[I4.33](../../branches/I4-fine-prefix.md)
+
 ## How close can a false assignment get?
 
-Fix any selector of fraction $\rho>1/2$ and put $L=\log n$,
-$M=\log L$. For every sufficiently large $n$, many coprime splits
-$DE=n!/4$ attain the sharp leading support count in B8.86 and
-simultaneously satisfy
+Fix any selector of fraction $\rho>1/2$ and use the **same**
+$B$ and $h$ as above. For every sufficiently large $n$ and
+every unit $w\bmod B$, many coprime splits $DE=N$ attain the
+sharp leading support count of B8.86 and simultaneously satisfy
 $$
- E-D\equiv1\bmod q\quad(1\le q\le L\sqrt M),\qquad
- h<\log(E/D)<2h,\qquad
- h=\exp(-\tau L^{5/2}/M^{3/2}).
+ B\mid D,\qquad E-D\equiv w\bmod B,\qquad h<\log(E/D)<2h.
 $$
-Here $0<\tau<\lambda/\sqrt{32\cdot133.66}$, with $\lambda=1$
-for $\rho<1$ and $1/2$ for $\rho=1$. For the nine cells, the
-logarithm of the number of such assignments is at least
-$(1-o(1))nM/L^2$. The relative error is smaller than every fixed
-inverse power of $n$, yet **the absolute gap tends to infinity**.
+For $w=1$ this passes every gap test through $LM_1/2$ and
+the deep power of two on the same assignments. The relative
+error is smaller than every fixed inverse power of $n$, yet
+**the absolute gap tends to infinity**. For the nine cells
+the log count is at least $(1-o(1))nM_1/L^2$.
+The proofs also cover fixed positive exchange parameters in B8.86.
 
-First reserve a band of large prime powers and use smaller ones to
-adjust the ratio while preserving the residue. Then move a small
-proportion of the reserved blocks. The interval estimate works at
-this precision by applying a character sum bound to products of
-many large primes. The arguments also cover fixed positive exchange
-parameters in B8.86. The proofs specify the range of admissible
-moduli and a larger cutoff for the simultaneous congruences.
-[I4.24–26 and Ford's estimate](../../branches/I4-product-sums.md) ·
-[B8.132–133](../../branches/B-sharp-balance.md)
+The first construction uses products of primes and
+[Ford's Corollary 2A](https://www.ford126.web.illinois.edu/wwwpapers/zetabd.pdf#page=4)
+to reach very small intervals. It requires short products equal to
+one in the unit group. The long power of two above violates its
+bound on the Davenport constant. The stronger construction reserves
+a second band of primes to adjust residues. This leaves a quotient
+of bounded exponent in which the initial ratio can be tuned cheaply.
+[I4.24–26](../../branches/I4-product-sums.md) ·
+[B8.132–133](../../branches/B-sharp-balance.md) ·
+[I4.36–39](../../branches/I4-two-bands.md) ·
+[B8.146–147](../../branches/B-quotient-tuning.md)
+
+**Under Dirichlet GRH, B3.15**, the nine-cell example reaches all
+gap tests through $\sqrt n/32$ and a relative error of order
+$\exp(-\sqrt n/32)$ together. A translated triangular weight in
+[Montgomery and Vaughan, Theorem 12.13](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/16.0_pp_397_418_Explicit_formulae.pdf#page=14)
+bounds the character sums for primes in the top half of the
+factorial. B8.145 uses an unselected class there. This extra
+hypothesis on the selector excludes some of the unconditional
+cases above.
+[I4.29–30](../../branches/I4-terminal-characters.md) ·
+[I4.35](../../branches/I4-prime-subsets.md) ·
+[B8.145](../../branches/B-terminal-balance.md)
 
 ## Multiplicity at a unit target
 
@@ -348,9 +430,9 @@ moving prime estimates, and the revised modular degree estimate. This
 was not a reproof of the external literature or a check of every
 numerical constant in it.
 
-The **118 Lean files** under [drafts](../../lean/drafts) in this change
-include the original nine and 109 follow-ups. The guides and registry
-sources link 143 declaration references for 97 claims. Some links cover
+The **149 Lean files** under [drafts](../../lean/drafts) in this change
+include the original nine and 140 follow-ups. The guides and registry
+sources link 186 declaration references for 124 claims. Some links cover
 one finite step only. For example, the five-isogeny draft starts with
 cleared duplication identities, the rank drafts take analytic bounds
 as arguments, and the final unconditional height draft uses the unit
@@ -363,7 +445,9 @@ case split also uses many arithmetic tactics. The
 [continued fraction drafts](../../lean/drafts/MiddleBrown.lean)
 state equivalences directly for the project's `Brocard.IsSolution`.
 The fine interval estimates and counting limits remain written
-arguments. All 118 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
+arguments. The [sign cube comparison](../../lean/drafts/CoverCube.lean)
+and [character count](../../lean/drafts/SubsetCharacters.lean) translate
+finite parts of the list and residue arguments. All 149 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
 owner's request. The audited entry points have no imports from this work.
 
 For the finite result W1.9 run this from the project repository.
@@ -418,7 +502,7 @@ of settling the conjecture.
 | Priority and next step | Leverage | Feasibility | Partial payoff | Lean feasibility |
 | --- | --- | --- | --- | --- |
 | 1. Find an upper bound or a forced radical for the actual Selmer pairing that would conflict with E3.82. Keep the consecutive-factor condition. | High | Low | High | Medium for finite matrices |
-| 2. Quantify how many B8.130 guesses cover the splits left by the strong filters. Find constraints from the exact middle digit or the gap equation. | High | Medium | High | High for integral steps |
+| 2. Strengthen the fixed-list tests using the exact middle digit or gap equation. The cost for the filters in B8.138 is settled to leading order. | High | Medium | High | High for integral steps |
 | 3. Use a character specific to the extension in ODF21. Any argument using only the abstract quotient in §36 fails by E7.60. | High | Low | Medium | Low |
 | 4. Narrow the gap between A4.86 and A4.75 by bounding both quotients in the coefficient criterion A4.84. | Medium | Medium | High | High for divisibilities |
 | 5. After build authorization, start with the small algebraic files, then assess kernel cost for the sharp successor proof. | Medium | High | High | High except for finite reductions |
