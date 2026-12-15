@@ -47,8 +47,8 @@ and exact declaration names for the translated steps.
 | `research/web-odd-division-field-maximality` · `9f28c36` | [E7.27–55, ODF1–29](../../branches/E-division-fields.md) | Distinguish absolute inertia from its restriction to a line field. ODF20 is an open question. The proposed test in §36 requires the qualification below. |
 
 The five papers and nine structural arguments account for 99 entries.
-The extensions below add 174. Of the 273 additions, 268 are reviewed
-written deductions, four are finite computations and one is an open
+The extensions below add 198. Of the 297 additions, 291 are reviewed
+written deductions, five are finite computations and one is an open
 question. The 462 claims already marked formalized keep their status.
 
 ## What the rank measures
@@ -167,6 +167,72 @@ all odd primes of odd valuation. One may take $\ell>n$ with
 $\log\ell\le(5.18\log2+o(1))n$. Under Dirichlet GRH the bound
 on $\log\ell$ becomes $(2(\log2)^2+o(1))n/L$. Neither auxiliary
 estimate is a bound for a prescribed twist.
+
+## What survives the next pairings?
+
+Let $L_j$ be the image of $2^j$-Selmer in two-Selmer on the
+curve $C_D$. The first pairing measures the drop from $L_1$ to
+$L_2$. For the next drop, use the neighboring curve $E_D$.
+Its [ordinary pairing](../../branches/E-second-pairing.md)
+can be evaluated on the first kernel with three conic tangents.
+Each pair in a nondegenerate block contributes
+[two direct factors of order four](../../branches/E-order-four.md)
+in the two-primary Tate–Shafarevich group of $C_D$. This
+argument needs no finiteness conjecture.
+
+In the related family $b=B^2$, $a=B^2-1$ the curves are
+$$
+ C_D(B):y^2=x(x^2-2D(2B^2-1)x+1),\quad D=\pm1 .
+$$
+Here a [simpler local formula](../../branches/E-square-pairing.md)
+on the positive sign gives a
+[common subspace](../../branches/E-common-second.md) for the two
+signs. One [rectangular matrix](../../branches/E-both-orders.md)
+then controls summands of both orders. For fixed
+$\alpha,\gamma\ge0$ with $0<\alpha+\gamma<1/2$, at least
+$X^{1-3(\alpha+\gamma)/2-o(1)}$ integers $B\in[X/2,X]$
+have a perfect orthogonal summand
+$$
+ (\mathbb Z/2\mathbb Z)^{s_1}\oplus(\mathbb Z/4\mathbb Z)^{s_2},
+ \qquad
+ (s_1,s_2)\ \ge\ (\alpha,\gamma)\frac{\log X}{\log\log X}
+$$
+coordinatewise at **both signs**. The proof counts
+[prime minors](../../branches/E-many-minors.md) and
+[distinct parameters](../../branches/E-many-order-four.md).
+Even among [powers of three](../../branches/E-power-neighbors.md)
+the second rank can grow without bound while the first positive
+pairing [vanishes](../../branches/E-power-radical.md).
+
+### A case with exact groups
+
+At $B=4096$ both curves have rank zero over the rationals.
+Write $X_D$ for the entire two-primary Tate–Shafarevich group.
+Here are the multiplicities of its cyclic factors by order.
+There are no other factors or divisible parts.
+
+| Curve | 2 | 4 | 8 | 16 | Size of $X_D$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Negative](../../branches/E-4096.md) | 2 | 2 | 0 | 0 | 64 |
+| [Positive](../../branches/E-4096-fourth.md) | 2 | 2 | 0 | 2 | 16,384 |
+
+The positive sign requires two more steps. The
+[next isogeny](../../branches/E-third-isogeny.md) identifies a
+group with $4X_+$. In the [third pairing](../../branches/E-4096-third.md)
+the two negative local signs, at three and seven, cancel.
+Thus the remaining classes lift from sixteen. The
+[fourth pairing](../../branches/E-4096-fourth.md) at a curve
+with group $8X_+$ gives a third negative sign at thirteen.
+This forces rank zero, and adjointness gives an order-sixteen
+pair on $C_+$. The two-torsion count then exhausts the group.
+The separate [central-value test](../../branches/E-4096-central.md)
+gives another route to rank zero, conditional on a finite
+inequality. Neither group calculation uses that test.
+
+These family results do not exclude Brown indices. For an actual
+Brown pair with a square upper neighbor one also needs
+$4B^2(B^2-1)=n!$. At $B=4096$ the left side is divisible by
+$241$ and misses $11$.
 
 ## Why the class group test fails
 
@@ -504,9 +570,9 @@ moving prime estimates, and the revised modular degree estimate. This
 was not a reproof of the external literature or a check of every
 numerical constant in it.
 
-The **185 Lean files** under [drafts](../../lean/drafts) in this change
-include the original nine and 176 follow-ups. The guides and registry
-sources link 234 declaration references for 157 claims. Some links cover
+The **216 Lean files** under [drafts](../../lean/drafts) in this change
+include the original nine and 207 follow-ups. The guides and registry
+sources link 282 declaration references for 181 claims. Some links cover
 one finite step only. For example, the five-isogeny draft starts with
 cleared duplication identities, the rank drafts take analytic bounds
 as arguments, and the final unconditional height draft uses the unit
@@ -529,7 +595,12 @@ treat binary forms. The [Jacobi identity](../../lean/drafts/CoprimeJacobi.lean),
 [Mellin inversion](../../lean/drafts/MellinRemainder.lean) and
 [induction](../../lean/drafts/UniformInduction.lean) are separate steps.
 The inputs include the Gauss sum and quantitative analytic bounds.
-All 185 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
+The [order of a lifted pairing](../../lean/drafts/PairingOrder.lean),
+[conic arithmetic](../../lean/drafts/FourthResidues.lean) and
+[local signs](../../lean/drafts/FourthSigns.lean) give finite parts
+of the descent at 4096. The [positive-series draft](../../lean/drafts/CentralPositive.lean)
+takes the series identity, normalized coefficient bound and
+finite prefix test as inputs. All 216 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
 owner's request. The audited entry points have no imports from this work.
 
 For the finite result W1.9 run this from the project repository.
@@ -575,6 +646,14 @@ nice -n 19 ionice -c3 python3 -I scripts/modular/partial_power_check.py
   gives eight more recoveries, two of them with nonunit residue.
   [Tests](../../tests/test_partial_power_check.py)
 
+For E3.141 run `nice -n 19 ionice -c3 python3 -I scripts/geometry/frey_central_sum.py`.
+The minimum of the 12,800 floored partial sums is 4096 and the last
+is 33509. The two methods compare every coefficient and partial
+sum, using point counts and direct polynomial extraction. The
+[tests](../../tests/test_frey_central_sum.py) include changed signs,
+a missing last entry and a common error that violates the lower bound.
+E3.142 keeps the inequality as an explicit premise.
+
 ## Next tests
 
 These are research priorities judged by the integrating agent. High,
@@ -583,7 +662,7 @@ of settling the conjecture.
 
 | Priority and next step | Leverage | Feasibility | Partial payoff | Lean feasibility |
 | --- | --- | --- | --- | --- |
-| 1. Separate rational points from classes lifting to order four in E3.106. Test upper bounds for the ranks or the surviving part of Sha against the forced dimension. | High | Low | High | Medium for finite matrices |
+| 1. Extend the pairing tests of E3.126–149 to general Brown splits. Test the effect of low pairing rank on the frequency of Brown indices. | High | Low | High | Medium for finite matrices |
 | 2. Strengthen the fixed-list tests using the exact middle digit or gap equation. The cost for the filters in B8.138 is settled to leading order. | High | Medium | High | High for integral steps |
 | 3. Use a character specific to the extension in ODF21. Any argument using only the abstract quotient in §36 fails by E7.60. | High | Low | Medium | Low |
 | 4. Narrow the gap between A4.86 and A4.75 by bounding both quotients in the coefficient criterion A4.84. | Medium | Medium | High | High for divisibilities |

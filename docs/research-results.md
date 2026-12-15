@@ -27,6 +27,14 @@ cover the five manuscripts and nine original Lean drafts.
   $\gg\sqrt n(\log\log n)^2/(\log n)^3$ while the kernel dimension is
   $\gg n/\log n$. [E3.120,123–125](../branches/E-sign-endpoint.md)
   distinguish the two signs, their sum and the auxiliary prime.
+- [E3.126–130](../branches/E-both-orders.md) evaluate the next
+  pairing for square upper neighbors. [E3.131–137](../branches/E-many-order-four.md)
+  produce large simultaneous summands at both signs. At $B=4096$
+  the [negative](../branches/E-4096.md) and
+  [positive](../branches/E-4096-fourth.md) curves have rank zero
+  with two-primary Tate–Shafarevich groups of sizes 64 and 16,384.
+  The positive group uses four pairings. The [finite check](../branches/E-4096-central.md)
+  in E3.141 is separate. This example fails the factorial condition.
 - [E7.56–58](../branches/E-factorial-odd-image.md) give full odd
   image at all candidate inputs. [E7.59–62](../branches/E-class-character-twist.md)
   close off the proposed class group exponent test.

@@ -41,7 +41,7 @@ D5 [heuristic]
 E [heuristic] Arithmetic geometry
 E1 [heuristic] ordinary abc ⇒ E1.1. Announced E1.43 unproved ⇒ .22 F, .29 D
 E2 [heuristic] .27 D quartic .44 h split
-E3 [heuristic] .93–125 D signs, sieve, kernels. .89–92,103,107,125 B3.15
+E3 [heuristic] .93–149 D sieve, Sha (.141 C) .89–92,103,107,125 B3.15
 E4 [heuristic]
 E5 [heuristic]
 E6 [heuristic]

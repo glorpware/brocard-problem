@@ -48,6 +48,10 @@ out a fourth one or prove unconditionally that there are only finitely many.
   [Few indices have low rank](branches/E-rank-spacing.md). The
   [proposed class group quotient test](branches/E-class-character-twist.md)
   admits every input $n\ge8$, including nonsolutions.
+- **Beyond the first pairing.** In a [related family](branches/E-many-order-four.md),
+  both signs admit many Tate–Shafarevich factors of orders two and
+  four. At $B=4096$ the [positive group](branches/E-4096-fourth.md)
+  also has two of order sixteen. This example fails the factorial test.
 - **Which gaps are settled?** The only consecutive Brown indices are
   **4 and 5** (C5.86). Two interpolation determinants exclude starts
   at or above $10^9$ and a published search covers the rest. The only
@@ -77,12 +81,11 @@ require one specific nontrivial squareclass to pass all the stated quadratic tes
 This removes the earlier size hypothesis. Two computations find no such
 survivor from 728 through 32,768. A proof for all larger indices is missing.
 
-[Fixed lists of modular guesses](branches/B-reconstruction-cover.md)
-have a sharp leading cost, even after filtering by balance and congruences.
-[Many false assignments](branches/B-quotient-tuning.md) meet both tests
-at optimal leading support. The [full unit map](branches/A-assignment-lists.md)
-allows at most three assignments per target. Brocard's target allows at
-most two, including the empty assignment.
+[Fixed lists](branches/B-reconstruction-cover.md) have a sharp leading
+cost under balance and congruence tests. [False assignments](branches/B-quotient-tuning.md)
+pass both at optimal leading support. The [unit map](branches/A-assignment-lists.md)
+allows three assignments at most, two at Brocard's target including
+the empty one.
 
 [Proofs, checks and limitations](docs/research/2026-12-12-evidence.md) ·
 [Current priorities](docs/research/2026-12-15-six-branches.md#next-tests)
@@ -175,15 +178,18 @@ isolated fourth index possible. Neither argument uses abc.
 ## Evidence and authorship
 
 All work is AI-authored. Claude reviewed A10, A11, H3, K4, M4 and the
-conditional synthesis on December 9. Codex and independent AI referees
-contributed on December 11–12. The Wilson work has a separate review.
+conditional synthesis on December 9. Codex and AI referees contributed
+December 11–12. The Wilson work has a separate review.
 The [December 14 record](docs/research/2026-12-14-web-sources.md)
-lists 176 further proposals and two open questions. The
-[December 15 review](docs/research/2026-12-15-six-branches.md)
-covers the next six branches and follow-ups. All Lean files from this
-batch are uncompiled drafts. **No human review is recorded.**
+lists 176 proposals and two open questions.
+[December 15](docs/research/2026-12-15-six-branches.md) covers six
+branches and follow-ups. Its Lean drafts are uncompiled.
+**No human review is recorded.**
 
-The registry contains **2,720 claims**, including 462 formalized claims, 1,198 reviewed written deductions and 248 finite computations. The earlier build and axiom audit cover 464 registered declarations. The [whole-library audit](lean/AuditAll.lean) includes private and generated theorems.
+Of **2,744 claims**, 462 are formalized, 1,221 reviewed deductions
+and 249 finite computations. The earlier build and audit cover 464
+registered declarations. The [library audit](lean/AuditAll.lean)
+includes private and generated theorems.
 
 [Source and replay guide](docs/research/consolidation.md) ·
 [Formalization notebook](docs/research/lean-ideas.md).

@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1198 |
-| computed | 248 |
+| derived | 1221 |
+| computed | 249 |
 | heuristic | 748 |
 | conjecture | 20 |
 | refuted | 6 |
@@ -1513,6 +1513,30 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E3.123**](branches/E-sign-endpoint.md) The total dimension and the auxiliary prime (`derived`)
     - [**E3.124**](branches/E-sign-endpoint.md) A lower bound for each sign separately (`derived`)
     - [**E3.125**](branches/E-sign-endpoint.md) The auxiliary endpoint under Dirichlet GRH (`derived`)
+    - [**E3.126**](branches/E-second-pairing.md) A second pairing from three plane conics (`derived`)
+    - [**E3.127**](branches/E-order-four.md) The next image and an orthogonal summand (`derived`)
+    - [**E3.128**](branches/E-square-pairing.md) An explicit formula on the classes supported below the square (`derived`)
+    - [**E3.129**](branches/E-common-second.md) The same formula on both signs (`derived`)
+    - [**E3.130**](branches/E-both-orders.md) A single rectangular matrix for both orders (`derived`)
+    - [**E3.131**](branches/E-many-minors.md) Many choices of the row primes (`derived`)
+    - [**E3.132**](branches/E-many-minors.md) A progression with few prime factors left over (`derived`)
+    - [**E3.133**](branches/E-many-order-four.md) A quantitative supply of examples (`derived`)
+    - [**E3.134**](branches/E-power-neighbors.md) A fixed block starting at 4096 (`derived`)
+    - [**E3.135**](branches/E-power-neighbors.md) Many powers of three with large order-four summands (`derived`)
+    - [**E3.136**](branches/E-power-radical.md) The complete second matrix on the positive sign at a power of two (`derived`)
+    - [**E3.137**](branches/E-power-radical.md) A vanishing first pairing with unbounded second rank (`derived`)
+    - [**E3.138**](branches/E-4096.md) The full negative group (`derived`)
+    - [**E3.139**](branches/E-third-isogeny.md) A column kernel is exactly the other isogeny Selmer group (`derived`)
+    - [**E3.140**](branches/E-4096-central.md) The conductor and sign for the positive example (`derived`)
+    - [**E3.141**](branches/E-4096-central.md) Exact lower sums for the finite prefix (`computed`)
+    - [**E3.142**](branches/E-4096-central.md) From an integer inequality to rank zero (`derived`)
+    - [**E3.143**](branches/E-third-isogeny.md) The third image and a lift to order eight (`derived`)
+    - [**E3.144**](branches/E-4096-third.md) Two explicit lifts to the neighboring curve (`derived`)
+    - [**E3.145**](branches/E-4096-third.md) Every surviving class lifts from sixteen (`derived`)
+    - [**E3.146**](branches/E-4096-fourth.md) One rational isogeny class suffices (`derived`)
+    - [**E3.147**](branches/E-4096-fourth.md) Two classes for the last pairing (`derived`)
+    - [**E3.148**](branches/E-4096-fourth.md) A nonzero fourth pairing (`derived`)
+    - [**E3.149**](branches/E-4096-fourth.md) The full positive group by descent (`derived`)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
   - [**E5**](branches/E-geometry.md) Norm forms (`heuristic`)
   - [**E6**](branches/E-factorial-elliptic-denominators.md) Constructive factorial divisibility on the coupled-square curve (`heuristic`)
