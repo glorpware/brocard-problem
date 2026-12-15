@@ -268,7 +268,7 @@ Use the [claim index](INDEX.md) to look up a result and its status. The [paper i
 digests and original sources.
 
 <details>
-<summary><strong>What do the 2,792 claim records mean?</strong></summary>
+<summary><strong>What do the 2,794 claim records mean?</strong></summary>
 
 | Status | Count | Evidence |
 | --- | ---: | --- |
@@ -276,14 +276,16 @@ digests and original sources.
 | Derived | 1,265 | An independent AI reviewer checked an informal proof. |
 | Computed | 253 | Two methods agreed over a stated finite range. |
 | Published | 17 | The cited source was read. |
-| Heuristic | 748 | An idea or observation still needs a proof. |
+| Heuristic | 750 | Usually an unproved idea. Individual records also list separate checks. |
 | Conjecture | 20 | A question or hypothesis, including the original target. |
 | Blocked | 21 | The approach reached a specific obstacle. |
 | Refuted | 6 | A counterexample or contradiction rules it out. |
 
-**691 records link to Lean.** The default audit covers 464 declarations.
-Another 227 records cite files under [drafts](lean/drafts/).
-Some drafts are partial or uncompiled. See the
+**693 records link to Lean.** The default audit covers 464 declarations.
+Another 229 records cite files under [drafts](lean/drafts/).
+Some drafts are partial or uncompiled. Lean checked a
+[second route to the three pairs](docs/research/trace-classification.md)
+in an isolated build using the same cyclic estimate. See the
 [formalization notebook](docs/research/lean-ideas.md).
 
 </details>

@@ -2803,6 +2803,8 @@ INSERT INTO "claims" VALUES('E8.18',18,'Ordinary abc leaves finitely many except
 INSERT INTO "claims" VALUES('E8.19',19,'A normalized jet by finite extensions','derived','For each prime p there exists a jet of (1) with Dp=1, with values already in the algebraic closure of ℚ_p. A compatible sequence of finite-extension estimates supplies it without a spectral input or a hypothesis on abc.','E8-conditional-height.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('E8.20',20,'Exact local assignments and the arithmetic equivalent of H','derived','H is equivalent to (T) in E8.15 by E8.19. For any k>2 and N>0 the local tests alone hold iff 4∤k, N divides A(k) and every prime appearing exactly once in A(k) divides N. The cutoff and exponent requirement at 3 remain separate conditions of H. The equivalence itself uses no global estimate. E8.1 supplies H separately.','E8-conditional-height.md',NULL,NULL,NULL,NULL);
 INSERT INTO "claims" VALUES('E8.21',21,'Exact Brocard classification from the cyclic estimate','derived','For all natural numbers n and m, n!+1=m² iff (n,m) is (4,5), (5,11) or (7,71). Hence the set of indices is {4,5,7}. E8.1 supplies H in E8. No extra mathematical hypothesis, in particular no abc or December announcement.','E8-conditional-height.md',NULL,NULL,NULL,'Checked in an isolated Lean 4.36.0 build with the explicit OpenAI compatibility patch. The default library and its registration of P are unchanged.');
+INSERT INTO "claims" VALUES('E8.22',22,'A strict integer bound at a single doubled root','heuristic','Let m,N be natural numbers with m²=4N+1 and N≥2^68. The product inequality of E8.15 at k=2m implies N<D(N)=2^b rad(N)^7 S(N)^4. Here S multiplies the primes occurring exactly once. Take b=85 for v₂(N) even and 92 otherwise. In fact log N+1/200<log D(N).','E8-conditional-height.md',NULL,NULL,NULL,'Checked in an isolated Lean 4.36.0 build. This optional route remains outside the default library and its status workflow. See docs/research/trace-classification.md.');
+INSERT INTO "claims" VALUES('E8.23',23,'Brocard classification through the arithmetic trace inequality','heuristic','For n,m in ℕ a solution n!+1=m² with n≥100000 would violate (T) at the eligible trace k=2m. Under (T) the pairs are exactly (4,5),(5,11),(7,71) and the indices are {4,5,7}. E8.1 supplies (T) via E8.15 in a separate specialization. No abc or announcement hypothesis.','E8-conditional-height.md',NULL,NULL,NULL,'Checked in an isolated Lean 4.36.0 build. This optional route remains outside the default library and its status workflow. See docs/research/trace-classification.md.');
 CREATE TABLE computations (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -7315,6 +7317,16 @@ INSERT INTO "dependencies" VALUES('E8.20','E8.19');
 INSERT INTO "dependencies" VALUES('E8.1','E8.2');
 INSERT INTO "dependencies" VALUES('E8.21','E8');
 INSERT INTO "dependencies" VALUES('E8.21','E8.1');
+INSERT INTO "dependencies" VALUES('E8.22','E8.10');
+INSERT INTO "dependencies" VALUES('E8.22','E8.15');
+INSERT INTO "dependencies" VALUES('E8.23','E8.1');
+INSERT INTO "dependencies" VALUES('E8.23','E8.6');
+INSERT INTO "dependencies" VALUES('E8.23','E8.7');
+INSERT INTO "dependencies" VALUES('E8.23','E8.10');
+INSERT INTO "dependencies" VALUES('E8.23','E8.15');
+INSERT INTO "dependencies" VALUES('E8.23','E8.22');
+INSERT INTO "dependencies" VALUES('E8.23','P1');
+INSERT INTO "dependencies" VALUES('E8.23','P4');
 CREATE TABLE meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -8958,6 +8970,8 @@ INSERT INTO "reviews" VALUES(1708,'E8.1','hostile-referee','passed','Independent
 INSERT INTO "reviews" VALUES(1709,'E8.14','hostile-referee','passed','Independent AI referee height_final_review (gpt-6.3-astra)','2026-12-15','Confirmed the construction with Dp exactly 1, including at p = 2. Reviewed the source and evidence. Did not run Lean, process the exports or rederive the upstream spectral theory.');
 INSERT INTO "reviews" VALUES(1710,'E8.15','hostile-referee','passed','Independent AI referee height_final_review (gpt-6.3-astra)','2026-12-15','Checked the product formula, natural radical, exponents, constants and the two-adic cases. Reviewed the source and evidence. Did not run Lean, process the exports or rederive the upstream spectral theory.');
 INSERT INTO "reviews" VALUES(1711,'E8.21','hostile-referee','passed','Independent AI referee height_final_review (gpt-6.3-astra)','2026-12-15','Checked the installed checker source, target comparisons, three rejection controls and six checker reports. Distinguished the corrected audit from its earlier failed attempt. Reviewed the source and evidence. Did not run Lean, process the exports or rederive the upstream spectral theory.');
+INSERT INTO "reviews" VALUES(1712,'E8.22','hostile-referee','passed','Independent AI referee trace_math_referee (gpt-6.3-astra)','2026-12-15','Paper deduction only. Checked the exact domain of the single inequality, both choices of A, unchanged costs and the rational remainder. Clarified the natural-number convention. No Lean run.');
+INSERT INTO "reviews" VALUES(1713,'E8.23','hostile-referee','passed','Independent AI referee trace_math_referee (gpt-6.3-astra)','2026-12-15','Paper deduction only. Checked the cutoff, the exponent at three, the factorial gap, P4 and the direction H implies (T). Clarified the use of (T). No Lean run.');
 CREATE TABLE sources (
     id INTEGER PRIMARY KEY,
     claim_id TEXT NOT NULL REFERENCES claims (id),
@@ -13070,4 +13084,16 @@ INSERT INTO "sources" VALUES(4867,'E8.1','script','lean/AuditHeight.lean','Decem
 INSERT INTO "sources" VALUES(4868,'E8.14','script','lean/drafts/ConditionalHeight/Normalized.lean','December 15, 2026. Traces.exists_jet_from_source for every prime p with Dp = 1 exactly. The Normalized audit covered 768 theorems across 11 local and 11 OAI files. See docs/research/height-verification.md.',1);
 INSERT INTO "sources" VALUES(4869,'E8.21','script','lean/CompareHeight.lean','December 15, 2026. Matched all four targets, definitions and primitives. The controls rejected changes to the pair statement, Brocard.Conjecture and Height. All six checkers in lake check --paranoid accepted the 94,398-theorem export with just propext, Classical.choice and Quot.sound. See docs/research/height-verification.md.',1);
 INSERT INTO "sources" VALUES(4870,'E8.21','conversation','Offline repeat, December 15, 2026.','Clean staging shared build artifacts only from the nine pinned packages. All 828 compiled inputs and import edges agreed. The conditional, reference and final proof exports matched byte for byte.',1);
+INSERT INTO "sources" VALUES(4872,'E8.22','script','tests/test_height_traces.py','The two products at 500 odd roots, the cutoff, exact exponents at three and the strict rational margin. Finite checks only.',1);
+INSERT INTO "sources" VALUES(4877,'E8.23','script','tests/test_height_traces.py','The strict integer comparison at n=99999,100000,100001. Does not establish the universal bound.',1);
+INSERT INTO "sources" VALUES(4878,'E8.23','script','tests/test_height_sources.py','test_trace_classification_imports checks local file dependencies, not proof terms.',1);
+INSERT INTO "sources" VALUES(4879,'E8.22','conversation','AI-written arithmetic trace argument, December 15, 2026.','docs/research/trace-classification.md, E8.22 and branches/E8-conditional-height.md.',1);
+INSERT INTO "sources" VALUES(4880,'E8.23','conversation','AI-written arithmetic trace argument, December 15, 2026.','docs/research/trace-classification.md, E8.23 and branches/E8-conditional-height.md.',1);
+INSERT INTO "sources" VALUES(4881,'E8.22','script','lean/drafts/TraceClassification/Quarter.lean','Brocard.Draft.TraceClassification.canonical_cases, log_margin and quarter_lt_threshold. Checked in the isolated Lean 4.36.0 build.',1);
+INSERT INTO "sources" VALUES(4882,'E8.23','script','lean/drafts/TraceClassification/Factorial.lean','Brocard.Draft.TraceClassification.threshold_lt_quarter and candidate_breaks_trace. No use of (T) or P4 here. Checked in the isolated Lean 4.36.0 build.',1);
+INSERT INTO "sources" VALUES(4883,'E8.23','script','lean/drafts/TraceClassification/Classification.lean','pairs_of_product, conjecture_of_product and conjecture_via_trace. The hypothesis is explicit. Checked in the isolated Lean 4.36.0 build.',1);
+INSERT INTO "sources" VALUES(4884,'E8.23','script','lean/drafts/TraceClassification/Source.lean','product_from_source, pairs_via_trace and conjecture_from_trace. Shares the estimate with E8.21. Checked in the isolated Lean 4.36.0 build.',1);
+INSERT INTO "sources" VALUES(4885,'E8.23','script','lean/AuditTraceClassification.lean','Literal natural targets, both directions of the strict integer comparison, excluded dependencies and standard axiom checks. Checked in the isolated Lean 4.36.0 build.',1);
+INSERT INTO "sources" VALUES(4886,'E8.22','script','lean/AuditTraceClassification.lean','The parity rule and both prime products are written out. The isolated Lean 4.36.0 audit of the comparison found only propext, Classical.choice and Quot.sound.',1);
+INSERT INTO "sources" VALUES(4887,'E8.23','conversation','Isolated Lean 4.36.0 verification, December 15, 2026.','docs/research/trace-classification.md, Isolated Lean checks. Both endpoints passed the dependency audit. The default kernel accepted the conditional and full exports (23,384 and 94,502 theorem records). Standard axioms only.',1);
 COMMIT;

@@ -3,7 +3,7 @@ stmt: {n | ∃m, n!+1=m^2} = {4,5,7}. IsSolution n m := n!+1=m^2.
 P1 formalized known_solutions. P2 heuristic Epstein–Glickman L78 README to 1e15, full search not replicated.
 P2.1 published Berndt–Galway L05 p.41 only 4,5,7 to 1e9 pass first 40 primes above 1e9. C5.6 uses this.
 branches/P-problem.md. E1.1 abc⇒finite.
-E8.21 D P via E8.1 + E8. No abc. Lean 4.36 isolated, P registry unchanged. ai/E8.md, docs/research/height-verification.md.
+E8.21 D via H, .23 h via T. Both Lean 4.36 isolated, no abc, P unchanged. ai/E8.md, docs/research/height-verification.md.
 P3 formalized pairs_up_to_1000. P4 formalized pairs_up_to_100000, n≤100000. 1000×100. Residues and negative squares at 17 primes p≡3 mod 4.
 P4.1 formalized modular_negative_square_excludes: f=n! mod M, p|M prime, p≡3 mod 4, p∤w and f+1+w²≡0 mod p imply ¬IsSolution n m.
 Priorities docs/brocard-proof-tree.md. R3.23 C adjacent 10000 indices.

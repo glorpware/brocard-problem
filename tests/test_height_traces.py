@@ -2,11 +2,17 @@
 
 # --- Imports --- #
 from fractions import Fraction
-from math import prod
+from math import factorial, prod
+
+from brocard_tools.numbers import factorial_valuation, primes_up_to
 
 # --- Configuration --- #
 LOWER = 2**36
 MARK = 3**5
+QUARTER_MIN = 2**68
+SIEVE_LIMIT = 100_000
+EVEN_ALLOWANCE = 85
+ODD_ALLOWANCE = 92
 type Element = tuple[int, int]
 
 
@@ -174,3 +180,84 @@ def test_canonical_division_and_correction() -> None:
         left = prod(Fraction(p) ** int(30 * gain(p, e)) for p, e in factors.items())
         assert left == Fraction(n**7, 3**21 * radical**14 * simple**8)
     assert seen == {1, 4, 16}
+
+
+# --- Quarter factorials and the second classification (E8.22-23) --- #
+################################################################
+def prime_products(value: int, primes: list[int]) -> tuple[int, int]:
+    """Compute R and S, checking that the supplied primes account for all factors."""
+    support = [p for p in primes if value % p == 0]
+    assert prod(p ** order(value, p) for p in support) == value
+    return prod(support), prod(p for p in support if value % (p * p) != 0)
+
+
+################################################################
+def test_doubling_the_root() -> None:
+    """Compute A from the two neighbors, then compare the products separately."""
+    max_root = 1001
+    primes = primes_up_to(max_root + 1)
+    seen = set()
+    for m in range(3, max_root + 1, 2):
+        k = 2 * m
+        quarter = (m * m - 1) // 4
+        disc = (k - 2) * (k + 2)
+        high = max(order(k - 2, 2), order(k + 2, 2))
+        exponent = order(quarter, 2)
+        assert disc == 16 * quarter
+        assert high == exponent + 2
+        canonical = disc // (4 if high % 2 == 0 else 16)
+        assert prime_products(canonical, primes) == prime_products(quarter, primes)
+        power = ODD_ALLOWANCE if exponent % 2 else EVEN_ALLOWANCE
+        assert canonical**7 * 2 ** (2 * power) == quarter**7 * 2**184
+        seen.add((power, canonical // quarter))
+    assert seen == {(85, 4), (92, 1)}
+
+
+################################################################
+def test_trace_cutoff_and_three_gate() -> None:
+    """Straddle the size cutoff and force exponents just below, at and above five."""
+    for sign in (-1, 1):
+        root = LOWER // 2 + sign
+        assert ((root**2 - 1) // 4 >= QUARTER_MIN) == (sign == 1)
+        assert (2 * root >= LOWER) == (sign == 1)
+        for two in (29, 30, 71, 72, 73):
+            for three in (4, 5, 6):
+                m = 2 ** (two + 1) * 3**three + sign
+                k = 2 * m
+                quarter = (m**2 - 1) // 4
+                assert quarter >= QUARTER_MIN
+                assert k >= LOWER
+                assert k % 4 == 2
+                assert order(quarter, 2) == two
+                assert order(quarter, 3) == three
+                assert ((k * k - 4) % MARK == 0) == (three >= 5)
+
+
+################################################################
+def test_trace_log_margin() -> None:
+    """Keep every rounding in the upper estimate one-sided and rational."""
+    log_two_low = Fraction(69, 100)
+    log_three_high = Fraction(11, 10)
+    # 16N + 4 ≤ (101/100)16N starts exactly at N = 25.
+    assert Fraction(101, 100) * 16 * 25 == 16 * 25 + 4
+    error = Fraction(5, 2) * Fraction(1, 100)
+    remainder = 45 + Fraction(21, 2) * log_three_high + error - 82 * log_two_low
+    assert remainder == -Fraction(1, 200)
+    assert ODD_ALLOWANCE * Fraction(694, 1000) < 72
+
+
+################################################################
+def test_integer_bound_at_sieve_cutoff() -> None:
+    """Compare actual integers on both sides of the join, without logarithms."""
+    for n in (SIEVE_LIMIT - 1, SIEVE_LIMIT, SIEVE_LIMIT + 1):
+        quarter, remainder = divmod(factorial(n), 4)
+        assert remainder == 0
+        exponent = factorial_valuation(n, 2) - 2
+        assert exponent >= 72
+        assert factorial_valuation(n, 3) >= 5
+        primes = primes_up_to(n)
+        radical = prod(primes)
+        simple = prod(p for p in primes if factorial_valuation(n, p) == 1)
+        assert simple == prod(p for p in primes if 2 * p > n)
+        power = ODD_ALLOWANCE if exponent % 2 else EVEN_ALLOWANCE
+        assert 2**power * radical**7 * simple**4 < quarter

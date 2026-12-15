@@ -46,7 +46,7 @@ E4 [heuristic]
 E5 [heuristic]
 E6 [heuristic]
 E7 [heuristic] .58–62 D odd images & twist
-E8 [derived] .1 H, .20 H⇔T, .21 P via H
+E8 [derived] .1 H, .20 H⇔T, .21 P, .22–23 h
 F [heuristic] Models
 F1 [heuristic]
 F2 [heuristic]

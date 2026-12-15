@@ -27,9 +27,9 @@ def write(root: Path, path: str, text: str) -> None:
 
 
 ################################################################
-def local_imports(entry: str) -> set[str]:
+def local_imports(entry: str, *, tree: str = "ConditionalHeight") -> set[str]:
     """Follow every local import, stopping at upstream package boundaries."""
-    pending = [f"drafts.ConditionalHeight.{entry}"]
+    pending = [f"drafts.{tree}.{entry}"]
     seen: set[str] = set()
     while pending:
         module = pending.pop()
@@ -62,6 +62,33 @@ def test_proof_boundaries() -> None:
     assert not any(m.startswith("Brocard.Geometry.") for m in witness)
     assert "drafts.ConditionalHeight.Normalized" not in witness
     assert "Brocard.Problem.CertifiedSieve" in conditional
+
+
+################################################################
+def test_trace_classification_imports() -> None:
+    """Check file dependencies. The later Lean audit inspects proof terms."""
+    quarter = local_imports("Quarter", tree="TraceClassification")
+    large = local_imports("Factorial", tree="TraceClassification")
+    conditional = local_imports("Classification", tree="TraceClassification")
+    witness = local_imports("Source", tree="TraceClassification")
+    assert quarter < large < conditional < witness
+    assert "drafts.ConditionalHeight.TraceCriterion" in quarter
+    assert "drafts.ConditionalHeight.Analytic" in large - quarter
+    assert "Brocard.Problem.CertifiedSieve" in conditional - large
+    assert not any(m.startswith("OAI.") for m in conditional)
+    assert witness == conditional | local_imports("Upstream") | {
+        "drafts.TraceClassification.Source"
+    }
+    assert witness.isdisjoint(
+        {
+            "Brocard.Arithmetic.ConsecutiveFactors",
+            "Brocard.Geometry.AbcFiniteness",
+            "drafts.ConditionalHeight.Large",
+            "drafts.ConditionalHeight.Classification",
+            "drafts.ConditionalHeight.SourceClassification",
+            "drafts.ConditionalHeight.Normalized",
+        }
+    )
 
 
 ################################################################

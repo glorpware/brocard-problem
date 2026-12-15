@@ -4,6 +4,7 @@
 [Source comparison and bibliography](../docs/research/conditional-height-sources.md) ·
 [Source audit](../docs/research/height-sources.md) ·
 [Arithmetic criterion](../docs/research/height-traces.md) ·
+[Second classification](../docs/research/trace-classification.md) ·
 [Lean files](../lean/drafts/ConditionalHeight) ·
 [Build and replay](../docs/research/height-verification.md) ·
 [Exact checks](../scripts/geometry/conditional_height.py)
@@ -13,8 +14,9 @@
 checked both results in an [isolated 4.36.0 build](../docs/research/height-verification.md)
 including A1.1 and P4. Neither proof requires ordinary abc or the December
 announcement. The separate finite-exception statement E8.18 assumes abc.
-The optional files use `Brocard.Draft.ConditionalHeight` and leave
-the default registration of [P](../ai/P.md) unchanged. No human review is recorded.
+The optional files use `Brocard.Draft.ConditionalHeight` and, for E8.22–23,
+`Brocard.Draft.TraceClassification`. They leave the default registration
+of [P](../ai/P.md) unchanged. No human review is recorded.
 
 The dependency table separates the optional sources from the proof using H. The registry links A1.1 and P4 to P for its definitions. Neither assumes the classification. The local notation $N$ means a positive integer, $e_p=v_p(N)$ its prime exponents, and $W(N)=7\sum_{p\mid N}\log p+4\sum_{e_p=1}\log p$ the weighted prime cost.
 
@@ -28,6 +30,8 @@ The dependency table separates the optional sources from the proof using H. The 
 | E8.5, E8.7, A1.1 | No solution for $n\ge100\thinspace000$ | E8.8 |
 | E8.8 and P4 | Classification under H | E8 |
 | E8.1 and E8 | Both exact classifications | E8.21 |
+| (T) at $2m$ | A strict integer upper bound for $N$ | E8.22 |
+| E8.22, E8.6–7 and P4 | A second classification under (T), supplied by E8.1 and E8.15 | E8.23 |
 | Local bounds and a normalized jet | H is equivalent to (T) | E8.13, E8.15, E8.19–20 |
 | Ordinary value tests | Proof through trace $2^{53}$, finite evidence through $2^{100}$ | E8.12, E8.16–17 |
 | Ordinary abc | At most finitely many failing traces | E8.18 |
@@ -322,6 +326,54 @@ The proof uses the checked spectral estimate. It needs no abc hypothesis.
 gives `pairs_from_source` and `conjecture_from_source`. The latter has type
 `Brocard.Conjecture`.
 
+## A second deduction from the trace inequality
+
+### E8.22 The integer bound at one trace
+
+**[Plain statement](../ai/E8.22.md)** · Lean 4.36.0 isolated check, registry status `heuristic`
+
+If $N\ge2^{68}$ and $m^2=4N+1$, the product inequality at $2m$ forces
+$N<D(N)=2^b R(N)^7 S(N)^4$. Here $R$ multiplies the distinct primes
+dividing $N$ and $S$ multiplies those occurring exactly once. Take $b=85$
+when the exponent of two in $N$ is even and $b=92$ otherwise.
+
+**[Proof idea](../docs/research/trace-classification.md#e822-why-the-exponent-changes)**
+
+At $k=2m$ the discriminant is $16N$. The numbers $k-2$ and $k+2$ have
+exponents $2$ and $v_2(N)+2$ at two. The rule in E8.15 keeps $4N$ in the
+even case and $N$ in the odd case. In the first case two was already
+repeated, so neither prime product changes. The extra factor four saves
+seven powers of two after taking logarithms and dividing by two.
+E8.10 leaves a strict margin of $1/200$ in the logarithms.
+
+[Quarter.lean](../lean/drafts/TraceClassification/Quarter.lean) gives
+`canonical_cases`, `log_margin` and `quarter_lt_threshold` in
+`Brocard.Draft.TraceClassification`.
+
+### E8.23 The three pairs from the trace inequality
+
+**[Plain statement](../ai/E8.23.md)** · Lean 4.36.0 isolated check, registry status `heuristic`
+
+Any solution $n!+1=m^2$ with $n\ge100\,000$ would violate (T) at the
+eligible trace $2m$. Under (T) the natural pairs are exactly $(4,5)$,
+$(5,11)$ and $(7,71)$.
+
+**[Proof idea](../docs/research/trace-classification.md#e823-from-one-trace-to-all-natural-pairs)**
+
+Take $N=n!/4$. E8.6 gives the size and prime exponents required for (T).
+E8.7 gives $D(N)<N$ since $92\log 2<72$. This contradicts E8.22 at
+the doubled root. P4 covers the other indices, including zero, and P1
+supplies the witnesses when projecting to the index set. The separate
+specialization uses the same proof of H as E8.21 via the forward direction
+of E8.15. No normalized jet, abc or announcement hypothesis is needed.
+
+[Factorial.lean](../lean/drafts/TraceClassification/Factorial.lean) gives
+`candidate_breaks_trace`.
+[Classification.lean](../lean/drafts/TraceClassification/Classification.lean)
+gives `pairs_of_product` and `conjecture_of_product`.
+[Source.lean](../lean/drafts/TraceClassification/Source.lean) gives
+`pairs_via_trace` and `conjecture_from_trace`.
+
 ## Review scope
 
 Independent AI referees checked the local argument, factorial estimate,
@@ -332,4 +384,6 @@ build and audit output. Other reviews covered the source fingerprints,
 the arithmetic criterion and the statement comparison. These reviews did not independently rederive the
 upstream spectral theory. The [verification record](../docs/research/height-verification.md)
 covers the machine checks. The project reserves `formalized` for its
-default registered Lean workflow.
+default registered Lean workflow. The
+[separate record for E8.22–23](../docs/research/trace-classification.md)
+covers their paper review, build, literal targets and dependencies.

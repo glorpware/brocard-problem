@@ -9,7 +9,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | published | 17 |
 | derived | 1265 |
 | computed | 253 |
-| heuristic | 748 |
+| heuristic | 750 |
 | conjecture | 20 |
 | refuted | 6 |
 | blocked | 21 |
@@ -1662,6 +1662,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E8.19**](branches/E8-conditional-height.md) A normalized jet by finite extensions (`derived`)
     - [**E8.20**](branches/E8-conditional-height.md) Exact local assignments and the arithmetic equivalent of H (`derived`)
     - [**E8.21**](branches/E8-conditional-height.md) Exact Brocard classification from the cyclic estimate (`derived`)
+    - [**E8.22**](branches/E8-conditional-height.md) A strict integer bound at a single doubled root (`heuristic`)
+    - [**E8.23**](branches/E8-conditional-height.md) Brocard classification through the arithmetic trace inequality (`heuristic`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)
