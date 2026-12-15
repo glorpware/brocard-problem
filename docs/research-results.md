@@ -35,6 +35,12 @@ cover the five manuscripts and nine original Lean drafts.
   with two-primary Tate–Shafarevich groups of sizes 64 and 16,384.
   The positive group uses four pairings. The [finite check](../branches/E-4096-central.md)
   in E3.141 is separate. This example fails the factorial condition.
+- [E3.150–152](../branches/E-rank-tail.md) count Brown indices where
+  some allowed deletion of primes leaves a low-rank matrix. [E3.153–156](../branches/E-count-by-rank.md)
+  give absolute counts of Brown indices where either sign misses
+  a prescribed elementary dimension. These results use
+  [moving prime bands](../branches/B-moving-band-kernel.md) and
+  [exact factorial weights](../branches/B-terminal-projection.md).
 - [E7.56–58](../branches/E-factorial-odd-image.md) give full odd
   image at all candidate inputs. [E7.59–62](../branches/E-class-character-twist.md)
   close off the proposed class group exponent test.

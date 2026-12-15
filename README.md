@@ -45,7 +45,8 @@ out a fourth one or prove unconditionally that there are only finitely many.
   [binary residue matrix](branches/E-factorial-endpoint.md)
   has rank $\gg n^{1/4}(\log\log n)^2/(\log n)^3$.
   [Both signs](branches/E-sign-endpoint.md) force large pairings.
-  [Few indices have low rank](branches/E-rank-spacing.md). The
+  [E3.153–156](branches/E-count-by-rank.md) bound the number of
+  exceptions to larger dimensions. The
   [proposed class group quotient test](branches/E-class-character-twist.md)
   admits every input $n\ge8$, including nonsolutions.
 - **Beyond the first pairing.** In a [related family](branches/E-many-order-four.md),
@@ -186,7 +187,7 @@ lists 176 proposals and two open questions.
 branches and follow-ups. Its Lean drafts are uncompiled.
 **No human review is recorded.**
 
-Of **2,744 claims**, 462 are formalized, 1,221 reviewed deductions
+Of **2,760 claims**, 462 are formalized, 1,237 reviewed deductions
 and 249 finite computations. The earlier build and audit cover 464
 registered declarations. The [library audit](lean/AuditAll.lean)
 includes private and generated theorems.

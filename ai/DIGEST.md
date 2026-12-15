@@ -20,7 +20,7 @@ B4 [heuristic]
 B5 [heuristic] .56–57 C ≤32768 last 736/727
 B6 [heuristic] .32 D must retain δ_D
 B7 [heuristic]
-B8 [heuristic] .55–56 ≥3630 P2.1 .76–147 D (.120,127 C) lifts, list cost, false splits
+B8 [heuristic] .55–56 ≥3630 P2.1 .76–156 D (.120,127 C) lifts, lists, bias
 C [heuristic] Analytic number theory
 C1 [heuristic]
 C2 [heuristic]
@@ -41,7 +41,7 @@ D5 [heuristic]
 E [heuristic] Arithmetic geometry
 E1 [heuristic] ordinary abc ⇒ E1.1. Announced E1.43 unproved ⇒ .22 F, .29 D
 E2 [heuristic] .27 D quartic .44 h split
-E3 [heuristic] .93–149 D sieve, Sha (.141 C) .89–92,103,107,125 B3.15
+E3 [heuristic] .93–156 D ranks, Sha (.141 C) .89–92,103,107,125 B3.15
 E4 [heuristic]
 E5 [heuristic]
 E6 [heuristic]

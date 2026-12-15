@@ -47,7 +47,7 @@ and exact declaration names for the translated steps.
 | `research/web-odd-division-field-maximality` · `9f28c36` | [E7.27–55, ODF1–29](../../branches/E-division-fields.md) | Distinguish absolute inertia from its restriction to a line field. ODF20 is an open question. The proposed test in §36 requires the qualification below. |
 
 The five papers and nine structural arguments account for 99 entries.
-The extensions below add 198. Of the 297 additions, 291 are reviewed
+The extensions below add 214. Of the 313 additions, 307 are reviewed
 written deductions, five are finite computations and one is an open
 question. The 462 claims already marked formalized keep their status.
 
@@ -167,6 +167,53 @@ all odd primes of odd valuation. One may take $\ell>n$ with
 $\log\ell\le(5.18\log2+o(1))n$. Under Dirichlet GRH the bound
 on $\log\ell$ becomes $(2(\log2)^2+o(1))n/L$. Neither auxiliary
 estimate is a bound for a prescribed twist.
+
+## How often can one of the dimensions be small?
+
+Let $d_D$
+be the dimension constructed in [E3.96](../../branches/E-pair-of-signs.md).
+The pairing on that elementary summand is perfect. Its dimension
+is at least the number of column primes congruent to three modulo
+four with odd valuation, less two. Use $L=\log n$,
+$G=(\log L)^2/L^3$ and $\rho_f>0.81070175$ from
+[the signed kernel](2026-12-11-signed-kernel.md).
+
+The table bounds the count of Brown indices through $X$ where
+$\min(d_+,d_-)$ is at most the stated threshold. Each coefficient
+bounds the limit superior after dividing the count by the scale.
+The threshold is fixed before taking the limit.
+
+| Threshold | Scale | Upper coefficient |
+| --- | --- | --- |
+| $C\sqrt n\,G/L^\kappa$, $C,\kappa>0$ | $(\log X)^3/(\log\log X)^2$ | $1/(3\rho_f(2\kappa+1/4)^2)$ |
+| $n/L^{1+\delta+o(1)}$, $0<\delta\le1$ | $(\log X)^3/(\log\log X)^2$ | $16/(3\rho_f\delta^2)$ |
+| Any prescribed $o(n/L)$ | $(\log X)^3$ | $0$ |
+| $n/(2048L)$ | $(\log X)^3$ | strictly below $1/(6\rho_f)<0.206$ |
+
+At every sufficiently large Brown index outside the corresponding
+set, both signs have elementary summands above the threshold.
+The larger radical also gives a four-to-two Selmer image of
+dimension at least $Z/2$ on one of them. These are absolute upper
+counts. Even the smallest of the exceptional sets could contain
+every Brown index. See [E3.153–156](../../branches/E-count-by-rank.md).
+
+For the first row a [small rank at two cutoffs](../../branches/E-rank-tail.md)
+forces a shortfall of prime weight on one side. A
+[common test on disjoint prime bands](../../branches/B-moving-band-kernel.md)
+picks up both this shortfall and the missing exceptional primes.
+One can also bound the number of indices where **some** deletion
+of primes of total block weight at most $\lambda n\log L$,
+$0\le\lambda<\kappa$, reduces either regular cross rank $j_D$
+to the first threshold. The count is at most a fixed multiple of
+the first scale. An interval in the original assignment must already
+have been biased, whatever the deletion.
+
+For the last row the [exact layers of the factorial](../../branches/B-terminal-projection.md)
+avoid a rounding error. Coefficients at exponent $k$ are capped by
+$r/k$, so a misplaced prime with many layers still has bounded
+cost. B8.154 optimizes the resulting linear test when only a
+fractional prime-count constraint is imposed. The numerical example
+uses a specified cap and keeps the dyadic coordinate.
 
 ## What survives the next pairings?
 
@@ -570,9 +617,9 @@ moving prime estimates, and the revised modular degree estimate. This
 was not a reproof of the external literature or a check of every
 numerical constant in it.
 
-The **216 Lean files** under [drafts](../../lean/drafts) in this change
-include the original nine and 207 follow-ups. The guides and registry
-sources link 282 declaration references for 181 claims. Some links cover
+The **233 Lean files** under [drafts](../../lean/drafts) in this change
+include the original nine and 224 follow-ups. The guides and registry
+sources link 308 declaration references for 197 claims. Some links cover
 one finite step only. For example, the five-isogeny draft starts with
 cleared duplication identities, the rank drafts take analytic bounds
 as arguments, and the final unconditional height draft uses the unit
@@ -600,7 +647,10 @@ The [order of a lifted pairing](../../lean/drafts/PairingOrder.lean),
 [local signs](../../lean/drafts/FourthSigns.lean) give finite parts
 of the descent at 4096. The [positive-series draft](../../lean/drafts/CentralPositive.lean)
 takes the series identity, normalized coefficient bound and
-finite prefix test as inputs. All 216 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
+finite prefix test as inputs. The [cutoff argument](../../lean/drafts/CutoffTransition.lean)
+uses closed sublevel sets. The [odd-band estimate](../../lean/drafts/OddSignalBound.lean)
+assumes the integral bound and attempts a direct sum through 64.
+All 233 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
 owner's request. The audited entry points have no imports from this work.
 
 For the finite result W1.9 run this from the project repository.
@@ -662,7 +712,7 @@ of settling the conjecture.
 
 | Priority and next step | Leverage | Feasibility | Partial payoff | Lean feasibility |
 | --- | --- | --- | --- | --- |
-| 1. Extend the pairing tests of E3.126–149 to general Brown splits. Test the effect of low pairing rank on the frequency of Brown indices. | High | Low | High | Medium for finite matrices |
+| 1. Evaluate the second pairing of E3.126 for general Brown splits, starting with classes supported on one neighbor. | High | Low | High | Medium for finite matrices |
 | 2. Strengthen the fixed-list tests using the exact middle digit or gap equation. The cost for the filters in B8.138 is settled to leading order. | High | Medium | High | High for integral steps |
 | 3. Use a character specific to the extension in ODF21. Any argument using only the abstract quotient in §36 fails by E7.60. | High | Low | Medium | Low |
 | 4. Narrow the gap between A4.86 and A4.75 by bounding both quotients in the coefficient criterion A4.84. | Medium | Medium | High | High for divisibilities |

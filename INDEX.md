@@ -7,7 +7,7 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1221 |
+| derived | 1237 |
 | computed | 249 |
 | heuristic | 748 |
 | conjecture | 20 |
@@ -1035,6 +1035,15 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.145**](branches/B-terminal-balance.md) Simultaneous false positives at square-root precision (`derived`)
     - [**B8.146**](branches/B-quotient-tuning.md) Tuning the ratio in a coset (`derived`)
     - [**B8.147**](branches/B-quotient-tuning.md) Arbitrary units at high precision with sharp support (`derived`)
+    - [**B8.148**](branches/B-moving-band-kernel.md) An interval estimate from a common projection (`derived`)
+    - [**B8.149**](branches/B-moving-band-kernel.md) A common set for moving, selected prime bands (`derived`)
+    - [**B8.150**](branches/B-moving-band-kernel.md) Simultaneous bias on disjoint bands (`derived`)
+    - [**B8.151**](branches/B-moving-band-kernel.md) Arbitrary harmonic selections through the stable range (`derived`)
+    - [**B8.152**](branches/B-moving-band-kernel.md) Fewer selected primes on either side (`derived`)
+    - [**B8.153**](branches/B-terminal-projection.md) A fixed squared projection with exact layers (`derived`)
+    - [**B8.154**](branches/B-terminal-projection.md) Optimal coefficients under a single prime-count constraint (`derived`)
+    - [**B8.155**](branches/B-terminal-projection.md) Counting a sparse side at a fixed prime density (`derived`)
+    - [**B8.156**](branches/B-terminal-projection.md) A lower bound without finding the optimal cap (`derived`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
@@ -1537,6 +1546,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E3.147**](branches/E-4096-fourth.md) Two classes for the last pairing (`derived`)
     - [**E3.148**](branches/E-4096-fourth.md) A nonzero fourth pairing (`derived`)
     - [**E3.149**](branches/E-4096-fourth.md) The full positive group by descent (`derived`)
+    - [**E3.150**](branches/E-rank-tail.md) Two cutoffs for the rank deficit (`derived`)
+    - [**E3.151**](branches/E-rank-tail.md) A symmetric interval detects inexpensive deletions (`derived`)
+    - [**E3.152**](branches/E-rank-tail.md) Counting low ranks after arbitrary deletions (`derived`)
+    - [**E3.153**](branches/E-count-by-rank.md) Low cross ranks and deletion costs (`derived`)
+    - [**E3.154**](branches/E-count-by-rank.md) The cost of a small pairing in either direction (`derived`)
+    - [**E3.155**](branches/E-count-by-rank.md) Near-linear dimensions on both curves (`derived`)
+    - [**E3.156**](branches/E-count-by-rank.md) A fixed fraction of the prime count (`derived`)
   - [**E4**](branches/E-geometry.md) Hyperelliptic curves (`heuristic`)
   - [**E5**](branches/E-geometry.md) Norm forms (`heuristic`)
   - [**E6**](branches/E-factorial-elliptic-denominators.md) Constructive factorial divisibility on the coupled-square curve (`heuristic`)
