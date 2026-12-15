@@ -19,7 +19,7 @@
     "scripts/arithmetic/same_side_support_lattice.cpp": "12856deacab674787611f2ec97b337d16b752d1d3f8f7f1435cfc8ac6acd7811",
     "scripts/arithmetic/audit_same_side_support.cpp": "84c0be3ace9da4ced9b1a24aa4d206c4c030d469ff452ad5f8b12385b8ceb08b",
     "scripts/arithmetic/smooth_height_certificates.py": "f6d25e956e32a914e7b77be6477bc2e7125f050db231a6dcb44c1a730e30c404",
-    "scripts/arithmetic/check_same_side_results.py": "3cab12168fdcece5b8f50d06519606a4f7249866bc5392e7e5c212b2fc5d3603",
+    "scripts/arithmetic/check_same_side_results.py": "ed12beee9fe607f187b0fc040b191ae14f1e8d9e04d5552ba2d8150419518220",
     "docs/data/T4-same-side-primary-100000.json": "2ccd52a4435524f585b72f2b2550cd0999dc946948484195cf9fd9da1ad72c3d",
     "docs/data/T4-same-side-audit-100000.json": "a083c70de69670d0f712789d9326a93d85e4e82f8dd456335e20c801e43b3e7f",
     "docs/data/T4-height-comparisons.json": "2394c22fab7fe46a832731282c88f791cbca0c85469aed94751a7142bb5594ba"

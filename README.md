@@ -217,7 +217,8 @@ under `lean/drafts`. Some are partial or uncompiled. The separate
 4.36.0 pins. Its results are recorded with those claims, outside the
 default library’s formalization count.
 
-[Source and replay guide](docs/research/consolidation.md) ·
+[Replay guide](docs/research/consolidation.md) ·
+[Public history](docs/public-history.md) ·
 [Formalization notebook](docs/research/lean-ideas.md).
 
 ## How it is organized

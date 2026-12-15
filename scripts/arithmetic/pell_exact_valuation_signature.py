@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 BASE_CERTIFICATE_SHA256 = (
-    "37eb3c108a52ae81387a8c8f025eaa9a6cd95abb34213ee0ff10009f6c5d38c4"
+    "56a540967d36dcd0aa6fae92ddd17d57d3a28a174ce2f291e705d65b8909e058"
 )
 
 
