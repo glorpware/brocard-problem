@@ -239,8 +239,12 @@ uv run pytest                            # offline tests
 uv run ruff format && uv run ruff check && uv run mypy
 ```
 
-Lean 4.24.0 and the matching Mathlib are pinned in `lean/lean-toolchain` and
-`lean/lake-manifest.json`; Lean is installed with elan (in `~/.elan`, not on `PATH`).
+`lean/lean-toolchain` selects Lean 4.36.0. `lean/lakefile.toml` selects Mathlib
+v4.36.0, and `lean/lake-manifest.json` locks the exact dependency revisions.
+The recorded proof checks used Lean 4.24.0. The project has yet to be built
+and audited with 4.36.0.
+
+Lean is installed with elan in `~/.elan`. The commands below use its full path.
 `lean/.lake` is a symbolic link to a build folder in `~/.cache/ws`, never part of the
 repository. To set it up in a fresh checkout:
 
