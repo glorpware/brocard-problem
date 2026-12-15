@@ -1,5 +1,7 @@
 # Brocard–Ramanujan under the standing hypotheses
 
+**Separate result, 15 December 2026.** The [conditional classification E8](research/conditional-height.md) uses a quadratic unit height estimate. Its [source comparison](research/conditional-height-sources.md) gives two ways to supply that estimate. Neither uses the standing hypotheses reviewed below. The E8 drafts are uncompiled.
+
 **Research review, 8 December 2026; wording and statuses revised 9 December 2026.** The exact classification still turns on an interval between a finite search and a height bound. The most promising way found so far to reduce that interval is to study consecutive smooth neighbours carrying the factorial powers of **2 and 3**. Ordinary abc already excludes this broader family eventually. It does so without knowing the height of either neighbour. Conditional on [E1.43](../branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality), every solution index has an explicit bound. E1.43 is the explicit rational abc inequality announced in December 2026; it has no published proof, and this project assumes it. Separately, the geometry identifies the smallest possible conductor of an elliptic curve attached to *any* factorial. These three conclusions use different hypotheses: ordinary abc, E1.43, and none.
 
 The [proof dependency tree](brocard-proof-tree.md) develops the least-root, local Pell-unit, class-number and modular-witness routes with new interval certificates.

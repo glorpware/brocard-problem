@@ -7,10 +7,10 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1245 |
-| computed | 251 |
+| derived | 1255 |
+| computed | 252 |
 | heuristic | 748 |
-| conjecture | 20 |
+| conjecture | 21 |
 | refuted | 6 |
 | blocked | 21 |
 
@@ -1640,6 +1640,18 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**E7.60**](branches/E-class-character-twist.md) A full localized class quotient for every input (`derived`)
     - [**E7.61**](branches/E-class-character-twist.md) The proposed exponent obstruction fails (`derived`)
     - [**E7.62**](branches/E-class-character-twist.md) What a principal ideal test would measure (`derived`)
+  - [**E8**](branches/E8-conditional-height.md) Classification from a quadratic height inequality (`derived`)
+    - [**E8.1**](branches/E8-conditional-height.md) H, the quadratic unit height input (`conjecture`)
+    - [**E8.2**](branches/E8-conditional-height.md) Cyclic global inequality implies H (`derived`)
+    - [**E8.3**](branches/E8-conditional-height.md) Printed two-layer estimate implies H (`derived`)
+    - [**E8.4**](branches/E8-conditional-height.md) Local tests on consecutive factors (`derived`)
+    - [**E8.5**](branches/E8-conditional-height.md) The consecutive product estimate under H (`derived`)
+    - [**E8.6**](branches/E8-conditional-height.md) A five-scale factorial bound for prime costs (`derived`)
+    - [**E8.7**](branches/E8-conditional-height.md) Unconditional gap above the weighted prime cost (`derived`)
+    - [**E8.8**](branches/E8-conditional-height.md) No large Brown index under H (`derived`)
+    - [**E8.9**](branches/E8-conditional-height.md) Two independent replays of the P4 interval (`computed`)
+    - [**E8.10**](branches/E8-conditional-height.md) Rational logarithm bounds for the cutoff (`derived`)
+    - [**E8.11**](branches/E8-conditional-height.md) Opposite signs give the required average (`derived`)
 - [**F**](branches/F-models.md) Alternative models (`heuristic`)
   - [**F1**](branches/F-models.md) Subset sum and number partition (`heuristic`)
   - [**F2**](branches/F-models.md) Lattice reduction and constraint solving (`heuristic`)

@@ -5,6 +5,7 @@ positive integer pairs satisfying $n!+1=m^2$? Call such an $n$ a **Brown
 index**. We can bound how often these indices occur. We still cannot rule
 out a fourth one or prove unconditionally that there are only finitely many.
 
+[Conditional classification E8](docs/research/conditional-height.md) ·
 [Six branches, residue rank and reconstruction](docs/research/2026-12-15-six-branches.md) ·
 [Ten earlier papers and their limits](docs/research/2026-12-14-web-integration.md) ·
 [Review of PRO-01 through PRO-10](docs/research/2026-12-12-pro-integration.md) ·
@@ -141,34 +142,29 @@ explains four equivalent ways to exclude an individual index.
 
 ## Conditional results
 
-Research in this repository assumes the ordinary integer abc conjecture. For every
-$\varepsilon>0$ it supplies a constant $K_\varepsilon>0$ such that for positive
-integers $a,b,c$ with $a+b=c$ and $\gcd(a,b)=1$, one has $c<K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$,
-where the radical is the product of the distinct prime divisors. The Lean proofs take
-`Brocard.AbcBound` as an explicit argument.
+**[E8 gives the exact classification under a quadratic height inequality](docs/research/conditional-height.md).**
+It excludes $n\ge100\,000$ and uses P4 below that bound. The [source comparison](docs/research/conditional-height-sources.md)
+shows how either of two spectral estimates supplies the hypothesis. E8 uses
+neither abc nor the announcement below. Its [Lean drafts](branches/E8-conditional-height.md)
+are uncompiled.
 
-Under this assumption there are finitely many Brocard indices (E1.1), and the
-nearest perfect powers on either side of a sufficiently large factorial are
-squares (E1.5). The exact list of indices remains open. The ordinary conjecture
-specifies no numerical value for $K_\varepsilon$.
-[Definition, deductions and evidence](branches/E-geometry.md)
+The [ordinary abc assumption](branches/E-geometry.md) implies finiteness
+(E1.1). It also implies that the nearest perfect powers on either side of a
+sufficiently large factorial are squares (E1.5). For positive integers
+$a+b=c$ with $\gcd(a,b)=1$ and any $\varepsilon>0$ it gives
+$c<K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$, with no numerical
+$K_\varepsilon$. The radical is the product of distinct prime divisors. Lean
+takes `Brocard.AbcBound` explicitly.
 
-By the owner's decision the project also assumes the statements of the December 2026
-announcement by Levent Alpöge and an unnamed colleague. They were announced without a
-published proof, and the released Lean archive gives each statement with its proof
-replaced by a placeholder. Nothing here verifies them. One such assumption is the
-explicit rational abc inequality, recorded as the hypothesis E1.43 (status
-`conjecture`): $c\le K_j\operatorname{rad}(abc)^{1+1/(j+1)}$ with
-$K_j=2^{2^{2^{12j+90}}}$, for every integer $j\ge0$. Conditional on E1.43 at $j=0$,
-every Brocard index satisfies $n<2^{2^{90}-88}$ (E1.22; Lean checks the deduction with
-the inequality as an explicit hypothesis). The constant $K_0$ is far larger than the
-$10^{141698}$ that would close the certified search (E1.23), so the classification
-stays open. Each result that uses an announced statement says so and names it.
-[E1.43: statement, source and dependent claims](branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality)
-· [Research synthesis and priorities](docs/conditional-synthesis.md)
-· [Working rule](AGENTS.md)
-
-The sharper reviewed [E1.29 cutoff](branches/E-abc-cutoffs.md) also assumes E1.43. Neither cutoff is close to the verified finite range.
+The project also [assumes](AGENTS.md) the December 2026 announcement by
+Levent Alpöge and an unnamed colleague. Their announcement has no published
+proof. The Lean archive contains proof placeholders.
+[E1.43](branches/E-conditional-abc.md#e143-announced-explicit-rational-abc-inequality)
+assumes $c\le K_j\operatorname{rad}(abc)^{1+1/(j+1)}$ for every integer $j\ge0$,
+with $K_j=2^{2^{2^{12j+90}}}$. At $j=0$, Lean checks the implication
+$n<2^{2^{90}-88}$ (E1.22). $K_0$ exceeds the $10^{141698}$ needed to
+close the search (E1.23). The sharper [E1.29 cutoff](branches/E-abc-cutoffs.md)
+also assumes E1.43 and leaves a gap. [Research synthesis](docs/conditional-synthesis.md).
 
 Two different sets of **unproved zeta hypotheses** give explicit spacing.
 The [quartic-field argument](docs/research/2026-12-12-cubic-exception.md)
@@ -188,8 +184,8 @@ lists 176 proposals and two open questions.
 branches and follow-ups. Its Lean drafts are uncompiled.
 **No human review is recorded.**
 
-Of **2,770 claims**, 462 are formalized, 1,245 reviewed deductions
-and 251 finite computations. The earlier build and audit cover 464
+Of **2,782 claims**, 462 are formalized, 1,255 reviewed deductions
+and 252 finite computations. The earlier build and audit cover 464
 registered declarations. The [library audit](lean/AuditAll.lean)
 includes private and generated theorems.
 

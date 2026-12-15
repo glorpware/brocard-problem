@@ -39,13 +39,14 @@ D3 [heuristic] .1 F subpower, .27 triple cutoff
 D4 [heuristic]
 D5 [heuristic]
 E [heuristic] Arithmetic geometry
-E1 [heuristic] ordinary abc ⇒ E1.1. Announced E1.43 unproved ⇒ .22 F, .29 D
+E1 [heuristic] abc⇒.1, .43 unproved⇒.22 F,.29 D
 E2 [heuristic] .27 D quartic .44 h split
 E3 [heuristic] .93–156 D ranks, Sha (.141 C) .89–92,103,107,125 B3.15
 E4 [heuristic]
 E5 [heuristic]
 E6 [heuristic]
 E7 [heuristic] .58–62 D odd images & twist
+E8 [derived] H (.1) ⇒ P via P4, drafts
 F [heuristic] Models
 F1 [heuristic]
 F2 [heuristic]
@@ -119,7 +120,7 @@ P [conjecture] open, abc ⇒ finite E1.1
 P1 [formalized] (4,5),(5,11),(7,71)
 P2 [heuristic] 1e15 unverified (.2) .1 pub 1e9 .3 C 1e15+(1..1e8)
 P3 [formalized] n<=1000 only P1
-P4 [formalized] exact pairs to 100000
+P4 [formalized] pairs ≤1e5
 R [heuristic] Shift 1
 R1 [heuristic] .45 D defect O(√n log n/loglog n), .53 D all heights
 R2 [heuristic]
