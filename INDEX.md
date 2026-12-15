@@ -7,8 +7,8 @@ Statuses are defined in the workspace rule `mathematics.md`.
 | --- | --- |
 | formalized | 462 |
 | published | 17 |
-| derived | 1105 |
-| computed | 246 |
+| derived | 1138 |
+| computed | 248 |
 | heuristic | 748 |
 | conjecture | 20 |
 | refuted | 6 |
@@ -114,6 +114,13 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**A4.77**](branches/A-height-abc.md) Replacing the fourth powers by their quotients (`derived`)
     - [**A4.78**](branches/A-height-abc.md) An abc bound for a relative difference (`derived`)
     - [**A4.79**](branches/A-height-abc.md) A smaller two-assignment exponent under ordinary abc (`derived`)
+    - [**A4.80**](branches/A-boundary-pairs.md) A sharp height bound for nested assignments (`derived`)
+    - [**A4.81**](branches/A-boundary-pairs.md) Attainment for consecutive common products (`derived`)
+    - [**A4.82**](branches/A-boundary-pairs.md) Complementary assignments and an exact minimum (`derived`)
+    - [**A4.83**](branches/A-boundary-pairs.md) A cubic bound when the common blocks lie on one side (`derived`)
+    - [**A4.84**](branches/A-pair-coefficients.md) The full congruences on the two coefficients (`derived`)
+    - [**A4.85**](branches/A-pair-coefficients.md) Exact structure and a height bound when the quotient is one (`derived`)
+    - [**A4.86**](branches/A-pair-coefficients.md) Attainment and the lower limit on any universal exponent (`derived`)
   - [**A5**](branches/A-arithmetic.md) Squarefree kernel of n! (`formalized`) — Lean: `Brocard.Kernel.factorial_kernel` (built)
     - [**A5.1**](branches/A-arithmetic.md) Size of the squarefree kernel (`formalized`) — Lean: `Brocard.Kernel.factorial_kernel_asymptotic` (built)
     - [**A5.2**](branches/A-arithmetic.md) R04: the kernels D_n almost never repeat (`heuristic`)
@@ -989,6 +996,31 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**B8.106**](branches/B-band-bias.md) Logarithmic counts for any fixed sublinear exponent (`derived`)
     - [**B8.107**](branches/B-band-bias.md) The local constraint from all sign products (`derived`)
     - [**B8.108**](branches/B-band-bias.md) Approaching linear support (`derived`)
+    - [**B8.109**](branches/B-middle-convergent.md) Which fraction can give the neighbors (`derived`)
+    - [**B8.110**](branches/B-middle-convergent.md) A sufficient test on denominators alone (`derived`)
+    - [**B8.111**](branches/B-middle-convergent.md) The exact digit and both sums (`derived`)
+    - [**B8.112**](branches/B-middle-convergent.md) An integer certificate at any position (`derived`)
+    - [**B8.113**](branches/B-central-period.md) A period with prescribed last denominator (`derived`)
+    - [**B8.114**](branches/B-optimal-cutoff.md) The best guarantee from a count (`derived`)
+    - [**B8.115**](branches/B-optimal-cutoff.md) Weights in order of size (`derived`)
+    - [**B8.116**](branches/B-optimal-cutoff.md) Optimal loss in the logarithm (`derived`)
+    - [**B8.117**](branches/B-optimal-cutoff.md) A digit measuring the split (`derived`)
+    - [**B8.118**](branches/B-optimal-cutoff.md) Reconstruction with a moving budget (`derived`)
+    - [**B8.119**](branches/B-optimal-cutoff.md) The boundary at fixed depth (`derived`)
+    - [**B8.120**](branches/B-middle-convergent.md) Exact comparison on small inputs (`computed`)
+    - [**B8.121**](branches/B-partial-powers.md) The lift with shared primes (`derived`)
+    - [**B8.122**](branches/B-partial-powers.md) A cap on the largest blocks (`derived`)
+    - [**B8.123**](branches/B-partial-powers.md) An exact finite optimization (`derived`)
+    - [**B8.124**](branches/B-partial-powers.md) The optimal constant for partial powers (`derived`)
+    - [**B8.125**](branches/B-partial-powers.md) Twice the count at fixed depth (`derived`)
+    - [**B8.126**](branches/B-binary-lift.md) An integral lift including the prime two (`derived`)
+    - [**B8.127**](branches/B-binary-lift.md) Two finite comparisons (`computed`)
+    - [**B8.128**](branches/B-signed-neighbor.md) The exact error and a normalized gap test (`derived`)
+    - [**B8.129**](branches/B-signed-neighbor.md) One sequence for all the primes (`derived`)
+    - [**B8.130**](branches/B-signed-neighbor.md) Correcting a proposed assignment (`derived`)
+    - [**B8.131**](branches/B-signed-neighbor.md) Choosing the precision prime by prime (`derived`)
+    - [**B8.132**](branches/B-sharp-balance.md) Tuning the imbalance without changing the residue (`derived`)
+    - [**B8.133**](branches/B-sharp-balance.md) Near-equal false positives at the sharp support bound (`derived`)
 - [**C**](branches/C-analytic.md) Analytic number theory (`heuristic`)
   - [**C1**](branches/C-analytic.md) Stirling asymptotics (`heuristic`)
   - [**C2**](branches/C-analytic.md) Smooth consecutive integers (`heuristic`)
@@ -1701,6 +1733,9 @@ Statuses are defined in the workspace rule `mathematics.md`.
     - [**I4.21**](branches/I4-interval-search.md) High orders at low frequencies (`derived`)
     - [**I4.22**](branches/I4-interval-search.md) Controlling repeated prime factors of a conductor (`derived`)
     - [**I4.23**](branches/I4-interval-search.md) Arbitrary prime exponents within a common budget (`derived`)
+    - [**I4.24**](branches/I4-product-sums.md) A longer range of frequencies (`derived`)
+    - [**I4.25**](branches/I4-product-sums.md) Balance and congruence at finer precision (`derived`)
+    - [**I4.26**](branches/I4-product-sums.md) Flipping a small proportion of one band (`derived`)
   - [**I5**](branches/I-probability.md) Exact exclusions beyond the reported search (`heuristic`)
     - [**I5.1**](branches/I-probability.md) No solution for 10^15 < n ≤ 10^15 + 10000 (`computed`)
 - [**J**](branches/J-generalized.md) The generalized equation n! + A = m^k (`heuristic`)

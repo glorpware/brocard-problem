@@ -3,7 +3,7 @@ A [heuristic] Arithmetic
 A1 [heuristic] A1.1 F iff n!=4a(a+1),m=2a+1
 A2 [heuristic]
 A3 [heuristic]
-A4 [heuristic] .28 D Φ≤3 .30 F .36 C B≤8192 .53 D 3⇒N<H⁴ .75 D H≥2 2⇒N<H^((21+√21)/6) .79 D abc 839/197+ε
+A4 [heuristic] .28 D Φ≤3 .53 D 3⇒N<H⁴ .75 D H≥2 2⇒N<H^((21+√21)/6) .79 abc 839/197+ε .86 D ≥5/2
 A5 [formalized] .1 F size, .39–43 D typical
 A6 [heuristic] .16,23,26 F .116 D h|6 .128–170 h (.155 open)
 A7 [heuristic]
@@ -20,7 +20,7 @@ B4 [heuristic]
 B5 [heuristic] .56–57 C ≤32768 last 736/727
 B6 [heuristic] .32 D must retain δ_D
 B7 [heuristic]
-B8 [heuristic] .22,34,40-44,48-49,53-54 F .55–56 ≥3630 P2.1 .76–108 D support
+B8 [heuristic] .55–56 ≥3630 P2.1 .76–133 D (.120,127 C) lifts, sharp support
 C [heuristic] Analytic number theory
 C1 [heuristic]
 C2 [heuristic]
@@ -86,7 +86,7 @@ I [heuristic] Probability models and sampling
 I1 [heuristic]
 I2 [heuristic]
 I3 [heuristic]
-I4 [heuristic] .21–23 D local law
+I4 [heuristic] .21–26 D fine local law
 I5 [heuristic] .1 see P2.3
 J [heuristic] n!+A=m^k
 J1 [heuristic]

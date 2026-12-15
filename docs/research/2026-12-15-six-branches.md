@@ -8,7 +8,7 @@ $n!+1=m^2$ has a positive integer solution beyond $n=4,5,7$. Call such
 an $n$ a Brown index. For $n\ge4$ put $a=(m-1)/2$ and $b=a+1$. Then
 $ab=n!/4$ and each full prime power belongs to just one neighbor.
 
-Three findings change which arguments are worth pursuing.
+Four findings change which arguments are worth pursuing.
 
 1. The binary matrix in [the Selmer paper, §19](web-frey-two-selmer-growth.md)
    must have growing rank. The proof works even for coprime splits that
@@ -24,6 +24,9 @@ Three findings change which arguments are worth pursuing.
    nine residue cells below, **any fixed support exponent below one**
    also cuts the count of such Brown indices through $X$ to $O(\log X)$.
    This still allows isolated solutions.
+4. A continued fraction gives an exact test at a single index. Even
+   sharp leading support, very close balance and a growing list of
+   gap congruences together still admit many false assignments.
 
 ## Histories and review decisions
 
@@ -42,8 +45,8 @@ and exact declaration names for the translated steps.
 | `research/web-odd-division-field-maximality` · `9f28c36` | [E7.27–55, ODF1–29](../../branches/E-division-fields.md) | Distinguish absolute inertia from its restriction to a line field. ODF20 is an open question. The proposed test in §36 requires the qualification below. |
 
 The five papers and nine structural arguments account for 99 entries.
-The extensions below add 79. Of the 178 additions, 175 are reviewed
-written deductions, two are finite computations and one is an open
+The extensions below add 114. Of the 213 additions, 208 are reviewed
+written deductions, four are finite computations and one is an open
 question. The 462 claims already marked formalized keep their status.
 
 ## What the rank measures
@@ -142,6 +145,89 @@ a fixed vanishing error envelope. The chosen neighbor may vary.
   prescribed bound $o(n/\log n)$ instead gives $o((\log X)^3)$.
   [B8.105–108](../../branches/B-band-bias.md)
 
+## One continued fraction test for a single index
+
+For any positive factors $N=UV$ with $V>1$, take the **last**
+convergent $a/z$ of $\sqrt N/V$ with $z^2<V$. Then $4N+1$ is
+square exactly when $a>0$ and $|Va^2-Uz^2|=az$. Even an
+approximation within a strict $(\sqrt2-1)/V$ works. For $U<V$,
+there is a test on the denominators alone. Somewhere in the
+continued fraction three consecutive denominators $d,z,w$ must
+satisfy $z(w+d)=2V$. One hit suffices and its position is unique.
+
+For example $7!/4=20\cdot63$. The three columns are
+$1/2,4/7,9/16$. We have $7(16+2)=126$ and the two factors are
+$4\cdot9=36$ and $7\cdot5=35$. These tests allow shared prime
+factors of $U,V$ and terminating expansions.
+[B8.109–112, 120](../../branches/B-middle-convergent.md)
+give the boundary cases and finite comparison.
+[The period criterion B8.113](../../branches/B-central-period.md)
+treats $U>V$ when $N$ is nonsquare. The period it detects can be
+a multiple of the least period.
+
+## How many mistakes can reconstruction correct?
+
+One pair of integers supplies both local roots of $t(t-1)=N$
+at each prime of $N$, including two. After $k$ steps choose any
+modulus $M$ dividing $N^{k+1}$, with $M>1$. Guess which neighbor
+each prime divides and combine the chosen roots into a residue
+$C\bmod M$. Let $T$ be the product of the prime powers of $M$ at
+the incorrect guesses. For $R=\lfloor\sqrt N\rfloor+1$ the
+strict bound $2RT^2<M$ recovers a signed neighbor uniquely from
+a convergent of $C/M$. Check the proposed integer directly.
+[Binary powering and finite tests](../../branches/B-binary-lift.md) ·
+[Exact error and correction, B8.128–131](../../branches/B-signed-neighbor.md)
+
+For $N=29\cdot30$ and $k=2$ guess that all four primes divide
+$30$. No cube of a divisor passes this sufficient test against
+one arbitrary mistake. Choosing $8,27,25,29$ gives $M=156600$
+and $C=129630$. The fraction $24/29$ recovers
+$129630-156600(24/29)=30$.
+
+How much precision to keep at each prime also has an asymptotic
+answer. Let $K$ bound the number of mistakes among selected
+primes and allow *every* placement of those errors. For fixed
+$k\ge1$ and $b=1-1/(2\rho(k+1))>0$, the critical value of
+$K\log n/n^b$ for the sufficient test using whole blocks is
+$$
+ C_k=\frac{\rho}{4b}\exp\!\left(\frac{\kappa+1/(2(k+1))}{\rho}\right),
+$$
+with the selector constant $\kappa$ of JVR (6.1). Using partial
+prime powers **doubles** this value. Roughly, trim the heaviest
+blocks to the weight at position $2K$. Strictly below the
+threshold in limsup suffices. Strictly above it in liminf defeats
+the guarantee. Equality is unresolved. A given placement may be
+much easier, and the model only considers this sufficient test.
+[B8.114–119](../../branches/B-optimal-cutoff.md) ·
+[B8.121–125](../../branches/B-partial-powers.md)
+
+## How close can a false assignment get?
+
+Fix any selector of fraction $\rho>1/2$ and put $L=\log n$,
+$M=\log L$. For every sufficiently large $n$, many coprime splits
+$DE=n!/4$ attain the sharp leading support count in B8.86 and
+simultaneously satisfy
+$$
+ E-D\equiv1\bmod q\quad(1\le q\le L\sqrt M),\qquad
+ h<\log(E/D)<2h,\qquad
+ h=\exp(-\tau L^{5/2}/M^{3/2}).
+$$
+Here $0<\tau<\lambda/\sqrt{32\cdot133.66}$, with $\lambda=1$
+for $\rho<1$ and $1/2$ for $\rho=1$. For the nine cells, the
+logarithm of the number of such assignments is at least
+$(1-o(1))nM/L^2$. The relative error is smaller than every fixed
+inverse power of $n$, yet **the absolute gap tends to infinity**.
+
+First reserve a band of large prime powers and use smaller ones to
+adjust the ratio while preserving the residue. Then move a small
+proportion of the reserved blocks. The interval estimate works at
+this precision by applying a character sum bound to products of
+many large primes. The arguments also cover fixed positive exchange
+parameters in B8.86. The proofs specify the range of admissible
+moduli and a larger cutoff for the simultaneous congruences.
+[I4.24–26 and Ford's estimate](../../branches/I4-product-sums.md) ·
+[B8.132–133](../../branches/B-sharp-balance.md)
+
 ## Multiplicity at a unit target
 
 Write $N>1$ as a product of pairwise coprime blocks greater than
@@ -188,6 +274,18 @@ If the second pair were equal, a rational fourth power would lie too
 close to one. These two nonvanishing statements are unconditional.
 Applying ordinary integer abc to the two differences gives the smaller
 exponent, with no numerical estimate for its constant.
+
+**How small can the exponent be?** For nested assignments the
+sharp growth is quadratic. Complementary assignments follow one
+explicit recursion. For another family, let $k\ge1$ with
+$k\not\equiv2\bmod5$, $C=k(k+1)$, $B=C+1$, $G=B^2C+1$. At
+$N=BGC$, a target with exactly two assignments has minimum height
+$H=B(k+1)^2+k$ and $N/H^{5/2}\to1$. For instance $k=3$ gives
+the target $211/(-113)$ modulo $316524$, with $b=52$ and
+$b=8116$. Thus a bound with any smaller exponent fails in
+general. These moduli need not be factorials.
+[A4.80–83](../../branches/A-boundary-pairs.md) ·
+[A4.84–86](../../branches/A-pair-coefficients.md)
 
 ## Sharp short windows and arbitrary spans
 
@@ -250,9 +348,9 @@ moving prime estimates, and the revised modular degree estimate. This
 was not a reproof of the external literature or a check of every
 numerical constant in it.
 
-The **76 Lean files** under [drafts](../../lean/drafts) in this change
-include the original nine and 67 follow-ups. The guides and registry
-sources link 79 declaration references for 64 claims. Some links cover
+The **118 Lean files** under [drafts](../../lean/drafts) in this change
+include the original nine and 109 follow-ups. The guides and registry
+sources link 143 declaration references for 97 claims. Some links cover
 one finite step only. For example, the five-isogeny draft starts with
 cleared duplication identities, the rank drafts take analytic bounds
 as arguments, and the final unconditional height draft uses the unit
@@ -261,11 +359,14 @@ obstruction. The conditional draft assumes the extraction of the
 limiting exponents and uses the project's ordinary abc hypothesis.
 The short-window proof uses finite kernel reductions whose cost and
 success are unknown. The initial valuation
-case split also uses many arithmetic tactics. All 76 are source
-drafts. **No Lean or Lake command, build or axiom audit was run** at the
+case split also uses many arithmetic tactics. The
+[continued fraction drafts](../../lean/drafts/MiddleBrown.lean)
+state equivalences directly for the project's `Brocard.IsSolution`.
+The fine interval estimates and counting limits remain written
+arguments. All 118 are source drafts. **No Lean or Lake command, build or axiom audit was run** at the
 owner's request. The audited entry points have no imports from this work.
 
-For the finite result W1.9 run from the project repository:
+For the finite result W1.9 run this from the project repository.
 
 ```sh
 nice -n 19 ionice -c3 python3 -I scripts/side/factorial_successor_windows.py
@@ -287,6 +388,27 @@ integer polynomial identities and the 84 prime witnesses in the
 degree, factor lists, witness order and modular arithmetic separately.
 The proof of U1.26 needs only the identities and the certified factors.
 
+For B8.120 and B8.127 run the following from the repository root.
+
+```sh
+nice -n 19 ionice -c3 python3 -I scripts/modular/middle_convergent.py
+nice -n 19 ionice -c3 python3 -I scripts/modular/partial_power_check.py
+```
+
+- The integer continued fraction and enumeration of consecutive
+  products agree on all 1,122,751 inputs $1\le U<V\le1499$.
+  They give 6,348 hits including 2,528 with shared primes.
+  [Tests](../../tests/test_middle_convergent.py)
+- For five primes with exponents up to $(5,4,3,2,2)$ and budgets
+  zero through five, the optimizer agrees with exhaustive search in
+  all 1,440 cases. For $1\le h\le500$, all divisors $V>1$ of
+  $h(h+1)$, both orientations and depths one through four, the
+  integral and modular calculations agree on 127,456 lifts.
+  There are 34,817 recoveries, including 14,010 with nonunit
+  residue. Flooring the numerator height in the sufficient test
+  gives eight more recoveries, two of them with nonunit residue.
+  [Tests](../../tests/test_partial_power_check.py)
+
 ## Next tests
 
 These are research priorities judged by the integrating agent. High,
@@ -296,9 +418,9 @@ of settling the conjecture.
 | Priority and next step | Leverage | Feasibility | Partial payoff | Lean feasibility |
 | --- | --- | --- | --- | --- |
 | 1. Find an upper bound or a forced radical for the actual Selmer pairing that would conflict with E3.82. Keep the consecutive-factor condition. | High | Low | High | Medium for finite matrices |
-| 2. Bound simultaneous sparse exchanges with the actual gap equation after B8.100 reconstruction. A unique candidate still has to fail a test. | High | Medium | High | High for integral steps |
+| 2. Quantify how many B8.130 guesses cover the splits left by the strong filters. Find constraints from the exact middle digit or the gap equation. | High | Medium | High | High for integral steps |
 | 3. Use a character specific to the extension in ODF21. Any argument using only the abstract quotient in §36 fails by E7.60. | High | Low | Medium | Low |
-| 4. Test the exponent of A4.75 by constructing families with two distinct assignments. | Medium | Medium | High | High for divisibilities |
+| 4. Narrow the gap between A4.86 and A4.75 by bounding both quotients in the coefficient criterion A4.84. | Medium | Medium | High | High for divisibilities |
 | 5. After build authorization, start with the small algebraic files, then assess kernel cost for the sharp successor proof. | Medium | High | High | High except for finite reductions |
 
 For further context see the [Lean notebook](lean-ideas.md) and the

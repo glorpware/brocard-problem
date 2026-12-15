@@ -22,6 +22,18 @@ cover the five manuscripts and nine original Lean drafts.
 - [B8.98–100](../branches/B-support-reconstruction.md) recover a
   sparse exchange by higher modular lifts. [B8.105–108](../branches/B-band-bias.md)
   bound the number of such indices under a majority condition.
+- [B8.109–112 and 120](../branches/B-middle-convergent.md) test
+  squareness at a single continued fraction column. [B8.113](../branches/B-central-period.md)
+  relates this to a period. [B8.114–119](../branches/B-optimal-cutoff.md)
+  optimize the guarantee from a count. [B8.121–125](../branches/B-partial-powers.md)
+  double its threshold by allowing partial powers.
+- [B8.126–127](../branches/B-binary-lift.md) evaluate the lift by
+  binary powering. [B8.128–131](../branches/B-signed-neighbor.md)
+  recover a signed neighbor despite some wrong assignments.
+- [I4.24–26](../branches/I4-product-sums.md) extend the precision
+  of joint balance and congruence estimates. [B8.132–133](../branches/B-sharp-balance.md)
+  give many false splits even with sharp leading support and
+  relative error smaller than every fixed negative power of $n$.
 - [A4.52–53](../branches/A-unit-height.md),
   [A4.60–63](../branches/A-further-height.md),
   [A4.64–66](../branches/A-fifth-exchange.md),
@@ -31,6 +43,9 @@ cover the five manuscripts and nine original Lean drafts.
   $N<H^{(21+\sqrt{21})/6}$ and three require $N<H^4$.
   Under ordinary abc, [A4.79](../branches/A-height-abc.md) strengthens
   the two-assignment exponent to $839/197+\epsilon$.
+  [A4.80–83](../branches/A-boundary-pairs.md) treat nested and
+  complementary pairs. [A4.84–86](../branches/A-pair-coefficients.md)
+  give targets with exactly two assignments and $N\sim H^{5/2}$.
 - [W1.9–11](../branches/W-eight-successors.md) give the sharp eight-term
   bound and the unique exception in nine terms. [W1.12–14](../branches/W-long-successors.md)
   use gap counts on arbitrary intervals. [W1.15–19](../branches/W-global-windows.md)
